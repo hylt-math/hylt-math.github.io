@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第7巻　楕円作用素と Fredholm 指数"
-short_title: "第7巻：第7巻：楕円作用素と Fredholm 指数"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第7巻：楕円作用素と Fredholm 指数"
+series: "教材（旧版）"
 series_order: 7
-series_label: "第7巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "主シンボルと楕円作用素・楕円複体、トーラス上での楕円正則性の完全な証明、Fredholm 作用素と指数、閉多様体での Hodge 理論、指数がシンボルだけで決まること、非コンパクトの場合の注意（統合論文の指数予想の背景）を、問題40問と全問の解答つきでまとめた第7巻。"
 pdf: /assets/pdf/course-07-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

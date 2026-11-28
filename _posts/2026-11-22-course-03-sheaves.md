@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第3巻　層とコホモロジー"
-short_title: "第3巻：層とコホモロジー"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第3巻：層とコホモロジー"
+series: "教材（旧版）"
 series_order: 3
-series_label: "第3巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "層と層コホモロジー（Čech、Godement）、de Rham・Dolbeault の定理、Leray の定理、CP^1 上の O(k) の具体計算、Euler 標数、層の複体の超コホモロジーまでを、問題40問と全問の解答つきでまとめた第3巻。統合論文の一般化 Dolbeault コホモロジー（超コホモロジー）の土台になる。"
 pdf: /assets/pdf/course-03-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

@@ -1,0 +1,56 @@
+---
+layout: default
+title: 教材
+permalink: /course/
+---
+<article class="post course-page">
+  <header class="post-header">
+    <h1>教材</h1>
+    <p class="meta">研究（統合論文）を1から理解するための教科書と問題集。テーマごとに独立したシリーズに分けています。</p>
+  </header>
+
+  <section class="course-howto">
+    <h2>読み方</h2>
+    <ul>
+      <li><strong>まず「基礎」から。</strong>ほかのシリーズはどれも基礎を前提にしています。基礎のあとは、興味のあるシリーズから読めます（下の図の矢印が前提関係）。</li>
+      <li>各巻の冒頭に「この巻で分かるようになること」「前提」「最短で読むなら」があります。各節の末尾の<strong>「要点」</strong>だけを拾い読みしても全体の流れが追えます。</li>
+      <li>問題は<strong>★印の問題だけ解けば十分</strong>です。基礎シリーズは問題がやや多め（20〜30問）、ほかのシリーズは10〜15問に絞ります。すべての問題に解答があります。</li>
+      <li>執筆は AI（Claude）、企画は森。外部の査読は受けていません。別の AI による数学の検査・計算での検算・表記と図の点検は行っています。確認できていない出典や記述は PDF 中で【要確認】と示しています。</li>
+    </ul>
+  </section>
+
+  <figure class="course-deps">
+    <img src="{{ '/assets/img/course-deps.png' | relative_url }}" alt="シリーズの依存関係：基礎から、三種の神器・一般化幾何・指数定理へ。三種の神器（HRR）から指数定理へ。指数定理からゲージ理論へ。">
+    <figcaption>シリーズの前提関係（実線：前提、破線：一部の巻だけ）</figcaption>
+  </figure>
+
+  {% for s in site.data.course %}
+  <section class="course-series" id="{{ s.key }}">
+    <h2>{{ s.name }}</h2>
+    <p class="course-summary">{{ s.summary }}</p>
+    <p class="course-prereq">前提：{{ s.prereq }}</p>
+    <table class="course-table">
+      <thead><tr><th>巻</th><th>題</th><th>前提</th><th>状態</th></tr></thead>
+      <tbody>
+      {% for v in s.volumes %}
+        <tr class="vol-{{ v.status }}">
+          <td>{{ v.no }}</td>
+          <td>{% if v.status == "published" and v.url %}<a href="{{ v.url | relative_url }}">{{ v.title }}</a>{% else %}{{ v.title }}{% endif %}</td>
+          <td class="muted">{{ v.prereq }}</td>
+          <td>{% if v.status == "published" %}<span class="vol-badge pub">公開</span>{% elsif v.status == "writing" %}<span class="vol-badge wr">執筆中</span>{% else %}<span class="vol-badge pl">予定</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  {% endfor %}
+
+  <section class="course-old">
+    <h2>旧版（第1版、2026年11月22日）</h2>
+    <p class="muted">最初の計画（通し番号の全14巻）で作った巻です。分量・検査とも新しい教材より簡素で、新しいシリーズの巻ができたものから置き換えます。参考として残しています。</p>
+    <ul>
+    {% assign old = site.posts | where: "series", "教材（旧版）" | sort: "series_order" %}
+    {% for p in old %}<li><a href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title }}</a></li>{% endfor %}
+    </ul>
+  </section>
+</article>

@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第4巻　Riemann 面と Riemann–Roch の定理（曲線版）"
-short_title: "第4巻：Riemann 面と Riemann–Roch の定理（曲線版）"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第4巻：Riemann 面と Riemann–Roch の定理（曲線版）"
+series: "教材（旧版）"
 series_order: 4
-series_label: "第4巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "コンパクト Riemann 面、因子と直線束、Riemann–Roch の定理（完全な証明）、Serre 双対、Riemann–Hurwitz、種数 0・1・2 の曲線の分類、標準写像と埋め込み、Weierstrass の gap までを、問題40問と全問の解答つきでまとめた第4巻。「Riemann–Roch は ∂̄ 作用素の指数である」という見方を通して、第6〜8巻（HRR・指数定理）につなぐ。"
 pdf: /assets/pdf/course-04-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

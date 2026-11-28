@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第5巻　Hodge 理論と Kodaira 型の定理"
-short_title: "第5巻：Hodge 理論と Kodaira 型の定理（Serre・Kodaira 消滅、埋め込み）"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第5巻：Hodge 理論と Kodaira 型の定理（Serre・Kodaira 消滅、埋め込み）"
+series: "教材（旧版）"
 series_order: 5
-series_label: "第5巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "Hodge 理論と Kähler 恒等式、Lefschetz 分解、Serre 双対、Serre の消滅定理、Bochner–Kodaira–Nakano 恒等式と Kodaira 消滅、Kodaira の埋め込み定理、各定理の仮定とその役割を、問題40問と全問の解答つきでまとめた第5巻。統合論文の「三種の神器」の一般化と、古典の定理を対比する節を含む。"
 pdf: /assets/pdf/course-05-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第9巻　族の指数定理"
-short_title: "第9巻：第9巻：族の指数定理"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第9巻：族の指数定理"
+series: "教材（旧版）"
 series_order: 9
-series_label: "第9巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "族の指数と指数束、K 理論と Chern 指標、Fredholm 族と Atiyah–Jänich、族の指数定理の主張、熱核と Bismut 超接続による証明の概略、Grothendieck–Riemann–Roch と Picard 束、統合論文との対応を、問題40問と全問の解答つきでまとめた第9巻。"
 pdf: /assets/pdf/course-09-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

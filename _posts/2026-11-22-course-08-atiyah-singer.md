@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第8巻　Atiyah–Singer の指数定理"
-short_title: "第8巻：第8巻：Atiyah–Singer の指数定理"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第8巻：Atiyah–Singer の指数定理"
+series: "教材（旧版）"
 series_order: 8
-series_label: "第8巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "Clifford 代数・スピン・Dirac 作用素、K 理論の入口、Atiyah–Singer の指数公式の主張、Dolbeault 作用素から HRR・符号定理・Â 種数への特殊化、K 理論・熱核・余境界による証明の概略、統合論文 §10 との対応を、問題39問と全問の解答つきでまとめた第8巻。"
 pdf: /assets/pdf/course-08-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

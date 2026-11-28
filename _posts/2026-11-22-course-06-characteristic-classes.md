@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第6巻　特性類と Hirzebruch–Riemann–Roch の定理"
-short_title: "第6巻：特性類と Hirzebruch–Riemann–Roch の定理"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第6巻：特性類と Hirzebruch–Riemann–Roch の定理"
+series: "教材（旧版）"
 series_order: 6
-series_label: "第6巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "Chern 類、Chern 指標、Todd 類、Pontryagin 類・Euler 類、Hirzebruch–Riemann–Roch の定理とその応用（曲線・曲面・超曲面・K3・Calabi–Yau）、符号定理と Â 種数を、問題40問と全問の解答つきでまとめた第6巻。統合論文の Euler 標数の定理を HRR から再構成する節を含む。"
 pdf: /assets/pdf/course-06-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

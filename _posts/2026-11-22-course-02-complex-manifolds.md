@@ -1,16 +1,18 @@
 ---
 layout: post
 title: "学習コース 第2巻　複素多様体と Dolbeault 理論"
-short_title: "第2巻：複素多様体と Dolbeault 理論"
-series: "学習コース：一般化幾何への道"
+short_title: "旧版 第2巻：複素多様体と Dolbeault 理論"
+series: "教材（旧版）"
 series_order: 2
-series_label: "第2巻"
+series_label: "旧版"
 status: textbook
 tags: [学習コース, 教科書, 問題集]
 abstract: "複素多様体、概複素構造と積分可能性（T^{0,1} の見方）、Dolbeault コホモロジー、正則ベクトル束と Chern 接続、Kähler 多様体を、問題40問と全問の解答つきでまとめた第2巻。複素構造を「積分可能な +i 固有束」と見る視点を明示し、第11〜13巻（一般化複素幾何）につなぐ。"
 pdf: /assets/pdf/course-02-v1-ja.pdf
 pdf_version: "v1"
 ---
+
+<div class="course-banner">これは<strong>旧版</strong>（2026年11月22日、最初の計画で作った巻）です。教材は現在、テーマ別のシリーズとして作り直しています。最新の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>をご覧ください。</div>
 
 企画：森　／　執筆：Claude
 

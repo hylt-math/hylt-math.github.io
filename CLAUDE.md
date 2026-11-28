@@ -66,7 +66,7 @@ series_label: "Part II"    # 一覧のバッジ
 - 一覧ページ（`index.html`）は、シリーズ別／日付順／タイトル順／状態順の切り替えと、状態・タグ・キーワードでの絞り込みができる（JavaScript 使用）。
 - 新しいシリーズ記事を追加するときは `short_title` を付けること。
 
-- 教材（学習コースの各巻）は `status: textbook`、シリーズ名「学習コース：一般化幾何への道」、`series_order` に巻番号（学習地図は 0）を付ける。原稿は `_archive/course/`。
+- 教材はテーマ別シリーズ（「教材：基礎」「教材：三種の神器」「教材：指数定理」「教材：一般化幾何」「教材：ゲージ理論」）。`status: textbook`、`series` にシリーズ名、`series_order` に巻番号、`series_label` に「基礎 1」など。シリーズと巻の一覧・状態は `_data/course.yml`（教材ページ `/course/` がこれを表示）で管理し、巻を公開・着手したら必ず更新する。最初の計画で作った巻は `series: "教材（旧版）"`（消さずに残す）。原稿・計画は `_archive/course/`（PLAN_v3.md）。
 
 ## 方針
 
