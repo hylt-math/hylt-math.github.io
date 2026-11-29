@@ -1,0 +1,984 @@
+%==================================================
+% 担当 B：§5〜§7
+%==================================================
+\setcounter{section}{4}
+
+\Needspace*{16\baselineskip}
+\section{正則ベクトル束}\label{B:sec5}
+\begin{goalbox}{この節のねらい}
+基礎1 §7 のベクトル束に「正則」という条件を課す。(1) 定義（貼り合わせ関数が正則）と例（$\cO(k)$、$T^{1,0}X$、標準束 $K_X$、法束と添加公式）、(2) $\dbar$ 作用素による言い換え（$\dbar_E^2=0$ と正則構造の同値）、(3) $H^0(\CP^n,\cO(k))=\{k$ 次斉次多項式$\}$、(4) 因子と直線束の入口、を学ぶ。前提：§2（Hartogs）、§3（複素多様体）、§4（$\dbar$ と $\dbar$-Poincaré 補題）、基礎1 §7。
+\end{goalbox}
+
+\paragraph{動機。}複素多様体 $X$ 上の正則関数は、$X$ がコンパクトなら定数しかない（定理~\ref{A:thm:compactconst}）。したがって、コンパクトな複素多様体を調べるのに「正則関数」だけでは足りない。そこで、局所的には正則関数だが、大域的には貼り合わせ関数だけずれる対象、すなわち\emph{正則ベクトル束の正則切断}を考える。$\CP^n$ の場合、正則関数は定数だけだが、直線束 $\cO(k)$ の正則切断は $k$ 次斉次多項式全体という豊かな空間になる（§5.5）。射影幾何の「斉次多項式の零点」は、この言葉で「直線束の切断の零点」と言い直される。
+
+\subsection{定義}\label{B:ss:holvb}
+基礎1 §7.1 と同じく、局所枠を行ベクトル $e_\alpha=(e_{\alpha,1},\dots,e_{\alpha,r})$ で書き、貼り合わせ関数 $g_{\alpha\beta}:U_\alpha\cap U_\beta\to\GL(r,\C)$ を
+\[
+e_\beta=e_\alpha\,g_{\alpha\beta}\qquad\bigl(\text{成分では } e_{\beta,b}=e_{\alpha,a}\,(g_{\alpha\beta})^a{}_b\bigr)
+\]
+で定める。コサイクル条件は $g_{\alpha\beta}g_{\beta\gamma}=g_{\alpha\gamma}$。$\alpha,\beta$ は被覆のラベルで、上下の意味はもたない（基礎1 と同じ）。切断 $s$ を $s=e_\alpha\sigma_\alpha$（$\sigma_\alpha$ は列ベクトル値関数）と書くと、$\sigma_\alpha=g_{\alpha\beta}\sigma_\beta$ である。
+
+\begin{defn}[正則ベクトル束]\label{B:def:holvb}
+複素多様体 $X$ 上の階数 $r$ の\emph{正則ベクトル束}とは、複素ベクトル束 $E\to X$ と、局所自明化の族 $\{(U_\alpha,e_\alpha)\}$ であって、すべての貼り合わせ関数 $g_{\alpha\beta}$ が正則（各成分 $(g_{\alpha\beta})^a{}_b$ が正則関数）であるものをいう（同じ条件をみたす自明化を加えても同じ構造とみなす）。この族に属する局所枠を\emph{正則枠}という。階数 $1$ のとき\emph{正則直線束}という。
+\end{defn}
+
+\begin{itemize}
+\item \emph{正則切断。}開集合 $U$ 上の切断 $s$ が\emph{正則}とは、正則枠での成分 $\sigma_\alpha$ がすべて正則なこと。$g_{\alpha\beta}$ が正則なので、これは枠のとり方によらない。$U$ 上の正則切断の空間を $H^0(U,E)$ と書く（記号の由来は基礎3 の層のコホモロジー）。
+\item \emph{正則な準同型。}$f:E\to E'$ が正則とは、正則枠で表した行列が正則関数を成分にもつこと。同型も同様。
+\item \emph{構成。}$E\oplus E'$、$E\otimes E'$、$E^*$、$\Hom(E,E')$、$\Lambda^kE$、$\det E=\Lambda^rE$ は、基礎1 §7.5 の貼り合わせ関数（$g\oplus g'$、$g\otimes g'$、$(g^{-1})^{\mathsf T}$、$\det g$ など）が正則関数の多項式と逆行列で書けるので、ふたたび正則ベクトル束になる。正則写像 $f:Y\to X$ による引き戻し $f^*E$（貼り合わせ関数 $g_{\alpha\beta}\circ f$）も正則。
+\item \emph{直線束の群。}正則直線束の同型類は $\otimes$ で可換群になり（逆元は $L^*$、単位元は自明束 $\cO_X:=X\times\C$）、これを $\Pic(X)$ と書く。$L^{-1}:=L^*$、$L^k:=L^{\otimes k}$ と書く。
+\end{itemize}
+
+\begin{rem}[滑らかな同型と正則な同型]\label{B:rem:smoothhol}
+2 つの正則ベクトル束が滑らかなベクトル束として同型でも、正則に同型とは限らない。たとえば楕円曲線（1 次元の複素トーラス）$X=\C/\Lambda$ 上には、滑らかには自明だが正則には互いに同型でない直線束が、$X$ 自身と同じだけ（連続的に）ある\tC（Huybrechts『Complex Geometry』§2.3 付近\tQ、三種の神器1）。逆に $\CP^1$ 上の正則直線束は $\cO(k)$（下の例）のどれかに正則に同型で、$k$ は $\int c_1$ で決まる\tC（Grothendieck の定理の直線束の場合。基礎3 で扱う）。「正則構造」は、滑らかな束に付け加わる\emph{追加の構造}である（§5.4 で $\dbar$ 作用素として見る）。
+\end{rem}
+
+\subsection{例}\label{B:ss:examples}
+\begin{ex}[自明束]\label{B:ex:triv}
+$\cO_X^r:=X\times\C^r$。正則切断は正則関数の $r$ 組。$X$ がコンパクト連結なら $H^0(X,\cO_X)=\C$（定理~\ref{A:thm:compactconst}）。
+\end{ex}
+
+\begin{ex}[正則接束 $T^{1,0}X$]\label{B:ex:T10}
+$X$ の正則座標 $z_\alpha=(z_\alpha^1,\dots,z_\alpha^n)$ に対し、$T^{1,0}X$ は各点で $\partial_j=\partial/\partial z_\alpha^j$（$j=1,\dots,n$）で張られる（§\ref{A:ss:review}、§\ref{A:ss:almost}）。2 つの座標 $z_\alpha,z_\beta$ の重なりで、\eqref{A:eq:Jacobian} と同じ連鎖律（$z_\alpha$ は $z_\beta$ の正則関数なので $\bar z_\beta$ 微分は $0$）より
+\[
+\frac{\partial}{\partial z_\beta^k}=\frac{\partial z_\alpha^j}{\partial z_\beta^k}\,\frac{\partial}{\partial z_\alpha^j},\qquad\text{すなわち}\quad (g_{\alpha\beta})^j{}_k=\frac{\partial z_\alpha^j}{\partial z_\beta^k}.
+\]
+これは正則関数なので、$T^{1,0}X$ は階数 $n$ の正則ベクトル束である。正則切断は\emph{正則ベクトル場} $V=V^j\partial_j$（$V^j$ 正則）。基礎1 §1.5 の $\C$ 線形同型 $v\mapsto\frac12(v-iJv)$ により、滑らかな複素ベクトル束として $T^{1,0}X\cong(TX,J)$ である。以下、$TX$ の正則構造といえばこれを指す。
+\end{ex}
+
+\begin{ex}[正則余接束・標準束]\label{B:ex:K}
+$\Lambda^{1,0}X=(T^{1,0}X)^*$ は $\dd z^j$ を枠とし、貼り合わせ関数は $((g_{\alpha\beta})^{-1})^{\mathsf T}$ で正則。その外積 $\Lambda^{p,0}X=\Lambda^p(\Lambda^{1,0}X)$ も正則で、正則切断を\emph{正則 $p$ 形式}という（局所的に $\alpha=\frac1{p!}\alpha_{j_1\cdots j_p}\dd z^{j_1}\wedge\cdots\wedge\dd z^{j_p}$、係数が正則）。最高次 $p=n$ の
+\[
+K_X:=\Lambda^{n,0}X=\det(\Lambda^{1,0}X)
+\]
+を\emph{標準束}（canonical bundle）という。枠 $\kappa_\alpha=\dd z_\alpha^1\wedge\cdots\wedge\dd z_\alpha^n$ の間には
+\[
+\kappa_\beta=\det\Bigl(\frac{\partial z_\beta}{\partial z_\alpha}\Bigr)\kappa_\alpha
+\]
+が成り立つ（$\dd z^j_\beta=\frac{\partial z^j_\beta}{\partial z^k_\alpha}\dd z_\alpha^k$ の外積）。よって $K_X$ の貼り合わせ関数は $g_{\alpha\beta}=\det(\partial z_\beta/\partial z_\alpha)$。双対 $K_X^{-1}=\det T^{1,0}X$ の貼り合わせ関数は $\det(\partial z_\alpha/\partial z_\beta)$ である。
+\end{ex}
+
+\begin{ex}[$\CP^n$ 上の $\cO(-1)$ と $\cO(k)$]\label{B:ex:Ok}
+同次座標 $[z_0:\dots:z_n]$ の添字 $i,j$ は下付きの\emph{番号}で、和の規約は使わない（基礎1 §2.3・§7.2 と同じ）。$U_i=\{z_i\ne0\}$ 上の座標（例~\ref{A:ex:CPn}）は $z_k/z_i$（$k\ne i$）である。
+
+タウトロジー束 $\cO(-1)=\{([\ell],v):v\in\ell\}\subset\CP^n\times\C^{n+1}$（基礎1 §7.2 の例）の $U_i$ 上の枠を
+\[
+e_i([z]):=\frac{z}{z_i}=\Bigl(\frac{z_0}{z_i},\dots,1,\dots,\frac{z_n}{z_i}\Bigr)\in\ell\qquad(\text{第 }i\text{ 成分が }1)
+\]
+とする（$z$ の代表元のとり方によらない）。$U_i\cap U_j$ 上 $e_j=\frac{z}{z_j}=\frac{z_i}{z_j}\,e_i$ なので
+\[
+g_{ij}=\frac{z_i}{z_j}.
+\]
+これは基礎1 の貼り合わせ関数と同じで、$U_i\cap U_j$ 上の正則関数（座標の有理式で分母が $0$ にならない）。よって $\cO(-1)$ は正則直線束である。$k\in\Z$ に対し
+\[
+\cO(k):=\cO(-1)^{\otimes(-k)}\ (k<0),\qquad \cO(0):=\cO,\qquad \cO(k):=(\cO(-1)^*)^{\otimes k}\ (k>0)
+\]
+とおく。$\cO(1):=\cO(-1)^*$ は双対枠 $e_i^*$ をもち、$e_j^*=\frac{z_j}{z_i}e_i^*$。$\cO(k)$ の枠を $e^{(k)}_i$（$k>0$ なら $(e_i^*)^{\otimes k}$、$k<0$ なら $e_i^{\otimes(-k)}$）とすると、貼り合わせ関数は
+\begin{equation}\label{B:eq:Okg}
+e^{(k)}_j=e^{(k)}_i\,g^{(k)}_{ij},\qquad g^{(k)}_{ij}=\Bigl(\frac{z_j}{z_i}\Bigr)^{k}
+\end{equation}
+で、$\cO(k)\otimes\cO(m)\cong\cO(k+m)$、$\cO(k)^*\cong\cO(-k)$（問~\ref{pr:B_Ok}）。$\CP^1$ では $z=z_1/z_0$（$U_0$）、$w=z_0/z_1=1/z$（$U_1$）とおくと $g^{(k)}_{01}=(z_1/z_0)^k=z^k$、すなわち $e^{(k)}_1=z^k\,e^{(k)}_0$。基礎1 §10.3 の $L_k$（$e_0=z^ke_1$）は $\cO(-k)$ である。
+\end{ex}
+
+\begin{ex}[$T^{1,0}\CP^1\cong\cO(2)$、$K_{\CP^1}\cong\cO(-2)$]\label{B:ex:KP1}
+$U_0\cap U_1$ 上 $z=1/w$ より $\dd z=-w^{-2}\dd w=-z^2\dd w$、すなわち $\dd w=-z^{-2}\dd z$。$K$ の枠 $\kappa_0=\dd z$、$\kappa_1:=-\dd w$ をとると $\kappa_1=z^{-2}\kappa_0$。一方 \eqref{B:eq:Okg} で $k=-2$ とすると $e^{(-2)}_1=z^{-2}e^{(-2)}_0$。貼り合わせ関数が一致するので、$\kappa_i\mapsto e^{(-2)}_i$ で $K_{\CP^1}\cong\cO(-2)$。双対をとって $T^{1,0}\CP^1\cong\cO(2)$。
+\end{ex}
+
+\begin{prop}[$K_{\CP^n}\cong\cO(-n-1)$]\label{B:prop:KPn}\tP\
+$\CP^n$ の標準束は $\cO(-n-1)$ に正則に同型である。したがって $T^{1,0}\CP^n$ の行列式束は $K^{-1}_{\CP^n}\cong\cO(n+1)$。
+\end{prop}
+\begin{proof}
+証明の骨格だけ述べ、計算は問~\ref{pr:B_KPn} に回す。$\pi:\C^{n+1}\setminus\{0\}\to\CP^n$ を射影とし、$\C^{n+1}$ 上の $n$ 形式
+\[
+\Omega_{\mathrm E}:=\sum_{i=0}^n(-1)^iz_i\,\dd z_0\wedge\cdots\wedge\widehat{\dd z_i}\wedge\cdots\wedge\dd z_n
+\]
+（$\widehat{\ }$ は除くことを表す）を考える。$U_i$ の座標 $(z_k/z_i)_{k\ne i}$（$k$ の小さい順）の標準束の枠を $\kappa_i$ とすると、ある符号 $\varepsilon_i\in\{\pm1\}$ について
+\[
+\pi^*\kappa_i=\varepsilon_i\,z_i^{-(n+1)}\,\Omega_{\mathrm E}
+\]
+が成り立つ（問~\ref{pr:B_KPn}）。$\pi$ は沈め込みなので $\pi^*$ は形式について単射であり、$U_i\cap U_j$ 上 $\varepsilon_j\kappa_j=(z_i/z_j)^{n+1}\varepsilon_i\kappa_i$。枠 $\varepsilon_i\kappa_i$ の貼り合わせ関数 $(z_i/z_j)^{n+1}$ は \eqref{B:eq:Okg} の $k=-(n+1)$ と一致する。
+\end{proof}
+
+\begin{ex}[複素トーラス]\label{B:ex:torusT}
+$X=\C^n/\Lambda$ では、$\C^n$ の座標 $z^j$ の差が定数なので、$\partial_j$ と $\dd z^j$ は商に降りて大域枠になる。したがって $T^{1,0}X\cong\cO_X^n$、$K_X\cong\cO_X$（自明）。正則ベクトル場は $X$ がコンパクト連結なので定数係数の $a^j\partial_j$ だけで、$H^0(X,T^{1,0}X)\cong\C^n$（$X$ 自身の平行移動の無限小生成元）。
+\end{ex}
+
+\begin{rem}[Euler 列]\label{B:rem:euler}
+$\CP^n$ の接束は次の正則ベクトル束の短完全列に入る（\emph{Euler 列}）：
+\[
+0\longrightarrow\cO\longrightarrow\cO(1)^{\oplus(n+1)}\longrightarrow T^{1,0}\CP^n\longrightarrow0 .
+\]
+2 番目の写像は、1 次式の組 $(\ell_0,\dots,\ell_n)$（§5.5 で見るように $\cO(1)$ の切断）に、$\C^{n+1}\setminus\{0\}$ 上のベクトル場 $\sum_i\ell_i(z)\,\partial/\partial z_i$ の $\pi$ による像を対応させるもの（このベクトル場はスカラー倍 $z\mapsto\lambda z$ と両立するので $\CP^n$ に降りる）。核は Euler ベクトル場 $\sum_iz_i\,\partial/\partial z_i$（ファイバー方向）が張る $\cO$。完全性の確認は基礎3 で行う\tC。行列式をとると $K^{-1}_{\CP^n}\cong\cO(1)^{\otimes(n+1)}\otimes\cO^{-1}=\cO(n+1)$ となり、命題~\ref{B:prop:KPn} の別証明になる。
+\end{rem}
+
+\subsection{法束と添加公式}\label{B:ss:adj}
+$Y\subset X$ を複素部分多様体（§\ref{A:ss:cxmfd}）、$\dim Y=n-1$（\emph{超曲面}）とする。$Y$ 上では $T^{1,0}Y\subset T^{1,0}X|_Y$ は正則な部分束（$Y$ に適合した座標 $z^n=0$ で $\partial_1,\dots,\partial_{n-1}$ が張る）であり、商
+\[
+N_Y:=T^{1,0}X|_Y\big/T^{1,0}Y
+\]
+を\emph{法束}という。正則ベクトル束の短完全列 $0\to T^{1,0}Y\to T^{1,0}X|_Y\to N_Y\to0$ の行列式をとると（基礎1 §7.6 のブロック上三角の貼り合わせ関数の $\det$ が積になる）
+\[
+K_X^{-1}|_Y\cong K_Y^{-1}\otimes N_Y,\qquad\text{すなわち}\qquad K_Y\cong K_X|_Y\otimes N_Y.
+\]
+（基礎1 §7.6 の注意で述べたように、正則なカテゴリーではこの完全列は分裂するとは限らないが、行列式の同型には分裂は要らない。）
+
+\begin{prop}[超曲面の法束]\label{B:prop:normal}\tP\
+$L\to X$ を正則直線束、$s\in H^0(X,L)$ とし、$Y=\{s=0\}$ 上で $s$ が\emph{横断的}（正則枠で $s=e_\alpha s_\alpha$ と書くとき、$Y$ 上で $\dd s_\alpha\ne0$）とする。このとき $Y$ は超曲面で、$N_Y\cong L|_Y$。したがって
+\[
+K_Y\cong(K_X\otimes L)|_Y\qquad(\text{\emph{添加公式}、adjunction formula}).
+\]
+\end{prop}
+\begin{proof}
+$Y$ が超曲面であることは正則な陰関数定理（命題~\ref{A:prop:implicit}）による。$Y\cap U_\alpha$ 上で、$v\in T^{1,0}_pX$ に対し $\dd s_\alpha(v)\,e_\alpha(p)\in L_p$ を対応させる。$v\in T^{1,0}_pY$ なら $s_\alpha|_Y=0$ より $\dd s_\alpha(v)=0$ なので、写像 $N_Y\to L|_Y$ が誘導される。横断性から各ファイバーで $0$ でない線形写像で、$N_Y$ と $L|_Y$ は共に階数 $1$ なので同型。枠のとり方によらないこと：$s_\alpha=g_{\alpha\beta}s_\beta$ を微分すると $\dd s_\alpha=g_{\alpha\beta}\dd s_\beta+s_\beta\dd g_{\alpha\beta}$ で、$Y$ 上では $s_\beta=0$ なので $\dd s_\alpha=g_{\alpha\beta}\dd s_\beta$。よって $\dd s_\beta(v)\,e_\beta=\dd s_\beta(v)\,g_{\alpha\beta}\,e_\alpha=\dd s_\alpha(v)\,e_\alpha$。正則性は局所表示から明らか。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1.6cm]
+\foreach \x in {1,2,3,5,6,7}{\draw[gray!45] (\x,-1) -- (\x,1);}
+\draw[gray!70!black,thick] (4,-1) -- (4,1) node[above,font=\small,text=black]{$L_p$};
+\draw[thick] (0.2,0) -- (8,0) node[right,font=\small]{$X$（零切断）};
+\draw[very thick,red!60!black,domain=0.5:7.5,samples=80] plot (\x,{0.4*(\x-4)-0.02*(\x-4)^3}) node[right,font=\small]{$s$};
+\draw[->,>=Stealth,very thick,blue!60!black] (4,0) -- (5.25,0);
+\node[blue!60!black,font=\small,above] at (5.05,0.0) {$v$};
+\draw[->,>=Stealth,very thick,orange!80!black] (4,0) -- (4,0.5);
+\node[orange!80!black,font=\small,left] at (3.95,0.42) {$\dd s(v)$};
+\fill[red!60!black] (4,0) circle (2.2pt);
+\node[font=\small,anchor=north west] at (4.05,-0.05) {$p\in Y$};
+\end{tikzpicture}
+\caption{命題~\ref{B:prop:normal} の写像 $N_Y\to L|_Y$。超曲面 $Y=\{s=0\}$（図では $\dim X=1$ なので点 $p$）で、法方向の接ベクトル $v$ に、切断 $s$ の傾き $\dd s(v)\in L_p$（橙）を対応させる。$Y$ に沿う方向では $\dd s=0$ なので、法束から $L|_Y$ への写像が定まり、横断性（傾きが $0$ でない）から同型になる。}
+\label{B:fig:normal}
+\end{figure}
+
+\begin{ex}[射影超曲面]\label{B:ex:hypersurf}
+$F$ を $n+1$ 変数の $d$ 次斉次多項式で、$Y=\{F=0\}\subset\CP^n$ が滑らか（例~\ref{A:ex:hypersurface} の非特異射影超曲面）とする。§\ref{B:ss:H0} で見るように $F$ は $\cO(d)$ の正則切断で、上の横断性をみたす。添加公式と命題~\ref{B:prop:KPn} から
+\[
+K_Y\cong\cO(d-n-1)|_Y.
+\]
+たとえば $\CP^2$ の 3 次曲線では $K_Y$ は自明（楕円曲線）、$\CP^3$ の 4 次曲面でも $K_Y$ は自明（K3 曲面）。詳しくは問~\ref{pr:B_adj}。三種の神器1 で、平面 $d$ 次曲線の種数 $g=\frac{(d-1)(d-2)}2$ をこれから導く。
+\end{ex}
+
+\subsection{$\dbar$ 作用素による特徴づけ}\label{B:ss:dbarE}
+正則構造を、貼り合わせ関数ではなく\emph{微分作用素}で言い直す。これは §6 の Chern 接続、基礎4 の Hodge 理論、一般化幾何（一般化正則束）で基本になる見方である。$\cA^{p,q}(E):=\Gamma(\Lambda^{p,q}X\otimes E)$（$E$ に値をとる滑らかな $(p,q)$ 形式。§\ref{A:ss:almost} の $\cA^{p,q}(X)$ の束版）と書く。
+
+\begin{prop}[正則ベクトル束の $\dbar$ 作用素]\label{B:prop:dbarE}\tP\
+$E$ を正則ベクトル束とする。正則枠 $e$ で $s=e\,\sigma$（$\sigma$ は $(p,q)$ 形式を成分とする列ベクトル）と書き、
+\[
+\dbar_Es:=e\,\dbar\sigma
+\]
+とおくと、$\dbar_E:\cA^{p,q}(E)\to\cA^{p,q+1}(E)$ は正則枠のとり方によらず定まり、次をみたす。
+\begin{enumerate}
+\item $\dbar_E(fs)=\dbar f\wedge s+f\,\dbar_Es$（$f$ は関数、$s\in\cA^{0,0}(E)$）。
+\item $\dbar_E^2=0$。
+\item $s\in\cA^{0,0}(E)$ が正則 $\iff$ $\dbar_Es=0$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+別の正則枠 $e'=eg$（$g$ は正則）で $s=e'\sigma'$ なら $\sigma=g\sigma'$、$\dbar\sigma=\dbar g\,\sigma'+g\,\dbar\sigma'=g\,\dbar\sigma'$（$\dbar g=0$）。よって $e\,\dbar\sigma=eg\,\dbar\sigma'=e'\dbar\sigma'$。(1)–(3) は成分の $\dbar$ の性質（命題~\ref{A:prop:dbarprops}）そのもの。
+\end{proof}
+
+逆に、滑らかな複素ベクトル束 $E$ に「$\dbar$ らしい作用素」を与えると正則構造が決まる。
+
+\begin{defn}[$\dbar$ 作用素]\label{B:def:dbarop}
+滑らかな複素ベクトル束 $E\to X$ の \emph{$\dbar$ 作用素}とは、$\C$ 線形写像 $D:\cA^{0,0}(E)\to\cA^{0,1}(E)$ で $D(fs)=\dbar f\otimes s+fDs$ をみたすもの。$D(\alpha\otimes s):=\dbar\alpha\otimes s+(-1)^q\alpha\wedge Ds$（$\alpha\in\cA^{0,q}$）により $\cA^{0,q}(E)\to\cA^{0,q+1}(E)$ に延ばす。$D^2=0$ のとき\emph{可積分}という。
+\end{defn}
+局所枠 $e$（滑らかでよい）で $De=e\,\alpha$（$De_b=e_a\,\alpha^a{}_b$、$\alpha$ は $(0,1)$ 形式の $r\times r$ 行列）と書くと、
+\[
+D(e\sigma)=e(\dbar\sigma+\alpha\sigma),\qquad D^2(e\sigma)=e\,(\dbar\alpha+\alpha\wedge\alpha)\,\sigma
+\]
+（$D(e\tau)=e(\dbar\tau+\alpha\wedge\tau)$ を 1 形式の列 $\tau$ に使い、$\dbar(\alpha\sigma)=\dbar\alpha\,\sigma-\alpha\wedge\dbar\sigma$ が打ち消し合う）。基礎1 §8.5 の曲率 $\dd A+A\wedge A$ の $(0,2)$ 版であり、$D^2=0\iff\dbar\alpha+\alpha\wedge\alpha=0$。
+
+\begin{thm}[$\dbar$ 作用素と正則構造]\label{B:thm:dbar}
+滑らかな複素ベクトル束 $E$ 上の可積分な $\dbar$ 作用素 $D$ に対し、$E$ の正則構造で $\dbar_E=D$ となるものがただ一つ存在する。逆に正則構造から命題~\ref{B:prop:dbarE} で可積分な $D=\dbar_E$ が得られ、この 2 つの対応は互いに逆である。
+\end{thm}
+直線束の場合は下で証明する（\tP）。一般の階数では、各点の近傍に \mbox{$De=0$} をみたす局所枠が存在することが要点で、これは Newlander--Nirenberg の定理（定理~\ref{A:thm:NN}）の束版にあたる\tC（Huybrechts『Complex Geometry』§2.6 付近、Demailly の教科書（参考文献 [De]）第V章\tQ）。
+\begin{proof}[証明（直線束の場合）]
+\emph{一意性。}正則構造で $\dbar_E=D$ なら、正則枠とは $De=0$ をみたす局所枠のことである（命題~\ref{B:prop:dbarE}(3)）。よって正則枠の族、したがって正則構造は $D$ で決まる。
+
+\emph{存在。}点 $p$ の近傍の多重円板上の滑らかな枠 $e$ をとり、$De=e\,\alpha$ とする。$r=1$ なので $\alpha\wedge\alpha=0$、可積分性は $\dbar\alpha=0$。$\dbar$-Poincaré 補題（定理~\ref{A:thm:dbarn}）より、（多重円板を縮めて）$\dbar u=\alpha$ となる滑らかな関数 $u$ がある。$e':=e\,\mathrm e^{-u}$ とおくと
+\[
+De'=D(e)\,\mathrm e^{-u}+e\,\dbar(\mathrm e^{-u})=e\,\alpha\,\mathrm e^{-u}-e\,\mathrm e^{-u}\dbar u=0.
+\]
+こうして各点の近傍に $De'=0$ の枠がとれる。2 つのそのような枠 $e'$、$e''=e'g$ について $0=De''=e'\,\dbar g$ より $\dbar g=0$、すなわち貼り合わせ関数は正則。この族が正則構造を与え、その $\dbar_E$ は $D$ と一致する（両者は Leibniz 則をみたし、枠 $e'$ 上で共に $0$）。逆向きの対応は命題~\ref{B:prop:dbarE} である。
+
+一意性、貼り合わせ関数が正則になること、2 つの対応が互いに逆であることの議論は、一般の階数でもそのまま通る（$e''=e'g$ から $\dbar g=0$ を出す部分も同じ）。階数 $1$ を使ったのは、局所枠 $e'$ の存在を、$\alpha\wedge\alpha=0$ によって $\dbar u=\alpha$ という線形の方程式に帰着させたところだけである。$r\ge2$ では $\dbar g=-\alpha g$ という非線形の方程式（可積分条件 $\dbar\alpha+\alpha\wedge\alpha=0$）を解く必要があり、ここが文献に任せた部分である。なお、ここで使った定理~\ref{A:thm:dbarn} 自体、本巻では証明の骨格だけを示している。
+\end{proof}
+
+\begin{prop}[正則ベクトル場と無限小自己同型]\label{B:prop:holvf}\tP\
+実ベクトル場 $v$ を $v=v^j\partial_j+\overline{v^j}\partial_{\bar j}$ と書く（$v^{1,0}=v^j\partial_j$）。このとき
+\[
+\Lie_vJ=0\iff v^{1,0}\text{ は正則ベクトル場}\iff\dbar_{T^{1,0}X}v^{1,0}=0 .
+\]
+したがって、$v$ の流れが $J$ を保つ（各時刻で正則写像になる）のは $v^{1,0}$ が正則のときに限る。
+\end{prop}
+\begin{proof}
+$(\Lie_vJ)(Y)=[v,JY]-J[v,Y]$ を $Y=\partial_{\bar k}$ で計算する。$J\partial_{\bar k}=-i\partial_{\bar k}$、$[v,\partial_{\bar k}]=-\partial_{\bar k}v^j\,\partial_j-\partial_{\bar k}\overline{v^j}\,\partial_{\bar j}$ より
+\[
+(\Lie_vJ)(\partial_{\bar k})=-i[v,\partial_{\bar k}]-J[v,\partial_{\bar k}]
+=i\,\partial_{\bar k}v^j\,\partial_j+i\,\partial_{\bar k}\overline{v^j}\,\partial_{\bar j}+i\,\partial_{\bar k}v^j\,\partial_j-i\,\partial_{\bar k}\overline{v^j}\,\partial_{\bar j}=2i\,\partial_{\bar k}v^j\,\partial_j .
+\]
+$Y=\partial_k$ ではこの複素共役が出る。よって $\Lie_vJ=0\iff\partial_{\bar k}v^j=0$（すべての $j,k$）。流れについては $\frac{\dd}{\dd t}\phi_t^*J=\phi_t^*\Lie_vJ$（基礎1 §4.4 と同様）による。
+\end{proof}
+コンパクトな $X$ では正則ベクトル場の空間 $H^0(X,T^{1,0}X)$ は有限次元（基礎4）で、正則自己同型群の Lie 環になる\tC。$\CP^1$ なら $\mathfrak{sl}(2,\C)$（例~\ref{B:ex:H0ex}）、トーラスなら $\C^n$（例~\ref{B:ex:torusT}）。正則 Poisson 構造 $\sigma\in H^0(X,\Lambda^2T^{1,0}X)$ が正則 1 形式 $\alpha$ から作る $\sigma^\sharp\alpha$ はこの意味の正則ベクトル場で、一般化幾何シリーズの出発点の 1 つである。
+
+\begin{rem}[Riemann 面の上では]\label{B:rem:RS}
+$\dim_\C X=1$ なら $\cA^{0,2}=0$ なので、すべての $\dbar$ 作用素は可積分。したがって Riemann 面上の滑らかな複素直線束には正則構造が（たくさん）入る：$D$ が 1 つあれば、任意の $\beta\in\cA^{0,1}(X)$ について $D+\beta$ も $\dbar$ 作用素である。注意~\ref{B:rem:smoothhol} の「連続的な族」はこうして生じる。
+\end{rem}
+
+\paragraph{束に値をとる Dolbeault コホモロジー。}$\dbar_E^2=0$ なので
+\[
+H^{p,q}_{\dbar}(X,E):=\frac{\Ker\bigl(\dbar_E:\cA^{p,q}(E)\to\cA^{p,q+1}(E)\bigr)}{\Ran\bigl(\dbar_E:\cA^{p,q-1}(E)\to\cA^{p,q}(E)\bigr)}
+\]
+が定まる（§\ref{A:ss:dolbeault} の $E=\cO_X$ の場合の一般化）。$H^{0,0}_{\dbar}(X,E)=H^0(X,E)$。基礎3 で層のコホモロジー $H^q(X,\Omega^p_X\otimes E)$（$\Omega^p_X$ は正則 $p$ 形式の層）と同型であること（Dolbeault の定理）を、基礎4 で $X$ がコンパクトなら有限次元であることを示す。
+
+\subsection{$H^0(\CP^n,\cO(k))$ は斉次多項式}\label{B:ss:H0}
+\begin{thm}\label{B:thm:H0}\tP\
+$n\ge1$、$k\in\Z$ とする。$k\ge0$ なら $H^0(\CP^n,\cO(k))$ は $z_0,\dots,z_n$ の $k$ 次斉次多項式全体 $\C[z_0,\dots,z_n]_k$ と同型で、
+\[
+\dim H^0(\CP^n,\cO(k))=\binom{n+k}{n}.
+\]
+$k<0$ なら $H^0(\CP^n,\cO(k))=0$。同型は、斉次多項式 $F$ に、$U_i$ 上の成分が $s_i=F(z)/z_i^k$ の切断 $s_F=e^{(k)}_is_i$ を対応させるものである。
+\end{thm}
+
+まず切断を「斉次関数」で言い直す。
+
+\begin{lem}\label{B:lem:homog}\tP\
+$\cO(k)$ の正則切断と、$\C^{n+1}\setminus\{0\}$ 上の正則関数 $F$ で $F(\lambda z)=\lambda^kF(z)$（$\lambda\in\C^\times$）をみたすものは、$s_i([z])=F(z)/z_i^k$ により一対一に対応する。
+\end{lem}
+\begin{proof}
+$F$ が与えられたとき、$F(z)/z_i^k$ は $\lambda$ 倍で不変なので $U_i$ 上の関数で、正則。$U_i\cap U_j$ 上 $s_i=\bigl(\frac{z_j}{z_i}\bigr)^ks_j$ であり、これは $e^{(k)}_is_i=e^{(k)}_js_j$（すなわち $s_i=g^{(k)}_{ij}s_j$、\eqref{B:eq:Okg}）と同じなので、$s_i$ は $1$ つの切断を定める。逆に切断 $s=e^{(k)}_is_i$ が与えられたら、$z_i\ne0$ で $F(z):=z_i^k\,s_i([z])$ とおく。これは $i$ によらず（同じ関係式）、$\C^{n+1}\setminus\{0\}$ 上正則で $k$ 次斉次。
+\end{proof}
+
+\begin{proof}[定理~\ref{B:thm:H0} の証明（$n=1$）]
+Hartogs を使わずに直接示す。$s$ の成分は $s_0(z)$（$z\in\C=U_0$ で正則）と $s_1(w)$（$w\in\C=U_1$ で正則）で、$U_0\cap U_1=\C^\times$ 上 $s_0=g^{(k)}_{01}s_1=z^k s_1(1/z)$。整関数を冪級数展開して $s_0(z)=\sum_{m\ge0}a_mz^m$、$s_1(w)=\sum_{m\ge0}b_mw^m$ とすると、$\C^\times$ 上の Laurent 展開の一意性から
+\[
+\sum_{m\ge0}a_mz^m=\sum_{m'\ge0}b_{m'}z^{k-m'}\quad\Longrightarrow\quad a_m=b_{k-m}\ (0\le m\le k),\quad\text{それ以外の係数は }0.
+\]
+（左辺には $m\ge0$ の $z^m$ だけ、右辺には $m\le k$ の $z^m$ だけが現れる。図~\ref{B:fig:laurent}。）よって $k<0$ なら $s=0$、$k\ge0$ なら $s_0$ は $k$ 次以下の多項式 $\sum_{m=0}^ka_mz^m$ で、$a_0,\dots,a_k$ は自由に選べる。$F(z_0,z_1):=\sum_{m=0}^ka_mz_0^{k-m}z_1^m$ とおけば $s_0=F/z_0^k$、$s_1=F/z_1^k$。次元は $k+1=\binom{1+k}{1}$。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.95cm,y=1cm]
+\draw[->,gray] (-3.4,0) -- (7.4,0) node[right,font=\small,text=black]{$m$（$z^m$ の指数）};
+\foreach \m in {-3,...,6}{\draw[gray] (\m,0.08)--(\m,-0.08); \node[font=\scriptsize,below] at (\m,-0.1) {$\m$};}
+% s_0 terms: m>=0
+\foreach \m in {0,...,6}{\fill[blue!60!black] (\m,0.75) circle (2.4pt);}
+\node[blue!60!black,font=\small,anchor=east] at (-0.6,0.75) {$s_0(z)$ の項};
+\draw[->,blue!60!black] (6.3,0.75) -- (7.1,0.75);
+% z^k s_1(1/z) terms: m<=k (k=3)
+\foreach \m in {-3,...,3}{\fill[orange!80!black] (\m,1.45) circle (2.4pt);}
+\node[orange!80!black,font=\small,anchor=west] at (3.6,1.45) {$z^3s_1(1/z)$ の項};
+\draw[->,orange!80!black] (-3.3,1.45) -- (-4.0,1.45);
+% overlap box
+\draw[thick,green!45!black,rounded corners=3pt] (-0.35,0.45) rectangle (3.35,1.75);
+\node[green!45!black,font=\small,anchor=south] at (1.5,1.8) {両方に現れるのは $0\le m\le3$ だけ};
+\end{tikzpicture}
+\caption{定理~\ref{B:thm:H0} の $n=1$、$k=3$ の場合。$U_0$ の成分 $s_0$ には $m\ge0$ の項（青）だけ、$U_1$ 側から来る $z^ks_1(1/z)$ には $m\le k$ の項（橙）だけが現れる。両者が一致するので、$0\le m\le k$ の $k+1$ 個の係数だけが残る。}
+\label{B:fig:laurent}
+\end{figure}
+
+\begin{proof}[定理~\ref{B:thm:H0} の証明（一般の $n$）]
+補題~\ref{B:lem:homog} の $F$ は $\C^{n+1}\setminus\{0\}$ 上正則で、$n+1\ge2$ なので Hartogs の現象（系~\ref{A:cor:hartogsC}）により $\C^{n+1}$ 全体の正則関数に延びる。原点のまわりで（系~\ref{A:cor:power} の）冪級数展開を $F=\sum_{m\ge0}P_m$（$P_m$ は $m$ 次斉次多項式）とまとめると、$\C^{n+1}$ 全体で収束する。固定した $z$ について $\lambda\mapsto F(\lambda z)=\sum_m\lambda^mP_m(z)$ は $\lambda$ の整関数で、これが $\lambda^kF(z)$（$\lambda\ne0$）に等しい。$\lambda$ の冪級数の一意性から、$m\ne k$ なら $P_m(z)=0$。よって $k\ge0$ なら $F=P_k$ は $k$ 次斉次多項式、$k<0$ なら $F=0$。$k$ 次斉次の単項式 $z_0^{m_0}\cdots z_n^{m_n}$（$m_0+\cdots+m_n=k$）の個数は $\binom{n+k}{n}$。
+\end{proof}
+
+\begin{ex}[$k=1$、$k=2$]\label{B:ex:H0ex}
+(1) $H^0(\CP^n,\cO(1))$ は 1 次式 $a_0z_0+\cdots+a_nz_n$（$a_i\in\C$、番号の添字で和は明記）全体（$n+1$ 次元）。$0$ でない切断の零点は超平面。$z_0,\dots,z_n$ は共通零点をもたない。このため $\cO(1)$ を\emph{超平面束}（hyperplane bundle）という。(2) $T^{1,0}\CP^1\cong\cO(2)$（例~\ref{B:ex:KP1}）より、$\CP^1$ の正則ベクトル場は 3 次元で、$U_0$ の座標で $\partial_z,\ z\partial_z,\ z^2\partial_z$ が基底。例~\ref{A:ex:vfCP1} で Cauchy の評価を使って直接求めた $\mathfrak{sl}(2,\C)$ が、こうして $\dim H^0(\CP^1,\cO(2))=3$ として読み直される。(3) $K_{\CP^1}\cong\cO(-2)$ より $\CP^1$ には $0$ でない正則 1 形式がない（例~\ref{A:ex:CP1forms} の別証明）。
+\end{ex}
+
+\subsection{例：楕円曲線上の直線束とテータ関数}\label{B:ss:theta}
+$\CP^n$ と並ぶ基本例として、1 次元複素トーラス（楕円曲線）$X=\C/\Lambda$、$\Lambda=\Z+\Z\tau$（$\Im\tau>0$）を考える。$X$ 上の正則直線束は、\emph{保型因子}で作れる。
+
+\paragraph{保型因子による構成。}零点のない正則関数 $j_\lambda:\C\to\C^\times$（$\lambda\in\Lambda$）の族が
+\begin{equation}\label{B:eq:autom}
+j_{\lambda+\mu}(z)=j_\lambda(z+\mu)\,j_\mu(z)
+\end{equation}
+をみたすとき、$\Lambda$ は $\C\times\C$ に $\lambda\cdot(z,\xi)=(z+\lambda,\ j_\lambda(z)\,\xi)$ で作用し（\eqref{B:eq:autom} は作用の結合則）、商 $L=(\C\times\C)/\Lambda\to X$ は正則直線束になる（$\C\to X$ の小さな開集合上で $(z,\xi)$ が自明化を与え、貼り合わせ関数は $j_\lambda$ の値）。$L$ の正則切断は、正則関数 $f:\C\to\C$ で
+\[
+f(z+\lambda)=j_\lambda(z)\,f(z)\qquad(\lambda\in\Lambda)
+\]
+をみたすものと一対一に対応する（$z\mapsto(z,f(z))$ が作用と両立する条件）。$j_\lambda\equiv1$ なら $L=\cO_X$ で、切断は二重周期的な整関数、つまり定数（定理~\ref{A:thm:compactconst}）。
+
+\begin{prop}[テータ関数]\label{B:prop:theta}\tP\
+$j_1(z)=1$、$j_\tau(z)=\mathrm e^{-\pi i\tau-2\pi iz}$ から \eqref{B:eq:autom} で決まる保型因子の直線束を $L_\Theta$ とする。このとき $H^0(X,L_\Theta)$ は 1 次元で、
+\[
+\vartheta(z):=\sum_{m\in\Z}\mathrm e^{\pi im^2\tau+2\pi imz}
+\]
+（Jacobi のテータ関数）が基底を与える。
+\end{prop}
+\begin{proof}
+（$j_1$ と $j_\tau$ が両立すること：$j_\tau(z+1)=j_\tau(z)$ なので $j_1(z+\tau)j_\tau(z)=j_\tau(z+1)j_1(z)$。）切断 $f$ は $f(z+1)=f(z)$ をみたすので、$\mathrm e^{2\pi iz}$ の Laurent 級数として $f(z)=\sum_ma_m\mathrm e^{2\pi imz}$ と書ける。$f(z+\tau)=\sum_ma_m\mathrm e^{2\pi im\tau}\mathrm e^{2\pi imz}$、一方 $j_\tau(z)f(z)=\sum_ma_m\mathrm e^{-\pi i\tau}\mathrm e^{2\pi i(m-1)z}=\sum_ma_{m+1}\mathrm e^{-\pi i\tau}\mathrm e^{2\pi imz}$。係数を比べて
+\[
+a_{m+1}=a_m\,\mathrm e^{\pi i(2m+1)\tau}\quad\Longrightarrow\quad a_m=a_0\,\mathrm e^{\pi im^2\tau}
+\]
+（$(m+1)^2-m^2=2m+1$）。よって $f=a_0\vartheta$。逆に $\Im\tau>0$ なので $|\mathrm e^{\pi im^2\tau}|=\mathrm e^{-\pi m^2\Im\tau}$ は急減少し、$\vartheta$ は $\C$ 上で広義一様収束する正則関数で、上の計算を逆にたどれば関数等式をみたす。
+\end{proof}
+この直線束の計量と曲率は §6.3 の例~\ref{B:ex:thetah} で計算し、$\int_Xc_1(L_\Theta)=1$ を確かめる。三種の神器1 で、$L_\Theta^{\otimes3}$ の 3 つの切断が $X$ を $\CP^2$ の 3 次曲線として埋め込むことを見る。
+
+\subsection{因子と直線束の入口}\label{B:ss:divisor}
+正則直線束 $L$ の正則切断 $s\ne0$ の零点集合は、局所的に正則関数 $s_\alpha$ の零点で、（滑らかなら）超曲面である。逆に超曲面から直線束が作れる。これが\emph{因子と直線束の対応}で、基礎3（層）と三種の神器1（Riemann 面）で中心になる。ここでは入口だけ述べる。
+
+\begin{defn}[因子と $\cO(D)$]\label{B:def:div}
+簡単のため、$Y_1,\dots,Y_m\subset X$ を滑らかな連結超曲面とする。形式的な整数係数の和 $D=\sum_\ell n_\ell Y_\ell$ を\emph{因子}（divisor）という（一般には局所有限な和と既約な解析的超曲面を許す）。各 $Y_\ell$ の局所定義関数 $h_{\ell,\alpha}$（$U_\alpha$ 上 $Y_\ell\cap U_\alpha=\{h_{\ell,\alpha}=0\}$、$Y_\ell$ 上で $\dd h_{\ell,\alpha}\ne0$。$Y_\ell$ と交わらない $U_\alpha$ では $h_{\ell,\alpha}=1$）をとり、$f_\alpha:=\prod_\ell h_{\ell,\alpha}^{\,n_\ell}$（有理型関数）とおく。重なりで $f_\alpha/f_\beta$ は零点も極ももたない正則関数なので、
+\[
+g_{\alpha\beta}:=\frac{f_\alpha}{f_\beta}
+\]
+はコサイクル条件をみたし、正則直線束 $\cO(D)$ を定める。$s_D:=e_\alpha f_\alpha$（成分 $f_\alpha$）は $\cO(D)$ の有理型切断で、すべての $n_\ell\ge0$（\emph{有効因子}）なら正則切断、その零点はちょうど $D$。
+\end{defn}
+
+\begin{ex}[$\cO(H)\cong\cO(1)$]\label{B:ex:OH}
+超平面 $H=\{z_0=0\}\subset\CP^n$ の局所定義関数として $U_i$ 上 $f_i=z_0/z_i$ をとると、$g_{ij}=f_i/f_j=z_j/z_i$。これは \eqref{B:eq:Okg} の $k=1$ と同じなので $\cO(H)\cong\cO(1)$、$s_H$ は 1 次式 $z_0$ に対応する切断。同様に滑らかな $d$ 次超曲面 $Y=\{F=0\}$ については $\cO(Y)\cong\cO(d)$、$s_Y$ は $F$ に対応する（局所定義関数 $F/z_i^d$）。
+\end{ex}
+
+\begin{prop}[$\CP^1$ 上の因子]\label{B:prop:divP1}\tP\
+$p_1,\dots,p_m\in\CP^1$ を相異なる点、$n_1,\dots,n_m\in\Z$ とし、$D=\sum_rn_rp_r$、$\deg D:=\sum_rn_r$ とおく。このとき $\cO(D)\cong\cO(\deg D)$。
+\end{prop}
+\begin{proof}
+$p=[a_0:a_1]$ に対し、1 次式 $\ell_p:=a_1z_0-a_0z_1$ は $p$ でだけ $1$ 位の零点をもつ（$U_i$ 上の $\ell_p/z_i$ は $1$ 次関数）。$U_i$ 上の局所定義関数として
+\[
+f_i:=\prod_r\Bigl(\frac{\ell_{p_r}}{z_i}\Bigr)^{n_r}=\frac{\prod_r\ell_{p_r}^{\,n_r}}{z_i^{\deg D}}
+\]
+をとる（$p_r$ の近くでは $\ell_{p_r}/z_i$ だけが $0$ になり、その位数が $n_r$）。$g_{ij}=f_i/f_j=(z_j/z_i)^{\deg D}$ は \eqref{B:eq:Okg} の $k=\deg D$ と一致する。
+\end{proof}
+したがって $\CP^1$ 上で $0$ でない有理型切断をもつ正則直線束は、すべてある $\cO(k)$ と同型である。実はすべての正則直線束が有理型切断をもつので $\Pic(\CP^1)\cong\Z$（$k\leftrightarrow\cO(k)$、注意~\ref{B:rem:smoothhol}）\tC。
+一般に、$s\in H^0(X,L)$ の零点が（重複度をこめて）因子 $\mathrm{div}(s)$ を定め、$L\cong\cO(\mathrm{div}(s))$ となる（$s_\alpha$ 自身を局所定義関数にとればよい）。2 つの因子が\emph{線形同値}とは、差が有理型関数の因子であること。対応 $D\mapsto\cO(D)$ は「因子の群 / 線形同値 $\to\Pic(X)$」を与え、射影多様体では全単射になる\tC（Griffiths--Harris 第1章 §1、Huybrechts『Complex Geometry』§2.3\tQ）。基礎3 では $\Pic(X)\cong H^1(X,\cO_X^\times)$ と指数完全列から $c_1$ を、三種の神器1 では Riemann 面上の次数 $\deg D=\sum n_\ell$ と Riemann--Roch を扱う。
+
+\subsection*{§5 のつまずきやすい点}
+\begin{itemize}
+\item \emph{枠と成分の向き。}$e_\beta=e_\alpha g_{\alpha\beta}$ なら成分は $\sigma_\alpha=g_{\alpha\beta}\sigma_\beta$。$\cO(-1)$ は $g_{ij}=z_i/z_j$、$\cO(k)$ は $g^{(k)}_{ij}=(z_j/z_i)^k$。正負を取り違えると「$\cO(1)$ に切断がない」という誤った結論になる。
+\item \emph{名前の $-1$ と $\int c_1$。}$\cO(-1)$ は $\int_{\CP^1}c_1=-1$（基礎1 §10.3）、$\cO(1)$ は $+1$（§6.3）。正則切断をもつのは $k\ge0$ の方。
+\item \emph{滑らかな同型と正則な同型は違う。}正則構造は追加の構造で、$\dbar$ 作用素の選び方に相当する（定理~\ref{B:thm:dbar}）。
+\item \emph{Hartogs の役割。}$n\ge1$ で $\C^{n+1}\setminus\{0\}$ 上の正則関数は原点まで延びる。$n=1$ なら Laurent 展開で直接示せる（図~\ref{B:fig:laurent}）。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§5 の要点}
+\begin{itemize}
+\item 正則ベクトル束 ＝ 貼り合わせ関数が正則な複素ベクトル束 ＝ 可積分な $\dbar$ 作用素をもつ複素ベクトル束（直線束は証明、一般は【文献】）。
+\item $T^{1,0}X$（Jacobi 行列）、$K_X=\Lambda^{n,0}X$（$\det$）、$\cO(k)$（$g^{(k)}_{ij}=(z_j/z_i)^k$）。$K_{\CP^n}\cong\cO(-n-1)$。
+\item 添加公式 $K_Y\cong(K_X\otimes\cO(Y))|_Y$。$d$ 次超曲面 $Y\subset\CP^n$ では $K_Y\cong\cO(d-n-1)|_Y$。
+\item $H^0(\CP^n,\cO(k))=\C[z_0,\dots,z_n]_k$（$k<0$ なら $0$）、$\dim=\binom{n+k}n$。
+\item 因子 $D$ から直線束 $\cO(D)$ と切断 $s_D$。$\cO(H)\cong\cO(1)$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§5 の問題}
+\begin{probl}{★基本}{B_Ok}
+\eqref{B:eq:Okg} を確かめよ。すなわち、(a) $\cO(1)=\cO(-1)^*$ の双対枠 $e_i^*$（$e_i^*(e_i)=1$）について $e_j^*=\frac{z_j}{z_i}e_i^*$ を示し、$\cO(k)$ の貼り合わせ関数が $(z_j/z_i)^k$ であることを確かめよ。(b) $\cO(k)\otimes\cO(m)\cong\cO(k+m)$、$\cO(k)^*\cong\cO(-k)$ を示せ。(c) $\CP^1$ で、切断 $s_F$（$F=z_0z_1$、$k=2$）の成分 $s_0(z)$、$s_1(w)$ を書き、$s_0=z^2s_1(1/z)$ を確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{B_KP1}
+$\CP^1$ について、例~\ref{A:ex:vfCP1}・例~\ref{A:ex:CP1forms} の結果を、Cauchy の評価や Liouville の定理を使わずに冪級数の係数比較だけで示し直せ。(a) $U_0$ の座標 $z$ で書いた正則ベクトル場 $V=v(z)\partial_z$ が $\CP^1$ 全体で正則であるのは、$v$ が $2$ 次以下の多項式のときに限る。（$w=1/z$ で $\partial_z=-w^2\partial_w$ を使う。）(b) $U_0$ 上の正則 1 形式 $a(z)\,\dd z$ が $\CP^1$ 全体で正則なのは $a=0$ のときに限る。(c) (a)(b) を、$T^{1,0}\CP^1\cong\cO(2)$、$K_{\CP^1}\cong\cO(-2)$ と定理~\ref{B:thm:H0} から読み直せ。
+\end{probl}
+
+\begin{probl}{標準}{B_KPn}
+命題~\ref{B:prop:KPn} の証明を完成させよ。(a) $U_0$ の座標 $w^j=z_j/z_0$（$j=1,\dots,n$）について、$\C^{n+1}\setminus\{0\}$ 上で
+\[
+\dd w^1\wedge\cdots\wedge\dd w^n=z_0^{-(n+1)}\,\Omega_{\mathrm E}
+\]
+を示せ（$\dd w^j=z_0^{-1}(\dd z_j-w^j\dd z_0)$ の外積を展開する）。(b) 一般の $U_i$ でも、座標 $(z_k/z_i)_{k\ne i}$（$k$ の小さい順）について (a) と同じように外積を展開し、$\pi^*\kappa_i=(-1)^iz_i^{-(n+1)}\Omega_{\mathrm E}$（すなわち $\varepsilon_i=(-1)^i$）を示せ。（$\dd z_k$ の位置に入った $\dd z_i$ を番号順の位置まで動かす互換の数を数える。）
+\end{probl}
+
+\begin{probl}{★標準}{B_adj}
+(a) $\CP^n$ の超平面 $H\cong\CP^{n-1}$ に添加公式を使い、$K_H\cong\cO(-n)|_H$ が命題~\ref{B:prop:KPn}（$\CP^{n-1}$ の場合）と整合することを確かめよ（$\cO_{\CP^n}(1)|_H=\cO_{\CP^{n-1}}(1)$ を使ってよい）。(b) $\CP^2$ の滑らかな 2 次曲線（例：$z_0^2+z_1^2+z_2^2=0$）の標準束を $\cO(\cdot)|_Y$ の形で求めよ。(c) 滑らかな $d$ 次超曲面 $Y\subset\CP^n$ で $K_Y$ が自明になる $d$ を求め、$n=2,3$ の例を挙げよ。
+\end{probl}
+
+\begin{probl}{基本}{B_dbar}
+自明束 $E=\C\times\C\to\C$ に、$\dbar$ 作用素 $D=\dbar+a\,\dd\bar z$（$a$ は滑らかな関数、$D(\sigma e)=(\partial_{\bar z}\sigma+a\sigma)\,\dd\bar z\otimes e$、$e$ は定数枠）を与える。(a) $D$ が可積分であることを確かめよ。(b) $a(z)=z$ のとき、$D$-正則な枠 $e'=e\,\mathrm e^{-u}$ を具体的に求めよ。(c) (b) の $e'$ を使うと、$D$ の正則構造は自明な正則直線束と同型であることを示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_theta}
+命題~\ref{B:prop:theta} の $\vartheta$ について、(a) $\vartheta(z+1)=\vartheta(z)$、$\vartheta(z+\tau)=\mathrm e^{-\pi i\tau-2\pi iz}\vartheta(z)$ を級数から直接確かめよ。(b) 境界上に零点がないように $a\in\C$ を選び、平行四辺形 $P=\{a+s+t\tau:0\le s,t\le1\}$ の境界に沿って $\frac1{2\pi i}\oint_{\partial P}\frac{\vartheta'}{\vartheta}\dd z$ を計算して、$\vartheta$ の $P$ 内の零点の個数（重複度こみ）が $1$ であることを示せ。
+\end{probl}
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Hermite 計量と Chern 接続}\label{B:sec6}
+\begin{goalbox}{この節のねらい}
+正則ベクトル束に Hermite 計量を与えると、接続が 1 つに決まる（Chern 接続）。(1) 存在と一意性、(2) 曲率が $(1,1)$ 型であること、(3) 直線束では $F=\dbar\partial\log h$、(4) $\cO(1)$ の Fubini--Study 計量と $\int_{\CP^1}c_1(\cO(1))=1$（基礎1 の $\int c_1(\cO(-1))=-1$ と整合）、(5) 正の直線束と、負の直線束には正則切断がないこと、を学ぶ。前提：§5、基礎1 §7.6（Hermite 計量）、§8（接続・曲率）、§10（Chern 形式）。
+\end{goalbox}
+
+\paragraph{動機。}基礎1 §8.3 で見たように、ベクトル束の接続は無数にあり、Chern 形式の\emph{コホモロジー類}だけが接続によらない（基礎1 §10.2）。正則ベクトル束に Hermite 計量 $h$ を与えると、「$h$ を保つ」と「$(0,1)$ 部分が $\dbar_E$ に等しい」の 2 条件で接続がただ 1 つに決まる。したがって曲率、Chern \emph{形式}が $h$ だけから計算でき、直線束では $c_1=-\frac i{2\pi}\partial\dbar\log h$ という公式になる。形式の\emph{符号}（正値性）は、正則切断の有無や射影空間への埋め込み（Kodaira、三種の神器2）を支配する。
+
+\subsection{Hermite 計量の局所表示}\label{B:ss:herm}
+Hermite 計量（基礎1 §7.6、第1成分で線形）$h$ の、正則枠 $e=(e_1,\dots,e_r)$ での成分を
+\[
+h_{a\bar b}:=h(e_a,e_b),\qquad \overline{h_{a\bar b}}=h_{b\bar a}
+\]
+と書く。$(h_{a\bar b})$ は各点で正定値 Hermite 行列で、$s=e\sigma$、$t=e\tau$ に対し $h(s,t)=h_{a\bar b}\,\sigma^a\,\overline{\tau^b}$（上の $a$ と下の $a$、上の $\bar b$ を担う $\overline{\tau^b}$ と下の $\bar b$ で和）。逆行列を $h^{\bar b a}$（$h^{\bar b a}h_{c\bar b}=\delta^a{}_c$）と書く。行列の計算では
+\[
+H=(H_{\bar b a}),\qquad H_{\bar b a}:=h_{a\bar b}=h(e_a,e_b)\qquad(\text{行が }\bar b\text{、列が }a)
+\]
+とおくと便利である（$H$ は Hermite 行列 $H^*=H$、$(H^{-1})^{a\bar b}=h^{\bar b a}$）。枠の取り替え $e'=eg$ で $H'=g^*Hg$（$g^*=\bar g^{\mathsf T}$）。
+
+\begin{ex}[$\cO(-1)$ と $\cO(k)$ の標準計量]\label{B:ex:hFS}
+$\cO(-1)\subset\CP^n\times\C^{n+1}$ に $\C^{n+1}$ の標準 Hermite 内積を制限する（基礎1 §7.6 の例の一般化）。枠 $e_i=z/z_i$（例~\ref{B:ex:Ok}）で
+\[
+h(e_i,e_i)=\frac{|z|^2}{|z_i|^2},\qquad |z|^2:=\sum_{k=0}^n|z_k|^2
+\]
+（同次座標は番号なので $\sum$ を明記する）。$U_0$ の座標 $w^j=z_j/z_0$ では $h(e_0,e_0)=1+|w|^2$、ここで $|w|^2:=\delta_{j\bar k}w^j\bar w^k$。双対の $\cO(1)$ には双対計量 $h(e_i^*,e_i^*)=|z_i|^2/|z|^2$、$\cO(k)$（$k\in\Z$）にはそのテンソル積
+\[
+h_{\FS}(e^{(k)}_i,e^{(k)}_i)=\Bigl(\frac{|z_i|^2}{|z|^2}\Bigr)^{k}
+\]
+が入る。これを \emph{Fubini--Study 計量}（$\cO(k)$ 上の）と呼ぶ。$\CP^1$、$U_0$ では $h_{\FS}(e^{(k)}_0,e^{(k)}_0)=(1+|z|^2)^{-k}$。
+\end{ex}
+
+\subsection{Chern 接続：存在と一意性}\label{B:ss:chern}
+接続 $\nabla$ の $\cA^{1,0}$ 成分と $\cA^{0,1}$ 成分を $\nabla=\nabla^{1,0}+\nabla^{0,1}$ と書く（$\nabla s\in\cA^1(E)=\cA^{1,0}(E)\oplus\cA^{0,1}(E)$ の分解）。接続形式は基礎1 と同じく $\nabla e_b=e_a\,A^a{}_b$（$\nabla e=e\,A$、すなわち $\nabla=\dd+A$）で書き、正則枠でもこの記号を使う（正則幾何の文献では接続形式を $\theta$ と書くことが多い）。
+
+\begin{thm}[Chern 接続]\label{B:thm:chern}\tP\
+$(E,h)$ を Hermite 計量をもつ正則ベクトル束とする。次の 2 条件をみたす接続 $\nabla$ がただ 1 つ存在する。
+\begin{enumerate}
+\item $\nabla$ は $h$ と整合する：$\dd\,h(s,t)=h(\nabla s,t)+h(s,\nabla t)$（基礎1 §8.8）。
+\item $\nabla^{0,1}=\dbar_E$。
+\end{enumerate}
+正則枠では、接続形式は $(1,0)$ 型で
+\begin{equation}\label{B:eq:theta}
+A^a{}_b=h^{\bar c a}\,\partial h_{b\bar c},\qquad\text{行列では}\quad A=H^{-1}\partial H .
+\end{equation}
+この $\nabla$ を $(E,h)$ の \emph{Chern 接続}と呼ぶ。出典は Huybrechts『Complex Geometry』§4.2、Griffiths--Harris 第0章 §5\tQ。
+\end{thm}
+\begin{proof}
+\emph{条件 (2) の言い換え。}正則枠 $e$ で $s=e\sigma$ とすると $\nabla s=e(\dd\sigma+A\sigma)$ で、その $(0,1)$ 部分は $e(\dbar\sigma+A^{0,1}\sigma)$。これが $\dbar_Es=e\,\dbar\sigma$ に等しいことは $A^{0,1}=0$、すなわち \emph{$A$ が $(1,0)$ 型}であることと同値。
+
+\emph{条件 (1) の言い換え。}枠の元に (1) を使うと
+\[
+\dd h_{b\bar c}=h(e_aA^a{}_b,e_c)+h(e_b,e_aA^a{}_c)=A^a{}_b\,h_{a\bar c}+\overline{A^a{}_c}\,h_{b\bar a}.
+\]
+逆にこれが成り立てば、一般の $s=e\sigma$、$t=e\tau$ でも Leibniz 則から (1) が従う。
+
+\emph{一意性。}$A$ が $(1,0)$ 型なら右辺の第1項は $(1,0)$ 型、第2項は $(0,1)$ 型。両辺の $(1,0)$ 部分を比べて $\partial h_{b\bar c}=A^a{}_b\,h_{a\bar c}$。$h^{\bar c d}$ をかけて $c$ で和をとると $A^d{}_b=h^{\bar c d}\partial h_{b\bar c}$。よって $A$ は一意で \eqref{B:eq:theta} に限る。
+
+\emph{存在。}\eqref{B:eq:theta} で $A$ を定めると $(1,0)$ 型で、$(1,0)$ 部分の式 $A^a{}_b h_{a\bar c}=\partial h_{b\bar c}$ をみたす。$(0,1)$ 部分も $\overline{A^a{}_c}\,h_{b\bar a}=\overline{A^a{}_c\,h_{a\bar b}}=\overline{\partial h_{c\bar b}}=\dbar\,\overline{h_{c\bar b}}=\dbar h_{b\bar c}$ でみたされ、和は $\dd h_{b\bar c}$。したがって各正則枠の上で (1)(2) をみたす接続が得られる。重なりでは、両方が (1)(2) をみたすので一意性から一致し、大域的な接続に貼り合わさる。
+\end{proof}
+
+\begin{rem}
+(1) 枠を $e'=eg$（$g$ は正則）に取り替えると、$H'=g^*Hg$ から $A'=g^{-1}A g+g^{-1}\dd g$ が直接確かめられる（問~\ref{pr:B_chernmat}）。これは基礎1 §8.2 のゲージ変換則そのものである。(2) Chern 接続の接続形式が簡単な形 \eqref{B:eq:theta} をもつのは\emph{正則枠}の場合だけで、ユニタリ枠（正規直交枠）では $(1,0)$ 型とは限らない。基礎1 §10.3 の $\cO(-1)\to\CP^1$ の射影接続の接続形式 $A=\bar z\,\dd z/(1+|z|^2)=\partial\log(1+|z|^2)$（基礎1 では $\theta$ と書いた）は、ちょうど Chern 接続の \eqref{B:eq:theta} である。
+\end{rem}
+
+\begin{prop}[Chern 接続の曲率]\label{B:prop:F11}\tP\
+Chern 接続の曲率 $F=\dd A+A\wedge A$ は $(1,1)$ 型であり、正則枠で
+\[
+F=\dbar A=\dbar\bigl(H^{-1}\partial H\bigr),\qquad F^a{}_b=\dbar\bigl(h^{\bar c a}\,\partial h_{b\bar c}\bigr).
+\]
+また $h$ に関して歪 Hermite：$h(F s,t)=-h(s,Ft)$（ユニタリ枠では $F^*=-F$）。
+\end{prop}
+\begin{proof}
+$\dd A=\partial A+\dbar A$ で、$A$ が $(1,0)$ 型なので $A\wedge A$ は $(2,0)$ 型、$\partial A$ も $(2,0)$ 型、$\dbar A$ は $(1,1)$ 型。$(0,2)$ 部分はない。$(2,0)$ 部分は、$\partial(H^{-1})=-H^{-1}(\partial H)H^{-1}$ と $\partial^2=0$ から
+\[
+\partial A+A\wedge A=-H^{-1}\partial H\,H^{-1}\wedge\partial H+H^{-1}\partial H\wedge H^{-1}\partial H=0 .
+\]
+よって $F=\dbar A$。歪 Hermite 性は計量接続の一般的性質（基礎1 §8.8 の命題）。
+\end{proof}
+概念的に言えば、$F^{0,2}=(\nabla^{0,1})^2=\dbar_E^2=0$ であり、$F$ が歪 Hermite なので $F^{2,0}$ は $F^{0,2}$ の「共役転置」として $0$ になる。
+
+\begin{prop}[Chern 接続と束の構成]\label{B:prop:functorial}\tP\
+$(E,h)$、$(E',h')$ の Chern 接続から基礎1 §8.8 の表のように誘導される接続は、誘導された計量に関する $E\oplus E'$、$E\otimes E'$、$E^*$、$\det E$ の Chern 接続である。正則写像 $f:Y\to X$ について $f^*\nabla$ は $(f^*E,f^*h)$ の Chern 接続。したがって曲率もそれぞれ $F\oplus F'$、$F\otimes1+1\otimes F'$、$-F^{\mathsf T}$、$\tr F$、$f^*F$。
+\end{prop}
+\begin{proof}
+誘導接続が誘導計量と整合することは基礎1 §8.8 による。正則枠（$e\oplus e'$、$e\otimes e'$、双対枠、$e_1\wedge\cdots\wedge e_r$、$f^*e$）で見た接続形式 $A\oplus A'$、$A\otimes1+1\otimes A'$、$-A^{\mathsf T}$、$\tr A$、$f^*A$ はどれも $(1,0)$ 型（$f$ が正則なので $f^*$ は型を保つ）。よって $(0,1)$ 部分は構成された束の $\dbar$ 作用素で、定理~\ref{B:thm:chern} の一意性から Chern 接続に一致する。
+\end{proof}
+
+\subsection{直線束：$F=\dbar\partial\log h$}\label{B:ss:linebundle}
+$r=1$ のとき $H=h:=h(e,e)>0$ は正値関数で、\eqref{B:eq:theta} と命題~\ref{B:prop:F11} は
+\begin{equation}\label{B:eq:Fline}
+A=\partial\log h,\qquad F=\dbar\partial\log h,\qquad c_1(L,h)=\frac i{2\pi}F=-\frac i{2\pi}\,\partial\dbar\log h
+\end{equation}
+となる（$\partial\dbar=-\dbar\partial$）。$c_1(L,h)$ は実の閉 $(1,1)$ 形式である（実関数 $f$ について $\overline{i\partial\dbar f}=-i\dbar\partial f=i\partial\dbar f$）。枠によらないことも直接見える：$e'=eg$（$g$ は零点のない正則関数）なら $h'=|g|^2h$ で、局所的に $\log h'=\log h+\log g+\log\bar g$、$\dbar\partial\log g=0$（$\dbar\log g=0$）、$\dbar\partial\log\bar g=0$（$\partial\log\bar g=0$）。
+
+正則切断 $s$ の零点の外では $|s|_h^2=h(s,s)=|\sigma|^2h$（$s=e\sigma$）で、$\log|\sigma|^2$ は局所的に $\log\sigma+\log\bar\sigma$ なので $\partial\dbar\log|\sigma|^2=0$。したがって
+\begin{equation}\label{B:eq:c1s}
+c_1(L,h)=-\frac i{2\pi}\,\partial\dbar\log|s|_h^2\qquad(s\ne0\text{ の点で}).
+\end{equation}
+
+\begin{ex}[重み $\mathrm e^{-\varphi}$]\label{B:ex:weight}
+自明束 $\cO_X$ に、実関数 $\varphi$ を使って $h(1,1)=\mathrm e^{-\varphi}$ という計量を入れると、\eqref{B:eq:Fline} より
+\[
+c_1(\cO_X,\mathrm e^{-\varphi})=\frac i{2\pi}\,\partial\dbar\varphi .
+\]
+これが正であることは、$\varphi$ の複素 Hesse 行列 $(\partial_j\partial_{\bar k}\varphi)$ が正定値（$\varphi$ が\emph{強多重劣調和}）であることと同じ。たとえば $\C$ 上の $\varphi=\pi|z|^2$ で $c_1=\frac i2\dd z\wedge\dd\bar z=\dd x\wedge\dd y$。自明束でも、曲率の符号は計量しだいで正にも負にもなる（コンパクトでなければ $\int c_1$ という制約がない）。この「重み」の書き方は、基礎4・三種の神器2 の $L^2$ 評価（Hörmander の方法）の標準的な記法である。
+\end{ex}
+
+\begin{ex}[$\cO(-1)\to\CP^1$：基礎1 との照合]\label{B:ex:Om1}
+$h=1+|z|^2$ で
+\[
+\partial\dbar\log(1+|z|^2)=\partial\Bigl(\frac{z\,\dd\bar z}{1+|z|^2}\Bigr)=\frac{\dd z\wedge\dd\bar z}{(1+|z|^2)^2}.
+\]
+$\dd z\wedge\dd\bar z=-2i\,\dd x\wedge\dd y$（\eqref{A:eq:dzdzbar}）より
+\[
+c_1(\cO(-1),h)=-\frac i{2\pi}\cdot\frac{-2i\,\dd x\wedge\dd y}{(1+r^2)^2}=-\frac1\pi\,\frac{\dd x\wedge\dd y}{(1+r^2)^2},\qquad\int_{\CP^1}c_1(\cO(-1),h)=-1,
+\]
+基礎1 §10.3 の例の計算と一致する。
+\end{ex}
+
+\begin{ex}[テータ束の計量（§5.6）]\label{B:ex:thetah}
+$\tau=u+iv$、$z=x+iy$ と書き、$L_\Theta$ に $|(z,\xi)|^2:=|\xi|^2\mathrm e^{-2\pi y^2/v}$ で計量を入れる。$\lambda=1$ では明らかに不変、$\lambda=\tau$ では $|j_\tau(z)|^2=\mathrm e^{2\pi v+4\pi y}$ と $\mathrm e^{-2\pi(y+v)^2/v}=\mathrm e^{-2\pi y^2/v-4\pi y-2\pi v}$ の積が $\mathrm e^{-2\pi y^2/v}$ になるので不変。枠 $[(z,1)]$ で $h=\mathrm e^{-2\pi y^2/v}$、$\partial_z\partial_{\bar z}(y^2)=\frac12$ から
+\[
+c_1(L_\Theta,h)=\frac i{2\pi}\partial\dbar\Bigl(\frac{2\pi y^2}v\Bigr)=\frac i{2v}\,\dd z\wedge\dd\bar z=\frac1v\,\dd x\wedge\dd y,\qquad\int_Xc_1(L_\Theta)=\frac1v\cdot v=1
+\]
+（基本平行四辺形の面積は $\Im\tau=v$）。したがって $L_\Theta$ は正の直線束（§6.5）で、$\int c_1=1$ に対応して $\vartheta$ は基本領域にちょうど 1 個の零点をもつ（問~\ref{pr:B_theta}）。
+\end{ex}
+
+\subsection{$\cO(1)$ と Fubini--Study 形式}\label{B:ss:FS}
+\begin{defn}[Fubini--Study 形式]\label{B:def:FS}
+$\cO(1)\to\CP^n$ の Fubini--Study 計量（例~\ref{B:ex:hFS}）の第1 Chern 形式を
+\[
+\omega_{\FS}:=c_1(\cO(1),h_{\FS})
+\]
+とおく。\eqref{B:eq:Fline} で $h=|z_i|^2/|z|^2$ とすると、$U_i$ 上で
+\[
+\omega_{\FS}=\frac i{2\pi}\,\partial\dbar\log\frac{|z|^2}{|z_i|^2},\qquad\text{特に }U_0\text{ 上で}\quad\omega_{\FS}=\frac i{2\pi}\,\partial\dbar\log(1+|w|^2).
+\]
+（$\pi:\C^{n+1}\setminus\{0\}\to\CP^n$ について $\pi^*\omega_{\FS}=\frac i{2\pi}\partial\dbar\log|z|^2$。）
+\end{defn}
+これがこの巻の Fubini--Study 形式の\emph{正規化}である：$[\omega_{\FS}]=c_1(\cO(1))$、$\int_{\CP^1}\omega_{\FS}=1$（下の定理）。文献には $i\partial\dbar\log|z|^2$ や $\frac i2\partial\dbar\log|z|^2$ を Fubini--Study 形式と呼ぶものもあり、本巻の $2\pi$ 倍や $\pi$ 倍になる。
+
+\paragraph{成分と正値性。}$U_0$ 上で $\omega_{\FS}=i\,g_{j\bar k}\,\dd w^j\wedge\dd\bar w^k$ と書くと（命題~\ref{A:prop:gjk} の規約）、$\partial_j\partial_{\bar k}$ を直接計算して
+\begin{equation}\label{B:eq:gFS}
+g_{j\bar k}=\frac1{2\pi}\,\partial_j\partial_{\bar k}\log(1+|w|^2)=\frac1{2\pi}\Bigl(\frac{\delta_{j\bar k}}{1+|w|^2}-\frac{\bar w_j\,w_{\bar k}}{(1+|w|^2)^2}\Bigr),
+\end{equation}
+ここで $\bar w_j:=\delta_{j\bar l}\bar w^l$、$w_{\bar k}:=\delta_{l\bar k}w^l$（$\C^n$ の標準内積で添字を下げた）。$v=v^j\partial_j\ne0$ に対し、$\langle v,w\rangle:=\delta_{j\bar l}v^j\bar w^l$ とおくと
+\[
+g_{j\bar k}v^j\overline{v^k}=\frac{(1+|w|^2)|v|^2-|\langle v,w\rangle|^2}{2\pi(1+|w|^2)^2}\ \ge\ \frac{|v|^2}{2\pi(1+|w|^2)^2}>0
+\]
+（Cauchy--Schwarz $|\langle v,w\rangle|^2\le|v|^2|w|^2$）。よって $\omega_{\FS}$ は\emph{正定値}の実 $(1,1)$ 形式（命題~\ref{A:prop:positive}）である（行列の固有値は問~\ref{pr:A_ddbar}(b) で求めた：$\frac1{2\pi}(1+|w|^2)^{-2}$ と $\frac1{2\pi}(1+|w|^2)^{-1}$）。$\U(n+1)$ は $\CP^n$ に推移的に働き、$|z|^2$ を保つので $\omega_{\FS}$ も保つ。原点 $w=0$ では $g_{j\bar k}=\frac1{2\pi}\delta_{j\bar k}$。
+
+\begin{thm}[$\int_{\CP^1}c_1(\cO(1))=1$]\label{B:thm:intO1}\tP\
+$n=1$ のとき（$z=x+iy$、$r=|z|$）$\omega_{\FS}=\frac1\pi\,\frac{\dd x\wedge\dd y}{(1+r^2)^2}$ で、
+\[
+\int_{\CP^1}c_1(\cO(1),h_{\FS})=\int_{\CP^1}\omega_{\FS}=1 .
+\]
+より一般に $\cO(k)$ に $h_{\FS}$ を入れると $c_1(\cO(k),h_{\FS})=k\,\omega_{\FS}$、$\int_{\CP^1}c_1(\cO(k))=k$。
+\end{thm}
+\begin{proof}
+$h=(1+|z|^2)^{-1}$ で $c_1=-\frac i{2\pi}\partial\dbar\log h=\frac i{2\pi}\partial\dbar\log(1+|z|^2)$。例~\ref{B:ex:Om1} と同じ計算で $\frac i{2\pi}\cdot\frac{-2i\,\dd x\wedge\dd y}{(1+r^2)^2}=\frac1\pi\frac{\dd x\wedge\dd y}{(1+r^2)^2}$。$\CP^1\setminus U_0$ は 1 点なので
+\[
+\int_{\CP^1}\omega_{\FS}=\frac1\pi\int_{\R^2}\frac{\dd x\,\dd y}{(1+r^2)^2}=\frac1\pi\cdot2\pi\int_0^\infty\frac{r\,\dd r}{(1+r^2)^2}=2\Bigl[-\frac1{2(1+r^2)}\Bigr]_0^\infty=1\quad(\text{問~\ref{pr:A_ddbar}(c) の $\tfrac1{2\pi}$ 倍}).
+\]
+$\cO(k)$ では $h=(1+|z|^2)^{-k}$ で $\log h$ が $k$ 倍になる。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.5cm,y=4.2cm]
+\fill[blue!12] (0,0) -- plot[domain=0:1,samples=60] (\x,{2*\x/(1+\x*\x)^2}) -- (1,0) -- cycle;
+\fill[orange!15] (1,0) -- plot[domain=1:5,samples=80] (\x,{2*\x/(1+\x*\x)^2}) -- (5,0) -- cycle;
+\draw[->,gray] (0,0) -- (5.4,0) node[right,font=\small,text=black]{$r=|z|$};
+\draw[->,gray] (0,0) -- (0,0.85);
+\draw[very thick,blue!60!black] plot[domain=0:5,samples=120] (\x,{2*\x/(1+\x*\x)^2});
+\foreach \t in {1,2,3,4,5}{\draw[gray] (\t,0.012)--(\t,-0.012); \node[font=\scriptsize,below] at (\t,-0.01) {$\t$};}
+\node[font=\scriptsize,below left] at (0,0) {$0$};
+\draw[gray,dashed] (1,0) -- (1,0.5);
+\node[font=\small,blue!50!black] at (0.62,0.17) {$\tfrac12$};
+\node[font=\small,orange!70!black] at (1.75,0.12) {$\tfrac12$};
+\node[font=\small,blue!60!black,anchor=west] at (1.35,0.62) {$\dfrac{2r}{(1+r^2)^2}$（動径方向の密度）};
+\draw[blue!60!black,->] (1.33,0.58) -- (0.75,0.62);
+\end{tikzpicture}
+\caption{$\CP^1$ 上の $\omega_{\FS}$ を極座標で積分すると、動径方向の密度は $\frac1\pi\cdot2\pi r\cdot\frac1{(1+r^2)^2}=\frac{2r}{(1+r^2)^2}$。総量は $1$ で、単位円板 $r\le1$（青）とその外側（橙、$\infty$ を含む）にちょうど半分ずつある。$z\mapsto1/z$（$U_0$ と $U_1$ の入れ替え）で $\omega_{\FS}$ が不変であることの反映。}
+\label{B:fig:FS}
+\end{figure}
+
+\begin{rem}[符号の整合]\label{B:rem:sign}
+$\cO(1)=\cO(-1)^*$ に双対計量を入れると曲率は $-F$（基礎1 §8.8 の表）で、$\int c_1(\cO(1))=-\int c_1(\cO(-1))=1$。基礎1 の規約（$c_1=\frac i{2\pi}F$、$F=\dd A+A\wedge A$、$h$ は第1成分で線形、$\CP^1$ の複素向き）と本巻の公式 $c_1=-\frac i{2\pi}\partial\dbar\log h$ は同じものである。$\cO(k)$ は $\int_{\CP^1}c_1=k$、$k\ge0$ のときに限り $0$ でない正則切断をもつ（定理~\ref{B:thm:H0}）。$K_{\CP^1}\cong\cO(-2)$ なので $\int c_1(T^{1,0}\CP^1)=2=\chi(S^2)$（基礎1 §10.4）。
+\end{rem}
+
+\subsection{正の直線束}\label{B:ss:positive}
+\begin{defn}[正・負の直線束]\label{B:def:pos}
+実 $(1,1)$ 形式 $\alpha=i\,\alpha_{j\bar k}\,\dd z^j\wedge\dd\bar z^k$ が\emph{正}（$\alpha>0$）とは、各点で Hermite 行列 $(\alpha_{j\bar k})$ が正定値であること（§\ref{A:ss:positive}）。正則直線束 $L$ が\emph{正}（positive）とは、ある Hermite 計量 $h$ について $c_1(L,h)>0$ となること。$-c_1(L,h)>0$ となる $h$ があるとき\emph{負}という。
+\end{defn}
+$\cO(k)\to\CP^n$ は $c_1(\cO(k),h_{\FS})=k\,\omega_{\FS}$ なので、$k>0$ なら正、$k<0$ なら負。
+
+\paragraph{自明束の部分束は負に曲がる。}$\cO(-1)$ が負になるのは偶然ではない。
+
+\begin{prop}[自明束の直線部分束]\label{B:prop:subline}\tP\
+$L\subset X\times\C^N$ を自明束の正則な直線部分束とし、$\C^N$ の標準 Hermite 内積を制限した計量 $h$ を入れる。このとき $-c_1(L,h)\ge0$（半正定値）、すなわち $c_1(L^*,h^*)\ge0$。
+\end{prop}
+\begin{proof}
+$L$ の局所的な正則枠は、零点のない正則写像 $s:U\to\C^N\setminus\{0\}$ である。$h=|s|^2=\sum_m|s_m|^2$（$\C^N$ の成分は番号なので $\sum$ を明記）で、$c_1(L^*,h^*)=\frac i{2\pi}\partial\dbar\log|s|^2$。$v\in T^{1,0}_pX$ について $s':=\partial_vs=v^j\partial_js$（$s$ は正則なので $\partial_{\bar v}s=0$）とおき、$\langle u,u'\rangle:=\sum_mu_m\overline{u'_m}$ と書くと $\partial_{\bar v}|s|^2=\langle s,s'\rangle$ で
+\[
+\partial_v\partial_{\bar v}\log|s|^2=\partial_v\frac{\langle s,s'\rangle}{|s|^2}=\frac{|s'|^2|s|^2-|\langle s,s'\rangle|^2}{|s|^4}\ \ge0
+\]
+（Cauchy--Schwarz）。これは $(\partial_j\partial_{\bar k}\log|s|^2)$ が半正定値であることを意味する。
+\end{proof}
+$\cO(-1)\subset\CP^n\times\C^{n+1}$ に使うと $\omega_{\FS}=c_1(\cO(1),h_{\FS})\ge0$ が再び得られる（実際は正定値、\eqref{B:eq:gFS} の後の計算）。
+
+より一般に、部分束の曲率は全体の曲率より「小さい」。$S\subset E$ を正則な部分束、$h_S:=h|_S$、$\pi:E\to S$ を $h$ に関する直交射影とする。$S$ の切断 $s$ に対し $\nabla^Es=\pi\nabla^Es+(1-\pi)\nabla^Es$ と分け、$\beta(s):=(1-\pi)\nabla^Es$ を\emph{第2基本形式}という。
+
+\begin{prop}[部分束の曲率は減る]\label{B:prop:griffiths}\tP\
+(1) $\pi\nabla^E$ は $(S,h_S)$ の Chern 接続で、$\beta$ は $(1,0)$ 型（$\beta\in\cA^{1,0}(\Hom(S,S^\perp))$）。(2) $v\in T^{1,0}_pX$、$s\in S_p$ について
+\[
+h\bigl(F_S(v,\bar v)s,s\bigr)=h\bigl(F_E(v,\bar v)s,s\bigr)-\bigl|\beta(v)s\bigr|^2 .
+\]
+\end{prop}
+\begin{proof}
+(1) $s,t\in\Gamma(S)$ なら $\dd h(s,t)=h(\nabla^Es,t)+h(s,\nabla^Et)=h(\pi\nabla^Es,t)+h(s,\pi\nabla^Et)$（$t\in S$ なので $S^\perp$ 成分は効かない）。また $(\nabla^E)^{0,1}s=\dbar_Es$ は、$S$ が正則部分束なので $S$ に値をとり（$S$ の正則枠で書けば明らか）、$\pi$ で変わらない。よって $\pi\nabla^E$ は定理~\ref{B:thm:chern} の 2 条件をみたし、$\beta^{0,1}=(1-\pi)\dbar_Es=0$。
+(2) $p$ のまわりの正則座標で $v=v^j\partial_j$（定数係数）に延ばし、$s$ を $S$ の局所正則切断に延ばす。$\nabla_{\bar v}s=0$、$[v,\bar v]=0$ なので $F_E(v,\bar v)s=-\nabla^E_{\bar v}\nabla^E_vs$。整合性 $\bar v\,h(a,b)=h(\nabla_{\bar v}a,b)+h(a,\nabla_vb)$ を $a=\nabla^E_vs$、$b=s$ に使うと
+\[
+h\bigl(F_E(v,\bar v)s,s\bigr)=-\bar v\,h(\nabla^E_vs,s)+|\nabla^E_vs|^2 .
+\]
+$S$ についても同じ式が $\nabla^S=\pi\nabla^E$ で成り立つ。$h(\nabla^E_vs,s)=h(\nabla^S_vs,s)$（$\beta(v)s\perp S$）と $|\nabla^E_vs|^2=|\nabla^S_vs|^2+|\beta(v)s|^2$ を代入して差をとればよい。
+\end{proof}
+$E$ が自明束（$F_E=0$）なら $h(F_S(v,\bar v)s,s)=-|\beta(v)s|^2\le0$ となり、命題~\ref{B:prop:subline} の不等式（$r=1$）が再び得られる。逆に商束 $E/S$ では曲率が増える（双対をとる）\tC。この不等式は、Hermite--Einstein 計量や消滅定理の議論でくり返し使われる（Griffiths--Harris 第0章 §5、Demailly 第V章\tQ）。
+
+\begin{cor}[射影多様体の $\cO(1)$ は正]\label{B:cor:projpos}\tP\
+$f:X\to\CP^N$ を正則なはめ込み（各点で $\dd f$ が単射）とすると、$f^*\cO(1)$ は正の直線束で、$c_1(f^*\cO(1),f^*h_{\FS})=f^*\omega_{\FS}>0$。
+\end{cor}
+\begin{proof}
+命題~\ref{B:prop:functorial} より曲率は引き戻しと可換で、$c_1(f^*\cO(1),f^*h_{\FS})=f^*\omega_{\FS}$。$v\ne0$ に対し、$\dd f$ は $J$ と可換で単射なので $f^*\omega_{\FS}(v,Jv)=\omega_{\FS}(\dd f\,v,J\,\dd f\,v)=g_{\FS}(\dd f\,v,\dd f\,v)>0$（$g_{\FS}:=\omega_{\FS}(\cdot,J\cdot)$ は $\omega_{\FS}$ に対応する計量、命題~\ref{A:prop:triple} の三つ組）。
+\end{proof}
+こうして「射影空間に埋め込めるなら正の直線束がある」が分かる。その逆が Kodaira の埋め込み定理（この節の最後の段落）で、こちらは Hodge 理論を要する深い定理である。
+
+
+\begin{prop}[負の直線束には正則切断がない]\label{B:prop:neg}\tP\
+$X$ をコンパクト連結な複素多様体、$L$ を負の直線束とすると $H^0(X,L)=0$。
+\end{prop}
+\begin{proof}
+$c_1(L,h)<0$ となる $h$ をとり、$s\in H^0(X,L)$、$s\ne0$ と仮定する。連続関数 $|s|_h^2$ は $X$ 上で最大値 $>0$ を点 $p$ でとる。$p$ の近くで $s\ne0$ なので $u:=\log|s|_h^2$ は滑らかで $p$ で極大、\eqref{B:eq:c1s} より
+\[
+i\,\partial\dbar u=-2\pi\,c_1(L,h)>0 .
+\]
+すなわち $(\partial_j\partial_{\bar k}u(p))$ は正定値。一方、$p$ を中心とする正則座標と $v\in\C^n\setminus\{0\}$ について、$t\in\C$ の関数 $\varphi(t)=u(tv)$ は $t=0$ で極大なので、$\Delta_t\varphi(0)=4\partial_t\partial_{\bar t}\varphi(0)=4\,\partial_j\partial_{\bar k}u(p)\,v^j\overline{v^k}\le0$（極大点で Laplacian は $\le0$）。矛盾。
+\end{proof}
+$\CP^n$ の $\cO(k)$（$k<0$）について、これは定理~\ref{B:thm:H0} の後半の別証明になっている。逆向き、すなわち「正の直線束は（十分高いテンソル冪をとれば）たくさんの正則切断をもち、$X$ を射影空間に埋め込む」が \emph{Kodaira の埋め込み定理}、「$q>0$ で $H^q(X,K_X\otimes L)=0$」が \emph{Kodaira の消滅定理}で、三種の神器2 の主題である\tC（Griffiths--Harris 第1章、Huybrechts 第5章\tQ）。
+
+\paragraph{ゲージ理論への予告。}階数 $r\ge2$ の正則ベクトル束では、Chern 曲率 $F$ を Kähler 形式（§7）で縮約した $i\Lambda_\omega F$ が定数倍の恒等写像になる計量 $h$ を \emph{Hermite--Einstein 計量}という。コンパクト Kähler 多様体上でそれが存在することと、束の\emph{安定性}（代数的な条件）が同値である（Donaldson--Uhlenbeck--Yau の定理）\tC。ゲージ理論シリーズで扱う。
+
+\subsection*{§6 のつまずきやすい点}
+\begin{itemize}
+\item \emph{Chern 接続は正則枠で見る。}$A=H^{-1}\partial H$ が $(1,0)$ 型なのは正則枠のとき。ユニタリ枠では $A^*=-A$ だが型は混ざる。
+\item \emph{$\dbar\partial$ と $\partial\dbar$ の符号。}$F=\dbar\partial\log h=-\partial\dbar\log h$。$c_1=\frac i{2\pi}F=-\frac i{2\pi}\partial\dbar\log h$。$\cO(-1)$ は $h=1+|z|^2$ で負、$\cO(1)$ は $h=(1+|z|^2)^{-1}$ で正。
+\item \emph{Fubini--Study の正規化。}本巻は $\omega_{\FS}=c_1(\cO(1),h_{\FS})$、$\int_{\CP^1}\omega_{\FS}=1$。文献の $i\partial\dbar\log|z|^2$ は本巻の $2\pi$ 倍。
+\end{itemize}
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}
+\item Chern 接続：$h$ と整合し $\nabla^{0,1}=\dbar_E$。正則枠で $A=H^{-1}\partial H$（$A^a{}_b=h^{\bar ca}\partial h_{b\bar c}$）、曲率 $F=\dbar A$ は $(1,1)$ 型。
+\item 直線束：$F=\dbar\partial\log h$、$c_1(L,h)=-\frac i{2\pi}\partial\dbar\log h$。
+\item $\omega_{\FS}=c_1(\cO(1),h_{\FS})=\frac i{2\pi}\partial\dbar\log(1+|w|^2)>0$、$\int_{\CP^1}\omega_{\FS}=1$、$\int_{\CP^1}c_1(\cO(k))=k$。
+\item 負の直線束には $0$ でない正則切断がない（最大値原理）。正の直線束は Kodaira の定理へ。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§6 の問題}
+\begin{probl}{標準}{B_chernmat}
+(a) 正則枠を $e'=eg$（$g$ は正則な $\GL(r,\C)$ 値関数）に取り替えると $H'=g^*Hg$ となることを示し、$A'=H'^{-1}\partial H'$ が $A'=g^{-1}A g+g^{-1}\dd g$ をみたすことを確かめよ。(b) $E=L_1\oplus L_2$（正則直線束の直和）に $h=h_1\oplus h_2$ を入れると、Chern 曲率が $F=\mathrm{diag}(\dbar\partial\log h_1,\ \dbar\partial\log h_2)$ となることを示せ。
+\end{probl}
+
+\begin{probl}{★基本}{B_Okcurv}
+(a) $\cO(k)\to\CP^1$ に $h_{\FS}$ を入れる。$U_1$ の座標 $w$ で $c_1(\cO(k),h_{\FS})=\frac{ik}{2\pi}\partial\dbar\log(1+|w|^2)$ となることを示し、これが $U_0$ での表示と $U_0\cap U_1$ 上で一致することを確かめよ。(b) $\int_{\CP^1}c_1(\cO(k),h_{\FS})=k$ を示し、基礎1 §10.3 の $L_k$（$\int c_1=-k$）と $L_k=\cO(-k)$ が整合することを確かめよ。(c) $T^{1,0}\CP^1$ に $h_{\FS}$ を通じて計量を入れると $\int c_1=2$ であることを、$T^{1,0}\CP^1\cong\cO(2)$ から導け。
+\end{probl}
+
+\begin{probl}{標準}{B_vol}
+(a) \eqref{B:eq:gFS} の行列 $G=(g_{j\bar k})$ について $\det G=(2\pi)^{-n}(1+|w|^2)^{-(n+1)}$ を示せ。（$2\pi G$ は問~\ref{pr:A_ddbar} の $(\partial_j\partial_{\bar k}\varphi)$ そのものなので、その (b) の固有値を使えばよい。）(b) 命題~\ref{A:prop:volume}（$\omega^n/n!=2^n\det(g_{j\bar k})\vol_0$）を使って $\omega_{\FS}^n=n!\,\pi^{-n}(1+|w|^2)^{-(n+1)}\,\vol_0$ を示し、$\int_{\CP^n}\omega_{\FS}^n=1$ を示せ。（$\int_{\C^n}(1+|w|^2)^{-(n+1)}\vol_0=\pi^n/n!$ を使ってよい。余力があれば極座標で示せ。）
+\end{probl}
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Kähler 多様体入門}\label{B:sec7}
+\begin{goalbox}{この節のねらい}
+複素構造 $J$ と Riemann 計量 $g$ が「最もよく噛み合う」場合として Kähler 多様体を導入する。(1) 定義 $\dd\omega=0$ と座標での条件、(2) 例（$\C^n$、トーラス、$\CP^n$ と Fubini--Study、Kähler 多様体の複素部分多様体）と非例（Hopf 曲面）、(3) 局所 Kähler ポテンシャル $\omega=i\partial\dbar\varphi$、(4) 2 次まで標準的な正則座標、(5) $TX$ 上で Levi-Civita 接続＝Chern 接続、(6) Ricci 形式＝$K_X^{-1}$ の曲率（$c_1(X)$）、を学ぶ。前提：§1（三つ組 $g,J,\omega$）、§4（$\dbar$-Poincaré）、§6、基礎1 §8.9（Levi-Civita）。
+\end{goalbox}
+
+\paragraph{動機。}複素多様体には Hermite 計量（$J$ と両立する Riemann 計量）がいつでも入る（1 の分割）。しかし一般の Hermite 計量では、Riemann 幾何（Levi-Civita 接続）と複素幾何（Chern 接続、$\partial,\dbar$）は別々に動く。両者が一致するための条件が、基本 2 形式 $\omega$ が閉であること、すなわち Kähler 条件である。Kähler 多様体では Hodge 理論が $\partial,\dbar$ と両立し、$H^k=\bigoplus H^{p,q}$ のような強い結論が出る（基礎4、三種の神器2）。射影多様体はすべて Kähler なので、代数幾何の対象の多くがここに含まれる。
+
+\subsection{定義}\label{B:ss:kahlerdef}
+複素多様体 $(X,J)$ の \emph{Hermite 計量}とは、$J$ と両立する（$g(J\cdot,J\cdot)=g$）Riemann 計量 $g$ のこと。基本 2 形式 $\omega=g(J\cdot,\cdot)$ は実の正定値 $(1,1)$ 形式で、正則座標では（命題~\ref{A:prop:gjk}）
+\[
+\omega=i\,g_{j\bar k}\,\dd z^j\wedge\dd\bar z^k,\qquad g_{j\bar k}:=g_{\C}(\partial_j,\partial_{\bar k}),\qquad\overline{g_{j\bar k}}=g_{k\bar j}
+\]
+と書ける（$g_{\C}$ は $g$ の $\C$ 双線形な延長。$(g_{j\bar k})$ は正定値 Hermite 行列）。たとえば $\C^n$ の標準計量では $g_{j\bar k}=\frac12\delta_{j\bar k}$、$\omega=\frac i2\delta_{j\bar k}\dd z^j\wedge\dd\bar z^k=\sum_j\dd x^j\wedge\dd y^j$（例~\ref{A:ex:std}）。逆行列を $g^{\bar kj}$（$g^{\bar kj}g_{l\bar k}=\delta^j{}_l$）と書く。
+
+\begin{defn}[Kähler 計量]\label{B:def:kahler}
+Hermite 計量 $g$ が \emph{Kähler 計量}とは、$\dd\omega=0$ となること。このとき $\omega$ を \emph{Kähler 形式}、$(X,J,g)$ を \emph{Kähler 多様体}という。Kähler 計量をもつ複素多様体を Kähler 型という。
+\end{defn}
+
+\begin{prop}[座標での Kähler 条件]\label{B:prop:kahlercoord}\tP\
+$\dd\omega=0$ $\iff$ 任意の正則座標で $\partial_lg_{j\bar k}=\partial_jg_{l\bar k}$（すべての $j,k,l$）。
+\end{prop}
+\begin{proof}
+$\dd\omega=\partial\omega+\dbar\omega$ は $(2,1)$ 部分と $(1,2)$ 部分への分解で、$\omega$ が実なので $\dbar\omega=\overline{\partial\omega}$。よって $\dd\omega=0\iff\partial\omega=0$。
+\[
+\partial\omega=i\,\partial_lg_{j\bar k}\,\dd z^l\wedge\dd z^j\wedge\dd\bar z^k=\frac i2\bigl(\partial_lg_{j\bar k}-\partial_jg_{l\bar k}\bigr)\dd z^l\wedge\dd z^j\wedge\dd\bar z^k
+\]
+（$\dd z^l\wedge\dd z^j$ の反対称性で $l,j$ について反対称化した）。$\dd z^l\wedge\dd z^j\wedge\dd\bar z^k$（$l<j$）は 1 次独立なので、係数が $0$ であることと同値。
+\end{proof}
+複素共役をとると、同値な条件 $\partial_{\bar l}g_{j\bar k}=\partial_{\bar k}g_{j\bar l}$ も得られる。
+
+\subsection{例と非例}\label{B:ss:kahlerex}
+\begin{ex}[基本的な例]\label{B:ex:kahler}
+\begin{enumerate}
+\item $\C^n$ の標準計量（$g_{j\bar k}$ が定数）。
+\item 複素トーラス $\C^n/\Lambda$（例~\ref{A:ex:torus}）：標準計量は平行移動で不変なので商に降り、係数が定数だから Kähler。
+\item \emph{Riemann 面}：$\dim_\C X=1$ なら $\dd\omega$ は $3$ 形式で $0$。したがって Riemann 面上の Hermite 計量はすべて Kähler。
+\item \emph{$\CP^n$ と Fubini--Study}：$\omega_{\FS}$（§6.4）は正定値で、局所的に $\frac i{2\pi}\partial\dbar f$（$f$ 実）の形だから閉：$\dd(i\partial\dbar f)=i(\partial+\dbar)\partial\dbar f=i\,\dbar\partial\dbar f=-i\,\partial\dbar\dbar f=0$。対応する計量 $g_{\FS}$ を \emph{Fubini--Study 計量}という。
+\item \emph{複素部分多様体}：$(X,\omega)$ が Kähler で $Y\subset X$ が複素部分多様体なら、$\iota:Y\hookrightarrow X$ について $\iota^*\omega$ は閉（$\dd\iota^*=\iota^*\dd$）で、$T_pY$ が $J$ で保たれるので $\iota^*\omega(v,Jv)=g(v,v)>0$。よって $Y$ も Kähler。特に \emph{射影多様体}（$\CP^N$ の閉複素部分多様体）はすべて Kähler。
+\item 積 $X_1\times X_2$ も $\omega_1+\omega_2$ で Kähler。
+\end{enumerate}
+\end{ex}
+トーラス $\C^n/\Lambda$ では、任意の正定値 Hermite 行列 $(a_{j\bar k})$（定数）について $i\,a_{j\bar k}\dd z^j\wedge\dd\bar z^k$ が Kähler 形式で、コホモロジー類 $[\omega]\in H^2(X;\R)$ は $(a_{j\bar k})$ ごとに異なる。そのうち $[\omega]$ が整数類（ある正の直線束の $c_1$）になるものがあるのは、$\Lambda$ が特別な場合（Riemann の条件）に限り、そのときに限ってトーラスは射影的（アーベル多様体）になる\tC（三種の神器2）。$n=1$ ではいつでも射影的（楕円曲線）。
+
+コンパクト Kähler 多様体には位相的な制約がある。
+
+\begin{prop}[偶数次 Betti 数]\label{B:prop:betti}\tP\
+$(X,\omega)$ を $n$ 次元のコンパクト Kähler 多様体とすると、$k=0,1,\dots,n$ について $[\omega^k]\ne0\in H^{2k}_{\mathrm{dR}}(X)$。特に $b_{2k}(X)\ge1$。
+\end{prop}
+\begin{proof}
+命題~\ref{A:prop:volume} より $\omega^n/n!$ は（複素向きの）$g$ の体積形式なので、$\int_X\omega^n>0$。もし $\omega^k=\dd\eta$ なら、$\dd\omega=0$ より $\omega^n=\dd(\eta\wedge\omega^{n-k})$ で、Stokes の定理から $\int_X\omega^n=0$。矛盾。
+\end{proof}
+
+\begin{ex}[Hopf 曲面は Kähler でない]\label{B:ex:hopf}
+Hopf 曲面 $X=(\C^2\setminus\{0\})/\langle z\mapsto2z\rangle$（例~\ref{A:ex:hopf}。$2$ の代わりに $|\lambda|>1$ の $\lambda$ でも同じ）は $S^1\times S^3$ と微分同相で、Künneth 公式（基礎1 §5.6）より $b_2(S^1\times S^3)=0$。命題~\ref{B:prop:betti} より、$X$ にはどんな Kähler 計量も入らない。$X$ はコンパクトな複素多様体だが Kähler 型ではない。（より強く、コンパクト Kähler 多様体の奇数次 Betti 数は偶数である（Hodge 分解の帰結、基礎4）。$b_1(X)=1$ なのでこの点からも Kähler でない。）
+\end{ex}
+
+\subsection{複素曲線は面積を最小にする}\label{B:ss:wirtinger}
+Kähler 形式 $\omega$ は、複素部分多様体の体積を「積分で」計算する道具でもある。
+
+\begin{lem}[Wirtinger の不等式（2 次元）]\label{B:lem:wirt}\tP\
+$(V,g,J)$ を Hermite ベクトル空間、$\omega=g(J\cdot,\cdot)$ とする。正規直交な $u,v\in V$ について $|\omega(u,v)|\le1$ で、等号は $v=\pm Ju$ のときに限る。
+\end{lem}
+\begin{proof}
+$\omega(u,v)=g(Ju,v)$、$|Ju|=|u|=1$ なので Cauchy--Schwarz より $|g(Ju,v)|\le1$、等号は $v=\pm Ju$。
+\end{proof}
+
+\begin{prop}[複素曲線の面積]\label{B:prop:area}\tP\
+$(X,\omega)$ を Kähler 多様体、$Y\subset X$ をコンパクトな $1$ 次元複素部分多様体（複素向き）とする。
+\begin{enumerate}
+\item $\mathrm{Area}_g(Y)=\int_Y\omega$。
+\item $\Sigma\subset X$ がコンパクトな向きづけられた実 $2$ 次元部分多様体で、すべての閉 2 形式 $\alpha$ について $\int_\Sigma\alpha=\int_Y\alpha$（$Y$ と\emph{ホモロガス}）なら、$\mathrm{Area}_g(\Sigma)\ge\mathrm{Area}_g(Y)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) $T_pY$ は $J$ で保たれるので、単位ベクトル $u\in T_pY$ に対し $(u,Ju)$ は $T_pY$ の正の向きの正規直交基底で、$\omega(u,Ju)=g(u,u)=1$。よって $\omega|_Y$ は $Y$ の面積形式。(2) $\Sigma$ の各点の正の向きの正規直交基底 $(u,v)$ で $\omega(u,v)\le1$（補題~\ref{B:lem:wirt}）、すなわち $\omega|_\Sigma\le$ 面積形式。$\dd\omega=0$ なので仮定から $\mathrm{Area}(\Sigma)\ge\int_\Sigma\omega=\int_Y\omega=\mathrm{Area}(Y)$。
+\end{proof}
+高次元でも、$k$ 次元複素部分多様体の体積は $\int\omega^k/k!$ で、同じホモロジー類の中で体積最小になる（一般の Wirtinger の不等式、キャリブレーションの最初の例）\tC。
+
+\begin{ex}[$\CP^2$ の直線と 2 次曲線の面積]\label{B:ex:conic}
+(1) 直線 $\ell=\{z_2=0\}\subset\CP^2$ は $\CP^1$ と同一視でき、$\omega_{\FS}|_\ell$ は $\CP^1$ の $\omega_{\FS}$ そのもの（$|z|^2$ の式で $z_2=0$ とおく）。定理~\ref{B:thm:intO1} より $\mathrm{Area}(\ell)=1$。
+(2) Veronese 写像 $\nu:\CP^1\to\CP^2$、$[s:t]\mapsto[s^2:st:t^2]$ は埋め込みで（例~\ref{A:ex:veronese}）、像は 2 次曲線 $C=\{z_0z_2=z_1^2\}$。$\nu^{-1}(U_0)=\{s\ne0\}$、$\nu^{-1}(U_2)=\{t\ne0\}$ 上で、$\cO(1)$ の貼り合わせ関数 $g_{02}=z_2/z_0$ の引き戻しは $t^2/s^2$。これは $\CP^1$ の $\cO(2)$ の貼り合わせ関数 $(t/s)^2$ なので $\nu^*\cO(1)\cong\cO(2)$（$U_1$ を含めても同様）。命題~\ref{B:prop:functorial} と Chern--Weil より
+\[
+\mathrm{Area}(C)=\int_{\CP^1}\nu^*\omega_{\FS}=\int_{\CP^1}c_1(\nu^*\cO(1))=\int_{\CP^1}c_1(\cO(2))=2 .
+\]
+一般に $\CP^N$ の $d$ 次曲線の面積は $d$（\emph{次数 $=$ 面積}）\tC。
+\end{ex}
+
+\subsection{局所 Kähler ポテンシャル}\label{B:ss:potential}
+\begin{prop}[局所ポテンシャル]\label{B:prop:potential}\tP\
+$\omega$ が Kähler 形式なら、各点の近傍に実関数 $\varphi$ があって $\omega=i\partial\dbar\varphi$、すなわち $g_{j\bar k}=\partial_j\partial_{\bar k}\varphi$。逆に $i\partial\dbar\varphi$ が正定値なら Kähler 形式である。
+\end{prop}
+\begin{proof}
+点の近傍の多重円板 $P$ をとる。$P$ は可縮なので Poincaré の補題（基礎1 §5.2）より $\omega=\dd\eta$ となる実 1 形式 $\eta$ がある。$\eta=\eta^{1,0}+\eta^{0,1}$、$\eta^{1,0}=\overline{\eta^{0,1}}$ と分ける。$\dd\eta$ の $(0,2)$ 部分は $\dbar\eta^{0,1}$ で、$\omega$ は $(1,1)$ 型だから $\dbar\eta^{0,1}=0$。$\dbar$-Poincaré 補題（定理~\ref{A:thm:dbarn}）により（$P$ を縮めて）$\eta^{0,1}=\dbar f$ となる複素関数 $f$ がとれる。共役をとって $\eta^{1,0}=\partial\bar f$。したがって
+\[
+\omega=\dd\eta=(\dd\eta)^{1,1}=\dbar\eta^{1,0}+\partial\eta^{0,1}=\dbar\partial\bar f+\partial\dbar f=\partial\dbar(f-\bar f)=i\,\partial\dbar\,(2\Im f).
+\]
+$\varphi:=2\Im f$ は実関数。逆は例~\ref{B:ex:kahler}(4) の計算（$\dd(i\partial\dbar\varphi)=0$）による。
+\end{proof}
+
+\begin{ex}
+$\C^n$：$\varphi=\frac12|z|^2$（$\partial_j\partial_{\bar k}\varphi=\frac12\delta_{j\bar k}$）。$\CP^n$：$U_0$ 上 $\varphi=\frac1{2\pi}\log(1+|w|^2)$。$U_i$ ごとのポテンシャル $\frac1{2\pi}\log(|z|^2/|z_i|^2)$ の差 $\frac1{2\pi}\log|z_j/z_i|^2$ は\emph{多重調和}（$\partial\dbar$ で $0$）である。コンパクト Kähler 多様体では大域的なポテンシャルは存在しない（問~\ref{pr:B_pot}）。
+\end{ex}
+Kähler 計量は「局所的に 1 つの実関数 $\varphi$ で決まる」。Riemann 計量が一般に $n(2n+1)$ 個の関数を要するのと対照的で、Kähler 幾何の計算（Calabi--Yau の定理など）が 1 つのスカラー方程式に帰着するのはこのためである。
+
+\subsection{2 次まで標準的な正則座標}\label{B:ss:normal}
+\begin{prop}[Kähler 正規座標]\label{B:prop:kcoord}\tP\
+Hermite 計量 $g$ について、次は同値。
+\begin{enumerate}
+\item $g$ は Kähler。
+\item 各点 $p$ に、$p$ を中心とする正則座標で $g_{j\bar k}=\frac12\delta_{j\bar k}+O(|z|^2)$ となるものがある。
+\end{enumerate}
+\end{prop}
+証明は 1 次の項の計算だけで済む。
+
+\emph{(2)$\Rightarrow$(1)。}(2) の座標では $\partial_lg_{j\bar k}(p)=0$ なので、命題~\ref{B:prop:kahlercoord} の条件が $p$ で成り立ち、$(\dd\omega)(p)=0$。$p$ は任意。
+
+\emph{(1)$\Rightarrow$(2)。}$p$ 中心の正則座標を 1 次変換して $g_{j\bar k}(0)=\frac12\delta_{j\bar k}$ としておく。$a_{lj\bar k}:=\partial_lg_{j\bar k}(0)$ とおくと、Hermite 性から $\partial_{\bar l}g_{j\bar k}(0)=\overline{a_{lk\bar j}}$ で
+\[
+g_{j\bar k}=\tfrac12\delta_{j\bar k}+a_{lj\bar k}z^l+\overline{a_{lk\bar j}}\,\bar z^l+O(|z|^2).
+\]
+Kähler 条件は $a_{lj\bar k}=a_{jl\bar k}$（$l,j$ について対称）。新しい正則座標 $w$ を
+\[
+z^j=w^j+\tfrac12\,c^j{}_{lm}\,w^lw^m,\qquad c^j{}_{lm}:=-2\,\delta^{j\bar k}a_{lm\bar k}
+\]
+で定める（$c^j{}_{lm}$ は $l,m$ について対称。ここで\emph{対称性 $=$ Kähler 条件}を使う）。$\partial z^j/\partial w^m=\delta^j{}_m+c^j{}_{lm}w^l$ なので、$w$ での成分 $g'_{m\bar k}=g_{j\bar n}\,\frac{\partial z^j}{\partial w^m}\,\overline{\frac{\partial z^n}{\partial w^k}}$ の $w^l$ の 1 次の係数は
+\[
+a_{lm\bar k}+\tfrac12\delta_{j\bar k}\,c^j{}_{lm}=a_{lm\bar k}-a_{lm\bar k}=0 .
+\]
+$\bar w^l$ の 1 次の係数は、Hermite 性により $g'_{k\bar m}$ の $w^l$ の係数の共役なので、これも $0$。よって $g'_{m\bar k}=\frac12\delta_{m\bar k}+O(|w|^2)$。\qed
+
+\begin{rem}
+この命題は「Kähler 多様体では、計量の 1 階微分を含む点ごとの恒等式は $\C^n$ で確かめれば十分」という原理を与える。基礎4 の Kähler 恒等式 $[\Lambda,\dbar]=-i\partial^*$ は、この原理で $\C^n$ の計算に帰着される。Riemann 幾何の正規座標（$g_{ij}=\delta_{ij}+O(|x|^2)$）は\emph{実}座標なら常にとれるが、\emph{正則}座標でとれるのは Kähler のときに限る、というのが要点である。
+\end{rem}
+
+\begin{ex}[Fubini--Study の座標は原点で正規]\label{B:ex:FSnormal}
+\eqref{B:eq:gFS} を展開すると
+\[
+2\pi\,g_{j\bar k}=\delta_{j\bar k}\bigl(1-|w|^2\bigr)-\bar w_j\,w_{\bar k}+O(|w|^4)
+\]
+で 1 次の項がない。つまり $\CP^n$ のアフィン座標 $w$ は、（定数倍 $\frac1{2\pi}$ を除いて）原点 $w=0$ で命題~\ref{B:prop:kcoord} の座標になっている。$\U(n+1)$ の推移性により、どの点も原点に移せる。この座標で 2 階微分を読むと
+\[
+-\partial_l\partial_{\bar m}g_{j\bar k}(0)=\frac1{2\pi}\bigl(\delta_{j\bar k}\delta_{l\bar m}+\delta_{j\bar m}\delta_{l\bar k}\bigr)
+\]
+で、これが原点での曲率（§7.7 の命題~\ref{B:prop:ricci} の証明の $F$ を $g$ で下げたもの）を与える。$g^{\bar kj}(0)=2\pi\delta^{j\bar k}$ で $j,k$ を縮約すると（$\Ric_{l\bar m}=-\partial_l\partial_{\bar m}\log\det g$ で、原点では 1 階微分の項が消えるので $\Ric_{l\bar m}(0)=-g^{\bar kj}\partial_l\partial_{\bar m}g_{j\bar k}(0)$）$\Ric_{l\bar m}(0)=(n+1)\delta_{l\bar m}=2\pi(n+1)g_{l\bar m}(0)$ となり、例~\ref{B:ex:KE} と一致する（問~\ref{pr:B_Ric} の別解）。
+\end{ex}
+
+\subsection{Levi-Civita 接続と Chern 接続}\label{B:ss:LC}
+$(X,J,g)$ を Hermite 多様体とする。$T^{1,0}X$ に Hermite 計量
+\[
+h(U,V):=g_{\C}(U,\bar V),\qquad h_{j\bar k}=h(\partial_j,\partial_k)=g_{j\bar k}
+\]
+を入れる（$U=\frac12(u-iJu)$、$V=\frac12(v-iJv)$ なら $h(U,V)=\frac12\bigl(g(u,v)-i\,\omega(u,v)\bigr)$。とくに $h(U,U)=\frac12g(u,u)>0$）。その Chern 接続を $\nabla^{\mathrm{Ch}}$、$g$ の Levi-Civita 接続を $\nabla$ と書き、$\nabla$ を $TX\otimes\C$ に $\C$ 線形に延ばす。正則座標で \eqref{B:eq:theta} は
+\begin{equation}\label{B:eq:Gamma}
+\nabla^{\mathrm{Ch}}_{\partial_c}\partial_b=\Gamma^a{}_{cb}\,\partial_a,\qquad\Gamma^a{}_{cb}=g^{\bar da}\,\partial_cg_{b\bar d},\qquad\nabla^{\mathrm{Ch}}_{\partial_{\bar c}}\partial_b=0
+\end{equation}
+となる（$A^a{}_b=\Gamma^a{}_{cb}\dd z^c$）。
+
+\begin{thm}[Levi-Civita $=$ Chern]\label{B:thm:LC}\tP\
+次は同値。
+\begin{enumerate}
+\item $g$ は Kähler。
+\item Levi-Civita 接続 $\nabla$ は $T^{1,0}X$ を保ち、その上で Chern 接続 $\nabla^{\mathrm{Ch}}$ に一致する。
+\end{enumerate}
+\end{thm}
+\src{Huybrechts『Complex Geometry』第4章、Griffiths--Harris 第0章 §7、Voisin 第3章。いずれも節番号は\tQ}
+\begin{proof}
+\emph{(1)$\Rightarrow$(2)。}$\xi:TX\to T^{1,0}X$、$\xi(u)=\frac12(u-iJu)$ は実線形同型で $\xi(Ju)=i\,\xi(u)$。$TX$ 上の接続を $D_vu:=\xi^{-1}\bigl(\nabla^{\mathrm{Ch}}_v\xi(u)\bigr)$ で定める。$D$ が $g$ と整合し捩れがないことを示せば、Levi-Civita 接続の一意性（基礎1 §8.9）から $D=\nabla$。
+
+\emph{整合性。}$\nabla^{\mathrm{Ch}}$ は $h$ を保ち、$\Re\,2h(\xi u,\xi v)=g(u,v)$ なので $D$ は $g$ を保つ。
+
+\emph{捩れなし。}$D$ を $\C$ 線形に延ばすと、$D(Ju)=\xi^{-1}(i\nabla^{\mathrm{Ch}}\xi u)=J\,Du$ より $D$ は $J$ と可換で $T^{1,0}X$、$T^{0,1}X$ を保ち、$T^{1,0}X$ 上では $\nabla^{\mathrm{Ch}}$ に一致する（$U=\xi u$ について $DU=\frac12(Du-iJDu)=\xi(Du)=\nabla^{\mathrm{Ch}}U$）。$T^{0,1}X$ 上ではその共役。捩率 $T(X,Y)=D_XY-D_YX-[X,Y]$ はテンソルなので座標ベクトル場で調べればよく、$[\partial_b,\partial_c]=[\partial_b,\partial_{\bar c}]=0$ である。\eqref{B:eq:Gamma} から
+\[
+T(\partial_b,\partial_c)=\bigl(\Gamma^a{}_{bc}-\Gamma^a{}_{cb}\bigr)\partial_a=g^{\bar da}\bigl(\partial_bg_{c\bar d}-\partial_cg_{b\bar d}\bigr)\partial_a=0
+\]
+（Kähler 条件、命題~\ref{B:prop:kahlercoord}）。また $D_{\partial_{\bar c}}\partial_b=0$、$D_{\partial_b}\partial_{\bar c}=\overline{D_{\partial_{\bar b}}\partial_c}=0$ より $T(\partial_b,\partial_{\bar c})=0$。$T(\partial_{\bar b},\partial_{\bar c})=\overline{T(\partial_b,\partial_c)}=0$。
+
+\emph{(2)$\Rightarrow$(1)。}$\nabla$ は捩れがないので、$T^{1,0}X$ 上で $\nabla=\nabla^{\mathrm{Ch}}$ なら上の計算の $T(\partial_b,\partial_c)=0$ が成り立ち、$g^{\bar da}(\partial_bg_{c\bar d}-\partial_cg_{b\bar d})=0$。$g_{a\bar e}$ をかけて $a$ で和をとれば $\partial_bg_{c\bar e}=\partial_cg_{b\bar e}$、すなわち Kähler。
+\end{proof}
+
+\begin{cor}\label{B:cor:nablaJ}\tP\
+Hermite 計量 $g$ について、Kähler $\iff\nabla J=0$（$\nabla$ は Levi-Civita）。このとき $\nabla\omega=0$ で、ホロノミー群は $\U(n)$ に含まれる。
+\end{cor}
+\begin{proof}
+($\Rightarrow$) 定理~\ref{B:thm:LC} の証明で $\nabla=D$ である。$\xi(Ju)=i\,\xi(u)$ より $\xi^{-1}(iW)=J\,\xi^{-1}(W)$（$W\in T^{1,0}X$）で、$\nabla^{\mathrm{Ch}}$ は $\C$ 線形だから
+\[
+\nabla_v(Ju)=\xi^{-1}\bigl(\nabla^{\mathrm{Ch}}_v(i\,\xi u)\bigr)=\xi^{-1}\bigl(i\,\nabla^{\mathrm{Ch}}_v\xi u\bigr)=J\,\nabla_vu .
+\]
+よって $(\nabla_vJ)u=\nabla_v(Ju)-J\nabla_vu=0$、すなわち $\nabla J=0$。($\Leftarrow$) $\nabla g=0$ と $\nabla J=0$ から
+\[
+(\nabla_X\omega)(Y,Z)=X\bigl(g(JY,Z)\bigr)-g(J\nabla_XY,Z)-g(JY,\nabla_XZ)=(\nabla_Xg)(JY,Z)+g\bigl((\nabla_XJ)Y,Z\bigr)=0 .
+\]捩れのない接続では、外微分は共変微分の交代和
+$\dd\omega(X,Y,Z)=(\nabla_X\omega)(Y,Z)+(\nabla_Y\omega)(Z,X)+(\nabla_Z\omega)(X,Y)$
+で書ける（Riemann 正規座標の中心で $\Gamma=0$ とすれば、両辺は係数の偏微分の交代和として一致する）ので、$\dd\omega=0$。平行移動は $g$ と $J$ を保つので、ホロノミーは $\U(n)=\mathrm O(2n)\cap\GL(n,\C)$ に入る。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=3pt,align=center,font=\small,inner sep=4pt,fill=white},
+  eq/.style={<->,>=Stealth,thick,blue!60!black},
+  imp/.style={->,>=Stealth,thick,orange!80!black}]
+\node[box,very thick,fill=yellow!10] (K) at (0,0) {Kähler\\$\dd\omega=0$};
+\node[box] (C) at (-4.6,1.6) {座標の条件\\$\partial_lg_{j\bar k}=\partial_jg_{l\bar k}$\\（命題~\ref{B:prop:kahlercoord}）};
+\node[box] (N) at (4.6,1.6) {2 次まで標準的な\\正則座標\\（命題~\ref{B:prop:kcoord}）};
+\node[box] (L) at (-4.6,-1.6) {$\nabla^{\mathrm{LC}}=\nabla^{\mathrm{Ch}}$\\（定理~\ref{B:thm:LC}）};
+\node[box] (J) at (4.6,-1.6) {$\nabla J=0$\\（系~\ref{B:cor:nablaJ}）};
+\node[box] (P) at (0,2.6) {局所ポテンシャル $\omega=i\partial\dbar\varphi$\\（命題~\ref{B:prop:potential}）};
+\node[box] (R) at (0,-2.6) {Ricci 形式 $\rho=i\tr F$、$[\rho]=2\pi c_1(X)$\\（命題~\ref{B:prop:ricci}）};
+\draw[eq] (K) -- (C);
+\draw[eq] (K) -- (N);
+\draw[eq] (K) -- (L);
+\draw[eq] (K) -- (J);
+\draw[eq] (K) -- (P);
+\draw[imp] (K) -- (R);
+\end{tikzpicture}
+\caption{Kähler 条件の言い換え（青の両矢印）と、Kähler 計量から従う Ricci 形式の公式（橙の矢印）。どの言い換えも「$g$ の 1 階微分が正則座標で消せる」ことの別の表現である。}
+\label{B:fig:kahler}
+\end{figure}
+
+\subsection{Ricci 形式と第1 Chern 類}\label{B:ss:ricci}
+Riemann 曲率 $R(X,Y)Z$（基礎1 §8.9 の符号）に対し、\emph{Ricci 曲率}を $\Ric(Y,Z):=\tr\bigl(X\mapsto R(X,Y)Z\bigr)$ で定める（対称テンソル。単位球面 $S^2$ では $\Ric=g$）。Kähler 多様体では $\Ric$ も $J$ 不変で、$\omega=g(J\cdot,\cdot)$ にならって \emph{Ricci 形式} $\rho(u,v):=\Ric(Ju,v)$ を定める。
+
+\begin{prop}[Ricci 形式は $K_X^{-1}$ の曲率]\label{B:prop:ricci}\tP\
+$(X,g)$ を Kähler 多様体、$F$ を $T^{1,0}X$ の Chern 曲率とする。正則座標で
+\[
+\Ric_{j\bar k}:=\Ric(\partial_j,\partial_{\bar k})=-\partial_j\partial_{\bar k}\log\det(g_{l\bar m}),\]\[
+\rho=i\,\Ric_{j\bar k}\,\dd z^j\wedge\dd\bar z^k=-i\,\partial\dbar\log\det(g_{l\bar m})=i\tr F .
+\]
+$\tr F$ は $K_X^{-1}=\det T^{1,0}X$（計量 $\det h$）の Chern 曲率なので、$\rho$ は閉な実 $(1,1)$ 形式で
+\[
+\frac{\rho}{2\pi}=c_1(K_X^{-1},\det h)=c_1(T^{1,0}X,h),\qquad[\rho]=2\pi\,c_1(X)\in H^2_{\mathrm{dR}}(X).
+\]
+\end{prop}
+\begin{proof}
+定理~\ref{B:thm:LC} より $R(X,Y)$ は $T^{1,0}X$ 上で $F(X,Y)$、$T^{0,1}X$ 上でその共役として働き、$F$ は $(1,1)$ 型（命題~\ref{B:prop:F11}）。$F^a{}_b=\dbar A^a{}_b=\partial_{\bar j}\Gamma^a{}_{cb}\,\dd\bar z^j\wedge\dd z^c$ なので $F^a{}_b(\partial_c,\partial_{\bar j})=-\partial_{\bar j}\Gamma^a{}_{cb}$。Kähler 条件で $\Gamma^a{}_{ca}=\Gamma^a{}_{ac}=g^{\bar da}\partial_cg_{a\bar d}=\partial_c\log\det(g_{l\bar m})$（行列式の微分 $\partial\log\det G=\tr(G^{-1}\partial G)$）。
+
+$\Ric$ を $\C$ 双線形に延ばす。実の自己準同型 $X\mapsto R(X,Y)Z$ の跡は、その $\C$ 線形な延長の $TX\otimes\C$ 上の跡に等しいので、$\Ric(\partial_j,\partial_{\bar k})$ の跡は $TX\otimes\C$ の基底 $\{\partial_a,\partial_{\bar a}\}$（双対基底 $\{\dd z^a,\dd\bar z^a\}$ で成分 $[\cdot]^a$、$[\cdot]^{\bar a}$ をとる）でとってよい。$R$ は実の作用素の延長なので $R(\bar X,\bar Y)\bar W=\overline{R(X,Y)W}$、また $[\overline W]^{\bar a}=\overline{W^a}$。$R(X,\partial_j)\partial_{\bar k}\in T^{0,1}X$ なので $\partial_a$ 成分はなく、
+\[
+\Ric(\partial_j,\partial_{\bar k})=\bigl[R(\partial_{\bar a},\partial_j)\partial_{\bar k}\bigr]^{\bar a}=\overline{\bigl[F(\partial_a,\partial_{\bar j})\partial_k\bigr]^a}=\overline{-\partial_{\bar j}\Gamma^a{}_{ak}}=-\partial_j\partial_{\bar k}\log\det(g_{l\bar m})
+\]
+（$\Gamma^a{}_{ak}=\Gamma^a{}_{ka}=\partial_k\log\det(g_{l\bar m})$ は Kähler 条件による。$\log\det$ は実関数なので $\overline{\partial_{\bar j}\partial_k\log\det}=\partial_j\partial_{\bar k}\log\det$）。同様に $\Ric(\partial_j,\partial_k)=0$（$R(\partial_a,\partial_j)=F(\partial_a,\partial_j)=0$）。$g$ と $\omega$ の関係（命題~\ref{A:prop:gjk}）と同じ代数で $\rho=i\,\Ric_{j\bar k}\dd z^j\wedge\dd\bar z^k=-i\partial\dbar\log\det(g_{l\bar m})$。一方 $\det T^{1,0}X$ の枠 $\partial_1\wedge\cdots\wedge\partial_n$ での計量は $\det(g_{l\bar m})$ なので、その Chern 曲率は \eqref{B:eq:Fline} より $\dbar\partial\log\det(g_{l\bar m})$。これは $\tr F$（基礎1 §8.8 の表）に等しく、$i\tr F=-i\partial\dbar\log\det(g_{l\bar m})=\rho$。最後の主張は Chern--Weil（基礎1 §10.2）による。
+\end{proof}
+
+\begin{ex}[$\CP^n$ は Kähler--Einstein]\label{B:ex:KE}
+$\omega_{\FS}$ について $\rho=2\pi(n+1)\,\omega_{\FS}$、すなわち $\Ric=2\pi(n+1)\,g_{\FS}$（問~\ref{pr:B_Ric}）。したがって $c_1(\CP^n)=(n+1)[\omega_{\FS}]=c_1(\cO(n+1))$ で、§5 の $K^{-1}_{\CP^n}\cong\cO(n+1)$（命題~\ref{B:prop:KPn}）と、曲率の側から整合する。$\rho=\lambda\omega$（$\lambda$ は定数）をみたす Kähler 計量を \emph{Kähler--Einstein 計量}という。複素トーラスの平坦計量は $\rho=0$。
+\end{ex}
+
+\begin{ex}[定曲率の 3 つのモデル]\label{B:ex:models}
+Riemann 面の計量 $\omega=i\lambda\,\dd z\wedge\dd\bar z$ の Gauss 曲率は $K=-\lambda^{-1}\partial_z\partial_{\bar z}\log\lambda$（問~\ref{pr:B_RS}）。
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+& $\lambda=g_{1\bar1}$ & $K$ & 全面積 \\
+\midrule
+$\CP^1$（Fubini--Study） & $\dfrac1{2\pi(1+|z|^2)^2}$ & $4\pi$ & $1$ \\[2mm]
+$\C$、$\C/\Lambda$（平坦） & $\dfrac12$ & $0$ & $\infty$、$\Im\tau$ \\[2mm]
+単位円板 $\{|z|<1\}$（Poincaré） & $\dfrac1{(1-|z|^2)^2}$ & $-2$ & $\infty$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+（円板では $\partial\dbar\log(1-|z|^2)^{-2}=\frac{2\,\dd z\wedge\dd\bar z}{(1-|z|^2)^2}$ から $K=-2$。）すべての Riemann 面はこの 3 つのどれかを普遍被覆にもつ（一意化定理）\tC。三種の神器1 では、種数 $g\ge2$ の曲線が円板の商として負曲率の計量をもつことを使う。
+\end{ex}
+
+\paragraph{Calabi--Yau への予告。}コンパクト Kähler 多様体 $X$ で $c_1(X)=0\in H^2(X;\R)$ なら、各 Kähler 類 $[\omega]$ に Ricci 平坦（$\rho=0$）な Kähler 計量がただ 1 つ存在する（Calabi 予想、Yau の定理）\tC。局所ポテンシャルを使うと、これは $\varphi$ についての複素 Monge--Ampère 方程式 $(\omega+i\partial\dbar\varphi)^n=\mathrm e^f\omega^n$ になる。$K_X$ が自明な例は、楕円曲線、$\CP^3$ の 4 次曲面（K3 曲面）、$\CP^4$ の 5 次超曲面など（例~\ref{B:ex:hypersurf}）。
+
+\subsection{後の巻への予告}\label{B:ss:preview}
+\begin{itemize}
+\item \emph{Hodge 理論（基礎4）。}コンパクト Kähler 多様体では $\Delta_\dd=2\Delta_{\dbar}$ が成り立ち、$H^k(X;\C)=\bigoplus_{p+q=k}H^{p,q}(X)$、$\overline{H^{p,q}}=H^{q,p}$（Hodge 分解）。奇数次 Betti 数は偶数。証明の鍵は Kähler 恒等式で、命題~\ref{B:prop:kcoord} により $\C^n$ の計算に帰着する。
+\item \emph{Lefschetz（三種の神器2）。}$L=\omega\wedge$ による $H^{n-k}\to H^{n+k}$ が同型（強 Lefschetz）。命題~\ref{B:prop:betti} はその最も弱い影。
+\item \emph{Kodaira（三種の神器2）。}正の直線束（§6.5）についての消滅定理と埋め込み定理。「Kähler で $[\omega]$ が整数類 $\iff$ 射影的」。
+\item \emph{一般化幾何。}複素構造は一般化複素構造の特別な場合、Kähler 構造は一般化 Kähler 構造の特別な場合として現れる。正則 Poisson 構造 $\sigma\in H^0(X,\Lambda^2T^{1,0}X)$ は、§5 の正則ベクトル束 $\Lambda^2T^{1,0}X$ の正則切断である。
+\end{itemize}
+
+\subsection*{§7 のつまずきやすい点}
+\begin{itemize}
+\item \emph{$g_{j\bar k}$ の係数。}本巻は $\omega=i\,g_{j\bar k}\dd z^j\wedge\dd\bar z^k$、$g_{j\bar k}=g_{\C}(\partial_j,\partial_{\bar k})$ で、$\C^n$ の標準計量は $g_{j\bar k}=\frac12\delta_{j\bar k}$。$\omega=\frac i2h_{j\bar k}\dd z^j\wedge\dd\bar z^k$（$h_{j\bar k}=2g_{j\bar k}$）と書く文献も多い。定数倍は Christoffel 記号にも $\rho$ にも影響しない。
+\item \emph{「Kähler」は計量の性質、「Kähler 型」は多様体の性質。}Riemann 面ではすべての Hermite 計量が Kähler。Hopf 曲面にはどの Hermite 計量も Kähler でない。
+\item \emph{局所ポテンシャルは局所的。}コンパクトなら大域的な $\varphi$ はない（$[\omega]\ne0$）。
+\item \emph{Ricci 形式の符号。}$\rho=-i\partial\dbar\log\det g$。$\CP^n$ では正（$c_1>0$）、平坦トーラスでは $0$。
+\end{itemize}
+
+\begin{keybox}{§7 の要点}
+\begin{itemize}
+\item Kähler $\iff\dd\omega=0\iff\partial_lg_{j\bar k}=\partial_jg_{l\bar k}\iff$ 局所的に $\omega=i\partial\dbar\varphi\iff$ 2 次まで標準的な正則座標 $\iff\nabla^{\mathrm{LC}}=\nabla^{\mathrm{Ch}}\iff\nabla J=0$。
+\item 例は $\C^n$、トーラス、Riemann 面、$(\CP^n,\omega_{\FS})$ とその複素部分多様体（射影多様体）。非例は Hopf 曲面（$b_2=0$）。
+\item Christoffel 記号は $\Gamma^a{}_{cb}=g^{\bar da}\partial_cg_{b\bar d}$（とその共役）だけ。
+\item Ricci 形式 $\rho=-i\partial\dbar\log\det g=i\tr F$、$[\rho]=2\pi c_1(X)$。$\CP^n$ では $\rho=2\pi(n+1)\omega_{\FS}$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§7 の問題}
+\begin{probl}{★基本}{B_kahler}
+$\C^2$ の原点の近くで、$|f|$ が小さい滑らかな関数 $f$ に対し
+\[
+\omega_f=i\bigl(\dd z^1\wedge\dd\bar z^1+\dd z^2\wedge\dd\bar z^2+f\,\dd z^1\wedge\dd\bar z^2+\bar f\,\dd z^2\wedge\dd\bar z^1\bigr)
+\]
+を考える（$|f|<1$ で正定値）。(a) 命題~\ref{B:prop:kahlercoord} を使って、$\omega_f$ が Kähler であるための条件を $f$ の微分で書け。(b) $f=\varepsilon z^1$ と $f=\varepsilon z^2$（$\varepsilon\in\C$ は小さな定数）のどちらが Kähler か。(c) Kähler である方について、Kähler ポテンシャル $\varphi$（$\omega_f=i\partial\dbar\varphi$）を 1 つ求めよ。
+\end{probl}
+
+\begin{probl}{標準}{B_pot}
+(a) コンパクト Kähler 多様体 $(X,\omega)$ 上で、$\omega=i\partial\dbar\varphi$ をみたす大域的な実関数 $\varphi$ は存在しないことを示せ。（$i\partial\dbar\varphi=\dd(i\dbar\varphi)$ を確かめ、命題~\ref{B:prop:betti} を使う。）(b) 複素トーラス $\C^n/\Lambda$ の標準 Kähler 形式について、局所ポテンシャル $\frac12|z|^2$ が商に降りないことを、$z\mapsto z+\lambda$（$\lambda\in\Lambda$）で $\frac12|z|^2$ がどれだけ変わるかを計算して確かめ、その差が多重調和であることを示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_RS}
+Riemann 面上の Hermite 計量を局所座標 $z$ で $\omega=i\lambda\,\dd z\wedge\dd\bar z$（$\lambda=g_{1\bar1}>0$）と書く。(a) Christoffel 記号 $\Gamma^1{}_{11}$ と Ricci 形式 $\rho$ を $\lambda$ で表せ。(b) 曲面では $\Ric=K\,g$（$K$ は Gauss 曲率）なので $\rho=K\omega$ である。$K=-\lambda^{-1}\partial_z\partial_{\bar z}\log\lambda$ を導け。(c) $\CP^1$ の Fubini--Study 計量（$\lambda=\frac1{2\pi(1+|z|^2)^2}$）について $K$ を求め、面積 $\int\omega=1$ と合わせて Gauss--Bonnet $\int_{\CP^1}K\omega=2\pi\chi(S^2)$ を確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{B_Ric}
+$(\CP^n,\omega_{\FS})$ について、(a) 問~\ref{pr:B_vol}(a) の $\det(g_{j\bar k})$ を使って $\rho=2\pi(n+1)\,\omega_{\FS}$ を示せ。(b) これから $\int_{\CP^1}c_1(T^{1,0}\CP^1)=2$（$n=1$）を導き、基礎1 §10.4 の Gauss--Bonnet と整合することを確かめよ。(c) $c_1(\CP^n)=(n+1)[\omega_{\FS}]$ が、$K_{\CP^n}^{-1}\cong\cO(n+1)$（命題~\ref{B:prop:KPn}）と定理~\ref{B:thm:intO1} の $c_1(\cO(k),h_{\FS})=k\,\omega_{\FS}$ から得られるものと一致することを確かめよ。
+\end{probl}

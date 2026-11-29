@@ -1,0 +1,1077 @@
+%==================================================
+% 基礎 第2巻　担当 A：§1〜§4
+%==================================================
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{複素線形代数の続き}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+この節は\emph{1 点での線形代数}だけを扱う。§3 以降では、ここで述べることを複素多様体の各点の接空間に適用する。
+\begin{enumerate}[leftmargin=2em]
+\item $V\otimes\C=V^{1,0}\oplus V^{0,1}$ と、座標で書いた基底 $\partial_j,\partial_{\bar j}$、双対基底 $\dd z^j,\dd\bar z^j$（基礎1 §1.5 の復習）。
+\item $k$ 形式の型への分解 $\Lambda^k=\bigoplus_{p+q=k}\Lambda^{p,q}$。
+\item Riemann 計量 $g$、複素構造 $J$、2 形式 $\omega$ の三つ組。どれか 2 つで残りが決まる。成分では $\omega=i\,g_{j\bar k}\,\dd z^j\wedge\dd\bar z^k$。
+\item 正定値 $(1,1)$ 形式は、$J$ と両立する計量と同じものである。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{復習：$V^{1,0}$、$V^{0,1}$ と座標}\label{A:ss:review}
+$V$ を実ベクトル空間、$J:V\to V$ を複素構造（$J^2=-1$）とする。基礎1 §1.5 で見たように、$J$ を $V_{\C}=V\otimes\C$ に $\C$ 線形に延ばすと
+\[
+V_{\C}=V^{1,0}\oplus V^{0,1},\qquad V^{1,0}=\{w:Jw=iw\},\quad V^{0,1}=\{w:Jw=-iw\}=\overline{V^{1,0}}
+\]
+と固有空間に分かれ、$v\mapsto v^{1,0}:=\frac12(v-iJv)$ は $(V,J)$ から $V^{1,0}$ への $\C$ 線形同型である。双対側も $V^*_{\C}=\Lambda^{1,0}\oplus\Lambda^{0,1}$、$\Lambda^{1,0}=\{\xi:\xi\circ J=i\xi\}$ と分かれる。
+
+\paragraph{座標で書く。}$V=\R^{2n}$ に座標 $(x^1,y^1,\dots,x^n,y^n)$ をとり、$J\partial_{x^j}=\partial_{y^j}$、$J\partial_{y^j}=-\partial_{x^j}$ とする（$\C^n$ の $i$ 倍）。$z^j=x^j+iy^j$ とおき
+\begin{equation}\label{A:eq:dz}
+\partial_j:=\frac12\bigl(\partial_{x^j}-i\,\partial_{y^j}\bigr),\quad
+\partial_{\bar j}:=\frac12\bigl(\partial_{x^j}+i\,\partial_{y^j}\bigr),\qquad
+\dd z^j:=\dd x^j+i\,\dd y^j,\quad \dd\bar z^j:=\dd x^j-i\,\dd y^j
+\end{equation}
+と定める。添字の位置は基礎1 の規約どおり：座標 $z^j$ と $\dd z^j$ は上付き、$\partial_j$ は下付き。共役の側も $\bar z^j$、$\dd\bar z^j$ は上付き、$\partial_{\bar j}$ は下付きで、和は「上の $j$ と下の $j$」「上の $\bar j$ と下の $\bar j$」の組についてとる。直接の計算で次が分かる。
+\begin{equation}\label{A:eq:basis}
+\begin{gathered}
+J\partial_j=i\,\partial_j,\qquad J\partial_{\bar j}=-i\,\partial_{\bar j},\\
+\dd z^j(\partial_k)=\delta^j{}_k,\quad \dd z^j(\partial_{\bar k})=0,\quad \dd\bar z^j(\partial_{\bar k})=\delta^j{}_k,\quad \dd\bar z^j(\partial_k)=0 .
+\end{gathered}
+\end{equation}
+たとえば $J\partial_j=\frac12(\partial_{y^j}+i\,\partial_{x^j})=i\cdot\frac12(\partial_{x^j}-i\,\partial_{y^j})$。したがって $\{\partial_j\}$ は $V^{1,0}$ の基底、$\{\partial_{\bar j}\}$ は $V^{0,1}$ の基底、$\{\dd z^j\}$ は $\Lambda^{1,0}$ の基底、$\{\dd\bar z^j\}$ は $\Lambda^{0,1}$ の基底である。逆に解くと
+\[
+\partial_{x^j}=\partial_j+\partial_{\bar j},\quad \partial_{y^j}=i\,(\partial_j-\partial_{\bar j}),\qquad
+\dd x^j=\tfrac12(\dd z^j+\dd\bar z^j),\quad \dd y^j=\tfrac1{2i}(\dd z^j-\dd\bar z^j).
+\]
+
+\paragraph{実ベクトルの成分。}実ベクトル $v=a^j\partial_{x^j}+b^j\partial_{y^j}$ は
+\begin{equation}\label{A:eq:vcomp}
+v=v^j\partial_j+v^{\bar j}\partial_{\bar j},\qquad v^j:=\dd z^j(v)=a^j+ib^j,\quad v^{\bar j}:=\overline{v^j}
+\end{equation}
+と書ける。$v^{1,0}=v^j\partial_j$ で、$Jv=iv^j\partial_j-iv^{\bar j}\partial_{\bar j}$ だから $Jv$ の成分は $iv^j$。つまり $v\mapsto(v^1,\dots,v^n)$ が $(V,J)\cong\C^n$ を与える。以後、この同一視を断りなく使う。
+
+\paragraph{$\C$ 線形写像の行列式。}実線形写像 $A:V\to V$ が $AJ=JA$ を満たすことは、$A$ が $(V,J)$ 上の $\C$ 線形写像であることと同じである。
+
+\begin{lem}\label{A:lem:detR}\tP\
+$AJ=JA$ のとき、$A$ を $\C$ 線形写像と見た行列式を $\det_{\C}A$ とすると、$\det_{\R}A=|\det_{\C}A|^2\ge0$。
+\end{lem}
+\begin{proof}
+$A$ の $\C$ 線形な延長は $V^{1,0}$ と $V^{0,1}$ を保つ（$J$ と可換だから固有空間を保つ）。基底 $\partial_k$ で $A\partial_k=M^j{}_k\partial_j$ と書くと、複素共役をとって $A\partial_{\bar k}=\overline{M^j{}_k}\,\partial_{\bar j}$（$A$ は実だから共役と可換）。$M=(M^j{}_k)$ は $\det_{\C}A$ を与える行列そのものである（\eqref{A:eq:vcomp} の同一視で）。実行列式は複素化した写像の行列式に等しいので、$\det_{\R}A=\det\begin{psmallmatrix}M&0\\0&\overline M\end{psmallmatrix}=\det M\cdot\overline{\det M}$。
+\end{proof}
+
+\subsection{$k$ 形式の型：$\Lambda^{p,q}$}\label{A:ss:pq}
+\begin{defn}
+$\Lambda^{p,q}=\Lambda^{p,q}V^*$ を、$\Lambda^{1,0}$ の元 $p$ 個と $\Lambda^{0,1}$ の元 $q$ 個の外積 $\xi_1\wedge\dots\wedge\xi_p\wedge\bar\eta_1\wedge\dots\wedge\bar\eta_q$ が張る $\Lambda^{p+q}V^*_{\C}$ の部分空間とする。$\Lambda^{p,q}$ の元を \emph{$(p,q)$ 型}（type $(p,q)$）の形式という。
+\end{defn}
+多重添字 $I=(i_1<\dots<i_p)$ に対し $\dd z^I=\dd z^{i_1}\wedge\dots\wedge\dd z^{i_p}$、$\dd\bar z^J=\dd\bar z^{j_1}\wedge\dots\wedge\dd\bar z^{j_q}$ と書く。$(p,q)$ 形式は
+\[
+\alpha=\sideset{}{'}\sum_{|I|=p,\,|J|=q}\alpha_{I\bar J}\,\dd z^I\wedge\dd\bar z^J
+\]
+と一意に書ける（$\sum'$ は増加的な多重添字についての和。添字の位置は $\alpha_{I\bar J}$ が下、$\dd z^I$、$\dd\bar z^J$ が上でそろっている）。
+
+\begin{prop}\label{A:prop:pq}\tP\
+$\dim_{\R}V=2n$ とする。
+\begin{enumerate}
+\item $\Lambda^kV^*_{\C}=\bigoplus_{p+q=k}\Lambda^{p,q}$、$\dim_{\C}\Lambda^{p,q}=\binom np\binom nq$。
+\item $\overline{\Lambda^{p,q}}=\Lambda^{q,p}$、$\Lambda^{p,q}\wedge\Lambda^{p',q'}\subset\Lambda^{p+p',q+q'}$。
+\item 2 形式 $\beta\in\Lambda^2V^*_{\C}$ が $\Lambda^{1,1}$ に属することと、$J$ 不変 $\beta(Ju,Jv)=\beta(u,v)$ であることは同値。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) $\{\dd z^j,\dd\bar z^j\}$ は $V^*_{\C}$ の基底だから、それらから $k$ 個を選んだ外積全体が $\Lambda^kV^*_{\C}$ の基底になる。選んだもののうち $\dd z$ が $p$ 個、$\dd\bar z$ が $q$ 個のものが $\Lambda^{p,q}$ の基底で、その個数は $\binom np\binom nq$。
+(2) 1 次の場合 $\overline{\dd z^j}=\dd\bar z^j$ から従う。外積の主張は定義から明らか。
+(3) $J$ による引き戻し $J^*\beta=\beta(J\cdot,J\cdot)$ は外積と可換で、$J^*\dd z^j=\dd z^j\circ J=i\,\dd z^j$、$J^*\dd\bar z^j=-i\,\dd\bar z^j$。よって $J^*$ は $\Lambda^{2,0}$、$\Lambda^{1,1}$、$\Lambda^{0,2}$ にそれぞれ $i^2=-1$、$i(-i)=1$、$(-i)^2=-1$ 倍で働く。$J$ 不変 $\iff$ 固有値 $1$ の部分 $\iff$ $\Lambda^{1,1}$。
+\end{proof}
+
+射影 $\pi^{p,q}:\Lambda^k V^*_\C\to\Lambda^{p,q}$ を $\alpha^{p,q}:=\pi^{p,q}\alpha$ と書く。$\overline\alpha=\alpha$ となる形式を\emph{実}形式という。実 2 形式 $\beta$ では $\beta^{0,2}=\overline{\beta^{2,0}}$ で、$\beta^{1,1}$ は実。
+
+\begin{ex}[$n=1$]\label{A:ex:n1}
+$\Lambda^{1,1}$ は $\dd z\wedge\dd\bar z$ で張られ、
+\begin{equation}\label{A:eq:dzdzbar}
+\dd z\wedge\dd\bar z=(\dd x+i\,\dd y)\wedge(\dd x-i\,\dd y)=-2i\,\dd x\wedge\dd y,\qquad\text{すなわち}\qquad \frac i2\,\dd z\wedge\dd\bar z=\dd x\wedge\dd y .
+\end{equation}
+$n$ 変数では 2 形式どうしは可換なので、これを $n$ 個かけて
+\begin{equation}\label{A:eq:volform}
+\Bigl(\frac i2\Bigr)^n\dd z^1\wedge\dd\bar z^1\wedge\dots\wedge\dd z^n\wedge\dd\bar z^n=\dd x^1\wedge\dd y^1\wedge\dots\wedge\dd x^n\wedge\dd y^n .
+\end{equation}
+右辺を $\C^n$ の\emph{複素向き}の標準体積形式 $\vol_0$ とする。$\Lambda^{n,0}$ は 1 次元で $\Omega:=\dd z^1\wedge\dots\wedge\dd z^n$ が張る（問~\ref{pr:A_Omega} で $i^{n^2}\,\Omega\wedge\overline\Omega=2^n\vol_0$ を示す）。
+\end{ex}
+
+\begin{ex}[$n=2$ の基底]\label{A:ex:n2}
+$\dim_{\R}V=4$ のとき、$\Lambda^kV^*_{\C}$ の型への分解と基底は次のとおり。次元を菱形に並べると $1;\,2,2;\,1,4,1;\,2,2;\,1$ で、各段の和が $\binom4k$ になる（図~\ref{A:fig:diamond} の配置と同じ）。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$k$ & 型 & 基底 \\
+\midrule
+1 & $(1,0)$、$(0,1)$ & $\dd z^1,\dd z^2$\quad／\quad$\dd\bar z^1,\dd\bar z^2$ \\
+2 & $(2,0)$、$(1,1)$、$(0,2)$ & $\dd z^1\wedge\dd z^2$\quad／\quad$\dd z^j\wedge\dd\bar z^k$（4 個）\quad／\quad$\dd\bar z^1\wedge\dd\bar z^2$ \\
+3 & $(2,1)$、$(1,2)$ & $\dd z^1\wedge\dd z^2\wedge\dd\bar z^k$\quad／\quad$\dd z^j\wedge\dd\bar z^1\wedge\dd\bar z^2$ \\
+4 & $(2,2)$ & $\dd z^1\wedge\dd z^2\wedge\dd\bar z^1\wedge\dd\bar z^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+たとえば実 2 形式 $\dd x^1\wedge\dd x^2$ は $\frac14(\dd z^1+\dd\bar z^1)\wedge(\dd z^2+\dd\bar z^2)$ で、$(2,0)$、$(1,1)$、$(0,2)$ の成分をすべてもつ。他方 $\dd x^1\wedge\dd y^1=\frac i2\dd z^1\wedge\dd\bar z^1$ は純粋に $(1,1)$ 型である。
+\end{ex}
+
+\subsection{Hermite 内積と $(g,J,\omega)$ の三つ組}\label{A:ss:triple}
+\begin{defn}
+内積 $g$ が $J$ と\emph{両立する}（compatible）とは $g(Ju,Jv)=g(u,v)$ が成り立つこと。このとき $\omega(u,v):=g(Ju,v)$ を $(g,J)$ の \emph{基本 2 形式}（fundamental form）という（基礎1 §1.5 と同じ符号）。
+\end{defn}
+
+\begin{prop}[三つ組]\label{A:prop:triple}\tP\
+$V$ を偶数次元の実ベクトル空間とする。
+\begin{enumerate}
+\item $g$ が $J$ と両立すれば、$\omega=g(J\cdot,\cdot)$ は $J$ 不変な非退化 2 形式で、$\omega(v,Jv)=g(v,v)>0$（$v\ne0$）。
+\item 逆に、$J$ 不変な 2 形式 $\omega$ が $\omega(v,Jv)>0$（$v\ne0$）を満たせば、$g(u,v):=\omega(u,Jv)$ は $J$ と両立する内積で、$\omega=g(J\cdot,\cdot)$。
+\item 内積 $g$ と非退化 2 形式 $\omega$ が与えられたとき、$g(Au,v)=\omega(u,v)$ で $A$ を定める。$A^2=-1$ ならば、$J:=A$ は $g$ と両立する複素構造で、$\omega=g(J\cdot,\cdot)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) 歪対称性、$J$ 不変性、正値性はそれぞれ
+\begin{align*}
+\omega(v,u)&=g(Jv,u)=g(J^2v,Ju)=-g(v,Ju)=-\omega(u,v),\\
+\omega(Ju,Jv)&=g(J^2u,Jv)=g(J^3u,J^2v)=g(Ju,v)=\omega(u,v),\\
+\omega(v,Jv)&=g(Jv,Jv)=g(v,v)
+\end{align*}
+から（2 行目は両立性を $J^2u$、$Jv$ に使った）。非退化は $\omega(v,Jv)>0$ から。
+
+(2) 対称性、正値性、両立性、$\omega=g(J\cdot,\cdot)$ はそれぞれ
+\begin{align*}
+g(v,u)&=\omega(v,Ju)=\omega(Jv,J^2u)=-\omega(Jv,u)=\omega(u,Jv)=g(u,v),\quad g(v,v)=\omega(v,Jv)>0,\\
+g(Ju,Jv)&=\omega(Ju,J^2v)=\omega(u,Jv)=g(u,v),\quad g(Ju,v)=\omega(Ju,Jv)=\omega(u,v).
+\end{align*}
+
+(3) $g(Ju,Jv)=\omega(u,Jv)=-\omega(Jv,u)=-g(J^2v,u)=g(v,u)$ で両立。$\omega=g(J\cdot,\cdot)$ は $A$ の定義そのもの。
+\end{proof}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  nd/.style={draw,rounded corners=2pt,fill=blue!5,minimum width=11mm,minimum height=7mm,font=\small}]
+\node[nd] (J) at (0,2.7) {$J$};
+\node[nd] (g) at (-3.2,0) {$g$};
+\node[nd] (w) at (3.2,0) {$\omega$};
+\draw[thick] (g) -- (J) node[pos=0.5,above left=1pt and 2pt,font=\footnotesize,align=right] {$g,J$ から\\$\omega=g(J\cdot,\cdot)$};
+\draw[thick] (J) -- (w) node[pos=0.5,above right=1pt and 2pt,font=\footnotesize,align=left] {$J,\omega$ から\\$g=\omega(\cdot,J\cdot)$};
+\draw[thick] (g) -- (w) node[pos=0.5,below=4pt,font=\footnotesize,align=center] {$g,\omega$ から $J$：$g(Ju,v)=\omega(u,v)$\\（$J^2=-1$ のとき）};
+\node[font=\footnotesize,align=center] at (0,0.95) {両立条件\\$g(J\cdot,J\cdot)=g$};
+\end{tikzpicture}
+\caption{$(g,J,\omega)$ の三つ組（命題~\ref{A:prop:triple}）。辺の両端の 2 つを与えると、向かいの頂点が決まる。}
+\label{A:fig:triple}
+\end{figure}
+
+\paragraph{Hermite 内積。}基礎1 §1.5 のとおり、$h:=g-i\,\omega$ は $(V,J)$ 上の Hermite 内積で、第1成分について $\C$ 線形（$h(Ju,v)=i\,h(u,v)$）である。これを成分で書くために、$g$ を $V_{\C}$ 上の $\C$ \emph{双線形}形式 $g_{\C}$ に延ばす。
+
+\begin{lem}[ユニタリ基底]\label{A:lem:unitary}\tP\
+$g$ が $J$ と両立すれば、$(V,J)$ の $\C$ 基底 $e_1,\dots,e_n$ で $h(e_j,e_k)=\delta_{jk}$ となるものがある。このとき $e_1,Je_1,\dots,e_n,Je_n$ は $g$ の正規直交基底で、その双対基底を $\epsilon^1,\dots,\epsilon^{2n}$ とすると $\omega=\sum_{j=1}^n\epsilon^{2j-1}\wedge\epsilon^{2j}$。
+\end{lem}
+\begin{proof}
+$h$ は正定値 Hermite 内積なので、Gram--Schmidt でユニタリ基底がとれる。$h=g-i\omega$ の実部を見ると $g(e_j,e_k)=\delta_{jk}$。$h(Je_j,e_k)=i\,h(e_j,e_k)$ の実部から $g(Je_j,e_k)=0$、$g(Je_j,Je_k)=g(e_j,e_k)=\delta_{jk}$。よって $\{e_j,Je_j\}$ は正規直交。$\omega(e_j,Je_k)=g(Je_j,Je_k)=\delta_{jk}$、$\omega(e_j,e_k)=g(Je_j,e_k)=0$、$\omega(Je_j,Je_k)=\omega(e_j,e_k)=0$ なので主張の式を得る。
+\end{proof}
+ここでの $h(e_j,e_k)=\delta_{jk}$ や $\sum_j$ は「正規直交基底の番号」で、和の規約は使っていない。この基底で座標をとれば、$g$、$J$、$\omega$ は同時に $\C^n$ の標準形（例~\ref{A:ex:std}）になる。
+
+\begin{prop}\label{A:prop:gjk}\tP\
+$g$ を $J$ と両立する内積とし、
+\[
+g_{j\bar k}:=g_{\C}(\partial_j,\partial_{\bar k})
+\]
+とおく。
+\begin{enumerate}
+\item $g_{\C}(\partial_j,\partial_k)=0=g_{\C}(\partial_{\bar j},\partial_{\bar k})$、$\overline{g_{j\bar k}}=g_{k\bar j}$、行列 $(g_{j\bar k})$ は正定値 Hermite 行列。
+\item $g=g_{j\bar k}\bigl(\dd z^j\otimes\dd\bar z^k+\dd\bar z^k\otimes\dd z^j\bigr)$、\quad $\omega=i\,g_{j\bar k}\,\dd z^j\wedge\dd\bar z^k$。
+\item $h(v,w)=2\,g_{j\bar k}\,v^jw^{\bar k}$（成分は \eqref{A:eq:vcomp}）。また $V^{1,0}$ 上の Hermite 内積 $H(\xi,\eta):=g_{\C}(\xi,\bar\eta)$ について $H(\partial_j,\partial_k)=g_{j\bar k}$、$H(v^{1,0},w^{1,0})=\frac12h(v,w)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) $g_{\C}$ も $g_{\C}(J\xi,J\eta)=g_{\C}(\xi,\eta)$ を満たす。$\xi,\eta\in V^{1,0}$ なら左辺は $i^2g_{\C}(\xi,\eta)$ なので $g_{\C}(\xi,\eta)=0$。$g$ は実なので $\overline{g_{\C}(\xi,\eta)}=g_{\C}(\bar\xi,\bar\eta)$、よって $\overline{g_{j\bar k}}=g_{\C}(\partial_{\bar j},\partial_k)=g_{k\bar j}$（対称性）。正定値性は (3) の $h(v,v)=2g_{j\bar k}v^jv^{\bar k}>0$ から。
+
+(2) 両辺を基底の組 $(\partial_j,\partial_{\bar k})$、$(\partial_j,\partial_k)$ などに代入して比べる。たとえば
+\[
+\omega(\partial_j,\partial_{\bar k})=g_{\C}(J\partial_j,\partial_{\bar k})=i\,g_{j\bar k},\qquad
+(i\,g_{a\bar b}\,\dd z^a\wedge\dd\bar z^b)(\partial_j,\partial_{\bar k})=i\,g_{a\bar b}\,\delta^a{}_j\,\delta^b{}_k=i\,g_{j\bar k}.
+\]
+$\omega(\partial_j,\partial_k)=i\,g_{\C}(\partial_j,\partial_k)=0$ は右辺とも一致する。$g$ の式も同様。
+
+(3) $v=v^j\partial_j+v^{\bar j}\partial_{\bar j}$ などを (2) に代入し、$\overline{g_{j\bar k}v^jw^{\bar k}}=g_{k\bar j}v^{\bar j}w^k$ を使うと
+\[
+\begin{aligned}
+g(v,w)&=g_{j\bar k}(v^jw^{\bar k}+v^{\bar k}w^j)=2\Re(g_{j\bar k}v^jw^{\bar k}),\\
+\omega(v,w)&=i\,g_{j\bar k}(v^jw^{\bar k}-v^{\bar k}w^j)=-2\Im(g_{j\bar k}v^jw^{\bar k}).
+\end{aligned}
+\]
+よって $h=g-i\omega=2g_{j\bar k}v^jw^{\bar k}$。最後の式は $H(v^{1,0},w^{1,0})=g_{\C}(v^j\partial_j,w^{\bar k}\partial_{\bar k})=g_{j\bar k}v^jw^{\bar k}$ から。
+\end{proof}
+
+\begin{ex}[$\C^n$ の標準計量]\label{A:ex:std}
+$g$ を $(x^j,y^j)$ の標準内積とすると、$g_{j\bar k}=g_{\C}(\partial_j,\partial_{\bar k})=\frac14\bigl(g(\partial_{x^j},\partial_{x^k})+g(\partial_{y^j},\partial_{y^k})\bigr)=\frac12\delta_{j\bar k}$。ここで $\delta_{j\bar k}$ は $j=k$ のとき 1、それ以外で 0（$\C^n$ の標準 Hermite 内積の成分）。したがって
+\[
+\omega_0=\frac i2\,\delta_{j\bar k}\,\dd z^j\wedge\dd\bar z^k=\sum_j\dd x^j\wedge\dd y^j,\qquad h(v,w)=\delta_{j\bar k}\,v^jw^{\bar k}=\sum_jv^j\overline{w^j}.
+\]
+$|z|^2=\delta_{j\bar k}z^j\bar z^k$ とも書ける。
+\end{ex}
+
+\begin{rem}[係数 $\frac12$ に注意]\label{A:rem:half}
+$H(\partial_j,\partial_k)=g_{j\bar k}$ と $h(\partial_{x^j},\partial_{x^k})$ は、標準計量でそれぞれ $\frac12\delta_{j\bar k}$ と $\delta_{jk}$ で、2 倍ずれる。$V^{1,0}$ 上の Hermite 内積を $H$ で入れるか、$(V,J)$ 上の $h$ を移して入れるかの違いである。本書では\emph{つねに} $g_{j\bar k}=g_{\C}(\partial_j,\partial_{\bar k})$ と $\omega=i\,g_{j\bar k}\dd z^j\wedge\dd\bar z^k$ を使う。他書と比べるときは、標準計量で $\omega_0=\sum\dd x^j\wedge\dd y^j$ になるかどうかで係数を合わせるとよい（$\frac i2h_{j\bar k}\dd z^j\wedge\dd\bar z^k$ と書く本では $h_{j\bar k}=2g_{j\bar k}$）。
+\end{rem}
+
+\paragraph{ユニタリ群。}三つ組の対称性は群でも見える。$g$、$J$、$\omega$ を保つ線形変換の群はそれぞれ $\OO(2n)$、$\GL(n,\C)$、$\Sp(2n,\R)$ で、
+\[
+\U(n)=\OO(2n)\cap\GL(n,\C)=\GL(n,\C)\cap\Sp(2n,\R)=\Sp(2n,\R)\cap\OO(2n)
+\]
+（どの 2 つの共通部分も同じ。問~\ref{pr:A_triple}）。
+
+\subsection{正定値 $(1,1)$ 形式}\label{A:ss:positive}
+実 $(1,1)$ 形式 $\beta$ は $\beta=i\,\beta_{j\bar k}\,\dd z^j\wedge\dd\bar z^k$ と書ける（係数の前に $i$ を出す）。$\overline{\beta}=-i\,\overline{\beta_{j\bar k}}\,\dd\bar z^j\wedge\dd z^k=i\,\overline{\beta_{j\bar k}}\,\dd z^k\wedge\dd\bar z^j$ なので
+\[
+\beta\ \text{が実}\iff\overline{\beta_{j\bar k}}=\beta_{k\bar j}\iff(\beta_{j\bar k})\ \text{が Hermite 行列}.
+\]
+\begin{defn}
+実 $(1,1)$ 形式 $\beta$ が\emph{正}（positive）であるとは、$v\ne0$ に対し $\beta(v,Jv)>0$ となること。
+\end{defn}
+
+\begin{prop}\label{A:prop:positive}\tP\
+実 $(1,1)$ 形式 $\beta=i\,\beta_{j\bar k}\,\dd z^j\wedge\dd\bar z^k$ について次は同値。
+(a) $\beta$ は正。(b) $(\beta_{j\bar k})$ は正定値 Hermite 行列。(c) $g(u,v):=\beta(u,Jv)$ は $J$ と両立する内積で、その基本 2 形式が $\beta$。このとき $g_{j\bar k}=\beta_{j\bar k}$。
+\end{prop}
+\begin{proof}
+$Jv=iv^j\partial_j-iv^{\bar j}\partial_{\bar j}$ を使うと
+\[
+\beta(v,Jv)=i\,\beta_{j\bar k}\bigl(v^j\cdot(-iv^{\bar k})-v^{\bar k}\cdot(iv^j)\bigr)=2\,\beta_{j\bar k}v^jv^{\bar k},
+\]
+で (a)$\iff$(b)。$(1,1)$ 形式は $J$ 不変（命題~\ref{A:prop:pq}(3)）なので、命題~\ref{A:prop:triple}(2) から (a)$\iff$(c)。最後の主張は命題~\ref{A:prop:gjk}(2) と係数比較。
+\end{proof}
+つまり、\emph{正の $(1,1)$ 形式を与えることと、$J$ と両立する計量を与えることは同じ}である。§7（Kähler 多様体）では、この $\omega$ に $\dd\omega=0$ を課す。
+
+\begin{ex}\label{A:ex:posex}
+$n=1$ で $i\,\dd z\wedge\dd\bar z=2\,\dd x\wedge\dd y$ は正、$-i\,\dd z\wedge\dd\bar z$ は負。$n=2$ で $i(\dd z^1\wedge\dd\bar z^1-\dd z^2\wedge\dd\bar z^2)$ は正でも負でもない（行列 $\mathrm{diag}(1,-1)$）。$\dd z^1\wedge\dd z^2+\dd\bar z^1\wedge\dd\bar z^2$ は実だが $(1,1)$ 型でない（$J$ 不変でない）。
+\end{ex}
+
+\paragraph{半正の基本形。}$\xi\in\Lambda^{1,0}$ に対し $i\,\xi\wedge\bar\xi$ は実 $(1,1)$ 形式で、$\xi=\xi_j\dd z^j$ なら係数行列は $(\xi_j\overline{\xi_k})$（階数 1 の半正定値 Hermite 行列）。上の計算と同様に
+\[
+(i\,\xi\wedge\bar\xi)(v,Jv)=2\,|\xi(v)|^2\ge0 .
+\]
+Hermite 行列は対角化できるので、\emph{任意の実 $(1,1)$ 形式は $\sum_j\lambda_j\,i\,\xi^j\wedge\bar\xi^j$（$\lambda_j\in\R$、$\xi^j\in\Lambda^{1,0}$）の形に書ける}。正であることは、$\xi^j$ を基底にとって $\lambda_j>0$ がすべての $j$ で成り立つことと同じである。
+
+\begin{prop}[同時対角化とトレース]\label{A:prop:trace}\tP\
+$\omega=i\,g_{j\bar k}\dd z^j\wedge\dd\bar z^k$ を正の $(1,1)$ 形式、$\beta=i\,\beta_{j\bar k}\dd z^j\wedge\dd\bar z^k$ を実 $(1,1)$ 形式とする。
+\begin{enumerate}
+\item $\C$ 線形な座標の取り替えで、$g_{j\bar k}=\delta_{j\bar k}$ かつ $\beta_{j\bar k}=\lambda_j\delta_{j\bar k}$（$\lambda_j\in\R$、$j$ について和をとらない）とできる。$\lambda_j$ は行列 $(g^{\bar kj}\beta_{j\bar l})$ の固有値である。ここで $(g^{\bar kj})$ は $(g_{j\bar k})$ の逆行列（$g^{\bar kj}g_{j\bar l}=\delta^{\bar k}{}_{\bar l}$）。
+\item $n\,\beta\wedge\omega^{n-1}=(\tr_\omega\beta)\,\omega^n$、ただし $\tr_\omega\beta:=g^{\bar kj}\beta_{j\bar k}=\sum_j\lambda_j$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) $V^{1,0}$ 上の Hermite 内積 $H(\xi,\eta)=g_{\C}(\xi,\bar\eta)$（命題~\ref{A:prop:gjk}(3)）のユニタリ基底を Gram--Schmidt でとり、その双対基底を新しい $\dd z^j$ とすれば $g_{j\bar k}=H(\partial_j,\partial_k)=\delta_{j\bar k}$。$(\beta_{j\bar k})$ は Hermite 行列なので、ユニタリ行列で対角化すれば $g$ を保ったまま $\beta$ が対角になる。固有値は座標変換 $\beta\mapsto P^{\mathsf T}\beta\bar P$、$g\mapsto P^{\mathsf T}g\bar P$ で $g^{-1}\beta$ が相似変換されることから。
+(2) (1) の座標で $\theta^j:=i\,\dd z^j\wedge\dd\bar z^j$（和なし）とおくと、$\theta^j$ は可換で $\theta^j\wedge\theta^j=0$。$\omega=\sum_j\theta^j$ より $\omega^{n-1}=(n-1)!\sum_j\prod_{k\ne j}\theta^k$、$\omega^n=n!\prod_k\theta^k$。$\beta=\sum_j\lambda_j\theta^j$ をかけると $\beta\wedge\omega^{n-1}=(n-1)!\bigl(\sum_j\lambda_j\bigr)\prod_k\theta^k$（$\lambda_j$ は番号づけた固有値で、和は明記したものだけ）。両辺とも座標によらない量なので主張を得る。
+\end{proof}
+(2) は「$\beta$ の $\omega$ に関するトレース」を微分形式の言葉で書いたもので、§7 のスカラー曲率や、ゲージ理論の Hermite--Einstein 条件（$i\,\tr_\omega F$ が定数）で使う。
+
+\begin{rem}[$n=1$]
+$\dim_{\C}V=1$ では $\Lambda^2V^*_{\C}=\Lambda^{1,1}$ なので、すべての 2 形式が $(1,1)$ 型である。実 2 形式 $\beta=f\,\dd x\wedge\dd y$ が正であることは $f>0$、すなわち $\beta$ が複素向きと両立する面積形式であることと同じ。したがって、向きづけられた曲面上の「$J$ と両立する計量」と「面積形式」は（$J$ を固定すれば）同じものである。これが、後で「Riemann 面はつねに Kähler」となる理由である（§7）。
+\end{rem}
+
+\begin{prop}[体積]\label{A:prop:volume}\tP\
+$\omega=i\,g_{j\bar k}\,\dd z^j\wedge\dd\bar z^k$ を正の $(1,1)$ 形式、$g$ を対応する計量とすると
+\[
+\frac{\omega^n}{n!}=2^n\det(g_{j\bar k})\,\vol_0=\vol_g .
+\]
+ここで $\vol_0$ は \eqref{A:eq:volform}、$\vol_g$ は $g$ と複素向きから決まる体積形式（基礎1 §6.1）。
+\end{prop}
+\begin{proof}
+2 形式 $\theta^{j\bar k}:=\dd z^j\wedge\dd\bar z^k$ は互いに可換。$\omega^n=i^n\sum g_{j_1\bar k_1}\cdots g_{j_n\bar k_n}\theta^{j_1\bar k_1}\wedge\dots\wedge\theta^{j_n\bar k_n}$ で、0 でない項は $(j_1,\dots,j_n)$ も $(k_1,\dots,k_n)$ も $(1,\dots,n)$ の並べ替えのものだけ。$\dd z$ を $\dd z^1,\dots,\dd z^n$ の順に並べ直し（$\theta$ どうしは可換なので $j$ を並べ替えても符号は出ない）、次に $\dd\bar z$ を並べ直すと符号 $\sgn(\sigma)$ が出て、$\omega^n=i^n\,n!\det(g_{j\bar k})\,\theta^{1\bar1}\wedge\dots\wedge\theta^{n\bar n}$。\eqref{A:eq:volform} より $\theta^{1\bar1}\wedge\dots\wedge\theta^{n\bar n}=(-2i)^n\vol_0$ で、$i^n(-2i)^n=2^n$。
+後半：補題~\ref{A:lem:unitary} の基底で座標を $\C$ 線形に取り替えると $g_{j\bar k}=\frac12\delta_{j\bar k}$ にでき、このとき $g$ は新しい実座標の標準内積で、$\omega^n/n!=\vol_0=\vol_g$。$\omega^n/n!$ と $\vol_g$ はどちらも座標のとり方によらない（新しい座標も複素向きを定める：補題~\ref{A:lem:detR}）ので、一般に $\omega^n/n!=\vol_g$。
+\end{proof}
+
+\subsection*{§1 のつまずきやすい点}
+\begin{itemize}
+\item $\partial_j=\frac12(\partial_{x^j}-i\partial_{y^j})$ には $\frac12$ が付くが、$\dd z^j=\dd x^j+i\dd y^j$ には付かない。そのおかげで $\dd z^j(\partial_k)=\delta^j{}_k$。
+\item $\Lambda^{1,0}$ の元は $\xi\circ J=i\xi$ を満たす「$\C$ 線形な」1 形式で、$V^{0,1}$ 上で 0 になる。
+\item $\omega=i\,g_{j\bar k}\dd z^j\wedge\dd\bar z^k$ の係数は「$i$ を前に出す」と覚える。標準計量で $g_{j\bar k}=\frac12\delta_{j\bar k}$（注意~\ref{A:rem:half}）。
+\item 実 $(1,1)$ 形式の係数行列は Hermite 行列で、正の $(1,1)$ 形式 $=$ $J$ と両立する計量。
+\end{itemize}
+
+\subsection*{§1 の問題}
+\begin{probl}{★基本}{A_dzdzbar}
+$n=1$ とする。(a) \eqref{A:eq:basis} の各式と、$\partial_x=\partial_z+\partial_{\bar z}$、$\partial_y=i(\partial_z-\partial_{\bar z})$ を確かめよ。(b) $\dd z\wedge\dd\bar z=-2i\,\dd x\wedge\dd y$ を示し、$\frac i2\dd z\wedge\dd\bar z$ を $(\partial_x,\partial_y)$ に代入した値を求めよ。(c) 実関数 $f$ に対し $4\,\partial_z\partial_{\bar z}f=\Delta f:=f_{xx}+f_{yy}$ を示せ。
+\end{probl}
+\begin{probl}{標準}{A_Omega}
+$\Omega=\dd z^1\wedge\dots\wedge\dd z^n$ とする。(a) $\Omega\wedge\overline\Omega=(-1)^{n(n-1)/2}\,\dd z^1\wedge\dd\bar z^1\wedge\dots\wedge\dd z^n\wedge\dd\bar z^n$ を示せ。(b) $i^{n^2}\,\Omega\wedge\overline\Omega=2^n\vol_0$ を示せ。（$n=1,2$ で具体的に確かめてから一般の場合に進むとよい。）
+\end{probl}
+\begin{probl}{標準}{A_triple}
+$\R^{2n}$ の標準の $g$（内積）、$J$、$\omega_0=g(J\cdot,\cdot)$ について、線形同型 $A$ が次の 3 条件のうち 2 つを満たせば 3 つ目も満たすことを示せ：(i) $g(Au,Av)=g(u,v)$、(ii) $AJ=JA$、(iii) $\omega_0(Au,Av)=\omega_0(u,v)$。\hint{行列で書くと $\omega_0$ の行列は $J^{\mathsf T}g=J^{\mathsf T}$}
+\end{probl}
+\begin{probl}{基本}{A_positive}
+$n=2$、$a,c\in\R$、$b\in\C$ として $\beta=i\bigl(a\,\dd z^1\wedge\dd\bar z^1+b\,\dd z^1\wedge\dd\bar z^2+\bar b\,\dd z^2\wedge\dd\bar z^1+c\,\dd z^2\wedge\dd\bar z^2\bigr)$ とおく。(a) $\beta$ が実であることを確かめよ。(b) $\beta$ が正である条件を $a,b,c$ で書け。(c) $\beta^2=8(ac-|b|^2)\vol_0$ を確かめよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{多変数の正則関数（必要最小限）}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+§3 で複素多様体を定義するのに必要な、$\C^n$ の開集合上の正則関数の性質を集める。
+\begin{enumerate}[leftmargin=2em]
+\item 正則 $\iff$ Cauchy--Riemann 方程式 $\partial_{\bar k}f=0$ $\iff$ $\dd f$ が $(1,0)$ 型。
+\item 多重円板の Cauchy 積分公式（証明）。そこから冪級数展開・一致の定理・最大値原理が系として出る。
+\item 1 変数との最大の違い：\emph{Hartogs の現象}。$n\ge2$ では $\C^n\setminus\{0\}$ 上の正則関数は $\C^n$ 全体に延びる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{正則関数と Cauchy--Riemann 方程式}\label{A:ss:CR}
+$U\subset\C^n$ を開集合とする。$C^1$ 級の関数 $f:U\to\C$ の微分は、\eqref{A:eq:dz} の基底で
+\[
+\dd f=\partial_jf\,\dd z^j+\partial_{\bar k}f\,\dd\bar z^k
+\]
+と書ける（$\dd f=f_{x^j}\dd x^j+f_{y^j}\dd y^j$ に $\dd x^j,\dd y^j$ の式を代入すればよい）。
+
+\begin{defn}
+$C^1$ 級の $f:U\to\C$ が\emph{正則}（holomorphic）であるとは、すべての $k$ について $\partial_{\bar k}f=0$（\emph{Cauchy--Riemann 方程式}）となること。$U$ 上の正則関数全体を $\cO(U)$ と書く。写像 $F=(F^1,\dots,F^m):U\to\C^m$ が正則とは、各成分 $F^a$ が正則なこと。
+\end{defn}
+$f=u+iv$ と実部・虚部に分けると、$\partial_{\bar k}f=\frac12\bigl((u_{x^k}-v_{y^k})+i(v_{x^k}+u_{y^k})\bigr)$ なので、$\partial_{\bar k}f=0$ は各変数ごとの 1 変数の Cauchy--Riemann 方程式 $u_{x^k}=v_{y^k}$、$u_{y^k}=-v_{x^k}$ に他ならない。言い換えると、次の 3 つは同値である。
+\begin{equation}\label{A:eq:CRequiv}
+f\ \text{が正則}\iff\dd f\in\Lambda^{1,0}\ \text{（各点で）}\iff\dd f_p:\C^n\to\C\ \text{が}\ \C\ \text{線形}\ (\dd f\circ J=i\,\dd f).
+\end{equation}
+特に、$f$ は各変数 $z^k$ について（他の変数を止めて）1 変数の正則関数である。
+
+\begin{rem}
+「$C^1$ 級」の仮定は、実は「各変数ごとに正則」だけで足りる（Hartogs の定理：連続性すら仮定しなくてよい）\tC（Huybrechts 第1章、Griffiths--Harris 第0章\tQ）。本書では $C^1$ を仮定して使う。
+\end{rem}
+
+正則写像の合成は正則である。実際、$G:U\to\C^m$ が正則、$f$ が $G(U)$ の近傍で正則のとき、連鎖律で
+\[
+\partial_{\bar k}(f\circ G)=(\partial_af)\circ G\cdot\partial_{\bar k}G^a+(\partial_{\bar a}f)\circ G\cdot\partial_{\bar k}\bar G^{a}=0
+\]
+（第1項は $\partial_{\bar k}G^a=0$、第2項は $\partial_{\bar a}f=0$）。また、正則写像 $G:U\to\C^m$ の実微分 $\dd G_p$ は $\C$ 線形で、その $\C$ 行列は \emph{複素 Jacobi 行列} $(\partial_jG^a)$ である。
+
+\begin{prop}[正則な逆関数定理]\label{A:prop:inverse}\tP\
+$U\subset\C^n$ を開集合、$F:U\to\C^n$ を正則、$p\in U$ で $\det(\partial_jF^a(p))\ne0$ とする。$p$ の近傍 $V$ と $F(p)$ の近傍 $W$ があって、$F|_V:V\to W$ は正則な逆写像をもつ（\emph{双正則}）。
+\end{prop}
+\begin{proof}
+実 Jacobi 行列は複素 Jacobi 行列の実形で、補題~\ref{A:lem:detR} によりその行列式 $|\det(\partial_jF^a(p))|^2$ は 0 でない。実の逆関数定理（基礎1 §1.6）で $C^\infty$ 級の局所逆写像 $G$ が得られる。$F\circ G=\id$ を微分すると $\dd F_{G(w)}\circ\dd G_w=\id$ で、$\dd F$ は $\C$ 線形なのでその逆 $\dd G_w$ も $\C$ 線形。\eqref{A:eq:CRequiv} より $G$ は正則。
+\end{proof}
+なお、$n$ 変数の正則写像 $F:U\to\C^n$ が単射なら、Jacobi 行列式は至る所 0 でなく、したがって $F(U)$ は開集合で逆写像も正則である\tC（Huybrechts 第1章、Griffiths--Harris 第0章\tQ）。実の場合（$x\mapsto x^3$）と違う点である。本書では問~\ref{pr:A_conic} でだけこの事実を使う。
+
+\subsection{多重円板の Cauchy 積分公式}\label{A:ss:cauchy}
+点 $a\in\C^n$ と正の数の組 $r=(r_1,\dots,r_n)$ に対し、\emph{多重円板}とその\emph{骨格}（それぞれ polydisc、distinguished boundary）を
+\[
+P(a,r)=\{z:|z^j-a^j|<r_j\ (j=1,\dots,n)\},\qquad T(a,r)=\{\zeta:|\zeta^j-a^j|=r_j\ (j=1,\dots,n)\}
+\]
+とする。$T(a,r)$ は $n$ 個の円の積（実 $n$ 次元トーラス）で、$\partial P$ 全体（実 $2n-1$ 次元）よりずっと小さい。以下、多重指数 $\alpha=(\alpha_1,\dots,\alpha_n)\in\Z_{\ge0}^n$ について $(z-a)^\alpha=\prod_j(z^j-a^j)^{\alpha_j}$、$\alpha!=\prod_j\alpha_j!$、$r^\alpha=\prod_jr_j^{\alpha_j}$、$\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}$ と書く（$\alpha_j$ や半径 $r_j$、後の角度 $\theta_j$ は番号を表す下付きのラベルで、和の規約は使わない。$|z^j-a^j|<r_j$ のような式は「各 $j$ について」の意味）。
+
+\begin{thm}[Cauchy の積分公式]\label{A:thm:cauchy}\tP\
+$f$ が閉多重円板 $\overline{P(a,r)}$ の近傍で正則ならば、$z\in P(a,r)$ に対し
+\[
+f(z)=\frac1{(2\pi i)^n}\int_{T(a,r)}\frac{f(\zeta)}{(\zeta^1-z^1)\cdots(\zeta^n-z^n)}\,\dd\zeta^1\cdots\dd\zeta^n .
+\]
+右辺は各円 $|\zeta^j-a^j|=r_j$ を反時計回りにまわる累次積分である。
+\end{thm}
+\begin{proof}
+$n$ についての帰納法。$n=1$ は 1 変数の Cauchy の積分公式。$z=(z^1,z')$ と分け、$z'$ を止めると $\zeta^1\mapsto f(\zeta^1,z')$ は $|\zeta^1-a^1|\le r_1$ の近傍で正則だから
+\[
+f(z^1,z')=\frac1{2\pi i}\oint_{|\zeta^1-a^1|=r_1}\frac{f(\zeta^1,z')}{\zeta^1-z^1}\,\dd\zeta^1 .
+\]
+被積分関数の $f(\zeta^1,z')$ に、$\zeta^1$ を止めて $z'$ について帰納法の仮定（$n-1$ 変数の公式）を使えば、累次積分の形の公式を得る。被積分関数は $T(a,r)$ 上で連続なので、積分の順序は自由に入れ替えてよい（Fubini）。
+\end{proof}
+
+\begin{cor}\label{A:cor:power}\tP\
+$f$ が $\overline{P(a,r)}$ の近傍で正則なら：
+\begin{enumerate}
+\item $f$ は $P(a,r)$ 上の冪級数 $f(z)=\sum_\alpha c_\alpha(z-a)^\alpha$ で表され、級数は $P(a,r)$ の各コンパクト集合上で絶対一様収束する。$c_\alpha=\partial^\alpha f(a)/\alpha!$。
+\item $f$ は $C^\infty$ 級で、偏導関数 $\partial^\alpha f$ もすべて正則。
+\item （Cauchy の評価）$M=\sup_{T(a,r)}|f|$ とすると $|\partial^\alpha f(a)|\le\alpha!\,M/r^\alpha$。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+$K\subset P(a,r)$ をコンパクトとすると、ある $0<q<1$ があって $z\in K$ なら $|z^j-a^j|\le q\,r_j$。$\zeta\in T(a,r)$ に対し等比級数
+\[
+\frac1{\zeta^j-z^j}=\frac1{(\zeta^j-a^j)\bigl(1-\frac{z^j-a^j}{\zeta^j-a^j}\bigr)}=\sum_{m\ge0}\frac{(z^j-a^j)^m}{(\zeta^j-a^j)^{m+1}}
+\]
+は $(z,\zeta)\in K\times T(a,r)$ について一様に収束する（比は $q$ 以下）。これを $n$ 個かけて定理~\ref{A:thm:cauchy} に代入し、項別積分して
+\[
+f(z)=\sum_\alpha c_\alpha(z-a)^\alpha,\qquad c_\alpha=\frac1{(2\pi i)^n}\int_{T(a,r)}\frac{f(\zeta)}{(\zeta-a)^{\alpha+\mathbf 1}}\,\dd\zeta^1\cdots\dd\zeta^n
+\]
+（$\mathbf 1=(1,\dots,1)$）。収束冪級数は項別微分でき、(2) と $c_\alpha=\partial^\alpha f(a)/\alpha!$ が従う。(3) は $|\zeta^j-a^j|=r_j$ 上で被積分関数の絶対値が $M/r^{\alpha+\mathbf1}$ 以下、積分路の長さが $\prod_j2\pi r_j$ であることから $|c_\alpha|\le M/r^\alpha$。
+\end{proof}
+したがって、正則関数は\emph{局所的に収束冪級数}（解析的）であり、$C^1$ を仮定しても自動的に $C^\infty$ になる。また、Cauchy の公式で極限をとれば、\emph{正則関数の列が局所一様収束するなら極限も正則}である（Weierstrass の定理：極限関数も積分公式を満たし、右辺は $z$ について正則）。
+
+\begin{rem}[冪級数の収束域は多重円板とは限らない]
+$\sum_{m\ge0}(z^1z^2)^m=\frac1{1-z^1z^2}$ は $\{|z^1z^2|<1\}$ で収束する。これは多重円板ではなく、$(|z^1|,|z^2|)$ の平面で双曲線 $|z^1||z^2|=1$ の下側という形をしている。一般に冪級数の収束域は、各 $z^j$ を $e^{i\theta_j}z^j$ に替えても変わらない領域（Reinhardt 領域）で、$(\log|z^1|,\dots,\log|z^n|)$ で見ると凸になる\tC（Huybrechts 第1章\tQ）。系~\ref{A:cor:power} が保証するのは「中心を含む多重円板の上では収束する」ことだけである。
+\end{rem}
+
+\subsection{一致の定理と最大値原理}\label{A:ss:identity}
+\begin{cor}[一致の定理]\label{A:cor:identity}\tP\
+$U\subset\C^n$ を連結な開集合、$f\in\cO(U)$ とする。$f$ が空でない開集合上で $0$ になれば、$U$ 全体で $f\equiv0$。
+\end{cor}
+\begin{proof}
+$S=\{p\in U:\text{すべての多重指数 $\alpha$ について }\partial^\alpha f(p)=0\}$ とおく。各 $\partial^\alpha f$ は連続なので $S$ は閉集合。$p\in S$ なら、$p$ を中心とする多重円板上で $f$ の冪級数（系~\ref{A:cor:power}）の係数がすべて 0 なので $f$ はその多重円板上で恒等的に 0、したがってその上の点はすべて $S$ に入る。よって $S$ は開集合。仮定から $f$ が 0 になる開集合の点は $S$ に入るので $S\ne\emptyset$。$U$ は連結だから $S=U$、特に $f\equiv0$。
+\end{proof}
+\begin{rem}
+1 変数と違い、$n\ge2$ では零点は孤立しない。たとえば $f(z)=z^1$ の零点集合は超平面 $\{z^1=0\}$ である。一致の定理の仮定を「零点が集積点をもつ」に弱めることはできない（問~\ref{pr:A_hartogs} では、$n\ge2$ では零点が\emph{決して}孤立しないことを示す）。
+\end{rem}
+
+\begin{cor}[最大値原理]\label{A:cor:max}\tP\
+$U\subset\C^n$ を連結な開集合、$f\in\cO(U)$ とする。$|f|$ が $U$ のある点 $a$ で極大値をとれば、$f$ は $U$ 上で定数。
+\end{cor}
+\begin{proof}
+$a$ を中心とする小さな多重円板 $P(a,\rho)$ 上で $|f|\le|f(a)|$ とする。$0<r_j<\rho_j$ に対し、定理~\ref{A:thm:cauchy} で $z=a$ とし $\zeta^j=a^j+r_je^{i\theta_j}$ と置くと、\emph{平均値の性質}
+\[
+f(a)=\frac1{(2\pi)^n}\int_{[0,2\pi]^n}f\bigl(a^1+r_1e^{i\theta_1},\dots,a^n+r_ne^{i\theta_n}\bigr)\,\dd\theta_1\cdots\dd\theta_n
+\]
+を得る。$|f|\le|f(a)|$ だから $|f(a)|\le(\text{$|f|$ の平均})\le|f(a)|$ で、連続性から $T(a,r)$ 上 $|f|=|f(a)|$。$r$ は任意なので $P(a,\rho)$ 上で $|f|^2=f\bar f$ は定数。$\partial_{\bar k}(f\bar f)=f\,\overline{\partial_kf}$ をさらに $\partial_k$ で微分すると $0=\partial_k\partial_{\bar k}(f\bar f)=|\partial_kf|^2$（$k$ について和をとらない）。よって $\partial_kf=0$ がすべての $k$ について成り立ち、$\dd f=0$、$f$ は $P(a,\rho)$ 上で定数。一致の定理（$f-f(a)$ に適用）により $U$ 上で定数。
+\end{proof}
+
+\subsection{Hartogs の現象}\label{A:ss:hartogs}
+1 変数では、$1/z$ は $\C\setminus\{0\}$ 上で正則だが $0$ に延びない。$n\ge2$ ではこのようなことが起こらない。鍵は次の命題で、証明は 1 変数の Cauchy の積分公式だけを使う。
+
+$D=\{|t|<1\}\subset\C$ を単位円板、$0<\varepsilon<1$ とし、$\C^m$（$m\ge2$）の点を $z=(z^1,z')$、$z'=(z^2,\dots,z^m)$ と書く。$P'=D^{m-1}$（$z'$ の単位多重円板）、
+\[
+A=\{1-\varepsilon<|z^1|<1\},\qquad S=P'\setminus\overline{P'_{1-\varepsilon}}\quad(\text{$P'_{1-\varepsilon}$ は半径 $1-\varepsilon$ の多重円板}),
+\]
+として、\emph{Hartogs 図形}
+\[
+H=(A\times P')\cup(D\times S)\subset D\times P'=D^m
+\]
+を考える（図~\ref{A:fig:hartogs}）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=3.0,>={Stealth[length=2.2mm]}]
+% 延長先の正方形
+\fill[orange!10] (0,0) rectangle (1,1);
+% Hartogs 図形
+\fill[blue!25] (0.75,0) rectangle (1,1);
+\fill[blue!25] (0,0.75) rectangle (1,1);
+\draw[thick] (0,0) rectangle (1,1);
+\draw[blue!60!black] (0.75,0) -- (0.75,0.75) -- (0,0.75);
+% Cauchy 積分の円
+\draw[very thick,red!70!black,dashed] (0.87,0) -- (0.87,1);
+% 軸
+\draw[->] (0,0) -- (1.25,0) node[right,font=\small] {$|z^1|$};
+\draw[->] (0,0) -- (0,1.22) node[above,font=\small] {$|z^2|$};
+\node[below,font=\footnotesize] at (0,0) {$0$};
+\node[below,font=\footnotesize] at (1,0) {$1$};
+\draw (0.75,0) -- (0.75,-0.03);
+\node[below,font=\footnotesize] at (0.75,-0.01) {$1-\varepsilon$};
+\node[left,font=\footnotesize] at (0,1) {$1$};
+\node[left,font=\footnotesize] at (0,0.75) {$1-\varepsilon$};
+% ラベル（図の外側へ引き出す）
+\node[font=\footnotesize,anchor=west,align=left] (la) at (1.32,0.88) {$H$（青）：$f$ が\\与えられた所};
+\draw[gray] (la.west) -- (1.0,0.88);
+\node[font=\footnotesize,anchor=west,align=left] (lb) at (1.32,0.42) {$|\zeta|=r$（赤破線）で\\Cauchy 積分};
+\draw[gray] (lb.west) -- (0.87,0.42);
+\node[font=\footnotesize,align=center] at (0.36,0.36) {延長される\\部分（橙）};
+\end{tikzpicture}
+\caption{$m=2$ の Hartogs 図形を、各点を $(|z^1|,|z^2|)$ に写して描いたもの。$H$（青：上の帯と右の帯）の上の正則関数は、正方形 $D^2$ 全体（橙を含む）に延びる（命題~\ref{A:prop:hartogs}）。赤破線は証明で $\zeta=z^1$ についての Cauchy 積分をとる円 $|\zeta|=r$。}
+\label{A:fig:hartogs}
+\end{figure}
+
+\begin{prop}[Hartogs 図形からの延長]\label{A:prop:hartogs}\tP\
+$H$ は開集合である。$f\in\cO(H)$ ならば、$D^m$ 上の正則関数 $F$ で $H$ 上 $F=f$ となるものが（ただ 1 つ）存在する。
+\end{prop}
+\begin{proof}
+$1-\varepsilon<r<1$ を固定し、$|z^1|<r$、$z'\in P'$ に対して
+\[
+F(z^1,z'):=\frac1{2\pi i}\oint_{|\zeta|=r}\frac{f(\zeta,z')}{\zeta-z^1}\,\dd\zeta
+\]
+とおく。$|\zeta|=r$ なら $(\zeta,z')\in A\times P'\subset H$ なので、被積分関数は意味をもち、$(z^1,z')$ について正則（積分記号下で微分すれば $\partial_{\bar k}F=0$）。
+
+$z'\in S$ のときは $D\times\{z'\}\subset H$ なので、$\zeta\mapsto f(\zeta,z')$ は円板 $|\zeta|\le r$ の近傍で正則で、1 変数の Cauchy の公式から $F(z^1,z')=f(z^1,z')$（$|z^1|<r$）。
+
+$F$（$\{|z^1|<r\}\times P'$ 上）と $f$（$H$ 上）の定義域の共通部分は
+\[
+W=\bigl(\{1-\varepsilon<|z^1|<r\}\times P'\bigr)\cup\bigl(\{|z^1|<r\}\times S\bigr)
+\]
+で、これは 2 つの連結な開集合の和で、両者は交わるので連結。$W$ の空でない開集合 $\{|z^1|<r\}\times S$ 上で $F=f$ だから、一致の定理により $W$ 全体で $F=f$。よって $f$ と $F$ は貼り合わさって $H\cup(\{|z^1|<r\}\times P')$ 上の正則関数を与える。$\{r\le|z^1|<1\}\times P'\subset H$ だから、この集合は $D^m$ 全体である。一意性は一致の定理から。
+\end{proof}
+
+\begin{cor}[Hartogs の現象]\label{A:cor:hartogsC}\tP\
+$m\ge2$ とする。$\C^m\setminus\{0\}$ 上の正則関数は、$\C^m$ 上の正則関数に一意に延びる。より一般に、$0$ の近傍 $U$ について $U\setminus\{0\}$ 上の正則関数は $U$ 上に延びる。
+\end{cor}
+\begin{proof}
+$R>0$ について、Hartogs 図形を $R$ 倍した $RH$ は $0$ を含まない：$RA\times RP'$ の点は $|z^1|>R(1-\varepsilon)>0$、$RD\times RS$ の点はある $j\ge2$ で $|z^j|>R(1-\varepsilon)>0$。したがって $f$ は $RH$ 上で正則で、命題~\ref{A:prop:hartogs}（$z\mapsto z/R$ で縮めて使う）より $R$ 倍の多重円板 $(RD)^m$ 上に延びる。$R$ を大きくした延長どうしは一致の定理で一致するので、$\C^m$ 上の正則関数を得る。後半は、$(RD)^m\subset U$ となる小さな $R$ で同じ議論をする。
+\end{proof}
+一般には次が知られている。
+
+\begin{thm}[Hartogs の延長定理]\label{A:thm:hartogs}\tC\
+$n\ge2$、$U\subset\C^n$ を開集合、$K\subset U$ をコンパクト集合で $U\setminus K$ が連結とする。$U\setminus K$ 上の正則関数は $U$ 上の正則関数に一意に延びる。
+\end{thm}
+\src{Huybrechts『Complex Geometry』第1章。Griffiths--Harris 第0章。\tQ（両書の該当箇所の節番号は未確認）}
+
+\begin{rem}[余次元 1 の場合：Riemann の延長定理]\label{A:rem:riemannext}
+抜く集合が複素超曲面 $\{g=0\}$（$g$ は正則、$g\not\equiv0$）のときは、延長に追加の条件が要る：$U\setminus\{g=0\}$ 上の正則関数 $f$ が、$\{g=0\}$ の各点の近くで\emph{有界}ならば、$f$ は $U$ 上の正則関数に延びる\tC（Riemann の延長定理。Huybrechts 第1章、Griffiths--Harris 第0章\tQ）。$1/z^1$ は有界でないので延びない。1 変数の「有界な孤立特異点は除去可能」の一般化である。
+\end{rem}
+
+\paragraph{Hartogs の現象の意味。}1 変数では、どんな領域 $U\subset\C$ にも「$U$ の外へ延びない正則関数」がある（境界の点 $a$ について $1/(z-a)$ を考えればよい）。$n\ge2$ では、Hartogs 図形のように「へこんだ」領域上の正則関数はすべてより大きな領域へ延びてしまう。延びない関数をもつ領域（\emph{正則領域}）は、凸性の一種（擬凸性）で特徴づけられる\tC（Huybrechts 第1章、Demailly 第I章\tQ）。本書ではこの方向には進まず、系~\ref{A:cor:hartogsC} だけを使う。
+
+\paragraph{使う場所。}系~\ref{A:cor:hartogsC} は定理~\ref{B:thm:H0} で $H^0(\CP^n,\cO(k))$ を計算するときに使う（$\C^{n+1}\setminus\{0\}$ 上の正則関数が $\C^{n+1}$ に延びる）。また「$n\ge2$ では正則関数の特異点や零点は孤立しない」（問~\ref{pr:A_hartogs}）は、基礎3・三種の神器の巻で因子を扱うときの基本的な感覚である。
+
+\subsection*{§2 のつまずきやすい点}
+\begin{itemize}
+\item 正則性は「各 $\partial_{\bar k}f=0$」。$f=z^1\bar z^2$ は $z^1$ については正則だが、$\partial_{\bar2}f=z^1\ne0$ なので正則でない。
+\item Cauchy の公式の積分は $\partial P$ 全体ではなく、実 $n$ 次元の骨格 $T(a,r)$ の上でとる。
+\item 1 変数では $1/z$ が反例になるが、$n\ge2$ では「1 点（さらに一般にコンパクト集合）を抜いた穴」は正則関数にとって穴ではない（Hartogs）。他方、余次元 1 の集合（例：$\{z^1=0\}$ の外の $1/z^1$）は本当の特異点になりうる。
+\end{itemize}
+
+\subsection*{§2 の問題}
+\begin{probl}{★基本}{A_CR}
+(a) 次の関数が $\C^2$ 上で正則かどうかを、$\partial_{\bar1},\partial_{\bar2}$ を計算して判定せよ：$e^{z^1z^2}$、$z^1\bar z^2$、$|z^1|^2$、$\overline{z^1}^{\,2}$。(b) $U\subset\C^n$ を連結な開集合とする。$f\in\cO(U)$ が実数値なら定数であることを示せ。
+\end{probl}
+\begin{probl}{標準}{A_cauchyest}
+(a)（Liouville）$\C^n$ 全体で正則かつ有界な関数は定数であることを、Cauchy の評価（系~\ref{A:cor:power}(3)）から示せ。(b) $\C^n$ 上の正則関数 $f$ が、ある $C>0$、$N\in\Z_{\ge0}$ について $|f(z)|\le C(1+|z|)^N$ を満たせば、$f$ は次数 $N$ 以下の多項式であることを示せ。
+\end{probl}
+\begin{probl}{標準}{A_hartogs}
+$n\ge2$ とする。(a) $f\in\cO(\C^n)$ の零点は孤立しないことを示せ。\hint{孤立零点 $a$ があれば $1/f$ を $a$ の近傍から $a$ を除いた所で考え、系~\ref{A:cor:hartogsC} を使う}(b) $1/z^1$ は $\{z^1\ne0\}$ 上で正則だが、$\C^n$ の正則関数に延びないことを確かめ、これが系~\ref{A:cor:hartogsC} と矛盾しない理由を説明せよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{複素多様体}\label{A:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 複素多様体 $=$ 座標変換が正則な多様体。例：$\C^n$、$\CP^n$、複素トーラス、射影超曲面、Hopf 多様体。
+\item コンパクト連結な複素多様体上の正則関数は定数（証明）。滑らかな多様体との大きな違い。
+\item 複素多様体の接空間には複素構造 $J$ が入る。逆に、$J$ が複素多様体から来るための条件（可積分性）は、Nijenhuis テンソル $N_J=0$、$T^{0,1}$ の包合性、$\dbar^2=0$ のどれでも言える（同値性は証明、Newlander--Nirenberg の定理は主張のみ）。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{定義}\label{A:ss:cxmfd}
+\begin{defn}
+Hausdorff かつ第2可算な位相空間 $X$ の\emph{正則座標近傍系}とは、開被覆 $\{U_\alpha\}$ と同相写像 $\varphi_\alpha:U_\alpha\to\varphi_\alpha(U_\alpha)\subset\C^n$（開集合）の族で、すべての座標変換
+\[
+\varphi_\alpha\circ\varphi_\beta^{-1}:\varphi_\beta(U_\alpha\cap U_\beta)\to\varphi_\alpha(U_\alpha\cap U_\beta)
+\]
+が正則であるものをいう。極大な正則座標近傍系を\emph{複素構造}、複素構造をもつ $X$ を（複素）$n$ 次元の\emph{複素多様体}という。$\varphi_\alpha=(z^1,\dots,z^n)$ を\emph{正則座標}と呼ぶ。
+\end{defn}
+被覆のラベル $\alpha,\beta$ は基礎1 と同様、上下の意味をもたない下付きのラベルである。正則写像は特に $C^\infty$ なので、複素多様体は実 $2n$ 次元の滑らかな多様体でもある。
+
+\begin{prop}\label{A:prop:orient}\tP\
+複素多様体は、正則座標を $(x^1,y^1,\dots,x^n,y^n)$（$z^j=x^j+iy^j$）と並べた向きで、自然に向きづけられる。
+\end{prop}
+\begin{proof}
+座標変換 $\Phi=\varphi_\alpha\circ\varphi_\beta^{-1}$ の実 Jacobi 行列は $\C$ 線形（\eqref{A:eq:CRequiv}）で可逆なので、補題~\ref{A:lem:detR} により $\det_{\R}\dd\Phi=|\det(\partial_j\Phi^a)|^2>0$。
+\end{proof}
+
+\begin{defn}
+開集合 $W\subset X$ 上の関数 $f$ が\emph{正則}とは、各 $\alpha$ について $f\circ\varphi_\alpha^{-1}$ が $\varphi_\alpha(U_\alpha\cap W)$ 上で正則なこと。全体を $\cO(W)$ と書く。複素多様体の間の連続写像 $F:X\to Y$ が\emph{正則}とは、正則座標で書いて正則なこと。正則な逆をもつ正則写像を\emph{双正則}（biholomorphic）という。$Y\subset X$ が $k$ 次元の\emph{複素部分多様体}とは、$Y$ の各点のまわりに $X$ の正則座標で $Y=\{z^{k+1}=\dots=z^n=0\}$ となるものがとれること。
+\end{defn}
+複素部分多様体はそれ自身が複素多様体で、包含写像は正則である。
+
+\subsection{例}\label{A:ss:examples}
+\begin{ex}[$\C^n$ と開集合]
+$\C^n$ と、その開集合（$\C^n$ の座標 1 枚）。複素多様体の開集合、2 つの複素多様体の積も複素多様体。$\GL(n,\C)\subset\C^{n^2}$ は開集合で、複素多様体である（積と逆元も正則：\emph{複素 Lie 群}）。
+\end{ex}
+
+\begin{ex}[複素射影空間 $\CP^n$]\label{A:ex:CPn}
+基礎1 §2.3 のとおり、$\CP^n=(\C^{n+1}\setminus\{0\})/\C^\times$、$U_i=\{z_i\ne0\}$、
+\[
+\varphi_i[z_0:\dots:z_n]=\Bigl(\frac{z_0}{z_i},\dots,\widehat{\frac{z_i}{z_i}},\dots,\frac{z_n}{z_i}\Bigr)\in\C^n .
+\]
+同次座標 $z_0,\dots,z_n$ の添字（と $U_i$、$\varphi_i$ の $i$）は番号を表す下付きのラベルで、和の規約は使わない（基礎1 と同じ。これは $\C^{n+1}$ の線形座標の番号であり、正則座標 $z^j$ の上付き添字とは区別する）。$\varphi_i$ の成分を $w_k=z_k/z_i$（$k\ne i$）と書き、$w_i:=1$ とおくと、
+\[
+\varphi_j\circ\varphi_i^{-1}(w)=\Bigl(\frac{w_k}{w_j}\Bigr)_{k\ne j}\qquad(w_j\ne0\text{ 上})
+\]
+で、分母が 0 でない有理式だから正則。よって $\CP^n$ は $n$ 次元のコンパクト複素多様体である。$n=1$ では $U_0\ni z=z_1/z_0$、$U_1\ni w=z_0/z_1$、$w=1/z$（Riemann 球面）。射影 $\C^{n+1}\setminus\{0\}\to\CP^n$ は正則（問~\ref{pr:A_CPn}）。
+\end{ex}
+
+\begin{ex}[複素トーラス]\label{A:ex:torus}
+$\lambda_1,\dots,\lambda_{2n}\in\C^n$ を $\R$ 上の基底とし、\emph{格子} $\Lambda=\Z\lambda_1\oplus\dots\oplus\Z\lambda_{2n}$ をとる。$X=\C^n/\Lambda$（$z\sim z+\lambda$）は、基本平行体の像としてコンパクトな Hausdorff 空間である。$V\subset\C^n$ を、$\lambda\in\Lambda\setminus\{0\}$ について $V\cap(V+\lambda)=\emptyset$ となる小さな開集合とすると、射影 $\pi|_V:V\to\pi(V)$ は同相で、その逆を座標にとれる。2 つの座標の変換は（各連結成分で）平行移動 $z\mapsto z+\lambda$ で、正則。したがって $X$ は $n$ 次元のコンパクト複素多様体（\emph{複素トーラス}）で、可微分多様体としては $T^{2n}=(S^1)^{2n}$ である。
+
+$n=1$ では $z\mapsto z/\lambda_1$ で縮めて回すことにより $\Lambda=\Z\oplus\Z\tau$（$\Im\tau>0$）としてよい。$E_\tau=\C/(\Z\oplus\Z\tau)$ と $E_{\tau'}$ が双正則であるのは、$\tau'=\frac{a\tau+b}{c\tau+d}$（$\begin{psmallmatrix}a&b\\c&d\end{psmallmatrix}\in\mathrm{SL}(2,\Z)$）のとき、かつそのときに限る\tC（三種の神器1 で扱う）。つまり、同じ $T^2$ の上に\emph{互いに双正則でない複素構造が無数にある}。複素構造は、多様体に付け加わる本当の情報である。
+\end{ex}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2.2mm]}]
+\def\tx{0.6}\def\ty{1.3}
+% 基本領域（先に塗る）
+\fill[blue!10] (0,0) -- (1,0) -- (1+\tx,\ty) -- (\tx,\ty) -- cycle;
+% 格子点（3 段 × 4 列）
+\foreach \m in {-1,0,1,2}{\foreach \k in {0,1,2}{
+  \fill[gray!75] ({\m+\k*\tx},{\k*\ty}) circle (1.6pt);}}
+\draw[thick,blue!60!black] (0,0) -- (1,0) -- (1+\tx,\ty) -- (\tx,\ty) -- cycle;
+\draw[->,very thick] (0,0) -- (1,0);
+\draw[->,very thick] (0,0) -- (\tx,\ty);
+\fill (0,0) circle (1.8pt);
+\node[below left,font=\small] at (0,0) {$0$};
+\node[below=2pt,font=\small] at (1,0) {$1$};
+\node[left=3pt,font=\small] at (\tx,\ty) {$\tau$};
+% 辺の同一視の印（下辺と上辺に 1 本線、左辺と右辺に 2 本線）
+\draw[red!70!black,thick] (0.47,-0.08) -- (0.53,0.08);
+\draw[red!70!black,thick] (\tx+0.47,\ty-0.08) -- (\tx+0.53,\ty+0.08);
+\draw[green!45!black,thick] ({0.5*\tx-0.08},{0.5*\ty-0.035}) -- ({0.5*\tx+0.08},{0.5*\ty-0.035});
+\draw[green!45!black,thick] ({0.5*\tx-0.08},{0.5*\ty+0.035}) -- ({0.5*\tx+0.08},{0.5*\ty+0.035});
+\draw[green!45!black,thick] ({1+0.5*\tx-0.08},{0.5*\ty-0.035}) -- ({1+0.5*\tx+0.08},{0.5*\ty-0.035});
+\draw[green!45!black,thick] ({1+0.5*\tx-0.08},{0.5*\ty+0.035}) -- ({1+0.5*\tx+0.08},{0.5*\ty+0.035});
+\node[font=\footnotesize,anchor=west,align=left] at (4.0,1.3) {格子 $\Lambda=\Z\oplus\Z\tau$（灰色の点）\\基本領域（青）の向かい合う辺を\\同じ印どうし貼り合わせると $E_\tau$};
+\end{tikzpicture}
+\caption{1 次元の複素トーラス $E_\tau=\C/(\Z\oplus\Z\tau)$。貼り合わせの写像は平行移動なので正則。}
+\label{A:fig:torus}
+\end{figure}
+
+\paragraph{正則な陰関数定理。}部分多様体の例を作るには、正則写像の零点集合を使う。
+\begin{prop}[正則な陰関数定理]\label{A:prop:implicit}\tP\
+$U\subset\C^n$ を開集合、$F=(F^1,\dots,F^k):U\to\C^k$ を正則、$p\in U$ で $F(p)=0$ とし、複素 Jacobi 行列の最後の $k$ 列 $\bigl(\partial_bF^a(p)\bigr)_{1\le a\le k,\ n-k<b\le n}$ が可逆とする。$z=(z',z'')$（$z'=(z^1,\dots,z^{n-k})$）と分けると、$p$ の近傍で $F^{-1}(0)$ は正則写像 $z''=g(z')$ のグラフである。
+\end{prop}
+\begin{proof}
+実の陰関数定理（基礎1 §1.6）を使う。$z''$ についての実 Jacobi 行列は、可逆な複素行列の実形なので、補題~\ref{A:lem:detR} により可逆。よって $C^\infty$ 級の $g$ があって、近傍で $F^{-1}(0)=\{z''=g(z')\}$。$F^a(z',g(z'))=0$ を $\partial_{\bar l}$（$l\le n-k$）で微分すると、$F$ が正則なので連鎖律（§\ref{A:ss:CR}）の $\partial_{\bar b}F^a$ の項は消え、
+\[
+0=\sum_{b>n-k}\partial_bF^a\;\partial_{\bar l}g^b
+\]
+（$z'$ の成分 $z^j$ は $\partial_{\bar l}z^j=0$ を満たす）。行列 $(\partial_bF^a)$ が可逆なので $\partial_{\bar l}g^b=0$、つまり $g$ は正則。
+\end{proof}
+したがって、$F^{-1}(0)$ の各点で複素 Jacobi 行列の階数が $k$ ならば、$F^{-1}(0)$ は $n-k$ 次元の複素部分多様体である（新しい正則座標 $(z',z''-g(z'))$ をとればよい）。
+
+\begin{ex}[射影超曲面]\label{A:ex:hypersurface}
+$P(z_0,\dots,z_n)$ を $d$ 次斉次多項式（$d\ge1$）とする。$P(\lambda z)=\lambda^dP(z)$ なので $X=\{[z]\in\CP^n:P(z)=0\}$ は意味をもつ。偏導関数 $\partial P/\partial z_0,\dots,\partial P/\partial z_n$ が $\C^{n+1}\setminus\{0\}$ に共通零点をもたないとき、$X$ は $n-1$ 次元のコンパクト複素部分多様体（\emph{非特異射影超曲面}）である。
+実際、$U_0$ では $X\cap U_0=\{p(w)=0\}$、$p(w):=P(1,w_1,\dots,w_n)$。ある点で $\partial p/\partial w_k=\frac{\partial P}{\partial z_k}(1,w)=0$（$k=1,\dots,n$）とすると、Euler の公式 $\sum_{i=0}^nz_i\frac{\partial P}{\partial z_i}=d\,P$（和は明記した）から $\frac{\partial P}{\partial z_0}(1,w)=d\,P(1,w)-\sum_{k\ge1}w_k\frac{\partial P}{\partial z_k}(1,w)=0$ となり仮定に反する。よって命題~\ref{A:prop:implicit} が使える。他の $U_i$ でも同じ。$X$ は $\CP^n$ の閉集合なのでコンパクト。
+
+例：Fermat 超曲面 $z_0^d+\dots+z_n^d=0$。平面 2 次曲線 $z_0^2+z_1^2+z_2^2=0$ は $\CP^1$ と双正則（問~\ref{pr:A_conic}）。平面 3 次曲線（非特異）は 1 次元の複素トーラスと双正則\tC（三種の神器1）。
+\end{ex}
+
+\begin{ex}[Riemann 面]\label{A:ex:RS}
+1 次元の連結な複素多様体を \emph{Riemann 面}という。$\C$ の領域、$\CP^1$、$E_\tau$、平面曲線（非特異な $\{P=0\}\subset\CP^2$）はどれも Riemann 面である。上半平面 $\mathbb H=\{\Im z>0\}$ は Cayley 変換 $z\mapsto\frac{z-i}{z+i}$ で単位円板と双正則である（$\mathbb H$ 上で分母は 0 にならず、逆写像 $u\mapsto i\frac{1+u}{1-u}$ も一次分数変換）。一意化定理：単連結な Riemann 面は $\CP^1$、$\C$、単位円板のどれかと双正則\tC（三種の神器1）。§1 の注意（$n=1$）と問~\ref{pr:A_surfJ}(a) により、向きづけられた曲面の上の Riemann 計量は概複素構造 $J$（各接平面での $+90^\circ$ 回転）を定め、これは可積分で複素構造を与える（正則座標の存在は等温座標の定理による。§\ref{A:ss:almost} の Newlander--Nirenberg の後の段落）。
+\end{ex}
+
+\begin{ex}[Grassmann 多様体]\label{A:ex:Grass}
+$\mathrm{Gr}(k,N)$ を $\C^N$ の $k$ 次元部分空間全体とする。部分空間を、その基底を行に並べた $k\times N$ 行列 $M$（階数 $k$）で表し、$M\sim gM$（$g\in\GL(k,\C)$）と同一視する。列の番号の集合 $I$（$|I|=k$）に対し、$I$ の列からなる小行列 $M_I$ が可逆なものの全体を $U_I$ とすると、$U_I$ の点は $M_I^{-1}M$ によって「$I$ の列が単位行列」という標準形にただ 1 通りに書け、残りの $k(N-k)$ 個の成分が座標になる。座標変換は $M\mapsto M_J^{-1}M$ で、成分は $M$ の成分の有理式（分母は $\det M_J\ne0$）なので正則。したがって $\mathrm{Gr}(k,N)$ は $k(N-k)$ 次元の複素多様体で、正規直交基底を選べば $\U(N)$ の連続像になるのでコンパクト。$\mathrm{Gr}(1,N)=\CP^{N-1}$。一般化幾何では、$(V\oplus V^*)_{\C}$ の最大イソトロピック部分空間全体という、Grassmann 多様体の中の部分多様体が現れる。
+\end{ex}
+
+\begin{ex}[Veronese 写像と Segre 写像]\label{A:ex:veronese}
+$\CP^n$ の複素部分多様体を、正則写像の像として作る 2 つの基本例。
+
+(1) \emph{Veronese 写像} $\nu_d:\CP^1\to\CP^d$、$\nu_d[s:t]=[s^d:s^{d-1}t:\dots:t^d]$。成分は $d$ 次斉次で同時に 0 にならないので well-defined。$\{s\ne0\}$ で $u=t/s$ とすると $\nu_d=[1:u:u^2:\dots:u^d]$ で、$\CP^d$ の座標 $U_0$ では $u\mapsto(u,u^2,\dots,u^d)$。微分 $(1,2u,\dots,du^{d-1})$ は 0 でないので\emph{はめ込み}（微分が単射）で、第 1 成分から $u$ が読めるので単射。$\{t\ne0\}$ でも同様。$\CP^1$ はコンパクトなので $\nu_d$ は埋め込みで（基礎1 §2.5）、像は 1 次元の複素部分多様体（\emph{有理正規曲線}）。$d=2$ の像 $\{z_0z_2=z_1^2\}$ は 2 次曲線で、問~\ref{pr:A_conic} の $C$ と線形変換で移り合う。
+
+(2) \emph{Segre 写像} $\sigma:\CP^1\times\CP^1\to\CP^3$、$\sigma([s_0:s_1],[t_0:t_1])=[s_0t_0:s_0t_1:s_1t_0:s_1t_1]$。像は 2 次曲面 $Q=\{z_0z_3=z_1z_2\}$ に入る。$Q$ は非特異（偏導関数 $(z_3,-z_2,-z_1,z_0)$ は $0$ でしか同時に消えない）で、$\sigma:\CP^1\times\CP^1\to Q$ は全単射：たとえば $[z]\in Q$、$z_0\ne0$ なら $s=[z_0:z_2]$、$t=[z_0:z_1]$ とおくと $\sigma(s,t)=[z_0^2:z_0z_1:z_0z_2:z_1z_2]=[z_0:z_1:z_2:z_3]$（$z_3=z_1z_2/z_0$ を使った）。他の座標近傍でも同様。こうして $\CP^1\times\CP^1$ は $\CP^3$ の非特異 2 次曲面と双正則になる。
+
+一般に、ある $\CP^N$ の閉じた複素部分多様体と双正則なコンパクト複素多様体を\emph{射影多様体}という。$\CP^N$ の閉じた複素部分多様体は斉次多項式の共通零点として書ける（Chow の定理\tC、Griffiths--Harris 第1章\tQ）。$\C^N$ に入らないコンパクト複素多様体（系~\ref{A:cor:noembed}）でも、$\CP^N$ には入ることが多い。どれが入るかを判定するのが Kodaira の埋め込み定理（三種の神器2）で、その鍵が §6 の「正の直線束」である。
+\end{ex}
+
+\begin{ex}[Hopf 多様体：軽く]\label{A:ex:hopf}
+$n\ge1$ について $X=(\C^n\setminus\{0\})/\langle z\sim2z\rangle$。$\Z$ の作用 $z\mapsto2^mz$ は自由で真性不連続なので、$X$ は $n$ 次元の複素多様体で、座標変換は $z\mapsto2^mz$（線形、正則）。$z\mapsto(\log_2|z|\bmod1,\ z/|z|)$ により $X$ は $S^1\times S^{2n-1}$ と微分同相で、コンパクト。$n=1$ では複素トーラス $\C/(2\pi i\Z\oplus\Z\log2)$（$z=e^w$）。$n\ge2$ では $b_2(X)=b_2(S^1\times S^{2n-1})=0$ なので Kähler 計量をもたない（例~\ref{B:ex:hopf} で $n=2$ の場合を述べる）。$n\ge2$ の $X$ は、$\C^N$ にも $\CP^N$ にも複素部分多様体として入らない例として覚えておけばよい（$n=1$ のトーラスは $\CP^2$ の 3 次曲線として入る）。
+\end{ex}
+
+\subsection{コンパクト複素多様体上の正則関数}\label{A:ss:compact}
+\begin{thm}\label{A:thm:compactconst}\tP\
+$X$ をコンパクトで連結な複素多様体とすると、$\cO(X)=\C$（正則関数は定数）。
+\end{thm}
+\begin{proof}
+$f\in\cO(X)$ とする。$|f|$ は連続で $X$ はコンパクトなので、ある点 $p$ で最大値をとる。$S=\{q\in X:\text{$q$ のある近傍で $f\equiv f(p)$}\}$ とおく。
+
+$S\ne\emptyset$：$p$ のまわりの連結な座標近傍で $f$ を表すと、$|f|$ がそこで極大なので最大値原理（系~\ref{A:cor:max}）により定数、すなわち $p\in S$。
+
+$S$ は定義から開集合。$S$ は閉集合でもある：$q\in\overline S$ とし、$q$ のまわりの連結な座標近傍 $W$ をとる。$W\cap S$ は空でない開集合で、そこで $f-f(p)=0$ だから、一致の定理（系~\ref{A:cor:identity}）により $W$ 上で $f\equiv f(p)$、すなわち $q\in S$。
+
+$X$ は連結なので $S=X$。
+\end{proof}
+
+\begin{cor}\label{A:cor:noembed}\tP\
+(1) コンパクト連結な複素多様体から $\C^m$ への正則写像は定数。(2) $\C^N$ のコンパクト連結な複素部分多様体は 1 点だけである。特に $\CP^n$（$n\ge1$）や複素トーラスは、どの $\C^N$ の複素部分多様体にもならない。
+\end{cor}
+\begin{proof}
+(1) 各成分に定理を使う。(2) 包含写像に (1) を使う。
+\end{proof}
+滑らかな多様体はすべて $\R^N$ に埋め込めた（Whitney、基礎1 §2.5）のと対照的である。コンパクト複素多様体を調べるには、$\C^N$ の代わりに $\CP^N$ に入れる（射影多様体）か、関数の代わりに\emph{正則ベクトル束の切断}を使う。後者が §5 以降の主題で、$\CP^n$ の場合 $H^0(\CP^n,\cO(k))$ が「$k$ 次斉次多項式」という形で関数の代わりを務める。
+
+\subsection{概複素構造と可積分性}\label{A:ss:almost}
+\paragraph{複素多様体の $J$。}正則座標 $z^j=x^j+iy^j$ で $J\partial_{x^j}=\partial_{y^j}$、$J\partial_{y^j}=-\partial_{x^j}$ と定める。座標変換の微分は $\C$ 線形（\eqref{A:eq:CRequiv}）、すなわち標準の $J$ と可換なので、この $J$ は座標によらず定まり、$TX$ の自己準同型 $J$ で $J^2=-1$ となるものを与える。
+
+\begin{defn}
+滑らかな多様体 $X$ 上の\emph{概複素構造}（almost complex structure）とは、$J^2=-1$ を満たすベクトル束の準同型 $J:TX\to TX$ のこと。複素多様体から上のように得られる $J$ を\emph{可積分}（integrable）という。
+\end{defn}
+\begin{prop}\label{A:prop:holJ}\tP\
+複素多様体の間の $C^\infty$ 写像 $F:X\to Y$ について、次は同値。(a) $F$ は正則。(b) $\dd F\circ J_X=J_Y\circ\dd F$。(c) $F^*$ は $\Lambda^{1,0}T^*Y$ を $\Lambda^{1,0}T^*X$ に移す。このとき $\dd F$ の $\C$ 線形な延長は $T^{1,0}X$ を $T^{1,0}Y$ に移し、正則座標で $\dd F(\partial_j)=\partial_jF^a\,\partial_a$（$\partial_a$ は $Y$ の正則座標 $w^a$ の微分）。
+\end{prop}
+\begin{proof}
+正則座標で書くと、(b) は各点の実 Jacobi 行列が $\C$ 線形であること、(c) は $F^*\dd w^a=\dd(w^a\circ F)$ が $(1,0)$ 型であることで、どちらも \eqref{A:eq:CRequiv} により $F^a=w^a\circ F$ が正則であることと同値。最後の式は $\dd F(\partial_j)$ を $\dd w^a$、$\dd\bar w^a$ で評価すると $\partial_jF^a$ と $\partial_j\bar F^a=\overline{\partial_{\bar j}F^a}=0$ になることから。
+\end{proof}
+
+概複素構造があれば、§1 の線形代数を各点で行って
+\[
+T_{\C}X=T^{1,0}X\oplus T^{0,1}X,\qquad \Lambda^kT^*_{\C}X=\bigoplus_{p+q=k}\Lambda^{p,q}T^*X
+\]
+（ベクトル束の直和分解）を得る。$\Lambda^{p,q}T^*X$ の滑らかな切断（\emph{$(p,q)$ 形式}）全体を $\cA^{p,q}(X)$ と書く。複素数値の $k$ 形式全体は $\Om^k(X;\C)=\bigoplus_{p+q=k}\cA^{p,q}(X)$。
+
+複素多様体では、$T^{1,0}X$ は正則座標の $\partial_j$ で、$\Lambda^{1,0}$ は $\dd z^j$ で局所的に張られる。正則な座標変換 $w=w(z)$ のもとで
+\begin{equation}\label{A:eq:Jacobian}
+\frac{\partial}{\partial z^j}=\frac{\partial w^a}{\partial z^j}\,\frac{\partial}{\partial w^a},\qquad \dd w^a=\frac{\partial w^a}{\partial z^j}\,\dd z^j
+\end{equation}
+で、$\partial/\partial\bar w^a$ や $\dd\bar z^j$ は混ざらない（$\partial\bar w^a/\partial z^j=\overline{\partial w^a/\partial\bar z^j}=0$ だから）。つまり $T^{1,0}X$ は複素 Jacobi 行列 $(\partial w^a/\partial z^j)$ という\emph{正則な}関数で貼り合わさる複素ベクトル束である。これが §5 の正則ベクトル束の最初の例 $T^{1,0}X$ になる。
+
+\begin{ex}[$\CP^1$ 上の正則ベクトル場]\label{A:ex:vfCP1}
+$T^{1,0}\CP^1$ の正則な切断（\emph{正則ベクトル場}）を求める。$U_0$ 上で $V=f(z)\,\partial_z$（$f\in\cO(\C)$）と書く。$w=1/z$ について \eqref{A:eq:Jacobian} より
+\[
+\partial_z=\frac{\dd w}{\dd z}\,\partial_w=-z^{-2}\partial_w=-w^2\,\partial_w ,\qquad\text{よって}\qquad V=-w^2f(1/w)\,\partial_w\quad(U_0\cap U_1\text{ 上}).
+\]
+$V$ が $U_1$ 全体（$w=0$ を含む）で正則であるためには、$w^2f(1/w)$ が $w=0$ の近くで有界、すなわち十分大きな $|z|$ で $|f(z)|\le C|z|^2$ であることが必要十分（十分性は Riemann の除去可能特異点定理）。問~\ref{pr:A_cauchyest}(b) より $f$ は 2 次以下の多項式で、
+\[
+\{\CP^1\text{ 上の正則ベクトル場}\}=\{(a+bz+cz^2)\,\partial_z:a,b,c\in\C\}\quad(3\text{ 次元}).
+\]
+これは一次分数変換の群 $\mathrm{PGL}(2,\C)$（$\CP^1$ の双正則変換の全体\tC）の Lie 代数 $\mathfrak{sl}(2,\C)$ である。例~\ref{B:ex:H0ex} では $T^{1,0}\CP^1\cong\cO(2)$ として同じ次元 $3=\dim H^0(\CP^1,\cO(2))$ が現れる。特に $\partial_z$ は $\infty$（$w=0$）で 2 位の零点をもち、零点のない正則ベクトル場はない（$a+bz+cz^2$ が $\C$ に零点をもたないのは $b=c=0$ のときで、そのとき $\infty$ で零点をもつ）。これは毛玉定理（基礎1 §10.4）の正則版である。
+\end{ex}
+
+\begin{ex}[アフィン超曲面]\label{A:ex:affine}
+$Q=\{(z^1,z^2)\in\C^2:(z^1)^2+(z^2)^2=1\}$ は、$\dd\bigl((z^1)^2+(z^2)^2\bigr)=2z^1\dd z^1+2z^2\dd z^2$ が $Q$ 上で 0 にならないので、1 次元の複素部分多様体（命題~\ref{A:prop:implicit}）。$u=z^1+iz^2$、$v=z^1-iz^2$ とおくと $Q=\{uv=1\}$ で、$Q\to\C^\times,\ (z^1,z^2)\mapsto u$ は双正則（逆は $u\mapsto\bigl(\frac{u+u^{-1}}2,\frac{u-u^{-1}}{2i}\bigr)$）。実の円 $x^2+y^2=1$ の「複素化」は、円柱 $\C^\times\cong\R\times S^1$ になる。
+\end{ex}
+
+\paragraph{Nijenhuis テンソル。}概複素構造 $J$ に対し
+\[
+N_J(X,Y):=[JX,JY]-J[JX,Y]-J[X,JY]-[X,Y]
+\]
+とおく。$N_J$ は $X,Y$ について $C^\infty$ 線形で（問~\ref{pr:A_surfJ}(b)）、歪対称なテンソル場である。
+
+\begin{prop}[可積分性の条件の同値]\label{A:prop:integrable}\tP\
+概複素多様体 $(X,J)$ について、次は同値である。
+\begin{enumerate}
+\item[(a)] $N_J=0$。
+\item[(b)] $T^{0,1}X$ は包合的：$Z,W\in\Gamma(T^{0,1}X)$ ならば $[Z,W]\in\Gamma(T^{0,1}X)$。
+\item[(c)] すべての $\alpha\in\cA^{1,0}(X)$ について $(\dd\alpha)^{0,2}=0$。
+\item[(d)] 関数に対し $\dbar f:=(\dd f)^{0,1}$、$(0,1)$ 形式に対し $\dbar\beta:=(\dd\beta)^{0,2}$ と定めると、すべての滑らかな関数 $f$ について $\dbar\dbar f=0$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+複素化したベクトル場にも $N_J$ を $\C$ 双線形に延ばす。
+
+(a)$\iff$(b)：$Z,W\in\Gamma(T^{0,1})$（$JZ=-iZ$、$JW=-iW$）なら
+\[
+\begin{aligned}
+N_J(Z,W)&=(-i)^2[Z,W]-J(-i)[Z,W]-J(-i)[Z,W]-[Z,W]\\
+&=-2\bigl([Z,W]-iJ[Z,W]\bigr)=-4\,[Z,W]^{1,0}
+\end{aligned}
+\]
+（$U^{1,0}=\frac12(U-iJU)$）。同様に $Z\in\Gamma(T^{1,0})$、$W\in\Gamma(T^{0,1})$ なら $N_J(Z,W)=[Z,W]-iJ[Z,W]+iJ[Z,W]-[Z,W]=0$。$N_J$ は実なので $N_J(\bar Z,\bar W)=\overline{N_J(Z,W)}$。$T_{\C}X=T^{1,0}\oplus T^{0,1}$ だから、$N_J=0\iff$ すべての $Z,W\in\Gamma(T^{0,1})$ で $[Z,W]^{1,0}=0\iff$ (b)。
+
+(b)$\iff$(c)：$\alpha\in\cA^{1,0}$ は $T^{0,1}$ 上で 0 なので、基礎1 §4.3 の公式から $Z,W\in\Gamma(T^{0,1})$ に対し
+\[
+\dd\alpha(Z,W)=Z\bigl(\alpha(W)\bigr)-W\bigl(\alpha(Z)\bigr)-\alpha([Z,W])=-\alpha([Z,W]).
+\]
+$(\dd\alpha)^{0,2}=0$ は $\dd\alpha$ が $T^{0,1}\times T^{0,1}$ 上で 0 になることと同じ。各点で $\Lambda^{1,0}$ の元がちょうど $T^{0,1}$ を零化し、局所的には任意の $\Lambda^{1,0}$ の元を値にもつ $\alpha$ がとれるので、(c) は $[Z,W]\in T^{0,1}$ と同値。
+
+(c)$\iff$(d)：$\dd(\dd f)=0$ を $\dd f=(\dd f)^{1,0}+\dbar f$ に分けると $\dbar\dbar f=(\dd\dbar f)^{0,2}=-\bigl(\dd(\dd f)^{1,0}\bigr)^{0,2}$。よって (c) なら (d)。逆に (d) を仮定する。実の局所座標 $x^1,\dots,x^{2n}$ について $\dd x^i$ は $T^*_{\C}X$ を張るので、$(\dd x^i)^{1,0}$ は $\Lambda^{1,0}$ を局所的に張り、任意の $\alpha\in\cA^{1,0}$ は局所的に $\alpha=a_i\,(\dd x^i)^{1,0}$ と書ける。$\dd a_i\wedge(\dd x^i)^{1,0}$ は $(0,2)$ 成分をもたないので
+\[
+(\dd\alpha)^{0,2}=a_i\bigl(\dd(\dd x^i)^{1,0}\bigr)^{0,2}=-a_i\,\dbar\dbar x^i=0 .\qedhere
+\]
+\end{proof}
+
+複素多様体の $J$ は (b) を満たす：正則座標で $T^{0,1}$ は $\partial_{\bar j}$ で張られ、$[f\partial_{\bar j},g\partial_{\bar k}]=f(\partial_{\bar j}g)\partial_{\bar k}-g(\partial_{\bar k}f)\partial_{\bar j}\in\Gamma(T^{0,1})$。逆が深い定理である。
+
+\begin{thm}[Newlander--Nirenberg]\label{A:thm:NN}\tC\
+概複素構造 $J$ について $N_J=0$ ならば、$J$ は可積分：$X$ にはただ 1 つの複素構造があって、その正則座標で $J$ は標準形 $J\partial_{x^j}=\partial_{y^j}$ になる。
+\end{thm}
+\src{Newlander--Nirenberg（1957）。Huybrechts 第2章、Voisin 第I巻 第2章に主張と文献。\tQ（章内の位置は未確認）}
+
+一意性は易しい：正則座標とは $\dd z^j\in\Lambda^{1,0}$（すなわち $\dbar z^j=0$）となる座標のことなので、$J$ から決まる。存在の証明は偏微分方程式 $\dbar z=0$ の解を十分たくさん作ることで、$J$ が実解析的なら複素版の Frobenius の定理（基礎1 §3.9）で済むが、一般には難しい。実 2 次元では $N_J=0$ が自動的に成り立つ（問~\ref{pr:A_surfJ}(a)）ので、向きづけられた曲面に Riemann 計量を与えれば複素構造が決まる（等温座標の存在。三種の神器1）。他方、$\R^4$ には $N_J\ne0$ の概複素構造がある（問~\ref{pr:A_nonint}）。
+
+\begin{rem}[一般化複素幾何への伏線]\label{A:rem:GC}
+(b) は「$T^{0,1}\subset T_{\C}X$ が、$T^{0,1}\cap\overline{T^{0,1}}=0$ を満たし、Lie 括弧で閉じる部分束」という形の条件である。基礎1 §1.5 の注意で見たように、$J$ は $V\oplus V^*$ の最大イソトロピック部分空間 $V^{0,1}\oplus\Lambda^{1,0}$ を定める。一般化複素構造は、$(TX\oplus T^*X)_{\C}$ の最大イソトロピック部分束 $L$ で $L\cap\bar L=0$、かつ Courant 括弧で閉じるもので、$L=T^{0,1}\oplus\Lambda^{1,0}$ の場合の「閉じる」がちょうど (b) になる（一般化幾何シリーズ）。
+\end{rem}
+
+\subsection*{§3 のつまずきやすい点}
+\begin{itemize}
+\item 複素多様体は「実 $2n$ 次元の多様体 $+$ 余分な構造」。$T^2$ 上に互いに双正則でない複素構造が無数にある。
+\item コンパクト連結なら正則関数は定数。正則関数の代わりに正則束の切断を使う（§5）。
+\item 概複素構造は可積分とは限らない。可積分性は $N_J=0$、$[T^{0,1},T^{0,1}]\subset T^{0,1}$、$\dbar^2=0$ のどれで言ってもよい（命題~\ref{A:prop:integrable}）。これらが「複素多様体から来る」ことと同値なのが Newlander--Nirenberg の定理。
+\item $\CP^n$ の同次座標 $z_i$（下付きのラベル）と、正則座標 $z^j$（上付きの成分）を混同しない。
+\end{itemize}
+
+\subsection*{§3 の問題}
+\begin{probl}{★基本}{A_CPn}
+(a) $\CP^2$ で座標変換 $\varphi_1\circ\varphi_0^{-1}$ を $w=(w_1,w_2)=(z_1/z_0,z_2/z_0)$ の式で書き、複素 Jacobi 行列とその行列式を求めよ。また実 Jacobi 行列の行列式が正であることを確かめよ。(b) 射影 $\pi:\C^{n+1}\setminus\{0\}\to\CP^n$ が正則であることを示せ。
+\end{probl}
+\begin{probl}{標準}{A_conic}
+$C=\{[z_0:z_1:z_2]\in\CP^2:z_0^2+z_1^2+z_2^2=0\}$ とする。(a) $C$ は非特異であることを示せ。(b) $\Phi:\CP^1\to\CP^2$、$\Phi[s:t]=[s^2-t^2:i(s^2+t^2):2st]$ が well-defined な正則写像で、像が $C$ に入ることを示せ。(c) $\Phi:\CP^1\to C$ は全単射であることを示せ。（正則な全単射の逆が正則であることは認めてよい。）
+\end{probl}
+\begin{probl}{標準}{A_surfJ}
+(a) 実 2 次元の多様体上の概複素構造は $N_J=0$ を満たすことを示せ。\hint{$T^{0,1}$ は複素階数 1。局所的な生成元 $W$ について $[fW,gW]$ を計算する}(b) $N_J(fX,Y)=f\,N_J(X,Y)$ を示せ（$N_J$ の歪対称性と合わせて、$N_J$ はテンソル）。
+\end{probl}
+\begin{probl}{標準}{A_nonint}
+$\R^4=\C^2$ で、$\bar W_1=\partial_{\bar1}$、$\bar W_2=\partial_{\bar2}+\bar z^1\partial_1$ とおき、$E=\mathrm{span}_{\C}\{\bar W_1,\bar W_2\}$ とする。(a) 各点で $E\cap\overline E=0$ を示せ。したがって $J:=-i$（$E$ 上）、$+i$（$\overline E$ 上）は実の概複素構造で、$T^{0,1}=E$。(b) $[\bar W_1,\bar W_2]$ を計算し、$J$ が可積分でないことを示せ。(c) $N_J(\bar W_1,\bar W_2)=-4\,\partial_1$ を示せ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{$\partial,\dbar$ と Dolbeault コホモロジー}\label{A:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 複素多様体上では $\dd=\partial+\dbar$ と分かれ、$\dbar^2=0$。$\dbar$ で閉な $(p,0)$ 形式が正則 $p$ 形式。
+\item Dolbeault コホモロジー $\HH^{p,q}(X)=\Ker\dbar/\Ran\dbar$。de Rham コホモロジーと違い、複素構造に依存する。
+\item $\dbar$-Poincaré 補題：$\dbar$ で閉な形式は局所的に $\dbar$ 完全（1 変数は証明、多変数は骨格）。
+\item 例：$\HH^{0,q}(\C)=0$（$q\ge1$）、複素トーラスでは $[\dd\bar z]\ne0$。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{$\dd=\partial+\dbar$}\label{A:ss:ddbar}
+\begin{prop}\label{A:prop:dsplit}\tP\
+$X$ を複素多様体とする。$\dd(\cA^{p,q}(X))\subset\cA^{p+1,q}(X)\oplus\cA^{p,q+1}(X)$。
+\end{prop}
+\begin{proof}
+正則座標で $\alpha=\sum'\alpha_{I\bar J}\,\dd z^I\wedge\dd\bar z^J$ と書くと、$\dd(\dd z^j)=0=\dd(\dd\bar z^j)$ だから
+\[
+\dd\alpha=\sideset{}{'}\sum\dd\alpha_{I\bar J}\wedge\dd z^I\wedge\dd\bar z^J,\qquad \dd\alpha_{I\bar J}=\partial_k\alpha_{I\bar J}\,\dd z^k+\partial_{\bar k}\alpha_{I\bar J}\,\dd\bar z^k .
+\]
+第1項は $(p+1,q)$ 型、第2項は $(p,q+1)$ 型。
+\end{proof}
+（概複素構造が可積分でないと、$\dd$ は $(p+2,q-1)$ や $(p-1,q+2)$ の成分ももつ。命題~\ref{A:prop:integrable}(c) はその 1 次の場合である。）
+
+\begin{defn}
+$\partial:=\pi^{p+1,q}\circ\dd:\cA^{p,q}\to\cA^{p+1,q}$、$\dbar:=\pi^{p,q+1}\circ\dd:\cA^{p,q}\to\cA^{p,q+1}$。命題~\ref{A:prop:dsplit} より $\dd=\partial+\dbar$。正則座標では
+\[
+\dbar\alpha=\sideset{}{'}\sum\partial_{\bar k}\alpha_{I\bar J}\,\dd\bar z^k\wedge\dd z^I\wedge\dd\bar z^J,\qquad \dbar f=\partial_{\bar k}f\,\dd\bar z^k,\quad \partial f=\partial_kf\,\dd z^k .
+\]
+\end{defn}
+
+\begin{ex}[$\C^2$ の $(0,1)$ 形式]\label{A:ex:dbarC2}
+$\alpha=a\,\dd\bar z^1+b\,\dd\bar z^2$ に対し
+\[
+\dbar\alpha=\partial_{\bar2}a\,\dd\bar z^2\wedge\dd\bar z^1+\partial_{\bar1}b\,\dd\bar z^1\wedge\dd\bar z^2=(\partial_{\bar1}b-\partial_{\bar2}a)\,\dd\bar z^1\wedge\dd\bar z^2 .
+\]
+$\dbar u=\alpha$ は連立方程式 $\partial_{\bar1}u=a$、$\partial_{\bar2}u=b$ で、解をもつための必要条件 $\partial_{\bar1}b=\partial_{\bar2}a$（偏微分の可換性）がちょうど $\dbar\alpha=0$ である。$\R^2$ の「$\operatorname{rot}=0$ なら勾配」（基礎1 §4.5、§5.2）と同じ構図で、§4.3 はこの条件が局所的には十分であることを示す。
+\end{ex}
+
+\begin{prop}\label{A:prop:dbarprops}\tP\
+(1) $\partial^2=0$、$\dbar^2=0$、$\partial\dbar+\dbar\partial=0$。(2) $\alpha\in\cA^{p,q}$ なら $\dbar(\alpha\wedge\beta)=\dbar\alpha\wedge\beta+(-1)^{p+q}\alpha\wedge\dbar\beta$（$\partial$ も同様）。(3) $\overline{\partial\alpha}=\dbar\,\overline\alpha$。(4) 正則写像 $F:X\to Y$ について $F^*$ は型を保ち、$F^*\partial=\partial F^*$、$F^*\dbar=\dbar F^*$。
+\end{prop}
+\begin{proof}
+(1) $0=\dd^2=\partial^2+(\partial\dbar+\dbar\partial)+\dbar^2$ の 3 項は型 $(p+2,q)$、$(p+1,q+1)$、$(p,q+2)$ が異なるので、それぞれ 0。(2) $\dd$ の Leibniz 則の $(p+p',q+q'+1)$ 成分をとる。(3) $\dd$ は実の作用素（$\overline{\dd\alpha}=\dd\overline\alpha$）で、共役は $(p,q)$ を $(q,p)$ に移すので、$\overline{\partial\alpha}=\overline{\pi^{p+1,q}\dd\alpha}=\pi^{q,p+1}\dd\overline\alpha=\dbar\overline\alpha$。(4) $F^*\dd w^a=\partial_jF^a\,\dd z^j$ は $(1,0)$ 型（$F$ が正則）なので $F^*$ は型を保つ。$F^*\dd=\dd F^*$ の型の成分を比べる。
+\end{proof}
+
+\begin{defn}
+$\alpha\in\cA^{p,0}(X)$ で $\dbar\alpha=0$ となるものを\emph{正則 $p$ 形式}という。正則座標で $\alpha=\sum'_I\alpha_I\dd z^I$ と書くと、$\dbar\alpha=0$ は係数 $\alpha_I$ がすべて正則であることと同値。
+\end{defn}
+$p=n$ の正則形式 $f\,\dd z^1\wedge\dots\wedge\dd z^n$ は、§5 の\emph{標準束} $K_X=\Lambda^{n,0}T^*X$ の正則切断である。
+
+\begin{ex}[$\CP^1$ 上の正則 1 形式]\label{A:ex:CP1forms}
+$\CP^1$ の正則 1 形式 $\alpha$ は $0$ しかない。実際、$U_0$ で $\alpha=f(z)\dd z$（$f\in\cO(\C)$）、$U_1$ で $\alpha=g(w)\dd w$ と書くと、$z=1/w$ より $\dd z=-w^{-2}\dd w$ で $g(w)=-f(1/w)\,w^{-2}$。$g$ が $w=0$ で正則（特に有界）なので $|f(z)|=|g(1/z)|\,|z|^{-2}\to0$（$z\to\infty$）。Liouville（問~\ref{pr:A_cauchyest}）より $f$ は定数で、その定数は $0$。
+\end{ex}
+
+\paragraph{$i\partial\dbar$。}実数値関数 $\varphi$ に対し
+\[
+i\partial\dbar\varphi=i\,\partial_j\partial_{\bar k}\varphi\;\dd z^j\wedge\dd\bar z^k
+\]
+は実 $(1,1)$ 形式である（$\overline{i\partial\dbar\varphi}=-i\dbar\partial\varphi=i\partial\dbar\varphi$）。係数行列 $(\partial_j\partial_{\bar k}\varphi)$ は Hermite 行列で、これが正定値のとき $i\partial\dbar\varphi$ は正（命題~\ref{A:prop:positive}）。例：$i\partial\dbar|z|^2=i\,\delta_{j\bar k}\,\dd z^j\wedge\dd\bar z^k=2\,\omega_0$（例~\ref{A:ex:std}）。$n=1$ では $i\partial\dbar\varphi=\frac12\Delta\varphi\,\dd x\wedge\dd y$（問~\ref{pr:A_dzdzbar}(c)）。§7 では、Kähler 形式が局所的に $i\partial\dbar\varphi$ と書けること（Kähler ポテンシャル、命題~\ref{B:prop:potential}）を見る。
+
+\begin{rem}[$\dd^c$ の規約]\label{A:rem:dc}
+文献では $\dd^c$ という実の作用素がよく使われるが、正規化が本によって違う。本書で使うときは $\dd^c:=i(\dbar-\partial)$ とし、このとき $\dd\dd^c=i(\partial+\dbar)(\dbar-\partial)=2i\,\partial\dbar$。$\dd^c=\frac i{4\pi}(\dbar-\partial)$（$\dd\dd^c=\frac i{2\pi}\partial\dbar$）とする本もある\tQ（Griffiths--Harris 第1章付近と記憶）。式を比べるときは $\dd\dd^c$ を $i\partial\dbar$ で書き直してから比べるのが安全である。
+\end{rem}
+
+\subsection{Dolbeault コホモロジー}\label{A:ss:dolbeault}
+\begin{defn}
+複素多様体 $X$ の \emph{Dolbeault コホモロジー}を
+\[
+\HH^{p,q}(X):=\frac{\Ker\bigl(\dbar:\cA^{p,q}(X)\to\cA^{p,q+1}(X)\bigr)}{\Ran\bigl(\dbar:\cA^{p,q-1}(X)\to\cA^{p,q}(X)\bigr)}
+\]
+で定める（$\cA^{p,-1}=0$）。
+\end{defn}
+\begin{itemize}
+\item $\HH^{p,0}(X)$ は正則 $p$ 形式の空間、特に $\HH^{0,0}(X)=\cO(X)$。
+\item 正則写像 $F:X\to Y$ は $F^*:\HH^{p,q}(Y)\to\HH^{p,q}(X)$ を誘導する（命題~\ref{A:prop:dbarprops}(4)）。
+\item 各 $p$ について $0\to\cA^{p,0}\xrightarrow{\dbar}\cA^{p,1}\xrightarrow{\dbar}\cdots\xrightarrow{\dbar}\cA^{p,n}\to0$ は複体（\emph{Dolbeault 複体}）で、$\HH^{p,q}$ はそのコホモロジー（図~\ref{A:fig:diamond}）。
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},
+  nd/.style={font=\small,inner sep=3pt}]
+\node[nd] (00) at (0,0) {$\cA^{0,0}$};
+\node[nd] (10) at (-1.9,1.3) {$\cA^{1,0}$};
+\node[nd] (01) at (1.9,1.3) {$\cA^{0,1}$};
+\node[nd] (20) at (-3.8,2.6) {$\cA^{2,0}$};
+\node[nd] (11) at (0,2.6) {$\cA^{1,1}$};
+\node[nd] (02) at (3.8,2.6) {$\cA^{0,2}$};
+\node[nd] (21) at (-1.9,3.9) {$\cA^{2,1}$};
+\node[nd] (12) at (1.9,3.9) {$\cA^{1,2}$};
+\node[nd] (22) at (0,5.2) {$\cA^{2,2}$};
+\foreach \a/\b in {00/10,01/11,10/20,11/21,02/12,12/22}{\draw[->,blue!60!black] (\a) -- (\b);}
+\foreach \a/\b in {00/01,10/11,01/02,20/21,11/12,21/22}{\draw[->,red!70!black,thick] (\a) -- (\b);}
+\node[blue!60!black,font=\small,anchor=east] at (-4.3,1.3) {$\partial$：左上へ};
+\node[red!70!black,font=\small,anchor=west] at (4.3,1.3) {$\dbar$：右上へ};
+\node[font=\footnotesize,anchor=west,align=left] at (4.3,4.2) {横の段 $p+q=k$ の和が\\$\Om^k(X;\C)$};
+\end{tikzpicture}
+\caption{複素 2 次元の場合の $\cA^{p,q}$ の配置。$\partial$（青）は $p$ を、$\dbar$（赤）は $q$ を 1 つ上げる。右上向きの各列 $\cA^{p,0}\to\cA^{p,1}\to\cA^{p,2}$ が Dolbeault 複体で、$\HH^{p,q}$ はそのコホモロジー。}
+\label{A:fig:diamond}
+\end{figure}
+
+\paragraph{de Rham コホモロジーとの違い。}$H^k_{\rm dR}$ は位相不変量だったが（基礎1 §5）、$\HH^{p,q}$ は複素構造に依存し、非コンパクトだと無限次元にもなる。たとえば $X=\C$ では $H^1_{\rm dR}(\C)=0$ なのに、$\HH^{1,0}(\C)=\{f\,\dd z:f\in\cO(\C)\}$ は無限次元である（$(1,-1)$ 形式はないので $\dbar$ 完全な $(1,0)$ 形式は 0）。$X$ がコンパクトなら $\HH^{p,q}(X)$ は有限次元で（楕円型作用素の理論：基礎4）、$h^{p,q}:=\dim\HH^{p,q}(X)$ を \emph{Hodge 数}という。
+
+\subsection{$\dbar$-Poincaré 補題}\label{A:ss:dbarPoincare}
+de Rham の Poincaré 補題（基礎1 §5.2）の $\dbar$ 版を示す。出発点は 1 変数の積分公式である。以下 $\dd\zeta\wedge\dd\bar\zeta=-2i\,\dd A$（$\dd A$ は面積要素、\eqref{A:eq:dzdzbar}）に注意する。
+
+\begin{lem}[Cauchy--Pompeiu の公式]\label{A:lem:pompeiu}\tP\
+$D\subset\C$ を有界な円板、$f$ を $\overline D$ の近傍で $C^1$ 級とすると、$z\in D$ に対し
+\[
+f(z)=\frac1{2\pi i}\oint_{\partial D}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta+\frac1{2\pi i}\int_D\frac{\partial_{\bar\zeta}f(\zeta)}{\zeta-z}\,\dd\zeta\wedge\dd\bar\zeta .
+\]
+\end{lem}
+\begin{proof}
+$D_\varepsilon=\{|\zeta-z|<\varepsilon\}$ とし、$D\setminus D_\varepsilon$ 上の 1 形式 $\eta=\frac{f(\zeta)}{\zeta-z}\dd\zeta$ に Stokes の定理（基礎1 §4.7）を使う。$\frac1{\zeta-z}$ は正則なので
+\[
+\dd\eta=\partial_{\bar\zeta}f\,\frac{\dd\bar\zeta\wedge\dd\zeta}{\zeta-z}=-\frac{\partial_{\bar\zeta}f}{\zeta-z}\,\dd\zeta\wedge\dd\bar\zeta .
+\]
+よって $\oint_{\partial D}\eta-\oint_{\partial D_\varepsilon}\eta=-\int_{D\setminus D_\varepsilon}\frac{\partial_{\bar\zeta}f}{\zeta-z}\dd\zeta\wedge\dd\bar\zeta$。$\zeta=z+\varepsilon e^{i\theta}$ とおくと $\oint_{\partial D_\varepsilon}\eta=\int_0^{2\pi}f(z+\varepsilon e^{i\theta})\,i\,\dd\theta\to2\pi i\,f(z)$（$\varepsilon\to0$）。右辺の被積分関数は $|\zeta-z|^{-1}$ 程度で、極座標で $r^{-1}\cdot r\,\dd r\,\dd\theta$ となり可積分なので、$\varepsilon\to0$ で $D$ 上の積分に収束する。整理すると主張を得る。
+\end{proof}
+$f$ が正則なら第2項は消えて Cauchy の積分公式に戻る。逆に、$f$ がコンパクト台なら（$D$ を台を含む大きな円板にとって）境界項が消え、$f$ はその $\dbar$ 微分から復元できる。これを逆に使う。
+
+\begin{thm}[1 変数の $\dbar$-Poincaré 補題]\label{A:thm:dbar1}\tP\
+$g\in C^\infty_c(\C)$（コンパクト台）に対し
+\[
+u(z):=\frac1{2\pi i}\int_{\C}\frac{g(\zeta)}{\zeta-z}\,\dd\zeta\wedge\dd\bar\zeta
+\]
+は $C^\infty$ 級で、$\partial_{\bar z}u=g$ を満たす。
+\end{thm}
+\begin{proof}
+$\zeta=z+w$ と変数変換すると $u(z)=\frac1{2\pi i}\int_{\C}\frac{g(z+w)}{w}\,\dd w\wedge\dd\bar w$。$1/w$ は局所可積分（極座標で $|w|^{-1}\cdot|w|$）で、$g(z+w)$ は $z$ について $C^\infty$、かつ $z$ が有界な範囲にある限り $w$ は固定されたコンパクト集合を動けば十分なので、積分記号下で何回でも微分できる。よって $u\in C^\infty$ で
+\[
+\partial_{\bar z}u(z)=\frac1{2\pi i}\int_{\C}\frac{(\partial_{\bar\zeta}g)(z+w)}{w}\,\dd w\wedge\dd\bar w=\frac1{2\pi i}\int_{\C}\frac{\partial_{\bar\zeta}g(\zeta)}{\zeta-z}\,\dd\zeta\wedge\dd\bar\zeta=g(z).
+\]
+最後は、$g$ の台と $z$ を含む大きな円板 $D$ で Cauchy--Pompeiu の公式を $f=g$ に使った（$\partial D$ 上 $g=0$ なので境界項は 0）。
+\end{proof}
+
+\begin{cor}\label{A:cor:dbar1loc}\tP\
+$U\subset\C$ を開集合、$g\in C^\infty(U)$、$V$ を $\overline V\subset U$ がコンパクトとなる開集合とする。$u\in C^\infty(U)$ で $V$ 上 $\partial_{\bar z}u=g$ となるものが存在する。さらに $g$ が別の変数（パラメータ）に $C^\infty$ に、あるいは正則に依存すれば、$u$ も同様に依存するようにとれる。
+\end{cor}
+\begin{proof}
+$\overline V$ の近傍で 1 となる $\chi\in C^\infty_c(U)$（1 の分割、基礎1 §2.6）をとり、$\chi g$（$\C$ 上のコンパクト台の関数に延ばす）に定理~\ref{A:thm:dbar1} を使う。パラメータへの依存は、積分記号下の微分から。
+\end{proof}
+
+\begin{thm}[$\dbar$-Poincaré 補題（Dolbeault--Grothendieck の補題）]\label{A:thm:dbarn}\tC\
+$P\subset\C^n$ を多重円板、$q\ge1$、$\alpha\in\cA^{p,q}(P)$ が $\dbar\alpha=0$ を満たすとする。$\overline{P'}\subset P$ となる任意の小さい多重円板 $P'$ について、$\beta\in\cA^{p,q-1}(P')$ で $\dbar\beta=\alpha$（$P'$ 上）となるものがある。さらに $P$ 上（半径 $\infty$、すなわち $\C^n$ も含む）で解ける：$\HH^{p,q}(P)=0$（$q\ge1$）。
+\end{thm}
+\src{Huybrechts 第1章、Griffiths--Harris 第0章、Demailly 第I章。\tQ（節番号は未確認）}
+
+\begin{proof}[証明の骨格（$P'$ 上で解く部分）]
+\textbf{(i) $p=0$ に帰着。}$\alpha=\sum'_I\dd z^I\wedge\alpha_I$（$\alpha_I\in\cA^{0,q}$）と書くと $\dbar\alpha=\sum'_I(-1)^p\dd z^I\wedge\dbar\alpha_I$ なので各 $\alpha_I$ が $\dbar$ 閉。各 $\alpha_I$ について解けばよい。
+
+\textbf{(ii) $\dd\bar z^k$ を 1 つずつ消す。}$\alpha\in\cA^{0,q}$ が $\dd\bar z^1,\dots,\dd\bar z^k$ だけを含むとする。$\alpha=\dd\bar z^k\wedge\beta+\gamma$（$\beta,\gamma$ は $\dd\bar z^1,\dots,\dd\bar z^{k-1}$ だけを含む）と分ける。$l>k$ について、$\dbar\alpha=0$ の $\dd\bar z^l$ を含む成分を見ると、$\beta,\gamma$ の係数はすべて $\partial_{\bar l}(\cdot)=0$、つまり $z^{k+1},\dots,z^n$ について正則である。$\beta=\sum'_Jb_J\,\dd\bar z^J$ の各係数について、変数 $z^k$ に系~\ref{A:cor:dbar1loc} を使い（他の変数はパラメータ）
+\[
+\partial_{\bar k}u_J=b_J,\qquad\partial_{\bar l}u_J=0\ (l>k)
+\]
+となる $u_J$ を少し小さい多重円板上で作る（$b_J$ が $z^l$ について正則なので、$u_J$ も正則にとれる）。$\eta=\sum'_Ju_J\,\dd\bar z^J$ とおくと
+\[
+\dbar\eta=\sideset{}{'}\sum_J\sum_l\partial_{\bar l}u_J\,\dd\bar z^l\wedge\dd\bar z^J=\dd\bar z^k\wedge\beta+(\text{$\dd\bar z^1,\dots,\dd\bar z^{k-1}$ だけを含む項})
+\]
+（$l>k$ の項は消える）。よって $\alpha-\dbar\eta$ は $\dbar$ 閉で、$\dd\bar z^1,\dots,\dd\bar z^{k-1}$ だけを含む。
+
+\textbf{(iii) 帰納法。}$k=n$ から始めて (ii) を繰り返す。$k<q$ になると、$\dd\bar z^1,\dots,\dd\bar z^k$ だけからなる $(0,q)$ 形式は 0 なので、$\alpha=\dbar(\eta_n+\eta_{n-1}+\cdots)$。多重円板を有限回縮めるので、$P'$ を前もって少し大きめにとっておけばよい。
+\end{proof}
+$P$ 全体で解くには、多重円板の増大列で解いて極限をとる議論が必要である。$n=1$ では次のように短く書ける。
+
+\begin{prop}\label{A:prop:HC}\tP\
+$\HH^{0,1}(\C)=0$、$\HH^{1,1}(\C)=0$。したがって $\C$ の Dolbeault コホモロジーは $\HH^{0,0}=\cO(\C)$、$\HH^{1,0}=\{f\,\dd z:f\in\cO(\C)\}$ だけ。
+\end{prop}
+\begin{proof}
+$\HH^{0,1}$：$g\,\dd\bar z\in\cA^{0,1}(\C)$ に対し、$\partial_{\bar z}v=g$ となる $v\in C^\infty(\C)$ を作ればよい。$D_k=\{|z|<k\}$ とする。系~\ref{A:cor:dbar1loc} により $u_k\in C^\infty(\C)$ で $D_k$ 上 $\partial_{\bar z}u_k=g$ となるものがある。$v_1=u_1$ とし、$v_k$ が $D_k$ 上 $\partial_{\bar z}v_k=g$ を満たすとする。$u_{k+1}-v_k$ は $D_k$ 上で正則なので、その Taylor 多項式 $p_k$ で $|u_{k+1}-v_k-p_k|<2^{-k}$（$\overline{D_{k-1}}$ 上）となるものがある（系~\ref{A:cor:power}(1)：冪級数は $\overline{D_{k-1}}$ 上で一様収束）。$v_{k+1}:=u_{k+1}-p_k$ とおくと、$D_{k+1}$ 上 $\partial_{\bar z}v_{k+1}=g$、かつ $\overline{D_{k-1}}$ 上 $|v_{k+1}-v_k|<2^{-k}$。
+
+$m$ を固定すると、$D_m$ 上で $v_{k+1}-v_k$（$k\ge m+1$）は正則で（$D_k\supset D_m$ 上で $\partial_{\bar z}$ がともに $g$）、$|v_{k+1}-v_k|<2^{-k}$。よって $v:=\lim v_k=v_{m+1}+\sum_{k\ge m+1}(v_{k+1}-v_k)$ は $D_m$ 上で、$v_{m+1}$ と、一様収束する正則関数の級数（Weierstrass の定理により正則）の和である。したがって $v$ は $D_m$ 上 $C^\infty$ で $\partial_{\bar z}v=g$。$m$ は任意。
+
+$\HH^{1,1}$：$g\,\dd z\wedge\dd\bar z$ に対し、上で $\partial_{\bar z}v=-g$ となる $v$ をとれば $\dbar(v\,\dd z)=\partial_{\bar z}v\,\dd\bar z\wedge\dd z=g\,\dd z\wedge\dd\bar z$。
+\end{proof}
+
+\paragraph{層の言葉との関係（基礎3 への予告）。}定理~\ref{A:thm:dbarn} は、正則 $p$ 形式の層 $\Om^p_X$ に対して $0\to\Om^p_X\to\cA^{p,0}\xrightarrow{\dbar}\cA^{p,1}\xrightarrow{\dbar}\cdots$ が層として完全（局所的に完全）であることを言っている。de Rham の場合と同じ論法（$\cA^{p,q}$ は 1 の分割が使える層）で、\emph{Dolbeault の定理} $\HH^{p,q}(X)\cong H^q(X,\Om^p_X)$ が出る（基礎3）。
+
+\subsection{簡単な例：$\CP^1$ と複素トーラス}\label{A:ss:torusH}
+命題~\ref{A:prop:HC} で $\HH^{0,1}(\C)=0$ を見た。$\C$ を 2 枚貼り合わせた $\CP^1$ では $0$ のままだが、$\C$ の格子による商（トーラス）では $0$ でなくなる。
+
+\begin{prop}\label{A:prop:HCP1}\tP\
+$\HH^{0,1}(\CP^1)=0$。
+\end{prop}
+\begin{proof}
+$\alpha\in\cA^{0,1}(\CP^1)$ とする。$U_0\cong\C$（座標 $z$）、$U_1\cong\C$（座標 $w=1/z$）は $\C$ と双正則なので、命題~\ref{A:prop:HC} により $u_0\in C^\infty(U_0)$、$u_1\in C^\infty(U_1)$ で $\dbar u_0=\alpha|_{U_0}$、$\dbar u_1=\alpha|_{U_1}$ となるものがある。$U_0\cap U_1=\C^\times$ 上で $\dbar(u_0-u_1)=0$ なので、$u_0-u_1$ は $\C^\times$ 上の正則関数で、Laurent 展開 $u_0-u_1=\sum_{m\in\Z}a_mz^m$ をもつ（$\C^\times$ 上で局所一様収束）。
+\[
+f_0(z):=\sum_{m\ge0}a_mz^m,\qquad f_1:=\sum_{m<0}a_mz^m=\sum_{m<0}a_mw^{-m}
+\]
+とおくと、$f_0$ は $z$ の整関数（$U_0$ 上正則）、$f_1$ は $w$ の整関数（$U_1$ 上正則）で、$u_0-u_1=f_0+f_1$。$u_0':=u_0-f_0$、$u_1':=u_1+f_1$ とすると $\dbar u_i'=\alpha$ のままで、$U_0\cap U_1$ 上 $u_0'=u_1'$。よって両者は $\CP^1$ 上の滑らかな関数 $u$ に貼り合わさり、$\dbar u=\alpha$。
+\end{proof}
+この証明は、「局所的に解いて、重なりでのずれ（正則関数）を 2 つの開集合の正則関数の差に分ける」という形をしている。ずれが分けられないこと（$\C^\times$ 上の正則関数が $\cO(U_0)+\cO(U_1)$ に入らないこと）が $\HH^{0,1}$ の元を生む、というのが基礎3 の {\Cech} コホモロジーの見方である。トーラスでは次のように $\HH^{0,1}\ne0$ になる。Riemann 面 $X$ では $h^{0,1}(X)$ が種数に等しく（三種の神器1）、$\CP^1$ は種数 0、$E_\tau$ は種数 1 である。
+
+
+\begin{prop}\label{A:prop:torusdzbar}\tP\
+$X=E_\tau=\C/(\Z\oplus\Z\tau)$（$\Im\tau>0$）とする。$\dd\bar z$ は $X$ 上の $\dbar$ 閉な $(0,1)$ 形式で、$\dbar$ 完全でない。特に $\HH^{0,1}(X)\ne0$。
+\end{prop}
+\begin{proof}
+$\dd\bar z$ は平行移動で不変なので $X$ 上の形式で、$(0,2)$ 形式は 0 だから $\dbar$ 閉。$\dd\bar z=\dbar u$（$u\in C^\infty(X)$）と仮定し、$u$ を $\C$ 上の $\Lambda$ 周期関数とみる。$\partial_{\bar z}(u-\bar z)=0$ なので $u=\bar z+f(z)$（$f\in\cO(\C)$）。周期性 $u(z+\lambda)=u(z)$ から $f(z+\lambda)-f(z)=-\bar\lambda$（$\lambda\in\Lambda$）。微分すると $f'$ は二重周期的な正則関数で、基本領域の閉包（コンパクト）上で有界だから $\C$ 上で有界、Liouville より定数 $c$。よって $f(z)=cz+d$、$c\lambda=-\bar\lambda$。$\lambda=1$ から $c=-1$、$\lambda=\tau$ から $\tau=\bar\tau$ となり、$\Im\tau>0$ に反する。
+\end{proof}
+
+\begin{prop}\label{A:prop:H11}\tP\
+$X=\CP^1$ または $E_\tau$ とする。$X$ 上の $(1,1)$ 形式 $\eta$ で $\int_X\eta\ne0$ となるものは $\dbar$ 完全でない。特に $\HH^{1,1}(X)\ne0$。具体的には、$\CP^1$ では $U_0$ 上で $\eta=i\,\dd z\wedge\dd\bar z/(1+|z|^2)^2$ が $\CP^1$ 全体の滑らかな形式に延びて $\int\eta=2\pi$、$E_\tau$ では $\eta=i\,\dd z\wedge\dd\bar z$ で $\int\eta=2\Im\tau$。
+\end{prop}
+\begin{proof}
+$\eta=\dbar\beta$（$\beta\in\cA^{1,0}(X)$）とすると、$\partial\beta\in\cA^{2,0}(X)=0$（1 次元）なので $\dd\beta=\partial\beta+\dbar\beta=\eta$。$X$ はコンパクトで境界がないので Stokes の定理により $\int_X\eta=\int_X\dd\beta=0$、矛盾。
+$\CP^1$ の $\eta$：$z=1/w$ で $\dd z\wedge\dd\bar z=|w|^{-4}\dd w\wedge\dd\bar w$、$(1+|z|^2)^2=|w|^{-4}(1+|w|^2)^2$ なので、$U_1$ 上でも $\eta=\frac{i\,\dd w\wedge\dd\bar w}{(1+|w|^2)^2}$ で滑らか。$\int\eta=2\pi$ は問~\ref{pr:A_ddbar}(c)（$\CP^1\setminus U_0$ は 1 点）。$E_\tau$ では $i\,\dd z\wedge\dd\bar z=2\,\dd x\wedge\dd y$ で、基本領域の面積は $\Im\tau$。
+\end{proof}
+（$\CP^1$ の $\eta$ は、§\ref{B:ss:FS} の Fubini--Study 形式 $\omega_{\FS}$ の $2\pi$ 倍である。）
+
+\begin{rem}[基礎4 への予告]\label{A:rem:torusH}
+実は $\HH^{0,1}(E_\tau)=\C\,[\dd\bar z]$ で、一般に $X=\C^n/\Lambda$ について
+\[
+\HH^{p,q}(X)\cong\Lambda^{p,q}(\C^n)^*\quad(\text{定数係数の }(p,q)\text{ 形式}),\qquad h^{p,q}=\binom np\binom nq
+\]
+となる\tC。証明は Fourier 級数による（基礎1 §6.5 のトーラス上の Hodge の定理と同じ方法で、基礎4 で扱う）。$\sum_{p+q=k}h^{p,q}=\binom{2n}k=b_k(T^{2n})$ となっていることに注意。これは Kähler 多様体の \emph{Hodge 分解} $H^k_{\rm dR}(X;\C)\cong\bigoplus_{p+q=k}\HH^{p,q}(X)$ の最初の例である。また $\HH^{p,q}(\CP^n)$ は $p=q\le n$ で $\C$、それ以外で $0$\tC（基礎4、三種の神器2）。
+\end{rem}
+
+\paragraph{Hodge 数の例（予告）。}コンパクト Kähler 多様体（§7）では $b_k=\sum_{p+q=k}h^{p,q}$ が成り立ち、$h^{p,q}$ を菱形に並べたもの（\emph{Hodge ダイヤモンド}）は複素多様体の基本的な不変量である。いくつかの例を、$k=p+q=0,1,2,\dots$ の段ごとに（各段の中は $h^{k,0},h^{k-1,1},\dots,h^{0,k}$ の順に）書く（どれも\tC、基礎4・三種の神器で扱う）。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$X$ & 段ごとの $h^{p,q}$ & Betti 数 \\
+\midrule
+$\CP^1$ & $1$；\ $0,0$；\ $1$ & $1,0,1$ \\
+$E_\tau$ & $1$；\ $1,1$；\ $1$ & $1,2,1$ \\
+$\CP^2$ & $1$；\ $0,0$；\ $0,1,0$；\ $0,0$；\ $1$ & $1,0,1,0,1$ \\
+$\CP^1\times\CP^1$ & $1$；\ $0,0$；\ $0,2,0$；\ $0,0$；\ $1$ & $1,0,2,0,1$ \\
+2 次元複素トーラス & $1$；\ $2,2$；\ $1,4,1$；\ $2,2$；\ $1$ & $1,4,6,4,1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+この節で示したのは、$\CP^1$ の $h^{1,0}=h^{0,1}=0$（例~\ref{A:ex:CP1forms}、命題~\ref{A:prop:HCP1}）と $h^{1,1}\ge1$（命題~\ref{A:prop:H11}）、$E_\tau$ の $h^{1,0}=1$（問~\ref{pr:A_torusH10}）と $h^{0,1},h^{1,1}\ge1$ である。
+
+\subsection*{§4 のつまずきやすい点}
+\begin{itemize}
+\item $\dd=\partial+\dbar$ は可積分性を使っている。概複素多様体一般では成り立たない。
+\item $\HH^{p,q}$ は位相不変量ではない。$\C$ と $E_\tau$ は局所的には同じなのに、$\HH^{0,1}$ が違う（大域的な性質）。
+\item 1 変数の解の公式 $u=\frac1{2\pi i}\int\frac{g(\zeta)}{\zeta-z}\dd\zeta\wedge\dd\bar\zeta$ の符号と係数は、$\dd\zeta\wedge\dd\bar\zeta=-2i\,\dd A$ と合わせて覚える。面積要素で書けば $u=-\frac1\pi\int\frac{g(\zeta)}{\zeta-z}\dd A$。
+\item $\dbar$-Poincaré 補題は「局所的に」解けるという主張。大域的に解けるかどうかを測るのが $\HH^{p,q}$。
+\end{itemize}
+
+\subsection*{§4 の問題}
+\begin{probl}{★標準}{A_dbarsol}
+(a) $u(z)=(1-e^{-|z|^2})/z$（$z\ne0$）、$u(0)=0$ は $\C$ 上の $C^\infty$ 関数で、$\partial_{\bar z}u=e^{-|z|^2}$ を満たすことを示せ。(b) $\C$ 上で $\partial_{\bar z}v=e^{-|z|^2}$ を満たし $|z|\to\infty$ で $v\to0$ となる $v$ は、$u$ だけであることを示せ。(c) 定理~\ref{A:thm:dbar1} の公式を面積要素で書いた $U(z)=-\frac1\pi\int_{\C}\frac{g(\zeta)}{\zeta-z}\dd A$ を $g=e^{-|\zeta|^2}$ に使う（コンパクト台ではないが急減少なので積分は収束する）。$\zeta=re^{i\theta}$ として $\theta$ についての積分を先に計算し、$U=u$ を直接確かめよ。
+\end{probl}
+\begin{probl}{★基本}{A_torusH10}
+$X=E_\tau$ とする。(a) $X$ の正則 1 形式は $c\,\dd z$（$c\in\C$）だけであること、すなわち $\HH^{1,0}(X)=\C\,\dd z$ を示せ。(b) $\dd z$ と $\dd\bar z$ はどちらも $\dd$ 閉であることを確かめ、$H^1_{\rm dR}(X;\C)\cong\C^2$ と $h^{1,0}+h^{0,1}$ を比べよ（$h^{0,1}=1$ は注意~\ref{A:rem:torusH} を認めてよい）。
+\end{probl}
+\begin{probl}{標準}{A_ddbar}
+$\varphi=\log(1+|z|^2)$（$z\in\C^n$、$|z|^2=\delta_{j\bar k}z^j\bar z^k$）とする。(a) $s=1+|z|^2$ として
+\[
+\partial_j\partial_{\bar k}\varphi=\frac{\delta_{j\bar k}}{s}-\frac{(\delta_{j\bar b}\bar z^b)(\delta_{a\bar k}z^a)}{s^2}
+\]
+を示せ。(b) この Hermite 行列の固有値が $1/s^2$（重複度 1）と $1/s$（重複度 $n-1$）であることを示し、$i\partial\dbar\varphi$ が正の $(1,1)$ 形式であることを結論せよ。(c) $n=1$ のとき $\int_{\C}i\partial\dbar\varphi=2\pi$ を示せ。（§\ref{B:ss:FS} で、この形式が $\CP^n$ の Fubini--Study 形式の $2\pi$ 倍の座標表示であることを見る。）
+\end{probl}
+\begin{probl}{基本}{A_dbarC2}
+$\C^2$ で考える。(a) $\alpha=\bar z^2\,\dd\bar z^1+\bar z^1\,\dd\bar z^2$ は $\dbar$ 閉であることを確かめ、$\dbar u=\alpha$ となる $u$ を 1 つ求めよ。(b) $\beta=\bar z^2\,\dd\bar z^1$ は $\dbar$ 閉でないことを示せ（したがって $\dbar u=\beta$ は解をもたない）。(c) $\gamma=z^2\,\dd\bar z^1$ について $\dbar u=\gamma$ を解け。解は正則関数の差を除いて一意であることも確かめよ。
+\end{probl}
+
+%--------------------------------------------------
+\Needspace*{0.55\textheight}
+\subsection*{§1〜§4 の公式集}
+%--------------------------------------------------
+\begin{keybox}{§1〜§4 の要点（§5 以降で使う式）}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{11.6cm}@{}}
+基底 & $\partial_j=\frac12(\partial_{x^j}-i\partial_{y^j})$、\ $\dd z^j=\dd x^j+i\dd y^j$、\ $\dd z^j(\partial_k)=\delta^j{}_k$、\ $J\partial_j=i\partial_j$（§1.1） \\
+面積・体積 & $\dd z\wedge\dd\bar z=-2i\,\dd x\wedge\dd y$、\ $\vol_0=(\frac i2)^n\dd z^1\wedge\dd\bar z^1\wedge\dots\wedge\dd z^n\wedge\dd\bar z^n$（§1.2） \\
+三つ組 & $\omega=g(J\cdot,\cdot)$、\ $g=\omega(\cdot,J\cdot)$、\ $h=g-i\omega$、\ $\omega=i\,g_{j\bar k}\dd z^j\wedge\dd\bar z^k$、\ 標準計量で $g_{j\bar k}=\frac12\delta_{j\bar k}$（§1.3） \\
+正の $(1,1)$ 形式 & $\beta(v,Jv)=2\beta_{j\bar k}v^jv^{\bar k}$、\ 正 $\iff(\beta_{j\bar k})>0$、\ $\omega^n/n!=2^n\det(g_{j\bar k})\vol_0$、\ $n\beta\wedge\omega^{n-1}=(\tr_\omega\beta)\omega^n$（§1.4） \\
+正則関数 & $\partial_{\bar k}f=0$、Cauchy の公式・冪級数・一致の定理・最大値原理（§2.1--§2.3） \\
+Hartogs & $m\ge2$ で $\C^m\setminus\{0\}$ 上の正則関数は $\C^m$ に延びる（系~\ref{A:cor:hartogsC}） \\
+複素多様体 & 座標変換が正則。コンパクト連結なら $\cO(X)=\C$（定理~\ref{A:thm:compactconst}）。$\partial/\partial z^j=(\partial w^a/\partial z^j)\,\partial/\partial w^a$ \\
+可積分性 & $N_J=0\iff[T^{0,1},T^{0,1}]\subset T^{0,1}\iff\dbar^2=0$（命題~\ref{A:prop:integrable}） \\
+$\partial,\dbar$ & $\dd=\partial+\dbar$、\ $\partial^2=\dbar^2=\partial\dbar+\dbar\partial=0$、\ $\overline{\partial\alpha}=\dbar\overline\alpha$、\ $i\partial\dbar\varphi$ は実 $(1,1)$ 形式（§4.1） \\
+1 変数の $\dbar$ & $u=\frac1{2\pi i}\int\frac{g(\zeta)}{\zeta-z}\dd\zeta\wedge\dd\bar\zeta$ で $\partial_{\bar z}u=g$（定理~\ref{A:thm:dbar1}） \\
+Dolbeault & $\HH^{p,q}(\text{多重円板})=0$（$q\ge1$）、\ $\HH^{0,1}(\CP^1)=0$、\ $\HH^{0,1}(E_\tau)\ne0$、\ $\HH^{1,1}(\CP^1)\ne0$（§4.3--§4.4） \\
+\end{tabular}
+\end{keybox}
+
