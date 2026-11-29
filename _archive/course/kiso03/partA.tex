@@ -1,0 +1,1030 @@
+%==================================================
+% 基礎 第3巻　担当 A：§1〜§4
+%==================================================
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{動機：局所から大域へ}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+この節では定義をほとんど使わず、この巻で扱う「コホモロジー」が何を測るかを、3 つの具体的な問題で見る。
+\begin{enumerate}[leftmargin=2em]
+\item 局所的には解けるが、大域的に解けるとは限らない問題がある。閉形式の原始関数、Mittag-Leffler 問題（極の主要部を指定した有理型関数）、直線束の自明化がその例である。
+\item どの問題でも、局所解の「重なりでの差」が\emph{コサイクル}をなし、局所解の取り替えは\emph{コバウンダリ}だけの変化を与える。大域解があることと、差がコバウンダリであることは同値である。
+\item 障害は「コサイクル／コバウンダリ」という群（{\Cech} の $H^1$）の元になる。de Rham コホモロジー（基礎1 §5）は大域的な微分形式で同じ種類の量を測っていて、両者が一致することを §5 で示す。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{3 つの問題}\label{A:ss:three}
+\paragraph{(a) 閉形式の原始関数。}$M$ を多様体、$\alpha$ を $M$ 上の閉 1 形式（$\dd\alpha=0$）とする。$\dd f=\alpha$ となる関数 $f$ を探す。Poincaré の補題（基礎1 系 5.6）により、星状な開集合（たとえば座標球）の上では必ず解ける。そこで $M$ を、各 $U_i$ の上で解 $f_i$（$\dd f_i=\alpha$）があるような開集合 $U_i$ で覆う。
+
+ここで、この巻を通しての記法を決めておく。被覆の番号 $i,j,l$ は\emph{和をとらない下付きのラベル}で（基礎1・2 の $U_\alpha$ と同じ）、
+\[
+U_{ij}:=U_i\cap U_j,\qquad U_{ijl}:=U_i\cap U_j\cap U_l
+\]
+と書く。重なり $U_{ij}$ では $\dd(f_j-f_i)=0$ なので
+\begin{equation}\label{A:eq:cdlog}
+c_{ij}:=f_j-f_i\quad\text{は $U_{ij}$ 上の局所定数関数}
+\end{equation}
+である（連結成分ごとに定数）。3 つの重なり $U_{ijl}$ では明らかに
+\begin{equation}\label{A:eq:cocycle1}
+c_{jl}-c_{il}+c_{ij}=0\qquad(\text{すなわち } c_{il}=c_{ij}+c_{jl})
+\end{equation}
+が成り立つ。
+
+大域的な原始関数 $f$ があれば、$a_i:=f_i-f|_{U_i}$ は $U_i$ 上の局所定数関数で、$c_{ij}=a_j-a_i$ となる。逆に、局所定数関数 $a_i$ で $c_{ij}=a_j-a_i$ となるものがあれば、$f_i-a_i$ たちは重なりで一致し（$(f_j-a_j)-(f_i-a_i)=c_{ij}-(a_j-a_i)=0$）、貼り合わさって大域的な原始関数になる。つまり
+\begin{keybox}{(a) のまとめ}
+$\alpha$ が大域的な原始関数をもつ $\iff$ 局所定数関数 $a_i$ で $c_{ij}=a_j-a_i$（$U_{ij}$ 上）となるものがある。
+\end{keybox}
+
+\begin{ex}[$\R^2\setminus\{0\}$ の角度形式]\label{A:ex:dtheta}
+$M=\R^2\setminus\{0\}=\C^\times$、$\alpha=\dfrac{x\,\dd y-y\,\dd x}{x^2+y^2}$（局所的には偏角の微分 $\dd\theta$）とする。
+\[
+U_0=\C\setminus(-\infty,0],\qquad U_1=\C\setminus[0,\infty)
+\]
+とおき、$U_0$ 上の偏角を $(-\pi,\pi)$ に、$U_1$ 上の偏角を $(0,2\pi)$ にとったものを $f_0$、$f_1$ とする。どちらも $\dd f_i=\alpha$ を満たす。$U_{01}$ は上半平面 $H_+$ と下半平面 $H_-$ の 2 つの連結成分からなり、
+\[
+c_{01}=f_1-f_0=\begin{cases}0&(H_+\text{ 上}),\\ 2\pi&(H_-\text{ 上}).\end{cases}
+\]
+もし定数 $a_0,a_1$（$U_0,U_1$ は連結なので局所定数関数は定数）で $c_{01}=a_1-a_0$ とできれば、$H_+$ と $H_-$ で $c_{01}$ の値が等しくなるはずだが、$0\ne2\pi$。よって $\alpha$ は大域的な原始関数をもたない。ずれ $2\pi$ は単位円上の積分 $\oint\alpha=2\pi$ に等しい（問~\ref{pr:A_dlog}）。
+\end{ex}
+
+\paragraph{(b) Mittag-Leffler 問題。}$X$ を Riemann 面（1 次元複素多様体）、$P\subset X$ を離散な閉集合とする。各 $p\in P$ に、$p$ を中心とする局所座標 $z_p$ と\emph{主要部}
+\[
+\pi_p=\sum_{m=1}^{N_p}a_{p,m}\,z_p^{-m}\qquad(a_{p,m}\in\C)
+\]
+を与える。$X\setminus P$ で正則な有理型関数 $f$ で、各 $p$ の近くで $f-\pi_p$ が正則になるものを探す。
+
+局所的にはやさしい。$p$ のまわりの小さな円板 $U_p$（互いに交わらないようにとる）の上では $f_p:=\pi_p$ が解で、$U_*:=X\setminus P$ の上では $f_*:=0$ が解である。$\{U_*\}\cup\{U_p\}_{p\in P}$ は $X$ の開被覆で、重なり $U_p\cap U_*=U_p\setminus\{p\}$ での差
+\[
+c_{p*}:=f_*-f_p=-\pi_p\quad\text{は $U_p\setminus\{p\}$ 上の\emph{正則関数}}
+\]
+である（$U_p$ どうしは交わらないので、重なりはこれだけ）。(a) と同じ議論で、
+\begin{keybox}{(b) のまとめ}
+解 $f$ があることと、各 $U_i$ 上の\emph{正則関数} $h_i$ で $c_{ij}=h_j-h_i$ となるものがあることは同値である（このとき $f:=f_i-h_i$ が貼り合わさって解になる）。
+\end{keybox}
+\noindent$X=\C$ で $P$ が有限集合なら、$f=\sum_p\pi_p$ が解である（各 $\pi_p$ は $p$ 以外で正則）。$P$ が無限集合でも $X=\C$ なら解がある（古典的な Mittag-Leffler の定理）\tC（Forster『Lectures on Riemann Surfaces』第3章）。ところが複素トーラス $X=\C/\Lambda$ では、「$0$ にだけ主要部 $1/z$ をもつ」有理型関数は存在しない（留数定理から。問~\ref{pr:A_MLtorus}）。局所的には解けるのに大域的には解けない例である。
+
+\paragraph{(c) 直線束の自明化。}$L\to X$ を複素多様体上の正則直線束とする。基礎2 §5.1 と同じく、$X$ を開集合 $U_i$ で覆い、各 $U_i$ 上の正則枠 $e_i$（$0$ にならない正則切断）をとると、重なりでは
+\begin{equation}\label{A:eq:transition}
+e_j=e_i\,g_{ij},\qquad g_{ij}\in\cO^*(U_{ij})\ (\text{$U_{ij}$ 上の $0$ にならない正則関数})
+\end{equation}
+と書ける。$U_{ijl}$ では $e_l=e_jg_{jl}=e_ig_{ij}g_{jl}$ と $e_l=e_ig_{il}$ を比べて
+\begin{equation}\label{A:eq:cocycleg}
+g_{ij}\,g_{jl}=g_{il}\qquad(\text{すなわち } g_{jl}\,g_{il}^{-1}\,g_{ij}=1).
+\end{equation}
+$L$ が自明（大域的な正則枠 $s$ をもつ）かどうかを考える。$s=e_i\sigma_i$（$\sigma_i\in\cO^*(U_i)$）と書くと、$U_{ij}$ 上 $e_i\sigma_i=e_j\sigma_j=e_ig_{ij}\sigma_j$ より $g_{ij}=\sigma_i\sigma_j^{-1}$。$h_i:=\sigma_i^{-1}$ とおけば
+\[
+g_{ij}=h_j\,h_i^{-1}.
+\]
+逆にこの形の $h_i\in\cO^*(U_i)$ があれば $s:=e_ih_i^{-1}$ は重なりで一致し、大域的な枠になる（確かめよ：$e_jh_j^{-1}=e_ig_{ij}h_j^{-1}=e_ih_i^{-1}$）。
+\begin{keybox}{(c) のまとめ}
+$L$ が自明 $\iff$ $h_i\in\cO^*(U_i)$ で $g_{ij}=h_jh_i^{-1}$ となるものがある。
+\end{keybox}
+\noindent (a)(b) と同じ形だが、群の演算が\emph{積}になっている。
+
+\subsection{共通の形：コサイクルと障害}\label{A:ss:pattern}
+3 つの問題は同じ形をしている。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\fill[blue!7] (0,0) ellipse (2.6 and 1.35);
+\fill[red!7] (3.2,0) ellipse (2.6 and 1.35);
+\begin{scope}
+\clip (0,0) ellipse (2.6 and 1.35);
+\fill[violet!14] (3.2,0) ellipse (2.6 and 1.35);
+\end{scope}
+\draw[blue!60!black,thick] (0,0) ellipse (2.6 and 1.35);
+\draw[red!60!black,thick] (3.2,0) ellipse (2.6 and 1.35);
+\node[font=\small] at (-1.3,0.25) {局所解 $f_0$};
+\node[font=\small] at (4.5,0.25) {局所解 $f_1$};
+\node[font=\small,align=center] at (1.6,0) {$c_{01}$\\$=f_1-f_0$};
+\node[blue!60!black,font=\small] at (-1.5,-1.65) {$U_0$};
+\node[red!60!black,font=\small] at (4.7,-1.65) {$U_1$};
+\node[violet!70!black,font=\small] at (1.6,-1.65) {$U_{01}$};
+\end{tikzpicture}
+\caption{局所解とその差。$U_0$、$U_1$ の上で局所解 $f_0$、$f_1$ をとり、重なり $U_{01}$ での差 $c_{01}$ を見る。差が「$U_0$ 上の修正 $h_0$ と $U_1$ 上の修正 $h_1$ の差 $h_1-h_0$」と書ければ、$f_i-h_i$ が大域解になる。}
+\label{A:fig:local}
+\end{figure}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+問題 & 局所解 & 重なりでの差 & 差がとる値 & 群の演算 \\
+\midrule
+(a) $\dd f=\alpha$ & $f_i$ & $c_{ij}=f_j-f_i$ & 局所定数関数 $\uR$ & 和 \\
+(b) Mittag-Leffler & $f_i$ & $c_{ij}=f_j-f_i$ & 正則関数 $\cO$ & 和 \\
+(c) 直線束の自明化 & 枠 $e_i$ & $g_{ij}$（$e_j=e_ig_{ij}$） & $0$ にならない正則関数 $\cO^*$ & 積 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+どの場合にも、差が値をとる「関数の種類」が決まっている：局所定数関数、正則関数、$0$ にならない正則関数。これらは「開集合 $U$ ごとに $U$ 上のそういう関数全体の群が与えられ、制限できて、局所的な条件で決まる」という共通の性質をもつ。これが§2 で定義する\emph{層}である（記号 $\uR$、$\cO$、$\cO^*$ も §2 で定義する）。層 $\cF$ を一つ決めると、次が成り立つ（和で書く）。
+\begin{enumerate}[leftmargin=2em]
+\item 重なりの差 $c=(c_{ij})$ は\emph{コサイクル条件} $c_{jl}-c_{il}+c_{ij}=0$（$U_{ijl}$ 上）を満たす。
+\item 局所解を $f_i\mapsto f_i-h_i$（$h_i\in\cF(U_i)$）と取り替えると、$c_{ij}$ は $c_{ij}-(h_j-h_i)$ に変わる。$(h_j-h_i)_{ij}$ の形のものを\emph{コバウンダリ}という。
+\item 大域解がある $\iff$ $c$ がコバウンダリ。
+\end{enumerate}
+したがって、障害は
+\[
+\frac{\{\text{コサイクル}\}}{\{\text{コバウンダリ}\}}
+\]
+という群の元 $[c]$ で、局所解のとり方によらない。これが（被覆を固定した）{\Cech} コホモロジー $\Ch^1(\cU,\cF)$ である（§3）。$\Ch^1(\cU,\cF)=0$ なら、その種類の問題はいつでも解ける。
+
+もう一つの見方として、同次の問題（$\alpha=0$、主要部 $0$）の大域解の全体は、「$U_i$ 上の解で重なりで一致するもの」の全体、すなわち $\cF$ の大域切断 $\cF(X)$ になる。これが $\Ch^0$ である。
+
+\paragraph{さらに一段上の障害。}直線束の例で、$g_{ij}=\exp(2\pi i\,f_{ij})$ と対数をとる（$U_{ij}$ が単連結なら可能）と、\eqref{A:eq:cocycleg} から $f_{jl}-f_{il}+f_{ij}$ は整数値になる。この整数の族は「3 重の重なり」の上のデータで、$\Ch^2(\cU,\uZ)$ の元を定める。これが直線束の第1 Chern 類の {\Cech} 版で、§4 の長完全列の連結準同型として現れ、§6 で Chern--Weil の $c_1$（基礎1 §10、基礎2 §6）と一致することを確かめる。
+
+\subsection{de Rham コホモロジーとの対比}\label{A:ss:vsdR}
+基礎1 §5 の de Rham コホモロジー $H^k_{\rm dR}(M)=\{\text{閉 $k$ 形式}\}/\{\text{完全 $k$ 形式}\}$ も「局所的には解ける（Poincaré の補題）が大域的には解けない」ことを測っていた。違いは次のとおり。
+\begin{itemize}
+\item de Rham は\emph{大域的な}微分形式と外微分 $\dd$ だけで定義される。{\Cech} は\emph{被覆と局所データ}で定義され、微分を使わない。
+\item {\Cech} は任意の層を係数にとれる：$\uZ$（整数係数）、$\cO$、$\cO^*$ など、対応する「微分形式」がない場合にも使える。
+\item Mayer--Vietoris 完全列（基礎1 定理 5.10）の連結準同型は、2 枚の被覆に対する {\Cech} の差 $f_j-f_i$ を取ることに相当する（基礎1 §5.7 の予告）。
+\item 両者は一致する（de Rham の定理）：$H^k(M,\uR)\cong H^k_{\rm dR}(M)$。微分形式の層が「1 の分割が使える層（細層）」であることがその理由で、§4 で道具を準備し §5 で証明する。同じ論法で Dolbeault コホモロジー（基礎2 §4.2）が $\Ch^q(X,\Om^p_X)$ と一致する。
+\end{itemize}
+例~\ref{A:ex:dtheta} で、$\R^2\setminus\{0\}$ の閉形式 $\alpha$ の de Rham 類 $[\alpha]\ne0$ が、{\Cech} の側では「$H_+$ と $H_-$ での差のずれ $2\pi$」として見えた。この対応を一般化したものが de Rham の定理である。
+
+\subsection*{§1 のつまずきやすい点}
+\begin{itemize}
+\item 差の向き：この巻では $c_{ij}=f_j-f_i$（後の番号から前の番号を引く）。これは §3 の {\Cech} 余境界 $(\delta f)_{ij}=f_j-f_i$ の規約と同じである。乗法的には $g_{ij}=h_jh_i^{-1}$。
+\item 被覆の番号 $i,j,l$ はラベルで、上下の意味も和の規約もない。
+\item $U_{ij}$ が連結でないと、局所定数関数の差は連結成分ごとに違う値をとれる（例~\ref{A:ex:dtheta}）。障害はそこに現れる。
+\end{itemize}
+
+\subsection*{§1 の問題}
+\begin{probl}{★基本}{A_dlog}
+$\alpha$ を $\C^\times=\R^2\setminus\{0\}$ 上の閉 1 形式とし、例~\ref{A:ex:dtheta} の $U_0,U_1$ を使う。(a) $U_0$ は点 $1$ について、$U_1$ は点 $-1$ について星状であることを確かめ、$U_i$ 上の原始関数 $f_i$ があることを説明せよ。(b) $c_{01}=f_1-f_0$ の $H_+$ 上の値 $c_+$ と $H_-$ 上の値 $c_-$ は定数で、$c_--c_+=\oint_{|z|=1}\alpha$（反時計回り）であることを示せ。(c) $\alpha$ が $\C^\times$ 上の原始関数をもつことと $\oint_{|z|=1}\alpha=0$ が同値であることを示せ。
+\hint{(b) 単位円を、$-i$ から $1$ を通って $i$ へ行く右半分（$U_0$ に含まれる）と、$i$ から $-1$ を通って $-i$ へ行く左半分（$U_1$ に含まれる）に分ける}
+\end{probl}
+\begin{probl}{標準}{A_MLtorus}
+$\Lambda=\Z\oplus\Z\tau$（$\Im\tau>0$）、$X=\C/\Lambda$ とする。(a) $X$ 上の有理型関数 $f$ で、$0$（の像）にだけ極をもち、そこでの主要部が $1/z$ であるものは存在しないことを示せ。(b) (a) を §\ref{A:ss:three}(b) の言葉で言い直せ。すなわち、$P=\{0\}$、$\pi_0=1/z$ に対する差 $c$ は、正則関数の族 $h_i$ を使って $c_{ij}=h_j-h_i$ とは書けないことを説明せよ。
+\hint{(a) $f$ が存在したとして、極を内部に含み辺上に極のない平行四辺形 $a+\{s+t\tau:0\le s,t\le1\}$ の境界で $\oint f\,\dd z$ を 2 通りに計算する}
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{前層と層}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item \emph{前層}は「開集合ごとの群と制限写像」、\emph{層}はさらに「局所的に 0 なら 0」「重なりで一致すれば貼り合わさる」を満たすもの。
+\item 例：滑らかな関数・微分形式の層 $\cA^k$、$\cA^{p,q}$、正則関数の層 $\cO$、$\cO^*$、局所定数層 $\uZ$、$\uR$、$\uC$、正則ベクトル束の切断の層 $\cO(E)$、正則 $p$ 形式の層 $\Om^p$。
+\item \emph{茎}（1 点での芽の全体）。層の射の単射・全射・完全性は\emph{茎で判定する}。
+\item 指数完全列 $0\to\uZ\to\cO\to\cO^*\to0$、de Rham 複体、Dolbeault 複体は層の完全列である（Poincaré の補題、$\dbar$-Poincaré 補題）。
+\item 大域切断をとる操作は左完全だが右完全ではない。その「右完全性の失敗」をコホモロジーが測る。
+\end{enumerate}
+\end{goalbox}
+
+この節を通して $X$ は位相空間（多くの場合は多様体）とする。
+
+\subsection{前層と層の定義}\label{A:ss:sheafdef}
+\begin{defn}[前層]\label{A:def:presheaf}
+$X$ 上の（Abel 群の）\emph{前層}（presheaf）$\cF$ とは、次のデータである。
+\begin{enumerate}
+\item 各開集合 $U\subset X$ に Abel 群 $\cF(U)$。とくに $\cF(\emptyset)=0$。
+\item 開集合 $V\subset U$ ごとに準同型 $r_{UV}:\cF(U)\to\cF(V)$（\emph{制限}）。$r_{UU}=\id$、$W\subset V\subset U$ なら $r_{VW}\circ r_{UV}=r_{UW}$。
+\end{enumerate}
+$\cF(U)$ の元を $U$ 上の\emph{切断}（section）といい、$r_{UV}(s)$ を $s|_V$ と書く。$\cF(U)$ を $\Gamma(U,\cF)$ とも書く。
+\end{defn}
+群の代わりに環、ベクトル空間、加群を値にとるものも同様に定める。前層の\emph{射} $\varphi:\cF\to\cG$ とは、準同型の族 $\varphi_U:\cF(U)\to\cG(U)$ で制限と可換なもの（$\varphi_U(s)|_V=\varphi_V(s|_V)$）をいう。
+
+\begin{defn}[層]\label{A:def:sheaf}
+前層 $\cF$ が\emph{層}（sheaf）であるとは、任意の開集合 $U$ と、その開被覆 $U=\bigcup_iU_i$ について次が成り立つことをいう。
+\begin{enumerate}
+\item[(S1)]（局所性）$s\in\cF(U)$ がすべての $i$ で $s|_{U_i}=0$ なら $s=0$。
+\item[(S2)]（貼り合わせ）$s_i\in\cF(U_i)$ がすべての $i,j$ で $s_i|_{U_{ij}}=s_j|_{U_{ij}}$ を満たせば、$s\in\cF(U)$ で $s|_{U_i}=s_i$ となるものがある（(S1) により一意）。
+\end{enumerate}
+層の射は、前層としての射のことである。
+\end{defn}
+(S1)(S2) は、次の列が完全であることと同じである：
+\begin{equation}\label{A:eq:sheafseq}
+0\longrightarrow\cF(U)\longrightarrow\prod_i\cF(U_i)\longrightarrow\prod_{i,j}\cF(U_{ij}),\qquad
+s\mapsto(s|_{U_i})_i,\quad (s_i)_i\mapsto(s_j|_{U_{ij}}-s_i|_{U_{ij}})_{i,j}.
+\end{equation}
+2 番目の写像は §1 の「差 $f_j-f_i$」そのもので、§3 の {\Cech} 余境界 $\delta$ の最初の段になる。
+
+\subsection{例}\label{A:ss:sheafex}
+次はどれも層である。どの場合も「関数（切断）であること、その条件が各点の近くで判定できること」から (S1)(S2) が分かる。
+\begin{ex}[関数と微分形式の層]\label{A:ex:sheaves}
+\begin{enumerate}
+\item $X$ 上の連続関数の層 $C^0_X$：$U\mapsto\{U\text{ 上の連続関数}\}$、制限はふつうの制限。
+\item 多様体 $M$ 上の滑らかな実 $k$ 形式の層 $\cA^k=\cA^k_M$：$\cA^k(U)=\Om^k(U)$（基礎1 §4）。$\cA^0$ は滑らかな関数の層。複素数値のものを $\cA^k_{\C}$ と書く。
+\item 複素多様体 $X$ 上の $(p,q)$ 形式の層 $\cA^{p,q}=\cA^{p,q}_X$（基礎2 §1.2・§4）。複素数値の形式は $(p,q)$ 形式に分解される（$\cA^k_{\C}=\bigoplus_{p+q=k}\cA^{p,q}$）。
+\item 正則関数の層 $\cO=\cO_X$、$0$ にならない正則関数の乗法群の層 $\cO^*=\cO^*_X$。$\cO^*$ の群演算は積である。
+\item 正則 $p$ 形式の層 $\Om^p=\Om^p_X$：局所的に $\frac1{p!}\alpha_{j_1\cdots j_p}\dd z^{j_1}\wedge\cdots\wedge\dd z^{j_p}$ で係数が正則なもの。$(p,0)$ 形式で $\dbar\alpha=0$ を満たすものと同じ（基礎2 §4.1）。$\Om^0=\cO$。
+\item 正則ベクトル束 $E\to X$ の正則切断の層 $\cO(E)$：$\cO(E)(U)=\{U\text{ 上の正則切断}\}$（基礎2 §5.1 では $H^0(U,E)$ と書いた）。$\Om^p=\cO(\Lambda^{p,0}X)$。$E$ の滑らかな切断の層 $\cA^0(E)$、$E$ 値 $(p,q)$ 形式の層 $\cA^{p,q}(E)$ も同様。
+\end{enumerate}
+\end{ex}
+
+\begin{ex}[局所定数層]\label{A:ex:locconst}
+Abel 群 $G$（$\Z,\R,\C$ など）に対し、$\underline G(U):=\{U\text{ 上の局所定数関数 }U\to G\}$ は層である。これを $G$ の\emph{局所定数層}（定数層）という。$U$ の連結成分が $U_\lambda$（$\lambda\in\Lambda$）なら $\underline G(U)=\prod_{\lambda}G$。とくに $U$ が連結なら $\underline G(U)=G$。$G$ に離散位相を入れたときの連続関数の層と言っても同じである。
+\end{ex}
+
+\begin{ex}[層でない前層]\label{A:ex:nonsheaf}
+\begin{enumerate}
+\item \emph{定数前層。}$P(U):=G$（$U\ne\emptyset$）、$P(\emptyset)=0$、制限はすべて恒等写像とする。$U=U_1\sqcup U_2$（交わらない 2 つの空でない開集合）、$s_1=1\in P(U_1)$、$s_2=0\in P(U_2)$ は $U_{12}=\emptyset$ 上で一致するが、$s|_{U_1}=1$、$s|_{U_2}=0$ となる $s\in P(U)=G$ はない。(S2) が成り立たない。
+\item \emph{有界な関数。}$\C$ の開集合 $U$ に、$U$ 上の有界な正則関数全体を対応させる前層。$\C$ を円板 $\{|z|<n\}$（$n=1,2,\dots$）で覆うと、$s_n=z$ は重なりで一致するが、貼り合わせた $z$ は $\C$ 上で有界でない。「有界」は局所的な条件ではないからである。
+\end{enumerate}
+\end{ex}
+
+\begin{ex}[摩天楼層]\label{A:ex:skyscraper}
+点 $p\in X$ と群 $G$ に対し、$G_p(U):=G$（$p\in U$）、$G_p(U):=0$（$p\notin U$）と定める（制限は恒等写像か $0$）。これは層で、\emph{摩天楼層}（skyscraper sheaf）という。Riemann 面の点 $p$ で関数の値をとる写像 $\cO\to\C_p$ に現れる（問~\ref{pr:A_skyscraper}）。
+\end{ex}
+
+\paragraph{制限。}$X$ 上の層 $\cF$ と開集合 $U\subset X$ に対し、$U$ の開集合 $V$ に $\cF(V)$ を対応させると $U$ 上の層ができる。これを\emph{制限} $\cF|_U$ という。$\Ch^1(U,\cF)$ のように書くときは $\cF|_U$ の意味である。
+
+\paragraph{加群の層。}$\cA^k$、$\cA^{p,q}$、$\cA^0(E)$、$\cA^{p,q}(E)$ はどれも、各 $U$ で $\cA^0(U)$ 上の加群になっていて、関数倍が制限と可換である。このような層を \emph{$\cA^0$ 加群の層}という。同様に $\Om^p$、$\cO(E)$ は $\cO$ 加群の層である。$\cA^0$ 加群であることは、§4 で「1 の分割が使える」こと（細層）の根拠になる。
+
+\subsection{茎と芽}\label{A:ss:stalk}
+\begin{defn}[茎]\label{A:def:stalk}
+前層 $\cF$ と点 $x\in X$ に対し、$x$ を含む開集合 $U$ と $s\in\cF(U)$ の組 $(U,s)$ 全体に、「$x$ のある近傍 $W\subset U\cap V$ で $s|_W=t|_W$ のとき $(U,s)\sim(V,t)$」という同値関係を入れる。同値類を $s$ の $x$ における\emph{芽}（germ）といい $s_x$ と書く。芽の全体
+\[
+\cF_x:=\varinjlim_{U\ni x}\cF(U)
+\]
+を $x$ での\emph{茎}（stalk）という。和は $s_x+t_x:=(s|_W+t|_W)_x$ で定まる。
+\end{defn}
+\begin{ex}\label{A:ex:stalks}
+(1) $\cO_{\C,0}$ は $0$ で収束する冪級数の環 $\C\{z\}$ と同型である（正則関数の芽は Taylor 展開で決まり、一致の定理によって Taylor 級数が同じなら小さい円板上で一致する）。(2) $\cA^0_x$（滑らかな関数の芽）は Taylor 級数では決まらない：$e^{-1/t^2}$（$t>0$）、$0$（$t\le0$）の芽は $0$ と違うが、Taylor 級数は $0$。(3) $\underline G_x=G$（連結な近傍では局所定数関数は定数）。(4) 摩天楼層 $G_p$ の茎は、$x=p$ で $G$、$x\ne p$ で $0$（$X$ が Hausdorff なら $p$ を含まない近傍がとれる）。
+\end{ex}
+
+層の射 $\varphi:\cF\to\cG$ は茎の準同型 $\varphi_x:\cF_x\to\cG_x$、$s_x\mapsto\varphi(s)_x$ を引き起こす。
+
+\begin{lem}\label{A:lem:germ}\tP\
+$\cF$ を層とする。(1) $s\in\cF(U)$ がすべての $x\in U$ で $s_x=0$ なら $s=0$。(2) $s,t\in\cF(U)$ がすべての $x$ で $s_x=t_x$ なら $s=t$。
+\end{lem}
+\begin{proof}
+(1) 各 $x$ に近傍 $W_x$ があって $s|_{W_x}=0$。$\{W_x\}$ は $U$ の開被覆なので (S1) より $s=0$。(2) は (1) を $s-t$ に使う。
+\end{proof}
+
+\subsection{層化}\label{A:ss:sheafify}
+前層から層を作る標準的な方法がある。
+\begin{thm}[層化]\label{A:thm:sheafify}\tC\
+前層 $P$ に対し、層 $P^+$ と前層の射 $\theta:P\to P^+$ で、すべての $x$ で $\theta_x:P_x\to P^+_x$ が同型になるものがある。$P^+$ は次で与えられる：$P^+(U)$ は、写像 $s:U\to\bigsqcup_{x\in U}P_x$（$s(x)\in P_x$）であって、各点 $x$ の近傍 $W$ と $t\in P(W)$ で $s(y)=t_y$（$y\in W$）となるもの全体。$P$ が層なら $\theta$ は同型である。
+\end{thm}
+\src{Hartshorne『Algebraic Geometry』第II章 §1、Iversen『Cohomology of Sheaves』第II章\tQ\nobreak。}
+「局所的に $P$ の切断で与えられる芽の族」を切断とするので、(S1)(S2) は作り方から成り立つ。$P^+$ を $P$ の\emph{層化}（sheafification）という。$P^+$ は「$P$ から層への射は $P^+$ を一意に経由する」という普遍性をもつ。
+
+\begin{ex}[定数前層の層化]\label{A:ex:constsheafify}
+例~\ref{A:ex:nonsheaf}(1) の定数前層 $P$ の茎は $P_x=G$（制限が恒等写像なので）。$P^+(U)$ は、各点に $G$ の元を割り当てる写像 $s:U\to G$ で、局所的に定数（$P$ の切断は定数だから）であるもの、すなわち局所定数関数の全体である。よって $P^+=\underline G$。この巻で局所定数層を「定数層」とも呼ぶのはこのためである。
+\end{ex}
+
+\subsection{層の射の核・像・余核と完全列}\label{A:ss:exact}
+$\varphi:\cF\to\cG$ を層の射とする。
+\begin{itemize}
+\item \emph{核}：$(\Ker\varphi)(U):=\Ker(\varphi_U)$ は $\cF$ の部分層である（(S1)(S2) が $\cF$ から遺伝する）。
+\item \emph{像}：前層 $U\mapsto\varphi_U(\cF(U))$ は一般には層にならない（例~\ref{A:ex:expimage}）。その層化を $\Ran\varphi$ と書く。具体的には、$(\Ran\varphi)(U)$ は、$t\in\cG(U)$ であって「各 $x\in U$ に、近傍 $W$ と $s\in\cF(W)$ で $t|_W=\varphi(s)$ となるものがある」ものの全体、すなわち「\emph{局所的に}像に入る切断」の全体で、$\cG$ の部分層である。
+\item \emph{余核}：前層 $U\mapsto\cG(U)/\varphi_U(\cF(U))$ の層化を $\operatorname{Coker}\varphi$ と書く。$\cF\subset\cG$ が部分層のとき $\operatorname{Coker}$ を\emph{商層} $\cG/\cF$ と書く。
+\end{itemize}
+茎では素直である：
+\begin{equation}\label{A:eq:stalkker}
+(\Ker\varphi)_x=\Ker(\varphi_x),\qquad(\Ran\varphi)_x=\Ran(\varphi_x),\qquad(\operatorname{Coker}\varphi)_x=\cG_x/\varphi_x(\cF_x).
+\end{equation}
+（核について：$s\in\cF(U)$ の芽 $s_x$ が $\varphi_x(s_x)=\varphi(s)_x=0$ を満たせば、$x$ の小さい近傍 $W$ で $\varphi(s|_W)=0$、つまり $s|_W\in(\Ker\varphi)(W)$ なので $s_x\in(\Ker\varphi)_x$。逆は明らか。像と余核は、層化で茎が変わらないこと（定理~\ref{A:thm:sheafify}）と、前層の像・商の茎が $\varphi_x(\cF_x)$、$\cG_x/\varphi_x(\cF_x)$ であることから。）
+
+\begin{ex}[層の射の例]\label{A:ex:morphisms}
+(1) 外微分 $\dd:\cA^k\to\cA^{k+1}$、$\dbar:\cA^{p,q}\to\cA^{p,q+1}$、$\partial:\cO\to\Om^1$（どれも制限と可換なので層の射）。(2) $\mathrm e=\exp(2\pi i\,\cdot):\cO\to\cO^*$（加法群から乗法群への射）。(3) 正則直線束 $L$ の大域切断 $s\in H^0(X,L)$ をかける写像 $\cO(E)\to\cO(E\otimes L)$。例~\ref{A:ex:euler} で $z_0,z_1\in H^0(\CP^1,\cO(1))$ をかける射を使う。(4) 点 $p$ での値をとる $\cO\to\C_p$（摩天楼層、問~\ref{pr:A_skyscraper}）。
+\end{ex}
+
+\begin{defn}[完全列]\label{A:def:exact}
+層の射の列 $\cF\xrightarrow{\varphi}\cG\xrightarrow{\psi}\cH$ が $\cG$ で\emph{完全}とは、$\Ker\psi=\Ran\varphi$（$\cG$ の部分層として）となることをいう。$0\to\cF\xrightarrow{\varphi}\cG\xrightarrow{\psi}\cH\to0$ がすべての所で完全なとき\emph{短完全列}という。$\varphi$ が単射（$\Ker\varphi=0$）、$\psi$ が全射（$\Ran\psi=\cH$）ということでもある。
+\end{defn}
+
+\begin{prop}[完全性は茎で判定する]\label{A:prop:stalkexact}\tP\
+層の射の列 $\cF\xrightarrow{\varphi}\cG\xrightarrow{\psi}\cH$ が完全であることと、すべての $x\in X$ で茎の列 $\cF_x\xrightarrow{\varphi_x}\cG_x\xrightarrow{\psi_x}\cH_x$ が完全であることは同値。とくに
+\begin{itemize}
+\item $\varphi$ が単射 $\iff$ すべての $U$ で $\varphi_U$ が単射 $\iff$ すべての $x$ で $\varphi_x$ が単射。
+\item $\psi$ が全射 $\iff$ すべての $x$ で $\psi_x$ が全射 $\iff$ $\cH$ の任意の切断は\emph{局所的には} $\psi$ で持ち上がる。
+\end{itemize}
+\end{prop}
+\begin{proof}
+\eqref{A:eq:stalkker} により $(\Ker\psi)_x=\Ker\psi_x$、$(\Ran\varphi)_x=\Ran\varphi_x$ なので、次を示せばよい：\emph{層 $\cG$ の 2 つの部分層 $\cA_1,\cA_2$ について、$\cA_1=\cA_2$ $\iff$ すべての $x$ で $(\cA_1)_x=(\cA_2)_x$。}$(\Leftarrow)$ $s\in\cA_1(U)$ とする。各 $x\in U$ で $s_x\in(\cA_2)_x$ なので、近傍 $W_x$ と $u_x\in\cA_2(W_x)$ で $s|_{W_x}=u_x$（$\cG$ の切断として。芽が等しいので、$W_x$ を縮めれば切断として等しくなる）。$u_x$ たちは重なりで $s$ に一致するので互いに一致し、(S2) で $t\in\cA_2(U)$ に貼り合わさり、(S1) で $t=s$。よって $\cA_1\subset\cA_2$。逆も同様。
+
+単射について：$\Ker\varphi$ は前層としても $U\mapsto\Ker\varphi_U$ なので、$\Ker\varphi=0$ と「すべての $\varphi_U$ が単射」は同じ。全射について：$\Ran\psi$ の定義から。
+\end{proof}
+
+\begin{rem}
+「層として全射」でも、各 $\psi_U:\cG(U)\to\cH(U)$ が全射とは限らない。これがこの巻の主題で、次の小節と §\ref{A:ss:leftexact} で例を見る。
+\end{rem}
+
+\subsection{基本的な完全列}\label{A:ss:basicseq}
+\begin{prop}[指数完全列]\label{A:prop:exp}\tP\
+$X$ を複素多様体とする。$\mathrm e(f):=\exp(2\pi i\,f)$ とおくと、
+\begin{equation}\label{A:eq:expseq}
+0\longrightarrow\uZ\longrightarrow\cO\xrightarrow{\ \mathrm e\ }\cO^*\longrightarrow0
+\end{equation}
+は層の短完全列である（$\uZ\to\cO$ は整数値の局所定数関数を正則関数とみなす包含）。滑らかな版 $0\to\uZ\to\cA^0_{\C}\xrightarrow{\mathrm e}(\cA^0_{\C})^*\to0$（$(\cA^0_{\C})^*$ は $0$ にならない滑らかな複素数値関数の乗法群の層）も同様に完全である。
+\end{prop}
+\begin{proof}
+$\mathrm e$ は $\mathrm e(f+g)=\mathrm e(f)\mathrm e(g)$ を満たすので、加法群の層から乗法群の層への射である。命題~\ref{A:prop:stalkexact} により茎で確かめる。
+
+\emph{$\cO$ での完全性。}$\mathrm e(f)=1$ $\iff$ $f$ が整数値。整数値の連続関数は局所定数なので、$\Ker\mathrm e=\uZ$。$\uZ\to\cO$ の単射性は明らか。
+
+\emph{全射性。}$g\in\cO^*(U)$、$x\in U$ とする。$x$ を中心とする座標球 $B\subset U$ は単連結なので、連続写像 $g|_B:B\to\C^\times$ は被覆写像 $\exp:\C\to\C^\times$ を通して連続に持ち上がる：$\exp\circ\ell=g$。$\exp$ は局所的に正則な逆（対数の分枝）をもつので、$\ell$ は局所的に「$g$ と対数の分枝の合成」で正則。$f:=\ell/(2\pi i)$ とおけば $\mathrm e(f)=g$（$B$ 上）。よって $\mathrm e_x$ は全射。滑らかな版も、$\ell$ が滑らかになることを除いて同じ。
+\end{proof}
+
+\begin{ex}[像の前層は層とは限らない]\label{A:ex:expimage}
+$X=\C^\times$ で、恒等関数 $z\in\cO^*(\C^\times)$ を考える。命題~\ref{A:prop:exp} により $z$ は局所的には $\mathrm e(f)$ の形だが、$\C^\times$ 全体で $z=\exp(2\pi i f)$ となる $f\in\cO(\C^\times)$ はない。もしあれば微分して $1=2\pi i\,f'(z)\,z$、すなわち $\frac{\dd z}z=2\pi i\,\dd f$ となり、$\oint_{|z|=1}\frac{\dd z}z=2\pi i\oint\dd f=0$ となるが、左辺は $2\pi i$。したがって $z$ は「像の前層」の $\C^\times$ 上の切断ではないが、層としての像 $\Ran\mathrm e=\cO^*$ の切断である。
+\end{ex}
+
+\begin{prop}[de Rham 複体]\label{A:prop:dR}\tP\
+$n$ 次元多様体 $M$ 上で、層の列
+\begin{equation}\label{A:eq:dRres}
+0\longrightarrow\uR\longrightarrow\cA^0\xrightarrow{\ \dd\ }\cA^1\xrightarrow{\ \dd\ }\cdots\xrightarrow{\ \dd\ }\cA^n\longrightarrow0
+\end{equation}
+は完全である。複素数値の形式についても $0\to\uC\to\cA^0_{\C}\to\cA^1_{\C}\to\cdots$ が完全。
+\end{prop}
+\begin{proof}
+茎で確かめる。$\cA^0$ で：$\dd f=0$ となる関数は、連結な近傍で定数なので、$\Ker\dd=\uR$。$\cA^k$（$k\ge1$）で：$\omega\in\cA^k(U)$、$\dd\omega=0$、$x\in U$ とする。$x$ を中心とする座標球 $B\subset U$ は星状なので、Poincaré の補題（基礎1 系 5.6）により $\omega|_B=\dd\eta$（$\eta\in\cA^{k-1}(B)$）。よって $\omega_x\in\Ran(\dd_x)$。$\dd^2=0$ から $\Ran\subset\Ker$ は明らか。
+\end{proof}
+
+\begin{prop}[Dolbeault 複体]\label{A:prop:Dolb}\tP\
+$n$ 次元複素多様体 $X$ と $p\ge0$ について、層の列
+\begin{equation}\label{A:eq:Dolbres}
+0\longrightarrow\Om^p\longrightarrow\cA^{p,0}\xrightarrow{\ \dbar\ }\cA^{p,1}\xrightarrow{\ \dbar\ }\cdots\xrightarrow{\ \dbar\ }\cA^{p,n}\longrightarrow0
+\end{equation}
+は完全である。正則ベクトル束 $E$ について $0\to\cO(E)\to\cA^{0,0}(E)\xrightarrow{\dbar_E}\cA^{0,1}(E)\xrightarrow{\dbar_E}\cdots$ も完全（$\dbar_E$ は基礎2 §5.4）。
+\end{prop}
+\begin{proof}
+$\cA^{p,0}$ で：$(p,0)$ 形式 $\alpha=\frac1{p!}\alpha_{j_1\cdots j_p}\dd z^{j_1}\wedge\cdots\wedge\dd z^{j_p}$ が $\dbar\alpha=0$ を満たすことは、係数がすべて正則であることと同じ。よって $\Ker\dbar=\Om^p$。$\cA^{p,q}$（$q\ge1$）で：$\dbar\alpha=0$ なら、$x$ のまわりの多重円板 $P$ の中のより小さな多重円板 $P'$ の上で $\alpha=\dbar\beta$ と解ける（基礎2 定理 4.12、$\dbar$-Poincaré 補題）。茎の完全性にはこれで十分である。$E$ の場合は、$x$ の近くで正則枠をとると $\dbar_E$ は成分ごとの $\dbar$ になる（基礎2 §5.4）ので、$E$ が自明な場合に帰着する。
+\end{proof}
+
+\begin{rem}[正則 de Rham 複体]\label{A:rem:holdR}
+正則な形式だけで作った複体 $0\to\uC\to\cO\xrightarrow{\partial}\Om^1\xrightarrow{\partial}\cdots\to\Om^n\to0$（正則形式では $\dd=\partial$）も完全である（正則 Poincaré の補題）。$n=1$ の場合は問~\ref{pr:A_holdR}、一般の場合と、この複体のコホモロジーの意味は §7 で扱う。
+\end{rem}
+
+\subsection{大域切断は左完全だが右完全でない}\label{A:ss:leftexact}
+\begin{prop}\label{A:prop:leftexact}\tP\
+層の完全列 $0\to\cF\xrightarrow{\varphi}\cG\xrightarrow{\psi}\cH$ に対し、すべての開集合 $U$ で
+\[
+0\longrightarrow\cF(U)\xrightarrow{\ \varphi_U\ }\cG(U)\xrightarrow{\ \psi_U\ }\cH(U)
+\]
+は完全である。
+\end{prop}
+\begin{proof}
+$\varphi_U$ の単射性は命題~\ref{A:prop:stalkexact}。$\psi\circ\varphi=0$ は茎で $0$ だから（補題~\ref{A:lem:germ}）。$t\in\cG(U)$、$\psi(t)=0$ とする。各 $x\in U$ で $t_x\in\Ker\psi_x=\Ran\varphi_x$ なので、近傍 $W_x$ と $\sigma_x\in\cF(W_x)$ で $\varphi(\sigma_x)=t|_{W_x}$ となる（必要なら $W_x$ を縮める）。重なりでは $\varphi(\sigma_x-\sigma_y)=0$ で $\varphi$ は単射なので $\sigma_x=\sigma_y$。(S2) で $s\in\cF(U)$ に貼り合わさり、$\varphi(s)$ と $t$ は局所的に一致するので (S1) で $\varphi(s)=t$。
+\end{proof}
+
+しかし $\cG\to\cH$ が層として全射でも、$\cG(X)\to\cH(X)$ は全射とは限らない。
+\begin{itemize}
+\item 指数完全列 \eqref{A:eq:expseq} で $X=\C^\times$ とすると、$z\in\cO^*(\C^\times)$ は $\mathrm e:\cO(\C^\times)\to\cO^*(\C^\times)$ の像に入らない（例~\ref{A:ex:expimage}）。
+\item de Rham 複体で $M=\R^2\setminus\{0\}$ とすると、$\dd:\cA^0\to\Ker(\dd:\cA^1\to\cA^2)$ は層として全射だが、$\alpha=\dd\theta$ は大域的な関数の $\dd$ ではない（例~\ref{A:ex:dtheta}）。
+\end{itemize}
+この「右完全性の失敗」を測るのがコホモロジーで、§4 で長完全列
+\[
+0\to\cF(X)\to\cG(X)\to\cH(X)\xrightarrow{\ \partial\ }H^1(X,\cF)\to H^1(X,\cG)\to\cdots
+\]
+として定式化する（この $\partial$ は\emph{連結準同型}で、注意~\ref{A:rem:holdR} の $\partial:\cO\to\Om^1$ とは別物）。たとえば $\C^\times$ の指数完全列では $\partial(z)$ が $H^1(\C^\times,\uZ)\cong\Z$ の生成元になり、$\partial(z^n)=n$ は $z^n$ の回転数である（例~\ref{A:ex:Cstar}）。
+
+\subsection*{§2 のつまずきやすい点}
+\begin{itemize}
+\item 層の像・余核は\emph{層化}したもの。$\psi$ が全射とは「局所的に持ち上がる」ことで、大域的に持ち上がることではない。
+\item 完全性は茎で判定する（命題~\ref{A:prop:stalkexact}）。de Rham・Dolbeault 複体の完全性は、それぞれ Poincaré の補題、$\dbar$-Poincaré 補題の言い換えにすぎない。
+\item 定数前層は層ではない。層化すると局所定数層 $\underline G$ になり、$\underline G(U)=G^{(\text{$U$ の連結成分の数})}$。
+\item $\cO^*$ は\emph{乗法}群の層で、$\mathrm e:\cO\to\cO^*$ は加法を乗法に移す射。
+\end{itemize}
+
+\subsection*{§2 の問題}
+\begin{probl}{★基本}{A_stalk}
+(a) 例~\ref{A:ex:nonsheaf}(1) の定数前層 $P$（$G=\Z$）について、(S1) は成り立つことを確かめよ。(b) $X=\R$、$U=(0,1)\cup(2,3)$ のとき $\uZ(U)$ と、$x\in U$ での茎 $\uZ_x$ を求めよ。(c) $\R$ 上の滑らかな関数の層で、射 $\dd:\cA^0\to\cA^1$ の核が $\uR$ であることを確かめよ。また $\dd$ は層として全射だが、$\dd:\cA^0(U)\to\cA^1(U)$ は $U=\R\setminus\{0\}$ でも全射であることを示せ（1 次元では障害が出ない）。
+\end{probl}
+\begin{probl}{基本}{A_skyscraper}
+$X$ を Riemann 面、$p\in X$ とし、$\mathrm{ev}:\cO\to\C_p$ を $\mathrm{ev}_U(f)=f(p)$（$p\in U$）、$\mathrm{ev}_U=0$（$p\notin U$）で定める。$\cI_p:=\Ker(\mathrm{ev})$（$p$ で $0$ になる正則関数の層）とおく。(a) $0\to\cI_p\to\cO\xrightarrow{\mathrm{ev}}\C_p\to0$ が層の短完全列であることを、茎で確かめよ。(b) $p$ を中心とする座標 $z$ をとる。$\cI_p$ の $p$ での茎を $\cO_p$ の言葉で書け。(c) $X$ が任意のとき $\mathrm{ev}_X:\cO(X)\to\C_p(X)=\C$ は全射であることを示せ（大域的にも障害がない例）。
+\end{probl}
+\begin{probl}{標準}{A_holdR}
+$X$ を Riemann 面とする。(a) $0\to\uC\to\cO\xrightarrow{\partial}\Om^1\to0$（$f\mapsto\partial f=f'(z)\,\dd z$）が層の短完全列であることを示せ。(b) $X=\C^\times$ で、$\partial:\cO(X)\to\Om^1(X)$ の像に $\dd z/z$ が入らないことを示せ。(c) $X=\C$ では $\partial:\cO(\C)\to\Om^1(\C)$ が全射であることを示せ。
+\hint{(a) $\Om^1$ の茎での全射性は、円板上の正則関数が原始関数をもつこと}
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\addtocontents{toc}{\protect\Needspace*{3\baselineskip}}% 目次で見出しだけが頁末に残らないように
+\section{{\Cech} コホモロジー}\label{A:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 開被覆 $\cU$ と層 $\cF$ から {\Cech} 複体 $(\Cc^\bullet(\cU,\cF),\delta)$ を作る。$\delta^2=0$。コホモロジーが $\Ch^p(\cU,\cF)$。
+\item $\Ch^0=\cF(X)$（大域切断）。$\Ch^1(\cU,\cO^*)$ は「各 $U_i$ 上で自明な正則直線束の同型類」の群である。遷移関数がコサイクル、枠の取り替えがコバウンダリ。
+\item 被覆を細かくした極限が $\Ch^p(X,\cF)$。Leray 被覆なら極限をとらなくてよい。$H^1$ については、各 $U_i$ で $H^1=0$ なら十分（証明つき）。
+\item $\CP^1$ を 2 枚で覆い、Laurent 級数で $\Ch^1(\CP^1,\cO(k))$ を計算する：$k\ge-1$ で $0$、$k\le-2$ で $-k-1$ 次元。$H^0$ は $k+1$ 次元（$k\ge0$）。
+\item $S^1$ を 2 つの弧で覆うと $\Ch^1(S^1,\uZ)=\Z$。$S^2$ を 4 つの開半球で覆うと $H^2(S^2,\uZ)=\Z$。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{{\Cech} 複体}\label{A:ss:cechcx}
+$\cF$ を $X$ 上の（Abel 群の）層、$\cU=\{U_i\}_{i\in I}$ を $X$ の開被覆とする。§1 と同じく、被覆の番号 $i_0,\dots,i_p$（あるいは $i,j,l$）は\emph{和をとらない下付きのラベル}で、
+\[
+U_{i_0\cdots i_p}:=U_{i_0}\cap\cdots\cap U_{i_p}
+\]
+と書く。同じ番号が何度現れてもよい（$U_{ii}=U_i$）。空集合のときは $\cF(\emptyset)=0$。
+
+\begin{defn}[{\Cech} 余鎖と余境界]\label{A:def:cech}
+$p\ge0$ に対し、\emph{$p$ 余鎖}（$p$-cochain）$c\in\Cc^p(\cU,\cF)$ とは、$(p+1)$ 個の番号の列 $(i_0,\dots,i_p)\in I^{p+1}$ ごとに切断 $c_{i_0\cdots i_p}\in\cF(U_{i_0\cdots i_p})$ を与える族で、\emph{交代的}なもの、すなわち 2 つの番号を入れ替えると符号が変わる（したがって同じ番号を 2 度含むと $0$）ものをいう。\emph{余境界}（coboundary）$\delta:\Cc^p(\cU,\cF)\to\Cc^{p+1}(\cU,\cF)$ を
+\begin{equation}\label{A:eq:delta}
+(\delta c)_{i_0\cdots i_{p+1}}:=\sum_{k=0}^{p+1}(-1)^k\,c_{i_0\cdots\widehat{i_k}\cdots i_{p+1}}\big|_{U_{i_0\cdots i_{p+1}}}
+\end{equation}
+で定める（$\widehat{i_k}$ は $i_k$ を除くこと）。以後、制限記号 $|_{U_{i_0\cdots i_{p+1}}}$ は省略する。
+\end{defn}
+$\delta c$ がふたたび交代的であることは、隣り合う番号どうしの入れ替えについて確かめればよい（問~\ref{pr:A_delta2}）。$I$ に全順序を入れると、交代的な余鎖は $i_0<\cdots<i_p$ の成分だけで決まるので
+\[
+\Cc^p(\cU,\cF)\cong\prod_{i_0<\cdots<i_p}\cF(U_{i_0\cdots i_p})
+\]
+であり、基礎1 §5.7 の書き方と同じになる。番号が 2 つしかない被覆 $\{U_0,U_1\}$ では、$p\ge2$ の $(p+1)$ 個の列は必ず番号を重複して含むので $\Cc^p=0$（$p\ge2$）である。
+
+次数の低いところを書くと
+\begin{equation}\label{A:eq:deltalow}
+(\delta f)_{ij}=f_j-f_i,\qquad(\delta c)_{ijl}=c_{jl}-c_{il}+c_{ij}.
+\end{equation}
+§1 の「差」と「コサイクル条件」\eqref{A:eq:cocycle1} はちょうどこれである。$\cO^*$ のような乗法群の層では、和を積に読み替えて
+\begin{equation}\label{A:eq:deltamult}
+(\delta h)_{ij}=h_j\,h_i^{-1},\qquad(\delta g)_{ijl}=g_{jl}\,g_{il}^{-1}\,g_{ij}
+\end{equation}
+となる。交代性は $g_{ji}=g_{ij}^{-1}$、$g_{ii}=1$ である。
+
+\begin{lem}\label{A:lem:delta2}\tP\
+$\delta\circ\delta=0$。
+\end{lem}
+\begin{proof}
+$c\in\Cc^p$ とし、$\delta\delta c$ の $(i_0,\dots,i_{p+2})$ 成分を書くと
+\[
+(\delta\delta c)_{i_0\cdots i_{p+2}}=\sum_{k=0}^{p+2}(-1)^k(\delta c)_{i_0\cdots\widehat{i_k}\cdots i_{p+2}}
+=\sum_{k}\sum_{l\ne k}\varepsilon_{kl}\,c_{i_0\cdots\widehat{i_l}\cdots\widehat{i_k}\cdots i_{p+2}} .
+\]
+ここで番号 $i_l$ と $i_k$ の 2 つを除いた項の係数 $\varepsilon_{kl}$ は、先に $i_k$ を除いてから $i_l$ を除くと、$l<k$ なら $(-1)^k(-1)^l$、$l>k$ なら（$i_k$ を除いたので $i_l$ の位置が 1 つ前にずれて）$(-1)^k(-1)^{l-1}$。同じ 2 つの番号を除く項は $(k,l)$ と $(l,k)$ の 2 回現れ、係数は $(-1)^{k+l}$ と $(-1)^{k+l-1}$（$l<k$ のとき）で打ち消し合う。
+\end{proof}
+
+\begin{defn}[被覆に関する {\Cech} コホモロジー]\label{A:def:cechcohom}
+$\check Z^p(\cU,\cF):=\Ker(\delta:\Cc^p\to\Cc^{p+1})$ の元を \emph{$p$ コサイクル}、$\check B^p(\cU,\cF):=\delta(\Cc^{p-1})$ の元を \emph{$p$ コバウンダリ}（$\check B^0=0$）といい、
+\[
+\Ch^p(\cU,\cF):=\check Z^p(\cU,\cF)/\check B^p(\cU,\cF)
+\]
+を被覆 $\cU$ に関する $p$ 次 {\Cech} コホモロジーという（補題~\ref{A:lem:delta2} より $\check B^p\subset\check Z^p$）。
+\end{defn}
+
+\subsection{$\Ch^0$ は大域切断}\label{A:ss:H0}
+\begin{prop}\label{A:prop:H0}\tP\
+$\Ch^0(\cU,\cF)\cong\cF(X)$。対応は $s\mapsto(s|_{U_i})_i$。
+\end{prop}
+\begin{proof}
+$f=(f_i)\in\Cc^0$ がコサイクル $\iff$ $(\delta f)_{ij}=f_j-f_i=0$（すべての $U_{ij}$ 上）。これは $(f_i)$ が重なりで一致することで、層の公理 (S1)(S2) により、$f_i=s|_{U_i}$ となる $s\in\cF(X)$ がただ一つある（列 \eqref{A:eq:sheafseq} の完全性）。$\check B^0=0$ なので $\Ch^0=\check Z^0$。
+\end{proof}
+$\cF$ が層でない前層だとこの命題は成り立たない（定数前層なら $\Ch^0$ は局所定数関数になり、$P(X)=G$ とずれる）。層の公理は「$\Ch^0$ が大域切断を正しく計算する」ことを保証する条件だ、とも言える。
+
+\subsection{$\Ch^1$ と貼り合わせ：直線束}\label{A:ss:H1lb}
+§1 の 3 つの問題は、いずれも 1 コサイクルを与え、その類が障害だった。
+\begin{itemize}
+\item (a) 閉 1 形式 $\alpha$ の局所的な原始関数の差 $(f_j-f_i)$ は $\check Z^1(\cU,\uR)$ の元で、$\alpha$ が大域的な原始関数をもつ $\iff$ その類が $\Ch^1(\cU,\uR)$ で $0$。
+\item (b) Mittag-Leffler 問題の差は $\check Z^1(\cU,\cO)$ の元で、解がある $\iff$ その類が $\Ch^1(\cU,\cO)$ で $0$。
+\item (c) 直線束の遷移関数 $(g_{ij})$ は $\check Z^1(\cU,\cO^*)$ の元で、$L$ が自明 $\iff$ その類が $\Ch^1(\cU,\cO^*)$ で $1$（単位元）。
+\end{itemize}
+とくに (c) は、直線束そのものの分類を与える。
+
+\begin{thm}[直線束と $\Ch^1(\cU,\cO^*)$]\label{A:thm:Pic}\tP\
+$X$ を複素多様体、$\cU=\{U_i\}$ を開被覆とし、$\Pic(\cU)$ を「各 $U_i$ の上で正則に自明な正則直線束」の同型類の集合とする。$U_i$ 上の正則枠 $e_i$ をとり、遷移関数 $g_{ij}$ を $e_j=e_ig_{ij}$ \eqref{A:eq:transition} で定めると、
+\[
+\Pic(\cU)\longrightarrow\Ch^1(\cU,\cO^*),\qquad[L]\longmapsto[(g_{ij})]
+\]
+は well-defined な全単射で、テンソル積を積に、双対を逆元に移す。とくに $\Pic(\cU)$ はテンソル積で群になり、上の写像は群の同型である。
+\end{thm}
+\begin{proof}
+\emph{コサイクルであること。}\eqref{A:eq:cocycleg} により $(\delta g)_{ijl}=g_{jl}g_{il}^{-1}g_{ij}=1$。また $e_i=e_jg_{ji}=e_ig_{ij}g_{ji}$ より $g_{ji}=g_{ij}^{-1}$、$g_{ii}=1$ で交代的。
+
+\emph{枠のとり方によらないこと。}別の枠 $e'_i=e_ih_i$（$h_i\in\cO^*(U_i)$）をとると
+\[
+e'_j=e_jh_j=e_ig_{ij}h_j=e'_i\,h_i^{-1}g_{ij}h_j,\qquad\text{よって}\quad g'_{ij}=g_{ij}\,h_jh_i^{-1}=g_{ij}\,(\delta h)_{ij}.
+\]
+類は変わらない。同型 $\Phi:L\to L'$ があれば、$L'$ の枠として $\Phi(e_i)$ をとると遷移関数は $L$ と同じ $g_{ij}$ なので、同型な束は同じ類を与える。
+
+\emph{単射。}$L,L'$ の遷移関数が $g'_{ij}=g_{ij}h_jh_i^{-1}$ を満たすとする。$U_i$ 上で $\Phi(e_i):=e'_ih_i^{-1}$ と定めると、$U_{ij}$ 上
+\[
+\Phi(e_j)=e'_jh_j^{-1}=e'_ig'_{ij}h_j^{-1}=e'_ig_{ij}h_i^{-1}=\Phi(e_i)\,g_{ij}
+\]
+なので、$\Phi$ は $e_j=e_ig_{ij}$ と両立し、$L\to L'$ の正則な同型に貼り合わさる。
+
+\emph{全射。}コサイクル $(g_{ij})$ に対し、$\bigsqcup_iU_i\times\C$ に $(x,v)_j\sim(x,g_{ij}(x)v)_i$（$x\in U_{ij}$）という関係を入れる。コサイクル条件と $g_{ii}=1$ から同値関係になり、商 $L$ は正則直線束で、$e_i:=[(x,1)_i]$ は $e_j=[(x,1)_j]=[(x,g_{ij})_i]=e_ig_{ij}$ を満たす（基礎1 §7.3 の構成の正則版、基礎2 §5.1）。
+
+\emph{群の構造。}$L\otimes L'$ の枠 $e_i\otimes e'_i$ について $e_j\otimes e'_j=(e_i\otimes e'_i)\,g_{ij}g'_{ij}$。双対束の双対枠 $e_i^*$（$e_i^*(e_i)=1$）について $e_j^*=e_i^*g_{ij}^{-1}$。自明束は $g_{ij}=1$。
+\end{proof}
+
+\begin{ex}[$\CP^1$ 上の $\cO(k)$]\label{A:ex:Okcocycle}
+$\CP^1=U_0\cup U_1$、$U_i=\{z_i\ne0\}$（同次座標 $[z_0:z_1]$ の添字は下付きの番号で、和をとらない。基礎1・2 と同じ）。$U_0$ の座標 $z=z_1/z_0$、$U_1$ の座標 $w=z_0/z_1$、$U_{01}$ 上 $w=1/z$。基礎2 例 5.6 の枠 $e_0,e_1$ で $\cO(k)$ の遷移関数は
+\[
+e_1=e_0\,z^k,\qquad g_{01}=z^k\in\cO^*(U_{01})
+\]
+である（基礎2 式 (8)）。切断を $s=e_0\sigma_0=e_1\sigma_1$ と書くと $\sigma_0=z^k\sigma_1$。問~\ref{pr:A_Okiso} で、$k\ne m$ なら $z^k$ と $z^m$ の類が $\Ch^1(\cU,\cO^*)$ で異なること、すなわち $\cO(k)\not\cong\cO(m)$ を示す。
+\end{ex}
+
+\subsection{細分と極限、Leray 被覆}\label{A:ss:refine}
+被覆を取り替えるとどうなるか。$\cV=\{V_a\}_{a\in A}$ が $\cU=\{U_i\}_{i\in I}$ の\emph{細分}（refinement）であるとは、写像 $\tau:A\to I$ で $V_a\subset U_{\tau(a)}$ となるものがあることをいう。$\tau$ は余鎖の写像
+\[
+(\tau^*c)_{a_0\cdots a_p}:=c_{\tau(a_0)\cdots\tau(a_p)}\big|_{V_{a_0\cdots a_p}}
+\]
+を定め、$\delta$ と可換なので $\tau^*:\Ch^p(\cU,\cF)\to\Ch^p(\cV,\cF)$ を引き起こす。
+
+\begin{prop}\label{A:prop:refine}\tC\
+(1) $\tau^*:\Ch^p(\cU,\cF)\to\Ch^p(\cV,\cF)$ は $\tau$ のとり方によらない。(2) $p=1$ のとき $\tau^*$ は単射である。
+\end{prop}
+\src{Hartshorne 第III章 §4、Forster 第2章（{\Cech} コホモロジーの節）\tQ\nobreak。}
+(2) は短いので証明しておく（読み飛ばしてよい）。$c\in\check Z^1(\cU,\cF)$ で $\tau^*c=\delta g$（$g_a\in\cF(V_a)$）とする。$U_i\cap V_a$ 上で $k_{i,a}:=c_{i\tau(a)}-g_a$ とおくと、$U_i\cap V_{ab}$ 上で、コサイクル条件 $c_{i\tau(b)}-c_{i\tau(a)}=c_{\tau(a)\tau(b)}$ と $g_b-g_a=c_{\tau(a)\tau(b)}$ から $k_{i,b}-k_{i,a}=0$。よって $k_{i,a}$（$a\in A$）は $k_i\in\cF(U_i)$ に貼り合わさる。$U_{ij}\cap V_a$ 上で $k_j-k_i=c_{j\tau(a)}-c_{i\tau(a)}=-c_{ij}$ なので $c=\delta(-k)$ はコバウンダリ。
+
+\begin{defn}[{\Cech} コホモロジー]\label{A:def:cechlim}
+\[
+\Ch^p(X,\cF):=\varinjlim_{\cU}\Ch^p(\cU,\cF)
+\]
+（すべての開被覆についての、細分による帰納極限）。具体的には、元はある被覆 $\cU$ 上の類 $[c]$ で、$\cU$ 上の $[c]$ と $\cU'$ 上の $[c']$ は、共通の細分の上で一致するとき同じものとみなす。
+\end{defn}
+任意の 2 つの被覆には共通の細分 $\{U_i\cap U'_{i'}\}$ があるので、これは意味をもつ。命題~\ref{A:prop:refine}(2) により、各 $\Ch^1(\cU,\cF)\to\Ch^1(X,\cF)$ は単射である。
+
+\begin{cor}\label{A:cor:Pic}
+$X$ を複素多様体とすると、$\Pic(X):=\{X\text{ 上の正則直線束}\}/\text{同型}\ \cong\ \Ch^1(X,\cO^*)$（テンソル積を積として）。
+\end{cor}
+\begin{proof}
+どの直線束も、ある被覆の各開集合の上で自明である。被覆を細分すると遷移関数は $\tau^*$ で写される（細分の枠として $e_{\tau(a)}|_{V_a}$ をとればよい）。定理~\ref{A:thm:Pic} の全単射が極限で両立するので、極限をとって全単射を得る。
+\end{proof}
+
+\begin{rem}[階数 $r$ のベクトル束]\label{A:rem:GLr}
+同じ議論は階数 $r$ の正則ベクトル束でも成り立つ。遷移関数 $g_{ij}$ は $\GL(r,\C)$ 値の正則関数（行列）で、枠の取り替え $e'_i=e_ih_i$ で $g'_{ij}=h_i^{-1}g_{ij}h_j$ と変わる。行列は可換でないので {\Cech} 複体（群）はできないが、「コサイクル $g_{ij}g_{jl}=g_{il}$ を、この関係で割った\emph{集合}」$\Ch^1(X,\GL(r,\cO))$ が正則ベクトル束の同型類の集合になる（基礎1 §7.4 の予告の正則版）。この巻では $r=1$ だけを使う。
+\end{rem}
+
+極限をとるのは計算には不便である。次の定理は、「よい被覆」では極限が要らないことを言う。
+
+\begin{thm}[Leray の定理]\label{A:thm:leray}\tC\
+$X$ をパラコンパクト Hausdorff 空間、$\cU$ を開被覆とする。すべての有限な重なり $U_{i_0\cdots i_p}$ とすべての $q\ge1$ について $H^q(U_{i_0\cdots i_p},\cF)=0$ ならば、自然な写像 $\Ch^p(\cU,\cF)\to\Ch^p(X,\cF)$ はすべての $p$ で同型である。このような被覆を \emph{$\cF$ に関する Leray 被覆}（acyclic cover）という。
+\end{thm}
+\src{Godement『Topologie algébrique et théorie des faisceaux』第II章、Forster 第2章（$H^1$ の場合）\tQ\nobreak。}
+仮定の $H^q$ は §4 の層コホモロジー（パラコンパクト Hausdorff 空間では {\Cech} と同じ）である。$H^1$ だけなら、仮定は各 $U_i$ についてだけでよく、証明も短い。
+
+\begin{prop}[$H^1$ の Leray]\label{A:prop:leray1}\tP\
+すべての $i$ で $\Ch^1(U_i,\cF)=0$ ならば、$\Ch^1(\cU,\cF)\to\Ch^1(X,\cF)$ は同型である。
+\end{prop}
+\begin{proof}
+単射は命題~\ref{A:prop:refine}(2)。全射を示すには、$\cU$ の任意の細分 $\cV=\{V_a\}$（$\tau:A\to I$）と $d\in\check Z^1(\cV,\cF)$ に対し、$d$ の類が $\tau^*$ の像に入ることを言えばよい（任意の被覆は $\cU$ との共通細分をもち、そこで考えればよい）。
+
+各 $i$ について、$d$ を $U_i$ の被覆 $\{U_i\cap V_a\}_a$ に制限したものはコサイクルで、$\Ch^1(U_i,\cF)=0$ と命題~\ref{A:prop:refine}(2)（この被覆での $\Ch^1$ は極限に単射に入る）から、コバウンダリである。すなわち、$h_{i,a}\in\cF(U_i\cap V_a)$ があって
+\[
+d_{ab}=h_{i,b}-h_{i,a}\qquad(U_i\cap V_{ab}\text{ 上}).
+\]
+$U_{ij}\cap V_{ab}$ 上では $h_{j,b}-h_{j,a}=h_{i,b}-h_{i,a}$、すなわち $h_{j,a}-h_{i,a}=h_{j,b}-h_{i,b}$ なので、$h_{j,a}-h_{i,a}$（$a\in A$）は $c_{ij}\in\cF(U_{ij})$ に貼り合わさる。$c$ は明らかに交代的なコサイクルである（$V_a$ 上で $c_{ij}+c_{jl}-c_{il}=(h_{j,a}-h_{i,a})+(h_{l,a}-h_{j,a})-(h_{l,a}-h_{i,a})=0$）。
+
+$g_a:=h_{\tau(a),a}\in\cF(V_a)$ とおく。$i=\tau(a)$、$j=\tau(b)$ として、$V_{ab}$ 上
+\[
+d_{ab}-(\delta g)_{ab}=(h_{j,b}-h_{j,a})-(h_{j,b}-h_{i,a})=h_{i,a}-h_{j,a}=-c_{ij}=-(\tau^*c)_{ab}.
+\]
+よって $[d]=\tau^*[-c]$。
+\end{proof}
+
+次の補題は、$\Ch^1(\cdot,\cO)$ が消えることを Dolbeault コホモロジー（基礎2 §4.2）から示す。§4 の細層の議論と §5 の Dolbeault の定理の、次数 1 の場合である。
+
+\begin{lem}\label{A:lem:H1O}\tP\
+複素多様体 $X$ で $\HH^{0,1}(X)=0$（$\dbar$ 閉な $(0,1)$ 形式はすべて $\dbar$ 完全）ならば、$X$ の任意の開被覆 $\cU$ について $\Ch^1(\cU,\cO)=0$。とくに $\Ch^1(X,\cO)=0$。
+\end{lem}
+\begin{proof}
+$c\in\check Z^1(\cU,\cO)$ とし、$\cU$ に従属する 1 の分割 $\{\rho_l\}$（$\supp\,\rho_l\subset U_l$、基礎1 定理 2.29）をとる。$U_i$ 上の滑らかな関数
+\[
+\eta_i:=\sum_l\rho_l\,c_{li}
+\]
+を考える（$\rho_lc_{li}$ は $U_{li}$ 上で定義され、$U_i\setminus\supp\,\rho_l$ 上では $0$ とおいて $U_i$ 上の滑らかな関数に延ばす。和は局所有限）。$U_{ij}$ 上、コサイクル条件 $c_{lj}=c_{li}+c_{ij}$（$U_{lij}$ 上）と $\sum_l\rho_l=1$ から
+\[
+\eta_j-\eta_i=\sum_l\rho_l\,(c_{lj}-c_{li})=\sum_l\rho_l\,c_{ij}=c_{ij}.
+\]
+$c_{ij}$ は正則なので $U_{ij}$ 上 $\dbar\eta_j=\dbar\eta_i$。よって $(0,1)$ 形式 $\omega$ で $\omega|_{U_i}=\dbar\eta_i$ となるものがあり、$\dbar\omega=0$。仮定から $\omega=\dbar u$（$u\in\Cinf(X)$）。$h_i:=\eta_i-u$ は $\dbar h_i=0$ で正則、$h_j-h_i=c_{ij}$。よって $c=\delta h$。
+\end{proof}
+
+\begin{cor}\label{A:cor:H1C}
+$\Ch^1(\C,\cO)=0$。$\C$ と双正則な開集合（たとえば $\CP^1$ の $U_0,U_1$）についても同じ。
+\end{cor}
+\begin{proof}
+基礎2 命題 4.13 の $\HH^{0,1}(\C)=0$ と補題~\ref{A:lem:H1O}。
+\end{proof}
+
+\subsection{計算：$\CP^1$ 上の $\cO(k)$}\label{A:ss:CP1}
+この節の山場である。被覆 $\cU=\{U_0,U_1\}$（例~\ref{A:ex:Okcocycle}）を使う。$\Cc^p(\cU,\cO(k))=0$（$p\ge2$）なので、{\Cech} 複体は
+\[
+0\longrightarrow\cO(k)(U_0)\oplus\cO(k)(U_1)\xrightarrow{\ \delta\ }\cO(k)(U_{01})\longrightarrow0,\qquad\delta(s_0,s_1)=s_1-s_0
+\]
+だけである。各項を枠 $e_0$ で関数に直す。
+\begin{itemize}
+\item $U_{01}=\C^\times$ 上の切断は $e_0f(z)$、$f\in\cO(\C^\times)$。$f$ は $\C^\times$ 上で収束する Laurent 級数 $f=\sum_{m\in\Z}f_mz^m$ をもつ。
+\item $U_0=\C_z$ 上の切断は $s_0=e_0a(z)$、$a\in\cO(\C)$、$a=\sum_{m\ge0}a_mz^m$（指数 $m\ge0$）。
+\item $U_1=\C_w$ 上の切断は $s_1=e_1b(w)$、$b=\sum_{n\ge0}b_nw^n\in\cO(\C)$。$U_{01}$ 上 $e_1=e_0z^k$、$w=1/z$ なので $s_1=e_0\,z^kb(1/z)=e_0\sum_{n\ge0}b_nz^{k-n}$（指数 $m\le k$）。
+\end{itemize}
+したがって
+\begin{equation}\label{A:eq:deltaCP1}
+\delta(s_0,s_1)=e_0\bigl(z^kb(1/z)-a(z)\bigr)
+\end{equation}
+で、$\delta$ の像は「指数 $m\ge0$ の項」と「指数 $m\le k$ の項」で作れる Laurent 級数である（図~\ref{A:fig:laurent}）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=1cm]
+\foreach \yy/\kk/\lab in {0/-4/{$k=-4$},-2.3/2/{$k=2$}} {
+  \draw[->] (-7.6,\yy)--(4.0,\yy) node[right,font=\small]{$m$};
+  \node[font=\small,anchor=east] at (-7.8,\yy) {\lab};
+  \foreach \m in {-7,...,3} {
+    \draw (\m,\yy+0.06)--(\m,\yy-0.06);
+    \node[font=\scriptsize,gray!50!black] at (\m,\yy-0.62) {$\m$};
+    \ifnum\m>-1 \fill[blue!65!black] (\m,\yy+0.27) circle (0.09); \fi
+    \ifnum\m<\numexpr\kk+1\relax \fill[red!65!black] (\m-0.09,\yy-0.36) rectangle (\m+0.09,\yy-0.18); \fi
+  }
+}
+% k=-4 の隙間
+\foreach \m in {-3,-2,-1} {\draw[thick] (\m,0.27) circle (0.12);}
+\draw[decorate,decoration={brace,amplitude=4pt}] (-3.25,0.55)--(-0.75,0.55) node[midway,above=5pt,font=\small]{どちらからも来ない：$\Ch^1$ の基底 $z^{-3},z^{-2},z^{-1}$};
+% k=2 の重なり
+\draw[decorate,decoration={brace,amplitude=4pt}] (-0.25,-1.75)--(2.25,-1.75) node[midway,above=5pt,font=\small]{両方から来る：$H^0$ の基底 $1,z,z^2$};
+\end{tikzpicture}
+\caption{$\delta(s_0,s_1)=e_0(z^kb(1/z)-a(z))$ に現れる指数 $m$（Laurent 級数 $\sum f_mz^m$ の $m$）。青丸（軸の上）は $U_0$ 上の正則関数 $a(z)$ から来る指数 $m\ge0$、赤い四角（軸の下）は $U_1$ 上の切断 $z^kb(1/z)$ から来る指数 $m\le k$。$k=-4$ では $m=-3,-2,-1$ がどちらからも来ず、$\Ch^1$ が $3$ 次元になる。$k=2$ では $m=0,1,2$ が両方から来て、$\delta$ の核 $H^0$ が $3$ 次元になる。}
+\label{A:fig:laurent}
+\end{figure}
+
+\begin{thm}\label{A:thm:H1CP1}\tP\
+$k\in\Z$ とする。
+\[
+\dim H^0(\CP^1,\cO(k))=\begin{cases}k+1&(k\ge0)\\0&(k<0)\end{cases},\qquad
+\dim\Ch^1(\CP^1,\cO(k))=\begin{cases}0&(k\ge-1)\\-k-1&(k\le-2)\end{cases}.
+\]
+$k\le-2$ のとき、$\Ch^1(\CP^1,\cO(k))$ の基底は、$U_{01}$ 上の切断 $e_0z^m$（$k<m<0$）の類である。
+\end{thm}
+\begin{proof}
+\emph{$H^0$（$\delta$ の核）。}$a(z)=z^kb(1/z)$ となる $a,b$ を求める。左辺の指数は $\ge0$、右辺の指数は $\le k$ なので、両辺は指数 $0\le m\le k$ の項だけからなる。$k<0$ なら $0$。$k\ge0$ なら $a$ は $k$ 次以下の多項式で、$b(w)=w^ka(1/w)$ も多項式になるので、任意の $k$ 次以下の多項式 $a$ が解を与える。次元は $k+1$。（基礎2 定理 5.18 の $n=1$ の場合で、$a(z)=F(1,z)$。）
+
+\emph{$\Ch^1(\cU,\cO(k))$（$\delta$ の余核）。}$f=\sum_mf_mz^m\in\cO(\C^\times)$ とする。
+
+$k\ge-1$ のとき：$f_+:=\sum_{m\ge0}f_mz^m$、$f_-:=\sum_{m<0}f_mz^m$ と分ける。Laurent 級数は $\C^\times$ 上で収束するので、$f_+$ は $\C$ 上の正則関数、$f_-$ は $w=1/z$ の関数として $w\in\C$（$w=0$ を含む）で正則である。$f_-=z^k\cdot\sum_{m<0}f_mz^{m-k}$ で、$m-k\le-1-k\le0$ だから $b(w):=\sum_{m<0}f_mw^{k-m}$ は $w$ の冪級数で $\C$ 上で収束する。よって $f=z^kb(1/z)-(-f_+)$ は像に入り、余核は $0$。
+
+$k\le-2$ のとき：$f$ の指数 $m\ge0$ の部分と $m\le k$ の部分は同様に像に入るので、$f$ は像を法として $\sum_{k<m<0}f_mz^m$ に等しい。逆に、像の元 $z^kb(1/z)-a(z)$ の $z^m$（$k<m<0$）の係数は $0$。したがって $f\mapsto(f_m)_{k<m<0}$ が同型 $\Ch^1(\cU,\cO(k))\cong\C^{-k-1}$ を与える。
+
+\emph{極限との関係。}$U_i\cong\C$ で $\cO(k)|_{U_i}\cong\cO$（枠 $e_i$）なので、系~\ref{A:cor:H1C} より $\Ch^1(U_i,\cO(k))=0$。命題~\ref{A:prop:leray1} により $\Ch^1(\cU,\cO(k))\cong\Ch^1(\CP^1,\cO(k))$。
+\end{proof}
+
+\begin{rem}[2 次以上と、この結果の使われ方]\label{A:rem:CP1}
+\begin{enumerate}
+\item $\C$ の任意の開集合 $V$（$\C$ 自身や $\C^\times$ を含む）で、$q\ge1$ のとき $H^q(V,\cO)=0$ が成り立つ\tC（Forster 第3章（非コンパクト Riemann 面では $H^1(\cO)=0$）。$q\ge2$ は §5 の Dolbeault の定理から、1 次元では $\cA^{0,q}=0$（$q\ge2$）なので明らか）。よって $\cU$ は $\cO(k)$ に関する Leray 被覆で（定理~\ref{A:thm:leray}）、$\Cc^p(\cU,\cdot)=0$（$p\ge2$）から $H^q(\CP^1,\cO(k))=0$（$q\ge2$）。
+\item $k=0$：$H^1(\CP^1,\cO)=0$。これは基礎2 命題 4.14 の $\HH^{0,1}(\CP^1)=0$ と、§5 の Dolbeault の定理で対応する。
+\item $k=-2$：$\cO(-2)\cong K_{\CP^1}=\Om^1_{\CP^1}$（基礎2 例 5.7。枠 $e_0\leftrightarrow\dd z$）なので、$H^1(\CP^1,\Om^1)\cong\C$ で、基底は $U_{01}$ 上の正則 1 形式 $\dd z/z$ の類である。これを $\frac1{2\pi i}\oint$（留数）で $\C$ と同一視するのが Serre 双対の出発点になる（三種の神器1）。
+\item \emph{Euler 標数}：すべての $k$ で
+\[
+\chi(\cO(k)):=\dim H^0(\CP^1,\cO(k))-\dim H^1(\CP^1,\cO(k))=k+1 .
+\]
+（$k\ge0$ なら $(k+1)-0$、$k=-1$ なら $0-0$、$k\le-2$ なら $0-(-k-1)$。）$\int_{\CP^1}c_1(\cO(k))=k$（基礎2 §6.4）なので $\chi=\int c_1+1$。これが $\CP^1$ の Riemann--Roch の定理で、三種の神器1 の出発点である。
+\item \emph{対称性}：$\dim H^1(\CP^1,\cO(k))=\dim H^0(\CP^1,\cO(-k-2))$。$\cO(-k-2)=K\otimes\cO(k)^*$ なので、これは Serre 双対性 $H^1(L)\cong H^0(K\otimes L^*)^*$ の予告である（三種の神器1）。
+\end{enumerate}
+\end{rem}
+
+\begin{rem}[$\CP^n$ の場合（主張だけ）]\label{A:rem:CPn}
+$\CP^n$ を $n+1$ 枚の $U_i=\{z_i\ne0\}$ で覆うと、すべての重なり $U_{i_0\cdots i_p}\cong\C^{n-p}\times(\C^\times)^p$ の上で $\cO$ の高次コホモロジーが消え（Leray 被覆）、{\Cech} 複体は Laurent 単項式 $z_0^{m_0}\cdots z_n^{m_n}$（$\sum_im_i=k$）の組合せで書ける。図~\ref{A:fig:laurent} と同じ「どの指数がどの重なりから来るか」の勘定で
+\begin{gather*}
+H^q(\CP^n,\cO(k))=0\quad(0<q<n,\ k\in\Z),\\
+\dim H^n(\CP^n,\cO(k))=\dim H^0(\CP^n,\cO(-k-n-1))=\binom{-k-1}{n}\quad(k\le-n-1),\\
+H^n(\CP^n,\cO(k))=0\quad(k\ge-n)
+\end{gather*}
+が得られる\tC（Hartshorne 第III章 §5）。$n=1$ が定理~\ref{A:thm:H1CP1} である。三種の神器シリーズでこの結果を使う。
+\end{rem}
+
+\subsection{例：$S^1$ 上の $\uZ$}\label{A:ss:S1}
+$S^1=\{e^{i\theta}\}$ を 2 つの開いた弧 $U_0$（上側、$\theta\in(-\frac\pi6,\frac{7\pi}6)$）、$U_1$（下側、$\theta\in(\frac{5\pi}6,\frac{13\pi}6)$）で覆う。$U_{01}=A\sqcup B$ は 2 つの小さな弧（$A$ は $\theta=0$ の近く、$B$ は $\theta=\pi$ の近く）である（図~\ref{A:fig:S1}）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[gray!60,thin] (0,0) circle (1.5);
+\draw[blue!65!black,line width=1.6pt] (-30:1.78) arc (-30:210:1.78);
+\draw[red!65!black,line width=1.6pt] (150:1.22) arc (150:390:1.22);
+\node[blue!65!black,font=\small] at (90:2.15) {$U_0$};
+\node[red!65!black,font=\small] at (270:0.8) {$U_1$};
+\node[font=\small,anchor=west] at (2.0,0) {$A$};
+\node[font=\small,anchor=east] at (-2.05,0) {$B$};
+\end{tikzpicture}
+\caption{$S^1$ の 2 つの弧による被覆。青い弧 $U_0$（外側に描いた）と赤い弧 $U_1$（内側に描いた）は、右の $A$ と左の $B$ の 2 か所で重なる。$U_{01}=A\sqcup B$ が連結でないことが $\Ch^1\ne0$ の原因である。}
+\label{A:fig:S1}
+\end{figure}
+
+$U_0,U_1,A,B$ はどれも連結なので、$\uZ(U_i)=\Z$、$\uZ(U_{01})=\Z_A\oplus\Z_B=\Z^2$（$A$ 上の値と $B$ 上の値）。{\Cech} 複体は
+\[
+0\to\Z^2\xrightarrow{\ \delta\ }\Z^2\to0,\qquad\delta(a_0,a_1)=(a_1-a_0,\ a_1-a_0).
+\]
+$\Ker\delta=\{a_0=a_1\}\cong\Z$、$\Ran\delta=\{(x,x)\}$ なので
+\[
+\Ch^0(\cU,\uZ)\cong\Z,\qquad\Ch^1(\cU,\uZ)=\Z^2/\{(x,x)\}\ \xrightarrow{\ \cong\ }\ \Z,\quad[(x_A,x_B)]\mapsto x_B-x_A .
+\]
+開区間（弧）とその共通部分の上では、局所定数層の $q\ge1$ 次のコホモロジーは消える\tC（可縮な多様体上の局所定数層。Bott--Tu 第II章\tQ\nobreak）ので、$\cU$ は Leray 被覆で $H^1(S^1,\uZ)\cong\Z$、$H^q(S^1,\uZ)=0$（$q\ge2$）。$H^1$ だけなら命題~\ref{A:prop:leray1} で足りる（区間上で $\Ch^1(\cdot,\uZ)=0$ となることは、区間の任意の開被覆が「隣どうしだけが連結に重なる区間の列」で細分できることから分かる。問~\ref{pr:A_S1three}(c) はその最も簡単な場合）。
+
+$\C^\times$ の被覆 $\{U_0=\C\setminus(-\infty,0],\ U_1=\C\setminus[0,\infty)\}$（例~\ref{A:ex:dtheta}）も同じ組合せ（$U_{01}=H_+\sqcup H_-$）をもつので、$\Ch^1(\cU,\uZ)\cong\Z$、$[(x_+,x_-)]\mapsto x_--x_+$。例~\ref{A:ex:dtheta} の $c_{01}=(0,2\pi)$ は $\Ch^1(\cU,\uR)\cong\R$ で $2\pi\ne0$ に対応する。
+
+\subsection{例：$S^2$ 上の $\uZ$（4 つの開半球）}\label{A:ss:S2}
+$H^2$ が $0$ でない最も簡単な例を、具体的な被覆で計算する。$v_0,v_1,v_2,v_3\in S^2\subset\R^3$ を正四面体の頂点とする：$\sum_iv_i=0$、$\langle v_i,v_j\rangle=-\frac13$（$i\ne j$）。番号まで固定して $v_0=\frac1{\sqrt3}(1,1,1)$、$v_1=\frac1{\sqrt3}(1,-1,-1)$、$v_2=\frac1{\sqrt3}(-1,1,-1)$、$v_3=\frac1{\sqrt3}(-1,-1,1)$ とする（以下の計算は番号の付け方によらないが、§6 で向きと比べるときにこの番号を使う）。開半球
+\[
+U_i:=\{x\in S^2:\langle x,v_i\rangle>0\}\qquad(i=0,1,2,3)
+\]
+を考える。
+\begin{enumerate}
+\item \emph{被覆になる。}$x\in S^2$ について $\sum_i\langle x,v_i\rangle=\langle x,\sum_iv_i\rangle=0$。すべての $\langle x,v_i\rangle\le0$ ならすべて $0$ だが、$v_i$ は $\R^3$ を張るので $x=0$ となって矛盾。よってどれかが正。
+\item \emph{4 つ全部の重なりは空。}$\sum_i\langle x,v_i\rangle=0$ なので、4 つ全部が正にはなれない：$U_{0123}=\emptyset$。
+\item \emph{3 つの重なりは空でない。}番号 $i,j,l,m$ が $0,1,2,3$ の並べ替えなら、$\langle-v_m,v_i\rangle=\frac13>0$ などから $-v_m\in U_{ijl}$。したがって 2 つの重なりも空でない。
+\item \emph{空でない重なりは可縮。}$U_{i_0\cdots i_p}\subset U_{i_0}$ なので、$v_{i_0}$ を中心とする開半球 $U_{i_0}$ を、原点からの射影 $x\mapsto x/\langle x,v_{i_0}\rangle$ で $v_{i_0}$ での接平面 $\{y:\langle y,v_{i_0}\rangle=1\}$ に写す（中心射影、$U_{i_0}$ から接平面への微分同相）。$\langle x,v_i\rangle>0$ は像では $\langle y,v_i\rangle>0$ となり、これは開半平面（または平面全体）なので、$U_{i_0\cdots i_p}$ は開半平面の共通部分、すなわち空でない凸開集合に写る。
+\end{enumerate}
+4 より、§\ref{A:ss:S1} と同じく $\cU$ は $\uZ$ に関する Leray 被覆である\tC。
+
+{\Cech} 複体は、$U_i$、$U_{ij}$、$U_{ijl}$ がすべて空でなく連結で、$U_{0123}=\emptyset$ なので
+\[
+0\to\Cc^0=\Z^4\xrightarrow{\ \delta\ }\Cc^1=\Z^6\xrightarrow{\ \delta\ }\Cc^2=\Z^4\to\Cc^3=0
+\]
+（成分は $i<j$、$i<j<l$ の番号の組）。これは四面体の境界の単体的コチェイン複体と同じものである。
+
+\begin{prop}\label{A:prop:S2}\tP\
+$H^0(S^2,\uZ)\cong\Z$、$H^1(S^2,\uZ)=0$、$H^2(S^2,\uZ)\cong\Z$、$H^q(S^2,\uZ)=0$（$q\ge3$）。$H^2$ の同型は
+\[
+\varepsilon:\Cc^2(\cU,\uZ)\to\Z,\qquad\varepsilon(c):=c_{123}-c_{023}+c_{013}-c_{012}
+\]
+が引き起こし、生成元は $c_{123}=1$（ほかの成分は $0$）の類である。
+\end{prop}
+\begin{proof}
+$H^0$：$(\delta a)_{ij}=a_j-a_i=0$（すべての $i<j$）なら $a$ は定数。
+
+$H^1$：$c\in\check Z^1$ とする。$a_0:=0$、$a_j:=c_{0j}$（$j=1,2,3$）とおくと、$1\le i<j$ について、$(0,i,j)$ でのコサイクル条件 $c_{ij}-c_{0j}+c_{0i}=0$ から $(\delta a)_{ij}=c_{0j}-c_{0i}=c_{ij}$。$(\delta a)_{0j}=c_{0j}$ も成り立つ。よって $c=\delta a$。
+
+$H^2$：$\Cc^3=0$ なので 2 余鎖はすべてコサイクル。$b\in\Cc^1$ について、$\varepsilon(\delta b)$ は「4 つの番号 $0,1,2,3$ 全部に対する $(\delta\delta b)_{0123}$ の式」と同じ形で（補題~\ref{A:lem:delta2} の計算は重なりが空かどうかによらない）、$0$ になる（直接展開しても、$b_{ij}$ の各項が $+1$ と $-1$ で 1 回ずつ現れる）。$\varepsilon$ は全射（$c_{123}=1$ で $1$）。$\Ker\varepsilon\subset\Ran\delta$ を示す：$\varepsilon(c)=0$ とし、$b_{0j}:=0$、$b_{ij}:=c_{0ij}$（$1\le i<j$）とおくと
+\[
+(\delta b)_{0ij}=b_{ij}-b_{0j}+b_{0i}=c_{0ij},\qquad(\delta b)_{123}=b_{23}-b_{13}+b_{12}=c_{023}-c_{013}+c_{012}=c_{123}
+\]
+（最後は $\varepsilon(c)=0$）。よって $c=\delta b$ で、$\varepsilon$ は $\Ch^2(\cU,\uZ)\cong\Z$ を与える。$q\ge3$ は $\Cc^q=0$ から。Leray 被覆なので $H^q(S^2,\uZ)$ も同じ。
+\end{proof}
+$\varepsilon$ は「四面体の境界 $=S^2$ の上で、4 つの三角形の値を向きの符号つきで足す」もので、基本類での積分の {\Cech} 版である。どちらの符号の生成元が $\int_{S^2}=+1$ の de Rham 類に対応するかは、§5 の同型の符号の規約で決まる（§6 で $c_1(\cO(1))$ を比べるときに使う。答えは注意~\ref{B:rem:S2sign}：外向きの向きでは $c_{012}=1$ の類、すなわち生成元の $-1$ 倍）。$S^2\cong\CP^1$ なので、$H^2(\CP^1,\Z)\cong\Z$ でもある。
+
+\begin{keybox}{{\Cech} コホモロジーを手で計算する手順}
+\begin{enumerate}[leftmargin=2em]
+\item 被覆を選ぶ。各重なりが「単純」（可縮、$\C^m\times(\C^\times)^l$ など）で、その上の高次コホモロジーが消えるもの（Leray 被覆）にする。
+\item 各重なりの上の切断を具体的に書く（局所定数関数なら連結成分ごとの値、正則関数なら冪級数・Laurent 級数）。
+\item $\delta$ を行列（あるいは「指数の勘定」）で書き、核と像を比べる。2 枚の被覆なら $\Cc^0\to\Cc^1$ だけ、重なりが 3 重までなら $\Cc^2$ までで済む。
+\item 答えを確かめる：$H^0$ は大域切断、$\chi$（交代和）は被覆によらない、など。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§3 のつまずきやすい点}
+\begin{itemize}
+\item 余鎖は\emph{交代的}：$c_{ji}=-c_{ij}$、$c_{ii}=0$（乗法的には $g_{ji}=g_{ij}^{-1}$、$g_{ii}=1$）。2 枚の被覆では 2 次以上の余鎖はない。
+\item $(\delta f)_{ij}=f_j-f_i$、$(\delta h)_{ij}=h_jh_i^{-1}$。遷移関数 $e_j=e_ig_{ij}$ と枠の取り替え $e'_i=e_ih_i$ で $g'_{ij}=g_{ij}(\delta h)_{ij}$。
+\item $\Ch^p(\cU,\cF)$ は被覆に依存する。被覆によらない量は極限 $\Ch^p(X,\cF)$ で、Leray 被覆なら一致する。
+\item $\CP^1$ の計算の要点は「Laurent 級数の指数が、$U_0$ からは $m\ge0$、$U_1$ からは $m\le k$ しか来ない」こと（図~\ref{A:fig:laurent}）。$\cO(k)$ の遷移関数の向き（$e_1=e_0z^k$）を取り違えると $k$ と $-k$ が入れ替わる。
+\end{itemize}
+
+\subsection*{§3 の問題}
+\begin{probl}{基本}{A_delta2}
+(a) $c\in\Cc^1(\cU,\cF)$ が交代的なら、$\delta c$ の $(i,j,l)$ 成分は $i$ と $j$ の入れ替えで符号を変えることを、\eqref{A:eq:deltalow} から直接確かめよ。(b) $f\in\Cc^0$ について $\delta\delta f=0$ を成分で確かめよ。(c) 乗法群の層 $\cO^*$ について、$(\delta h)_{ij}=h_jh_i^{-1}$ のとき $(\delta\delta h)_{ijl}=1$ を確かめよ。
+\end{probl}
+\begin{probl}{★標準}{A_H1Ok}
+定理~\ref{A:thm:H1CP1} の計算を具体的に追う。(a) $k=-3$ のとき、$f=z^{-2}+z^{-1}+z+z^{-5}$ について、$\Ch^1(\cU,\cO(-3))\cong\C^2$ での $[e_0f]$ の座標 $(f_{-2},f_{-1})$ を求め、$e_0(f-f_{-2}z^{-2}-f_{-1}z^{-1})=\delta(s_0,s_1)$ となる $s_0=e_0a(z)$、$s_1=e_1b(w)$ を具体的に書け。(b) $k=2$ のとき $H^0(\CP^1,\cO(2))$ の基底を $(s_0,s_1)=(e_0a(z),e_1b(w))$ の形で書き、$b(w)=w^2a(1/w)$ を確かめよ。(c) $\chi(\cO(k))=k+1$ を $k=-3,-2,-1,0,2$ で確かめよ。
+\end{probl}
+\begin{probl}{標準}{A_S1three}
+$S^1$ を 3 つの弧 $V_0,V_1,V_2$ で覆い、$V_{01},V_{12},V_{02}$ がどれも空でない連結な弧で、$V_{012}=\emptyset$ となるようにする。(a) $\Cc^0(\cV,\uZ)=\Z^3$、$\Cc^1(\cV,\uZ)=\Z^3$、$\Cc^2(\cV,\uZ)=0$ を確かめ、$\delta:\Z^3\to\Z^3$ の行列を書け。(b) $\Ch^0(\cV,\uZ)\cong\Z$、$\Ch^1(\cV,\uZ)\cong\Z$ を示し、$\Ch^1$ の生成元を 1 つ挙げよ。(c) 区間 $(0,1)$ を、連結な重なりをもつ 2 つの区間で覆ったときの $\Ch^1(\cdot,\uZ)$ が $0$ であることを確かめよ。
+\end{probl}
+\begin{probl}{標準}{A_Okiso}
+$\CP^1$ 上で、$k\ne m$ なら $\cO(k)\not\cong\cO(m)$ であることを、定理~\ref{A:thm:Pic} を使って示せ。
+\hint{$n=k-m$ として、$z^n=h_1h_0^{-1}$（$h_0\in\cO^*(U_0)$、$h_1\in\cO^*(U_1)$）と書けたとする。$U_i\cong\C$ は単連結なので $h_i=\exp(\varphi_i)$ と書け、$z^n$ が $\C^\times$ 上の対数をもつことになる。例~\ref{A:ex:expimage} と同じ議論を使う}
+\end{probl}
+\begin{probl}{標準}{A_S2}
+§\ref{A:ss:S2} の被覆について、(a) $\delta:\Cc^0\to\Cc^1$（$6\times4$ 行列）と $\delta:\Cc^1\to\Cc^2$（$4\times6$ 行列）を、成分の順を $(01,02,03,12,13,23)$、$(012,013,023,123)$ として書き、積が $0$ であることを確かめよ。(b) 行列の階数から $\Ch^1(\cU,\R)=0$、$\dim\Ch^2(\cU,\R)=1$ を確かめよ（$\uR$ 係数）。(c) $c_{012}=1$（ほかは $0$）の類は、命題~\ref{A:prop:S2} の生成元の何倍か。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{層コホモロジーと長完全列}\label{A:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 層の短完全列 $0\to\cF\to\cG\to\cH\to0$ から、コホモロジーの長完全列が出る（パラコンパクト Hausdorff 空間上。主張と骨格）。連結準同型 $\partial$ は「局所的に持ち上げて差をとる」で具体的に計算できる。
+\item \emph{細層}（1 の分割が使える層：$\cA^k$、$\cA^{p,q}$、$\cA^{p,q}(E)$ など）の {\Cech} コホモロジーは $1$ 次以上で消える（証明つき）。
+\item 層 $\cF$ の\emph{非輪状分解} $0\to\cF\to\cK^0\to\cK^1\to\cdots$ があれば、$H^p(X,\cF)$ は大域切断の複体 $\cK^\bullet(X)$ のコホモロジーとして計算できる（主張と証明の骨格）。§5 の de Rham・Dolbeault の定理はこの特別な場合である。
+\item 導来関手による定義には深入りしない。多様体上ではどの定義でも同じものになる、という事実だけを使う。
+\end{enumerate}
+\end{goalbox}
+
+この節では、$X$ はパラコンパクト Hausdorff 空間（たとえば多様体）とし、$H^p(X,\cF):=\Ch^p(X,\cF)$ と書く（§\ref{A:ss:derived} の注意を参照）。
+
+\subsection{短完全列から長完全列へ}\label{A:ss:les}
+\begin{thm}[長完全列]\label{A:thm:les}\tC\
+$0\to\cF\xrightarrow{\varphi}\cG\xrightarrow{\psi}\cH\to0$ を $X$ 上の層の短完全列とする。準同型 $\partial:H^p(X,\cH)\to H^{p+1}(X,\cF)$ があって、長い列
+\begin{multline*}
+0\to H^0(X,\cF)\xrightarrow{\varphi}H^0(X,\cG)\xrightarrow{\psi}H^0(X,\cH)\xrightarrow{\partial}H^1(X,\cF)\\
+\xrightarrow{\varphi}H^1(X,\cG)\xrightarrow{\psi}H^1(X,\cH)\xrightarrow{\partial}H^2(X,\cF)\xrightarrow{\varphi}\cdots
+\end{multline*}
+は完全である。この列は短完全列の射について自然である。
+\end{thm}
+\src{Godement 第II章、Bott--Tu 第II章（前層の {\Cech} コホモロジー）、Forster 第2章（Riemann 面上の $H^0,H^1$ の部分）\tQ\nobreak。}
+
+\paragraph{連結準同型の作り方（この巻の符号の規約）。}$[c]\in H^p(X,\cH)$ を、ある被覆 $\cU$ 上のコサイクル $c\in\check Z^p(\cU,\cH)$ で代表させる。必要なら被覆を細分して、各成分 $c_{i_0\cdots i_p}$ が $\cG$ の切断 $b_{i_0\cdots i_p}$ に持ち上がるようにする（$\psi$ は層として全射なので局所的には持ち上がる。被覆を\emph{うまく}細分してこれを全成分で同時に実現できることが、パラコンパクト性を使う技術的な点である）。すると
+\begin{equation}\label{A:eq:conn}
+\begin{gathered}
+\psi(\delta b)=\delta\psi(b)=\delta c=0
+\quad\Longrightarrow\quad
+\delta b=\varphi(a)\ \text{となる}\ a\in\Cc^{p+1}(\cU,\cF)\ \text{がただ一つある},\\
+\partial[c]:=[a].
+\end{gathered}
+\end{equation}
+$\varphi(\delta a)=\delta\delta b=0$ と $\varphi$ の単射性から $a$ はコサイクルである。図式で書くと次のとおりで、「持ち上げ、$\delta$ をとり、引き戻す」。符号は付けない。
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+ & b\in\Cc^p(\cU,\cG) \arrow[r,mapsto,"\psi"] \arrow[d,mapsto,"\delta"'] & c\in\Cc^p(\cU,\cH) \arrow[d,mapsto,"\delta"] \\
+a\in\Cc^{p+1}(\cU,\cF) \arrow[r,mapsto,"\varphi"] & \delta b\in\Cc^{p+1}(\cU,\cG) \arrow[r,mapsto,"\psi"] & 0
+\end{tikzcd}
+\]
+
+\paragraph{証明の骨格。}(i) 各 $U_{i_0\cdots i_p}$ で命題~\ref{A:prop:leftexact} を使うと、余鎖の列 $0\to\Cc^p(\cU,\cF)\to\Cc^p(\cU,\cG)\to\Cc^p(\cU,\cH)$ は完全である。ただし最後の写像は全射とは限らない。その像を $\Cc^p_{\cG}(\cU,\cH)$ とおくと、複体の短完全列 $0\to\Cc^\bullet(\cU,\cF)\to\Cc^\bullet(\cU,\cG)\to\Cc^\bullet_{\cG}(\cU,\cH)\to0$ を得る。(ii) 複体の短完全列からは、\eqref{A:eq:conn} と同じ「ジグザグ」でコホモロジーの長完全列が出る（ジグザグ補題。線形代数の練習で、基礎1 §5.3 の Mayer--Vietoris 完全列の証明と同じ）。(iii) 被覆について極限をとっても完全性は保たれる。(iv) パラコンパクト Hausdorff 空間では、$\Cc^\bullet_{\cG}(\cU,\cH)$ のコホモロジーの極限が $\Ch^\bullet(X,\cH)$ に一致する。(iv) が技術的な核心で、ここで「うまい細分」が要る。
+
+次数 $0$ のところは直接確かめられる。
+\begin{prop}\label{A:prop:les0}\tP\
+定理~\ref{A:thm:les} の列は $H^0(X,\cH)$ で完全である。すなわち、$s\in\cH(X)$ が $\cG(X)$ の元に持ち上がる $\iff$ $\partial s=0$。
+\end{prop}
+\begin{proof}
+$\psi$ は層として全射なので、ある被覆 $\cU$ と切断 $b_i\in\cG(U_i)$ があって、$\psi(b_i)=s|_{U_i}$ となる。$(\delta b)_{ij}=b_j-b_i$ は $\psi$ で $0$ に写るので $\varphi(a_{ij})$ と書け、$\partial s=[(a_{ij})]$。持ち上げを $b'_i=b_i+\varphi(e_i)$（$e_i\in\cF(U_i)$）と変えると $a$ は $a+\delta e$ に変わるので、類は持ち上げによらない（$\psi(b'_i)=\psi(b_i)$ となる $b'_i$ はすべてこの形）。
+$(\Leftarrow)$ $\partial s=0$ なら、（被覆を細分して）$a=\delta e$ と書ける。$b'_i:=b_i-\varphi(e_i)$ は $\delta b'=\varphi(a)-\varphi(\delta e)=0$ を満たすので大域的な $t\in\cG(X)$ に貼り合わさり、$\psi(t)=s$。$(\Rightarrow)$ 大域的な持ち上げ $t$ があれば $b_i=t|_{U_i}$ ととれて $a=0$。
+\end{proof}
+
+\begin{ex}[$\C^\times$ 上の指数完全列]\label{A:ex:Cstar}
+指数完全列 \eqref{A:eq:expseq} の長完全列の始まりは
+\[
+0\to\Z\to\cO(\C^\times)\xrightarrow{\ \mathrm e\ }\cO^*(\C^\times)\xrightarrow{\ \partial\ }H^1(\C^\times,\uZ)\to\cdots .
+\]
+$\partial(z)$ を計算する。被覆 $U_0=\C\setminus(-\infty,0]$、$U_1=\C\setminus[0,\infty)$（例~\ref{A:ex:dtheta}）をとり、$U_0$ 上では偏角を $(-\pi,\pi)$、$U_1$ 上では $(0,2\pi)$ にとった対数 $\log_0z$、$\log_1z$ を使って
+\[
+b_0:=\frac{\log_0z}{2\pi i},\qquad b_1:=\frac{\log_1z}{2\pi i},\qquad\mathrm e(b_i)=z .
+\]
+$U_{01}=H_+\sqcup H_-$ 上の $a_{01}=b_1-b_0$ は、$H_+$ 上で $0$、$H_-$ 上で $\frac{2\pi i}{2\pi i}=1$。§\ref{A:ss:S1} の同型 $\Ch^1(\cU,\uZ)\cong\Z$、$[(x_+,x_-)]\mapsto x_--x_+$ で、$\partial(z)=1$。同様に $\partial(z^n)=n\,\partial(z)=n$（問~\ref{pr:A_conn}）。$\partial$ は準同型（乗法を加法に）なので、とくに $z^n$（$n\ne0$）は $\exp(2\pi i f)$ の形に書けない。完全性から
+\[
+\cO^*(\C^\times)/\mathrm e(\cO(\C^\times))\ \hookrightarrow\ H^1(\C^\times,\uZ)\cong\Z,
+\]
+で、$z$ の像が $1$ なのでこれは同型である。$g\in\cO^*(\C^\times)$ の像は、$g$ の単位円での回転数 $\frac1{2\pi i}\oint\frac{\dd g}{g}$ に等しい（問~\ref{pr:A_conn}(c)）。
+\end{ex}
+
+\begin{ex}[$\CP^1$ 上の $0\to\cO(-2)\to\cO(-1)^{\oplus2}\to\cO\to0$]\label{A:ex:euler}
+基礎2 §5.5 と同じく、$\CP^1$ の開集合 $U$ 上の $\cO(k)$ の切断は、$\pi^{-1}(U)\subset\C^2\setminus\{0\}$ 上の正則関数 $F$ で $F(\lambda z)=\lambda^kF(z)$（$\lambda\in\C^\times$）を満たすものと、$s=e^{(k)}_iF/z_i^k$（$U\cap U_i$ 上）によって一対一に対応する（基礎2 定理 5.18 の証明の議論は開集合上でもそのまま使える）。$\cO(a)$ と $\cO(b)$ の切断の積は $\cO(a+b)$ の切断で、$z_0,z_1$ は $\cO(1)$ の大域切断である。そこで
+\[
+0\longrightarrow\cO(-2)\xrightarrow{\ \varphi\ }\cO(-1)^{\oplus2}\xrightarrow{\ \psi\ }\cO\longrightarrow0,\qquad
+\varphi(F)=(-z_1F,\ z_0F),\quad\psi(G_0,G_1)=z_0G_0+z_1G_1
+\]
+を考える。$\psi\varphi=0$ で、短完全列である：$U_0$（$z_0\ne0$）の点の茎では、$\psi$ は $H\mapsto(H/z_0,0)$ で持ち上がり、$z_0G_0+z_1G_1=0$ なら $F:=G_1/z_0$ について $\varphi(F)=(G_0,G_1)$。$\varphi$ の単射性は明らか。$U_1$ でも同様。
+
+長完全列の始まりは、定理~\ref{A:thm:H1CP1} から
+\[
+0\to\underbrace{H^0(\cO(-2))}_{0}\to\underbrace{H^0(\cO(-1))^{\oplus2}}_{0}\to\underbrace{H^0(\cO)}_{\C}\xrightarrow{\ \partial\ }\underbrace{H^1(\cO(-2))}_{\C}\to\underbrace{H^1(\cO(-1))^{\oplus2}}_{0}
+\]
+なので $\partial$ は同型である。$\partial(1)$ を \eqref{A:eq:conn} で計算する。$1$ の局所的な持ち上げとして
+\[
+b_0:=\Bigl(\frac1{z_0},\,0\Bigr)\ (U_0\text{ 上}),\qquad b_1:=\Bigl(0,\,\frac1{z_1}\Bigr)\ (U_1\text{ 上})
+\]
+をとる（$1/z_i$ は $U_i$ 上の $\cO(-1)$ の切断で、$\psi(b_i)=1$）。$U_{01}$ 上
+\[
+(\delta b)_{01}=b_1-b_0=\Bigl(-\frac1{z_0},\,\frac1{z_1}\Bigr)=\varphi(a),\qquad a=\frac1{z_0z_1}.
+\]
+$a$ を $\cO(-2)$ の枠 $e^{(-2)}_0$ で書くと、成分は $a\cdot z_0^{2}=z_0/z_1=1/z$。よって
+\[
+\partial(1)=\bigl[e^{(-2)}_0\,z^{-1}\bigr]\in H^1(\CP^1,\cO(-2)),
+\]
+これは定理~\ref{A:thm:H1CP1} の基底（$k=-2$、$m=-1$）そのものである。$\cO(-2)\cong K_{\CP^1}$ のもとでは $[\dd z/z]$ にあたる（注意~\ref{A:rem:CP1}(3)）。この型の列（Koszul 列・Euler 列）は、三種の神器シリーズで $\CP^n$ のコホモロジーを計算するときの基本的な道具になる。
+\end{ex}
+
+\subsection{細層は非輪状}\label{A:ss:fine}
+\begin{defn}[細層]\label{A:def:fine}
+$X$ 上の層 $\cF$ が\emph{細層}（fine sheaf）であるとは、$X$ の任意の局所有限な開被覆 $\{U_i\}$ に対し、層の準同型 $\eta_i:\cF\to\cF$ の族で次を満たすものがあることをいう。
+\begin{enumerate}
+\item $X$ の閉集合 $S_i\subset U_i$ があって、$x\notin S_i$ なら茎の写像 $(\eta_i)_x$ は $0$。
+\item $\sum_i\eta_i=\id_{\cF}$（各点の近くで有限和）。
+\end{enumerate}
+\end{defn}
+
+\begin{ex}\label{A:ex:fine}
+(1) 多様体 $M$ 上の $\cA^0$ は細層：$\{U_i\}$ に従属する 1 の分割 $\rho_i$（基礎1 定理 2.29）をとり、$\eta_i:=$（$\rho_i$ 倍）、$S_i=\supp\,\rho_i$ とすればよい。(2) 同じ理由で、$\cA^0$ 加群の層（§\ref{A:ss:sheafex}）はすべて細層である：$\cA^k$、$\cA^k_{\C}$、$\cA^{p,q}$、$\cA^0(E)$、$\cA^{p,q}(E)$。(3) $\cO$ は（$\dim X\ge1$ なら）細層でない：準同型 $\eta_i$ は、たとえば $\eta_i(1)$ という正則関数をかける写像になるが（$\cO$ 加群の射なら）、一致の定理により、正則関数は開集合上で $0$ なら連結成分全体で $0$ なので、条件 1・2 を満たせない。(4) $\uZ$、$\uR$ も細層でない（$\uR$ の自己準同型は局所定数関数倍で、やはり局所的に $0$ にして全体で $1$ に足し上げることができない）。
+\end{ex}
+（(3)(4) では $\cO$ 加群・$\uR$ 加群の射としての議論をした。一般の群の準同型 $\eta_i$ を許した場合も、少なくとも次の空間では細層にならないことが、次の定理~\ref{A:thm:fine} から分かる：複素トーラス $X=\C/\Lambda$ で $\cO$ が細層なら、問~\ref{pr:A_MLtorus} の有限被覆で $\Ch^1(\cU,\cO)=0$ となって矛盾する。$S^1$ 上の $\uZ$、$\uR$ についても、§\ref{A:ss:S1} の被覆で同様。この巻で使うのは「$\cO$ 加群の射としての 1 の分割はない」ことだけである。）
+
+\begin{thm}[細層は非輪状]\label{A:thm:fine}\tP\
+$\cF$ を細層、$\cU=\{U_i\}$ を局所有限な開被覆とすると、$\Ch^p(\cU,\cF)=0$（$p\ge1$）。$X$ がパラコンパクトなら、任意の被覆は局所有限な細分をもつので、$H^p(X,\cF)=0$（$p\ge1$）。
+\end{thm}
+\begin{proof}
+$\eta_i$ を定義~\ref{A:def:fine} のものとする。$c\in\Cc^p(\cU,\cF)$（$p\ge1$）に対し、$Kc\in\Cc^{p-1}(\cU,\cF)$ を
+\begin{equation}\label{A:eq:homotopy}
+(Kc)_{i_0\cdots i_{p-1}}:=\sum_j\eta_j\bigl(c_{j\,i_0\cdots i_{p-1}}\bigr)
+\end{equation}
+で定める。ここで $c_{j\,i_0\cdots i_{p-1}}$ は $U_j\cap U_{i_0\cdots i_{p-1}}$ 上の切断で、$\eta_j$ を施したものは $S_j$ の外では芽が $0$ なので、「$U_{i_0\cdots i_{p-1}}\cap U_j$ 上では $\eta_j(c_{j\cdots})$、$U_{i_0\cdots i_{p-1}}\setminus S_j$ 上では $0$」として $U_{i_0\cdots i_{p-1}}$ 上の切断に貼り合わさる（2 つの開集合は $U_{i_0\cdots i_{p-1}}$ を覆い、重なりでは両方 $0$）。局所有限性から和は各点の近くで有限和である。$Kc$ が交代的なのは $c$ が交代的だからである。
+
+$p\ge1$ のとき $\delta K+K\delta=\id$ を示す。$c\in\Cc^p$ として、$(i_0,\dots,i_p)$ 成分を計算する：
+\[
+(K\delta c)_{i_0\cdots i_p}=\sum_j\eta_j\bigl((\delta c)_{j\,i_0\cdots i_p}\bigr)
+=\sum_j\eta_j\Bigl(c_{i_0\cdots i_p}-\sum_{k=0}^p(-1)^kc_{j\,i_0\cdots\widehat{i_k}\cdots i_p}\Bigr)
+\]
+（$(\delta c)_{j\,i_0\cdots i_p}$ の展開で、$j$ を除く項が $c_{i_0\cdots i_p}$、$i_k$（$k+1$ 番目）を除く項の符号が $(-1)^{k+1}$）。第1項は $\sum_j\eta_j(c_{i_0\cdots i_p})=c_{i_0\cdots i_p}$。第2項は
+\[
+\sum_{k=0}^p(-1)^k\sum_j\eta_j\bigl(c_{j\,i_0\cdots\widehat{i_k}\cdots i_p}\bigr)=\sum_{k=0}^p(-1)^k(Kc)_{i_0\cdots\widehat{i_k}\cdots i_p}=(\delta Kc)_{i_0\cdots i_p}.
+\]
+よって $K\delta c=c-\delta Kc$。$c$ がコサイクルなら $c=\delta(Kc)$ でコバウンダリ。
+\end{proof}
+$p=1$ の場合、$(Kc)_i=\sum_j\eta_j(c_{ji})$ で、補題~\ref{A:lem:H1O} の $\eta_i=\sum_l\rho_lc_{li}$ はちょうど $Kc$ である（$\cF=\cA^0$ を $\cO\subset\cA^0$ の余鎖に使った）。
+
+\begin{rem}[滑らかな直線束]\label{A:rem:smoothPic}
+滑らかな複素直線束では、正則版の議論（定理~\ref{A:thm:Pic}、系~\ref{A:cor:Pic}）で $\cO^*$ を $(\cA^0_{\C})^*$ に替えて、同型類が $H^1(M,(\cA^0_{\C})^*)$ と一致する。指数完全列（滑らかな版、命題~\ref{A:prop:exp}）の長完全列で $H^1(M,\cA^0_{\C})=H^2(M,\cA^0_{\C})=0$（定理~\ref{A:thm:fine}）なので
+\[
+\partial:H^1(M,(\cA^0_{\C})^*)\xrightarrow{\ \cong\ }H^2(M,\uZ).
+\]
+滑らかな複素直線束は $H^2(M,\Z)$ の元で分類される（基礎1 §7.4 の予告）。正則の場合は $H^1(X,\cO)$、$H^2(X,\cO)$ が $0$ とは限らず、そこが面白さになる（§6）。
+\end{rem}
+
+\subsection{非輪状分解でコホモロジーを計算する}\label{A:ss:acyclic}
+\begin{defn}\label{A:def:acyclic}
+層 $\cK$ が\emph{非輪状}（acyclic）であるとは、すべての $p\ge1$ で $H^p(X,\cK)=0$ となることをいう。層 $\cF$ の\emph{分解}（resolution）とは、層の完全列
+\[
+0\longrightarrow\cF\xrightarrow{\ \iota\ }\cK^0\xrightarrow{\ d\ }\cK^1\xrightarrow{\ d\ }\cK^2\xrightarrow{\ d\ }\cdots
+\]
+のことで、すべての $\cK^q$ が非輪状なとき\emph{非輪状分解}という。
+\end{defn}
+大域切断をとると複体 $0\to\cK^0(X)\to\cK^1(X)\to\cdots$ ができる（$d^2=0$ は大域切断でも成り立つ）。ただし命題~\ref{A:prop:leftexact} で見たように、これは一般に完全ではない。
+
+\begin{thm}[非輪状分解による計算]\label{A:thm:acyclic}\tP\
+$0\to\cF\to\cK^\bullet$ を非輪状分解とすると、すべての $p\ge0$ で
+\[
+H^p(X,\cF)\ \cong\ H^p\bigl(\cK^\bullet(X),d\bigr)=\frac{\Ker\bigl(d:\cK^p(X)\to\cK^{p+1}(X)\bigr)}{d\,\cK^{p-1}(X)}\qquad(\cK^{-1}:=0).
+\]
+\end{thm}
+\begin{proof}[証明（定理~\ref{A:thm:les} を認める）]
+各 $q$ について、$d:\cK^q\to\cK^{q+1}$ の核を $\cZ^q$ とおく。分解の完全性から $\cZ^0=\iota(\cF)\cong\cF$ で、$q\ge0$ について層の短完全列
+\begin{equation}\label{A:eq:splitres}
+0\longrightarrow\cZ^q\longrightarrow\cK^q\xrightarrow{\ d\ }\cZ^{q+1}\longrightarrow0
+\end{equation}
+がある（$\cK^q\to\cZ^{q+1}$ の全射性が $\cK^{q+1}$ での完全性）。$\cZ^{q+1}(X)$ は大域切断の写像 $d:\cK^{q+1}(X)\to\cK^{q+2}(X)$ の核であることに注意する。\eqref{A:eq:splitres} の長完全列と $H^{\ge1}(X,\cK^q)=0$ から
+\[
+\cK^q(X)\xrightarrow{d}\cZ^{q+1}(X)\xrightarrow{\partial}H^1(X,\cZ^q)\to0,\qquad
+0\to H^r(X,\cZ^{q+1})\xrightarrow{\partial}H^{r+1}(X,\cZ^q)\to0\quad(r\ge1).
+\]
+よって $H^1(X,\cZ^q)\cong\cZ^{q+1}(X)/d\,\cK^q(X)$、$H^{r+1}(X,\cZ^q)\cong H^r(X,\cZ^{q+1})$（$r\ge1$）。$p\ge1$ なら、これを繰り返して
+\[
+H^p(X,\cF)=H^p(X,\cZ^0)\cong H^{p-1}(X,\cZ^1)\cong\cdots\cong H^1(X,\cZ^{p-1})\cong\frac{\cZ^p(X)}{d\,\cK^{p-1}(X)}=H^p(\cK^\bullet(X)).
+\]
+$p=0$ は命題~\ref{A:prop:leftexact}：$H^0(X,\cF)=\cF(X)=\Ker(\cK^0(X)\to\cK^1(X))$。
+\end{proof}
+（同型は、分解のとり方によらない自然なもので、とくに「同じ $\cF$ の 2 つの非輪状分解は同じ答えを与える」。この事実は証明の各段の自然性から従うが、ここでは立ち入らない。§7 で複体の言葉で見直す。）
+
+\textbf{符号についての注意。}上の証明の同型は連結準同型をそのまま（符号を付けずに）重ねたもので、de Rham 複体に使うと、§5 で標準とする {\Cech}--de Rham の同型 $\Psi$ と次数 $k$ で $(-1)^{k(k-1)/2}$ だけ違う（注意~\ref{B:rem:signconv}）。次数 $0,1$ では一致し、次数 $2$ で $-1$ 倍になる。同型であることには影響しないが、$c_1$ のような特定の類を比べるときは §5 の $\Psi$ を使う。
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§5 への橋渡し}
+細層は非輪状（定理~\ref{A:thm:fine}）なので、
+\begin{itemize}
+\item de Rham 複体 \eqref{A:eq:dRres} は $\uR$ の非輪状分解 $\Longrightarrow$ $H^p(M,\uR)\cong H^p_{\rm dR}(M)$（de Rham の定理）。
+\item Dolbeault 複体 \eqref{A:eq:Dolbres} は $\Om^p$ の非輪状分解 $\Longrightarrow$ $H^q(X,\Om^p)\cong\HH^{p,q}(X)$（Dolbeault の定理）。同様に $H^q(X,\cO(E))\cong\HH^{0,q}(X,E)$。
+\end{itemize}
+これらの証明と例は §5 で扱う。補題~\ref{A:lem:H1O} は、2 つ目の $p=0$、$q=1$ の場合を先に手で示したものである。
+\end{keybox}
+
+\subsection{層コホモロジーの一般論との関係（一段落）}\label{A:ss:derived}
+教科書によっては、層コホモロジー $H^p(X,\cF)$ を、大域切断の関手 $\cF\mapsto\cF(X)$ の\emph{右導来関手}として定義する：$\cF$ の入射的分解（injective resolution）$0\to\cF\to\cI^0\to\cI^1\to\cdots$ をとり、$H^p(\cI^\bullet(X))$ とおく（Hartshorne 第III章 §1--§2）。入射的な層は扱いにくいので、Godement は\emph{脆弱層}（flabby sheaf：制限 $\cF(X)\to\cF(U)$ がすべて全射な層）による標準的な分解を使った。脆弱層・細層・柔軟層（soft sheaf）はどれも非輪状で、どの非輪状分解を使っても同じ $H^p$ が得られる。さらに、パラコンパクト Hausdorff 空間では、この導来関手のコホモロジーと {\Cech} コホモロジー $\Ch^p(X,\cF)$ は自然に同型である\tC（Godement 第II章、Iversen 第III章\tQ\nobreak）。この巻で扱う空間はすべて多様体なので、以後 $H^p(X,\cF)$ を区別せずに使う。この巻の計算に必要なのは、(1) {\Cech} の定義と長完全列、(2) 細層が非輪状であること、(3) 非輪状分解による計算、(4) Leray 被覆、の 4 つだけである。
+
+\subsection*{§4 のつまずきやすい点}
+\begin{itemize}
+\item 長完全列の連結準同型 $\partial$ は「局所的に持ち上げて、$\delta$ をとって、$\cF$ に引き戻す」。この巻では余計な符号を付けない（$\partial[c]=[a]$、$\varphi(a)=\delta b$、$\psi(b)=c$）。
+\item 細層は 1 の分割が使える層で、$\cA^0$ 加群の層は全部そう。$\cO$、$\uZ$、$\uR$ は細層でない。だからこそそれらのコホモロジーは面白い。
+\item 非輪状分解による計算では、層の複体は完全でも、大域切断の複体は完全とは限らない。そのずれがコホモロジーである。
+\item 「$H^1(X,\cF)=0$ なら、$\cF$ に値をとる差の問題（§1）はいつでも解ける」。長完全列は、それを他の層のコホモロジーとつなぐ。
+\end{itemize}
+
+\Needspace*{0.45\textheight}
+\subsection*{§1〜§4 の公式集}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{9.0cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+項目 & 式・主張 & 場所 \\
+\midrule
+層の公理 & (S1) 局所的に $0$ なら $0$、(S2) 重なりで一致すれば貼り合わさる & 定義~\ref{A:def:sheaf} \\
+完全性 & 茎で判定。全射は「局所的に持ち上がる」 & 命題~\ref{A:prop:stalkexact} \\
+基本の完全列 & $0\to\uZ\to\cO\xrightarrow{\exp(2\pi i\,\cdot)}\cO^*\to0$、\allowbreak $0\to\uR\to\cA^0\xrightarrow{\dd}\cA^1\to\cdots$、\allowbreak $0\to\Om^p\to\cA^{p,0}\xrightarrow{\dbar}\cA^{p,1}\to\cdots$ & §\ref{A:ss:basicseq} \\
+{\Cech} 余境界 & $(\delta c)_{i_0\cdots i_{p+1}}=\sum_k(-1)^kc_{i_0\cdots\widehat{i_k}\cdots i_{p+1}}$、\allowbreak $(\delta f)_{ij}=f_j-f_i$、\allowbreak $(\delta h)_{ij}=h_jh_i^{-1}$ & \eqref{A:eq:delta}--\eqref{A:eq:deltamult} \\
+$H^0$、$H^1$ & $\Ch^0=\cF(X)$。$\Pic(X)=\Ch^1(X,\cO^*)$、$e_j=e_ig_{ij}$、$g'_{ij}=g_{ij}h_jh_i^{-1}$ & 命題~\ref{A:prop:H0}、\newline 定理~\ref{A:thm:Pic} \\
+Leray & 重なりで高次が消えれば $\Ch^p(\cU,\cF)=\Ch^p(X,\cF)$。$H^1$ なら各 $U_i$ で $\Ch^1=0$ で十分 & 定理~\ref{A:thm:leray}、\newline 命題~\ref{A:prop:leray1} \\
+$\CP^1$ & $h^0(\cO(k))=k+1$（$k\ge0$）、$h^1(\cO(k))=-k-1$（$k\le-2$）、$\chi(\cO(k))=k+1$。$H^1(\cO(-2))$ の基底 $[e_0z^{-1}]$ & 定理~\ref{A:thm:H1CP1} \\
+位相的な例 & $H^1(S^1,\uZ)=\Z$、$H^2(S^2,\uZ)=\Z$（$\varepsilon=c_{123}-c_{023}+c_{013}-c_{012}$） & §\ref{A:ss:S1}、命題~\ref{A:prop:S2} \\
+連結準同型 & $\psi(b)=c$、$\delta b=\varphi(a)$、$\partial[c]=[a]$（符号なし）。$\C^\times$ で $\partial(g)=\frac1{2\pi i}\oint\frac{\dd g}g$ & \eqref{A:eq:conn}、例~\ref{A:ex:Cstar} \\
+細層 & $(Kc)_{i_0\cdots i_{p-1}}=\sum_j\eta_j(c_{j\,i_0\cdots i_{p-1}})$、$\delta K+K\delta=\id$ $\Rightarrow$ $H^{\ge1}=0$ & 定理~\ref{A:thm:fine} \\
+非輪状分解 & $H^p(X,\cF)\cong H^p(\cK^\bullet(X))$ & 定理~\ref{A:thm:acyclic} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{§4 の問題}
+\begin{probl}{★基本}{A_fine2}
+$M$ を多様体、$\cU=\{U_0,U_1\}$ を 2 つの開集合による被覆、$\rho_0+\rho_1=1$ を従属する 1 の分割とする。(a) $c_{01}\in\cA^0(U_{01})$ に対し、$f_0:=-\rho_1c_{01}$、$f_1:=\rho_0c_{01}$ が $U_0$、$U_1$ 上の滑らかな関数として定まり、$f_1-f_0=c_{01}$ を満たすことを確かめよ。これは $\Ch^1(\cU,\cA^0)=0$ を意味する。(b) (a) の $(f_0,f_1)$ が、\eqref{A:eq:homotopy} の $Kc$ に一致することを確かめよ（交代性 $c_{10}=-c_{01}$、$c_{00}=c_{11}=0$ に注意）。(c) 同じ式を $\cO$ に使っても $\Ch^1(\cU,\cO)=0$ が示せないのはなぜか。
+\end{probl}
+\begin{probl}{★基本}{A_conn}
+例~\ref{A:ex:Cstar} の記号を使う。(a) $z^n$（$n\in\Z$）の局所的な持ち上げ $b_i=n\log_iz/(2\pi i)$ から $\partial(z^n)=n$ を確かめよ。(b) $\partial(gh)=\partial(g)+\partial(h)$ を、持ち上げの和を使って示せ。(c) $g\in\cO^*(\C^\times)$ について、$\partial(g)=\frac1{2\pi i}\oint_{|z|=1}\frac{\dd g}{g}$ を示せ。
+\hint{(c) 局所的な持ち上げ $b_i$（$\mathrm e(b_i)=g$）について $\dd b_i=\frac1{2\pi i}\frac{\dd g}{g}$。問~\ref{pr:A_dlog}(b) の議論を $\alpha=\frac1{2\pi i}\frac{\dd g}g$ に使う}
+\end{probl}
+\begin{probl}{標準}{A_CP1C}
+$X=\CP^1$ で、問~\ref{pr:A_holdR} の短完全列 $0\to\uC\to\cO\xrightarrow{\partial}\Om^1\to0$ の長完全列を書け（層の射 $\partial$ と、長完全列の連結準同型 $\partial$ を混同しないこと）。定理~\ref{A:thm:H1CP1}、注意~\ref{A:rem:CP1}、$\Om^1\cong\cO(-2)$（基礎2 例 5.7）を使って、$H^1(\CP^1,\uC)=0$、$H^2(\CP^1,\uC)\cong\C$ を導け。（$\CP^1\cong S^2$ の de Rham コホモロジーと一致することを確かめよ。）
+\end{probl}
+\begin{probl}{標準}{A_euler}
+$m\in\Z$ とし、例~\ref{A:ex:euler} と同じ式 $\varphi(F)=(-z_1F,z_0F)$、$\psi(G_0,G_1)=z_0G_0+z_1G_1$ で $0\to\cO(m-1)\xrightarrow{\varphi}\cO(m)^{\oplus2}\xrightarrow{\psi}\cO(m+1)\to0$ を定める。(a) これが短完全列であることを確かめよ。(b) $m=0$ のとき、長完全列から $\psi:H^0(\cO)^{\oplus2}\to H^0(\cO(1))$ が同型であることを導き、直接も確かめよ。(c) $m\le-2$ のとき、長完全列と $H^2(\CP^1,\cO(k))=0$ から $h^1(\cO(m-1))=2h^1(\cO(m))-h^1(\cO(m+1))$ を導け。これと $h^1(\cO(-1))=0$、$h^1(\cO(-2))=1$ から、$h^1(\cO(k))=-k-1$（$k\le-2$）を定理~\ref{A:thm:H1CP1} とは別に再現せよ。
+\end{probl}
+\begin{probl}{基本}{A_smoothPic}
+(a) 注意~\ref{A:rem:smoothPic} の長完全列の該当部分を書き、$\partial$ が同型であることを確かめよ。(b) $H^2(M,\Z)=0$ となる多様体（たとえば $\R^n$、$S^1$、$S^3$）上の滑らかな複素直線束はすべて自明であることを結論せよ（$H^2(S^3,\Z)=0$ などは既知としてよい）。(c) 正則な場合に同じ議論が使えない理由を、例~\ref{A:ex:fine}(3) と注意~\ref{A:rem:CP1} を使って説明せよ。
+\end{probl}
