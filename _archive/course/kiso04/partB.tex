@@ -1,0 +1,905 @@
+%==================================================
+% 基礎 第4巻　担当 B：§5〜§7
+%==================================================
+\setcounter{section}{4}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Fredholm 作用素と指数}\label{B:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 有限次元では $\dim\Ker A-\dim\Coker A=(\text{定義域の次元})-(\text{値域の空間の次元})$ で、$A$ によらない。無限次元でこの差が意味をもつ作用素が \emph{Fredholm 作用素}で、差を\emph{指数}という。
+\item Atkinson の定理：Fredholm であることと、コンパクト作用素を法として逆をもつ（パラメトリクスをもつ）ことは同値。
+\item 指数は小さい摂動・コンパクト摂動・連続な変形で変わらない。核と余核の次元はそれぞれ跳ぶが、差は跳ばない。
+\item 閉多様体上の楕円作用素 $P$ は $H^{s+k}\to H^s$ で Fredholm で、余核は $\Ker P^*$（滑らかな切断）と同一視できる。指数は $s$ によらず、主シンボルだけで決まる。
+\item 非コンパクトな多様体では、楕円性だけでは Fredholm にならない（$\R$ 上の $\dd/\dd x$）。
+\end{enumerate}
+前提は §2 の定理~\ref{A:thm:rellich}（Rellich の補題）・定理~\ref{A:thm:dual}（双対性）・定理~\ref{A:thm:HsM}（閉多様体上の $H^s$）と、§4 の定理~\ref{A:thm:ellest}・定理~\ref{A:thm:ellreg}。関数解析は Hilbert 空間の初歩（直交補空間、随伴作用素）だけを使い、必要な事実は §\ref{B:ss:fred} の冒頭にまとめる。
+\end{goalbox}
+
+\paragraph{動機。}§4 で、楕円作用素 $P$ について評価 $\|u\|_{s+k}\le C(\|Pu\|_s+\|u\|_s)$ と正則性を示した（定理~\ref{A:thm:ellest}、定理~\ref{A:thm:ellreg}）。
+この節の目標は、これを「方程式 $Pu=f$ はいつ解けるか」という問いの答えに変えることである。有限次元の連立一次方程式 $Au=f$ では、答えは次の 2 つで決まる。
+\begin{itemize}
+\item 解の不定性：$\Ker A$（斉次方程式の解）。
+\item 解ける条件：$f$ が $\Ran A$ に入ること。$\Ran A$ の余次元 $\dim\Coker A$ 個の一次条件で書ける。
+\end{itemize}
+$A:\C^p\to\C^q$ なら次元公式により $\dim\Ker A-\dim\Coker A=p-q$ で、これは $A$ によらない「未知数の数と方程式の数の差」である。微分方程式では $p=q=\infty$ なので差 $p-q$ は意味をもたないが、$\Ker$ と $\Coker$ がどちらも有限次元なら差 $\dim\Ker-\dim\Coker$ は意味をもつ。しかもこの差は、有限次元のときと同じく、作用素を少し動かしても変わらない。これが指数である。
+
+%--------------------------------------------------
+\subsection{定義と最初の例}\label{B:ss:fred}
+以下 $H$、$H_1$、$H_2$ は複素 Hilbert 空間（内積は第1成分で線形）、$\cB(H_1,H_2)$ は有界線形作用素の空間で、作用素ノルム $\|T\|$ を入れる。$T\in\cB(H_1,H_2)$ の随伴 $T^*\in\cB(H_2,H_1)$ は $(Tu,v)=(u,T^*v)$ で定まる。この節で使う関数解析の事実を挙げておく\tC（出典は Taylor『PDE I』付録 A\tQ など、関数解析の標準的な教科書）。
+\begin{enumerate}[label=(F\arabic*),leftmargin=3em]
+\item \emph{直交分解。}閉部分空間 $V\subset H$ について $H=V\oplus V^\perp$。また $\Ker T^*=(\Ran T)^\perp$、$\overline{\Ran T}=(\Ker T^*)^\perp$。
+\item \emph{開写像定理。}有界線形な全単射 $T:H_1\to H_2$ の逆写像は有界である。
+\item \emph{コンパクト作用素。}$K\in\cB(H_1,H_2)$ が\emph{コンパクト}とは、有界集合の像の閉包がコンパクトであること。有限階数の作用素はコンパクトで、コンパクト作用素のノルム極限・有界作用素との合成・随伴もコンパクトである。
+\item \emph{Riesz の定理。}閉単位球がコンパクトなノルム空間は有限次元である。
+\end{enumerate}
+
+\begin{defn}[Fredholm 作用素と指数]\label{B:def:fred}
+$T\in\cB(H_1,H_2)$ が \emph{Fredholm 作用素}であるとは、$\Ker T$ と $\Coker T:=H_2/\Ran T$（代数的な商空間）がともに有限次元であることをいう。このとき
+\[
+\ind(T):=\dim\Ker T-\dim\Coker T\in\Z
+\]
+を $T$ の\emph{指数}という。
+\end{defn}
+
+\begin{lem}[値域は閉]\label{B:lem:closed}\tP\
+$T\in\cB(H_1,H_2)$ を Fredholm とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\Ran T$ は閉で、$\Coker T\cong(\Ran T)^\perp=\Ker T^*$。したがって
+\[
+\ind(T)=\dim\Ker T-\dim\Ker T^* .
+\]
+\item $T^*$ も Fredholm で、$\ind(T^*)=-\ind(T)$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $N:=\Ker T$ は閉部分空間。$\Ran T$ の代数的な補空間 $F\subset H_2$（有限次元）をとり、$T':N^\perp\oplus F\to H_2$、$(u,f)\mapsto Tu+f$ を考える。$T'$ は有界な全単射なので（F2）により逆が有界、すなわち $T'$ は閉集合を閉集合に写す。$\Ran T=T'(N^\perp\oplus0)$ は閉である。閉なら（F1）により $H_2=\Ran T\oplus(\Ran T)^\perp$ で、$\Coker T\cong(\Ran T)^\perp=\Ker T^*$。
+
+(b) $\Ker T^*$ は (a) により有限次元。$\Ran T^*=N^\perp$ を示せば $\Coker T^*\cong N$ も有限次元で、$\ind(T^*)=\dim\Ker T^*-\dim N=-\ind(T)$ となる。$\Ran T^*\subset\overline{\Ran T^*}=N^\perp$ は（F1）。逆に、$A:=T|_{N^\perp}:N^\perp\to\Ran T$ は有界な全単射なので逆 $A^{-1}$ は有界。$w\in N^\perp$ に対し $v:=(A^{-1})^*w\in\Ran T$ とおくと、$P_{N^\perp}$ を $N^\perp$ への直交射影として、任意の $u\in H_1$ で
+\[
+(u,T^*v)=(Tu,v)=(AP_{N^\perp}u,(A^{-1})^*w)=(P_{N^\perp}u,w)=(u,w)
+\]
+なので $T^*v=w$。
+\end{proof}
+
+教科書によっては「$\Ran T$ が閉」を Fredholm の定義に含めるが、補題~\ref{B:lem:closed} により自動的に成り立つ。また (a) により、Hilbert 空間では余核を\emph{直交補空間} $(\Ran T)^\perp=\Ker T^*$ と同一視してよい。§\ref{B:ss:ellfred} ではこれが「余核は随伴作用素の核」という形で効く。
+
+\begin{ex}[有限次元]\label{B:ex:findim}
+$\dim H_1=p$、$\dim H_2=q$ が有限なら、すべての $T$ が Fredholm で、次元公式 $\dim\Ker T+\rank T=p$ と $\dim\Coker T=q-\rank T$ から $\ind(T)=p-q$（問~\ref{pr:B_fin}）。
+\end{ex}
+
+\begin{ex}[シフト作用素]\label{B:ex:shift}
+$\ell^2:=\{a=(a_0,a_1,a_2,\dots):\sum_k|a_k|^2<\infty\}$（$a_k$ の添字は番号で、和は明記したものだけ）上の右シフト $S$ と左シフト $S^*$ を
+\[
+S(a_0,a_1,\dots)=(0,a_0,a_1,\dots),\qquad S^*(a_0,a_1,\dots)=(a_1,a_2,\dots)
+\]
+で定める（$S^*$ は $S$ の随伴）。$S$ は単射で、$\Ran S=\{a_0=0\}$ は閉で余次元 1。したがって $\ind(S)=-1$、$\ind(S^*)=+1$。$S^*S=1$、$SS^*=1-P_0$（$P_0$ は第 0 成分への射影）なので、$S$ は「単射だが全射でない等長作用素」である。有限次元では単射なら全射だが、無限次元ではそうでない。そのずれを測るのが指数である（問~\ref{pr:B_shift}）。
+\end{ex}
+
+\begin{ex}[Fredholm でない例]\label{B:ex:nonfred}
+(1) 対角作用素 $D(a_0,a_1,a_2,\dots)=(a_0,\frac12a_1,\frac13a_2,\dots)$ は単射で値域は稠密だが、$(1,\frac12,\frac13,\dots)\notin\Ran D$ なので値域は閉でなく、補題~\ref{B:lem:closed} により Fredholm でない（$\Coker D$ は無限次元）。(2) 無限次元の空間の上のコンパクト作用素 $K$ は Fredholm でない。Fredholm なら $\Ran K$ は閉で、$K|_{N^\perp}:N^\perp\to\Ran K$ の逆 $B$ は有界（F2）。$N^\perp$ の閉単位球 $U$ は $U=B(K(U))$ で、$K(U)$ は相対コンパクト、$B$ は連続なので $U$ はコンパクト。（F4）により $N^\perp$ は有限次元で、$H=N\oplus N^\perp$ も有限次元になって仮定に反する。
+\end{ex}
+
+%--------------------------------------------------
+\subsection{Atkinson の定理}\label{B:ss:atkinson}
+\begin{lem}[$1+K$ は Fredholm]\label{B:lem:riesz}\tP\
+$K\in\cB(H,H)$ がコンパクトなら $1+K$ は Fredholm である。
+\end{lem}
+\begin{proof}
+$N:=\Ker(1+K)$。$u\in N$ なら $u=-Ku$ なので、$N$ の閉単位球 $B$ は $K(B)\subset\overline{K(B)}$（コンパクト）に含まれる閉集合でコンパクト。（F4）により $\dim N<\infty$。
+
+次に、ある $c>0$ があって $u\in N^\perp$ で $\|(1+K)u\|\ge c\|u\|$ となることを示す。そうでなければ $u_j\in N^\perp$、$\|u_j\|=1$、$(1+K)u_j\to0$ となる列がある。部分列をとって $Ku_j\to w$ としてよい。すると $u_j=(1+K)u_j-Ku_j\to-w$ なので、$u:=-w$ について $u\in N^\perp$（閉）、$\|u\|=1$、$(1+K)u=\lim_j(1+K)u_j=0$。$u\in N\cap N^\perp=0$ となって矛盾。この不等式から $\Ran(1+K)=(1+K)(N^\perp)$ は閉である（像の Cauchy 列の逆像も Cauchy 列）。
+
+最後に $(\Ran(1+K))^\perp=\Ker(1+K^*)$ で、$K^*$ もコンパクト（F3）なので最初の議論により有限次元。$\Ran(1+K)$ は閉なので $\Coker(1+K)\cong\Ker(1+K^*)$ は有限次元。
+\end{proof}
+
+\begin{thm}[Atkinson の定理]\label{B:thm:atkinson}\tP\
+$T\in\cB(H_1,H_2)$ について、次は同値である。
+\begin{enumerate}[label=(\roman*)]
+\item $T$ は Fredholm。
+\item ある $S\in\cB(H_2,H_1)$ があって、$ST-1$ と $TS-1$ がコンパクト。
+\end{enumerate}
+このような $S$ を $T$ の\emph{パラメトリクス}（コンパクト作用素を法とした逆）という。(i) のとき、$S$ は $ST=1-P_{\Ker T}$、$TS=1-P_{\Ker T^*}$（$P_V$ は $V$ への直交射影）となるようにとれる。
+\end{thm}
+\begin{proof}
+(i)$\Rightarrow$(ii)。補題~\ref{B:lem:closed} により $\Ran T$ は閉で、$A:=T|_{(\Ker T)^\perp}:(\Ker T)^\perp\to\Ran T$ は有界な全単射、逆 $A^{-1}$ は有界（F2）。$S:=A^{-1}P_{\Ran T}$ とおくと $ST=1-P_{\Ker T}$、$TS=P_{\Ran T}=1-P_{\Ker T^*}$。右辺の射影は有限階数なのでコンパクト。
+
+(ii)$\Rightarrow$(i)。$ST=1+K_1$、$TS=1+K_2$（$K_1$、$K_2$ はコンパクト）とする。$\Ker T\subset\Ker(ST)=\Ker(1+K_1)$ は補題~\ref{B:lem:riesz} により有限次元。$\Ran T\supset\Ran(TS)=\Ran(1+K_2)$ で、右辺は余次元有限なので $\Coker T$ も有限次元。
+\end{proof}
+
+楕円作用素では、パラメトリクスは主シンボルの逆から作る（擬微分作用素の方法）。この巻ではその構成に入らず、§\ref{B:ss:ellfred} で §4 の評価と Rellich の補題（定理~\ref{A:thm:HsM}(4)）から直接 Fredholm 性を示す。Atkinson の定理はこの節では指数の安定性（定理~\ref{B:thm:stab}(b)）と Toeplitz 作用素（§\ref{B:ss:circle}）に使う。
+
+%--------------------------------------------------
+\Needspace*{8\baselineskip}
+\subsection{指数の安定性}\label{B:ss:stab}
+\begin{thm}[指数の安定性]\label{B:thm:stab}\tP\
+$T\in\cB(H_1,H_2)$ を Fredholm とする。
+\begin{enumerate}[label=(\alph*)]
+\item \emph{小さい摂動。}ある $\varepsilon>0$ があって、$\|T'-T\|<\varepsilon$ なら $T'$ も Fredholm である。さらに $\ind(T')=\ind(T)$ かつ $\dim\Ker T'\le\dim\Ker T$。
+\item \emph{コンパクト摂動。}$K\in\cB(H_1,H_2)$ がコンパクトなら $T+K$ も Fredholm で、指数は等しい：$\ind(T+K)=\ind(T)$。
+\item \emph{ホモトピー不変性。}$[0,1]\ni t\mapsto T_t\in\cB(H_1,H_2)$ が作用素ノルムで連続で、すべての $T_t$ が Fredholm なら、$\ind(T_t)$ は $t$ によらない。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $N:=\Ker T$、$R:=\Ran T$（閉）、$p:=\dim N$、$q:=\dim R^\perp=\dim\Coker T$ とおく。直交分解 $H_1=N^\perp\oplus N$、$H_2=R\oplus R^\perp$ に関して作用素を $2\times2$ のブロックに書く。
+\[
+T'=\begin{pmatrix}A'&B'\\C'&D'\end{pmatrix},\qquad A':N^\perp\to R,\quad B':N\to R,\quad C':N^\perp\to R^\perp,\quad D':N\to R^\perp .
+\]
+$T'=T$ のとき $A=T|_{N^\perp}:N^\perp\to R$ は有界な全単射で、逆が有界。$\|A'-A\|\le\|T'-T\|<\varepsilon:=\|A^{-1}\|^{-1}$ なら、$A'=A(1+A^{-1}(A'-A))$ で $\|A^{-1}(A'-A)\|<1$ なので、Neumann 級数により $A'$ も有界な逆をもつ。すると
+\[
+\begin{pmatrix}1&0\\-C'A'^{-1}&1\end{pmatrix}
+\begin{pmatrix}A'&B'\\C'&D'\end{pmatrix}
+\begin{pmatrix}1&-A'^{-1}B'\\0&1\end{pmatrix}
+=\begin{pmatrix}A'&0\\0&D'-C'A'^{-1}B'\end{pmatrix}.
+\]
+左右の三角行列は有界な逆をもつので、$T'$ の核と余核の次元は右辺のものに等しい。右辺の $A'$ は全単射なので、核と余核は有限次元の空間の間の写像 $E':=D'-C'A'^{-1}B':N\to R^\perp$ のものに等しい。例~\ref{B:ex:findim} により $T'$ は Fredholm で、$\ind(T')=\ind(E')=p-q=\ind(T)$、$\dim\Ker T'=\dim\Ker E'\le p$。
+
+(c) (a) により $t\mapsto\ind(T_t)$ は局所定数。$[0,1]$ は連結なので定数。
+
+(b) $S$ を $T$ のパラメトリクスとすると、$S(T+tK)-1=(ST-1)+tSK$、$(T+tK)S-1=(TS-1)+tKS$ はコンパクトなので、Atkinson の定理によりすべての $T+tK$（$0\le t\le1$）が Fredholm。$t\mapsto T+tK$ はノルムで連続なので (c) による。
+\end{proof}
+
+\begin{cor}[Fredholm の択一定理]\label{B:cor:alt}\tP\
+$K\in\cB(H,H)$ がコンパクトなら $\ind(1+K)=0$。したがって $1+K$ が単射であることと全射であることは同値である。
+\end{cor}
+\begin{proof}
+$T=1$（指数 0）に定理~\ref{B:thm:stab}(b) を使う。
+\end{proof}
+
+定理~\ref{B:thm:stab}(a) の $\dim\Ker T'\le\dim\Ker T$ は「核の次元は摂動で増えない（上半連続）」ことを言っている。核の次元は特別な値で\emph{跳ね上がり}、そのとき余核の次元も同じだけ跳ね上がる。次の例でこれを見る。
+
+%--------------------------------------------------
+\subsection{例：円周上の作用素と Toeplitz 作用素}\label{B:ss:circle}
+$S^1=\R/2\pi\Z$ 上の関数を Fourier 級数 $u=\sum_{m\in\Z}\hat u(m)e^{im\theta}$ で表す（規約は §\ref{A:ss:fourier}・§\ref{A:ss:Hs}。$\|u\|_s^2=\sum_m\langle m\rangle^{2s}|\hat u(m)|^2$）。この小節では Hilbert 空間 $L^2(S^1)=H^0$ の内積として、§\ref{A:ss:dual} の $(u,v)_0=\sum_m\hat u(m)\overline{\hat v(m)}$（$\int_0^{2\pi}u\bar v\,\dd\theta$ の $(2\pi)^{-1}$ 倍）を使う。定数倍は随伴や直交性に影響しない。
+
+\begin{ex}[$\frac{\dd}{\dd\theta}+a$]\label{B:ex:ddtheta}
+$a\in\C$ とし、$P_a:=\frac{\dd}{\dd\theta}+a:H^1(S^1)\to L^2(S^1)$ を考える。$\widehat{P_au}(m)=(im+a)\hat u(m)$ である。
+\begin{itemize}
+\item $a\notin i\Z$ なら、すべての $m$ で $im+a\ne0$ で、$|im+a|\ge c\langle m\rangle$（$c>0$）となるので $P_a$ は同型。$\Ker=\Coker=0$。
+\item $a=-im_0$（$m_0\in\Z$）なら $\Ker P_a=\C e^{im_0\theta}$、$\Ran P_a=\{f:\hat f(m_0)=0\}$ で $\Coker P_a\cong\C$。
+\end{itemize}
+どちらでも $\ind(P_a)=0$ である。$a$ を虚軸に沿って $a=-is$（$s\in\R$）と動かすと、$s\in\Z$ で核と余核が同時に 1 次元に跳ね上がる（図~\ref{B:fig:jump}）。$P_a$ はどれも主シンボル $i\xi$ が同じで、$a$ は 0 階の項にすぎない。指数が $a$ によらないことは、§\ref{B:ss:ellfred} の系~\ref{B:cor:ellind}(c) の最も簡単な例である。
+\end{ex}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=0.75cm,font=\small]
+% 上段：dim Ker = dim Coker
+\begin{scope}[yshift=2.2cm]
+\draw[-{Stealth[length=2mm]}] (-3.3,0)--(3.5,0) node[right]{$s$};
+\draw[-{Stealth[length=2mm]}] (-3.1,-0.2)--(-3.1,1.6);
+\foreach \y in {0,1} {\draw (-3.15,\y)--(-3.05,\y); \node[left] at (-3.15,\y) {$\y$};}
+\foreach \x in {-2,-1,0,1,2} {
+  \fill[blue!60!black] (\x,1) circle (2.2pt);
+  \draw[blue!60!black,thick,fill=white] (\x,0) circle (2.2pt);
+}
+\foreach \a/\b in {-3.0/-2,-2/-1,-1/0,0/1,1/2,2/3.2} {
+  \draw[blue!60!black,thick,shorten <=2.6pt,shorten >=2.6pt] (\a,0)--(\b,0);
+}
+\node[blue!60!black,anchor=west] at (3.5,1.0) {$\dim\Ker=\dim\Coker$};
+\foreach \x in {-2,-1,0,1,2} {\node[below=3pt,font=\scriptsize] at (\x,0) {$\x$};}
+\end{scope}
+% 下段：指数
+\draw[-{Stealth[length=2mm]}] (-3.3,0)--(3.5,0) node[right]{$s$};
+\draw[-{Stealth[length=2mm]}] (-3.1,-0.8)--(-3.1,1.0);
+\foreach \y in {0} {\draw (-3.15,\y)--(-3.05,\y); \node[left] at (-3.15,\y) {$\y$};}
+\foreach \x in {-2,-1,0,1,2} {\draw (\x,0.08)--(\x,-0.08); \node[below=1pt,font=\scriptsize] at (\x,-0.08) {$\x$};}
+\draw[red!70!black,very thick] (-3.0,0)--(3.2,0);
+\node[red!70!black,anchor=west] at (3.5,0.9) {$\ind=0$};
+\end{tikzpicture}
+\caption{$P_a=\frac{\dd}{\dd\theta}+a$、$a=-is$（$s\in\R$）。上：核と余核の次元（両者は等しい）。整数の $s$ で $1$ に跳ね上がる（塗りつぶした丸。その $s$ では白丸の値 $0$ をとらない）。下：指数は常に $0$（赤）。}
+\label{B:fig:jump}
+\end{figure}
+
+次に、指数が $0$ でない、より「位相的」な例を見る。
+\[
+H^2:=\{u\in L^2(S^1):\hat u(m)=0\ (m<0)\}
+\]
+（Hardy 空間。Sobolev 空間 $H^2(S^1)$ とは別物で、この小節だけの記号）、$\Pi:L^2\to H^2$ を直交射影とし、$z:=e^{i\theta}$ と書く。連続関数 $f\in C(S^1)$ に対し
+\[
+T_fu:=\Pi(fu)\qquad(u\in H^2)
+\]
+を \emph{Toeplitz 作用素}という。$\|fu\|\le\|f\|_\infty\|u\|$ なので $\|T_f\|\le\|f\|_\infty$（$\|f\|_\infty=\max|f|$）。基底 $z^0,z^1,z^2,\dots$ で見ると $T_z=S$（右シフト）、$T_{\bar z}=S^*$ である。
+
+\begin{lem}\label{B:lem:toepcomp}\tP\
+$f,g\in C(S^1)$ なら $T_fT_g-T_{fg}$ はコンパクトである。
+\end{lem}
+\begin{proof}
+$u\in H^2$ について $T_fT_gu-T_{fg}u=\Pi f\Pi gu-\Pi fgu=-\Pi f(1-\Pi)gu$。$g=z^k$ のとき、$k\ge0$ なら $z^ku\in H^2$ なので $(1-\Pi)gu=0$。$k<0$ なら $(1-\Pi)(z^ku)=\sum_{m=0}^{-k-1}\hat u(m)z^{m+k}$ は $\hat u(0),\dots,\hat u(-k-1)$ だけで決まるので、$u\mapsto(1-\Pi)gu$ は有限階数。よって $g$ が三角多項式（$z^k$ の有限和）なら $T_fT_g-T_{fg}$ は有限階数。一般の $g$ は三角多項式 $g_j$ で一様近似でき（Fejér の定理\tC）、
+\[
+\bigl\|(T_fT_g-T_{fg})-(T_fT_{g_j}-T_{fg_j})\bigr\|\le2\|f\|_\infty\|g-g_j\|_\infty\to0
+\]
+なので、有限階数の作用素のノルム極限としてコンパクト（F3）。
+\end{proof}
+
+\begin{thm}[Toeplitz 作用素の指数]\label{B:thm:toeplitz}\tP\
+$f\in C(S^1)$ がどこでも $0$ でなければ、$T_f$ は Fredholm で
+\[
+\ind(T_f)=-\wind(f).
+\]
+ここで $\wind(f)$ は $f:S^1\to\C\setminus\{0\}$ の原点のまわりの回転数（$f$ が滑らかなら $\frac1{2\pi i}\oint f^{-1}\dd f$）。
+\end{thm}
+\begin{proof}
+$1/f$ も連続なので、補題~\ref{B:lem:toepcomp} により $T_fT_{1/f}-1$ と $T_{1/f}T_f-1$ はコンパクト（$T_1=1$）。Atkinson の定理により $T_f$ は Fredholm。
+
+$k:=\wind(f)$ とする。$f/|f|=e^{i\varphi(\theta)}$ となる連続関数 $\varphi:\R\to\R$（$\varphi(\theta+2\pi)=\varphi(\theta)+2\pi k$）をとり、
+\[
+f_t:=|f|^{1-t}\exp\bigl(i\{(1-t)\varphi(\theta)+tk\theta\}\bigr)\qquad(0\le t\le1)
+\]
+とおく。$f_t$ は $S^1$ 上の連続関数（$\varphi(\theta)-k\theta$ は周期的）で、どこでも $0$ でなく、$f_0=f$、$f_1=z^k$。$t\mapsto f_t$ は一様ノルムで連続なので、$\|T_{f_t}-T_{f_{t'}}\|\le\|f_t-f_{t'}\|_\infty$ により $t\mapsto T_{f_t}$ はノルムで連続な Fredholm 作用素の族である。定理~\ref{B:thm:stab}(c) により $\ind(T_f)=\ind(T_{z^k})$。$k\ge0$ なら $T_{z^k}=S^k$ で指数 $-k$、$k<0$ なら $T_{z^k}=(S^*)^{-k}$ で指数 $-k$（例~\ref{B:ex:shift}、問~\ref{pr:B_shift}）。
+\end{proof}
+
+左辺は解析的な量（核と余核の次元）、右辺は位相的な量（回転数）である。この「解析的指数＝位相的指数」が、指数定理1 の Atiyah--Singer の指数定理の原型である。たとえば $f(z)=z-\frac12$ の回転数は $1$ で、$\ind(T_f)=-1$ である。$f(z)=z-2$ の回転数は $0$ で、$\ind(T_f)=0$ である（問~\ref{pr:B_toep}）。
+
+%--------------------------------------------------
+\subsection{閉多様体上の楕円作用素は Fredholm}\label{B:ss:ellfred}
+$M$ を閉多様体（コンパクトで境界のない多様体）とし、Riemann 計量をとる。$E$、$F$ を Hermite 計量つきのベクトル束、$P:\Gamma(E)\to\Gamma(F)$ を $k$ 階の微分作用素、$P^*$ をその形式的随伴（定義~\ref{A:def:adjoint}）とする。
+$\Gamma(E)$ は滑らかな切断の空間、$H^s(M;E)$ は §\ref{A:ss:HsM} の Sobolev 空間である（セミコロンで、コホモロジー $H^q(X,E)$ と区別する）。§2〜§4 から次を使う。
+
+\begin{keybox}{§2〜§4 から使うこと（$M$ は閉多様体、$s,t\in\R$）}
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item \emph{有界性。}$k$ 階の微分作用素 $Q$ は有界作用素 $H^{s+k}(M;E)\to H^s(M;F)$ に延びる（定理~\ref{A:thm:HsM}(6)）。
+\item \emph{Rellich。}$s'>s$ なら包含 $H^{s'}(M;E)\hookrightarrow H^s(M;E)$ はコンパクト（定理~\ref{A:thm:HsM}(4)）。
+\item \emph{双対。}$L^2$ 内積 $(u,v)=\int_M\langle u,v\rangle\vol_g$ は $H^s(M;F)\times H^{-s}(M;F)\to\C$ に連続に延び、$v\mapsto(\cdot,v)$ は共役線形な同型 $H^{-s}(M;F)\cong(H^s(M;F))^*$ を与える（定理~\ref{A:thm:HsM}(5)）。
+$u\in H^{s+k}(M;E)$、$v\in H^{-s}(M;F)$ で $(Pu,v)=(u,P^*v)$。
+\item \emph{楕円評価。}$P$ が楕円型なら、$u\in H^{s+k}(M;E)$ について $\|u\|_{s+k}\le C(\|Pu\|_s+\|u\|_s)$（定理~\ref{A:thm:ellest}）。
+\item \emph{楕円正則性。}$P$ が楕円型で、$u\in H^t(M;E)$、$Pu\in H^s(M;F)$ なら $u\in H^{s+k}(M;E)$。とくに $Pu$ が滑らかなら $u$ も滑らか（定理~\ref{A:thm:ellreg}）。
+\item \emph{随伴。}$P$ が楕円型なら $P^*$ も楕円型（$\sigma_{P^*}(x,\xi)=\sigma_P(x,\xi)^*$。命題~\ref{A:prop:adjoint}）。
+\end{enumerate}
+\end{keybox}
+(iv)(v)(ii) は §\ref{A:ss:freeze} の末尾の「§5 以降で使う形」(A)(B)(C) と同じものである。(iv)(v) は、§4 ではトーラス上の定数係数の場合に証明し、一般の閉多様体では骨格と出典を示した。以下の議論はこの 6 つだけを使うので、トーラス上の定数係数の作用素については完全な証明になっている。
+
+\begin{thm}[楕円作用素の Fredholm 性]\label{B:thm:ellfred}\tP\
+$P$ を閉多様体 $M$ 上の $k$ 階の楕円型微分作用素とする。任意の $s\in\R$ について、$P:H^{s+k}(M;E)\to H^s(M;F)$ は Fredholm で、
+\begin{enumerate}[label=(\alph*)]
+\item $\Ker P$ は滑らかな切断からなる有限次元の空間で、$s$ によらない。
+\item $\Ran P=\{f\in H^s(M;F):(f,v)=0\ (v\in\Ker P^*)\}$。ここで $\Ker P^*\subset\Gamma(F)$ は $P^*$ の（滑らかな）核で、有限次元。したがって $\Coker P\cong\Ker P^*$。
+\item $\ind(P)=\dim\Ker P-\dim\Ker P^*$ で、$s$ によらない。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) \emph{核。}$N:=\Ker P\subset H^{s+k}(M;E)$。$Pu=0$ は滑らかなので、(v) により $N\subset\Gamma(E)$。逆に滑らかな核の元はどの $H^{s+k}$ にも入るので、$N$ は $s$ によらない。$N$ 上では (iv) により $\|u\|_{s+k}\le C\|u\|_s$。$N$ の $H^{s+k}$ ノルムでの単位球 $B$ は $H^{s+k}$ で有界なので、(ii)（$s+k>s$）により $B$ の任意の列は $H^s$ で収束する部分列をもち、その部分列は $\|u_j-u_l\|_{s+k}\le C\|u_j-u_l\|_s$ により $H^{s+k}$ で Cauchy 列になる。よって $B$ はコンパクトで、（F4）により $\dim N<\infty$。
+
+(2) \emph{核の直交補空間での評価。}$N^\perp$ を $H^{s+k}(M;E)$ の内積での直交補空間とする。ある $C'$ があって
+\begin{equation}\label{B:eq:injest}
+\|u\|_{s+k}\le C'\|Pu\|_s\qquad(u\in N^\perp)
+\end{equation}
+が成り立つ。そうでなければ $u_j\in N^\perp$、$\|u_j\|_{s+k}=1$、$\|Pu_j\|_s\to0$ となる列がある。(ii) により部分列は $H^s$ で収束し、(iv) を $u_j-u_l$ に使うと
+\[
+\|u_j-u_l\|_{s+k}\le C\bigl(\|Pu_j-Pu_l\|_s+\|u_j-u_l\|_s\bigr)\to0\qquad(j,l\to\infty) .
+\]
+よって $u_j\to u$（$H^{s+k}$）、$\|u\|_{s+k}=1$、$u\in N^\perp$（閉）、$Pu=\lim Pu_j=0$ で $u\in N\cap N^\perp=0$。矛盾。
+
+(3) \emph{値域は閉。}$Pu_j\to f$（$H^s$）とする。$u_j$ を $N^\perp$ への射影で置き換えてよく、\eqref{B:eq:injest} により $u_j$ は $H^{s+k}$ の Cauchy 列。極限 $u$ について $Pu=f$。
+
+(4) \emph{余核。}$\Ran P$ は閉なので、$f\in H^s(M;F)$ が $\Ran P$ に入ることと、$\Ran P$ 上で消える $H^s(M;F)$ 上の連続な汎関数がすべて $f$ でも消えることは同値である（$\Ran P$ の直交補空間で考えればよい）。(iii) によりそのような汎関数は $v\in H^{-s}(M;F)$ と $(\cdot,v)$ の形で書けて、条件は「すべての $u\in H^{s+k}(M;E)$ で $(Pu,v)=(u,P^*v)=0$」、すなわち $P^*v=0$（$H^{-s-k}(M;E)$ の元として）である。(vi) により $P^*$ は楕円型なので、(v) により $v$ は滑らか。したがってこの汎関数の空間は $\Ker P^*\subset\Gamma(F)$ に一致し、(1) を $P^*$ に使えば有限次元である。これで (b) と、$\Coker P\cong(\Ran P)^\perp\cong\Ker P^*$ が示された。(c) は (a)(b) から従う。
+\end{proof}
+
+\begin{cor}\label{B:cor:ellind}\tP\
+$P$ を閉多様体上の $k$ 階の楕円型微分作用素とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\ind(P^*)=-\ind(P)$。
+\item \emph{可解性。}滑らかな $f$ について、$Pu=f$ が滑らかな解 $u$ をもつための必要十分条件は、$f$ が $\Ker P^*$ に $L^2$ 直交することである。
+\item \emph{低階の項によらない。}$Q$ が $k-1$ 階以下の微分作用素なら $\ind(P+Q)=\ind(P)$。したがって $\ind(P)$ は主シンボル $\sigma_P$ だけで決まる。
+\item \emph{ホモトピー不変性。}$P_t$（$0\le t\le1$）が $k$ 階の楕円型作用素の族で、局所座標での係数とその導関数が $t$ について一様に連続なら、$\ind(P_t)$ は $t$ によらない。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) 定理~\ref{B:thm:ellfred}(c) の式を $P^*$ に使う（$P^{**}=P$）。(b) 定理~\ref{B:thm:ellfred}(b) と、(v) による解の滑らかさ。(c) (i) により $Q:H^{s+k}\to H^{s+1}$ は有界で、(ii) により $H^{s+1}\hookrightarrow H^s$ はコンパクトなので、$Q:H^{s+k}\to H^s$ はコンパクト。定理~\ref{B:thm:stab}(b) による。(d) 指数は $s$ によらないので $s=0$ で考える。1 の分割と局所座標で、$\|(P_t-P_{t'})u\|_0\le C\,\varepsilon(t,t')\|u\|_k$ となる（$\varepsilon(t,t')$ は係数の差の上限で、$t'\to t$ で $0$）。よって $t\mapsto P_t\in\cB(H^k,L^2)$ はノルムで連続で、定理~\ref{B:thm:stab}(c) による。
+\end{proof}
+
+(c)(d) を合わせると、$\ind(P)$ は「楕円型の主シンボルの、楕円性を保つ連続変形による類」だけで決まる。Atiyah--Singer の指数定理は、この類から指数を位相的に計算する公式を与える\tC（Lawson--Michelsohn『Spin Geometry』第III章。指数定理1）。
+
+\begin{ex}[トーラス上の定数係数の作用素]\label{B:ex:torusind}
+§4 の問~\ref{pr:A_torusindex} で見たように、$T^n$ 上の定数係数の楕円型作用素は、各 $m$ で正方行列 $p(m)$ を掛ける作用素なので、核と余核の次元が等しく、指数はいつも $0$ である。
+たとえば $P=\partial_1+i\partial_2$（$T^2$ 上の $2\partial_{\bar z}$）では $p(m)=i(m_1+im_2)$ の零点は $m=0$ だけで、$\Ker P=\Coker P=\C$（定数）。これは楕円曲線の $h^0(\cO)=h^1(\cO)=1$（§\ref{B:ss:hodgeex}）に対応する。指数が $0$ でないためには、束のねじれ（非自明な束）や係数の変化といった大域的な位相が必要で、Toeplitz 作用素の回転数はその最も簡単な例である。
+\end{ex}
+
+%--------------------------------------------------
+\subsection{非コンパクトでは楕円性だけでは足りない}\label{B:ss:noncpt}
+定理~\ref{B:thm:ellfred} の証明でコンパクト性が効いたのは、Rellich の補題 (ii) である。$\R$ 上では、関数を無限遠へ平行移動していく列が収束しないので、包含 $H^1(\R)\hookrightarrow L^2(\R)$ はコンパクトでない。実際、定理の結論も成り立たない。$\R$ 上の Sobolev ノルムは Fourier 変換 $\hat u(\xi)$ で $\|u\|_1^2=\int(1+\xi^2)|\hat u(\xi)|^2\dd\xi$（定数倍を除く）と書ける。
+
+\begin{ex}[$\R$ 上の $\dd/\dd x$]\label{B:ex:ddx}\tP\
+$P=\frac{\dd}{\dd x}:H^1(\R)\to L^2(\R)$ は楕円型（主シンボル $i\xi$）だが Fredholm でない。
+\begin{itemize}
+\item \emph{単射。}$u'=0$ なら $u$ は定数で、$L^2$ に入るのは $0$ だけ。
+\item \emph{値域は閉でない。}閉なら、単射なので開写像定理により $\|u\|_1\le C\|u'\|_0$ が成り立つはずである。しかし $0$ でない $\varphi\in C^\infty_c(\R)$ と $u_R(x):=\varphi(x/R)$ について $\|u_R\|_0^2=R\|\varphi\|_0^2$、$\|u_R'\|_0^2=R^{-1}\|\varphi'\|_0^2$ なので、$R\to\infty$ で比 $\|u_R\|_1/\|u_R'\|_0$ は有界でない。
+\item 値域の直交補空間は $\Ker(-\frac{\dd}{\dd x})\cap L^2=0$ なので値域は稠密で、$\Coker P$ は（代数的に）無限次元である。
+\end{itemize}
+Fourier の側では $\widehat{Pu}=i\xi\hat u$ で、$\xi\to0$（ゆっくり変化する関数、すなわち「無限遠での振る舞い」）で $i\xi$ が $0$ に近づくことが原因である。主シンボル（$|\xi|\to\infty$ での振る舞い）が可逆でも、これは防げない。
+\end{ex}
+
+これに対し、$a\in\R\setminus\{0\}$ を定数として $P_a=\frac{\dd}{\dd x}+a$ を考えると、
+\[
+|i\xi+a|^2=\xi^2+a^2\ge\min(1,a^2)(1+\xi^2)
+\]
+なので $P_a:H^1(\R)\to L^2(\R)$ は同型（指数 $0$）である。さらに次が成り立つ。
+
+\begin{prop}[無限遠で可逆なら Fredholm]\label{B:prop:line}
+$a\in\Cinf(\R)$ が実数値で、ある $R$ について $x\ge R$ で $a(x)=a_+$、$x\le-R$ で $a(x)=a_-$（定数 $a_\pm\ne0$）とする。このとき作用素 $P=\frac{\dd}{\dd x}+a(x)$ は $H^1(\R)\to L^2(\R)$ の Fredholm 作用素で\tC、
+\[
+\ind(P)=\tfrac12\bigl(\sgn a_+-\sgn a_-\bigr)
+\]
+である（指数の値は核の計算で\tP）。
+\end{prop}
+\begin{proof}[指数の値の計算]
+Fredholm 性は認める（出典は下）。$Pu=0$ の解は $u=C\exp(-\int_0^xa)$ で、$x\to+\infty$ で $e^{-a_+x}$、$x\to-\infty$ で $e^{-a_-x}=e^{a_-|x|}$ のように振る舞う。$L^2$ に入るのは $a_+>0$ かつ $a_-<0$ のときだけ。随伴 $P^*=-\frac{\dd}{\dd x}+a$ の核は $v=C\exp(\int_0^xa)$ で、$L^2$ に入るのは $a_+<0$ かつ $a_->0$ のときだけ。補題~\ref{B:lem:closed}(a) により $\ind(P)=\dim\Ker P-\dim\Ker P^*$ で、$(\sgn a_+,\sgn a_-)=(+,-)$ なら $1$、$(-,+)$ なら $-1$、同符号なら $0$。これは右辺の式と一致する。
+\end{proof}
+Fredholm 性の証明は、$|x|\ge R$ では定数係数の作用素 $\frac{\dd}{\dd x}+a_\pm$ の逆（上で見た同型）を、有界な区間では楕円作用素の局所的なパラメトリクスを使い、1 の分割で貼り合わせてパラメトリクスを作る（Atkinson の定理）\tC（Lockhart--McOwen の論文、Melrose『The Atiyah--Patodi--Singer Index Theorem』\tQ）。
+
+\paragraph{教訓。}非コンパクトな多様体上では、Fredholm であるためには、楕円性（$|\xi|\to\infty$ での可逆性）に加えて、\emph{無限遠での模型作用素の可逆性}が要る。命題~\ref{B:prop:line} では模型は $\frac{\dd}{\dd x}+a_\pm$ で、$a_\pm\ne0$ が可逆性の条件だった。指数は模型の性質（ここでは $a_\pm$ の符号）を通して無限遠の情報を拾う。§\ref{B:ss:bdry} で、これが境界つき多様体の指数定理（APS、b 計算＝指数定理3）と、統合論文の指数予想（一般化幾何4）の出発点になることを見る。
+
+\subsection*{§5 のつまずきやすい点}
+\begin{itemize}
+\item \emph{余核は商空間。}$\Coker T=H_2/\Ran T$ は直交補空間ではない。両者が一致するのは値域が閉のとき（Fredholm なら自動的に閉：補題~\ref{B:lem:closed}）。値域が稠密で閉でないとき、直交補空間は $0$ だが商空間は無限次元である（例~\ref{B:ex:nonfred}、例~\ref{B:ex:ddx}）。
+\item \emph{どの空間の間の作用素か。}$\frac{\dd}{\dd\theta}$ は $L^2\to L^2$ では有界でない。$k$ 階の作用素は $H^{s+k}\to H^s$ で考える。指数は $s$ によらないが、それは定理~\ref{B:thm:ellfred} の帰結であって定義ではない。
+\item \emph{指数は主シンボルで決まるが、核は決まらない。}例~\ref{B:ex:ddtheta} では 0 階の項 $a$ で核の次元が変わる。後の巻で「核の次元は計算できないが、指数なら計算できる」という形でこの差が効く。
+\item \emph{非コンパクトでは楕円性は十分でない。}例~\ref{B:ex:ddx}。Rellich の補題がどこで効いたか（定理~\ref{B:thm:ellfred} の証明の (1)(2)）を確認しておくとよい。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§5 の要点}
+\begin{itemize}
+\item Fredholm とは $\Ker T$ と $\Coker T$ が有限次元であること。このとき値域は自動的に閉で、$\ind(T)=\dim\Ker T-\dim\Ker T^*$。
+\item Atkinson：Fredholm $\iff$ コンパクト作用素を法として可逆。指数は小さい摂動・コンパクト摂動・ホモトピーで不変。$\ind(1+K)=0$。
+\item 例：シフト $\ind(S)=-1$。Toeplitz $\ind(T_f)=-\wind(f)$。$\frac{\dd}{\dd\theta}+a$ は核が跳んでも指数 $0$。
+\item 閉多様体上の楕円作用素は $H^{s+k}\to H^s$ で Fredholm。余核は $\Ker P^*$（滑らかな切断）と同一視でき、指数は $s$ によらず主シンボルのホモトピー類で決まる。\mbox{$\ind(P^*)=-\ind(P)$}。
+\item $\R$ 上の $\frac{\dd}{\dd x}$ は楕円型だが Fredholm でない。無限遠の模型 $\frac{\dd}{\dd x}+a_\pm$ が可逆なら Fredholm。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§5 の問題}
+\begin{probl}{★基本}{B_fin}
+(a) $\dim H_1=p$、$\dim H_2=q$ のとき、任意の $T\in\cB(H_1,H_2)$ について \mbox{$\ind(T)=p-q$} を示せ。(b) $A=\bigl(\begin{smallmatrix}1&2&3\\2&4&6\end{smallmatrix}\bigr):\C^3\to\C^2$ の核と余核の次元を求め、(a) と比べよ。(c) $\Coker A$ と $\Ker A^*$（$A^*$ は共役転置）が同じ次元であることを、$A^*$ を書いて確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{B_shift}
+例~\ref{B:ex:shift} のシフト作用素について、(a) $S^*S=1$、$SS^*=1-P_0$ を確かめよ。(b) $k\ge1$ について $\Ker S^k$、$\Ran S^k$、$\Ker(S^*)^k$ を求め、$\ind(S^k)=-k$、$\ind((S^*)^k)=k$ を示せ。(c) $S^*$ が $S$ のパラメトリクスであることを確かめ、Atkinson の定理の (i)$\Rightarrow$(ii) で作った $S$（$A^{-1}P_{\Ran T}$）と一致することを示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_circle}
+例~\ref{B:ex:ddtheta} の $P_a=\frac{\dd}{\dd\theta}+a$ について、(a) $a\notin i\Z$ のとき、$|im+a|\ge c\langle m\rangle$ となる $c>0$ があることを示し、$P_a:H^1(S^1)\to L^2(S^1)$ が同型であることを示せ。(b) 形式的随伴 $P_a^*$ を求め、$a=-im_0$ のとき $\Ker P_a^*$ を求めて、定理~\ref{B:thm:ellfred}(b) の $\Coker P_a\cong\Ker P_a^*$ を確かめよ。(c) $Q=\frac{\dd^2}{\dd\theta^2}$ と $Q+b\frac{\dd}{\dd\theta}$（$b\in\C$）の $H^2\to L^2$ での指数を求めよ。
+\end{probl}
+
+\begin{probl}{標準}{B_tanh}
+$P=\frac{\dd}{\dd x}+\tanh x:H^1(\R)\to L^2(\R)$ を考える。（命題~\ref{B:prop:line} の仮定は $a$ が遠方で定数であることだが、$\tanh x\to\pm1$ は指数的に速く近づくので、同じ結論が成り立つことが知られている。ここでは核の計算だけを行う。）(a) $\Ker P$ を求め、$L^2$ に入ることを確かめよ。(b) $\Ker P^*$ を求めよ。(c) $\dim\Ker P-\dim\Ker P^*$ を求め、命題~\ref{B:prop:line} の式と比べよ。(d) $P'=\frac{\dd}{\dd x}-\tanh x$ ではどうなるか。
+\end{probl}
+
+\begin{probl}{基本}{B_toep}
+(a) $f(z)=z-\frac12$ について $T_f$ の核と余核を直接求めよ。\hint{$T_fu=(z-\frac12)u$（$u\in H^2$ なら $(z-\frac12)u\in H^2$）。$T_f^*=T_{\bar f}$ で、$\bar z-\frac12$ は $H^2$ 上で $S^*-\frac12$} (b) $f(z)=z-2$ では $T_f$ が可逆であることを示せ。(c) $f(z)=z^2(z-2)$ と $f(z)=\bar z^3$ の $\ind(T_f)$ を、定理~\ref{B:thm:toeplitz} で求めよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Hodge 理論}\label{B:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 楕円複体 $(\Gamma(E_\bullet),d)$ の各次数で Laplacian $\Delta=dd^*+d^*d$ は楕円型。$L^2$ 直交分解 $\Gamma(E_k)=\cH^k\oplus\Ran d\oplus\Ran d^*$ が成り立ち、$\cH^k=\Ker\Delta$ は有限次元で、コホモロジーと同型（\emph{Hodge の定理}）。証明は §5 の Fredholm 性だけから出る。
+\item de Rham：調和形式 $\cong H^k_{\dR}(M)$、$b_k<\infty$、Poincaré 双対（基礎1 定理~6.13 の\mbox{【文献】}の部分がここで証明される）。
+\item Dolbeault：調和 $(p,q)$ 形式 $\cong H^{p,q}_{\dbar}(X,E)$。基礎3 の Dolbeault の定理と合わせて、コンパクト複素多様体上で $H^q(X,\cO(E))$ は有限次元。$\bar\star$ による Serre 双対 $H^q(X,E)\cong H^{n-q}(X,K_X\otimes E^*)^*$。
+\item Euler 標数は指数：$\chi(M)=\ind(\dd+\dd^*)$、$\chi(X,E)=\ind(\dbar_E+\dbar_E^*)$。指数定理1 への橋。
+\item 例：トーラス、複素トーラス（$h^{p,q}=\binom np\binom nq$）、$S^2$、$\CP^1$ 上の $\cO(k)$。
+\end{enumerate}
+前提は、§\ref{A:ss:adjoint} の形式的随伴と §\ref{A:ss:ellcx} の楕円複体、§5 の定理~\ref{B:thm:ellfred}、基礎1 §6（Hodge 星、$\delta=\dd^*$）、基礎2 §4〜§6（$\dbar$、$\dbar_E$、Hermite 計量）、基礎3 §5（Dolbeault の定理）。
+\end{goalbox}
+
+\paragraph{記号。}基礎1 §6 で $\delta$ と書いた外微分 $\dd$ の形式的随伴を、この巻では $\dd^*$ と書く（例~\ref{A:ex:dstar}）。Hodge Laplacian $\Delta=\dd\dd^*+\dd^*\dd$ は非負である（基礎1 命題~6.11）。一般の楕円複体の微分は斜体の $d$ で書き、外微分 $\dd$ と区別する。複素数値の形式には、実の計量を Hermite 的に延ばした内積（第1成分で線形）を使う。
+
+\paragraph{有限次元の模型。}この節の結果は、次の線形代数の補題の無限次元版である。
+
+\begin{lem}[有限次元の Hodge 分解]\label{B:lem:fdhodge}\tP\
+$V_-\xrightarrow{\ a\ }V\xrightarrow{\ b\ }V_+$ を有限次元の内積空間の線形写像で $ba=0$ とし、$L:=aa^*+b^*b:V\to V$ とおく。このとき
+\begin{enumerate}[label=(\alph*)]
+\item $\Ker L=\Ker a^*\cap\Ker b$ で、$V=\Ker L\oplus\Ran a\oplus\Ran b^*$（直交直和）。
+\item $\Ker b=\Ker L\oplus\Ran a$。したがって $\Ker L\cong\Ker b/\Ran a$。
+\item $L$ が可逆であることと、$\Ker b=\Ran a$（$V$ で完全）は同値。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $(Lv,v)=|a^*v|^2+|bv|^2$ なので $Lv=0\iff a^*v=0$ かつ $bv=0$。$(av_-,b^*v_+)=(bav_-,v_+)=0$ なので $\Ran a\perp\Ran b^*$。$(\Ran a\oplus\Ran b^*)^\perp=\Ker a^*\cap\Ker b=\Ker L$。(b) $\Ran a\subset\Ker b$、$\Ran b^*\cap\Ker b=0$（$b^*w\in\Ker b$ なら $|b^*w|^2=(bb^*w,w)=0$）を (a) と合わせる。(c) (b) による。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{楕円複体と Laplacian}\label{B:ss:ellcx}
+$M$ を向きづけられた閉 Riemann 多様体、$E_0,\dots,E_N$ を Hermite 計量つきのベクトル束、$d_k:\Gamma(E_k)\to\Gamma(E_{k+1})$ を 1 階の微分作用素で $d_{k+1}d_k=0$ をみたすものとする。定義~\ref{A:def:ellcx} のように、これが\emph{楕円複体}であるとは、$0$ でないすべての余接ベクトル $\xi\in T^*_xM$ で主シンボルの列
+\[
+0\to E_{0,x}\xrightarrow{\sigma_{d_0}(x,\xi)}E_{1,x}\xrightarrow{\sigma_{d_1}(x,\xi)}\cdots\xrightarrow{\sigma_{d_{N-1}}(x,\xi)}E_{N,x}\to0
+\]
+が完全であることをいう。
+コホモロジーを $H^k(E_\bullet):=\Ker d_k/\Ran d_{k-1}$（滑らかな切断で考える）と書き、各次数の \emph{Laplacian} を
+\[
+\Delta_k:=d_{k-1}d_{k-1}^*+d_k^*d_k:\Gamma(E_k)\to\Gamma(E_k)
+\]
+と定める（$d_{-1}=0$、$d_N=0$）。以下、添字 $k$ は省略することが多い。
+
+命題~\ref{A:prop:ellcxlap} により、複体が楕円的であることと、すべての $\Delta_k$ が（2 階の）楕円型であることは同値で、さらに $d+d^*:\bigoplus_jE_{2j}\to\bigoplus_jE_{2j+1}$ が楕円型であることとも同値である（証明はシンボルの各点での線形代数で、補題~\ref{B:lem:fdhodge}(c) と同じもの）。
+部分積分により $\Delta_k^*=\Delta_k$、$(\Delta_ku,u)=\|d_{k-1}^*u\|^2+\|d_ku\|^2\ge0$ である。
+
+基本例は 2 つある（例~\ref{A:ex:dRell}、例~\ref{A:ex:Dolell}）。
+(1) \emph{de Rham 複体} $E_k=\Lambda^kT^*M\otimes\C$、$d_k=\dd$。$\Delta_k$ は Hodge Laplacian で、主シンボルは $|\xi|^2$（例~\ref{A:ex:symbd}）。
+(2) \emph{Dolbeault 複体} $X$ を $n$ 次元複素多様体、$E$ を正則ベクトル束とし、Hermite 計量を $X$ と $E$ にとる。$p$ を固定して $E_q=\Lambda^{p,q}X\otimes E$、$d_q=\dbar_E$（基礎2 §5.4）。$\Delta_{\dbar_E}:=\dbar_E\dbar_E^*+\dbar_E^*\dbar_E$（\emph{Dolbeault Laplacian}）の主シンボルは $\frac12|\xi|^2$（例~\ref{A:ex:symbdbar}）。
+
+%--------------------------------------------------
+\subsection{楕円複体の Hodge 分解}\label{B:ss:hodge}
+\begin{thm}[楕円複体の Hodge の定理]\label{B:thm:hodge}\tP\
+$(\Gamma(E_\bullet),d)$ を向きづけられた閉 Riemann 多様体 $M$ 上の楕円複体とし、$\cH^k:=\Ker\Delta_k$（\emph{調和切断}の空間）とおく。
+\begin{enumerate}[label=(\alph*)]
+\item $\cH^k$ は滑らかな切断からなる有限次元の空間で、$\cH^k=\Ker d_k\cap\Ker d_{k-1}^*$。
+\item $L^2$ 直交直和分解
+\[
+\Gamma(E_k)=\cH^k\oplus d_{k-1}\Gamma(E_{k-1})\oplus d_k^*\Gamma(E_{k+1})
+\]
+が成り立つ（\emph{Hodge 分解}）。
+\item $\Ker d_k=\cH^k\oplus d_{k-1}\Gamma(E_{k-1})$。したがって $\cH^k\to H^k(E_\bullet)$、$h\mapsto[h]$ は同型で、とくに $H^k(E_\bullet)$ は有限次元。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $\Delta=\Delta_k$ は楕円型（命題~\ref{A:prop:ellcxlap}）なので、定理~\ref{B:thm:ellfred}(a) により $\Ker\Delta$ は滑らかで有限次元。$\Delta h=0$ なら $0=(\Delta h,h)=\|d^*h\|^2+\|dh\|^2$。
+
+(b) \emph{直交性。}$(d\alpha,d^*\beta)=(dd\alpha,\beta)=0$、$h\in\cH^k$ なら $(h,d\alpha)=(d^*h,\alpha)=0$、$(h,d^*\beta)=(dh,\beta)=0$。
+
+\emph{分解できること。}$\omega\in\Gamma(E_k)$ をとり、$h$ を $\omega$ の $\cH^k$ への直交射影（$\cH^k$ は有限次元で滑らか）、$f:=\omega-h$ とおく。$f$ は滑らかで $\cH^k$ に $L^2$ 直交する。$\Delta:H^2(E_k)\to L^2(E_k)$ に定理~\ref{B:thm:ellfred}(b) を使うと（$\Delta^*=\Delta$ なので $\Ker\Delta^*=\cH^k$）、$f\in\Ran\Delta$、すなわち $\Delta u=f$ となる $u\in H^2(E_k)$ がある。楕円正則性により $u$ は滑らか。よって
+\[
+\omega=h+\Delta u=h+d(d^*u)+d^*(du).
+\]
+
+(c) $d\omega=0$ とし、(b) で $\omega=h+d\alpha+d^*\beta$ と書く。$0=d\omega=dd^*\beta$ なので $\|d^*\beta\|^2=(\beta,dd^*\beta)=0$。よって $\omega=h+d\alpha$。$\cH^k\subset\Ker d$ は (a)。したがって $\Ker d=\cH^k\oplus\Ran d$ で、$[h]=0$ なら $h\in\cH^k\cap\Ran d=0$。
+\end{proof}
+
+\begin{rem}[Green 作用素と最小性]\label{B:rem:green}
+(1) 証明の $u$ を $\cH^k$ に直交するようにとると一意に決まる。$G\omega:=u$（$\cH^k$ 上では $G:=0$）を \emph{Green 作用素}といい、$\omega=H\omega+\Delta G\omega$（$H$ は $\cH^k$ への射影）。$G$ は $L^2\to H^2$ の有界作用素で、Rellich により $L^2\to L^2$ のコンパクトな自己随伴作用素になる。§\ref{B:ss:heat} の固有値分解はここから出る。(2) 閉な $\omega=h+d\alpha$ について $\|\omega\|^2=\|h\|^2+\|d\alpha\|^2$ なので、調和な代表元はコホモロジー類の中で $L^2$ ノルムが最小である（基礎1 系~6.15）。(3) $\cH^k$ は計量に依存するが、その次元は（コホモロジーの次元なので）依存しない。
+\end{rem}
+
+有限次元の補題~\ref{B:lem:fdhodge} と比べると、無限次元で新しく必要だったのは「$\cH^k$ に直交する $f$ が $\Delta$ の値域に入る」ことだけで、それが §5 の Fredholm 性（値域が閉で、余核が $\Ker\Delta^*$）である。
+
+%--------------------------------------------------
+\subsection{de Rham 理論：調和形式と Poincaré 双対}\label{B:ss:dR}
+\begin{cor}[Hodge の定理]\label{B:cor:hodgedR}\tP\
+$M$ を $n$ 次元の向きづけられた閉 Riemann 多様体とする。調和 $k$ 形式の空間 $\cH^k(M)$ は有限次元で、$\cH^k(M)\to H^k_{\dR}(M)$ は同型。Hodge 分解 $\Om^k(M)=\cH^k(M)\oplus\dd\Om^{k-1}(M)\oplus\dd^*\Om^{k+1}(M)$ が成り立つ。とくに Betti 数 $b_k=\dim H^k_{\dR}(M)$ は有限。
+\end{cor}
+\begin{proof}
+定理~\ref{B:thm:hodge} を de Rham 複体（例~\ref{A:ex:dRell}）に使う。$\Delta$ は実の作用素なので、複素数値の調和形式の実部・虚部も調和で、実の形式でも同じ結論が成り立つ。
+\end{proof}
+
+これで基礎1 定理~6.13（そこでは\mbox{【文献】}）が証明された。基礎1 §6.5 のトーラスの場合には「Fourier 係数を $|m|^2$ で割る」ことで $\Delta$ の逆を作ったが、一般の多様体では、その役割を §4 の楕円評価と §5 の Fredholm 性が果たしている。
+
+\begin{thm}[Poincaré 双対]\label{B:thm:PD}\tP\
+$M$ を $n$ 次元の向きづけられた閉多様体とする。双線形形式
+\[
+H^k_{\dR}(M)\times H^{n-k}_{\dR}(M)\to\R,\qquad([\alpha],[\beta])\mapsto\int_M\alpha\wedge\beta
+\]
+は well-defined で非退化である。したがって $H^{n-k}_{\dR}(M)\cong H^k_{\dR}(M)^*$、$b_k=b_{n-k}$。
+\end{thm}
+\begin{proof}
+\emph{well-defined。}$\alpha$、$\beta$ が閉なら $(\alpha+\dd\gamma)\wedge\beta=\alpha\wedge\beta+\dd(\gamma\wedge\beta)$ で、Stokes の定理により最後の項の積分は $0$（$\beta$ の側も同様）。
+
+\emph{非退化。}Riemann 計量を 1 つとる。$[\alpha]\ne0$ なら、その調和な代表元 $h\ne0$ をとる（系~\ref{B:cor:hodgedR}）。基礎1 命題~6.11(iv) により $\star h$ は調和、とくに閉で、
+\[
+\int_Mh\wedge\star h=\|h\|^2>0 .
+\]
+よって $[\alpha]\mapsto\int_M\alpha\wedge(\cdot)$ は単射 $H^k_{\dR}\to(H^{n-k}_{\dR})^*$。$k$ と $n-k$ を入れ替えて単射 $H^{n-k}_{\dR}\to(H^k_{\dR})^*$ も得られる。どちらも有限次元なので $b_k\le b_{n-k}\le b_k$ で、両方とも同型。
+\end{proof}
+
+\begin{cor}\label{B:cor:PD}\tP\
+$M$ を連結な向きづけられた $n$ 次元閉多様体とする。(a) $\int_M:H^n_{\dR}(M)\to\R$ は同型。(b) $n$ が奇数なら Euler 標数 $\chi(M)=\sum_k(-1)^kb_k$ は $0$（問~\ref{pr:B_poinc}）。
+\end{cor}
+\begin{proof}
+(a) $H^0_{\dR}(M)=\R$（連結）なので $H^n_{\dR}\cong(H^0_{\dR})^*=\R$ で、同型は $[\beta]\mapsto\int_M1\cdot\beta$。
+\end{proof}
+
+基礎1 定理~5.24（そこでは\mbox{【文献】}）では、Poincaré 双対をコンパクト台のコホモロジーと Mayer--Vietoris の帰納法で示す証明の骨組みと出典を挙げた。上の証明は（Hodge の定理を使う代わりに）3 行で済み、閉多様体の場合の完全な証明になっている。コンパクト性と向きは、どちらの証明でも本質的である（$\R$ では $b_0=1$、$b_1=0$）。
+
+%--------------------------------------------------
+\subsection{Dolbeault 理論と Serre 双対}\label{B:ss:dol}
+$X$ を $n$ 次元のコンパクト複素多様体、$E$ を正則ベクトル束とする。$X$ に Hermite 計量（1 の分割で存在する）、$E$ に Hermite 計量 $h$ をとる。$\vol_g$ を計量の体積形式、$\langle\ ,\ \rangle$ を $\Lambda^{p,q}X\otimes E$ の各点の Hermite 内積（第1成分で線形）、$(\alpha,\beta)=\int_X\langle\alpha,\beta\rangle\vol_g$ とする。
+
+\begin{thm}[Dolbeault コホモロジーの Hodge の定理]\label{B:thm:hodgedol}\tP\
+調和 $(p,q)$ 形式の空間 $\cH^{p,q}(X,E):=\Ker\Delta_{\dbar_E}\cap\cA^{p,q}(X,E)$ は有限次元で、$\cH^{p,q}(X,E)\to H^{p,q}_{\dbar}(X,E)$ は同型である。
+\end{thm}
+\begin{proof}
+定理~\ref{B:thm:hodge} を Dolbeault 複体（例~\ref{A:ex:Dolell}）に使う。
+\end{proof}
+
+\begin{cor}[有限性]\label{B:cor:finite}\tP\
+コンパクト複素多様体 $X$ 上の正則ベクトル束 $E$ について、層のコホモロジー $H^q(X,\Om^p(E))$ はすべて有限次元である。とくに $H^q(X,\cO(E))$、正則切断の空間 $H^0(X,\cO(E))$、正則ベクトル場の空間 $H^0(X,T^{1,0}X)$ は有限次元。
+\end{cor}
+\begin{proof}
+基礎3 定理~5.10（Dolbeault の定理）$H^q(X,\Om^p(E))\cong H^{p,q}_{\dbar}(X,E)$ と定理~\ref{B:thm:hodgedol}。
+\end{proof}
+これは Cartan--Serre の有限性定理の、局所自由層の場合である。連接層一般への拡張には別の議論（局所的な分解など）が要る\tC（Cartan--Serre、1953\tQ）。基礎2 §5.4 などで予告した有限次元性（正則切断、正則ベクトル場）はここで示された。
+
+\paragraph{共役線形な Hodge 星。}$\beta\in\Lambda^{p,q}_xX\otimes E_x$ に対し、$\bar\star_E\beta\in\Lambda^{n-p,n-q}_xX\otimes E_x^*$ を
+\begin{equation}\label{B:eq:sbar}
+\alpha\wedge\bar\star_E\beta=\langle\alpha,\beta\rangle\vol_g\qquad(\alpha\in\Lambda^{p,q}_xX\otimes E_x)
+\end{equation}
+で定める。左辺の $\wedge$ は形式の外積と対 $E\otimes E^*\to\C$ を同時にとるもの。$\Lambda^{p,q}\otimes E$ と $\Lambda^{n-p,n-q}\otimes E^*$ の間の $\wedge$ は $\Lambda^{n,n}\cong\C\vol_g$ への完全な対なので、$\bar\star_E\beta$ は一意に存在し、$\beta\mapsto\bar\star_E\beta$ は共役線形である。具体的には、$\C$ 線形に延ばした Hodge 星 $\star$（基礎1 §6.2）を使って、$E$ が自明なら $\bar\star\beta=\star\bar\beta$（$\alpha\wedge\star\bar\beta=g_\C(\alpha,\bar\beta)\vol_g=\langle\alpha,\beta\rangle\vol_g$ による）、一般には $\bar\star_E(\varphi\otimes s)=\star\bar\varphi\otimes h(\cdot,s)$。$\star$ は $(q,p)$ 形式を $(n-p,n-q)$ 形式に写すので、型は合っている。次が成り立つ（$k=p+q$）。
+\begin{equation}\label{B:eq:sbar2}
+\bar\star_{E^*}\bar\star_E=(-1)^k,\qquad|\bar\star_E\beta|=|\beta| .
+\end{equation}
+（$E$ が自明なら $\bar\star\bar\star\beta=\star\overline{\star\bar\beta}=\star\star\beta=(-1)^{k(2n-k)}\beta=(-1)^k\beta$。実の作用素 $\star$ は複素共役と可換である。一般の $E$ でも、$h$ とその双対計量による同一視 $E\to\bar E^*\to E$ が恒等写像なので同じ。）
+
+\begin{lem}\label{B:lem:dbarstar}\tP\
+$\cA^{p,q}(X,E)$ 上で $\dbar_E^*=-\bar\star_{E^*}\,\dbar_{E^*}\,\bar\star_E$。ここで $\dbar_{E^*}$ は双対束 $E^*$ の正則構造の $\dbar$ 作用素である。
+\end{lem}
+\begin{proof}
+$\alpha\in\cA^{p,q-1}(X,E)$、$\beta\in\cA^{p,q}(X,E)$ とし、$k=p+q$。$\alpha\wedge\bar\star_E\beta$ は $(n,n-1)$ 形式（スカラー値）で、$E\otimes E^*\to\C$ が正則な対なので Leibniz 則
+\[
+\dbar(\alpha\wedge\bar\star_E\beta)=\dbar_E\alpha\wedge\bar\star_E\beta+(-1)^{k-1}\alpha\wedge\dbar_{E^*}\bar\star_E\beta
+\]
+が成り立つ。$(n,n-1)$ 形式 $\eta$ では $\partial\eta=0$（型 $(n+1,n-1)$）なので $\dbar\eta=\dd\eta$、Stokes の定理により左辺の積分は $0$。よって
+\[
+(\dbar_E\alpha,\beta)=\int_X\dbar_E\alpha\wedge\bar\star_E\beta=(-1)^k\int_X\alpha\wedge\dbar_{E^*}\bar\star_E\beta .
+\]
+$\gamma:=\dbar_{E^*}\bar\star_E\beta$ は次数 $2n-k+1$ の形式で、\eqref{B:eq:sbar2} により
+\[
+\gamma=\bar\star_E\bigl((-1)^{2n-k+1}\bar\star_{E^*}\gamma\bigr)=\bar\star_E\bigl((-1)^{k+1}\bar\star_{E^*}\gamma\bigr).
+\]
+\eqref{B:eq:sbar} から
+\[
+(\dbar_E\alpha,\beta)=(-1)^k(-1)^{k+1}\bigl(\alpha,\bar\star_{E^*}\gamma\bigr)=\bigl(\alpha,-\bar\star_{E^*}\dbar_{E^*}\bar\star_E\beta\bigr).
+\]
+（符号 $\pm1$ は実数なので、共役線形性による共役は効かない。）
+\end{proof}
+
+\begin{thm}[Serre 双対]\label{B:thm:serre}\tP\
+$X$ を $n$ 次元のコンパクト複素多様体、$E$ を正則ベクトル束とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\bar\star_E$ は共役線形な同型 $\cH^{p,q}(X,E)\to\cH^{n-p,n-q}(X,E^*)$ を与える。
+\item 対 $H^{p,q}_{\dbar}(X,E)\times H^{n-p,n-q}_{\dbar}(X,E^*)\to\C$、$([\alpha],[\beta])\mapsto\int_X\alpha\wedge\beta$ は well-defined で非退化である。
+\item $H^q(X,\Om^p(E))\cong H^{n-q}(X,\Om^{n-p}(E^*))^*$。とくに $p=0$ で
+\[
+H^q(X,E)\cong H^{n-q}(X,K_X\otimes E^*)^*\qquad(K_X=\Lambda^{n,0}X).
+\]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $\beta\in\cA^{p,q}(X,E)$ が調和 $\iff$ $\dbar_E\beta=0$ かつ $\dbar_E^*\beta=0$（定理~\ref{B:thm:hodge}(a)）。補題~\ref{B:lem:dbarstar} と \eqref{B:eq:sbar2} により
+\[
+\dbar_E^*\beta=-\bar\star_{E^*}\dbar_{E^*}(\bar\star_E\beta),\qquad\dbar_{E^*}^*(\bar\star_E\beta)=-\bar\star_E\dbar_E\bar\star_{E^*}\bar\star_E\beta=\pm\bar\star_E\dbar_E\beta .
+\]
+$\bar\star$ は単射なので、$\dbar_E^*\beta=0\iff\dbar_{E^*}(\bar\star_E\beta)=0$、$\dbar_E\beta=0\iff\dbar_{E^*}^*(\bar\star_E\beta)=0$。よって $\beta$ が調和 $\iff$ $\bar\star_E\beta$ が調和。\eqref{B:eq:sbar2} により逆写像は $\pm\bar\star_{E^*}$。
+
+(b) \emph{well-defined。}$\dbar_E\alpha=0$ なら $\alpha\wedge\dbar_{E^*}\gamma=\pm\dbar(\alpha\wedge\gamma)=\pm\dd(\alpha\wedge\gamma)$（型 $(n,n-1)$）で、積分は $0$。\emph{非退化。}$[\alpha]\ne0$ の調和な代表元を $\alpha$ とすると、(a) により $\bar\star_E\alpha$ は $\dbar$ 閉で、$\int_X\alpha\wedge\bar\star_E\alpha=\|\alpha\|^2>0$。逆向きも同様で、有限次元なので両側とも同型（定理~\ref{B:thm:PD} の証明と同じ）。
+
+(c) (b) と Dolbeault の定理（基礎3 定理~5.10）。$\Om^n(E^*)=\cO(K_X\otimes E^*)$。
+\end{proof}
+
+調和形式と $\bar\star$ は計量に依存するが、(b) の対は計量によらない。対は {\Cech} の側では留数で書ける（基礎3 注意~3.16 の 3・5。三種の神器1）。Euler 標数については、(c) から
+\begin{equation}\label{B:eq:serrechi}
+\chi(X,K_X\otimes E^*)=\sum_q(-1)^q\dim H^{n-q}(X,E)=(-1)^n\chi(X,E)
+\end{equation}
+が出る（$\chi(X,E):=\sum_q(-1)^q\dim H^q(X,E)$）。
+
+%--------------------------------------------------
+\subsection{Euler 標数は指数}\label{B:ss:chi}
+\begin{thm}\label{B:thm:chiind}\tP\
+$(\Gamma(E_\bullet),d)$ を閉多様体上の楕円複体とし、偶数次・奇数次の項の直和を
+\[
+E_{\mathrm{ev}}:=\bigoplus_jE_{2j},\qquad E_{\mathrm{odd}}:=\bigoplus_jE_{2j+1}
+\]
+とおく。$D:=d+d^*:\Gamma(E_{\mathrm{ev}})\to\Gamma(E_{\mathrm{odd}})$ は 1 階の楕円型作用素で、
+\[
+\Ker D=\bigoplus_j\cH^{2j},\qquad\Ker D^*=\bigoplus_j\cH^{2j+1},\qquad\ind(D)=\sum_k(-1)^k\dim H^k(E_\bullet).
+\]
+\end{thm}
+\begin{proof}
+$D^*=d+d^*:\Gamma(E_{\mathrm{odd}})\to\Gamma(E_{\mathrm{ev}})$ で、$d^2=0$、$(d^*)^2=0$ から $D^*D=dd^*+d^*d=\Delta$（偶数次）、$DD^*=\Delta$（奇数次）。$D$ が楕円型であることは命題~\ref{A:prop:ellcxlap}(iii) である。$Du=0$ なら $\Delta u=D^*Du=0$、逆に $\Delta u=0$ なら $\|Du\|^2=(\Delta u,u)=0$。よって $\Ker D=\Ker\Delta|_{\mathrm{ev}}$、同様に $\Ker D^*=\Ker\Delta|_{\mathrm{odd}}$。定理~\ref{B:thm:ellfred}(c) と定理~\ref{B:thm:hodge}(c) から指数の式が出る。
+\end{proof}
+
+\begin{cor}\label{B:cor:chiind}\tP\
+(a) $M$ を向きづけられた閉 Riemann 多様体とすると、
+\[
+\ind\bigl(\dd+\dd^*:\Om^{\mathrm{ev}}(M)\to\Om^{\mathrm{odd}}(M)\bigr)=\chi(M).
+\]
+(b) $X$ をコンパクト複素多様体、$E$ を正則ベクトル束とすると、
+\[
+\chi(X,E)=\ind\bigl(\dbar_E+\dbar_E^*:\cA^{0,\mathrm{ev}}(X,E)\to\cA^{0,\mathrm{odd}}(X,E)\bigr).
+\]
+(c) どちらの指数も計量のとり方によらない。
+\end{cor}
+\begin{proof}
+(a)(b) は定理~\ref{B:thm:chiind} と系~\ref{B:cor:hodgedR}、基礎3 定理~5.10。(c) は左辺が計量によらないことから明らかだが、指数の側からも、2 つの計量を線分で結べば系~\ref{B:cor:ellind}(d) で分かる。
+\end{proof}
+
+左辺は位相的・代数的な量、右辺は解析的な量である。Atiyah--Singer の指数定理は右辺を特性類の積分で表す。(a) では $\chi(M)=\int_Me(TM)$（Gauss--Bonnet--Chern。$n=2$ は基礎1 §10.4）、(b) では $\chi(X,E)=\int_X\ch(E)\Td(X)$（Hirzebruch--Riemann--Roch。三種の神器3）となる\tC（指数定理1）。
+
+\paragraph{符号数作用素（予告）。}$\dim M=4l$ のとき、$\Om^k_\C(M)$ 上で $\tau:=i^{k(k-1)+2l}\star$ とおくと $\tau^2=1$ で、$\dd+\dd^*$ は $\tau$ と反可換になる。$\tau=\pm1$ の固有空間を $\Om^\pm$ とすると $\dd+\dd^*:\Om^+\to\Om^-$ は楕円型で、その指数は $M$ の符号数（$H^{2l}_{\dR}(M)$ 上の交叉形式 $\int\alpha\wedge\beta$ の符号数）に等しい\tC（Lawson--Michelsohn 第III章\tQ）。指数定理を使うと Hirzebruch の符号数定理 $\sigma(M)=\int_ML(TM)$ が得られる（指数定理1）。
+
+%--------------------------------------------------
+\subsection{例}\label{B:ss:hodgeex}
+\begin{ex}[平坦トーラス]\label{B:ex:flatT}
+$T^n=\R^n/(2\pi\Z)^n$ に平坦計量をとる。基礎1 定理~6.17 により、調和 $k$ 形式は定数係数の形式で、$\dim\cH^k=\binom nk$。系~\ref{B:cor:chiind}(a) により $\ind(\dd+\dd^*)=\sum_k(-1)^k\binom nk=0=\chi(T^n)$。指数は $0$ だが、核と余核はどちらも $2^{n-1}$ 次元である。
+\end{ex}
+
+\begin{ex}[複素トーラス]\label{B:ex:cxT}
+$\Lambda\subset\C^n$ を格子、$X=\C^n/\Lambda$ とし、$\C^n$ の標準計量（基礎2 の規約で $g_{j\bar k}=\frac12\delta_{j\bar k}$）から来る平坦計量をとる。定数係数の枠 $\dd z^I\wedge\dd\bar z^J$（$I$、$J$ は多重添字、$|I|=p$、$|J|=q$）で
+\begin{equation}\label{B:eq:flatlap}
+\Delta_{\dbar}\Bigl(\sum_{I,J}f_{I\bar J}\,\dd z^I\wedge\dd\bar z^J\Bigr)=\sum_{I,J}\bigl(\tfrac12\Delta f_{I\bar J}\bigr)\dd z^I\wedge\dd\bar z^J
+\end{equation}
+が成り立つ（$\Delta$ は関数の Laplacian。問~\ref{pr:B_flat}）。調和形式の係数 $f$ は $\Delta f=0$ をみたし、$(\Delta f,f)=\|\dd f\|^2$ から $\dd f=0$、すなわち定数。逆に定数係数の形式は調和。よって
+\[
+\cH^{p,q}(X)=\Lambda^{p,q}(\C^n)^*\quad(\text{定数係数}),\qquad h^{p,q}(X)=\binom np\binom nq .
+\]
+これで基礎2 注意~4.17 の主張と、基礎3 命題~5.15 の $H^{0,1}(X)=\bigoplus_j\C[\dd\bar z^j]$ が示された。$\sum_{p+q=k}h^{p,q}=\binom{2n}k=b_k(X)$（Vandermonde の等式）は、§\ref{B:ss:kahler} の Hodge 分解の最初の例である。$K_X$ は $\dd z^1\wedge\dots\wedge\dd z^n$ で自明なので、Serre 双対は $h^q(\cO)=h^{n-q}(\cO)$、すなわち $\binom nq=\binom n{n-q}$。また $\chi(X,\cO)=\sum_q(-1)^q\binom nq=0$。$n=1$（楕円曲線）では $h^0(\cO)=h^1(\cO)=1$ で、例~\ref{B:ex:torusind} の $\Ker(2\partial_{\bar z})=\Coker(2\partial_{\bar z})=\C$ と一致する。
+\end{ex}
+
+\begin{ex}[楕円曲線上の平坦な直線束：核は跳ぶが指数は $0$]\label{B:ex:flatL}
+$X=T^2=\R^2/(2\pi\Z)^2$ を $z=x^1+ix^2$ で複素多様体とみる（楕円曲線）。$a\in\C$ について、滑らかには自明な直線束に正則構造 \mbox{$\dbar_a:=\dbar+a\,\dd\bar z\wedge$} を入れたものを $L_a$ とする（$\dbar_a^2=0$ は 1 次元なので自動的）。関数 $u=\sum_m\hat u(m)e^{im\cdot x}$ について
+\[
+\dbar_au=\sum_m\Bigl(\tfrac i2(m_1+im_2)+a\Bigr)\hat u(m)e^{im\cdot x}\,\dd\bar z .
+\]
+係数が $0$ になる $m\in\Z^2$ は、$a\in\Lambda':=\{\frac12(m_2-im_1):m\in\Z^2\}$ のときちょうど 1 つ、そうでなければない。随伴の係数はこの複素共役なので零点は同じ。したがって
+\[
+h^0(L_a)=h^1(L_a)=\begin{cases}1&(a\in\Lambda')\\0&(a\notin\Lambda')\end{cases},\qquad\chi(X,L_a)=0 .
+\]
+$a\in\Lambda'$ のとき $L_a$ は正則に自明（$e^{im\cdot x}$ が $0$ にならない正則切断）で、図~\ref{B:fig:jump} と同じく、核と余核は格子 $\Lambda'$ の上でだけ跳ね上がり、指数は跳ばない。$a$ と $a'$ の差が $\Lambda'$ に入れば $L_a\cong L_{a'}$ で、$a\bmod\Lambda'$ が基礎3 例~6.11 の $\Pic^0(X)\cong\C/(\text{格子})$ の点にあたる\tC。$\chi(L_a)=0$ は Riemann--Roch $\chi=\deg+1-g$（$\deg=0$、$g=1$。三種の神器1）とも合う。
+\end{ex}
+
+\begin{ex}[$S^2=\CP^1$]\label{B:ex:S2}
+$S^2$ に丸い計量をとる。$b_0=b_2=1$、$b_1=0$（基礎1 §5）なので、$\cH^0=\R$（定数）、$\cH^1=0$、$\cH^2=\R\vol_g$（$\star1=\vol_g$）。$\ind(\dd+\dd^*)=1-0+1=2=\chi(S^2)$。$\Delta$ の固有値は関数では $\ell(\ell+1)$（重複度 $2\ell+1$\tC。$\ell=1$ の場合は基礎1 例~6.12）で、$0$ 以外の固有値は $\Om^{\mathrm{ev}}$ と $\Om^{\mathrm{odd}}$ で打ち消し合う（§\ref{B:ss:heat}、問~\ref{pr:B_mks}）。複素多様体 $\CP^1$ としては $h^{0,0}=h^{1,1}=1$、$h^{1,0}=h^{0,1}=0$（基礎3 例~5.13）で、$b_2=h^{2,0}+h^{1,1}+h^{0,2}=1$。
+\end{ex}
+
+\begin{ex}[$\CP^1$ 上の $\cO(k)$]\label{B:ex:Ok}
+$K_{\CP^1}\cong\cO(-2)$（基礎2 例~5.7）と $\cO(k)^*=\cO(-k)$ により、Serre 双対は
+\[
+H^1(\CP^1,\cO(k))\cong H^0(\CP^1,\cO(-2-k))^* .
+\]
+基礎3 定理~3.15 の {\Cech} 計算と比べる（$h^q(\cO(k)):=\dim H^q(\CP^1,\cO(k))$）。
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}c@{\hspace{1.4em}}ccccccc@{}}
+\toprule
+$k$ & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\
+\midrule
+$h^0(\cO(k))$ & $0$ & $0$ & $0$ & $0$ & $1$ & $2$ & $3$ \\
+$h^1(\cO(k))$ & $3$ & $2$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$h^0(\cO(-2-k))$ & $3$ & $2$ & $1$ & $0$ & $0$ & $0$ & $0$ \\
+$\chi(\cO(k))$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+2 行目と 3 行目が一致することが Serre 双対である。一般に $k\le-2$ では、$h^1(\cO(k))$ と $h^0(\cO(-2-k))$ はどちらも $-k-1$ である。基礎3 定理~3.15 の基底 $e_0z^m$（$k<m<0$）と、$H^0(\cO(-2-k))$ の単項式 $z^j$（$0\le j\le-2-k$）は、積が $z^{m+j}\in H^1(\cO(-2))$ で、類が $0$ でないのは $m+j=-1$（$\dd z/z$ の類）のときだけなので、$z^m$ と $z^{-1-m}$ が対になる（{\Cech} 側の対と Dolbeault 側の対の一致は三種の神器1 で扱う）。
+
+系~\ref{B:cor:chiind}(b) により $\chi(\cO(k))=k+1=\ind(\dbar+\dbar^*)$（$\cO(k)$ と $\CP^1$ に任意の Hermite 計量）。右辺は $\int_{\CP^1}c_1(\cO(k))+1$ で、Riemann--Roch の定理の最も簡単な場合である（三種の神器1）。\eqref{B:eq:serrechi} は $\chi(\cO(-2-k))=-k-1=-\chi(\cO(k))$ で、表の最下行の対称性になる。
+
+最後に、調和な代表元を 1 つ書く。Fubini--Study 計量（$\int\omega_{\mathrm{FS}}=1$ と正規化。基礎2 §6.4）では $\vol_g=\omega_{\mathrm{FS}}$ で、$\bar\star1=\vol_g$。定数 $1\in\cH^{0,0}$ は調和なので、定理~\ref{B:thm:serre}(a) により $\omega_{\mathrm{FS}}$ は調和な $(1,1)$ 形式で、$H^1(\CP^1,K)\cong H^{1,1}_{\dbar}(\CP^1)=\C[\omega_{\mathrm{FS}}]$。Serre の対 $H^0(\cO)\times H^1(K)\to\C$ は $(1,[\omega_{\mathrm{FS}}])\mapsto\int\omega_{\mathrm{FS}}=1$。
+\end{ex}
+
+\subsection*{§6 のつまずきやすい点}
+\begin{itemize}
+\item \emph{調和＝閉かつ余閉。}これはコンパクトで境界がないときの性質（部分積分の境界項が消える）。$\R^n$ の調和関数 $x^1$ は $\Delta x^1=0$ だが $\dd x^1\ne0$。
+\item \emph{どこで Fredholm 性を使ったか。}定理~\ref{B:thm:hodge}(b) の「$\cH^k$ に直交する $f$ は $\Delta$ の値域に入る」だけである。残りは有限次元の補題~\ref{B:lem:fdhodge} と同じ計算。
+\item \emph{$\bar\star$ は共役線形。}$\bar\star_E$ は $E$ を $E^*$ に変える。$\cA^{n,r}(E^*)=\cA^{0,r}(K_X\otimes E^*)$ という読み替えで、Serre 双対の $K_X$ が現れる。
+\item \emph{Serre 双対と Poincaré 双対の違い。}Poincaré 双対は向きだけで決まる対、Serre 双対は $E$ を $K_X\otimes E^*$ に変える。$E$ が自明でも $K_X$ が現れる（$\CP^1$ では $\cO\leftrightarrow\cO(-2)$）。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§6 の要点}
+\begin{itemize}
+\item 楕円複体：$\Delta=dd^*+d^*d$ は楕円型。\mbox{$\Gamma(E_k)=\cH^k\oplus\Ran d\oplus\Ran d^*$}、$\cH^k=\Ker d\cap\Ker d^*\cong H^k(E_\bullet)$、有限次元。
+\item de Rham：$\cH^k(M)\cong H^k_{\dR}(M)$。Poincaré 双対 $\int\alpha\wedge\beta$ は非退化（$\int h\wedge\star h=\|h\|^2$）、$b_k=b_{n-k}$。
+\item Dolbeault：$\cH^{p,q}(X,E)\cong H^{p,q}_{\dbar}(X,E)\cong H^q(X,\Om^p(E))$、有限次元。
+\item Serre 双対：$\dbar^*=-\bar\star\dbar\bar\star$、$\bar\star:\cH^{p,q}(E)\to\cH^{n-p,n-q}(E^*)$。$H^q(X,E)\cong H^{n-q}(X,K_X\otimes E^*)^*$、$\chi(K_X\otimes E^*)=(-1)^n\chi(E)$。
+\item Euler 標数は指数：$\chi(M)=\ind(\dd+\dd^*)$、$\chi(X,E)=\ind(\dbar_E+\dbar_E^*)$。
+\item 例：複素トーラス $h^{p,q}=\binom np\binom nq$。$\CP^1$：$h^1(\cO(k))=h^0(\cO(-2-k))$、$\chi(\cO(k))=k+1$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§6 の問題}
+\begin{probl}{★基本}{B_graph}
+有限次元の模型（補題~\ref{B:lem:fdhodge}）で Hodge 分解を計算する。三角形のグラフ（頂点 $0,1,2$、向きのついた辺 $e_{01},e_{12},e_{20}$）を円周の模型とみる。$V_0=\C^3$（頂点上の関数 $f=(f_0,f_1,f_2)$）、$V_1=\C^3$（辺上の関数 $c=(c_{01},c_{12},c_{20})$）とし、標準内積をとる。$b:V_0\to V_1$ を $(bf)_{ij}=f_j-f_i$ で定める（頂点と辺の番号はラベルで、和の規約は使わない）。(a) $b$ の行列、$L_0:=b^*b$、$L_1:=bb^*$ を書け（$L_0$ はグラフ Laplacian）。(b) $\Ker L_0$、$\Ker L_1$ を求め、それぞれ $\Ker b$、$\Coker b\cong\Ker b^*$ と一致することを確かめよ。(c) $c=(1,0,0)$ を $\Ker L_1\oplus\Ran b$ に分解せよ。(d) $\dim\Ker L_0-\dim\Ker L_1$ を求め、$\chi(S^1)=b_0-b_1$ と比べよ。
+\end{probl}
+
+\begin{probl}{★標準}{B_flat}
+$\C^n$ の標準計量（$g_{j\bar k}=\frac12\delta_{j\bar k}$、$|\dd z^j|^2=|\dd\bar z^j|^2=2$）で考える。(a) $\dd\bar z^k\wedge$ の各点の随伴が $2\,\iota_{\partial_{\bar k}}$ であること、$\partial_{\bar k}$ の $L^2$ 随伴が $-\partial_k$ であること（コンパクト台の関数で）を示せ。(b) $\dbar=\sum_k\dd\bar z^k\wedge\partial_{\bar k}$ から $\dbar^*=-2\sum_k\iota_{\partial_{\bar k}}\partial_k$ を導け。（ここでは標準計量なので和は明記したものだけをとる。）(c) $\Delta_{\dbar}=-2\sum_k\partial_k\partial_{\bar k}$（係数ごと）を示し、\eqref{B:eq:flatlap} を導け（関数の場合は §3 の問~\ref{pr:A_symbDd}(b)）。(d) $\Delta_\partial$ についても同じ式を示し、平坦な場合に $\Delta_\dd=2\Delta_{\dbar}=2\Delta_\partial$（§\ref{B:ss:kahler}）を確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{B_serreP1}
+$X=\CP^1$ とする。(a) 例~\ref{B:ex:Ok} の表を $k=-5$ と $k=3$ に延ばし、$h^1(\cO(k))=h^0(\cO(-2-k))$ を確かめよ。(b) すべての $k$ で $\chi(\cO(k))+\chi(\cO(-2-k))=0$ を示し、\eqref{B:eq:serrechi} と比べよ。(c) Serre 双対から $H^1(\CP^1,K_{\CP^1})\cong\C$ と $H^0(\CP^1,K_{\CP^1})=0$ を導け。(d) 楕円曲線 $E_\tau$ で $K\cong\cO$ を使い、Serre 双対が $h^1(\cO)=h^0(\cO)=1$ を与えることを確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{B_poinc}
+(a) $M$ を $n$ 次元の連結な向きづけられた閉多様体とする。$n$ が奇数なら $\chi(M)=0$ であることを定理~\ref{B:thm:PD} から示せ。(b) $n=4l+2$ なら $b_{2l+1}$ は偶数であることを示せ。\hint{$H^{2l+1}$ 上の $\int\alpha\wedge\beta$ は非退化な交代形式} (c) $n=4l$ なら $\chi(M)\equiv b_{2l}\pmod 2$ を示せ。
+\end{probl}
+
+\begin{probl}{基本}{B_S2}
+(a) $S^2$ の丸い計量で、体積形式 $\vol_g$ が調和であることを示せ（$\star\vol_g=1$ を使う）。(b) $S^2$ 上の閉 1 形式は完全であることを、Hodge の定理と $b_1=0$ から説明せよ。(c) $S^2\times S^2$ の Betti 数を Künneth（基礎1 §5.6）で求め、$\ind(\dd+\dd^*)$ を求めよ。また $b_k=b_{4-k}$ を確かめよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{橋渡しと展望}\label{B:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+この節は後の巻への予告である。証明を付けるのは McKean--Singer の公式（固有値分解を認めたうえで）と模型の計算だけで、ほかの主張の多くは\tC か予想である。
+\begin{enumerate}[leftmargin=2em]
+\item Kähler 多様体では $\Delta_\dd=2\Delta_{\dbar}$ で、Hodge 分解 $H^k(X,\C)=\bigoplus_{p+q=k}H^{p,q}$、$h^{p,q}=h^{q,p}$ が成り立つ（三種の神器2）。
+\item 熱核：$\ind(D)=\Tr e^{-tD^*D}-\Tr e^{-tDD^*}$（すべての $t>0$）。$t\to0$ の局所的な展開から Atiyah--Singer の指数定理へ（指数定理1）。
+\item 境界・非コンパクト：境界条件（APS）、重みと指数根（b 計算）で Fredholm 性を回復する（指数定理3）。統合論文の指数予想はこの枠組みでの予想である（一般化幾何4）。
+\item ゲージ理論：反自己双対接続の変形複体は楕円複体で、指数がモジュライ空間の次元を与える。
+\end{enumerate}
+\end{goalbox}
+
+%--------------------------------------------------
+\subsection{Kähler 多様体：$\Delta_\dd=2\Delta_{\dbar}$ と Hodge 分解}\label{B:ss:kahler}
+$X$ をコンパクト Kähler 多様体、$\omega$ を Kähler 形式（基礎2 §7）、$L:=\omega\wedge$、$\Lambda:=L^*$ とする。Kähler 計量について次が成り立つ。
+
+\begin{thm}[Kähler 恒等式]\label{B:thm:kahlerid}\tC\
+$[\Lambda,\dbar]=-i\,\partial^*$、$[\Lambda,\partial]=i\,\dbar^*$。したがって
+\[
+\Delta_\dd=2\Delta_{\dbar}=2\Delta_\partial,\qquad\Delta_\partial:=\partial\partial^*+\partial^*\partial .
+\]
+\end{thm}
+出典は Huybrechts『Complex Geometry』第3章、Griffiths--Harris 第0章、Wells 第V章（符号は $\omega$ と $\Lambda$ の規約による。本書の規約は $\omega=i\,g_{j\bar k}\,\dd z^j\wedge\dd\bar z^k$ で、標準計量では \mbox{$\omega=\sum_j\dd x^j\wedge\dd y^j$}。この規約と各点の随伴 $\Lambda=L^*$ で上の符号になることは、$\C^n$ の標準計量で平面波に対して計算すれば確かめられる。基礎2 注意~7.12 の式と一致する）。証明は、基礎2 命題~7.11（Kähler なら 2 次まで標準的な正則座標がとれる）により $\C^n$ の標準計量での計算に帰着する（基礎2 注意~7.12）。$\C^n$ では $\Delta_\dd=2\Delta_{\dbar}$ が係数ごとの計算で確かめられる（問~\ref{pr:B_flat}(d)）。
+
+\begin{thm}[Hodge 分解]\label{B:thm:hodgedec}\tC\
+$X$ をコンパクト Kähler 多様体とする。
+\[
+H^k(X,\C)\cong\bigoplus_{p+q=k}H^{p,q}_{\dbar}(X),\qquad H^{q,p}_{\dbar}(X)=\overline{H^{p,q}_{\dbar}(X)} .
+\]
+したがって $b_k=\sum_{p+q=k}h^{p,q}$、$h^{p,q}=h^{q,p}=h^{n-p,n-q}$、奇数次の Betti 数は偶数。
+\end{thm}
+\begin{proof}[Kähler 恒等式からの導出]
+$\Delta_\dd=2\Delta_{\dbar}$ により、$\Delta_\dd$ は形式の型 $(p,q)$ を保ち、調和 $k$ 形式の $(p,q)$ 成分はそれぞれ調和。よって $\cH^k_\dd=\bigoplus_{p+q=k}\cH^{p,q}_{\dbar}$。系~\ref{B:cor:hodgedR} と定理~\ref{B:thm:hodgedol} で両辺をコホモロジーと同一視する。$\Delta_\dd$ は実の作用素なので $\overline{\cH^{p,q}}=\cH^{q,p}$。$h^{p,q}=h^{n-p,n-q}$ は Serre 双対（定理~\ref{B:thm:serre}、$E=\cO$）と $\Om^p\cong\Lambda^{p,0}$ の双対 $\Lambda^{n,0}\otimes(\Lambda^{p,0})^*\cong\Lambda^{n-p,0}$ による。
+\end{proof}
+
+この分解は Kähler でないと成り立たない。Hopf 曲面は $b_1=1$（奇数）なので Kähler 計量をもたない（基礎2 例~7.5）。基礎3 §7.5 の (I) のスペクトル系列（Frölicher のスペクトル系列）が $E_1$ で退化することも、ここから出る（基礎3 で予告）。複素トーラス（例~\ref{B:ex:cxT}）では $\sum_{p+q=k}\binom np\binom nq=\binom{2n}k$ がこの定理の確認になっている。$\CP^n$ では $h^{p,p}=1$（$0\le p\le n$）、ほかは $0$\tC（三種の神器2）。
+
+三種の神器2 では、この続きとして (1) 強 Lefschetz の定理（$L^k:H^{n-k}\to H^{n+k}$ は同型）、(2) Bochner--Kodaira--Nakano の恒等式（$\Delta_{\dbar_E}$ と $\Delta_{\partial_E}$ の差が曲率 $[iF_E,\Lambda]$ で書ける）と、そこから出る Kodaira の消滅定理 $H^q(X,K_X\otimes L)=0$（$L$ 正、$q>0$）を扱う。どちらも、この巻の「調和形式でコホモロジーを代表する」ことが出発点である。
+
+%--------------------------------------------------
+\subsection{熱核と指数}\label{B:ss:heat}
+\paragraph{固有値分解。}$\Delta$ を閉多様体上の楕円複体の Laplacian（あるいは $D^*D$ の形の非負の 2 階楕円型作用素）とする。注意~\ref{B:rem:green}(1) の Green 作用素 $G$ は $L^2$ 上のコンパクトな自己随伴作用素なので、コンパクト自己随伴作用素のスペクトル定理\tC により、次が成り立つ。
+\begin{itemize}
+\item $L^2(E)$ は $\Delta$ の固有切断からなる正規直交基底 $\{\phi_j\}$ をもつ。固有切断は滑らか（楕円正則性）。
+\item 固有値 $0\le\lambda_1\le\lambda_2\le\cdots\to\infty$ は重複度有限。さらに $\lambda_j$ は $j^{2/n}$ の程度で増大し（Weyl の法則\tC）、$t>0$ なら $\sum_je^{-t\lambda_j}<\infty$。
+\end{itemize}
+\emph{熱作用素} $e^{-t\Delta}$ を $e^{-t\Delta}\phi_j=e^{-t\lambda_j}\phi_j$ で定め、$\Tr e^{-t\Delta}:=\sum_je^{-t\lambda_j}$ とおく。$u(t)=e^{-t\Delta}u_0$ は熱方程式 $\partial_tu+\Delta u=0$ の解で、$t\to\infty$ で $u_0$ の調和成分に収束する（$\lambda_j>0$ の成分は指数的に減衰する）。
+
+\begin{thm}[McKean--Singer の公式]\label{B:thm:mks}\tP\
+$D:\Gamma(E^+)\to\Gamma(E^-)$ を閉多様体上の 1 階の楕円型作用素とし、上の固有値分解を $D^*D$ と $DD^*$ について認める。すべての $t>0$ について
+\[
+\ind(D)=\Tr e^{-tD^*D}-\Tr e^{-tDD^*} .
+\]
+\end{thm}
+\begin{proof}
+$\lambda>0$ について、$V^\pm_\lambda$ を $D^*D$（$+$）、$DD^*$（$-$）の固有値 $\lambda$ の固有空間とする。$u\in V^+_\lambda$ なら $DD^*(Du)=D(D^*Du)=\lambda Du$ なので $D:V^+_\lambda\to V^-_\lambda$。同様に $D^*:V^-_\lambda\to V^+_\lambda$ で、$D^*D=\lambda$、$DD^*=\lambda$ がそれぞれの上で成り立つので、$\lambda^{-1}D^*$ が逆写像である。よって $\dim V^+_\lambda=\dim V^-_\lambda$ で、右辺の $\lambda>0$ の項は打ち消し合う。残るのは $\lambda=0$ の項 $\dim\Ker D^*D-\dim\Ker DD^*=\dim\Ker D-\dim\Ker D^*$（$\|Du\|^2=(D^*Du,u)$ による）で、これは定理~\ref{B:thm:ellfred}(c) により $\ind(D)$。
+\end{proof}
+
+右辺は $t$ によらない。$t\to\infty$ では調和な部分だけが残り、$t\to0$ では熱核の\emph{局所的な}漸近展開
+\[
+\Tr e^{-t\Delta}\sim(4\pi t)^{-n/2}\sum_{j\ge0}t^j\int_Ma_j(x)\,\vol_g\qquad(t\to0)
+\]
+が使える。$a_j(x)$ は計量・接続の曲率とその微分の多項式で、点 $x$ の近くの幾何だけで決まる\tC（Roe『Elliptic Operators, Topology and Asymptotic Methods』、Lawson--Michelsohn 第III章\tQ）。McKean--Singer の公式と合わせると、$\ind(D)$ は $t^0$ の係数、すなわち\emph{局所的な量の積分}になる。この積分を特性類として計算するのが局所指数定理（Patodi、Gilkey、Atiyah--Bott--Patodi、Getzler）で、指数定理1 の主題である。
+
+\begin{ex}[円周での確認]\label{B:ex:heatS1}
+$S^1=\R/2\pi\Z$ の $\dd+\dd^*:\Om^0\to\Om^1$ では、$\Delta$ は関数でも 1 形式（$f\,\dd\theta\leftrightarrow f$）でも $-\frac{\dd^2}{\dd\theta^2}$ で、固有値は $m^2$（$m\in\Z$）。よって $\Tr e^{-t\Delta_0}=\Tr e^{-t\Delta_1}=\sum_me^{-tm^2}$ で、差は $0=\chi(S^1)$。Poisson の和公式 $\sum_me^{-tm^2}=\sqrt{\pi/t}\sum_ke^{-\pi^2k^2/t}$\tC により、$t\to0$ で $\sum_me^{-tm^2}=\sqrt{\pi/t}+O(t^\infty)$。これは主要項 $(4\pi t)^{-1/2}\vol(S^1)=(4\pi t)^{-1/2}\cdot2\pi$ に一致する（平坦なので $a_j=0$、$j\ge1$）。$S^2$ での確認は問~\ref{pr:B_mks}。
+\end{ex}
+
+%--------------------------------------------------
+\subsection{境界・非コンパクトと、統合論文の指数予想}\label{B:ss:bdry}
+§\ref{B:ss:noncpt} で見たように、コンパクトでない多様体や境界のある多様体では、楕円型作用素は一般に Fredholm でない。Fredholm 性を回復する方法は大きく 2 つある。
+
+\paragraph{(1) 境界条件（Atiyah--Patodi--Singer）。}$M$ を境界つきのコンパクト多様体、境界の近くで $D=\sigma(\partial_u+A)$（$u$ は境界からの距離、$A$ は境界 $\partial M$ 上の自己随伴な楕円型作用素）の形の作用素を考える。境界条件なしでは核が無限次元になる。Dirac 作用素には局所的な（各点の）境界条件で楕円型になるものがないことが多く、APS は\emph{大域的な}境界条件「境界値の $A$ の非負の固有値に対応する成分が $0$」を課した。このとき $D$ は Fredholm で
+\[
+\ind(D)=\int_M\alpha_0-\frac{h+\eta_A(0)}2,\qquad h=\dim\Ker A
+\]
+となる\tC（Atiyah--Patodi--Singer、1975）。$\alpha_0$ は熱核の展開から来る局所的な密度、$\eta_A(0)$ は $A$ の固有値の符号の非対称性を測る $\eta$ 不変量で、境界からの\emph{大域的な}寄与である。
+
+\paragraph{(2) 重みと指数根（b 計算）。}境界を無限遠に引き延ばす（円筒端 $(-\infty,0]\times Y$ をもつ多様体とみる）か、境界の定義関数 $x$ を使って $x\partial_x$、$\partial_{y^j}$ で生成される作用素（Melrose の b 計算）を考える。模型は次の作用素である。
+
+\begin{ex}[模型：$x\partial_x-r$]\label{B:ex:bmodel}\tP\
+$(0,\infty)$ 上の作用素 $P_r:=x\partial_x-r$（$r\in\R$）を、重み付きの空間 $L^2_\delta:=x^\delta L^2\bigl((0,\infty),\frac{\dd x}x\bigr)$ の間で考える（$H^1_\delta$ も同様に $x\partial_x$ で微分を測る）。$t=\log x$ とおくと $\frac{\dd x}x=\dd t$、$x\partial_x=\partial_t$ で、$u=e^{\delta t}v$ と書くと
+\[
+P_ru=e^{\delta t}\bigl(\partial_t+(\delta-r)\bigr)v .
+\]
+§\ref{B:ss:noncpt} により、$\partial_t+a$ は $a\ne0$ なら $H^1(\R)\to L^2(\R)$ の同型、$a=0$ なら Fredholm でない。よって $P_r:H^1_\delta\to L^2_\delta$ は \emph{$\delta\ne r$ なら同型、$\delta=r$ なら Fredholm でない}（問~\ref{pr:B_bmodel}）。$r$ は形式的な解 $x^r$（$P_rx^r=0$）の冪で、\emph{指数根}（indicial root）という。
+\end{ex}
+
+一般に、b 型の楕円型作用素は「重み $\delta$ が指数根と一致しない」とき Fredholm で、$\delta$ が指数根をまたぐと指数が（その指数根に属する解の空間の次元だけ）跳ぶ\tC（Melrose『The Atiyah--Patodi--Singer Index Theorem』、Lockhart--McOwen\tQ）。図~\ref{B:fig:weights} はこの様子の模式図である。§\ref{B:ss:noncpt} の命題~\ref{B:prop:line} で $a_\pm$ の符号が指数を決めたのは、この現象の 1 次元版である。指数定理3 で、APS の公式と b 計算を扱う。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=1cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (-0.3,0)--(8.4,0) node[right]{$\delta$};
+\foreach \x/\l in {2/r_1,4.6/r_2,6.4/r_3} {
+  \draw[red!70!black,thick] (\x,-0.15)--(\x,0.15);
+  \node[red!70!black,below=3pt] at (\x,-0.15) {$\l$};
+}
+\draw[blue!60!black,very thick] (0,0.9)--(1.85,0.9);
+\draw[blue!60!black,very thick] (2.15,1.6)--(4.45,1.6);
+\draw[blue!60!black,very thick] (4.75,2.2)--(6.25,2.2);
+\draw[blue!60!black,very thick] (6.55,2.9)--(8.1,2.9);
+\node[blue!60!black,above] at (0.9,0.9) {$\ind_\delta$};
+\draw[gray,dashed] (2,0.2)--(2,3.3);
+\draw[gray,dashed] (4.6,0.2)--(4.6,3.3);
+\draw[gray,dashed] (6.4,0.2)--(6.4,3.3);
+\node[anchor=west,align=left,font=\footnotesize] at (8.5,1.6) {指数根では\\Fredholm でない\\（破線）};
+\end{tikzpicture}
+\caption{重み $\delta$ と指数の関係（模式図）。指数根 $r_1,r_2,r_3$（赤）以外の $\delta$ で Fredholm になり、指数（青）は指数根の間で一定、指数根をまたぐと跳ぶ。跳びの大きさと向きは作用素と規約による。}
+\label{B:fig:weights}
+\end{figure}
+
+\paragraph{統合論文の指数予想（一般化幾何4 への予告）。}研究ノート「統合論文」（v1、査読なし）§10.4 の予想 94（指数予想）は、この枠組みで定式化された\emph{予想}であり、証明されていない。以下は統合論文の記述の要約である（記号はそちらに従う）。
+\begin{itemize}
+\item \emph{設定。}$X$ はコンパクト複素多様体（$\dim_\C X=n$）、$\sigma$ は対数シンプレクティックな正則 Poisson 構造で、退化因子 $D$ は正規交差（SNC）、$U=X\setminus D$。$L$ は Poisson 加群で、$D$ の各成分 $D_i$ に沿った留数 $r_i$ をもつ。$U$ 上の複体 $D_L=(\Lambda^\bullet T\otimes L,\ \dbar+[\sigma,\cdot\,])$ を、$A=T_X(-\log D)$ から決まる、留数を重みとする重み付き Sobolev 空間の上の閉作用素とみる。
+\item \emph{なぜ楕円性だけでは足りないか。}$A$ の意味での主シンボルは可逆（統合論文の補題 12 と局所計算）なので、Fredholm 性が崩れるのは境界 $D$ での指数根からである。$D$ の滑らかな点での局所模型は $\nabla z^k=(k-r)z^k\dd z/z$ で、指数根は $k=r$、これは $r\in\Z$ のときに限り存在する。例~\ref{B:ex:bmodel} の $x\partial_x-r$ と同じ形である。
+\item \emph{予想の内容。}(I1) すべての $r_i\notin\Z$ のとき、またそのときに限り Fredholm。(I2) Fredholm のとき、指数（交代和）は $\chi(U)+(-1)^n\#D(n)=(-1)^n\chi(X)$（$\#D(n)$ は $D$ の $n$ 重点の個数）。(I3) $r_i\in\Z$ のとき、2 つの閉拡大の核・余核の差が境界のコホモロジーで与えられる（APS 型の壁越え）。(I4) 次数ごとの精密化。
+\item \emph{証明済みの部分。}(I2) の値そのものは、コンパクトな $X$ 上の超コホモロジーの Euler 標数として統合論文の定理 22・定理 25 で証明されている（定理 22 の証明は、各項の層コホモロジーの有限次元性（この巻の系~\ref{B:cor:finite} の型の結果）と、切り捨てによる帰納法と HRR による）。統合論文 §3.2 の定理 18（Serre 型の双対性）の証明では、Dolbeault 模型の全複体が楕円複体であること（主シンボルの計算）を確かめ、楕円複体の Hodge 理論と楕円正則性から有限次元性と双対性を導いている（この巻の定理~\ref{B:thm:hodge}・定理~\ref{B:thm:serre} と同じ型の議論）。
+\end{itemize}
+要するに、コンパクトな $X$ の上では「楕円複体なので有限次元（この巻の §6 の範囲）、Euler 標数は位相的（HRR による）」が証明済みで、非コンパクトな $U$ の上での Fredholm 理論と指数公式（§\ref{B:ss:noncpt} とこの小節の範囲）が予想として残っている。予想 94 の正確な主張と、証明に必要なこと（複素 Lie 亜群上の Fredholm 理論など）は統合論文 §10.4 を参照。
+
+%--------------------------------------------------
+\subsection{ゲージ理論の変形複体（予告）}\label{B:ss:gauge}
+$M$ を向きづけられた閉 Riemann 4 次元多様体、$E\to M$ を $\SU(2)$ 構造をもつ階数 2 の Hermite ベクトル束、$\mathfrak g_E$ をその随伴束（トレース $0$ の歪 Hermite 自己準同型の束）、$A$ を\emph{反自己双対}（ASD）接続（$F_A^+=0$。基礎1 §6.6 の自己双対分解）とする。注意~\ref{A:rem:deform} で予告した複体
+\[
+0\to\Om^0(\mathfrak g_E)\xrightarrow{\ \dd_A\ }\Om^1(\mathfrak g_E)\xrightarrow{\ \dd_A^+\ }\Om^+(\mathfrak g_E)\to0
+\]
+を考える。$\dd_A^+\dd_A=[F_A^+,\cdot\,]=0$ なので複体であり、主シンボルの列が $\xi\ne0$ で完全であることは §3 の問~\ref{pr:A_koszul}(c) で確かめた（係数 $\mathfrak g_E$ は各点で $\otimes\mathfrak g$ がつくだけ）。よって楕円複体で、定理~\ref{B:thm:hodge} により $H^0,H^1,H^2$ は有限次元である。
+\begin{itemize}
+\item $H^0$：$A$ の安定化部分群の Lie 環（既約な $A$ なら $0$）。
+\item $H^1$：ASD 接続のモジュライ空間の、$[A]$ での（Zariski）接空間。
+\item $H^2$：変形の障害。$H^0=H^2=0$ なら、モジュライ空間は $[A]$ の近くで次元 $\dim H^1$ の多様体。
+\end{itemize}
+指数は Atiyah--Singer の指数定理で計算でき、インスタントン数 $\kappa=c_2(E)[M]$（作用素の階数 $k$ と区別して $\kappa$ と書く）として
+\[
+-\bigl(\dim H^0-\dim H^1+\dim H^2\bigr)=8\kappa-3(1-b_1+b^+)
+\]
+となる\tC（Atiyah--Hitchin--Singer、1978。Donaldson--Kronheimer『The Geometry of Four-Manifolds』第4章\tQ）。$b^+$ は交叉形式の正の固有空間の次元。$M$ が $S^4$ で $\kappa=1$ なら $8-3=5$ で、1-インスタントンのモジュライ空間（中心と大きさ）の次元 5 と一致する。ゲージ理論の巻では、この変形複体の Hodge 理論（定理~\ref{B:thm:hodge}）と Fredholm 性（定理~\ref{B:thm:ellfred}）を、非線形な方程式の陰関数定理と組み合わせて使う。
+
+\subsection*{§7 のつまずきやすい点}
+\begin{itemize}
+\item \emph{$\Delta_\dd=2\Delta_{\dbar}$ は Kähler でしか成り立たない。}一般の Hermite 計量では $\Delta_\dd$ は型を保たず、$H^k$ は $H^{p,q}$ の直和に分かれない（Hopf 曲面）。それでも $H^{p,q}_{\dbar}$ の有限次元性と Serre 双対（§6）は Kähler でなくても成り立つ。
+\item \emph{McKean--Singer の公式で消えるのは $0$ でない固有値だけ。}各 $\Tr e^{-tD^*D}$ は $t$ に依存し、$t\to0$ で発散する（$\sim t^{-n/2}$）。差だけが $t$ によらない。
+\item \emph{予想と定理の区別。}統合論文の予想 94 は未証明。証明済みなのは、コンパクトな $X$ 上の超コホモロジーの Euler 標数の値（定理 22・25）と、双対性（定理 18）である。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§7 の要点}
+\begin{itemize}
+\item Kähler：$[\Lambda,\dbar]=-i\partial^*$ から $\Delta_\dd=2\Delta_{\dbar}$。$H^k=\bigoplus H^{p,q}$、$h^{p,q}=h^{q,p}=h^{n-p,n-q}$、$b_{\mathrm{odd}}$ は偶数（\mbox{【文献】}）。
+\item McKean--Singer：$\ind(D)=\Tr e^{-tD^*D}-\Tr e^{-tDD^*}$。$t\to0$ の局所展開から指数は局所的な密度の積分（指数定理1）。
+\item 境界：APS の大域的境界条件で Fredholm、$\eta$ 不変量が現れる。b 計算：重み $\delta$ が指数根でなければ Fredholm、指数根をまたぐと指数が跳ぶ（指数定理3）。
+\item 統合論文の予想 94：$r_i\notin\Z$ $\iff$ Fredholm、指数 $=(-1)^n\chi(X)$ など。\emph{予想}（一般化幾何4）。
+\item ASD 接続の変形複体 $\Om^0\to\Om^1\to\Om^+$（係数 $\mathfrak g_E$）は楕円複体。モジュライ空間の次元は $8\kappa-3(1-b_1+b^+)$（$\kappa$ はインスタントン数。\mbox{【文献】}）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§7 の問題}
+\begin{probl}{★標準}{B_mks}
+(a) 定理~\ref{B:thm:mks} の証明で、$\lambda>0$ について $D:V^+_\lambda\to V^-_\lambda$ が同型であることを、逆写像を書いて確かめよ。(b) $S^2$（丸い計量）の $\dd+\dd^*:\Om^{\mathrm{ev}}\to\Om^{\mathrm{odd}}$ について、$\Delta_2$ の固有値は $\star$ により $\Delta_0$ の固有値と同じであることを示せ。(a) を使って $\Delta_1$ の $0$ でない固有値とその重複度を求め、$\Tr e^{-t\Delta_0}+\Tr e^{-t\Delta_2}-\Tr e^{-t\Delta_1}=2$ を確かめよ（$\Delta_0$ の固有値は $\ell(\ell+1)$、重複度 $2\ell+1$）。(c) $S^1$ で $\Tr e^{-t\Delta_0}-\sqrt{\pi/t}\to0$（$t\to0$）を、例~\ref{B:ex:heatS1} の Poisson の和公式を認めて示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_bmodel}
+例~\ref{B:ex:bmodel} の $P_r=x\partial_x-r$ について、(a) $t=\log x$ で $L^2\bigl((0,\infty),\frac{\dd x}x\bigr)\cong L^2(\R,\dd t)$、$x\partial_x=\partial_t$ を確かめよ。(b) $P_r(e^{\delta t}v)=e^{\delta t}(\partial_t+\delta-r)v$ を示せ。(c) $\delta\ne r$ のとき $P_r:H^1_\delta\to L^2_\delta$ が同型であることを、§\ref{B:ss:noncpt} の結果から導け。また $\delta=r$ のとき Fredholm でないことを示せ。(d) 形式的な解 $x^r$ は、どの $L^2_\delta$ にも入らないことを確かめよ。
+\end{probl}
+
+\begin{probl}{基本}{B_diamond}
+$X$ をコンパクト Kähler 曲面（$n=2$）とし、$q:=h^{1,0}$、$p_g:=h^{2,0}$、$h:=h^{1,1}$ とおく。(a) 定理~\ref{B:thm:hodgedec} の対称性を使って Hodge 数の菱形を $q,p_g,h$ で書き、$b_0,\dots,b_4$ と $\chi(X)$ を求めよ。(b) K3 曲面（$q=0$、$p_g=1$、$h=20$）で $b_2=22$、$\chi=24$ を確かめよ。(c) 2 次元複素トーラスで例~\ref{B:ex:cxT} の $h^{p,q}$ と (a) が整合することを確かめよ。(d) $\chi(X,\cO)=1-q+p_g$ を示せ（Serre 双対 $h^2(\cO)=h^0(K)=p_g$ を使う）。
+\end{probl}
+
+\Needspace*{20\baselineskip}
+\subsection*{§5〜§7 の公式集}
+\begin{keybox}{§5〜§7 の要点（後の巻で使う式）}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{12.0cm}@{}}
+Fredholm & $\dim\Ker T,\ \dim\Coker T<\infty$。$\ind(T)=\dim\Ker T-\dim\Ker T^*$、$\ind(T^*)=-\ind(T)$（補題~\ref{B:lem:closed}） \\
+Atkinson・安定性 & Fredholm $\iff$ パラメトリクスをもつ。$\ind$ は小さい摂動・コンパクト摂動・ホモトピーで不変（定理~\ref{B:thm:stab}） \\
+例 & $\ind(S)=-1$、$\ind(T_f)=-\wind(f)$、$\ind(\frac{\dd}{\dd\theta}+a)=0$。$\R$ 上の $\frac{\dd}{\dd x}$ は Fredholm でない \\
+楕円作用素 & $P:H^{s+k}\to H^s$ は Fredholm、$\Coker P\cong\Ker P^*$（滑らか）。$\ind(P)$ は $s$ によらず $\sigma_P$ のホモトピー類で決まる（定理~\ref{B:thm:ellfred}） \\
+Hodge 分解 & $\Gamma(E_k)=\cH^k\oplus\Ran d\oplus\Ran d^*$、$\cH^k=\Ker d\cap\Ker d^*\cong H^k(E_\bullet)$（定理~\ref{B:thm:hodge}） \\
+de Rham & $\cH^k(M)\cong H^k_{\dR}(M)$、Poincaré 双対 $\int\alpha\wedge\beta$、$b_k=b_{n-k}$ \\
+Dolbeault・Serre & $\cH^{p,q}(E)\cong H^q(X,\Om^p(E))$ は有限次元。$\dbar^*=-\bar\star\dbar\bar\star$。$H^q(X,E)\cong H^{n-q}(X,K_X\otimes E^*)^*$ \\
+Euler 標数 & $\chi(M)=\ind(\dd+\dd^*)$、$\chi(X,E)=\ind(\dbar_E+\dbar_E^*)$、$\chi(K_X\otimes E^*)=(-1)^n\chi(E)$ \\
+例 & 複素トーラス $h^{p,q}=\binom np\binom nq$。$\CP^1$：$h^1(\cO(k))=h^0(\cO(-2-k))$、$\chi(\cO(k))=k+1$ \\
+Kähler & $\Delta_\dd=2\Delta_{\dbar}$、$H^k=\bigoplus_{p+q=k}H^{p,q}$、$h^{p,q}=h^{q,p}$（\mbox{【文献】}） \\
+熱核 & $\ind(D)=\Tr e^{-tD^*D}-\Tr e^{-tDD^*}$、$\Tr e^{-t\Delta}\sim(4\pi t)^{-n/2}\sum_jt^j\int a_j$ \\
+非コンパクト & 模型 $x\partial_x-r$ は重み $\delta\ne r$ で同型、$\delta=r$ で Fredholm でない。統合論文の予想 94 は\emph{予想} \\
+\end{tabular}
+\end{keybox}

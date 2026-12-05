@@ -1,0 +1,975 @@
+%==================================================
+% 基礎 第4巻　担当 A：§1〜§4
+%==================================================
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{動機と見取り図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item トーラス上の Hodge の定理（基礎1 定理 6.17）は、Fourier 係数を $|m|^2$ で割るだけで証明できた。そこでは (i) $\Delta u=f$ が解ける、(ii) 解が滑らか、(iii) 調和形式が有限次元、の 3 つが同時に見えていた。
+\item 一般の閉多様体には Fourier 級数がない。「シンボルで割る」ことを、\emph{楕円評価}と\emph{楕円正則性}（§4）、\emph{Rellich の補題}（§2）、\emph{Fredholm 性}（§5）で置き換える。
+\item この巻の流れは「§2 Sobolev 空間 → §3 楕円性 → §4 評価と正則性 → §5 Fredholm → §6 Hodge 理論 → §7 橋渡し」である。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{トーラスで何が起きていたか}\label{A:ss:torusrecall}
+基礎1 §6.5 では、平坦トーラス $T^n=\R^n/(2\pi\Z)^n$ の上で Hodge の定理を完全に証明した。復習しておく。関数 $f\in\Cinf(T^n)$ を Fourier 級数
+\[
+f=\sum_{m\in\Z^n}\hat f(m)\,e^{im\cdot x},\qquad m\cdot x=m_jx^j
+\]
+に展開する（$m=(m_1,\dots,m_n)$ は余接ベクトルの成分なので下付き。規約は §\ref{A:ss:fourier}）。Laplacian $\Delta=-\sum_j\partial_j^2$（基礎1 の符号。正値）は $e^{im\cdot x}$ に $|m|^2=\sum_jm_j^2$ を掛ける（基礎1 補題 6.16）。したがって方程式
+\begin{equation}\label{A:eq:model}
+\Delta u=f
+\end{equation}
+は、各 $m$ ごとの方程式 $|m|^2\hat u(m)=\hat f(m)$ に分かれる。ここから次の 3 つが読みとれる。
+\begin{enumerate}[label=(\roman*)]
+\item \emph{解ける条件。}$m=0$ では左辺が $0$ なので、$\hat f(0)=0$（すなわち $\int_{T^n}f\,\dd x=0$）が必要。これが満たされれば $\hat u(m)=\hat f(m)/|m|^2$（$m\ne0$）で解が作れる。
+\item \emph{滑らかさ。}$f$ が滑らかなら $\hat f(m)$ は急減少（任意の $N$ で $|m|^N|\hat f(m)|$ が有界）で、$|m|^{-2}$ を掛けても急減少のままなので、$u$ も滑らか。むしろ $u$ のほうが「微分 2 回分」減衰が速い。
+\item \emph{有限次元性。}$\Delta u=0$ の解は $\hat u(m)=0$（$m\ne0$）、すなわち定数だけ。核は $1$ 次元。
+\end{enumerate}
+形式の場合も同じで、$k$ 形式の調和形式は定数係数の形式で、$\binom nk$ 次元だった（基礎1 定理 6.17）。
+
+\begin{ex}[$S^1$ 上の $-u''=f$]\label{A:ex:S1}
+$n=1$、$f(x)=\cos x+4\sin 2x$ とする。$\hat f(0)=0$ なので解けて、$u=\cos x+\sin2x+c$（$c$ は定数）。実際 $-u''=\cos x+4\sin2x$。$f=1+\cos x$ なら $\int_0^{2\pi}f\,\dd x=2\pi\ne0$ で、滑らかな周期解はない（$-u''$ の積分は $-[u']_0^{2\pi}=0$ だから）。
+\end{ex}
+
+\subsection{一般の閉多様体で何が足りないか}\label{A:ss:whatneeded}
+基礎1 定理 6.13 で主張だけ述べた Hodge の定理は、向きづけられた閉 Riemann 多様体 $(M,g)$ について
+\[
+\Om^k(M)=\cH^k(M)\oplus\dd\,\Om^{k-1}(M)\oplus\dstar\Om^{k+1}(M),\qquad\dim\cH^k(M)<\infty
+\]
+（$\cH^k=\Ker\Delta$、$\dstar$ は基礎1 の $\delta$）を主張していた。基礎1 で見たとおり、分解さえあれば $\cH^k\cong H^k_{\dR}(M)$ はすぐ出る。問題は分解そのもので、それは本質的に次の 3 つの主張に帰着する（§6 で正確に述べる）。
+\begin{enumerate}[label=(\alph*)]
+\item $\cH^k$ は有限次元。
+\item $f\perp\cH^k$（$L^2$ 直交）なら $\Delta u=f$ に解 $u$ がある。
+\item その解 $u$ は滑らか。
+\end{enumerate}
+トーラスでは (a)(b)(c) はそれぞれ (iii)(i)(ii) で、どれも「Fourier 係数をシンボル $|m|^2$ で割る」ことから出た。一般の $M$ では Fourier 級数がないので、次のように置き換える。
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+& トーラス（Fourier） & 一般の閉多様体 \\
+\midrule
+微分の測り方 & $\hat u(m)$ の減衰の速さ & Sobolev ノルム $\|u\|_s$（§\ref{A:sec2}） \\
+「割れる」こと & $|m|\to\infty$ で $|m|^2\ne0$ & 主シンボルが可逆（楕円性、§\ref{A:sec3}） \\
+(c) 滑らかさ & $|m|^{-2}$ を掛けても急減少 & 楕円正則性（§\ref{A:ss:constreg}、§\ref{A:ss:freeze}） \\
+(a) 有限次元 & 核は $m=0$ の成分だけ & 楕円評価＋Rellich の補題（§\ref{A:sec4}、§\ref{A:ss:rellich}、§5） \\
+(b) 解ける & $m\ne0$ で割る & 像が閉で余次元有限（Fredholm、§5） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{なぜ Sobolev 空間か。}解を作るには「近似解の列の極限」をとる必要があり、極限をとれる空間（完備な空間）で考えたい。$\Cinf(M)$ は Banach 空間でない。そこで「$s$ 回微分が $L^2$ に入る」ことを測るノルム $\|u\|_s$ を使う。$L^2$ を基にすると、トーラスでは Parseval の等式でノルムが Fourier 係数で書け、一般の多様体でも部分積分がそのまま使え、しかも Hilbert 空間になる。$s$ を実数にまで広げておくと、「$P$ は $s$ を $k$ だけ下げる」「正則性は $s$ を $k$ だけ上げる」という勘定が見通しよくなる。
+
+\paragraph{評価がなぜ効くか（一言で）。}§4 で示す楕円評価
+\[
+\|u\|_{s+k}\le C\bigl(\|Pu\|_s+\|u\|_s\bigr)
+\]
+は「$Pu$ が小さければ、$u$ は $k$ 回分の微分まで含めて小さい（$u$ 自身の大きさを除いて）」という意味である。核 $\Ker P$ の上では右辺が $C\|u\|_s$ になり、$\Ker P$ の単位球は $H^{s+k}$ で有界、したがって Rellich の補題で $H^s$ の中でコンパクトになる。単位球がコンパクトなノルム空間は有限次元なので、$\Ker P$ は有限次元である（§5）。
+
+\subsection{巻全体の地図}\label{A:ss:map}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,thick,align=center,font=\small,inner sep=4pt,text width=3.05cm,fill=white},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box,draw=blue!60!black] (S2) at (0,1.05) {§2 Sobolev 空間\\埋め込み・Rellich};
+\node[box,draw=blue!60!black] (S3) at (0,-1.05) {§3 シンボル\\楕円性・楕円複体};
+\node[box,draw=blue!60!black] (S4) at (4.15,0) {§4 楕円評価\\と正則性};
+\node[box,draw=red!60!black] (S5) at (8.3,0) {§5 Fredholm\\作用素と指数};
+\node[box,draw=red!60!black] (S6) at (12.45,0) {§6 Hodge 理論\\de Rham・Dolbeault};
+\node[box,draw=red!60!black] (S7) at (12.45,-2.1) {§7 橋渡しと展望};
+\draw[arr] (S2.east) -- (S4.north west);
+\draw[arr] (S3.east) -- (S4.south west);
+\draw[arr] (S4) -- node[above,font=\scriptsize]{評価} (S5);
+\draw[arr] (S5) -- node[above,font=\scriptsize]{指数} (S6);
+\draw[arr] (S6) -- (S7);
+\draw[arr,dashed] (S2.north) -- ++(0,0.45) -| node[pos=0.25,above,font=\scriptsize]{Rellich（コンパクト性）} (S5.north);
+\draw[arr,dashed] (S3.south) |- node[pos=0.75,below,font=\scriptsize]{楕円複体} (S7.west);
+\end{tikzpicture}
+\caption{この巻の地図。青は道具を用意する部分（§2--§4）、赤はそれを使う部分（§5--§7）。実線は主な依存、破線は特定の結果だけを使う依存（§5 で Rellich の補題、§7 の予告で楕円複体の例）。}
+\label{A:fig:map}
+\end{figure}
+
+図~\ref{A:fig:map} のとおり、§2--§4 は道具、§5--§7 がその使い道である。§2 と §4 の証明はすべてトーラスの上で Fourier 級数を使って完全に行い、一般の閉多様体・変数係数の場合は「係数を止める（凍結）」と「1 の分割」で局所的にトーラスの場合へ帰着させる骨格を述べ、細部は出典に譲る（§\ref{A:ss:HsM}、§\ref{A:ss:freeze}）。擬微分作用素の一般論には立ち入らない。
+
+\Needspace*{6\baselineskip}
+\paragraph{この巻の結果が使われる場所。}
+\begin{itemize}[itemsep=1pt]
+\item 三種の神器2：Kähler 多様体の Hodge 分解 $H^k=\bigoplus_{p+q=k}H^{p,q}$ と Kodaira 消滅定理（§6 の Dolbeault の Hodge 理論、§7）。
+\item 三種の神器1・3：Riemann--Roch。そこでは $\chi(X,E)=\sum_q(-1)^qh^q(X,E)$ が有限で意味をもつこと（§6）を使う。
+\item 指数定理1：楕円作用素の指数 $\ind(P)$ とその不変性（§5）、Atiyah--Singer の指数定理の主張に現れる主シンボル（§3）。
+\item 指数定理3：境界つき・非コンパクトの場合。コンパクト性（Rellich）が崩れると楕円性だけでは Fredholm にならない（§5、§7）。
+\item ゲージ理論：モジュライ空間の変形複体が楕円複体であること（§\ref{A:ss:ellcx}、§7）。
+\item 一般化幾何4：統合論文の指数予想（非コンパクトの場合。§7 で予想として紹介する）。
+\end{itemize}
+
+\subsection*{§1 のつまずきやすい点}
+\begin{itemize}
+\item この巻の Laplacian は正値：$\Delta=\dd\dstar+\dstar\dd$、$\R^n$ では $\Delta=-\sum_j\partial_j^2$（基礎1 と同じ）。解析の本の $\sum_j\partial_j^2$ とは符号が逆。
+\item 「$\Delta u=f$ が解ける」には条件（$f\perp\Ker\Delta$）が要る。条件なしに解けるのは $\Delta+1$ のような核のない作用素だけである。
+\item 閉多様体（コンパクトで境界なし）であることが本質的に使われる。$\R^n$ や境界つきの場合は別の話になる（§5、§7）。
+\end{itemize}
+
+\subsection*{§1 の問題}
+\begin{probl}{★基本}{A_S1poisson}
+$S^1=\R/2\pi\Z$ 上で考える。(a) $f\in\Cinf(S^1)$ に対し、$-u''=f$ が滑らかな解をもつための必要十分条件は $\int_0^{2\pi}f\,\dd x=0$ であることを、Fourier 係数で示せ。解は定数の差を除いて一意であることも示せ。(b) $f(x)=\sin x+9\cos3x$ のとき解を求めよ。(c) \mbox{$|\hat f(m)|\le A\jb{m}^{-N}$}（$\jb{m}=(1+m^2)^{1/2}$）なら、$\hat u(0)=0$ と正規化した解は $|\hat u(m)|\le 2A\jb{m}^{-N-2}$ を満たすことを示せ。
+\hint{(c) $m\ne0$ なら $1+m^2\le2m^2$}
+\end{probl}
+\begin{probl}{標準}{A_dirichlet}
+$T^n$ 上の滑らかな関数 $f$ で $\hat f(0)=0$ となるものを固定し、三角多項式（有限個の $e^{im\cdot x}$ の 1 次結合）$u$ に対して
+\[
+E(u)=\frac12\sum_{j=1}^n\|\partial_ju\|_{L^2}^2-\Re\,(f,u),\qquad(f,u)=\int_{T^n}f\,\bar u\,\dd x
+\]
+とおく。(a) Parseval の等式 $(v,w)=(2\pi)^n\sum_m\hat v(m)\overline{\hat w(m)}$ を使って、$E(u)$ を Fourier 係数で書け。(b) $E$ の下限が\[-\frac{(2\pi)^n}2\sum_{m\ne0}\frac{|\hat f(m)|^2}{|m|^2}\]で、$\hat u(m)$ を $\hat f(m)/|m|^2$（$m\ne0$）に近づけると $E(u)$ が下限に近づくことを示せ（Dirichlet の原理）。(c) 下限を実現する係数列 $\hat u(m)=\hat f(m)/|m|^2$ は一般に有限個で終わらない（三角多項式でない）。$f$ が 2 乗可積分なだけでも $\sum_m|m|^2|\hat u(m)|^2<\infty$ となることを示せ。これは §\ref{A:sec2} の $H^1$ の条件で、変分法で解を作るには三角多項式より広い空間が要ることを示している。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{トーラス上の Fourier 解析と Sobolev 空間}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item $H^s(T^n)$ は Fourier 係数の重みつき $\ell^2$ 空間：$\|u\|_s^2=\sum_m\jb{m}^{2s}|\hat u(m)|^2$。$s$ は任意の実数。$D^\alpha$ は $H^s\to H^{s-|\alpha|}$ で有界、滑らかな関数の掛け算は $H^s$ で有界。
+\item \emph{Sobolev の埋め込み}：$s>k+n/2$ なら $H^s\subset C^k$ で、とくに $\bigcap_sH^s=\Cinf$。鍵は格子点の和についての $\sum_m\jb{m}^{-2t}<\infty\iff t>n/2$ である。
+\item \emph{Rellich の補題}：$s>t$ なら包含 $H^s\hookrightarrow H^t$ はコンパクト作用素。高い周波数が「$\jb{m}^{t-s}$ 倍だけ小さく」なることから出る。
+\item \emph{双対性}：$H^{-s}$ は $H^s$ の双対空間（$L^2$ の内積で対をとる）。
+\item 閉多様体上の $H^s(M;E)$ は、座標と 1 の分割でトーラスの $H^s$ に移して定義し、同じ性質をもつ。
+\end{enumerate}
+\end{goalbox}
+
+この節では $T^n=\R^n/(2\pi\Z)^n$、$\dd x=\dd x^1\cdots\dd x^n$（Lebesgue 測度）とし、$\C^r$ に値をとる関数を考える（$r=1$ がふつうの関数。ベクトル束の切断を局所的に書いたものが $r>1$）。$\C^r$ の標準 Hermite 内積を $\langle v,w\rangle$（第1成分で線形）、ノルムを $|v|$ と書く。
+
+\subsection{Fourier 級数の復習}\label{A:ss:fourier}
+$u\in\Cinf(T^n;\C^r)$ の Fourier 係数と Fourier 級数を
+\begin{equation}\label{A:eq:fourier}
+\hat u(m)=(2\pi)^{-n}\int_{T^n}u(x)\,e^{-im\cdot x}\,\dd x\in\C^r,\qquad u(x)=\sum_{m\in\Z^n}\hat u(m)\,e^{im\cdot x}
+\end{equation}
+とする（$m\cdot x=m_jx^j$。級数の収束は命題~\ref{A:prop:smoothdecay} で確かめる）。$L^2$ 内積 $(u,v)=\int_{T^n}\langle u,v\rangle\,\dd x$ について、$e^{im\cdot x}$ は直交し $(e^{im\cdot x},e^{il\cdot x})=(2\pi)^n\delta_{ml}$ なので、\emph{Parseval の等式}
+\begin{equation}\label{A:eq:parseval}
+(u,v)=(2\pi)^n\sum_{m\in\Z^n}\langle\hat u(m),\hat v(m)\rangle
+\end{equation}
+が成り立つ。$L^2(T^n;\C^r)$ の元についても同じで、$u\mapsto\hat u$ は $L^2(T^n;\C^r)$ から 2 乗総和可能な数列の空間 $\ell^2(\Z^n;\C^r)$ への（定数 $(2\pi)^{n/2}$ 倍の）全単射等長写像である（Riesz--Fischer の定理。Folland『Introduction to PDE』第0章\tQ）。
+
+\paragraph{記号。}$D_j=-i\partial_j$（$\partial_j=\partial/\partial x^j$）とおく。$D_je^{im\cdot x}=m_je^{im\cdot x}$ となるのが利点である。多重指数 $\alpha=(\alpha_1,\dots,\alpha_n)\in\Z_{\ge0}^n$ に対し $|\alpha|=\alpha_1+\dots+\alpha_n$、
+\[
+D^\alpha=D_1^{\alpha_1}\cdots D_n^{\alpha_n},\qquad m^\alpha=m_1^{\alpha_1}\cdots m_n^{\alpha_n},\qquad\xi^\alpha=\xi_1^{\alpha_1}\cdots\xi_n^{\alpha_n}
+\]
+と書く。\emph{上付きの $\alpha$ は冪を表す記号で、テンソルの添字ではない}（$\alpha_j$ は番号を表す下付きのラベル。基礎2 §2.2 と同じ）。$|m|^2=\sum_jm_j^2$ は平坦計量 $\delta^{ij}$ による長さで、正規直交なので上下を区別せず和を明記する。最後に
+\[
+\jb{m}=(1+|m|^2)^{1/2}
+\]
+とおく。$\jb{m}\ge1$ で、$|m|$ が大きいところでは $\jb{m}\approx|m|$。$|m_j|\le|m|\le\jb{m}$ だから $|m^\alpha|\le\jb{m}^{|\alpha|}$ である。
+
+部分積分（周期的なので境界項はない）で
+\begin{equation}\label{A:eq:Dhat}
+\widehat{D^\alpha u}(m)=m^\alpha\,\hat u(m)
+\end{equation}
+となる。実際 $(2\pi)^{-n}\int(-i\partial_ju)e^{-im\cdot x}\dd x=(2\pi)^{-n}\int u\,(i\partial_j)e^{-im\cdot x}\dd x=m_j\hat u(m)$。微分は Fourier 係数の側では多項式の掛け算になる。
+
+\begin{lem}[格子点の和]\label{A:lem:latticesum}\tP\ 
+$t\in\R$ について $\displaystyle\sum_{m\in\Z^n}\jb{m}^{-2t}<\infty\iff t>\frac n2$。
+\end{lem}
+\begin{proof}
+$|m|_\infty=\max_j|m_j|$ とおくと $|m|_\infty\le|m|\le\sqrt n\,|m|_\infty$。$|m|_\infty=N\ge1$ となる $m$ の個数を $A_N$ とすると、$A_N=(2N+1)^n-(2N-1)^n$ で、$(2N-1)^{n-1}\le A_N\le2n(2N+1)^{n-1}$（平均値の定理）。$|m|_\infty=N$ の項 $\jb{m}^{-2t}$ は $(1+N^2)^{-t}$ と $(1+nN^2)^{-t}$ の間にあり、どちらも $N^{-2t}$ の定数倍で上下から挟める。したがって和は $\sum_{N\ge1}N^{n-1}N^{-2t}$ と同時に収束する。これは $2t-(n-1)>1$、すなわち $t>n/2$ と同値。
+\end{proof}
+
+\begin{prop}[滑らかさと急減少]\label{A:prop:smoothdecay}\tP\ 
+$u\in\Cinf(T^n;\C^r)$ なら $\hat u$ は\emph{急減少}（任意の $N$ に対し $\sup_m\jb{m}^N|\hat u(m)|<\infty$）である。逆に、急減少な数列 $a:\Z^n\to\C^r$ に対し、級数 $\sum_ma(m)e^{im\cdot x}$ はすべての導関数とともに一様に絶対収束し、和 $u$ は滑らかで $\hat u=a$。
+\end{prop}
+\begin{proof}
+\eqref{A:eq:Dhat} から $|m^\alpha\hat u(m)|\le(2\pi)^{-n}\int|D^\alpha u|\,\dd x\le\sup|D^\alpha u|$。$\jb{m}^{2N}=(1+\sum_jm_j^2)^N$ は $m^{2\beta}$（$|\beta|\le N$）の正の係数の 1 次結合なので、$\jb{m}^{2N}|\hat u(m)|$ は有界。逆に $a$ が急減少なら、$|m^\alpha a(m)|\le\jb{m}^{|\alpha|}|a(m)|\le C\jb{m}^{-n-1}$ となる $C$ があり、補題~\ref{A:lem:latticesum}（$t=(n+1)/2$）により $\sum_mm^\alpha a(m)e^{im\cdot x}$ は一様に絶対収束する。項別微分の定理により和は $C^{|\alpha|}$ 級で、$\alpha$ は任意だから滑らか。$\hat u=a$ は一様収束なので項別積分して $e^{im\cdot x}$ の直交性から。
+\end{proof}
+
+\subsection{Sobolev 空間 \texorpdfstring{$H^s(T^n)$}{Hs(Tn)}}\label{A:ss:Hs}
+\begin{defn}[Sobolev 空間]\label{A:def:Hs}
+$s\in\R$ とする。数列 $a:\Z^n\to\C^r$ で
+\[
+\|a\|_s^2:=\sum_{m\in\Z^n}\jb{m}^{2s}|a(m)|^2<\infty
+\]
+となるもの全体を $H^s=H^s(T^n;\C^r)$ と書き、内積を $(a,b)_s=\sum_m\jb{m}^{2s}\langle a(m),b(m)\rangle$ とする。$u\in\Cinf$ は $\hat u$ によって $H^s$ の元とみなし、$\|u\|_s:=\|\hat u\|_s$ と書く。$H^s$ の元 $a$ を\emph{形式的な Fourier 級数} $u=\sum_ma(m)e^{im\cdot x}$ とも書き、$\hat u=a$ とする。
+\end{defn}
+
+\begin{itemize}
+\item $H^s$ は重み $\jb{m}^{2s}$ つきの $\ell^2$ 空間なので Hilbert 空間（完備）である。
+\item $s=0$：$H^0=\ell^2\cong L^2(T^n;\C^r)$（Riesz--Fischer）。ただしノルムは $\|u\|_0^2=(2\pi)^{-n}\|u\|_{L^2}^2$ と正規化がずれる。定数倍は以下の評価に影響しないので、気にしなくてよい。
+\item $s\ge0$ なら $H^s\subset H^0=L^2$ で、元は $L^2$ 関数。$s<0$ の元は一般に関数ではない（たとえば $\hat u(m)=1$ はすべての $s<-n/2$ で $H^s$ に入る。問~\ref{pr:A_delta}）。この巻では $s<0$ の元は双対性（§\ref{A:ss:dual}）を通じてだけ使う。
+\item $s\le t$ なら $\jb{m}^{2s}\le\jb{m}^{2t}$ なので $\|u\|_s\le\|u\|_t$、$H^t\subset H^s$。添字が大きいほど「滑らか」。
+\item 整数 $k\ge0$ では、$\jb{m}^{2k}=(1+|m|^2)^k$ を展開して \eqref{A:eq:Dhat} と Parseval を使うと
+\begin{equation}\label{A:eq:Hkderiv}
+\|u\|_k^2=(2\pi)^{-n}\sum_{|\beta|\le k}\binom{k}{\beta}\|D^{\beta}u\|_{L^2}^2\qquad\Bigl(\binom k\beta=\frac{k!}{\beta_1!\cdots\beta_n!\,(k-|\beta|)!}\Bigr).
+\end{equation}
+とくに $\|u\|_1^2=\|u\|_0^2+\sum_j\|D_ju\|_0^2$。$H^k$ は「$k$ 階までの導関数が $L^2$」という空間である。
+\end{itemize}
+
+\begin{prop}[基本的な性質]\label{A:prop:Hsbasic}\tP\ 
+\begin{enumerate}[label=(\arabic*)]
+\item 三角多項式（有限個の $m$ を除いて $\hat u(m)=0$）は各 $H^s$ で稠密。とくに $\Cinf$ は $H^s$ で稠密。
+\item $\|D^\alpha u\|_{s-|\alpha|}\le\|u\|_s$。したがって $D^\alpha$ は $H^s\to H^{s-|\alpha|}$ の有界作用素に延びる。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) $u\in H^s$ と $R>0$ に対し、$|m|\le R$ の項だけを残した $\Pi_Ru$ をとると $\|u-\Pi_Ru\|_s^2=\sum_{|m|>R}\jb{m}^{2s}|\hat u(m)|^2\to0$（$R\to\infty$。収束級数の尾）。(2) $\jb{m}^{2(s-|\alpha|)}|m^\alpha|^2\le\jb{m}^{2s}$。延長は $\widehat{D^\alpha u}(m):=m^\alpha\hat u(m)$ で与えられる。
+\end{proof}
+
+\paragraph{掛け算。}変数係数の作用素を扱うには、滑らかな関数を掛ける操作が $H^s$ で有界であることが要る。次の 2 つの不等式を使う。
+\begin{lem}[Peetre の不等式と Young の不等式]\label{A:lem:peetre}\tP\ 
+(1) すべての $m,l\in\Z^n$（$\R^n$ でもよい）と $s\in\R$ について
+\[
+\jb{m}^s\le2^{|s|/2}\,\jb{m-l}^{|s|}\,\jb{l}^s .
+\]
+(2) $b\in\ell^1(\Z^n)$、$c\in\ell^2(\Z^n)$ に対し、$(b*c)(m)=\sum_lb(m-l)c(l)$ は $\|b*c\|_{\ell^2}\le\|b\|_{\ell^1}\|c\|_{\ell^2}$ を満たす。
+\end{lem}
+\begin{proof}
+(1) $|m|^2\le2|m-l|^2+2|l|^2$ から $1+|m|^2\le2(1+|m-l|^2)(1+|l|^2)$、すなわち
+\[
+\jb{m}\le\sqrt2\,\jb{m-l}\jb{l}.
+\]
+$s\ge0$ ならこれを $s$ 乗する。$s<0$ なら、$m$ と $l$ の役割を入れ替えた $\jb{l}\le\sqrt2\,\jb{l-m}\jb{m}$ を $|s|$ 乗して $\jb{m}^{-|s|}\le2^{|s|/2}\jb{m-l}^{|s|}\jb{l}^{-|s|}$。(2) Cauchy--Schwarz で
+\[
+|(b*c)(m)|^2\le\Bigl(\sum_l|b(m-l)|\Bigr)\Bigl(\sum_l|b(m-l)||c(l)|^2\Bigr)=\|b\|_{\ell^1}\sum_l|b(m-l)||c(l)|^2 .
+\]
+$m$ について和をとると $\|b*c\|^2\le\|b\|_{\ell^1}^2\|c\|^2$。
+\end{proof}
+
+\begin{prop}[滑らかな関数の掛け算]\label{A:prop:mult}\tP\ 
+$f\in\Cinf(T^n;M_r(\C))$（$r\times r$ 行列に値をとる滑らかな関数）と $s\in\R$ に対し
+\[
+\|fu\|_s\le2^{|s|/2}\Bigl(\sum_{l\in\Z^n}\jb{l}^{|s|}|\hat f(l)|\Bigr)\|u\|_s\qquad(u\in\Cinf(T^n;\C^r))
+\]
+（$|\hat f(l)|$ は行列の作用素ノルム）。右辺の和は $\hat f$ が急減少なので有限。したがって $u\mapsto fu$ は $H^s$ の有界作用素に延びる。
+\end{prop}
+\begin{proof}
+$e^{il\cdot x}e^{im'\cdot x}=e^{i(l+m')\cdot x}$ から $\widehat{fu}(m)=\sum_l\hat f(m-l)\hat u(l)$。Peetre の不等式で
+\[
+\jb{m}^s|\widehat{fu}(m)|\le2^{|s|/2}\sum_l\jb{m-l}^{|s|}|\hat f(m-l)|\cdot\jb{l}^s|\hat u(l)|.
+\]
+右辺は $b(l)=\jb{l}^{|s|}|\hat f(l)|$ と $c(l)=\jb{l}^s|\hat u(l)|$ の畳み込みなので、Young の不等式から結論が出る。
+\end{proof}
+$s=0$ の場合は、もっと簡単に $\|fu\|_0\le\sup|f|\cdot\|u\|_0$（各点の不等式を積分する）が成り立つ。§\ref{A:ss:freeze} ではこちらを主に使う。
+
+\begin{lem}[補間の不等式]\label{A:lem:interp}\tP\ 
+$r<t<s$、$\varepsilon>0$ とし、$C_\varepsilon=\varepsilon^{-(t-r)/(s-t)}$ とおく。このとき
+\[
+\|u\|_t\le\varepsilon\|u\|_s+C_\varepsilon\|u\|_r\qquad(u\in H^s).
+\]
+\end{lem}
+\begin{proof}
+各 $m$ で
+\[
+\jb{m}^{2t}\le\varepsilon^2\jb{m}^{2s}+C_\varepsilon^2\jb{m}^{2r}
+\]
+を示せばよい（これに $|\hat u(m)|^2$ を掛けて和をとり、$\sqrt{a^2+b^2}\le a+b$ を使う）。$\jb{m}^{s-t}\ge\varepsilon^{-1}$ なら $\jb{m}^{2t}\le\varepsilon^2\jb{m}^{2s}$。そうでなければ $\jb{m}<\varepsilon^{-1/(s-t)}$ なので
+\[
+\jb{m}^{2t}=\jb{m}^{2(t-r)}\jb{m}^{2r}\le\varepsilon^{-2(t-r)/(s-t)}\jb{m}^{2r}.\qedhere
+\]
+\end{proof}
+「中間のノルムは、高いノルムの小さな倍と低いノルムで抑えられる」。§4 で、低次の項を左辺に吸収するときに使う。
+
+\subsection{Sobolev の埋め込み}\label{A:ss:embed}
+\begin{thm}[Sobolev の埋め込み定理（トーラス）]\label{A:thm:sobolev}\tP\ 
+$k\ge0$ を整数とし、$s>k+\frac n2$ とする。$u\in H^s(T^n;\C^r)$ なら、級数 $\sum_m\hat u(m)e^{im\cdot x}$ は $k$ 階までのすべての導関数とともに一様に絶対収束し、和は $C^k$ 級の関数である。さらに定数 $C=C(n,s,k)$ があって
+\[
+\sup_{x}|D^\alpha u(x)|\le C\,\|u\|_s\qquad(|\alpha|\le k).
+\]
+\end{thm}
+\begin{proof}
+$|\alpha|\le k$ とする。Cauchy--Schwarz により
+\[
+\sum_m|m^\alpha\hat u(m)|\le\sum_m\jb{m}^{k}|\hat u(m)|=\sum_m\jb{m}^{k-s}\cdot\jb{m}^s|\hat u(m)|\le\Bigl(\sum_m\jb{m}^{-2(s-k)}\Bigr)^{1/2}\|u\|_s .
+\]
+$s-k>n/2$ なので補題~\ref{A:lem:latticesum} により右辺の和は有限。したがって $\sum_mm^\alpha\hat u(m)e^{im\cdot x}$ は（Weierstrass の M 判定法で）一様に絶対収束し、項別微分の定理により和は $C^k$ 級、その $D^\alpha$ は項別に微分した級数である。不等式は $C=(\sum_m\jb{m}^{-2(s-k)})^{1/2}$ で成り立つ。$s\ge0$ なので $u$ は $L^2$ 関数でもあり、一様収束する級数の和は $L^2$ の極限と一致する（ほとんどいたるところ）。
+\end{proof}
+
+\begin{cor}\label{A:cor:smooth}\tP\ 
+$\bigcap_{s\in\R}H^s(T^n;\C^r)=\Cinf(T^n;\C^r)$。
+\end{cor}
+\begin{proof}
+$\supset$ は命題~\ref{A:prop:smoothdecay}（急減少なら任意の $s$ で $\|u\|_s<\infty$）。$\subset$ は定理~\ref{A:thm:sobolev} をすべての $k$ に使う。
+\end{proof}
+この系が「$u\in H^s$ がすべての $s$ で成り立てば滑らか」という形で、正則性の議論の最後に毎回使われる。条件 $s>k+n/2$ の $n/2$ は落とせない（$n=1$、$k=0$ の例：問~\ref{pr:A_sobsum}(c)）。
+
+\subsection{Rellich の補題}\label{A:ss:rellich}
+\begin{defn}[コンパクト作用素]\label{A:def:compact}
+Banach 空間の間の有界線形作用素 $K:X\to Y$ が\emph{コンパクト}であるとは、$X$ の任意の有界列 $(x_j)$ について、$(Kx_j)$ が $Y$ で収束する部分列をもつことをいう。
+\end{defn}
+有限階数の有界作用素はコンパクトである（有限次元空間の有界列は収束部分列をもつ）。恒等写像 $\id:X\to X$ がコンパクトなのは $X$ が有限次元のときに限る（Riesz の定理。§5 で使う）。
+
+\begin{thm}[Rellich の補題（トーラス）]\label{A:thm:rellich}\tP\ 
+$s>t$ なら、包含
+\[
+\iota:H^s(T^n;\C^r)\to H^t(T^n;\C^r)
+\]
+はコンパクトである。
+\end{thm}
+\begin{proof}
+$(u_j)$ を $\|u_j\|_s\le1$ を満たす列とする。
+
+\emph{1. 各係数の収束。}各 $m$ について $|\hat u_j(m)|\le\jb{m}^{-s}$ なので、$(\hat u_j(m))_j$ は $\C^r$ の有界列で、収束部分列をもつ。$\Z^n$ は可算なので、$m$ を一列に並べて部分列をとり直していき、対角線論法で、すべての $m$ について $\hat u_j(m)$ が収束するような部分列（同じ記号 $u_j$ で書く）がとれる。
+
+\emph{2. 高周波は一様に小さい。}$R>0$ とする。$|m|>R$ では
+\[
+\jb{m}^{2t}=\jb{m}^{2(t-s)}\jb{m}^{2s}\le\jb{R}^{2(t-s)}\jb{m}^{2s}
+\]
+なので
+\[
+\sum_{|m|>R}\jb{m}^{2t}|\hat u_j(m)-\hat u_l(m)|^2\le\jb{R}^{2(t-s)}\|u_j-u_l\|_s^2\le4\jb{R}^{2(t-s)}.
+\]
+$t-s<0$ なので、$R$ を大きくとればこれはいくらでも小さい。
+
+\emph{3. まとめ。}$\varepsilon>0$ に対し、まず $4\jb{R}^{2(t-s)}<\varepsilon^2/2$ となる $R$ をとる。$|m|\le R$ の $m$ は有限個なので、1 により $j,l$ が十分大きければ $\sum_{|m|\le R}\jb{m}^{2t}|\hat u_j(m)-\hat u_l(m)|^2<\varepsilon^2/2$。合わせて $\|u_j-u_l\|_t<\varepsilon$。$(u_j)$ は $H^t$ の Cauchy 列で、$H^t$ は完備なので収束する。
+\end{proof}
+
+\begin{rem}[2 つの見方]\label{A:rem:rellich}
+証明の 2 は、$|m|\le R$ の成分への射影 $\Pi_R$（有限階数）について \mbox{$\|\iota-\Pi_R\|_{H^s\to H^t}\le\jb{R}^{t-s}\to0$} と言ってもよい。「コンパクト作用素は有限階数の作用素で作用素ノルム近似できる」という形である（§5）。
+コンパクト性には 2 つのことが効いている。(i) $s>t$（$s=t$ だと $e^{im\cdot x}$ の列が反例。問~\ref{pr:A_rellichfail}(a)）。(ii) 周波数 $m$ が離散的で、$|m|\le R$ が有限個しかない。これは $T^n$ がコンパクトであることの反映で、$\R^n$ では $H^s(\R^n)\to H^t(\R^n)$ はコンパクトでない（平行移動の列が反例。問~\ref{pr:A_rellichfail}(b)）。非コンパクトな多様体で楕円作用素が Fredholm にならない現象（§5、§7）の根はここにある。
+\end{rem}
+
+\subsection{双対性}\label{A:ss:dual}
+$u\in H^{-s}$、$v\in H^s$ に対し
+\[
+(u,v)_0:=\sum_m\langle\hat u(m),\hat v(m)\rangle
+\]
+とおく。滑らかな $u,v$ では $(u,v)_0=(2\pi)^{-n}(u,v)$（Parseval）。Cauchy--Schwarz により
+\begin{equation}\label{A:eq:dualCS}
+|(u,v)_0|=\Bigl|\sum_m\langle\jb{m}^{-s}\hat u(m),\jb{m}^{s}\hat v(m)\rangle\Bigr|\le\|u\|_{-s}\|v\|_s
+\end{equation}
+なので、和は絶対収束する。
+
+\begin{thm}[双対性]\label{A:thm:dual}\tP\ 
+$s\in\R$ とする。$u\in H^{-s}$ に $\ell_u(v):=(v,u)_0$ を対応させる写像 $H^{-s}\to(H^s)^*$ は、共役線形な全単射等長写像である。とくに
+\[
+\|u\|_{-s}=\sup_{0\ne v\in\Cinf}\frac{|(v,u)_0|}{\|v\|_s}.
+\]
+\end{thm}
+\begin{proof}
+\eqref{A:eq:dualCS} から $\|\ell_u\|\le\|u\|_{-s}$。逆向きは $\hat v(m)=\jb{m}^{-2s}\hat u(m)$ とおくと $\|v\|_s=\|u\|_{-s}$、$(v,u)_0=\|u\|_{-s}^2$ となるので等号（$\hat u$ が有限個で切れていなければ、$|m|\le R$ に切ってから $R\to\infty$。これで $v$ を三角多項式にとれ、上限は $\Cinf$ の元でとれる）。全射：$\ell\in(H^s)^*$ に Riesz の表現定理を使うと、$w\in H^s$ で $\ell(v)=(v,w)_s$ となるものがある。$\hat u(m)=\jb{m}^{2s}\hat w(m)$ とおけば $\|u\|_{-s}=\|w\|_s<\infty$ で、$(v,u)_0=\sum\langle\hat v,\jb{m}^{2s}\hat w\rangle=(v,w)_s=\ell(v)$。
+\end{proof}
+この定理は、$H^{-s}$ のノルムを「滑らかな試験関数との対の大きさ」で測れることを言っている。たとえば $\|D_ju\|_{-1}\le\|u\|_0$、$\|f\|_{-1}\le\|f\|_0$ などは定義からすぐだが、変数係数の作用素 $P$ について $\|Pu\|_{-1}$ を評価するときは、$(Pu,v)_0=(u,P^*v)_0$（§\ref{A:ss:adjoint}）と組み合わせて使う。
+
+\subsection{閉多様体上の Sobolev 空間}\label{A:ss:HsM}
+$M$ を $n$ 次元の閉多様体、$E\to M$ を階数 $r$ の複素ベクトル束とする。トーラスの $H^s$ を、座標と 1 の分割で $M$ に移す。
+
+\paragraph{定義。}$M$ の有限個の座標近傍 $(U_a,\phi_a)$（$a=1,\dots,L$）で、$\phi_a(U_a)\subset(-\pi,\pi)^n$ かつ $E|_{U_a}$ が自明化されているものをとる。$\{U_a\}$ に従属する 1 の分割 $\{\rho_a\}$ を、$\supp\,\rho_a$ が $U_a$ のコンパクト部分集合になるようにとる（基礎1 定理 2.29）。$u\in\Gamma(E)$ に対し、$(\rho_au)\circ\phi_a^{-1}$ は $(-\pi,\pi)^n$ の中にコンパクトな台をもつ $\C^r$ 値の滑らかな関数なので、外側を $0$ で延ばし、$2\pi$ 周期的に延ばして $T^n$ 上の関数 $u_a\in\Cinf(T^n;\C^r)$ とみなせる。そこで
+\begin{equation}\label{A:eq:HsM}
+\|u\|_s^2:=\sum_{a=1}^L\|u_a\|_s^2
+\end{equation}
+とおき、$\Gamma(E)$ のこのノルムによる完備化を $H^s(M;E)$ と書く。
+
+\begin{thm}[閉多様体上の Sobolev 空間]\label{A:thm:HsM}\tC\ 
+\begin{enumerate}[label=(\arabic*)]
+\item 座標近傍・自明化・1 の分割のとり方を変えても、ノルム \eqref{A:eq:HsM} は同値なノルムに変わるだけである。したがって $H^s(M;E)$ は位相ベクトル空間として well-defined。
+\item $E$ の計量と接続 $\nabla$、$M$ の Riemann 計量を固定する。整数 $k\ge0$ について、$\|u\|_k^2$ は $\sum_{j=0}^k\|\nabla^ju\|_{L^2}^2$ と同値。とくに $H^0(M;E)=L^2(M;E)$（ノルムは同値）、$\|u\|_1^2$ は $\|u\|_{L^2}^2+\|\nabla u\|_{L^2}^2$ と同値。
+\item （Sobolev の埋め込み）$s>k+n/2$ なら $H^s(M;E)\subset C^k(M;E)$。また、すべての $s$ についての共通部分は滑らかな切断の空間：$\bigcap_sH^s(M;E)=\Gamma(E)$。
+\item （Rellich の補題）$s>t$ なら包含 $H^s(M;E)\to H^t(M;E)$ はコンパクト。
+\item （双対性）$E$ の Hermite 計量と $M$ の体積形式で $L^2$ 内積 $(u,v)=\int_M\langle u,v\rangle\vol$ をとると、$|(u,v)|\le C\|u\|_{-s}\|v\|_s$ で、$(u,v)$ は $H^{-s}(M;E)\cong(H^s(M;E))^*$（共役線形）を与える。
+\item （微分作用素の有界性）階数 $k$ の微分作用素 $P:\Gamma(E)\to\Gamma(F)$（§\ref{A:ss:diffop}）は、すべての $s$ で有界作用素 $H^{s+k}(M;E)\to H^s(M;F)$ に延びる。
+\end{enumerate}
+\end{thm}
+\src{Warner『Foundations of Differentiable Manifolds and Lie Groups』第6章（トーラスに移して定義する方法はこの本による）、Wells『Differential Analysis on Complex Manifolds』第IV章、Lawson--Michelsohn『Spin Geometry』第III章。}
+
+どれもトーラスの場合（定理~\ref{A:thm:sobolev}、定理~\ref{A:thm:rellich}、定理~\ref{A:thm:dual}、命題~\ref{A:prop:Hsbasic}、命題~\ref{A:prop:mult}）に帰着させて示す。たとえば (3)(4) は定義からほぼすぐ出る：$u\mapsto(u_a)_a$ は $H^s(M;E)$ を $\bigoplus_aH^s(T^n;\C^r)$ へ等長に写すので、(4) では $H^s$ の有界列の各 $u_a$ にトーラスの Rellich を使い、部分列を $L$ 回とり直せば、\eqref{A:eq:HsM} で $H^t$ の Cauchy 列になる。(3) は $u=\sum_a\rho_au$ と各 $u_a$ に定理~\ref{A:thm:sobolev} を使う。(1) と (6) には、命題~\ref{A:prop:mult} と、座標変換（微分同相）で $H^s$ が保たれること（整数 $s\ge0$ なら合成関数の微分と \eqref{A:eq:Hkderiv}、一般の $s$ は補間か双対性による）が要る。この最後の点の証明は省く。
+
+\begin{rem}
+以後、$M$ 上のノルム $\|\cdot\|_s$ は、上のどれか 1 つを固定したものとする。評価の定数 $C$ はその選択に依存するが、「ある定数で抑えられる」という主張は選択によらない。
+\end{rem}
+
+\subsection*{§2 のつまずきやすい点}
+\begin{itemize}
+\item $\jb{m}=(1+|m|^2)^{1/2}$ を使うのは $m=0$ で $0$ にならないため。$|m|^{2s}$ では $s<0$ のとき定義できない。
+\item $H^s$ の添字 $s$ は「微分の回数」で、$D^\alpha$ は $s$ を $|\alpha|$ だけ下げる。埋め込みでは $n/2$ だけ損をする（$H^s\subset C^k$ には $s>k+n/2$ が要る）。
+\item Rellich の補題は「$s$ が真に下がる」包含についてだけ成り立つ。$H^s\to H^s$ の恒等写像はコンパクトでない。
+\item $\|u\|_0$ と $\|u\|_{L^2}$ は定数 $(2\pi)^{n/2}$ だけずれる。評価の形には影響しない。
+\end{itemize}
+
+\subsection*{§2 の問題}
+\begin{probl}{★基本}{A_sobsum}
+(a) $n=1$ で、$\sum_{m\in\Z}\jb{m}^{-2t}<\infty\iff t>\frac12$ を、積分 $\int_1^\infty x^{-2t}\dd x$ との比較で確かめよ。(b) $n=2$ で、$|m|_\infty=N$（$N\ge1$）となる $m\in\Z^2$ の個数が $8N$ であることを確かめ、補題~\ref{A:lem:latticesum} の $n=2$ の場合を示せ。(c) $n=1$ で、$\hat u(m)=1/(|m|\log|m|)$（$|m|\ge2$）、$\hat u(m)=0$（$|m|\le1$）とおく。$u\in H^{1/2}(S^1)$ であるが、級数 $\sum_m\hat u(m)$（$x=0$ での値）は発散することを示せ。さらに、$u$ は（ほとんどいたるところ等しい関数にとり替えても）有界でないことを示せ。（定理~\ref{A:thm:sobolev} の条件 $s>k+n/2$ は $s=k+n/2$ にまでは緩められない。(c) の後半は [標準] 程度で、★としては (c) の前半までを必須とし、後半は解答を読むだけでもよい。）
+\hint{(c) の後半：$0<\rho<1$ の Poisson 核 $P_\rho(x)=\sum_m\rho^{|m|}e^{imx}$ は正の関数で平均が $1$。$\frac1{2\pi}\int P_\rho u\,\dd x$ を Parseval で計算し、$\rho\to1$ とする}
+\end{probl}
+\begin{probl}{★基本}{A_interp}
+$r<t<s$ とし、$t=(1-\theta)r+\theta s$（$0<\theta<1$）と書く。(a) Hölder の不等式を使って $\|u\|_t\le\|u\|_r^{1-\theta}\|u\|_s^{\theta}$ を示せ。(b) (a) と、$a,b\ge0$ に対する不等式 $a^{1-\theta}b^\theta\le(1-\theta)\lambda^{-\theta/(1-\theta)}a+\theta\lambda b$（$\lambda>0$）から、補題~\ref{A:lem:interp} の形の不等式を導け（定数の値は問わない）。(c) $\|u\|_t\le C\|u\|_r$ がすべての $u\in H^t$ で成り立つような定数 $C$ は存在しないことを、$u=e^{im\cdot x}$ で示せ。
+\hint{(a) $\jb{m}^{2t}|\hat u|^2=(\jb{m}^{2r}|\hat u|^2)^{1-\theta}(\jb{m}^{2s}|\hat u|^2)^\theta$ に指数 $1/(1-\theta)$、$1/\theta$ の Hölder を使う。(b) の不等式は重みつき相加相乗平均}
+\end{probl}
+\begin{probl}{標準}{A_rellichfail}
+(a) $n=1$、$u_j=e^{ijx}/\jb{j}^s$（$j=1,2,\dots$）とおく。$\|u_j\|_s=1$ だが、$(u_j)$ は $H^s$ で収束する部分列をもたないことを示せ。$H^t$（$t<s$）では $u_j\to0$ を確かめよ。(b) $\R$ 上で、台が $[0,1]$ に含まれる $0$ でない滑らかな関数 $\varphi$ をとり、$\varphi_j(x)=\varphi(x-2j)$ とおく。$\varphi_j$ は $H^1(\R)$ で有界（$\|\varphi_j\|_{H^1(\R)}^2=\int(|\varphi_j|^2+|\varphi_j'|^2)\dd x$ は $j$ によらない）だが、$L^2(\R)$ で収束する部分列をもたないことを示せ。
+\end{probl}
+\begin{probl}{標準}{A_delta}
+$T^n$ の点 $0$ での値をとる線形写像 $\mathrm{ev}_0(v)=v(0)$ を考える。(a) $\mathrm{ev}_0$ は $s>n/2$ のとき $H^s(T^n)$ 上の有界な線形汎関数であることを示せ。(b) 定理~\ref{A:thm:dual} で $\mathrm{ev}_0=\ell_u$ となる $u$（Dirac のデルタ）を求め、$\hat u(m)=1$ であることを示せ（したがって $u\in H^{-s}$ $\iff$ $s>n/2$）。(c) $n=1$ で、$\Pi_Ru=\sum_{|m|\le R}e^{imx}$ を計算し（Dirichlet 核）、$x=0$ で $2R+1$ に発散することを確かめよ。
+\end{probl}
+
+%==================================================
+\addtocontents{toc}{\protect\Needspace*{4\baselineskip}}
+\Needspace*{16\baselineskip}
+\section{微分作用素とシンボル、楕円性}\label{A:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item ベクトル束の間の階数 $k$ の微分作用素 $P$ は、局所的に $P=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$（$a_\alpha$ は行列値）と書ける。\emph{主シンボル} $\sigma_P(x,\xi)=\sum_{|\alpha|=k}a_\alpha(x)\xi^\alpha$ は余接ベクトル $\xi$ の関数として座標によらずに定まり、$\sigma_{PQ}=\sigma_P\sigma_Q$、$\sigma_{P^*}=\sigma_P^*$。
+\item 規約は $\sigma(D_j)=\xi_j$、すなわち $\sigma(\partial_j)=i\xi_j$。これで $\sigma(\Delta)=|\xi|^2=g^{ij}\xi_i\xi_j$、$\sigma(\dd)=i\,\xi\wedge$。
+\item \emph{楕円性}：$\xi\ne0$ で $\sigma_P(x,\xi)$ が可逆。例：Laplacian、$\dd+\dstar$、Hodge Laplacian、\mbox{$\dbar+\dbs$}、Dolbeault Laplacian（シンボル $\frac12|\xi|^2$）。非例：$\partial_1$、波動作用素。
+\item \emph{楕円複体}：シンボルの列が $\xi\ne0$ で完全な複体。de Rham 複体・Dolbeault 複体は楕円複体で、それは各 Laplacian が楕円であることと同値。
+\end{enumerate}
+\end{goalbox}
+
+この節では $M$ を $n$ 次元多様体、$E,F\to M$ を複素ベクトル束（階数 $r$、$r'$）とする。
+
+\subsection{微分作用素}\label{A:ss:diffop}
+\begin{defn}[微分作用素]\label{A:def:diffop}
+線形写像 $P:\Gamma(E)\to\Gamma(F)$ が\emph{階数（order）$k$ 以下の微分作用素}であるとは、各点のまわりの座標 $x^1,\dots,x^n$ と $E$、$F$ の局所枠について、行列値の滑らかな関数 $a_\alpha(x)$（$r'\times r$ 行列）があって
+\begin{equation}\label{A:eq:Plocal}
+Pu=\sum_{|\alpha|\le k}a_\alpha(x)\,D^\alpha u
+\end{equation}
+と書けることをいう（$u$ は局所枠で $\C^r$ 値関数とみなす）。$|\alpha|=k$ のある $a_\alpha$ が $0$ でないとき、階数はちょうど $k$。
+\end{defn}
+座標変換・枠の取り替えで \eqref{A:eq:Plocal} の形は保たれる（合成関数の微分は高々同じ階数の微分しか生まない）ので、定義は座標のとり方によらない。$D^\alpha$ の代わりに $\partial^\alpha$ で書いてもよい（$D^\alpha=(-i)^{|\alpha|}\partial^\alpha$）。$D_j$ で書くのは、Fourier 変換・シンボルとの相性がよいからである。
+
+\begin{ex}[基本的な例]\label{A:ex:diffops}
+(1) 外微分 $\dd:\Om^k(M)\to\Om^{k+1}(M)$ は階数 1：$\dd(f\,\dd x^I)=\partial_jf\,\dd x^j\wedge\dd x^I$。(2) 接続 $\nabla:\Gamma(E)\to\Gamma(T^*M\otimes E)$ は階数 1：局所枠で $\nabla u=\dd u+Au$（基礎1 §8）。(3) $\dbar:\cA^{p,q}(X)\to\cA^{p,q+1}(X)$、正則ベクトル束の $\dbar_E:\cA^{p,q}(E)\to\cA^{p,q+1}(E)$（基礎2 命題 5.13）は階数 1。(4) 関数の Laplacian は階数 2：基礎1 式 (16) から
+\[
+\Delta f=-\frac1{\sqrt{\det g}}\,\partial_i\bigl(\sqrt{\det g}\,g^{ij}\partial_jf\bigr)=-g^{ij}\partial_i\partial_jf+(\text{1 階の項})=g^{ij}D_iD_jf+(\text{1 階の項}).
+\]
+(5) 滑らかな切断 $a\in\Gamma(\Hom(E,F))$ を掛ける写像は階数 0。
+\end{ex}
+
+\subsection{主シンボル}\label{A:ss:symbol}
+\begin{defn}[主シンボル]\label{A:def:symbol}
+階数 $k$ の微分作用素 $P$ が局所的に \eqref{A:eq:Plocal} で書けるとき、$x$ の余接ベクトル $\xi=\xi_j\,\dd x^j\in T^*_xM$ に対し
+\[
+\sigma_P(x,\xi)=\sum_{|\alpha|=k}a_\alpha(x)\,\xi^\alpha\in\Hom(E_x,F_x)
+\]
+を $P$ の\emph{主シンボル}（principal symbol）という。
+\end{defn}
+最高階の項だけで決まり、$\xi$ について $k$ 次の斉次多項式である：$\sigma_P(x,t\xi)=t^k\sigma_P(x,\xi)$。$D_j\mapsto\xi_j$ と読みかえるので、$\partial_j=iD_j\mapsto i\xi_j$ となる。
+
+\begin{prop}[主シンボルの性質]\label{A:prop:symbol}\tP\ 
+\begin{enumerate}[label=(\arabic*)]
+\item （振動の公式）$x_0\in M$、$\xi\in T^*_{x_0}M$、$e\in E_{x_0}$ とし、$\dd\varphi(x_0)=\xi$ となる実数値関数 $\varphi$ と $u(x_0)=e$ となる切断 $u$ をとる。このとき $t\in\R$ について $e^{-it\varphi}P(e^{it\varphi}u)(x_0)$ は $t$ の $k$ 次以下の多項式で、その $t^k$ の係数は $\sigma_P(x_0,\xi)e$ である：
+\[
+\sigma_P(x_0,\xi)e=\lim_{t\to\infty}t^{-k}\,e^{-it\varphi}P\bigl(e^{it\varphi}u\bigr)(x_0).
+\]
+したがって $\sigma_P$ は座標と枠のとり方によらず、$T^*M$ 上の $\Hom(E,F)$ 値関数として定まる。
+\item $P:\Gamma(E)\to\Gamma(F)$ を階数 $k$、$Q:\Gamma(F)\to\Gamma(G)$ を階数 $l$ とすると、$\sigma_{QP}$ を階数 $k+l$ として計算して
+\[
+\sigma_{QP}(x,\xi)=\sigma_Q(x,\xi)\,\sigma_P(x,\xi).
+\]
+\item 関数 $f$ の掛け算との交換子 $[P,f]=Pf-fP$ は階数 $k-1$ 以下の微分作用素である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) 座標で計算する。$e^{-it\varphi}D_j(e^{it\varphi}v)=(t\,\partial_j\varphi+D_j)v$ なので、
+\[
+e^{-it\varphi}P(e^{it\varphi}u)=\sum_{|\alpha|\le k}a_\alpha\,(t\,\partial_1\varphi+D_1)^{\alpha_1}\cdots(t\,\partial_n\varphi+D_n)^{\alpha_n}u .
+\]
+各因子を展開すると $t$ の多項式で、$t$ の次数は $|\alpha|$ 以下。$t^k$ が出るのは $|\alpha|=k$ の項で、すべての因子から $t\,\partial_j\varphi$ を選んだときだけなので、その係数は $\sum_{|\alpha|=k}a_\alpha(\partial\varphi)^\alpha u=\sigma_P(x,\dd\varphi)u$。$x_0$ で評価すれば主張の式。左辺は $\varphi$、$u$、$P$ だけで決まり座標によらない。また $t^k$ の係数は $\varphi$、$u$ の選び方によらないことも、右辺の形から分かる。
+
+(2) 次の分解から始める。
+\[
+e^{-it\varphi}QP(e^{it\varphi}u)=\bigl(e^{-it\varphi}Qe^{it\varphi}\bigr)\bigl(e^{-it\varphi}Pe^{it\varphi}\bigr)u .
+\]
+(1) の計算から
+\[
+e^{-it\varphi}Pe^{it\varphi}=t^k\sigma_P(\cdot,\dd\varphi)+(\text{$t$ の次数が $k-1$ 以下の項})
+\]
+（各項は微分作用素）で、$Q$ も同様。積の $t^{k+l}$ の係数は $\sigma_Q(\cdot,\dd\varphi)\sigma_P(\cdot,\dd\varphi)$（掛け算作用素どうしの積）である。
+
+(3) Leibniz 則 $D^\alpha(fu)=\sum_{\beta\le\alpha}\binom\alpha\beta(D^{\alpha-\beta}f)\,D^\beta u$ で、$\beta=\alpha$ の項 $fD^\alpha u$ が打ち消し合い、残りは $D^\beta$（$|\beta|<|\alpha|$）だけを含む。
+\end{proof}
+
+\subsection{形式的随伴}\label{A:ss:adjoint}
+$M$ に体積形式（密度）$\vol$、$E$、$F$ に Hermite 計量を固定し、コンパクトな台をもつ切断の $L^2$ 内積を
+\[
+(u,v)=\int_M\langle u,v\rangle\,\vol\qquad(\text{第1成分で線形。基礎2 の Hermite 計量の規約と同じ})
+\]
+とする。$M$ が向きづけられた Riemann 多様体なら $\vol=\vol_g$（基礎1 式 (13)）をとる。
+
+\begin{defn}[形式的随伴]\label{A:def:adjoint}
+微分作用素 $P:\Gamma(E)\to\Gamma(F)$ の\emph{形式的随伴}とは、微分作用素 $P^*:\Gamma(F)\to\Gamma(E)$ で、コンパクトな台をもつすべての $u\in\Gamma(E)$、$v\in\Gamma(F)$ について
+\[
+(Pu,v)=(u,P^*v)
+\]
+を満たすものをいう。「形式的」とは、Hilbert 空間の作用素としての随伴（定義域まで込めたもの）ではなく、滑らかな切断の上での等式だけを要求することを指す。
+\end{defn}
+
+\begin{prop}[形式的随伴の存在]\label{A:prop:adjoint}\tP\ 
+階数 $k$ の微分作用素 $P$ の形式的随伴 $P^*$ は一意に存在し、階数 $k$ で、主シンボルは
+\[
+\sigma_{P^*}(x,\xi)=\sigma_P(x,\xi)^*\qquad(\text{$E_x$、$F_x$ の計量に関する随伴})
+\]
+である。$(PQ)^*=Q^*P^*$、$(P^*)^*=P$。
+\end{prop}
+\begin{proof}
+一意性：$(u,P^*v-P'v)=0$ がすべての $u$ で成り立てば $P^*v=P'v$。存在：1 の分割で、台が 1 つの座標近傍に入る $u,v$ について示せば十分（一意性から局所的な随伴は貼り合わさる）。座標で $\vol=\mu(x)\,\dd x^1\wedge\cdots\wedge\dd x^n$（$\mu>0$）、計量を $\langle e,e'\rangle_E=e'^\dagger H_E\,e$、$\langle f,f'\rangle_F=f'^\dagger H_Ff$（$H_E,H_F$ は正定値 Hermite 行列値関数、$\dagger$ は共役転置）とする。$\R^n$ の部分積分で $\int(D_jw)^\dagger z\,\dd x=\int w^\dagger D_jz\,\dd x$（コンパクトな台。$D_j=-i\partial_j$ の $-i$ が共役で $+i$ になり、部分積分の符号と打ち消す）。これを繰り返すと
+\[
+(Pu,v)=\int v^\dagger H_F\sum_\alpha a_\alpha D^\alpha u\;\mu\,\dd x=\sum_\alpha\int\bigl(\mu\,a_\alpha^\dagger H_Fv\bigr)^\dagger D^\alpha u\,\dd x=\int\Bigl(\sum_\alpha D^\alpha\bigl(\mu\,a_\alpha^\dagger H_Fv\bigr)\Bigr)^\dagger u\,\dd x
+\]
+となるので、
+\[
+P^*v=\mu^{-1}H_E^{-1}\sum_{|\alpha|\le k}D^\alpha\bigl(\mu\,a_\alpha^\dagger H_F\,v\bigr)
+\]
+とおけば $(Pu,v)=(u,P^*v)$。最高階の部分は $\sum_{|\alpha|=k}H_E^{-1}a_\alpha^\dagger H_F\,D^\alpha v$（$D^\alpha$ が係数に当たる項は階数が下がる）なので、$\sigma_{P^*}(x,\xi)=H_E^{-1}\sigma_P(x,\xi)^\dagger H_F$。これは計量 $H_E$、$H_F$ に関する随伴 $\sigma_P(x,\xi)^*$ にほかならない（$\langle\sigma e,f\rangle_F=f^\dagger H_F\sigma e=(H_E^{-1}\sigma^\dagger H_Ff)^\dagger H_Ee$）。残りの等式は定義から。
+\end{proof}
+
+\begin{ex}[$\dstar$]\label{A:ex:dstar}
+向きづけられた Riemann 多様体上の $\dd:\Om^{k-1}\to\Om^k$ の形式的随伴が $\dstar=\delta=(-1)^{n(k+1)+1}\star\dd\star:\Om^k\to\Om^{k-1}$（基礎1 命題 6.8。複素係数の形式にも複素線形に延ばす）。基礎1 では閉多様体で示したが、証明はコンパクトな台をもつ形式でそのまま通る。トーラスでは $\dstar=-\sum_j\iota_{\partial_j}\partial_j$（基礎1 式 (15)）。
+\end{ex}
+
+\subsection{楕円性と例}\label{A:ss:elliptic}
+\begin{defn}[楕円型]\label{A:def:elliptic}
+階数 $k$ の微分作用素 $P:\Gamma(E)\to\Gamma(F)$ が\emph{楕円型}（elliptic）であるとは、すべての $x\in M$ と $0\ne\xi\in T^*_xM$ について $\sigma_P(x,\xi):E_x\to F_x$ が同型であることをいう（とくに $\rk E=\rk F$）。
+\end{defn}
+
+\begin{defn}[Laplace 型]\label{A:def:laplacetype}
+$(M,g)$ を Riemann 多様体とする。階数 2 の $P:\Gamma(E)\to\Gamma(E)$ が \emph{Laplace 型}であるとは、$\sigma_P(x,\xi)=|\xi|^2\,\id_{E_x}$（$|\xi|^2=g^{ij}\xi_i\xi_j$）となることをいう。Laplace 型の作用素は楕円型である。
+\end{defn}
+
+以下、例ごとに主シンボルを計算する。$\xi\in T^*_xM$ に対し、$\xi\wedge:\Lambda^kT^*_x\to\Lambda^{k+1}T^*_x$ を外積、$\iota_{\xi^\sharp}$ を $\xi^\sharp=g^{ij}\xi_j\partial_i$ による内部積とする。計量 $g$ から誘導される $\Lambda^\bullet T^*_x$ の内積について $\iota_{\xi^\sharp}$ は $\xi\wedge$ の随伴で（基礎1 例 6.9 の議論を各点で）、
+\begin{equation}\label{A:eq:clifford}
+\xi\wedge\iota_{\xi^\sharp}+\iota_{\xi^\sharp}\,\xi\wedge=|\xi|^2
+\end{equation}
+が成り立つ（$\iota_{\xi^\sharp}$ は反微分で $\iota_{\xi^\sharp}(\xi\wedge\gamma)=\xi(\xi^\sharp)\gamma-\xi\wedge\iota_{\xi^\sharp}\gamma$、$\xi(\xi^\sharp)=|\xi|^2$）。
+
+\begin{ex}[関数の Laplacian]\label{A:ex:symbLap}
+例~\ref{A:ex:diffops}(4) から $\sigma_\Delta(x,\xi)=g^{ij}\xi_i\xi_j=|\xi|^2$。$\Delta$ は Laplace 型で楕円型。$\R^n$ の $\Delta=-\sum_j\partial_j^2=\sum_jD_j^2$ では $\sigma=\sum_j\xi_j^2$。（解析の流儀の $\sum_j\partial_j^2$ ならシンボルは $-|\xi|^2$ で、これも楕円型である。）
+\end{ex}
+
+\begin{ex}[$\dd$、$\dstar$、$\dd+\dstar$、Hodge Laplacian]\label{A:ex:symbd}
+例~\ref{A:ex:diffops}(1) から $\dd=\sum_j\dd x^j\wedge\partial_j=\sum_j\dd x^j\wedge iD_j$ なので
+\[
+\sigma_\dd(x,\xi)=i\,\xi\wedge,\qquad\sigma_{\dstar}(x,\xi)=(i\,\xi\wedge)^*=-i\,\iota_{\xi^\sharp}
+\]
+（命題~\ref{A:prop:adjoint}）。$\dd:\Om^k\to\Om^{k+1}$ 自身は（$n\ge2$ なら）楕円型でない。$k\ge1$ では $\xi\wedge$ は $\xi\wedge\beta$ を $0$ に写すので単射でなく、$k=0$ では $\Lambda^0\to\Lambda^1$ が全射でない。（$n=1$ の $\dd:\Om^0\to\Om^1$ は楕円型。）$\Om^\bullet=\bigoplus_k\Om^k$ 上の $\dd+\dstar$ のシンボルは $i(\xi\wedge-\iota_{\xi^\sharp})$ で、\eqref{A:eq:clifford} と $(\xi\wedge)^2=0$、$(\iota_{\xi^\sharp})^2=0$ から
+\[
+\sigma_{\dd+\dstar}(x,\xi)^2=-(\xi\wedge-\iota_{\xi^\sharp})^2=\xi\wedge\iota_{\xi^\sharp}+\iota_{\xi^\sharp}\,\xi\wedge=|\xi|^2 .
+\]
+したがって $\dd+\dstar$ は楕円型。命題~\ref{A:prop:symbol}(2) から Hodge Laplacian $\Delta=\dd\dstar+\dstar\dd=(\dd+\dstar)^2$ のシンボルは $|\xi|^2\,\id$ で、Laplace 型である。$\dd+\dstar$ は次数の偶奇を入れ替えるので、$\Om^{\rm ev}=\bigoplus_k\Om^{2k}\to\Om^{\rm odd}=\bigoplus_k\Om^{2k+1}$ に制限しても楕円型である（シンボルは同型の制限で、$\Lambda^{\rm ev}$ と $\Lambda^{\rm odd}$ は同じ次元 $2^{n-1}$）。§6 ではその指数が $\chi(M)$ になる。
+\end{ex}
+
+\begin{ex}[$\dbar$、$\dbar+\dbs$、Dolbeault Laplacian]\label{A:ex:symbdbar}
+$X$ を $n$ 次元複素多様体とし（実次元 $2n$）、$J$ と両立する Riemann 計量 $g$（Hermite 計量。基礎2 §1.3）をとる。$\Lambda^\bullet T^*_x\otimes\C$ には、$g$ を複素双線形に延ばしたもの $g_\C$ を使って Hermite 内積 $\langle\alpha,\beta\rangle=g_\C(\alpha,\bar\beta)$ を入れる。実の余接ベクトル $\xi$ を $\xi=\xi^{1,0}+\xi^{0,1}$（$\xi^{0,1}=\overline{\xi^{1,0}}$）と分ける。$\dd=\partial+\dbar$ で、$\dbar$ は $\dd$ の $(p,q+1)$ 成分だから、$\sigma_\dd=i\,\xi\wedge$ の $(p,q+1)$ 成分をとって
+\[
+\sigma_{\dbar}(x,\xi)=i\,\xi^{0,1}\wedge,\qquad\sigma_{\dbs}(x,\xi)=-i\,\iota(\xi^{0,1}),
+\]
+ここで $\iota(\xi^{0,1})$ は $\xi^{0,1}\wedge$ の随伴である（$\xi^{0,1}=\sum_k c_k\,\dd\bar z^k$ なら、基礎2 の規約 $(\dd\bar z^k\wedge)^*=2\iota_{\partial_{\bar k}}$ により $\iota(\xi^{0,1})=2\sum_k\bar c_k\,\iota_{\partial_{\bar k}}$。双対ベクトルによる内部積とは因子 2 だけ異なるので注意）。\eqref{A:eq:clifford} と同じ計算（1 形式 $v$ による外積 $\varepsilon(v)$ とその随伴 $\varepsilon(v)^*$ について $\varepsilon(v)\varepsilon(v)^*+\varepsilon(v)^*\varepsilon(v)=|v|^2$）で
+\[
+\sigma_{\dbar+\dbs}(x,\xi)^2=|\xi^{0,1}|^2=\tfrac12|\xi|^2 .
+\]
+最後の等号は、$\Lambda^{1,0}\perp\Lambda^{0,1}$（$g$ が $J$ と両立するため）と $|\xi^{1,0}|=|\xi^{0,1}|$ から $|\xi|^2=|\xi^{1,0}|^2+|\xi^{0,1}|^2=2|\xi^{0,1}|^2$。したがって $\dbar+\dbs$ は $\cA^{p,\bullet}(X)$ 上で楕円型、Dolbeault Laplacian $\Delta_{\dbar}=\dbar\dbs+\dbs\dbar$ のシンボルは $\frac12|\xi|^2\,\id$（$2\Delta_{\dbar}$ が Laplace 型）。正則ベクトル束 $E$（Hermite 計量 $h$ つき）に値をとる $\dbar_E$ でも、正則枠で $\dbar_E$ は成分ごとの $\dbar$ なので主シンボルは同じで、$\dbar_E+\dbar_E^*$、$\Delta_{\dbar_E}$ も楕円型である。主シンボルは $h$ や $g$ の選び方に（随伴をとる計量を通じてしか）よらない。
+\end{ex}
+\noindent 例：$X=\C$、$g=\dd x^2+\dd y^2$ では $\dbar f=\partial_{\bar z}f\,\dd\bar z$、$\partial_{\bar z}=\frac12(\partial_x+i\partial_y)$ で、$\sigma_{\partial_{\bar z}}(\xi)=\frac i2(\xi_1+i\xi_2)$（$\xi=\xi_1\dd x+\xi_2\dd y$）。これは $\xi\ne0$ で $0$ にならない。関数に対する $\Delta_{\dbar}$ の具体形（$\Delta_{\dbar}=\frac12\Delta$）は問~\ref{pr:A_symbDd}(b) で計算する。
+
+\begin{rem}[Dirac 型の作用素（予告）]\label{A:rem:dirac}
+$\dd+\dstar$ と $\sqrt2(\dbar+\dbs)$ は、どちらも「1 階で、2 乗が Laplace 型」の作用素である（シンボルの 2 乗が $|\xi|^2$）。このような作用素を \emph{Dirac 型}という。スピン多様体のスピノル束上の Dirac 作用素 $D$（シンボルは Clifford 積 $i\,c(\xi)$ で、$c(\xi)^2=-|\xi|^2$）がその代表で、指数定理1 で扱う。Atiyah--Singer の指数定理は、Dirac 型の作用素の指数を特性類で書く。
+\end{rem}
+
+\begin{ex}[楕円型でない例]\label{A:ex:nonelliptic}
+(1) $\R^2$（または $T^2$）上の $\partial_1$：$\sigma=i\xi_1$ は $\xi=(0,1)$ で $0$。(2) 波動作用素 $\partial_1^2-\partial_2^2$：$\sigma=-\xi_1^2+\xi_2^2$ は $\xi_1=\pm\xi_2$ で $0$。(3) 熱作用素 $\partial_t+\Delta_x$（$\R\times\R^n$ 上、階数 2）：$\sigma=|\xi_x|^2$ は $\xi=(\tau,0)$ で $0$。これらでは §4 の正則性が成り立たない（問~\ref{pr:A_nonell}）。(4) $n\ge2$ の複素多様体上の関数に対する $\dbar:\cA^{0,0}\to\cA^{0,1}$ は、束の階数が $1$ と $n$ で違うのでシンボルが同型になりえない（単射ではある）。楕円性は複体として捉える（§\ref{A:ss:ellcx}）。
+\end{ex}
+
+\subsection{楕円複体}\label{A:ss:ellcx}
+\begin{defn}[楕円複体]\label{A:def:ellcx}
+ベクトル束 $E_0,\dots,E_N$ と階数 1 の微分作用素 $d_k:\Gamma(E_k)\to\Gamma(E_{k+1})$ の列
+\[
+0\to\Gamma(E_0)\xrightarrow{d_0}\Gamma(E_1)\xrightarrow{d_1}\cdots\xrightarrow{d_{N-1}}\Gamma(E_N)\to0,\qquad d_{k+1}d_k=0
+\]
+が\emph{楕円複体}であるとは、すべての $x$ と $0\ne\xi\in T^*_xM$ について、シンボルの列
+\[
+0\to E_{0,x}\xrightarrow{\sigma_{d_0}(x,\xi)}E_{1,x}\xrightarrow{\sigma_{d_1}(x,\xi)}\cdots\to E_{N,x}\to0
+\]
+が完全であることをいう（$d_{k+1}d_k=0$ から $\sigma_{d_{k+1}}\sigma_{d_k}=0$ なので、シンボルの列はいつでも複体）。
+\end{defn}
+$N=1$ の楕円複体 $0\to\Gamma(E_0)\xrightarrow{P}\Gamma(E_1)\to0$ は、1 つの楕円型作用素にほかならない。（階数 1 という制限は、ここで扱う例に合わせたもの。一般には各 $d_k$ の階数が等しければよい。）
+
+\begin{prop}[楕円複体と Laplacian]\label{A:prop:ellcxlap}\tP\ 
+$E_k$ に Hermite 計量、$M$ に体積形式を固定し、$\Delta_k=d_{k-1}d_{k-1}^*+d_k^*d_k:\Gamma(E_k)\to\Gamma(E_k)$ とおく（$d_{-1}=0$、$d_N=0$）。次は同値である。
+\begin{enumerate}[label=(\roman*)]
+\item 複体は楕円複体。
+\item すべての $k$ で $\Delta_k$ は楕円型。
+\item $\bigoplus_kE_{2k}\to\bigoplus_kE_{2k+1}$ への $d+d^*$ の制限が楕円型。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$x$、$\xi\ne0$ を固定し、$A_k=\sigma_{d_k}(x,\xi)$ と書く（有限次元の内積空間の線形写像で、$A_kA_{k-1}=0$）。命題~\ref{A:prop:symbol}(2) と命題~\ref{A:prop:adjoint} から $\sigma_{\Delta_k}=L_k:=A_{k-1}A_{k-1}^*+A_k^*A_k$。$L_k$ は正半定値な自己随伴写像で、$\langle L_kv,v\rangle=|A_{k-1}^*v|^2+|A_kv|^2$ なので
+\[
+\Ker L_k=\Ker A_k\cap\Ker A_{k-1}^*=\Ker A_k\cap(\Im A_{k-1})^\perp .
+\]
+$\Im A_{k-1}\subset\Ker A_k$ だから、これが $0$ であることと $\Ker A_k=\Im A_{k-1}$ は同値（$\Ker A_k$ の中で $\Im A_{k-1}$ の直交補空間が $0$）。よって (i)$\iff$(ii)。(iii)：$B=\sum_k(A_k+A_k^*)$ は（$A_kA_{k-1}=0$ から）$B^2=\bigoplus_kL_k$ を満たす自己随伴写像。$B$ の偶→奇の部分 $B_+$ と奇→偶の部分 $B_-=B_+^*$ について $B_-B_+=\bigoplus_kL_{2k}$、$B_+B_-=\bigoplus_kL_{2k+1}$。すべての $L_k$ が可逆なら $B_+$ は単射かつ全射。逆に $B_+$ が同型なら $B_-=B_+^*$ も同型で、すべての $L_k$ が可逆。
+\end{proof}
+
+\begin{ex}[de Rham 複体]\label{A:ex:dRell}
+$0\to\Om^0\xrightarrow{\dd}\Om^1\xrightarrow{\dd}\cdots\xrightarrow{\dd}\Om^n\to0$ は楕円複体である。実際、シンボルは $i\,\xi\wedge$ で、次の補題による。（例~\ref{A:ex:symbd} の Hodge Laplacian の計算と命題~\ref{A:prop:ellcxlap} からも分かる。）
+\end{ex}
+
+\begin{lem}[外積の完全性（Koszul）]\label{A:lem:koszul}\tP\ 
+$V$ を有限次元のベクトル空間（実でも複素でもよい）、$0\ne v\in V$ とする。列 $\cdots\to\Lambda^{k-1}V\xrightarrow{v\wedge}\Lambda^kV\xrightarrow{v\wedge}\Lambda^{k+1}V\to\cdots$ は完全である。
+\end{lem}
+\begin{proof}
+$v=e_1$ となる基底 $e_1,\dots,e_N$ をとる。$\alpha\in\Lambda^kV$ を $\alpha=e_1\wedge\beta+\gamma$（$\beta$、$\gamma$ は $e_1$ を含まない基底の元の外積の 1 次結合）と一意に書く。$v\wedge\alpha=e_1\wedge\gamma$ で、$\gamma$ は $e_1$ を含まないので $e_1\wedge\gamma=0\iff\gamma=0$。よって $v\wedge\alpha=0$ なら $\alpha=v\wedge\beta$。
+\end{proof}
+
+\begin{ex}[Dolbeault 複体]\label{A:ex:Dolell}
+$X$ を複素多様体、$E$ を正則ベクトル束とする。各 $p$ について
+\[
+0\to\cA^{p,0}(E)\xrightarrow{\dbar_E}\cA^{p,1}(E)\xrightarrow{\dbar_E}\cdots\xrightarrow{\dbar_E}\cA^{p,n}(E)\to0
+\]
+は楕円複体である。シンボルは $i\,\xi^{0,1}\wedge$（$\Lambda^{p,0}\otimes E_x$ の因子には何もしない）で、$\xi\ne0$ なら $\xi^{0,1}\ne0$（$\xi$ は実なので $\xi^{1,0}=\overline{\xi^{0,1}}$）。補題~\ref{A:lem:koszul} を $V=\Lambda^{0,1}_x$、$v=\xi^{0,1}$ に使えばよい。命題~\ref{A:prop:ellcxlap} により $\Delta_{\dbar_E}$ が楕円型であることとも同値（例~\ref{A:ex:symbdbar}）。基礎3 では、この複体が層の完全列 $0\to\Om^p(E)\to\cA^{p,0}(E)\to\cA^{p,1}(E)\to\cdots$ を与えることから Dolbeault の定理を導いた（基礎3 定理 5.10）。§6 では楕円性から有限次元性を導く。
+\end{ex}
+
+\begin{rem}[ゲージ理論の変形複体（予告）]\label{A:rem:deform}
+4 次元の反自己双対接続（インスタントン、$F_A^+=0$）のモジュライ空間（ゲージ理論）では、解 $A$ のまわりの変形が複体
+\[
+0\to\Om^0(\mathfrak g_E)\xrightarrow{\dd_A}\Om^1(\mathfrak g_E)\xrightarrow{\dd_A^+}\Om^+(\mathfrak g_E)\to0
+\]
+（$\dd_A^+$ は $\dd_A$ の自己双対部分、$\Om^+$ は自己双対 2 形式。基礎1 §6.6）で記述され、これが楕円複体であることがモジュライ空間が有限次元になる理由である。シンボルの完全性は問~\ref{pr:A_koszul}(c) で確かめる。
+\end{rem}
+
+\subsection*{§3 のつまずきやすい点}
+\begin{itemize}
+\item シンボルの規約：この巻では $\sigma(D_j)=\xi_j$、$\sigma(\partial_j)=i\xi_j$。$\sigma(\partial_j)=\xi_j$ とする本もあり、そのときは $\sigma(\dd)=\xi\wedge$、$\sigma(\Delta)=-|\xi|^2$ になる。楕円性（可逆性）は規約によらない。
+\item $\xi$ は余接ベクトルで成分は下付き $\xi_j$、$|\xi|^2=g^{ij}\xi_i\xi_j$。$\xi^\alpha$ の $\alpha$ は冪で、添字ではない。
+\item $\dd$ や $\dbar$ そのものは楕円型ではない（上下の階数が違う）。楕円的なのは複体として、あるいは $\dd+\dstar$、$\Delta$ の形にしたとき。
+\item Dolbeault Laplacian のシンボルは $\frac12|\xi|^2$ で、$|\xi|^2$ ではない（Kähler 多様体での $\Delta_\dd=2\Delta_{\dbar}$ と整合する。§7）。
+\end{itemize}
+
+\subsection*{§3 の問題}
+\begin{probl}{★基本}{A_symbDd}
+(a) $T^2$（座標 $x^1,x^2$、平坦計量）上で、$\dd+\dstar:\Om^0\oplus\Om^2\to\Om^1$ を $(f,\,g\,\dd x^1\wedge\dd x^2)\mapsto a_1\dd x^1+a_2\dd x^2$ と書くとき、$(a_1,a_2)$ を $f$、$g$ の偏微分で表せ。そのシンボルを $2\times2$ 行列で書き、行列式が $\xi\ne0$ で $0$ でないことを確かめよ。(b) $\C$ 上で $\Delta_{\dbar}f$（$f$ は関数、平坦計量 $\dd x^2+\dd y^2$）を計算し、$\Delta_{\dbar}=\frac12\Delta$ であることを確かめよ。ただし $|\dd\bar z|^2=2$ を使ってよい。
+\hint{(a) $\dstar(g\,\dd x^1\wedge\dd x^2)=-\sum_j\iota_{\partial_j}\partial_j(g\,\dd x^1\wedge\dd x^2)$。(b) $\dbs(h\,\dd\bar z)=-2\partial_zh$ をまず確かめる（$(\dbar f,h\,\dd\bar z)=\int2\,\partial_{\bar z}f\,\bar h$ を部分積分）}
+\end{probl}
+\begin{probl}{標準}{A_koszul}
+(a) $V=\R^n$、$0\ne v$ のとき、補題~\ref{A:lem:koszul} の複体 $0\to\Lambda^0V\to\Lambda^1V\to\cdots\to\Lambda^nV\to0$ の「Euler 標数」$\sum_k(-1)^k\dim\Lambda^kV$ が $0$ であることを確かめよ（シンボルの完全列の Euler 標数は $0$）。(b) $\R^4$ 上で $\sigma_{\dd}(\xi)=i\,\xi\wedge:\Lambda^1\to\Lambda^2$ の像の次元を求め、$\Lambda^0\to\Lambda^1\to\Lambda^2$ が $\Lambda^1$ で完全であることを確かめよ。(c) $\R^4$（標準の向き）で、$\Lambda^2=\Lambda^+\oplus\Lambda^-$（基礎1 §6.6）への射影 $p_+$ をとる。$0\to\Lambda^0\xrightarrow{\xi\wedge}\Lambda^1\xrightarrow{p_+(\xi\wedge\,\cdot)}\Lambda^+\to0$ が $\xi\ne0$ で完全であることを示せ（注意~\ref{A:rem:deform} の変形複体のシンボル）。
+\hint{(c) 次元は $1,4,3$。$\xi=\dd x^1$ として $p_+(\dd x^1\wedge\dd x^j)$（$j=2,3,4$）が $\Lambda^+$ の基底になることを見る}
+\end{probl}
+\begin{probl}{標準}{A_compsymb}
+(a) $T^n$ 上の関数に対し、命題~\ref{A:prop:symbol}(2) を使って $\sigma_{\dstar\dd}=\sigma_{\dstar}\sigma_\dd=|\xi|^2$ を確かめよ。(b) $P=\Delta$（$T^n$、関数）と $f\in\Cinf(T^n)$ について、交換子 $[\Delta,f]u$ を具体的に計算し、階数 1 の作用素であることと、その主シンボルが $\xi\mapsto-2i\sum_j(\partial_jf)\xi_j$ になることを確かめよ。(c) 一般に $[P,f]$ の（階数 $k-1$ としての）主シンボルが $-i\,\frac{\dd}{\dd t}\big|_{t=0}\sigma_P(x,\xi+t\,\dd f)$ であることを、$P=D^\alpha$ の場合に確かめよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{楕円評価と正則性}\label{A:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item トーラス上の定数係数の楕円型作用素 $P$（階数 $k$）は Fourier 係数に行列 $p(m)$ を掛ける。楕円性から $|m|$ が大きいところで $|p(m)v|\ge c\jb{m}^k|v|$ となり、\emph{楕円評価} \mbox{$\|u\|_{s+k}\le C(\|Pu\|_s+\|u\|_s)$} が出る。
+\item 同じ不等式から\emph{楕円正則性}：$u\in H^t$、$Pu\in H^s$ なら $u\in H^{s+k}$。とくに $Pu$ が滑らかなら $u$ も滑らか。核は有限次元の三角多項式の空間。
+\item \emph{Gårding の不等式}：Laplace 型の $P$ について $\Re(Pu,u)\ge\frac12\|\nabla u\|^2-C\|u\|^2$。部分積分だけで出て、$H^1$ の評価と弱解の存在を与える。
+\item 変数係数・閉多様体への拡張は、(1) 小さな球の上では係数を止めて（凍結して）定数係数の評価を使い、(2) 1 の分割で貼り合わせ、(3) 交換子と低階の項を補間の不等式で吸収する。$s=0$ の評価はこれで完全に証明できる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{定数係数の楕円評価}\label{A:ss:constest}
+この小節と次の小節では、$T^n$ 上の\emph{定数係数}の作用素
+\begin{equation}\label{A:eq:constP}
+P=\sum_{|\alpha|\le k}a_\alpha D^\alpha,\qquad a_\alpha\in M_r(\C)\quad(\text{定数行列})
+\end{equation}
+を考え、$\C^r$ 値関数に作用させる。\eqref{A:eq:Dhat} から
+\begin{equation}\label{A:eq:fullsymb}
+\widehat{Pu}(m)=p(m)\,\hat u(m),\qquad p(\xi)=\sum_{|\alpha|\le k}a_\alpha\xi^\alpha\in M_r(\C)
+\end{equation}
+となる。$p$ を $P$ の\emph{全シンボル}と呼び、最高次の部分 $\sigma(\xi)=\sum_{|\alpha|=k}a_\alpha\xi^\alpha$ が主シンボル（$x$ によらない）。\eqref{A:eq:fullsymb} を使って、$Pu$ を任意の $u\in H^t$ に対して $\widehat{Pu}(m):=p(m)\hat u(m)$ で定める。$|p(m)|\le A\jb{m}^k$（$A$ は係数で決まる定数）なので $P:H^{t}\to H^{t-k}$ は有界である。
+
+\begin{lem}[シンボルの下からの評価]\label{A:lem:symbbound}\tP\ 
+$P$ が楕円型（$\xi\ne0$ で $\sigma(\xi)$ が可逆）なら、
+\[
+c:=\min_{|\xi|=1}\|\sigma(\xi)^{-1}\|^{-1}>0
+\]
+で、すべての $\xi\in\R^n$、$v\in\C^r$ について $|\sigma(\xi)v|\ge c\,|\xi|^k|v|$。さらに $R>0$ と $c'>0$ があって、$|\xi|\ge R$ なら $|p(\xi)v|\ge c'\jb{\xi}^k|v|$。
+\end{lem}
+\begin{proof}
+$\xi\mapsto\|\sigma(\xi)^{-1}\|$ は単位球面（コンパクト）上の連続関数なので最大値をとり、$c>0$。$|\xi|=1$ なら $|v|=|\sigma(\xi)^{-1}\sigma(\xi)v|\le c^{-1}|\sigma(\xi)v|$。一般の $\xi\ne0$ は斉次性 $\sigma(\xi)=|\xi|^k\sigma(\xi/|\xi|)$ から。次に、低次の部分 $p-\sigma$ は次数 $k-1$ 以下なので $|(p(\xi)-\sigma(\xi))v|\le B\jb{\xi}^{k-1}|v|$ となる $B$ がある。$|\xi|\ge1$ では $\jb{\xi}\le\sqrt2|\xi|$ なので
+\[
+|p(\xi)v|\ge c|\xi|^k|v|-B\jb{\xi}^{k-1}|v|\ge\bigl(c\,2^{-k/2}\jb{\xi}-B\bigr)\jb{\xi}^{k-1}|v| .
+\]
+$|\xi|\ge R$ で $c\,2^{-k/2}\jb{\xi}\ge2B$ となるように $R\ge1$ をとれば、$c'=c\,2^{-k/2}/2$ で成り立つ。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.55]
+\fill[orange!12] (0,0) circle (2.55);
+\draw[orange!70!black,thick] (0,0) circle (2.55);
+\draw[->,gray] (-5.8,0) -- (6.0,0) node[right,font=\small,text=black] {$m_1$};
+\draw[->,gray] (0,-4.8) -- (0,5.0) node[above,font=\small,text=black] {$m_2$};
+\foreach \i in {-5,...,5} {\foreach \j in {-4,...,4} {
+  \pgfmathsetmacro{\rr}{sqrt(\i*\i+\j*\j)}
+  \ifdim \rr pt < 2.55pt
+    \fill[red!70!black] (\i,\j) circle (3.2pt);
+  \else
+    \fill[blue!60!black] (\i,\j) circle (2.2pt);
+  \fi
+}}
+\draw[orange!70!black,thick] (0,0) -- (162:2.55);
+\node[font=\scriptsize,inner sep=1pt] at (-0.62,0.62) {$R$};
+\node[font=\small,align=left,anchor=west] at (6.9,1.6) {\textcolor{red!70!black}{$\bullet$} $|m|<R$：有限個。$p(m)$ は\\\phantom{$\bullet$} 可逆とは限らない（核・余核の候補）};
+\node[font=\small,align=left,anchor=west] at (6.9,-1.6) {\textcolor{blue!60!black}{$\bullet$} $|m|\ge R$：$|p(m)v|\ge c'\jb{m}^k|v|$\\\phantom{$\bullet$} 「$p(m)$ で割れる」};
+\end{tikzpicture}
+\caption{定数係数の楕円型作用素の Fourier 係数（$n=2$）。半径 $R$ の円の外では、全シンボル $p(m)$ が $\jb{m}^k$ の大きさで可逆（補題~\ref{A:lem:symbbound}）。円の中は有限個の格子点だけなので、評価の定数・核の次元に有限の寄与しかしない。}
+\label{A:fig:lattice}
+\end{figure}
+
+\begin{thm}[楕円評価（トーラス・定数係数）]\label{A:thm:constest}\tP\ 
+$P$ を \eqref{A:eq:constP} の楕円型作用素とする。
+\begin{enumerate}[label=(\arabic*)]
+\item $P$ が斉次（$|\alpha|<k$ では $a_\alpha=0$）なら、補題~\ref{A:lem:symbbound} の $c$ について
+\[
+\|u\|_{s+k}^2\le2^{k-1}\bigl(c^{-2}\|Pu\|_s^2+\|u\|_s^2\bigr)\qquad(s\in\R,\ u\in H^{s+k}).
+\]
+\item 一般の $P$ について、$s$ によらない定数 $C$ があって
+\[
+\|u\|_{s+k}\le C\bigl(\|Pu\|_s+\|u\|_s\bigr)\qquad(s\in\R,\ u\in H^{s+k}).
+\]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) $t\mapsto t^k$ の凸性から $(1+a)^k\le2^{k-1}(1+a^k)$（$a\ge0$）。$a=|m|^2$ として、補題~\ref{A:lem:symbbound} から $|m|^{k}|\hat u(m)|\le c^{-1}|\sigma(m)\hat u(m)|=c^{-1}|\widehat{Pu}(m)|$ なので
+\[
+\jb{m}^{2(s+k)}|\hat u(m)|^2\le2^{k-1}\jb{m}^{2s}\bigl(|\hat u(m)|^2+|m|^{2k}|\hat u(m)|^2\bigr)\le2^{k-1}\jb{m}^{2s}\bigl(|\hat u(m)|^2+c^{-2}|\widehat{Pu}(m)|^2\bigr).
+\]
+$m$ について和をとる。
+
+(2) 補題~\ref{A:lem:symbbound} の $R$、$c'$ をとる。$|m|\ge R$ なら $\jb{m}^{s+k}|\hat u(m)|\le c'^{-1}\jb{m}^s|\widehat{Pu}(m)|$。$|m|<R$ なら $\jb{m}^{s+k}|\hat u(m)|\le\jb{R}^k\jb{m}^s|\hat u(m)|$。2 乗して和をとると
+\[
+\|u\|_{s+k}^2\le c'^{-2}\|Pu\|_s^2+\jb{R}^{2k}\|u\|_s^2 .
+\]
+$C=\max(c'^{-1},\jb{R}^k)$ でよい。
+\end{proof}
+評価の右辺の $\|u\|_s$ は落とせない：$P$ に核があれば（たとえば $P=\Delta$ と定数関数）$Pu=0$ でも $u\ne0$。ただし証明から分かるように、右辺の $\|u\|_s$ は「$|m|<R$ の有限個の Fourier 係数」だけを見ているので、任意の $t<s+k$ について $\|u\|_t$ に取り替えてもよい（定数は $t$ に依存する）。
+
+\begin{ex}[$\Delta$ と $\Delta+1$]\label{A:ex:Deltaest}
+$T^n$ の関数の $\Delta=\sum_jD_j^2$ では $p(m)=\sigma(m)=|m|^2$、$c=1$、$k=2$ なので (1) から $\|u\|_{s+2}^2\le2(\|\Delta u\|_s^2+\|u\|_s^2)$。$\Delta+1$ では $p(m)=1+|m|^2=\jb{m}^2$ だから、評価は等式 $\|u\|_{s+2}=\|(\Delta+1)u\|_s$ になる。$\Delta+1:H^{s+2}\to H^s$ は等長な同型で、逆は Fourier 係数に $\jb{m}^{-2}$ を掛ける写像。これが「Sobolev 空間の添字を 2 つ上げる」作用素の典型である。
+\end{ex}
+
+\subsection{楕円正則性（トーラス・定数係数）}\label{A:ss:constreg}
+\begin{thm}[楕円正則性（トーラス・定数係数）]\label{A:thm:constreg}\tP\ 
+$P$ を \eqref{A:eq:constP} の楕円型作用素とする。$u\in H^t$（$t$ は任意の実数）で $Pu\in H^s$ なら、$u\in H^{s+k}$ である。とくに $u\in H^t$ で $Pu\in\Cinf$ なら $u\in\Cinf$。
+\end{thm}
+\begin{proof}
+補題~\ref{A:lem:symbbound} の $R$、$c'$ をとる。
+\[
+\sum_m\jb{m}^{2(s+k)}|\hat u(m)|^2=\sum_{|m|<R}\jb{m}^{2(s+k)}|\hat u(m)|^2+\sum_{|m|\ge R}\jb{m}^{2(s+k)}|\hat u(m)|^2 .
+\]
+第1項は有限和。第2項は $c'^{-2}\sum_{|m|\ge R}\jb{m}^{2s}|\widehat{Pu}(m)|^2\le c'^{-2}\|Pu\|_s^2<\infty$。よって $u\in H^{s+k}$。後半は系~\ref{A:cor:smooth}（$Pu$ がすべての $H^s$ に入るので $u$ もすべての $H^{s+k}$ に入る）。
+\end{proof}
+定理~\ref{A:thm:constest} との違いに注意する。評価は「$u\in H^{s+k}$ と\emph{仮定して}ノルムを抑える」もので、正則性は「$u\in H^{s+k}$ であることを\emph{結論する}」ものである。トーラスの定数係数では両者が同じ計算から出るが、変数係数ではこの差を埋めるのに一工夫が要る（§\ref{A:ss:freeze}）。
+
+\begin{cor}[核の有限次元性]\label{A:cor:constker}\tP\ 
+$P$ を \eqref{A:eq:constP} の楕円型作用素とすると、$\{u\in H^t:Pu=0\}$ は $t$ によらず、$\Ker p(m)\ne0$ となる有限個の $m$（$|m|<R$ のものに限る）の $e^{im\cdot x}\Ker p(m)$ の直和である。とくに有限次元で、三角多項式からなる。
+\end{cor}
+\begin{proof}
+$Pu=0\iff p(m)\hat u(m)=0$（すべての $m$）。$|m|\ge R$ では $p(m)$ は単射なので $\hat u(m)=0$。
+\end{proof}
+
+\begin{ex}[$\Delta u=f$ の解の滑らかさ]\label{A:ex:Deltareg}
+$T^n$ で $f\in H^s$、$\hat f(0)=0$ とすると、$\hat u(m)=\hat f(m)/|m|^2$（$m\ne0$）、$\hat u(0)=0$ で定まる $u$ は $H^{s+2}$ に入り $\Delta u=f$。$f$ が滑らかなら $u$ も滑らかで、これは §\ref{A:ss:torusrecall} の (i)(ii) を Sobolev の言葉で言い直したものである。$f\in L^2=H^0$ だけなら $u\in H^2$ で、Sobolev の埋め込みから $n\le3$ なら $u$ は連続（$2>n/2$）。
+\end{ex}
+
+\begin{ex}[楕円型でないと正則性は崩れる]\label{A:ex:nonreg}
+$T^2$ 上の $P=\partial_1$（シンボル $i\xi_1$）を考える。$g\in L^2(S^1)$ を滑らかでない関数とし、$u(x^1,x^2)=g(x^2)$ とおくと、$\hat u(m)=0$（$m_1\ne0$）なので $Pu=0$ だが、$u$ は滑らかでない。$\Ker P$ は $x^2$ だけの関数全体で無限次元。波動作用素 $\partial_1^2-\partial_2^2$ でも $u=g(x^1+x^2)$ が同じ現象を示す。楕円性の条件「すべての方向 $\xi\ne0$ で $\sigma(\xi)$ が可逆」は、どの方向にも「割れない」周波数が無限に並ぶことを防ぐ条件である（図~\ref{A:fig:lattice} の円の外に、$p(m)=0$ となる格子点が直線 $m_1=0$ に沿って無限個並ぶ）。
+\end{ex}
+
+\subsection{Gårding の不等式}\label{A:ss:garding}
+定数係数のときは Fourier 係数ごとに割り算ができた。変数係数では Fourier 係数ごとの計算はできないが、Laplace 型の作用素については\emph{部分積分}だけで $H^1$ の評価が得られる。これが Gårding の不等式である。
+
+この小節では $(M,g)$ を閉 Riemann 多様体、$E\to M$ を Hermite 計量と計量接続 $\nabla$（基礎1 §8.8）をもつベクトル束とする。$T^*M\otimes E$ には $g$ と $E$ の計量から計量が入り、$\nabla:\Gamma(E)\to\Gamma(T^*M\otimes E)$ の形式的随伴 $\nabla^*$ がある（命題~\ref{A:prop:adjoint}）。
+
+\begin{lem}[Laplace 型の作用素の形]\label{A:lem:laplaceform}\tP\ 
+(1) $\nabla^*\nabla$ は Laplace 型で、$(\nabla^*\nabla u,u)=\|\nabla u\|^2$。(2) Laplace 型の $P:\Gamma(E)\to\Gamma(E)$ は、ある $A\in\Gamma(\Hom(T^*M\otimes E,E))$ と $B\in\Gamma(\End E)$ を用いて
+\[
+P=\nabla^*\nabla+A\circ\nabla+B
+\]
+と書ける。
+\end{lem}
+\begin{proof}
+(1) 局所枠では $\nabla$ は $\dd$ と階数 0 の項の和なので、$\sigma_\nabla(x,\xi)e=i\,\xi\otimes e$。その随伴は $\xi'\otimes e'\mapsto-i\,g^{-1}(\xi,\xi')e'$ で、合成は $e\mapsto|\xi|^2e$。等式は随伴の定義。(2) $Q=P-\nabla^*\nabla$ は主シンボルが $0$ なので階数 1 以下の微分作用素である。局所的に $Q=\sum_jq^jD_j+q^0$（行列値）と書くと、$\sigma_Q(x,\xi)=\sum_jq^j\xi_j$ は $\xi$ について線形なので、$A(\xi\otimes e):=-i\sigma_Q(x,\xi)e$ により束の写像 $A:T^*M\otimes E\to E$ が座標によらずに定まる（命題~\ref{A:prop:symbol}(1)）。$\sigma_{A\circ\nabla}(\xi)e=A(i\,\xi\otimes e)=\sigma_Q(\xi)e$ なので $Q-A\circ\nabla$ は階数 0、すなわち $B\in\Gamma(\End E)$ である。
+\end{proof}
+
+\begin{thm}[Gårding の不等式（Laplace 型）]\label{A:thm:garding}\tP\ 
+$P$ を Laplace 型の作用素とする。定数 $C$ があって、すべての $u\in\Gamma(E)$ について
+\[
+\Re\,(Pu,u)\ge\frac12\|\nabla u\|_{L^2}^2-C\|u\|_{L^2}^2 .
+\]
+したがって定理~\ref{A:thm:HsM}(2) の同値性から、定数 $c>0$、$C'$ があって $\Re\,(Pu,u)\ge c\|u\|_1^2-C'\|u\|_0^2$。
+\end{thm}
+\begin{proof}
+補題~\ref{A:lem:laplaceform} の表示で $(Pu,u)=\|\nabla u\|^2+(A\nabla u,u)+(Bu,u)$。$a=\sup|A|$、$b=\sup|B|$ とおくと、Cauchy--Schwarz と $xy\le\frac12x^2+\frac12y^2$ から
+\[
+|(A\nabla u,u)|\le a\|\nabla u\|\|u\|\le\frac12\|\nabla u\|^2+\frac{a^2}2\|u\|^2,\qquad|(Bu,u)|\le b\|u\|^2 .
+\]
+よって $\Re(Pu,u)\ge\frac12\|\nabla u\|^2-(\frac{a^2}2+b)\|u\|^2$。
+\end{proof}
+
+\begin{ex}[Hodge Laplacian]\label{A:ex:gardingHodge}
+$\Delta=\dd\dstar+\dstar\dd$ は Laplace 型（例~\ref{A:ex:symbd}）なので Gårding の不等式が成り立つ。この場合はもっと直接に $(\Delta u,u)=\|\dd u\|^2+\|\dstar u\|^2$（基礎1 命題 6.11）で、Gårding の不等式は
+\[
+\|\dd u\|^2+\|\dstar u\|^2+\|u\|^2\ge c\|u\|_1^2
+\]
+（Gaffney の不等式）と同じことである。平坦トーラスでは、基礎1 補題 6.16 の Fourier 表示から $\|\dd u\|^2+\|\dstar u\|^2=\sum_j\|\partial_ju\|^2$（成分ごと）で、両辺は等しい：$\|\dd u\|_0^2+\|\dstar u\|_0^2+\|u\|_0^2=\|u\|_1^2$。
+\end{ex}
+
+Gårding の不等式は 2 つの帰結をもつ。
+
+\begin{cor}[$H^1$ の楕円評価]\label{A:cor:H1est}\tP\ 
+$P$ を Laplace 型とすると、定数 $C$ があって $\|u\|_1\le C(\|Pu\|_{-1}+\|u\|_0)$（$u\in\Gamma(E)$）。
+\end{cor}
+\begin{proof}
+定理~\ref{A:thm:garding} と双対性（定理~\ref{A:thm:HsM}(5)）から $c\|u\|_1^2\le|(Pu,u)|+C'\|u\|_0^2\le C''\|Pu\|_{-1}\|u\|_1+C'\|u\|_0^2$。$C''xy\le\frac c2y^2+\frac{C''^2}{2c}x^2$ を使って $\|u\|_1^2$ の項を左辺に移せば、$\|u\|_1^2\le C'''(\|Pu\|_{-1}^2+\|u\|_0^2)$。
+\end{proof}
+
+\begin{prop}[弱解の存在]\label{A:prop:weak}\tP\ 
+$P$ を Laplace 型で形式的に自己随伴（$P^*=P$）とし、$\mu>C$（定理~\ref{A:thm:garding} の最初の不等式の $C$）とする。任意の $f\in L^2(M;E)$ に対し、$u\in H^1(M;E)$ でただ 1 つ
+\[
+(u,(P+\mu)v)=(f,v)\qquad(\text{すべての } v\in\Gamma(E))
+\]
+を満たすものがある（$u$ は $(P+\mu)u=f$ の\emph{弱解}）。
+\end{prop}
+\begin{proof}
+$u,v\in\Gamma(E)$ に対し $\mathcal B(u,v)=((P+\mu)u,v)$ とおく（補題~\ref{A:lem:laplaceform} の $B$ と区別して $\mathcal B$ と書く）。補題~\ref{A:lem:laplaceform} の表示で $\mathcal B(u,v)=(\nabla u,\nabla v)+(A\nabla u,v)+(Bu,v)+\mu(u,v)$ なので、定数 $K$ について $|\mathcal B(u,v)|\le K\|u\|_1\|v\|_1$ となり、$\mathcal B$ は $H^1\times H^1$ 上の連続な形式に延びる。$P^*=P$ なので $\mathcal B(v,u)=\overline{\mathcal B(u,v)}$（Hermite）、Gårding から $\mathcal B(u,u)\ge\frac12\|\nabla u\|^2+(\mu-C)\|u\|_{L^2}^2\ge c\|u\|_1^2$（最後は定理~\ref{A:thm:HsM}(2) の同値性）。したがって $\mathcal B$ は $H^1$ のノルムと同値なノルムを与える内積である。$v\mapsto(v,f)$ は $H^1$ 上の有界な線形汎関数（$|(v,f)|\le\|v\|_{L^2}\|f\|_{L^2}\le K'\|v\|_1\|f\|_{L^2}$）なので、Riesz の表現定理により $u\in H^1$ で $\mathcal B(v,u)=(v,f)$（すべての $v\in H^1$）となるものがただ 1 つある。共役をとって $\mathcal B(u,v)=(f,v)$。$v$ が滑らかなら $\mathcal B(u,v)=(u,(P+\mu)v)$（滑らかな $u$ では $P^*=P$ から成り立ち、両辺は $u\in H^1$ について連続）。
+\end{proof}
+弱解 $u$ は、§\ref{A:ss:freeze} の正則性定理により、$f$ が滑らかなら滑らかになる。こうして $P+\mu$ は $\Gamma(E)$ からそれ自身への全単射になる。$\mu$ を足さない $P$ そのもの（たとえば $\Delta$）については、核と余核が有限次元であることを §5 で示し、§6 で Hodge 分解を得る。
+
+\subsection{変数係数と閉多様体：係数の凍結と 1 の分割}\label{A:ss:freeze}
+最後に、変数係数の楕円型作用素について評価と正則性を述べる。まずトーラス上で、$s=0$ の評価を完全に証明する。そこにすべてのアイデアが入っている。
+
+\begin{thm}[変数係数の楕円評価（$s=0$）]\label{A:thm:freeze}\tP\
+$T^n$ 上の作用素 $P=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$ を考える（$a_\alpha\in\Cinf(T^n;M_r(\C))$）。$P$ が楕円型（すべての $x$ と $\xi\ne0$ で $\sigma_P(x,\xi)$ が可逆）なら、定数 $C$ があって
+\[
+\|u\|_k\le C\bigl(\|Pu\|_0+\|u\|_0\bigr)\qquad(u\in H^k(T^n;\C^r)).
+\]
+\end{thm}
+\begin{proof}
+両辺は $H^k$ 上で連続なので、$u$ が滑らかな場合に示せばよい（命題~\ref{A:prop:Hsbasic}(1)）。$N$ を $|\alpha|=k$ の多重指数の個数、$N'$ を $|\alpha|<k$ の個数、$A=\max_\alpha\sup_x|a_\alpha(x)|$ とする。
+
+\emph{0. 一様な定数。}$c_*:=\min\{\|\sigma_P(x,\xi)^{-1}\|^{-1}:x\in T^n,\ |\xi|=1\}$ はコンパクト集合上の正の連続関数の最小値なので $c_*>0$。各点 $x_0$ で\emph{係数を凍結した}作用素
+\[
+P_{x_0}=\sum_{|\alpha|=k}a_\alpha(x_0)D^\alpha\qquad(\text{定数係数・斉次})
+\]
+の補題~\ref{A:lem:symbbound} の定数 $c$ は $c_*$ 以上である。よって定理~\ref{A:thm:constest}(1)（$s=0$）から、$x_0$ によらない定数 $C_0=2^{(k-1)/2}\max(c_*^{-1},1)$ について
+\begin{equation}\label{A:eq:frozenest}
+\|v\|_k\le C_0\bigl(\|P_{x_0}v\|_0+\|v\|_0\bigr)\qquad(v\in\Cinf(T^n;\C^r)).
+\end{equation}
+
+\emph{1. 台の小さい関数。}$a_\alpha$ は一様連続なので、$\delta\in(0,\pi)$ を、$|x-x_0|<\delta$ ならすべての $|\alpha|=k$ で $|a_\alpha(x)-a_\alpha(x_0)|\le\eta:=1/(2C_0N)$ となるようにとる。$v$ の台が球 $B_\delta(x_0)$ に含まれるとする。
+\[
+P_{x_0}v=Pv-\sum_{|\alpha|=k}\bigl(a_\alpha-a_\alpha(x_0)\bigr)D^\alpha v-\sum_{|\alpha|<k}a_\alpha D^\alpha v
+\]
+である。$D^\alpha v$ の台も $B_\delta(x_0)$ に入るから、各点の不等式を積分して（命題~\ref{A:prop:Hsbasic}(2) も使う）
+\[
+\|(a_\alpha-a_\alpha(x_0))D^\alpha v\|_0\le\eta\|D^\alpha v\|_0\le\eta\|v\|_k .
+\]低階の項は $\|a_\alpha D^\alpha v\|_0\le A\|v\|_{k-1}$。\eqref{A:eq:frozenest} に代入して
+\[
+\|v\|_k\le C_0\|Pv\|_0+\tfrac12\|v\|_k+C_0N'A\|v\|_{k-1}+C_0\|v\|_0 .
+\]
+$\frac12\|v\|_k$ を左辺に移し、$\|v\|_0\le\|v\|_{k-1}$ を使うと、$C_1=2C_0(1+N'A)$ について
+\begin{equation}\label{A:eq:localest}
+\|v\|_k\le C_1\bigl(\|Pv\|_0+\|v\|_{k-1}\bigr)\qquad(\supp\,v\subset B_\delta(x_0)).
+\end{equation}
+
+\emph{2. 1 の分割。}$T^n$ を有限個の球 $B_\delta(x_a)$（$a=1,\dots,L$）で覆い、$\supp\,\chi_a\subset B_\delta(x_a)$、$\sum_a\chi_a=1$ となる滑らかな関数 $\chi_a\ge0$ をとる。$u=\sum_a\chi_au$ と \eqref{A:eq:localest} から
+\[
+\|u\|_k\le\sum_a\|\chi_au\|_k\le C_1\sum_a\bigl(\|P(\chi_au)\|_0+\|\chi_au\|_{k-1}\bigr).
+\]
+$P(\chi_au)=\chi_aPu+[P,\chi_a]u$ で、$[P,\chi_a]$ は滑らかな係数の階数 $k-1$ 以下の作用素（命題~\ref{A:prop:symbol}(3)）なので $\|[P,\chi_a]u\|_0\le A'\|u\|_{k-1}$。また $\|\chi_aPu\|_0\le\|Pu\|_0$、$\|\chi_au\|_{k-1}\le C_\chi\|u\|_{k-1}$（命題~\ref{A:prop:mult}）。よって $C_2=C_1L(1+A'+C_\chi)$ について
+\[
+\|u\|_k\le C_2\bigl(\|Pu\|_0+\|u\|_{k-1}\bigr).
+\]
+
+\emph{3. 低階のノルムの吸収。}（$k=1$ なら $\|u\|_{k-1}=\|u\|_0$ で、このステップは不要。）$k\ge2$ なら補間の不等式（補題~\ref{A:lem:interp}、$r=0$、$t=k-1$、$s=k$）で $\|u\|_{k-1}\le\frac1{2C_2}\|u\|_k+C_\varepsilon\|u\|_0$。代入して $\frac12\|u\|_k$ を左辺に移せば、$\|u\|_k\le2C_2\|Pu\|_0+2C_2C_\varepsilon\|u\|_0$。
+\end{proof}
+
+\paragraph{証明の骨格。}3 つのステップは、変数係数の楕円理論でいつも同じである。
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{凍結。}小さな球の上では $P$ は定数係数の作用素 $P_{x_0}$ に近い。近さは「最高階の係数の振れ $\eta$」で測られ、$\eta$ が小さければ差を左辺に吸収できる。
+\item \emph{1 の分割。}切り分けると交換子 $[P,\chi_a]$ が出るが、これは階数が 1 下がるので「低階の項」として扱える。
+\item \emph{吸収。}低階のノルム $\|u\|_{k-1}$ を、補間の不等式で $\varepsilon\|u\|_k+C_\varepsilon\|u\|_0$ に置き換え、$\varepsilon\|u\|_k$ を左辺に吸収する。
+\end{enumerate}
+一般の $s$ では、ステップ 1 の不等式 $\|(a-a(x_0))w\|_s\le\eta\|w\|_s$ が成り立たない（$H^s$ のノルムは $\sup$ では抑えられない）ことだけが新しい点で、代わりに $s\ge0$ について
+\[
+\|fw\|_s\le\sup|f|\cdot\|w\|_s+C_f\|w\|_{s-1}
+\]
+の形の評価を使う。閉多様体では、§\ref{A:ss:HsM} の座標近傍で $P$ をトーラス上の作用素に移し（係数は $\rho_a$ の台の外で適当に延ばす）、同じ議論をする。こうして次の 2 つの定理が得られる。
+
+\begin{thm}[楕円評価（閉多様体）]\label{A:thm:ellest}\tC\ 
+$M$ を閉多様体、$P:\Gamma(E)\to\Gamma(F)$ を階数 $k$ の楕円型作用素とする。各 $s\in\R$ について定数 $C_s$ があって
+\[
+\|u\|_{s+k}\le C_s\bigl(\|Pu\|_s+\|u\|_s\bigr)\qquad(u\in H^{s+k}(M;E)).
+\]
+\end{thm}
+
+\begin{thm}[楕円正則性（閉多様体）]\label{A:thm:ellreg}\tC\ 
+同じ仮定のもとで、$u\in H^t(M;E)$（$t$ は任意）かつ $Pu\in H^s(M;F)$ なら $u\in H^{s+k}(M;E)$。とくに $u\in H^t$ で $Pu$ が滑らかなら $u$ は滑らか。（$Pu$ は定理~\ref{A:thm:HsM}(6) の延長 $H^t\to H^{t-k}$ の意味。弱解 $(u,P^*v)=(f,v)$ の意味と同じである。）
+\end{thm}
+\src{Warner『Foundations of Differentiable Manifolds and Lie Groups』第6章（トーラスに移す方法による正則性の証明）、Wells『Differential Analysis on Complex Manifolds』第IV章（擬微分作用素によるパラメトリクスを使う証明）、Lawson--Michelsohn『Spin Geometry』第III章、Taylor『Partial Differential Equations I』第5章\tQ、Folland『Introduction to Partial Differential Equations』第6章\tQ。}
+
+\paragraph{正則性の証明の考え方。}評価（定理~\ref{A:thm:ellest}）は $u\in H^{s+k}$ を仮定しているので、それだけでは正則性は出ない。そこで $u$ を\emph{軟化}（mollify）する：$J_\varepsilon u$ を滑らかな近似とし（トーラスなら $\widehat{J_\varepsilon u}(m)=e^{-\varepsilon|m|^2}\hat u(m)$ など）、滑らかな $J_\varepsilon u$ に評価を使う。交換子 $[P,J_\varepsilon]$ が $\varepsilon$ について一様に「階数 $k-1$」として振る舞うので、$u\in H^{s+k-1}$ なら $\|J_\varepsilon u\|_{s+k}$ が $\varepsilon$ について有界になり、$\varepsilon\to0$ で $u\in H^{s+k}$ が出る。これを $t$ から始めて 1 ずつ繰り返す（\emph{bootstrap}）。トーラスの定数係数では $J_\varepsilon$ と $P$ が可換（どちらも Fourier 係数への掛け算）なので、この工夫が不要だった。また正則性は局所的な性質で、$Pu$ が開集合 $U$ 上で滑らかなら $u$ も $U$ 上で滑らかになる。
+
+\begin{keybox}{§5 以降で使う形}
+$M$ を閉多様体、$P:\Gamma(E)\to\Gamma(F)$ を階数 $k$ の楕円型作用素とする。
+\begin{enumerate}[label=(\Alph*),leftmargin=2em]
+\item （評価）$\|u\|_{s+k}\le C_s(\|Pu\|_s+\|u\|_s)$。
+\item （正則性）$u\in H^t$、$Pu\in H^s$ $\Rightarrow$ $u\in H^{s+k}$。とくに $\Ker P\subset\Gamma(E)$（$\Ker P$ はどの $H^t$ でとっても同じ）。
+\item （Rellich）$H^{s+k}\hookrightarrow H^s$ はコンパクト。
+\end{enumerate}
+形式的随伴 $P^*$ も楕円型（$\sigma_{P^*}=\sigma_P^*$ は $\xi\ne0$ で可逆）なので、$P^*$ についても (A)(B) が成り立つ。
+\end{keybox}
+
+\subsection*{§4 のつまずきやすい点}
+\begin{itemize}
+\item 楕円評価の右辺の $\|u\|_s$（低いノルム）は必要。これがあるから核があってもよく、Rellich の補題と組み合わせて核の有限次元性が出る（§5）。
+\item 評価（$u\in H^{s+k}$ を仮定）と正則性（$u\in H^{s+k}$ を結論）は別物。前者から後者を出すには軟化が要る。
+\item Gårding の不等式は $\Re(Pu,u)$ の下からの評価で、$P$ の符号が効く。$-\Delta$ には成り立たない（$\Re(-\Delta u,u)=-\|\nabla u\|^2$）。楕円評価のほうは $\Delta$ と $-\Delta$ で同じ。
+\item 凍結の議論で小さくするのは\emph{最高階の係数の振れ}で、低階の係数は小さくなくてよい（補間で吸収する）。
+\end{itemize}
+
+\subsection*{§4 の問題}
+\begin{probl}{★基本}{A_estimate}
+$T^n$ 上の関数で考える。(a) $\jb{m}^4\le2(1+|m|^4)$ を確かめ、例~\ref{A:ex:Deltaest} の評価 $\|u\|_{s+2}^2\le2(\|\Delta u\|_s^2+\|u\|_s^2)$ を示せ。(b) 定数 $2$ はこれ以上小さくできないことを、$|m|=1$ の $u=e^{im\cdot x}$ で確かめよ。(c) $P=\Delta+\frac12$ について、$\|u\|_{s+2}\le C\|Pu\|_s$ が成り立つ（右辺に $\|u\|_s$ が要らない）ことを示し、最良の $C$ を求めよ。$P=\Delta-1$ では、このような $C$ がないことを示せ。
+\hint{(c) $\Delta-1$ の全シンボル $|m|^2-1$ は $|m|=1$ で $0$ になる}
+\end{probl}
+\begin{probl}{標準}{A_nonell}
+$T^2$ 上の $P=\partial_1$ について、次を示せ。(a) $\|u\|_1\le C(\|Pu\|_0+\|u\|_0)$ を満たす定数 $C$ は存在しない。(b) $Pu=f$ が解をもつためには、すべての $m_2$ で $\hat f(0,m_2)=0$ であることが必要十分で、この条件は無限個の条件である。(c) $f$ が滑らかで (b) の条件を満たすとき、$\hat u(m)=\hat f(m)/(im_1)$（$m_1\ne0$）、$\hat u(0,m_2)=0$ で定まる $u$ は滑らかである。それでも (a) が成り立たないのはなぜか。
+\hint{(a) $u_j=e^{ijx^2}$}
+\end{probl}
+\begin{probl}{標準}{A_garding1}
+$S^1=\R/2\pi\Z$ 上の作用素 $Pu=-(a\,u')'$（$a(x)=2+\cos x$）を考える。(a) 部分積分で $(Pu,u)=\int_0^{2\pi}a|u'|^2\dd x$ を示し、これが $\|u'\|_{L^2}^2$ 以上であることから、$\Ker P$ が定数関数であることを導け。(b) $\|\cdot\|_1$ を定義~\ref{A:def:Hs} のノルムとして、\mbox{$\|u\|_1^2\le(2\pi)^{-1}\bigl(|(Pu,u)|+\|u\|_{L^2}^2\bigr)$} を示せ。(c) $P$ の主シンボルを求め、定理~\ref{A:thm:freeze} の証明のステップ 0 の $c_*$ を求めよ。
+\end{probl}
+\begin{probl}{発展}{A_torusindex}
+$T^n$ 上の定数係数の楕円型作用素 $P$（式 \eqref{A:eq:constP}）を考える。(a) $P:\Cinf\to\Cinf$ の像は、有限個の $m$（$|m|<R$）の Fourier 係数を除いて条件のない空間であること、すなわち次の同型（有限直和）を示せ。
+\[
+\Cinf/\Im P\cong\bigoplus_{|m|<R}\C^r/\Im p(m)
+\](b) $\dim\Ker P-\dim(\Cinf/\Im P)=0$ を示せ。（定数係数ではいつも指数 $0$。§5 の指数は変数係数・非自明な束で初めて $0$ でなくなる。）(c) $T^2$ 上の $P=\partial_{\bar z}=\frac12(\partial_1+i\partial_2)$ について、核と余核を求めよ。
+\hint{(b) 正方行列 $p(m)$ について $\dim\Ker p(m)=\dim\C^r/\Im p(m)$}
+\end{probl}
+
+\Needspace*{12\baselineskip}
+\subsection*{§1〜§4 の公式集}
+% 統合時に longtable に変更（§4 の問題の後に置き、ページ途中で分かれてよいように）
+\begingroup\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{9.3cm}>{\raggedright\arraybackslash}p{2.8cm}@{}}
+\toprule
+項目 & 式・主張 & 場所 \\
+\midrule
+\endhead
+Fourier & $\hat u(m)=(2\pi)^{-n}\int u\,e^{-im\cdot x}\dd x$、$\widehat{D^\alpha u}(m)=m^\alpha\hat u(m)$、$(u,v)=(2\pi)^n\sum\langle\hat u,\hat v\rangle$ & \eqref{A:eq:fourier}--\eqref{A:eq:Dhat} \\
+Sobolev ノルム & $\|u\|_s^2=\sum\jb{m}^{2s}|\hat u(m)|^2$、$\|D^\alpha u\|_{s-|\alpha|}\le\|u\|_s$、$\|fu\|_s\le C_f\|u\|_s$ & 定義~\ref{A:def:Hs}、\newline 命題~\ref{A:prop:mult} \\
+格子点の和 & $\sum_m\jb{m}^{-2t}<\infty\iff t>n/2$ & 補題~\ref{A:lem:latticesum} \\
+補間 & $\|u\|_t\le\varepsilon\|u\|_s+C_\varepsilon\|u\|_r$（$r<t<s$） & 補題~\ref{A:lem:interp} \\
+埋め込み & $s>k+n/2\Rightarrow H^s\subset C^k$、$\bigcap_sH^s=\Cinf$ & 定理~\ref{A:thm:sobolev} \\
+Rellich & $s>t\Rightarrow H^s\hookrightarrow H^t$ はコンパクト & 定理~\ref{A:thm:rellich} \\
+双対 & $H^{-s}\cong(H^s)^*$、$|(u,v)_0|\le\|u\|_{-s}\|v\|_s$ & 定理~\ref{A:thm:dual} \\
+主シンボル & $\sigma(D_j)=\xi_j$、$\sigma(\partial_j)=i\xi_j$、$\sigma_{QP}=\sigma_Q\sigma_P$、$\sigma_{P^*}=\sigma_P^*$ & 命題~\ref{A:prop:symbol}、\newline 命題~\ref{A:prop:adjoint} \\
+例 & $\sigma_\Delta=|\xi|^2$、$\sigma_\dd=i\,\xi\wedge$、$\sigma_{\dstar}=-i\,\iota_{\xi^\sharp}$、$\sigma_{\dbar}=i\,\xi^{0,1}\wedge$、$\sigma_{\Delta_{\dbar}}=\frac12|\xi|^2$ & 例~\ref{A:ex:symbd}、\newline 例~\ref{A:ex:symbdbar} \\
+楕円複体 & シンボル列が完全 $\iff$ 各 $\Delta_k$ が楕円 $\iff$ $d+d^*$（偶→奇）が楕円 & 命題~\ref{A:prop:ellcxlap} \\
+楕円評価 & $\|u\|_{s+k}\le C(\|Pu\|_s+\|u\|_s)$ & 定理~\ref{A:thm:constest}、\newline 定理~\ref{A:thm:ellest} \\
+正則性 & $u\in H^t$、$Pu\in H^s\Rightarrow u\in H^{s+k}$ & 定理~\ref{A:thm:constreg}、\newline 定理~\ref{A:thm:ellreg} \\
+Gårding & $\Re(Pu,u)\ge\frac12\|\nabla u\|^2-C\|u\|^2$（Laplace 型） & 定理~\ref{A:thm:garding} \\
+\bottomrule
+\end{longtable}
+\endgroup
+% §5（担当 B）は新しいページから始める（統合時に追加。見出しだけがページ末に残るのを防ぐ）
+\clearpage
