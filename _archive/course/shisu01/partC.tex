@@ -1,0 +1,631 @@
+%==================================================
+% 指数定理 第1巻　担当 C：§6（Getzler の再スケーリングと局所指数定理）
+%==================================================
+\setcounter{section}{5}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Getzler の再スケーリングと局所指数定理}\label{C:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item §5 の展開 $k_t(x,x)\sim(4\pi t)^{-m}\sum_it^ia_i(x)$（$n=2m$）から、指数は $(4\pi)^{-m}\int_M\str a_m\,\vol_g$ である。この節では被積分関数そのものを計算する。各点で $\str a_i=0$（$i<m$）が成り立ち、
+\[
+(4\pi)^{-m}\str a_m\,\vol_g=\bigl[\Ahat(M)\ch(E/S)\bigr]_{(n)}
+\]
+となる（\emph{局所指数定理}）。これで §4 の主定理の証明が完成する。
+\item 道具は 3 つある。(i) 超トレースは Clifford 代数の最高次の成分しか拾わない。(ii) \emph{Getzler 次数}。$\partial_k$ と $c(e_a)$ を $+1$、座標 $w^k$ を $-1$、時間 $t$ を $+2$ と数えると、$t^i\Phi_i$ の次数は $0$ 以下で、次数 $0$ の部分は調和振動子型の作用素
+\[
+\cK=-\sum_k\Bigl(\partial_k+\frac14\sum_l\Omega_{kl}w^l\Bigr)^2+F^{E/S}
+\]
+だけで決まる。(iii) $\cK$ の熱方程式の解は \emph{Mehler の公式}で閉じた形に書ける。そこに現れる因子 $\det^{1/2}\bigl(\frac{u\Omega/2}{\sinh(u\Omega/2)}\bigr)$ が $\Ahat$ 類の生成関数の起源である。
+\item 正規化 $\frac i{2\pi}$ は、熱核の $(4\pi)^{-m}$ と超トレースの $(-2i)^m$ の積 $(-\frac i{2\pi})^m$ から出る。符号は、§3 のカイラリティ $\Gamma=i^mc_1\cdots c_n$ と体積形式 $\vol_g=e^1\wedge\cdots\wedge e^n$ を同じ向きの基底でとることで決まる。
+\end{enumerate}
+前提は §3（Clifford 代数・Clifford 加群・相対曲率・Lichnerowicz の公式）、§4 の主張、§5（正規座標、形式解、漸近展開、McKean--Singer の公式）。
+\end{goalbox}
+
+\paragraph{動機。}§5 の系~\ref{B:cor:t0} で、指数は熱核の展開係数 $a_m$ の積分になった。しかし $a_m$ は曲率とその $2m-2$ 階までの共変微分の多項式で、そのままでは計算できない。Getzler の方法の要点は、超トレースをとると $a_m$ のうち「曲率をちょうど $m$ 個含み、微分を含まない部分」しか残らないことを、\emph{次数の数え方}一つで示し、その部分を\emph{定数係数の調和振動子}の熱核として一度に計算することにある。数え方の規則は、$\R^n$ の拡大 $w\mapsto\lambda w$、$t\mapsto\lambda^2t$ と、Clifford 代数の $k$ 次の元を $\lambda^{-k}$ 倍する拡大とを組み合わせた\emph{再スケーリング}から来る。$\lambda\to0$ で Clifford 積は外積に退化し（命題~\ref{C:prop:filt}）、$D^2$ は $\cK$ に退化する（命題~\ref{C:prop:rescaleop}）。
+
+%--------------------------------------------------
+\subsection{設定と主張}\label{C:ss:setting}
+この節を通して次の設定をとる（§3 の定義~\ref{A:def:cliffmod}）。
+\begin{itemize}
+\item $M$ は向きづけられた $n=2m$ 次元の閉 Riemann 多様体、$\nabla$ は Levi-Civita 接続、曲率の規約は §3（§\ref{A:ss:cliffmod}、基礎1 §8）：$R_{abkl}=\langle R(e_k,e_l)e_b,e_a\rangle$（§5 の正規座標の小節の $\mathcal R_{abcd}$ とは添字の並べ方が逆で、$R_{abkl}=\mathcal R_{klba}$）。正規直交枠の添字 $a,b$ は上下を区別せず、和は $\sum$ で明記する。
+\item $E=E^+\oplus E^-$ は Clifford 加群、$\nabla^E$ は Clifford 接続、$D=\sum_ac(e_a)\nabla^E_{e_a}$ は Dirac 型作用素、$\varepsilon_E$ は次数作用素（$E^\pm$ の上で $\pm1$）、$\str_E(A)=\tr(\varepsilon_EA)$。
+\item $H:=D^2$。§3 の一般化された Lichnerowicz の公式（定理~\ref{A:thm:lich}）により
+\begin{equation}\label{C:eq:lich}
+H=\nabla^*\nabla+\mathcal F,\qquad\mathcal F=\frac{\scal}4+c(F^{E/S}),\qquad c(F^{E/S})=\sum_{a<b}c(e_a)c(e_b)\,F^{E/S}(e_a,e_b).
+\end{equation}
+ここで $F^{E/S}=F^E-R^E$ は相対曲率（命題~\ref{A:prop:relcurv}）で、$\End_{\Cl}(E)$（Clifford 作用と可換な自己準同型）に値をとる 2 形式である。
+\item $\Gamma=i^mc_1\cdots c_n$ はカイラリティ（定義~\ref{A:def:chirality}。正の向きの正規直交基底でとる）。相対超トレースは $\str_{E/S}(B)=2^{-m}\str_E(\Gamma B)$（補題~\ref{A:lem:relstr}）、相対 Chern 指標は $\ch(E/S)=\str_{E/S}\exp(\frac i{2\pi}F^{E/S})$（定義~\ref{A:def:relch}）。
+\item $\Ahat(M)$ は Levi-Civita 接続から Chern--Weil の方法で作った形式（§2 の定義~\ref{A:def:mult}）。この節では補題~\ref{C:lem:ahatcw} の形で使う。
+\end{itemize}
+%
+混合次数の形式 $\alpha$ の $k$ 次の部分を $\alpha_{(k)}$ と書く。
+
+\paragraph{§5 から使うこと。}§5 の記号（補題~\ref{B:lem:normal}、命題~\ref{B:prop:formal}、定理~\ref{B:thm:asym}、定理~\ref{B:thm:mks}）をそのまま使う。点 $y\in M$ を中心とする正規座標を $w=(w^1,\dots,w^n)$（$x=\exp_yw$、$|w|<\varepsilon$）、$Z=\sum_kw^k\partial_k$ を Euler ベクトル場、$\mu=\sqrt{\det(g_{jk})}$ を体積の密度、$\tau(y,w):E_y\to E_x$ を動径方向の測地線に沿った平行移動とする。$\mu(y,0)=1$、$g_{jk}(0)=\delta_{jk}$、$\nabla_Z(\tau e)=0$（$e\in E_y$）である。
+\begin{enumerate}[label=(H\arabic*)]
+\item （命題~\ref{B:prop:formal}）$\Psi_i(w):=\mu^{1/2}\tau^{-1}\Phi_i(\exp_yw,y)\in\End(E_y)$ は
+\begin{equation}\label{C:eq:transport}
+\Psi_0=\id,\qquad(Z+i)\Psi_i=-\tilde H\Psi_{i-1}\quad(i\ge1),\qquad\tilde H:=\mu^{1/2}\,\tau^{-1}H\tau\,\mu^{-1/2}
+\end{equation}
+をみたす滑らかな関数である（§5 の $\Xi_{i-1}$ が $\tilde H\Psi_{i-1}$）。
+\item （定理~\ref{B:thm:asym}）$N\ge0$ について、$(y,w)$（$|w|<\varepsilon/2$）について一様に
+\[
+k_t(\exp_yw,y)=q_t(w)\sum_{i=0}^Nt^i\,\Phi_i(\exp_yw,y)+O\bigl(t^{N+1-m}\bigr),\qquad q_t(w)=(4\pi t)^{-m}e^{-|w|^2/4t}.
+\]
+とくに $a_i(y)=\Phi_i(y,y)=\Psi_i(0)$ で、$k_t(y,y)=(4\pi t)^{-m}\sum_{i\le N}t^ia_i(y)+O(t^{N+1-m})$。
+\item （定理~\ref{B:thm:mks}）すべての $t>0$ で $\ind D^+=\int_M\str_Ek_t(x,x)\vol_g(x)$。
+\end{enumerate}
+
+\begin{thm}[局所指数定理]\label{C:thm:local}\tP\
+上の設定で、各点 $y\in M$ について
+\begin{enumerate}[label=(\alph*)]
+\item $\str_Ea_i(y)=0$（$0\le i<m$）。
+\item $(4\pi)^{-m}\str_Ea_m(y)\,\vol_g(y)=\bigl[\Ahat(M)\,\ch(E/S)\bigr]_{(n)}(y)$。
+\item したがって定数 $C$ があって、$0<t\le1$、$y\in M$ について
+\[
+\Bigl|\str_Ek_t(y,y)\vol_g(y)-\bigl[\Ahat(M)\ch(E/S)\bigr]_{(n)}(y)\Bigr|\le Ct
+\]
+（$n$ 形式は $\vol_g$ の係数で比べる）。
+\end{enumerate}
+\end{thm}
+
+\begin{cor}[主定理：Atiyah--Singer の指数定理]\label{C:cor:main}\tP\
+$\ind D^+=\displaystyle\int_M\Ahat(M)\,\ch(E/S)$（§4 の定理~\ref{A:thm:AS}）。
+\end{cor}
+
+証明は §\ref{C:ss:proof} で行う。それまでの流れは次のとおりである。
+\begin{enumerate}[label=(\arabic*)]
+\item Clifford 代数の次数フィルトレーションと Getzler 記号、再スケーリング $\delta_\lambda$（§\ref{C:ss:symb}）。超トレースの公式（§\ref{C:ss:str}）。
+\item 正規座標と放射状平行移動で $E$ を自明化し、接続形式を曲率で表す（§\ref{C:ss:normal}）。
+\item 形式的なべき級数に Getzler 次数を入れ、$\tilde H$ の次数が $2$ 以下で、その記号が $\cK$ であることを示す。漸化式から $\Psi_i$ の次数が $2i$ 以下で、最高次の部分が $\cK$ の漸化式をみたすことが従う（§\ref{C:ss:getzler}）。
+\item $\cK$ の漸化式の解を Mehler の公式で求める（§\ref{C:ss:mehler}）。
+\item 熱核の再スケーリング極限が Mehler 核であることを示し（§\ref{C:ss:rescale}）、局所指数定理と主定理を証明する（§\ref{C:ss:proof}）。
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection{次数フィルトレーションと Getzler 記号}\label{C:ss:symb}
+この小節と次の小節は 1 点の線形代数である。$V$ を $n$ 次元の内積空間、$e_1,\dots,e_n$ を正規直交基底、$e^1,\dots,e^n$ を双対基底とし、$V$ と $V^*$ を内積で同一視する。$\Lambda:=\Lambda V^*\otimes\C$、$e^I:=e^{i_1}\wedge\cdots\wedge e^{i_k}$（$I=\{i_1<\dots<i_k\}$）、$\ext_v:=v\wedge$、$\iota_v$ を内部積とする。$c_a:=c(e_a)\in\Clc(V)$、$c_I:=c_{i_1}\cdots c_{i_k}$。
+
+§3 の記号写像 $\sigma:\Clc(V)\to\Lambda$、$\sigma(a)=c(a)1$ は線形同型で、$\sigma(c_I)=e^I$ である（命題~\ref{A:prop:cliffbasis}）。%
+その逆を $\qc:=\sigma^{-1}:\Lambda\to\Clc(V)$ と書き、\emph{量子化写像}とよぶ。
+
+\begin{lem}[量子化写像]\label{C:lem:qc}\tP\
+(a) $v\in V$、$\alpha\in\Lambda$ について $c(v)\,\qc(\alpha)=\qc(\ext_v\alpha-\iota_v\alpha)$。
+(b) $v_1,\dots,v_k\in V$ について
+\[
+\qc(v_1\wedge\cdots\wedge v_k)=\frac1{k!}\sum_{\pi\in S_k}\sgn(\pi)\,c(v_{\pi(1)})\cdots c(v_{\pi(k)}).
+\]
+とくに $\qc$ は正規直交基底のとり方によらない。
+(c) 歪対称な $(A_{ab})$ について
+\[
+\qc\Bigl(\frac12\sum_{a,b}A_{ab}e^a\wedge e^b\Bigr)=\frac12\sum_{a,b}A_{ab}c_ac_b .
+\]
+\end{lem}
+\begin{proof}
+(a) $\sigma$ の定義から $\sigma(c(v)a)=c(v)c(a)1=(\ext_v-\iota_v)\sigma(a)$。$a=\qc(\alpha)$ とおけばよい。
+(b) 両辺とも $(v_1,\dots,v_k)$ について多重線形かつ交代的なので、$v_j=e_{a_j}$ の場合に確かめればよい。添字が重なれば両辺 $0$。相異なれば、右辺の各項は反可換な $c_{a_j}$ の並べ替えなので $c_{a_{\pi(1)}}\cdots c_{a_{\pi(k)}}=\sgn(\pi)c_{a_1}\cdots c_{a_k}$ で、右辺は $c_{a_1}\cdots c_{a_k}$。一方、$a_j$ を小さい順に並べ替える置換を $\pi_0$ とすると $e^{a_1}\wedge\cdots\wedge e^{a_k}=\sgn(\pi_0)e^I$、$c_{a_1}\cdots c_{a_k}=\sgn(\pi_0)c_I$ なので左辺も同じ。
+(c) (b) で $k=2$：$a\ne b$ なら $\qc(e^a\wedge e^b)=\frac12(c_ac_b-c_bc_a)=c_ac_b$。$a=b$ の項は $A_{aa}=0$。
+\end{proof}
+
+\begin{defn}[次数フィルトレーションと Getzler 記号]\label{C:def:filt}
+$\Clc^{(k)}:=\qc\bigl(\bigoplus_{j\le k}\Lambda^j\bigr)$（$k<0$ なら $0$、$k\ge n$ なら $\Clc(V)$ 全体）とおく。$a\in\Clc^{(k)}$ について、$\sigma(a)$ の $k$ 次の部分を
+\[
+\gr_k(a):=\sigma(a)_{(k)}\in\Lambda^k
+\]
+と書き、$a$ の（$k$ 次の）\emph{Getzler 記号}とよぶ。$\gr_k$ の核は $\Clc^{(k-1)}$ である。
+\end{defn}
+補題~\ref{C:lem:qc}(a) を繰り返し使うと、$V$ の元 $k$ 個以下の積は $\Clc^{(k)}$ に入る。逆に $c_I$（$|I|\le k$）は $\Clc^{(k)}$ を張るので、$\Clc^{(k)}$ は「$V$ の元 $k$ 個以下の積」で張られる空間である。
+
+\begin{prop}[積と記号]\label{C:prop:filt}\tP\
+$a\in\Clc^{(k)}$、$b\in\Clc^{(l)}$ なら $ab\in\Clc^{(k+l)}$ で、$\gr_{k+l}(ab)=\gr_k(a)\wedge\gr_l(b)$。
+\end{prop}
+\begin{proof}
+両辺は $(a,b)$ について双線形なので、$a=c(v_1)\cdots c(v_j)$（$j\le k$）、$b=\qc(\beta)$（$\beta\in\bigoplus_{i\le l}\Lambda^i$）の場合に示せばよい。補題~\ref{C:lem:qc}(a) を $j$ 回使うと $ab=\qc(\beta')$、
+\[
+\beta'=(\ext_{v_1}-\iota_{v_1})\cdots(\ext_{v_j}-\iota_{v_j})\beta
+\]
+で、$\beta'$ の次数は $j+l\le k+l$ 以下、その $j+l$ 次の部分は $v_1\wedge\cdots\wedge v_j\wedge\beta_{(l)}$（$\iota$ を 1 回でも含む項は次数が下がる）。$j<k$ なら両辺の $k+l$ 次の部分は $0$（$\gr_k(a)=0$）。$j=k$ なら、$\beta=1$ の場合から $\gr_k(a)=v_1\wedge\cdots\wedge v_k$ で、主張が成り立つ。
+\end{proof}
+
+つまり $\Clc(V)$ は\emph{フィルトレーションをもつ代数}で、その「次数ごとの最高次の部分」の積は外積である。Clifford 関係式 $c_ac_b+c_bc_a=-2\delta_{ab}$ の右辺は次数が 2 つ低いので、最高次の部分では反可換性 $e^a\wedge e^b+e^b\wedge e^a=0$ だけが残る。
+
+\paragraph{再スケーリング。}$\lambda>0$ について $\delta_\lambda:\Lambda\to\Lambda$ を $\delta_\lambda\alpha:=\sum_k\lambda^{-k}\alpha_{(k)}$ と定め、$\Clc(V)$ にも $\qc$ で移して $\delta_\lambda(a):=\delta_\lambda(\sigma(a))\in\Lambda$ と書く。定義から次が成り立つ。
+\begin{enumerate}[label=(\roman*)]
+\item $a\in\Clc^{(k)}$ $\iff$ $\lambda^k\delta_\lambda(a)$ が $\lambda$ の（負冪を含まない）多項式。そのとき $\lim_{\lambda\to0}\lambda^k\delta_\lambda(a)=\gr_k(a)$。
+\item 左からの Clifford 積は、$\Lambda$ の上の作用素として
+\begin{equation}\label{C:eq:rescalec}
+\lambda\,\delta_\lambda\circ\bigl(\ext_v-\iota_v\bigr)\circ\delta_\lambda^{-1}=\ext_v-\lambda^2\iota_v\ \longrightarrow\ \ext_v\qquad(\lambda\to0)
+\end{equation}
+となる（$\ext_v$ は次数を 1 上げ、$\iota_v$ は 1 下げるので、$\delta_\lambda\ext_v\delta_\lambda^{-1}=\lambda^{-1}\ext_v$、$\delta_\lambda\iota_v\delta_\lambda^{-1}=\lambda\iota_v$）。
+\end{enumerate}
+\eqref{C:eq:rescalec} が「再スケーリングの極限で Clifford 積が外積に退化する」ことの正確な意味で、命題~\ref{C:prop:filt} はその言い換えである。
+
+\paragraph{係数つき。}$\cB$ を有限次元の複素代数とする（あとで $\cB=\End_{\Cl}(E_y)$）。$\Clc(V)\otimes\cB$ に $\Clc^{(k)}\otimes\cB$ でフィルトレーションを入れ、$\gr_k:\Clc^{(k)}\otimes\cB\to\Lambda^k\otimes\cB$、$\delta_\lambda$ も $\cB$ の因子には何もしないで延ばす。$\Lambda\otimes\cB$ の積を $(\alpha\otimes b)(\beta\otimes b')=(\alpha\wedge\beta)\otimes bb'$ と定めると、命題~\ref{C:prop:filt} はそのまま成り立つ（$\cB$ の因子は掛けるだけ）。$\Lambda^{\mathrm{ev}}\otimes1$ の元は $\Lambda\otimes\cB$ のすべての元と可換である。
+
+\paragraph{スピン表現の記号。}§3 の $\rho(A)=\frac14\sum_{a,b}\langle Ae_a,e_b\rangle c_ac_b$（$A\in\mathfrak{so}(V)$、命題~\ref{A:prop:rho}）は、補題~\ref{C:lem:qc}(c) により $\Clc^{(2)}$ の元で
+\begin{equation}\label{C:eq:grrho}
+\gr_2\rho(A)=\frac14\sum_{a,b}\langle Ae_a,e_b\rangle\,e^a\wedge e^b .
+\end{equation}
+%
+
+%--------------------------------------------------
+\subsection{超トレースは最高次の成分だけを拾う}\label{C:ss:str}
+$n=2m$ とし、$V$ に向きを固定する。$E$ を有限次元の $\Z/2$ 次数付き $\Clc(V)$ 加群（$c(v)$ は奇）、$\cB:=\End_{\Cl}(E)$ とする。§3 の補題~\ref{A:lem:module} により、$a\otimes b\mapsto c(a)b$ は代数の同型 $\Clc(V)\otimes\cB\cong\End(E)$ を与える（$E\cong S\otimes W$ で $\End(E)=\End(S)\otimes\End(W)$）。以下この同型で $\End(E)$ の元を $\Clc(V)\otimes\cB$ の元とみて、$\sigma$、$\gr_k$、$\delta_\lambda$ を $\End(E)$ に使う。%
+$\Lambda^n$ の元 $\alpha$ を $\alpha=\alpha_{[n]}\,e^1\wedge\cdots\wedge e^n$（$e_1,\dots,e_n$ は正の向き）と書き、$\Lambda\otimes\cB$ の元についても $e^1\wedge\cdots\wedge e^n$ の係数（$\cB$ の元）を $[\ \cdot\ ]_{[n]}$ で表す。
+
+\begin{prop}[超トレースの公式]\label{C:prop:str}\tP\
+$A\in\End(E)$ について
+\[
+\str_E(A)=(-2i)^m\,\str_{E/S}\bigl(\sigma(A)_{[n]}\bigr).
+\]
+とくに $A\in\Clc^{(k)}\otimes\cB$、$k<n$ なら $\str_E(A)=0$。$A\in\Clc^{(n)}\otimes\cB=\End(E)$ なら $\str_E(A)=(-2i)^m\str_{E/S}\bigl(\gr_n(A)_{[n]}\bigr)$。
+\end{prop}
+\begin{proof}
+$A=\sum_Ic_IB_I$（$B_I\in\cB$）と書くと $\sigma(A)=\sum_Ie^IB_I$、$\sigma(A)_{[n]}=B_{[n]}$。補題~\ref{A:lem:relstr}(d) により $\str_E(c_IB_I)=0$（$I\ne[n]$）、$\str_E(c_1\cdots c_nB_{[n]})=(-2i)^m\str_{E/S}(B_{[n]})$。$k<n$ なら $B_{[n]}=0$。
+\end{proof}
+%
+
+この命題が §5 の展開に効く。$a_i(y)$ を $\Clc(V)\otimes\cB$ の元とみて、もし $a_i(y)\in\Clc^{(2i)}\otimes\cB$ が示せれば、$2i<n$ のとき $\str_Ea_i=0$ であり、$i=m$ では最高次の Getzler 記号 $\gr_n(a_m)$ だけが超トレースに効く。次の 3 つの小節でこれを示し、$\gr_{2i}$ を計算する。
+
+%--------------------------------------------------
+\subsection{正規座標と放射状ゲージ}\label{C:ss:normal}
+$y\in M$ を止め、§5 の正規座標 $w$（$|w|<\varepsilon$）を使う。$V:=T_yM$、$e_a:=\partial_a|_{w=0}$（$g_{jk}(0)=\delta_{jk}$ なので正規直交、正の向きにとる）。座標の添字 $j,k,l$ は上下の規約を守り、$V$ の正規直交基底の添字 $a,b$ は区別しない。点 $y$ では両者が一致するので、$y$ での量については $\Omega_{kl}$ のように座標の添字を下に書くこともある（そのつど断る）。
+
+\paragraph{放射状の枠。}$e_a$ を動径方向の測地線 $s\mapsto sw$ に沿って Levi-Civita 接続で平行移動し、正規直交枠 $e_a(w)$ を作る（§5 の補題~\ref{B:lem:ptrans} を $TM$ と Levi-Civita 接続に使えば、$w$ について滑らかで、平行移動は計量を保つので各点で正規直交）。
+同様に $E_y$ の基底を $\tau$ で運んで $E$ の枠を作る。この枠で $E$ を $B(y,\varepsilon)\times E_y$ と自明化し、切断を $E_y$ 値関数、$\Hom(E_y,E_x)$ の元を $\End(E_y)$ 値関数とみる（$\Phi\mapsto\tau^{-1}\Phi$）。この自明化を\emph{放射状ゲージ}という。接続形式を
+\[
+\nabla e_b=\sum_ae_a\,\omega^a{}_b,\qquad\tau^{-1}\nabla^E\tau=\dd+A,\qquad A=A_k\,\dd w^k
+\]
+と書く（$\omega^a{}_b=-\omega^b{}_a$、$A_k$ は $\End(E_y)$ 値関数）。曲率は $\Omega^a{}_b=\dd\omega^a{}_b+\sum_c\omega^a{}_c\wedge\omega^c{}_b$、$F=\dd A+A\wedge A$（基礎1 §8）で、$\Omega^a{}_b(X,Y)=\langle R(X,Y)e_b,e_a\rangle$、とくに $w=0$ で $\Omega^a{}_b(e_k,e_l)=R_{abkl}$。成分を $F_{jk}:=F(\partial_j,\partial_k)=\partial_jA_k-\partial_kA_j+[A_j,A_k]$ と書く。$e_a$ と $\tau e$ は $Z$ 方向に平行なので
+\begin{equation}\label{C:eq:radialgauge}
+\omega^a{}_b(Z)=0,\qquad A(Z)=w^kA_k=0 .
+\end{equation}
+
+\begin{lem}[放射状ゲージの接続形式]\label{C:lem:radial}\tP\
+行列値の 1 形式 $A=A_k\dd w^k$ が $w^kA_k=0$ をみたし、曲率が $F=\dd A+A\wedge A$ なら
+\[
+(Z+1)A_k=w^jF_{jk},\qquad A_k(w)=\int_0^1s\,w^jF_{jk}(sw)\,\dd s .
+\]
+とくに
+\[
+A_k(w)=\frac12w^jF_{jk}(0)+O(|w|^2)=-\frac12F_{kj}(0)\,w^j+O(|w|^2),
+\]
+Taylor 展開は $A_k(w)\sim\sum_\alpha\frac1{|\alpha|+2}\,\frac{w^\alpha}{\alpha!}\,w^j(\partial^\alpha F_{jk})(0)$（$\alpha$ は多重指数）。
+\end{lem}
+\begin{proof}
+$w^jF_{jk}=w^j\partial_jA_k-w^j\partial_kA_j+[w^jA_j,A_k]$。第 3 項は $0$。$w^j\partial_kA_j=\partial_k(w^jA_j)-A_k=-A_k$ なので $w^jF_{jk}=ZA_k+A_k$。$w$ を止めて $h(s):=s\,A_k(sw)$ とおくと、$(Zf)(sw)=s\,w^j(\partial_jf)(sw)$ に注意して
+\[
+h'(s)=A_k(sw)+s\,w^j(\partial_jA_k)(sw)=\bigl((Z+1)A_k\bigr)(sw)=s\,w^jF_{jk}(sw).
+\]$h(0)=0$ から $A_k(w)=h(1)=\int_0^1s\,w^jF_{jk}(sw)\dd s$。$F_{jk}(sw)$ を Taylor 展開して $\int_0^1s^{1+|\alpha|}\dd s=\frac1{|\alpha|+2}$ を使えば残りの式を得る。
+\end{proof}
+§5 の命題~\ref{B:prop:a1} の証明で 1 次の項 $A_{kl}=\frac12F_{lk}(0)$ を求めたが、この補題はそれを全次数に延ばしたものである。%
+同じ補題を Levi-Civita 接続の $\omega=(\omega^a{}_b)$ にも使う（$\omega(\partial_k)$ を $\omega_k$ と書く）：$\omega_k(w)=\int_0^1s\,w^j\Omega(\partial_j,\partial_k)(sw)\dd s$、とくに
+\begin{equation}\label{C:eq:omegaLC}
+\omega^a{}_b(\partial_k)(w)=\frac12\sum_jw^jR_{abjk}+O(|w|^2).
+\end{equation}
+
+\begin{lem}[Clifford 加群の放射状ゲージ]\label{C:lem:cliffgauge}\tP\
+放射状ゲージで
+\begin{enumerate}[label=(\alph*)]
+\item $c(e_a(w))$ は $w$ によらない定数 $c_a:=c(e_a)\in\End(E_y)$ である。
+\item $A_k=\rho(\omega_k)+A^{E/S}_k$。ここで $\rho(\omega_k)=\frac14\sum_{a,b}\omega^b{}_a(\partial_k)\,c_ac_b$、$A^{E/S}_k$ は $\cB=\End_{\Cl}(E_y)$ に値をとり、$w^kA^{E/S}_k=0$。
+\item 曲率は $F_{jk}=\rho(\Omega(\partial_j,\partial_k))+F^{E/S}(\partial_j,\partial_k)$ と分かれ、$F^{E/S}$ は $A^{E/S}$ の曲率 $\dd A^{E/S}+A^{E/S}\wedge A^{E/S}$ に等しい。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $s\in E_y$ を $\tau$ で運んだ切断 $\tau s$ と $e_a$ は動径方向に平行なので、Clifford 接続の条件 \eqref{A:eq:cliffconn} により $\nabla_Z\bigl(c(e_a)\tau s\bigr)=c(\nabla_Ze_a)\tau s+c(e_a)\nabla_Z(\tau s)=0$。よって $c(e_a)\tau s$ も動径方向に平行で、$w=0$ での値は $c_as$。平行移動の一意性から $c(e_a(w))\tau s=\tau(c_as)$、すなわち自明化で $c(e_a(w))=c_a$。
+(b) \eqref{A:eq:cliffconn} を自明化で書くと、$X$ 方向について $[\partial_X+A(X),c_a]=c(\nabla_Xe_a)=\sum_b\omega^b{}_a(X)c_b$。(a) から $[\partial_X,c_a]=0$ なので $[A(X),c_a]=\sum_b\omega^b{}_a(X)c_b$。命題~\ref{A:prop:rho}(a) により $\rho(\omega(X))$ も同じ交換関係をみたすので、差 $A(X)-\rho(\omega(X))$ はすべての $c_a$ と可換、すなわち $\cB$ に値をとる。$w^kA^{E/S}_k=w^kA_k-\rho(\omega(Z))=0$（\eqref{C:eq:radialgauge}）。
+(c) $\rho(\omega)$ と $A^{E/S}$ の値は互いに可換なので、$A\wedge A=\rho(\omega)\wedge\rho(\omega)+A^{E/S}\wedge A^{E/S}$（交差項は $\rho(\omega)\wedge A^{E/S}+A^{E/S}\wedge\rho(\omega)=0$）。命題~\ref{A:prop:rho}(b) により $\rho(\omega)\wedge\rho(\omega)=\rho(\omega\wedge\omega)$ なので、$\dd\rho(\omega)+\rho(\omega)\wedge\rho(\omega)=\rho(\Omega)=R^E$。$F=R^E+F^{E/S}$（命題~\ref{A:prop:relcurv}(c)）と比べて主張を得る。
+\end{proof}
+%
+
+\paragraph{点 $y$ での曲率 2 形式。}正規直交なので添字を下に書いて
+\[
+\Omega_{ab}:=\Omega^a{}_b|_y=\frac12\sum_{k,l}R_{abkl}\,e^k\wedge e^l\in\Lambda^2V^*
+\]
+とおき、$\Omega=(\Omega_{ab})$ を成分が $\Lambda^2$ の元である歪対称行列とみる。$F^{E/S}_y=\frac12\sum_{k,l}F^{E/S}(e_k,e_l)\,e^k\wedge e^l\in\Lambda^2\otimes\cB$ も同様。曲率の組の対称性 $R_{abkl}=R_{klab}$（§3 の補題~\ref{A:lem:curvsym}(d)）により
+\begin{equation}\label{C:eq:pairsym}
+\frac18\sum_{a,b}R_{abjk}\,e^a\wedge e^b=\frac18\sum_{a,b}R_{jkab}\,e^a\wedge e^b=\frac14\Omega_{jk}
+\end{equation}
+（$y$ では座標の添字 $j,k$ も正規直交基底の添字）。
+
+%--------------------------------------------------
+\subsection{Getzler 次数}\label{C:ss:getzler}
+\paragraph{形式的なべき級数。}$\cS$ を $\Clc(V)\otimes\cB$ に係数をもつ $w^1,\dots,w^n$ の形式的べき級数 $f=\sum_\alpha w^\alpha f_\alpha$ の全体とする（$\End(E_y)=\Clc(V)\otimes\cB$）。滑らかな $\End(E_y)$ 値関数の $w=0$ での Taylor 級数を $\hat f\in\cS$ と書く。$f\mapsto\hat f$ は積と偏微分 $\partial_k$ を保つ。
+
+\begin{defn}[Getzler 次数]\label{C:def:getzler}
+$p\in\Z$ について
+\[
+\cS_p:=\Bigl\{\sum_\alpha w^\alpha f_\alpha\in\cS:\ f_\alpha\in\Clc^{(p+|\alpha|)}\otimes\cB\ (\text{すべての }\alpha)\Bigr\}
+\]
+とおき、$\cS_p$ の元を \emph{Getzler 次数 $p$ 以下}という。$f\in\cS_p$ の \emph{Getzler 記号}を
+\[
+\gr_p(f):=\sum_\alpha w^\alpha\,\gr_{p+|\alpha|}(f_\alpha)\ \in\ (\Lambda\otimes\cB)[w]
+\]
+と定める。$\Lambda^k=0$（$k>n$）なので、和は $|\alpha|\le n-p$ の有限和で、$\gr_p(f)$ は $w$ の\emph{多項式}である。
+\end{defn}
+$w^k$ を掛けると Getzler 次数は 1 下がり、Clifford 次数 $k$ の定数は次数 $k$ である。この数え方をまとめると表~\ref{C:tab:getzler} になる。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+量 & Getzler 次数 & 再スケーリングでの扱い \\
+\midrule
+座標 $w^k$ & $-1$ & $w\mapsto\lambda w$ \\
+偏微分 $\partial_k$ & $+1$ & $\partial_k\mapsto\lambda^{-1}\partial_k$ \\
+Clifford 生成元 $c(e_a)$ & $+1$ & \eqref{C:eq:rescalec}：$\lambda\delta_\lambda c(v)\delta_\lambda^{-1}\to\ext_v$ \\
+$\cB=\End_{\Cl}(E_y)$ の元 & $0$ & 変えない \\
+時間 $t$ & $+2$ & $t\mapsto\lambda^2u$ \\
+$\tilde H=\mu^{1/2}\tau^{-1}H\tau\mu^{-1/2}$ & $2$ & $\lambda^2\delta_\lambda\tilde H\delta_\lambda^{-1}\to\cK$ \\
+$\Phi_i$、$\Psi_i$ & $2i$ & $t^i\Phi_i$ は次数 $0$ \\
+\bottomrule
+\end{tabular}
+\caption{Getzler 次数。下の 2 行は命題~\ref{C:prop:Hsymb} と定理~\ref{C:thm:order} の内容。}
+\label{C:tab:getzler}
+\end{table}
+
+\begin{lem}[フィルトレーションの性質]\label{C:lem:Sfilt}\tP\
+(a) $\cS_{p}\subset\cS_{p+1}$、$\cS_p\cdot\cS_q\subset\cS_{p+q}$、$\gr_{p+q}(fg)=\gr_p(f)\gr_q(g)$（右辺は $(\Lambda\otimes\cB)[w]$ での積）。
+(b) $\partial_k\cS_p\subset\cS_{p+1}$ で $\gr_{p+1}(\partial_kf)=\partial_k\gr_p(f)$。
+(c) $f\in\cS_p$ で $\gr_p(f)=0$ なら $f\in\cS_{p-1}$。
+(d) 滑らかな\emph{スカラー}関数 $\phi$ で $\phi(0)=1$ なら、$\hat\phi\in\cS_0$、$\gr_0(\hat\phi)=1$。
+(e) $i\ge1$ について $Z+i$ は $\cS$ の上で可逆で、$(Z+i)^{\pm1}\cS_p=\cS_p$、$\gr_p((Z+i)^{-1}f)=(Z+i)^{-1}\gr_p(f)$。$Zf=0$ となる $f\in\cS$ は定数（$f=f_0$）だけである。
+\end{lem}
+\begin{proof}
+(a) $w^\alpha f_\alpha\cdot w^\beta g_\beta=w^{\alpha+\beta}f_\alpha g_\beta$ で、命題~\ref{C:prop:filt}（係数つき）により $f_\alpha g_\beta\in\Clc^{(p+q+|\alpha|+|\beta|)}\otimes\cB$、その記号は $\gr(f_\alpha)\gr(g_\beta)$。$w^\gamma$ の係数は有限和なので主張が従う。
+(b) $\partial_k(w^\alpha f_\alpha)=\alpha_kw^{\alpha-e_k}f_\alpha$ で、$f_\alpha\in\Clc^{(p+|\alpha|)}=\Clc^{((p+1)+|\alpha-e_k|)}$。
+(c) 各 $\alpha$ で $\gr_{p+|\alpha|}(f_\alpha)=0$、すなわち $f_\alpha\in\Clc^{(p-1+|\alpha|)}$。
+(d) $\hat\phi=1+\sum_{|\alpha|\ge1}w^\alpha\phi_\alpha$ で、スカラー $\phi_\alpha\in\Clc^{(0)}\subset\Clc^{(|\alpha|)}$、$|\alpha|\ge1$ の項の $\gr_{|\alpha|}$ は $0$。
+(e) $Z(w^\alpha f_\alpha)=|\alpha|w^\alpha f_\alpha$ なので、$Z+i$ は各係数を $|\alpha|+i>0$ 倍する。係数ごとの操作なのでフィルトレーションと記号を保つ。$Zf=0$ なら $|\alpha|f_\alpha=0$。
+\end{proof}
+
+\paragraph{作用素の Getzler 次数。}$\cS$ の上の線形作用素 $P$ が \emph{Getzler 次数 $q$ 以下}であるとは、すべての $p$ について $P\cS_p\subset\cS_{p+q}$ で、$(\Lambda\otimes\cB)[w]$ の上の作用素 $\gr(P)$ があって $\gr_{p+q}(Pf)=\gr(P)\gr_p(f)$（$f\in\cS_p$）となることとする。補題~\ref{C:lem:Sfilt} により、$g\in\cS_q$ を左から掛ける作用素は次数 $q$ 以下（記号は $\gr_q(g)$ を掛けること）、$\partial_k$ は次数 $1$ 以下（記号は $\partial_k$）であり、次数 $q$ 以下と $q'$ 以下の作用素の合成は次数 $q+q'$ 以下で記号は記号の合成、次数 $q$ 以下の作用素の和は次数 $q$ 以下で記号は記号の和である。また次数 $q-1$ 以下の作用素は、次数 $q$ 以下の作用素として記号 $0$ をもつ。
+
+\begin{prop}[$\tilde H$ の Getzler 記号]\label{C:prop:Hsymb}\tP\
+$\tilde H=\mu^{1/2}\tau^{-1}H\tau\mu^{-1/2}$ を（係数を Taylor 級数に置き換えて）$\cS$ の上の作用素とみると、Getzler 次数は $2$ 以下で、
+\[
+\gr(\tilde H)=\cK:=-\sum_{k=1}^n\Bigl(\partial_k+\frac14\sum_{l=1}^n\Omega_{kl}\,w^l\Bigr)^2+F^{E/S}_y .
+\]
+ここで $\Omega_{kl}\in\Lambda^2V^*$、$F^{E/S}_y\in\Lambda^2\otimes\cB$ は $(\Lambda\otimes\cB)[w]$ に左からの積で作用する（$\R^n$ の標準内積で、和は明記したものだけ）。
+\end{prop}
+\begin{proof}
+放射状ゲージで $\nabla_k:=\partial_k+A_k$ と書く。$\nabla^*\nabla$ は、$X,Y$ についてテンソル的な 2 階の共変微分
+\[
+\nabla^2_{X,Y}=\nabla_X\nabla_Y-\nabla_{\nabla_XY}
+\]
+の計量によるトレースの $-1$ 倍なので、座標で
+\[
+\tau^{-1}H\tau=-g^{jk}\bigl(\nabla_j\nabla_k-\Gamma^l{}_{jk}\nabla_l\bigr)+\tau^{-1}\mathcal F\tau
+\]
+（$\Gamma^l{}_{jk}$ は Christoffel 記号で、カイラリティ $\Gamma$ とは別）。各項の次数を調べる。
+\emph{$A_k$。}補題~\ref{C:lem:cliffgauge}(b) により $A_k=\rho(\omega_k)+A^{E/S}_k$。$\rho(\omega_k)=\frac14\sum_{a,b}\omega^b{}_a(\partial_k)c_ac_b$ の係数 $\omega^b{}_a(\partial_k)$ はスカラー関数で、補題~\ref{C:lem:radial}（$\omega$ に使ったもの）によりその Taylor 級数は $|\alpha|\ge1$ の項しかもたない。$c_ac_b\in\Clc^{(2)}$ なので、$w^\alpha c_ac_b$（$|\alpha|\ge1$）は次数 $2-|\alpha|\le1$。よって $\widehat{\rho(\omega_k)}\in\cS_1$ で、記号は $|\alpha|=1$ の項から \eqref{C:eq:omegaLC}、\eqref{C:eq:grrho}、\eqref{C:eq:pairsym} により
+\[
+\gr_1\widehat{\rho(\omega_k)}=\frac14\sum_{a,b}\Bigl(\frac12\sum_jw^jR_{bajk}\Bigr)e^a\wedge e^b=-\frac14\sum_jw^j\Omega_{jk}=\frac14\sum_l\Omega_{kl}w^l
+\]
+（$R_{bajk}=-R_{abjk}$、$\Omega_{jk}=-\Omega_{kj}$）。$A^{E/S}_k$ は $\cB$ 値（Clifford 次数 $0$）で、補題~\ref{C:lem:radial} により $|\alpha|\ge1$ の項しかないので $\cS_{-1}$ に入る。よって $\nabla_k$ は次数 $1$ 以下で、$\gr(\nabla_k)=\partial_k+\frac14\sum_l\Omega_{kl}w^l$。
+\emph{2 階の項。}$g^{jk}(0)=\delta^{jk}$ なので $g^{jk}-\delta^{jk}$ の Taylor 級数（スカラー、$|\alpha|\ge1$）は $\cS_{-1}$ に入り、$(g^{jk}-\delta^{jk})\nabla_j\nabla_k$ は次数 $1$ 以下。$\Gamma^l{}_{jk}$ はスカラーで $\cS_0$ に入るので $g^{jk}\Gamma^l{}_{jk}\nabla_l$ も次数 $1$ 以下。よって 2 階の部分は次数 $2$ 以下で、記号は $-\sum_k\gr(\nabla_k)^2$。
+\emph{0 階の項。}補題~\ref{C:lem:cliffgauge}(a) により自明化で $c(F^{E/S})=\sum_{a<b}c_ac_b\,F^{E/S}_{ab}(w)$、$F^{E/S}_{ab}(w):=\tau^{-1}F^{E/S}(e_a(w),e_b(w))\tau\in\cB$（$F^{E/S}$ の値は $c(e_a(w))$ と可換で、補題~\ref{C:lem:cliffgauge}(a) により $\tau^{-1}c(e_a(w))\tau=c_a$ なので、$\tau^{-1}F^{E/S}\tau$ はすべての $c_a$ と可換）。$c_ac_b\in\Clc^{(2)}$ なので次数 $2$ 以下で、記号は $|\alpha|=0$ の項 $\sum_{a<b}e^a\wedge e^bF^{E/S}_{ab}(0)=F^{E/S}_y$。$\frac{\scal}4$ はスカラーで次数 $0$ 以下。
+\emph{$\mu^{\pm1/2}$。}補題~\ref{C:lem:Sfilt}(d) により次数 $0$ 以下で記号 $1$。
+以上を合成と和の規則でまとめると、$\tilde H$ は次数 $2$ 以下で、記号は $-\sum_k(\partial_k+\frac14\sum_l\Omega_{kl}w^l)^2+F^{E/S}_y=\cK$。
+\end{proof}
+
+\paragraph{再スケーリングによる言い換え。}$\lambda>0$ について、形式的べき級数に 2 つの操作を施す。1 つは $w$ の拡大 $U_\lambda:w^\alpha\mapsto\lambda^{|\alpha|}w^\alpha$（$f(w)\mapsto f(\lambda w)$）、もう 1 つは係数に作用する $\delta_\lambda$ である。
+
+\begin{prop}[$\lambda^2\delta_\lambda\tilde H\delta_\lambda^{-1}$ の極限]\label{C:prop:rescaleop}\tP\
+$P$ を Getzler 次数 $q$ 以下の作用素とし、$P_\lambda:=\lambda^q\,\delta_\lambda U_\lambda\,P\,U_\lambda^{-1}\delta_\lambda^{-1}$ を $(\Lambda\otimes\cB)[[w]]$ の上の作用素とする。$h\in(\Lambda\otimes\cB)[w]$ について、$P_\lambda h$ の各係数は $\lambda$ の多項式で、$\lambda=0$ での値は $\gr(P)h$ である。とくに
+\[
+\lim_{\lambda\to0}\lambda^2\,\delta_\lambda U_\lambda\,\tilde H\,U_\lambda^{-1}\delta_\lambda^{-1}=\cK .
+\]
+\end{prop}
+\begin{proof}
+線形性により $h=w^\alpha\beta$（$\beta\in\Lambda^k\otimes\cB$）としてよい。$f:=U_\lambda^{-1}\delta_\lambda^{-1}h=\lambda^{k-|\alpha|}w^\alpha\qc(\beta)$ は、$p:=k-|\alpha|$ として $\lambda^p$ と $\cS_p$ の元 $w^\alpha\qc(\beta)$（記号 $h$）の積である。$Pf=\lambda^p\sum_\gamma w^\gamma g_\gamma$、$g_\gamma\in\Clc^{(p+q+|\gamma|)}\otimes\cB$ と書けるので
+\[
+P_\lambda h=\lambda^{q+p}\sum_\gamma\lambda^{|\gamma|}w^\gamma\delta_\lambda(g_\gamma)=\sum_\gamma w^\gamma\sum_{j\le p+q+|\gamma|}\lambda^{p+q+|\gamma|-j}\,\sigma(g_\gamma)_{(j)} .
+\]
+$\lambda$ の冪は負にならず、$\lambda=0$ では $j=p+q+|\gamma|$ の項だけが残って $\gr_{p+q}(Pf/\lambda^p)=\gr(P)h$。最後の主張は命題~\ref{C:prop:Hsymb}。
+\end{proof}
+つまり「Getzler 次数 $q$ 以下」とは、拡大 $w\mapsto\lambda w$ と Clifford 次数の拡大 $\delta_\lambda$ を同時に施して $\lambda^q$ を掛けたとき、$\lambda\to0$ の極限が存在するということであり、その極限が記号である。$\tilde H$ の場合、$\partial_k$ の 2 乗の $\lambda^{-2}$ を $\lambda^2$ が打ち消す。$\rho(\omega_k)$ の 1 次の Taylor 項 $w^jc_ac_b$ は $U_\lambda$ で $\lambda$ 倍、$\delta_\lambda$ で（最高次の部分が）$\lambda^{-2}$ 倍、合わせて $\lambda^{-1}$ 倍になり、$\partial_k$ と同じ重みをもつので、$\nabla_k^2$ の中で $\partial_k$ と組んで $\lambda^2$ と打ち消し合って生き残る。残りの項はすべて正の冪を伴って消える。
+
+\begin{thm}[$\Psi_i$ の Getzler 次数]\label{C:thm:order}\tP\
+$\Psi_i$ を \eqref{C:eq:transport} の解（§5 の命題~\ref{B:prop:formal}）とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\hat\Psi_i\in\cS_{2i}$、$\hat\Phi_i\in\cS_{2i}$（$\Phi_i$ は放射状ゲージでの $\Phi_i(\exp_yw,y)$）で、$\gr_{2i}(\hat\Phi_i)=\gr_{2i}(\hat\Psi_i)=:\eta_i$。
+\item $\eta_i\in(\Lambda\otimes\cB)[w]$ は
+\begin{equation}\label{C:eq:Krec}
+\eta_0=1,\qquad(Z+i)\eta_i=-\cK\eta_{i-1}\quad(i\ge1)
+\end{equation}
+をみたす。逆に、\eqref{C:eq:Krec} をみたす $(\Lambda\otimes\cB)[[w]]$ の元の列は一意である。
+\item $\eta_i$ の $w^\alpha$ の係数は $\Lambda^{2i+|\alpha|}\otimes\cB$ に入る。とくに $\eta_i(0)\in\Lambda^{2i}\otimes\cB$、$2i>n$ なら $\eta_i=0$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a)(b) $i$ についての帰納法。$Z\Psi_0=0$、$\Psi_0(0)=\id$ から $\hat\Psi_0=1\in\cS_0$（補題~\ref{C:lem:Sfilt}(e)）、$\eta_0=1$。$\hat\Psi_{i-1}\in\cS_{2i-2}$ なら、命題~\ref{C:prop:Hsymb} により $\widehat{\tilde H\Psi_{i-1}}\in\cS_{2i}$ で記号は $\cK\eta_{i-1}$。\eqref{C:eq:transport} の Taylor 級数をとると $\hat\Psi_i=-(Z+i)^{-1}\widehat{\tilde H\Psi_{i-1}}$ なので、補題~\ref{C:lem:Sfilt}(e) により $\hat\Psi_i\in\cS_{2i}$、$\gr_{2i}\hat\Psi_i=-(Z+i)^{-1}\cK\eta_{i-1}$。$\Phi_i=\mu^{-1/2}\Psi_i$ なので補題~\ref{C:lem:Sfilt}(a)(d) により同じ記号をもつ。一意性は補題~\ref{C:lem:Sfilt}(e) の同じ議論（$Z$ の核は定数、$Z+i$ は可逆）。
+(c) $\gr_{2i}$ の定義そのもの。$2i>n$ なら $2i+|\alpha|>n$ で $\Lambda^{2i+|\alpha|}=0$。
+\end{proof}
+
+これで §\ref{C:ss:str} の予告が示せた。実際、$a_i(y)=\Psi_i(0)$ は $\hat\Psi_i$ の定数項なので、$\cS_{2i}$ の定義から
+\[
+a_i(y)\in\Clc^{(2i)}\otimes\cB,\qquad\gr_{2i}(a_i(y))=\eta_i(0)
+\]
+である。あとは $\eta_m(0)$ を求めればよい。$\eta_i$ は曲率 $\Omega_{kl}$、$F^{E/S}_y$ という\emph{点 $y$ での値}だけで決まり、曲率の微分や計量の高次の Taylor 係数は（次数が低いので）記号に現れない。
+
+%--------------------------------------------------
+\subsection{Mehler の公式}\label{C:ss:mehler}
+\eqref{C:eq:Krec} を解く。$\mathcal A:=\Lambda^{\mathrm{ev}}V^*$ は可換な代数で、正の次数の部分 $\mathcal A^+$ の元は冪零（$(n/2+1)$ 乗で $0$）である。
+
+\paragraph{行列の関数。}$X$ を成分が $\mathcal A^+$ の $n$ 次正方行列とすると $X^{m+1}=0$ なので、べき級数 $f(s)=\sum_kf_ks^k$ に $f(X):=\sum_kf_kX^k$（有限和）が定まり、$f\mapsto f(X)$ は積を保ち、$f$ の収束半径に関係なく使える。$X$ と可換な行列とは $f(X)$ も可換、転置は $f(X)^{\mathsf T}=f(X^{\mathsf T})$（成分が可換なので $(XY)^{\mathsf T}=Y^{\mathsf T}X^{\mathsf T}$）。$f(0)=1$ のとき
+\[
+\det{}^{1/2}f(X):=\exp\Bigl(\frac12\tr\log f(X)\Bigr)\in\mathcal A
+\]
+とおく（$\log f$ は $\log(1+s)$ の級数を代入したもの）。$\bigl(\det{}^{1/2}f(X)\bigr)^2=\exp\tr\log f(X)=\det f(X)$ で、$f$ が偶関数で $X^{\mathsf T}=-X$ なら $\det^{1/2}f(-X)=\det^{1/2}f(X)$。$u$ を実変数として $X(u)=uX$ なら、$\frac{\dd}{\dd u}f(uX)=Xf'(uX)$（項別に微分）。
+
+次の 2 つのべき級数を使う。
+\[
+f(s):=s\coth s=1+\frac{s^2}3-\frac{s^4}{45}+\cdots,\qquad g(s):=\log\frac s{\sinh s}=-\frac{s^2}6+\frac{s^4}{180}-\cdots .
+\]
+どちらも偶関数で、$s=0$ の近くの解析関数の Taylor 級数である。
+\begin{equation}\label{C:eq:scalarid}
+sf'(s)=f(s)-f(s)^2+s^2,\qquad s\,g'(s)=1-f(s).
+\end{equation}
+実際 $f'=\coth s-\frac s{\sinh^2s}$ なので $sf'=f-s^2(\coth^2s-1)=f-f^2+s^2$、$g'=\frac1s-\coth s$。両辺は $0$ の近くで解析的なので、べき級数としても等しい。
+
+\begin{thm}[Mehler の公式]\label{C:thm:mehler}\tP\
+$\Omega=(\Omega_{kl})$ を成分が $\Lambda^2V^*$ の歪対称行列、$F\in\Lambda^2\otimes\cB$ とし、$\cK=-\sum_k(\partial_k+\frac14\sum_l\Omega_{kl}w^l)^2+F$ とする。$u>0$、$w\in\R^n$ について $s:=\frac u2\Omega$、$q_u(w)=(4\pi u)^{-m}e^{-|w|^2/4u}$ として
+\begin{equation}\label{C:eq:mehler}
+\mathcal M_u(w):=q_u(w)\,\det{}^{1/2}\Bigl(\frac{s}{\sinh s}\Bigr)\exp\Bigl(-\frac1{4u}\bigl\langle w,(f(s)-1)w\bigr\rangle\Bigr)\exp(-uF)
+\end{equation}
+とおく（$\langle w,Bw\rangle=\sum_{k,l}B_{kl}w^kw^l$。$\frac{f(s)-1}u$ は $u$ の多項式なので $\frac1{4u}$ は見かけだけ）。このとき
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal M_u(w)=q_u(w)\sum_{i\ge0}u^i\eta'_i(w)$ と書け、$\eta'_i\in(\Lambda\otimes\cB)[w]$、和は有限、$\eta'_0=1$。
+\item $(\partial_u+\cK)\mathcal M_u=0$。
+\item したがって $\eta'_i=\eta_i$（定理~\ref{C:thm:order} の $\eta_i$）。とくに
+\begin{equation}\label{C:eq:mehler0}
+\sum_iu^i\eta_i(0)=\det{}^{1/2}\Bigl(\frac{u\Omega/2}{\sinh(u\Omega/2)}\Bigr)\exp(-uF).
+\end{equation}
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $f(s)-1=\sum_{k\ge1}f_{2k}(\frac u2)^{2k}\Omega^{2k}$ なので $\frac1{4u}(f(s)-1)$ は $u$ について次数 $1$ 以上の多項式で、成分は $\mathcal A^+$。その指数関数、$\det^{1/2}(s/\sinh s)=\exp(\frac12\tr g(s))$、$\exp(-uF)$ はいずれも冪零元の指数関数なので $u$ と $w$ の多項式で、$u=0$ での値は $1$。
+(b) $\Omega$ と $F$ を含む因子を分けて計算する。$F$ は $\Lambda^2\otimes\cB$ の定数で、$\Omega_{kl}$、$w$、$\partial_k$ と可換なので、$X$ が $F$ を含まないとき $(\partial_u+\cK)(Xe^{-uF})=\bigl((\partial_u+\cK_0)X\bigr)e^{-uF}$（$\cK_0:=\cK-F$）。よって $X:=(4\pi u)^{-m}a(u)G$、$a(u):=\det^{1/2}(s/\sinh s)$、$G:=\exp(-\langle w,C(u)w\rangle)$、$C(u):=\frac1{4u}f(s)$ について $(\partial_u+\cK_0)X=0$ を示せばよい（$q_u\exp(-\frac1{4u}\langle w,(f-1)w\rangle)=(4\pi u)^{-m}G$）。以下の計算はすべて可換な $\mathcal A$ の中で行う。$C$ は $\Omega^2$ のべき級数なので対称で $\Omega$ と可換、したがって $\Omega C$ は歪対称である。
+$A_k:=\frac14\sum_l\Omega_{kl}w^l$ とおくと $\sum_k\partial_kA_k=\frac14\sum_k\Omega_{kk}=0$ なので
+\[
+\cK_0=-\sum_k\partial_k^2-2\sum_kA_k\partial_k-\sum_kA_k^2,\qquad\sum_kA_k^2=\frac1{16}\langle\Omega w,\Omega w\rangle=-\frac1{16}\langle w,\Omega^2w\rangle .
+\]
+$\partial_kG=-2(Cw)_kG$ から $\sum_kA_k\partial_kG=-\frac12\langle\Omega w,Cw\rangle G=\frac12\langle w,\Omega Cw\rangle G=0$（$\Omega C$ は歪対称）、$\sum_k\partial_k^2G=\bigl(4\langle w,C^2w\rangle-2\tr C\bigr)G$。よって
+\[
+\cK_0G=\Bigl(2\tr C-4\langle w,C^2w\rangle+\frac1{16}\langle w,\Omega^2w\rangle\Bigr)G .
+\]
+一方 $\partial_u\bigl((4\pi u)^{-m}aG\bigr)=\bigl(-\frac m u+a'a^{-1}-\langle w,C'w\rangle\bigr)(4\pi u)^{-m}aG$。したがって次の 2 つを示せばよい。
+\[
+\text{(i)}\ \ C'=-4C^2+\frac1{16}\Omega^2,\qquad\text{(ii)}\ \ a'a^{-1}=\frac mu-2\tr C .
+\]
+(i) $\frac{\dd}{\dd u}f(s)=\frac\Omega2f'(s)=\frac suf'(s)$、$\Omega^2=\frac{4s^2}{u^2}$ なので
+\[
+C'=\frac1{4u^2}\bigl(sf'(s)-f(s)\bigr),\qquad-4C^2+\frac1{16}\Omega^2=\frac1{4u^2}\bigl(-f(s)^2+s^2\bigr).
+\]
+\eqref{C:eq:scalarid} の第 1 式により両者は等しい。
+(ii) $a=\exp(\frac12\tr g(s))$ なので、\eqref{C:eq:scalarid} の第 2 式により
+\[
+a'a^{-1}=\frac12\tr\Bigl(\frac\Omega2g'(s)\Bigr)=\frac1{2u}\tr\bigl(sg'(s)\bigr)=\frac1{2u}\tr\bigl(1-f(s)\bigr)=\frac n{2u}-\frac1{2u}\tr f(s).
+\]
+$2\tr C=\frac1{2u}\tr f(s)$、$n=2m$ なので一致する。
+(c) $\cK$ は $\sum_kw^kA_k=\frac14\langle w,\Omega w\rangle=0$ をみたすので、§5 の補題~\ref{B:lem:qcalc} と同じ計算（$g=\delta$、$\mu=1$、$\nabla_k=\partial_k+A_k$、$\nabla_Z=Z$）で
+\[
+(\partial_u+\cK)\Bigl(q_u\sum_iu^i\eta'_i\Bigr)=q_u\sum_iu^{i-1}\bigl((Z+i)\eta'_i+\cK\eta'_{i-1}\bigr)\qquad(\eta'_{-1}:=0)
+\]
+（直接には：$\partial_kq_u=-\frac{w^k}{2u}q_u$、$\sum_k\partial_k^2q_u=(\frac{|w|^2}{4u^2}-\frac m u)q_u$、$-2\sum_k(\partial_kq_u)(\partial_k+A_k)h=\frac{q_u}u(Zh+\sum_kw^kA_kh)$）。(b) により左辺は $0$ なので、$u$ の各冪の係数から $Z\eta'_0=0$、$(Z+i)\eta'_i=-\cK\eta'_{i-1}$。$\eta'_0=1$ と定理~\ref{C:thm:order}(b) の一意性から $\eta'_i=\eta_i$。$w=0$ とおけば \eqref{C:eq:mehler0}。
+%
+\end{proof}
+
+\begin{rem}[公式の意味と古典的な Mehler の公式]\label{C:rem:mehler}
+(1) \eqref{C:eq:mehler} は、$\Omega$ を数の行列に置き換えると調和振動子型の作用素の本当の熱核（の $w'=0$ での値）を与える式と同じ形をしている。たとえば $n=2$、$\Omega=\begin{psmallmatrix}0&\beta\\-\beta&0\end{psmallmatrix}$、$\beta=iB'$（$B'>0$）とすると $A=\frac{iB'}4(w^2,-w^1)$ で、$\cK_0$ は強さ $B=B'/2$ の一様磁場の中の作用素になり、$\Omega$ の固有値は $\mp B'$ なので
+\[
+\mathcal M_u(0)=\frac1{4\pi u}\cdot\frac{uB'/2}{\sinh(uB'/2)}=\frac{B}{4\pi\sinh(Bu)}
+\]
+で、§5 の例~\ref{B:ex:landau} の後の対角値 \eqref{B:eq:landaudiag} と一致する。
+(2) 1 次元の調和振動子 $-\frac{\dd^2}{\dd w^2}+\varpi^2w^2$ の熱核は
+\[
+k_u(w,w')=\sqrt{\frac{\varpi}{2\pi\sinh2\varpi u}}\exp\Bigl(-\varpi\,\frac{(w^2+w'^2)\cosh2\varpi u-2ww'}{2\sinh2\varpi u}\Bigr)
+\]
+である（古典的な \emph{Mehler の公式}。問~\ref{pr:C_mehler1} で確かめる）。$w'=0$ では
+\[
+k_u(w,0)=q_u(w)\Bigl(\frac{2\varpi u}{\sinh2\varpi u}\Bigr)^{1/2}\exp\Bigl(-\frac{w^2}{4u}\bigl(2\varpi u\coth2\varpi u-1\bigr)\Bigr)
+\]
+となり、\eqref{C:eq:mehler} で $s=\frac u2\Omega$ を $2\varpi u$ に置き換えた形である。
+(3) 局所指数定理の証明で使うのは、冪零な $\Omega$ についての (c) だけである。この場合 \eqref{C:eq:mehler} は $u$ と $w$ の多項式と $q_u$ の積で、解析的な収束の問題はない。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{熱核の再スケーリング極限}\label{C:ss:rescale}
+熱核そのものについて、Getzler の再スケーリングの極限が Mehler 核であることを示す。この定理は局所指数定理の証明には必要ないが（§\ref{C:ss:proof} では対角の値だけを使う）、「再スケーリング」という名前の由来であり、\emph{熱核が $t\to0$ でどう見えるか}を正確に述べたものである。
+
+$y$ を止め、放射状ゲージで $k^\flat_t(w):=\tau^{-1}k_t(\exp_yw,y)\in\End(E_y)=\Clc(V)\otimes\cB$ とおく。$\lambda\in(0,1]$、$u>0$、$|\lambda w|<\varepsilon/2$ について
+\[
+r_\lambda(u,w):=\lambda^n\,\delta_\lambda\bigl(k^\flat_{\lambda^2u}(\lambda w)\bigr)\in\Lambda\otimes\cB
+\]
+とおく（$\delta_\lambda$ は $\Clc(V)\otimes\cB$ の元を $\sigma$ で $\Lambda\otimes\cB$ に移して $k$ 次の部分を $\lambda^{-k}$ 倍する）。
+
+\begin{thm}[熱核の再スケーリング極限]\label{C:thm:rescale}\tP\
+$0<u_1<u_2$、$R>0$ について、$\lambda\to0$ で
+\[
+r_\lambda(u,w)\longrightarrow\mathcal M_u(w)\qquad(u_1\le u\le u_2,\ |w|\le R\ \text{について一様}).
+\]
+ここで $\mathcal M_u$ は $\Omega=(\Omega_{kl})$、$F=F^{E/S}_y$ についての \eqref{C:eq:mehler} である。
+\end{thm}
+\begin{proof}
+$\Lambda\otimes\cB$ に、$\beta=\sum_Ie^I\otimes b_I$ について $\|\beta\|:=\sum_I|b_I|$（$|\cdot|$ は $\cB$ の一つのノルム）を入れる。$0<\lambda\le1$ なら $\|\delta_\lambda\beta\|\le\lambda^{-n}\|\beta\|$。$\lambda\le\lambda_0:=\varepsilon/(4R)$（$|\lambda w|\le\varepsilon/4<\varepsilon/2$）とし、$\lambda^2u_2\le1$ とする。
+
+(H2) を $N=m$ で使う。$q_{\lambda^2u}(\lambda w)=\lambda^{-n}q_u(w)$ に注意すると
+\[
+r_\lambda(u,w)=q_u(w)\sum_{i=0}^mu^i\lambda^{2i}\delta_\lambda\bigl(\Phi^\flat_i(\lambda w)\bigr)+\lambda^n\delta_\lambda(\mathrm{Rem}),\qquad\|\mathrm{Rem}\|\le C\lambda^2u
+\]
+（$\Phi^\flat_i(w):=\tau^{-1}\Phi_i(\exp_yw,y)$）。剰余の項は $\lambda^n\lambda^{-n}C\lambda^2u_2\to0$。
+
+各 $i$ について、$\Phi^\flat_i$ を $w=0$ で $n$ 次まで Taylor 展開する：$\Phi^\flat_i(v)=\sum_{|\alpha|\le n}v^\alpha\Phi_{i,\alpha}+R_i(v)$、$\|R_i(v)\|\le C|v|^{n+1}$（$|v|\le\varepsilon/2$）。剰余の寄与は $\lambda^{2i}\lambda^{-n}C(\lambda R)^{n+1}\to0$。多項式の部分は
+\[
+\lambda^{2i}\delta_\lambda\Bigl(\sum_{|\alpha|\le n}\lambda^{|\alpha|}w^\alpha\Phi_{i,\alpha}\Bigr)=\sum_{|\alpha|\le n}w^\alpha\sum_{k}\lambda^{2i+|\alpha|-k}\,\sigma(\Phi_{i,\alpha})_{(k)} .
+\]
+定理~\ref{C:thm:order}(a) により $\Phi_{i,\alpha}\in\Clc^{(2i+|\alpha|)}\otimes\cB$ なので $k\le2i+|\alpha|$ の項しかなく、$\lambda\to0$ の極限は $\sum_\alpha w^\alpha\gr_{2i+|\alpha|}(\Phi_{i,\alpha})=\eta_i(w)$（$|\alpha|>n$ の項は $\eta_i$ に寄与しない）。収束は $|w|\le R$ で一様。したがって $r_\lambda(u,w)\to q_u(w)\sum_{i\le m}u^i\eta_i(w)$。定理~\ref{C:thm:order}(c) により $i>m$ では $\eta_i=0$ なので、これは定理~\ref{C:thm:mehler}(a)(c) により $\mathcal M_u(w)$ に等しい。
+\end{proof}
+
+$w=0$、$u=1$ とおくと、$r_\lambda(1,0)=\lambda^n\delta_\lambda k^\flat_{\lambda^2}(0)$ の $n$ 次の部分は $k_{\lambda^2}(y,y)$ の $\sigma$ の $n$ 次の部分そのもの（$\lambda^n\cdot\lambda^{-n}=1$）である。命題~\ref{C:prop:str} と合わせると
+\[
+\str_Ek_t(y,y)=(-2i)^m\str_{E/S}\bigl(r_{\sqrt t}(1,0)_{[n]}\bigr)\ \longrightarrow\ (-2i)^m\str_{E/S}\bigl(\mathcal M_1(0)_{[n]}\bigr)\qquad(t\to0).
+\]
+超トレースは、再スケーリングで\emph{変わらない}最高次の成分だけを見ているので、再スケーリングの極限から $t\to0$ の極限が読める。これが Getzler の方法の骨組みである。次の小節では、これを一様性まで含めて、対角の展開係数の言葉で証明する。
+
+%--------------------------------------------------
+\subsection{局所指数定理と主定理の証明}\label{C:ss:proof}
+\begin{lem}[次数のスケーリング]\label{C:lem:scaling}\tP\
+$\kappa\in\C$ について、$\Lambda^{\mathrm{ev}}\otimes\cB$ の線形写像 $\theta_\kappa$ を、$\Lambda^{2k}\otimes\cB$ の上で $\kappa^k$ 倍として定める。$\theta_\kappa$ は代数の準同型で、$\str_{E/S}$（$\cB$ の因子に作用）と可換。$\beta\in\Lambda^{\mathrm{ev}}\otimes\cB$ について $\theta_\kappa(\beta)_{(n)}=\kappa^m\beta_{(n)}$。
+\end{lem}
+\begin{proof}
+$\Lambda^{2k}\wedge\Lambda^{2l}\subset\Lambda^{2k+2l}$ なので積を保つ。残りは定義から。
+\end{proof}
+とくに $\Omega$ の成分と $F$ が $\Lambda^2$ に入るので、$\theta_\kappa\bigl(\det^{1/2}\frac{\Omega/2}{\sinh(\Omega/2)}\,e^{-F}\bigr)=\det^{1/2}\frac{\kappa\Omega/2}{\sinh(\kappa\Omega/2)}\,e^{-\kappa F}$（両辺は $\Omega$、$F$ の多項式で、$\theta_\kappa$ は $\Omega\mapsto\kappa\Omega$、$F\mapsto\kappa F$ と置き換える）。
+
+\begin{lem}[$\Ahat$ 形式]\label{C:lem:ahatcw}\tP\
+点 $y$ で、$X:=\frac i{2\pi}\Omega$（成分 $\frac i{2\pi}\Omega_{ab}\in\Lambda^2$）とおくと
+\[
+\Ahat(M)_y=\det{}^{1/2}\Bigl(\frac{X/2}{\sinh(X/2)}\Bigr).
+\]
+\end{lem}
+\begin{proof}
+§2 の定義~\ref{A:def:mult} は、偶関数 $h(z)=\frac{z/2}{\sinh(z/2)}$ と曲率行列 $\Omega$（§2 では $R(X,Y)e_b=\sum_ae_a\Omega_{ab}(X,Y)$。上の $\Omega^a{}_b$ と同じ）について $\Ahat(M)=\exp\bigl(\frac12\tr\log h(\frac i{2\pi}\Omega)\bigr)$ と定めている（§2 の $f(y)$ を、点 $y$ や §\ref{C:ss:mehler} の $f(s)$ と区別するため $h(z)$ と書いた）。点 $y$ で $e^k$ を $\Lambda^1$ の元とみれば $\Omega_{ab}$ は $\Lambda^2$ の元で、右辺は §\ref{C:ss:mehler} の $\det^{1/2}h(X)$ の定義そのものである（どちらも $\log h$ はべき級数として代入し、冪零なので有限和）。Pontryagin 根 $y_j$ を使えば両辺とも $\prod_j\frac{y_j/2}{\sinh(y_j/2)}$ である（定義~\ref{A:def:mult} の後の注意）。
+\end{proof}
+
+\begin{proof}[定理~\ref{C:thm:local} の証明]
+$y\in M$ を止める。定理~\ref{C:thm:order} とその後の注意により $a_i(y)=\Psi_i(0)\in\Clc^{(2i)}\otimes\cB$、$\gr_{2i}(a_i(y))=\eta_i(0)$。
+
+(a) $i<m$ なら $2i<n$ なので、命題~\ref{C:prop:str} により $\str_Ea_i(y)=0$。
+
+(b) $i=m$ では $\Clc^{(n)}\otimes\cB=\End(E_y)$ で、命題~\ref{C:prop:str} により
+\[
+\str_Ea_m(y)=(-2i)^m\str_{E/S}\bigl(\eta_m(0)_{[n]}\bigr).
+\]
+\eqref{C:eq:mehler0} の $u^m$ の係数が $\eta_m(0)$ で、$u^i$ の係数は $\Lambda^{2i}\otimes\cB$ に入る（$u$ はつねに $\Omega$ か $F$ と組で現れる）ので
+\[
+\eta_m(0)=\Bigl[\det{}^{1/2}\Bigl(\frac{\Omega/2}{\sinh(\Omega/2)}\Bigr)e^{-F^{E/S}_y}\Bigr]_{(n)} .
+\]
+$\vol_g(y)=e^1\wedge\cdots\wedge e^n$（$e_a$ は正の向きの正規直交基底）なので、$n$ 形式として
+\[
+(4\pi)^{-m}\str_Ea_m(y)\vol_g(y)=(4\pi)^{-m}(-2i)^m\,\str_{E/S}\Bigl[\det{}^{1/2}\Bigl(\frac{\Omega/2}{\sinh(\Omega/2)}\Bigr)e^{-F^{E/S}_y}\Bigr]_{(n)} .
+\]
+$(4\pi)^{-m}(-2i)^m=\kappa^m$、$\kappa:=-\frac i{2\pi}$。補題~\ref{C:lem:scaling} により右辺は
+\[
+\str_{E/S}\Bigl[\det{}^{1/2}\Bigl(\frac{\kappa\Omega/2}{\sinh(\kappa\Omega/2)}\Bigr)e^{-\kappa F^{E/S}_y}\Bigr]_{(n)}=\Bigl[\det{}^{1/2}\Bigl(\frac{X/2}{\sinh(X/2)}\Bigr)\str_{E/S}\exp\Bigl(\frac i{2\pi}F^{E/S}_y\Bigr)\Bigr]_{(n)}
+\]
+（$\kappa\Omega=-X$ で、$\det^{1/2}$ は偶関数なので $-X$ を $X$ にしてよい。$\det^{1/2}(\cdots)$ は $\Lambda^{\mathrm{ev}}\otimes1$ の元なので $\str_{E/S}$ の外に出る）。補題~\ref{C:lem:ahatcw} と $\ch(E/S)$ の定義から、これは $[\Ahat(M)\ch(E/S)]_{(n)}(y)$。
+
+(c) (H2) を $N=m$ で対角に使い、(a) を代入すると
+\[
+\str_Ek_t(y,y)=(4\pi t)^{-m}\sum_{i=0}^mt^i\str_Ea_i(y)+O(t)=(4\pi)^{-m}\str_Ea_m(y)+O(t)
+\]
+（$O(t)$ は $y$ について一様）。(b) と合わせて (c)。
+\end{proof}
+
+\begin{proof}[系~\ref{C:cor:main}（主定理）の証明]
+(H3) によりすべての $t>0$ で $\ind D^+=\int_M\str_Ek_t(x,x)\vol_g(x)$。定理~\ref{C:thm:local}(c) により
+\[
+\Bigl|\ind D^+-\int_M\bigl[\Ahat(M)\ch(E/S)\bigr]_{(n)}\Bigr|\le Ct\vol(M)\qquad(0<t\le1).
+\]
+左辺は $t$ によらないので $0$ である。
+\end{proof}
+%
+
+以上で、§4 の主定理（定理~\ref{A:thm:AS}）が、§3・§5 とこの節の結果だけから証明された。§4 の 4 つの特殊化（Gauss--Bonnet--Chern、符号数定理、HRR、$\Ahat$ 種数）は、それぞれの Clifford 加群の $\ch(E/S)$ を計算してこの定理から導かれている。
+
+\paragraph{符号と正規化の確認。}証明の中で符号を決めているのは次の 3 か所である。
+\begin{enumerate}[label=(\roman*)]
+\item 超トレースの公式 $\str_E(c_1\cdots c_nB)=(-2i)^m\str_{E/S}(B)$。$\Gamma=i^mc_1\cdots c_n$ を正の向きの基底でとり、$\str_{E/S}(B)=2^{-m}\str_E(\Gamma B)$ と定めたことによる。
+\item $\vol_g=e^1\wedge\cdots\wedge e^n$ を (i) と\emph{同じ}正の向きの基底でとったこと。向きを逆にすると $\Gamma$、$\str_{E/S}$、$\int_M$ がそろって符号を変えるので、主定理の両辺は同じ値のまま（$E^\pm$ の名前は $\varepsilon_E$ で決まっていて向きによらない）。
+\item 熱方程式 $\partial_t+H$ の $e^{-tF}$ と、超トレースの $(-2i)^m$ の積から $(-\frac i{2\pi})^m$ が出て、$e^{-F}$ が $\exp(\frac i{2\pi}F)$ に、$\Omega$ が $X=\frac i{2\pi}\Omega$（偶関数なので符号は効かない）に変わる。$\ch$ の正規化 $\frac i{2\pi}$ は基礎1 §10 の Chern 形式の規約と同じである。
+\end{enumerate}
+表~\ref{C:tab:check} は、この正規化での低次元の場合をまとめたものである。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+場合 & $(4\pi)^{-m}(-2i)^m\str_{E/S}[\cdots]_{(n)}$ & 確認 \\
+\midrule
+$n=2$、$E=S\otimes L$ & $\frac i{2\pi}F^L(e_1,e_2)\,e^1\wedge e^2$ & 例~\ref{B:ex:landau} で $F=-iB\vol_g$ のとき $\frac B{2\pi}\vol_g$。$\int=\deg L$ \\
+$n=2$、\newline$E=\Lambda T^*M\otimes\C$（偶奇） & $\frac1{2\pi}\Omega_{12}=\frac K{2\pi}\vol_g$ & 単位球面で $\frac1{2\pi}\cdot4\pi=2=\chi(S^2)$ \\
+$n=4$、$E=S\otimes W$ & $-\frac{\rk W}{24}p_1+\ch_2(W)$ & 問~\ref{pr:C_dim4}。$p_1=-\frac1{8\pi^2}\tr\Omega^2$ \\
+$n=4$、\newline$E=\Lambda T^*M\otimes\C$\newline（偶奇／$\Gamma$） & $\Pf(\frac1{2\pi}\Omega)$ ／ $\frac13p_1$ & 定理~\ref{A:thm:gbc} ／ 定理~\ref{A:thm:sign} \\
+\bottomrule
+\end{tabular}
+\caption{局所指数密度の低次元の場合。外積代数の $F^{E/S}=\frac14\sum_{a,b}\Omega_{ab}\hat c_a\hat c_b$ は §4 の命題~\ref{A:prop:formsch} の計算と同じ。}
+\label{C:tab:check}
+\end{table}
+%
+
+\subsection*{§6 のつまずきやすい点}
+\begin{itemize}
+\item \emph{Getzler 次数は「$\Phi_i$ の大きさ」ではない。}$\Phi_i(\exp_yw,y)$ の Taylor 係数は、Clifford 次数が $2i+|\alpha|$ 以下という\emph{代数的な制約}をもつ。$\str$ は最高次しか見ないので、この制約から $\str a_i=0$（$i<m$）が出る。積分してから消えるのではなく、各点で消える。
+\item \emph{記号に残るのは点 $y$ での曲率だけ。}$\Omega_{kl}$ の微分、計量の Taylor 係数（$g_{jk}=\delta_{jk}-\frac13\sum_{l,p}R_{jlkp}w^lw^p+\cdots$、§5 の命題~\ref{B:prop:metricexp}）、$\mu^{1/2}$、$\frac{\scal}4$ は、どれも Getzler 次数が低いので $\cK$ に入らない。$a_1=\frac{\scal}6-\mathcal F$（命題~\ref{B:prop:a1}）の $\frac{\scal}6$ が超トレースに効かないのもこのためである（$\frac{\scal}6$ はスカラーで $\str_E(1)=0$）。
+\item \emph{$\Omega_{kl}$ は数ではなく 2 形式。}$\cK$ の係数は可換な冪零元なので、Mehler の公式は多項式の恒等式であり、$\sinh$ の零点や収束半径は問題にならない。
+\item \emph{添字の役割。}$\cK$ の $\Omega_{kl}$ では、行列の添字 $k,l$ が座標の添字（$\partial_k$、$w^l$）になり、2 形式としての添字（$e^a\wedge e^b$）は外積代数に吸収される。この入れ替えが曲率の対称性 \mbox{$R_{abkl}=R_{klab}$}（\eqref{C:eq:pairsym}）である。
+\item \emph{$(-2i)^m$ と $\frac i{2\pi}$。}熱核の主要項から $(4\pi)^{-m}$、超トレースから $(-2i)^m$ が来る。両者の積 $(-\frac i{2\pi})^m$ を各 2 形式に 1 つずつ配ると、$-F$ が $\frac i{2\pi}F$ になる。
+\end{itemize}
+
+\Needspace*{10\baselineskip}
+\begin{keybox}{§6 の要点}
+\begin{itemize}
+\item $\Clc(V)$ のフィルトレーション $\Clc^{(k)}$ と Getzler 記号 $\gr_k:\Clc^{(k)}\to\Lambda^k$。積は $\gr_{k+l}(ab)=\gr_k(a)\wedge\gr_l(b)$。超トレースは $\str_E(A)=(-2i)^m\str_{E/S}(\sigma(A)_{[n]})$。
+\item 放射状ゲージで $c(e_a)$ は定数、$A_k=\rho(\omega_k)+A^{E/S}_k$。接続形式は
+\[
+A_k(w)=\int_0^1s\,w^jF_{jk}(sw)\,\dd s=-\frac12F_{kj}(0)w^j+O(|w|^2).
+\]
+\item Getzler 次数（$\partial$ と $c$ は $+1$、$w$ は $-1$、$t$ は $+2$）で $\tilde H$ は次数 $2$、記号は $\cK=-\sum_k(\partial_k+\frac14\sum_l\Omega_{kl}w^l)^2+F^{E/S}$。$\Phi_i$ は次数 $2i$、記号は $\cK$ の漸化式の解。
+\item Mehler：$\sum_iu^i\eta_i(0)=\det^{1/2}\bigl(\frac{u\Omega/2}{\sinh(u\Omega/2)}\bigr)e^{-uF}$。熱核の再スケーリング極限は Mehler 核。
+\item 局所指数定理：$\str a_i=0$（$i<m$）、$(4\pi)^{-m}\str a_m\vol_g=[\Ahat\ch(E/S)]_{(n)}$。McKean--Singer と合わせて $\ind D^+=\int_M\Ahat(M)\ch(E/S)$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§6 の問題}
+\begin{probl}{★基本}{C_symb}
+$n=4$ とし、$V=\R^4$ の正規直交基底 $e_1,\dots,e_4$ をとる。
+(a) $c_1c_2\cdot c_2c_3$ と $c_1c_2\cdot c_3c_4$ を $c_I$ の 1 次結合で書き、それぞれ $\Clc^{(2)}\cdot\Clc^{(2)}\subset\Clc^{(4)}$ の元として $\gr_4$ を求めよ。命題~\ref{C:prop:filt} と一致することを確かめよ。
+(b) 補題~\ref{C:lem:qc}(a) を使って $\sigma\bigl(c(e_1+e_3)\,c_1c_2\bigr)$ を求めよ。
+(c) $\Gamma=-c_1c_2c_3c_4$ のもとで、スピノル表現 $S$ について $\str_S(c_1c_2c_3c_4)=-4$、$\str_S(c_1c_2)=0$ を、命題~\ref{C:prop:str}（$E=S$、$\cB=\C$、$\str_{S/S}(1)=1$）から導け。
+(d) $\lambda\delta_\lambda(\ext_v-\iota_v)\delta_\lambda^{-1}=\ext_v-\lambda^2\iota_v$ を、$\alpha=e^1\wedge e^2$、$v=e_1$ と $v=e_3$ について直接確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{C_radial}
+$\R^2$ の自明な直線束に、曲率が定数 $F=-iB\,\dd w^1\wedge\dd w^2$（$B\in\R$）のユニタリ接続 $\nabla=\dd+A$ を考える。
+(a) 補題~\ref{C:lem:radial} の公式から放射状ゲージの接続形式 $A^{\mathrm{rad}}=\frac{iB}2(w^2\dd w^1-w^1\dd w^2)$ を導き、$w^kA^{\mathrm{rad}}_k=0$、$\dd A^{\mathrm{rad}}=F$ を確かめよ。
+(b) $A'=-iBw^1\dd w^2$ も曲率 $F$ をもつ。ゲージ変換 $A^{\mathrm{rad}}=A'+g^{-1}\dd g$ をみたす $g=e^{i\phi}$ を求めよ。また、$A'$ の枠を原点からの線分に沿って平行移動した枠が、この $g$ で $A'$ の枠から得られることを確かめよ。
+(c) 一般に $A_k(w)=\int_0^1s\,w^jF_{jk}(sw)\dd s$ で定めた $A$ は $w^kA_k=0$ をみたすことを、$F_{jk}=-F_{kj}$ から示せ。
+\end{probl}
+
+\begin{probl}{標準}{C_dim4}
+$n=4$ とする。
+(a) $\det^{1/2}\bigl(\frac{\Omega/2}{\sinh(\Omega/2)}\bigr)=1-\frac1{48}\tr\Omega^2$（$\Lambda^{\le4}$ で）を示せ。\hint{$\log\frac s{\sinh s}=-\frac{s^2}6+\cdots$}
+(b) 定理~\ref{C:thm:local}(b) の左辺が
+\[
+-\frac1{4\pi^2}\str_{E/S}\Bigl[-\frac1{48}\tr\Omega^2+\frac12\bigl(F^{E/S}\bigr)^2\Bigr]
+\]
+に等しいことを確かめ、$p_1=-\frac1{8\pi^2}\tr\Omega^2$（§2 の $p=\det(I+\frac1{2\pi}\Omega)$）、$\ch_2(E/S)=\frac12\str_{E/S}\bigl(\frac i{2\pi}F^{E/S}\bigr)^2$ を使って、これが $-\frac{r}{24}p_1+\ch_2(E/S)$（$r:=\str_{E/S}(1)$）と書けることを示せ。
+(c) 閉スピン 4 次元多様体の Dirac 作用素（$E=S$）では $\ind D^+=-\frac1{24}\int_Mp_1$ となることを確かめよ。
+\end{probl}
+
+\begin{probl}{発展}{C_mehler1}
+$\varpi>0$ とし、$\R$ 上で $P:=-\frac{\dd^2}{\dd w^2}+\varpi^2w^2$ を考える。
+\[
+k_u(w,w'):=\sqrt{\frac{\varpi}{2\pi\sinh2\varpi u}}\exp\Bigl(-\varpi\,\frac{(w^2+w'^2)\cosh2\varpi u-2ww'}{2\sinh2\varpi u}\Bigr)
+\]
+とおく。
+(a) $(\partial_u+P_w)k_u(w,w')=0$ を示せ。\hint{$\varpi=1$ としてよい。$\log k$ は $-\alpha w^2+\beta ww'-\alpha w'^2+\gamma$（$\alpha,\beta,\gamma$ は $u$ の関数）の形}
+(b) $w'$ を止めると、$u\to0$ で $k_u(w,w')=(4\pi u)^{-1/2}e^{-(w-w')^2/4u}(1+O(u))$（$w,w'$ が有界な範囲で一様）となることを示せ。
+(c) $w'=0$ で
+\[
+k_u(w,0)=q_u(w)\Bigl(\frac{2\varpi u}{\sinh2\varpi u}\Bigr)^{1/2}\exp\Bigl(-\frac{w^2}{4u}\bigl(2\varpi u\coth2\varpi u-1\bigr)\Bigr)
+\]
+となることを確かめ、注意~\ref{C:rem:mehler}(2) の対応を説明せよ。また原点での値 $k_u(0,0)$ を書き、$\varpi\to0$ で自由粒子の値に戻ることを確かめよ。
+\end{probl}

@@ -1,0 +1,824 @@
+%==================================================
+% 指数定理 第1巻　担当 B：§5（熱核の構成と漸近展開）
+%==================================================
+\setcounter{section}{4}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{熱核の構成と漸近展開}\label{B:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 閉 Riemann 多様体上の一般化 Laplacian $H=\nabla^*\nabla+\mathcal F$ について、熱作用素 $e^{-tH}$ は滑らかな核 $k_t(x,y)$（\emph{熱核}）をもち、$k_t(x,y)=\sum_je^{-t\lambda_j}\phi_j(x)\otimes\phi_j(y)^*$、$\Tr e^{-tH}=\int_M\tr k_t(x,x)\vol_g$。熱核は熱方程式と初期条件で一意に決まる。
+\item 正規座標で $k_t(x,y)$ は、Euclid の熱核 $q_t=(4\pi t)^{-n/2}e^{-d(x,y)^2/4t}$ と、漸化式（輸送方程式）で一意に決まる $\Phi_i(x,y)$ を使って $k_t\sim q_t\sum_{i\ge0}t^i\Phi_i$ と展開できる。剰余は $C^l$ ノルムで $O(t^{N+1-(n+l)/2})$（定理~\ref{B:thm:asym}）。対角では $k_t(x,x)\sim(4\pi t)^{-n/2}\sum_it^ia_i(x)$、$a_0=\id$、$a_1=\frac{\scal}6-\mathcal F$。
+\item McKean--Singer：Dirac 型作用素 $D$ について $\ind D^+=\int_M\str k_t(x,x)\vol_g$（すべての $t>0$）。したがって $\ind D^+=\lim_{t\to0}\int_M\str k_t(x,x)\vol_g$ で、指数は $t^{n/2}$ の係数 $(4\pi)^{-n/2}\int_M\str a_{n/2}$ に等しい。
+\item 例：$S^1$、$T^2$ で超トレースが $t$ によらないこと、$S^2$ と曲面で $a_1$ から Gauss--Bonnet が出ること。
+\end{enumerate}
+この節の結果のうち §6 で使うのは、§\ref{B:ss:normal} の正規座標（命題~\ref{B:prop:metricexp} の計量の展開など）、定理~\ref{B:thm:asym}（漸近展開）、命題~\ref{B:prop:formal}（形式解の一意性）、系~\ref{B:cor:t0}（指数と熱核）である。前提は基礎1 の逆関数定理・常微分方程式・流れ・Levi-Civita 接続と曲率（定理 1.14、1.16、3.13、§8）、基礎4 の Sobolev 空間（定理 2.14）、楕円評価（定理 4.14）、自己随伴楕円型作用素の固有値分解（§7.2）と、§3 の Dirac 型作用素。
+\end{goalbox}
+
+\paragraph{動機と証明の流れ。}§4 の主定理の左辺 $\ind D^+$ は核と余核の次元という大域的な量で、右辺 $\int_M\Ahat(M)\ch(E/S)$ は各点で決まる微分形式の積分である。熱方程式がこの 2 つを結ぶ。熱は短い時間 $t$ では距離 $\sqrt t$ 程度しか伝わらないので、$t\to0$ での熱核は各点の近くの幾何で決まる。一方、McKean--Singer の公式により、熱核から作った超トレースは $t$ によらず指数に等しい。この節では次の順で、必要なことをすべて証明する。
+\begin{enumerate}[label=(\arabic*)]
+\item 固有値分解で $e^{-tH}$ を定義し、Sobolev ノルムとの関係を整える（§\ref{B:ss:setup}）。
+\item 正規座標の事実（指数写像、Gauss の補題、計量の Taylor 展開、動径方向の平行移動）を証明する（§\ref{B:ss:normal}）。
+\item 正規座標で熱方程式の\emph{形式解} $q_t\sum_it^i\Phi_i$ を作る。$\Phi_i$ は動径方向の常微分方程式（輸送方程式）で一意に決まる（§\ref{B:ss:formal}）。
+\item 形式解を $N$ 項で打ち切り、切り落とし関数を掛けた\emph{パラメトリクス} $k^N_t$ を作る。熱方程式の誤差は $O(t^{N-n/2})$ である（§\ref{B:ss:parametrix}）。
+\item \emph{Duhamel の公式}で $e^{-tH}$ とパラメトリクスを比べ、$e^{-tH}$ が連続な核をもち、その核とパラメトリクスの差が小さいことを示す（§\ref{B:ss:duhamel}）。
+\item 核が滑らかで、固有値の和で書け、一意であることを示す（§\ref{B:ss:smooth}）。
+\item 漸近展開を剰余評価つきで述べる（§\ref{B:ss:asymthm}）。
+\item McKean--Singer の公式と、指数の熱核による表示（§\ref{B:ss:mks}）。
+\end{enumerate}
+
+%--------------------------------------------------
+\subsection{設定と熱作用素}\label{B:ss:setup}
+以下この節を通して、$M$ は $n$ 次元の閉 Riemann 多様体、$\vol_g$ はその体積形式とする（$d(x,y)$ は §\ref{B:ss:normal} で対角線の近くで定める）。$E\to M$ は Hermite 計量 $\langle\,,\rangle$ と計量と整合する接続 $\nabla$ をもつ複素ベクトル束、$\mathcal F\in\Gamma(\End E)$ は各点で自己随伴な自己準同型とする。$L^2$ 内積を $(f,h)=\int_M\langle f,h\rangle\vol_g$ と書く。
+\[
+H:=\nabla^*\nabla+\mathcal F,\qquad\nabla^*\nabla:=-\sum_{a=1}^n\bigl(\nabla_{e_a}\nabla_{e_a}-\nabla_{\nabla_{e_a}e_a}\bigr)
+\]
+（$(e_a)$ は局所的な正規直交枠。正規直交なので添字の上下を区別せず、和は $\sum$ で明記する。§\ref{A:ss:lich} と同じ定義）を\emph{一般化 Laplacian} という。%
+主シンボルは $|\xi|^2$ で、$H$ は 2 階の楕円型作用素、形式的に自己随伴である（滑らかな $f,h$ について $(Hf,h)=(f,Hh)$。$\nabla^*\nabla$ は $\nabla$ の形式的随伴と $\nabla$ の合成で $(\nabla^*\nabla f,h)=(\nabla f,\nabla h)$、$\mathcal F$ は各点で自己随伴）。§3 の Dirac 型作用素 $D$（定義~\ref{A:def:cliffmod}）の 2 乗は、一般化された Lichnerowicz の公式（定理~\ref{A:thm:lich}。Bochner--Weitzenböck の公式とも呼ばれる）によりこの形である。%
+$c_0:=\max_{x\in M}\|\mathcal F(x)\|$（作用素ノルム）とおくと、$(Hf,f)=\|\nabla f\|^2+(\mathcal Ff,f)\ge-c_0\|f\|^2$。
+
+\paragraph{引用する解析的事実。}次の 3 つは基礎4 で\mbox{【文献】}として述べたもので、この節ではそのまま使う。
+\begin{enumerate}[label=(S\arabic*)]
+\item （基礎4 定理 2.14）$s>k+\frac n2$ なら $H^s(M;E)\subset C^k(M;E)$ で $\|f\|_{C^k}\le C\|f\|_s$。整数 $k\ge0$ について $\|f\|_k$ は $\bigl(\sum_{j\le k}\|\nabla^jf\|_{L^2}^2\bigr)^{1/2}$ と同値で、とくに $\|f\|_k\le C\|f\|_{C^k}$。階数 $k$ の微分作用素は $H^{s+k}\to H^s$ で有界。
+\item （基礎4 定理 4.14）楕円評価：$\|f\|_{s+2}\le C_s(\|Hf\|_s+\|f\|_s)$。
+\item （基礎4 §7.2）固有値分解：$L^2(E)$ は $H$ の固有切断からなる正規直交基底 $\{\phi_j\}_{j\ge1}$ をもつ。$\phi_j$ は滑らかで、$H\phi_j=\lambda_j\phi_j$、$\lambda_j\in\R$、$\lambda_j\ge-c_0$、各固有値の重複度は有限で、$\lambda_j\to+\infty$。（基礎4 では非負の作用素について述べたが、$H+c_0+1$ に適用すればよい。）
+\end{enumerate}
+（Weyl の法則のような固有値の増大度の評価は使わない。必要な有限性は定理~\ref{B:thm:smooth} の証明の中で熱核から導く。）
+$C^l$ ノルム $\|\cdot\|_{C^l}$ は、$M$（または $M\times M$）の有限個の座標近傍と束の局所自明化を固定し、$l$ 階までの偏微分の上限の最大値として定める。以下、$C$ は（$t$ によらない）定数で、場所ごとに値が変わってよい。
+
+\begin{lem}[Sobolev ノルムと $H$]\label{B:lem:ellnorm}\tP\
+整数 $m\ge0$ について定数 $C$ があって、$f\in H^{2m}(M;E)$ なら
+\[
+\|f\|_{2m}\le C\sum_{i=0}^m\|H^if\|_0,\qquad\|H^if\|_0\le C\|f\|_{2m}\quad(i\le m).
+\]
+\end{lem}
+\begin{proof}
+後者は (S1) の微分作用素の有界性。前者は $m$ についての帰納法で示す。$m=0$ は自明。(S2) を $s=2m-2$ で使い、帰納法の仮定を $f$ と $Hf$ に適用すると
+\[
+\|f\|_{2m}\le C\bigl(\|Hf\|_{2m-2}+\|f\|_{2m-2}\bigr)\le C\Bigl(\sum_{i=0}^{m-1}\|H^{i+1}f\|_0+\sum_{i=0}^{m-1}\|H^if\|_0\Bigr)\le C\sum_{i=0}^m\|H^if\|_0 .
+\]
+\end{proof}
+
+$f\in L^2$ の展開係数を $f_j:=(f,\phi_j)$ と書く（$f=\sum_jf_j\phi_j$、$\|f\|^2=\sum_j|f_j|^2$）。$f\in H^{2i}$ なら $(H^if,\phi_j)=(f,H^i\phi_j)=\lambda_j^if_j$ である。実際、滑らかな $f$ では形式的自己随伴性から成り立ち、両辺は $f\in H^{2i}$ について連続（(S1)）なので、滑らかな切断の稠密性から一般の $f$ でも成り立つ。したがって
+\begin{equation}\label{B:eq:Hicoef}
+\|H^if\|_0^2=\sum_j\lambda_j^{2i}|f_j|^2\qquad(f\in H^{2i}).
+\end{equation}
+
+\begin{defn}[熱作用素]\label{B:def:heatop}
+$t\ge0$、$f\in L^2(E)$ について $e^{-tH}f:=\sum_je^{-t\lambda_j}f_j\phi_j$ とおく。
+\end{defn}
+
+\begin{lem}[熱作用素の性質]\label{B:lem:semigroup}\tP\
+(a) $\|e^{-tH}f\|\le e^{c_0t}\|f\|$。$e^{-tH}$ は自己随伴で、$e^{-sH}e^{-tH}=e^{-(s+t)H}$、$e^{-0H}=1$。
+(b) 各 $f\in L^2$ について $t\mapsto e^{-tH}f$ は $[0,\infty)$ から $L^2$ への連続写像。
+(c) 整数 $m\ge0$ について、$f\in H^{2m}$ なら $e^{-tH}f\in H^{2m}$ で、$\|e^{-tH}f\|_{2m}\le Ce^{c_0t}\|f\|_{2m}$。さらに $t\mapsto e^{-tH}f$ は $H^{2m}$ の中で連続で、$H^ie^{-tH}f=e^{-tH}H^if$（$i\le m$）。
+(d) $f$ が滑らかなら、$e^{-tH}f$ は滑らかで、$t\mapsto e^{-tH}f$ は $L^2$ 値関数として $[0,\infty)$ で微分可能、$\frac{\dd}{\dd t}e^{-tH}f=-He^{-tH}f$。
+\end{lem}
+\begin{proof}
+(a) $\lambda_j\ge-c_0$ から $|e^{-t\lambda_j}|\le e^{c_0t}$、Parseval の等式で $\|e^{-tH}f\|^2=\sum_je^{-2t\lambda_j}|f_j|^2\le e^{2c_0t}\|f\|^2$。自己随伴性と半群の性質は係数ごとの計算。
+(b) $\|e^{-tH}f-e^{-sH}f\|^2=\sum_j|e^{-t\lambda_j}-e^{-s\lambda_j}|^2|f_j|^2$。各項は $s\to t$ で $0$ に収束し、$s,t\le T$ では $4e^{2c_0T}|f_j|^2$ で抑えられるので、優収束定理により和も $0$ に収束する。
+(c) 部分和 $g_N:=\sum_{j\le N}e^{-t\lambda_j}f_j\phi_j$ は滑らかで、$N<N'$ について \eqref{B:eq:Hicoef} と同じ計算で $\|H^i(g_{N'}-g_N)\|^2=\sum_{N<j\le N'}\lambda_j^{2i}e^{-2t\lambda_j}|f_j|^2$。\eqref{B:eq:Hicoef} により $\sum_j\lambda_j^{2i}|f_j|^2=\|H^if\|^2<\infty$ なので、補題~\ref{B:lem:ellnorm} から $(g_N)$ は $H^{2m}$ の Cauchy 列で、極限は $L^2$ での極限 $e^{-tH}f$ に等しい。極限で
+\[
+\|e^{-tH}f\|_{2m}\le C\sum_{i\le m}\Bigl(\sum_j\lambda_j^{2i}e^{-2t\lambda_j}|f_j|^2\Bigr)^{1/2}\le Ce^{c_0t}\sum_{i\le m}\|H^if\|_0\le C'e^{c_0t}\|f\|_{2m}.
+\]
+$H^ie^{-tH}f$ の係数は $\lambda_j^ie^{-t\lambda_j}f_j$ で、$e^{-tH}H^if$ の係数と一致する。$H^{2m}$ での連続性は、補題~\ref{B:lem:ellnorm} により $\|e^{-tH}f-e^{-sH}f\|_{2m}\le C\sum_{i\le m}\|(e^{-tH}-e^{-sH})H^if\|_0$ と (b) から。
+(d) 滑らかな $f$ はすべての $H^{2m}$ に入るので、(c) と (S1) から $e^{-tH}f$ は滑らか。$|h|\le1$、$t+h\ge0$ について
+\[
+\Bigl\|\frac{e^{-(t+h)H}f-e^{-tH}f}h+e^{-tH}Hf\Bigr\|^2=\sum_j\Bigl|\frac{e^{-h\lambda_j}-1}h+\lambda_j\Bigr|^2e^{-2t\lambda_j}|f_j|^2 .
+\]
+平均値の定理から、$t$ と $t+h$ の間の $\xi$（$0\le\xi\le t+1$）があって $\frac{e^{-h\lambda}-1}he^{-t\lambda}=\frac{e^{-(t+h)\lambda}-e^{-t\lambda}}h=-\lambda e^{-\xi\lambda}$ で、$\lambda\ge-c_0$ なら $e^{-\xi\lambda}\le e^{c_0(t+1)}$。よって各項は $(e^{c_0(t+1)}+e^{c_0t})^2\lambda_j^2|f_j|^2$ で抑えられ、その和は $\|Hf\|^2$ の定数倍で有限。（$e^{-t\lambda}$ を掛けずに $|\frac{e^{-h\lambda}-1}h|$ だけを評価すると、$h<0$ では $\lambda\to+\infty$ で有界でないことに注意。）各項は $h\to0$ で $0$ なので、優収束定理により左辺は $0$ に収束する。$e^{-tH}Hf=He^{-tH}f$ は (c)。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{正規座標}\label{B:ss:normal}
+この小節では、熱核の構成（§\ref{B:ss:formal} 以降）と §6（§\ref{C:ss:normal}）で使う正規座標の事実を、基礎1 の逆関数定理（定理 1.14）、常微分方程式の解の存在・一意性・滑らかな依存（定理 1.16）、流れの基本定理（定理 3.13）、Levi-Civita 接続と Riemann 曲率（§8.9、定義 8.21）だけから証明する。%
+
+\paragraph{曲率の規約。}Levi-Civita 接続を $\nabla$、Riemann 曲率を基礎1 定義 8.21 の
+\[
+R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z
+\]
+とする（断面曲率は $K(X,Y)=g(R(X,Y)Y,X)$ で、球面で正）。座標 $(w^i)$ では
+\[
+\nabla_{\partial_i}\partial_j=\sum_k\Gamma^k{}_{ij}\partial_k\quad(\Gamma^k{}_{ij}=\Gamma^k{}_{ji}),\qquad\mathcal R_{abcd}:=g\bigl(R(\partial_a,\partial_b)\partial_c,\partial_d\bigr)
+\]
+とおく（§3 の補題~\ref{A:lem:curvsym} の $\mathcal R(X,Y,Z,W)=\langle R(X,Y)Z,W\rangle$ の成分）。§3・§6 の $R_{ijkl}:=\langle R(e_k,e_l)e_j,e_i\rangle$ とは添字の並べ方が逆で、$w=0$（正規直交）で $\mathcal R_{abcd}=R_{dcab}$、とくに \mbox{$\mathcal R_{abab}=-R_{abab}$} である（断面曲率は $K(e_a,e_b)=\mathcal R_{abba}=R_{abab}$）。この小節だけ $\mathcal R$ を使うのは、計量の展開の計算で座標の順に添字を並べるためである。補題~\ref{A:lem:curvsym} の対称性と第 1 Bianchi 恒等式
+\[
+\mathcal R_{abcd}=-\mathcal R_{bacd}=-\mathcal R_{abdc}=\mathcal R_{cdab},\qquad\mathcal R_{abcd}+\mathcal R_{bcad}+\mathcal R_{cabd}=0
+\]
+を使う。Ricci 曲率とスカラー曲率は、正規直交基底 $(e_a)$ で
+\[
+\Ric(X,Y):=\sum_ag\bigl(R(e_a,X)Y,e_a\bigr),\qquad\scal:=\sum_a\Ric(e_a,e_a)=\sum_{a,b}K(e_a,e_b)
+\]
+とする（単位球面では $R(X,Y)Z=g(Y,Z)X-g(X,Z)Y$、$\Ric=(n-1)g$、$\scal=n(n-1)$）。
+
+\paragraph{測地線と指数写像。}曲線 $\gamma$ が\emph{測地線}であるとは $\nabla_{\dot\gamma}\dot\gamma=0$、座標では $\ddot\gamma^k+\sum_{i,j}\Gamma^k{}_{ij}(\gamma)\dot\gamma^i\dot\gamma^j=0$ となることである。これは接束 $TM$ 上の 1 階の方程式 $\dot x^k=v^k$、$\dot v^k=-\sum_{i,j}\Gamma^k{}_{ij}(x)v^iv^j$ と同値で、右辺は $TM$ 上の滑らかなベクトル場 $\mathcal G$（\emph{測地流}の生成ベクトル場）を定める（各座標近傍で定まるベクトル場は、積分曲線が座標によらない測地線なので、重なりで一致する）。基礎1 定理 3.13 により、$\mathcal G$ の流れ $\theta$ は $\{0\}\times TM$ を含む開集合 $\mathcal D\subset\R\times TM$ 上で定義され滑らかである。$(y,v)\in TM$ を初期値とする測地線を $\gamma_{y,v}(s)$ と書く。
+
+\begin{lem}[測地線の基本性質]\label{B:lem:geod}\tP\
+(a) 測地線の速さ $|\dot\gamma|$ は一定である。(b) $\lambda\in\R$ について $\gamma_{y,\lambda v}(s)=\gamma_{y,v}(\lambda s)$（どちらかが定義されていれば他方も定義される）。(c) $\gamma$ が $[0,1]$ 上の測地線なら $\tilde\gamma(s):=\gamma(1-s)$ も測地線で、$\dot{\tilde\gamma}(0)=-\dot\gamma(1)$。
+(d) ある $a>0$ があって、$|v|<a$ なら $\gamma_{y,v}$ は $[-1,1]$ 上で定義される。$\exp_y(v):=\gamma_{y,v}(1)$（\emph{指数写像}）は $\{(y,v)\in TM:|v|<a\}$ 上で $(y,v)$ について滑らかで、$\exp_y(sv)=\gamma_{y,v}(s)$、$\exp_y(0)=y$、$\exp_y$ の $0$ での微分は恒等写像 $T_yM\to T_yM$ である。
+\end{lem}
+\begin{proof}
+(a) 計量との整合性から $\frac{\dd}{\dd s}g(\dot\gamma,\dot\gamma)=2g(\nabla_{\dot\gamma}\dot\gamma,\dot\gamma)=0$。(b) $c(s):=\gamma_{y,v}(\lambda s)$ は $\dot c=\lambda\dot\gamma(\lambda s)$、$\nabla_{\dot c}\dot c=\lambda^2(\nabla_{\dot\gamma}\dot\gamma)(\lambda s)=0$ をみたし、$c(0)=y$、$\dot c(0)=\lambda v$。解の一意性（基礎1 定理 1.16）から $c=\gamma_{y,\lambda v}$。(c) 同様に $\nabla_{\dot{\tilde\gamma}}\dot{\tilde\gamma}=(-1)^2\nabla_{\dot\gamma}\dot\gamma=0$。
+(d) $K:=\{(y,v):|v|\le1\}$ はコンパクトで $\{0\}\times K\subset\mathcal D$。$\mathcal D$ は開集合なので、各点 $(0,p)$（$p\in K$）の近傍 $(-a_p,a_p)\times O_p$ が $\mathcal D$ に含まれ、有限個の $O_p$ で $K$ を覆って $a$ を $a_p$ の最小値の半分とすると $[-a,a]\times K\subset\mathcal D$。$|v|<a$ なら $v=au$（$|u|<1$）と書け、(b) から $\gamma_{y,v}(s)=\gamma_{y,u}(as)$ は $|s|\le1$ で定義される。$(y,v)\mapsto\gamma_{y,v}(1)$ は流れ $\theta_1$ の $TM\to M$ への射影なので滑らか。(b) から $\exp_y(sv)=\gamma_{y,sv}(1)=\gamma_{y,v}(s)$。とくに $\frac{\dd}{\dd s}\exp_y(sv)|_{s=0}=\dot\gamma_{y,v}(0)=v$ で、$0$ での微分は恒等写像。
+\end{proof}
+
+\begin{prop}[対角線の近傍の正規座標]\label{B:prop:exp}\tP\
+$M$ は閉とする。次をみたす $\iota\in(0,a)$ がある。
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal E(y,w):=(\exp_yw,\,y)$ は、$\{(y,w)\in TM:|w|<\iota\}$ から $M\times M$ の開集合 $U_\iota$ の上への微分同相である。各 $y$ について $\exp_y$ は $\{|w|<\iota\}\subset T_yM$ から開集合 $B(y,\iota):=\exp_y(\{|w|<\iota\})$ の上への微分同相である。
+\item 各 $y_0\in M$ に近傍 $V$ と、座標近傍で $E$ が自明になる開集合 $O$ があって、$y\in V$、$|w|<\iota$、$0\le s\le1$ なら $\exp_y(sw)\in O$。
+\item $\rho(x,y):=|w|^2$（$(x,y)=\mathcal E(y,w)$）は $U_\iota$ 上の滑らかな関数で、対称である：$(x,y)\in U_\iota$ なら $(y,x)\in U_\iota$ で、$\rho(x,y)=\rho(y,x)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\mathcal E$ の $(y,0)$ での微分は、$(y,w)$ の成分に分けると $\begin{psmallmatrix}*&\dd(\exp_y)_0\\\id&0\end{psmallmatrix}$ の形で、$\dd(\exp_y)_0=\id$（補題~\ref{B:lem:geod}(d)）から可逆。行列式は連続なので、零切断（コンパクト）の近傍 $\{|w|<r_1\}$ で $\dd\mathcal E$ は可逆である（各点の近傍を有限個とる）。逆関数定理により $\mathcal E$ はそこで局所微分同相。次に、ある $\iota\le r_1$ で $\mathcal E$ が $\{|w|<\iota\}$ 上で単射であることを示す。そうでないとすると、$|w_k|,|w'_k|<1/k$、$(y_k,w_k)\ne(y'_k,w'_k)$、$\mathcal E(y_k,w_k)=\mathcal E(y'_k,w'_k)$ となる列がある。第 2 成分から $y_k=y'_k$。$M$ はコンパクトなので部分列で $y_k\to y^*$ とでき、$(y_k,w_k)$、$(y_k,w'_k)$ はどちらも $(y^*,0)$ に収束する。逆関数定理により $\mathcal E$ は $(y^*,0)$ のある近傍で単射なので、大きい $k$ で矛盾。単射な局所微分同相の像は開集合で、逆写像は（局所的に逆関数定理の逆写像なので）滑らか。$y$ を止めると、$\dd\mathcal E$ が可逆であることから $\dd(\exp_y)_w$ も可逆（上の行列の形）で、$\exp_y$ は単射な局所微分同相、したがって像の上への微分同相。
+(b) $y_0$ のまわりに座標近傍 $O$ を $E|_O$ が自明になるようにとる。$(s,y,w)\mapsto\exp_y(sw)$ は連続で、$\{y_0\}\times\{0\}$ では値 $y_0$。$[0,1]$ はコンパクトなので、$y_0$ の近傍 $V$ と $r>0$ があって $y\in V$、$|w|<r$、$s\in[0,1]$ で $\exp_y(sw)\in O$。$M$ を有限個の $V$ で覆い、$\iota$ を対応する $r$ の最小値以下にとり直す（(a) の性質は $\iota$ を小さくしても保たれる）。
+(c) $\rho$ は $(y,w)\mapsto|w|^2$ と $\mathcal E^{-1}$ の合成なので滑らか。$(x,y)=\mathcal E(y,w)$、$\gamma(s):=\exp_y(sw)$ とする。補題~\ref{B:lem:geod}(c) の $\tilde\gamma$ は $x$ から出る測地線で、$\dot{\tilde\gamma}(0)=-\dot\gamma(1)$、$|\dot\gamma(1)|=|w|<\iota$（補題~\ref{B:lem:geod}(a)）、$\tilde\gamma(1)=y$。よって $\mathcal E(x,-\dot\gamma(1))=(y,x)$ で $(y,x)\in U_\iota$、$\rho(y,x)=|\dot\gamma(1)|^2=|w|^2$。
+\end{proof}
+
+$d(x,y):=\rho(x,y)^{1/2}$ と書く（$U_\iota$ 上）。これは実は Riemann 距離に等しいが、この巻ではこの事実を使わない。以下 $\varepsilon:=\iota/2$ と固定する。$T_yM$ の正規直交基底 $(e_i)$ をとり（$y$ について局所的に滑らかにとれる）、$w=\sum_iw^ie_i$ の $(w^1,\dots,w^n)$ を、$B(y,\iota)$ 上の $y$ を中心とする\emph{正規座標}という。計量の成分を $g_{ij}(w)$、Christoffel 記号を $\Gamma^k{}_{ij}(w)$ と書き、\emph{Euler ベクトル場} $Z:=\sum_iw^i\partial_{w^i}$ を使う。正規座標では $\rho=\sum_i(w^i)^2$ である（$w^i$ は正規直交基底に関する成分なので、このように同じ位置の添字の和も $\sum$ を明記して使う。補題~\ref{B:lem:gausslemma} の後の注意も参照）。
+
+\begin{lem}[Gauss の補題]\label{B:lem:gausslemma}\tP\
+$y$ を中心とする正規座標で、$|w|<\iota$ について
+\begin{enumerate}[label=(\alph*)]
+\item $\sum_{i,j}\Gamma^k{}_{ij}(w)w^iw^j=0$。とくに $\Gamma^k{}_{ij}(0)=0$、$g_{ij}(0)=\delta_{ij}$、$\partial_lg_{ij}(0)=0$。
+\item $\nabla_ZZ=Z$、$g(Z,Z)=\sum_i(w^i)^2$。
+\item （Gauss の補題）$\sum_jg_{ij}(w)w^j=w^i$。
+\end{enumerate}
+\end{lem}
+（ここで添字 $i$ の左辺は下付き、右辺は上付きだが、$w^i$ は正規直交基底 $(e_i)$ に関する成分で、$g_{ij}(0)=\delta_{ij}$ なので、この式では $\delta_{ij}$ を挟んで $\sum_jg_{ij}w^j=\sum_j\delta_{ij}w^j$ と読む。）
+\begin{proof}
+(a) $c(s):=sw$ は（座標で）測地線 $s\mapsto\exp_y(sw)$（補題~\ref{B:lem:geod}(d)）なので、$\ddot c=0$ と測地線の方程式から $\sum_{i,j}\Gamma^k{}_{ij}(sw)w^iw^j=0$。$s=1$ で前半。$w$ を $\lambda w$ にして $\lambda^{-2}$ を掛け $\lambda\to0$ とすると $\sum_{i,j}\Gamma^k{}_{ij}(0)w^iw^j=0$（すべての $w$）、$\Gamma^k{}_{ij}(0)$ は $i,j$ について対称なので $0$。$g_{ij}(0)=g(e_i,e_j)=\delta_{ij}$（$\dd(\exp_y)_0=\id$）。$\partial_lg_{ij}=g(\nabla_{\partial_l}\partial_i,\partial_j)+g(\partial_i,\nabla_{\partial_l}\partial_j)$ は $w=0$ で $0$。
+(b) $\nabla_ZZ=\sum_k\bigl(Z(w^k)+\sum_{i,j}\Gamma^k{}_{ij}w^iw^j\bigr)\partial_k=\sum_kw^k\partial_k=Z$（(a)）。点 $w$ を止めて $\phi(s):=g(Z,Z)(sw)$ とすると、$Z(sw)=s\,\dot c(s)$ なので $\phi(s)=s^2g(\dot c,\dot c)=s^2g_{ij}(0)w^iw^j=s^2|w|^2$（補題~\ref{B:lem:geod}(a)）。$s=1$ として主張を得る。
+(c) 捩れがないので $\nabla_Z\partial_k=\nabla_{\partial_k}Z-[\partial_k,Z]=\nabla_{\partial_k}Z-\partial_k$（$[\partial_k,\sum_iw^i\partial_i]=\partial_k$）。よって (b) から
+\[
+Z\bigl(g(Z,\partial_k)\bigr)=g(\nabla_ZZ,\partial_k)+g(Z,\nabla_Z\partial_k)=g(Z,\nabla_{\partial_k}Z)=\frac12\partial_k\,g(Z,Z)=w^k .
+\]
+$h_k:=g(Z,\partial_k)-w^k=\sum_jg_{kj}w^j-w^k$ とおくと $Zh_k=w^k-w^k=0$、$h_k(0)=0$。$\lambda\mapsto h_k(\lambda w)$ は $\lambda\frac{\dd}{\dd\lambda}h_k(\lambda w)=(Zh_k)(\lambda w)=0$ から $(0,1]$ で定数で、連続性から $h_k(0)=0$ に等しい。
+\end{proof}
+
+\begin{prop}[計量の Taylor 展開]\label{B:prop:metricexp}\tP\
+$y$ を中心とする正規座標で、$\mathcal R_{abcd}$ を $w=0$（点 $y$）での値として
+\[
+\partial_a\Gamma^k{}_{bc}(0)=\frac13\bigl(\mathcal R_{abck}+\mathcal R_{acbk}\bigr),\qquad g_{ij}(w)=\delta_{ij}-\frac13\sum_{k,l}\mathcal R_{iklj}\,w^kw^l+O(|w|^3),
+\]
+\[
+\mu(y,w):=\sqrt{\det(g_{ij}(w))}=1-\frac16\Ric_y(w,w)+O(|w|^3).
+\]
+$O(|w|^3)$ は $y$ について一様である。$\vol_g=\mu\,\dd w^1\cdots\dd w^n$。（$w=0$ では $g_{ij}=\delta_{ij}$ なので、この命題の中では添字の上下を区別せず、和は $\sum$ で明記する。§3 の $R_{ijkl}$ で書くと $\mathcal R_{iklj}=R_{jlik}=R_{ikjl}$ なので、同じ式は $g_{ij}=\delta_{ij}-\frac13\sum_{k,l}R_{ikjl}w^kw^l+O(|w|^3)$ となる。）
+\end{prop}
+\begin{proof}
+$k$ を止める。$b,c$ について対称な $T_{abc}:=\partial_a\Gamma^k{}_{bc}(0)$ を考える。補題~\ref{B:lem:gausslemma}(a) の $\sum_{i,j}\Gamma^k{}_{ij}(w)w^iw^j=0$ を Taylor 展開し、$w$ について 3 次の部分（$w\to\lambda w$ としたときの $\lambda^3$ の係数）をとる。すべての $w$ で
+\[
+\sum_{a,b,c}T_{abc}w^aw^bw^c=0
+\]
+が成り立つので、$T$ の $(a,b,c)$ についての対称化は $0$：
+\[
+T_{abc}+T_{bca}+T_{cab}=0
+\]
+（$b,c$ の対称性から、6 通りの和はこの 3 項の和の 2 倍）。一方、$\Gamma(0)=0$ なので $w=0$ で $\nabla_{\partial_a}\nabla_{\partial_b}\partial_c=\sum_m\partial_a\Gamma^m{}_{bc}\partial_m$ となり（$\Gamma\cdot\Gamma$ の項は消える）、$[\partial_a,\partial_b]=0$ から
+\[
+\mathcal R_{abck}=g\bigl(R(\partial_a,\partial_b)\partial_c,\partial_k\bigr)=T_{abc}-T_{bac}\qquad(w=0,\ g_{ij}(0)=\delta_{ij}).
+\]
+$Q_{abc}:=T_{abc}-T_{bac}=\mathcal R_{abck}$ とおくと、$T_{bca}=T_{bac}=T_{abc}-Q_{abc}$、$T_{cab}=T_{cba}=T_{acb}-Q_{acb}=T_{abc}-Q_{acb}$。対称化の式に代入して $3T_{abc}=Q_{abc}+Q_{acb}$、すなわち第 1 式。
+
+次に、$\partial_ag_{ij}=\sum_m(\Gamma^m{}_{ai}g_{mj}+\Gamma^m{}_{aj}g_{im})$（計量との整合性）をもう一度 $\partial_b$ で微分し、$w=0$ で $\Gamma=0$、$g=\delta$ を使うと
+\[
+\partial_b\partial_ag_{ij}(0)=\partial_b\Gamma^j{}_{ai}(0)+\partial_b\Gamma^i{}_{aj}(0)=\frac13\bigl(\mathcal R_{baij}+\mathcal R_{biaj}+\mathcal R_{baji}+\mathcal R_{bjai}\bigr)=\frac13\bigl(\mathcal R_{biaj}+\mathcal R_{bjai}\bigr)
+\]
+（$\mathcal R_{baij}+\mathcal R_{baji}=0$）。Taylor の定理から $g_{ij}(w)=\delta_{ij}+\frac16\sum_{a,b}(\mathcal R_{biaj}+\mathcal R_{bjai})w^aw^b+O(|w|^3)$。$a$ と $b$ を入れ替えて対称性 $\mathcal R_{ajbi}=\mathcal R_{biaj}$ を使うと $\sum_{a,b}\mathcal R_{bjai}w^aw^b=\sum_{a,b}\mathcal R_{biaj}w^aw^b$ なので
+\[
+g_{ij}(w)=\delta_{ij}+\frac13\sum_{a,b}\mathcal R_{biaj}w^aw^b=\delta_{ij}-\frac13\sum_{a,b}\mathcal R_{ibaj}w^aw^b ,
+\]
+$b=k$、$a=l$ と書けば主張の形。剰余は $g_{ij}$ の 3 階微分で抑えられ、$(y,w)$ はコンパクト集合 $\{|w|\le\varepsilon\}$ を動くので（$(e_i)$ を局所的に滑らかにとって有限個の近傍で考える）$y$ について一様。
+
+最後に $\det(I+B)=1+\tr B+O(|B|^2)$ を $B_{ij}=-\frac13\sum_{k,l}\mathcal R_{iklj}w^kw^l+O(|w|^3)$ に使うと、$\sum_i\mathcal R_{ikli}=\Ric(\partial_k,\partial_l)$（$w=0$ で）から $\det g=1-\frac13\Ric_y(w,w)+O(|w|^3)$、平方根をとって $\mu$ の式。$\vol_g=\sqrt{\det g}\,\dd w^1\cdots\dd w^n$ は座標での体積形式の表示。
+\end{proof}
+単位球面では $\sum_{k,l}\mathcal R_{iklj}w^kw^l=|w|^2\delta_{ij}-w^iw^j$ で、$g_{ij}=\delta_{ij}-\frac13(|w|^2\delta_{ij}-w^iw^j)+O(|w|^3)$：動径方向は変わらず、接線方向の長さは $\frac{\sin r}r=1-\frac{r^2}6+\cdots$ 倍（$r=|w|$）で、その 2 乗 $1-\frac{r^2}3$ と一致する。$\mu=(\frac{\sin r}r)^{n-1}=1-\frac{n-1}6r^2+\cdots$ も $\Ric=(n-1)g$ と合う。
+
+\begin{lem}[動径方向の平行移動]\label{B:lem:ptrans}\tP\
+曲線 $s\mapsto\exp_y(sw)$（$0\le s\le1$）に沿った $E$ の接続 $\nabla$ の平行移動を $\tau(y,w):E_y\to E_{\exp_yw}$ とする。このとき $\tau$ は $\{|w|<\iota\}$ 上で $(y,w)$ について滑らかなユニタリ写像で、$\tau(y,0)=\id$ である。$y$ を止めて $e\in E_y$ とすると、切断 $\tau(y,\cdot)e$ は $\nabla_Z(\tau e)=0$ をみたす。
+\end{lem}
+\begin{proof}
+命題~\ref{B:prop:exp}(b) の $V$、$O$ と $E|_O$ の局所枠をとり、$\nabla=\dd+A$ と書く。$y\in V$ で、平行移動は線形の常微分方程式 $\frac{\dd}{\dd s}\sigma(s)=-A\bigl(\tfrac{\partial}{\partial s}\exp_y(sw)\bigr)\sigma(s)$、$\sigma(0)=\id$ の解の $s=1$ での値（基礎1 §8.4 の (24)）で、係数は $(s,y,w)$ について滑らか。係数が定義される開集合 $W:=\{(s,y,w):y\in V,\ |sw|<\iota,\ \exp_y(sw)\in O\}$（$[0,1]\times\{(y,w):y\in V,|w|<\iota\}$ を含む）の上で、$s$ と $(y,w)$ も未知関数に加えた自律系 $\dot s=1$、$\dot y=0$、$\dot w=0$、$\dot\sigma=-A(\cdots)\sigma$ を考える。これは $W\times\GL_r(\C)$ 上の滑らかなベクトル場（$y,w$ は局所座標で書く）で、基礎1 定理 3.13 によりその流れは開集合上で定義され滑らか。$(0,y,w,\id)$ からの積分曲線は、線形方程式の解が $[0,1]$ 全体で存在する（基礎1 定理 8.10）ので時刻 $1$ まで定義され、流れの定義域が開集合であることから、$\sigma(1)$ は $(y,w)$ について滑らかである（$s\in[0,1]$ についても同様）。ユニタリ性は計量と整合する接続の平行移動の性質（基礎1 命題 8.19(c)）。最後の主張：$c(s):=\exp_y(sw)$ とすると、補題~\ref{B:lem:geod}(b) から $\tau(y,sw)$ は $c$ を $[0,s]$ に制限した曲線（の径数を変えたもの）に沿った平行移動である。平行移動は径数のとり方によらないので、$s\mapsto\tau(y,sw)e$ は $c$ に沿って平行、すなわち $\nabla_{\dot c}(\tau e)=0$。点 $sw$ で $Z=s\,\dot c(s)$ なので $\nabla_Z(\tau e)=0$（$s=0$ では $Z=0$）。
+\end{proof}
+
+\begin{lem}[正規座標のまとめ]\label{B:lem:normal}\tP\
+(a) $\mathcal E:\{|w|<\iota\}\to U_\iota$ は微分同相。$d(\exp_yw,y)=|w|$ で、$d^2=\rho$ は $U_\iota$ 上で滑らかで対称（命題~\ref{B:prop:exp}）。(b) 正規座標で $g_{ij}(0)=\delta_{ij}$、$\partial_lg_{ij}(0)=0$、$\Gamma^k{}_{ij}(0)=0$、Gauss の補題 $\sum_jg_{ij}w^j=w^i$（補題~\ref{B:lem:gausslemma}）。(c) $\mu(y,w)$ は $(y,w)$ について滑らかで正、$\mu(y,0)=1$、$\mu=1-\frac16\Ric_y(w,w)+O(|w|^3)$（命題~\ref{B:prop:metricexp}）。(d) $\tau$ は滑らかなユニタリ写像で $\nabla_Z(\tau e)=0$（補題~\ref{B:lem:ptrans}）。
+\end{lem}
+
+\begin{lem}[動径関数の勾配と発散]\label{B:lem:radial}\tP\
+$y$ を中心とする正規座標で $\rho:=d(x,y)^2$ を $x$ の関数とみる（$\rho=\sum_i(w^i)^2$）。このとき $\operatorname{grad}\rho=2Z$、$\operatorname{div}Z=n+\frac{Z\mu}\mu$。関数の Laplacian を \mbox{$\Delta f:=-\operatorname{div}\operatorname{grad}f$}（非負の Laplacian。関数の上の $\nabla^*\nabla$）とする。
+\end{lem}
+\begin{proof}
+$\dd\rho=2\sum_iw^i\dd w^i$ なので、$\operatorname{grad}\rho$ の成分は $2\sum_{i,j}g^{ki}\delta_{ij}w^j$。Gauss の補題 $\sum_jg_{ij}w^j=\sum_j\delta_{ij}w^j$ に逆行列 $g^{li}$ を掛けて $i$ について和をとると $w^l=\sum_{i,j}g^{li}\delta_{ij}w^j$。よって $\operatorname{grad}\rho=2\sum_lw^l\partial_l=2Z$。発散を $\operatorname{div}X:=\sum_ag(\nabla_{e_a}X,e_a)$（$(e_a)$ は局所正規直交枠。$X\mapsto\nabla X$ のトレースなので枠によらない）と定めると、座標では $\operatorname{div}X=\sum_i\bigl(\partial_iX^i+\sum_k\Gamma^i{}_{ik}X^k\bigr)$ で、Christoffel 記号の公式と行列式の微分 $\partial_k\log\det g=\sum_{i,j}g^{ij}\partial_kg_{ij}$ から $\sum_i\Gamma^i{}_{ik}=\frac12\sum_{i,j}g^{ij}\partial_kg_{ij}=\partial_k\log\mu$。よって $\operatorname{div}X=\mu^{-1}\sum_i\partial_i(\mu X^i)$ で、$\operatorname{div}Z=\mu^{-1}\sum_i\partial_i(\mu w^i)=n+\mu^{-1}\sum_iw^i\partial_i\mu$。最後に、計量との整合性 $e_a\bigl(g(\operatorname{grad}f,e_a)\bigr)=g(\nabla_{e_a}\operatorname{grad}f,e_a)+g(\operatorname{grad}f,\nabla_{e_a}e_a)$ から $\sum_a\bigl(e_ae_af-(\nabla_{e_a}e_a)f\bigr)=\operatorname{div}\operatorname{grad}f$ なので、$\Delta f=-\operatorname{div}\operatorname{grad}f$ は関数の上の $\nabla^*\nabla$（§\ref{B:ss:setup} の定義）に等しい（基礎1 の (16) の $\Delta$ とも一致する）。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{形式解（Minakshisundaram--Pleijel）}\label{B:ss:formal}
+$t>0$、$(x,y)\in U_\iota$ について \emph{Euclid の熱核}を
+\[
+q_t(x,y):=(4\pi t)^{-n/2}\exp\Bigl(-\frac{d(x,y)^2}{4t}\Bigr)
+\]
+とおく。$\R^n$ では $q_t$ は $-\sum_i\partial_i^2$ の熱核そのもので、$\int_{\R^n}q_t\,\dd w=1$ である（Gauss 積分 $\int_\R e^{-s^2/4t}\dd s=\sqrt{4\pi t}$）。
+
+\begin{lem}[積の Laplacian]\label{B:lem:product}\tP\
+関数 $f$ と切断 $s$ について
+\[
+\nabla^*\nabla(fs)=(\Delta f)s-2\nabla_{\operatorname{grad}f}s+f\nabla^*\nabla s .
+\]
+\end{lem}
+\begin{proof}
+局所正規直交枠 $(e_a)$ で
+\[
+\nabla_{e_a}\nabla_{e_a}(fs)=(e_ae_af)s+2(e_af)\nabla_{e_a}s+f\nabla_{e_a}\nabla_{e_a}s,\qquad\nabla_{\nabla_{e_a}e_a}(fs)=((\nabla_{e_a}e_a)f)s+f\nabla_{\nabla_{e_a}e_a}s .
+\]
+差をとって $a$ について和をとり符号を変えると、$s$ の係数は $-\sum_a(e_ae_af-(\nabla_{e_a}e_a)f)=\Delta f$（関数の上の $\nabla^*\nabla$）、中央の項は $-2\sum_a(e_af)\nabla_{e_a}s=-2\nabla_{\operatorname{grad}f}s$。
+\end{proof}
+
+\begin{lem}[$q_t$ を掛けた熱作用素]\label{B:lem:qcalc}\tP\
+$y$ を止め、$\Phi$ を、$x\in B(y,\iota)$ と $t>0$ に依存する $\Hom(E_y,E_x)$ の元で、$t$ について $C^1$ 級、$x$ について $C^2$ 級のものとする。$H$ は $x$ について作用させ、$\nabla_Z$ も $x$ についての共変微分とする。このとき
+\[
+\Bigl(\frac{\partial}{\partial t}+H\Bigr)(q_t\Phi)=q_t\Bigl(\frac{\partial\Phi}{\partial t}+\frac1t\Bigl(\nabla_Z+\frac{Z\mu}{2\mu}\Bigr)\Phi+H\Phi\Bigr).
+\]
+\end{lem}
+\begin{proof}
+$q=q_t$、$\rho=d^2$ とする。$\partial_tq=q\bigl(-\frac n{2t}+\frac\rho{4t^2}\bigr)$。補題~\ref{B:lem:radial} から $\operatorname{grad}q=-\frac q{4t}\operatorname{grad}\rho=-\frac q{2t}Z$。$Zq=-\frac q{4t}Z\rho=-\frac q{4t}\cdot2\rho$（$Z\rho=2\rho$）なので
+\[
+\Delta q=\operatorname{div}\Bigl(\frac q{2t}Z\Bigr)=\frac1{2t}\bigl(Zq+q\operatorname{div}Z\bigr)=q\Bigl(-\frac\rho{4t^2}+\frac n{2t}+\frac{Z\mu}{2t\mu}\Bigr).
+\]
+補題~\ref{B:lem:product} を $f=q$ に使うと $H(q\Phi)=(\Delta q)\Phi-2\nabla_{\operatorname{grad}q}\Phi+qH\Phi=(\Delta q)\Phi+\frac qt\nabla_Z\Phi+qH\Phi$。$\partial_t(q\Phi)=(\partial_tq)\Phi+q\partial_t\Phi$ と足すと、$\partial_tq+\Delta q=q\frac{Z\mu}{2t\mu}$ なので主張を得る。
+\end{proof}
+
+$\Phi=\sum_{i\ge0}t^i\Phi_i$（$\Phi_i$ は $t$ によらない）を代入し、$t$ の冪で整理すると、$t^{i-1}$ の係数が $0$ という条件は
+\begin{equation}\label{B:eq:transport}
+\Bigl(\nabla_Z+\frac{Z\mu}{2\mu}+i\Bigr)\Phi_i=-H\Phi_{i-1}\qquad(i\ge0,\ \Phi_{-1}:=0)
+\end{equation}
+になる（\emph{輸送方程式}）。$Z(\mu^{1/2})=\mu^{1/2}\frac{Z\mu}{2\mu}$ なので、\eqref{B:eq:transport} は $\nabla_Z(\mu^{1/2}\Phi_i)+i\,\mu^{1/2}\Phi_i=-\mu^{1/2}H\Phi_{i-1}$ と同値である。平行移動 $\tau$ で $E_y$ に戻して
+\[
+\begin{aligned}
+\Psi_i(y,w)&:=\mu(y,w)^{1/2}\,\tau(y,w)^{-1}\Phi_i(\exp_yw,y),\\
+\Xi_i(y,w)&:=\mu(y,w)^{1/2}\,\tau(y,w)^{-1}\bigl(H\Phi_i\bigr)(\exp_yw,y)
+\end{aligned}
+\]
+（どちらも $\End(E_y)$ の元）とおくと、$\nabla_Z(\tau B)=\tau(ZB)$（$B$ は $\End(E_y)$ 値関数。$\tau e$ が $Z$ 方向に平行であることによる）から、\eqref{B:eq:transport} は
+\begin{equation}\label{B:eq:transport2}
+(Z+i)\Psi_i=-\Xi_{i-1}\qquad(\Xi_{-1}:=0)
+\end{equation}
+と同値である。
+
+\begin{prop}[形式解の存在と一意性]\label{B:prop:formal}\tP\
+次の (i)(ii) をみたす $\Phi_i$（$i=0,1,2,\dots$）がただ一つ存在する。(i) $\Phi_i(x,y)\in\Hom(E_y,E_x)$ は $U_\iota$ 上で滑らか。(ii) 各 $y$ について \eqref{B:eq:transport} をみたし、$\Phi_0(y,y)=\id_{E_y}$。具体的には
+\[
+\Phi_0(\exp_yw,y)=\mu(y,w)^{-1/2}\tau(y,w),\qquad\Psi_i(y,w)=-\int_0^1s^{i-1}\,\Xi_{i-1}(y,sw)\,\dd s\quad(i\ge1).
+\]
+一意性は各 $y$ ごとに成り立つ：$y$ を止めて $B(y,\iota)$ 上で滑らかな $\Phi'_i$ が \eqref{B:eq:transport} と $\Phi'_0(y,y)=\id$ をみたせば $\Phi'_i=\Phi_i(\cdot,y)$。さらに、すべての $N\ge0$ について $U_\iota$ 上で
+\begin{equation}\label{B:eq:formalerr}
+\Bigl(\frac{\partial}{\partial t}+H_x\Bigr)\Bigl(q_t\sum_{i=0}^Nt^i\Phi_i\Bigr)=q_t\,t^N\,H_x\Phi_N .
+\end{equation}
+\end{prop}
+\begin{proof}
+\emph{一意性。}$y$ を止める。$i=0$ では \eqref{B:eq:transport2} は $Z\Psi_0=0$。線分 $\lambda\mapsto\Psi_0(\lambda w)$（$0\le\lambda\le1$）を考えると $\lambda\frac{\dd}{\dd\lambda}\Psi_0(\lambda w)=(Z\Psi_0)(\lambda w)=0$ なので $\Psi_0(\lambda w)$ は $\lambda\in(0,1]$ で定数で、連続性から $\Psi_0(w)=\Psi_0(0)=\Phi_0(y,y)=\id$。$i\ge1$ で 2 つの解の差 $\Psi$ は $(Z+i)\Psi=0$ をみたす。$h(\lambda):=\Psi(\lambda w)$ とおくと $\lambda h'(\lambda)+ih(\lambda)=0$、すなわち $(\lambda^ih)'=0$ で、$h(\lambda)=\lambda^{-i}h(1)$。$h$ は $\lambda\to0$ で有界（$\Psi$ は $0$ で連続）なので $h(1)=0$。よって $\Psi=0$。$\Phi_i$ は $\Psi_i$ から $\Phi_i=\mu^{-1/2}\tau\Psi_i$ で決まる。
+
+\emph{存在と滑らかさ。}$\Phi_0:=\mu^{-1/2}\tau$（補題~\ref{B:lem:normal}(a)(c)(d) により $U_\iota$ 上で滑らか）は $\Psi_0=\id$ で \eqref{B:eq:transport2} をみたす。$i\ge1$ とし、$\Phi_{i-1}$ が $U_\iota$ 上で滑らかと仮定する。$H$ は $x$ についての微分作用素なので $H_x\Phi_{i-1}$ も $U_\iota$ 上で滑らかで、補題~\ref{B:lem:normal}(a) の微分同相で $(y,w)$ の関数とみた $\Xi_{i-1}$ は $\{|w|<\iota\}$ 上で滑らか。$\Psi_i$ の定義の被積分関数は $(s,y,w)\in[0,1]\times\{|w|<\iota\}$ で滑らかなので、積分記号下の微分により $\Psi_i$ は滑らか（$i\ge1$ で $s^{i-1}$ は $[0,1]$ で滑らか）。\eqref{B:eq:transport2} を確かめる。$y,w$ を止め、$g(\lambda):=\Psi_i(\lambda w)=-\int_0^1s^{i-1}\Xi_{i-1}(s\lambda w)\dd s=-\lambda^{-i}\int_0^\lambda\sigma^{i-1}\Xi_{i-1}(\sigma w)\dd\sigma$（$\sigma=s\lambda$、$\lambda>0$）。$\lambda=1$ で微分すると
+\[
+(Z\Psi_i)(w)=g'(1)=i\int_0^1\sigma^{i-1}\Xi_{i-1}(\sigma w)\dd\sigma-\Xi_{i-1}(w)=-i\Psi_i(w)-\Xi_{i-1}(w).
+\]
+これが \eqref{B:eq:transport2} である（$w=0$ でも、両辺の連続性から成り立つ）。
+
+\emph{\eqref{B:eq:formalerr}。}補題~\ref{B:lem:qcalc} を $\Phi=\sum_{i\le N}t^i\Phi_i$ に使うと、右辺の括弧は
+\[
+\sum_{i=0}^Nit^{i-1}\Phi_i+\sum_{i=0}^Nt^{i-1}\Bigl(\nabla_Z+\frac{Z\mu}{2\mu}\Bigr)\Phi_i+\sum_{i=0}^Nt^iH\Phi_i=\sum_{i=0}^Nt^{i-1}\Bigl[\Bigl(\nabla_Z+\frac{Z\mu}{2\mu}+i\Bigr)\Phi_i+H\Phi_{i-1}\Bigr]+t^NH\Phi_N
+\]
+（第 3 の和を $i\to i-1$ とずらした）。\eqref{B:eq:transport} により角括弧はすべて $0$。
+\end{proof}
+
+\begin{prop}[最初の 2 つの係数]\label{B:prop:a1}\tP\
+$a_i(y):=\Phi_i(y,y)\in\End(E_y)$ とおくと $a_0=\id$、
+\[
+a_1=\frac{\scal}6\,\id-\mathcal F .
+\]
+\end{prop}
+\begin{proof}
+補題~\ref{B:lem:normal}(c) の $\mu$ の展開を使う。$a_0=\id$ は定義。$\Psi_1(y,0)=-\int_0^1\Xi_0(y,0)\dd s=-\Xi_0(y,0)=-(H\Phi_0)(y,y)$（$\mu(y,0)=1$、$\tau(y,0)=\id$）なので、$(H\Phi_0)(y,y)=-\frac{\scal}6+\mathcal F(y)$ を示せばよい。
+
+$y$ を中心とする正規座標と、$\tau$ による $E$ の局所枠（\emph{放射状ゲージ}）を使う。この枠で接続を $\nabla=\dd+A$ と書く。ここで $A=\sum_kA_k\dd w^k$ は $\End(E_y)$ 値 1 形式で、$\nabla_Z(\tau e)=0$ から $A(Z)=\sum_kA_kw^k=0$ である。曲率は $F=\dd A+A\wedge A$（基礎1 §8 の規約）。Cartan の公式（基礎1 §4）から Lie 微分は $\mathcal L_ZA=\dd\iota_ZA+\iota_Z\dd A=\iota_Z\dd A$、また $\iota_Z(A\wedge A)=A(Z)A-AA(Z)=0$ なので $\mathcal L_ZA=\iota_ZF$。$A_k(w)=A_k(0)+\sum_lA_{kl}w^l+O(|w|^2)$ と Taylor 展開すると、$\mathcal L_Z\dd w^k=\dd w^k$ から $\mathcal L_ZA=\sum_k(ZA_k+A_k)\dd w^k$ で、その係数は $A_k(0)+2\sum_lA_{kl}w^l+O(|w|^2)$。一方 $\iota_ZF=\sum_{k,l}w^lF_{lk}\dd w^k$（$F_{lk}=F(\partial_l,\partial_k)$）の係数は $\sum_lF_{lk}(0)w^l+O(|w|^2)$。比べて
+\[
+A_k(0)=0,\qquad A_{kl}=\frac12F_{lk}(0),\qquad\text{とくに}\quad\sum_k\partial_kA_k(0)=\frac12\sum_kF_{kk}(0)=0 .
+\]
+次に $\nabla^*\nabla$ を $w=0$ で計算する。$g_{ik}=\delta_{ik}+O(|w|^2)$（補題~\ref{B:lem:normal}(b)）なので、$\partial_a$ を Gram--Schmidt で正規直交化した枠は $e_a=\partial_a+O(|w|^2)$ で、Christoffel 記号は $w=0$ で $0$。よって $w=0$ で $\nabla_{e_a}e_a=0$、$\nabla_{e_a}\nabla_{e_a}s=\nabla_{\partial_a}\nabla_{\partial_a}s$ となり、$(\nabla^*\nabla s)(0)=-\sum_a(\nabla_{\partial_a}\nabla_{\partial_a}s)(0)$。$s=\tau\sigma$（$\sigma$ は $\End(E_y)$ 値関数）と書くと $\nabla_{\partial_a}s=\tau(\partial_a\sigma+A_a\sigma)$、
+\[
+\nabla_{\partial_a}\nabla_{\partial_a}s=\tau\bigl(\partial_a^2\sigma+(\partial_aA_a)\sigma+2A_a\partial_a\sigma+A_aA_a\sigma\bigr),
+\]
+$w=0$ では $A(0)=0$ と $\sum_a\partial_aA_a(0)=0$ から $(\nabla^*\nabla s)(0)=-\sum_a\partial_a^2\sigma(0)$。$\Phi_0$ では $\sigma=\mu^{-1/2}\id$ で、補題~\ref{B:lem:normal}(c) から $\mu^{-1/2}=1+\frac1{12}\Ric_y(w,w)+O(|w|^3)$、$\sum_a\partial_a^2\mu^{-1/2}(0)=\frac2{12}\sum_a\Ric_y(e_a,e_a)=\frac{\scal(y)}6$。よって $(\nabla^*\nabla\Phi_0)(y,y)=-\frac{\scal}6$、$(H\Phi_0)(y,y)=-\frac{\scal}6+\mathcal F(y)$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{パラメトリクス}\label{B:ss:parametrix}
+滑らかな関数 $\psi:\R\to[0,1]$ を、$s\le\varepsilon^2/4$ で $1$、$s\ge\varepsilon^2$ で $0$ となるようにとり、$\chi(x,y):=\psi(d(x,y)^2)$ とおく（$d^2$ は $U_\iota$ 上で滑らかで、$\chi$ は $U_\varepsilon$ の外で $0$ なので、$\chi$ は $M\times M$ 上で滑らか）。$N\ge0$ について
+\[
+k^N_t(x,y):=\chi(x,y)\,q_t(x,y)\sum_{i=0}^Nt^i\Phi_i(x,y),\qquad r^N_t(x,y):=\Bigl(\frac{\partial}{\partial t}+H_x\Bigr)k^N_t(x,y)
+\]
+（$U_\varepsilon$ の外では $0$）とおく。どちらも $(0,\infty)\times M\times M$ で滑らかである。$k^N_t$ を核とする作用素を $K^N_t$、$r^N_t$ を核とする作用素を $R^N_t$ と書く：$(K^N_tf)(x)=\int_Mk^N_t(x,y)f(y)\vol_g(y)$。
+
+\begin{lem}[Gauss 型の評価]\label{B:lem:gauss}\tP\
+$f$ を $M\times M$ 上の滑らかな切断（$\Hom(E_y,E_x)$ 値）で、台が $\overline{U_\varepsilon}$ に含まれるものとする。$M\times M$ の座標での任意の多重指数 $\gamma$ について、$0<t\le1$ で
+\[
+\bigl|\partial^\gamma(q_tf)(x,y)\bigr|\le C\,t^{-(n+|\gamma|)/2}e^{-d(x,y)^2/8t}.
+\]
+さらに $f$ が $\{d<\varepsilon/2\}$ の上で $0$ なら、任意の $K>0$ について $|\partial^\gamma(q_tf)|\le C_Kt^K$。
+\end{lem}
+\begin{proof}
+$\rho=d^2$ とする。Leibniz 則で $\partial^\gamma(q_tf)$ は $\partial^{\gamma'}e^{-\rho/4t}\cdot\partial^{\gamma-\gamma'}f$ の和に $(4\pi t)^{-n/2}$ を掛けたもので、$\partial^{\gamma-\gamma'}f$ は有界。合成関数の微分により、$\partial^{\gamma'}e^{-\rho/4t}$ は
+\[
+e^{-\rho/4t}\prod_{p=1}^k\Bigl(-\frac{\partial^{\gamma_p}\rho}{4t}\Bigr)\qquad(\gamma'=\gamma_1+\dots+\gamma_k,\ |\gamma_p|\ge1)
+\]
+の形の項の（定数係数の）和である。$\rho$ は対角線上で値と 1 階微分が $0$ なので、$\overline{U_\varepsilon}$ 上で $|\partial^{\gamma_p}\rho|\le Cd$（$|\gamma_p|=1$）、$\le C$（$|\gamma_p|\ge2$）。（補題~\ref{B:lem:normal}(a) の座標 $(y,w)$ で $\rho=|w|^2_{g_y}$ の 1 階微分は $O(|w|)$ で、座標変換はコンパクトな閉包の近くで微分有界。）$|\gamma_p|=1$ の因子の個数を $a$ とすると $|\gamma'|\ge a+2(k-a)$、すなわち $k\le(|\gamma'|+a)/2$。$s^ae^{-s^2/8}\le C_a$ から $d^ae^{-d^2/4t}\le C_at^{a/2}e^{-d^2/8t}$ なので、各項は
+\[
+Ct^{-k}d^ae^{-d^2/4t}\le Ct^{a/2-k}e^{-d^2/8t}\le Ct^{-|\gamma'|/2}e^{-d^2/8t}\le Ct^{-|\gamma|/2}e^{-d^2/8t}
+\]
+（$t\le1$）。$(4\pi t)^{-n/2}$ を掛けて最初の評価を得る。後半：$f$ は開集合 $\{d<\varepsilon/2\}$ の上で $0$ なので、そこでは $f$ のすべての微分も $0$ で、$\partial^\gamma(q_tf)$ は $d\ge\varepsilon/2$ の点でしか $0$ でない値をとらない。そこでは前半の評価が $Ct^{-(n+|\gamma|)/2}e^{-\varepsilon^2/32t}\le C_Kt^K$ を与える（$\sup_{0<t\le1}t^{-K-(n+|\gamma|)/2}e^{-\varepsilon^2/32t}<\infty$）。
+\end{proof}
+
+\begin{lem}[熱方程式の誤差]\label{B:lem:rN}\tP\
+任意の多重指数 $\gamma$ について、$0<t\le1$ で $\bigl|\partial^\gamma r^N_t(x,y)\bigr|\le C\,t^{N-(n+|\gamma|)/2}$。
+\end{lem}
+\begin{proof}
+$G:=q_t\sum_{i\le N}t^i\Phi_i$ とおく（$U_\iota$ 上）。$\chi$ は $t$ によらないので、補題~\ref{B:lem:product} を $x$ について使うと
+\[
+\begin{aligned}
+r^N_t&=\Bigl(\frac{\partial}{\partial t}+H_x\Bigr)(\chi G)=\chi\Bigl(\frac{\partial}{\partial t}+H_x\Bigr)G+(\Delta_x\chi)G-2\nabla_{\operatorname{grad}_x\chi}G\\
+&=\chi\,q_tt^N H_x\Phi_N+(\Delta_x\chi)G-2\nabla_{\operatorname{grad}_x\chi}G
+\end{aligned}
+\]
+（\eqref{B:eq:formalerr}）。第 1 項に補題~\ref{B:lem:gauss}（$f=\chi H_x\Phi_N$）を使うと $Ct^N\cdot t^{-(n+|\gamma|)/2}$。残りの項は $\chi$ の微分を含む。$\chi=\psi(d^2)$ は $\{d<\varepsilon/2\}$ で $1$ なので、$\Delta_x\chi$ と $\operatorname{grad}_x\chi$ はそこで $0$、また $d\ge\varepsilon$ で $0$。$\operatorname{grad}_xq_t=-\frac{q_t}{2t}Z$（補題~\ref{B:lem:qcalc} の証明。$Z=\frac12\operatorname{grad}_x\rho$ は $U_\iota$ 上で $(x,y)$ について滑らか）から
+\[
+(\Delta_x\chi)G-2\nabla_{\operatorname{grad}_x\chi}G=\sum_{i=0}^Nt^i\,q_t\Bigl((\Delta_x\chi)\Phi_i+\frac1t(Z\chi)\Phi_i-2\nabla_{\operatorname{grad}_x\chi}\Phi_i\Bigr)
+\]
+で、括弧の中の 3 つの関数は $t$ によらず $M\times M$ 上で滑らか、$\{d<\varepsilon/2\}$ で $0$、台は $\overline{U_\varepsilon}$ に含まれる。補題~\ref{B:lem:gauss} の後半により、これらの項の $\partial^\gamma$ は $O(t^K)$（任意の $K$）。$K=N$ ととれば主張を得る。
+\end{proof}
+
+\Needspace*{6\baselineskip}
+\begin{lem}[パラメトリクスは $t\to0$ で恒等作用素に近づく]\label{B:lem:approx}\tP\
+$0<t\le1$ について次が成り立つ。
+\begin{enumerate}[label=(\alph*)]
+\item 次が成り立つ。
+\[
+\sup_x\int_M|k^N_t(x,y)|\vol_g(y)\le C,\qquad\sup_y\int_M|k^N_t(x,y)|\vol_g(x)\le C .
+\]
+したがって $\|K^N_t\|_{L^2\to L^2}\le C$。同様に $\|R^N_t\|_{L^2\to L^2}\le Ct^{N-n/2}$。
+\item $f$ が連続な切断なら、$t\to0$ で $K^N_tf\to f$（$M$ 上一様に）。
+\item $f\in L^2$ なら、$t\to0$ で $K^N_tf\to f$（$L^2$ で）。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $|k^N_t(x,y)|\le Cq_t(x,y)$ が $U_\varepsilon$ 上で、外では $0$。$x$ を止め、$x$ を中心とする正規座標 $y=\exp_xw$ で積分すると（補題~\ref{B:lem:normal}(a) で $x$ と $y$ の役割を入れ替える。$d(x,y)=|w|$）
+\[
+\int_{d(x,y)<\varepsilon}q_t(x,y)\vol_g(y)=\int_{|w|<\varepsilon}(4\pi t)^{-n/2}e^{-|w|^2/4t}\mu(x,w)\,\dd w\le\max\mu .
+\]
+$d$ は対称なので $y$ を止めても同じ。作用素ノルムの評価は \emph{Schur の評価}による。Cauchy--Schwarz で
+\[
+|K^N_tf(x)|^2\le\Bigl(\int|k^N_t(x,y)|\dd y\Bigr)\Bigl(\int|k^N_t(x,y)||f(y)|^2\dd y\Bigr)\le C\int|k^N_t(x,y)||f(y)|^2\dd y
+\]
+で、これを $x$ で積分し、Fubini の定理と $y$ についての評価を使うと $\|K^N_tf\|^2\le C^2\|f\|^2$ を得る。$R^N_t$ については、補題~\ref{B:lem:rN}（$\gamma=0$）から $U_\varepsilon$ 上で $|r^N_t|\le Ct^{N-n/2}$、外で $0$ なので、同じ評価で $\|R^N_t\|\le Ct^{N-n/2}\vol(M)$。
+
+(b) $x$ を中心とする正規座標で
+\[
+(K^N_tf)(x)=\int_{T_xM}(4\pi t)^{-n/2}e^{-|w|^2/4t}F_{x,t}(w)\,\dd w,
+\]
+\[
+F_{x,t}(w):=\chi(x,\exp_xw)\,\mu(x,w)\sum_{i\le N}t^i\Phi_i(x,\exp_xw)f(\exp_xw)
+\]
+（$|w|\ge\varepsilon$ では $0$）。$F_{x,t}=F^0_x+\sum_{i\ge1}t^iF^i_x$ と分ける。$F^i_x$ は $(x,w)\in\{|w|\le\varepsilon\}$（コンパクト）の上の連続関数なので有界で、$x$ について一様に同程度連続である。$F^0_x(0)=\Phi_0(x,x)f(x)=f(x)$。次の事実を示せば十分である：$\{F_x\}$ が一様に有界（$|F_x|\le B$）で $w=0$ で一様に同程度連続なら
+\[
+\sup_x\Bigl|\int(4\pi t)^{-n/2}e^{-|w|^2/4t}F_x(w)\,\dd w-F_x(0)\Bigr|\to0\qquad(t\to0).
+\]
+$\eta>0$ に対し $\delta>0$ を $|w|<\delta$ で $|F_x(w)-F_x(0)|<\eta$（すべての $x$）となるようにとる。$\int(4\pi t)^{-n/2}e^{-|w|^2/4t}\dd w=1$ を使うと、左辺の差は
+\[
+\le\eta+2B\int_{|w|\ge\delta}(4\pi t)^{-n/2}e^{-|w|^2/4t}\dd w=\eta+2B\int_{|v|\ge\delta/\sqrt t}(4\pi)^{-n/2}e^{-|v|^2/4}\dd v
+\]
+（$w=\sqrt tv$）で、$t\to0$ で第 2 項は $0$ に収束する。$\eta$ は任意。$i\ge1$ の項は $t^i\cdot B$ で $0$ に収束する。
+
+(c) $\eta>0$ に対し連続な $g$ を $\|f-g\|<\eta$ ととる（連続な切断は $L^2$ で稠密）。(a)(b) から $\|K^N_tf-f\|\le\|K^N_t(f-g)\|+\|K^N_tg-g\|+\|g-f\|\le(C+1)\eta+\vol(M)^{1/2}\sup|K^N_tg-g|$ で、最後の項は $t\to0$ で $0$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{Duhamel の公式と熱核の存在}\label{B:ss:duhamel}
+以下 $N\ge n$ とする。このとき $s^{N-n/2}$ は $s\to0$ で有界である。
+
+\begin{prop}[Duhamel の公式]\label{B:prop:duhamel}\tP\
+$0<t\le1$、$f\in L^2(E)$ について
+\[
+K^N_tf-e^{-tH}f=\int_0^te^{-(t-s)H}R^N_sf\,\dd s .
+\]
+右辺の被積分関数は $s\in(0,t]$ について $L^2$ 値の連続関数で、ノルムは $Cs^{N-n/2}\|f\|$ 以下である（積分は $L^2$ 値の Riemann 積分の $s\to0$ での極限）。
+\end{prop}
+\begin{proof}
+被積分関数の連続性：$s\mapsto R^N_sf$ は、核 $r^N_s$ が $(s,x,y)$ について滑らかなので $L^2$ 値連続で、$e^{-\tau H}$ は $\tau\in[0,1]$ について一様に有界（補題~\ref{B:lem:semigroup}(a)）かつ強連続（(b)）なので、$(\tau,v)\mapsto e^{-\tau H}v$ は連続。ノルムの評価は補題~\ref{B:lem:semigroup}(a) と補題~\ref{B:lem:approx}(a)。
+
+滑らかな $w\in\Gamma(E)$ を固定し、$0<s\le t$ について $h(s):=(K^N_sf,\,e^{-(t-s)H}w)$ とおく。$K^N_sf$ は滑らかで（核が滑らか）、$s\mapsto K^N_sf$ は $L^2$ 値で微分可能、導関数は核 $\partial_sk^N_s$ の作用素を $f$ に施したもの（$[\delta,t]$ 上で核の $s$ 微分は一様連続）。$s\mapsto e^{-(t-s)H}w$ は補題~\ref{B:lem:semigroup}(d) により微分可能で導関数は $He^{-(t-s)H}w$、これは滑らか。よって
+\[
+h'(s)=\bigl(\partial_sK^N_sf,\,e^{-(t-s)H}w\bigr)+\bigl(K^N_sf,\,He^{-(t-s)H}w\bigr)=\Bigl(\bigl(\tfrac{\partial}{\partial s}+H\bigr)K^N_sf,\,e^{-(t-s)H}w\Bigr)
+\]
+（$H$ の形式的自己随伴性。両方とも滑らかな切断）。積分記号下で $H_x$ を作用させると \mbox{$(\partial_s+H)K^N_sf=R^N_sf$} なので、$h'(s)=(R^N_sf,e^{-(t-s)H}w)=(e^{-(t-s)H}R^N_sf,w)$（$e^{-\tau H}$ は自己随伴）。$0<\delta<t$ について積分して
+\[
+(K^N_tf,w)-h(\delta)=\int_\delta^t\bigl(e^{-(t-s)H}R^N_sf,w\bigr)\dd s .
+\]
+$\delta\to0$ のとき、
+\[
+\begin{aligned}
+\bigl|h(\delta)-(e^{-tH}f,w)\bigr|&\le\bigl|(K^N_\delta f-f,\,e^{-(t-\delta)H}w)\bigr|+\bigl|(f,\,e^{-(t-\delta)H}w-e^{-tH}w)\bigr|\\
+&\le e^{c_0}\|K^N_\delta f-f\|\,\|w\|+\|f\|\,\|(e^{-(t-\delta)H}-e^{-tH})w\|
+\end{aligned}
+\]
+は補題~\ref{B:lem:approx}(c) と補題~\ref{B:lem:semigroup}(b) により $0$ に収束する（$(f,e^{-tH}w)=(e^{-tH}f,w)$）。右辺の積分は被積分関数が $Cs^{N-n/2}\|f\|\|w\|$ 以下なので収束する。よって
+\[
+\bigl(K^N_tf-e^{-tH}f,\,w\bigr)=\Bigl(\int_0^te^{-(t-s)H}R^N_sf\,\dd s,\,w\Bigr)
+\]
+がすべての滑らかな $w$ で成り立ち、滑らかな切断は $L^2$ で稠密なので主張を得る。
+\end{proof}
+
+右辺を積分核で書く。$m$ を $2m>\frac n2$ となる最小の整数とする（$m\le\frac n4+1$）。$y\in M$、$e\in E_y$、$0<s\le t$ について $r^N_s(\cdot,y)e\in\Gamma(E)$ は滑らかなので、補題~\ref{B:lem:semigroup}(c) と (S1) から $e^{-(t-s)H}\bigl[r^N_s(\cdot,y)e\bigr]$ は $H^{2m}\subset C^0$ の元で、点での値が意味をもつ。
+\[
+g^N_{t,s}(x,y)e:=\Bigl(e^{-(t-s)H}\bigl[r^N_s(\cdot,y)e\bigr]\Bigr)(x),\qquad G^N_t(x,y):=\int_0^tg^N_{t,s}(x,y)\,\dd s
+\]
+とおく。
+
+\begin{lem}[有界作用素と積分の交換]\label{B:lem:riemann}\tP\
+$m\ge0$ を $2m>\frac n2$ となる整数、$y\mapsto v(y)$ を $M$ から $C^{2m}(M;E)$ への連続写像とし、$w(x):=\int_Mv(y)(x)\vol_g(y)$ とおく。このとき $w\in C^{2m}(M;E)\subset H^{2m}(M;E)$ で、$H^{2m}$ 上の任意の有界線形作用素 $T$ と任意の $x\in M$ について、$y\mapsto(Tv(y))(x)$ は連続で
+\[
+(Tw)(x)=\int_M\bigl(Tv(y)\bigr)(x)\,\vol_g(y).
+\]
+\end{lem}
+\begin{proof}
+$\eta>0$ とする。各 $y_0$ に近傍 $O_{y_0}$ を $\|v(y)-v(y_0)\|_{C^{2m}}<\eta$（$y\in O_{y_0}$）となるようにとり、有限個 $O_{y_1},\dots,O_{y_P}$ で $M$ を覆う。$A_p:=O_{y_p}\setminus\bigcup_{q<p}O_{y_q}$ は互いに交わらない可測集合で $M=\bigcup_pA_p$、$A_p$ 上で $\|v(y)-v(y_p)\|_{C^{2m}}<\eta$。$S_\eta:=\sum_p\vol(A_p)\,v(y_p)$ とおく。$v(y)(x)$ の $x$ についての $2m$ 階までの微分は $(x,y)$ について連続で有界なので、積分記号下で微分でき $w\in C^{2m}$、
+\[
+\|w-S_\eta\|_{C^{2m}}\le\sum_p\int_{A_p}\|v(y)-v(y_p)\|_{C^{2m}}\vol_g(y)\le\eta\vol(M).
+\]
+(S1) により $\|w-S_\eta\|_{2m}\le C\eta$ なので $S_\eta\to w$（$H^{2m}$ で、$\eta\to0$）。$T$ と、点 $x$ での値をとる写像 $H^{2m}\to E_x$（(S1)、$2m>\frac n2$）は有界線形なので $(TS_\eta)(x)\to(Tw)(x)$。一方 $(TS_\eta)(x)=\sum_p\vol(A_p)(Tv(y_p))(x)$ で、$F(y):=(Tv(y))(x)$ は連続（$|F(y)-F(y')|\le C\|T\|\|v(y)-v(y')\|_{C^{2m}}$）かつ $A_p$ 上で $|F(y)-F(y_p)|\le C\|T\|\eta$ なので、$\bigl|(TS_\eta)(x)-\int_MF\bigr|\le C\|T\|\eta\vol(M)\to0$。
+\end{proof}
+
+\begin{thm}[熱核の存在]\label{B:thm:kernel}\tP\
+$N\ge n$、$0<t\le1$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $G^N_t$ は $M\times M$ 上で連続で、$e^{-tH}$ は連続な核
+\[
+k_t(x,y):=k^N_t(x,y)-G^N_t(x,y)
+\]
+をもつ積分作用素である：$(e^{-tH}f)(x)=\int_Mk_t(x,y)f(y)\vol_g(y)$（$f\in L^2$、$x$ についてほとんどいたるところ）。$k_t$ は $N$ によらない。
+\item $l\ge0$ を整数、$m_l$ を $2m_l>\frac n2+l$ となる整数とする。$N\ge n+m_l+l$ なら $G^N_t$ は $C^l$ 級で、$|\alpha|+|\beta|\le l$（$\alpha$ は $x$、$\beta$ は $y$ についての多重指数）について
+\[
+\bigl|\partial_x^\alpha\partial_y^\beta G^N_t(x,y)\bigr|\le C\,t^{N+1-n/2-m_l-|\beta|/2}.
+\]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(b) から示す（$l=0$ のときの (b) が (a) の連続性を含む）。$y$ の近くで $E$ の局所枠 $e(y)$ を固定し、$v_s(y):=r^N_s(\cdot,y)e(y)\in\Gamma(E)$ とおく。
+
+\emph{$y$ についての滑らかさ。}$r^N_s$ は $M\times M$ 上で滑らかなので、$y\mapsto v_s(y)$ は $C^{2m_l}(M;E)$ に値をもつ写像として滑らかである（差分商が $x$ について $2m_l$ 階の微分まで一様に収束する）。(S1) の $\|\cdot\|_{2m_l}\le C\|\cdot\|_{C^{2m_l}}$ により $H^{2m_l}$ 値でも滑らかで、$\partial_y^\beta v_s(y)=(\partial_y^\beta r^N_s)(\cdot,y)e(y)+\cdots$（$e(y)$ の微分を含む項）。補題~\ref{B:lem:rN} から
+\[
+\|\partial_y^\beta v_s(y)\|_{2m_l}\le C\max_{|\gamma|\le2m_l+|\beta|}\sup|\partial^\gamma r^N_s|\le Cs^{N-(n+2m_l+|\beta|)/2}.
+\]
+\emph{$e^{-\tau H}$ との交換。}$e^{-\tau H}$ は $H^{2m_l}$ 上の有界線形作用素（補題~\ref{B:lem:semigroup}(c)、ノルム $\le Ce^{c_0}$）なので、$y$ についての微分と交換する。$x$ での $\alpha$ 階微分は (S1) により $H^{2m_l}\to C^0$ の有界線形写像（$2m_l>\frac n2+|\alpha|$）。したがって $g^N_{t,s}(x,y)e(y)=(e^{-(t-s)H}v_s(y))(x)$ は $(x,y)$ について $C^l$ 級で
+\[
+\bigl|\partial_x^\alpha\partial_y^\beta\bigl(g^N_{t,s}(x,y)e(y)\bigr)\bigr|\le C\|e^{-(t-s)H}\partial_y^\beta v_s(y)\|_{2m_l}\le Cs^{N-n/2-m_l-|\beta|/2}.
+\]
+\emph{連続性。}$(\tau,v)\mapsto e^{-\tau H}v$ は $[0,1]\times H^{2m_l}\to H^{2m_l}$ で連続である：$\|e^{-\tau H}v-e^{-\tau'H}v'\|_{2m_l}\le Ce^{c_0}\|v-v'\|_{2m_l}+\|(e^{-\tau H}-e^{-\tau'H})v'\|_{2m_l}$ で、最後の項は補題~\ref{B:lem:semigroup}(c) の連続性により $\tau'\to\tau$ で $0$。$(s,y)\mapsto\partial_y^\beta v_s(y)$ も $(0,t]\times M\to H^{2m_l}$ で連続なので、$\partial_x^\alpha\partial_y^\beta g^N_{t,s}$ は $(s,x,y)\in(0,t]\times M\times M$ で連続。
+\emph{$s$ についての積分。}$N\ge n+m_l+l$ なので指数 $N-n/2-m_l-|\beta|/2>-1$ で、上の評価は $s\in(0,t]$ で可積分。優収束定理により積分記号下で微分でき、$G^N_t$ は $C^l$ 級で
+\[
+|\partial_x^\alpha\partial_y^\beta G^N_t|\le C\int_0^ts^{N-n/2-m_l-|\beta|/2}\dd s\le Ct^{N+1-n/2-m_l-|\beta|/2}.
+\]
+（$l=0$、$m_0=m$ では $N\ge n+m$ が要るが、(a) では $N\ge n$ しか仮定していない。$l=0$ の評価の指数は $N-n/2-m>-1$ であればよく（上の議論は $N\ge n+m_l+l$ をこの指数が $-1$ より大きいことにしか使っていない）、$m$ は $2m>\frac n2$ となる最小の整数で $m\le\frac n4+1$ なので、$N\ge n$ で $N-\frac n2-m\ge\frac n4-1>-1$ が成り立つ。）
+
+(a) 連続な $f$ について、$v(y):=r^N_s(\cdot,y)f(y)$ とおくと $y\mapsto v(y)$ は $C^{2m}$ 値で連続で、$R^N_sf(x)=\int_Mv(y)(x)\vol_g(y)$。補題~\ref{B:lem:riemann} を $T=e^{-(t-s)H}$ に使うと
+\[
+\bigl(e^{-(t-s)H}R^N_sf\bigr)(x)=\int_Mg^N_{t,s}(x,y)f(y)\vol_g(y).
+\]
+右辺は連続な核 $g^N_{t,s}$ の積分作用素で、Schur の評価で $L^2$ 上有界なので、連続な $f$ の稠密性からこの等式は $f\in L^2$ でも（$x$ についてほとんどいたるところ）成り立つ。$w\in L^2$ との内積をとって $s$ で積分し、Fubini の定理（被積分関数は $Cs^{N-n/2-m}|f(y)||w(x)|$ で抑えられ可積分）を使うと、Duhamel の公式（命題~\ref{B:prop:duhamel}）から
+\[
+(e^{-tH}f,w)=(K^N_tf,w)-\int_M\Bigl\langle\int_MG^N_t(x,y)f(y)\vol_g(y),\,w(x)\Bigr\rangle\vol_g(x).
+\]
+$w$ は任意なので $e^{-tH}f=\int_M(k^N_t-G^N_t)(\cdot,y)f(y)\vol_g(y)$。
+
+$N$ によらないこと：2 つの連続な核 $K_1$、$K_2$ が同じ作用素を与えれば $K_1=K_2$ である。実際、差 $K$ について、点 $(x_0,y_0)$ と $e\in E_{y_0}$ に対し、$y_0$ の近くに台をもつ連続な $f$ で $\int K(x,y)f(y)\dd y$ を $K(x,y_0)e$ に一様に近づけられる（$f$ を $e$ の延長に、$y_0$ に集中する非負関数を掛けたものとする）。左辺は $0$ なので $K(\cdot,y_0)e=0$。
+\end{proof}
+
+\begin{rem}[Volterra 級数との関係]\label{B:rem:volterra}
+多くの教科書では、固有値分解を使わずに、パラメトリクスから次の \emph{Volterra 級数}で熱核を構成する（Berline、Getzler、Vergne の教科書の\mbox{第2章}\tQ）。
+\[
+k=k^N-k^N\#r^N+k^N\#r^N\#r^N-\cdots,\qquad(a\#b)_t(x,y):=\int_0^t\!\!\int_Ma_{t-s}(x,z)\,b_s(z,y)\,\dd z\,\dd s .
+\]
+$r^N$ が $O(t^{N-n/2})$ なので $m$ 回の畳み込みは $O(t^{m(N-n/2+1)-1}/m!)$ 程度で、級数は収束する。命題~\ref{B:prop:duhamel} はこの級数の第 1 項までを、残りを $e^{-tH}$ にまとめて書いたものにあたる。この巻では基礎4 の固有値分解を使えるので、Duhamel の公式 1 回で済ませた。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{滑らかさ、固有値による表示、一意性}\label{B:ss:smooth}
+\begin{lem}[Hilbert--Schmidt 作用素とトレース]\label{B:lem:hstrace}\tP\
+$S$ を Hilbert 空間上の有界な自己随伴作用素とし、ある正規直交基底 $(\phi_j)$ について $\sum_j\|S\phi_j\|^2<\infty$ とする。このとき任意の正規直交基底 $(\psi_k)$ について
+\[
+\sum_k\bigl(S^2\psi_k,\psi_k\bigr)=\sum_k\|S\psi_k\|^2=\sum_j\|S\phi_j\|^2
+\]
+で、左辺の各項は非負（したがって級数は絶対収束し、値は基底によらない）。
+\end{lem}
+\begin{proof}
+$(S^2\psi_k,\psi_k)=(S\psi_k,S\psi_k)\ge0$。Parseval の等式を 2 回使い、非負の項の 2 重和の順序を交換すると
+\[
+\sum_k\|S\psi_k\|^2=\sum_k\sum_j|(S\psi_k,\phi_j)|^2=\sum_j\sum_k|(\psi_k,S\phi_j)|^2=\sum_j\|S\phi_j\|^2 .
+\]
+\end{proof}
+
+\begin{thm}[熱核の滑らかさと固有値による表示]\label{B:thm:smooth}\tP\
+(a) すべての $t>0$ について $\sum_je^{-t\lambda_j}<\infty$。
+(b) $t>0$ について級数 $\sum_je^{-t\lambda_j}\phi_j(x)\otimes\phi_j(y)^*$ は、$t\ge t_0>0$ で一様に、すべての $C^l(M\times M)$ ノルムで収束し、$t$ についての項別微分も同様に収束する。和を $k_t(x,y)$ と書くと、$k_t$ は $(0,\infty)\times M\times M$ 上で滑らかで、$0<t\le1$ では定理~\ref{B:thm:kernel} の $k_t$ と一致し、すべての $t>0$ で $e^{-tH}$ の核である。
+(c) $\bigl(\frac{\partial}{\partial t}+H_x\bigr)k_t(x,y)=0$、$k_t(y,x)=k_t(x,y)^*$。
+(d) $L^2(E)$ の任意の正規直交基底 $(\psi_k)$ について $\sum_k(e^{-tH}\psi_k,\psi_k)$ は絶対収束し、その値（$\Tr e^{-tH}$ と書く）は基底によらず、$\Tr e^{-tH}=\sum_je^{-t\lambda_j}=\int_M\tr k_t(x,x)\vol_g(x)$。
+\end{thm}
+\begin{proof}
+(a) $0<t\le1$ とし、定理~\ref{B:thm:kernel} の連続な核 $k_t$ を使う。$e^{-tH}\phi_j=e^{-t\lambda_j}\phi_j$ は連続で、$\int k_t(\cdot,y)\phi_j(y)\dd y$ も連続なので、両者はいたるところ等しい。$x$ を止め、$E_x$ の正規直交基底 $(f_a)$ をとると
+\[
+\bigl\langle e^{-t\lambda_j}\phi_j(x),f_a\bigr\rangle=\int_M\bigl\langle\phi_j(y),k_t(x,y)^*f_a\bigr\rangle\vol_g(y)=\bigl(\phi_j,\,k_t(x,\cdot)^*f_a\bigr).
+\]
+Parseval の等式 $\sum_j|(\phi_j,h)|^2=\|h\|^2$ を $h=k_t(x,\cdot)^*f_a$ に使い、$a$ について和をとると
+\[
+\sum_je^{-2t\lambda_j}|\phi_j(x)|^2=\sum_a\int_M|k_t(x,y)^*f_a|^2\vol_g(y)=\int_M|k_t(x,y)|^2\vol_g(y)
+\]
+（$|\cdot|$ は Hilbert--Schmidt ノルム）。$x$ で積分すると（非負の項の和なので積分と交換できる）$\sum_je^{-2t\lambda_j}=\int\!\!\int|k_t|^2<\infty$。一般の $t>0$ は、$t':=\min(t,1)/2$ について $\sum e^{-2t'\lambda_j}<\infty$ で、$\lambda_j\ge-c_0$ から $e^{-t\lambda_j}=e^{-2t'\lambda_j}e^{-(t-2t')\lambda_j}\le e^{(t-2t')c_0}e^{-2t'\lambda_j}$。
+
+(b) $m_l$ を $2m_l>\frac n2+l$ とすると、(S1) と補題~\ref{B:lem:ellnorm} から $\|\phi_j\|_{C^l}\le C\|\phi_j\|_{2m_l}\le C\sum_{i\le m_l}|\lambda_j|^i\le C(1+|\lambda_j|)^{m_l}$。よって $\phi_j(x)\otimes\phi_j(y)^*$ の $(x,y)$ についての $l$ 階までの微分は $C(1+|\lambda_j|)^{2m_l}$ 以下。$t$ について $p$ 回微分すると $(-\lambda_j)^p$ が掛かる。$\lambda_j\to+\infty$ なので $\lambda_j<0$ となる $j$ は有限個で、一様収束を調べるにはそれらを除いてよい。$\lambda_j\ge0$、$t\ge t_0$ では $e^{-t\lambda_j}(1+\lambda_j)^{2m_l+p}\le e^{-t_0\lambda_j/2}\cdot e^{-t_0\lambda_j/2}(1+\lambda_j)^{2m_l+p}\le C\,e^{-t_0\lambda_j/2}$（$\lambda\ge0$ で $e^{-t_0\lambda/2}(1+\lambda)^{2m_l+p}$ は有界）で、(a) から $\sum_je^{-t_0\lambda_j/2}<\infty$。Weierstrass の判定法により、項別微分したすべての級数が一様に収束し、和は滑らか。この $k_t$ は $e^{-tH}$ の核である：$f\in L^2$ について一様収束から $\int k_t(x,y)f(y)\dd y=\sum_je^{-t\lambda_j}f_j\phi_j(x)$ で、右辺は $L^2$ でも $e^{-tH}f$ に収束する。$t\le1$ では定理~\ref{B:thm:kernel} の核と同じ作用素の連続な核なので、その証明の最後の議論から両者は一致する。
+
+(c) 項別に $(\partial_t+H_x)(e^{-t\lambda_j}\phi_j(x))=0$ で、(b) により項別微分できる。対称性も項ごとに明らか。
+
+(d) $\tr k_t(x,x)=\sum_je^{-t\lambda_j}|\phi_j(x)|^2$ は一様収束する。$\int|\phi_j|^2=1$ なので、項別積分で $\int\tr k_t(x,x)=\sum_je^{-t\lambda_j}$。基底によらないことは、補題~\ref{B:lem:hstrace} を $S=e^{-tH/2}$（自己随伴、$\sum_j\|S\phi_j\|^2=\sum_je^{-t\lambda_j}<\infty$、$S^2=e^{-tH}$）に使えばよい。
+\end{proof}
+
+\begin{thm}[熱核の一意性]\label{B:thm:unique}\tP\
+$T>0$ とし、$K_t(x,y)\in\Hom(E_y,E_x)$ を $(0,T]\times M\times M$ 上の連続関数で、$\partial_tK$ と $x$ についての 2 階までの共変微分が存在して連続、
+\[
+\Bigl(\frac{\partial}{\partial t}+H_x\Bigr)K_t(x,y)=0,\qquad\int_MK_t(\cdot,y)f(y)\vol_g(y)\xrightarrow{t\to0}f\ \ (L^2\text{ で、すべての滑らかな }f)
+\]
+をみたすものとする。このとき $K_t=k_t$（$0<t\le T$）。
+\end{thm}
+\begin{proof}
+滑らかな $f$ について $v_t:=\int K_t(\cdot,y)f(y)\dd y$ は、積分記号下の微分により $C^2$ 級で、$t$ について $L^2$ 値で微分可能、$\partial_tv_t=-Hv_t$。$0<t\le T$ と滑らかな $w$ を止め、$0<s<t$ で $h(s):=(v_s,e^{-(t-s)H}w)$ とおく。補題~\ref{B:lem:semigroup}(d) と $H$ の形式的自己随伴性（$C^2$ の切断で成り立つ）から $h'(s)=(-Hv_s,e^{-(t-s)H}w)+(v_s,He^{-(t-s)H}w)=0$。$h$ は $(0,t)$ で定数で、$s\to t$ で $(v_t,w)$、$s\to0$ で（仮定と補題~\ref{B:lem:semigroup}(b)）$(f,e^{-tH}w)=(e^{-tH}f,w)$ に収束する。よって $v_t=e^{-tH}f$ で、$K_t$ と $k_t$ は滑らかな $f$ の上で同じ作用素を与える。どちらも連続な核で $L^2$ 上有界なので、稠密性から同じ作用素であり、定理~\ref{B:thm:kernel} の証明の最後の議論から $K_t=k_t$。
+\end{proof}
+
+熱核 $k_t$ は、$\partial_t+H$ の解で $t\to0$ で $\delta$ 関数に近づくもの（定理~\ref{B:thm:unique}）としても、固有値の和（定理~\ref{B:thm:smooth}）としても、同じものである。
+
+%--------------------------------------------------
+\subsection{漸近展開}\label{B:ss:asymthm}
+\begin{thm}[熱核の漸近展開]\label{B:thm:asym}\tP\
+$\varepsilon$、$\chi$、$q_t$、$\Phi_i$ は上のとおりとする（$\Phi_i$ は命題~\ref{B:prop:formal}）。$k_t$ を $H=\nabla^*\nabla+\mathcal F$ の熱核とする。任意の整数 $N\ge0$、$l\ge0$ について定数 $C$ があって、$0<t\le1$ で
+\[
+\Bigl\|k_t-\chi\,q_t\sum_{i=0}^Nt^i\Phi_i\Bigr\|_{C^l(M\times M)}\le C\,t^{N+1-(n+l)/2}.
+\]
+とくに、$y$ を中心とする正規座標 $x=\exp_yw$（$|w|<\varepsilon/2$）では
+\[
+k_t(\exp_yw,y)=(4\pi t)^{-n/2}e^{-|w|^2/4t}\sum_{i=0}^Nt^i\,\Phi_i(\exp_yw,y)+O\bigl(t^{N+1-n/2}\bigr)
+\]
+（$(y,w)$ について一様）、対角では $a_i(x):=\Phi_i(x,x)$ について
+\[
+k_t(x,x)=(4\pi t)^{-n/2}\sum_{i=0}^Nt^ia_i(x)+O\bigl(t^{N+1-n/2}\bigr),\qquad a_0=\id,\quad a_1=\frac{\scal}6-\mathcal F .
+\]
+$\Phi_i(\cdot,y)$ は輸送方程式 \eqref{B:eq:transport} と $\Phi_0(y,y)=\id$ をみたす滑らかな解として一意に決まる（命題~\ref{B:prop:formal}）。
+\end{thm}
+\begin{proof}
+$m_l$ を $2m_l>\frac n2+l$ となる整数とし、$N':=N+n+m_l+l$ とおく。$k_t=k^{N'}_t-G^{N'}_t$（定理~\ref{B:thm:kernel}(a)）なので
+\[
+k_t-k^N_t=\chi\,q_t\sum_{i=N+1}^{N'}t^i\Phi_i-G^{N'}_t .
+\]
+第 1 項の $l$ 階までの微分は、補題~\ref{B:lem:gauss}（$f=\chi\Phi_i$）から
+\[
+C\sum_{i>N}t^i\cdot t^{-(n+l)/2}\le Ct^{N+1-(n+l)/2}\qquad(t\le1)
+\]
+で抑えられる。第 2 項は定理~\ref{B:thm:kernel}(b) から $Ct^{N'+1-n/2-m_l-l/2}\le Ct^{N+1-(n+l)/2}$（$N'-m_l\ge N$）。正規座標での形は $|w|<\varepsilon/2$ で $\chi=1$ であること、対角の形は $q_t(x,x)=(4\pi t)^{-n/2}$ と命題~\ref{B:prop:a1} による。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{McKean--Singer の公式と指数}\label{B:ss:mks}
+$E=E^+\oplus E^-$ を $\Z/2$ 次数付きの Hermite ベクトル束とし、次数作用素 $\varepsilon_E$（$E^\pm$ の上で $\pm1$）を使って、$A\in\End E_x$ の\emph{超トレース}を
+\[
+\str A:=\tr(\varepsilon_EA)=\tr A_{++}-\tr A_{--}
+\]
+と定める。Dirac 型作用素では $\varepsilon_E$ は §3 の Clifford 加群の次数作用素（定義~\ref{A:def:cliffmod}、補題~\ref{A:lem:relstr}）で、スピノル束 $S$ ではカイラリティ $\Gamma=i^mc_1\cdots c_n$（定義~\ref{A:def:chirality}）に等しい（下の $\Gamma(E)$ は切断の空間で、カイラリティ $\Gamma$ とは別）。%
+
+$D:\Gamma(E)\to\Gamma(E)$ を 1 階の形式的自己随伴な楕円型作用素で、次数を入れ替え（$D\varepsilon_E=-\varepsilon_ED$）、$D^2$ が一般化 Laplacian $\nabla^*\nabla+\mathcal F$ であるものとする（§3 の Dirac 型作用素は命題~\ref{A:prop:diracbasic} と定理~\ref{A:thm:lich} によりこの条件をみたす。$\mathcal F=D^2-\nabla^*\nabla$ は形式的自己随伴な 0 階の作用素なので、各点で自己随伴である）。%
+\[
+D=\begin{pmatrix}0&D^-\\D^+&0\end{pmatrix},\qquad D^-=(D^+)^*\ (\text{形式的随伴}),\qquad D^2=\begin{pmatrix}D^-D^+&0\\0&D^+D^-\end{pmatrix}.
+\]
+$H:=D^2$ の固有値は $(H\phi,\phi)=\|D\phi\|^2\ge0$ から非負である。$H$ は $\varepsilon_E$ と可換なので、各固有空間（有限次元）は $\varepsilon_E$ の $\pm1$ 固有空間に分かれ、(S3) の正規直交基底は各 $\phi_j$ が $\Gamma(E^+)$ か $\Gamma(E^-)$ に入るようにとれる。$\phi_j\in\Gamma(E^\pm)$ に応じて $\epsilon_j:=\pm1$ とおき、
+\[
+\Tr_se^{-tH}:=\sum_j\epsilon_je^{-t\lambda_j}=\sum_j\bigl(\varepsilon_Ee^{-tH}\phi_j,\phi_j\bigr)
+\]
+と定める（定理~\ref{B:thm:smooth}(a) により絶対収束）。定理~\ref{B:thm:smooth}(d) の証明と同じ項別積分で
+\begin{equation}\label{B:eq:strint}
+\Tr_se^{-tH}=\int_M\str k_t(x,x)\,\vol_g(x)\qquad(\str k_t(x,x)=\textstyle\sum_j\epsilon_je^{-t\lambda_j}|\phi_j(x)|^2).
+\end{equation}
+
+\begin{thm}[McKean--Singer の公式]\label{B:thm:mks}\tP\
+すべての $t>0$ について
+\[
+\ind D^+=\Tr_se^{-tD^2}=\int_M\str k_t(x,x)\,\vol_g(x).
+\]
+\end{thm}
+\begin{proof}
+$\lambda\ge0$ について $V^\pm_\lambda:=\{\phi\in\Gamma(E^\pm):H\phi=\lambda\phi\}$（有限次元）とおくと、絶対収束する級数の並べ替えで $\Tr_se^{-tH}=\sum_\lambda e^{-t\lambda}(\dim V^+_\lambda-\dim V^-_\lambda)$。$\lambda>0$ なら、$D$ は $H=D^2$ と可換で次数を入れ替えるので $D:V^+_\lambda\to V^-_\lambda$、$D:V^-_\lambda\to V^+_\lambda$ で、合成 $D^2=\lambda$ は可逆。よって $D:V^+_\lambda\to V^-_\lambda$ は単射で、逆向きも単射なので $\dim V^+_\lambda=\dim V^-_\lambda$。$\lambda=0$ では、$H\phi=0\iff\|D\phi\|^2=(H\phi,\phi)=0\iff D\phi=0$ から $V^\pm_0=\Ker D^\pm$。したがって $\Tr_se^{-tH}=\dim\Ker D^+-\dim\Ker D^-$。$D^-$ は $D^+$ の形式的随伴なので、基礎4 定理 5.13(c) によりこれは $\ind D^+$。第 2 の等号は \eqref{B:eq:strint}。
+\end{proof}
+
+この証明は基礎4 定理 7.3 と同じものを、この節で構成した熱核について確かめたものである。
+
+\begin{cor}[指数は熱核の $t^0$ の係数]\label{B:cor:t0}\tP\
+上の $D$ について、$a_i$ を $D^2$ の熱核の展開の係数（定理~\ref{B:thm:asym}）とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\ind D^+=\displaystyle\lim_{t\to0}\int_M\str k_t(x,x)\,\vol_g(x)$。
+\item $n$ が偶数なら、$\displaystyle\int_M\str a_i\,\vol_g=0$（$0\le i<\frac n2$）、$\displaystyle\ind D^+=(4\pi)^{-n/2}\int_M\str a_{n/2}\,\vol_g$。
+\item $n$ が奇数なら $\ind D^+=0$。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) 定理~\ref{B:thm:mks} の右辺は $t$ によらない。(b)(c) 定理~\ref{B:thm:asym} を $l=0$、$N:=\lfloor n/2\rfloor$ で使って積分すると
+\[
+\ind D^+=\int_M\str k_t(x,x)\vol_g=\sum_{i=0}^{N}(4\pi)^{-n/2}t^{i-n/2}\int_M\str a_i\,\vol_g+O\bigl(t^{N+1-n/2}\bigr)\qquad(t\to0).
+\]
+$N+1-n/2>0$ なので剰余は $0$ に収束する。左辺は定数なので、$t\to0$ で発散する $t^{i-n/2}$（$i<n/2$）の係数は $0$ でなければならない（係数の大きい冪から順に、両辺に $t^{n/2-i}$ を掛けて $t\to0$ とすればよい）。$n$ が偶数なら残る $t^0$ の係数 $(4\pi)^{-n/2}\int\str a_{n/2}$ が指数。$n$ が奇数なら $t^0$ の項がなく、$\ind D^+=\lim_{t\to0}O(t^{N+1-n/2})=0$。
+\end{proof}
+
+§6 の定理~\ref{C:thm:local} では、Dirac 型作用素について $\str a_i(x)=0$（$i<\frac n2$）が\emph{各点で}成り立ち、$(4\pi)^{-n/2}\str a_{n/2}(x)\vol_g$ が $[\Ahat(M)\ch(E/S)]_{(n)}$ に等しいこと（局所指数定理）を、Getzler の再スケーリングで示す。%
+系~\ref{B:cor:t0} とあわせて主定理が得られる。
+
+%--------------------------------------------------
+\subsection{例：$S^1$ と $T^2$}\label{B:ss:flat}
+この小節と次の小節では、具体的な作用素で、超トレースが $t$ によらないこと（定理~\ref{B:thm:mks}）と、展開の係数（定理~\ref{B:thm:asym}、命題~\ref{B:prop:a1}）を確かめる。固有値は直接計算するか、\mbox{【文献】}を明記して引用する（主証明には使わない）。
+
+\begin{ex}[$S^1$：$\frac{\dd}{\dd\theta}+a$]\label{B:ex:S1heat}
+$S^1=\R/2\pi\Z$、$E^\pm=\underline\C$、$D^+=P_a:=\frac{\dd}{\dd\theta}+a$（$a\in\C$。基礎4 例~5.10）とする。$D^-=P_a^*=-\frac{\dd}{\dd\theta}+\bar a$ で、$e^{im\theta}$ の上で
+\[
+P_a^*P_a=P_aP_a^*=|im+a|^2 .
+\]
+よって $\Tr e^{-tP_a^*P_a}$ と $\Tr e^{-tP_aP_a^*}$ はどちらも $\sum_{m\in\Z}e^{-t|im+a|^2}$ で、各項ごとに打ち消し合って $\Tr_se^{-tD^2}=0=\ind P_a$（すべての $t$）。$a=0$ なら各トレースは $\sum_me^{-tm^2}$ で、Poisson の和公式により $t\to0$ で $\sqrt{\pi/t}=(4\pi t)^{-1/2}\cdot2\pi$ に近づく（基礎4 例~7.4）。たとえば $t=0.1$ で $\sum_me^{-tm^2}=5.6049912\ldots$、$\sqrt{\pi/t}=5.6049912\ldots$ で、差は Poisson の和公式から $2\sqrt{\pi/t}\,e^{-\pi^2/t}$ 程度（$t=0.1$ で $1.5\times10^{-42}$ 程度）しかない。主要項 $(4\pi t)^{-1/2}\vol(S^1)$ は定理~\ref{B:thm:asym} の $a_0=1$ の項で、平坦なので $a_j=0$（$j\ge1$）である。
+\end{ex}
+
+\begin{ex}[$T^2$ の $\dd+\dd^*$]\label{B:ex:T2dR}
+$T^2=\R^2/(2\pi\Z)^2$（平坦）で $D=\dd+\dd^*$、$E^+=\Lambda^0\oplus\Lambda^2$、$E^-=\Lambda^1$ とする（$\ind D^+=\chi(T^2)=0$。基礎4 系~6.12）。平坦なので Hodge Laplacian は係数ごとに $-\partial_1^2-\partial_2^2$ で、固有値は $|m|^2$（$m\in\Z^2$）。$\vartheta(t):=\sum_{k\in\Z}e^{-tk^2}$ とおくと
+\[
+\Tr e^{-t\Delta_0}=\Tr e^{-t\Delta_2}=\vartheta(t)^2,\qquad\Tr e^{-t\Delta_1}=2\vartheta(t)^2,
+\]
+したがって $\Tr_se^{-tD^2}=\vartheta^2+\vartheta^2-2\vartheta^2=0$。局所的にも $\str a_0=1+1-2=0$ で、高次の $a_j$ は $0$。
+\end{ex}
+
+次は指数が $0$ でない例である。熱核の各トレースは $t$ に強く依存するのに、差は\emph{ちょうど整数}のまま動かない。
+
+\begin{ex}[$T^2$ のねじれ Dirac 作用素と Landau 準位]\label{B:ex:landau}
+$T^2$ を面積 $A$ の平坦なトーラス、$L\to T^2$ を次数 $k>0$ の Hermite 直線束とし、ユニタリ接続 $\nabla^L$ の曲率を定数 $F=-iB\,\vol_g$（$B>0$）にとる。$\int_{T^2}\frac i{2\pi}F=\frac{BA}{2\pi}=k$ である。スピノル束 $S$ を $L$ でねじった Clifford 加群 $S\otimes L$ の Dirac 作用素 $D_L$ を考える（例~\ref{A:ex:spinmod}）。相対曲率は $F^{E/S}=F$ で、平坦なので定理~\ref{A:thm:lich} の公式は %
+\[
+D_L^2=\nabla^*\nabla+c(F),\qquad c(F):=\sum_{a<b}c(e_a)c(e_b)\,F(e_a,e_b)=c(e_1)c(e_2)\,F(e_1,e_2)
+\]
+となる（$e_1,e_2$ は正規直交枠。和は明記したものだけで、添字の上下は区別しない。和の添字 $a,b$ は次数 $k$ と区別するため §3 の $k,l$ から変えた）。$\Gamma=i\,c(e_1)c(e_2)$（§3 のカイラリティ）が $S^\pm$ の上で $\pm1$ なので、$c(e_1)c(e_2)=\mp i$。$F(e_1,e_2)=-iB$ と合わせて
+\[
+c(F)=(\mp i)(-iB)=\mp B\qquad(S^\pm\otimes L\text{ の上}).
+\]
+$\nabla^*\nabla$ は一様磁場 $B$ の中の荷電粒子の作用素で、その固有値は \emph{Landau 準位} $(2l+1)B$（$l=0,1,2,\dots$）、各準位の重複度は $\frac{BA}{2\pi}=k$ である\tC（調和振動子への帰着。生成・消滅作用素 $a$、$a^*$ で $\nabla^*\nabla=2a^*a+B$、$[a,a^*]=B$ の形に書ける）。したがって
+\[
+D_L^-D_L^+=\nabla^*\nabla-B:\ 2lB,\qquad D_L^+D_L^-=\nabla^*\nabla+B:\ (2l+2)B\qquad(l\ge0,\ \text{重複度 }k)
+\]
+で、
+\[
+\Tr_se^{-tD_L^2}=\sum_{l\ge0}k\,e^{-2lBt}-\sum_{l\ge0}k\,e^{-(2l+2)Bt}=k .
+\]
+各トレースは $\frac k{1-e^{-2Bt}}$ と $\frac{k\,e^{-2Bt}}{1-e^{-2Bt}}$ で、$t\to0$ では $\frac{k}{2Bt}=\frac{A}{4\pi t}$（$a_0$ の項 $(4\pi t)^{-1}\vol(T^2)$）のように発散するが、差は常に $k$ である。核は $S^+\otimes L$ の側にあり（$l=0$）、$\ind D_L^+=k=\int_{T^2}\ch(L)$ は §4 の主定理~\ref{A:thm:AS}（$\Ahat(T^2)=1$、$\ch(E/S)=\ch(L)$）と一致する。%
+\end{ex}
+
+$\R^2$ で同じ計算をすると、熱核の対角成分そのものが閉じた形で書ける。単位面積あたりの重複度は $\frac B{2\pi}$ なので
+\begin{equation}\label{B:eq:landaudiag}
+k^{\nabla^*\nabla}_t(x,x)=\frac B{2\pi}\sum_{l\ge0}e^{-(2l+1)Bt}=\frac{B}{4\pi\sinh(Bt)}=\frac1{4\pi t}\cdot\frac{Bt}{\sinh(Bt)} ,
+\end{equation}
+\[
+\str k^{D_L^2}_t(x,x)=\frac{B}{4\pi\sinh(Bt)}\bigl(e^{Bt}-e^{-Bt}\bigr)=\frac B{2\pi}=\Bigl(\frac i{2\pi}F\Bigr)(e_1,e_2)\qquad(\text{すべての }t)
+\]
+となる。超トレースの密度が\emph{各点で} $\ch_1(L)$ の密度に等しい。曲率が定数のこの例では、§6 の局所指数定理（定理~\ref{C:thm:local}）が $t\to0$ を待たずに成り立っている。因子 $\frac{Bt}{\sinh(Bt)}$ にも注意しておく。§6 で、これと同じ形の因子（Mehler の公式、定理~\ref{C:thm:mehler}）が $\Ahat$ 種数の生成関数 $\frac{x/2}{\sinh(x/2)}$ の起源になる。%
+
+%--------------------------------------------------
+\subsection{例：$S^2$ と曲面の Gauss--Bonnet}\label{B:ss:S2}
+単位球面 $S^2$（$K=1$、$\scal=2$、面積 $4\pi$）の $D=\dd+\dd^*:\Om^0\oplus\Om^2\to\Om^1$ を考える。$\ind D^+=\chi(S^2)=2$ である。
+
+\paragraph{スペクトル。}$\Delta_0$ の固有値は $\ell(\ell+1)$（$\ell=0,1,2,\dots$）で、重複度は $2\ell+1$ である（球面調和関数\tC）。$\Delta_2=\star\Delta_0\star^{-1}$ なので $\Delta_2$ も同じスペクトルをもつ。1 形式は $H^1(S^2)=0$ と Hodge 分解により $\Om^1=\dd\Om^0\oplus\star\dd\Om^0$ と分かれ、$\Delta_0f=\lambda f$（$\lambda>0$）なら $\dd f$ と $\star\dd f$ は $\Delta_1$ の固有値 $\lambda$ の固有形式である（$\Delta$ は $\dd$ と $\star$ と可換）。よって $\Delta_1$ の固有値は $\ell(\ell+1)$（$\ell\ge1$）、重複度 $2(2\ell+1)$。$\Theta(t):=\Tr e^{-t\Delta_0}=\sum_{\ell\ge0}(2\ell+1)e^{-t\ell(\ell+1)}$ とおくと
+\[
+\Tr e^{-t\Delta_0}=\Tr e^{-t\Delta_2}=\Theta(t),\qquad\Tr e^{-t\Delta_1}=2\bigl(\Theta(t)-1\bigr),\qquad\Tr_se^{-tD^2}=2 .
+\]
+$\Theta$ の $-1$ は定数関数（$\ell=0$）が 1 形式に対応しないことから来る。図~\ref{B:fig:S2heat} と表~\ref{B:tab:S2heat} は、偶数次と奇数次のトレースがともに $t\to0$ で発散しながら、差がちょうど $2$ に保たれる様子である。
+
+\paragraph{展開と局所的な係数。}Euler--Maclaurin の公式により（問~\ref{pr:B_S2heat}）
+\[
+\Theta(t)=\frac1t+\frac13+\frac t{15}+\frac{4t^2}{315}+O(t^3)\qquad(t\to0).
+\]
+定理~\ref{B:thm:asym} と照らし合わせる。関数では $\mathcal F=0$ なので $a_1=\frac{\scal}6=\frac13$ で、定数項は $(4\pi)^{-1}\cdot4\pi\cdot\frac13=\frac13$。上の展開の定数項と一致する。1 形式では Bochner（Weitzenböck）の公式 $\Delta_1=\nabla^*\nabla+\Ric$\tC（基礎1 §6.6 の末尾で予告）により $\mathcal F=\Ric=K\,\id$ で、$\tr a_1=2\cdot\frac K3-2K=-\frac43$。これも $2(\Theta-1)$ の定数項 $\frac23-2=-\frac43$ と一致する。
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$t$ & $\Theta(t)=\Tr e^{-t\Delta_0}$ & $\Tr e^{-t\Delta_1}$ & $\Tr_se^{-tD^2}$ & $\frac1t+\frac13+\frac t{15}$ \\
+\midrule
+$1$ & $1.418443$ & $0.836885$ & $2.000000$ & $1.400000$ \\
+$0.5$ & $2.370337$ & $2.740674$ & $2.000000$ & $2.366667$ \\
+$0.1$ & $10.340130$ & $18.680261$ & $2.000000$ & $10.340000$ \\
+$0.01$ & $100.334001$ & $198.668003$ & $2.000000$ & $100.334000$ \\
+\bottomrule
+\end{tabular}
+\caption{単位球面 $S^2$ の熱トレース（固有値の和を数値計算したもの。$\Tr e^{-t\Delta_2}=\Theta(t)$）。小さい $t$ では $\Theta$ は展開 $\frac1t+\frac13+\frac t{15}$ によく一致する。}
+\label{B:tab:S2heat}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.6cm,y=0.42cm,font=\small]
+\draw[-{Stealth[length=2mm]}] (0,0)--(2.55,0) node[right]{$t$};
+\draw[-{Stealth[length=2mm]}] (0,0)--(0,12.8);
+\foreach \x in {0.5,1,1.5,2} {\draw (\x,0.15)--(\x,-0.15); \node[below=2pt,font=\scriptsize] at (\x,-0.15) {$\x$};}
+\foreach \y in {2,4,6,8,10,12} {\draw (0.02,\y)--(-0.02,\y); \node[left=2pt,font=\scriptsize] at (-0.02,\y) {$\y$};}
+\draw[gray,dashed] (0,2)--(1.88,2);
+\draw[blue!60!black,thick] plot coordinates {(0.180,11.803) (0.200,10.694) (0.220,9.788) (0.240,9.034) (0.260,8.395) (0.280,7.849) (0.300,7.376) (0.320,6.962) (0.340,6.598) (0.360,6.274) (0.380,5.985) (0.400,5.725) (0.420,5.490) (0.440,5.276) (0.460,5.082) (0.480,4.904) (0.500,4.741) (0.550,4.385) (0.647,3.859) (0.743,3.474) (0.840,3.184) (0.937,2.958) (1.033,2.780) (1.130,2.637) (1.227,2.522) (1.323,2.429) (1.420,2.353) (1.517,2.290) (1.613,2.239) (1.710,2.197) (1.807,2.162) (1.903,2.133) (2.000,2.110)};
+\draw[red!70!black,thick] plot coordinates {(0.160,11.189) (0.180,9.803) (0.200,8.694) (0.220,7.788) (0.240,7.034) (0.260,6.395) (0.280,5.849) (0.300,5.376) (0.320,4.962) (0.340,4.598) (0.360,4.274) (0.380,3.985) (0.400,3.725) (0.420,3.490) (0.440,3.276) (0.460,3.082) (0.480,2.904) (0.500,2.741) (0.550,2.385) (0.647,1.859) (0.743,1.474) (0.840,1.184) (0.937,0.958) (1.033,0.780) (1.130,0.637) (1.227,0.522) (1.323,0.429) (1.420,0.353) (1.517,0.290) (1.613,0.239) (1.710,0.197) (1.807,0.162) (1.903,0.133) (2.000,0.110)};
+\node[blue!60!black,anchor=west] at (0.30,9.6) {偶数次 $\Tr e^{-t\Delta_0}+\Tr e^{-t\Delta_2}$};
+\node[red!70!black,anchor=west] at (1.0,1.35) {奇数次 $\Tr e^{-t\Delta_1}$};
+\draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (1.95,0.15)--(1.95,2.10);
+\node[anchor=west,font=\scriptsize] at (1.98,1.1) {差はつねに $2$};
+\end{tikzpicture}
+\caption{単位球面の $\dd+\dd^*$ の熱トレース。偶数次（青）と奇数次（赤）はどちらも $t\to0$ で $\frac2t$ のように発散するが、差（超トレース）はすべての $t$ で $\chi(S^2)=2$ である。$t\to\infty$ では奇数次は $0$ に、偶数次は調和形式の個数 $2$ に近づく。}
+\label{B:fig:S2heat}
+\end{figure}
+
+一般の曲面でも同じ計算ができる。
+
+\begin{thm}[熱核による Gauss--Bonnet]\label{B:thm:GBheat}\tP（1 形式の Bochner の公式を認める）\
+向きづけられた閉曲面 $\Sigma$ について $\chi(\Sigma)=\dfrac1{2\pi}\displaystyle\int_\Sigma K\,\vol_g$。
+\end{thm}
+\begin{proof}
+$D=\dd+\dd^*:\Om^0\oplus\Om^2\to\Om^1$ に系~\ref{B:cor:t0}(b)（$n=2$）と命題~\ref{B:prop:a1} を使う。$\scal=2K$ である。$\Om^0$ と $\Om^2$（$\star$ で関数と同一視）では $\mathcal F=0$ で $a_1=\frac K3$。$\Om^1$ では $\mathcal F=\Ric=K\,\id$（階数 2）で $\tr a_1=\frac{2K}3-2K=-\frac{4K}3$。したがって
+\[
+\str a_1=\frac K3+\frac K3-\Bigl(-\frac{4K}3\Bigr)=2K,\qquad\chi(\Sigma)=\ind D^+=\frac1{4\pi}\int_\Sigma2K\,\vol_g=\frac1{2\pi}\int_\Sigma K\,\vol_g .
+\]
+\end{proof}
+右辺の被積分関数 $\frac K{2\pi}\vol_g$ は Euler 形式（§2 の定義~\ref{A:def:euler}、命題~\ref{A:prop:euler}(d)）で、§4 の Gauss--Bonnet--Chern（定理~\ref{A:thm:gbc}）の 2 次元の場合である。%
+しかも各点で $\str a_0=1+1-2=0$ なので、定理~\ref{B:thm:asym}（$N=1$）から $\str k_t(x,x)=(4\pi t)^{-1}t\,\str a_1(x)+O(t)\to\frac{K}{2\pi}$ が\emph{各点で}成り立つ。これが局所指数定理（§6）の最も簡単な例である。
+
+同じ議論をねじれ Dirac 作用素に使うと、次が得られる（問~\ref{pr:B_twist2d}）。$\Sigma$ をスピン構造をもつ閉曲面、$L$ をユニタリ接続つきの Hermite 直線束とし、$\frac i{2\pi}F=\frac{\vartheta_L}{2\pi}\vol_g$（$\vartheta_L$ は実関数）と書く。例~\ref{B:ex:landau} と同じ計算で $D_L^2=\nabla^*\nabla+\frac{\scal}4+c(F)$、$c(F)=\mp\vartheta_L$（$S^\pm\otimes L$ の上）なので、命題~\ref{B:prop:a1}（$\mathcal F=\frac{\scal}4+c(F)$）から
+\[
+a_1^\pm=\frac{\scal}6-\Bigl(\frac{\scal}4\mp\vartheta_L\Bigr),\qquad\str a_1=a_1^+-a_1^-=2\vartheta_L,\qquad\ind D_L^+=\frac1{4\pi}\int_\Sigma2\vartheta_L\,\vol_g=\deg L .
+\]
+曲率 $K$ の項は打ち消し合う。これは 2 次元では $\Ahat=1$ であることに対応する。
+
+%--------------------------------------------------
+
+\subsection*{§5 のつまずきやすい点}
+\begin{itemize}
+\item \emph{トレースと超トレース。}$\Tr e^{-tD^-D^+}$ も $\Tr e^{-tD^+D^-}$ も $t\to0$ で $t^{-n/2}$ のように発散する（図~\ref{B:fig:S2heat}）。$t$ によらないのは差だけである。
+\item \emph{曲率の添字。}§\ref{B:ss:normal} では $\mathcal R_{abcd}=g(R(\partial_a,\partial_b)\partial_c,\partial_d)$、§3・§6 では $R_{ijkl}=\langle R(e_k,e_l)e_j,e_i\rangle$ で、$\mathcal R_{abcd}=R_{dcab}$（$w=0$ で）。どちらも $K(X,Y)=g(R(X,Y)Y,X)$（基礎1 §8）で球面で正。この規約で $g_{ij}=\delta_{ij}-\frac13\sum_{k,l}\mathcal R_{iklj}w^kw^l=\delta_{ij}-\frac13\sum_{k,l}R_{ikjl}w^kw^l$。文献によって添字の並べ方と曲率の符号が違うので、単位球面（$\mu=(\sin r/r)^{n-1}$）で確かめるとよい。
+\item \emph{どの変数が中心か。}$\Phi_i(x,y)$ は $y$ を中心とする正規座標 $x=\exp_yw$ で定義し、$H$ は $x$ に作用する。$\Phi_i(x,y)\in\Hom(E_y,E_x)$ で、$\Phi_0$ は「$y$ から $x$ への平行移動」に $\mu^{-1/2}$ を掛けたもの。
+\item \emph{剰余評価の形。}$C^l$ ノルムで $t^{N+1-(n+l)/2}$。微分 1 回ごとに $t^{-1/2}$ を失う（$q_t$ の微分は $w/t$ を生み、$|w|\lesssim\sqrt t$）。対角での値だけなら $O(t^{N+1-n/2})$。
+\item \emph{形式解の一意性。}輸送方程式の解は「$w=0$ で滑らか」という条件で一意に決まる（$(Z+i)\Psi=0$ の解 $|w|^{-i}$ 型を排除する）。§6 の再スケーリングの議論は、この一意性に頼る。
+\item \emph{$a_1$ の符号。}本書の規約 $H=\nabla^*\nabla+\mathcal F$ では $a_1=\frac{\scal}6-\mathcal F$。$H=\nabla^*\nabla-\mathcal F$ と書く文献では符号が逆になる。$S^2$ の関数で $\Theta(t)=\frac1t+\frac13+\cdots$ となることで確かめられる。
+\item \emph{固有値の増大度は使っていない。}熱核が連続な核をもつこと（Duhamel の公式）から、Hilbert--Schmidt ノルムを使って $\sum_je^{-t\lambda_j}<\infty$ を導いた。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§5 の要点}
+\begin{itemize}
+\item $H=\nabla^*\nabla+\mathcal F$ の熱核 $k_t$ は滑らかで、$k_t=\sum_je^{-t\lambda_j}\phi_j\otimes\phi_j^*$、$\Tr e^{-tH}=\int\tr k_t(x,x)$、熱方程式と初期条件で一意（定理~\ref{B:thm:smooth}、\ref{B:thm:unique}）。
+\item 正規座標（§\ref{B:ss:normal}）での Gauss の補題、体積の密度、計量の展開（$\mathcal R_{abcd}$ は座標の順の曲率成分）。
+\[
+\begin{gathered}
+\sum_jg_{ij}w^j=w^i,\qquad\mu=1-\frac16\Ric(w,w)+O(|w|^3),\\
+g_{ij}=\delta_{ij}-\frac13\sum_{k,l}\mathcal R_{iklj}w^kw^l+O(|w|^3).
+\end{gathered}
+\]
+\item 形式解：$(\nabla_Z+\frac{Z\mu}{2\mu}+i)\Phi_i=-H\Phi_{i-1}$、$\Phi_0=\mu^{-1/2}\tau$。$\Psi_i=-\int_0^1s^{i-1}\Xi_{i-1}(sw)\dd s$（命題~\ref{B:prop:formal}）。
+\item 漸近展開：$\|k_t-\chi q_t\sum_{i\le N}t^i\Phi_i\|_{C^l}\le Ct^{N+1-(n+l)/2}$。$a_0=\id$、$a_1=\frac{\scal}6-\mathcal F$（定理~\ref{B:thm:asym}）。
+\item 証明の道具：パラメトリクスの誤差 $|\partial^\gamma r^N_t|\le Ct^{N-(n+|\gamma|)/2}$、Duhamel の公式 $K^N_t-e^{-tH}=\int_0^te^{-(t-s)H}R^N_s\dd s$、Sobolev の埋め込み。
+\item McKean--Singer：$\ind D^+=\int_M\str k_t(x,x)$（すべての $t>0$）。$n$ 偶数で $\ind D^+=(4\pi)^{-n/2}\int\str a_{n/2}$、$n$ 奇数で $0$（系~\ref{B:cor:t0}）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§5 の問題}
+\begin{probl}{★基本}{B_S2heat}
+単位球面 $S^2$ について、$\Theta(t)=\sum_{\ell\ge0}(2\ell+1)e^{-t\ell(\ell+1)}$ とする。(a) $\Delta_1$ の固有値と重複度が $\ell(\ell+1)$、$2(2\ell+1)$（$\ell\ge1$）であることを、$\dd f$ と $\star\dd f$ を使って確かめ、$\Theta(t)-\Tr e^{-t\Delta_1}+\Theta(t)=2$ を示せ。(b) $s=\ell+\frac12$ とおくと $(2\ell+1)e^{-t\ell(\ell+1)}=2e^{t/4}\,se^{-ts^2}$ となることを示し、半整数点での和の Euler--Maclaurin の公式
+\[
+\sum_{\ell\ge0}g\bigl(\ell+\tfrac12\bigr)=\int_0^\infty g(s)\,\dd s+\frac1{24}g'(0)+O(t)\qquad(g(s)=se^{-ts^2})
+\]
+を認めて、$\Theta(t)=\frac1t+\frac13+O(t)$ を導け。(c) (b) の定数項 $\frac13$ と $\Tr e^{-t\Delta_1}$ の定数項を、命題~\ref{B:prop:a1} の $a_1$ から計算した値と比べよ。
+\end{probl}
+
+\begin{probl}{標準}{B_twist2d}
+$\R^2$ の Clifford 代数を
+\[
+c_1=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad c_2=\begin{pmatrix}0&i\\i&0\end{pmatrix}
+\]
+で表す。(a) $c_1^2=c_2^2=-1$、$c_1c_2=-c_2c_1$ と、$\Gamma=ic_1c_2=\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$ を確かめよ。(b) $F(e_1,e_2)=-i\vartheta$（$\vartheta\in\R$）のとき $c(F)=c_1c_2F(e_1,e_2)=\begin{psmallmatrix}-\vartheta&0\\0&\vartheta\end{psmallmatrix}$ を示せ。(c) §\ref{B:ss:S2} の末尾の計算を確かめ、$\ind D_L^+=\deg L$ を導け。(d) 例~\ref{B:ex:landau} で、各トレースを $l$ についての等比級数として和をとり、$\Tr e^{-tD_L^-D_L^+}-\Tr e^{-tD_L^+D_L^-}=k$ を確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{B_transport}
+(a) $\R^n$（平坦、$E=\underline\C$）で $H=-\sum_j\partial_j^2+c$（$c\in\R$ は定数）とする。正規座標は $w=x-y$、$\mu=1$、$\tau=1$ である。輸送方程式 \eqref{B:eq:transport} を解いて $\Phi_i=\frac{(-c)^i}{i!}$ を示し、$q_t\sum_it^i\Phi_i=q_te^{-ct}$ が熱方程式の厳密解であることを確かめよ。(b) $S^1=\R/2\pi\Z$ の $H=-\frac{\dd^2}{\dd\theta^2}$ では $\Phi_0=1$、$\Phi_i=0$（$i\ge1$）であることを示せ。一方、固有関数 $\frac{e^{im\theta}}{\sqrt{2\pi}}$ を使うと $k_t(\theta,\theta)=\frac1{2\pi}\sum_{m\in\Z}e^{-tm^2}$。定理~\ref{B:thm:asym} から $\frac1{2\pi}\sum_me^{-tm^2}-(4\pi t)^{-1/2}=O(t^K)$（任意の $K$）が従うことを説明せよ。(c) $n=1$、$q_t(x)=(4\pi t)^{-1/2}e^{-x^2/4t}$ について、$|q_t'(x)|\le Ct^{-1}e^{-x^2/8t}$、$|q_t''(x)|\le Ct^{-3/2}e^{-x^2/8t}$（$0<t\le1$）を、補題~\ref{B:lem:gauss} の証明にならって直接示せ。
+\end{probl}
+

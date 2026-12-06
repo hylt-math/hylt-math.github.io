@@ -1,0 +1,1205 @@
+%==================================================
+% 指数定理 第1巻　担当 A：§1〜§4
+%==================================================
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{動機：指数は位相的に決まる}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 基礎4 で、楕円型作用素の指数 $\ind P=\dim\Ker P-\dim\Coker P$ が、解析的に定義されるのに、位相的な量で書ける例を 3 つ見た：Toeplitz 作用素（回転数）、Riemann 面上の $\chi(X,L)$（次数と種数）、$\dd+\dstar$（Euler 標数と曲率の積分）。
+\item Atiyah--Singer の指数定理は、これらを一つにまとめて「\emph{解析的指数＝位相的指数}」と主張する。この巻では、Clifford 加群上の Dirac 型作用素について
+\[
+\ind D^+=\int_M\Ahat(M)\ch(E/S)
+\]
+の形で述べ（§4）、熱核（§5）と Getzler の再スケーリング（§6）で完全に証明する。
+\item そのための道具が、特性類（§2）と Clifford 加群・Dirac 型作用素（§3）である。§4 では主定理から 4 つの古典的な定理を導く。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{基礎4 で見た 3 つの例}\label{A:ss:examples}
+\paragraph{(1) Toeplitz 作用素。}$H^2\subset L^2(S^1)$ を負の Fourier 係数が消える関数の空間（Hardy 空間）、$\Pi$ をその直交射影とし、どこでも $0$ にならない連続関数 $f:S^1\to\C$ に対して $T_fu=\Pi(fu)$ とおく。基礎4 定理 5.12 により
+\begin{equation}\label{A:eq:toeplitz}
+\ind(T_f)=-\wind(f)
+\end{equation}
+であった。左辺は核と余核の次元という解析的な量、右辺は $f$ の原点のまわりの回転数という位相的な量である。たとえば $f(z)=z^2-\frac12z=z(z-\frac12)$（$z=e^{i\theta}$）は原点のまわりを 2 回まわるので $\ind(T_f)=-2$ で、実際 $T_f=T_zT_{z-1/2}$ は単射で、余核は 2 次元である。
+
+\paragraph{(2) Riemann 面上の $\chi(X,L)$。}$X$ をコンパクト Riemann 面、$L$ を正則直線束とする。基礎4 系 6.12(b) により
+\[
+\chi(X,L)=\dim H^0(X,L)-\dim H^1(X,L)=\ind\bigl(\dbar_L+\dbs_L\bigr)
+\]
+で、右辺は $\cA^{0,0}(L)\to\cA^{0,1}(L)$ の楕円型作用素の指数である。基礎4 で計算した例を並べる。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$X$、$L$ & 種数 $g$ & $\deg L=\int_Xc_1(L)$ & $\chi(X,L)$ \\
+\midrule
+$\CP^1$、$\cO(k)$（基礎4 例 6.17） & $0$ & $k$ & $k+1$ \\
+楕円曲線、平坦な $L_a$（基礎4 例 6.15） & $1$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+どちらも
+\begin{equation}\label{A:eq:RRcurve}
+\chi(X,L)=\deg L+1-g
+\end{equation}
+に合っている（曲線の Riemann--Roch の定理）。ここで $\deg L=\int_Xc_1(L)$（基礎3 命題 6.16）、$1-g=\frac12\chi(X)=\frac12\int_Xc_1(TX)$（基礎1 §10.4）なので、右辺は
+\[
+\int_X\Bigl(c_1(L)+\tfrac12c_1(TX)\Bigr)
+\]
+と特性類の積分で書ける。§4 で、これが Hirzebruch--Riemann--Roch の公式
+\[
+\chi(X,L)=\int_X\ch(L)\Td(X)
+\]
+の 1 次元の場合であることを見る。
+
+\paragraph{(3) $\dd+\dstar$ と Gauss--Bonnet。}向きづけられた閉 Riemann 多様体 $M$ では、基礎4 系 6.12(a) により
+\[
+\ind\bigl(\dd+\dstar:\Om^{\mathrm{ev}}(M)\to\Om^{\mathrm{odd}}(M)\bigr)=\chi(M)
+\]
+で、$\dim M=2$ なら Gauss--Bonnet の定理（基礎1 §10.4）により
+\[
+\chi(M)=\frac1{2\pi}\int_MK\,\vol_g .
+\]
+左辺は作用素の核の次元の交代和、右辺は曲率の積分である。曲率は各点の近くの計量だけで決まる局所的な量なのに、その積分は大域的な位相不変量になっている。§4 で、これが Gauss--Bonnet--Chern の定理 $\chi(M)=\int_Me(TM)$ の 2 次元の場合であることを見る。
+
+\subsection{主張を一行で}\label{A:ss:oneline}
+3 つの例に共通するのは次のことである。
+
+\begin{center}
+\fbox{\begin{minipage}{0.9\linewidth}\centering
+楕円型作用素の指数（解析的指数）は、主シンボルと多様体の位相だけで決まり、\\
+特性類の積分（位相的指数）として計算できる。
+\end{minipage}}
+\end{center}
+
+なぜそもそも位相的に決まりうるのかは、基礎4 ですでに見た。指数は小さな摂動・コンパクトな摂動・連続変形で変わらず（基礎4 定理 5.8）、楕円型作用素の指数は低階の項によらず、主シンボルの連続変形で変わらない（基礎4 系 5.14(c)(d)）。したがって指数は「楕円型の主シンボルの変形類」という位相的なデータの関数である。Atiyah--Singer の指数定理は、その関数を\emph{具体的に}書く。
+
+この巻では主張を次の形で述べる（§4 の定理~\ref{A:thm:AS}）。$M$ を偶数次元の向きづけられた閉 Riemann 多様体、$E$ を $M$ 上の Clifford 加群（各点の接空間の Clifford 代数が作用する次数付きの束）、$D$ をその Dirac 型作用素（§3）とすると
+\begin{equation}\label{A:eq:ASpreview}
+\ind D^+=\int_M\Ahat(M)\ch(E/S).
+\end{equation}
+左辺は解析的、右辺は特性類（§2）の積分である。$\Ahat(M)$ は Riemann 曲率から、$\ch(E/S)$ は $E$ の曲率のうち「Clifford 作用と可換な部分」（相対曲率 $F^{E/S}$、§\ref{A:ss:relcurv}）から作る。4 つの古典的な作用素（$\dd+\dstar$ の 2 通りの次数付け、$\sqrt2(\dbar+\dbs)$、Dirac 作用素）はどれもこの形の作用素で、それぞれの $\ch(E/S)$ を計算すると、\eqref{A:eq:ASpreview} から Gauss--Bonnet--Chern、Hirzebruch の符号数定理、Hirzebruch--Riemann--Roch、$\Ahat$ 種数の整数性が一度に出る（§4）。
+
+\eqref{A:eq:ASpreview} の証明は §5・§6 で行う。§5 で熱核 $e^{-tD^2}$ を構成して $t\to0$ の漸近展開を示し、McKean--Singer の公式（定理~\ref{B:thm:mks}。基礎4 定理 7.3 をこの巻の熱核について確かめたもの）により $\ind D^+$ を熱核の対角成分の超トレースの積分で書く。§6 で Getzler の再スケーリングにより、その $t\to0$ の極限が各点で $[\Ahat(M)\ch(E/S)]_{(n)}$ に等しいこと（局所指数定理）を示す。一般の楕円型作用素に対する K 理論の形は §7 で概観する（主証明には使わない）。
+
+\Needspace*{8\baselineskip}
+\subsection{巻の地図}\label{A:ss:map}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,thick,align=center,font=\small,inner sep=4pt,text width=2.7cm,fill=white},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box,draw=blue!60!black,text width=3.1cm] (S2) at (-0.2,1.1) {§2 特性類\\$\ch$・$\Td$・$\Ahat$・$\Lcl$・$e$};
+\node[box,draw=blue!60!black,text width=3.1cm] (S3) at (-0.2,-1.1) {§3 Clifford 加群\\Dirac 型作用素};
+\node[box,draw=red!60!black,text width=2.9cm] (S4) at (4.1,0) {§4 主定理と\\4 つの特殊化};
+\node[box,draw=green!45!black] (S5) at (8.0,0) {§5 熱核\\構成と漸近展開};
+\node[box,draw=green!45!black] (S6) at (11.9,0) {§6 Getzler\\局所指数定理};
+\node[box,draw=gray!60!black] (S7) at (11.9,-2.4) {§7 K 理論の\\概観と展望};
+\draw[arr] (S2.east) -- (S4.north west);
+\draw[arr] (S3.east) -- (S4.south west);
+\draw[arr] (S4) -- (S5);
+\draw[arr] (S5) -- (S6);
+\draw[arr,dashed] (S6.north) -- ++(0,0.75) -| node[pos=0.25,above,font=\scriptsize]{主定理の証明の完成} (S4.north);
+\draw[arr] (S4.south) |- (S7.west);
+\end{tikzpicture}
+\caption{この巻の地図。青は道具（§2・§3）、赤は主定理とその帰結（§4）、緑は主定理の証明（§5・§6）。破線は「§6 で §4 の主定理の証明が完成する」ことを表す。§7 は主証明に使わない。§1 は全体の動機。}
+\label{A:fig:map}
+\end{figure}
+
+\Needspace*{6\baselineskip}
+\paragraph{この巻の結果が使われる場所。}
+\begin{itemize}[itemsep=1pt]
+\item 指数定理2：族の指数定理。指数が「数」から「ベクトル束（の K 類）」になり、Chern 指標が族の上の形式になる（§2 の $\ch$、§4 の主張、§5 の熱核）。
+\item 指数定理3：境界つき多様体の APS 指数定理。局所的な被積分形式 $\Ahat\ch$ に、境界からの $\eta$ 不変量の寄与が加わる（§4、§5、§6）。
+\item ゲージ理論2・3：反自己双対接続のモジュライ空間の次元（指数定理による変形複体の指数の計算）、Seiberg--Witten 方程式の spin$^c$ Dirac 作用素（§\ref{A:ss:kahler}、§7）。
+\item 三種の神器2・3：Hirzebruch--Riemann--Roch（§\ref{A:ss:hrr}）、特性類の計算（§2）。
+\item 一般化幾何4：統合論文の指数予想（§7 で予想として紹介する）。
+\end{itemize}
+
+\subsection*{§1 のつまずきやすい点}
+\begin{itemize}
+\item \emph{指数は核の次元ではない。}核と余核の次元はそれぞれ計量や接続で跳ぶ（基礎4 例 6.15 の $L_a$）が、差は跳ばない。指数定理が計算するのは差だけである。
+\item \emph{符号の規約。}Toeplitz 作用素の $\ind(T_f)=-\wind(f)$ の負号のように、指数の公式の符号は規約（$\Ker-\Coker$ の順、向き、$S^\pm$ の名前）で決まる。この巻では表~\ref{A:tab:conv} の規約で 4 つの特殊化の符号がすべて合う（§\ref{A:ss:signcheck}）。
+\end{itemize}
+
+\subsection*{§1 の問題}
+\begin{probl}{基本}{A_motiv}
+(a) $f(z)=z^{-1}-\frac12$（$z=e^{i\theta}$）の回転数を求め、\eqref{A:eq:toeplitz} から $\ind(T_f)$ を求めよ。また $T_f$ の核を具体的に求めよ。\hint{$f=z^{-1}(1-\frac z2)$。$T_fu=0$ を Fourier 係数の漸化式で書く}
+(b) 種数 $g$ のコンパクト Riemann 面上の次数 $d$ の正則直線束 $L$ について、\eqref{A:eq:RRcurve} が正しいとして、$\dim H^0(X,L)\ge d+1-g$ を示せ。とくに $d\ge g$ なら $L$ は $0$ でない正則切断をもつ。
+(c) 半径 $r$ の球面 $S^2$（$K=r^{-2}$）で $\frac1{2\pi}\int K\,\vol_g=2$ を確かめ、表の $\CP^1$ の行の $\chi(\CP^1,\cO)=1=\frac12\chi(S^2)$ と比べよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{特性類の道具}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{分解原理}：共役不変な多項式は対角行列（直交群の場合はブロック対角行列）の上の値で決まる。したがって特性類の恒等式は「根」ごとの 1 変数の恒等式に帰着する。これを完全に証明する。
+\item 曲率 $F$ の共役不変なべき級数は閉形式を与え、その類は接続によらない（基礎1 §10 の続き）。
+\item Chern 指標 $\ch=\sum e^{x_j}$（加法的）、Todd 類 $\Td=\prod\frac{x_j}{1-e^{-x_j}}$（乗法的）。実ベクトル束では Pontryagin 根 $y_j$ で $\Ahat=\prod\frac{y_j/2}{\sinh(y_j/2)}$、$\Lcl=\prod\frac{y_j}{\tanh y_j}$、Euler 形式 \mbox{$e=\Pf(\frac1{2\pi}\Omega)=\prod y_j$}。
+\item 計算例：$\CP^n$（$\int\Td=1$、$\int\ch(\cO(k))\Td=\binom{n+k}n$）、曲面、K3 曲面（\mbox{$c_2=24$、$p_1=-48$}）。
+\end{enumerate}
+\end{goalbox}
+
+この節では、行列の成分が\emph{可換環}に値をとる場合を扱う。曲率 $F$ の成分は 2 形式で、偶数次の形式どうしは可換なので、$F$ は可換環 $\Om^{\mathrm{ev}}(M;\C)$ を成分にもつ行列である。さらに $\dim M=n$ なら $2k>n$ 次の形式は $0$ なので、$F$ のべき級数は有限和になる。以下「多項式」はすべて有理数（または複素数）係数とする。
+
+\subsection{不変多項式と分解原理}\label{A:ss:split}
+\begin{defn}[不変多項式]\label{A:def:invpoly}
+$\mathfrak{gl}(r,\C)$ 上の多項式関数 $P$（$r^2$ 個の成分の多項式）が \emph{共役不変}であるとは、すべての $g\in\GL(r,\C)$ と $A$ について $P(gAg^{-1})=P(A)$ が成り立つことをいう。$\mathfrak{so}(n)$（実の歪対称行列）上の多項式 $P$ が \emph{$\SO(n)$ 不変}であるとは、すべての $g\in\SO(n)$ について $P(gAg^{\mathsf T})=P(A)$ が成り立つことをいう。
+\end{defn}
+例：$\tr(A^k)$、$\det(I+tA)$ の各係数 $c_k(A)$ は共役不変。$\SO(n)$ 不変な多項式の例は $\tr(A^{2k})$ と、$n=2m$ のときの Pfaffian（§\ref{A:ss:euler}）。
+
+対称多項式の基本定理を使う。証明を付けておく。
+
+\begin{lem}[対称多項式の基本定理]\label{A:lem:symm}\tP\
+$f(x_1,\dots,x_r)$ が変数の置換で不変な多項式なら、基本対称式 $e_k=\sum_{j_1<\dots<j_k}x_{j_1}\cdots x_{j_k}$ の多項式 $Q$ で $f=Q(e_1,\dots,e_r)$ となるものがある。
+\end{lem}
+\begin{proof}
+単項式 $x^\alpha=x_1^{\alpha_1}\cdots x_r^{\alpha_r}$ に辞書式順序を入れる。$f\ne0$ の最高の単項式を $c\,x^\alpha$ とすると、$f$ は置換で不変なので $\alpha_1\ge\alpha_2\ge\dots\ge\alpha_r$（そうでなければ添字を入れ替えた、より高い単項式が $f$ に現れる）。$g:=c\,e_1^{\alpha_1-\alpha_2}e_2^{\alpha_2-\alpha_3}\cdots e_r^{\alpha_r}$ の最高の単項式は、各 $e_k$ の最高の単項式 $x_1\cdots x_k$ の積で $c\,x^\alpha$ に等しい。よって $f-g$ は対称で、最高の単項式が $x^\alpha$ より真に低い。同じ次数の単項式は有限個なので（$f$ を斉次成分に分けておけばよい）、この操作は有限回で終わり、$f$ は $e_k$ の多項式になる。
+\end{proof}
+
+\begin{prop}[分解原理：$\mathfrak{gl}$ の場合]\label{A:prop:splitgl}\tP\
+$P$ を $\mathfrak{gl}(r,\C)$ 上の共役不変な多項式とする。
+\begin{enumerate}[label=(\alph*)]
+\item $p(x_1,\dots,x_r):=P(\operatorname{diag}(x_1,\dots,x_r))$ は対称多項式で、$P$ は $p$ で決まる。
+\item $p=Q(e_1,\dots,e_r)$ と書くと、$P(A)=Q(c_1(A),\dots,c_r(A))$（$\det(I+tA)=\sum_kc_k(A)t^k$）が多項式の恒等式として成り立つ。とくに、成分が任意の可換 $\Q$ 代数の元である行列 $A$ についても成り立つ。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 置換行列 $\pi$ について $\pi\operatorname{diag}(x)\pi^{-1}$ は成分を並べ替えた対角行列なので、$p$ は対称。決まることは (b) から従う。
+(b) $\det(I+t\operatorname{diag}(x))=\prod_j(1+tx_j)$ なので $c_k(\operatorname{diag}(x))=e_k(x)$。$R(A):=P(A)-Q(c_1(A),\dots,c_r(A))$ は共役不変な多項式で、対角行列の上で $0$。対角化可能な行列 $A=g\operatorname{diag}(x)g^{-1}$ の上でも $R(A)=0$。固有値が相異なる行列は対角化可能で、その全体は $\C^{r^2}$ の中で稠密である（$A$ の特性多項式の判別式 $\Delta(A)$ は成分の多項式で、$\Delta(\operatorname{diag}(1,2,\dots,r))\ne0$ なので恒等的に $0$ でなく、$0$ でない多項式の零点集合は内点をもたない）。$R$ は連続なので $R\equiv0$ が $\C^{r^2}$ 上で成り立ち、複素数の上で $0$ になる多項式は係数がすべて $0$ である。係数が $0$ の多項式の恒等式は、成分を任意の可換 $\Q$ 代数に置き換えても成り立つ。
+\end{proof}
+
+\begin{prop}[直交群の標準形]\label{A:prop:normal}\tP\
+$A$ を $n$ 次の実歪対称行列とし、$n=2m$ または $n=2m+1$ とする。ある $g\in\SO(n)$ について $gAg^{\mathsf T}$ は
+\[
+\operatorname{blk}(a_1,\dots,a_m):=\begin{pmatrix}0&-a_1\\a_1&0\end{pmatrix}\oplus\cdots\oplus\begin{pmatrix}0&-a_m\\a_m&0\end{pmatrix}\ (\oplus\,0)\qquad(a_j\in\R)
+\]
+の形になる（$n$ が奇数のときは最後に $1\times1$ の $0$）。
+\end{prop}
+\begin{proof}
+$n$ についての帰納法。$A^2=-A^{\mathsf T}A$ は対称で半負定値なので、正規直交な固有ベクトル $v$、固有値 $-a^2$（$a\ge0$）をもつ。$a=0$ なら $|Av|^2=-\langle A^2v,v\rangle=0$ で $Av=0$。直線 $\R v$ と直交補空間はどちらも $A$ で不変（$\langle Aw,v\rangle=-\langle w,Av\rangle=0$）。$a>0$ なら $w:=Av/a$ は $|w|^2=-\langle A^2v,v\rangle/a^2=1$、$\langle v,w\rangle=\langle v,Av\rangle/a=0$（歪対称）、$Aw=A^2v/a=-av$。よって平面 $\langle v,w\rangle$ は不変で、$A$ はその上で $v\mapsto aw$、$w\mapsto-av$、すなわち基底 $(v,w)$ で $\begin{psmallmatrix}0&-a\\a&0\end{psmallmatrix}$。直交補空間も不変（歪対称性）。補空間に帰納法の仮定を使うと、ある正規直交基底で $A$ は $2\times2$ ブロックと $0$ の直和になる。$0$ の $1\times1$ ブロックが 2 つあれば 1 つの $2\times2$ ブロック（$a=0$）にまとめる。基底の向きが負なら、最初のブロックの $v$ と $w$ を入れ替えれば（$a_1\mapsto-a_1$）正の向きになり、$g\in\SO(n)$ がとれる。
+\end{proof}
+
+\begin{cor}[分解原理：$\mathfrak{so}$ の場合]\label{A:cor:splitso}\tP\
+$P$、$P'$ を $\mathfrak{so}(n)$ 上の $\SO(n)$ 不変な多項式とする。すべての $a\in\R^m$ について $P(\operatorname{blk}(a))=P'(\operatorname{blk}(a))$ なら、$P=P'$ は多項式（$\frac{n(n-1)}2$ 個の成分 $A_{ij}$、$i<j$ の多項式）として等しい。とくに、成分が可換 $\Q$ 代数の元である歪対称行列についても $P(A)=P'(A)$。
+\end{cor}
+\begin{proof}
+命題~\ref{A:prop:normal} と不変性から、すべての実歪対称行列で $P=P'$。実数の上で $0$ になる実係数（または複素係数）の多項式は $0$。
+\end{proof}
+
+\paragraph{使い方。}特性類の恒等式「$P(F)=P'(F)$」を示すには、(i) 両辺が共役不変（または $\SO(n)$ 不変）な多項式（べき級数を次数で打ち切ったもの）であることを確かめ、(ii) 対角行列 $\operatorname{diag}(x_j)$（またはブロック対角 $\operatorname{blk}(a_j)$）の上で、変数 $x_j$（または $a_j$）ごとの 1 変数の恒等式として確かめればよい。曲率の場合、(ii) の変数 $x_j$ を \emph{Chern 根}、$a_j$ を（正規化して）\emph{Pontryagin 根}と呼ぶ。これがこの巻の\emph{分解原理}である。位相的な分解原理（旗多様体の束に引き戻すと直線束の直和に分かれ、コホモロジーが単射に写る）もあるが\tC（Bott--Tu『Differential Forms in Algebraic Topology』\tQ）、この巻では使わない。
+
+\subsection{Chern--Weil の形式}\label{A:ss:cwrecall}
+基礎1 定理 10.2 では、$\tr(F^k)$ が閉形式で、その de Rham 類が接続によらないこと、およびそれらの多項式についても同じことが成り立つことを示した。命題~\ref{A:prop:splitgl} と Newton の公式（$c_k$ は $\tr(A),\dots,\tr(A^k)$ の有理係数多項式、基礎1 式 (33) の前）により、\emph{共役不変な多項式はすべて $\tr(A^k)$ の多項式}なので、次が従う。
+
+\begin{prop}[Chern--Weil]\label{A:prop:cw}\tP\
+$P$ を $\mathfrak{gl}(r,\C)$ 上の共役不変な多項式（またはべき級数）とする。階数 $r$ の複素ベクトル束 $E$ の接続 $\nabla$（曲率 $F$）について、$P\bigl(\frac i{2\pi}F\bigr)$ は枠によらない閉形式で、その de Rham 類は $\nabla$ によらない。$\mathfrak{so}(n)$ 上の多項式で $\tr(A^{2k})$ の多項式になっているもの（$\Ahat$、$\Lcl$ の各次数の部分）についても、計量接続の曲率について同じことが成り立つ。
+\end{prop}
+\begin{proof}
+枠の取り替えで $F$ は $g^{-1}Fg$ に変わるので、共役不変性から枠によらない。残りは基礎1 定理 10.2 の (i)--(iii)。実ベクトル束 $E$ では $E\otimes\C$ の計量接続に同じ議論を使う。
+\end{proof}
+Pfaffian は $\tr(A^{2k})$ の多項式ではない（$n=2$ で $\Pf(A)=a$ は $a^2$ の多項式でない）ので、Euler 形式が閉で類が接続によらないことは別の議論が要る\tC（Milnor--Stasheff『Characteristic Classes』付録 C\tQ）。この巻の主証明では、Euler 形式は「各点の形式」として現れるだけで、この事実は使わない。
+
+\subsection{Chern 指標と Todd 類}\label{A:ss:chtd}
+\begin{defn}[Chern 指標・Todd 類]\label{A:def:chtd}
+複素ベクトル束 $E$（接続 $\nabla$、曲率 $F$）に対して
+\[
+\ch(E,\nabla)=\tr\exp\Bigl(\frac i{2\pi}F\Bigr),\qquad\Td(E,\nabla)=\det\frac{\frac i{2\pi}F}{1-\exp(-\frac i{2\pi}F)} .
+\]
+右辺はべき級数 $\frac{x}{1-e^{-x}}=1+\frac x2+\frac{x^2}{12}-\frac{x^4}{720}+\cdots$ に行列を代入したもの。Chern 根 $x_j$ で書けば（分解原理）$\ch=\sum_je^{x_j}$、$\Td=\prod_j\frac{x_j}{1-e^{-x_j}}$。複素多様体 $X$ に対しては $\Td(X):=\Td(T^{1,0}X)$ と書く。
+\end{defn}
+展開（問~\ref{pr:A_todd}）：
+\begin{gather}
+\ch(E)=r+c_1+\tfrac12(c_1^2-2c_2)+\tfrac16(c_1^3-3c_1c_2+3c_3)+\cdots,\label{A:eq:chexp}\\
+\Td(E)=1+\tfrac12c_1+\tfrac1{12}(c_1^2+c_2)+\tfrac1{24}c_1c_2+\cdots .\label{A:eq:tdexp}
+\end{gather}
+\eqref{A:eq:chexp} は基礎1 式 (33) と同じである。
+
+\begin{prop}[加法性と乗法性]\label{A:prop:chtdprop}\tP\
+(a) $\ch(E\oplus E')=\ch(E)+\ch(E')$、$\ch(E\otimes E')=\ch(E)\ch(E')$。(b) $\Td(E\oplus E')=\Td(E)\Td(E')$。(c) 完全列 $0\to E'\to E\to E''\to0$ があれば $\ch(E)=\ch(E')+\ch(E'')$、$\Td(E)=\Td(E')\Td(E'')$（コホモロジー類として）。(d) 直線束 $L$（$x=c_1(L)$）では $\ch(L)=e^x$、$\Td(L)=\frac{x}{1-e^{-x}}$。
+\end{prop}
+\begin{proof}
+(a)(b) 直和接続の曲率はブロック対角 $F\oplus F'$ なので、$\tr\exp$ は和、$\det$ は積になる（形式として等しい）。テンソル積接続の曲率は $F\otimes1+1\otimes F'$ で、2 項は可換なので
+\[
+\exp(F\otimes1+1\otimes F')=\exp F\otimes\exp F',\qquad\tr(X\otimes Y)=\tr X\,\tr Y .
+\]
+(c) 基礎1 定理 7.21 により $E\cong E'\oplus E''$。類は接続によらない（命題~\ref{A:prop:cw}）ので、直和接続で計算すればよい。(d) $1\times1$ 行列。
+\end{proof}
+
+\subsection{Pontryagin 類、$\Ahat$ 類、L 類}\label{A:ss:pont}
+$E\to M$ を階数 $n$ の実ベクトル束、$\nabla$ を計量接続とする。正規直交枠での曲率行列 $\Omega=(\Omega^i{}_j)$ は 2 形式を成分とする歪対称行列である（基礎1 命題 8.19。正規直交枠なので以下 $\Omega_{ij}:=\Omega^i{}_j$ と上下を区別しない）。
+
+\paragraph{Pontryagin 根。}実歪対称行列 $A=\operatorname{blk}(a_1,\dots,a_m)$ について $\frac i{2\pi}A$ は Hermite 行列で、固有値は $\pm\frac{a_j}{2\pi}$。そこで
+\begin{equation}\label{A:eq:ydef}
+y_j:=-\frac{a_j}{2\pi}\qquad\text{（$\tfrac1{2\pi}A$ のブロックが $\begin{psmallmatrix}0&y_j\\-y_j&0\end{psmallmatrix}$）}
+\end{equation}
+とおき、これを $A$ の \emph{Pontryagin 根}と呼ぶ。$\frac i{2\pi}A$ の固有値は $\pm y_j$（$n$ が奇数ならさらに $0$）である。曲率 $\Omega$ に対しては、分解原理（系~\ref{A:cor:splitso}）の意味で Pontryagin 根 $y_j$ を使う。符号の選び方 $y_j=-\frac{a_j}{2\pi}$ は §\ref{A:ss:euler} の Euler 形式が $\prod y_j$ になるように決めた。
+
+\begin{defn}[乗法的な特性類（実の場合）]\label{A:def:mult}
+$f(y)=1+b_1y^2+b_2y^4+\cdots$ を偶関数のべき級数とする。歪対称行列 $A$ に対して
+\[
+f[A]:=\exp\Bigl(\frac12\tr\log f\Bigl(\frac i{2\pi}A\Bigr)\Bigr)
+\]
+とおく（$\log f(y)=b_1y^2+\cdots$ は $y^2$ のべき級数なので、$\tr\log f(\frac i{2\pi}A)$ は $\tr(A^{2k})$ のべき級数）。$A=\operatorname{blk}(a)$ では $\tr\log f(\frac i{2\pi}A)=\sum_j2\log f(y_j)$ なので $f[A]=\prod_jf(y_j)$。
+\begin{itemize}
+\item $p(E,\nabla):=\det\bigl(I+\frac1{2\pi}\Omega\bigr)$（Pontryagin 形式）。ブロック対角では $\prod_j(1+y_j^2)$。$p_k$ をその $4k$ 次の部分とする。
+\item $\Ahat(E,\nabla):=f[\Omega]$、$f(y)=\frac{y/2}{\sinh(y/2)}$。$\Lcl(E,\nabla):=f[\Omega]$、$f(y)=\frac{y}{\tanh y}$。
+\end{itemize}
+多様体 $M$ に対しては $\Ahat(M):=\Ahat(TM,\nabla^{\mathrm{LC}})$、$\Lcl(M):=\Lcl(TM,\nabla^{\mathrm{LC}})$。
+\end{defn}
+$p(E,\nabla)$ は $\det(I+\frac i{2\pi}\Omega)$ の $4k$ 次の部分に $(-1)^k$ を掛けたものと一致し（$\frac i{2\pi}$ を $\frac1{2\pi}$ に変えると $4k$ 次の部分が $i^{-2k}$ 倍）、$\det(I+\frac i{2\pi}\Omega)=\det(I-\frac i{2\pi}\Omega)$（転置）から奇数番目の Chern 形式は消えるので、$p_k=(-1)^kc_{2k}(E\otimes\C)$。$\Ahat$、$\Lcl$ は $\tr(\Omega^{2k})$ のべき級数なので命題~\ref{A:prop:cw} が使える。$\frac{y/2}{\sinh(y/2)}=1-\frac{y^2}{24}+\frac{7y^4}{5760}-\cdots$、$\frac y{\tanh y}=1+\frac{y^2}3-\frac{y^4}{45}+\cdots$ と、$p_1=\sum y_j^2$、$p_2=\sum_{j<k}y_j^2y_k^2$ から
+\begin{gather}
+\Ahat=1-\tfrac1{24}p_1+\tfrac1{5760}(-4p_2+7p_1^2)+\cdots,\label{A:eq:ahatexp}\\
+\Lcl=1+\tfrac13p_1+\tfrac1{45}(7p_2-p_1^2)+\cdots .\label{A:eq:Lexp}
+\end{gather}
+
+\begin{prop}[複素ベクトル束の実化]\label{A:prop:realif}\tP\
+$V$ を階数 $m$ の Hermite ベクトル束、$\nabla$ を計量接続、$V_\R$ をその実化（$\nabla$ は $V_\R$ の計量接続でもある）とする。$V$ の Chern 根を $x_j$ とすると、$V_\R$ の Pontryagin 根は $x_j$ にとれる。すなわち、形式として
+\[
+p_1(V_\R)=c_1^2-2c_2,\qquad\Ahat(V_\R)=\prod_j\frac{x_j/2}{\sinh(x_j/2)},\qquad\Td(V)=e^{c_1(V)/2}\,\Ahat(V_\R).
+\]
+\end{prop}
+\begin{proof}
+$\mathfrak u(m)$（歪 Hermite 行列 $B$）を $\mathfrak{so}(2m)$ に、$\C^m=\R^{2m}$（実の基底 $e_{2k-1}$、$e_{2k}=ie_{2k-1}$。$x_k$、$y_k$ は以下で Chern 根・Pontryagin 根に使うので、座標には使わない）で埋め込んだものを $B_\R$ と書く。各式の両辺（の各次数）は実ベクトル空間 $\mathfrak u(m)$ 上の多項式で、$g\in\U(m)$ による共役で不変（$(gBg^{-1})_\R=g_\R B_\R g_\R^{-1}$、$g_\R\in\SO(2m)$）。歪 Hermite 行列はユニタリ行列で対角化できるので、$B=\operatorname{diag}(i\beta_1,\dots,i\beta_m)$（$\beta_k\in\R$）で確かめればよい（$\mathfrak u(m)$ 上で $0$ の多項式は係数が $0$ なので、成分を可換代数の元に置き換えた曲率についても成り立つ）。このとき $\frac i{2\pi}B$ の固有値（Chern 根）は $x_k=-\frac{\beta_k}{2\pi}$。$B_\R$ は $e_{2k-1}\mapsto\beta_ke_{2k}$、$e_{2k}\mapsto-\beta_ke_{2k-1}$ で、$\operatorname{blk}(\beta_1,\dots,\beta_m)$ なので、\eqref{A:eq:ydef} により Pontryagin 根は $y_k=-\frac{\beta_k}{2\pi}=x_k$。最後の式は根ごとの恒等式
+\[
+\frac{x}{1-e^{-x}}=\frac{x\,e^{x/2}}{e^{x/2}-e^{-x/2}}=e^{x/2}\cdot\frac{x/2}{\sinh(x/2)}
+\]
+の積で、$\prod_je^{x_j/2}=e^{c_1/2}$。$p_1=\sum x_j^2=(\sum x_j)^2-2\sum_{j<k}x_jx_k$。
+\end{proof}
+
+\subsection{Euler 形式}\label{A:ss:euler}
+$V$ を $n=2m$ 次元の向きづけられた Euclid 空間、$(e_i)$ を正の向きの正規直交基底、$(e^i)$ をその双対基底とする。歪対称行列 $A=(A_{ij})$（成分は可換 $\Q$ 代数の元）に対して $\omega_A:=\frac12\sum_{i,j}A_{ij}\,e^i\wedge e^j$ とおき、
+\[
+\frac1{m!}\,\omega_A^{\wedge m}=\Pf(A)\,e^1\wedge\cdots\wedge e^n
+\]
+で \emph{Pfaffian} $\Pf(A)$ を定める（成分の $m$ 次斉次多項式）。正規直交基底なので添字の上下は区別しない。
+
+\begin{prop}[Pfaffian の性質]\label{A:prop:pf}\tP\
+(a) $\Pf(\operatorname{blk}(a_1,\dots,a_m))=\prod_j(-a_j)$。とくに $\Pf\begin{psmallmatrix}0&b\\-b&0\end{psmallmatrix}=b$。
+(b) $g\in\mathrm O(n)$ について $\Pf(gAg^{\mathsf T})=\det(g)\Pf(A)$。とくに $\Pf$ は $\SO(n)$ 不変。
+(c) $\Pf(A)^2=\det A$。
+\end{prop}
+\begin{proof}
+(a) $\operatorname{blk}(a)$ では $A_{2j-1,2j}=-a_j$、$A_{2j,2j-1}=a_j$ なので $\omega_A=\sum_j(-a_j)\,e^{2j-1}\wedge e^{2j}$。2 形式 $\theta_j:=e^{2j-1}\wedge e^{2j}$ は互いに可換で $\theta_j\wedge\theta_j=0$ なので、$\omega_A^m=m!\prod_j(-a_j)\,\theta_1\wedge\cdots\wedge\theta_m$、$\theta_1\wedge\cdots\wedge\theta_m=e^1\wedge\cdots\wedge e^n$。
+(b) $(gAg^{\mathsf T})_{kl}=\sum_{i,j}g_{ki}A_{ij}g_{lj}$ なので
+\[
+\omega_{gAg^{\mathsf T}}=\frac12\sum_{i,j}A_{ij}\,f^i\wedge f^j,\qquad f^i:=\sum_kg_{ki}e^k .
+\]
+右辺は $\omega_A$ の式の $e^i$ を $f^i$ に置き換えたものなので、$m$ 乗すると $\frac1{m!}\omega_{gAg^{\mathsf T}}^{\wedge m}=\Pf(A)\,f^1\wedge\cdots\wedge f^n$。$f^1\wedge\cdots\wedge f^n=\det(g)\,e^1\wedge\cdots\wedge e^n$ から主張が出る。
+(c) 両辺は $\SO(n)$ 不変な多項式（(b) と $\det(gAg^{\mathsf T})=\det A$）で、$\operatorname{blk}(a)$ では (a) より $\Pf^2=\prod a_j^2=\det$。系~\ref{A:cor:splitso} による。
+\end{proof}
+
+\begin{defn}[Euler 形式]\label{A:def:euler}
+向きづけられた階数 $2m$ の実ベクトル束 $E$ の計量接続 $\nabla$ について、正の向きの正規直交枠での曲率行列 $\Omega$ を使って
+\[
+e(E,\nabla):=\Pf\Bigl(\frac1{2\pi}\Omega\Bigr)\in\Om^{2m}(M).
+\]
+命題~\ref{A:prop:pf}(b) により正の向きの正規直交枠のとり方によらない。ブロック対角では、\eqref{A:eq:ydef} と命題~\ref{A:prop:pf}(a) により $e=\prod_jy_j$。
+\end{defn}
+
+\begin{prop}[Euler 形式の性質]\label{A:prop:euler}\tP\
+(a) $e(E,\nabla)^2=p_m(E,\nabla)$。(b) 向きを逆にすると $e$ は符号を変える。(c) Hermite ベクトル束 $V$（階数 $m$）の実化を複素構造の向きで向きづけると、$e(V_\R,\nabla)=c_m(V,\nabla)$。(d) 向きづけられた曲面 $\Sigma$ では $e(T\Sigma,\nabla^{\mathrm{LC}})=\frac1{2\pi}K\,\vol_g$。
+\end{prop}
+\begin{proof}
+(a) 命題~\ref{A:prop:pf}(c) と、$\det(\frac1{2\pi}\Omega)$ が $\det(I+\frac1{2\pi}\Omega)$ の最高次部分であること。(b) 命題~\ref{A:prop:pf}(b) で $\det g=-1$。(c) 両辺は $\mathfrak u(m)$ 上の $\U(m)$ 共役で不変な多項式なので（左辺は命題~\ref{A:prop:pf}(b)。$g_\R\in\SO(2m)$）、命題~\ref{A:prop:realif} の証明と同じく $B=\operatorname{diag}(i\beta_k)$ で比べればよい。Chern 根は $x_k=-\frac{\beta_k}{2\pi}$、$c_m=\prod x_k$。実の正規直交基底 $(e_1,ie_1,e_2,ie_2,\dots)$ は複素構造の向きで正で、$B_\R=\operatorname{blk}(\beta)$ なので $\Pf(\frac1{2\pi}B_\R)=\prod(-\frac{\beta_k}{2\pi})=\prod x_k$。(d) 基礎1 式 (31) により正の向きの正規直交枠で $\Omega^1{}_2=K\,\theta^1\wedge\theta^2$ なので、$\Pf(\frac1{2\pi}\Omega)=\frac1{2\pi}\Omega_{12}=\frac1{2\pi}K\,\vol_g$。これは基礎1 §10.4 の $c_1(T\Sigma)$ と一致し、(c) の $m=1$ の確認にもなる。
+\end{proof}
+
+\subsection{計算：$\CP^n$、曲面、K3}\label{A:ss:calc}
+\paragraph{$\CP^n$。}$h:=c_1(\cO(1))\in H^2(\CP^n)$ とする。$H^\bullet(\CP^n;\R)=\R[h]/(h^{n+1})$、$\int_{\CP^n}h^n=1$ である\tC（$h^n$ は $n$ 枚の超平面の交わり、すなわち 1 点の双対。$n=1$ は基礎2 定理 6.10）。Euler 列（基礎2 注意 5.10）$0\to\underline\C\to\cO(1)^{\oplus(n+1)}\to T^{1,0}\CP^n\to0$ と命題~\ref{A:prop:chtdprop}(c) から
+\[
+c(\CP^n)=(1+h)^{n+1},\qquad\Td(\CP^n)=\Bigl(\frac{h}{1-e^{-h}}\Bigr)^{n+1},\qquad p(\CP^n)=(1+h^2)^{n+1}
+\]
+（最後は $T\CP^n\oplus\underline\R^2\cong\cO(1)^{\oplus(n+1)}_\R$ と命題~\ref{A:prop:realif}）。$\ch(\cO(k))=e^{kh}$。
+
+\begin{prop}[$\CP^n$ の特性数]\label{A:prop:cpn}\tP\
+(a) $\int_{\CP^n}c_n=n+1$。(b) $\int_{\CP^n}\Td(\CP^n)=1$、より一般に
+\[
+\int_{\CP^n}\ch(\cO(k))\Td(\CP^n)=\binom{n+k}{n}:=\frac{(k+1)(k+2)\cdots(k+n)}{n!}\qquad(k\in\Z).
+\]
+(c) $\int_{\CP^{2k}}\Lcl(\CP^{2k})=1$。(d) $\int_{\CP^2}\Ahat(\CP^2)=-\frac18$。
+\end{prop}
+\begin{proof}
+(a) $(1+h)^{n+1}$ の $h^n$ の係数。(b) 求める値は $e^{kh}(\frac h{1-e^{-h}})^{n+1}$ の $h^n$ の係数、すなわち下の左辺の留数である。$u=1-e^{-h}$ と置換すると $\dd h=\frac{\dd u}{1-u}$、$e^{kh}=(1-u)^{-k}$ なので
+\[
+\operatorname*{Res}_{h=0}\frac{e^{kh}}{(1-e^{-h})^{n+1}}\,\dd h=\operatorname*{Res}_{u=0}\frac{(1-u)^{-k-1}}{u^{n+1}}\,\dd u ,
+\]
+すなわち $(1-u)^{-k-1}$ の $u^n$ の係数 $\binom{n+k}{n}$ である（$u$ は $h$ の 1 次の項から始まるので留数は変わらない）。(c) 同様に $(\frac h{\tanh h})^{2k+1}$ の $h^{2k}$ の係数は $\operatorname{Res}(\tanh h)^{-2k-1}\dd h$ で、$u=\tanh h$、$\dd h=\frac{\dd u}{1-u^2}$ により $(1-u^2)^{-1}$ の $u^{2k}$ の係数 $1$。(d) $p_1(\CP^2)=3h^2$、\eqref{A:eq:ahatexp} から $\int\Ahat=-\frac3{24}=-\frac18$。
+\end{proof}
+(b) の右辺は §4 で $\chi(\CP^n,\cO(k))$ に等しいことが分かる。$k\ge0$ なら $\binom{n+k}n$ は $n+1$ 変数の $k$ 次斉次多項式の次元で、基礎2 §5.5 の $H^0(\CP^n,\cO(k))$ と一致する。(d) の値が整数でないことは、§4 で $\CP^2$ がスピン多様体でないことの証明になる。
+
+\paragraph{曲面（実 2 次元）。}種数 $g$ の向きづけられた閉曲面 $\Sigma$ では $\int_\Sigma e(T\Sigma)=\chi(\Sigma)=2-2g$。Riemann 面とみれば $c_1(T^{1,0}\Sigma)=e(T\Sigma)$（命題~\ref{A:prop:euler}(c)）なので $\int_\Sigma\Td(\Sigma)=\frac12\int c_1=1-g$。$\Ahat$、$\Lcl$ は次数 4 から始まるので 2 次元では $1$。
+
+\paragraph{複素曲面と K3。}$X\subset\CP^3$ を $d$ 次の滑らかな超曲面とする。法束は $\cO(d)|_X$（基礎2 命題 5.11）なので、$T^{1,0}X\oplus\cO(d)|_X$ は $T^{1,0}\CP^3|_X$ と同じ Chern 類をもち（完全列 $0\to TX\to T\CP^3|_X\to N\to0$ と命題~\ref{A:prop:chtdprop}(c) の Chern 類版）、
+\[
+c(X)=\frac{(1+h)^4}{1+dh}\Big|_X,\qquad c_1(X)=(4-d)h,\qquad c_2(X)=(d^2-4d+6)h^2 ,
+\]
+$\int_Xh^2=d$（$X$ と一般の直線の交点の数）\tC。$d=4$ のとき $c_1(X)=0$ で、これを \emph{K3 曲面}という（基礎4 問 26 で Hodge 数 $h^{1,1}=20$ を使った曲面）。
+
+\begin{prop}[K3 曲面の特性数]\label{A:prop:K3}\tP\
+K3 曲面 $X$ では $c_1=0$ で
+\[
+\int_Xc_2=24,\qquad\int_Xp_1=-48,\qquad\int_X\Td(X)=2,\qquad\int_X\Lcl(X)=-16,\qquad\int_X\Ahat(X)=2 .
+\]
+\end{prop}
+\begin{proof}
+$\int c_2=6\cdot4=24$。命題~\ref{A:prop:realif} により $p_1=c_1^2-2c_2$ で $\int p_1=-48$。\eqref{A:eq:tdexp} の 2 次の部分 $\frac1{12}(c_1^2+c_2)$ から $\int\Td=2$。\eqref{A:eq:Lexp}、\eqref{A:eq:ahatexp} の 4 次の部分から $\int\Lcl=-\frac{48}3=-16$、$\int\Ahat=\frac{48}{24}=2$。
+\end{proof}
+§4 で、$\int c_2=24$ は Euler 標数、$\int\Lcl=-16$ は符号数、$\int\Td=2$ は $\chi(X,\cO)=1-0+1$、$\int\Ahat=2$ は Dirac 作用素の指数であることを見る。同じ計算を $d=1,2,3$ で行うと表~\ref{A:tab:surf} になる（$d=1$ は $\CP^2$、$d=2$ は $\CP^1\times\CP^1$、$d=3$ は 3 次曲面。問~\ref{pr:A_K3}）。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$X_d\subset\CP^3$ & $\int c_1^2$ & $\int c_2$ & $\int p_1$ & $\int\Td$ & $\int\Lcl$ & $\int\Ahat$ \\
+\midrule
+$d=1$（$\CP^2$） & $9$ & $3$ & $3$ & $1$ & $1$ & $-\frac18$ \\
+$d=2$（$\CP^1\times\CP^1$） & $8$ & $4$ & $0$ & $1$ & $0$ & $0$ \\
+$d=3$（3 次曲面） & $3$ & $9$ & $-15$ & $1$ & $-5$ & $\frac58$ \\
+$d=4$（K3） & $0$ & $24$ & $-48$ & $2$ & $-16$ & $2$ \\
+\bottomrule
+\end{tabular}
+\caption{$\CP^3$ の $d$ 次曲面の特性数。$\int c_1^2=d(4-d)^2$、$\int c_2=d(d^2-4d+6)$、$\int\Lcl=-\frac{d(d^2-4)}3$、$\int\Ahat=\frac{d(d^2-4)}{24}$。}
+\label{A:tab:surf}
+\end{table}
+
+\paragraph{各点の形式として。}ここまでの類はすべて、接続を選べば曲率の形式として各点で定義される（定義~\ref{A:def:chtd}、\ref{A:def:mult}、\ref{A:def:euler}）。§4 の主定理の右辺 $\Ahat(M)\ch(E/S)$ もそのような形式で、§6 の局所指数定理は、熱核の $t\to0$ の極限から\emph{この形式そのもの}が各点で現れることを示す。
+
+\subsection*{§2 のつまずきやすい点}
+\begin{itemize}
+\item \emph{Chern 根は固有値ではない。}$\frac i{2\pi}F$ は形式を成分にもつ行列で、固有値をもたない。根の対称式だけが意味をもち、分解原理（命題~\ref{A:prop:splitgl}、系~\ref{A:cor:splitso}）がその計算を正当化する。
+\item \emph{$\Lcl$ の生成関数。}本書は $\frac{x}{\tanh x}$。$\frac{x}{\tanh(x/2)}$ を使う本もあり、$4k$ 次の部分で $2^{2k}$ 倍ずれる（$\frac x{\tanh(x/2)}=2\cdot\frac{x/2}{\tanh(x/2)}$）。\eqref{A:eq:Lexp} の $\frac13p_1$ で照合するとよい。
+\item \emph{Euler 類は向きが要る。}$e(E)$ は向きを逆にすると符号が変わる。$p_k$、$\Ahat$、$\Lcl$ は向きによらない（ただし積分 $\int_M$ は $M$ の向きによる）。
+\item \emph{実化の Pontryagin 根。}複素ベクトル束の実化では Pontryagin 根を Chern 根 $x_j$ にとれる。これを使うと複素多様体の $\Ahat$、$\Lcl$ が Chern 類で計算できる（命題~\ref{A:prop:realif}）。
+\end{itemize}
+
+\Needspace*{7\baselineskip}
+\begin{keybox}{§2 の要点}
+\small
+\begin{itemize}[before=\raggedright,itemsep=1pt,topsep=2pt]
+\item 分解原理：不変多項式は（ブロック）対角行列上で決まる。$P(\frac i{2\pi}F)$ の類は接続によらない。
+\item $\ch=\sum e^{x_j}$（加法的・乗法的）、$\Td=\prod\frac{x_j}{1-e^{-x_j}}=1+\frac{c_1}2+\frac{c_1^2+c_2}{12}+\frac{c_1c_2}{24}+\cdots$。
+\item 実ベクトル束：$p(E)=\det(I+\frac1{2\pi}\Omega)=\prod(1+y_j^2)$、$\Ahat=1-\frac{p_1}{24}+\cdots$、$\Lcl=1+\frac{p_1}3+\cdots$、$e=\Pf(\frac1{2\pi}\Omega)=\prod y_j$（$y_j=-\frac{a_j}{2\pi}$）。
+\item 複素 $V$：$p_1(V_\R)=c_1^2-2c_2$、$e(V_\R)=c_{\mathrm{top}}$、$\Td(V)=e^{c_1/2}\Ahat(V_\R)$。
+\item $\CP^n$：$c=(1+h)^{n+1}$、$\int\ch(\cO(k))\Td=\binom{n+k}n$、$\int_{\CP^2}\Ahat=-\frac18$。K3：$c_2=24$、$p_1=-48$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§2 の問題}
+\begin{probl}{★基本}{A_todd}
+(a) $\frac{x}{1-e^{-x}}=1+\frac x2+\frac{x^2}{12}+O(x^4)$（$x^3$ の係数は $0$）を確かめ、Chern 根 $x_1,x_2,\dots$ で $\prod_j\frac{x_j}{1-e^{-x_j}}$ の 1 次・2 次の部分が $\frac12c_1$、$\frac1{12}(c_1^2+c_2)$ であることを示せ。
+(b) $\CP^2$ で $\Td(\CP^2)=1+\frac32h+h^2$ を確かめ、$\int_{\CP^2}\ch(\cO(k))\Td(\CP^2)=\frac{(k+1)(k+2)}2$ を直接計算せよ。
+(c) $\frac{x/2}{\sinh(x/2)}=1-\frac{x^2}{24}+O(x^4)$ を使い、複素曲面について $\Td_2=\frac1{12}(c_1^2+c_2)$ と $\bigl[e^{c_1/2}\Ahat\bigr]_2=\frac18c_1^2-\frac1{24}p_1$ が一致することを、$p_1=c_1^2-2c_2$ から確かめよ（命題~\ref{A:prop:realif} の 4 次の部分）。
+\end{probl}
+
+\begin{probl}{標準}{A_K3}
+$X_d\subset\CP^3$ を $d$ 次の滑らかな曲面とする。
+(a) $c(X_d)=(1+h)^4(1+dh)^{-1}$ を $h^2$ まで展開し、$\int c_1^2=d(4-d)^2$、$\int c_2=d(d^2-4d+6)$ を示せ。
+(b) $\int p_1$、$\int\Lcl$、$\int\Td$、$\int\Ahat$ を $d$ の式で書き、表~\ref{A:tab:surf} の $d=3$ の行を確かめよ。
+(c) $d=3$ の値 $\int c_2=9$、$\int\Lcl=-5$ は、3 次曲面が $\CP^2$ を 6 点で爆発させたものであること（各爆発で Euler 標数が 1 増え、交叉形式に $(-1)$ が 1 つ加わる\tC）と合うことを確かめよ。
+(d) 命題~\ref{A:prop:euler}(c) を、$V$ が直線束 $L$ の場合に確かめよ：$L$ に Hermite 計量と計量接続をとり、局所ユニタリ枠 $s$ で $\nabla s=\theta s$（$\theta$ は純虚数値）と書く。実の正規直交枠 $(s,is)$ での $\Omega$ を $\dd\theta$ で書き、$\Pf(\frac1{2\pi}\Omega)=\frac i{2\pi}\dd\theta=c_1(L,\nabla)$ を示せ。
+\end{probl}
+
+\begin{probl}{発展}{A_residue}
+(a) 命題~\ref{A:prop:cpn}(b) の留数の議論で、$k\ge0$ と $k<0$ の両方で答えが $\frac{(k+1)\cdots(k+n)}{n!}$ になることを確かめ、$-n\le k\le-1$ では $0$ であることを示せ。
+(b) $p(\CP^3)=(1+h^2)^4$ から $\Ahat(\CP^3)=1-\frac16h^2$ を示し、$\int_{\CP^3}e^{kh}\Ahat(\CP^3)=\frac{k(k^2-1)}6$ を導け。
+(c) (b) の値が (a) の \mbox{$\int_{\CP^3}\ch(\cO(k-2))\Td(\CP^3)$} に等しいことを、命題~\ref{A:prop:realif}（$\Td=e^{c_1/2}\Ahat$、$c_1(\CP^3)=4h$）から説明せよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Clifford 代数・スピノル・Dirac 型作用素}\label{A:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item Clifford 代数 $\Cl(V)$ は $v\cdot v=-|v|^2$ で生成され、$\dim\Cl(V)=2^n$。$n=2m$ では複素化が $2^m$ 次元の\emph{スピノル表現} $S$ の自己準同型環 $\End(S)$ に同型で、$S=S^+\oplus S^-$ はカイラリティ $\Gamma=i^mc_1\cdots c_{2m}$ の固有空間。超トレースは最高次の元しか拾わない：$\str_S(c_1\cdots c_n)=(-2i)^m$。
+\item \emph{Clifford 加群} $E$ と \emph{Clifford 接続}から \emph{Dirac 型作用素} $D=\sum_ic_i\nabla_{e_i}$ が作られる。各点で $E\cong S\otimes W$、$W=\Hom_{\Cl}(S,E)$。曲率から Riemann 曲率の持ち上げを引いた \emph{相対曲率} $F^{E/S}$ は Clifford 作用と可換で、$\ch(E/S)=\str_{E/S}\exp(\frac i{2\pi}F^{E/S})$ を定める。
+\item 一般化された Lichnerowicz の公式 $D^2=\nabla^*\nabla+\frac{\scal}4+c(F^{E/S})$。
+\item 例：外積代数（$\dd+\dstar$）、スピノル束（Dirac 作用素）、Kähler 多様体の $\Lambda^{0,\bullet}\otimes V$（$\sqrt2(\dbar_V+\dbs_V)$）。それぞれの $F^{E/S}$ を計算する。
+\end{enumerate}
+\end{goalbox}
+
+この節の代数的な部分（§\ref{A:ss:clifford}--§\ref{A:ss:spinlift}）は各点の線形代数で、すべて証明する。正規直交基底 $e_i$ の添字は上下を区別せず、和は $\sum$ で明記する。$c_i:=c(e_i)$、多重添字 $I=\{i_1<\dots<i_k\}\subset[n]:=\{1,\dots,n\}$ について $c_I:=c_{i_1}\cdots c_{i_k}$（$c_\emptyset=1$）と書く。
+
+\subsection{Clifford 代数}\label{A:ss:clifford}
+\begin{defn}[Clifford 代数]\label{A:def:clifford}
+$V$ を内積 $\langle\,,\rangle$ をもつ $n$ 次元の実ベクトル空間とする。テンソル代数 $T(V)$ を $v\otimes v+|v|^2$（$v\in V$）の生成する両側イデアルで割った代数を $\Cl(V)$ と書く。$V\to\Cl(V)$ は単射（下の命題）で、$v\cdot v=-|v|^2$。複素化を $\C\mathrm{l}(V):=\Cl(V)\otimes_\R\C$ と書く。
+\end{defn}
+\emph{普遍性}：単位的な結合代数 $\mathcal A$ と線形写像 $\phi:V\to\mathcal A$ で $\phi(v)^2=-|v|^2$ をみたすものは、代数の準同型 $\Cl(V)\to\mathcal A$ に一意に延びる（$T(V)\to\mathcal A$ がイデアルを $0$ に写すから）。$v+w$ に関係式を使うと
+\begin{equation}\label{A:eq:cliffrel}
+vw+wv=-2\langle v,w\rangle,\qquad e_ie_j+e_je_i=-2\delta_{ij}.
+\end{equation}
+
+\paragraph{外積代数への作用。}$v\in V$ を内積で $V^*$ の元とみて、$\Lambda V^*$（$V$ と同一視して $\Lambda V$ とも書く）の上に
+\[
+\ext_v:=v\wedge,\qquad\iota_v:=\text{内部積},\qquad c(v):=\ext_v-\iota_v,\qquad\hat c(v):=\ext_v+\iota_v
+\]
+を定める。$\iota_v$ は反微分で $\iota_v(w)=\langle w,v\rangle$ なので（基礎4 式 (9) と同じ計算）
+\[
+\ext_v\iota_w+\iota_w\ext_v=\langle v,w\rangle,\qquad\ext_v\ext_w+\ext_w\ext_v=0,\qquad\iota_v\iota_w+\iota_w\iota_v=0 .
+\]
+これから
+\begin{equation}\label{A:eq:cchat}
+c(v)c(w)+c(w)c(v)=-2\langle v,w\rangle,\qquad\hat c(v)\hat c(w)+\hat c(w)\hat c(v)=2\langle v,w\rangle,\qquad c(v)\hat c(w)+\hat c(w)c(v)=0 .
+\end{equation}
+（たとえば $c(v)\hat c(w)+\hat c(w)c(v)=(\ext_v\iota_w+\iota_w\ext_v)-(\iota_v\ext_w+\ext_w\iota_v)=\langle v,w\rangle-\langle w,v\rangle=0$。）普遍性により $c$ は $\Cl(V)$ の $\Lambda V$ への作用に延びる。
+
+\begin{prop}[基底と記号写像]\label{A:prop:cliffbasis}\tP\
+(a) $e_I$（$I\subset[n]$）は $\Cl(V)$ の基底で、$\dim\Cl(V)=2^n$。
+(b) $\sigma:\Cl(V)\to\Lambda V$、$\sigma(a):=c(a)1$ は線形同型で、$\sigma(e_I)=e_{i_1}\wedge\cdots\wedge e_{i_k}$。
+(c) 互いに直交するベクトル $v_1,\dots,v_k$ について $\sigma(v_1\cdots v_k)=v_1\wedge\cdots\wedge v_k$。
+\end{prop}
+\begin{proof}
+(c) $k$ についての帰納法。$v_2\wedge\cdots\wedge v_k$ に $c(v_1)=\ext_{v_1}-\iota_{v_1}$ を作用させると、$\iota_{v_1}(v_2\wedge\cdots\wedge v_k)=\sum_{l\ge2}\pm\langle v_l,v_1\rangle(\cdots)=0$ なので $v_1\wedge v_2\wedge\cdots\wedge v_k$。
+(b) $\sigma(e_I)$ は (c) から。$e_{i_1}\wedge\cdots\wedge e_{i_k}$ は $\Lambda V$ の基底なので、$\sigma$ は全射。
+(a) 関係式 \eqref{A:eq:cliffrel} により、$V$ の元の積は、隣り合う $e_i$ の入れ替え（符号 $-1$）と $e_ie_i=-1$ で、$e_I$ の 1 次結合に直せる。よって $e_I$ は $\Cl(V)$ を張る。(b) の像 $\sigma(e_I)$ が 1 次独立なので $e_I$ も 1 次独立。
+\end{proof}
+$\sigma$ を\emph{記号写像}という（§6 で使う）。$\Cl(V)=\Cl^0\oplus\Cl^1$ を $|I|$ の偶奇で分け、$\Z/2$ 次数をつける（関係式は偶数次なので well-defined）。
+
+\begin{lem}[交換子]\label{A:lem:comm}\tP\
+$[c_ic_j,c_k]=2\delta_{ik}c_j-2\delta_{jk}c_i$。$i\ne j$ なら $(c_ic_j)^2=-1$。
+\end{lem}
+\begin{proof}
+\eqref{A:eq:cliffrel} を 2 回使う：$c_ic_jc_k=c_i(-c_kc_j-2\delta_{jk})=(c_kc_i+2\delta_{ik})c_j-2\delta_{jk}c_i$。$i\ne j$ では $c_ic_jc_ic_j=-c_ic_ic_jc_j=-1$。
+\end{proof}
+
+\begin{ex}[低次元]\label{A:ex:lowcliff}
+(1) $n=1$：$\Cl(\R)=\R[e_1]/(e_1^2+1)\cong\C$。
+(2) $n=2$：基底 $1,e_1,e_2,e_1e_2$、$(e_1e_2)^2=-1$ で、$e_1\mapsto\mathbf i$、$e_2\mapsto\mathbf j$、$e_1e_2\mapsto\mathbf k$ により $\Cl(\R^2)\cong\mathbb H$（四元数）。複素化は $M_2(\C)$ で、
+\begin{equation}\label{A:eq:cl2}
+c_1=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad c_2=\begin{pmatrix}0&i\\i&0\end{pmatrix}
+\end{equation}
+が $c_1^2=c_2^2=-I$、$c_1c_2=-c_2c_1$ をみたす。$v=ae_1+be_2$ の作用は $c(v)=\begin{psmallmatrix}0&-\bar z\\z&0\end{psmallmatrix}$（$z=a+ib$）。
+(3) $n=3$：Pauli 行列 $\sigma_1=\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$、$\sigma_2=\begin{psmallmatrix}0&-i\\i&0\end{psmallmatrix}$、$\sigma_3=\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$（この例だけの記号で、符号数 $\sigma(M)$・記号写像 $\sigma$ とは別）は $\sigma_j\sigma_k+\sigma_k\sigma_j=2\delta_{jk}$ をみたすので、$c_j=-i\sigma_j$ が $\C\mathrm{l}(\R^3)$ の 2 次元の表現を与え、$c_1c_2c_3=-I$。
+(4) $n=4$：$q(e_j)=-i\sigma_j$（$j=1,2,3$）、$q(e_4)=I$ とおくと $q(v)^*q(v)=q(v)q(v)^*=|v|^2I$ で、$c(v)=\begin{psmallmatrix}0&-q(v)^*\\q(v)&0\end{psmallmatrix}$ は $c(v)^2=-|v|^2$ をみたす（問~\ref{pr:A_cliff}）。
+\end{ex}
+
+\subsection{スピノル表現とカイラリティ}\label{A:ss:spinor}
+$n=2m$ とし、$V$ に内積と両立する複素構造 $J$（$J^2=-1$、$\langle Jv,Jw\rangle=\langle v,w\rangle$）を一つ固定する。正規直交基底を $e_{2k}=Je_{2k-1}$ となるようにとり、$f_k:=e_{2k-1}$ とすると、$(V,J)$ は $\C^m$ で $f_1,\dots,f_m$ は複素基底。$h(v,w):=\langle v,w\rangle+i\langle v,Jw\rangle$ は第1成分で複素線形な Hermite 内積で、$f_k$ はその正規直交基底である。
+
+\begin{defn}[スピノル表現（Fock 模型）]\label{A:def:fock}
+$S:=\Lambda_\C(V,J)$（複素ベクトル空間 $(V,J)$ の外積代数、次元 $2^m$）に $h$ から決まる Hermite 内積を入れる。$v\in V$ について $\ext_v:=v\wedge$（$v$ について複素線形）、$\ext_v^*$ をその随伴（$v$ について共役線形）とし、
+\[
+c(v):=\ext_v-\ext_v^*\qquad(v\in V)
+\]
+とおく。$\ext_k:=\ext_{f_k}$ と書く。
+\end{defn}
+$\ext_w^*$ は反微分で $\ext_w^*(u)=h(u,w)$（$u\in V$）なので、$\ext_v\ext_w^*+\ext_w^*\ext_v=h(v,w)$、$\ext_v^2=(\ext_v^*)^2=0$。よって $c(v)^2=-(\ext_v\ext_v^*+\ext_v^*\ext_v)=-|v|^2$ で、普遍性から $\C\mathrm{l}(V)$ が $S$ に作用する。$c(v)^*=-c(v)$（歪 Hermite）。基底では
+\begin{equation}\label{A:eq:fock}
+c(e_{2k-1})=\ext_k-\ext_k^*,\qquad c(e_{2k})=c(if_k)=i(\ext_k+\ext_k^*),
+\end{equation}
+逆に $\ext_k=\frac12\bigl(c(e_{2k-1})-ic(e_{2k})\bigr)$、$\ext_k^*=-\frac12\bigl(c(e_{2k-1})+ic(e_{2k})\bigr)$。$m=1$、基底 $(1,f_1)$ では \eqref{A:eq:cl2} になる。
+
+\begin{thm}[$\C\mathrm{l}_{2m}\cong\End(S)$]\label{A:thm:clend}\tP\
+$c:\C\mathrm{l}(V)\to\End_\C(S)$ は代数の同型である。とくに $S$ は既約で、$\End_{\Cl}(S)=\C$。
+\end{thm}
+\begin{proof}
+両辺の次元はどちらも $2^{2m}$（命題~\ref{A:prop:cliffbasis}(a)）なので、全射を示せばよい。像は $\ext_k$、$\ext_k^*$ を含む（上の式）。$S$ の基底 $f_J:=f_{j_1}\wedge\cdots\wedge f_{j_p}$（$J=\{j_1<\dots<j_p\}$）について、$\ext_k^*\ext_kf_J=f_J-\ext_k\ext_k^*f_J$ は $k\notin J$ なら $f_J$（$\ext_k^*f_J=0$）、$k\in J$ なら $0$（$\ext_kf_J=0$）。よって $P_0:=\prod_k\ext_k^*\ext_k$ は $\C f_\emptyset=\C1$ への射影である。$\ext_J:=\ext_{j_1}\cdots\ext_{j_p}$ とおくと、$\ext_J^*f_L$ は $J\subset L$ のとき $\pm f_{L\setminus J}$、そうでないとき $0$ なので、$\ext_JP_0\ext_K^*$ は $f_K$ を $\pm f_J$ に、ほかの基底を $0$ に写す。これらは $\End(S)$ の基底（行列単位の $\pm1$ 倍）だから、像は $\End(S)$ 全体。$\End_{\Cl}(S)$ は $\End(S)$ の中心で、$\C$。
+\end{proof}
+
+\begin{lem}[Clifford 加群の構造]\label{A:lem:module}\tP\
+$E$ を有限次元の $\C\mathrm{l}(V)$ 加群、$W:=\Hom_{\Cl}(S,E)$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item 評価写像 $\mathrm{ev}:S\otimes W\to E$、$s\otimes\varphi\mapsto\varphi(s)$ は $\Cl$ 加群の同型（$\Cl$ は $S$ の因子に作用）。
+\item $\End_{\Cl}(E)=1\otimes\End(W)$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$S$ の基底 $s_1,\dots,s_N$ と、定理~\ref{A:thm:clend} で $\End(S)$ の行列単位 $E_{ab}$（$s_b\mapsto s_a$）に対応する $\epsilon_{ab}\in\C\mathrm{l}(V)$ をとる。$\epsilon_{ab}\epsilon_{cd}=\delta_{bc}\epsilon_{ad}$、$\sum_a\epsilon_{aa}=1$。
+(a) $u\in\epsilon_{11}E$ に対し $\varphi_u(s_a):=\epsilon_{a1}u$ で線形写像 $\varphi_u:S\to E$ を定める。$X\in\C\mathrm{l}$ を行列 $(X_{ab})$ と書くと $\varphi_u(Xs_b)=\sum_aX_{ab}\epsilon_{a1}u$、$X\varphi_u(s_b)=X\epsilon_{b1}u=\sum_aX_{ab}\epsilon_{a1}u$（$X=\sum X_{ac}\epsilon_{ac}$）なので $\varphi_u\in W$。逆に $\varphi\in W$ なら $u:=\varphi(s_1)=\varphi(\epsilon_{11}s_1)=\epsilon_{11}\varphi(s_1)\in\epsilon_{11}E$ で $\varphi=\varphi_u$。よって $W\cong\epsilon_{11}E$。$\mathrm{ev}$ は Cl 線形で、$x\in E$ について $x=\sum_a\epsilon_{aa}x=\sum_a\epsilon_{a1}(\epsilon_{1a}x)=\mathrm{ev}\bigl(\sum_as_a\otimes\varphi_{\epsilon_{1a}x}\bigr)$ なので全射。$\epsilon_{1a}:\epsilon_{aa}E\to\epsilon_{11}E$ は同型（逆は $\epsilon_{a1}$）なので $\dim E=\sum_a\dim\epsilon_{aa}E=N\dim W$。よって同型。
+(b) $T\in\End_{\Cl}(S\otimes W)$ を $S$ の基底についてのブロック行列 $(T_{ab})$（$T_{ab}\in\End W$）と書く。$E_{cd}\otimes1$ と可換であることから $T_{ac}\delta_{db}=\delta_{ac}T_{db}$、すなわち $T_{ab}=\delta_{ab}T_{11}$。よって $T=1\otimes T_{11}$。
+\end{proof}
+
+\begin{defn}[カイラリティ・半スピノル]\label{A:def:chirality}
+$V$ に向きを固定し、正の向きの正規直交基底で $\Gamma:=i^m\,e_1e_2\cdots e_{2m}\in\C\mathrm{l}(V)$ とおく。$\C\mathrm{l}(V)$ 加群 $E$ の上で $c(\Gamma)$ も $\Gamma$ と書く。$S^\pm:=\{\psi\in S:\Gamma\psi=\pm\psi\}$。
+\end{defn}
+
+\begin{prop}[カイラリティの性質]\label{A:prop:chirality}\tP\
+(a) $\Gamma$ は正の向きの正規直交基底のとり方によらない。
+(b) $\Gamma^2=1$、$\Gamma v=-v\,\Gamma$（$v\in V$）。$c(v)^*=-c(v)$ をみたす Hermite 内積つきの加群の上では $\Gamma^*=\Gamma$ で、$\Gamma$ の固有空間分解は直交する。
+(c) Fock 模型で $\Gamma=(-1)^{\deg}$。したがって $S^+=\Lambda^{\mathrm{ev}}_\C$、$S^-=\Lambda^{\mathrm{odd}}_\C$、$\dim S^\pm=2^{m-1}$。
+\end{prop}
+\begin{proof}
+(a) 別の正の向きの正規直交基底 $e'_i=\sum_jg_{ji}e_j$（$g\in\SO(n)$）について、命題~\ref{A:prop:cliffbasis}(c) により $\sigma(e'_1\cdots e'_n)=e'_1\wedge\cdots\wedge e'_n=\det(g)\,e_1\wedge\cdots\wedge e_n=\sigma(e_1\cdots e_n)$。$\sigma$ は単射。
+(b) $e_1\cdots e_n$ の 2 乗は、後ろの因子を前に移す入れ替えが $\frac{n(n-1)}2=m(2m-1)$ 回で $(-1)^{m(2m-1)}\prod e_i^2=(-1)^m(-1)^{2m}=(-1)^m$。よって $\Gamma^2=i^{2m}(-1)^m=1$。$e_k$ は $e_1\cdots e_n$ の中の $n-1$ 個の $e_j$（$j\ne k$）と反可換、$e_k$ 自身と可換なので、$e_k\,e_1\cdots e_n=(-1)^{n-1}e_1\cdots e_n\,e_k=-e_1\cdots e_n\,e_k$。随伴は $\Gamma^*=(-i)^mc_n^*\cdots c_1^*=(-i)^m(-1)^nc_n\cdots c_1$ で、$c_n\cdots c_1$ を $c_1\cdots c_n$ に並べ替える符号は $(-1)^{n(n-1)/2}=(-1)^m$ なので $\Gamma^*=(-i)^m(-1)^mc_1\cdots c_n=\Gamma$。
+(c) 異なる $k$ の組 $c(e_{2k-1})c(e_{2k})$ は偶数次の元どうしで可換。\eqref{A:eq:fock} から
+\[
+c(e_{2k-1})c(e_{2k})=(\ext_k-\ext_k^*)\,i(\ext_k+\ext_k^*)=i(\ext_k\ext_k^*-\ext_k^*\ext_k)
+\]
+で、これは $f_J$ に、$k\in J$ なら $i$、$k\notin J$ なら $-i$ を掛ける（定理~\ref{A:thm:clend} の証明の計算）。よって $\Gamma f_J=i^m\cdot i^{|J|}(-i)^{m-|J|}f_J=i^m\,i^m(-1)^{m-|J|}f_J=(-1)^{|J|}f_J$。
+\end{proof}
+(b) から $c(v)$ は $S^\pm$ を $S^\mp$ に写す。
+
+\begin{prop}[超トレース]\label{A:prop:str}\tP\
+$n=2m$ とし、$S$ 上の超トレースを $\str_S(a):=\tr_S(\Gamma a)$ で定める。
+\begin{enumerate}[label=(\alph*)]
+\item $I\ne\emptyset$ なら $\tr_S(c_I)=0$。
+\item $I\ne[n]$ なら $\str_S(c_I)=0$。また $\str_S(c_1c_2\cdots c_n)=(-2i)^m$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $|I|$ が偶数なら、$j\in I$ をとると $c_jc_Ic_j^{-1}=(-1)^{|I|-1}c_I=-c_I$（$c_j$ は $c_I$ の $|I|-1$ 個の因子と反可換、1 個と可換）。$|I|$ が奇数なら（$|I|<n$ なので）$k\notin I$ をとると $c_kc_Ic_k^{-1}=(-1)^{|I|}c_I=-c_I$。どちらも $\tr(c_I)=\tr(c_jc_Ic_j^{-1})=-\tr(c_I)$ で $0$。
+(b) $c_1\cdots c_n=i^{-m}\Gamma$ なので、$\Gamma c_I$ は $c_{[n]\setminus I}$ の定数倍（$\Gamma c_I=i^mc_{[n]}c_I$ で、$c_{[n]}c_I$ は並べ替えと $c_i^2=-1$ により $\pm c_{[n]\setminus I}$）。$I\ne[n]$ なら $[n]\setminus I\ne\emptyset$ で (a) により $0$。$I=[n]$ では $\str_S(c_1\cdots c_n)=i^{-m}\tr_S(\Gamma^2)=i^{-m}2^m=(-2i)^m$。
+\end{proof}
+
+\subsection{スピン群の Lie 環とスピン構造}\label{A:ss:spinlift}
+\begin{prop}[$\mathfrak{so}(V)$ の持ち上げ]\label{A:prop:rho}\tP\
+歪対称な $A\in\mathfrak{so}(V)$ に対して
+\begin{equation}\label{A:eq:spinlift}
+\rho(A):=\frac14\sum_{i,j}\langle Ae_i,e_j\rangle\,e_ie_j\in\Cl^0(V)
+\end{equation}
+とおく（正規直交基底のとり方によらない）。
+\begin{enumerate}[label=(\alph*)]
+\item $[\rho(A),v]=Av$（$v\in V$）。
+\item $\rho([A,B])=[\rho(A),\rho(B)]$。
+\item $\tr_S\rho(A)=0$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+基底によらないことは、$\sum_{i,j}\langle Ae_i,e_j\rangle e_i\otimes e_j$ が $A$ に対応するテンソルで基底によらないことによる。
+(a) $A_{ji}:=\langle Ae_i,e_j\rangle$（$A_{ij}=-A_{ji}$、$Ae_k=\sum_jA_{jk}e_j$）とおく。補題~\ref{A:lem:comm} から
+\[
+[\rho(A),e_k]=\frac14\sum_{i,j}A_{ji}\bigl(2\delta_{ik}e_j-2\delta_{jk}e_i\bigr)=\frac12\sum_jA_{jk}e_j-\frac12\sum_iA_{ki}e_i=\sum_jA_{jk}e_j=Ae_k .
+\]
+(c) $i\ne j$ の $e_ie_j$ のトレースは命題~\ref{A:prop:str}(a) で $0$、$i=j$ の項は $A_{ii}=0$。
+(b) (a) から、$[\rho(A),\rho(B)]$ と $\rho([A,B])$ はどちらも $v\mapsto[A,B]v$ を交換子で与える（$[[\rho(A),\rho(B)],v]=[\rho(A),Bv]-[\rho(B),Av]=ABv-BAv$）。差は $V$ のすべての元と可換なので、定理~\ref{A:thm:clend} により $S$ の上でスカラー。(c) により差のトレースは $0$ なので、差は $0$。$S$ への作用は単射なので $\Cl(V)$ でも等しい。
+\end{proof}
+たとえば $e_1\mapsto e_2$、$e_2\mapsto-e_1$ の回転の生成元では $\rho(A)=\frac12e_1e_2$。$\SO(n)$ の 1 径数部分群 $\exp(\theta A)$（角 $\theta$ の回転）は $\exp(\frac\theta2e_1e_2)=\cos\frac\theta2+\sin\frac\theta2\,e_1e_2$ に持ち上がり、$\theta=2\pi$ で $-1$ になる。単位ベクトルの偶数個の積の群 $\Spin(n)\subset\Cl^0(V)$ は $\Ad_g(v)=gvg^{-1}$ で $\SO(n)$ を 2 重に被覆し、その Lie 環への微分が $\rho$ の逆である\tC（Lawson--Michelsohn『Spin Geometry』第I章）。この巻の証明では $\rho$ だけを使い、$\Spin(n)$ の群としての性質は使わない。
+
+\begin{defn}[スピン構造・スピノル束]\label{A:def:spinstr}
+向きづけられた $n$ 次元 Riemann 多様体 $M$ の\emph{スピン構造}とは、主 $\Spin(n)$ 束 $P_{\Spin}$ と、各ファイバーで $\Spin(n)\to\SO(n)$ と両立する 2 重被覆 $P_{\Spin}\to P_{\SO}(M)$（正の向きの正規直交枠の束）の組である。$n=2m$ のとき、\emph{スピノル束}は同伴ベクトル束（基礎1 §9.3）$S=P_{\Spin}\times_{\Spin(n)}S_{2m}$ である。
+\end{defn}
+スピン構造が存在するための条件は第 2 Stiefel--Whitney 類 $w_2(TM)$ が $0$ であることで、概複素多様体では $w_2=c_1\bmod2$\tC（Lawson--Michelsohn 第II章、Milnor--Stasheff）。この事実は主証明では使わず、例の判定（例~\ref{A:ex:spinex}）だけに使う。
+
+\begin{ex}[スピン多様体の例と非例]\label{A:ex:spinex}
+(1) 球面 $S^n$（$n\ge2$）、トーラス、向きづけられた閉曲面はスピン。(2) コンパクト複素多様体では、条件は $c_1(X)\in H^2(X;\Z)$ が $2$ で割れることで、スピン構造は $K_X$ の平方根の選択に対応する\tC。(3) $\CP^n$（$c_1=(n+1)h$）は $n$ が奇数のときだけスピン。とくに $\CP^2$ はスピンでない（§4 の系~\ref{A:cor:CP2} で、指数定理からも分かる）。(4) $\CP^3$ の $d$ 次曲面（$c_1=(4-d)h$）は $d$ が偶数ならスピン。K3 曲面（$c_1=0$）はスピン。
+\end{ex}
+
+\subsection{Clifford 加群と Dirac 型作用素}\label{A:ss:cliffmod}
+以下 $M$ を向きづけられた $n=2m$ 次元の Riemann 多様体、$\nabla$ を Levi-Civita 接続、$R$ をその曲率（基礎1 定義 8.21）とする。正規直交枠では（表~\ref{A:tab:conv}）
+\[
+R(e_k,e_l)e_j=\sum_iR_{ijkl}e_i,\qquad\text{すなわち}\quad R_{ijkl}:=\langle R(e_k,e_l)e_j,e_i\rangle
+\]
+で、これは基礎1 の $R^i{}_{jkl}$ を、正規直交枠なので上下を区別せずに書いたものである。基礎1 定義 8.21 の断面曲率、Ricci 曲率、スカラー曲率は
+\[
+\begin{gathered}
+K(e_k,e_l)=\langle R(e_k,e_l)e_l,e_k\rangle=R_{klkl},\qquad\Ric(Y,Z):=\sum_a\langle R(e_a,Y)Z,e_a\rangle\quad\Bigl(\Ric_{jl}=\sum_aR_{alaj}\Bigr),\\
+\scal:=\sum_j\Ric_{jj}=\sum_{k,l}R_{klkl}
+\end{gathered}
+\]
+である。単位球面（$R(X,Y)Z=\langle Y,Z\rangle X-\langle X,Z\rangle Y$）では $R_{ijkl}=\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}$、$K=1$、$\Ric=(n-1)g$、$\scal=n(n-1)>0$。
+
+\begin{lem}[Riemann 曲率の対称性]\label{A:lem:curvsym}\tP\
+$\mathcal R(X,Y,Z,W):=\langle R(X,Y)Z,W\rangle$ とおく。
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal R(X,Y,Z,W)=-\mathcal R(Y,X,Z,W)$。
+\item $\mathcal R(X,Y,Z,W)=-\mathcal R(X,Y,W,Z)$。
+\item（第 1 Bianchi 恒等式）$R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0$。
+\item（組の対称性）$\mathcal R(X,Y,Z,W)=\mathcal R(Z,W,X,Y)$。
+\end{enumerate}
+正規直交枠の成分では $R_{ijkl}=\mathcal R(e_k,e_l,e_j,e_i)$ なので、$R_{ijkl}=-R_{jikl}=-R_{ijlk}=R_{klij}$、$R_{ijkl}+R_{iklj}+R_{iljk}=0$。
+\end{lem}
+\begin{proof}
+4 つの式はどれも各変数について $\Cinf$ 線形（$R$ はテンソル。基礎1 §8.5）なので、局所座標のベクトル場 $X$、$Y$、$Z$、$W$（互いの Lie 括弧が $0$）で示せばよい。このとき $R(X,Y)=\nabla_X\nabla_Y-\nabla_Y\nabla_X$ で、捩れなしから $\nabla_XY=\nabla_YX$ など。
+(a) 定義から明らか。
+(b) $\mathcal R(X,Y,Z,Z)=0$ を示せば、$Z$ を $Z+W$ に置き換えて (b) が出る。計量と両立することから $\langle\nabla_X\nabla_YZ,Z\rangle=X\langle\nabla_YZ,Z\rangle-\langle\nabla_YZ,\nabla_XZ\rangle=\frac12XY|Z|^2-\langle\nabla_YZ,\nabla_XZ\rangle$。$X$ と $Y$ を入れ替えて引くと、第 2 項は対称なので消え、$\frac12(XY-YX)|Z|^2=\frac12[X,Y]|Z|^2=0$。
+(c) $\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ$ を巡回的に足すと、$\nabla_X(\nabla_YZ-\nabla_ZY)+\nabla_Y(\nabla_ZX-\nabla_XZ)+\nabla_Z(\nabla_XY-\nabla_YX)$ と並べ替えられ、捩れなしで各括弧は $[\cdot,\cdot]=0$。
+(d) (c) を $W$ との内積で書いた $B(X,Y,Z,W):=\mathcal R(X,Y,Z,W)+\mathcal R(Y,Z,X,W)+\mathcal R(Z,X,Y,W)=0$ を 4 通りに使う：
+\[
+B(X,Y,Z,W)+B(Y,Z,W,X)+B(Z,W,X,Y)+B(W,X,Y,Z)=0 .
+\]
+左辺の 12 項のうち、(a)(b) により次の 4 組はそれぞれ打ち消し合う。
+\[
+\begin{gathered}
+\mathcal R(X,Y,Z,W)+\mathcal R(X,Y,W,Z),\qquad\mathcal R(Y,Z,X,W)+\mathcal R(Y,Z,W,X),\\
+\mathcal R(Z,W,Y,X)+\mathcal R(Z,W,X,Y),\qquad\mathcal R(W,X,Z,Y)+\mathcal R(W,X,Y,Z).
+\end{gathered}
+\]
+残る 4 項は、(a)(b) により
+\[
+\begin{aligned}
+&\mathcal R(Z,X,Y,W)+\mathcal R(X,Z,W,Y)+\mathcal R(W,Y,Z,X)+\mathcal R(Y,W,X,Z)\\
+&\qquad=2\mathcal R(X,Z,W,Y)-2\mathcal R(W,Y,X,Z).
+\end{aligned}
+\]
+よって $\mathcal R(X,Z,W,Y)=\mathcal R(W,Y,X,Z)$ で、文字を付け替えると (d)。
+成分の式：$R(e_k,e_l)e_j=\sum_iR_{ijkl}e_i$ から $R_{ijkl}=\mathcal R(e_k,e_l,e_j,e_i)$。(a) は $R_{ijkl}=-R_{ijlk}$、(b) は $R_{ijkl}=-R_{jikl}$、(d) は $\mathcal R(e_k,e_l,e_j,e_i)=\mathcal R(e_j,e_i,e_k,e_l)$、すなわち $R_{ijkl}=R_{lkji}=R_{klij}$（(a)(b) を 1 回ずつ）。(c) は $e_i$ 成分をとって $R_{ijkl}+R_{iklj}+R_{iljk}=0$。
+\end{proof}
+
+\begin{defn}[Clifford 加群・Clifford 接続]\label{A:def:cliffmod}
+$M$ 上の \emph{Clifford 加群}とは、Hermite 計量をもつ $\Z/2$ 次数付きの複素ベクトル束 $E=E^+\oplus E^-$（直交分解）と、束の写像 $c:TM\to\End(E)$ で、各 $v\in T_xM$ について
+\[
+c(v)^2=-|v|^2,\qquad c(v)^*=-c(v),\qquad c(v)E^\pm\subset E^\mp
+\]
+をみたすものの組である。$E$ の接続 $\nabla^E$ が \emph{Clifford 接続}であるとは、計量と両立し、$E^\pm$ を保ち、
+\begin{equation}\label{A:eq:cliffconn}
+\nabla^E_X\bigl(c(Y)s\bigr)=c(\nabla_XY)s+c(Y)\nabla^E_Xs\qquad(X,Y\in\Gamma(TM),\ s\in\Gamma(E))
+\end{equation}
+をみたすことをいう。このとき \emph{Dirac 型作用素}を、局所的な正規直交枠 $(e_i)$ で
+\[
+D:=\sum_{i=1}^nc(e_i)\nabla^E_{e_i}:\Gamma(E)\to\Gamma(E),\qquad D=\begin{pmatrix}0&D^-\\D^+&0\end{pmatrix},\quad D^\pm:\Gamma(E^\pm)\to\Gamma(E^\mp)
+\]
+で定める（$\sum_ie_i\otimes e_i$ は枠によらないので $D$ も枠によらない）。
+\end{defn}
+
+\begin{prop}[Dirac 型作用素の基本性質]\label{A:prop:diracbasic}\tP\
+(a) $\sigma_D(x,\xi)=i\,c(\xi)$（$\xi$ を計量でベクトルとみる）、$\sigma_D(x,\xi)^2=|\xi|^2$。$D$、$D^\pm$ は楕円型。
+(b) $D$ は形式的自己随伴で、$(D^+)^*=D^-$。
+(c) $M$ が閉なら、$\ind D^+=\dim\Ker D^+-\dim\Ker D^-$。
+\end{prop}
+\begin{proof}
+(a) 基礎4 の規約 $\sigma(\partial_j)=i\xi_j$ で、局所座標では $\nabla^E_{e_i}$ の主要部は $e_i$ 方向の微分なので、シンボルは $\sum_ic(e_i)\,i\,\xi(e_i)=i\,c(\xi)$。$(ic(\xi))^2=-c(\xi)^2=|\xi|^2$。
+(b) 点 $p$ を固定し、$p$ で $\nabla e_i=0$ となる正規直交枠をとる（$p$ での正規座標の座標ベクトル場を Gram--Schmidt で直交化したもの。$p$ では Christoffel 記号と $g_{jk}$ の 1 階微分が $0$ なので、座標ベクトル場も、$g_{jk}$ の式を係数とする Gram--Schmidt の結果も、$p$ で共変微分が $0$）。$p$ では \eqref{A:eq:cliffconn} により $\nabla^E_{e_i}(c(e_i)\phi)=c(e_i)\nabla^E_{e_i}\phi$。$c(e_i)$ は歪 Hermite、$\nabla^E$ は計量と両立するので、$p$ で
+\[
+\langle D\psi,\phi\rangle=-\sum_i\langle\nabla^E_{e_i}\psi,c(e_i)\phi\rangle=-\sum_ie_i\langle\psi,c(e_i)\phi\rangle+\langle\psi,D\phi\rangle .
+\]
+複素ベクトル場 $Z$ を $\langle Z,Y\rangle=-\langle\psi,c(Y)\phi\rangle$（$Y$ について実線形に延ばす）で定めると、$p$ で $\operatorname{div}Z=\sum_ie_i\langle Z,e_i\rangle$（$\nabla e_i(p)=0$）なので、$\langle D\psi,\phi\rangle-\langle\psi,D\phi\rangle=\operatorname{div}Z$ が各点で成り立つ。$\psi$ か $\phi$ がコンパクト台なら $\int_M\operatorname{div}Z\,\vol_g=0$（発散定理）。$D$ は $E^\pm$ を入れ替えるので、$D^-$ は $D^+$ の形式的随伴。
+(c) 基礎4 定理 5.13(c) で $\Coker D^+\cong\Ker(D^+)^*=\Ker D^-$。
+\end{proof}
+
+\paragraph{各点の構造。}$x\in M$ と正の向きの正規直交基底を固定すると $\C\mathrm{l}(T_xM)\cong\C\mathrm{l}_{2m}$ で、補題~\ref{A:lem:module} により $E_x\cong S\otimes W_x$、$W_x=\Hom_{\Cl}(S,E_x)$。次数は次のように $W_x$ に移る。
+
+\begin{lem}[次数と相対超トレース]\label{A:lem:relstr}\tP\
+$E$ を Clifford 加群、$\varepsilon_E=\pm1$（$E^\pm$ 上）を次数作用素とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\varepsilon_E\,\Gamma$ は Clifford 作用と可換で、$E_x\cong S\otimes W_x$ のもとで $1\otimes\varepsilon_W$ の形（$\varepsilon_W^2=1$）。すなわち $\varepsilon_E=\Gamma\otimes\varepsilon_W$ で、$W_x=W^+\oplus W^-$ と次数がつき、$E^+=S^+\otimes W^+\oplus S^-\otimes W^-$。
+\item $a\in\C\mathrm{l}(T_xM)$、$b\in\End(W_x)$ について $\str_E(a\otimes b)=\str_S(a)\str_W(b)$（$\str_E=\tr(\varepsilon_E\,\cdot)$、$\str_W=\tr(\varepsilon_W\,\cdot)$）。
+\item $\End_{\Cl}(E)$ の元 $B$ に対して
+\[
+\str_{E/S}(B):=2^{-m}\str_E(\Gamma B)
+\]
+とおくと、$B=1\otimes b$ なら $\str_{E/S}(B)=\str_W(b)$。$\str_{E/S}$ は枠によらない。
+\item $B\in\End_{\Cl}(E)$ について
+\[
+\str_E(c_IB)=0\quad(I\ne[n]),\qquad\str_E(c_1\cdots c_nB)=(-2i)^m\str_{E/S}(B).
+\]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\varepsilon_E$ と $\Gamma$ はどちらも $c(v)$ と反可換（$c(v)$ は奇、命題~\ref{A:prop:chirality}(b)）なので、積は可換。補題~\ref{A:lem:module}(b) により $1\otimes\varepsilon_W$ の形。$\varepsilon_E^2=1$、$\Gamma^2=1$ で両者は可換（$\Gamma$ は偶数次の元で、$\varepsilon_E$ は偶数次の元と可換）なので $\varepsilon_W^2=1$、$\varepsilon_E=\Gamma\cdot(\varepsilon_E\Gamma)=\Gamma\otimes\varepsilon_W$。
+(b) $\tr\bigl((\Gamma\otimes\varepsilon_W)(a\otimes b)\bigr)=\tr(\Gamma a)\tr(\varepsilon_Wb)$。
+(c) (b) で $a=\Gamma$：$\str_S(\Gamma)=\tr(\Gamma^2)=2^m$。枠によらないのは $\Gamma$ がよらないから（命題~\ref{A:prop:chirality}(a)）。
+(d) (b) と命題~\ref{A:prop:str}(b)。最後は $\str_S(c_1\cdots c_n)\str_W(b)=(-2i)^m\str_{E/S}(1\otimes b)$。
+\end{proof}
+
+\begin{ex}[スピノル束]\label{A:ex:spinmod}
+スピン多様体のスピノル束 $S$ は Clifford 加群で（次数は $\Gamma$）、Levi-Civita 接続の接続形式 $\nabla e_j=\sum_ie_i\,\omega^i{}_j$ を \eqref{A:eq:spinlift} で持ち上げた
+\[
+\nabla^S=\dd+\rho(\omega)=\dd+\frac14\sum_{i,j}\omega^j{}_i\,c_ic_j\qquad(\text{スピン枠で})
+\]
+が Clifford 接続である（$\langle\nabla e_i,e_j\rangle=\omega^j{}_i$）。実際 $[\rho(\omega(X)),c(Y)]=c(\omega(X)Y)$（命題~\ref{A:prop:rho}(a)）が \eqref{A:eq:cliffconn} の局所表示で、$\rho(\omega)$ は歪 Hermite（$c_ic_j$、$i\ne j$ は歪 Hermite）で偶。持ち上げの符号の不定性は両辺で同じなので大域的に定まる。このときの $D$ を \emph{Dirac 作用素}という。Hermite ベクトル束 $W$ とその計量接続 $\nabla^W$ について、$S\otimes W$（次数は $S$ の次数、$c\otimes1$、$\nabla^S\otimes1+1\otimes\nabla^W$）も Clifford 加群で、$D_W$ を \emph{ねじれ Dirac 作用素}という。
+\end{ex}
+
+\begin{ex}[平面の Dirac 作用素]\label{A:ex:diracR2}
+$\R^2=\C$（平坦、$\nabla^S=\dd$）で \eqref{A:eq:cl2} を使うと
+\[
+D=c_1\partial_1+c_2\partial_2=\begin{pmatrix}0&-\partial_1+i\partial_2\\\partial_1+i\partial_2&0\end{pmatrix}=\begin{pmatrix}0&-2\partial_z\\2\partial_{\bar z}&0\end{pmatrix}.
+\]
+$D^+=2\partial_{\bar z}$ で、$D^2=-4\partial_z\partial_{\bar z}=-(\partial_1^2+\partial_2^2)$。
+\end{ex}
+
+\subsection{相対曲率と相対 Chern 指標}\label{A:ss:relcurv}
+$E$ を Clifford 加群、$\nabla^E$ を Clifford 接続、$F^E$ をその曲率とする。$\mathfrak{so}(T_xM)$ の元 $A$ に対し $\rho_E(A):=c(\rho(A))=\frac14\sum_{i,j}\langle Ae_i,e_j\rangle c_ic_j\in\End(E_x)$ と書く。
+
+\begin{prop}[相対曲率]\label{A:prop:relcurv}\tP\
+(a) $[F^E(X,Y),c(Z)]=c\bigl(R(X,Y)Z\bigr)$。
+(b) 次の $R^E(X,Y)$ も $[R^E(X,Y),c(Z)]=c(R(X,Y)Z)$ をみたす（最後の式は $X=e_k$、$Y=e_l$ のとき）。
+\[
+R^E(X,Y):=\rho_E\bigl(R(X,Y)\bigr)=\frac14\sum_{i,j}\langle R(X,Y)e_i,e_j\rangle c_ic_j=-\frac14\sum_{i,j}R_{ijkl}\,c_ic_j .
+\]
+(c) したがって
+\[
+F^{E/S}(X,Y):=F^E(X,Y)-R^E(X,Y)
+\]
+は $\End_{\Cl}(E)$ に値をとる偶数次の 2 形式である（\emph{相対曲率}）。
+\end{prop}
+\begin{proof}
+(a) \eqref{A:eq:cliffconn} は $[\nabla^E_X,c(Z)]=c(\nabla_XZ)$ と書ける。作用素の恒等式 $[PQ,C]=P[Q,C]+[P,C]Q$ とこれを 2 回使うと
+\[
+[\nabla^E_X\nabla^E_Y,c(Z)]=\nabla^E_Xc(\nabla_YZ)+c(\nabla_XZ)\nabla^E_Y=c(\nabla_X\nabla_YZ)+c(\nabla_YZ)\nabla^E_X+c(\nabla_XZ)\nabla^E_Y .
+\]
+$X$ と $Y$ を入れ替えて引くと、後ろ 2 項は打ち消し合い $c(\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ)$ が残る。$[\nabla^E_{[X,Y]},c(Z)]=c(\nabla_{[X,Y]}Z)$ を引いて (a)。
+(b) $R(X,Y)\in\mathfrak{so}(T_xM)$（補題~\ref{A:lem:curvsym}(b)）なので、命題~\ref{A:prop:rho}(a)。成分は $\langle R(e_k,e_l)e_i,e_j\rangle=R_{jikl}=-R_{ijkl}$。
+(c) (a)(b) の差。$F^E$ は $E^\pm$ を保つ（$\nabla^E$ が保つ）ので偶、$c_ic_j$ も偶。
+\end{proof}
+
+\begin{defn}[相対 Chern 指標]\label{A:def:relch}
+\[
+\ch(E/S):=\str_{E/S}\exp\Bigl(\frac i{2\pi}F^{E/S}\Bigr)\in\Om^{\mathrm{ev}}(M;\C).
+\]
+$F^{E/S}$ は偶数次の形式を成分にもつので、指数関数は有限和で、補題~\ref{A:lem:relstr}(c) の $\str_{E/S}$ を各点でとる。
+\end{defn}
+各点で $E\cong S\otimes W$、$F^{E/S}=1\otimes F^W$（$F^W\in\Om^2(\End W)$）と書けば、$\ch(E/S)=\str_W\exp(\frac i{2\pi}F^W)$。スピノル束でねじった場合（例~\ref{A:ex:spinmod}）は、$S$ の曲率が $\rho(\Omega)=R^S$（命題~\ref{A:prop:rho}(b) により $\rho$ は Lie 環の準同型なので、$\dd\rho(\omega)+\rho(\omega)\wedge\rho(\omega)=\rho(\dd\omega+\omega\wedge\omega)$）だから $F^{(S\otimes W)/S}=1\otimes F^W$、$\ch(E/S)=\ch(W)$（$W$ は偶のみ）。
+
+\subsection{一般化された Lichnerowicz の公式}\label{A:ss:lich}
+接続 Laplacian を $\nabla^*\nabla:=-\sum_i\bigl(\nabla^E_{e_i}\nabla^E_{e_i}-\nabla^E_{\nabla_{e_i}e_i}\bigr)$ で定める（枠によらない）。$p$ で $\nabla e_i=0$ となる枠では $-\sum_i\nabla^E_{e_i}\nabla^E_{e_i}$ で、命題~\ref{A:prop:diracbasic}(b) と同じ発散の議論で $(\nabla^*\nabla s,s')=(\nabla^Es,\nabla^Es')$（コンパクト台）、とくに非負。$\End(E)$ 値の 2 形式 $F$ に対して $c(F):=\sum_{k<l}c_kc_l\,F(e_k,e_l)$ と書く。
+
+\begin{thm}[一般化された Lichnerowicz の公式]\label{A:thm:lich}\tP\
+Clifford 加群 $E$ と Clifford 接続について
+\[
+D^2=\nabla^*\nabla+\frac{\scal}4+c(F^{E/S}).
+\]
+\end{thm}
+\begin{proof}
+点 $p$ を固定し、$p$ で $\nabla e_i=0$ となる正規直交枠をとる。$p$ では $[e_k,e_l]=\nabla_{e_k}e_l-\nabla_{e_l}e_k=0$、\eqref{A:eq:cliffconn} により $\nabla^E_{e_k}c_l=c_l\nabla^E_{e_k}$。よって $p$ で
+\[
+D^2=\sum_{k,l}c_kc_l\nabla^E_{e_k}\nabla^E_{e_l}=-\sum_k\nabla^E_{e_k}\nabla^E_{e_k}+\sum_{k<l}c_kc_l\bigl(\nabla^E_{e_k}\nabla^E_{e_l}-\nabla^E_{e_l}\nabla^E_{e_k}\bigr)
+\]
+（$k=l$ の項は $c_k^2=-1$、$k\ne l$ の項は $c_lc_k=-c_kc_l$ で組にした）。$p$ では第 1 項は $\nabla^*\nabla$、括弧は $F^E(e_k,e_l)$（$\nabla_{[e_k,e_l]}=0$）。$F^E=R^E+F^{E/S}$ と分けると、$F^{E/S}$ の部分が $c(F^{E/S})$。$R^E$ の部分は、命題~\ref{A:prop:relcurv}(b) と $R_{ijkl}=R_{klij}$ による添字の付け替えで
+\[
+\frac12\sum_{k,l}c_kc_lR^E(e_k,e_l)=-\frac18\sum_{i,j,k,l}R_{ijkl}\,c_kc_lc_ic_j=-\frac18\sum_{i,j,k,l}R_{ijkl}\,c_ic_jc_kc_l .
+\]
+次の補題によりこれは $\frac{\scal}4$。左辺・右辺とも枠によらない作用素なので、$p$ での等式から各点で等しい。
+\end{proof}
+
+\begin{lem}[代数的な部分]\label{A:lem:lichalg}\tP\
+$R_{ijkl}$ が $R_{ijkl}=-R_{jikl}=-R_{ijlk}=R_{klij}$ と第 1 Bianchi 恒等式 $R_{ijkl}+R_{iklj}+R_{iljk}=0$ をみたせば
+\[
+\sum_{i,j,k,l}R_{ijkl}\,c_ic_jc_kc_l=-2\scal,\qquad\scal:=\sum_{k,l}R_{klkl}.
+\]
+\end{lem}
+\begin{proof}
+（補題~\ref{A:lem:curvsym} により、Riemann 曲率はこれらをみたす。）添字の一致のしかたで項を分ける。$i=j$ または $k=l$ の項は $R$ の反対称性で $0$。
+(i) $i,j,k,l$ がすべて異なる項：$i$ と集合 $\{j,k,l\}$ を止め、3 つの添字の 6 通りの並べ方の和をとる。$c_jc_kc_l$ は異なる添字について完全に反対称、$R_{ijkl}$ は後ろ 2 つについて反対称なので、和は $2(R_{ijkl}+R_{iklj}+R_{iljk})c_ic_jc_kc_l$ にまとまり、Bianchi で $0$。
+(ii) $\{i,j\}=\{k,l\}$（$i\ne j$）の項：$i=k$、$j=l$ では $c_ic_jc_ic_j=-c_i^2c_j^2=-1$ で $-R_{ijij}$。$i=l$、$j=k$ では $c_ic_jc_jc_i=c_i(-1)c_i=1$ で $R_{ijji}=-R_{ijij}$。合わせて $-2\sum_{i,j}R_{ijij}=-2\scal$。
+(iii) ちょうど 1 組の添字が一致する項。$i=k$、$j\ne l$（$j,l\ne i$）では $c_ic_jc_ic_l=-c_i^2c_jc_l=c_jc_l$ で、和は $\sum_{j\ne l}\bigl(\sum_{i\ne j,l}R_{ijil}\bigr)c_jc_l$。$R_{ijil}=R_{ilij}$（組の対称性）なので括弧は $(j,l)$ について対称、$c_jc_l$（$j\ne l$）は反対称で、和は $0$。残りの一致のしかた（他の添字は相異なる）も同様で、$i=l$ では $c_ic_jc_kc_i=-c_jc_k$ で係数 $R_{ijki}$ は $(j,k)$ について対称（$R_{ijki}=R_{kiij}=R_{ikji}$）、$j=k$ では $c_ic_jc_jc_l=-c_ic_l$ で $R_{ijjl}=R_{ljji}$、$j=l$ では $c_ic_jc_kc_j=c_ic_k$ で $R_{ijkj}=R_{kjij}$。どれも対称な係数と反対称な $c_ac_b$ の積の和なので $0$。
+\end{proof}
+単位球面では $R_{ijkl}=\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}$（$R(X,Y)Z=\langle Y,Z\rangle X-\langle X,Z\rangle Y$）、$\scal=n(n-1)$ で、補題は直接の計算でも確かめられる（問~\ref{pr:A_lich}）。
+
+定理~\ref{A:thm:lich} の 0 階の項 $\mathcal F:=\frac{\scal}4+c(F^{E/S})$ は各点で自己随伴である（§5 で使う）。実際、$F^E(e_k,e_l)$ は計量接続の曲率なので歪 Hermite、$R^E(e_k,e_l)$ も歪 Hermite な $c_ic_j$（$i\ne j$）の実係数の和なので歪 Hermite で、$F^{E/S}(e_k,e_l)$ は歪 Hermite。$k\ne l$ の $c_kc_l$ も歪 Hermite で、$F^{E/S}(e_k,e_l)\in\End_{\Cl}(E)$ と可換なので、積 $c_kc_lF^{E/S}(e_k,e_l)$ は Hermite（可換な歪 Hermite 作用素 $P$、$Q$ について $(PQ)^*=Q^*P^*=QP=PQ$）。
+
+\begin{cor}[正のスカラー曲率]\label{A:cor:lich}\tP\
+$M$ を閉スピン多様体、$D$ を Dirac 作用素（$W$ は自明）とする。(a) $\scal\ge0$ なら $D\psi=0$ の解は平行。(b) $\scal\ge0$ で、ある点で $\scal>0$ なら $\Ker D=0$、とくに $\ind D^+=0$。
+\end{cor}
+\begin{proof}
+例~\ref{A:ex:spinmod} により $F^{S/S}=0$。$D\psi=0$ なら定理~\ref{A:thm:lich} から
+\[
+0=(D^2\psi,\psi)=\|\nabla^S\psi\|^2+\int_M\frac{\scal}4|\psi|^2\,\vol_g .
+\]
+(a) 両項とも非負なので $\nabla^S\psi=0$。(b) さらに $\scal>0$ の点の近くで $\psi=0$。平行な切断の長さは一定（$X|\psi|^2=2\Re\langle\nabla_X\psi,\psi\rangle=0$）なので $\psi\equiv0$。
+\end{proof}
+
+\subsection{外積代数：$\dd+\dstar$}\label{A:ss:forms}
+$E=\Lambda T^*M\otimes\C$ に、$c(v)=v\wedge-\iota_v$、$\hat c(v)=v\wedge+\iota_v$（§\ref{A:ss:clifford}）と Levi-Civita 接続の誘導する接続を入れる。
+
+\begin{prop}[外積代数の Clifford 加群]\label{A:prop:forms}\tP\
+$n=2m$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\Lambda T^*M\otimes\C$ は、次数付け $(-1)^p$（$\Om^p$ 上）でも $\Gamma$ でも Clifford 加群で、Levi-Civita 接続はどちらについても Clifford 接続。
+\item $\dd=\sum_ie^i\wedge\nabla_{e_i}$、$\dstar=-\sum_i\iota_{e_i}\nabla_{e_i}$。したがって Dirac 型作用素は $D=\dd+\dstar$。
+\item $\Om^p$ 上で $\Gamma=i^{p(p-1)+m}\star$。とくに $\dim M=4l$ の中間次数 $p=2l$ では $\Gamma=\star$。
+\item $R^\Lambda$ を $\Lambda T^*M$ の曲率とすると $F^{E/S}(X,Y)=\frac14\sum_{i,j}\langle R(X,Y)e_i,e_j\rangle\,\hat c_j\hat c_i$（$\hat c_i:=\hat c(e_i)$）。
+\item $c_1\cdots c_n\,\hat c_1\cdots\hat c_n=(-1)^m(-1)^p$（$\Om^p$ 上）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Clifford 関係式は \eqref{A:eq:cchat}。$c(v)$ は歪 Hermite（$\iota_v=\ext_v^*$）で、次数を 1 だけ変えるので $(-1)^p$ について奇。$\Gamma$ について奇なのは命題~\ref{A:prop:chirality}(b)。Levi-Civita 接続は計量と両立し次数を保ち、$\nabla_X(v\wedge\alpha)=\nabla_Xv\wedge\alpha+v\wedge\nabla_X\alpha$、$\nabla_X(\iota_v\alpha)=\iota_{\nabla_Xv}\alpha+\iota_v\nabla_X\alpha$ をみたすので \eqref{A:eq:cliffconn}。$\Gamma$ は平行である：$\Gamma$ は正の向きの正規直交枠のとり方によらない（命題~\ref{A:prop:chirality}(a)）ので、点 $p$ で $\nabla e_i=0$ となる枠で $\Gamma=i^mc(e_1)\cdots c(e_n)$ と書くと、\eqref{A:eq:cliffconn} により $p$ で $[\nabla_X,\Gamma]=i^m\sum_jc(e_1)\cdots c(\nabla_Xe_j)\cdots c(e_n)=0$。よって $\nabla$ は $\Gamma$ の固有空間も保つ。
+(b) $\delta':=\sum_ie^i\wedge\nabla_{e_i}$ は枠によらない次数 $+1$ の反微分（$\nabla$ は微分、$e^i\wedge$ は奇）。関数では $\delta'f=\sum_ie_i(f)e^i=\dd f$。1 形式では、捩れなし $\nabla_XY-\nabla_YX=[X,Y]$ から
+\[
+(\delta'\alpha)(X,Y)=(\nabla_X\alpha)(Y)-(\nabla_Y\alpha)(X)=X\alpha(Y)-Y\alpha(X)-\alpha([X,Y])=\dd\alpha(X,Y).
+\]
+とくに $\delta'(\dd f)=\dd\dd f=0$。局所的にすべての形式は $f\,\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}$ の和で、2 つの反微分がこれらの上で一致するので $\delta'=\dd$。$\dstar$ は命題~\ref{A:prop:diracbasic}(b) と同じ計算で $\sum_ie^i\wedge\nabla_{e_i}$ の形式的随伴が $-\sum_i\iota_{e_i}\nabla_{e_i}$ であることから。
+(c) 命題~\ref{A:prop:cliffbasis}(b) により $e^I=c_I1$（$I$ は $|I|=p$ の多重添字、$e^I:=e^{i_1}\wedge\cdots\wedge e^{i_p}$）。$c_1\cdots c_n=s\,c_{I^c}c_I$（$I^c:=[n]\setminus I$、$s$ は並び $(I^c,I)$ を $(1,\dots,n)$ に並べ替える置換の符号）、$c_Ic_I=(-1)^{p(p-1)/2}\prod_{i\in I}c_i^2=(-1)^{p(p+1)/2}$ なので
+\[
+c_1\cdots c_n\,e^I=s\,(-1)^{p(p+1)/2}\,e^{I^c}.
+\]
+一方 $\star e^I=s'e^{I^c}$、$s'$ は並び $(I,I^c)$ の符号で、$s=(-1)^{p(n-p)}s'$。$n$ が偶数なので $p(n-p)\equiv p$、$p+\frac{p(p+1)}2=\frac{p(p-1)}2+2p$ から $c_1\cdots c_n=(-1)^{p(p-1)/2}\star=i^{p(p-1)}\star$。$\Gamma=i^mc_1\cdots c_n=i^{p(p-1)+m}\star$。$p=2l$、$m=2l$ では $i^{2l(2l-1)+2l}=i^{4l^2}=1$。
+(d) 曲率 $R^\Lambda(X,Y)$ は $A:=R(X,Y)$ の微分としての延長で、正規直交枠で $A$ は余接ベクトルにも同じ行列で作用する（$\nabla e^i=\sum_j\omega^j{}_ie^j$、$\omega$ は歪対称）。$A_{ji}:=\langle Ae_i,e_j\rangle$ とすると $R^\Lambda=\sum_{i,j}A_{ji}\ext_j\iota_i$（$\ext_j:=e^j\wedge$、$\iota_i:=\iota_{e_i}$。$e^k$ に作用させると $\sum_jA_{jk}e^j$）。$\ext_j=\frac12(c_j+\hat c_j)$、$\iota_i=\frac12(\hat c_i-c_i)$ を代入すると
+\[
+R^\Lambda=\frac14\sum_{i,j}A_{ji}\bigl(c_j\hat c_i-c_jc_i+\hat c_j\hat c_i-\hat c_jc_i\bigr).
+\]
+$\hat c_jc_i=-c_i\hat c_j$ と $A_{ij}=-A_{ji}$ から $\sum A_{ji}(c_j\hat c_i-\hat c_jc_i)=\sum(A_{ji}+A_{ij})c_j\hat c_i=0$。$-\sum A_{ji}c_jc_i=\sum A_{ji}c_ic_j$（添字の付け替えと反対称性）。よって $R^\Lambda=\rho_E(A)+\frac14\sum_{i,j}A_{ji}\hat c_j\hat c_i$。
+(e) $V_k:=\langle e_{2k-1},e_{2k}\rangle$ とすると、$\Lambda V\cong\Lambda V_1\otimes\cdots\otimes\Lambda V_m$（$\alpha_1\wedge\cdots\wedge\alpha_m\leftrightarrow\alpha_1\otimes\cdots\otimes\alpha_m$）。$v\in V_k$ の $\ext_v$、$\iota_v$ は、$\alpha_1\wedge\cdots\wedge\alpha_m$ の $\alpha_k$ に作用し、前の因子を通り過ぎる符号 $(-1)^{\deg\alpha_1+\cdots+\deg\alpha_{k-1}}$ がつく（$\iota_v$ は反微分で、$v\perp V_j$（$j\ne k$）なので他の因子には $0$）。この符号は 2 つの積では消えるので、$c_{2k-1}c_{2k}\hat c_{2k-1}\hat c_{2k}$ は第 $k$ 因子だけに作用する。$\Lambda\R^2$ の基底 $1,e^1,e^2,e^{12}$ で直接計算すると（問~\ref{pr:A_signature}(a) と同じ計算）
+\[
+c_1c_2\hat c_1\hat c_2=-(-1)^p\quad(1\mapsto-1,\ e^1\mapsto e^1,\ e^2\mapsto e^2,\ e^{12}\mapsto-e^{12}).
+\]
+偶数次の元の組 $c_{2k-1}c_{2k}$、$\hat c_{2l-1}\hat c_{2l}$ は互いに可換なので、$\alpha_k$ の次数を $p_k$（$p=\sum_kp_k$）として
+\[
+c_1\cdots c_n\hat c_1\cdots\hat c_n=\prod_k(c_{2k-1}c_{2k}\hat c_{2k-1}\hat c_{2k})=\prod_k\bigl(-(-1)^{p_k}\bigr)=(-1)^m(-1)^p. \qedhere
+\]
+\end{proof}
+(e) の $\Lambda\R^2$ での計算を記しておく：$\hat c_2\,1=e^2$、$\hat c_1e^2=e^{12}$、$c_2e^{12}=-\iota_2(e^1\wedge e^2)=e^1$、$c_1e^1=-1$。$e^1$：$\hat c_2e^1=-e^{12}$、$\hat c_1(-e^{12})=-e^2$、$c_2(-e^2)=1$、$c_1\,1=e^1$。$e^2$、$e^{12}$ も同様。
+
+\subsection{Kähler 多様体と spin$^c$ 構造}\label{A:ss:kahler}
+\begin{lem}[Fock 模型での $\mathfrak u(m)$ の作用]\label{A:lem:fockU}\tP\
+§\ref{A:ss:spinor} の Fock 模型で、$A\in\mathfrak{so}(V)$ が $J$ と可換（すなわち $(V,J)$ 上の歪 Hermite 作用素）とし、$d_A$ を $A$ の $S=\Lambda_\C(V,J)$ への微分としての延長とする。このとき
+\[
+\rho(A)=d_A-\frac12\tr_\C A\qquad(S\text{ 上})
+\]
+（$\tr_\C$ は $(V,J)$ 上の複素トレース）。
+\end{lem}
+\begin{proof}
+$d_A$ は微分なので $[d_A,\ext_v]=\ext_{Av}$。$d_A^*=d_{A^*}=-d_A$ だから、この式の随伴をとって $[d_A,\ext_v^*]=\ext_{Av}^*$。よって $[d_A,c(v)]=c(Av)=[\rho(A),c(v)]$（命題~\ref{A:prop:rho}(a)）で、$d_A-\rho(A)$ は $\C\mathrm{l}(V)$ と可換、定理~\ref{A:thm:clend} によりスカラー $\lambda$。$1\in S$ で比べる。$d_A1=0$。$c_j1=e_j$（$\ext^*1=0$）と $c_i^*=-c_i$ から $\langle c_ic_j1,1\rangle=-h(e_j,e_i)$ なので
+\[
+\langle\rho(A)1,1\rangle=-\frac14\sum_{i,j}A_{ji}h(e_j,e_i)=-\frac14\sum_{i,j}A_{ji}\bigl(\delta_{ji}+i\langle e_j,Je_i\rangle\bigr)=-\frac i4\sum_i\langle Ae_i,Je_i\rangle=\frac i4\tr_\R(JA).
+\]
+$A$ は複素線形なので $\tr_\R(JA)=\tr_\R(iA)=2\Re\tr_\C(iA)=-2\Im\tr_\C A$、$A$ は歪 Hermite なので $\tr_\C A=i\Im\tr_\C A$。よって $\langle\rho(A)1,1\rangle=-\frac i2\Im\tr_\C A=-\frac12\tr_\C A$、$\lambda=\frac12\tr_\C A$。
+\end{proof}
+
+以下 $X$ を $\dim_\C X=m$ の Kähler 多様体（基礎2 §7）、$V$ を Hermite 計量と Chern 接続（基礎2 §6）をもつ正則ベクトル束とする。実の余接ベクトル $\alpha$ を $\alpha=\alpha^{1,0}+\alpha^{0,1}$ と分け、$v\in T_xX$ に対して $v^\flat:=\langle v,\cdot\rangle$ とおく。
+
+\begin{prop}[$\Lambda^{0,\bullet}\otimes V$ は Clifford 加群]\label{A:prop:dolbeault}\tP\
+(a) $\phi:(T_xX,J)\to\Lambda^{0,1}_x$、$\phi(v):=\sqrt2\,(v^\flat)^{0,1}$ は複素線形な等長写像（$\Lambda^{0,1}$ には基礎4 例 3.12 の Hermite 内積）。
+(b) $E:=\Lambda^{0,\bullet}T^*X\otimes V$、$E^\pm:=\Lambda^{0,\mathrm{ev}/\mathrm{odd}}\otimes V$、
+\[
+c(v):=\sqrt2\bigl((v^\flat)^{0,1}\wedge-\iota\bigl((v^\flat)^{0,1}\bigr)\bigr)\otimes1
+\]
+（$\iota(\beta)$ は $\beta\wedge$ の随伴）は Clifford 加群で、各点で $\phi$ により Fock 模型 $\Lambda_\C(T_xX,J)$ と $V_x$ のテンソル積に同型。次数 $\varepsilon_E$ は $\Gamma\otimes1$ に一致する（$W=V$、$\varepsilon_W=1$）。
+(c) Levi-Civita 接続の誘導する接続と Chern 接続のテンソル積 $\nabla^E$ は Clifford 接続で、$D=\sqrt2\bigl(\dbar_V+\dbs_V\bigr)$。
+(d) $F^{E/S}=\frac12\tr F^{T^{1,0}X}\otimes1+1\otimes F^V$。したがって $\ch(E/S)=e^{c_1(X)/2}\ch(V)$（形式として。$c_1(X):=c_1(T^{1,0}X,\nabla)$）。
+\end{prop}
+\begin{proof}
+(a) $(Jv)^\flat=-v^\flat\circ J$。$(0,1)$ 形式 $\beta$ は $\beta\circ J=-i\beta$ をみたすので、$(Jv)^\flat$ の $(0,1)$ 部分は $-(v^\flat)^{0,1}\circ J=i(v^\flat)^{0,1}$。よって $\phi(Jv)=i\phi(v)$。実の $\alpha$ について $|\alpha^{0,1}|^2=\frac12|\alpha|^2$（基礎4 例 3.12）なので $|\phi(v)|=|v|$。複素線形な写像がノルムを保てば Hermite 内積も保つ（偏極）。
+(b) (a) により $\phi(v)\wedge=\ext_v$、その随伴が $\ext_v^*$ にあたり、$c(v)=\ext_v-\ext_v^*$ は Fock 模型の定義そのもの。命題~\ref{A:prop:chirality}(c) により $\Gamma=(-1)^q$（$\Lambda^{0,q}$ 上）。向きは複素構造の向き（$e_1,Je_1,\dots$ が正）である。
+(c) Kähler なので $\nabla J=0$（基礎2 定理 7.14 とその系）で、$\nabla$ は $\flat$ と $(0,1)$ 部分への射影と可換、すなわち $\nabla\phi=0$。よって $\nabla_X(\phi(v)\wedge\alpha)=\phi(\nabla_Xv)\wedge\alpha+\phi(v)\wedge\nabla_X\alpha$、随伴についても同様（計量と両立）で、\eqref{A:eq:cliffconn}。計量と次数を保つことも明らか。$D$ を計算する。$\phi(e_i)=\sqrt2(e^i)^{0,1}$ なので
+\[
+D=\sqrt2\sum_i(e^i)^{0,1}\wedge\nabla^E_{e_i}-\sqrt2\sum_i\iota\bigl((e^i)^{0,1}\bigr)\nabla^E_{e_i}.
+\]
+$V=$ 自明の場合：命題~\ref{A:prop:forms}(b) の $\dd=\sum_ie^i\wedge\nabla_{e_i}$ を $\alpha\in\cA^{0,q}$ に使うと、Kähler なので $\nabla_{e_i}\alpha\in\cA^{0,q}$ で、$(e^i)^{1,0}\wedge\nabla_{e_i}\alpha\in\cA^{1,q}$、$(e^i)^{0,1}\wedge\nabla_{e_i}\alpha\in\cA^{0,q+1}$。$\dbar\alpha$ は $\dd\alpha$ の $(0,q+1)$ 成分なので $\dbar=\sum_i(e^i)^{0,1}\wedge\nabla_{e_i}$。一般の $V$：正則な局所枠 $s_a$ で $\alpha=\sum_a\alpha^a\otimes s_a$ とすると、Chern 接続の接続形式 $\nabla^Vs_a=\sum_b\theta^b{}_a\,s_b$ の $\theta^b{}_a$ は $(1,0)$ 形式（基礎2 §6.2）なので、$\sum_i\theta^b{}_a(e_i)(e^i)^{0,1}=(\theta^b{}_a)^{0,1}=0$ から $\sum_i(e^i)^{0,1}\wedge\alpha^a\otimes\nabla^V_{e_i}s_a=0$。よって第 1 項は $\sqrt2\sum_a\dbar\alpha^a\otimes s_a=\sqrt2\,\dbar_V\alpha$。第 2 項は、命題~\ref{A:prop:diracbasic}(b) と同じ計算（$\nabla\phi=0$ を使う）で第 1 項の形式的随伴なので $\sqrt2\,\dbs_V$。
+(d) $V$ が自明な場合を先に考える。$\Lambda^{0,\bullet}$ の曲率は、$\phi$ で $(T_xX,J)$ に移すと $A:=R(X,Y)$ の微分としての延長 $d_A$（$A$ は $J$ と可換、$\nabla J=0$ から）。補題~\ref{A:lem:fockU} により $d_A-\rho(A)=\frac12\tr_\C A$。$v\mapsto\frac12(v-iJv)$ は $(T_xX,J)\cong T^{1,0}_xX$ の複素線形同型で Levi-Civita 接続を Chern 接続に写す（基礎2 定理 7.14）ので、$\tr_\C R(X,Y)=\tr F^{T^{1,0}X}(X,Y)$。$V$ があれば曲率に $1\otimes F^V$ が加わり、これは Clifford 作用と可換。最後に、補題~\ref{A:lem:relstr}(c) で $\varepsilon_W=1$ なので $\str_{E/S}(1\otimes b)=\tr_V(b)$ で、
+\[
+\ch(E/S)=\exp\Bigl(\frac i{2\pi}\cdot\frac12\tr F^{T^{1,0}X}\Bigr)\tr_V\exp\Bigl(\frac i{2\pi}F^V\Bigr)=e^{c_1(X)/2}\ch(V).
+\]
+（$\frac12\tr F^{T^{1,0}}$ はスカラーの 2 形式で、$1\otimes F^V$ と可換なので指数関数が積に分かれる。）
+\end{proof}
+Kähler でない Hermite 多様体でも $\Lambda^{0,\bullet}\otimes V$ は (b) の Clifford 加群だが、Levi-Civita 接続の誘導する接続は Clifford 接続にならないことがある。適当な Clifford 接続をとった Dirac 型作用素と $\sqrt2(\dbar_V+\dbs_V)$ は、主シンボルが同じなので指数が等しい（基礎4 系 5.14(c)）\tC（Clifford 接続の存在と $\ch(E/S)$ の計算は Lawson--Michelsohn 付録 D\tQ）。この巻では Kähler の場合だけを完全に扱う。
+
+\begin{defn}[spin$^c$ 構造]\label{A:def:spinc}
+各点で $W_x$ が 1 次元（すなわち $E_x\cong S$、階数 $2^m$）で、次数作用素が $\varepsilon_E=\Gamma$（補題~\ref{A:lem:relstr}(a) の $\varepsilon_W=1$）である Clifford 加群を、この巻では \emph{spin$^c$ 構造}と呼ぶ。このとき $\End_{\Cl}(E)=\C$、$\str_{E/S}(1)=1$ なので、$F^{E/S}$ は（純虚数値の）2 形式で、$\ch(E/S)=\exp(\frac i{2\pi}F^{E/S})$。$c_1(L):=2\cdot\frac i{2\pi}F^{E/S}$ とおき、$L$ を\emph{行列式直線束}と呼ぶ（$\ch(E/S)=e^{c_1(L)/2}$）。
+\end{defn}
+通常の定義（$\Spinc(n)=\Spin(n)\times_{\Z/2}\U(1)$ への枠束の持ち上げ）と同値であることは主証明に使わない\tC（Lawson--Michelsohn 付録 D）。命題~\ref{A:prop:dolbeault} で $V$ が自明なら $\Lambda^{0,\bullet}$ は spin$^c$ 構造で、$c_1(L)=c_1(X)$、すなわち $L=K_X^{-1}$。スピン多様体のスピノル束は $F^{S/S}=0$ の spin$^c$ 構造である。
+
+\Needspace*{14\baselineskip}
+\subsection{4 つの古典的作用素}\label{A:ss:four}
+ここまでで、4 つの古典的作用素を Clifford 加群の Dirac 型作用素として書き、$\ch(E/S)$ を計算する準備ができた（表~\ref{A:tab:four}）。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+作用素 & Clifford 加群と次数 & $F^{E/S}$ & $\ch(E/S)$（§4 で計算） \\
+\midrule
+Euler 作用素 $\dd+\dstar$ & $\Lambda T^*M\otimes\C$、$(-1)^p$ & $\frac14\sum\langle Re_i,e_j\rangle\hat c_j\hat c_i$ & $\prod_j(e^{y_j/2}-e^{-y_j/2})$ \\
+符号数作用素 $\dd+\dstar$ & $\Lambda T^*M\otimes\C$、$\Gamma=i^{p(p-1)+m}\star$ & 同上 & $\prod_j(e^{y_j/2}+e^{-y_j/2})$ \\
+$\sqrt2(\dbar_V+\dbs_V)$ & $\Lambda^{0,\bullet}\otimes V$、$(-1)^q$ & $\frac12\tr F^{T^{1,0}}+F^V$ & $e^{c_1(X)/2}\ch(V)$ \\
+Dirac $D_W$ & $S\otimes W$、$\Gamma$ & $F^W$ & $\ch(W)$ \\
+\bottomrule
+\end{tabular}
+\caption{4 つの古典的作用素と相対曲率。$y_j$ は $TM$ の Pontryagin 根、Kähler の行は Kähler 多様体上。}
+\label{A:tab:four}
+\end{table}
+
+\subsection*{§3 のつまずきやすい点}
+\begin{itemize}
+\item \emph{$v\cdot v=-|v|^2$ の符号。}本書は Lawson--Michelsohn に合わせて負。物理の $\gamma$ 行列（$\gamma^2=+1$）とは $i$ 倍の違いがある。この符号のおかげで $c(v)$ は歪 Hermite、$i\,c(\xi)$ は Hermite になり、$D$ が自己随伴になる。
+\item \emph{$\hat c$ は第 2 の Clifford 作用。}$\hat c(v)^2=+|v|^2$ で、$c$ と反可換。外積代数では $F^{E/S}$ が $\hat c$ だけで書け、Clifford 作用 $c$ と可換になる。
+\item \emph{相対曲率は「スピノルの分を引いたもの」。}$E$ が各点で $S\otimes W$ でも、スピン構造がなければ $S$、$W$ は大域的な束ではない。$F^{E/S}$ と $\ch(E/S)$ は $E$ だけから大域的に定義される（$\str_{E/S}=2^{-m}\str_E(\Gamma\,\cdot)$）。
+\item \emph{$S^\pm$ の名前は規約。}$\Gamma$ の $i^m$ と向きで $S^\pm$ が決まる。逆にとると $\str_S$ の符号が変わり、指数の公式に $(-1)^m$ がつく（§\ref{A:ss:signcheck}）。
+\item \emph{$\sqrt2$ の因子。}$\dbar+\dbs$ のシンボルの 2 乗は $\frac12|\xi|^2$（基礎4 例 3.12）なので、Dirac 型にするには $\sqrt2$ 倍する。指数は変わらない。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§3 の要点}
+\small
+\begin{itemize}[before=\raggedright,itemsep=1pt,topsep=2pt]
+\item $\Cl(V)$：$v\cdot v=-|v|^2$、基底 $e_I$、記号写像 $\sigma:\Cl\cong\Lambda V$。$\C\mathrm{l}_{2m}\cong\End(S)$、$S=\Lambda_\C\C^m$、$c(v)=\ext_v-\ext_v^*$。
+\item $\Gamma=i^me_1\cdots e_{2m}$、$S^\pm=\{\Gamma=\pm1\}=\Lambda^{\mathrm{ev}/\mathrm{odd}}$。$\str_S(c_I)=0$（$I\ne[n]$）、$\str_S(c_1\cdots c_n)=(-2i)^m$。
+\item $\rho(A)=\frac14\sum\langle Ae_i,e_j\rangle e_ie_j$：$[\rho(A),v]=Av$、Lie 環の準同型。
+\item Clifford 加群 $E\cong S\otimes W$（各点）、Clifford 接続、$D=\sum c_i\nabla_{e_i}$、$\sigma_D=ic(\xi)$、自己随伴。
+\item $F^{E/S}=F^E-\frac14\sum\langle Re_i,e_j\rangle c_ic_j\in\Om^2(\End_{\Cl}E)$、$\ch(E/S)=\str_{E/S}\exp(\frac i{2\pi}F^{E/S})$、$\str_E(c_1\cdots c_nB)=(-2i)^m\str_{E/S}(B)$。
+\item Lichnerowicz：$D^2=\nabla^*\nabla+\frac{\scal}4+c(F^{E/S})$。$\scal>0$ なら Dirac 作用素の核は $0$。
+\item 外積代数：$D=\dd+\dstar$、$\Gamma=i^{p(p-1)+m}\star$。Kähler：$D=\sqrt2(\dbar_V+\dbs_V)$、$F^{E/S}=\frac12\tr F^{T^{1,0}}+F^V$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§3 の問題}
+\begin{probl}{★基本}{A_cliff}
+(a) \eqref{A:eq:cl2} の $c_1,c_2$ が Clifford 関係式をみたすこと、$\Gamma=ic_1c_2=\begin{psmallmatrix}1&0\\0&-1\end{psmallmatrix}$ であることを確かめよ。$c(ae_1+be_2)$ が $S^+\to S^-$ では $z=a+ib$ 倍であることを示せ。
+(b) 例~\ref{A:ex:lowcliff}(4) の $c(v)$ について、$q(v)^*q(v)=|v|^2I$ を示し、$c(v)^2=-|v|^2$ を導け。$\Gamma=-c(e_1)c(e_2)c(e_3)c(e_4)$ を計算し、$\begin{psmallmatrix}I&0\\0&-I\end{psmallmatrix}$ になることを確かめよ。\hint{$\sigma_1\sigma_2\sigma_3=iI$}
+(c) 例~\ref{A:ex:diracR2} の $D$ について $D^2=-(\partial_1^2+\partial_2^2)I$ を確かめよ。
+(d) $m=1$ の \eqref{A:eq:cl2} で $\str_S(1)$、$\str_S(c_1)$、$\str_S(c_2)$、$\str_S(c_1c_2)$ を直接計算し、命題~\ref{A:prop:str} と比べよ。
+\end{probl}
+
+\begin{probl}{標準}{A_lich}
+(a) 単位球面 $S^n$ の $R_{ijkl}=\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}$ について、$\sum_{i,j,k,l}R_{ijkl}c_ic_jc_kc_l$ を直接計算して $-2n(n-1)$ になることを確かめよ。
+(b) 系~\ref{A:cor:lich} により $S^n$（$n\ge2$）には調和スピノルがない。さらに、Dirac 作用素の固有値 $\lambda$ について $\lambda^2\ge\frac{n(n-1)}4$ であることを Lichnerowicz の公式から示せ。
+(c) $S^2$ の Dirac 作用素の固有値は $\pm(k+1)$（$k=0,1,2,\dots$）であることが知られている\tC。(b) の下限は $\frac12$ で、実際の最小値 $1$ より小さいことを確かめよ（下限は最良ではない）。
+\end{probl}
+
+\begin{probl}{標準}{A_fockU}
+$m=1$、$V=\C$ とし、$A=\begin{psmallmatrix}0&-\theta\\\theta&0\end{psmallmatrix}$（$\C$ では $i\theta$ 倍）とする。
+(a) $\rho(A)=\frac\theta2c_1c_2$ を \eqref{A:eq:spinlift} から確かめ、\eqref{A:eq:cl2} で行列 $\begin{psmallmatrix}-i\theta/2&0\\0&i\theta/2\end{psmallmatrix}$ に等しいことを示せ。
+(b) $S=\Lambda_\C\C=\C1\oplus\C f_1$ で $d_A=\begin{psmallmatrix}0&0\\0&i\theta\end{psmallmatrix}$ を確かめ、補題~\ref{A:lem:fockU} の $\rho(A)=d_A-\frac12\tr_\C A$ を確かめよ。
+(c) Riemann 面（$m=1$、Kähler）で命題~\ref{A:prop:dolbeault}(d) を使い、$\Lambda^{0,\bullet}$ の相対 Chern 指標が $e^{c_1(X)/2}=1+\frac12c_1(X)$ であることを確かめよ。
+\end{probl}
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Atiyah--Singer の指数定理}\label{A:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item 主定理：偶数次元の向きづけられた閉 Riemann 多様体上の Clifford 加群と Clifford 接続について
+\[
+\ind D^+=\int_M\Ahat(M)\ch(E/S).
+\]
+証明は §5（熱核）と §6（局所指数定理）で行う。
+\item 4 つの古典的作用素の $\ch(E/S)$ を分解原理で計算し、主定理から Gauss--Bonnet--Chern $\chi(M)=\int e(TM)$、符号数定理 $\sigma(M)=\int\Lcl(M)$、Hirzebruch--Riemann--Roch $\chi(X,V)=\int\ch(V)\Td(X)$（Kähler）、$\ind D_W^+=\int\Ahat(M)\ch(W)$（スピン）を導く。
+\item 例：$\chi(\CP^n,\cO(k))=\binom{n+k}n$、曲線の Riemann--Roch、曲面の Noether の公式、K3 の $\Ahat=2$、$\CP^2$ はスピンでない、Rokhlin の定理（主張）。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{主張}\label{A:ss:statement}
+\begin{thm}[Atiyah--Singer の指数定理（Clifford 加群の形）]\label{A:thm:AS}\tP（§5・§6 で証明）
+$M$ を $n=2m$ 次元の向きづけられた閉 Riemann 多様体、$E$ を $M$ 上の Clifford 加群、$\nabla^E$ を Clifford 接続、$D$ をその Dirac 型作用素とする（定義~\ref{A:def:cliffmod}）。
+\[
+\ind D^+=\int_M\bigl[\Ahat(M)\,\ch(E/S)\bigr]_{(n)}.
+\]
+ここで $\Ahat(M)=\Ahat(TM,\nabla^{\mathrm{LC}})$（定義~\ref{A:def:mult}）、$\ch(E/S)=\str_{E/S}\exp(\frac i{2\pi}F^{E/S})$（定義~\ref{A:def:relch}）、$[\ \ ]_{(n)}$ は $n$ 次の部分。積分は $M$ の向きによる（$\Gamma$ の定義に使った向きと同じ）。
+\end{thm}
+出典は Atiyah--Singer『The index of elliptic operators』I・III（Ann.\ of Math.\ 87, 1968）、Berline--Getzler--Vergne『Heat Kernels and Dirac Operators』第4章、Lawson--Michelsohn 第III章\tQ。この巻では §5・§6 で完全に証明する。証明の流れは次のとおり。
+\begin{enumerate}[label=(\arabic*)]
+\item §5：$D^2=\nabla^*\nabla+\frac{\scal}4+c(F^{E/S})$（定理~\ref{A:thm:lich}）は一般化 Laplacian で、その熱核 $k_t(x,y)$ が存在し（定理~\ref{B:thm:kernel}、\ref{B:thm:smooth}）、$t\to0$ で漸近展開をもつ（定理~\ref{B:thm:asym}）。McKean--Singer の公式（定理~\ref{B:thm:mks}。基礎4 定理 7.3 をこの熱核について確かめたもの）により、すべての $t>0$ で $\ind D^+=\int_M\str_E k_t(x,x)\,\vol_g$。
+\item §6：Getzler の再スケーリングにより、$\lim_{t\to0}\str_Ek_t(x,x)\vol_g=[\Ahat(M)\ch(E/S)]_n(x)$ が\emph{各点で}一様に成り立つ（局所指数定理、定理~\ref{C:thm:local}）。ここで補題~\ref{A:lem:relstr}(d)（超トレースは $c_1\cdots c_n$ の成分しか拾わない）と命題~\ref{A:prop:relcurv} が使われる。
+\item (1) と (2) から主定理が従う（系~\ref{C:cor:main}）。主定理の証明は §5・§6 と §2・§3 の結果だけを使い、この節の特殊化（§\ref{A:ss:formsch} 以降）は使わない。
+\end{enumerate}
+
+\paragraph{読み方。}(1) 左辺は計量・接続を使って定義されるが、それらを連続に動かしても主シンボル $i\,c(\xi)$ の楕円性は保たれるので指数は変わらない（基礎4 系 5.14(d)）。右辺の被積分形式は各点の曲率で決まる局所的な量である。定理の中身は、両者が等しいことである。
+(2) $E=S\otimes W$（スピン、例~\ref{A:ex:spinmod}）なら $\ch(E/S)=\ch(W)$ で、$\ind D_W^+=\int\Ahat(M)\ch(W)$。spin$^c$ 構造（定義~\ref{A:def:spinc}）なら $\ind D^+=\int\Ahat(M)e^{c_1(L)/2}$。
+(3) 左辺は整数なので右辺も整数である。たとえば閉スピン 4 次元多様体では $\int\Ahat=-\frac1{24}\int p_1$ が整数。
+
+\subsection{外積代数の相対 Chern 指標}\label{A:ss:formsch}
+\begin{prop}[外積代数の $\ch(E/S)$]\label{A:prop:formsch}\tP\
+$E=\Lambda T^*M\otimes\C$（Levi-Civita 接続）、$n=2m$、$y_j$ を $TM$ の Pontryagin 根（§\ref{A:ss:pont}）とする。
+\begin{enumerate}[label=(\alph*)]
+\item 次数付け $(-1)^p$ では $\ch(E/S)=\prod_j\bigl(e^{y_j/2}-e^{-y_j/2}\bigr)$。したがって $\Ahat(M)\ch(E/S)=e(TM,\nabla)$（形式として）。
+\item 次数付け $\Gamma$ では $\ch(E/S)=\prod_j\bigl(e^{y_j/2}+e^{-y_j/2}\bigr)$。$n=4l$ なら $[\Ahat(M)\ch(E/S)]_n=[\Lcl(M)]_n$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\emph{(i) 不変な関数への帰着。}点 $x$ と正の向きの正規直交基底を固定して $\Lambda T^*_xM=\Lambda\R^n$ とみる。実歪対称行列 $A$ に対して $\hat\rho(A):=\frac14\sum_{i,j}A_{ji}\hat c_j\hat c_i$（$A_{ji}=\langle Ae_i,e_j\rangle$）とおき、
+\[
+P_\varepsilon(A):=\str_{E/S}\exp\Bigl(\frac i{2\pi}\hat\rho(A)\Bigr)
+\]
+（$\varepsilon$ は次数付け $(-1)^p$ または $\Gamma$）とする。命題~\ref{A:prop:forms}(d) により、$\ch(E/S)$ は $P_\varepsilon$ のべき級数に曲率行列 $\Omega$（$R(X,Y)e_i=\sum_je_j\Omega_{ji}(X,Y)$）を代入したものである。$g\in\SO(n)$ の外積代数への作用 $G:=\Lambda g$ は $Gc(v)G^{-1}=c(gv)$、$G\hat c(v)G^{-1}=\hat c(gv)$ をみたし、$(-1)^p$ と可換、$G\Gamma G^{-1}=\Gamma$（命題~\ref{A:prop:chirality}(a)）。よって $G\hat\rho(A)G^{-1}=\hat\rho(gAg^{\mathsf T})$ で、$P_\varepsilon(gAg^{\mathsf T})=P_\varepsilon(A)$。各次数の部分は $\SO(n)$ 不変な多項式なので、系~\ref{A:cor:splitso} により $A=\operatorname{blk}(a_1,\dots,a_m)$ で計算すればよい（右辺の \mbox{$\prod(e^{y_j/2}\mp e^{-y_j/2})$} も、定義~\ref{A:def:mult} と同じく $\SO(n)$ 不変なべき級数で、ブロック対角で $y_j=-\frac{a_j}{2\pi}$ とおいたもの）。
+
+\emph{(ii) ブロック対角での計算。}$A_{2j,2j-1}=a_j$、$A_{2j-1,2j}=-a_j$ なので、$u_j:=\hat c_{2j-1}\hat c_{2j}$ として
+\[
+\hat\rho(A)=\frac14\sum_j\bigl(a_j\hat c_{2j}\hat c_{2j-1}-a_j\hat c_{2j-1}\hat c_{2j}\bigr)=-\frac12\sum_ja_ju_j .
+\]
+$u_j^2=-\hat c_{2j-1}^2\hat c_{2j}^2=-1$、$u_j$ どうしは可換なので、$\theta_j:=-\frac i{2\pi}\cdot\frac{a_j}2=\frac{iy_j}2$ として
+\[
+\exp\Bigl(\frac i{2\pi}\hat\rho(A)\Bigr)=\prod_j(\cos\theta_j+\sin\theta_j\,u_j)=\prod_j\Bigl(\cosh\frac{y_j}2+i\sinh\frac{y_j}2\,u_j\Bigr).
+\]
+展開すると、$J\subset\{1,\dots,m\}$ について $\prod_{j\in J}u_j$ の項の和になる。$\hat c_i$ も互いに反可換で可逆なので、命題~\ref{A:prop:str}(a) と同じ議論で $\tr_\Lambda(\hat c_K)=0$（$K\ne\emptyset$）。
+
+(b) $\varepsilon=\Gamma$ では $\str_{E/S}(B)=2^{-m}\tr(\Gamma\Gamma B)=2^{-m}\tr_\Lambda(B)$。$J\ne\emptyset$ の項のトレースは $0$、$\tr_\Lambda1=2^{2m}$ なので $\ch(E/S)=2^m\prod_j\cosh\frac{y_j}2=\prod_j(e^{y_j/2}+e^{-y_j/2})$。
+
+(a) $\varepsilon=(-1)^p$ の場合。$c_{[n]}:=c_1\cdots c_n$、$\hat c_{[n]}:=\hat c_1\cdots\hat c_n$ と書くと、命題~\ref{A:prop:forms}(e) から $(-1)^p=(-1)^mc_{[n]}\hat c_{[n]}$。$\hat c_{[n]}$ と $c_{[n]}$ は可換（$n^2$ 回の反可換）、$c_{[n]}^2=(-1)^m$（命題~\ref{A:prop:chirality}(b) の証明）なので
+\[
+(-1)^p\Gamma=(-1)^mi^m\,c_{[n]}\hat c_{[n]}c_{[n]}=(-1)^mi^m(-1)^m\hat c_{[n]}=i^m\hat c_{[n]} .
+\]
+よって $\str_{E/S}(B)=2^{-m}i^m\tr_\Lambda(\hat c_{[n]}B)$。$\hat c_{[n]}\prod_{j\in J}u_j$ は $\hat c_K$（$K$ は $J$ に入らない組の添字）の定数倍なので、トレースが残るのは $J=\{1,\dots,m\}$ のときだけで、$\prod_ju_j=\hat c_{[n]}$、$\hat c_{[n]}^2=(-1)^{m(2m-1)}=(-1)^m$。したがって
+\[
+\ch(E/S)=2^{-m}i^m\cdot2^{2m}(-1)^m\prod_j\Bigl(i\sinh\frac{y_j}2\Bigr)=2^m\prod_j\sinh\frac{y_j}2=\prod_j\bigl(e^{y_j/2}-e^{-y_j/2}\bigr).
+\]
+
+\emph{(iii) $\Ahat$ を掛ける。}根ごとに
+\[
+\frac{y/2}{\sinh(y/2)}\bigl(e^{y/2}-e^{-y/2}\bigr)=y,\qquad\frac{y/2}{\sinh(y/2)}\bigl(e^{y/2}+e^{-y/2}\bigr)=\frac{y}{\tanh(y/2)}=2\cdot\frac{y/2}{\tanh(y/2)} .
+\]
+(a) $\prod_jy_j=\Pf(\frac1{2\pi}\operatorname{blk}(a))$（命題~\ref{A:prop:pf}(a)、\eqref{A:eq:ydef}）なので、$\SO(n)$ 不変な多項式の恒等式として $\Ahat\cdot\ch(E/S)=\Pf(\frac1{2\pi}\,\cdot\,)$。$\Omega$ を代入して $e(TM,\nabla)$。(b) $n=4l$ の部分は $y_j$ の $m$ 次斉次式で、$\prod_j2\frac{y_j/2}{\tanh(y_j/2)}$ の $m$ 次の部分は、$y\mapsto y/2$ で $2^{-m}$ 倍、$\prod2=2^m$ が打ち消し合い、$\prod_j\frac{y_j}{\tanh y_j}$ の $m$ 次の部分に等しい。
+\end{proof}
+
+\subsection{Gauss--Bonnet--Chern の定理}\label{A:ss:gbc}
+\begin{thm}[Gauss--Bonnet--Chern]\label{A:thm:gbc}\tP（定理~\ref{A:thm:AS} から）
+$M$ を偶数次元の向きづけられた閉 Riemann 多様体とすると
+\[
+\chi(M)=\int_Me(TM)=\int_M\Pf\Bigl(\frac1{2\pi}\Omega\Bigr).
+\]
+\end{thm}
+\begin{proof}
+基礎4 系 6.12(a) により $\chi(M)=\ind(\dd+\dstar:\Om^{\mathrm{ev}}\to\Om^{\mathrm{odd}})$。命題~\ref{A:prop:forms}(a)(b) により、これは Clifford 加群 $\Lambda T^*M\otimes\C$（次数 $(-1)^p$）の $D^+$ の指数である。定理~\ref{A:thm:AS} と命題~\ref{A:prop:formsch}(a)。
+\end{proof}
+被積分形式の高次の項がすべて消えて、ちょうど Euler 形式だけが残る。$\dim M=2$ では $e(TM)=\frac1{2\pi}K\,\vol_g$（命題~\ref{A:prop:euler}(d)）で、基礎1 §10.4 の Gauss--Bonnet に戻る。
+
+\begin{ex}\label{A:ex:gbc}
+$S^{2m}$：$\chi=2$。$\CP^n$：$\int c_n=n+1$（命題~\ref{A:prop:cpn}(a)、命題~\ref{A:prop:euler}(c)）。K3：$\chi=24$（命題~\ref{A:prop:K3}）。K3 は単連結\tC で $b_1=b_3=0$、よって $b_2=24-2=22$。
+\end{ex}
+
+\subsection{Hirzebruch の符号数定理}\label{A:ss:sign}
+$\dim M=4l$ のとき、$H^{2l}(M;\R)$ 上の交叉形式 $Q(\alpha,\beta)=\int_M\alpha\wedge\beta$ は対称で非退化（基礎4 定理 6.5）である。その符号数（正の固有値の数 $b^+$ から負の固有値の数 $b^-$ を引いたもの）を $\sigma(M)$ と書く。
+
+\begin{prop}[符号数作用素の指数]\label{A:prop:indsign}\tP\
+$\dim M=4l$ とし、$\Lambda T^*M\otimes\C$ に次数付け $\Gamma=i^{p(p-1)+2l}\star$（命題~\ref{A:prop:forms}(c)、基礎4 §6.5 の $\tau$）を入れる。$\dd+\dstar:\Om^+\to\Om^-$（$\Om^\pm=\{\Gamma=\pm1\}$）の指数は $\sigma(M)$ である。
+\end{prop}
+\begin{proof}
+命題~\ref{A:prop:forms}(a)(b) により $\dd+\dstar$ は $\Gamma$ と反可換な Dirac 型作用素で、命題~\ref{A:prop:diracbasic}(c) により指数は $\dim\cH^+-\dim\cH^-$、$\cH^\pm:=\Ker(\dd+\dstar)\cap\Om^\pm$。$\Ker(\dd+\dstar)=\cH$ は調和形式の全体（基礎4 定理 6.11 の証明）で、$\Gamma$ は $\cH^p$ と $\cH^{4l-p}$ を入れ替える（$\star$ は調和形式を調和形式に写す）。$p\ne2l$ では $\cH^p\oplus\cH^{4l-p}$ の中で $\alpha\mapsto\alpha\pm\Gamma\alpha$ が $\cH^p$ から $\pm1$ の固有空間への同型を与えるので、寄与は $0$。$p=2l$ では $\Gamma=\star$（命題~\ref{A:prop:forms}(c)）で、実の $\alpha$ が $\star\alpha=\pm\alpha$ なら $Q(\alpha,\alpha)=\int\alpha\wedge\star\alpha\cdot(\pm1)=\pm\|\alpha\|^2$。$\cH^{2l}$ は実形式の空間の複素化で $\star$ は実なので、$\dim_\C\cH^{2l,\pm}$ は実の $\star=\pm1$ の調和形式の空間の次元に等しい。$\cH^{2l}_\R\cong H^{2l}(M;\R)$ の上で $Q$ は $\star=+1$ の部分で正定値、$\star=-1$ の部分で負定値、両者は $Q$ について直交するので、$\dim\cH^{2l,+}-\dim\cH^{2l,-}=b^+-b^-=\sigma(M)$。
+\end{proof}
+
+\begin{thm}[Hirzebruch の符号数定理]\label{A:thm:sign}\tP（定理~\ref{A:thm:AS} から）
+$\dim M=4l$ の向きづけられた閉多様体について
+\[
+\sigma(M)=\int_M\Lcl(M).
+\]
+とくに $\dim M=4$ では $\sigma(M)=\frac13\int_Mp_1$、$\dim M=8$ では $\sigma(M)=\frac1{45}\int_M(7p_2-p_1^2)$。
+\end{thm}
+\begin{proof}
+命題~\ref{A:prop:indsign}、定理~\ref{A:thm:AS}、命題~\ref{A:prop:formsch}(b)。後半は \eqref{A:eq:Lexp}。
+\end{proof}
+
+\begin{ex}\label{A:ex:sign}
+$\CP^2$：$\sigma=\frac13\cdot3=1$（$H^2=\R h$、$\int h^2=1$ と一致）。$\CP^{2k}$：$\sigma=1$（命題~\ref{A:prop:cpn}(c)）。$\CP^1\times\CP^1$：$p_1=0$ で $\sigma=0$（交叉形式 $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$）。K3：$\sigma=-16$。例~\ref{A:ex:gbc} の $b_2=22$ と合わせて $b^+=3$、$b^-=19$。閉 4 次元多様体では $\int p_1=3\sigma(M)$ がいつも $3$ で割れる。
+\end{ex}
+
+\subsection{Hirzebruch--Riemann--Roch の定理}\label{A:ss:hrr}
+\begin{thm}[Hirzebruch--Riemann--Roch（Kähler の場合）]\label{A:thm:hrr}\tP（定理~\ref{A:thm:AS} から）
+$X$ をコンパクト Kähler 多様体、$V$ を正則ベクトル束とすると
+\[
+\chi(X,V)=\sum_q(-1)^q\dim H^q(X,V)=\int_X\ch(V)\Td(X).
+\]
+\end{thm}
+\begin{proof}
+$V$ に Hermite 計量を入れる。基礎4 系 6.12(b) により
+\[
+\chi(X,V)=\ind(\dbar_V+\dbs_V)=\ind\sqrt2(\dbar_V+\dbs_V)\qquad(\cA^{0,\mathrm{ev}}(V)\to\cA^{0,\mathrm{odd}}(V)).
+\]
+命題~\ref{A:prop:dolbeault} により、これは Clifford 加群 $\Lambda^{0,\bullet}\otimes V$ の $D^+$ で、$\ch(E/S)=e^{c_1(X)/2}\ch(V)$。定理~\ref{A:thm:AS} と命題~\ref{A:prop:realif}（Kähler では Levi-Civita 接続 $=$ Chern 接続なので、形式として $\Ahat(TX)=\Ahat(T^{1,0}X_\R)$）から
+\[
+\chi(X,V)=\int_X\Ahat(X)e^{c_1(X)/2}\ch(V)=\int_X\Td(X)\ch(V). \qedhere
+\]
+\end{proof}
+Kähler でないコンパクト複素多様体でも同じ式が成り立つ\tC（§\ref{A:ss:kahler} の最後の注意。Lawson--Michelsohn 付録 D\tQ）。
+
+\paragraph{$\CP^n$。}命題~\ref{A:prop:cpn}(b) により
+\[
+\chi(\CP^n,\cO(k))=\binom{n+k}{n}=\frac{(k+1)(k+2)\cdots(k+n)}{n!}.
+\]
+$k\ge0$ では $H^0(\CP^n,\cO(k))$ は $k$ 次斉次多項式の空間（基礎2 §5.5）で次元 $\binom{n+k}n$、高次のコホモロジーは $0$\tC。$-n\le k\le-1$ では $\chi=0$。
+
+\paragraph{曲線。}$\dim_\C X=1$、種数 $g$、$V=L$ が直線束なら $\Td(X)=1+\frac12c_1(X)$、$\ch(L)=1+c_1(L)$ で
+\[
+\chi(X,L)=\int_X\Bigl(c_1(L)+\frac12c_1(X)\Bigr)=\deg L+1-g .
+\]
+これが §1 の \eqref{A:eq:RRcurve}（曲線の Riemann--Roch）である。$L=\cO$ なら $\chi(\cO)=1-g$、すなわち $h^1(\cO)=g$。
+
+\begin{ex}[Riemann 面の Dirac 作用素]\label{A:ex:RSdirac}
+$X$ を種数 $g$ のコンパクト Riemann 面、$L$ を $L^{\otimes2}\cong K_X$ となる直線束（平方根。例~\ref{A:ex:spinex}(2)）とする。$\Lambda^{0,\bullet}\otimes L$ は、命題~\ref{A:prop:dolbeault}(d) で $\ch(E/S)=e^{c_1(X)/2+c_1(L)}$ で、コホモロジー類として $c_1(L)=\frac12c_1(K_X)=-\frac12c_1(X)$ なので類は $1$。$L$ の計量をうまくとれば形式としても $F^{E/S}=0$ にでき、これがスピノル束にあたる。指数は $\chi(X,L)=(g-1)+1-g=0$。$\dim\Ker D^+=h^0(L)$ は平方根の選び方で変わるが、指数はいつも $0$ である。
+\end{ex}
+
+\paragraph{曲面。}$\dim_\C X=2$ では $\Td(X)=1+\frac12c_1+\frac1{12}(c_1^2+c_2)$ で、直線束 $L$（$\ell:=c_1(L)$）について
+\begin{equation}\label{A:eq:RRsurf}
+\chi(X,\cO)=\frac1{12}\int_X(c_1^2+c_2)\quad\text{（\emph{Noether の公式}）},\qquad\chi(X,L)=\chi(X,\cO)+\frac12\int_X\bigl(\ell^2+\ell\,c_1\bigr).
+\end{equation}
+$c_1=-c_1(K_X)$ なので、第 2 式は $\chi(L)=\chi(\cO)+\frac12(L\cdot L-L\cdot K_X)$ とも書かれる。
+
+\begin{ex}\label{A:ex:noether}
+$\CP^2$：$\chi(\cO)=\frac{9+3}{12}=1$、$\chi(\cO(k))=1+\frac{k^2+3k}2=\binom{k+2}2$。$\CP^1\times\CP^1$：$\frac{8+4}{12}=1$。K3：$\chi(\cO)=\frac{0+24}{12}=2$。K3 では $h^0(\cO)=1$、$h^1(\cO)=0$（単連結\tC）、$h^2(\cO)=h^0(K)=h^0(\cO)=1$（Serre 双対、基礎4 定理 6.10）で $1-0+1=2$ と一致する。
+\end{ex}
+
+\subsection{$\Ahat$ 種数と Rokhlin の定理}\label{A:ss:ahat}
+\begin{cor}[$\Ahat$ 種数の整数性]\label{A:cor:ahatint}\tP（定理~\ref{A:thm:AS} から）
+閉スピン多様体 $M^{4k}$ と Hermite ベクトル束 $W$ について $\ind D_W^+=\int_M\Ahat(M)\ch(W)$。とくに $\int_M\Ahat(M)=\ind D^+\in\Z$。$\dim M=4$ なら $\int_M\Ahat=-\frac1{24}\int_Mp_1=-\frac18\sigma(M)$。
+\end{cor}
+\begin{proof}
+例~\ref{A:ex:spinmod} と §\ref{A:ss:relcurv} の最後により $\ch(E/S)=\ch(W)$。最後の等式は、\eqref{A:eq:ahatexp} と、定理~\ref{A:thm:sign} から出る $\int p_1=3\sigma$ による。
+\end{proof}
+
+\begin{cor}[$\CP^2$ はスピンでない]\label{A:cor:CP2}\tP
+$\int_{\CP^2}\Ahat=-\frac18\notin\Z$ なので、$\CP^2$ はスピン構造をもたない。
+\end{cor}
+これは例~\ref{A:ex:spinex}(3) の $w_2$ による判定と一致する。spin$^c$ 構造 $\Lambda^{0,\bullet}$ なら $\CP^2$ にもあり、指数は $\int\Ahat\,e^{c_1/2}=\int\Td=1$ で整数（問~\ref{pr:A_hrr}(d)）。
+
+\begin{cor}[正のスカラー曲率]\label{A:cor:psc}\tP（定理~\ref{A:thm:AS} から）
+閉スピン多様体 $M^{4k}$ が正のスカラー曲率の計量をもてば $\int_M\Ahat(M)=0$。とくに K3 曲面は正のスカラー曲率の計量をもたない。
+\end{cor}
+\begin{proof}
+系~\ref{A:cor:lich} により $\Ker D^\pm=0$、よって $\ind D^+=0$。K3 は $\int\Ahat=2\ne0$（命題~\ref{A:prop:K3}）。
+\end{proof}
+
+\paragraph{K3 曲面での確認。}K3 曲面は Ricci 平坦な Kähler 計量をもつ（Yau）\tC。$K\cong\cO$ なので $L=\cO$ が $K$ の平方根で、例~\ref{A:ex:RSdirac} と同じく $\Lambda^{0,\bullet}$ がスピノル束、$D=\sqrt2(\dbar+\dbs)$。核は調和な $(0,q)$ 形式で、$h^{0,0}=h^{0,2}=1$、$h^{0,1}=0$ なので $\dim\Ker D^+=2$、$\dim\Ker D^-=0$、$\ind D^+=2=\int\Ahat$。スカラー曲率は $0$ で、系~\ref{A:cor:lich}(a) により調和スピノルは平行である。
+
+\begin{thm}[Rokhlin の定理]\label{A:thm:rokhlin}\tC\
+滑らかな閉スピン 4 次元多様体の符号数は $16$ で割れる。
+\end{thm}
+系~\ref{A:cor:ahatint} だけからは $\sigma=-8\int\Ahat\in8\Z$ しか出ない。もう 1 つの $2$ は、$\dim M\equiv4\pmod8$ のときスピノル束 $S^\pm$ が四元数構造（$c(v)$ と可換な共役線形写像 $\mathbf j$、$\mathbf j^2=-1$）をもち、$\Ker D^\pm$ が四元数ベクトル空間になり、その複素次元が偶数になることから出る\tC（Lawson--Michelsohn 第IV章\tQ）。K3 では $\sigma=-16$、$\int\Ahat=2$ でちょうど等号の例である。$\CP^3$ の偶数次の曲面 $X_d$ でも $\int\Ahat=\frac{d(d^2-4)}{24}$ は偶数で、$\sigma=-\frac{d(d^2-4)}3$ は $16$ の倍数になる（$d=6$ で $\int\Ahat=8$、$\sigma=-64$）。
+
+\subsection{符号と規約の確認}\label{A:ss:signcheck}
+4 つの特殊化は、表~\ref{A:tab:conv} の 3 つの規約（$S^+=\{\Gamma=+1\}$、$\Gamma=i^mc_1\cdots c_{2m}$ を正の向きの枠でとる、$\ind=\dim\Ker-\dim\Coker$）と $\str_{E/S}=2^{-m}\str_E(\Gamma\,\cdot)$ を一度固定すれば、どれも追加の符号なしで正しい古典定理になる。逆に $\Gamma$ の符号を逆にとる（$S^\pm$ の名前を入れ替える）と、$E$ の次数は変わらないまま $\str_{E/S}=2^{-m}\str_E(\Gamma\,\cdot)$ が $-1$ 倍になり、主定理の右辺に $-1$ が掛かる。つまり主定理の符号は $\Gamma$ の正規化と一体で、4 つの特殊化がすべて正しい符号の古典定理になることが、その確認になっている。表~\ref{A:tab:check} で数値を確かめる。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& $S^2=\CP^1$ & $\CP^2$ & $\CP^1\times\CP^1$ & K3 \\
+\midrule
+$\chi=\sum(-1)^kb_k$ / $\int e$ & $2$ / $2$ & $3$ / $3$ & $4$ / $4$ & $24$ / $24$ \\
+$\sigma=b^+-b^-$ / $\int\Lcl$ & --- & $1$ / $1$ & $0$ / $0$ & $-16$ / $-16$ \\
+$\chi(\cO)=\sum(-1)^qh^{0,q}$ / $\int\Td$ & $1$ / $1$ & $1$ / $1$ & $1$ / $1$ & $2$ / $2$ \\
+$\ind D^+$ / $\int\Ahat$ & $0$ / $0$ & スピンでない / $-\frac18$ & $0$ / $0$ & $2$ / $2$ \\
+\bottomrule
+\end{tabular}
+\caption{4 つの特殊化の左辺（解析・位相の側）と右辺（特性数）。$S^2$、$\CP^1\times\CP^1$ の $\ind D^+=0$ は、標準計量（積計量）のスカラー曲率が正なので系~\ref{A:cor:lich}(b) から（主定理を使わずに決まる）。K3 の $\ind D^+=2$ は §\ref{A:ss:ahat} の K3 曲面での確認。}
+\label{A:tab:check}
+\end{table}
+
+\subsection*{§4 のつまずきやすい点}
+\begin{itemize}
+\item \emph{右辺は最高次の部分だけ。}$\Ahat(M)\ch(E/S)$ は混合次数の形式で、$\int_M$ は $\dim M$ 次の部分だけを拾う。たとえば 2 次元では $\Ahat=1$ なので $\ind D^+=\int\ch_1(E/S)$。
+\item \emph{スピンでない多様体。}$\CP^2$ には Dirac 作用素がないが、$\dd+\dstar$ や $\Lambda^{0,\bullet}$ は Clifford 加群なので主定理がそのまま使える。$\ch(E/S)$ は $E$ だけから大域的に定義される。
+\item \emph{$\ch(E/S)$ の計算は分解原理で。}外積代数の $\ch(E/S)$ はブロック対角の曲率で計算し、系~\ref{A:cor:splitso} で一般の場合に戻した。被積分形式が $\SO(n)$ 不変な多項式であることが要である。
+\item \emph{$\Lcl$ の 2 の冪。}符号数定理では、$\frac{y}{\tanh(y/2)}$ を $\frac y{\tanh y}$ に直すときに次数ごとの $2$ の冪が打ち消し合う。生成関数の規約を変えた本では、この段階で係数が変わる。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§4 の要点}
+\small
+\begin{itemize}[before=\raggedright,itemsep=1pt,topsep=2pt]
+\item 主定理：$\ind D^+=\int_M\Ahat(M)\ch(E/S)$（§5・§6 で証明）。スピン：$\ch(E/S)=\ch(W)$。spin$^c$：$\ch(E/S)=e^{c_1(L)/2}$。
+\item 外積代数：$\ch(E/S)=\prod(e^{y_j/2}\mp e^{-y_j/2})$（$(-1)^p$／$\Gamma$）、Kähler の $\Lambda^{0,\bullet}\otimes V$：$e^{c_1/2}\ch(V)$。
+\item Gauss--Bonnet--Chern：$\chi(M)=\int e(TM)$。符号数定理：$\sigma(M)=\int\Lcl(M)$（4 次元で $\frac13p_1$）。HRR：$\chi(X,V)=\int\ch(V)\Td(X)$。$\Ahat$：$\ind D^+=\int\Ahat(M)$（4 次元で $-\frac18\sigma$）。
+\item 曲線：$\chi(L)=\deg L+1-g$。曲面：$\chi(\cO)=\frac1{12}(c_1^2+c_2)$。$\CP^n$：$\chi(\cO(k))=\binom{n+k}n$。
+\item K3：$\chi=24$、$\sigma=-16$、$\chi(\cO)=2$、$\Ahat=2$。$\CP^2$ はスピンでない。Rokhlin：スピン 4 次元で $\sigma\in16\Z$（\mbox{【文献】}）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§4 の問題}
+\begin{probl}{★標準}{A_hrr}
+(a) 定理~\ref{A:thm:hrr} から、種数 $g$ の曲線上の直線束について $\chi(L)=\deg L+1-g$ を導け。$L=K_X$（$\deg K_X=2g-2$）とし、Serre 双対 $h^1(K)=h^0(\cO)=1$ を使って $h^0(K)=g$ を示せ。
+(b) Noether の公式 \eqref{A:eq:RRsurf} を、$\CP^2$、$\CP^1\times\CP^1$（$c_1^2=8$、$c_2=4$）、K3 で確かめよ。
+(c) $\CP^2$ 上で \eqref{A:eq:RRsurf} の第 2 式から $\chi(\cO(k))=\binom{k+2}2$ を導き、$k=-1,-2$ で $0$、$k=-3$ で $1$ になることを確かめよ。$k=-3$ の値を Serre 双対（$K_{\CP^2}=\cO(-3)$）で説明せよ。
+(d) 4 次元の向きづけられた閉多様体で、系~\ref{A:cor:ahatint} と定理~\ref{A:thm:sign} から $\int\Ahat=-\frac18\sigma$ を導け。$\CP^2$ の spin$^c$ 構造 $\Lambda^{0,\bullet}$（$c_1(L)=3h$）について主定理の右辺 $\int\Ahat\,e^{c_1(L)/2}$ を計算し、$1$（$=\chi(\CP^2,\cO)$）になることを確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{A_signature}
+(a) $\dim M=2$（$m=1$）で、正の向きの正規直交余枠 $e^1,e^2$ と $c(v)=v\wedge-\iota_v$ について、$i\,c(e^1)c(e^2)$ を $\Lambda^0\oplus\Lambda^1\oplus\Lambda^2$ の基底 $1,e^1,e^2,e^1\wedge e^2$ で書き、$\Gamma=i^{p(p-1)+1}\star$（命題~\ref{A:prop:forms}(c)）と一致することを確かめよ（$\star1=e^1\wedge e^2$、$\star e^1=e^2$、$\star e^2=-e^1$）。
+(b) $m=1$ で、命題~\ref{A:prop:formsch}(a)(b) の $\ch(E/S)$ を直接確かめよ：$A=\begin{psmallmatrix}0&-a\\a&0\end{psmallmatrix}$ について $\hat\rho(A)=-\frac a2\hat c_1\hat c_2$ を示し、$\str_{E/S}\exp(\frac i{2\pi}\hat\rho(A))$ を、次数付け $(-1)^p$ と $\Gamma$ のそれぞれで、$\Lambda\R^2$ の 4 次元の行列として計算せよ。$y=-\frac a{2\pi}$ とおいて $2\sinh\frac y2$、$2\cosh\frac y2$ になることを確かめよ。
+(c) $\dim M=8$ で定理~\ref{A:thm:sign} を $\CP^4$ に使い、$p(\CP^4)=(1+h^2)^5$ から $\sigma(\CP^4)=1$ を確かめよ。
+(d) $\dim M=4$ のスピン多様体で $\int p_1$ が $48$ で割れることを、定理~\ref{A:thm:rokhlin} と定理~\ref{A:thm:sign} から導け。K3 で確かめよ。
+\end{probl}
+
+\Needspace*{20\baselineskip}
+\subsection*{§1〜§4 の公式集}
+\begin{keybox}{§1〜§4 の要点（後の節・後の巻で使う式）}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{12.0cm}@{}}
+特性類 & $\ch=\sum e^{x_j}$、$\Td=\prod\frac{x_j}{1-e^{-x_j}}$、$\Ahat=\prod\frac{y_j/2}{\sinh(y_j/2)}$、$\Lcl=\prod\frac{y_j}{\tanh y_j}$、$e=\prod y_j=\Pf(\frac1{2\pi}\Omega)$ \\
+展開 & $\Td=1+\frac{c_1}2+\frac{c_1^2+c_2}{12}+\frac{c_1c_2}{24}$、$\Ahat=1-\frac{p_1}{24}+\frac{7p_1^2-4p_2}{5760}$、$\Lcl=1+\frac{p_1}3+\frac{7p_2-p_1^2}{45}$ \\
+複素の束 & $p_1(V_\R)=c_1^2-2c_2$、$e(V_\R)=c_{\mathrm{top}}(V)$、$\Td(V)=e^{c_1/2}\Ahat(V_\R)$ \\
+Clifford & $v\cdot v=-|v|^2$、$\Gamma=i^me_1\cdots e_{2m}$、$\str_S(c_I)=0$（$I\ne[n]$）、$\str_S(c_1\cdots c_n)=(-2i)^m$ \\
+持ち上げ & $\rho(A)=\frac14\sum\langle Ae_i,e_j\rangle c_ic_j$、$[\rho(A),c(v)]=c(Av)$；$\mathfrak u(m)$ では $\rho(A)=d_A-\frac12\tr_\C A$ \\
+相対曲率 & $F^{E/S}=F^E-\frac14\sum\langle Re_i,e_j\rangle c_ic_j$、$\str_{E/S}=2^{-m}\str_E(\Gamma\,\cdot)$、$\str_E(c_1\cdots c_nB)=(-2i)^m\str_{E/S}(B)$ \\
+Lichnerowicz & $D^2=\nabla^*\nabla+\frac{\scal}4+c(F^{E/S})$、$c(F)=\sum_{k<l}c_kc_lF(e_k,e_l)$ \\
+主定理 & $\ind D^+=\int_M\Ahat(M)\ch(E/S)$、$\ch(E/S)=\str_{E/S}\exp(\frac i{2\pi}F^{E/S})$ \\
+特殊化 & $\chi(M)=\int e$、$\sigma(M)=\int\Lcl$、$\chi(X,V)=\int\ch(V)\Td(X)$、$\ind D_W^+=\int\Ahat\ch(W)$ \\
+例 & $\chi(\CP^n,\cO(k))=\binom{n+k}n$、曲線 $\chi(L)=\deg L+1-g$、曲面 $\chi(\cO)=\frac{c_1^2+c_2}{12}$、K3：$24$、$-16$、$2$、$2$ \\
+\end{tabular}
+\end{keybox}
