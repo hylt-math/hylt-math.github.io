@@ -1,0 +1,205 @@
+% 付録 A：解析の道具の証明（2026-12 補筆）
+\clearpage
+\appendix
+\section{付録：解析の道具の証明}\label{App:secA}
+\paragraph{この付録について。}§1 で主張だけ述べた逆関数定理（定理~\ref{A:thm:invfun}）と常微分方程式の基本定理（定理~\ref{A:thm:ode}）、§5 の写像度で使う等次元の Sard の定理、§2 で言及した Whitney の埋め込み定理の弱い形を、ここで証明する。使うのは、$\R^n$ のノルムと作用素ノルム、平均値不等式、一様連続性、Lebesgue 測度の初歩だけである。行列 $A$ のノルムは作用素ノルム $\|A\|=\sup_{|v|=1}|Av|$ とする。
+
+\subsection{準備：平均値不等式と Grönwall の不等式}
+\begin{lem}[平均値不等式]\label{App:lem:mvi}
+\tP\ $F$ が凸開集合 $C\subset\R^n$ 上の $C^1$ 写像で、$x,y\in C$ とする。このとき
+\[
+F(y)-F(x)=\int_0^1DF(x+s(y-x))\,\dd s\,(y-x),\qquad |F(y)-F(x)|\le\sup_{z\in[x,y]}\|DF(z)\|\,|y-x|.
+\]
+さらに $|F(y)-F(x)-DF(x)(y-x)|\le\sup_{z\in[x,y]}\|DF(z)-DF(x)\|\,|y-x|$。
+\end{lem}
+\begin{proof}
+$g(s)=F(x+s(y-x))$ に微積分の基本定理を使うと $g(1)-g(0)=\int_0^1g'(s)\,\dd s=\int_0^1DF(x+s(y-x))(y-x)\,\dd s$。ノルムをとれば第 2 式。第 3 式は $F(y)-F(x)-DF(x)(y-x)=\int_0^1\bigl(DF(x+s(y-x))-DF(x)\bigr)\dd s\,(y-x)$ から。
+\end{proof}
+
+\begin{lem}[Grönwall の不等式]\label{App:lem:gronwall}
+\tP\ $u:[0,T]\to[0,\infty)$ が連続で、定数 $c\ge0$、$L\ge0$ に対し $u(t)\le c+L\int_0^tu(s)\,\dd s$（$0\le t\le T$）を満たすならば、$u(t)\le c\,e^{Lt}$。$[-T,0]$ 上で $u(t)\le c+L\int_t^0u$ ならば $u(t)\le c\,e^{L|t|}$。
+\end{lem}
+\begin{proof}
+$\phi(t)=c+L\int_0^tu$ とおくと $\phi$ は $C^1$ で $\phi'=Lu\le L\phi$。よって $(e^{-Lt}\phi)'=e^{-Lt}(\phi'-L\phi)\le0$ で、$e^{-Lt}\phi(t)\le\phi(0)=c$。$u\le\phi\le ce^{Lt}$。負の側は $t\mapsto-t$ で同じ。
+\end{proof}
+
+\subsection{逆関数定理の証明}\label{App:ss:invfun}
+\begin{proof}[定理~\ref{A:thm:invfun} の証明]
+\emph{(簡約)} $A=DF(a)$ とし、$\tilde F(x)=A^{-1}(F(a+x)-F(a))$ を考えると、$\tilde F(0)=0$、$D\tilde F(0)=I$ で、$\tilde F$ について定理が成り立てば $F=F(a)+A\tilde F(\cdot-a)$ についても成り立つ。以下 $a=0$、$F(0)=0$、$DF(0)=I$ とする。
+
+\emph{ステップ 1（単射性）。}$G(x)=x-F(x)$ とおくと $DG(0)=0$。$DF$ は連続で $\det DF(0)=1$ だから、$r>0$ を小さくとれば、閉球 $\bar B_r=\{|x|\le r\}\subset U$ 上で $\|DG(x)\|\le\frac12$ かつ $DF(x)$ は可逆。補題~\ref{App:lem:mvi} より $x,y\in\bar B_r$ で $|G(x)-G(y)|\le\frac12|x-y|$、したがって
+\[
+|F(x)-F(y)|\ge|x-y|-|G(x)-G(y)|\ge\tfrac12|x-y|.\tag{$*$}
+\]
+特に $F$ は $\bar B_r$ 上で単射。
+
+\emph{ステップ 2（全射性）。}$V_0=\{|y|<r/2\}$ とする。$y\in V_0$ に対し $\Phi_y(x)=y+G(x)$ とおくと、$x\in\bar B_r$ なら $|\Phi_y(x)|\le|y|+|G(x)-G(0)|\le|y|+\frac12|x|<r$ で、$\Phi_y$ は完備距離空間 $\bar B_r$ からそれ自身への縮小写像（比 $\frac12$）である。縮小写像の原理により不動点 $x$ がただ 1 つあり、$x=y+x-F(x)$ すなわち $F(x)=y$。上の評価から $|x|<r$。$U_0=B_r\cap F^{-1}(V_0)$（開集合）とおくと、$F:U_0\to V_0$ は全単射。逆写像を $H:V_0\to U_0$ とする。
+
+\emph{ステップ 3（$H$ の連続性と微分可能性）。}$(*)$ に $x=H(y)$、$x'=H(y')$ を入れると $|H(y)-H(y')|\le2|y-y'|$ で、$H$ は Lipschitz 連続。$y\in V_0$、$x=H(y)$、$L=DF(x)^{-1}$ とする。$y'=F(x')$ に対し
+\[
+H(y')-H(y)-L(y'-y)=-L\bigl(F(x')-F(x)-DF(x)(x'-x)\bigr).
+\]
+右辺は $F$ の微分可能性により $o(|x'-x|)$ で、$|x'-x|\le2|y'-y|$ だから $o(|y'-y|)$。よって $H$ は $y$ で微分可能で $DH(y)=DF(H(y))^{-1}$。
+
+\emph{ステップ 4（$C^\infty$ 性）。}$\mathrm{inv}:\GL(n,\R)\to\GL(n,\R)$、$A\mapsto A^{-1}$ は Cramer の公式により成分が成分の有理関数（分母は $\det A\ne0$）で、$C^\infty$。$DH=\mathrm{inv}\circ DF\circ H$。$H$ が $C^k$（$k\ge0$）ならば右辺は $C^k$（$C^k$ 写像の合成）、したがって $H$ は $C^{k+1}$。$H$ は連続（$k=0$）なので、帰納法によりすべての $k$ で $C^k$、すなわち $C^\infty$。
+\end{proof}
+
+\subsection{常微分方程式の基本定理の証明}\label{App:ss:ode}
+定理~\ref{A:thm:ode} を証明する。$X:U\to\R^n$ は $C^\infty$（以下の (1)(2)(4) は $C^1$ で十分）。
+
+\paragraph{一様な評価の準備。}コンパクト集合 $C\subset U$ と $\delta>0$ で $K=\{x:\operatorname{dist}(x,C)\le\delta\}\subset U$ となるものをとる（$C$ がコンパクトなのでそのような $\delta$ がある）。$K$ はコンパクトで、
+\[
+M_K=\max_K|X|,\quad L_K=\max_K\|DX\|,\quad \omega_K(s)=\sup_{z,z'\in K,\,|z-z'|\le s}\|DX(z)-DX(z')\|
+\]
+とおく。$DX$ は $K$ 上で一様連続だから $\omega_K(s)\to0$（$s\to0$）。$c\in C$ を中心とする閉球 $\bar B_\delta(c)$ は凸で $K$ に含まれるので、補題~\ref{App:lem:mvi} により、$x,y\in\bar B_\delta(c)$ に対し
+\begin{equation}\label{App:eq:lip}
+|X(y)-X(x)|\le L_K|y-x|,\qquad|X(y)-X(x)-DX(x)(y-x)|\le\omega_K(|y-x|)\,|y-x|.
+\end{equation}
+
+\begin{proof}[(1) 存在の証明]
+$C=\{a\}$、$K=\bar B_\delta(a)$ とし、$\varepsilon>0$ を $\varepsilon M_K\le\delta$ かつ $\varepsilon L_K\le\frac12$ となるようにとる。$I=[-\varepsilon,\varepsilon]$ 上の連続写像 $\gamma:I\to K$ の全体 $\mathcal C$ は sup 距離で完備距離空間（一様収束極限は連続で、$K$ は閉）。$(\Phi\gamma)(t)=a+\int_0^tX(\gamma(s))\,\dd s$ とおくと、$|(\Phi\gamma)(t)-a|\le\varepsilon M_K\le\delta$ なので $\Phi:\mathcal C\to\mathcal C$、また \eqref{App:eq:lip} より $\sup|\Phi\gamma_1-\Phi\gamma_2|\le\varepsilon L_K\sup|\gamma_1-\gamma_2|\le\frac12\sup|\gamma_1-\gamma_2|$。縮小写像の原理により不動点 $\gamma$ がある。$\gamma(t)=a+\int_0^tX(\gamma)$ の右辺は $t$ について $C^1$ だから $\gamma$ は $C^1$ で $\dot\gamma=X(\gamma)$、$\gamma(0)=a$。
+
+得られた解は $\dot\gamma=X\circ\gamma$ をみたし、$\gamma$ が $C^k$ なら右辺は $C^k$ なので $\gamma$ は $C^{k+1}$。帰納法により $\gamma$ は $C^\infty$ である。この $\varepsilon$ は $M_K,L_K,\delta$ だけで決まる。とくに、コンパクト集合 $C$ と $K$ を上のようにとれば、$\varepsilon=\min(\delta/M_K,1/(2L_K))$（分母が $0$ のときは $\infty$ と読む）は\emph{すべての} $a\in C$ に対して使える（$\bar B_\delta(a)\subset K$ なので $\bar B_\delta(a)$ 上の上限は $M_K,L_K$ 以下）。
+\end{proof}
+
+\begin{proof}[(2) 一意性の証明]
+$\gamma_1,\gamma_2:I\to U$ が区間 $I\ni0$ 上の解で $\gamma_1(0)=\gamma_2(0)$ とする。$A=\{t\in I:\gamma_1(t)=\gamma_2(t)\}$ は空でなく、連続写像の一致集合なので $I$ の中で閉。$t_0\in A$、$b=\gamma_1(t_0)$ とし、$\bar B_\delta(b)\subset U$ をとる。連続性から $|t-t_0|<\eta$（$t\in I$）で $\gamma_1(t),\gamma_2(t)\in\bar B_\delta(b)$ となる $\eta>0$ がある。$u(t)=|\gamma_1(t)-\gamma_2(t)|$ は、$t\ge t_0$ で $u(t)\le\bigl|\int_{t_0}^t(X(\gamma_1)-X(\gamma_2))\bigr|\le L\int_{t_0}^tu$（$L=\max_{\bar B_\delta(b)}\|DX\|$、\eqref{App:eq:lip}）を満たすので、補題~\ref{App:lem:gronwall}（$c=0$）により $u=0$。$t<t_0$ も同様。よって $A$ は開。$I$ は連結だから $A=I$。
+\end{proof}
+
+\begin{proof}[(4) 最大解と脱出補題の証明]
+$a$ を通る解（$0$ を含む開区間上の）全体を考える。2 つの解は定義域の共通部分（$0$ を含む区間）で一致する（(2)）。したがってそれらを貼り合わせると、定義域の和集合 $J=(\omega_-,\omega_+)$ 上の解 $\gamma$ が得られ、どの解も $\gamma$ の制限である。$J$ が開区間であること：もし $\omega_+\in J$ なら、$\gamma(\omega_+)$ を初期値とする解（(1)）をつなげて $J$ より長い区間の解ができ、矛盾。最大解の一意性は構成から明らか。
+
+脱出補題：$\omega_+<\infty$ とし、あるコンパクト集合 $C\subset U$ と $t_k\to\omega_+$ で $\gamma(t_k)\in C$ となるものがあったとする。$C$ に対して (1) の最後の注意の $\varepsilon>0$ をとり、$t_k>\omega_+-\varepsilon$ となる $k$ を選ぶ。$\gamma(t_k)$ を初期値とする解 $\beta$ は $(-\varepsilon,\varepsilon)$ で定義され、$\tilde\gamma(t)=\gamma(t)$（$t\le t_k$）、$\tilde\gamma(t)=\beta(t-t_k)$（$t_k\le t<t_k+\varepsilon$）は（一意性により $t_k$ の近くで $\gamma$ と一致するので）解であり、$t_k+\varepsilon>\omega_+$ まで延びる。これは最大性に反する。よって任意のコンパクト集合 $C$ に対し、ある $t_C<\omega_+$ があって $t>t_C$ では $\gamma(t)\notin C$。$\omega_-$ も同様。
+\end{proof}
+
+\paragraph{(3) の準備：線形方程式。}$J=[-T,T]$ 上の連続な行列値関数 $A(t)$（$N\times N$）と $Y_0$ に対し、$\dot Y=A(t)Y$、$Y(0)=Y_0$ の解は $J$ 全体で存在し一意である。実際、$\Lambda=\max_J\|A\|$ とし、$Y_0(t)\equiv Y_0$、$Y_{k+1}(t)=Y_0+\int_0^tA(s)Y_k(s)\,\dd s$ とおくと、帰納法で $|Y_{k+1}(t)-Y_k(t)|\le|Y_0|\,(\Lambda|t|)^{k+1}/(k+1)!$ となるので、$Y_k$ は $J$ 上一様収束し、極限は積分方程式、したがって微分方程式を満たす。一意性は (2) と同じ Grönwall の議論（$u=|Y_1-Y_2|\le\Lambda|\int_0^tu|$）による。
+
+\begin{proof}[(3) 滑らかな依存の証明]
+次の形で示す（これは (3) を含む）。
+
+\smallskip
+\emph{主張 $P_k$（$k\ge1$）}：任意の $N$、開集合 $V\subset\R^N$ 上の任意の $C^\infty$ ベクトル場 $Z$、開集合 $W\subset V$ と $\varepsilon>0$ について、すべての $b\in W$ に対し初期値 $b$ の最大解が $(-\varepsilon,\varepsilon)$ を含む区間で定義されるならば、$\theta(t,b)$（初期値 $b$ の解の時刻 $t$ の値）は $(-\varepsilon,\varepsilon)\times W$ 上 $C^k$ である。
+\smallskip
+
+(3) は $P_k$（すべての $k$）から従う：(1) の最後の注意により、$a_0$ の近傍 $W=B_\delta(a_0)$（$C=\bar B_\delta(a_0)$、$K=\bar B_{2\delta}(a_0)\subset U$ と選ぶ）と $\varepsilon>0$ で、すべての $a\in W$ の解が $(-\varepsilon,\varepsilon)$ で存在するものがある。
+
+\emph{$P_1$ の証明。}$Z=X$、$V=U$ と書く。$b_0\in W$、$0<T<\varepsilon$ を固定し、$C=\theta([-T,T],b_0)$（コンパクト）、$\delta>0$ を $K=\{\operatorname{dist}(\cdot,C)\le\delta\}\subset U$ となるようにとる。$L=L_K$、$\omega=\omega_K$、$\rho=\frac{\delta}2e^{-LT}$ とする。
+
+\textit{(i) Lipschitz 依存。}$b,b'\in B_\rho(b_0)\cap W$ なら、$|t|\le T$ で
+\begin{equation}\label{App:eq:lipdep}
+|\theta(t,b)-\theta(t,b_0)|<\tfrac\delta2,\qquad|\theta(t,b)-\theta(t,b')|\le e^{L|t|}|b-b'|.
+\end{equation}
+$t\ge0$ で示す。$\tau=\sup\{s\in[0,T]:|\theta(t,b)-\theta(t,b_0)|\le\frac\delta2\ (0\le t\le s)\}$ とおく。$[0,\tau]$ 上で $\theta(t,b)$ と $\theta(t,b_0)$ はともに凸集合 $\bar B_\delta(\theta(t,b_0))\subset K$ に入るので、\eqref{App:eq:lip} から $u(t)=|\theta(t,b)-\theta(t,b_0)|\le|b-b_0|+L\int_0^tu$、補題~\ref{App:lem:gronwall} より $u(t)\le|b-b_0|e^{Lt}<\rho e^{LT}=\frac\delta2$。連続性により $\tau=T$（$\tau<T$ なら $\tau$ の少し先でも $\le\frac\delta2$ が成り立ち、上限であることに反する）。第 2 式も、$\theta(t,b),\theta(t,b')$ がともに $\bar B_\delta(\theta(t,b_0))$ に入るので、同じ議論で得られる。とくに $\theta$ は $[-T,T]\times(B_\rho(b_0)\cap W)$ 上で連続（$|\theta(t,b)-\theta(t',b')|\le e^{LT}|b-b'|+M_K|t-t'|$）。
+
+\textit{(ii) 変分方程式。}$b\in B_\rho(b_0)\cap W$ に対し、$A_b(t)=DX(\theta(t,b))$ は $[-T,T]$ 上連続なので、線形方程式 $\dot Y=A_b(t)Y$、$Y(0)=I$ の解 $Y_b(t)$（$n\times n$ 行列）が $[-T,T]$ で存在する。$\|Y_b(t)\|\le e^{L|t|}$（Grönwall）。
+
+\textit{(iii) 微分可能性。}$b,b'\in B_\rho(b_0)\cap W$、$h=b'-b$ とし、$w(t)=\theta(t,b')-\theta(t,b)-Y_b(t)h$ とおく。
+\[
+\begin{split}
+\dot w&=X(\theta(t,b'))-X(\theta(t,b))-DX(\theta(t,b))Y_bh=A_b(t)w+R(t),\\
+R&=X(\theta_{b'})-X(\theta_b)-DX(\theta_b)(\theta_{b'}-\theta_b).
+\end{split}
+\]
+\eqref{App:eq:lip} と \eqref{App:eq:lipdep} により $|R(t)|\le\omega(e^{LT}|h|)\,e^{LT}|h|$。$w(0)=0$ だから $|w(t)|\le L\bigl|\int_0^t|w|\bigr|+T\,\omega(e^{LT}|h|)e^{LT}|h|$、補題~\ref{App:lem:gronwall} より $\sup_{|t|\le T}|w(t)|\le Te^{2LT}\omega(e^{LT}|h|)\,|h|=o(|h|)$。よって $\theta(t,\cdot)$ は $b$ で微分可能で $D_b\theta(t,b)=Y_b(t)$。
+
+\textit{(iv) 導関数の連続性。}$\partial_t\theta=X(\theta)$ は (i) により連続。$D_b\theta=Y_b(t)$ の連続性を示す。$\Delta(t)=Y_{b'}(t)-Y_b(t)$ は $\dot\Delta=A_{b'}\Delta+(A_{b'}-A_b)Y_b$、$\Delta(0)=0$ を満たす。$\sup_t\|A_{b'}(t)-A_b(t)\|\le\omega(e^{LT}|b'-b|)$ なので Grönwall により $\sup_t\|\Delta(t)\|\le Te^{2LT}\omega(e^{LT}|b'-b|)\to0$（$b'\to b$）。$Y_b(t)$ は $t$ についても連続だから、$(t,b)\mapsto Y_b(t)$ は連続。以上で $\theta$ は $(-T,T)\times(B_\rho(b_0)\cap W)$ 上 $C^1$。$T<\varepsilon$ と $b_0\in W$ は任意なので $P_1$ が示された。
+
+\emph{$P_k\Rightarrow P_{k+1}$。}$X$、$W$、$\varepsilon$ を $P_{k+1}$ の仮定のとおりとする。$U\times\R^{n\times n}$ 上のベクトル場 $\hat X(x,Y)=(X(x),DX(x)Y)$ は $C^\infty$。$b\in W$ と任意の $Y_0$ に対し、$(\theta(t,b),Y(t))$（$Y$ は $\dot Y=DX(\theta(t,b))Y$、$Y(0)=Y_0$ の解。線形方程式なので $(-\varepsilon,\varepsilon)$ 全体で存在する）は $\hat X$ の解であり、$(-\varepsilon,\varepsilon)$ で定義される。よって $\hat X$、$\hat W=W\times\R^{n\times n}$、$\varepsilon$ は $P_k$ の仮定を満たし、$\hat X$ の解 $\hat\theta(t,(b,Y_0))$ は $C^k$。$Y_0=I$ とおけば、(iii) より $D_b\theta(t,b)=Y_b(t)$ は $\hat\theta(t,(b,I))$ の第 2 成分だから $C^k$。また $P_k$ を $X$ 自身に使えば $\theta$ は $C^k$ で、$\partial_t\theta=X\circ\theta$ も $C^k$。$\theta$ の 1 階偏導関数がすべて $C^k$ なので $\theta$ は $C^{k+1}$。
+\end{proof}
+
+\begin{rem}\label{App:rem:odeparam}
+同じ証明は、$X$ が滑らかなパラメータ $\mu\in\R^m$ に依存する場合にも使える：$\dot x=X(x,\mu)$ は、$\R^n\times\R^m$ 上のベクトル場 $(X(x,\mu),0)$ の解の第 1 成分なので、解は $(t,a,\mu)$ について $C^\infty$。
+\end{rem}
+
+\subsection{等次元の Sard の定理}\label{App:ss:sard}
+$\R^n$ の部分集合 $S$ が\emph{測度 $0$} とは、任意の $\eta>0$ に対し、$S$ を覆う可算個の立方体で体積の和が $\eta$ 未満のものがあること。可算個の測度 $0$ 集合の和は測度 $0$（$\eta_j=\eta2^{-j}$ とする）。測度 $0$ 集合は内点をもたない（立方体の体積の和で開立方体を覆えない）。$n$ 次元多様体 $N$ の部分集合 $S$ が測度 $0$ とは、各座標近傍 $(V,\psi)$ で $\psi(S\cap V)$ が測度 $0$ であること。これは座標によらない：次の補題による。
+
+\begin{lem}\label{App:lem:nullimage}
+\tP\ $U\subset\R^n$ 開、$F:U\to\R^n$ が $C^1$、$S\subset U$ が測度 $0$ なら、$F(S)$ も測度 $0$。
+\end{lem}
+\begin{proof}
+$U$ は可算個のコンパクトな立方体 $Q_j\subset U$ で覆えるので、$S\cap Q_j$ ごとに示せばよい。$\Lambda=\max_{Q_j}\|DF\|$ とする。$S\cap Q_j$ を、辺の長さ $\ell_i$ の立方体 $R_i\subset Q_j$（体積の和 $<\eta$）で覆う（$Q_j$ と交わる部分を細かく分けて $Q_j$ に含まれる立方体にとり直せる。体積の和は $2^n$ 倍程度で済むので、はじめから $\eta2^{-n}$ でとっておけばよい）。$R_i$ は凸で直径 $\sqrt n\ell_i$ なので、補題~\ref{App:lem:mvi} より $F(R_i)$ は直径 $\le\Lambda\sqrt n\ell_i$、したがって辺 $2\Lambda\sqrt n\ell_i$ の立方体に入る。体積の和は $(2\Lambda\sqrt n)^n\sum\ell_i^n<(2\Lambda\sqrt n)^n\eta$。$\eta$ は任意。
+\end{proof}
+
+\begin{thm}[Sard の定理・等次元の場合]\label{App:thm:sard}
+\tP\ $M,N$ を $n$ 次元多様体、$F:M\to N$ を $C^1$ 写像とする。臨界点（$\dd F_p$ が全射でない点）の集合を $\mathrm{Crit}(F)$ とすると、臨界値の集合 $F(\mathrm{Crit}(F))$ は $N$ で測度 $0$。とくに正則値の集合は稠密（測度 $0$ 集合は内点をもたないので、その補集合は稠密）。
+\end{thm}
+\begin{proof}
+$M$ は、$F(U_\alpha)$ が $N$ の座標近傍 $(V_\alpha,\psi_\alpha)$ に含まれるような可算個の座標近傍 $(U_\alpha,\varphi_\alpha)$ で覆え（第2可算性と $F$ の連続性）、$\psi_\alpha\circ F\circ\varphi_\alpha^{-1}$ を考えればよい。$N$ の座標近傍での測度 $0$ は補題~\ref{App:lem:nullimage} により座標によらないので、$U\subset\R^n$ 開、$F:U\to\R^n$ が $C^1$、$Q\subset U$ をコンパクトな立方体として、$F(\mathrm{Crit}(F)\cap Q)$ が測度 $0$ であることを示せばよい。$Q$ の辺を $\ell$ とし、$DF$ の $Q$ 上の一様連続性の度合いを $\omega(s)=\sup\{\|DF(x)-DF(y)\|:x,y\in Q,|x-y|\le s\}$、$\Lambda=\max_Q\|DF\|$ とおく。$Q$ を辺 $\ell/k$ の小立方体 $k^n$ 個に分ける。臨界点 $x$ を含む小立方体 $R$ について、$y\in R$ なら $|y-x|\le\sqrt n\ell/k=:d$ で、補題~\ref{App:lem:mvi} より
+\[
+|F(y)-F(x)-DF(x)(y-x)|\le\omega(d)\,d.
+\]
+$DF(x)$ の像は $\R^n$ の $(n-1)$ 次元以下の部分空間 $H$ に含まれる。よって $F(R)$ は、$F(x)+H$ からの距離が $\omega(d)d$ 以下で、かつ $F(x)$ からの距離が $\Lambda d$ 以下の点の集合に入る。$\bar\omega=\omega(d)+1/k>0$ とおく。$H$ を含む $(n-1)$ 次元部分空間とその法線に沿った正規直交基底をとると、この集合は、この基底に沿った（座標軸に対して傾いた）直方体で、$H$ 方向の辺が $2\Lambda d$、法線方向の辺が $2\omega(d)d$ のものに入る。$H$ 方向の各辺を長さ $2\bar\omega d$ 以下の区間 $\Lambda/\bar\omega+1$ 個以下に分けると、この直方体は、辺 $2\bar\omega d$ の傾いた立方体 $(\Lambda/\bar\omega+1)^{n-1}$ 個以下で覆える。辺 $s$ の傾いた立方体は直径 $\sqrt n\,s$ なので、座標軸に平行な辺 $2\sqrt n\,s$ の立方体に入る。よって $F(R)$ は、体積の和が
+\[
+(\Lambda/\bar\omega+1)^{n-1}(4\sqrt n\,\bar\omega d)^n=c_n(\Lambda+\bar\omega)^{n-1}\,\bar\omega\,d^n\qquad(c_n=(4\sqrt n)^n)
+\]
+以下の座標軸に平行な立方体で覆える。そのような $R$ は高々 $k^n$ 個で $d=\sqrt n\ell/k$ だから、$F(\mathrm{Crit}(F)\cap Q)$ は体積の和
+\[
+k^n\cdot c_n(\Lambda+\bar\omega)^{n-1}\bar\omega\,(\sqrt n\ell/k)^n=c_nn^{n/2}\ell^n(\Lambda+\bar\omega)^{n-1}\,\bar\omega
+\]
+以下の立方体で覆える。$k\to\infty$ で $\bar\omega=\omega(\sqrt n\ell/k)+1/k\to0$ なので、これは測度 $0$。
+\end{proof}
+
+\begin{rem}
+一般の次元（$\dim M>\dim N$）の Sard の定理は、$F$ に高い微分可能性を仮定して同様の（より繊細な）評価をすることで証明される（Milnor『Topology from the Differentiable Viewpoint』§3、Lee 定理 6.10）。本巻では使わない。
+\end{rem}
+
+\subsection{Whitney の埋め込み定理（弱い形）}\label{App:ss:whitney}
+\begin{thm}[Whitney の埋め込み定理・弱い形]\label{App:thm:whitney}
+\tP\ コンパクトな $n$ 次元多様体 $M$ は、ある $\R^N$ に埋め込める。さらに $N=2n+1$ にとれる。
+\end{thm}
+\begin{proof}
+\emph{ステップ 1（ある $\R^N$ への埋め込み）。}各点の座標近傍 $(U,\varphi)$ と、$\varphi(U)$ の中の閉球 $\bar B$ と開球 $B\subset\bar B$ で $\varphi(p)\in B$ となるものをとり、コンパクト性から有限個 $(U_i,\varphi_i,B_i)$（$i=1,\dots,m$）で $M=\bigcup\varphi_i^{-1}(B_i)$ とする。系~\ref{A:cor:pou}(a)（$A=\varphi_i^{-1}(\bar B_i)$ はコンパクトなので閉）により、$\rho_i\in C^\infty(M)$ を $\varphi_i^{-1}(\bar B_i)$ 上 $1$、台が $U_i$ に含まれるようにとる。$F:M\to\R^{m(n+1)}$ を $F=(\rho_1\varphi_1,\dots,\rho_m\varphi_m,\rho_1,\dots,\rho_m)$ で定める（$\rho_i\varphi_i$ は $U_i$ の外で $0$ と延ばす）。\emph{単射}：$F(p)=F(q)$ とし、$p\in\varphi_i^{-1}(B_i)$ とすると $\rho_i(q)=\rho_i(p)=1$ だから $q\in U_i$ で、$\varphi_i(q)=\rho_i\varphi_i(q)=\rho_i\varphi_i(p)=\varphi_i(p)$、よって $q=p$。\emph{はめ込み}：$p\in\varphi_i^{-1}(B_i)$ の近傍では $\rho_i\equiv1$ なので $\dd(\rho_i\varphi_i)_p=\dd(\varphi_i)_p$ は単射、したがって $\dd F_p$ は単射。$M$ はコンパクトなので、命題~\ref{A:prop:compactemb} により $F$ は埋め込み。
+
+\emph{ステップ 2（次元を $2n+1$ まで下げる）。}$M\subset\R^N$（$N>2n+1$）を埋め込まれた部分多様体とする。単位ベクトル $v\in S^{N-1}$ に対し、$v^\perp$ への直交射影 $\pi_v:\R^N\to v^\perp\cong\R^{N-1}$ を考える。$\pi_v|_M$ が単射であるための条件は、$v$ が $\frac{x-y}{|x-y|}$（$x\ne y\in M$）の形でないこと。はめ込みであるための条件は、$v$ が $T_xM$ の単位ベクトルでないこと。写像
+\[
+\sigma:\{(x,y)\in M\times M:x\ne y\}\to S^{N-1},\quad\sigma(x,y)=\frac{x-y}{|x-y|},\qquad\tau:SM\to S^{N-1},\quad\tau(x,u)=u
+\]
+（$TM=\{(x,u):x\in M,u\in T_xM\}\subset\R^N\times\R^N$ は $2n$ 次元部分多様体である。実際、$M$ を局所的に滑らかな写像 $\Phi:\R^N\supset W\to\R^{N-n}$ の正則値の逆像 $\Phi^{-1}(0)$ と書けば（命題~\ref{A:prop:normalform}）、$TM\cap(W\times\R^N)=\{(x,u):\Phi(x)=0,\ D\Phi(x)u=0\}$ は $(x,u)\mapsto(\Phi(x),D\Phi(x)u)$ の正則値 $0$ の逆像である。また $SM=\{(x,u)\in TM:|u|=1\}$ は $TM$ 上の関数 $|u|^2$ の正則値 $1$ の逆像なので $(2n-1)$ 次元多様体）を考える。定義域の次元は $2n$ と $2n-1$ で、$N-1>2n$ だから、定義域を $\R\times$（定義域）に広げて $\tilde\sigma(s,x,y)=\sigma(x,y)$ のように次元を $N-1$ にそろえる（$\tilde\sigma$ には $N-1-2n$ 個、$\tilde\tau$ には $N-2n$ 個の余分な $\R$ 因子を付ける）と、像の点ではどこでも $\dd\tilde\sigma$ は全射でない。定理~\ref{App:thm:sard} により $\tilde\sigma,\tilde\tau$ の像は測度 $0$、その和集合の補集合は空でない。そこから $v$ を選べば $\pi_v|_M$ は単射なはめ込みで、$M$ はコンパクトなので埋め込みである。これを $N=2n+1$ になるまで繰り返す。
+\end{proof}
+
+\begin{rem}
+$\R^{2n}$ への埋め込み（強い形、定理の前の言及）は、自己交差を Whitney のトリックで消す必要があり、本巻では証明しない（Whitney 1944、Adachi『埋め込みとはめ込み』）。また非コンパクトな $M$ でも $\R^{2n+1}$ に（閉部分集合として）埋め込めるが、これは 1 の分割と固有写像を組み合わせる（Lee 定理 6.15）。
+\end{rem}
+
+\subsection{有限次元性と Künneth の公式}\label{App:ss:kunneth}
+開被覆 $\{U_1,\dots,U_m\}$ のすべての空でない有限交叉 $U_{i_1}\cap\cdots\cap U_{i_r}$ が $\R^n$ と微分同相であるとき、これを有限な良い被覆という。次の事実は引用する：\emph{コンパクトな多様体は有限な良い被覆をもつ}\tC（Riemann 計量をとり、各点の測地的に凸な球で覆う。凸集合の交わりは凸で、凸な球は $\R^n$ と微分同相。Bott--Tu 定理 5.1）。
+
+\begin{lem}[五項補題]\label{App:lem:five}\tP\ 
+行が完全な可換図式
+\[
+\begin{array}{ccccccccc}
+A_1&\to&A_2&\to&A_3&\to&A_4&\to&A_5\\
+\downarrow f_1&&\downarrow f_2&&\downarrow f_3&&\downarrow f_4&&\downarrow f_5\\
+B_1&\to&B_2&\to&B_3&\to&B_4&\to&B_5
+\end{array}
+\]
+で $f_1,f_2,f_4,f_5$ が同型ならば $f_3$ も同型。
+\end{lem}
+\begin{proof}
+横の写像を上段 $a_i$、下段 $b_i$ とする。単射：$f_3(x)=0$ なら $f_4a_3(x)=b_3f_3(x)=0$ で $a_3(x)=0$、よって $x=a_2(y)$。$b_2f_2(y)=f_3(x)=0$ より $f_2(y)=b_1(z')$、$z'=f_1(z)$ と書けて $f_2(a_1(z))=f_2(y)$、$f_2$ の単射性から $y=a_1(z)$、$x=a_2a_1(z)=0$。全射：$w\in B_3$ に対し $b_3(w)=f_4(u)$ とおくと $f_5a_4(u)=b_4b_3(w)=0$ で $a_4(u)=0$、$u=a_3(x)$。$b_3(w-f_3(x))=0$ だから $w-f_3(x)=b_2(v')$, $v'=f_2(v)$。$w=f_3(x+a_2(v))$。
+\end{proof}
+
+\begin{prop}\label{App:prop:findim}\tP\ 
+有限な良い被覆をもつ多様体の de Rham コホモロジーは有限次元である。とくにコンパクトな多様体（閉多様体）のコホモロジーは有限次元である。
+\end{prop}
+\begin{proof}
+被覆の個数 $m$ についての帰納法。$m=1$ なら $M\cong\R^n$ で Poincaré の補題（系~\ref{B:cor:poincare}）による。$m\ge2$ のとき $U=U_1\cup\cdots\cup U_{m-1}$, $V=U_m$ とすると、$U$ は $m-1$ 個の良い被覆をもち、$U\cap V$ は $\{U_i\cap U_m\}_{i<m}$（空のものを除く）という $m-1$ 個以下の良い被覆をもつ（有限交叉は元の被覆の有限交叉）。帰納法の仮定により $U,V,U\cap V$ のコホモロジーは有限次元で、命題~\ref{B:prop:chi} の証明の前半により $M$ のコホモロジーも有限次元。
+\end{proof}
+
+\begin{proof}[定理~\ref{B:thm:kunneth}（Künneth）の証明]
+$N$ を固定し、開集合 $W\subset M$ に対して $\kappa_W:\bigoplus_{i+j=k}H^i(W)\otimes H^j(N)\to H^k(W\times N)$, $[\alpha]\otimes[\beta]\mapsto[\mathrm{pr}_1^*\alpha\wedge\mathrm{pr}_2^*\beta]$ とおく（閉形式の積は閉で、一方が完全なら積も完全なので well-defined）。$M$ の有限な良い被覆の個数 $m$ についての帰納法で、$W$ が $m$ 個の良い被覆をもてば $\kappa_W$ が同型であることを示す。
+
+$m=1$、すなわち $W\cong\R^n$ のとき、左辺は $H^0(W)\otimes H^k(N)=H^k(N)$ で、$\kappa_W$ は $\mathrm{pr}_2^*:H^k(N)\to H^k(W\times N)$。$\mathrm{pr}_2$ は $W\times N\simeq N$ のホモトピー同値（$W$ は可縮）なので定理~\ref{B:thm:hinv} より同型。
+
+$m\ge2$ とし、$W=U\cup V$ を有限次元性の証明と同じに分ける。$U\times N,V\times N$ は $W\times N$ の開被覆で交わりは $(U\cap V)\times N$。MV 列（定理~\ref{B:thm:MV}）
+\[
+\cdots\to H^k(W)\to H^k(U)\oplus H^k(V)\to H^k(U\cap V)\xrightarrow{\delta}H^{k+1}(W)\to\cdots
+\]
+の各項に $H^{j}(N)$ を（体 $\R$ 上で）テンソルし、$i+j$ を固定して直和をとった列も完全である（体上のベクトル空間のテンソルは完全性を保つ）。これを上段、$W\times N$ の MV 列を下段とし、縦に $\kappa$ を並べる。可換性：制限と $\kappa$ が交換するのは明らか。連結準同型については、$\{\rho_U,\rho_V\}$ を $W$ の1の分割とすると $\{\rho_U\circ\mathrm{pr}_1,\rho_V\circ\mathrm{pr}_1\}$ は $W\times N$ の1の分割で、閉な $\tau\in\Om^i(U\cap V)$, $\beta\in\Om^j(N)$ に対して $V\times N$ 上
+\[
+\dd\bigl((\rho_U\circ\mathrm{pr}_1)\,\mathrm{pr}_1^*\tau\wedge\mathrm{pr}_2^*\beta\bigr)=\mathrm{pr}_1^*\dd(\rho_U\tau)\wedge\mathrm{pr}_2^*\beta
+\]
+（$U\times N$ 上も同様）だから、定理~\ref{B:thm:MV} の $\delta$ の式から $\delta\kappa([\tau]\otimes[\beta])=\kappa(\delta[\tau]\otimes[\beta])$。帰納法の仮定より $U,V,U\cap V$ についての $\kappa$ は同型なので、五項補題（補題~\ref{App:lem:five}）を $H^k(W)$ の項を中央に置いた5項に適用して $\kappa_W$ は同型。$W=M$ として定理を得る。
+\end{proof}
+系として、コンパクトな $M,N$ の Betti 数は有限で $P_{M\times N}=P_MP_N$。
