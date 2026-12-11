@@ -1,0 +1,446 @@
+% 付録 A：閉多様体上の楕円理論の証明（2026-12 補筆）
+\clearpage
+\appendix
+\section{付録：閉多様体上の楕円理論の証明}\label{App:secA}
+\paragraph{この付録について。}本文で主張を述べ、証明をここに回した定理を証明する。本文の流れ（§2〜§4 のトーラスでの計算、§5 の Fredholm 性、§6 の Hodge 分解）を読むのにこの付録は要らないが、ここまで読めば §5〜§7 の【証明あり】の結果はすべて、本文と前の巻とこの付録の中で証明が閉じる（使う関数解析は §5.1 の (F1)〜(F4)）。順に
+\begin{enumerate}[label=(\arabic*)]
+\item トーラス上の変数係数の楕円型作用素について、すべての $s\in\R$ での評価と正則性（§\ref{App:ss:torus}）、
+\item 座標変換で $H^s$ のノルムが同値に変わること、閉多様体の「よい座標系」と局所化（§\ref{App:ss:loc}）、
+\item 定理~\ref{A:thm:HsM}（閉多様体上の Sobolev 空間）の証明（§\ref{App:ss:HsM}）、
+\item 定理~\ref{A:thm:ellest}（楕円評価）と定理~\ref{A:thm:ellreg}（楕円正則性）の証明（§\ref{App:ss:ell}）、
+\item Green 作用素、コンパクト自己随伴作用素のスペクトル定理、楕円型作用素の固有値分解と固有値の個数の評価（§\ref{App:ss:spec}）、
+\item 命題~\ref{B:prop:line}（$\R$ 上の $\frac{\dd}{\dd x}+a(x)$ の Fredholm 性）の証明（§\ref{App:ss:line}）
+\end{enumerate}
+を示す。
+
+\emph{閉多様体の上では、Sobolev 空間の添字 $s$, $t$ はいつも整数とする。}トーラス $T^n$ 上では §2 と同じく任意の実数を許す。非整数の $s$ についても閉多様体上で同じ主張が成り立つが\tC（Taylor『Partial Differential Equations I』第4章、第5章\tQ）、§5 以降と後の巻で使うのは整数の $s$ だけである。
+
+%--------------------------------------------------
+\subsection{トーラス上の変数係数の評価と正則性}\label{App:ss:torus}
+この小節では $T^n$ 上の $\C^r$ 値関数を考え、$s,t\in\R$ は任意の実数とする。
+
+\paragraph{掛け算の式の延長。}$f\in\Cinf(T^n;M_r(\C))$ と三角多項式 $u$ について、命題~\ref{A:prop:mult} の証明の式
+\begin{equation}\label{App:eq:conv}
+\widehat{fu}(m)=\sum_{l\in\Z^n}\hat f(m-l)\,\hat u(l)
+\end{equation}
+が成り立つ。各 $m$ で両辺は $u\in H^s$ の連続な線形汎関数である（左辺は命題~\ref{A:prop:mult} による。右辺は $|\hat f(m-l)|\jb{l}^{-s}$ が $l$ について 2 乗総和可能なので Cauchy--Schwarz で抑えられる）。よって \eqref{App:eq:conv} は任意の $u\in H^s$ で成り立つ。
+
+\paragraph{Fourier 乗数。}関数 $q:\Z^n\to\C$ が $|q(m)|\le A\jb{m}^\sigma$（$A$、$\sigma$ は定数）を満たすとき、$\widehat{Qw}(m)=q(m)\hat w(m)$ で定まる作用素 $Q$ を \emph{Fourier 乗数}と呼ぶ。$Q$ は任意の $t$ で有界作用素 $H^t\to H^{t-\sigma}$ で、$D^\alpha$（$q(m)=m^\alpha$）と可換である。次の 2 つを使う。
+\begin{itemize}
+\item $\Lambda^\sigma$：$q(m)=\jb{m}^\sigma$。$\|\Lambda^\sigma w\|_{t-\sigma}=\|w\|_t$ なので、$\Lambda^\sigma:H^t\to H^{t-\sigma}$ は等長な同型である。
+\item $J_\varepsilon$（$0<\varepsilon\le1$）：$q(m)=\jb{\varepsilon m}^{-1}=(1+\varepsilon^2|m|^2)^{-1/2}$。$0<q\le1$ なので $\|J_\varepsilon w\|_t\le\|w\|_t$。また $1+\varepsilon^2|m|^2\ge\varepsilon^2(1+|m|^2)$ から
+\begin{equation}\label{App:eq:epsm}
+\jb{\varepsilon m}\ge\varepsilon\jb{m}
+\end{equation}
+なので $\|J_\varepsilon w\|_{t+1}\le\varepsilon^{-1}\|w\|_t$。$J_\varepsilon$ は $H^t$ の元を $H^{t+1}$ の元に「軟化」する。§\ref{A:ss:freeze} の $J_\varepsilon$ の 1 つの実現である。
+\end{itemize}
+
+\begin{lem}[乗数と掛け算の交換子]\label{App:lem:comm}\tP\
+$q$ を Fourier 乗数 $Q$ の記号とし、定数 $B\ge0$、$N\ge0$、$\sigma\in\R$ があって
+\begin{equation}\label{App:eq:qdiff}
+|q(m)-q(l)|\le B\,|m-l|\,\jb{m-l}^N\jb{l}^{\sigma-1}\qquad(m,l\in\Z^n)
+\end{equation}
+が成り立つとする。$f\in\Cinf(T^n;M_r(\C))$、$t\in\R$ とし、$\tau=t-\sigma+1$ とおく。このとき $w\in H^t$ について
+\[
+\|[f,Q]w\|_{\tau}\le2^{|\tau|/2}B\,K_f\,\|w\|_t,\qquad K_f:=\sum_{l\in\Z^n}|l|\,\jb{l}^{N+|\tau|}\,|\hat f(l)|
+\]
+（$[f,Q]w=fQw-Q(fw)$。$K_f$ は $\hat f$ が急減少なので有限）。すなわち、交換子 $[f,Q]$ は「$Q$ より階数が 1 低い作用素」のように振る舞う。
+\end{lem}
+\begin{proof}
+\eqref{App:eq:conv} から
+\[
+\widehat{[f,Q]w}(m)=\sum_l\hat f(m-l)\,q(l)\,\hat w(l)-q(m)\sum_l\hat f(m-l)\,\hat w(l)=\sum_l\hat f(m-l)\bigl(q(l)-q(m)\bigr)\hat w(l).
+\]
+\eqref{App:eq:qdiff} と Peetre の不等式 $\jb{m}^\tau\le2^{|\tau|/2}\jb{m-l}^{|\tau|}\jb{l}^\tau$（補題~\ref{A:lem:peetre}(1)）から
+\[
+\jb{m}^\tau\bigl|\widehat{[f,Q]w}(m)\bigr|\le2^{|\tau|/2}B\sum_l|m-l|\,\jb{m-l}^{N+|\tau|}|\hat f(m-l)|\cdot\jb{l}^{\sigma-1+\tau}|\hat w(l)| .
+\]
+$\sigma-1+\tau=t$ なので、右辺は $b(l)=|l|\jb{l}^{N+|\tau|}|\hat f(l)|$ と $c(l)=\jb{l}^t|\hat w(l)|$ の畳み込みの $2^{|\tau|/2}B$ 倍である。Young の不等式（補題~\ref{A:lem:peetre}(2)）で $\|b*c\|_{\ell^2}\le\|b\|_{\ell^1}\|c\|_{\ell^2}=K_f\|w\|_t$。
+\end{proof}
+
+\begin{lem}\label{App:lem:LamJ}\tP\
+(1) $\Lambda^\sigma$ の記号 $q(m)=\jb{m}^\sigma$ は \eqref{App:eq:qdiff} を $B=|\sigma|2^{|\sigma-1|/2}$、$N=|\sigma-1|$ で満たす。
+
+(2) $J_\varepsilon$（$0<\varepsilon\le1$）の記号 $q_\varepsilon(m)=\jb{\varepsilon m}^{-1}$ は \eqref{App:eq:qdiff} を $\sigma=0$、$B=\sqrt2$、$N=1$ で満たす。定数は $\varepsilon$ によらない。
+\end{lem}
+\begin{proof}
+どちらも $q$ を $\R^n$ 上の滑らかな関数 $g$ の制限とみて、線分 $\xi(\theta)=l+\theta(m-l)$（$0\le\theta\le1$）の上で平均値の定理を使う：$|g(m)-g(l)|\le|m-l|\sup_\theta|\nabla g(\xi(\theta))|$。Peetre の不等式は $\R^n$ でも成り立ち、$|\xi(\theta)-l|\le|m-l|$ なので、任意の $\rho\in\R$ について
+\[
+\jb{\xi(\theta)}^\rho\le2^{|\rho|/2}\jb{\xi(\theta)-l}^{|\rho|}\jb{l}^\rho\le2^{|\rho|/2}\jb{m-l}^{|\rho|}\jb{l}^\rho .
+\]
+(1) $g(\xi)=\jb{\xi}^\sigma$ なら $\nabla g=\sigma\jb{\xi}^{\sigma-2}\xi$、$|\nabla g|\le|\sigma|\jb{\xi}^{\sigma-1}$。上の不等式を $\rho=\sigma-1$ で使う。
+
+(2) $g(\xi)=\jb{\varepsilon\xi}^{-1}$ なら $\nabla g=-\varepsilon^2\xi\jb{\varepsilon\xi}^{-3}$ で、$|\varepsilon\xi|\le\jb{\varepsilon\xi}$ と \eqref{App:eq:epsm}（$\R^n$ でも同じ）から
+\[
+|\nabla g(\xi)|\le\varepsilon\jb{\varepsilon\xi}^{-2}\le\varepsilon\jb{\varepsilon\xi}^{-1}\le\jb{\xi}^{-1}.
+\]
+上の不等式を $\rho=-1$ で使う。
+\end{proof}
+
+\begin{thm}[変数係数の楕円評価と正則性（トーラス）]\label{App:thm:torus}\tP\
+$P=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$（$a_\alpha\in\Cinf(T^n;M_r(\C))$、$k\ge1$）を $T^n$ 上の楕円型作用素とする。$P$ は任意の $t$ で有界作用素 $H^t\to H^{t-k}$ である（命題~\ref{A:prop:Hsbasic}(2)、命題~\ref{A:prop:mult}）。
+\begin{enumerate}[label=(\arabic*)]
+\item 各 $s\in\R$ について定数 $C_s$ があって、$\|u\|_{s+k}\le C_s(\|Pu\|_s+\|u\|_s)$（$u\in H^{s+k}$）。
+\item $u\in H^t$ かつ $Pu\in H^{t+1-k}$ なら $u\in H^{t+1}$。
+\item $u\in H^t$ かつ $Pu\in H^s$ なら $u\in H^{s+k}$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) $u\in H^{s+k}$ とし、$v=\Lambda^su\in H^k$ とおく。定理~\ref{A:thm:freeze} から $\|v\|_k\le C(\|Pv\|_0+\|v\|_0)$ で、$\|v\|_k=\|u\|_{s+k}$、$\|v\|_0=\|u\|_s$。$\Lambda^s$ は $D^\alpha$ と可換なので
+\[
+Pv=\sum_\alpha a_\alpha\Lambda^sD^\alpha u=\Lambda^sPu+\sum_\alpha[a_\alpha,\Lambda^s]D^\alpha u .
+\]
+$\|\Lambda^sPu\|_0=\|Pu\|_s$。補題~\ref{App:lem:comm} を $Q=\Lambda^s$（補題~\ref{App:lem:LamJ}(1)、$\sigma=s$）、$t=s-1$（$\tau=0$）で使うと $\|[a_\alpha,\Lambda^s]w\|_0\le C'\|w\|_{s-1}$ で、$w=D^\alpha u$ について $\|D^\alpha u\|_{s-1}\le\|u\|_{s-1+|\alpha|}\le\|u\|_{s+k-1}$。合わせて、定数 $C''$ について
+\[
+\|u\|_{s+k}\le C''\bigl(\|Pu\|_s+\|u\|_s+\|u\|_{s+k-1}\bigr).
+\]
+$k=1$ ならこれで終わり。$k\ge2$ なら補間の不等式（補題~\ref{A:lem:interp}）で $\|u\|_{s+k-1}\le\frac1{2C''}\|u\|_{s+k}+C_\varepsilon\|u\|_s$ とし、$\frac12\|u\|_{s+k}$ を左辺に移す。
+
+(2) $0<\varepsilon\le1$ について $J_\varepsilon u\in H^{t+1}$ なので、(1) を $s=t+1-k$ で $J_\varepsilon u$ に使える：
+\[
+\|J_\varepsilon u\|_{t+1}\le C\bigl(\|PJ_\varepsilon u\|_{t+1-k}+\|J_\varepsilon u\|_{t+1-k}\bigr).
+\]
+$J_\varepsilon$ は $D^\alpha$ と可換なので、$H^{t-k}$ の元として
+\[
+PJ_\varepsilon u=J_\varepsilon Pu+\sum_\alpha[a_\alpha,J_\varepsilon]D^\alpha u
+\]
+（三角多項式 $u$ で成り立ち、両辺は $u\in H^t$ について連続）。右辺の各項を $\varepsilon$ によらずに抑える。$\|J_\varepsilon Pu\|_{t+1-k}\le\|Pu\|_{t+1-k}$。補題~\ref{App:lem:comm} を $Q=J_\varepsilon$（補題~\ref{App:lem:LamJ}(2)、$\sigma=0$）、$t$ の代わりに $t-k$（$\tau=t-k+1$）で使うと、$\varepsilon$ によらない $C'$ について $\|[a_\alpha,J_\varepsilon]w\|_{t+1-k}\le C'\|w\|_{t-k}$ で、$\|D^\alpha u\|_{t-k}\le\|u\|_t$。最後に $\|J_\varepsilon u\|_{t+1-k}\le\|u\|_{t+1-k}\le\|u\|_t$（$k\ge1$）。よって $\varepsilon$ によらない $K$ があって
+\[
+\|J_\varepsilon u\|_{t+1}^2=\sum_m\frac{\jb{m}^{2(t+1)}}{1+\varepsilon^2|m|^2}|\hat u(m)|^2\le K^2 .
+\]
+有限個の $m$ についての部分和も $K^2$ 以下で、$\varepsilon\to0$ とすると各項は $\jb{m}^{2(t+1)}|\hat u(m)|^2$ に増加する。よって $\sum_m\jb{m}^{2(t+1)}|\hat u(m)|^2\le K^2$、すなわち $u\in H^{t+1}$。
+
+(3) $t\ge s+k$ なら $u\in H^t\subset H^{s+k}$。そうでなければ $j\ge1$ を $s+k-j\le t<s+k-j+1$ となる整数とし、$t_0=s+k-j$ とおく。$u\in H^{t_0}$ で、$i=0,\dots,j-1$ について $t_0+i+1-k\le s$ だから $Pu\in H^{t_0+i+1-k}$。(2) を $t_0,t_0+1,\dots$ に順に $j$ 回使って $u\in H^{t_0+j}=H^{s+k}$。
+\end{proof}
+定理~\ref{A:thm:freeze}（$s=0$）は凍結と 1 の分割で示した。一般の $s$ は、$\Lambda^s$ で $s=0$ に戻し、交換子 $[P,\Lambda^s]$ が 1 階低いことを使う。正則性では、$\Lambda^s$ の代わりに $\varepsilon$ について一様に「0 階」の $J_\varepsilon$ を使って、評価の仮定 $u\in H^{t+1}$ を避ける。
+
+%--------------------------------------------------
+\subsection{座標変換と局所化}\label{App:ss:loc}
+\begin{lem}[座標変換]\label{App:lem:diffeo}\tP\
+$V,V'\subset(-\pi,\pi)^n$ を開集合、$\psi:V\to V'$ を微分同相、$g\in\Cinf(V;M_r(\C))$、$K\subset V$ をコンパクト集合、$s$ を整数とする。定数 $C$ があって、台が $K$ に含まれるすべての $w\in\Cinf(T^n;\C^r)$ について
+\[
+\|(gw)\circ\psi^{-1}\|_s\le C\|w\|_s .
+\]
+ここで $(gw)\circ\psi^{-1}$ は $V'$ の外では $0$ とおき、$T^n$ 上の滑らかな関数とみなす（台はコンパクト集合 $\psi(K)\subset V'$ に入る）。
+\end{lem}
+\begin{proof}
+\emph{$s\ge0$ の場合。}$v=(gw)\circ\psi^{-1}$ とおく。合成関数の微分と Leibniz 則を繰り返すと、$|\beta|\le s$ について
+\[
+D^\beta v(y)=\sum_{|\gamma|\le|\beta|}c_{\beta\gamma}(y)\,(D^\gamma w)(\psi^{-1}(y))\qquad(y\in V')
+\]
+となる。$c_{\beta\gamma}$ は $V'$ 上の滑らかな行列値関数で、$g$ と $\psi^{-1}$ の導関数の多項式である。コンパクト集合 $\psi(K)$ 上で $|c_{\beta\gamma}|\le A$ とすると、変数変換 $y=\psi(x)$ で
+\[
+\int_{V'}|(D^\gamma w)(\psi^{-1}(y))|^2\dd y=\int_K|D^\gamma w(x)|^2\,|\det D\psi(x)|\,\dd x\le\sup_K|\det D\psi|\cdot\|D^\gamma w\|_{L^2}^2 .
+\]
+\eqref{A:eq:Hkderiv} により $\|\cdot\|_s^2$ は $\sum_{|\beta|\le s}\|D^\beta\cdot\|_{L^2}^2$ と同値なので、$\|v\|_s\le C\|w\|_s$。
+
+\emph{$s<0$ の場合。}$-s>0$ で、双対性（定理~\ref{A:thm:dual}）により $\|v\|_s=\sup_\varphi|(v,\varphi)_0|/\|\varphi\|_{-s}$（$0\ne\varphi\in\Cinf(T^n;\C^r)$）。$\chi\in\Cinf_c(V)$ を $K$ の近くで $1$ となるようにとる。変数変換 $y=\psi(x)$ で
+\[
+(v,\varphi)_0=(2\pi)^{-n}\int_{V'}\bigl\langle(gw)(\psi^{-1}(y)),\varphi(y)\bigr\rangle\dd y=(2\pi)^{-n}\int_V\bigl\langle w(x),\tilde\varphi(x)\bigr\rangle\dd x=(w,\tilde\varphi)_0,
+\]
+ここで $\tilde\varphi=\chi\,|\det D\psi|\,g^\dagger\,(\varphi\circ\psi)$（$g^\dagger$ は共役転置。$V$ の外では $0$）。$\chi'\in\Cinf_c(V')$ を $\psi(\supp\chi)$ の近くで $1$ となるようにとると、$\tilde\varphi=(h\cdot\chi'\varphi)\circ(\psi^{-1})^{-1}$、$h:=(\chi|\det D\psi|\,g^\dagger)\circ\psi^{-1}\in\Cinf(V';M_r(\C))$ と書ける。$\chi'\varphi$ の台はコンパクト集合 $\supp\chi'\subset V'$ に入るので、$s\ge0$ の場合を $\psi^{-1}$、$h$、$-s$ に使い、命題~\ref{A:prop:mult} と合わせて $\|\tilde\varphi\|_{-s}\le C\|\chi'\varphi\|_{-s}\le C'\|\varphi\|_{-s}$。よって $|(v,\varphi)_0|\le\|w\|_s\|\tilde\varphi\|_{-s}\le C'\|w\|_s\|\varphi\|_{-s}$。
+\end{proof}
+
+\paragraph{記号。}$M$ を $n$ 次元の閉多様体（$n\ge1$）、$E\to M$ を階数 $r$ の複素ベクトル束とし、§\ref{A:ss:HsM} のデータ $(U_a,\phi_a,\rho_a)$（と自明化）を 1 つ固定してノルム $\|\cdot\|_s$ を定める。座標近傍 $(U,\phi)$（$\phi(U)\subset(-\pi,\pi)^n$）と $E|_U$ の自明化を 1 つとる。
+\begin{itemize}
+\item 台が $U$ のコンパクト部分集合に入る切断 $v$ に対し、$v_\phi\in\Cinf(T^n;\C^r)$ を、自明化で $\C^r$ 値とみた $v\circ\phi^{-1}$ を外側で $0$ とおき周期的に延ばしたものとする。§\ref{A:ss:HsM} の記号では $u_a=(\rho_au)_{\phi_a}$。
+\item $K\subset U$ をコンパクト集合とする。台が $\phi(K)$ に含まれる $w\in\Cinf(T^n;\C^r)$（$\phi(K)\subset(-\pi,\pi)^n\subset T^n$ とみる）に対し、$w^\phi\in\Gamma(E)$ を、$U$ 上では自明化で $w\circ\phi$、$U$ の外では $0$ とおいた切断とする（台が $K$ に入るので滑らか）。$(w^\phi)_\phi=w$、$(v_\phi)^\phi=v$。
+\end{itemize}
+
+\begin{lem}[局所化]\label{App:lem:loc}\tP\
+$(U,\phi)$ と自明化、コンパクト集合 $K\subset U$、整数 $s$ を上のようにとる。
+\begin{enumerate}[label=(\arabic*)]
+\item $\chi\in\Cinf(M)$ の台が $K$ に入るなら、定数 $C$ があって $\|(\chi u)_\phi\|_s\le C\|u\|_s$（$u\in\Gamma(E)$）。
+\item 定数 $C$ があって、台が $\phi(K)$ に入るすべての $w\in\Cinf(T^n;\C^r)$ について $\|w^\phi\|_s\le C\|w\|_s$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+各 $a$ について、$\psi_a:=\phi\circ\phi_a^{-1}:\phi_a(U\cap U_a)\to\phi(U\cap U_a)$ は微分同相で、$U_a$ の自明化での値を $U$ の自明化での値に移す変換を $g_a$（$\phi_a(U\cap U_a)$ 上の $\mathrm{GL}_r(\C)$ 値関数。点 $p$ では $g_a(\phi_a(p))$）と書く。
+
+(1) $\chi u=\sum_a\rho_a\chi u$ なので $\|(\chi u)_\phi\|_s\le\sum_a\|(\rho_a\chi u)_\phi\|_s$。$\supp(\rho_a\chi)\subset\supp\rho_a\cap K$ は $U\cap U_a$ のコンパクト部分集合で、その $\phi_a$ による像を $K_a$ とする。$\theta_a\in\Cinf_c(\phi_a(U\cap U_a))$ を $K_a$ の近くで $1$ となるようにとり、$\tilde\chi_a:=\theta_a\cdot(\chi\circ\phi_a^{-1})\in\Cinf(T^n)$ とおく（外側は $0$）。$w:=\tilde\chi_au_a$ は台が $K_a$ に入り、命題~\ref{A:prop:mult} により $\|w\|_s\le C\|u_a\|_s\le C\|u\|_s$。$(\rho_a\chi u)_\phi=(g_aw)\circ\psi_a^{-1}$ なので、補題~\ref{App:lem:diffeo} から $\|(\rho_a\chi u)_\phi\|_s\le C'\|w\|_s$。
+
+(2) $\theta\in\Cinf_c(\phi(U))$ を $\phi(K)$ の近くで $1$ となるようにとり、$f_a:=\theta\cdot(\rho_a\circ\phi^{-1})\in\Cinf(T^n)$ とおく。$f_a$ の台は $\phi\bigl(\phi^{-1}(\supp\theta)\cap\supp\rho_a\bigr)$ に入り、これは $\phi(U\cap U_a)$ のコンパクト部分集合である。$(w^\phi)_a=(\rho_aw^\phi)_{\phi_a}=(g_a^{-1}\circ\psi_a^{-1}\cdot f_aw)\circ\psi_a$ なので、補題~\ref{App:lem:diffeo}（$\psi_a^{-1}$ と $g_a^{-1}\circ\psi_a^{-1}$ について）と命題~\ref{A:prop:mult} から $\|(w^\phi)_a\|_s\le C\|f_aw\|_s\le C'\|w\|_s$。$a$ について 2 乗和をとる。
+\end{proof}
+
+\begin{defn}[よい座標系]\label{App:def:good}
+閉多様体 $M$ と、有限個のベクトル束 $E,F,\dots$ を考える。有限個の座標近傍 $(U_a,\phi_a)$（$a=1,\dots,L$）と 1 の分割 $\{\rho_a\}$ が\emph{よい座標系}であるとは、
+\begin{itemize}
+\item $\phi_a(U_a)=B(0,3)$（$\R^n$ の原点中心の半径 $3$ の開球。$3<\pi$ なので $B(0,3)\subset(-\pi,\pi)^n$）で、$E,F,\dots$ は $U_a$ 上で自明化されている、
+\item $\supp\rho_a\subset\phi_a^{-1}(B(0,1))$
+\end{itemize}
+であることをいう。さらに次を固定する。$\theta\in\Cinf_c(\R^n)$ を、$0\le\theta\le1$、$\supp\theta\subset B(0,2)$、$B(0,3/2)$ 上で $\theta=1$ となる関数とし、$T^n$ 上の関数ともみる。$\chi_a\in\Cinf(M)$ を、台が $\phi_a^{-1}(\overline{B(0,5/2)})$ に入り、$\phi_a^{-1}(\overline{B(0,2)})$ 上で $1$ となる関数とする。
+\end{defn}
+よい座標系は存在する。各点 $p$ の近くで、$E,F,\dots$ が自明になる座標近傍をとり、$p$ を原点に移して拡大・縮小すれば、$p$ のまわりの座標近傍 $(U_p,\phi_p)$ で $\phi_p(U_p)=B(0,3)$ となるものがとれる。$\phi_p^{-1}(B(0,1))$ たちは $M$ を覆うので、コンパクト性から有限個 $U_1,\dots,U_L$ を選べ、開被覆 $\{\phi_a^{-1}(B(0,1))\}$ に従属する 1 の分割をとればよい（基礎1 定理 2.29。$M$ はコンパクトなので台は自動的にコンパクト）。定理~\ref{A:thm:HsM}(1)（下で示す）により、ノルム $\|\cdot\|_s$ はよい座標系で定めてよい。以下そうする。
+
+\paragraph{よい座標系での局所化。}$u_a=(\rho_au)_{\phi_a}$ の台は $B(0,1)$ に入る。2 つの作用素
+\[
+R_a:\Cinf(T^n;\C^r)\to\Gamma(E),\quad R_aw:=(\theta w)^{\phi_a};\qquad L_a:\Gamma(E)\to\Cinf(T^n;\C^r),\quad L_av:=(\chi_av)_{\phi_a}
+\]
+を考える。補題~\ref{App:lem:loc}（$K=\phi_a^{-1}(\overline{B(0,5/2)})$）と命題~\ref{A:prop:mult} により、どちらも各整数 $s$ で $H^s$ のノルムについて有界である。$\theta=1$ が $u_a$ の台の近くで成り立つので $R_a(u_a)=\rho_au$、したがって
+\begin{equation}\label{App:eq:recon}
+u=\sum_aR_a(u_a)\qquad(u\in\Gamma(E)).
+\end{equation}
+また、台が $\phi_a^{-1}(B(0,2))$ に入る切断 $v$ については $L_av=v_{\phi_a}$。
+
+\paragraph{微分作用素の延長。}$P:\Gamma(E)\to\Gamma(F)$ を階数 $k$ の微分作用素とし、$U_a$ 上で（$\phi_a$ の座標と自明化で）$P=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$（$x\in B(0,3)$）と書く。$\psi\in\Cinf(\R)$ を、$0\le\psi\le1$、$[0,2]$ 上で $1$、$[5/2,\infty)$ 上で $0$ となる関数とし、$\gamma(x):=\psi(|x|)x$ とおく。$\gamma:\R^n\to B(0,5/2)$ は滑らかで、$|x|\le2$ では $\gamma(x)=x$、$|x|\ge5/2$ では $\gamma(x)=0$。そこで
+\[
+\tilde P_a:=\sum_{|\alpha|\le k}a_\alpha(\gamma(x))\,D^\alpha
+\]
+とおく。係数は $(-\pi,\pi)^n$ の境界の近く（$|x|\ge5/2$）で定数 $a_\alpha(0)$ なので、$T^n$ 上の滑らかな係数をもつ作用素である。$\tilde P_a$ は $B(0,2)$ 上で $P$ の局所表示と一致し、その主シンボルは $x$ において $\sigma_P(\phi_a^{-1}(\gamma(x)),\xi_j\dd x^j)$ なので、\emph{$P$ が楕円型なら $\tilde P_a$ も $T^n$ 上の楕円型作用素である}。$u\in\Gamma(E)$ について $P(\rho_au)$ の台は $\supp\rho_a$ に入り（微分作用素は台を広げない）、$u_a$ の台は $B(0,1)$ に入るので
+\begin{equation}\label{App:eq:Ptilde}
+\tilde P_au_a=\bigl(P(\rho_au)\bigr)_{\phi_a}=L_a\bigl(P(\rho_au)\bigr),\qquad P(\rho_au)=R_a(\tilde P_au_a).
+\end{equation}
+
+%--------------------------------------------------
+\subsection{定理~\ref{A:thm:HsM} の証明}\label{App:ss:HsM}
+\paragraph{(1) 選び方によらないこと。}別のデータ $(U'_b,\phi'_b,\rho'_b)$（と自明化）によるノルムを $\|u\|'_s$ とすると、$\|u\|_s'^2=\sum_b\|(\rho'_bu)_{\phi'_b}\|_s^2$。補題~\ref{App:lem:loc}(1) を座標近傍 $(U'_b,\phi'_b)$、$K=\supp\rho'_b$、$\chi=\rho'_b$ で使うと $\|(\rho'_bu)_{\phi'_b}\|_s\le C\|u\|_s$。よって $\|u\|'_s\le C'\|u\|_s$。役割を入れ替えて逆向きも成り立つ。\qed
+
+\paragraph{完備化の元。}以下、よい座標系（定義~\ref{App:def:good}）でノルムを定める。$u\mapsto(u_a)_a$ は定義から等長なので、等長写像 $\mathcal J_s:H^s(M;E)\to\bigoplus_aH^s(T^n;\C^r)$ に延びる。$u\in H^s(M;E)$ についても $\mathcal J_s(u)$ の成分を $u_a$ と書く。$R_a$、$L_a$ は有界作用素 $H^s(T^n;\C^r)\to H^s(M;E)$、$H^s(M;E)\to H^s(T^n;\C^r)$ に延び、\eqref{App:eq:recon} は連続性により $u\in H^s(M;E)$ で成り立つ。
+
+$s\ge t$ なら $\|u\|_t\le\|u\|_s$（$u\in\Gamma(E)$）なので、$\Gamma(E)$ の恒等写像は有界作用素 $\iota:H^s(M;E)\to H^t(M;E)$ に延びる。\emph{$\iota$ は単射である。}実際、$\mathcal J_t\circ\iota$ は $\mathcal J_s$ と包含 $\bigoplus H^s(T^n)\subset\bigoplus H^t(T^n)$ の合成に等しい（$\Gamma(E)$ 上で一致し、どちらも連続）。$\iota(u)=0$ なら $\mathcal J_s(u)$ は $\bigoplus H^t$ で $0$、したがって $\bigoplus H^s$ でも $0$ で、$\mathcal J_s$ は等長なので $u=0$。以後 $H^s(M;E)\subset H^t(M;E)$ とみなす。
+
+\begin{lem}[局所的な特徴づけ]\label{App:lem:local}\tP\
+$u\in H^t(M;E)$ が $H^{t+1}(M;E)$ に入るための必要十分条件は、すべての $a$ について $u_a\in H^{t+1}(T^n;\C^r)$ となることである。
+\end{lem}
+\begin{proof}
+必要性は $\mathcal J$ の両立性から。逆に $u_a\in H^{t+1}(T^n)$ なら、\eqref{App:eq:recon} により $u=\sum_aR_a(u_a)$ で、$R_a$ は $H^{t+1}(T^n)\to H^{t+1}(M)$ でも有界（$H^t$ での $R_a$ と両立する）なので、$u\in H^{t+1}(M;E)$。
+\end{proof}
+
+\paragraph{(2) 接続による $H^k$ ノルム。}$M$ の Riemann 計量（Levi-Civita 接続）と $E$ の計量・接続 $\nabla$ から、$\nabla^ju\in\Gamma((T^*M)^{\otimes j}\otimes E)$ が定まる。$U_a$ 上の座標と自明化で、$j$ についての帰納法により
+\[
+(\nabla^ju)_{i_1\cdots i_j}=\partial_{i_1}\cdots\partial_{i_j}u+\sum_{|\beta|<j}c^{(j)}_{i_1\cdots i_j,\beta}(x)\,\partial^\beta u
+\]
+（$\dd x^{i_1}\otimes\cdots\otimes\dd x^{i_j}$ の成分。$c^{(j)}$ は $B(0,3)$ 上の滑らかな行列値関数で、Christoffel 記号と接続形式から決まる）となる。逆にこれを $\partial_{i_1}\cdots\partial_{i_j}u$ について解いて帰納法を使うと、各 $\partial^\beta u$ は $\nabla^iu$（$i\le|\beta|$）の成分の、滑らかな係数による 1 次結合で書ける。コンパクト集合 $\overline{B(0,5/2)}$ の上では係数は有界で、計量によるノルムと成分のノルムは同値なので、定数 $C$ があって $\phi_a^{-1}(\overline{B(0,5/2)})$ の各点で
+\begin{equation}\label{App:eq:pointwise}
+C^{-1}\sum_{|\beta|\le k}|\partial^\beta u|\le\sum_{j=0}^k|\nabla^ju|\le C\sum_{|\beta|\le k}|\partial^\beta u|
+\end{equation}
+（左右の $\partial^\beta u$ は座標と自明化での成分。$u$ は $C^k$ 級ならよい）。体積形式も $\overline{B(0,5/2)}$ 上で $\vol=\mu_a\dd x$、$C^{-1}\le\mu_a\le C$ と書ける。
+
+整数 $k\ge0$ とする。$\nabla^ju=\sum_a\nabla^j(\rho_au)$ で、$\nabla^j(\rho_au)$ の台は $\phi_a^{-1}(B(0,1))$ に入る。\eqref{App:eq:pointwise} と \eqref{A:eq:Hkderiv} から
+\[
+\|\nabla^ju\|_{L^2}^2\le L\sum_a\|\nabla^j(\rho_au)\|_{L^2}^2\le C\sum_a\sum_{|\beta|\le j}\|\partial^\beta u_a\|_{L^2(T^n)}^2\le C'\sum_a\|u_a\|_j^2\le C'\|u\|_k^2 .
+\]
+逆に、$\partial^\beta(\rho_au)$ を Leibniz 則で展開し \eqref{App:eq:pointwise} を使うと、$\supp\rho_a$ 上で $|\partial^\beta(\rho_au)|\le C\sum_{j\le k}|\nabla^ju|$（$|\beta|\le k$）なので
+\[
+\|u_a\|_k^2\le C\sum_{|\beta|\le k}\|\partial^\beta u_a\|_{L^2(T^n)}^2\le C'\sum_{j=0}^k\|\nabla^ju\|_{L^2}^2 .
+\]
+$a$ について和をとれば、$\|u\|_k^2$ と $\sum_{j\le k}\|\nabla^ju\|_{L^2}^2$ は同値である。とくに $\|u\|_0$ と $\|u\|_{L^2}$ は同値で、$H^0(M;E)$ は $\Gamma(E)$ の $L^2(M;E)$ での閉包、すなわち $L^2(M;E)$ そのものである（$\Gamma(E)$ が $L^2(M;E)$ で稠密なことは測度論の基本事項）。\qed
+
+\paragraph{$C^k$ ノルム。}(2) の計量と接続で $\|u\|_{C^k}:=\sum_{j=0}^k\sup_M|\nabla^ju|$ とおく。$M$ の体積は有限なので、(2) から $\|u\|_k\le C\|u\|_{C^k}$（$u\in\Gamma(E)$）。
+
+\paragraph{(3) Sobolev の埋め込み。}整数 $s>k+\frac n2$ とし、$u\in H^s(M;E)$ とする。定理~\ref{A:thm:sobolev} により $u_a\in C^k(T^n;\C^r)$、$\sup|D^\gamma u_a|\le C\|u_a\|_s\le C\|u\|_s$（$|\gamma|\le k$）。$\tilde u:=\sum_a(\theta u_a)^{\phi_a}$ は $C^k$ 級の切断で、\eqref{App:eq:pointwise}（$C^k$ 級の切断にも使える）と Leibniz 則から
+\[
+\|\tilde u\|_{C^k}\le C\sum_a\sum_{|\gamma|\le k}\sup|D^\gamma u_a|\le C'\|u\|_s .
+\]
+$\tilde u=u$（$L^2$ の元として）を示す。滑らかな $u_j\to u$（$H^s$）をとると、$(u_j)_a\to u_a$ は $H^s(T^n)$ で、したがって定理~\ref{A:thm:sobolev} により $k$ 階までの導関数とともに一様に収束する。よって $u_j=\sum_a(\theta(u_j)_a)^{\phi_a}$（\eqref{App:eq:recon}）は $\tilde u$ に一様に収束し、とくに $L^2$ で収束する。一方 $u_j\to u$ は $H^0=L^2$ でも成り立つので $\tilde u=u$。こうして $H^s(M;E)\subset C^k(M;E)$、$\|u\|_{C^k}\le C\|u\|_s$。
+
+すべての $s$ で $u\in H^s$ なら、各 $k$ について $u$ は $C^k$ 級の切断で表され、それらはどれも $L^2$ の元として $u$ に等しい連続な切断なので一致する。よって $u$ は滑らか。逆に滑らかな切断はすべての $H^s$ に入る。\qed
+
+\paragraph{(4) Rellich の補題。}整数 $s>t$ とし、$(u_j)$ を $H^s(M;E)$ の有界列とする。各 $a$ で $((u_j)_a)_j$ は $H^s(T^n)$ の有界列なので、定理~\ref{A:thm:rellich} により $H^t(T^n)$ で収束する部分列をもつ。$a=1,\dots,L$ について順に部分列をとり直せば、すべての $a$ で $(u_j)_a$ が $H^t(T^n)$ で収束する部分列が得られる。$\mathcal J_t$ は等長なので、この部分列は $H^t(M;E)$ の Cauchy 列で、収束する。\qed
+
+\paragraph{(5) 双対性。}$U_a$ 上の自明化で $E$ の計量を $\langle e,e'\rangle=e'^\dagger H_ae$（$H_a$ は $B(0,3)$ 上の正定値 Hermite 行列値関数）、$\vol=\mu_a\dd x$ と書く。整数 $s$ と $u,v\in\Gamma(E)$ について次を示す。
+\begin{enumerate}[label=(\roman*)]
+\item $|(u,v)|\le C\|u\|_{-s}\|v\|_s$。
+\item $\|u\|_{-s}\le C\sup\{|(u,v)|/\|v\|_s:0\ne v\in\Gamma(E)\}$。
+\end{enumerate}
+(i) $(u,v)=\sum_a(\rho_au,v)$ で、$\rho_au$ の台が $\phi_a^{-1}(B(0,1))$ に入り、$B(0,3/2)$ 上で $\theta=1$、$\chi_a=1$ だから
+\[
+(\rho_au,v)=\int_{B(0,1)}\bigl(\theta\mu_aH_a\,(\chi_av)_{\phi_a}\bigr)^\dagger u_a\,\dd x=(2\pi)^n\bigl(u_a,\ \theta\mu_aH_a\,L_av\bigr)_0 .
+\]
+$\theta\mu_aH_a$ は $T^n$ 上の滑らかな関数（外側は $0$）なので、\eqref{A:eq:dualCS}、命題~\ref{A:prop:mult}、$L_a$ の有界性から $|(\rho_au,v)|\le C\|u_a\|_{-s}\|v\|_s$。$a$ について和をとり $\sum_a\|u_a\|_{-s}\le\sqrt L\|u\|_{-s}$ を使う。
+
+(ii) $a$ を固定する。定理~\ref{A:thm:dual} により $\|u_a\|_{-s}=\sup_\varphi|(u_a,\varphi)_0|/\|\varphi\|_s$（$\varphi\in\Cinf(T^n;\C^r)$）。$\varphi$ に対し
+\[
+w:=(2\pi)^{-n}\,\theta\,\mu_a^{-1}H_a^{-1}\varphi,\qquad v:=\rho_a\,w^{\phi_a}
+\]
+とおく（$w$ の台は $\supp\theta\subset B(0,2)$ に入る）。$u_a$ の台の上で $\theta=1$ なので
+\[
+(u_a,\varphi)_0=(2\pi)^{-n}\int(\theta\varphi)^\dagger u_a\,\dd x=\int w^\dagger H_a\,u_a\,\mu_a\,\dd x=(\rho_au,w^{\phi_a})=(u,v).
+\]
+$v=\bigl((\rho_a\circ\phi_a^{-1})w\bigr)^{\phi_a}$ なので、補題~\ref{App:lem:loc}(2) と命題~\ref{A:prop:mult} から $\|v\|_s\le C\|w\|_s\le C'\|\varphi\|_s$。よって $\|u_a\|_{-s}\le C'\sup_v|(u,v)|/\|v\|_s$ で、$a$ について 2 乗和をとって (ii)。
+
+(i) により $(u,v)$ は $H^{-s}(M;E)\times H^s(M;E)$ 上の連続な形式に延び、(ii) も（両辺が $u\in H^{-s}$ について連続なので）$u\in H^{-s}$ で成り立つ。$u\in H^{-s}$ に汎関数 $\Phi(u):v\mapsto(v,u)$（$v\in H^s$）を対応させると、$\Phi:H^{-s}\to(H^s)^*$ は共役線形な単射で、(ii) から $\|u\|_{-s}\le C\|\Phi(u)\|$、とくに値域は閉である。全射を示す。Riesz の表現定理により $(H^s)^*$ の元は $v\mapsto(v,x)_s$（$x\in H^s$）とただ 1 通りに書け、$\Phi$ の値域に対応する $x$ の全体は閉部分空間 $X\subset H^s$ になる。$X\ne H^s$ なら、$X$ に直交する $0\ne v\in H^s$ がとれ、すべての $u\in H^{-s}$ について $(v,u)=0$。ところが (ii) を $s$ の代わりに $-s$ として $v$ に使うと、$\|v\|_s\le C\sup_w|(v,w)|/\|w\|_{-s}=0$（$w\in\Gamma(E)$）となり矛盾。よって $\Phi$ は全単射で、$H^{-s}(M;E)\cong(H^s(M;E))^*$。\qed
+
+\paragraph{(6) 微分作用素の有界性。}$P:\Gamma(E)\to\Gamma(F)$ を階数 $k$ の微分作用素とし、$E$ と $F$ に対するよい座標系をとる。\eqref{App:eq:Ptilde} から $Pu=\sum_aP(\rho_au)=\sum_aR_a(\tilde P_au_a)$。$\tilde P_a$ は $T^n$ 上の滑らかな係数の作用素なので $\|\tilde P_aw\|_s\le C\|w\|_{s+k}$（命題~\ref{A:prop:Hsbasic}(2)、命題~\ref{A:prop:mult}）。よって
+\[
+\|Pu\|_s\le\sum_a\|R_a\|\,\|\tilde P_au_a\|_s\le C\sum_a\|u_a\|_{s+k}\le C\sqrt L\,\|u\|_{s+k}.\qquad\qed
+\]
+とくに $k=0$ の場合として、滑らかな関数や $\Gamma(\Hom(E,F))$ の元を掛ける写像は各 $H^s$ で有界である。
+
+以上で定理~\ref{A:thm:HsM} が（整数の $s$, $t$ について）示された。§5 以降で使う形にまとめておく。
+
+\begin{lem}[延長と弱い意味の一致]\label{App:lem:weak}\tP\
+$P:\Gamma(E)\to\Gamma(F)$ を階数 $k$ の微分作用素、$s$ を整数とする。
+\begin{enumerate}[label=(\arabic*)]
+\item $u\in H^{s+k}(M;E)$、$v\in H^{-s}(M;F)$ について $(Pu,v)=(u,P^*v)$（左辺は $H^s\times H^{-s}$、右辺は $H^{s+k}\times H^{-s-k}$ の対）。
+\item $u\in H^t(M;E)$、$f\in H^{t-k}(M;F)$ について、$H^{t-k}$ の元として $Pu=f$ となることと、すべての $v\in\Gamma(F)$ について $(u,P^*v)=(f,v)$ となることは同値。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) 滑らかな $u$、$v$ では形式的随伴の定義。両辺は $(u,v)\in H^{s+k}\times H^{-s}$ について連続で（(5)(6)）、滑らかな切断は稠密。(2) $Pu=f$ なら (1) から $(u,P^*v)=(Pu,v)=(f,v)$。逆に後者が成り立てば $(Pu-f,v)=0$（$v\in\Gamma(F)$）。$\Gamma(F)$ は $H^{k-t}(M;F)$ で稠密なので (5) の同型により $Pu-f=0$。
+\end{proof}
+
+\begin{lem}[補間の不等式（閉多様体）]\label{App:lem:interpM}\tP\
+整数 $r<t<s$ と $\varepsilon>0$ について、補題~\ref{A:lem:interp} の $C_\varepsilon$ で
+\[
+\|u\|_t\le\sqrt2\bigl(\varepsilon\|u\|_s+C_\varepsilon\|u\|_r\bigr)\qquad(u\in H^s(M;E)).
+\]
+\end{lem}
+\begin{proof}
+各 $u_a$ に補題~\ref{A:lem:interp} を使い、$(x+y)^2\le2(x^2+y^2)$ から $\|u\|_t^2=\sum_a\|u_a\|_t^2\le2\sum_a(\varepsilon^2\|u_a\|_s^2+C_\varepsilon^2\|u_a\|_r^2)=2(\varepsilon^2\|u\|_s^2+C_\varepsilon^2\|u\|_r^2)\le2(\varepsilon\|u\|_s+C_\varepsilon\|u\|_r)^2$。
+\end{proof}
+
+\begin{lem}[係数の大きさによる評価]\label{App:lem:coefnorm}\tP\
+$E$、$F$ に対するよい座標系を固定する。定数 $C$ があって、階数 $k$ 以下の任意の微分作用素 $Q:\Gamma(E)\to\Gamma(F)$ について
+\[
+\|Qu\|_0\le C\,A_Q\,\|u\|_k,\qquad A_Q:=\max_a\max_{|\alpha|\le k}\sup_{x\in\overline{B(0,1)}}|b^{(a)}_\alpha(x)|
+\]
+が成り立つ。ここで $Q=\sum_\alpha b^{(a)}_\alpha(x)D^\alpha$ は $U_a$ での局所表示。$C$ は $Q$ によらない。
+\end{lem}
+\begin{proof}
+$Qu=\sum_aQ(\rho_au)$ で、$Q(\rho_au)$ は台が $\phi_a^{-1}(B(0,1))$ に入り、そこでの局所表示は $\sum_\alpha b^{(a)}_\alpha D^\alpha u_a$。(2)（$k=0$）の $L^2$ ノルムとの同値性と、$\overline{B(0,1)}$ 上の $H_a$、$\mu_a$ の有界性から
+\[
+\|Q(\rho_au)\|_0\le C\Bigl\|\sum_\alpha b^{(a)}_\alpha D^\alpha u_a\Bigr\|_{L^2(B(0,1))}\le C\,A_Q\sum_{|\alpha|\le k}\|D^\alpha u_a\|_{L^2}\le C'A_Q\|u_a\|_k .
+\]
+$a$ について和をとる。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{楕円評価と楕円正則性の証明}\label{App:ss:ell}
+$P:\Gamma(E)\to\Gamma(F)$ を閉多様体 $M$ 上の階数 $k$ の楕円型作用素とし、$E$、$F$ に対するよい座標系をとる。$k=0$ なら $P$ は束の同型 $E\to F$ を掛ける写像で、逆写像 $P^{-1}$ も階数 0 の微分作用素なので、定理~\ref{A:thm:ellest}（$C_s=1$）と定理~\ref{A:thm:ellreg}（$u=P^{-1}(Pu)$）は自明である。以下 $k\ge1$ とする。
+
+\paragraph{基本の等式。}$u\in\Gamma(E)$ について、\eqref{App:eq:Ptilde} と $P(\rho_au)=\rho_aPu+[P,\rho_a]u$ から
+\begin{equation}\label{App:eq:basic}
+\tilde P_au_a=L_a(\rho_aPu)+L_a([P,\rho_a]u).
+\end{equation}
+$[P,\rho_a]$ は階数 $k-1$ 以下の微分作用素（命題~\ref{A:prop:symbol}(3)）。両辺は $u\in H^t(M;E)$ について $H^{t-k}(T^n)$ に連続なので（定理~\ref{A:thm:HsM}(6)）、\eqref{App:eq:basic} は任意の整数 $t$ と $u\in H^t(M;E)$ で成り立つ。
+
+\paragraph{定理~\ref{A:thm:ellest} の証明。}$s$ を整数、$u\in H^{s+k}(M;E)$ とする。$\tilde P_a$ は $T^n$ 上の楕円型作用素なので、定理~\ref{App:thm:torus}(1) から $\|u_a\|_{s+k}\le C(\|\tilde P_au_a\|_s+\|u_a\|_s)$。\eqref{App:eq:basic}、$L_a$ の有界性、定理~\ref{A:thm:HsM}(6)（$\rho_a$ を掛ける写像と $[P,\rho_a]:H^{s+k-1}\to H^s$ の有界性）から
+\[
+\|\tilde P_au_a\|_s\le C\bigl(\|Pu\|_s+\|u\|_{s+k-1}\bigr).
+\]
+$\|u_a\|_s\le\|u\|_s$ と合わせ、$a$ について和をとると
+\[
+\|u\|_{s+k}\le\sum_a\|u_a\|_{s+k}\le C'\bigl(\|Pu\|_s+\|u\|_s+\|u\|_{s+k-1}\bigr).
+\]
+$k=1$ ならこれで終わり。$k\ge2$ なら補題~\ref{App:lem:interpM} で $\|u\|_{s+k-1}\le\frac1{2C'}\|u\|_{s+k}+C''\|u\|_s$ とし、左辺に吸収する。\qed
+
+\paragraph{定理~\ref{A:thm:ellreg} の証明。}まず整数 $t$ について、\emph{$u\in H^t(M;E)$ かつ $Pu\in H^{t+1-k}(M;F)$ なら $u\in H^{t+1}(M;E)$} を示す。\eqref{App:eq:basic} の右辺について、$\rho_aPu\in H^{t+1-k}(M;F)$、$[P,\rho_a]u\in H^{t-k+1}(M;F)$ なので、$\tilde P_au_a\in H^{t+1-k}(T^n)$。$u_a\in H^t(T^n)$ だから、定理~\ref{App:thm:torus}(2) により $u_a\in H^{t+1}(T^n)$。これがすべての $a$ で成り立つので、補題~\ref{App:lem:local} により $u\in H^{t+1}(M;E)$。
+
+一般に整数 $t$、$s$ について $u\in H^t$、$Pu\in H^s$ とする。$t\ge s+k$ なら $u\in H^{s+k}$。そうでなければ、$t'=t,t+1,\dots,s+k-1$ について $t'+1-k\le s$ だから $Pu\in H^{t'+1-k}$ で、上の主張を順に使って $u\in H^{s+k}$。$Pu$ が滑らかなら、すべての $s$ で $u\in H^{s+k}$ なので、定理~\ref{A:thm:HsM}(3) により $u$ は滑らか。$Pu$ が弱い意味（$(u,P^*v)=(f,v)$）で与えられているときも、補題~\ref{App:lem:weak}(2) により同じことである。\qed
+
+%--------------------------------------------------
+\subsection{Green 作用素と固有値分解}\label{App:ss:spec}
+この小節の Hilbert 空間は $L^2(M;E)$ で、内積は $(u,v)=\int_M\langle u,v\rangle\vol$ である（$H^0(M;E)$ と同じ空間で、ノルムは同値）。
+
+\begin{prop}[Green 作用素]\label{App:prop:green}\tP\
+注意~\ref{B:rem:green}(1) の状況で、$\Delta=\Delta_k$ を楕円複体の Laplacian、$\cH^k=\Ker\Delta$、$H$ を $\cH^k$ への $L^2$ 直交射影とする。$f\in L^2(E_k)$ に対し、$\Delta u=f-Hf$ かつ $u\perp\cH^k$ となる $u\in H^2(E_k)$ がただ 1 つあり、$Gf:=u$ とおくと、$G$ は有界作用素 $L^2\to H^2$ で、$L^2$ 上のコンパクトな自己随伴作用素である。
+\end{prop}
+\begin{proof}
+$\Delta^*=\Delta$ なので $\Ker\Delta^*=\cH^k$。$f-Hf\perp\cH^k$ だから定理~\ref{B:thm:ellfred}(b) により $\Delta u_0=f-Hf$ となる $u_0\in H^2$ があり、$u:=u_0-Hu_0$ も $\Delta u=f-Hf$ を満たして $\cH^k$ に直交する。2 つあれば差は $\Ker\Delta=\cH^k$ に入り、かつ $\cH^k$ に直交するので $0$。$Z:=\{u\in H^2:u\perp\cH^k\}$ は $H^2$ の閉部分空間（$\cH^k$ は滑らかで有限次元なので、有限個の連続な汎関数 $(\cdot,h)$ の共通の核）で、$\Delta:Z\to\{g\in L^2:g\perp\cH^k\}$ は今示したことから有界な全単射である。(F2) により逆写像は有界なので、$G$ は $L^2\to H^2$ で有界。Rellich の補題（定理~\ref{A:thm:HsM}(4)）により $G:L^2\to L^2$ はコンパクト。自己随伴性：$f,g\in L^2$ について、補題~\ref{App:lem:weak}(1) と $Gf\perp\cH^k$ から
+\[
+(Gf,g)=(Gf,\Delta Gg+Hg)=(Gf,\Delta Gg)=(\Delta Gf,Gg)=(f-Hf,Gg)=(f,Gg).\qedhere
+\]
+\end{proof}
+
+\begin{thm}[コンパクト自己随伴作用素のスペクトル定理]\label{App:thm:spectral}\tP\
+$\mathcal V$ を無限次元の複素 Hilbert 空間、$T\in\cB(\mathcal V,\mathcal V)$ をコンパクトな自己随伴作用素で、$0\ne x$ なら $(Tx,x)>0$ となるものとする。このとき $\mathcal V$ の正規直交基底 $\{e_j\}_{j\ge1}$ と実数 $\nu_1\ge\nu_2\ge\cdots>0$ で、$Te_j=\nu_je_j$、$\nu_j\to0$ となるものがある。
+\end{thm}
+\begin{proof}
+\emph{1. 最大値は固有値。}$T$ で保たれる $0$ でない閉部分空間 $W$ について $\nu(W):=\sup\{(Tx,x):x\in W,\ \|x\|=1\}$ とおく（$T$ は自己随伴なので $(Tx,x)$ は実数。$0<\nu(W)\le\|T\|$）。$\nu=\nu(W)$ について、$W$ 上の形式 $b(x,y):=(\nu x-Tx,y)$ は Hermite 的で $b(x,x)\ge0$ なので、Cauchy--Schwarz の不等式 $|b(x,y)|^2\le b(x,x)b(y,y)$ が成り立つ。$y=\nu x-Tx\in W$ とおき、$b(y,y)\le\nu\|y\|^2$（$(Ty,y)\ge0$）を使うと
+\[
+\|\nu x-Tx\|^4=|b(x,y)|^2\le b(x,x)\,\nu\|\nu x-Tx\|^2,\qquad\text{すなわち}\qquad\|\nu x-Tx\|^2\le\nu\,b(x,x).
+\]
+$x_j\in W$、$\|x_j\|=1$、$(Tx_j,x_j)\to\nu$ をとると $b(x_j,x_j)\to0$ なので $\nu x_j-Tx_j\to0$。$T$ はコンパクトなので、部分列で $Tx_j\to y$。すると $x_j\to y/\nu=:e$ で、$e\in W$、$\|e\|=1$、$Te=\lim Tx_j=y=\nu e$。
+
+\emph{2. 帰納的な構成。}$W_1=\mathcal V$ とし、1 で $e_1$、$\nu_1=\nu(W_1)$ を得る。$e_1,\dots,e_j$ が得られたら $W_{j+1}:=\{e_1,\dots,e_j\}^\perp$ とおく。$x\in W_{j+1}$ なら $(Tx,e_i)=(x,Te_i)=\nu_i(x,e_i)=0$ なので $W_{j+1}$ は $T$ で保たれ、$\mathcal V$ は無限次元なので $W_{j+1}\ne0$。1 から $e_{j+1}\in W_{j+1}$、$\nu_{j+1}=\nu(W_{j+1})\le\nu(W_j)=\nu_j$ を得る。$\{e_j\}$ は正規直交系。
+
+\emph{3. $\nu_j\to0$。}$\nu_j$ は減少するので極限 $\nu_\infty\ge0$ をもつ。$j\ne l$ なら $\|Te_j-Te_l\|^2=\nu_j^2+\nu_l^2\ge2\nu_\infty^2$。$(Te_j)$ はコンパクト性により収束する部分列をもつので $\nu_\infty=0$。
+
+\emph{4. 完全性。}$W_\infty:=\bigcap_jW_j=\{e_j\}^\perp$ も $T$ で保たれる。$0\ne x\in W_\infty$、$\|x\|=1$ なら、すべての $j$ で $(Tx,x)\le\nu(W_j)=\nu_j\to0$ となり、$(Tx,x)>0$ に反する。よって $W_\infty=0$ で、$\{e_j\}$ は正規直交基底である（(F1)）。
+\end{proof}
+
+\begin{thm}[楕円型作用素の固有値分解]\label{App:thm:eigen}\tP\
+$M$ を閉多様体（$n\ge1$）、$E$ を Hermite 計量つきのベクトル束、$P:\Gamma(E)\to\Gamma(E)$ を階数 $k\ge1$ の楕円型作用素で、形式的に自己随伴（$P^*=P$）かつ下に有界、すなわちある定数 $c\ge0$ について
+\[
+(Pu,u)\ge-c\|u\|^2\qquad(u\in\Gamma(E))
+\]
+となるものとする。このとき
+\begin{enumerate}[label=(\arabic*)]
+\item $L^2(M;E)$ は $P$ の固有切断からなる正規直交基底 $\{\phi_j\}_{j\ge1}$ をもち、各 $\phi_j$ は滑らかで $P\phi_j=\lambda_j\phi_j$。
+\item 固有値は実数で $-c\le\lambda_1\le\lambda_2\le\cdots\to+\infty$。とくに各固有空間は有限次元。
+\item $P$ の固有値（$Pu=\lambda u$ となる $0\ne u\in H^k$ がある $\lambda\in\C$）は $\lambda_j$ たちで尽き、固有値 $\lambda$ の固有空間は $\lambda_j=\lambda$ となる $\phi_j$ で張られる。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+$A:=P+c+1$ とおく。$A$ は $P$ と同じ主シンボルをもつので楕円型で、$A^*=A$。$u\in H^k$ について、滑らかな切断の極限をとって $(Au,u)\ge\|u\|^2$。
+
+\emph{$A:H^k\to L^2$ は全単射。}$Au=0$ なら $0=(Au,u)\ge\|u\|^2$ で $u=0$。とくに $\Ker A^*=\Ker A=0$ なので、定理~\ref{B:thm:ellfred}(b) により $A$ の値域は $L^2$ 全体である。(F2) により逆写像 $A^{-1}:L^2\to H^k$ は有界。
+
+\emph{$T:=A^{-1}$ を $L^2\to L^2$ とみる。}Rellich（$k\ge1$）によりコンパクト。補題~\ref{App:lem:weak}(1) から $H^k$ の元について $(Au,v)=(u,Av)$ なので、$(Tf,g)=(Tf,ATg)=(ATf,Tg)=(f,Tg)$（自己随伴）。$f\ne0$ なら $u=Tf\ne0$ で $(Tf,f)=(u,Au)\ge\|u\|^2>0$。$L^2(M;E)$ は無限次元（$n\ge1$）なので、定理~\ref{App:thm:spectral} が使える：正規直交基底 $\{\phi_j\}$ と $\nu_1\ge\nu_2\ge\cdots>0$、$\nu_j\to0$ で $T\phi_j=\nu_j\phi_j$。
+
+$\phi_j=\nu_j^{-1}T\phi_j\in H^k$ で $A\phi_j=\nu_j^{-1}\phi_j$、すなわち $P\phi_j=\lambda_j\phi_j$、$\lambda_j:=\nu_j^{-1}-c-1$。$\nu_j$ は減少して $0$ に近づくので $\lambda_j$ は増加して $+\infty$ に近づき、$\lambda_j=(P\phi_j,\phi_j)\ge-c$。$(P-\lambda_j)\phi_j=0$ で $P-\lambda_j$ は楕円型なので、定理~\ref{A:thm:ellreg} により $\phi_j$ は滑らか。(3)：$Pu=\lambda u$（$u\in H^k$）とすると、各 $j$ について $\lambda_j(u,\phi_j)=(u,P\phi_j)=(Pu,\phi_j)=\lambda(u,\phi_j)$。$u\ne0$ ならある $j$ で $(u,\phi_j)\ne0$ なので $\lambda=\lambda_j$ で、$u$ は $\lambda_j\ne\lambda$ となる $\phi_j$ に直交する。よって $u$ は $\lambda_j=\lambda$ となる $\phi_j$ たち（$\lambda_j\to\infty$ なので有限個）の 1 次結合。
+\end{proof}
+この定理は次の作用素に使える。(a) 楕円複体の Laplacian $\Delta$（$(\Delta u,u)=\|d u\|^2+\|d^*u\|^2\ge0$、$c=0$）。(b) $D$ が楕円型のときの $D^*D$ と $DD^*$（$(D^*Du,u)=\|Du\|^2\ge0$）。(c) 形式的に自己随伴な Laplace 型作用素：Gårding の不等式（定理~\ref{A:thm:garding}）から $(Pu,u)\ge-C\|u\|^2$（$P^*=P$ なので $(Pu,u)$ は実数）。たとえば $\nabla^*\nabla+\mathcal F$（$\mathcal F\in\Gamma(\End E)$ は各点で自己随伴）。
+
+\begin{prop}[固有値の個数の評価]\label{App:prop:count}\tP\
+定理~\ref{App:thm:eigen} の状況で、$k\ell>n/2$ となる整数 $\ell\ge1$ をとる。定数 $C$ があって、$\lambda_j\le\lambda$ となる $j$ の個数 $N(\lambda)$ は
+\[
+N(\lambda)\le C\,(1+|\lambda|+c)^{2\ell}\qquad(\lambda\in\R)
+\]
+を満たす。したがって $j$ が大きいとき $\lambda_j\ge C^{-1/(2\ell)}j^{1/(2\ell)}-1-c$ で、任意の $t>0$ について $\sum_je^{-t\lambda_j}<\infty$。
+\end{prop}
+\begin{proof}
+$\lambda$ を固定し、$\lambda_j\le\lambda$ となる $\phi_j$（$j=1,\dots,N$、$N=N(\lambda)$）の張る空間を $V$、$\Lambda:=1+|\lambda|+c$ とおく。$V$ の固有値は $[-c,\lambda]$ に入るので、$u\in V$ なら $Pu\in V$、$\|Pu\|\le\Lambda\|u\|$。楕円評価（定理~\ref{A:thm:ellest}）を繰り返して、$u\in V$ について
+\[
+\|u\|_{(i+1)k}\le C_0\bigl(\|Pu\|_{ik}+\|u\|_{ik}\bigr)\le C_0\,C_i\Lambda^i\bigl(\|Pu\|_0+\|u\|_0\bigr)\le C_{i+1}\Lambda^{i+1}\|u\|_0
+\]
+（$i$ についての帰納法。$\|\cdot\|_0$ と $L^2$ ノルムの同値性も使う）。$s=k\ell>n/2$ なので定理~\ref{A:thm:HsM}(3)（$k=0$）から、定数 $C_1$ について
+\[
+\sup_M|u|\le C_1\Lambda^\ell\|u\|\qquad(u\in V).
+\]
+$x\in M$ と $E_x$ の正規直交基底 $\epsilon_1,\dots,\epsilon_r$ を固定し、$S_i:=\sum_{j\le N}|\langle\phi_j(x),\epsilon_i\rangle|^2$ とおく。$u:=\sum_{j\le N}\overline{\langle\phi_j(x),\epsilon_i\rangle}\phi_j\in V$ は $\|u\|^2=S_i$、$\langle u(x),\epsilon_i\rangle=S_i$ を満たすので、$S_i\le|u(x)|\le C_1\Lambda^\ell S_i^{1/2}$、すなわち $S_i\le C_1^2\Lambda^{2\ell}$。$i$ について和をとって $\sum_{j\le N}|\phi_j(x)|^2\le rC_1^2\Lambda^{2\ell}$。これを $M$ 上で積分すると、$\|\phi_j\|=1$ から $N\le r\vol(M)C_1^2\Lambda^{2\ell}$。
+
+後半：$\lambda_j>0$ となる $j$ について、$\lambda_{j}$ 以下の固有値は少なくとも $j$ 個あるので $j\le N(\lambda_j)\le C(1+\lambda_j+c)^{2\ell}$。よって $e^{-t\lambda_j}\le e^{t(1+c)}\exp(-tC^{-1/(2\ell)}j^{1/(2\ell)})$ で、右辺は $j$ について総和可能。
+\end{proof}
+Weyl の法則 $N(\lambda)\sim c_n\vol(M)\,r\,\lambda^{n/k}$（$P$ が Laplace 型なら $k=2$）はこの評価の精密化で、熱核の漸近展開などを使って示される\tC（Roe『Elliptic Operators, Topology and Asymptotic Methods』\tQ）。この巻と後の巻では使わない。
+
+%--------------------------------------------------
+\subsection{\texorpdfstring{$\R$ 上の $\frac{\dd}{\dd x}+a(x)$ の Fredholm 性}{R 上の d/dx+a(x) の Fredholm 性}}\label{App:ss:line}
+この小節では $\|\cdot\|$、$(\cdot,\cdot)$ は $L^2(\R)$ のノルムと内積とする。$H^1(\R)$ を、$\Cinf_c(\R)$ の $\|u\|_1^2:=\|u\|^2+\|u'\|^2$ による完備化とする（§\ref{B:ss:noncpt} の Fourier 変換によるノルムと同値で、空間としても一致する\tC。以下の議論はこの完備化だけを使う）。$u_j\to u$ が $H^1$ の Cauchy 列なら $u_j\to u$、$u_j'\to g$ が $L^2$ で収束し、$\varphi\in\Cinf_c(\R)$ について $\int g\varphi=-\int u\varphi'$。$u=0$ なら $g=0$（$\Cinf_c$ は $L^2$ で稠密）なので、$H^1(\R)\subset L^2(\R)$ とみなせ、$u':=g$（弱導関数）が定まる。
+
+\begin{lem}[du Bois-Reymond]\label{App:lem:dbr}\tP\
+$w\in L^2_{\mathrm{loc}}(\R)$ がすべての $\varphi\in\Cinf_c(\R)$ について $\int w\varphi'\,\dd x=0$ を満たすなら、$w$ はほとんどいたるところ定数である。
+\end{lem}
+\begin{proof}
+$\int\varphi_0=1$ となる $\varphi_0\in\Cinf_c(\R)$ を固定する。$\varphi\in\Cinf_c(\R)$ に対し $\eta:=\varphi-(\int\varphi)\varphi_0$ は積分が $0$ なので、$\Phi(x):=\int_{-\infty}^x\eta$ は $\Cinf_c(\R)$ に入り $\Phi'=\eta$。仮定から $\int w\eta=0$、すなわち $c:=\int w\varphi_0$ について $\int(w-c)\varphi=0$。これがすべての $\varphi$ で成り立つので $w=c$（ほとんどいたるところ）。
+\end{proof}
+
+\paragraph{命題~\ref{B:prop:line} の証明。}$A(x):=\int_0^xa$ とおき、$I:=[-R-1,R+1]$ とする。$|a|$ は有界なので $P=\frac{\dd}{\dd x}+a:H^1(\R)\to L^2(\R)$ は有界である。$c_0:=\min(1,|a_+|,|a_-|)>0$ とおく。
+
+\emph{(i) 評価 $\|u\|_1\le C(\|Pu\|+\|u\|_{L^2(I)})$（$u\in H^1(\R)$）。}両辺は $H^1$ で連続なので $u\in\Cinf_c(\R)$ について示せばよい。$\chi_0\in\Cinf_c(-R-1,R+1)$ を $[-R,R]$ で $1$、$0\le\chi_0\le1$ となるようにとり、$\chi_\pm:=(1-\chi_0)\cdot1_{\{\pm x>0\}}$ とおく（滑らかで、台は $\pm x\ge R$ に入る）。$v=\chi_+u$ の上では $a=a_+$ なので、$\mathrm{Re}\int v'\bar v=\frac12\int(|v|^2)'=0$ から
+\[
+\|Pv\|^2=\|v'+a_+v\|^2=\|v'\|^2+a_+^2\|v\|^2\ge c_0^2\|v\|_1^2 .
+\]
+$P(\chi_+u)=\chi_+Pu+\chi_+'u$ で $\chi_+'$ の台は $I$ に入るので、$\|\chi_+u\|_1\le c_0^{-1}(\|Pu\|+C\|u\|_{L^2(I)})$。$\chi_-u$ も同様。$\chi_0u$ については $(\chi_0u)'=\chi_0Pu+\chi_0'u-a\chi_0u$ から $\|\chi_0u\|_1\le C(\|Pu\|+\|u\|_{L^2(I)})$。$u=\chi_+u+\chi_-u+\chi_0u$ から結論を得る。
+
+\emph{(ii) 制限 $H^1(\R)\to L^2(I)$ はコンパクト。}$\ell:=R+2$ とし、$\psi\in\Cinf_c(-\ell,\ell)$ を $I$ 上で $1$ となるようにとる。$u\in\Cinf_c(\R)$ に対し、$w(\theta):=(\psi u)(\ell\theta/\pi)$（$|\theta|<\pi$）を周期的に延ばした $S^1=T^1$ 上の滑らかな関数を考えると、変数変換と \eqref{A:eq:Hkderiv} から $\|w\|_{H^1(T^1)}\le C\|u\|_1$。この写像は有界作用素 $H^1(\R)\to H^1(T^1)$ に延びる。$H^1(\R)$ の有界列 $(u_j)$ について、Rellich の補題（定理~\ref{A:thm:rellich}）により $(w_j)$ は $L^2(T^1)$ で収束する部分列をもち、変数を戻せば $\psi u_j$、とくに $u_j|_I$ が $L^2(I)$ で収束する。
+
+\emph{(iii) 核。}$u\in H^1$、$Pu=0$ とする。$\varphi\in\Cinf_c(\R)$ について、$e^A\varphi'=(e^A\varphi)'-ae^A\varphi$ と弱導関数の定義（試験関数 $e^A\varphi$）、$u'=-au$ から
+\[
+\int e^Au\,\varphi'=-\int u'e^A\varphi-\int ae^Au\varphi=0 .
+\]
+補題~\ref{App:lem:dbr} により $e^Au$ は定数、すなわち $u=Ce^{-A}$。$x\ge R$ で $A(x)=A(R)+a_+(x-R)$、$x\le-R$ で $A(x)=A(-R)+a_-(x+R)$ なので、$e^{-A}\in L^2$ となるのは $a_+>0$ かつ $a_-<0$ のときだけで、そのとき $e^{-A}$ と $(e^{-A})'=-ae^{-A}$ は指数的に減衰する。$\chi\in\Cinf_c(\R)$ を $[-1,1]$ で $1$ とし $\chi_N(x):=\chi(x/N)$ とおくと、$\chi_Ne^{-A}\in\Cinf_c$ は $N\to\infty$ で $e^{-A}$ に $H^1$ ノルムで収束する（優収束定理。$\chi_N'=O(1/N)$）ので $e^{-A}\in H^1$ で、$Pe^{-A}=0$。よって
+\[
+\Ker P=\begin{cases}\C e^{-A}&(a_+>0>a_-),\\0&(\text{それ以外}).\end{cases}
+\]
+
+\emph{(iv) 値域は閉。}$N:=\Ker P$ は高々 1 次元。$N$ の $H^1$ での直交補空間 $N^\perp$ について、ある $C'$ で $\|u\|_1\le C'\|Pu\|$（$u\in N^\perp$）が成り立つ。そうでなければ $u_j\in N^\perp$、$\|u_j\|_1=1$、$Pu_j\to0$ となる列があり、(ii) により部分列で $u_j|_I$ は $L^2(I)$ で収束する。(i) を $u_j-u_l$ に使うと $(u_j)$ は $H^1$ の Cauchy 列で、極限 $u$ は $\|u\|_1=1$、$u\in N^\perp$、$Pu=0$ を満たし、$u\in N\cap N^\perp=0$ に矛盾する。あとは定理~\ref{B:thm:ellfred} の証明の (3) と同じで、値域は閉である。
+
+\emph{(v) 余核。}値域が閉なので、(F1) により $\Coker P\cong(\Ran P)^\perp$（$L^2$ での直交補空間）。$v\in(\Ran P)^\perp$ なら、$\varphi\in\Cinf_c(\R)$ について $(\varphi'+a\varphi,v)=0$、$a$ は実数値なので $\int\varphi'\bar v=-\int a\varphi\bar v$。これを試験関数 $e^{-A}\varphi$ に使い、$e^{-A}\varphi'=(e^{-A}\varphi)'+ae^{-A}\varphi$ から
+\[
+\int e^{-A}\bar v\,\varphi'=-\int ae^{-A}\varphi\bar v+\int ae^{-A}\varphi\bar v=0 .
+\]
+補題~\ref{App:lem:dbr} により $v=Ce^{A}$。逆に $e^A\in L^2$（$a_+<0<a_-$ のとき）なら、$u\in\Cinf_c$ について部分積分で $(Pu,e^A)=\int(u'+au)e^A=-\int u\,ae^A+\int aue^A=0$ で、$H^1$ の連続性から $e^A\perp\Ran P$。よって $\dim\Coker P=1$（$a_+<0<a_-$）、それ以外は $0$。
+
+以上で $P$ は Fredholm で、$\ind(P)=\dim\Ker P-\dim\Coker P$ は $(\sgn a_+,\sgn a_-)=(+,-)$ なら $1$、$(-,+)$ なら $-1$、同符号なら $0$、すなわち $\frac12(\sgn a_+-\sgn a_-)$ である。\qed
