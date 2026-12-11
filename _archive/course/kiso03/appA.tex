@@ -1,0 +1,258 @@
+% 付録 A：Čech コホモロジーの基本定理の証明（2026-12 補筆）
+\clearpage
+\appendix
+\section{付録：{\Cech} コホモロジーの基本定理の証明}\label{App:secA}
+\paragraph{この付録について。}本文で主張を述べ、証明をここに回した定理を証明する。使う道具は、{\Cech} 複体の定義（§3）、層の完全性と茎（§2）、細層の非輪状性（§4 の定理~\ref{A:thm:fine}）、基礎1 のジグザグ補題（補題~5.11）とホモトピー不変性（§5.2）、基礎2 の 1 変数の $\dbar$ 方程式（系~4.11）と Weierstrass の定理（系~2.6）である。順に
+\begin{enumerate}[label=(\arabic*)]
+\item 細分の写像が細分のとり方によらないこと（命題~\ref{App:prop:refine}）、
+\item 被覆を細分して余鎖を持ち上げる補題（補題~\ref{App:lem:lift}）と、それによる長完全列（定理~\ref{A:thm:les}）の証明（§\ref{App:ss:les}）、
+\item Leray の定理（定理~\ref{App:thm:leray}）、
+\item 整数係数の計算に使う事実（補題~\ref{App:lem:H1Z}、命題~\ref{App:prop:S1S2}）と $\C^\times$ の $\dbar$ 方程式（命題~\ref{App:prop:Cstar}）、
+\item 超コホモロジーの基本定理（定理~\ref{App:thm:qis}、命題~\ref{App:prop:hLeray}）
+\end{enumerate}
+を示す。$X$ は §4 と同じく、すべての開集合がパラコンパクト Hausdorff である空間（たとえば多様体）とする。
+
+%--------------------------------------------------
+\subsection{細分の写像のホモトピー}\label{App:ss:refine}
+\begin{prop}\label{App:prop:refine}\tP\
+$\cV=\{V_a\}_{a\in A}$ を $\cU=\{U_i\}_{i\in I}$ の細分とし、$\tau,\tau':A\to I$ をどちらも $V_a\subset U_{\tau(a)}\cap U_{\tau'(a)}$ をみたす写像とする。$A$ に全順序を入れ、$p\ge1$ と $c\in\Cc^p(\cU,\cF)$、$a_0<\cdots<a_{p-1}$ について
+\[
+(hc)_{a_0\cdots a_{p-1}}:=\sum_{k=0}^{p-1}(-1)^k\,c_{\tau(a_0)\cdots\tau(a_k)\,\tau'(a_k)\cdots\tau'(a_{p-1})}\big|_{V_{a_0\cdots a_{p-1}}}
+\]
+とおき、交代的に延ばす（番号が重なる成分は $0$）。$p=0$ では $h:=0$ とする。このとき
+\[
+\delta h+h\delta=\tau'^*-\tau^*\qquad(\Cc^p(\cU,\cF)\to\Cc^p(\cV,\cF)\text{ 上}).
+\]
+とくに $\tau^*$ と $\tau'^*$ は $\Ch^p$ に同じ写像を引き起こす（命題~\ref{A:prop:refine}(1)）。$h$ は制限と和だけで作られているので、層の射 $\varphi:\cF\to\cF'$ と可換である（$h\varphi=\varphi h$）。
+\end{prop}
+\begin{proof}
+番号の列 $a=(a_0,\dots,a_p)$（$a_0<\cdots<a_p$）について両辺の $a$ 成分を比べればよい（両辺とも交代的なので）。$a$ から $a_m$ を除いた列を $a^{(m)}$ と書き、$k=0,\dots,p$ について長さ $p+2$ と $p+1$ の $I$ の列
+\[
+\sigma_k:=(\tau a_0,\dots,\tau a_k,\tau'a_k,\dots,\tau'a_p),\qquad\rho_k:=(\tau a_0,\dots,\tau a_{k-1},\tau'a_k,\dots,\tau'a_p)
+\]
+を考える（$\tau a_j$ は $\tau(a_j)$ の略。$\rho_0=\tau'a$、$\rho_{p+1}:=\tau a$）。$\sigma_k$ から $j$ 番目（$0$ から数える）を除いた列 $\partial_j\sigma_k$ は
+\[
+\partial_j\sigma_k=\begin{cases}\sigma_{k-1}(a^{(j)})&(j<k),\\ \rho_k&(j=k),\\ \rho_{k+1}&(j=k+1),\\ \sigma_k(a^{(j-1)})&(j>k+1)\end{cases}
+\]
+である（$\sigma_l(a^{(m)})$ は列 $a^{(m)}$ について作った $\sigma_l$）。たとえば $j<k$ なら、$\tau$ の部分から $\tau a_j$ が抜けて、$a^{(j)}$ の最初の $k$ 項に $\tau$、$k-1$ 番目の項 $a_k$ 以降に $\tau'$ がかかった列になる。$a$ は増加列なので $a^{(m)}$ も増加列で、$(hc)_{a^{(m)}}$ は定義式そのもので与えられる。$\delta c$ は \eqref{A:eq:delta} の式で任意の列について計算できるので
+\[
+(h\delta c)_a=\sum_{k=0}^p(-1)^k\sum_{j=0}^{p+1}(-1)^jc_{\partial_j\sigma_k}.
+\]
+$j=k,k+1$ の項の和は $\sum_k\bigl(c_{\rho_k}-c_{\rho_{k+1}}\bigr)=c_{\rho_0}-c_{\rho_{p+1}}=(\tau'^*c-\tau^*c)_a$。残りの項は
+\[
+\sum_{k}\sum_{j<k}(-1)^{k+j}c_{\sigma_{k-1}(a^{(j)})}+\sum_k\sum_{j>k+1}(-1)^{k+j}c_{\sigma_k(a^{(j-1)})}
+\]
+で、前者で $l=k-1$、$m=j$（$m\le l$）、後者で $l=k$、$m=j-1$（$m>l$）とおくと、どちらも $-(-1)^{l+m}c_{\sigma_l(a^{(m)})}$ の形になり、$(m,l)$ は $0\le m\le p$、$0\le l\le p-1$ のすべての組をちょうど 1 回ずつ動く。一方
+\[
+(\delta hc)_a=\sum_{m=0}^p(-1)^m(hc)_{a^{(m)}}=\sum_{m=0}^p\sum_{l=0}^{p-1}(-1)^{m+l}c_{\sigma_l(a^{(m)})}
+\]
+なので、残りの項の和は $-(\delta hc)_a$ に等しい。よって $(h\delta c+\delta hc)_a=(\tau'^*c-\tau^*c)_a$。$p=0$ のときは $(h\delta c)_{a_0}=(\delta c)_{\tau a_0\,\tau'a_0}=c_{\tau'a_0}-c_{\tau a_0}$ で、同じ式が成り立つ。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{持ち上げの補題}\label{App:ss:lift}
+\begin{lem}[持ち上げの補題]\label{App:lem:lift}\tP\
+$\psi:\cG\to\cH$ を層の全射、$\cU$ を開被覆、$c^{(1)},\dots,c^{(r)}$ を $\cH$ に値をとる $\cU$ 上の余鎖（次数はばらばらでよい）とする。このとき $\cU$ の細分 $\cV$（$\tau$）と、$\cG$ に値をとる $\cV$ 上の余鎖 $b^{(s)}$ で $\psi(b^{(s)})=\tau^*c^{(s)}$（$s=1,\dots,r$）となるものがある。
+\end{lem}
+\begin{proof}
+\emph{準備。}パラコンパクト性により $\cU$ は局所有限な細分をもつので（$c^{(s)}$ をそこに引き戻して）、$\cU$ ははじめから局所有限としてよい。さらに開集合 $W_i$ で $\overline W_i\subset U_i$、$\bigcup_iW_i=X$ となるものをとる（\emph{縮小}。多様体なら $\cU$ に従属する 1 の分割 $\{\rho_i\}$ をとって $W_i:=\{\rho_i\ne0\}$ とすればよい。一般のパラコンパクト Hausdorff 空間でも縮小がとれることは位相空間論の標準的な事実である\tC）。
+
+\emph{近傍の選択。}各点 $x\in X$ について、$J(x):=\{i:x\in U_i\}$（有限集合）とし、$x\in W_{\tau(x)}$ となる $\tau(x)\in I$ を 1 つ選ぶ。$x$ の開近傍 $V_x$ を次の 4 条件をみたすようにとる。
+\begin{enumerate}[label=(\alph*)]
+\item $V_x\subset U_i$（$i\in J(x)$）。
+\item $x\notin\overline W_i$ なら $V_x\cap\overline W_i=\emptyset$。
+\item $V_x\subset W_{\tau(x)}$。
+\item 成分がすべて $J(x)$ に入る番号の列 $(i_0,\dots,i_p)$ と各 $s$ について、$c^{(s)}_{i_0\cdots i_p}|_{V_x}$ は $\cG(V_x)$ の元の像である。
+\end{enumerate}
+(b) は、$x$ の近傍で有限個の $U_i$（したがって有限個の $\overline W_i$）としか交わらないものをとり、その中で $x$ を含まない有限個の閉集合 $\overline W_i$ を除けばよい。(d) の列は有限個で、$\psi$ は茎で全射なので、各 $c^{(s)}_{i_0\cdots i_p}$ の $x$ での芽は $\cG$ の芽に持ち上がり、持ち上げが定義されている近傍の共通部分をとればよい。
+
+\emph{要点。}$\cV:=\{V_x\}_{x\in X}$ は $\tau$ によって $\cU$ の細分である（(c)）。$V_{x_0\cdots x_p}\ne\emptyset$ なら、すべての $m$ について $\tau(x_m)\in J(x_0)$ である。実際、$y\in V_{x_0\cdots x_p}$ をとると $y\in V_{x_m}\subset W_{\tau(x_m)}$ なので $V_{x_0}$ は $\overline W_{\tau(x_m)}$ と交わり、(b) から $x_0\in\overline W_{\tau(x_m)}\subset U_{\tau(x_m)}$。
+
+\emph{持ち上げ。}$X$（$\cV$ の添字集合）に全順序を入れる。$x_0<\cdots<x_p$ で $V_{x_0\cdots x_p}\ne\emptyset$ なら、要点から $(\tau x_0,\dots,\tau x_p)$ の成分はすべて $J(x_0)$ に入るので、(d) により $c^{(s)}_{\tau x_0\cdots\tau x_p}|_{V_{x_0}}$ は $\beta\in\cG(V_{x_0})$ に持ち上がる（(a) により $V_{x_0}\subset U_{\tau x_0\cdots\tau x_p}$）。$b^{(s)}_{x_0\cdots x_p}:=\beta|_{V_{x_0\cdots x_p}}$ とおき、交代的に延ばす。交代的な $c^{(s)}$ について $\tau^*c^{(s)}$ も交代的なので、すべての列で $\psi(b^{(s)})=\tau^*c^{(s)}$ が成り立つ（番号が重なる列では両辺 $0$）。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{長完全列の証明}\label{App:ss:les}
+定理~\ref{A:thm:les} を証明する。$0\to\cF\xrightarrow{\varphi}\cG\xrightarrow{\psi}\cH\to0$ を層の短完全列とする。
+
+\emph{(i) 被覆ごとの長完全列。}被覆 $\cU$ について、$\Cc^p_{\cG}(\cU,\cH):=\psi\bigl(\Cc^p(\cU,\cG)\bigr)\subset\Cc^p(\cU,\cH)$ とおく。$\psi\delta=\delta\psi$ なのでこれは部分複体で、命題~\ref{A:prop:leftexact}（各 $U_{i_0\cdots i_p}$ 上で $0\to\cF\to\cG\to\cH$ は完全）から、複体の短完全列
+\[
+0\to\Cc^\bullet(\cU,\cF)\xrightarrow{\varphi}\Cc^\bullet(\cU,\cG)\xrightarrow{\psi}\Cc^\bullet_{\cG}(\cU,\cH)\to0
+\]
+を得る（$\psi(b)=0$ なら $b=\varphi(a)$ となる $a$ がただ一つあり、$\varphi$ の単射性から $a$ も交代的）。ジグザグ補題（基礎1 補題~5.11）から長完全列
+\[
+\cdots\to\Ch^p(\cU,\cF)\to\Ch^p(\cU,\cG)\to H^p(\Cc^\bullet_{\cG}(\cU,\cH))\xrightarrow{\partial_{\cU}}\Ch^{p+1}(\cU,\cF)\to\cdots
+\]
+が出る。$\partial_{\cU}$ は \eqref{A:eq:conn} の「持ち上げ、$\delta$ をとり、引き戻す」である。
+
+\emph{(ii) 極限。}細分 $\tau$ について $\tau^*\psi=\psi\tau^*$ なので $\tau^*$ は $\Cc_{\cG}(\cU,\cH)$ を $\Cc_{\cG}(\cV,\cH)$ に写し、3 つの複体の写像は短完全列の射になる。よって $\tau^*$ は (i) の長完全列の間の写像を与え、各四角形は可換である（ジグザグ補題の連結準同型は複体の短完全列の射について自然）。命題~\ref{App:prop:refine} の $h$ は $\psi$ と可換なので $\Cc_{\cG}$ を保ち、$H^p(\Cc^\bullet_{\cG}(\cU,\cH))$ への写像も $\tau$ のとり方によらない。したがって細分について帰納極限がとれる。任意の 2 つの被覆は共通の細分をもつので、完全列の帰納極限はふたたび完全である（元の像・核を、十分細かい被覆の上で比べればよい）。こうして完全列
+\[
+\cdots\to\Ch^p(X,\cF)\to\Ch^p(X,\cG)\to\varinjlim_{\cU}H^p(\Cc^\bullet_{\cG}(\cU,\cH))\xrightarrow{\partial}\Ch^{p+1}(X,\cF)\to\cdots
+\]
+を得る。
+
+\emph{(iii) $\Cc_{\cG}$ で計算してよい。}包含 $\Cc_{\cG}(\cU,\cH)\subset\Cc(\cU,\cH)$ は細分と両立し、写像
+\[
+\lambda:\varinjlim_{\cU}H^p(\Cc^\bullet_{\cG}(\cU,\cH))\to\Ch^p(X,\cH)
+\]
+を与える。これは同型である。全射：$c\in\check Z^p(\cU,\cH)$ に補題~\ref{App:lem:lift} を使うと、細分 $\cV$（$\tau$）上で $\tau^*c=\psi(b)\in\Cc^p_{\cG}(\cV,\cH)$ となり、その類の $\lambda$ による像は $[c]$。単射：$c\in\Cc^p_{\cG}(\cU,\cH)$ がコサイクルで $\Ch^p(X,\cH)$ の中で $0$ なら、ある細分の上で $\tau^*c=\delta e$（$e\in\Cc^{p-1}(\cV,\cH)$）。$e$ に補題~\ref{App:lem:lift} を使うと、さらなる細分（$\tau'$）の上で $\tau'^*e=\psi(b')$ となり、$\tau'^*\tau^*c=\delta\psi(b')=\psi(\delta b')$ は $\Cc_{\cG}$ の中でコバウンダリ（$p=0$ では $\lambda$ は明らかに単射）。
+
+(ii) の列の $\varinjlim H^p(\Cc_{\cG})$ を $\lambda$ で $\Ch^p(X,\cH)$ に置き換えたものが定理~\ref{A:thm:les} の長完全列である。$\partial\circ\lambda^{-1}$ を計算すると、$[c]$ を代表する $c$ を持ち上がる被覆まで細分して $\psi(b)=c$ とし、$\delta b=\varphi(a)$、$[a]$ をとることになり、\eqref{A:eq:conn} と一致する。
+
+\emph{(iv) 自然性。}短完全列の射 $(\alpha,\beta,\gamma)$ は $\Cc(\cU,\cdot)$ の写像を与え、$\beta$ は $\Cc_{\cG}(\cU,\cH)$ を $\Cc_{\cG'}(\cU,\cH')$ に写す。(i)〜(iii) のすべての段階でこれらと可換なので、長完全列は自然である。\qed
+
+%--------------------------------------------------
+\subsection{Leray の定理}\label{App:ss:leray}
+\emph{Godement の層。}層 $\cF$ に対し、$\cG(U):=\prod_{x\in U}\cF_x$（$U$ の各点に $\cF$ の芽を勝手に 1 つずつ与えたもの。連続性は要求しない）とおくと、$\cG$ は層で、$s\mapsto(s_x)_{x\in U}$ は層の単射 $\cF\to\cG$ である。
+
+\begin{lem}\label{App:lem:Godement}\tP\
+任意の開集合 $V$ と $V$ の任意の開被覆 $\mathcal W$ について、$\Ch^p(\mathcal W,\cG)=0$（$p\ge1$）。とくに $\Ch^p(V,\cG)=0$（$p\ge1$）。
+\end{lem}
+\begin{proof}
+$\mathcal W=\{W_a\}$ とし、各点 $x\in V$ に $x\in W_{a(x)}$ となる番号 $a(x)$ を 1 つ選ぶ。$p\ge1$、$c\in\Cc^p(\mathcal W,\cG)$ について
+\[
+(Kc)_{a_0\cdots a_{p-1}}(x):=c_{a(x)\,a_0\cdots a_{p-1}}(x)\qquad(x\in W_{a_0\cdots a_{p-1}})
+\]
+とおく（右辺は $c_{a(x)a_0\cdots}\in\cG(W_{a(x)a_0\cdots})$ の $x$ 成分。$\cG$ の切断は点ごとの芽の族なので、これで $\cG(W_{a_0\cdots a_{p-1}})$ の元が定まる）。$Kc$ は交代的で、点ごとに計算すると
+\[
+\begin{aligned}
+(K\delta c)_{a_0\cdots a_p}(x)&=(\delta c)_{a(x)a_0\cdots a_p}(x)=c_{a_0\cdots a_p}(x)-\sum_{k}(-1)^kc_{a(x)a_0\cdots\widehat{a_k}\cdots a_p}(x)\\
+&=c_{a_0\cdots a_p}(x)-(\delta Kc)_{a_0\cdots a_p}(x).
+\end{aligned}
+\]
+よって $\delta K+K\delta=\id$（$p\ge1$）で、$\delta c=0$ なら $c=\delta Kc$。
+\end{proof}
+
+\begin{thm}[Leray の定理]\label{App:thm:leray}\tP\
+定理~\ref{A:thm:leray} が成り立つ。すなわち、$m\ge1$ について、すべての空でない $U_{i_0\cdots i_p}$ と $1\le q\le m$ で $\Ch^q(U_{i_0\cdots i_p},\cF)=0$ なら、$\theta:\Ch^p(\cU,\cF)\to\Ch^p(X,\cF)$ は $p\le m$ で同型である（すべての $q\ge1$ で仮定が成り立てば、すべての $p$ で同型）。
+\end{thm}
+\begin{proof}
+$m$ についての帰納法で、すべての空間・層・被覆について同時に示す。$p=0$ ではどちらも大域切断（命題~\ref{A:prop:H0}）、$p=1$ は命題~\ref{A:prop:leray1}。よって $m=1$ は正しい。$m\ge2$ とし、$m-1$ まで正しいとする。
+
+$\cG$ を $\cF$ の Godement の層、$\mathcal Q:=\cG/\cF$（層としての商）とし、短完全列 $0\to\cF\to\cG\to\mathcal Q\to0$ を考える。$U_I:=U_{i_0\cdots i_p}$ と書く。
+\begin{itemize}
+\item \emph{被覆の段階で全射。}$U_I$（パラコンパクト Hausdorff）上の長完全列（定理~\ref{A:thm:les}）の $\cG(U_I)\to\mathcal Q(U_I)\to\Ch^1(U_I,\cF)=0$ から、$\cG(U_I)\to\mathcal Q(U_I)$ は全射。増加列の成分を持ち上げて交代的に延ばせば、$\Cc^p(\cU,\cG)\to\Cc^p(\cU,\mathcal Q)$ が全射になる。よって §\ref{App:ss:les} の (i) で $\Cc_{\cG}(\cU,\mathcal Q)=\Cc(\cU,\mathcal Q)$ となり、被覆の段階の長完全列
+\[
+\cdots\to\Ch^p(\cU,\cF)\to\Ch^p(\cU,\cG)\to\Ch^p(\cU,\mathcal Q)\xrightarrow{\partial_{\cU}}\Ch^{p+1}(\cU,\cF)\to\cdots
+\]
+がある。$\partial_{\cU}$ と定理~\ref{A:thm:les} の $\partial$ は、どちらも同じ持ち上げ $b\in\Cc(\cU,\cG)$ を使う \eqref{A:eq:conn} で計算できるので、$\theta\circ\partial_{\cU}=\partial\circ\theta$。
+\item \emph{$\mathcal Q$ も仮定をみたす（次数を 1 つ下げて）。}$\cG|_{U_I}$ は $\cF|_{U_I}$ の Godement の層なので、補題~\ref{App:lem:Godement} により $\Ch^q(U_I,\cG)=0$（$q\ge1$）。$U_I$ 上の長完全列から $\Ch^q(U_I,\mathcal Q)\cong\Ch^{q+1}(U_I,\cF)=0$（$1\le q\le m-1$）。
+\end{itemize}
+$2\le p\le m$ とする。補題~\ref{App:lem:Godement} により $\Ch^{p-1}(\cU,\cG)=\Ch^p(\cU,\cG)=0$、$\Ch^{p-1}(X,\cG)=\Ch^p(X,\cG)=0$ なので、2 つの長完全列から $\partial_{\cU}:\Ch^{p-1}(\cU,\mathcal Q)\cong\Ch^p(\cU,\cF)$、$\partial:\Ch^{p-1}(X,\mathcal Q)\cong\Ch^p(X,\cF)$。帰納法の仮定を $\mathcal Q$ に使うと、$\theta:\Ch^{p-1}(\cU,\mathcal Q)\to\Ch^{p-1}(X,\mathcal Q)$ は同型（$p-1\le m-1$）。$\theta\circ\partial_{\cU}=\partial\circ\theta$ から、$\theta:\Ch^p(\cU,\cF)\to\Ch^p(X,\cF)$ も同型である。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{整数係数の計算に使う事実}\label{App:ss:Z}
+\begin{lem}\label{App:lem:H1Z}\tP\
+$M$ を多様体とし、滑らかな関数の指数完全列 $0\to\uZ\to\cA^0_\C\xrightarrow{\mathrm e}(\cA^0_\C)^*\to0$（$\mathrm e(f)=\exp(2\pi if)$。命題~\ref{A:prop:exp} の滑らかな版）を考える。
+\begin{enumerate}[label=(\arabic*)]
+\item 連結準同型は同型 $\mathcal A^*(M)/\mathrm e(\cA^0_\C(M))\cong\Ch^1(M,\uZ)$ を与える（$\mathcal A^*(M)$ は $0$ にならない滑らかな関数のなす乗法群）。
+\item $H^1_{\dR}(M)=0$ なら、$0$ にならない滑らかな関数 $\varphi$ はすべて $\varphi=\exp(2\pi iF)$（$F$ は滑らか）と書ける。したがって $\Ch^1(M,\uZ)=0$。
+\item $M$ が滑らかに可縮なら $\Ch^1(M,\uZ)=\Ch^2(M,\uZ)=0$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) $\cA^0_\C$ は細層なので $\Ch^1(M,\cA^0_\C)=\Ch^2(M,\cA^0_\C)=0$（定理~\ref{A:thm:fine}）。長完全列の $\cA^0_\C(M)\xrightarrow{\mathrm e}\mathcal A^*(M)\xrightarrow{\partial}\Ch^1(M,\uZ)\to0$ から。
+(2) $\alpha:=\frac1{2\pi i}\varphi^{-1}\dd\varphi$ は閉じた複素 1 形式である（局所的に $\varphi=\exp(2\pi if)$ と書けば $\alpha=\dd f$）。実部と虚部に $H^1_{\dR}(M)=0$ を使って $\alpha=\dd F_0$。$\dd\bigl(\varphi\exp(-2\pi iF_0)\bigr)=\varphi\exp(-2\pi iF_0)\cdot2\pi i(\alpha-\dd F_0)=0$ なので、$\varphi\exp(-2\pi iF_0)$ は各連結成分上で $0$ でない定数 $\exp(2\pi ib)$ に等しい。連結成分ごとに $F:=F_0+b$ とおけばよい。後半は (1) から。
+(3) 滑らかに可縮なら $H^1_{\dR}(M)=0$（基礎1 §5.2 のホモトピー不変性）なので (2) から $\Ch^1(M,\uZ)=0$。注意~\ref{A:rem:smoothPic} により $\Ch^2(M,\uZ)\cong\Ch^1(M,(\cA^0_\C)^*)$ は滑らかな複素直線束の同型類の群で、可縮な底の上の束は自明である（基礎1 §8.4 の終わり）。よって $\Ch^2(M,\uZ)=0$。
+\end{proof}
+
+\begin{prop}\label{App:prop:S1S2}\tP\
+\begin{enumerate}[label=(\arabic*)]
+\item $S^1$ の任意の開被覆は、相異なる 3 つの交わりがすべて空になる開いた弧の被覆で細分できる。したがって任意の層 $\cF$ について $\Ch^q(S^1,\cF)=0$（$q\ge2$）。
+\item 平面の凸開集合（と微分同相な空間）$W$ では $\Ch^1(W,\uZ)=\Ch^2(W,\uZ)=0$。
+\item $S^2$ の任意の開被覆は、相異なる 4 つの交わりがすべて空になる開被覆で細分できる。したがって任意の層 $\cF$ について $\Ch^q(S^2,\cF)=0$（$q\ge3$）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+まず一般的な注意：被覆 $\cV$ で相異なる $q+1$ 個の交わりがすべて空なら $\Cc^q(\cV,\cF)=0$（番号が重なる成分は交代性で $0$）。任意の被覆がそのような被覆で細分できれば、$\Ch^q(X,\cF)$ のどの元も $0$ を代表元にもつので $\Ch^q(X,\cF)=0$。
+
+(1) $S^1$ は弧長でコンパクト距離空間なので、Lebesgue 数 $\varepsilon>0$（長さ $<\varepsilon$ の弧はどれかの $U_i$ に入る）がある。$N\ge3$ を $4\pi/N<\varepsilon$ にとり、$V_j:=\{e^{i\theta}:2\pi(j-1)/N<\theta<2\pi(j+1)/N\}$（$j=0,\dots,N-1$）とする。$\theta=2\pi j/N$ の点は $V_j$ だけに、$2\pi j/N<\theta<2\pi(j+1)/N$ の点は $V_j$ と $V_{j+1}$ だけに属するので、各点は高々 2 つの $V_j$ に入る。各 $V_j$ は長さ $4\pi/N<\varepsilon$ なのでどれかの $U_i$ に入る。
+
+(2) $W$ は滑らかに可縮（線分によるホモトピー）なので、補題~\ref{App:lem:H1Z}(3)。
+
+(3) $\R^3$ の正四面体の境界 $\partial T$（重心は原点）と、動径方向の射影 $\pi:\partial T\to S^2$、$x\mapsto x/|x|$（同相写像）を考える。$\partial T$ の各面を 3 辺の中点で 4 つの三角形に分ける操作を $n$ 回くり返した三角形分割を $K_n$ とする。$K_n$ の三角形の直径は $2^{-n}$ 倍になる。$K_n$ の頂点 $v$ の\emph{開星} $\mathrm{St}(v)$ を、$v$ を頂点にもつ単体（頂点・辺・三角形）の相対内部の和集合とする。$\partial T\setminus\mathrm{St}(v)$ は $v$ を含まない閉単体の有限和なので $\mathrm{St}(v)$ は開集合で、直径は $2\cdot2^{-n}\operatorname{diam}(\text{面})$ 以下。$\partial T$ の各点 $x$ はちょうど 1 つの単体 $\sigma$ の相対内部にあり、$x\in\mathrm{St}(v)$ $\iff$ $v$ は $\sigma$ の頂点。$\sigma$ の頂点は高々 3 つなので、各点は高々 3 つの開星に入り、すべての点はどれかの開星に入る。$\pi$ は一様連続で $S^2$ はコンパクトなので（Lebesgue 数）、$n$ が十分大きければ各 $\pi(\mathrm{St}(v))$ はどれかの $U_i$ に入る。$\{\pi(\mathrm{St}(v))\}$ が求める細分である。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{$\C^\times$ 上の $\dbar$ 方程式}\label{App:ss:Cstar}
+\begin{lem}[Laurent 展開]\label{App:lem:Laurent}\tP\
+$f$ を円環 $A=\{r<|z|<R\}$（$0\le r<R\le\infty$）上の正則関数とすると、$f=\sum_{m\in\Z}a_mz^m$ と書け、右辺は $A$ に含まれる任意のコンパクト集合上で一様収束する。
+\end{lem}
+\begin{proof}
+$r<r_1<r'<R'<R_1<R$ をとる。円環 $\{r_1<|\zeta|<R_1\}$ の上で、基礎2 補題~4.9（Cauchy--Pompeiu の公式）の証明と同じく 1 形式 $f(\zeta)(\zeta-z)^{-1}\dd\zeta$ に Stokes の定理を使うと（$f$ は正則なので面積分の項は消える）、$r_1<|z|<R_1$ について
+\[
+f(z)=\frac1{2\pi i}\oint_{|\zeta|=R_1}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta-\frac1{2\pi i}\oint_{|\zeta|=r_1}\frac{f(\zeta)}{\zeta-z}\,\dd\zeta .
+\]
+$r'\le|z|\le R'$ では、第 1 項で $\frac1{\zeta-z}=\sum_{m\ge0}\frac{z^m}{\zeta^{m+1}}$、第 2 項で $-\frac1{\zeta-z}=\sum_{m\ge1}\frac{\zeta^{m-1}}{z^m}$ が $\zeta$ について一様に（公比 $R'/R_1$、$r_1/r'$ の等比級数で押さえられて）収束するので、項別に積分してよい。$a_m:=\frac1{2\pi i}\oint_{|\zeta|=\rho}f(\zeta)\zeta^{-m-1}\dd\zeta$ は $\rho$ によらない（同じく Stokes の定理）。
+\end{proof}
+
+\begin{prop}\label{App:prop:Cstar}\tP\
+$\HH^{0,1}(\C^\times)=0$。したがって $V=\C$、$V=\C^\times$（およびこれらと双正則な開集合）について、$\Ch^q(V,\cO)=0$（$q\ge1$）。
+\end{prop}
+\begin{proof}
+$g\,\dd\bar z\in\cA^{0,1}(\C^\times)$ に対し、$\partial_{\bar z}v=g$ となる $v\in C^\infty(\C^\times)$ を作る。基礎2 命題~4.13 の証明と同じ手順で、円板の代わりに円環 $A_k:=\{e^{-k}<|z|<e^k\}$（$k\ge1$）を使う。$\overline{A_{k+1}}$ は $\C^\times$ のコンパクト集合なので、基礎2 系~4.11（$U=\C^\times$、$V=A_{k+1}$）により $w_k\in C^\infty(\C)$ で $A_{k+1}$ 上 $\partial_{\bar z}w_k=g$ となるものがある。$v_1:=w_1$ とし、$A_k$ 上 $\partial_{\bar z}v_k=g$ となる $v_k$ があるとする。$w_{k+1}-v_k$ は $A_k$ 上で正則なので、補題~\ref{App:lem:Laurent} によりその Laurent 級数を有限で打ち切った Laurent 多項式 $p_k$ で、コンパクト集合 $\overline{A_{k-1}}$ 上 $|w_{k+1}-v_k-p_k|<2^{-k}$ となるものがある（$\overline{A_0}$ は単位円）。$v_{k+1}:=w_{k+1}-p_k$ とおくと（$p_k$ は $\C^\times$ 上で正則）、$A_{k+1}$ 上 $\partial_{\bar z}v_{k+1}=g$、$\overline{A_{k-1}}$ 上 $|v_{k+1}-v_k|<2^{-k}$。$m$ を固定すると、$A_m$ 上で $v_{k+1}-v_k$（$k\ge m+1$）は正則で一様に $2^{-k}$ 未満なので、$v:=\lim v_k=v_{m+1}+\sum_{k\ge m+1}(v_{k+1}-v_k)$ は $A_m$ 上で滑らかな関数と正則関数（基礎2 系~2.6）の和で、$\partial_{\bar z}v=g$。$m$ は任意。
+
+後半：$q=1$ は補題~\ref{A:lem:H1O}（$\HH^{0,1}(\C)=0$ は基礎2 命題~4.13）。$q\ge2$ は §5 の Dolbeault の定理（定理~\ref{B:thm:Dol}）による：1 次元では $\cA^{0,q}=0$（$q\ge2$）なので $H^q(V,\cO)\cong\HH^{0,q}(V)=0$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{超コホモロジーの基本定理}\label{App:ss:hyper}
+この小節では、$\cK^\bullet$ を\emph{下に有界}な層の複体（ある $q_0$ について $q<q_0$ で $\cK^q=0$）とし、§7 と同じく $K^{p,q}:=\Cc^p(\cU,\cK^q)$、$\Tot^k(\cU,\cK^\bullet):=\bigoplus_{p+q=k}K^{p,q}$（$p\ge0$、$q\ge q_0$ なので有限和）、$K^{p,q}$ 上 $D=d+(-1)^{q+1}\delta$ とする。$D^2=0$ は問~\ref{pr:B_D2}(a) と同じ計算である。
+
+\begin{lem}\label{App:lem:Tothtpy}\tP\
+細分 $\cV$ の 2 つの写像 $\tau,\tau'$ について、$K^{p,q}$ 上で $H:=(-1)^{q+1}h$（$h$ は命題~\ref{App:prop:refine} のもの）とおくと $DH+HD=\tau'^*-\tau^*$。したがって $H^k(\Tot(\cU))\to H^k(\Tot(\cV))$ は $\tau$ のとり方によらず、細分について帰納極限 $\varinjlim_{\cU}H^k(\Tot^\bullet(\cU,\cK^\bullet))$ がとれる。
+\end{lem}
+\begin{proof}
+$h$ は制限と和で作られるので層の射 $d$ と可換：$dh=hd$。$x\in K^{p,q}$ について $Hx\in K^{p-1,q}$ だから
+\[
+\begin{aligned}
+DHx+HDx&=(-1)^{q+1}dhx+(-1)^{q+1}(-1)^{q+1}\delta hx+(-1)^{q+2}hdx+(-1)^{q+1}(-1)^{q+1}h\delta x\\
+&=(\delta h+h\delta)x .
+\end{aligned}
+\]
+命題~\ref{App:prop:refine} から主張が従う。
+\end{proof}
+
+\begin{lem}\label{App:lem:acyc}\tP\
+$\cK^\bullet$ が下に有界で完全（すべての $q$ で $\cH^q(\cK^\bullet)=0$）なら、$\varinjlim_{\cU}H^k(\Tot^\bullet(\cU,\cK^\bullet))=0$。すなわち、$D$ 閉な $x\in\Tot^k(\cU,\cK^\bullet)$ は、ある細分 $\tau$ の上で $\tau^*x\in D(\Tot^{k-1})$ となる。
+\end{lem}
+\begin{proof}
+$x\ne0$ とし、$x^{p,q}\ne0$ となる最小の $p$ をとる（$q=k-p$）。$Dx=0$ の $K^{p,q+1}$ 成分は $dx^{p,q}$ だけである（$x^{p-1,q+1}=0$）ので、$dx^{p,q}=0$：$x^{p,q}$ は $\cZ^q:=\Ker(d:\cK^q\to\cK^{q+1})$ に値をとる余鎖である。完全性から $d:\cK^{q-1}\to\cZ^q$ は層の全射（$q-1<q_0$ なら $\cZ^q=0$ で $x^{p,q}=0$ となり矛盾するので、$q-1\ge q_0$）。補題~\ref{App:lem:lift} により、細分 $\tau$ と $y\in\Cc^p(\cV,\cK^{q-1})$ で $dy=\tau^*x^{p,q}$ となるものがある。$Dy=dy+(-1)^q\delta y$ なので、$\tau^*x-Dy$ は $D$ 閉で、$p$ 以下の成分をもたない（$\delta y$ は $K^{p+1,q-1}$ に入る）。最小の $p$ が 1 つ以上増えたので、これをくり返すと、$p\le k-q_0$ だから有限回で $0$ になる。細分の合成は細分なので、ある細分の上で $\tau^*x\in D(\Tot^{k-1})$。
+\end{proof}
+
+\begin{thm}\label{App:thm:qis}\tP\
+$\varphi:\cK^\bullet\to\cL^\bullet$ を下に有界な層の複体の擬同型とすると、$\varphi$ は同型
+\[
+\varinjlim_{\cU}H^k(\Tot^\bullet(\cU,\cK^\bullet))\xrightarrow{\ \cong\ }\varinjlim_{\cU}H^k(\Tot^\bullet(\cU,\cL^\bullet))
+\]
+を誘導する。すなわち $\bH^k(X,\cK^\bullet)\cong\bH^k(X,\cL^\bullet)$（定理~\ref{B:thm:hprop}(a)）。
+\end{thm}
+\begin{proof}
+\emph{写像錐。}$\cM^q:=\cK^{q+1}\oplus\cL^q$、$d_{\cM}(a,b):=(-da,\ \varphi a+db)$ とおくと $d_{\cM}^2=0$ で、$\cM^\bullet$ は下に有界。$0\to\cL^\bullet\to\cM^\bullet\to\cK^\bullet[1]\to0$（$b\mapsto(0,b)$、$(a,b)\mapsto a$。$\cK^\bullet[1]$ は $\cK^{q+1}$ に $-d$ を入れた複体）は層の複体の短完全列で、各点の茎でジグザグ補題を使うと、コホモロジーの茎の長完全列
+\[
+\cdots\to\cH^q(\cM^\bullet)_x\to\cH^{q+1}(\cK^\bullet)_x\xrightarrow{\ \cH^{q+1}(\varphi)\ }\cH^{q+1}(\cL^\bullet)_x\to\cH^{q+1}(\cM^\bullet)_x\to\cdots
+\]
+を得る（連結準同型の計算：$da=0$ の $a$ を $(a,0)$ に持ち上げると $d_{\cM}(a,0)=(0,\varphi a)$）。$\varphi$ が擬同型なので、すべての $\cH^q(\cM^\bullet)_x=0$、すなわち $\cM^\bullet$ は完全（§2 の命題~\ref{A:prop:stalkexact}）。
+
+\emph{全複体でも写像錐。}$\Tot^k(\cU,\cM^\bullet)=\Tot^{k+1}(\cU,\cK^\bullet)\oplus\Tot^k(\cU,\cL^\bullet)$ で、$a\in K^{p,q+1}$、$b\in\Cc^p(\cU,\cL^q)$ について
+\[
+D_{\cM}(a,b)=\bigl(-da+(-1)^{q+1}\delta a,\ \varphi a+db+(-1)^{q+1}\delta b\bigr)=\bigl(-D_{\cK}a,\ \varphi a+D_{\cL}b\bigr)
+\]
+（$a$ は $\cK$ の次数 $q+1$ にあるので $D_{\cK}a=da+(-1)^{q+2}\delta a$）。よって複体の短完全列 $0\to\Tot(\cU,\cL)\to\Tot(\cU,\cM)\to\Tot(\cU,\cK)[1]\to0$ があり、ジグザグ補題から長完全列
+\[
+\cdots\to H^k(\Tot(\cU,\cM))\to H^{k+1}(\Tot(\cU,\cK))\xrightarrow{\ \varphi_*\ }H^{k+1}(\Tot(\cU,\cL))\to H^{k+1}(\Tot(\cU,\cM))\to\cdots
+\]
+を得る（連結準同型は上と同じ計算で $\varphi_*$）。これは細分と両立するので、帰納極限をとっても完全で、補題~\ref{App:lem:acyc} により $\varinjlim H^\bullet(\Tot(\cU,\cM))=0$。よって極限の上で $\varphi_*$ は同型である。
+\end{proof}
+
+\begin{prop}\label{App:prop:hLeray}\tP\
+$\cK^\bullet$ を（次数 $0$ 以上の）層の複体、$\cU$ をすべての $\cK^q$ について Leray な被覆とすると、$\bH^k(\cU,\cK^\bullet)\to\bH^k(X,\cK^\bullet)$ は同型である（命題~\ref{B:prop:hLeray}）。
+\end{prop}
+\begin{proof}
+$k$ を固定する。$H^k(\Tot^\bullet)$ は $\Tot^{k-1}\to\Tot^k\to\Tot^{k+1}$ だけで決まり、これらは $\cK^q$（$q\le k+1$）しか含まないので、$\cK^\bullet$ を $\cK^0\to\cdots\to\cK^{k+1}\to0\to\cdots$ に取り替えてよい（被覆の段階でも極限でも同じ）。よって $\cK^\bullet$ は有界としてよく、$0$ でない項の個数について帰納法を使う。
+
+\emph{項が 1 つ。}$\cK^\bullet=\cF[-b]$ なら $\Tot^k(\cU,\cF[-b])=\Cc^{k-b}(\cU,\cF)$、$D=(-1)^{b+1}\delta$ なので $\bH^k(\cU,\cF[-b])=\Ch^{k-b}(\cU,\cF)$ で、写像は Leray の定理（定理~\ref{App:thm:leray}）により同型。
+
+\emph{一般の場合。}$b$ を $\cK^b\ne0$ となる最小の次数とし、$\sigma_{>b}\cK^\bullet:=(\cdots0\to\cK^{b+1}\to\cK^{b+2}\to\cdots)$ とおくと、$0\to\sigma_{>b}\cK^\bullet\to\cK^\bullet\to\cK^b[-b]\to0$ は各次数で分かれた短完全列である。定理~\ref{B:thm:hprop}(c) により各被覆の上で長完全列があり、細分と両立するので極限でも長完全列がある。被覆の段階から極限への写像はこれらの長完全列の間の写像で、帰納法の仮定により $\sigma_{>b}\cK^\bullet$ と $\cK^b[-b]$ の項では同型。五項補題により $\cK^\bullet$ の項でも同型である。
+\end{proof}
