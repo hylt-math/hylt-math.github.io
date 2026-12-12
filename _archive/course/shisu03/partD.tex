@@ -1,0 +1,720 @@
+%==================================================
+% 指数定理 第3巻　担当 D：§6（楕円性・パラメトリクス・Fredholm 性）、§7（指数とシンボル）
+%==================================================
+\setcounter{section}{5}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{楕円性・パラメトリクス・Fredholm 性}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 古典的な $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ が楕円型（主シンボルが $T^*M\setminus0$ で可逆）なら、パラメトリクス $B\in\Psi^{-m}_{\mathrm{cl}}(M;F,E)$、すなわち $BA-I$ と $AB-I$ が平滑化作用素となるものがある（定理~\ref{D:thm:param}）。作り方は、主シンボルの逆を量子化して $B_0$ とし、$R=I-B_0A\in\Psi^{-1}$ の Neumann 級数 $\sum_jR^jB_0$ を多様体上の漸近和（補題~\ref{D:lem:asymM}）で足し上げる。
+\item 楕円正則性 $\|u\|_s\le C(\|Au\|_{s-m}+\|u\|_t)$ はパラメトリクスから 1 行で出る（系~\ref{D:cor:reg}）。基礎4 §4 と付録 A の評価を、すべての実数 $s$ と擬微分作用素に広げて別証明したことになる。
+\item $A:H^s\to H^{s-m}$ は Fredholm で、核は滑らかな切断からなり、余核は $\Ker A^*$ と同一視でき、$\ind A=\dim\Ker A-\dim\Ker A^*$ は $s$ によらない（定理~\ref{D:thm:fred}）。
+\item 指数は随伴で符号を変え、合成・直和で加法的で、低階の項（主シンボルの等しい作用素との差）や平滑化作用素では変わらない（命題~\ref{D:prop:indprop}）。
+\end{enumerate}
+§7 以降と指数定理4 で使うのは、定義~\ref{D:def:ellM}、定理~\ref{D:thm:param}、系~\ref{D:cor:reg}、定理~\ref{D:thm:fred}、命題~\ref{D:prop:indprop} の主張である。
+\end{goalbox}
+
+\paragraph{設定。}この節と次の節では、$M$ は $n$ 次元の閉多様体（コンパクトで境界のない滑らかな多様体）で、Riemann 計量 $g$ とその体積密度 $\mu$ を固定する。$E,F,G$ は Hermite 計量つきの滑らかな複素ベクトル束で、切断の $L^2$ 内積を $(u,v)=\int_M\langle u,v\rangle\,\dd\mu$ と書く。$\pi:T^*M\to M$ は余接束、$T^*M\setminus0$ は零切断を除いたもの、$|\xi|=|\xi|_g$ は計量から決まる余ベクトルの長さ、$S^*M=\{\xi\in T^*M:|\xi|=1\}$ は余接球面束である。
+
+\emph{座標近傍}と書くときは、$\kappa:U\to\kappa(U)\subset\R^n$ が微分同相で、$E|_U$ と $F|_U$ のユニタリ枠（基礎1 命題 7.20）を 1 つずつ固定したものをいう。このとき $U$ 上の切断を $\C^N$ 値・$\C^{N'}$ 値の関数とみなし、$\Hom(E_x,F_x)$ の作用素ノルムは行列の作用素ノルムに一致する。$T^*U$ の点 $\xi=\sum_j\eta_j\,\dd x^j$ には座標 $(x,\eta)$（$x=\kappa(\text{点})$）を使う。$a\in S^m(\R^n\times\R^n;\Mat_{N'\times N}(\C))$ の $x$ についての台が $\kappa(U)$ のコンパクト集合に入り、$\psi\in\Cinf_c(U)$ のとき
+\begin{equation}\label{D:eq:transport}
+\kappa^*\Op(a)\kappa_*\psi:\ u\longmapsto\kappa^*\bigl[\Op(a)\,\kappa_*(\psi u)\bigr]
+\end{equation}
+と書く。ここで $\kappa_*(\psi u)=(\psi u)\circ\kappa^{-1}$ を $\kappa(U)$ の外で $0$ と延ばしたものは $\Cinf_c(\R^n;\C^N)\subset\Sch$ の元で、$\Op(a)\kappa_*(\psi u)\in\Sch$ は $a$ の $x$ についての台の外で $0$ なので、$\kappa^*[\cdots]$ を $U$ の外で $0$ と延ばしたものは $M$ 上の滑らかな切断である。
+
+\paragraph{§5 から使うこと。}§5 の結果のうち、この節と次の節で使うのは次の (M1)〜(M7) だけである。
+\begin{enumerate}[label=(M\arabic*),leftmargin=3em,before=\raggedright]
+\item\label{D:M1}\emph{作用素の空間。}$\Psi^m(M;E,F)\supset\Psi^m_{\mathrm{cl}}(M;E,F)$ は線形空間で、$m\le m'$ なら $\Psi^m\subset\Psi^{m'}$、$k\ge0$ が整数なら $\Psi^m_{\mathrm{cl}}\subset\Psi^{m+k}_{\mathrm{cl}}$。$\Psi^{-\infty}:=\bigcap_m\Psi^m$ は滑らかな核 $K\in\Cinf(M\times M;F\boxtimes E^*)$ をもつ作用素 $u\mapsto\int_MK(\cdot,y)u(y)\,\dd\mu(y)$ の全体（平滑化作用素）に一致し、すべての $m$ について $\Psi^{-\infty}\subset\Psi^m_{\mathrm{cl}}$。$\Psi^{m_1}_{(\mathrm{cl})}(M;F,G)\circ\Psi^{m_2}_{(\mathrm{cl})}(M;E,F)\subset\Psi^{m_1+m_2}_{(\mathrm{cl})}(M;E,G)$。$A\in\Psi^m_{(\mathrm{cl})}(M;E,F)$ には形式的随伴 $A^*\in\Psi^m_{(\mathrm{cl})}(M;F,E)$、$(Au,v)=(u,A^*v)$（$u,v$ は滑らか）がある。$k$ 階の微分作用素は $\Psi^k_{\mathrm{cl}}$ に入り、とくに束写像 $\Phi\in\Cinf(M;\Hom(E,F))$ の掛け算は $\Psi^0_{\mathrm{cl}}$ に入る。$A_j\in\Psi^m_{\mathrm{cl}}(M;E_j,F_j)$ なら $A_1\oplus A_2\in\Psi^m_{\mathrm{cl}}(M;E_1\oplus E_2,F_1\oplus F_2)$。さらに、台が交わらない $\varphi,\psi\in\Cinf(M)$ について $\varphi A\psi\in\Psi^{-\infty}$。% REF-C: C:def:psidoM, C:prop:psidoMalg, C:prop:kernelM
+\item\label{D:M2}\emph{局所表示。}$A\in\Psi^m_{\mathrm{cl}}(M;E,F)$、座標近傍 $(U,\kappa)$、$\varphi,\psi\in\Cinf_c(U)$ について、$x$ についての台が $\kappa(U)$ のコンパクト集合に入る $a\in S^m_{\mathrm{cl}}$ と $R\in\Psi^{-\infty}$ があって $\varphi A\psi=\kappa^*\Op(a)\kappa_*\psi+R$。% REF-C: C:def:psidoM
+\item\label{D:M3}\emph{局所的な量子化。}逆に、$(U,\kappa)$、$\psi\in\Cinf_c(U)$、$x$ についての台が $\kappa(U)$ のコンパクト集合に入る $a\in S^m_{\mathrm{cl}}$ について、$\kappa^*\Op(a)\kappa_*\psi\in\Psi^m_{\mathrm{cl}}(M;E,F)$ で、その主シンボルは $T^*U\setminus0$ 上で座標により $\psi(x)a_m(x,\eta)$（$a_m$ は $a$ の主シンボルを $\eta\ne0$ に斉次に延ばしたもの）、$U$ の外で $0$ である。% REF-C: C:thm:symbexact（全射性の証明の構成）, C:thm:coord
+\item\label{D:M4}\emph{主シンボル。}主シンボル $\sigma_m:\Psi^m_{\mathrm{cl}}(M;E,F)\to S^{(m)}(T^*M\setminus0;\Hom(\pi^*E,\pi^*F))$（$m$ 次斉次の滑らかな切断の空間への写像）は線形な全射で、核は $\Psi^{m-1}_{\mathrm{cl}}(M;E,F)$ である。$\sigma_{m_1+m_2}(AB)=\sigma_{m_1}(A)\sigma_{m_2}(B)$、$\sigma_m(A^*)=\sigma_m(A)^*$（ファイバーの Hermite 計量に関する随伴）、$\sigma_m(A_1\oplus A_2)=\sigma_m(A_1)\oplus\sigma_m(A_2)$。微分作用素では基礎4 定義 3.3 の主シンボルに一致し、束写像 $\Phi$ の掛け算の主シンボルは $\Phi$（$\xi$ によらない）である。% REF-C: C:def:prsymb, C:thm:symbexact
+\item\label{D:M5}\emph{Sobolev 空間。}実数 $s$ について $H^s(M;E)$ は $\Cinf(M;E)$ を稠密に含む Hilbert 空間（ノルム $\|\cdot\|_s$）で、$H^0(M;E)=L^2(M;E)$（ノルムは同値）。$s\ge t$ なら $H^s\subset H^t$ で $\|u\|_t\le C\|u\|_s$、$s>t$ ならこの包含はコンパクト。$\bigcap_sH^s(M;E)=\Cinf(M;E)$。$L^2$ 内積は連続な半双線形形式 $H^s\times H^{-s}\to\C$、$|(u,v)|\le C\|u\|_s\|v\|_{-s}$ に延び、$v\mapsto(\cdot,v)$ は共役線形な同型 $H^{-s}(M;E)\cong H^s(M;E)^*$ を与える。整数の $s$ では基礎4 §2.6 の $H^s(M;E)$ と同じ空間で、ノルムは同値。% REF-C: C:def:sobM, C:thm:sobM
+\item\label{D:M6}\emph{有界性。}$A\in\Psi^m(M;E,F)$ は各 $s$ について有界作用素 $H^s(M;E)\to H^{s-m}(M;F)$ に一意に延びる。$R\in\Psi^{-\infty}$ はすべての $s,t$ について $H^s\to H^t$ 有界かつコンパクトである。% REF-C: C:thm:bddM
+\item\label{D:M7}\emph{ノルムとシンボル。}$(U,\kappa)$、$\psi\in\Cinf_c(U)$、コンパクト集合 $K\subset\kappa(U)$、$s,m\in\R$ に対して $C$ と整数 $k$ があって、$x$ についての台が $K$ に入るすべての $a\in S^m$ について $\|\kappa^*\Op(a)\kappa_*\psi\|_{H^s\to H^{s-m}}\le C\,|a|^{(m)}_k$。% REF-C: C:prop:normdep
+\end{enumerate}
+(M6) の延長は $s$ について両立する：$s\ge t$ なら、$H^s$ 上の延長は $H^t$ 上の延長の制限である（両者は $H^s\to H^{t-m}$ 連続で、稠密な $\Cinf$ の上で一致する）。同じ理由で、$A\in\Psi^{m_1}(M;F,G)$、$B\in\Psi^{m_2}(M;E,F)$ の延長の合成は $AB$ の延長に等しい。以下、延長も同じ記号 $A$ で書く。$u\in H^t$ について「$Au\in H^{s-m}$」とは、$Au\in H^{t-m}$ が部分空間 $H^{s-m}$ に入ることをいう。
+
+関数解析は基礎4 §5.1 の (F1)〜(F4)、補題 5.2、定理 5.7（Atkinson）、定理 5.8（指数の安定性）を使う。
+
+%--------------------------------------------------
+\subsection{楕円型作用素}\label{D:ss:ell}
+\begin{defn}[楕円型]\label{D:def:ellM}
+$A\in\Psi^m_{\mathrm{cl}}(M;E,F)$（$m\in\R$）が\emph{楕円型}であるとは、すべての $(x,\xi)\in T^*M\setminus0$ で $\sigma_m(A)(x,\xi)\in\Hom(E_x,F_x)$ が可逆であることをいう。
+\end{defn}
+可逆な線形写像があるので、楕円型の作用素があれば $M$ の各連結成分の上で $\rank E=\rank F$ である。微分作用素では、(M4) により基礎4 定義 3.8 の楕円型と一致する。$\sigma_m(A)$ は $m$ 次斉次なので、可逆性は $S^*M$ の上で確かめれば十分である（$\sigma_m(A)(x,t\xi)=t^m\sigma_m(A)(x,\xi)$、$t>0$）。
+
+楕円型のとき $q:=\sigma_m(A)^{-1}$ は $-m$ 次斉次の滑らかな切断で、$q\in S^{(-m)}(T^*M\setminus0;\Hom(\pi^*F,\pi^*E))$ である。実際、座標近傍のユニタリ枠で $\sigma_m(A)$ は可逆な行列値の滑らかな関数 $a_m(x,\eta)$ で、その逆行列は Cramer の公式により成分の多項式を $\det a_m$（$0$ にならない滑らかな関数）で割ったものだから滑らかであり、$a_m(x,t\eta)^{-1}=(t^ma_m(x,\eta))^{-1}=t^{-m}a_m(x,\eta)^{-1}$。
+
+座標では、楕円性は §4 の楕円型シンボル（定義~\ref{B:def:elliptic}）と次のように結びつく。(M2) の局所表示 $a$ の主シンボル $a_m$ は、$x\in\kappa(\{\varphi\ne0\}\cap\{\psi\ne0\})$ のとき $\sigma_m(A)$ の座標表示に一致する（(M3)(M4) と $\sigma(\varphi A\psi)=\varphi\psi\,\sigma(A)$ から）。したがって楕円型なら、$\varphi=\psi=1$ となるコンパクト集合の上で $|a_m(x,\omega)^{-1}|$（$|\omega|=1$）は有界で、補題~\ref{B:lem:ellcl} の証明と同じ議論で $|\eta|$ の大きいところで $a(x,\eta)$ が可逆になる。ただし以下の構成では局所表示の楕円性は使わず、主シンボルの逆だけを使う。
+
+%--------------------------------------------------
+\subsection{多様体上の漸近和}\label{D:ss:asym}
+$\R^n$ 上の漸近和（命題~\ref{B:prop:borel}）を多様体に移す。そのため、座標近傍と 1 の分割を一度固定する。
+
+\paragraph{固定する被覆。}$M$ はコンパクトなので、有限個の座標近傍 $(U_i,\kappa_i)$（$i=1,\dots,I$）で覆える。基礎1 定理 2.29 により、$\{U_i\}$ に従属する 1 の分割 $\{\varphi_i\}$ で $\supp\varphi_i\subset U_i$ がコンパクトなものをとる（可算族のうち有限個を除いて台は空にできる：$M$ はコンパクトなので局所有限な族の台のうち空でないものは有限個）。さらに $\psi_i,\tilde\varphi_i\in\Cinf_c(U_i)$ を、$\supp\varphi_i$ の近傍で $\psi_i=\tilde\varphi_i=1$ となるようにとる。$\theta_i:=\tilde\varphi_i\circ\kappa_i^{-1}\in\Cinf_c(\kappa_i(U_i))$、$\theta'_i\in\Cinf_c(\kappa_i(U_i))$ を $\supp\theta_i$ の近傍で $1$ となるようにとる。これらの組をまとめて\emph{被覆のデータ}と呼ぶ。
+
+\begin{lem}[作用素の局所分解]\label{D:lem:locdecomp}
+\tP $A\in\Psi^\mu_{\mathrm{cl}}(M;E,F)$ とする。$x$ についての台が $\supp\theta_i$ に入る $a_i\in S^\mu_{\mathrm{cl}}$（$i=1,\dots,I$）と $R\in\Psi^{-\infty}$ があって
+\[
+A=\sum_{i=1}^I\kappa_i^*\Op(a_i)\kappa_{i*}\psi_i+R .
+\]
+\end{lem}
+\begin{proof}
+$\sum_i\varphi_i=1$ なので $A=\sum_i\varphi_iA\psi_i+\sum_i\varphi_iA(1-\psi_i)$。$\psi_i$ は $\supp\varphi_i$ の近傍で $1$ なので $\supp\varphi_i$ と $\supp(1-\psi_i)$ は交わらず、(M1) により $\varphi_iA(1-\psi_i)\in\Psi^{-\infty}$。(M2) により $\varphi_iA\psi_i=\kappa_i^*\Op(b_i)\kappa_{i*}\psi_i+R_i$（$b_i\in S^\mu_{\mathrm{cl}}$、$R_i\in\Psi^{-\infty}$）。$\tilde\varphi_i\varphi_i=\varphi_i$ なので
+\[
+\varphi_iA\psi_i=\tilde\varphi_i\,(\varphi_iA\psi_i)=\tilde\varphi_i\,\kappa_i^*\Op(b_i)\kappa_{i*}\psi_i+\tilde\varphi_iR_i .
+\]
+左量子化では $x$ の関数の掛け算はシンボルに入る：$\theta_i(x)\,\Op(b_i)w(x)=\Op(\theta_ib_i)w(x)$（定義~\ref{B:def:op}）。よって第 1 項は $\kappa_i^*\Op(a_i)\kappa_{i*}\psi_i$、$a_i:=\theta_ib_i$ で、$a_i$ の $x$ についての台は $\supp\theta_i$ に入り、$a_i\in S^\mu_{\mathrm{cl}}$（$\theta_i$ は $x$ だけの関数なので、$b_i$ の各斉次項に $\theta_i$ を掛けたものが $a_i$ の斉次項になる）。$\tilde\varphi_iR_i$ は核 $\tilde\varphi_i(x)K_i(x,y)$ が滑らかなので (M1) により $\Psi^{-\infty}$ に入る。
+\end{proof}
+
+次の補題は、古典的なシンボルが低い次数のシンボル類に入れば、その次数の古典的シンボルであることをいう。
+\begin{lem}\label{D:lem:clorder}
+\tP $d\in S^\mu_{\mathrm{cl}}$ が $S^{\mu-N}$（$N\ge1$ は整数）に入れば $d\in S^{\mu-N}_{\mathrm{cl}}$。
+\end{lem}
+\begin{proof}
+$d\sim\sum_{l\ge0}d_{\mu-l}$（$d_{\mu-l}$ は $|\xi|\ge1$ で $\mu-l$ 次斉次）とする。$l<N$ について $d_{\mu-l}=0$（$|\xi|\ge1$ で）を $l$ についての帰納法で示す。$l<L$ で成り立つとし（$L<N$）、
+\[
+d_{\mu-L}=\Bigl(d-\sum_{l<L}d_{\mu-l}\Bigr)-\Bigl(d-\sum_{l\le L}d_{\mu-l}\Bigr)-\sum_{l<L}d_{\mu-l}
+\]
+と書く。第 1 項は $|\xi|\ge1$ で $d$ に等しい（帰納法の仮定）ので、$|\xi|\ge1$ の上で $d_{\mu-L}$ は $S^{\mu-N}+S^{\mu-L-1}\subset S^{\mu-L-1}$ の元に一致する。$|\xi|\ge1$ で $\mu-L$ 次斉次な関数がそこで $|\cdot|\le C\jp\xi^{\mu-L-1}$ をみたせば $0$ である（§4 の古典的シンボルの定義の後の注意と同じ：$|d_{\mu-L}(x,\xi)|=t^{-(\mu-L)}|d_{\mu-L}(x,t\xi)|\le Ct^{-(\mu-L)}\jp{t\xi}^{\mu-L-1}\to0$、$t\to\infty$）。よって $l<N$ の $d_{\mu-l}$ は $|\xi|\ge1$ で $0$、すなわち $S^{-\infty}$ の元（例~\ref{B:ex:symbol}(d)）で、$d-\sum_{N\le l<L}d_{\mu-l}=(d-\sum_{l<L}d_{\mu-l})+\sum_{l<N}d_{\mu-l}\in S^{\mu-L}$（$L\ge N$）。したがって $d\sim\sum_{l\ge N}d_{\mu-l}$ で、$d\in S^{\mu-N}_{\mathrm{cl}}$。
+\end{proof}
+
+\begin{lem}[多様体上の漸近和]\label{D:lem:asymM}
+\tP $\mu\in\R$ とし、$C_j\in\Psi^{\mu-j}_{\mathrm{cl}}(M;E,F)$（$j=0,1,2,\dots$）とする。$C\in\Psi^\mu_{\mathrm{cl}}(M;E,F)$ で、すべての整数 $N\ge0$ について
+\[
+C-\sum_{j<N}C_j\in\Psi^{\mu-N}_{\mathrm{cl}}(M;E,F)
+\]
+となるものがある。このような $C$ は $\Psi^{-\infty}$ を法として一意で、$\sigma_\mu(C)=\sigma_\mu(C_0)$。これを $C\sim\sum_jC_j$ と書く。
+\end{lem}
+\begin{proof}
+\emph{存在。}補題~\ref{D:lem:locdecomp} により $C_j=\sum_i\kappa_i^*\Op(c_{ij})\kappa_{i*}\psi_i+R_j$、$c_{ij}\in S^{\mu-j}_{\mathrm{cl}}$ の $x$ についての台は $\supp\theta_i$ に入り、$R_j\in\Psi^{-\infty}$。各 $i$ について命題~\ref{B:prop:borel} により $c_i\sim\sum_jc_{ij}$ をとる。系~\ref{B:cor:classical}(a) により $c_i\in S^\mu_{\mathrm{cl}}$。$c'_i:=\theta'_ic_i$ とおくと、$x$ についての台は $\supp\theta'_i\subset\kappa_i(U_i)$（コンパクト）に入り、$\theta'_i$ は $\supp\theta_i$ の上で $1$ なので $c_{ij}=\theta'_ic_{ij}$、したがって
+\[
+d_{i,N}:=c'_i-\sum_{j<N}c_{ij}=\theta'_i\Bigl(c_i-\sum_{j<N}c_{ij}\Bigr)\in S^{\mu-N}
+\]
+（補題~\ref{B:lem:symbolalg}：$\theta'_i\in S^0$ との積）。$d_{i,N}$ は古典的シンボルの有限和なので $S^\mu_{\mathrm{cl}}$ に入り、補題~\ref{D:lem:clorder} により $S^{\mu-N}_{\mathrm{cl}}$ に入る。$C:=\sum_i\kappa_i^*\Op(c'_i)\kappa_{i*}\psi_i$ とおくと、(M3) により $C\in\Psi^\mu_{\mathrm{cl}}$ で
+\[
+C-\sum_{j<N}C_j=\sum_i\kappa_i^*\Op(d_{i,N})\kappa_{i*}\psi_i-\sum_{j<N}R_j .
+\]
+(M3) により第 1 項は $\Psi^{\mu-N}_{\mathrm{cl}}$ に、(M1) により第 2 項も $\Psi^{\mu-N}_{\mathrm{cl}}$ に入る。
+
+\emph{一意性。}$C,C'$ がともに条件をみたせば、すべての $N$ について $C-C'=(C-\sum_{j<N}C_j)-(C'-\sum_{j<N}C_j)\in\Psi^{\mu-N}$。$\Psi^m\subset\Psi^{m'}$（$m\le m'$）なので $\bigcap_N\Psi^{\mu-N}=\bigcap_m\Psi^m=\Psi^{-\infty}$。
+
+\emph{主シンボル。}$N=1$ として $C-C_0\in\Psi^{\mu-1}_{\mathrm{cl}}=\Ker\sigma_\mu$（(M4)）。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{パラメトリクス}\label{D:ss:param}
+\begin{thm}[パラメトリクス]\label{D:thm:param}
+\tP $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ を楕円型とする。
+\begin{enumerate}[label=(\alph*)]
+\item $B\in\Psi^{-m}_{\mathrm{cl}}(M;F,E)$ で
+\[
+BA-I_E\in\Psi^{-\infty}(M;E,E),\qquad AB-I_F\in\Psi^{-\infty}(M;F,F)
+\]
+となるものがある（$I_E$ は恒等作用素）。$B$ を $A$ の\emph{パラメトリクス}という。$\sigma_{-m}(B)=\sigma_m(A)^{-1}$ で、$B$ も楕円型である。
+\item $B'\in\Psi^{-m}(M;F,E)$ が $B'A-I_E\in\Psi^{-\infty}$（左パラメトリクス）または $AB'-I_F\in\Psi^{-\infty}$（右パラメトリクス）のどちらかをみたせば $B'-B\in\Psi^{-\infty}$。とくにパラメトリクスは $\Psi^{-\infty}$ を法として一意で、左右のパラメトリクスは一致する。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) \emph{第 1 段：主シンボルの逆の量子化。}§\ref{D:ss:ell} により $q:=\sigma_m(A)^{-1}\in S^{(-m)}(T^*M\setminus0;\Hom(\pi^*F,\pi^*E))$。(M4) の全射性により $B_0\in\Psi^{-m}_{\mathrm{cl}}(M;F,E)$ で $\sigma_{-m}(B_0)=q$ となるものがある。恒等作用素は 0 階の微分作用素で $\sigma_0(I_E)=\id$（(M4)）。(M4) の乗法性により $\sigma_0(B_0A)=qa=\id=\sigma_0(I_E)$ なので、$\sigma_0$ の核についての (M4) から
+\[
+R:=I_E-B_0A\in\Psi^{-1}_{\mathrm{cl}}(M;E,E),\qquad R':=I_F-AB_0\in\Psi^{-1}_{\mathrm{cl}}(M;F,F).
+\]
+
+\emph{第 2 段：Neumann 級数。}(M1) により $R^j\in\Psi^{-j}_{\mathrm{cl}}$（$R^0:=I_E$）、$R^jB_0\in\Psi^{-m-j}_{\mathrm{cl}}(M;F,E)$、同様に $B_0R'^j\in\Psi^{-m-j}_{\mathrm{cl}}$。補題~\ref{D:lem:asymM} により
+\[
+B'\sim\sum_{j\ge0}R^jB_0,\qquad B''\sim\sum_{j\ge0}B_0R'^j
+\]
+をとる。$N\ge1$ について $B'=\sum_{j<N}R^jB_0+T_N$、$T_N\in\Psi^{-m-N}$ と書くと、$B_0A=I_E-R$ だから
+\[
+B'A=\sum_{j<N}R^j(I_E-R)+T_NA=I_E-R^N+T_NA .
+\]
+$R^N\in\Psi^{-N}$、$T_NA\in\Psi^{-N}$（(M1)）なので $B'A-I_E\in\Psi^{-N}$。$N$ は任意なので $B'A-I_E\in\bigcap_N\Psi^{-N}=\Psi^{-\infty}$。同様に $AB''-I_F=-R'^N+AT'_N\in\Psi^{-\infty}$。
+
+\emph{第 3 段：左右の一致。}$K:=B'A-I_E$、$K':=AB''-I_F$ とおくと
+\[
+B'-B''=B'(AB''-K')-(B'A-K)B''=-B'K'+KB''\in\Psi^{-\infty}
+\]
+（(M1)：$\Psi^{-\infty}$ と $\Psi^{-m}$ の合成は、すべての $N$ について $\Psi^{-N-m}$ に入る）。よって $B:=B'$ について $AB-I_F=(AB''-I_F)+A(B'-B'')\in\Psi^{-\infty}$ で、$B$ は両側のパラメトリクスである。補題~\ref{D:lem:asymM} により $\sigma_{-m}(B)=\sigma_{-m}(B_0)=\sigma_m(A)^{-1}$ は可逆なので $B$ は楕円型。
+
+(b) $B'A-I_E=:K\in\Psi^{-\infty}$ なら $B'-B=B'(I_F-AB)+(B'A-I_E)B=-B'(AB-I_F)+KB\in\Psi^{-\infty}$。右パラメトリクスなら $B'-B=(I_E-BA)B'+B(AB'-I_F)$ で同様。
+\end{proof}
+構成の流れを図~\ref{D:fig:param} にまとめる。$\R^n$ 上の命題~\ref{B:prop:elliptic-param}(a)(b) と同じく、主シンボルの逆 $\to$ 剰余 $R\in\Psi^{-1}$ $\to$ Neumann 級数の漸近和、という 3 段である。違いは、多様体上では局所的な $x$ についての一様性を気にしなくてよいこと（$M$ はコンパクト）と、漸近和を補題~\ref{D:lem:asymM} で局所に戻して作ることである。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,thick,align=center,font=\small,inner sep=4pt,minimum height=1.05cm,fill=white},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box,draw=blue!60!black,minimum width=3.2cm] (a) at (0,0) {$\sigma_m(A)$ が可逆\\（楕円型）};
+\node[box,draw=blue!60!black,minimum width=3.6cm] (b) at (5.1,0) {$B_0\in\Psi^{-m}_{\mathrm{cl}}$\\$\sigma_{-m}(B_0)=\sigma_m(A)^{-1}$};
+\node[box,draw=blue!60!black,minimum width=3.6cm] (c) at (10.3,0) {$R=I-B_0A\in\Psi^{-1}_{\mathrm{cl}}$\\$R'=I-AB_0\in\Psi^{-1}_{\mathrm{cl}}$};
+\node[box,draw=red!60!black,minimum width=3.6cm] (d) at (10.3,-2.4) {$B\sim\sum_jR^jB_0$\\（補題~\ref{D:lem:asymM}）};
+\node[box,draw=red!60!black,minimum width=3.6cm] (e) at (5.1,-2.4) {$BA-I,\ AB-I$\\$\in\Psi^{-\infty}$};
+\node[box,draw=gray!60!black,minimum width=3.2cm] (f) at (0,-1.6) {楕円正則性\\（系~\ref{D:cor:reg}）};
+\node[box,draw=gray!60!black,minimum width=3.2cm] (g) at (0,-3.2) {Fredholm 性\\（定理~\ref{D:thm:fred}）};
+\draw[arr] (a) -- node[above,font=\footnotesize,align=center]{(M4)\\全射} (b);
+\draw[arr] (b) -- node[above,font=\footnotesize,align=center]{(M4)\\乗法性} (c);
+\draw[arr] (c) -- node[right,font=\footnotesize]{漸近和} (d);
+\draw[arr] (d) -- (e);
+\draw[arr] (e.west) -- (f.east);
+\draw[arr] (e.west) -- (g.east);
+\end{tikzpicture}
+\caption{パラメトリクスの構成（定理~\ref{D:thm:param}）と、そこから従う結果。}\label{D:fig:param}
+\end{figure}
+
+\begin{rem}[古典的でない作用素]\label{D:rem:noncl}
+古典的でない $A\in\Psi^m(M;E,F)$ についても、各座標近傍の局所表示 (M2) が（$\varphi=\psi=1$ となる集合の上で $x$ について一様に）定義~\ref{B:def:elliptic} の意味で楕円型であるとき楕円型と呼べば、同じ結論（$B\in\Psi^{-m}$）が成り立つ。第 1 段の $B_0$ を、局所的な $\psi_Ra^{-1}$（補題~\ref{B:lem:funcalc}(b)）を 1 の分割で貼り合わせて作ればよい。指数定理4 以降で使うのは古典的な場合なので、この巻では古典的な場合だけを扱う。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{楕円正則性}\label{D:ss:reg}
+\begin{cor}[楕円正則性と楕円評価]\label{D:cor:reg}
+\tP $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ を楕円型、$s,t\in\R$ とする。$u\in H^t(M;E)$ で $Au\in H^{s-m}(M;F)$ なら $u\in H^s(M;E)$ で、
+\[
+\|u\|_s\le C\bigl(\|Au\|_{s-m}+\|u\|_t\bigr)
+\]
+（$C$ は $A,s,t$ と Sobolev ノルムのとり方だけにより、$u$ によらない）。とくに $u\in H^t$ で $Au$ が滑らかなら $u$ は滑らかである。
+\end{cor}
+\begin{proof}
+$s\le t$ なら $\|u\|_s\le C\|u\|_t$（(M5)）で明らか。$s>t$ とする。定理~\ref{D:thm:param} のパラメトリクス $B$ をとり、$K:=BA-I_E\in\Psi^{-\infty}$ とおく。$H^t$ 上で $u=B(Au)-Ku$（両辺は $H^t\to H^t$ 連続で、(M6) の後の注意により $\Cinf$ の上で一致する）。$Au\in H^{s-m}$ なので、(M6) の延長の両立性により $B(Au)$ は $B:H^{s-m}\to H^s$ の像で、$\|B(Au)\|_s\le\|B\|_{H^{s-m}\to H^s}\|Au\|_{s-m}$。(M6) により $Ku\in H^s$、$\|Ku\|_s\le\|K\|_{H^t\to H^s}\|u\|_t$。よって $u\in H^s$ で評価が成り立つ。最後の主張は、すべての $s$ で $u\in H^s$ となるので (M5) の $\bigcap_sH^s=\Cinf$ による。
+\end{proof}
+
+\begin{rem}[基礎4 との関係]\label{D:rem:kiso4reg}
+$P$ が $k$ 階の楕円型微分作用素なら、(M1)(M4) により $P\in\Psi^k_{\mathrm{cl}}$ は定義~\ref{D:def:ellM} の意味で楕円型で、(M5) により整数の $s$ では $H^s$ は基礎4 §2.6 のものと同じである。したがって系~\ref{D:cor:reg} は、基礎4 定理 4.14（楕円評価）と定理 4.15（楕円正則性）を含む。基礎4 では係数を凍結した評価（付録 A）を貼り合わせて証明したが、ここでは逆作用素の近似（パラメトリクス）を構成し、評価を $B$ と平滑化作用素 $K$ の有界性に帰着させた。結論は実数の $s$ と擬微分作用素に広がっている。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{Fredholm 性}\label{D:ss:fred}
+\begin{lem}[随伴の等式の延長]\label{D:lem:pairing}
+\tP $A\in\Psi^m(M;E,F)$、$s\in\R$ とする。$u\in H^s(M;E)$、$v\in H^{m-s}(M;F)$ について $(Au,v)=(u,A^*v)$（(M5) の延長したペアリング）。
+\end{lem}
+\begin{proof}
+$u,v$ が滑らかなら (M1)。$u$ を滑らかに止めると、両辺は $v\in H^{m-s}$ について連続である：$|(Au,v)|\le C\|Au\|_{s-m}\|v\|_{m-s}$、$|(u,A^*v)|\le C\|u\|_s\|A^*v\|_{-s}\le C'\|u\|_s\|v\|_{m-s}$（(M5)(M6)）。$\Cinf$ は $H^{m-s}$ で稠密なので、滑らかな $u$ とすべての $v\in H^{m-s}$ で成り立つ。次に $v$ を止めると、同じ評価から両辺は $u\in H^s$ について連続で、$\Cinf$ は $H^s$ で稠密。
+\end{proof}
+
+\begin{thm}[楕円型作用素の Fredholm 性]\label{D:thm:fred}
+\tP $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ を楕円型とする。任意の $s\in\R$ について $A:H^s(M;E)\to H^{s-m}(M;F)$ は Fredholm 作用素で、次が成り立つ。
+\begin{enumerate}[label=(\alph*)]
+\item $\Ker A\subset\Cinf(M;E)$ は有限次元で、$s$ によらない。
+\item $A^*\in\Psi^m_{\mathrm{cl}}(M;F,E)$ も楕円型で、
+\[
+\operatorname{Im}A=\{f\in H^{s-m}(M;F):\ (f,v)=0\ \ (v\in\Ker A^*)\}.
+\]
+とくに $\Coker A=H^{s-m}/\operatorname{Im}A\cong\Ker A^*$（$\Ker A^*\subset\Cinf(M;F)$）。
+\item $\ind A=\dim\Ker A-\dim\Ker A^*$ で、$s$ によらない。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{Fredholm 性。}定理~\ref{D:thm:param} のパラメトリクス $B$ について、(M6) により $B:H^{s-m}(M;F)\to H^s(M;E)$ は有界、$BA-I_E\in\Psi^{-\infty}$ は $H^s$ 上のコンパクト作用素、$AB-I_F\in\Psi^{-\infty}$ は $H^{s-m}$ 上のコンパクト作用素である（(M6) の後の注意により、延長の合成は合成の延長）。基礎4 定理 5.7（Atkinson の定理）の (ii)$\Rightarrow$(i) により $A:H^s\to H^{s-m}$ は Fredholm。
+
+(a) $u\in H^s$、$Au=0$ なら、$Au$ は滑らかなので系~\ref{D:cor:reg} により $u\in\Cinf$。逆に滑らかな $u$ はすべての $H^s$ に入る。よって $\Ker A=\{u\in\Cinf(M;E):Au=0\}$ は $s$ によらない。Fredholm なので有限次元。
+
+(b) (M4) により $\sigma_m(A^*)=\sigma_m(A)^*$ は可逆なので $A^*$ は楕円型。(a) を $A^*$ に使うと $\Ker A^*\subset\Cinf(M;F)$ は有限次元で、どの $H^{m-s}$ で考えても同じである。基礎4 補題 5.2(a) により $\operatorname{Im}A$ は $H^{s-m}$ の閉部分空間である。
+
+$f\in H^{s-m}$ が $\operatorname{Im}A$ に入るための必要十分条件は、$\operatorname{Im}A$ の上で $0$ になる $H^{s-m}$ 上の連続線形汎関数がすべて $f$ で $0$ になることである。実際、$f\notin\operatorname{Im}A$ なら、(F1) の直交分解 $H^{s-m}=\operatorname{Im}A\oplus(\operatorname{Im}A)^\perp$（$H^{s-m}$ の内積に関して）で $f$ の $(\operatorname{Im}A)^\perp$ 成分 $f_\perp\ne0$ をとると、汎関数 $\langle\cdot,f_\perp\rangle_{H^{s-m}}$ は $\operatorname{Im}A$ で $0$、$f$ で $\|f_\perp\|^2_{s-m}\ne0$。
+
+(M5) により $H^{s-m}$ 上の連続線形汎関数は $(\cdot,v)$（$v\in H^{m-s}$）とただ 1 通りに書ける。補題~\ref{D:lem:pairing} により $(Au,v)=(u,A^*v)$（$u\in H^s$）なので、$(\cdot,v)$ が $\operatorname{Im}A$ で $0$ になることは「すべての $u\in H^s$ で $(u,A^*v)=0$」と同値で、(M5) の同型 $H^{-s}\cong(H^s)^*$ の単射性からこれは $A^*v=0$ と同値である。よって $\operatorname{Im}A$ の上で $0$ になる汎関数の全体は $\{(\cdot,v):v\in\Ker A^*\}$ で、主張の等式を得る。
+
+余核：$v_1,\dots,v_d$ を $\Ker A^*$ の基底とし、$\Phi:H^{s-m}\to\C^d$、$f\mapsto((f,v_1),\dots,(f,v_d))$ とおく。上で示したことから $\Ker\Phi=\operatorname{Im}A$。$f=\sum_kc_kv_k$（滑らかなので $H^{s-m}$ に入る）について $\Phi(f)_l=\sum_kc_k(v_k,v_l)$ で、Gram 行列 $((v_k,v_l))$ は $v_k$ の 1 次独立性から可逆なので $\Phi$ は全射。したがって $\Coker A=H^{s-m}/\Ker\Phi\cong\C^d$、$\dim\Coker A=\dim\Ker A^*$。
+
+(c) (a)(b) から $\ind A=\dim\Ker A-\dim\Ker A^*$ で、右辺は $s$ によらない。
+\end{proof}
+
+基礎4 定理 5.13 は、微分作用素と整数の $s$ についてこの定理を、評価 (iv) と Rellich の補題 (ii) から直接示したものである。ここでは Atkinson の定理を使い、コンパクト性は平滑化作用素 $BA-I$ のコンパクト性（(M6)）から得た。
+
+%--------------------------------------------------
+\subsection{指数の性質}\label{D:ss:indprop}
+合成の指数については、Fredholm 作用素の一般的な事実を先に示す（基礎4 §5 では扱っていない）。
+
+\begin{lem}[合成の指数]\label{D:lem:indcomp}
+\tP $T:H_1\to H_2$、$S:H_2\to H_3$ をベクトル空間の線形写像とし、$\Ker T$、$\Coker T$、$\Ker S$、$\Coker S$ が有限次元とする。このとき $\Ker ST$、$\Coker ST$ も有限次元で
+\[
+\ind(ST)=\ind S+\ind T .
+\]
+とくに Hilbert 空間の間の Fredholm 作用素の合成は Fredholm で、指数は和になる。
+\end{lem}
+\begin{proof}
+次の列を考える（$\Coker X$ は値域による商空間、$[\,\cdot\,]$ は同値類）：
+\[
+0\to\Ker T\xrightarrow{\ \iota\ }\Ker ST\xrightarrow{\ T\ }\Ker S\xrightarrow{\ \delta\ }\Coker T\xrightarrow{\ \bar S\ }\Coker ST\xrightarrow{\ p\ }\Coker S\to0 .
+\]
+ここで $\iota$ は包含、$T$ は $T$ の制限（$STu=0$ なら $Tu\in\Ker S$）、$\delta(v)=[v]$、$\bar S[v]=[Sv]$（$S(\operatorname{Im}T)=\operatorname{Im}ST$ なので well-defined）、$p[w]=[w]$（$\operatorname{Im}ST\subset\operatorname{Im}S$ なので well-defined）。この列が完全であることを確かめる。
+\begin{itemize}
+\item $\iota$ は単射で、$\Ker(T|_{\Ker ST})=\Ker T=\operatorname{Im}\iota$。
+\item $\Ker\delta=\Ker S\cap\operatorname{Im}T$。$v=Tu\in\Ker S$ なら $STu=0$ で $u\in\Ker ST$、逆に $T(\Ker ST)\subset\Ker S\cap\operatorname{Im}T$。よって $\Ker\delta=T(\Ker ST)$。
+\item $\bar S[v]=0\iff Sv=STu$（ある $u$）$\iff v-Tu\in\Ker S$（ある $u$）$\iff[v]\in\delta(\Ker S)$。
+\item $p[w]=0\iff w\in\operatorname{Im}S\iff w=Sv$（ある $v$）$\iff[w]=\bar S[v]$。
+\item $p$ は全射。
+\end{itemize}
+完全性から、$\Ker ST$ は $\Ker T$ の像と $\Ker S$ の部分空間の拡大なので $\dim\Ker ST\le\dim\Ker T+\dim\Ker S<\infty$、同様に $\dim\Coker ST\le\dim\Coker T+\dim\Coker S<\infty$。有限次元の空間の完全列 $0\to V_1\to\cdots\to V_6\to0$ では、各写像 $f_k:V_k\to V_{k+1}$ について次元公式 $\dim V_k=\dim\Ker f_k+\rank f_k$ と $\Ker f_k=\operatorname{Im}f_{k-1}$ から $\sum_k(-1)^k\dim V_k=0$ である。これを上の列に使うと
+\[
+\dim\Ker T-\dim\Ker ST+\dim\Ker S-\dim\Coker T+\dim\Coker ST-\dim\Coker S=0,
+\]
+すなわち $\ind(ST)=\ind S+\ind T$。Hilbert 空間の有界作用素なら $ST$ も有界で、Fredholm である。
+\end{proof}
+
+\begin{prop}[指数の性質]\label{D:prop:indprop}
+\tP 以下の作用素はすべて古典的で、楕円型の作用素の指数は定理~\ref{D:thm:fred} の意味（$s$ によらない）とする。
+\begin{enumerate}[label=(\alph*)]
+\item（随伴）$A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ が楕円型なら $\ind A^*=-\ind A$。とくに $E=F$ で $A^*=A$ なら $\ind A=0$。
+\item（合成）$A\in\Psi^{m_1}_{\mathrm{cl}}(M;F,G)$、$B\in\Psi^{m_2}_{\mathrm{cl}}(M;E,F)$ が楕円型なら $AB$ も楕円型で、$\ind(AB)=\ind A+\ind B$。
+\item（直和）$A_j\in\Psi^m_{\mathrm{cl}}(M;E_j,F_j)$（$j=1,2$）が楕円型なら $A_1\oplus A_2$ も楕円型で、$\ind(A_1\oplus A_2)=\ind A_1+\ind A_2$。
+\item（低階の項）$A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ が楕円型で、$A'\in\Psi^m_{\mathrm{cl}}(M;E,F)$ が $\sigma_m(A')=\sigma_m(A)$（同値なことに $A'-A\in\Psi^{m-1}_{\mathrm{cl}}$）をみたせば、$A'$ も楕円型で $\ind A'=\ind A$。
+\item（平滑化作用素）$A$ が楕円型で $R\in\Psi^{-\infty}(M;E,F)$ なら $\ind(A+R)=\ind A$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $A^*$ は楕円型（定理~\ref{D:thm:fred}(b)）。$(A^*)^*=A$：滑らかな $u,v$ について $(u,(A^*)^*v)=(A^*u,v)=\overline{(v,A^*u)}=\overline{(Av,u)}=(u,Av)$ で、$\Cinf$ は $L^2$ で稠密なので $(A^*)^*v=Av$。定理~\ref{D:thm:fred}(c) を $A^*$ に使うと $\ind A^*=\dim\Ker A^*-\dim\Ker A=-\ind A$。$A^*=A$ なら $\ind A=-\ind A$。
+
+(b) (M1)(M4) により $AB\in\Psi^{m_1+m_2}_{\mathrm{cl}}(M;E,G)$、$\sigma(AB)=\sigma(A)\sigma(B)$ は可逆。$s\in\R$ を固定し、$B:H^s\to H^{s-m_2}$、$A:H^{s-m_2}\to H^{s-m_1-m_2}$ を考える。どちらも Fredholm（定理~\ref{D:thm:fred}）で、合成は $AB$ の延長に等しい（(M6) の後の注意）。補題~\ref{D:lem:indcomp} による。
+
+(c) (M1)(M4) により $A_1\oplus A_2\in\Psi^m_{\mathrm{cl}}$ で主シンボルは $\sigma(A_1)\oplus\sigma(A_2)$（可逆）。$\Ker(A_1\oplus A_2)=\Ker A_1\oplus\Ker A_2$、$(A_1\oplus A_2)^*=A_1^*\oplus A_2^*$ なので定理~\ref{D:thm:fred}(c) から従う。
+
+(d) (M4) により $\sigma_m(A')=\sigma_m(A)$ と $A'-A\in\Ker\sigma_m=\Psi^{m-1}_{\mathrm{cl}}$ は同値で、$A'$ は楕円型。$s$ を固定すると、(M6) により $A'-A:H^s\to H^{s-m+1}$ は有界、(M5) により包含 $H^{s-m+1}\hookrightarrow H^{s-m}$ はコンパクトなので、$A'-A:H^s\to H^{s-m}$ はコンパクト（基礎4 (F3)：コンパクト作用素と有界作用素の合成）。基礎4 定理 5.8(b) により $\ind A'=\ind(A+(A'-A))=\ind A$。
+
+(e) (M1) により $R\in\Psi^{m-1}_{\mathrm{cl}}$ なので (d) の場合である。
+\end{proof}
+(d) は基礎4 系 5.14(c)（低階の項によらない）の擬微分作用素版である。微分作用素の範囲では「主シンボルが等しい」作用素は低階の微分作用素の差しかないが、ここでは差は任意の $\Psi^{m-1}_{\mathrm{cl}}$ の元でよい。
+
+\Needspace*{8\baselineskip}
+\subsection*{§6 のつまずきやすい点}
+\begin{itemize}
+\item \emph{パラメトリクスは逆作用素ではない。}$BA=I+K$ の $K$ は平滑化作用素で、$0$ とは限らない。$A$ に核があれば $BA$ は核の上で $I+K=0$ となり、$K$ は核への射影のようなものを含む。真の逆があるのは $\Ker A=0=\Ker A^*$ のときだけである（このとき逆は $H^{s-m}\to H^s$ の有界作用素）。
+\item \emph{漸近和は多様体の上でも $\Psi^{-\infty}$ を法としてだけ決まる。}$\sum_jR^jB_0$ は作用素の級数として収束するとは限らない（$R$ のノルムが $1$ より小さいとは限らない）。補題~\ref{D:lem:asymM} は、局所のシンボルの漸近和を貼り合わせて作る。
+\item \emph{古典的な階数は整数ずつ。}$\Psi^m_{\mathrm{cl}}\subset\Psi^{m+k}_{\mathrm{cl}}$ は整数 $k\ge0$ についてだけ成り立つ（$S^m_{\mathrm{cl}}$ の展開は $m-j$、$j\in\Z_{\ge0}$ 次の斉次項）。$\Psi^m\subset\Psi^{m'}$ は任意の $m\le m'$ で成り立つ。
+\item \emph{核の滑らかさは「$Au=0$ が滑らか」から。}$\Ker A\subset\Cinf$ は、$A$ が楕円型であることを使う。$\Pi_+$（§\ref{A:ss:szego}）のように楕円型でない作用素では、$\Pi_+u=0$ をみたす $u$ が滑らかとは限らない（問~\ref{pr:D_reg}）。
+\item \emph{余核の同一視はペアリングで。}$\Coker A\cong\Ker A^*$ の $A^*$ は $L^2$ に関する形式的随伴で、$H^s\to H^{s-m}$ の Hilbert 空間としての随伴（$H^s$、$H^{s-m}$ の内積に関するもの）とは別の作用素である。両者の核の次元が一致することを、(M5) の双対性で示した。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§6 の要点}
+\begin{itemize}
+\item 楕円型 $\iff$ $\sigma_m(A)$ が $T^*M\setminus0$（あるいは $S^*M$）で可逆。
+\item パラメトリクス $B\sim\sum_jR^jB_0$、$\sigma_{-m}(B)=\sigma_m(A)^{-1}$、$BA-I,\,AB-I\in\Psi^{-\infty}$。左右は一致し、$\Psi^{-\infty}$ を法として一意。
+\item 楕円正則性 $\|u\|_s\le C(\|Au\|_{s-m}+\|u\|_t)$。$Au$ が滑らかなら $u$ も滑らか。
+\item $A:H^s\to H^{s-m}$ は Fredholm、$\ind A=\dim\Ker A-\dim\Ker A^*$（$s$ によらない）。
+\item $\ind A^*=-\ind A$、$\ind AB=\ind A+\ind B$、直和で加法的、$\Psi^{m-1}_{\mathrm{cl}}$ の摂動で不変。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§6 の問題}
+\begin{probl}{★基本}{D_jp}
+$s\in\R$ とする。
+(a) $|\xi|\ge1$ で $\jp\xi^s=|\xi|^s(1+|\xi|^{-2})^{s/2}$ と書き、2 項展開 $(1+t)^{s/2}=\sum_{j<N}\binom{s/2}{j}t^j+t^N\rho_N(t)$（$\rho_N$ は $(-1,\infty)$ 上の滑らかな関数）を使って、$\psi(\xi):=1-\chi(2\xi)$ について
+\[
+\jp\xi^s-\psi(\xi)\sum_{j<N}\binom{s/2}{j}|\xi|^{s-2j}\in S^{s-2N}
+\]
+を示せ。したがって $\jp\xi^s\in S^s_{\mathrm{cl}}$ で、主シンボルは $|\xi|^s$、$s-1$ 次の斉次項は $0$ である。
+(b) $n=1$、$M=S^1=\R/2\pi\Z$ とし、$\Lambda u:=\sum_{k\in\Z}\jp k^s\hat u(k)e^{ik\theta}$ とおく。§7 の補題~\ref{D:lem:fmult} を認めて、$\Lambda\in\Psi^s_{\mathrm{cl}}(S^1)$ が楕円型、形式的に自己随伴で、$(\Lambda u,u)>0$（$u\ne0$ 滑らか）、すべての $t$ で $\Lambda:H^t\to H^{t-s}$ が全単射であることを示せ。$\ind\Lambda$ はいくつか。
+\end{probl}
+
+\begin{probl}{標準}{D_reg}
+$M=S^1$ とし、Fourier 係数は $\hat u(k)=(2\pi)^{-1}\int_0^{2\pi}u(\theta)e^{-ik\theta}\,\dd\theta$、$\|u\|_s^2=\sum_k\jp k^{2s}|\hat u(k)|^2$（基礎4 §2.2 のノルム）とする。
+(a) $\hat u(k)=k^{-2}$（$k\le-1$）、$\hat u(k)=0$（$k\ge0$）で定まる $u$ について、$\Pi_+u=0$ だが $u\in H^s\iff s<\frac32$ を示せ。$\Pi_+$ について楕円正則性が成り立たないのはなぜか、主シンボルの言葉で説明せよ。
+(b) $A=D_\theta=-i\,\dd/\dd\theta$ について、$\|u\|_1^2=\|Au\|_0^2+\|u\|_0^2$ を示せ。$\|u\|_1\le C\|Au\|_0$ はどの $C$ でも成り立たないが、$\hat u(0)=0$ をみたす $u$ については $\|u\|_1\le\sqrt2\|Au\|_0$ が成り立ち、$\sqrt2$ は最良であることを示せ。これは定理~\ref{D:thm:fred} の核と余核のどの部分に当たるか。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{指数とシンボル}\label{D:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 正の自己随伴な可逆作用素 $\Lambda_s\in\Psi^s_{\mathrm{cl}}(M;E,E)$、$\sigma_s(\Lambda_s)=|\xi|^s\id$ を作り、$\ind A=\ind(A\Lambda_{-m})$ で任意の階数の楕円型作用素を 0 階に帰着する（命題~\ref{D:prop:orderred}）。
+\item 0 階のシンボルを作用素に移す量子化写像 $\Op_M$ を 1 つ固定すると、$\Op_M$ は線形で、作用素ノルムはシンボルの有限階の $C^k$ ノルムで抑えられる（補題~\ref{D:lem:quant}）。これと基礎4 定理 5.8 から、楕円型作用素の指数は主シンボルの（楕円性を保つ）ホモトピーで変わらない（定理~\ref{D:thm:htpy}）。
+\item 連続な可逆切断は滑らかなもので近似でき、近いものは線分で結べる。したがって指数は $S^*M$ 上の連続な可逆切断のホモトピー類の関数 $\ind:[S^*M;\mathrm{Iso}(\pi^*E,\pi^*F)]\to\Z$ を定める（系~\ref{D:cor:indsym}）。指数定理4 はこれを $\Kc(T^*M)$ 上の準同型に延ばす。
+\item 例：$S^1$ 上の Fourier 乗数は擬微分作用素で（補題~\ref{D:lem:fmult}）、$\Pi_+f\Pi_++(1-\Pi_+)g(1-\Pi_+)$ の指数は $\wind g-\wind f$（例~\ref{D:ex:toeplitz}）。Dirac 型作用素の 0 階化のシンボルは $ic(\xi)$（例~\ref{D:ex:dirac}）。
+\end{enumerate}
+指数定理4 が引用するのは、命題~\ref{D:prop:orderred}、補題~\ref{D:lem:quant}、定理~\ref{D:thm:htpy}、系~\ref{D:cor:indsym} の主張である。
+\end{goalbox}
+
+この節でも §6 の設定と (M1)〜(M7) をそのまま使い、§\ref{D:ss:asym} の被覆のデータ $(U_i,\kappa_i,\varphi_i,\psi_i,\dots)$ を固定する。
+
+%--------------------------------------------------
+\subsection{階数の引き下げ}\label{D:ss:orderred}
+$T^*M\setminus0$ 上で $|\xi|^2=\sum_{j,k}g^{jk}(x)\eta_j\eta_k$（座標表示。$g^{jk}$ は計量の逆行列）は正の滑らかな関数なので、任意の $s\in\R$ について $|\xi|^s$ は $T^*M\setminus0$ 上の滑らかな $s$ 次斉次関数である。
+
+\begin{prop}[階数の引き下げ]\label{D:prop:orderred}
+\tP $s\in\R$ とする。$\Lambda_s\in\Psi^s_{\mathrm{cl}}(M;E,E)$ で次をみたすものがある。
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma_s(\Lambda_s)(x,\xi)=|\xi|^s\,\id_{E_x}$。とくに $\Lambda_s$ は楕円型。
+\item $\Lambda_s^*=\Lambda_s$ で、滑らかな $u\ne0$ について $(\Lambda_su,u)>0$。
+\item すべての $t\in\R$ について $\Lambda_s:H^t(M;E)\to H^{t-s}(M;E)$ は全単射で、逆も有界。$\ind\Lambda_s=0$。
+\item $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ が楕円型なら、$A\Lambda_{-m}\in\Psi^0_{\mathrm{cl}}(M;E,F)$ は楕円型で、
+\[
+\sigma_0(A\Lambda_{-m})=|\xi|^{-m}\sigma_m(A),\qquad\ind(A\Lambda_{-m})=\ind A .
+\]
+とくに $S^*M$ の上で $\sigma_0(A\Lambda_{-m})=\sigma_m(A)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\emph{構成。}(M4) の全射性により、$Q\in\Psi^{s/2}_{\mathrm{cl}}(M;E,E)$ で $\sigma_{s/2}(Q)=|\xi|^{s/2}\id_E$ となるものをとる。$P:=Q^*Q\in\Psi^s_{\mathrm{cl}}(M;E,E)$ とおくと、(M4) により $\sigma_s(P)=(|\xi|^{s/2}\id)^*(|\xi|^{s/2}\id)=|\xi|^s\id$ で、$P$ は楕円型。$P^*=Q^*Q^{**}=P$（命題~\ref{D:prop:indprop}(a) の証明で示した $Q^{**}=Q$）。定理~\ref{D:thm:fred}(a) により $V:=\Ker P\subset\Cinf(M;E)$ は有限次元。$e_1,\dots,e_d$ を $V$ の $L^2$ 正規直交基底とし、
+\[
+\Pi_0u:=\sum_{k=1}^d(u,e_k)\,e_k=\int_MK_0(\cdot,y)u(y)\,\dd\mu(y),\qquad K_0(x,y):=\sum_ke_k(x)\otimes\langle\cdot,e_k(y)\rangle
+\]
+とおく。$K_0\in\Cinf(M\times M;E\boxtimes E^*)$ なので (M1) により $\Pi_0\in\Psi^{-\infty}$。$\Lambda_s:=P+\Pi_0$ とおく。
+
+(a) (M1) により $\Pi_0\in\Psi^{s-1}_{\mathrm{cl}}=\Ker\sigma_s$ なので $\sigma_s(\Lambda_s)=\sigma_s(P)=|\xi|^s\id$。
+
+(b) $(\Pi_0u,v)=\sum_k(u,e_k)(e_k,v)=(u,\Pi_0v)$ なので $\Pi_0^*=\Pi_0$、よって $\Lambda_s^*=\Lambda_s$。滑らかな $u$ について
+\begin{equation}\label{D:eq:Lpos}
+(\Lambda_su,u)=(Q^*Qu,u)+(\Pi_0u,u)=\|Qu\|_{L^2}^2+\sum_k|(u,e_k)|^2\ge0 .
+\end{equation}
+$=0$ なら $Qu=0$ で $Pu=Q^*Qu=0$、すなわち $u\in V$。さらに $(u,e_k)=0$（すべての $k$）なので $u\in V\cap V^\perp=0$。
+
+(c) $\Lambda_s$ は楕円型なので、定理~\ref{D:thm:fred} により $\Lambda_s:H^t\to H^{t-s}$ は Fredholm で、核は滑らか。滑らかな $u$ で $\Lambda_su=0$ なら \eqref{D:eq:Lpos} と (b) により $u=0$。よって単射。$\Lambda_s^*=\Lambda_s$ なので $\Ker\Lambda_s^*=0$ で、定理~\ref{D:thm:fred}(b) により全射。有界な全単射の逆は有界（基礎4 (F2)）。$\ind\Lambda_s=0-0=0$。
+
+(d) (M1)(M4) により $A\Lambda_{-m}\in\Psi^{m-m}_{\mathrm{cl}}=\Psi^0_{\mathrm{cl}}$、$\sigma_0(A\Lambda_{-m})=\sigma_m(A)\,|\xi|^{-m}\id_E$ は可逆。命題~\ref{D:prop:indprop}(b) と (c) により $\ind(A\Lambda_{-m})=\ind A+\ind\Lambda_{-m}=\ind A$。
+\end{proof}
+$\R^n$ 上では $\Op(\jp\xi^s)$（§2 の $\Lambda^s$）がこの役割を果たし、$\Pi_0$ のような補正は要らない。閉多様体の上で $\jp\xi^s$ を局所に量子化して貼り合わせると、自己随伴性や可逆性は低階の項と平滑化作用素の分だけ崩れる。$Q^*Q$ で自己随伴かつ非負にし、有限次元の核を $\Pi_0$ で埋めたのが上の構成である。$\Lambda_s$ は一意ではないが、(d) の指数はその選び方によらない。
+
+%--------------------------------------------------
+\subsection{0 階の量子化とその連続性}\label{D:ss:quant}
+$S^*M$ 上の切断と、$T^*M\setminus0$ 上の 0 次斉次な切断は、制限と延長 $p(x,\xi):=p(x,\xi/|\xi|)$ で 1 対 1 に対応する。以下この対応で両者を同一視する（連続性も滑らかさも、$(x,\xi)\mapsto(x,\xi/|\xi|)$ が $T^*M\setminus0$ の滑らかな写像なので保たれる）。$p\in S^{(0)}(T^*M\setminus0;\Hom(\pi^*E,\pi^*F))$ を座標近傍 $U_i$ のユニタリ枠で表した行列値関数を $p_i(x,\eta)$（$x\in\kappa_i(U_i)$、$\eta\in\R^n\setminus0$、$\eta$ について 0 次斉次）と書く。
+
+\begin{defn}[局所 $C^k$ ノルム]\label{D:def:Ck}
+整数 $k\ge0$ について
+\[
+\|p\|_{(k)}:=\max_{1\le i\le I}\ \max_{|\alpha|+|\beta|\le k}\ \sup\bigl\{|\partial_x^\beta\partial_\eta^\alpha p_i(x,\eta)|:\ x\in\kappa_i(\supp\varphi_i),\ |\eta|=1\bigr\}
+\]
+とおく（$|\eta|$ は $\R^n$ の標準ノルム）。$\supp\varphi_i$ はコンパクトなので有限で、$\|p\|_{(0)}\le\|p\|_{(1)}\le\cdots$。
+\end{defn}
+
+\begin{lem}[斉次関数のセミノルム]\label{D:lem:homsemi}
+\tP $K\subset\R^n$ をコンパクト集合、$h\in\Cinf(\R^n\times(\R^n\setminus0);\Mat_{N'\times N}(\C))$ を $\eta$ について 0 次斉次で、$x\notin K$ では $h(x,\eta)=0$ とする。$[h]_k:=\max_{|\alpha|+|\beta|\le k}\sup_{x\in K,|\omega|=1}|\partial_x^\beta\partial_\eta^\alpha h(x,\omega)|$ とおく。このとき $g(x,\eta):=(1-\chi(2\eta))h(x,\eta)$（$|\eta|\le\frac12$ では $0$）は $S^0$ に入り、$|\eta|\ge1$ で 0 次斉次、各 $k$ について $|g|^{(0)}_k\le C_{k,n}[h]_k$（$C_{k,n}$ は $k,n$ と \eqref{B:eq:chi} の $\chi$ だけによる）。
+\end{lem}
+\begin{proof}
+$h(x,t\eta)=h(x,\eta)$（$t>0$）を $\eta$ で $\alpha$ 回微分すると $t^{|\alpha|}(\partial_\eta^\alpha h)(x,t\eta)=\partial_\eta^\alpha h(x,\eta)$ なので、$\partial_x^\beta\partial_\eta^\alpha h$ は $-|\alpha|$ 次斉次で、$\eta\ne0$ について
+\[
+|\partial_x^\beta\partial_\eta^\alpha h(x,\eta)|=|\eta|^{-|\alpha|}\,|\partial_x^\beta\partial_\eta^\alpha h(x,\eta/|\eta|)|\le|\eta|^{-|\alpha|}[h]_{|\alpha|+|\beta|}.
+\]
+$|\eta|\ge\frac12$ では $\jp\eta^2=1+|\eta|^2\le5|\eta|^2$ なので $|\eta|^{-1}\le\sqrt5\jp\eta^{-1}$。$\chi_2(\eta):=1-\chi(2\eta)$ の $\gamma\ne0$ 階の導関数は $\frac12\le|\eta|\le1$ に台をもち、そこで $\jp\eta\le\sqrt2$ なので $|\partial^\gamma\chi_2|\le2^{|\gamma|}\sup|\partial^\gamma\chi|\le2^{|\gamma|}\sup|\partial^\gamma\chi|\,2^{|\gamma|/2}\jp\eta^{-|\gamma|}$。Leibniz 則により
+\[
+|\partial_x^\beta\partial_\eta^\alpha g|\le\sum_{\gamma\le\alpha}\binom\alpha\gamma|\partial^\gamma\chi_2|\,|\partial_x^\beta\partial_\eta^{\alpha-\gamma}h|\le C\,[h]_{|\alpha|+|\beta|}\,\jp\eta^{-|\alpha|}
+\]
+（$g$ の台の上では $|\eta|\ge\frac12$）。$|\eta|\ge1$ では $\chi_2=1$ なので $g=h$ は 0 次斉次。
+\end{proof}
+
+\paragraph{量子化写像。}$p\in S^{(0)}(T^*M\setminus0;\Hom(\pi^*E,\pi^*F))$ に対し、
+\[
+q_i(x,\eta):=(\varphi_i\circ\kappa_i^{-1})(x)\,\bigl(1-\chi(2\eta)\bigr)\,p_i(x,\eta)\quad(x\in\kappa_i(U_i)),\qquad q_i(x,\eta):=0\quad(x\notin\kappa_i(U_i))
+\]
+とおき、
+\begin{equation}\label{D:eq:OpM}
+\Op_M(p):=\sum_{i=1}^I\kappa_i^*\Op(q_i)\kappa_{i*}\psi_i
+\end{equation}
+と定める（記号は \eqref{D:eq:transport}）。§5 の完全列の全射性の証明の構成を、0 階の場合に被覆のデータを固定して書いたものである。% REF-C: C:thm:symbexact
+
+\begin{lem}[量子化写像の性質]\label{D:lem:quant}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $p\mapsto\Op_M(p)$ は線形で、$\Op_M(p)\in\Psi^0_{\mathrm{cl}}(M;E,F)$、$\sigma_0(\Op_M(p))=p$。
+\item 各 $s\in\R$ について、整数 $k=k(s)$ と定数 $C_s$（被覆のデータと $s$ だけによる）があって、すべての $p$ について
+\[
+\|\Op_M(p)\|_{H^s(M;E)\to H^s(M;F)}\le C_s\,\|p\|_{(k)} .
+\]
+\item したがって、パラメータ空間 $Y$（距離空間）で添字づけられた $p_y$ が、各 $k$ について $\|p_y-p_{y'}\|_{(k)}\to0$（$y'\to y$）をみたせば、$y\mapsto\Op_M(p_y)\in\mathcal B(H^s(M;E),H^s(M;F))$ は作用素ノルムで連続である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 線形性は定義から明らか。$h_i:=(\varphi_i\circ\kappa_i^{-1})\,p_i$（$x\notin\kappa_i(U_i)$ では $0$）は補題~\ref{D:lem:homsemi} の仮定を $K=\kappa_i(\supp\varphi_i)$ でみたすので、$q_i\in S^0$ で、$|\eta|\ge1$ で 0 次斉次、したがって $q_i\in S^0_{\mathrm{cl}}$（展開は $q_i$ 自身の 1 項）で主シンボルは $h_i$。$x$ についての台は $\kappa_i(\supp\varphi_i)$ に入る。(M3) により $\kappa_i^*\Op(q_i)\kappa_{i*}\psi_i\in\Psi^0_{\mathrm{cl}}$ で、主シンボルは $U_i$ の上で $\psi_i\varphi_ip=\varphi_ip$（$\psi_i$ は $\supp\varphi_i$ の上で $1$）、$U_i$ の外で $0=\varphi_ip$。和をとると $\sigma_0(\Op_M(p))=\sum_i\varphi_ip=p$。
+
+(b) (M7) を $(U_i,\kappa_i)$、$\psi_i$、$K_i=\kappa_i(\supp\varphi_i)$、$m=0$ に使うと、$C_i$、$k_i$ があって $\|\kappa_i^*\Op(q_i)\kappa_{i*}\psi_i\|_{H^s\to H^s}\le C_i|q_i|^{(0)}_{k_i}$。補題~\ref{D:lem:homsemi} により $|q_i|^{(0)}_{k_i}\le C_{k_i,n}[h_i]_{k_i}$。Leibniz 則により $[h_i]_{k_i}\le C'_i\|p\|_{(k_i)}$（$C'_i$ は $\varphi_i\circ\kappa_i^{-1}$ の $k_i$ 階までの導関数の上限による）。$k:=\max_ik_i$ とすると $\|p\|_{(k_i)}\le\|p\|_{(k)}$ なので、和をとって主張を得る。
+
+(c) (a) の線形性により $\Op_M(p_y)-\Op_M(p_{y'})=\Op_M(p_y-p_{y'})$ で、(b) による。
+\end{proof}
+(c) は族の指数（指数定理5）で使う形である：シンボルがパラメータに $C^k$ ノルムで連続に依存すれば、量子化した作用素は作用素ノルムで連続に依存する。
+
+%--------------------------------------------------
+\subsection{ホモトピー不変性}\label{D:ss:htpy}
+\begin{thm}[指数のホモトピー不変性]\label{D:thm:htpy}
+\tP $m\in\R$、$A_t\in\Psi^m_{\mathrm{cl}}(M;E,F)$（$t\in[0,1]$）を楕円型とし、0 次斉次の切断 $p_t:=|\xi|^{-m}\sigma_m(A_t)$（$S^*M$ の上では $\sigma_m(A_t)$）が、各 $k$ について
+\[
+\|p_t-p_{t'}\|_{(k)}\to0\qquad(t'\to t)
+\]
+をみたすとする。このとき $\ind A_t$ は $t$ によらない。作用素 $A_t$ 自身が $t$ について連続であることは仮定しない。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：0 階への帰着。}命題~\ref{D:prop:orderred} の $\Lambda_{-m}\in\Psi^{-m}_{\mathrm{cl}}(M;E,E)$ を 1 つ固定する。$A'_t:=A_t\Lambda_{-m}\in\Psi^0_{\mathrm{cl}}(M;E,F)$ は楕円型で、$\sigma_0(A'_t)=p_t$、$\ind A'_t=\ind A_t$。
+
+\emph{第 2 段：量子化に取り替える。}$B_t:=\Op_M(p_t)$ とおく。補題~\ref{D:lem:quant}(a) により $B_t\in\Psi^0_{\mathrm{cl}}$、$\sigma_0(B_t)=p_t=\sigma_0(A'_t)$。命題~\ref{D:prop:indprop}(d) により $B_t$ は楕円型で $\ind B_t=\ind A'_t=\ind A_t$。
+
+\emph{第 3 段：ノルム連続性と安定性。}定理~\ref{D:thm:fred} を $s=0$ で使うと、各 $B_t:H^0(M;E)\to H^0(M;F)$ は Fredholm で、指数は $\ind B_t$。補題~\ref{D:lem:quant}(b)(c)（$s=0$）により $t\mapsto B_t\in\mathcal B(H^0(M;E),H^0(M;F))$ は作用素ノルムで連続。基礎4 定理 5.8(c) により $\ind B_t$ は $t$ によらない。
+\end{proof}
+
+仮定は次の場合にみたされる：各 $i$ について、$(t,x,\eta)\mapsto\partial_x^\beta\partial_\eta^\alpha p_{t,i}(x,\eta)$ がすべての $\alpha,\beta$ について $[0,1]\times\kappa_i(\supp\varphi_i)\times\{|\eta|=1\}$ の上で連続なとき（コンパクト集合の上の一様連続性）。たとえば微分作用素の族で、局所座標での係数が $t$ について（$x$ の導関数とともに）連続な場合である。基礎4 系 5.14(d) は、係数の $t$ についての一様連続性だけを仮定し、作用素 $P_t:H^k\to L^2$ 自身のノルム連続性を示して同じ結論を得た。定理~\ref{D:thm:htpy} では作用素の族の連続性は要らず、主シンボルの族の連続性だけで足りる。これが擬微分作用素を使う利点である：途中の $p_t$ が $\xi$ の多項式でなくてもよい。
+
+%--------------------------------------------------
+\subsection{連続なシンボルへの拡張}\label{D:ss:cont}
+有限次元の内積空間の線形写像 $T:V\to W$ について $|T|$ を作用素ノルム、
+\[
+\nu(T):=\min_{|v|=1}|Tv|
+\]
+とおく（単位球面はコンパクトなので最小値がある）。
+
+\begin{lem}\label{D:lem:nu}
+\tP $\dim V=\dim W$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $T$ が可逆 $\iff\nu(T)>0$。このとき $\nu(T)=|T^{-1}|^{-1}$。
+\item $|\nu(T)-\nu(T')|\le|T-T'|$。
+\item $|T'-T|<\nu(T)$ なら、$0\le\tau\le1$ のすべてについて $(1-\tau)T+\tau T'$ は可逆。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\nu(T)>0\iff T$ は単射 $\iff$ $T$ は可逆（次元が等しい）。可逆なら $w=Tv$ について $|T^{-1}w|=|v|\le\nu(T)^{-1}|Tv|=\nu(T)^{-1}|w|$ で、最小値を与える $v$ で等号。(b) $|T'v|\ge|Tv|-|T-T'||v|$ から $\nu(T')\ge\nu(T)-|T-T'|$、対称性。(c) (b) により $\nu((1-\tau)T+\tau T')\ge\nu(T)-\tau|T'-T|>0$。
+\end{proof}
+
+$S^*M$ はコンパクトである：各 $\supp\varphi_i$ の上の部分は、座標で $x\in\kappa_i(\supp\varphi_i)$、$\sum g^{jk}\eta_j\eta_k=1$ と書け、$g^{jk}$ はコンパクト集合の上で一様に正定値なので有界閉集合である。$\Hom(\pi^*E,\pi^*F)$ の\emph{連続な切断}とは、各 $U_i$ のユニタリ枠での行列表示 $q_i(x,\eta)$ が連続なものをいい、$\sup_{S^*M}|q|$ は各点の作用素ノルムの上限である。可逆な値をとる連続な切断の全体を $C(S^*M;\mathrm{Iso}(\pi^*E,\pi^*F))$ と書く。$q_0,q_1$ が\emph{ホモトピック}とは、連続な切断の族 $q_t$（$(t,\zeta)\mapsto q_t(\zeta)$ が $[0,1]\times S^*M$ 上で連続）で、すべての $t$ で可逆な値をとるものがあることをいう。その同値類の集合を $[S^*M;\mathrm{Iso}(\pi^*E,\pi^*F)]$ と書く。$q$ が可逆な連続切断なら、$\nu(q):=\min_{\zeta\in S^*M}\nu(q(\zeta))>0$（補題~\ref{D:lem:nu}(b) により $\zeta\mapsto\nu(q(\zeta))$ は連続、$S^*M$ はコンパクト）。
+
+\begin{lem}[滑らかな近似]\label{D:lem:approx}
+\tP $q$ を $S^*M$ 上の $\Hom(\pi^*E,\pi^*F)$ の連続な切断、$\varepsilon>0$ とする。滑らかな切断 $p$（$T^*M\setminus0$ 上の 0 次斉次な滑らかな切断）で $\sup_{S^*M}|p-q|<\varepsilon$ となるものがある。
+\end{lem}
+\begin{proof}
+$q$ を 0 次斉次に延ばし、$U_i$ の枠での表示を $q_i(x,\eta)$ とする。$g_i(x,\eta):=(\varphi_i\circ\kappa_i^{-1})(x)\,q_i(x,\eta)$（$x\notin\kappa_i(U_i)$ では $0$）は $\R^n\times(\R^n\setminus0)$ 上で連続である（$\varphi_i$ の台は $U_i$ のコンパクト集合）。$\vartheta\in\Cinf_c((\frac12,2))$ を $\vartheta(1)=1$ ととり、$G_i(x,\eta):=\vartheta(|\eta|)g_i(x,\eta)$（$\eta=0$ では $0$）とおくと、$G_i$ は $\R^{2n}$ 上のコンパクト台の連続関数である。$\rho\in\Cinf_c(\R^{2n})$ を $\rho\ge0$、$\int\rho=1$、$\supp\rho\subset\{|z|\le1\}$ ととり、$\rho_\delta(z):=\delta^{-2n}\rho(z/\delta)$、$G_i^\delta:=G_i*\rho_\delta$ とおく。
+
+$G_i^\delta(z)=\int G_i(w)\rho_\delta(z-w)\,\dd w$ は、$G_i$ が有界でコンパクト台、$\rho_\delta$ の導関数が有界なので、(L3) により滑らかである。行列の Hilbert--Schmidt ノルム $|\cdot|_{\mathrm{HS}}$（作用素ノルム以上）について
+\[
+\begin{aligned}
+|G_i^\delta(z)-G_i(z)|&\le|G_i^\delta(z)-G_i(z)|_{\mathrm{HS}}\le\int|G_i(z-w)-G_i(z)|_{\mathrm{HS}}\,\rho_\delta(w)\,\dd w\\
+&\le\sup_{|w|\le\delta}|G_i(z-w)-G_i(z)|_{\mathrm{HS}},
+\end{aligned}
+\]
+右辺は $G_i$ の一様連続性（コンパクト台の連続関数）により $\delta\to0$ で $z$ について一様に $0$ に近づく。$G_i^\delta$ の $x$ についての台は $\kappa_i(\supp\varphi_i)$ の $\delta$ 近傍に入るので、$\delta$ を $\kappa_i(\supp\varphi_i)$ と $\R^n\setminus\kappa_i(U_i)$ の距離より小さくとれば、$\kappa_i(U_i)$ のコンパクト集合に入る。
+
+$p_i(x,\eta):=G_i^\delta(x,\eta/|\eta|)$（$\eta\ne0$）は滑らかで 0 次斉次、$x$ についての台は $\kappa_i(U_i)$ のコンパクト集合に入るので、$U_i$ の枠でこれを表示にもつ切断を $U_i$ の外で $0$ と延ばしたもの $P_i$ は $T^*M\setminus0$ 上の滑らかな 0 次斉次の切断である。$p:=\sum_iP_i$ とおく。$|\eta|=1$ では $\vartheta(1)=1$ により $G_i=g_i$ なので、$p_i-g_i$ は 0 次斉次で $\sup_{\eta\ne0}|p_i-g_i|=\sup_{|\eta|=1}|G_i^\delta-G_i|$。ユニタリ枠では作用素ノルムが行列の作用素ノルムに一致するので、$S^*M$ の各点 $\zeta$（底点 $x$）で
+\[
+|p(\zeta)-q(\zeta)|=\Bigl|\sum_i\bigl(P_i(\zeta)-\varphi_i(x)q(\zeta)\bigr)\Bigr|\le\sum_i\sup|G_i^\delta-G_i|
+\]
+（$x\notin U_i$ なら第 $i$ 項は $0$）。$\delta$ を小さくとれば右辺は $\varepsilon$ より小さい。
+\end{proof}
+
+\begin{cor}[指数はシンボルのホモトピー類で決まる]\label{D:cor:indsym}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item 楕円型の $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$、$A'\in\Psi^{m'}_{\mathrm{cl}}(M;E,F)$（$m,m'\in\R$ は異なってよい）について、$\sigma_m(A)|_{S^*M}$ と $\sigma_{m'}(A')|_{S^*M}$ が $C(S^*M;\mathrm{Iso}(\pi^*E,\pi^*F))$ の中でホモトピックなら $\ind A=\ind A'$。
+\item 写像 $\ind:[S^*M;\mathrm{Iso}(\pi^*E,\pi^*F)]\to\Z$ で、すべての $m$ とすべての楕円型 $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ について $\ind[\sigma_m(A)|_{S^*M}]=\ind A$ となるものがただ 1 つある。各類は、ある楕円型 $A\in\Psi^0_{\mathrm{cl}}(M;E,F)$ の $\sigma_0(A)|_{S^*M}$ を含む。
+\item $q\in C(S^*M;\mathrm{Iso}(\pi^*E,\pi^*F))$、$q'\in C(S^*M;\mathrm{Iso}(\pi^*F,\pi^*G))$、$q''\in C(S^*M;\mathrm{Iso}(\pi^*E',\pi^*F'))$ について
+\[
+\begin{gathered}
+\ind[q^*]=-\ind[q],\qquad\ind[q'q]=\ind[q']+\ind[q],\\
+\ind[q\oplus q'']=\ind[q]+\ind[q''],\qquad\ind[\id_E]=0 .
+\end{gathered}
+\]
+ここで $q^*\in C(S^*M;\mathrm{Iso}(\pi^*F,\pi^*E))$ は各点の随伴である。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $p:=\sigma_m(A)|_{S^*M}$、$p':=\sigma_{m'}(A')|_{S^*M}$ は滑らかで可逆、$q_t$ を両者を結ぶホモトピーとする。
+
+\emph{第 1 段：区分的に線形な滑らかなホモトピー。}$\delta:=\min_{t,\zeta}\nu(q_t(\zeta))$ は、$(t,\zeta)\mapsto\nu(q_t(\zeta))$ が連続（補題~\ref{D:lem:nu}(b)）でコンパクト集合 $[0,1]\times S^*M$ の上で正なので、正である。$q$ は $[0,1]\times S^*M$ 上で一様連続なので、整数 $N\ge1$ を $|t-t'|\le\frac1N$ なら $\sup_\zeta|q_t(\zeta)-q_{t'}(\zeta)|<\frac\delta4$ となるようにとる。$p^{(0)}:=p$、$p^{(N)}:=p'$ とし、$0<l<N$ について補題~\ref{D:lem:approx} により滑らかな $p^{(l)}$ を $\sup|p^{(l)}-q_{l/N}|<\frac\delta4$ ととる。すると
+\[
+\sup|p^{(l+1)}-p^{(l)}|<\tfrac\delta4+\tfrac\delta4+\tfrac\delta4=\tfrac{3\delta}4,\qquad\nu(p^{(l)})\ge\nu(q_{l/N})-\tfrac\delta4\ge\tfrac{3\delta}4
+\]
+（補題~\ref{D:lem:nu}(b)。$l=0,N$ では $p^{(l)}=q_{l/N}$）。$t\in[\frac lN,\frac{l+1}N]$ について $p_t:=(l+1-Nt)p^{(l)}+(Nt-l)p^{(l+1)}$ とおく。補題~\ref{D:lem:nu}(c) により各点で $p_t$ は可逆で、$p_t$ は滑らかな 0 次斉次の切断である。$t,t'$ が同じ区間にあれば $\|p_t-p_{t'}\|_{(k)}=N|t-t'|\,\|p^{(l+1)}-p^{(l)}\|_{(k)}$ で、区間をまたぐときは分点を経由した三角不等式により、各 $k$ で $\|p_t-p_{t'}\|_{(k)}\to0$（$t'\to t$）。
+
+\emph{第 2 段：定理~\ref{D:thm:htpy} を使う。}$A_t:=\Op_M(p_t)\in\Psi^0_{\mathrm{cl}}(M;E,F)$ は、$\sigma_0(A_t)=p_t$ が $S^*M$ 上で可逆（したがって斉次性により $T^*M\setminus0$ 上で可逆）なので楕円型。定理~\ref{D:thm:htpy}（$m=0$）により $\ind A_0=\ind A_1$。一方、命題~\ref{D:prop:orderred}(d) により $\sigma_0(A\Lambda_{-m})=|\xi|^{-m}\sigma_m(A)$ は $p$ の 0 次斉次の延長で、$\sigma_0(A_0)$ に等しいので、命題~\ref{D:prop:indprop}(d) により $\ind A=\ind(A\Lambda_{-m})=\ind A_0$。同様に $\ind A'=\ind A_1$。
+
+(b) $q\in C(S^*M;\mathrm{Iso}(\pi^*E,\pi^*F))$ をとる。補題~\ref{D:lem:approx} により滑らかな $p$ で $\sup|p-q|<\nu(q)$ となるものがあり、補題~\ref{D:lem:nu}(c) により $(1-\tau)q+\tau p$（$0\le\tau\le1$）は $q$ と $p$ を結ぶホモトピーである。$\Op_M(p)\in\Psi^0_{\mathrm{cl}}$ は楕円型で $\sigma_0(\Op_M(p))|_{S^*M}=p$。よって各類は楕円型の 0 階の作用素の主シンボルを含む。$\ind[q]:=\ind\Op_M(p)$ と定めると、(a) によりこれは $p$ や代表元 $q$ のとり方によらず、すべての楕円型 $A$ について $\ind[\sigma_m(A)|_{S^*M}]=\ind A$。一意性は、各類が楕円型作用素の主シンボルを含むことから明らか。
+
+(c) ホモトピーの積・随伴・直和はホモトピーなので、各等式の両辺は類だけで決まる。(b) により $q,q',q''$ を、楕円型の 0 階の作用素 $A,A',A''$ の主シンボル（の制限）に取り替えてよい。(M4) により $A^*$、$A'A$、$A\oplus A''$ の主シンボルは $q^*$、$q'q$、$q\oplus q''$ なので、命題~\ref{D:prop:indprop}(a)(b)(c) による。$\id_E=\sigma_0(I_E)$ で $\ind I_E=0$。
+\end{proof}
+
+\begin{rem}[$\Kc(T^*M)$ へ]\label{D:rem:Kc}
+楕円型 $A$ の主シンボル $\sigma=\sigma_m(A)$ は、差の三つ組 $[\pi^*E,\pi^*F,\sigma]$（指数定理2 定義 3.23）を定める：$\pi^*E$、$\pi^*F$ は $T^*M$ 上の束で、$\sigma$ は零切断（コンパクト）の外で可逆な束写像である（$\sigma$ を $|\xi|\le1$ の上まで連続に延ばしたもの。延ばし方はホモトピーを除いて一意）。指数定理2 定理 3.25 により、その類 $[\sigma_A]\in\Kc(T^*M)$ は $S^*M$ の上の $\sigma$ のホモトピー類だけで決まる。系~\ref{D:cor:indsym}(c) の加法性と $\ind[\id]=0$ は、$\ind$ が三つ組の「直和」と「自明な三つ組を足すこと」と両立することを意味する。指数定理4 では、これを使って $\ind$ が準同型 $\inda:\Kc(T^*M)\to\Z$ を引き起こすこと（指数定理1 定理 7.6 で【文献】として引用した主張）を示し、位相的指数と比べる。この巻では $\Kc$ の議論には立ち入らない。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{円周上の例：Fourier 乗数と Toeplitz 作用素}\label{D:ss:toeplitz}
+$S^1=\R/2\pi\Z$、$\pi:\R\to S^1$ を商写像とし、密度 $\dd\theta$、自明束 $E=F=\underline{\C}$ を考える。$T^*S^1=S^1\times\R$（$\xi\,\dd\theta$ を $(\theta,\xi)$ と書く）で、$S^*S^1=S^1\times\{+1,-1\}$ は 2 つの円周の非交和である。Fourier 係数 $\hat u(k)$ は §\ref{A:ss:szego} と同じ規約（基礎4 §2.1）とする。
+
+\begin{lem}[円周上の Fourier 乗数]\label{D:lem:fmult}
+\tP $\mu\in\R$、$h\in S^\mu(\R\times\R)$ は $\xi$ だけの関数とする。$u\in\Cinf(S^1)$ について
+\[
+T_hu(\theta):=\sum_{k\in\Z}h(k)\,\hat u(k)\,e^{ik\theta}
+\]
+とおく。
+\begin{enumerate}[label=(\alph*)]
+\item $T_h:\Cinf(S^1)\to\Cinf(S^1)$ で、$T_hT_{h'}=T_{hh'}$、$(T_hu,v)=(u,T_{\bar h}v)$。
+\item $\tilde u\in\Cinf_c(\R)$ の周期化 $u(\pi(x)):=\sum_{j\in\Z}\tilde u(x+2\pi j)$ について
+\begin{equation}\label{D:eq:period}
+T_hu(\pi(x))=\sum_{j\in\Z}\bigl(\Op(h)\tilde u\bigr)(x+2\pi j).
+\end{equation}
+\item $T_h\in\Psi^\mu(S^1)$。$h\in S^\mu_{\mathrm{cl}}$ なら $T_h\in\Psi^\mu_{\mathrm{cl}}(S^1)$ で、$\sigma_\mu(T_h)(\theta,\xi)=h_\mu(\xi)$（$h_\mu$ は $h$ の主シンボルを $\xi\ne0$ に斉次に延ばしたもの）。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 基礎4 命題 2.2 により $\hat u$ は急減少で、$|h(k)|\le C\jp k^\mu$ なので $h(k)\hat u(k)$ も急減少、同命題によりその Fourier 級数は滑らかな関数に収束する。$T_hT_{h'}=T_{hh'}$ は係数ごとの積から。Parseval の等式 $(v,w)=2\pi\sum_k\hat v(k)\overline{\hat w(k)}$（基礎4 §2.1）により $(T_hu,v)=2\pi\sum_kh(k)\hat u(k)\overline{\hat v(k)}=(u,T_{\bar h}v)$。
+
+(b) $\mathcal F\tilde u\in\Sch$（定理~\ref{A:thm:fourier}）で、$h$ とその導関数は多項式で抑えられるので $h\,\mathcal F\tilde u\in\Sch$（命題~\ref{A:prop:Sbasic}）。定義~\ref{B:def:op} により $w:=\Op(h)\tilde u=\mathcal F^{-1}(h\,\mathcal F\tilde u)\in\Sch$、反転公式により $\mathcal Fw=h\,\mathcal F\tilde u$。$|w^{(l)}(x)|\le C_l\jp x^{-2}$ なので $W(x):=\sum_jw(x+2\pi j)$ はすべての導関数とともにコンパクト集合の上で一様に絶対収束し、$2\pi$ 周期の滑らかな関数を定める。項別積分により
+\[
+\hat W(k)=\frac1{2\pi}\int_0^{2\pi}\sum_jw(x+2\pi j)e^{-ikx}\,\dd x=\frac1{2\pi}\int_\R w(x)e^{-ikx}\,\dd x=\frac{h(k)\,\mathcal F\tilde u(k)}{2\pi}.
+\]
+同様に $\hat u(k)=\frac1{2\pi}\mathcal F\tilde u(k)$ なので $\hat W(k)=h(k)\hat u(k)=\widehat{T_hu}(k)$。$L^2(S^1)$ の関数は Fourier 係数で決まる（基礎4 §2.1 の Riesz--Fischer の定理）ので、連続な $W$ と $T_hu$ は等しい。
+
+(c) §5 の定義（多様体上の擬微分作用素）により、(i) 台の交わらない $\varphi,\psi\in\Cinf(S^1)$ について $\varphi T_h\psi$ が平滑化作用素であることと、(ii) 座標近傍での局所表示を示せばよい。(ii) は §5 の定理（座標変換）により、$S^1$ を覆う座標近傍の族 1 組について確かめれば十分である。% REF-C: C:def:psidoM, C:thm:coord
+命題~\ref{B:prop:kernel} を $h$（$x$ によらない）に使うと、核 $k_h(z)$ は $z\ne0$ で滑らかで、$M>\mu+l+1$ について $|z|^M|k_h^{(l)}(z)|\le C_{M,l}$、さらに $\tilde v\in\Cinf_c(\R)$、$x\notin\supp\tilde v$ なら $\Op(h)\tilde v(x)=\int k_h(x-y)\tilde v(y)\,\dd y$。とくに
+\[
+S_h(z):=\sum_{j\in\Z}k_h(z+2\pi j)\quad(z\notin2\pi\Z),\qquad S_h^0(z):=\sum_{j\ne0}k_h(z+2\pi j)\quad(|z|<2\pi)
+\]
+は、$z$ がそれぞれの定義域のコンパクト集合を動くとき $|z+2\pi j|\ge c\,(1+|j|)$（$c>0$、$j\ne0$ の項、$S_h$ では $j$ を 1 つ除いた項）なので、項別に微分した級数も一様に絶対収束し、滑らかである。$S_h$ は $2\pi$ 周期的。
+
+(i) $\varphi,\psi$ の台の $S^1$ での距離を $d_0>0$ とする。$\rho\in\Cinf_c(\R)$ を $\sum_j\rho(x+2\pi j)=1$ となるようにとる（$\rho_0\ge0$ を $[0,2\pi]$ で正となるコンパクト台の関数として $\rho:=\rho_0/\sum_j\rho_0(\cdot+2\pi j)$）。$u\in\Cinf(S^1)$ について $\tilde v(y):=\rho(y)(\psi u)(\pi(y))$ の周期化は $\psi u$ なので、\eqref{D:eq:period} により $T_h(\psi u)(\pi(x))=\sum_jw(x+2\pi j)$、$w=\Op(h)\tilde v$。$\varphi(\pi(x))\ne0$ なら $\pi(x+2\pi j)\notin\supp\psi$ なのですべての $j$ で $x+2\pi j\notin\supp\tilde v$、かつ $y\in\supp\tilde v$ で $|x+2\pi j-y|\ge d_0$。よって
+\[
+\begin{aligned}
+\varphi T_h(\psi u)(\pi(x))&=\varphi(\pi(x))\sum_j\int k_h(x+2\pi j-y)\tilde v(y)\,\dd y\\
+&=\varphi(\pi(x))\int_\R S_h(x-y)\rho(y)\psi(\pi(y))u(\pi(y))\,\dd y
+\end{aligned}
+\]
+（$\supp\rho$ はコンパクトで、$|k_h(x+2\pi j-y)|\le C(1+|j|)^{-2}$ が $y\in\supp\rho$ について一様なので、和と積分は交換できる）。$y=\theta'+2\pi l$（$\theta'\in[0,2\pi)$）と分けて $S_h$ の周期性と $\sum_l\rho(\theta'+2\pi l)=1$ を使うと
+\[
+\varphi T_h\psi u(\theta)=\int_0^{2\pi}\varphi(\theta)S_h(\theta-\theta')\psi(\theta')u(\theta')\,\dd\theta' .
+\]
+核 $\varphi(\theta)S_h(\theta-\theta')\psi(\theta')$ は、$\supp\varphi\times\supp\psi$ の近傍で $\theta-\theta'\notin2\pi\Z+(-d_0/2,d_0/2)$ なので滑らかで、その外の開集合では $0$。よって $S^1\times S^1$ 上で滑らかで、(M1) により $\varphi T_h\psi\in\Psi^{-\infty}$。
+
+(ii) 長さ $L<2\pi$ の開区間 $I\subset\R$ について $U:=\pi(I)$、$\kappa:=(\pi|_I)^{-1}$ とする。このような座標近傍 2 つで $S^1$ は覆える。$\varphi,\psi\in\Cinf_c(U)$、$\phi:=\kappa_*\varphi$、$\tilde\psi:=\kappa_*\psi\in\Cinf_c(I)$ とし、$a(x,\xi):=\phi(x)h(\xi)\in S^\mu$（$x$ についての台は $\supp\phi\subset I$）とおく。$u\in\Cinf(S^1)$ について $\tilde v:=\kappa_*(\psi u)=\tilde\psi\cdot(u\circ\pi)$ の周期化は $\psi u$ なので、\eqref{D:eq:period} により $x\in I$ で
+\[
+\varphi T_h(\psi u)(\pi(x))=\phi(x)w(x)+\phi(x)\sum_{j\ne0}w(x+2\pi j),\qquad w=\Op(h)\tilde v .
+\]
+第 1 項は $\Op(a)\tilde v(x)$、すなわち $\kappa^*\Op(a)\kappa_*\psi u$。第 2 項では $x,y\in I$ について $|x+2\pi j-y|\ge2\pi-L>0$（$j\ne0$）なので、(i) と同様に $\int_I\phi(x)S_h^0(x-y)\tilde\psi(y)u(\pi(y))\,\dd y$ に等しい。核 $\phi(x)S_h^0(x-y)\tilde\psi(y)$ は $I\times I$ 上の滑らかなコンパクト台の関数なので、$U\times U$ に移して外で $0$ と延ばせば $S^1\times S^1$ 上で滑らか。よって $\varphi T_h\psi=\kappa^*\Op(a)\kappa_*\psi+R$、$R\in\Psi^{-\infty}$。$h\in S^\mu_{\mathrm{cl}}$ なら $a\in S^\mu_{\mathrm{cl}}$。
+
+主シンボル：$\theta_0\in S^1$ を含む上の形の座標近傍 $U$ と、$\theta_0$ の近傍で $1$ となる $\varphi=\psi\in\Cinf_c(U)$ をとる。(M3)(M4) により $\sigma_\mu(\varphi T_h\psi)=\varphi\psi\,\sigma_\mu(T_h)$ は $\psi\cdot\phi h_\mu$ に等しい（座標 $x=\theta$、$\eta=\xi$）。$\theta_0$ の近傍で $\varphi=\psi=1$ なので、そこで $\sigma_\mu(T_h)=h_\mu(\xi)$。
+\end{proof}
+
+\Szego{} 射影は $\Pi_+=T_h$、$h$ は §\ref{A:ss:szego} の関数（$\xi\ge-\frac13$ で $1$、$\xi\le-\frac23$ で $0$）である。$h$ は $|\xi|\ge1$ で 0 次斉次なので $h\in S^0_{\mathrm{cl}}$（展開は $h$ 自身）で、補題~\ref{D:lem:fmult} により
+\begin{equation}\label{D:eq:sigmaPi}
+\Pi_+\in\Psi^0_{\mathrm{cl}}(S^1),\qquad\sigma_0(\Pi_+)(\theta,\xi)=\begin{cases}1&(\xi>0)\\0&(\xi<0).\end{cases}
+\end{equation}
+整数の上で $h(k)^2=h(k)=\overline{h(k)}$ なので $\Pi_+^2=\Pi_+=\Pi_+^*$ で、$\Pi_+$ は $L^2(S^1)$ の Hardy 空間 $H^2:=\{u:\hat u(k)=0\ (k<0)\}$ への直交射影（基礎4 §5.4 の $\Pi$）である。
+
+\begin{ex}[Toeplitz 作用素と指数]\label{D:ex:toeplitz}
+\tP $f,g\in\Cinf(S^1)$ とし、
+\[
+P_{f,g}:=\Pi_+f\Pi_++(1-\Pi_+)g(1-\Pi_+),\qquad P_f:=P_{f,1}=\Pi_+f\Pi_++(1-\Pi_+)
+\]
+とおく（$f$ は掛け算作用素。$(1-\Pi_+)^2=1-\Pi_+$ なので $P_{f,1}=P_f$）。
+\begin{enumerate}[label=(\arabic*)]
+\item $P_{f,g}\in\Psi^0_{\mathrm{cl}}(S^1)$ で、$\sigma_0(P_{f,g})$ は $\xi>0$ で $f(\theta)$、$\xi<0$ で $g(\theta)$。したがって $P_{f,g}$ が楕円型 $\iff$ $f,g$ がどこでも $0$ でない。
+\item $[\Pi_+,f]\in\Psi^{-1}_{\mathrm{cl}}(S^1)$ は $L^2$ 上のコンパクト作用素で、Toeplitz 作用素 $T_f:=\Pi_+f|_{H^2}$ について $T_fT_g-T_{fg}$ はコンパクトである。
+\item $f,g$ がどこでも $0$ でなければ
+\[
+\ind P_{f,g}=\wind g-\wind f,\qquad\text{とくに}\quad\ind P_f=\ind T_f=-\wind f .
+\]
+\end{enumerate}
+\end{ex}
+\begin{proof}
+(1) (M1) により掛け算 $f$ は $\Psi^0_{\mathrm{cl}}$ に入り $\sigma_0(f)=f$。(M1)(M4) と \eqref{D:eq:sigmaPi} により $P_{f,g}\in\Psi^0_{\mathrm{cl}}$ で、$\sigma_0(P_{f,g})=\sigma_0(\Pi_+)^2f+(1-\sigma_0(\Pi_+))^2g$ は $\xi>0$ で $f$、$\xi<0$ で $g$。$S^*S^1$ の 2 つの円周の上でそれぞれ $f$、$g$ なので、可逆性は $f,g$ が $0$ にならないことと同値。
+
+(2) $\sigma_0([\Pi_+,f])=\sigma_0(\Pi_+)f-f\sigma_0(\Pi_+)=0$（スカラー）なので、(M4) により $[\Pi_+,f]\in\Psi^{-1}_{\mathrm{cl}}$。(M6) により $L^2=H^0\to H^1$ 有界、(M5) により $H^1\hookrightarrow H^0$ はコンパクトなので、$L^2$ 上でコンパクト。$u\in H^2$ について $\Pi_+(1-\Pi_+)=0$ から
+\[
+(T_fT_g-T_{fg})u=\Pi_+f\Pi_+gu-\Pi_+fgu=-\Pi_+f(1-\Pi_+)gu=-[\Pi_+,f](1-\Pi_+)gu
+\]
+（最後は $f\Pi_+(1-\Pi_+)=0$）。右辺はコンパクト作用素と有界作用素の合成なのでコンパクト（基礎4 (F3)）。これは基礎4 補題 5.11 の、滑らかな $f,g$ の場合の別証明である。
+
+(3) \emph{第 1 段：単項式。}$a,b\in\Z$、$z:=e^{i\theta}$、$e_k:=e^{ik\theta}$ とする。$P:=P_{z^a,z^b}$ は
+\[
+Pe_k=\begin{cases}e_{k+a}&(k\ge0,\ k+a\ge0)\\ e_{k+b}&(k\le-1,\ k+b\le-1)\\ 0&(\text{それ以外})\end{cases}
+\]
+をみたす（$k\ge0$ なら $(1-\Pi_+)e_k=0$、$\Pi_+e_{k+a}$ は $k+a\ge0$ のとき $e_{k+a}$、そうでなければ $0$。$k\le-1$ も同様）。$e_k$ を $0$ でない値に写す $k$ たちの上で $k\mapsto$ 像の添字は単射で、像の添字の集合は $\{j\ge\max(0,a)\}\cup\{j\le\min(-1,b-1)\}$。$\{e_k\}$ は $L^2$ の直交基底（の定数倍）なので、$L^2$ 上で
+\[
+\Ker P=\operatorname{span}\{e_k:0\le k<-a\}\oplus\operatorname{span}\{e_k:-b\le k\le-1\},
+\]
+$(\operatorname{Im}P)^\perp=\operatorname{span}\{e_j:0\le j<a\}\oplus\operatorname{span}\{e_j:b\le j\le-1\}$。$x_+:=\max(0,x)$ と書くと
+\[
+\ind P=(-a)_++b_+-a_+-(-b)_+=-a+b .
+\]
+（$P$ は楕円型なので定理~\ref{D:thm:fred} により $L^2=H^0$ 上の指数は $\ind P$ に一致し、基礎4 補題 5.2(a) により $\Coker P\cong(\operatorname{Im}P)^\perp$。）
+
+\emph{第 2 段：ホモトピー。}$a:=\wind f$、$b:=\wind g$ とする。基礎4 定理 5.12 の証明の $f_t=|f|^{1-t}\exp(i\{(1-t)\phi+ta\theta\})$ は、どこでも $0$ でない連続関数の族で $f_0=f$、$f_1=z^a$ を結び、$(t,\theta)$ について連続である。$g$ についても同様に $g_t$ をとる。$S^*S^1$ 上の切断 $q_t$ を $\xi=+1$ の円周で $f_t$、$\xi=-1$ の円周で $g_t$ と定めれば、$q_t$ は $\sigma_0(P_{f,g})|_{S^*S^1}$ と $\sigma_0(P_{z^a,z^b})|_{S^*S^1}$ を結ぶ $C(S^*S^1;\mathrm{Iso}(\underline\C,\underline\C))$ の中のホモトピーである。系~\ref{D:cor:indsym}(a) と第 1 段により $\ind P_{f,g}=\ind P_{z^a,z^b}=b-a$。
+
+\emph{第 3 段：基礎4 との照合。}$L^2=H^2\oplus(H^2)^\perp$ に関して $P_f=T_f\oplus\id$ なので、$\Ker P_f=\Ker T_f\oplus0$、$\operatorname{Im}P_f=\operatorname{Im}T_f\oplus(H^2)^\perp$ で $\ind P_f=\ind T_f$。第 2 段（$g=1$、$\wind1=0$）により $\ind T_f=-\wind f$。これは基礎4 定理 5.12 と一致する。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick,blue!60!black] (0,1.2) ellipse (1.6 and 0.35);
+\draw[thick,dashed,gray] (0,0) ellipse (1.6 and 0.35);
+\draw[thick,red!60!black] (0,-1.2) ellipse (1.6 and 0.35);
+\draw[gray] (-1.6,-2.0) -- (-1.6,2.0);
+\draw[gray] (1.6,-2.0) -- (1.6,2.0);
+\draw[-{Stealth[length=2mm]}] (-2.4,-1.9) -- (-2.4,2.0) node[above,font=\small]{$\xi$};
+\node[font=\small,anchor=east] at (-2.5,1.2) {$+1$};
+\node[font=\small,anchor=east] at (-2.5,0) {$0$};
+\node[font=\small,anchor=east] at (-2.5,-1.2) {$-1$};
+\node[font=\small,anchor=west,align=left] at (2.0,1.2) {$S^1\times\{+1\}$：$\sigma_0(P_{f,g})=f$};
+\node[font=\small,anchor=west,align=left,gray!40!black] at (2.0,0) {零切断（$\sigma_0$ は定義されない）};
+\node[font=\small,anchor=west,align=left] at (2.0,-1.2) {$S^1\times\{-1\}$：$\sigma_0(P_{f,g})=g$};
+\node[font=\small,anchor=west] at (2.0,-2.0) {$\ind P_{f,g}=\wind g-\wind f$};
+\end{tikzpicture}
+\caption{$T^*S^1=S^1\times\R$ と $S^*S^1=S^1\times\{\pm1\}$。0 階のシンボルは 2 つの円周の上の関数の組 $(f,g)$ で、指数はそれぞれの回転数で決まる（例~\ref{D:ex:toeplitz}）。}\label{D:fig:SS1}
+\end{figure}
+
+例~\ref{D:ex:toeplitz} は、§\ref{A:ss:szego} の予告の証明である。シンボルの組 $(f,g)$ のホモトピー類は回転数の組 $(\wind f,\wind g)\in\Z^2$ で決まり（$f$ と $z^{\wind f}$ がホモトピックなことは第 2 段で見た）、指数はその 1 次式 $\wind g-\wind f$ である。$(f,g)=(z,z)$ は掛け算作用素 $z$（可逆）のシンボルで、確かに指数 $0$ である。
+
+%--------------------------------------------------
+\subsection{Dirac 型作用素の 0 階化}\label{D:ss:dirac}
+\begin{ex}[Dirac 型作用素]\label{D:ex:dirac}
+\tP $M$ を閉 Riemann 多様体、$E=E^+\oplus E^-$ を Clifford 加群、$D$ を Clifford 接続から作った Dirac 型作用素とする（指数定理1 定義 3.15）。$c(\xi)$ で、余ベクトル $\xi$ を計量でベクトルとみた Clifford 積を表す。
+\begin{enumerate}[label=(\arabic*)]
+\item $D^+:\Cinf(M;E^+)\to\Cinf(M;E^-)$ は $\Psi^1_{\mathrm{cl}}$ の楕円型作用素で、$\sigma_1(D^+)(x,\xi)=ic(\xi)|_{E^+_x}$。
+\item $\Lambda_{-1}\in\Psi^{-1}_{\mathrm{cl}}(M;E^+,E^+)$ を命題~\ref{D:prop:orderred} のものとすると、$D^+\Lambda_{-1}\in\Psi^0_{\mathrm{cl}}(M;E^+,E^-)$ の主シンボルは $S^*M$ の上で $ic(\xi)|_{E^+}$ で、各点でユニタリ（等長な同型）である。$\ind D^+=\ind(D^+\Lambda_{-1})=\ind[\,ic(\xi)|_{E^+}\,]$。
+\item とくに次の作用素の指数は、$S^*M$ 上のユニタリな切断のホモトピー類で決まる。
+\begin{itemize}
+\item $d+d^*:\Omega^{\mathrm{ev}}\to\Omega^{\mathrm{odd}}$（偶数次元では指数定理1 命題 3.25(b)）。主シンボルは $i(\xi\wedge-\iota_{\xi})$（$\iota_\xi$ は $\xi$ を計量でベクトルとみた内部積）で、指数は Euler 数 $\chi(M)$（基礎4 系 6.12(a)）。
+\item 符号数作用素 $d+d^*:\Omega^+\to\Omega^-$（$\dim M=4l$、指数定理1 命題 4.5）。主シンボルは同じ $i(\xi\wedge-\iota_\xi)$ の制限で、指数は符号数 $\sigma(M)$。
+\item Kähler 多様体上の $\sqrt2(\dbar_V+\dbar_V^*):\Omega^{0,\mathrm{ev}}(V)\to\Omega^{0,\mathrm{odd}}(V)$（指数定理1 命題 3.27(c)）。主シンボルは $i\sqrt2\bigl(\xi^{0,1}\wedge-\iota(\xi^{0,1})\bigr)$（$\iota(\beta)$ は $\beta\wedge$ の随伴）。
+\end{itemize}
+\end{enumerate}
+\end{ex}
+\begin{proof}
+(1) $D$ は 1 階の微分作用素なので (M1)(M4) により $D\in\Psi^1_{\mathrm{cl}}$ で、主シンボルは基礎4 の規約の主シンボルに一致し、指数定理1 命題 3.16(a) により $ic(\xi)$。$c(\xi)E^\pm\subset E^\mp$ なので $D^+=D|_{E^+}$ の主シンボルは $ic(\xi)|_{E^+}$（直和成分への制限と射影は束写像の掛け算で、(M4) の乗法性による）。Clifford 加群の条件 $c(\xi)^2=-|\xi|^2$、$c(\xi)^*=-c(\xi)$ から
+\[
+(ic(\xi))^*(ic(\xi))=c(\xi)^*c(\xi)=-c(\xi)^2=|\xi|^2 ,
+\]
+よって $\xi\ne0$ で $ic(\xi)|_{E^+}:E^+_x\to E^-_x$ は単射で、逆向きに $ic(\xi)|_{E^-}$ と合わせて $(ic(\xi))^2=|\xi|^2$ なので全単射。$D^+$ は楕円型。
+
+(2) 命題~\ref{D:prop:orderred}(d) により $\sigma_0(D^+\Lambda_{-1})=|\xi|^{-1}ic(\xi)|_{E^+}$ で、$|\xi|=1$ では $ic(\xi)|_{E^+}$。(1) の等式により $|\xi|=1$ でユニタリ。指数の等式は命題~\ref{D:prop:orderred}(d) と系~\ref{D:cor:indsym}(b)。
+
+(3) $d+d^*$ は外積代数の Clifford 加群の Dirac 型作用素で、$c(v)=v^\flat\wedge-\iota_v$（指数定理1 命題 3.25(a)(b)）。$\sigma_1(d)=i\xi\wedge$、$\sigma_1(d^*)=\sigma_1(d)^*=-i\iota_\xi$（(M4)）とも合う。符号数作用素は次数付けを $\Gamma$ に替えたもの。$\sqrt2(\dbar_V+\dbar_V^*)$ は指数定理1 命題 3.27(b)(c) の Clifford 加群 $\Lambda^{0,\bullet}\otimes V$ の Dirac 型作用素で、$c(v)=\sqrt2((v^\flat)^{0,1}\wedge-\iota((v^\flat)^{0,1}))$。指数がそれぞれ Euler 数・符号数になることは基礎4 系 6.12(a)・指数定理1 命題 4.5 による。
+\end{proof}
+(2) の切断 $ic(\xi)|_{E^+}$ は、指数定理1 定理 7.6 の後で見たシンボル類 $[\pi^*E^+,\pi^*E^-,ic(\xi)]\in\Kc(T^*M)$ の代表である。系~\ref{D:cor:indsym} により、たとえば計量や Clifford 接続を連続に動かしても（主シンボルは $c(\xi)$ を通じて連続に動き、ユニタリのまま）、指数は変わらない。
+
+\Needspace*{8\baselineskip}
+\subsection*{§7 のつまずきやすい点}
+\begin{itemize}
+\item \emph{ホモトピー不変性に要るのはシンボルの連続性。}定理~\ref{D:thm:htpy} では $A_t$ 自身の連続性は仮定しない。主シンボルの族 $p_t$ を、固定した量子化写像 $\Op_M$ で作用素に戻すと、ノルムで連続な族が得られる（補題~\ref{D:lem:quant}）。$A_t$ と $\Op_M(p_t)$ の差は $\Psi^{-1}$ でコンパクトなので、指数は同じである。
+\item \emph{$C^0$ で近いだけでは作用素ノルムは近くない。}$\|\Op_M(p)\|$ を抑えるには $p$ の高階の導関数が要る（$\R^n$ 上の問~\ref{pr:B_norm} と同じ現象）。連続なシンボルの場合は、滑らかな近似と線分によるホモトピーに取り替えてから定理~\ref{D:thm:htpy} を使った（系~\ref{D:cor:indsym}）。
+\item \emph{0 階化は可逆な $\Lambda_s$ で。}$\Lambda_{-m}$ が可逆（指数 $0$）であることが $\ind(A\Lambda_{-m})=\ind A$ の要である。局所に $\jp\xi^{-m}$ を量子化しただけの作用素は、一般に核をもちうるが、指数は $0$ なので結論は同じ（命題~\ref{D:prop:indprop}(a)(d)）。
+\item \emph{$S^*S^1$ は 2 つの円周。}$S^1$ 上のシンボルは $\xi>0$ と $\xi<0$ で独立に選べる。$\Pi_+$ の主シンボル（$\xi>0$ で $1$、$\xi<0$ で $0$）が $\xi$ の多項式にならないのはこのためで、微分作用素だけでは $\wind f\ne0$ の指数は実現できない（$S^1$ 上の 1 階の楕円型微分作用素 $aD_\theta+b$ の主シンボル $a\xi$ は、$\xi=\pm1$ で $\pm a$ なので 2 つの円周の上の回転数が等しく、指数は $0$）。
+\item \emph{ファイバー方向の回転だけでは指数は決まらない。}$T^2$ 上の $D_1+iD_2$ の 0 階化のシンボルは各ファイバーの円周を 1 回まわるが、指数は $0$ である（問~\ref{pr:D_torus}）。指数は $S^*M$ 全体の上のホモトピー類（指数定理4 では $\Kc(T^*M)$ の類）で決まる。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§7 の要点}
+\begin{itemize}
+\item $\Lambda_s=Q^*Q+\Pi_0$：$\sigma_s=|\xi|^s$、自己随伴、正、可逆。$\ind A=\ind(A\Lambda_{-m})$、$\sigma_0(A\Lambda_{-m})|_{S^*M}=\sigma_m(A)|_{S^*M}$。
+\item $\Op_M$ は線形で $\|\Op_M(p)\|_{H^s\to H^s}\le C_s\|p\|_{(k)}$。シンボルの $C^k$ 連続な族 $\Rightarrow$ 作用素ノルムで連続な族。
+\item 主シンボルの楕円性を保つホモトピーで指数は不変。連続な可逆切断にも延び、$\ind:[S^*M;\mathrm{Iso}(\pi^*E,\pi^*F)]\to\Z$ は随伴で符号を変え、積・直和で加法的。
+\item $S^1$：$\ind(\Pi_+f\Pi_++(1-\Pi_+)g(1-\Pi_+))=\wind g-\wind f$、$\ind T_f=-\wind f$。
+\item Dirac 型：$\sigma_0(D^+\Lambda_{-1})|_{S^*M}=ic(\xi)$（ユニタリ）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§7 の問題}
+\begin{probl}{★基本}{D_toep}
+$z=e^{i\theta}$ とし、例~\ref{D:ex:toeplitz} の記号を使う。
+(a) $a,b\in\Z$ について $P_{z^a,z^b}$ の核と $(\operatorname{Im}P_{z^a,z^b})^\perp$ を、$a,b$ の符号で場合分けして具体的に書き、$\ind P_{z^a,z^b}=b-a$ を確かめよ。$a=b$ のとき $P_{z^a,z^a}-z^a$ が有限階数であることを示せ。
+(b) $f=z-\frac12$、$g=2+\cos\theta$ とする。$\Ker P_{f,g}$ と $\Ker P_{f,g}^*$ を具体的に求め、$\ind P_{f,g}=-1$ を確かめよ。これは $\wind g-\wind f$ と一致するか。
+(c) どこでも $0$ でない $f,g,f',g'\in\Cinf(S^1)$ について $P_{f,g}P_{f',g'}-P_{ff',gg'}$ が $\Psi^{-1}_{\mathrm{cl}}$ に入ることを示し、命題~\ref{D:prop:indprop} から $\wind$ の加法性 $\wind(ff')=\wind f+\wind f'$ を導け。
+\end{probl}
+
+\begin{probl}{標準}{D_torus}
+$T^2=\R^2/(2\pi\Z)^2$ とし、$P:=D_1+iD_2$（$D_j=-i\partial_j$）、$e_m(x):=e^{im\cdot x}$（$m\in\Z^2$）とおく。
+(a) $Pe_m=(m_1+im_2)e_m$ を使って、$\Ker P$ と $\Ker P^*$ がともに定数関数の空間であることを示し、$\ind P=0$ を確かめよ。
+(b) $c\in\C$ について $P+c:H^1(T^2)\to L^2(T^2)$ の核と余核の次元を求め、$-c\notin\Z+i\Z$ なら同型であることを示せ。どの $c$ でも指数が $0$ であることを命題~\ref{D:prop:indprop}(d) と照合せよ。
+(c) $S^*T^2=T^2\times S^1$（平坦計量。$\xi=(\cos\phi,\sin\phi)$）の上で、$P\Lambda_{-1}$ の主シンボルは $e^{i\phi}$ で、各ファイバーの円周 $\{x\}\times S^1$ の上で回転数 $1$ をもつことを確かめよ。$P^*$ のシンボル $e^{-i\phi}$ は回転数 $-1$ である。系~\ref{D:cor:indsym}(c) と (a) から $\ind[e^{\pm i\phi}]=0$ を導き、「ファイバー方向の回転数が指数を決める」わけではないことを説明せよ。
+\end{probl}

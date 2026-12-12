@@ -1,0 +1,713 @@
+%==================================================
+% 指数定理 第3巻　担当 C：§5（座標変換と多様体上の擬微分作用素）
+%==================================================
+\setcounter{section}{4}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{座標変換と多様体上の擬微分作用素}\label{C:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 座標変換：$x$ についてコンパクトな台をもつ $a\in S^m$ の作用素を微分同相 $\kappa$ で移すと、再び $\Op(b)$、$b\in S^m$ になり、$b(\kappa(x),\eta)\equiv a(x,{}^t\kappa'(x)\eta)$（$S^{m-1}$ を法として）。$a\mapsto b$ は線形で、セミノルムで評価できる。古典的シンボルは古典的シンボルに移り、主シンボルは余接束上の関数として変換する（定理~\ref{C:thm:coord}）。証明は Kuranishi の方法：$\kappa(x)-\kappa(z)=\Phi(x,z)(x-z)$ と書いて位相を変換し、§3 の振幅の還元に帰着させる。
+\item 閉多様体 $M$ 上の $\Psi^m(M;E,F)$ を、「台の離れた切り落としで挟むと平滑化」「座標近傍の中では $\Op(a)$」で定義する（定義~\ref{C:def:psidoM}）。合成・形式的随伴で閉じ、微分作用素を含み、$\bigcap_m\Psi^m$ は滑らかな核をもつ作用素全体である（命題~\ref{C:prop:psidoMalg}、\ref{C:prop:kernelM}）。
+\item 古典的な作用素の主シンボル $\sigma_m(A)$ は $T^*M\setminus0$ 上の $m$ 次斉次の切断で、完全列 $0\to\Psi^{m-1}_{\mathrm{cl}}\to\Psi^m_{\mathrm{cl}}\to S^{(m)}\to0$ がある。全射は、局所化のデータを固定した線形な量子化 $\Op_\cD$ で与える（定理~\ref{C:thm:symbexact}）。
+\item 実数 $s$ の $H^s(M;E)$ を局所座標で定義する。データのとり方によらず、整数 $s$ では基礎4 §2.6 の空間と同じである。Rellich・Sobolev の埋め込み・双対性が成り立つ（定理~\ref{C:thm:sobM}）。
+\item $A\in\Psi^m$ は $H^s\to H^{s-m}$ 有界で、作用素ノルムは局所シンボルの有限個のセミノルムで抑えられる。平滑化作用素と負の階数の作用素はコンパクトである（定理~\ref{C:thm:bddM}、命題~\ref{C:prop:normdep}）。
+\end{enumerate}
+§6・§7 で使うのは、定義~\ref{C:def:psidoM}、命題~\ref{C:prop:psidoMalg}、\ref{C:prop:kernelM}、定義~\ref{C:def:prsymb}、定理~\ref{C:thm:symbexact}、定義~\ref{C:def:sobM}、定理~\ref{C:thm:sobM}、\ref{C:thm:bddM}、命題~\ref{C:prop:normdep} の主張である。前提は §2 の $H^s$、§3 の振幅の還元と核、§4 の合成・随伴・$H^s$ 有界性である。
+\end{goalbox}
+
+\paragraph{方針と出典。}多様体上の擬微分作用素の定義と座標不変性は Hörmander『The Analysis of Linear Partial Differential Operators III』\mbox{§18.1}\tQ、Shubin『Pseudodifferential Operators and Spectral Theory』\mbox{第I章 §4}\tQ、Grigis--Sjöstrand『Microlocal Analysis for Differential Operators』\mbox{第4章}\tQ に沿う。座標変換は Kuranishi の方法による（Kumano-go『Pseudo-Differential Operators』\mbox{第2章}\tQ）。ここでは、閉多様体上で §6・§7 と指数定理4 が使う形（局所シンボルのセミノルムによる評価、量子化の線形性）まで、すべて証明する。
+
+\paragraph{引用する事実。}§2 の (L1)〜(L6) に加えて、次を証明なしに使う\tC。
+\begin{itemize}[leftmargin=2.6em]
+\item[(L7)] 滑らかな微分同相 $\kappa:U\to V$（$U,V\subset\R^n$ は開集合）と、台が $V$ のコンパクト部分集合に入る連続関数 $f$ について $\int_Vf(y)\,\dd y=\int_Uf(\kappa(x))\,|\det\kappa'(x)|\,\dd x$。出典は Folland『Real Analysis』\mbox{第2章}である。
+\end{itemize}
+$\kappa'(x)$ は $\kappa$ の Jacobi 行列、${}^t\kappa'(x)$ はその転置である。1 の分割は基礎1 定理 2.29 を使う。
+
+\paragraph{記号。}§2〜§4 の記号（$\jp\xi$、$\dslash\xi$、$S^m$ とセミノルム $|a|^{(m)}_k$、振幅のクラス $\cA^m_l$ とセミノルム $|a|^{(m,l)}_k$、$\Opt$、切り落とし関数 $\chi$）をそのまま使う。$\R^n$ の座標の添字は番号として使い、和は明記する（§2 と同じ）。$a\in S^m$ が\emph{$x$ についてコンパクトな台をもつ}とは、コンパクト集合 $K$ があって $x\notin K$ で $a(x,\xi)=0$ となることをいい、このとき「$a$ の $x$ 台は $K$ に入る」という。$\R^n$ の開集合 $U$ 上の関数で台が $U$ のコンパクト部分集合に入るものは、$U$ の外で $0$ とおいて $\R^n$ 上の関数とみる。
+
+古典的シンボル $a\in S^m_{\mathrm{cl}}$、$a\sim\sum_ja_{m-j}$（定義~\ref{B:def:classical}）について、$\xi\ne0$ で
+\[
+\sigma_m(a)(x,\xi):=|\xi|^m\,a_m(x,\xi/|\xi|)
+\]
+とおき、$a$ の\emph{主シンボル}という。$\xi\ne0$ で $m$ 次斉次な滑らかな関数で、$|\xi|\ge1$ では $a_m$ に等しい（§4 の注意により $a_m$ の $|\xi|\ge1$ での値は $a$ だけで決まる）。
+
+\begin{lem}[古典的シンボルの各点での一意性]\label{C:lem:clpoint}
+\tP $a\in S^m_{\mathrm{cl}}$、$a\sim\sum_ja_{m-j}$ とし、$x_0\in\R^n$ ですべての $N$ について $|a(x_0,\xi)|\le C_N\jp\xi^{-N}$ とする。このとき、すべての $j$ と $|\xi|\ge1$ で $a_{m-j}(x_0,\xi)=0$。とくに $\sigma_m(a)(x_0,\cdot)=0$。
+\end{lem}
+\begin{proof}
+$J$ について帰納法で示す。$j<J$ で $a_{m-j}(x_0,\cdot)=0$（$|\xi|\ge1$）とすると、$|\xi|\ge1$ で $a_{m-J}(x_0,\xi)=a(x_0,\xi)-\bigl(a-\sum_{j\le J}a_{m-j}\bigr)(x_0,\xi)$ なので、$|a_{m-J}(x_0,\xi)|\le|a(x_0,\xi)|+C\jp\xi^{m-J-1}\le C'\jp\xi^{m-J-1}$（仮定で $N\ge J+1-m$ ととる）。$|\xi|\ge1$、$t\ge1$ で斉次性から $|a_{m-J}(x_0,\xi)|=t^{-(m-J)}|a_{m-J}(x_0,t\xi)|\le Ct^{-(m-J)}\jp{t\xi}^{m-J-1}$。$\jp{t\xi}\le\sqrt2\,t|\xi|$ と $\jp{t\xi}\ge t|\xi|$ から右辺は $C't^{-1}$ 以下で、$t\to\infty$ として $a_{m-J}(x_0,\xi)=0$。
+\end{proof}
+
+\begin{lem}[斉次になる範囲の取り替え]\label{C:lem:homR}
+\tP $R_0\ge1$、$\mu\in\R$ とし、$h\in S^\mu$ が $|\eta|\ge R_0$、$t\ge1$ で $h(y,t\eta)=t^\mu h(y,\eta)$ をみたすとする。$\eta\ne0$ で $h^{\mathrm h}(y,\eta):=(|\eta|/R_0)^\mu h(y,R_0\eta/|\eta|)$ とおくと、$h^{\mathrm h}$ は $\eta\ne0$ で $\mu$ 次斉次、$|\eta|\ge R_0$ で $h$ に等しい。$h':=(1-\chi(2\eta))h^{\mathrm h}$ は $S^\mu$ に入り、$|\eta|\ge1$ で $\mu$ 次斉次で、$h-h'\in S^{-\infty}$。
+\end{lem}
+\begin{proof}
+斉次性は定義から明らか。$|\eta|\ge R_0$ なら $t:=|\eta|/R_0\ge1$ について $h(y,\eta)=h(y,t\cdot R_0\eta/|\eta|)=t^\mu h(y,R_0\eta/|\eta|)=h^{\mathrm h}(y,\eta)$。$|\omega|=1$ で $h^{\mathrm h}(y,\omega)=R_0^{-\mu}h(y,R_0\omega)$ なので、連鎖律により $\partial_y^\beta\partial_\eta^\alpha h^{\mathrm h}(y,\omega)=R_0^{|\alpha|-\mu}(\partial_y^\beta\partial_\eta^\alpha h)(y,R_0\omega)$ は $y$ と $|\omega|=1$ について有界。例~\ref{B:ex:symbol}(c) により $h'\in S^\mu$。$h-h'$ は $S^\mu$ の元で $|\eta|\ge R_0$ で $0$ なので、例~\ref{B:ex:symbol}(d) により $S^{-\infty}$ に入る。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{座標変換}\label{C:ss:coord}
+座標変換の証明は三つの補題に分ける。第一は、作用素を「対角線の近く」と「遠く」に分けることで、遠くの部分は §3 の核の評価により滑らかな核をもつ。
+
+\begin{lem}[対角線の近くへの局所化]\label{C:lem:offdiag}
+\tP $a\in S^m$ とし、$\theta\in\Cinf_c(\R^n)$ を $0$ の近傍で $1$ となる関数とする。
+\begin{enumerate}[label=(\alph*)]
+\item $a_\theta(x,y,\xi):=\theta(x-y)a(x,\xi)$ は $\cA^m_0$ に入り、$|a_\theta|^{(m,0)}_k\le C_{\theta,k}|a|^{(m)}_k$。
+\item $k_a$ を命題~\ref{B:prop:kernel} の関数とし、$\kappa_\theta(x,w):=(1-\theta(w))k_a(x,w)$（$w=0$ では $0$）とおく。$\kappa_\theta\in\Cinf(\R^{2n})$ で、各 $\gamma,\delta,M$ について $\jp w^M|\partial_x^\gamma\partial_w^\delta\kappa_\theta(x,w)|\le C|a|^{(m)}_{M'+|\gamma|}$（$M':=\max(M,0)+\lfloor m\rfloor+|\delta|+n+1$、$C$ は $\theta,n,m,M,\gamma,\delta$ だけによる）。
+\item $u\in\Sch$ と $x\in\R^n$ について
+\[
+\Op(a)u(x)=\Opt(a_\theta)u(x)+\int\kappa_\theta(x,x-y)\,u(y)\,\dd y .
+\]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\partial_x^\gamma\partial_y^\delta$ は $\theta(x-y)$ に $\pm(\partial^{\gamma+\delta}\theta)(x-y)$（有界）として、$a$ に $\partial_x$ として作用する。Leibniz 則から明らか。
+
+(b) $\theta=1$ となる $0$ の近傍 $\{|w|<r_0\}$ をとる。$\kappa_\theta$ は $|w|<r_0$ で $0$、$w\ne0$ では命題~\ref{B:prop:kernel}(a) により滑らかなので、$\R^{2n}$ 上で滑らか。$|w|\ge r_0$ では $\jp w\le(1+r_0^{-2})^{1/2}|w|$ なので、Leibniz 則と命題~\ref{B:prop:kernel}(a)（$M'>m+|\delta'|+n$ をみたす $M'$、$\delta'\le\delta$）から評価が従う（$\partial^{\delta-\delta'}(1-\theta)$ は有界）。
+
+(c) 補題~\ref{B:lem:iterated} の最後の主張により $\Op(a)=\Opt(a)$（$a$ を $y$ によらない振幅とみる）で、$\Opt$ は振幅について線形なので、$\Opt(a)u-\Opt(a_\theta)u=\Opt(a_{1-\theta})u$、$a_{1-\theta}(x,y,\xi):=(1-\theta(x-y))a(x,\xi)\in\cA^m_0$。補題~\ref{B:lem:iterated} により
+\[
+\Opt(a_{1-\theta})u(x)=\int e^{ix\cdot\xi}w_x(\xi)\,\dslash\xi,\qquad w_x(\xi)=\int e^{-iy\cdot\xi}(1-\theta(x-y))a(x,\xi)u(y)\,\dd y,
+\]
+$|w_x(\xi)|\le C_M\jp\xi^{m-2M}$。優収束定理により右辺は $\lim_{\varepsilon\to0}\int e^{ix\cdot\xi}\chi(\varepsilon\xi)w_x(\xi)\,\dslash\xi$ に等しい。$\chi(\varepsilon\xi)a(x,\xi)u(y)$ は $(y,\xi)$ について可積分なので、Fubini により
+\[
+\int e^{ix\cdot\xi}\chi(\varepsilon\xi)w_x(\xi)\,\dslash\xi=\int(1-\theta(x-y))\,k_\varepsilon(x,x-y)\,u(y)\,\dd y,
+\]
+$k_\varepsilon$ は命題~\ref{B:prop:kernel} のもの。命題~\ref{B:prop:kernel} の証明の第 1 段・第 2 段（式~\eqref{B:eq:keps}）により、$2M''>m+n$ をみたす整数 $M''$ について $|w|\ge r_0$ で $|k_\varepsilon(x,w)|\le C r_0^{-2M''}$（$\varepsilon$ によらない）、$k_\varepsilon(x,w)\to k_a(x,w)$。被積分関数は $Cr_0^{-2M''}|u(y)|$ で抑えられるので、優収束定理により極限は $\int\kappa_\theta(x,x-y)u(y)\,\dd y$。
+\end{proof}
+
+第二の補題は、$\xi$ を $x$ に依存する線形写像で変換したときのシンボルの評価である。
+
+\begin{lem}[線形の変数変換とシンボルの評価]\label{C:lem:linsubst}
+\tP $W\subset\R^d$ を開集合、$L\subset W$ をコンパクト集合、$X\in\Cinf(W;\R^n)$、$\Phi\in\Cinf(W;GL_n(\R))$ とする。$a\in S^m$ について $g(w,\eta):=a(X(w),{}^t\Phi(w)\eta)$（$w\in W$、$\eta\in\R^n$）とおくと、すべての多重指数 $\theta$（$w$ について）、$\alpha$（$\eta$ について）で
+\[
+\sup_{w\in L}|\partial_w^\theta\partial_\eta^\alpha g(w,\eta)|\le C\,|a|^{(m)}_{|\theta|+|\alpha|}\jp\eta^{m-|\alpha|}.
+\]
+$C$ は $X$、$\Phi$、$L$、$\theta$、$\alpha$、$m$ だけによる。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：$\jp{{}^t\Phi\eta}$ と $\jp\eta$ の比較。}$c_L:=\max_{w\in L}\max(1,|\Phi(w)|,|\Phi(w)^{-1}|)$ とおく。$|{}^t\Phi\eta|\le c_L|\eta|$、$|\eta|\le c_L|{}^t\Phi\eta|$ から $\jp{{}^t\Phi\eta}\le c_L\jp\eta$、$\jp\eta\le c_L\jp{{}^t\Phi\eta}$。よってすべての実数 $s$ と $w\in L$ で $\jp{{}^t\Phi(w)\eta}^s\le c_L^{|s|}\jp\eta^s$。
+
+\emph{第 2 段：導関数の形。}$\partial_w^\theta\partial_\eta^\alpha g$ は
+\[
+c(w,\eta)\,(\partial_x^\gamma\partial_\xi^\beta a)\bigl(X(w),{}^t\Phi(w)\eta\bigr),\qquad|\gamma|+|\beta|-|\alpha|\le|\theta|,\quad|\beta|\ge|\alpha|,
+\]
+の形の項の有限和で、$c$ は $\eta$ について次数 $|\beta|-|\alpha|$ 以下の多項式（係数は $w$ の滑らかな関数で $a$ によらない）であることを、$|\theta|+|\alpha|$ についての帰納法で示す。$\theta=\alpha=0$ では明らか。$({}^t\Phi\eta)_k=\sum_j\Phi_{jk}\eta_j$ に注意する。項を $\eta_j$ で微分すると、$c$ が微分されて次数が $1$ 下がる項（$\alpha$ が $1$ 増える）と、$\sum_k\Phi_{jk}(w)\,c\,(\partial_x^\gamma\partial_\xi^{\beta+e_k}a)(\cdots)$（$\beta$ と $\alpha$ が $1$ ずつ増える）になり、条件は保たれる。$w_l$ で微分すると、$c$ が微分される項、$\sum_i\partial_lX_i\,c\,(\partial_x^{\gamma+e_i}\partial_\xi^\beta a)(\cdots)$（$\gamma$ が $1$ 増える）、$\sum_k(\partial_l({}^t\Phi)\eta)_k\,c\,(\partial_x^\gamma\partial_\xi^{\beta+e_k}a)(\cdots)$（$c$ の次数と $\beta$ が $1$ ずつ増える）になり、どれも $|\gamma|+|\beta|-|\alpha|$ の増加は高々 $1$ で $\theta$ の増加と同じである。
+
+\emph{第 3 段：評価。}$w\in L$ で $|c|\le C\jp\eta^{|\beta|-|\alpha|}$、第 1 段から $|(\partial_x^\gamma\partial_\xi^\beta a)(X,{}^t\Phi\eta)|\le|a|^{(m)}_{|\gamma|+|\beta|}\jp{{}^t\Phi\eta}^{m-|\beta|}\le c_L^{|m|+|\beta|}|a|^{(m)}_{|\gamma|+|\beta|}\jp\eta^{m-|\beta|}$。積は $C|a|^{(m)}_{|\theta|+|\alpha|}\jp\eta^{m-|\alpha|}$ 以下である（$|\gamma|+|\beta|\le|\theta|+|\alpha|$）。
+\end{proof}
+
+第三の補題は、正則化した累次積分の極限についての補題で、変数変換で切り落とし関数が $z$ に依存するようになっても極限が変わらないことを保証する。
+
+\begin{lem}[正則化した積分の極限]\label{C:lem:regiter}
+\tP $W\subset\R^n$ を開集合、$L\subset W$ をコンパクト集合、$B\in\Cinf(W;GL_n(\R))$、$\rho\in\Sch(\R^n)$、$\rho(0)=1$ とする。$G\in\Cinf(\R^n_z\times\R^n_\eta;\C^r)$ が $z\notin L$ で $0$、すべての $\gamma$ について $|\partial_z^\gamma G(z,\eta)|\le C_\gamma\jp\eta^\mu$ をみたすとする。
+\begin{enumerate}[label=(\alph*)]
+\item $V_G(\eta):=\int e^{-iz\cdot\eta}G(z,\eta)\,\dd z$ はすべての $M$ について $|V_G(\eta)|\le C_M\jp\eta^{\mu-2M}$ をみたす。
+\item $y\in\R^n$、$\varepsilon>0$ について、$I_\varepsilon:=\iint e^{i(y-z)\cdot\eta}\rho(\varepsilon B(z)\eta)\,G(z,\eta)\,\dd z\,\dslash\eta$（$z\notin L$ では被積分関数を $0$ とする）は絶対収束し、
+\[
+\lim_{\varepsilon\to0}I_\varepsilon=\int e^{iy\cdot\eta}V_G(\eta)\,\dslash\eta .
+\]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\jp\eta^{2M}e^{-iz\cdot\eta}=(1-\Delta_z)^Me^{-iz\cdot\eta}$ と、$z$ についてコンパクトな台をもつことから部分積分して（補題~\ref{B:lem:ibp}(b)）、$V_G(\eta)=\jp\eta^{-2M}\int e^{-iz\cdot\eta}(1-\Delta_z)^MG\,\dd z$。右辺の被積分関数は $C\jp\eta^\mu\mathbf 1_L(z)$ で抑えられる。
+
+(b) $c_L:=\max(1,\max_{z\in L}|B(z)^{-1}|)$ とおく。$z\in L$ で $|\eta|\le c_L|B(z)\eta|$。$h_\varepsilon(z,\eta):=\rho(\varepsilon B(z)\eta)G(z,\eta)$（$z\notin L$ では $0$）は $\R^n\times\R^n$ 上で滑らかである（$G$ は $L$ の外の開集合で $0$）。
+
+\emph{$\rho(\varepsilon B(z)\eta)$ の $z$ 微分。}連鎖律と帰納法により、$\partial_z^\gamma[\rho(\varepsilon B(z)\eta)]$（$\gamma\ne0$）は
+\[
+(\partial^\beta\rho)(\varepsilon B(z)\eta)\prod_{i=1}^{|\beta|}\bigl(\varepsilon(\partial_z^{\gamma_i}B)(z)\eta\bigr)_{k_i}\qquad(1\le|\beta|\le|\gamma|,\ \gamma_i\ne0)
+\]
+の形の項の有限和である。$z\in L$ で $|\varepsilon(\partial^{\gamma_i}B)(z)\eta|\le C\varepsilon|\eta|\le Cc_L|\zeta|$、$\zeta:=\varepsilon B(z)\eta$、なので、各項は $C\sup_\zeta|\zeta|^{|\beta|}|\partial^\beta\rho(\zeta)|<\infty$ で抑えられ（$\varepsilon,\eta,z$ によらない）、$\varepsilon\to0$ で $0$ に各点収束する（$\partial^\beta\rho$ は有界で、因子 $\varepsilon(\cdots)\eta\to0$）。$\gamma=0$ では $\rho(\varepsilon B(z)\eta)\to\rho(0)=1$。
+
+\emph{絶対収束。}$z\in L$ で $|\rho(\varepsilon B(z)\eta)|\le C_N\jp{\varepsilon B(z)\eta}^{-N}\le C_Nc_L^N\jp{\varepsilon\eta}^{-N}$ なので、被積分関数は $C\jp{\varepsilon\eta}^{-N}\jp\eta^\mu\mathbf 1_L(z)$ 以下で、$N>\mu+n$ なら可積分。
+
+\emph{極限。}Fubini と (a) と同じ部分積分により、$2M>\mu+n$ について
+\[
+I_\varepsilon=\iint e^{i(y-z)\cdot\eta}\jp\eta^{-2M}(1-\Delta_z)^Mh_\varepsilon(z,\eta)\,\dd z\,\dslash\eta .
+\]
+Leibniz 則と上の微分の評価から、$(1-\Delta_z)^Mh_\varepsilon$ は $\varepsilon$ によらない $C\jp\eta^\mu\mathbf 1_L(z)$ で抑えられ、$(1-\Delta_z)^MG$ に各点収束する。優収束定理により $I_\varepsilon\to\iint e^{i(y-z)\cdot\eta}\jp\eta^{-2M}(1-\Delta_z)^MG\,\dd z\,\dslash\eta$。Fubini と (a) の式により、これは $\int e^{iy\cdot\eta}V_G(\eta)\,\dslash\eta$ に等しい。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+\fill[blue!8] (0,0)--(0.55,0)--(5,4.45)--(5,5)--(4.45,5)--(0,0.55)--cycle;
+\draw[->] (0,0)--(5.4,0) node[right] {$x$};
+\draw[->] (0,0)--(0,5.4) node[above] {$z$};
+\draw[thick,blue!70!black] (0,0)--(5,5);
+\draw[densely dashed,blue!60!black] (0.55,0)--(5,4.45);
+\draw[densely dashed,blue!60!black] (0,0.55)--(4.45,5);
+\node[font=\small,align=left,anchor=west,fill=white,inner sep=2pt] at (5.6,4.2) {$|x-z|<\delta/2$：$\theta(x-z)a(x,\xi)$\\（Kuranishi の変換、振幅の還元）};
+\draw[gray] (5.6,4.2)--(3.6,3.75);
+\node[font=\small,align=left,anchor=west,fill=white,inner sep=2pt] at (5.6,1.3) {$|x-z|\ge\delta/4$：$(1-\theta)k_a$\\（滑らかな核、$S^{-\infty}$）};
+\draw[gray] (5.6,1.3)--(3.6,1.4);
+\end{tikzpicture}
+\caption{座標変換の証明（定理~\ref{C:thm:coord}）の分け方。対角線の近く（色の帯）では $\kappa(x)-\kappa(z)=\Phi(x,z)(x-z)$ の $\Phi$ が可逆で、$\xi={}^t\Phi\eta$ と変数変換できる。対角線から離れたところでは $\Op(a)$ の核は滑らかなので（補題~\ref{C:lem:offdiag}）、座標を変えても平滑化作用素のままである。}
+\label{C:fig:kuranishi}
+\end{figure}
+
+\begin{thm}[座標変換]\label{C:thm:coord}
+\tP $U,V\subset\R^n$ を開集合、$\kappa:U\to V$ を滑らかな微分同相、$\ell:=\kappa^{-1}$ とし、
+\[
+\Phi(x,z):=\int_0^1\kappa'\bigl(z+t(x-z)\bigr)\,\dd t\qquad(\text{線分 }[z,x]\subset U\text{ のとき})
+\]
+とおく。$\kappa(x)-\kappa(z)=\Phi(x,z)(x-z)$、$\Phi(x,x)=\kappa'(x)$ である。$K\subset U$ をコンパクト集合、$g\in\Cinf_c(U)$ とし、$a\in S^m$（$\Mat_{N'\times N}(\C)$ 値）の $x$ 台は $K$ に入るとする。$f\in\Sch(\R^n;\C^N)$ について
+\[
+T_af(y):=\Op(a)\bigl(g\cdot(f\circ\kappa)\bigr)(\ell(y))\quad(y\in V),\qquad T_af(y):=0\quad(y\notin V)
+\]
+とおく（$g\cdot(f\circ\kappa)\in\Cinf_c(U)$ を $\R^n$ 上の関数とみる。$\Op(a)(\cdots)$ は $K$ の外で $0$ なので $T_af\in\Cinf_c(\R^n)$、台は $\kappa(K)$ に入る）。
+\begin{enumerate}[label=(\alph*)]
+\item $b\in S^m$ がただ一つあって、すべての $f\in\Sch$ で $T_af=\Op(b)f$。$b$ の $x$ 台は $\kappa(K)$ に入る。
+\item $a\mapsto b$ は線形で、各 $k$ について整数 $k'$（$k,m,n$ だけによる）と定数 $C$（$\kappa,K,g,m,k$ による）があって $|b|^{(m)}_k\le C|a|^{(m)}_{k'}$。
+\item $\Omega:=\{(x,z)\in U\times U:[z,x]\subset U,\ \det\Phi(x,z)\ne0\}$ は対角線を含む開集合である。$(\ell(y),\ell(y'))\in\Omega$ について
+\[
+e(y,y',\eta):=g(\ell(y'))\,|\det\ell'(y')|\,|\det\Phi(\ell(y),\ell(y'))|\;a\bigl(\ell(y),{}^t\Phi(\ell(y),\ell(y'))\eta\bigr)
+\]
+とおき、$y\in V$ で $b_\alpha(y,\eta):=\frac1{\alpha!}\partial_\eta^\alpha D_{y'}^\alpha e(y,y',\eta)|_{y'=y}$、$y\notin V$ で $b_\alpha:=0$ とおく。$b_\alpha\in S^{m-|\alpha|}$、$x$ 台は $\kappa(K)$ に入り、各 $N\ge1$ について $b-\sum_{|\alpha|<N}b_\alpha\in S^{m-N}$、そのセミノルムは (b) と同じ形で $|a|^{(m)}_{k'}$（$k'$ は $k,m,n,N$ による）で抑えられる。とくに
+\[
+b_0(y,\eta)=g(x)\,a\bigl(x,{}^t\kappa'(x)\eta\bigr)\quad(x=\ell(y)),\qquad b-b_0\in S^{m-1}.
+\]
+\item $a\in S^m_{\mathrm{cl}}$ なら $b\in S^m_{\mathrm{cl}}$ で、$\sigma_m(b)(\kappa(x),\eta)=g(x)\,\sigma_m(a)\bigl(x,{}^t\kappa'(x)\eta\bigr)$（$x\in U$、$\eta\ne0$。$y\notin V$ では $\sigma_m(b)(y,\cdot)=0$）。
+\end{enumerate}
+\end{thm}
+主シンボルの変換則は、$x$ での余ベクトル $\xi={}^t\kappa'(x)\eta$ が $y=\kappa(x)$ での余ベクトル $\eta$ に対応する（$\sum_k\eta_k\,\dd y^k=\sum_j({}^t\kappa'(x)\eta)_j\,\dd x^j$）ということで、主シンボルが余接束上の関数として座標によらないことを意味する。$\Omega$ が開集合であることは、線分 $[z,x]$ がコンパクトで $U$ が開であることと、$\det$ の連続性による。
+\begin{proof}
+一意性は補題~\ref{B:lem:opinj} による。また、補題~\ref{B:lem:opinj} の証明は各点 $x$ ごとの議論なので、$\Op(c)f(x_0)=0$ がすべての $f\in\Sch$ で成り立てば $c(x_0,\cdot)=0$ である。$T_af$ は $\kappa(K)$ の外で $0$ なので、$b$ の $x$ 台は $\kappa(K)$ に入る。存在と評価を示す。
+
+\emph{第 1 段：$\delta$ と $\theta$ の選び方。}$\delta_1>0$ を $K_{2\delta_1}:=\{x:\operatorname{dist}(x,K)\le2\delta_1\}\subset U$ となるようにとり、$c_1:=\max_{K_{2\delta_1}}|\kappa'^{-1}|$ とおく。$\kappa'$ は $K_{2\delta_1}$ 上で一様連続なので、$0<\delta\le\delta_1$ を、$w,w'\in K_{2\delta_1}$、$|w-w'|\le\delta$ なら $|\kappa'(w)-\kappa'(w')|\le1/(2c_1)$ となるようにとる。
+\[
+\Omega_0:=\{(x,z):\operatorname{dist}(x,K)<\delta,\ |x-z|<\delta\}
+\]
+とおく。$(x,z)\in\Omega_0$ なら線分 $[z,x]$ は $K_{2\delta}\subset U$ に入り、$|\Phi(x,z)-\kappa'(x)|\le\int_0^1|\kappa'(z+t(x-z))-\kappa'(x)|\,\dd t\le1/(2c_1)$。Neumann 級数により $\Phi(x,z)$ は可逆で $|\Phi(x,z)^{-1}|\le2c_1$。とくに $\Omega_0\subset\Omega$。$\theta\in\Cinf_c(\R^n)$ を $0\le\theta\le1$、$|w|\le\delta/4$ で $1$、$|w|\ge\delta/2$ で $0$ ととる（図~\ref{C:fig:kuranishi}）。
+
+\emph{第 2 段：振幅 $c$。}$W:=\{(y,y')\in V\times V:(\ell(y),\ell(y'))\in\Omega_0\}$（開集合）の上で $c(y,y',\eta):=\theta(\ell(y)-\ell(y'))\,e(y,y',\eta)$、$W$ の外で $c:=0$ とおく。$c\ne0$ となる $(y,y')$ はコンパクト集合
+\[
+S:=\{(\kappa(x),\kappa(z)):x\in K,\ |x-z|\le\delta/2\}\subset W
+\]
+に入る（$x\notin K$ なら $a(x,\cdot)=0$）。$\R^{2n}\setminus S$ は $W$ の補集合の近傍で、そこで $c=0$ なので、$c\in\Cinf(\R^{3n})$。補題~\ref{C:lem:linsubst}（$w=(y,y')\in W$、$X(w)=\ell(y)$、$\Phi(\ell(y),\ell(y'))$、$L=S$）と Leibniz 則（$\theta(\ell(y)-\ell(y'))$、$g(\ell(y'))$、$|\det\ell'(y')|$、$|\det\Phi|$ は $W$ 上の滑らかな関数）から
+\[
+|\partial_y^\gamma\partial_{y'}^{\delta'}\partial_\eta^\alpha c(y,y',\eta)|\le C|a|^{(m)}_{|\gamma|+|\delta'|+|\alpha|}\jp\eta^{m-|\alpha|}.
+\]
+すなわち $c\in\cA^m_0$、$|c|^{(m,0)}_k\le C|a|^{(m)}_k$。
+
+\emph{第 3 段：対角線から離れた部分。}補題~\ref{C:lem:offdiag}(b) の $\kappa_\theta$ を使い、$y,y'\in V$ で
+\[
+K'(y,y'):=\kappa_\theta\bigl(\ell(y),\ell(y)-\ell(y')\bigr)\,|\det\ell'(y')|\,g(\ell(y')),
+\]
+それ以外で $K':=0$ とおく。$K'$ は $V\times V$ 上で滑らかで、台はコンパクト集合 $\kappa(K)\times\kappa(\supp g)\subset V\times V$ に入るので、$K'\in\Cinf_c(\R^{2n})$。補題~\ref{B:lem:smoothker}（$\kappa(y,w):=K'(y,y-w)$、これは $\Cinf_c(\R^{2n})$ の元）により、$r(y,\eta):=\int e^{-iw\cdot\eta}K'(y,y-w)\,\dd w$ は $S^{-\infty}$ に入り、$\Op(r)f(y)=\int K'(y,y')f(y')\,\dd y'$。$x$ 台は $\kappa(K)$ に入る。セミノルムについては、補題~\ref{B:lem:smoothker} の証明の式 $\xi^{\theta'}\partial_y^\gamma\partial_\eta^{\alpha}r=\int e^{-iw\cdot\eta}D_w^{\theta'}[(-iw)^{\alpha}\partial_y^\gamma\kappa]\,\dd w$ から、$\kappa$ の台が固定したコンパクト集合に入ることを使って、各 $\mu\in\R$、$k$ について $|r|^{(\mu)}_k\le C\max_{|\nu|\le j}\sup|\partial^\nu K'|$（$j:=2\lceil(|\mu|+k)/2\rceil+k$、$\jp\eta^{2J}=\sum_{|\theta'|\le J}c_{J,\theta'}\eta^{2\theta'}$ を使う）。$\partial^\nu K'$ は $|\nu|$ 階以下の $\kappa_\theta$ の導関数を $\ell(y)\in K$、$|\ell(y)-\ell(y')|\ge\delta/4$ で評価したもので抑えられるので、補題~\ref{C:lem:offdiag}(b) により $|r|^{(\mu)}_k\le C|a|^{(m)}_{k''}$（$k''$ は $j,m,n$ だけによる）。
+
+\emph{第 4 段：$T_af=\Opt(c)f+\Op(r)f$。}$f\in\Sch$、$y\in\R^n$ を止める。$y\notin\kappa(K)$ なら、$T_af(y)=0$、$K'(y,\cdot)=0$、$c(y,\cdot,\cdot)=0$ で、補題~\ref{B:lem:iterated} により $\Opt(c)f(y)=0$。以下 $y\in\kappa(K)$、$x:=\ell(y)\in K$ とする。$u:=g\cdot(f\circ\kappa)\in\Cinf_c(U)$ とおくと、補題~\ref{C:lem:offdiag}(c) により
+\[
+T_af(y)=\Op(a)u(x)=\Opt(a_\theta)u(x)+\int\kappa_\theta(x,x-z)u(z)\,\dd z .
+\]
+第 2 項の被積分関数の台は $\supp g$ に入るので、(L7)（$z=\ell(y')$）により $\int K'(y,y')f(y')\,\dd y'=\Op(r)f(y)$。
+
+第 1 項。補題~\ref{B:lem:iterated} により $\Opt(a_\theta)u(x)=\int e^{ix\cdot\xi}V(\xi)\,\dslash\xi$、$V(\xi)=\int e^{-iz\cdot\xi}\theta(x-z)a(x,\xi)u(z)\,\dd z$。$G(z,\xi):=\theta(x-z)a(x,\xi)u(z)$ はコンパクト集合 $L_0:=\supp g\cap\{|z-x|\le\delta/2\}$ の外で $0$ で、$|\partial_z^\gamma G|\le C\jp\xi^m$ なので、$\rho\in\Sch$、$\rho(0)=1$ を一つ固定し、補題~\ref{C:lem:regiter}（$B=I$）と Fubini を使うと
+\[
+\Opt(a_\theta)u(x)=\lim_{\varepsilon\to0}\int\theta(x-z)u(z)\Bigl[\int e^{i(x-z)\cdot\xi}\rho(\varepsilon\xi)a(x,\xi)\,\dslash\xi\Bigr]\dd z .
+\]
+$z\in L_0$ なら $(x,z)\in\Omega_0$ で $\Phi:=\Phi(x,z)$ は可逆。内側の（絶対収束する）積分で線形の変数変換 $\xi={}^t\Phi\eta$（(L6)）を行い、$(x-z)\cdot{}^t\Phi\eta=\Phi(x-z)\cdot\eta=(\kappa(x)-\kappa(z))\cdot\eta$ を使うと、内側の積分は
+\[
+|\det\Phi(x,z)|\int e^{i(\kappa(x)-\kappa(z))\cdot\eta}\rho\bigl(\varepsilon{}^t\Phi(x,z)\eta\bigr)\,a\bigl(x,{}^t\Phi(x,z)\eta\bigr)\,\dslash\eta .
+\]
+$z\in L_0$ で $|\rho(\varepsilon{}^t\Phi\eta)|\le C_N(2c_1)^N\jp{\varepsilon\eta}^{-N}$（補題~\ref{C:lem:regiter} の証明と同じ）なので、$(z,\eta)$ についての二重積分は絶対収束し、Fubini で順序を入れ替え、$\eta$ を止めて $z=\ell(y')$ と変数変換する（(L7)。被積分関数は $z$ について連続でコンパクトな台をもつ）。$u(\ell(y'))=g(\ell(y'))f(y')$ と $c$ の定義から
+\[
+\Opt(a_\theta)u(x)=\lim_{\varepsilon\to0}\iint e^{i(y-y')\cdot\eta}\rho\bigl(\varepsilon B(y')\eta\bigr)\,c(y,y',\eta)f(y')\,\dd y'\,\dslash\eta,\qquad B(y'):={}^t\Phi(x,\ell(y')).
+\]
+$B$ は開集合 $W_y:=\{y'\in V:|x-\ell(y')|<\delta\}$ 上で滑らかで可逆、$c(y,\cdot,\eta)f$ の $y'$ 台はコンパクト集合 $\kappa(L_0)\subset W_y$ に入り、第 2 段から $|\partial_{y'}^{\delta'}(c(y,y',\eta)f(y'))|\le C\jp\eta^m$。補題~\ref{C:lem:regiter}（$G(y',\eta):=c(y,y',\eta)f(y')$）と補題~\ref{B:lem:iterated} により、極限は $\Opt(c)f(y)$ に等しい。
+
+\emph{第 5 段：(a)(b)(c)。}定理~\ref{B:thm:amplitude}(b) により $\Opt(c)=\Op(p)$、$p(y,\eta)=\Os\text{-}\iint e^{-iw\cdot\zeta}c(y,y+w,\eta+\zeta)\,\dd w\,\dslash\zeta\in S^m$。$y\notin\kappa(K)$ なら $c(y,\cdot,\cdot)=0$ なので $p(y,\cdot)=0$。$b:=p+r$ とおけば第 4 段から $T_af=\Op(b)f$。定理~\ref{B:thm:amplitude}(a) と第 2 段・第 3 段から (b) が従う（$a\mapsto c$、$a\mapsto r$ はどちらも線形）。(c)：$\theta(\ell(y)-\ell(y'))=1$ は $y'=y$ の近傍で成り立つので、$\partial_\eta^\alpha D_{y'}^\alpha c|_{y'=y}=\partial_\eta^\alpha D_{y'}^\alpha e|_{y'=y}$（$y\in\kappa(K)$。それ以外では両辺 $0$）で、これは $c\in\cA^m_0$ から $S^{m-|\alpha|}$ に入る。定理~\ref{B:thm:amplitude}(c) と $r\in S^{-\infty}$（第 3 段の評価を $\mu=m-N$ で使う）から (c) の評価が従う。$b_0$ は $\Phi(x,x)=\kappa'(x)$、$\ell'(y)=\kappa'(x)^{-1}$ から $|\det\ell'(y)||\det\kappa'(x)|=1$ による。
+
+\emph{第 6 段：(d)。}$a\sim\sum_ja_{m-j}$ とし、$g_K\in\Cinf_c(U)$ を $K$ の近傍で $1$ とする。$\tilde a_{m-j}:=g_Ka_{m-j}$ とおくと $a=g_Ka$ なので $a\sim\sum_j\tilde a_{m-j}$ で、$\tilde a_{m-j}$ は $|\xi|\ge1$ で $m-j$ 次斉次、$x$ 台は $K':=\supp g_K$ に入る。(a)〜(c) を $K'$ について使い、$a\mapsto b$ を $\mathcal T$ と書く（$\mathcal T$ は線形で、$x$ 台が $K'$ に入る任意の次数のシンボルに使える）。$c':=\max_{K'}|\kappa'^{-1}|$、$R_0:=\max(1,2c')$ とおく。$x\in K'$ と、$z$ が $x$ に十分近いとき $|\Phi(x,z)^{-1}|\le2c'$ なので、$|\eta|\ge R_0$ で $|{}^t\Phi(x,z)\eta|\ge1$。したがって $\tilde a_{m-j}$ から作った (c) の関数 $e_j$ は、各 $y$ について $y'=y$ の近傍と $|\eta|\ge R_0$、$t\ge1$ で $e_j(y,y',t\eta)=t^{m-j}e_j(y,y',\eta)$ をみたす。$y'$ で微分してから $\eta$ で微分すると、$h_{j,\alpha}:=\frac1{\alpha!}\partial_\eta^\alpha D_{y'}^\alpha e_j|_{y'=y}\in S^{m-j-|\alpha|}$ は $|\eta|\ge R_0$ で $m-j-|\alpha|$ 次斉次である（$t^{|\alpha|}(\partial_\eta^\alpha\cdots)(t\eta)=t^{m-j}(\partial_\eta^\alpha\cdots)(\eta)$）。補題~\ref{C:lem:homR} の $h'_{j,\alpha}$ をとり、$H_l:=\sum_{j+|\alpha|=l}h'_{j,\alpha}$ とおく。$H_l\in S^{m-l}$ は $|\eta|\ge1$ で $m-l$ 次斉次である。$N\ge1$ について
+\[
+b=\mathcal T\Bigl(a-\sum_{j<N}\tilde a_{m-j}\Bigr)+\sum_{j<N}\mathcal T(\tilde a_{m-j}),
+\]
+第 1 項は (b)（次数 $m-N$）により $S^{m-N}$ に入り、(c)（次数 $m-j$、$N-j$ 項）により $\mathcal T(\tilde a_{m-j})-\sum_{|\alpha|<N-j}h_{j,\alpha}\in S^{m-N}$。$h_{j,\alpha}-h'_{j,\alpha}\in S^{-\infty}$ なので、$b-\sum_{l<N}H_l\in S^{m-N}$。よって $b\in S^m_{\mathrm{cl}}$ で、主シンボルは $H_0=h'_{0,0}$ の斉次化、すなわち $h_{0,0}(y,\eta)=g(x)\tilde a_m(x,{}^t\kappa'(x)\eta)$ の斉次な延長 $g(x)g_K(x)\sigma_m(a)(x,{}^t\kappa'(x)\eta)$ である。$x\in K$ なら $g_K(x)=1$。$x\notin K$ なら $a(x,\cdot)=0$ なので補題~\ref{C:lem:clpoint} により $\sigma_m(a)(x,\cdot)=0$。よって主張の式が成り立つ。
+\end{proof}
+
+\begin{rem}[Hörmander の形の展開]\label{C:rem:hormander}
+$\rho_x(z):=\kappa(z)-\kappa(x)-\kappa'(x)(z-x)$ を使うと、$b(\kappa(x),\eta)\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha a(x,{}^t\kappa'(x)\eta)\,D_z^\alpha e^{i\rho_x(z)\cdot\eta}|_{z=x}$ と書くこともできる（$g=1$ の近くで。Hörmander III 定理 18.1.17\tQ）。各項は $\eta$ の多項式 $D_z^\alpha e^{i\rho_x(z)\cdot\eta}|_{z=x}$（次数 $|\alpha|/2$ 以下）を含むので、次数の下がり方は $\lceil|\alpha|/2\rceil$ ずつである。この巻では定理~\ref{C:thm:coord}(c) の形だけを使い、この形は使わない。
+\end{rem}
+
+\begin{ex}[1 次元の 2 階微分作用素]\label{C:ex:d2}
+$n=1$、$\kappa'>0$、$a(x,\xi)=h(x)\xi^2$（$h\in\Cinf_c(U)$、$g$ は $\supp h$ の近くで $1$）とする。$T_af=[hD_x^2(f\circ\kappa)]\circ\ell$ で、連鎖律 $D_x(f\circ\kappa)=\kappa'\cdot(D_yf)\circ\kappa$ を 2 回使うと $D_x^2(f\circ\kappa)=\kappa'^2(D_y^2f)\circ\kappa-i\kappa''(D_yf)\circ\kappa$。よって
+\[
+b(y,\eta)=h(x)\bigl(\kappa'(x)^2\eta^2-i\kappa''(x)\eta\bigr)\qquad(x=\ell(y)).
+\]
+第 1 項が $b_0=h(x)({}^t\kappa'(x)\eta)^2$ で、第 2 項は (c) の $b_1$ に等しい（問~\ref{pr:C_d2}）。
+\end{ex}
+
+%--------------------------------------------------
+\subsection{多様体上の擬微分作用素}\label{C:ss:psidoM}
+以下この節を通して、$M$ は $n$ 次元の閉多様体（コンパクトで境界のない滑らかな多様体）、$E,F,G$ は $M$ 上の複素ベクトル束で階数をそれぞれ $N_E,N_F,N_G$ とする。$M$ に滑らかな正の密度 $\mu$（たとえば Riemann 計量の体積要素）を、$E,F,G$ に Hermite 計量を固定し、$L^2$ 内積を $(u,v):=\int_M\langle u,v\rangle\,\dd\mu$（第 1 引数について線形）とする（基礎4 定義 3.5 と同じ）。
+
+\paragraph{局所表示の記号。}\emph{チャート}とは、座標近傍 $\varphi:U\to\varphi(U)\subset\R^n$ と、$U$ 上の $E$、$F$（必要なら $G$）の自明化 $\tau=(\tau_E,\tau_F)$、$\tau_E:E|_U\to U\times\C^{N_E}$ の組 $(U,\varphi,\tau)$ をいう。
+\begin{itemize}[leftmargin=2em]
+\item $U$ 上の $E$ の切断 $u$ について $u_\varphi:=\tau_E\circ u\circ\varphi^{-1}:\varphi(U)\to\C^{N_E}$（台が $U$ のコンパクト部分集合に入るなら $\R^n$ 上に $0$ で延ばす）。
+\item $w:\varphi(U)\to\C^{N_E}$ について $w^\varphi:=\tau_E^{-1}(w\circ\varphi)$（$U$ 上の切断。台が $\varphi(U)$ のコンパクト部分集合に入るなら $M$ 上に $0$ で延ばす）。
+\item $U$ 上の関数 $\psi$ について $\psi_\varphi:=\psi\circ\varphi^{-1}$。
+\item 密度と計量の局所表示：$\varphi(U)$ 上の正の滑らかな関数 $m_\varphi$ と、正定値 Hermite 行列に値をとる滑らかな関数 $H_E,H_F$ を、$\int_Uf\,\dd\mu=\int f_\varphi\,m_\varphi\,\dd x$（$f$ は台が $U$ のコンパクト部分集合に入る連続関数）、$\langle w^\varphi,w'^\varphi\rangle=(w'^*H_Ew)\circ\varphi$ で定める。
+\end{itemize}
+$\psi_1,\psi_2\in\Cinf_c(U)$ と線形写像 $A:\Gamma(E)\to\Gamma(F)$ について、$A$ の\emph{局所表示}を
+\[
+A^\varphi_{\psi_1,\psi_2}f:=\bigl(\psi_1A(\psi_2f^\varphi)\bigr)_\varphi\qquad(f\in\Sch(\R^n;\C^{N_E}))
+\]
+で定める（$\psi_2f^\varphi$ は $M$ 上の滑らかな切断）。また、$q\in S^m$（$N_F\times N_E$ 行列値）の $x$ 台が $\varphi(U)$ のコンパクト部分集合 $K_q$ に入り、$g\in\Cinf_c(U)$ のとき、
+\[
+\Op_\varphi(q,g)u:=\bigl[\Op(q)\bigl((gu)_\varphi\bigr)\bigr]^\varphi\qquad(u\in\Gamma(E))
+\]
+とおく。$\Op(q)((gu)_\varphi)$ は $K_q$ の外で $0$ なので、右辺は $\varphi^{-1}(K_q)$ の外で $0$ の滑らかな切断である。
+
+\begin{defn}[平滑化作用素]\label{C:def:smoothing}
+線形写像 $R:\Gamma(E)\to\Gamma(F)$ が\emph{平滑化作用素}であるとは、$M\times M$ 上の滑らかな切断 $K$（$K(p,p')\in\Hom(E_{p'},F_p)$）があって
+\[
+Ru(p)=\int_MK(p,p')\,u(p')\,\dd\mu(p')
+\]
+となることをいう。$K$ を $R$ の\emph{核}という。核は $R$ で決まる（$\int K(p,p')u(p')\,\dd\mu(p')=0$ がすべての $u$ で成り立てば、$u$ を $p'$ の近くに集中させて $K(p,p')=0$）。
+\end{defn}
+
+\begin{defn}[多様体上の擬微分作用素]\label{C:def:psidoM}
+$m\in\R$ とする。線形写像 $A:\Gamma(E)\to\Gamma(F)$ が $m$ 階の\emph{擬微分作用素}であるとは、次の二つが成り立つことをいう。
+\begin{enumerate}[label=(\roman*)]
+\item $\psi_1,\psi_2\in\Cinf(M)$ の台が交わらなければ、$\psi_1A\psi_2$ は平滑化作用素である。
+\item すべてのチャート $(U,\varphi,\tau)$ と $\psi_1,\psi_2\in\Cinf_c(U)$ について、$a\in S^m$（$N_F\times N_E$ 行列値）があって、すべての $f\in\Sch$ で $A^\varphi_{\psi_1,\psi_2}f=\Op(a)f$。
+\end{enumerate}
+その全体を $\Psi^m(M;E,F)$ と書く。(ii) の $a$ をすべて $S^m_{\mathrm{cl}}$ にとれるとき $A$ は\emph{古典的}であるといい、その全体を $\Psi^m_{\mathrm{cl}}(M;E,F)$ と書く。$\Psi^{-\infty}(M;E,F):=\bigcap_m\Psi^m(M;E,F)$。$E=F$ のとき $\Psi^m(M;E)$ と書く。
+\end{defn}
+(ii) の $a$ は補題~\ref{B:lem:opinj} によりただ一つで、これを $A$ の（$\varphi,\tau,\psi_1,\psi_2$ についての）\emph{局所シンボル}という。$A^\varphi_{\psi_1,\psi_2}f$ は $\varphi(\supp\psi_1)$ の外で $0$ なので、補題~\ref{B:lem:opinj} の証明（各点 $x$ ごとの議論）により、$a$ の $x$ 台は $\varphi(\supp\psi_1)$ に入る。また $\psi_2f^\varphi$ は $\psi_2$ の台の近くの $f$ の値だけで決まるので、$\tilde\psi\in\Cinf_c(U)$ が $\supp\psi_2$ の近傍で $1$ なら $\Op(a)(\tilde\psi_\varphi f)=\Op(a)f$。
+
+\begin{lem}[平滑化作用素の局所シンボル]\label{C:lem:smoothloc}
+\tP $R$ を核 $K$ の平滑化作用素とする。$R\in\Psi^{-\infty}(M;E,F)$ で、$R$ は古典的である。チャート $(U,\varphi,\tau)$ と $\psi_1,\psi_2\in\Cinf_c(U)$ について、局所シンボル $r$ は
+\[
+r(x,\eta)=\int e^{-iw\cdot\eta}\kappa(x,x-w)\,\dd w,\qquad\kappa(x,y):=(\psi_1)_\varphi(x)\,\tau_F K(\varphi^{-1}x,\varphi^{-1}y)\tau_E^{-1}\,(\psi_2)_\varphi(y)\,m_\varphi(y)
+\]
+で（$\kappa\in\Cinf_c(\R^{2n})$）、各 $\mu\in\R$、$k$ について $|r|^{(\mu)}_k\le C\max_{|\nu|\le j}\sup|\partial^\nu\kappa|$（$j:=2\lceil(|\mu|+k)/2\rceil+k$、$C$ は $\supp\kappa$ を含む固定したコンパクト集合と $\mu,k,n$ だけによる）。
+\end{lem}
+\begin{proof}
+(i)：$\psi_1R\psi_2$ の核は $\psi_1(p)K(p,p')\psi_2(p')$ で滑らか。(ii)：$f\in\Sch$ について $R^\varphi_{\psi_1,\psi_2}f(x)=\int\kappa(x,y)f(y)\,\dd y$（局所表示の定義と $m_\varphi$ の定義）。$\kappa(x,x-w)$ は $(x,w)$ について $\Cinf_c$ なので、補題~\ref{B:lem:smoothker} により $r\in S^{-\infty}\subset S^m_{\mathrm{cl}}$ で $\Op(r)f=R^\varphi_{\psi_1,\psi_2}f$。セミノルムの評価は、定理~\ref{C:thm:coord} の証明の第 3 段と同じく補題~\ref{B:lem:smoothker} の証明の式による。
+\end{proof}
+
+次の補題が、定義~\ref{C:def:psidoM} がチャートの取り替えと整合することの核心である。
+
+\begin{lem}[チャートの取り替え]\label{C:lem:chartchange}
+\tP $(U,\varphi,\tau)$、$(U',\varphi',\tau')$ をチャートとし、$\kappa:=\varphi'\circ\varphi^{-1}:\varphi(U\cap U')\to\varphi'(U\cap U')$、$\ell:=\kappa^{-1}$、$G_E(x):=\tau'_E\tau_E^{-1}$、$G_F(x):=\tau'_F\tau_F^{-1}$（点 $\varphi^{-1}(x)$ での値で、可逆行列に値をとる $x\in\varphi(U\cap U')$ の滑らかな関数）とおく。$K\subset U\cap U'$ をコンパクト集合、$q\in S^m$ の $x$ 台は $\varphi(K)$ に入り、$g\in\Cinf_c(U\cap U')$ とする。このとき $q'\in S^m$ があって、$x$ 台は $\varphi'(K)$ に入り、
+\[
+\Op_\varphi(q,g)=\Op_{\varphi'}(q',g).
+\]
+以下の証明で構成する $q\mapsto q'$ は線形で、各 $k$ について $|q'|^{(m)}_k\le C|q|^{(m)}_{k'}$（$k'$ は $k,m,n$ だけ、$C$ はチャート、$K$、$g$、$m$、$k$ による）。$y=\kappa(x)$ と書くと $q'(y,\eta)-G_F(x)q(x,{}^t\kappa'(x)\eta)G_E(x)^{-1}$（$y\notin\varphi'(K)$ では $q'$ と同じく $0$ とする）は $S^{m-1}$ に入る。$q\in S^m_{\mathrm{cl}}$ なら $q'\in S^m_{\mathrm{cl}}$ で
+\[
+\sigma_m(q')(\kappa(x),\eta)=G_F(x)\,\sigma_m(q)\bigl(x,{}^t\kappa'(x)\eta\bigr)\,G_E(x)^{-1}\qquad(x\in\varphi(U\cap U'),\ \eta\ne0).
+\]
+\end{lem}
+\begin{proof}
+$U_0:=\varphi(U\cap U')$、$V_0:=\varphi'(U\cap U')$ とおく。$g_1\in\Cinf_c(U_0)$ を $\varphi(K\cup\supp g)$ の近傍で $1$ となるスカラー関数、$\tilde G\in\Cinf_c(U_0;\Mat_{N_E}(\C))$ を $\varphi(\supp g)$ の近傍で $G_E^{-1}$ に等しい関数、$\tilde G'\in\Cinf_c(V_0;\Mat_{N_F}(\C))$ を $\varphi'(K)$ の近傍で $G_F\circ\ell$ に等しい関数とする。
+
+$u\in\Gamma(E)$ とし、$v:=(gu)_{\varphi'}\in\Cinf_c(V_0)$ とおく。$x\in U_0$ で $u_\varphi(x)=G_E(x)^{-1}u_{\varphi'}(\kappa(x))$ なので、$(gu)_\varphi=\tilde G\cdot(v\circ\kappa)=\tilde G\cdot g_1\cdot(v\circ\kappa)$。定理~\ref{B:thm:comp}(b) により $\Op(q)(\tilde G w)=\Op(q\#\tilde G)w$（$w\in\Sch$。$\tilde G$ は $\xi$ によらない $S^0$ の元）で、$q\#\tilde G$ の $x$ 台は $q$ の $x$ 台に入る（定理~\ref{B:thm:comp} の積分表示）。定理~\ref{C:thm:coord} を $\kappa:U_0\to V_0$、$a:=q\#\tilde G$、コンパクト集合 $\varphi(K)$、$g_1$ に使って $b\in S^m$ を得る。$v\in\Cinf_c\subset\Sch$ なので、$y=\kappa(x)\in V_0$ で
+\[
+\Op(q)\bigl((gu)_\varphi\bigr)(x)=\Op(q\#\tilde G)\bigl(g_1\cdot(v\circ\kappa)\bigr)(\ell(y))=\Op(b)v(y).
+\]
+$\Op_\varphi(q,g)u$ は $K$ の外で $0$ で、$K$ 上の点 $p=\varphi'^{-1}(y)$ で $\tau'_F=G_F\tau_F$ なので、$(\Op_\varphi(q,g)u)_{\varphi'}(y)=G_F(\ell(y))\Op(b)v(y)=\Op(q')v(y)$、$q':=\tilde G'b$（$b$ の $x$ 台は $\varphi'(K)$ に入る）。よって $\Op_\varphi(q,g)u=[\Op(q')((gu)_{\varphi'})]^{\varphi'}=\Op_{\varphi'}(q',g)u$。
+
+セミノルムの評価は、定理~\ref{B:thm:comp}(a)（$\tilde G$ は固定）、定理~\ref{C:thm:coord}(b)、$\tilde G'$ を掛けること（補題~\ref{B:lem:symbolalg}(b)）による。$S^{m-1}$ の主張：定理~\ref{B:thm:comp}(c) により $q\#\tilde G-q\tilde G\in S^{m-1}$。定理~\ref{C:thm:coord}(c) により $b(y,\eta)-g_1(x)(q\#\tilde G)(x,{}^t\kappa'(x)\eta)\in S^{m-1}$。補題~\ref{C:lem:linsubst}（$X=\ell$、$\Phi={}^t\kappa'\circ\ell$、$L=\varphi'(K)$。$x$ 台がコンパクトなので $\sup_{y\in L}$ の評価で十分）により、$x$ 台が $\varphi(K)$ に入る $S^{m-1}$ の元 $c$ について $c(\ell(y),{}^t\kappa'(\ell(y))\eta)$ は $S^{m-1}$ に入る。$x\in\varphi(K)$ では $g_1=1$、$\tilde G=G_E^{-1}$、$\tilde G'(y)=G_F(x)$ なので主張が従う。古典的な場合：$\tilde G\in S^0_{\mathrm{cl}}$（$\xi$ によらない関数は $0$ 次斉次）なので、系~\ref{B:cor:classical}(b) により $q\#\tilde G\in S^m_{\mathrm{cl}}$、主シンボルは $\sigma_m(q)\tilde G$。定理~\ref{C:thm:coord}(d) により $b\in S^m_{\mathrm{cl}}$ で $\sigma_m(b)(\kappa(x),\eta)=g_1(x)\sigma_m(q)(x,{}^t\kappa'\eta)\tilde G(x)$。$x\notin\varphi(K)$ では補題~\ref{C:lem:clpoint} により両辺が $0$、$x\in\varphi(K)$ では $g_1=1$、$\tilde G=G_E^{-1}$。左から $\tilde G'$ を掛けても古典的なままで、主シンボルに $G_F$ が掛かる。
+\end{proof}
+
+\begin{prop}[局所的な作用素]\label{C:prop:localop}
+\tP チャート $(U,\varphi,\tau)$、$x$ 台が $\varphi(U)$ のコンパクト部分集合 $K_q$ に入る $q\in S^m$、$g\in\Cinf_c(U)$ について、$\Op_\varphi(q,g)\in\Psi^m(M;E,F)$。$q\in S^m_{\mathrm{cl}}$ なら $\Op_\varphi(q,g)\in\Psi^m_{\mathrm{cl}}$。さらに、別のチャート $(U',\varphi',\tau')$ と $\psi_1,\psi_2\in\Cinf_c(U')$ についての局所シンボル $a$ は $q$ について線形で、$|a|^{(m)}_k\le C|q|^{(m)}_{k'}$（$k'$ は $k,m,n$ だけ、$C$ は $K_q$、$g$、チャート、$\psi_1,\psi_2$ による）。(i) の平滑化作用素 $\psi_1\Op_\varphi(q,g)\psi_2$ の核 $L$ も $q$ について線形で、$\max_{|\nu|\le j}\sup|\partial^\nu L_{\mathrm{loc}}|\le C|q|^{(m)}_{j'}$（$L_{\mathrm{loc}}$ は $U\times U$ 上の局所表示、$j'$ は $j,m,n$ による）。
+\end{prop}
+\begin{proof}
+$A:=\Op_\varphi(q,g)$、$K:=\varphi^{-1}(K_q)$ とおく。$Au$ は $K$ の外で $0$ で、$gu$ だけによる。
+
+(i) $\psi_1,\psi_2\in\Cinf(M)$ の台が交わらないとする。$\psi_1Au=[(\psi_1)_\varphi\Op(q)((g\psi_2u)_\varphi)]^\varphi$。$\lambda\in\Cinf_c(\varphi(U))$ を $K_q$ の近傍で $1$ とすると、$(\psi_1)_\varphi\lambda$ と $(g\psi_2)_\varphi$ は $\Cinf_c(\R^n)$ の元で台が交わらない（したがって台の距離は正）。系~\ref{B:cor:disjoint} により、核 $k(x,y):=(\psi_1)_\varphi(x)\lambda(x)k_q(x,x-y)(g\psi_2)_\varphi(y)$ は $\Cinf_c(\R^{2n})$ の元で（台は $K_q\times\varphi(\supp g)$ に入る）、$\psi_1Au(p)=\tau_F^{-1}\int k(\varphi(p),y)u_\varphi(y)\,\dd y$。したがって $\psi_1A\psi_2$ は核
+\[
+L(p,p'):=\tau_F^{-1}k(\varphi(p),\varphi(p'))\,\tau_E(p')\,m_\varphi(\varphi(p'))^{-1}\qquad(p,p'\in U),\qquad L:=0\ \ (\text{それ以外})
+\]
+の平滑化作用素である（$L$ は $U\times U$ のコンパクト部分集合の外で $0$ なので $M\times M$ 上で滑らか）。$k$ の導関数は、命題~\ref{B:prop:kernel}(a) により $|q|^{(m)}_{j'}$ で抑えられる（$|x-y|$ は台の距離以上）。
+
+(ii) $(U',\varphi',\tau')$ と $\psi_1,\psi_2\in\Cinf_c(U')$ をとる。$K_1:=\supp\psi_1\cap K$、$K_2:=\supp\psi_2\cap\supp g$ は $U\cap U'$ のコンパクト部分集合である。$\lambda_i\in\Cinf_c(U\cap U')$ を $K_i$ の近傍で $1$ とする。$\psi_1(1-\lambda_1)$ は $K$ 上で $0$、$g(1-\lambda_2)\psi_2=0$ なので、
+\[
+\psi_1A\psi_2=\psi_1\lambda_1A\lambda_2\psi_2=\Op_\varphi(q'',g''),\qquad q'':=(\psi_1\lambda_1)_\varphi\,q,\quad g'':=g\lambda_2\psi_2\in\Cinf_c(U\cap U'),
+\]
+$q''$ の $x$ 台は $\varphi(K_1)$ に入る。補題~\ref{C:lem:chartchange} により $\psi_1A\psi_2=\Op_{\varphi'}(q',g'')$、$q'\in S^m$。$f\in\Sch$ について $(\psi_1A(\psi_2f^{\varphi'}))_{\varphi'}=(\Op_{\varphi'}(q',g'')f^{\varphi'})_{\varphi'}=\Op(q')(g''_{\varphi'}f)=\Op(q'\#g''_{\varphi'})f$（定理~\ref{B:thm:comp}(b)）。よって局所シンボルは $a=q'\#g''_{\varphi'}\in S^m$ で、評価は補題~\ref{C:lem:chartchange}、定理~\ref{B:thm:comp}(a)、補題~\ref{B:lem:symbolalg}(b) による。$q$ が古典的なら補題~\ref{C:lem:chartchange} と系~\ref{B:cor:classical}(b) により $a$ も古典的。
+\end{proof}
+
+\begin{lem}[滑らかな核との交換]\label{C:lem:opker}
+\tP $q\in S^m$、$\kappa\in\Cinf_c(\R^n_x\times\R^n_y;\C^N)$、$f\in\Cinf_c(\R^n_y)$ とする。$F(x):=\int\kappa(x,y)f(y)\,\dd y$ について
+\[
+\Op(q)F(x)=\int\bigl[\Op(q)\kappa(\cdot,y)\bigr](x)\,f(y)\,\dd y,
+\]
+で、$(x,y)\mapsto[\Op(q)\kappa(\cdot,y)](x)$ は $\R^{2n}$ 上で滑らかである。
+\end{lem}
+\begin{proof}
+$\hat\kappa(\xi,y):=\int e^{-ix\cdot\xi}\kappa(x,y)\,\dd x$ とおくと、部分積分により各 $N,\beta$ について $|\partial_y^\beta\hat\kappa(\xi,y)|\le C_{N,\beta}\jp\xi^{-N}$ で、$\hat\kappa(\cdot,y)=0$（$y$ が $\kappa$ の $y$ 台の外のとき）。Fubini により $\hat F(\xi)=\int\hat\kappa(\xi,y)f(y)\,\dd y$。$\Op(q)F(x)=\int e^{ix\cdot\xi}q(x,\xi)\hat F(\xi)\,\dslash\xi$ で、$|q(x,\xi)\hat\kappa(\xi,y)f(y)|\le C\jp\xi^{m-N}|f(y)|$ は $(\xi,y)$ について可積分なので、Fubini により主張の等式が成り立つ。$[\Op(q)\kappa(\cdot,y)](x)=\int e^{ix\cdot\xi}q(x,\xi)\hat\kappa(\xi,y)\,\dslash\xi$ は、$(x,y)$ について何回微分しても被積分関数が $C\jp\xi^{m+|\gamma|-N}$ で抑えられるので、積分記号下の微分（(L3)）により滑らか。
+\end{proof}
+
+\begin{lem}[形式的随伴の局所表示]\label{C:lem:localadj}
+\tP $(U,\varphi,\tau)$、$q$、$K_q$、$g$ を命題~\ref{C:prop:localop} のとおりとし、$\tilde\chi\in\Cinf_c(U)$ を $\varphi^{-1}(K_q)$ の近傍で $1$、$\lambda\in\Cinf_c(\varphi(U))$ を $\varphi(\supp\tilde\chi)$ の近傍で $1$ とする。
+\[
+q^\sharp:=g_\varphi\,m_\varphi^{-1}H_E^{-1}\cdot\bigl(q^*\#(\lambda m_\varphi H_F)\bigr)
+\]
+（$q^*$ は定理~\ref{B:thm:adj} の随伴シンボル、$g_\varphi m_\varphi^{-1}H_E^{-1}$ は $\Cinf_c(\varphi(U))$ の元）とおくと、$q^\sharp\in S^m$、$x$ 台は $\varphi(\supp g)$ に入り、すべての $u\in\Gamma(E)$、$v\in\Gamma(F)$ で
+\[
+(\Op_\varphi(q,g)u,v)=(u,\Op_\varphi(q^\sharp,\tilde\chi)v).
+\]
+$q\mapsto q^\sharp$ は線形で $|q^\sharp|^{(m)}_k\le C|q|^{(m)}_{k'}$。$q\in S^m_{\mathrm{cl}}$ なら $q^\sharp\in S^m_{\mathrm{cl}}$ で $\sigma_m(q^\sharp)=g_\varphi H_E^{-1}\sigma_m(q)^\dagger H_F$（$\dagger$ は行列の共役転置）。
+\end{lem}
+\begin{proof}
+$w:=\Op(q)((gu)_\varphi)$ は $K_q$ の外で $0$ で、$K_q$ 上 $\tilde\chi_\varphi=\lambda=1$。局所表示の定義から
+\[
+(\Op_\varphi(q,g)u,v)=\int\bigl((\tilde\chi v)_\varphi\bigr)^*H_Fw\,m_\varphi\,\dd x=\bigl(w,\lambda m_\varphi H_F(\tilde\chi v)_\varphi\bigr)_{L^2(\R^n)}.
+\]
+$(gu)_\varphi$、$\lambda m_\varphi H_F(\tilde\chi v)_\varphi$ は $\Cinf_c$ の元なので、定理~\ref{B:thm:adj}(a) と定理~\ref{B:thm:comp}(b) により、これは $((gu)_\varphi,\Op(q^*\#(\lambda m_\varphi H_F))(\tilde\chi v)_\varphi)_{L^2(\R^n)}$ に等しい。$z:=g_\varphi\Op(q^*\#(\lambda m_\varphi H_F))(\tilde\chi v)_\varphi$ とおくと、$z\in\Cinf_c(\varphi(U))$ で、$((gu)_\varphi,\ \cdot\ )$ の右側を $u_\varphi$ と $z$ の内積に書き直し、$\int(m_\varphi^{-1}H_E^{-1}z)^*H_Eu_\varphi\,m_\varphi\,\dd x=\int z^*u_\varphi\,\dd x$ を使うと、$(u,(m_\varphi^{-1}H_E^{-1}z)^\varphi)=(u,\Op_\varphi(q^\sharp,\tilde\chi)v)$。評価は定理~\ref{B:thm:adj}(a)、定理~\ref{B:thm:comp}(a)、補題~\ref{B:lem:symbolalg}(b) による。古典的な場合は系~\ref{B:cor:classical}(b)(c) による（主シンボル $g_\varphi m_\varphi^{-1}H_E^{-1}\sigma_m(q)^\dagger\lambda m_\varphi H_F$ で、$\sigma_m(q)$ は $K_q$ の外で $0$（補題~\ref{C:lem:clpoint}）、$K_q$ 上 $\lambda=1$）。
+\end{proof}
+
+\begin{prop}[構造]\label{C:prop:structure}
+\tP \emph{局所化のデータ} $\cD=(U_a,\varphi_a,\tau_a,\rho_a,\chi_a)_{a=1}^{A_0}$ とは、$M$ を覆う有限個のチャート $(U_a,\varphi_a,\tau_a)$、$\supp\rho_a\subset U_a$ となる 1 の分割 $(\rho_a)$（基礎1 定理 2.29）、$\supp\rho_a$ の近傍で $1$ となる $\chi_a\in\Cinf_c(U_a)$ の組をいう。$A\in\Psi^m(M;E,F)$ について、$q_a$ を $A^{\varphi_a}_{\chi_a,\rho_a}$ の局所シンボルとすると
+\[
+A=\sum_a\Op_{\varphi_a}(q_a,\chi_a)+R_A,\qquad R_A:=\sum_a(1-\chi_a)A\rho_a\ \text{は平滑化作用素}.
+\]
+逆に、$x$ 台が $\varphi_a(U_a)$ のコンパクト部分集合に入る $q_a\in S^m$、$g_a\in\Cinf_c(U_a)$、平滑化作用素 $R$ について $\sum_a\Op_{\varphi_a}(q_a,g_a)+R\in\Psi^m$。古典的な場合も同様である。
+\end{prop}
+\begin{proof}
+$A=\sum_aA\rho_a=\sum_a\chi_aA\rho_a+\sum_a(1-\chi_a)A\rho_a$。$\supp(1-\chi_a)$ と $\supp\rho_a$ は交わらないので、第 2 の和は定義~\ref{C:def:psidoM}(i) により平滑化作用素。$u\in\Gamma(E)$ について、$\chi_a$ は $\supp\rho_a$ の近傍で $1$ なので $\rho_au=\rho_a((\chi_au)_{\varphi_a})^{\varphi_a}$、よって $\chi_aA\rho_au=[A^{\varphi_a}_{\chi_a,\rho_a}(\chi_au)_{\varphi_a}]^{\varphi_a}=\Op_{\varphi_a}(q_a,\chi_a)u$。$q_a$ の $x$ 台は $\varphi_a(\supp\chi_a)$ に入る。逆は命題~\ref{C:prop:localop} と補題~\ref{C:lem:smoothloc} と、$\Psi^m$ が線形空間であること（定義から明らか）による。
+\end{proof}
+
+\begin{lem}[平滑化作用素との合成]\label{C:lem:compsmooth}
+\tP $R:\Gamma(E)\to\Gamma(F)$ を平滑化作用素とする。
+\begin{enumerate}[label=(\alph*)]
+\item $R$ の形式的随伴 $R^*$（$(Ru,v)=(u,R^*v)$）は核 $K^*(p',p):=K(p,p')^*$（Hermite 計量についての随伴）の平滑化作用素。
+\item $A\in\Psi^{m}(M;F,G)$ なら $AR$ は平滑化作用素。
+\item $B\in\Psi^m(M;G,E)$ が形式的随伴 $B^*\in\Psi^m(M;E,G)$ をもてば、$RB$ は平滑化作用素。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Fubini により $(Ru,v)=\iint\langle K(p,p')u(p'),v(p)\rangle\,\dd\mu(p')\,\dd\mu(p)=\int\langle u(p'),\int K(p,p')^*v(p)\,\dd\mu(p)\rangle\,\dd\mu(p')$。
+
+(b) 命題~\ref{C:prop:structure} により、$A=\Op_\varphi(q,g)$ と平滑化作用素 $R'$ の場合に示せば十分。$R'R$ の核は $\int K'(p,p'')K(p'',p')\,\dd\mu(p'')$ で滑らか（積分記号下の微分）。$A=\Op_\varphi(q,g)$ のとき、$(gRu)_\varphi(x)=\int_M\kappa(x,p')u(p')\,\dd\mu(p')$、$\kappa(x,p'):=g_\varphi(x)\tau_FK(\varphi^{-1}x,p')$（$x\in\varphi(U)$、それ以外で $0$）。$M$ を覆う有限個のチャート $(V_b,\phi_b,\tau^b)$ と従属する 1 の分割 $(\sigma_b)$ をとり、$\kappa_b(x,y'):=\kappa(x,\phi_b^{-1}y')\,\sigma_b(\phi_b^{-1}y')\,(\tau^b_E)^{-1}\,m_{\phi_b}(y')\in\Cinf_c(\R^{2n};\Mat_{N_F\times N_E}(\C))$ とおくと $(gRu)_\varphi(x)=\sum_b\int\kappa_b(x,y')u_{\phi_b}(y')\,\dd y'$（$u_{\phi_b}$ は $\phi_b(\supp\sigma_b)$ の近傍の外で $0$ に切り落としたもの）。補題~\ref{C:lem:opker} により $\Op(q)$ は積分と交換し、$L_b(x,y'):=[\Op(q)\kappa_b(\cdot,y')](x)$ は滑らかで $x\notin K_q$ で $0$。したがって $ARu(p)=\int L(p,p')u(p')\,\dd\mu(p')$、$L(p,p'):=\sum_b\tau_G^{-1}L_b(\varphi(p),\phi_b(p'))\tau^b_E\,m_{\phi_b}(\phi_b(p'))^{-1}$（$p\in U$、$p'\in V_b$ の項だけ和をとり、それ以外の項は $0$）で、$L$ は $M\times M$ 上で滑らか（$\kappa_b$ の $y'$ 台は $\phi_b(\supp\sigma_b)$ に入る）。
+
+(c) (a) により $R^*$ は平滑化作用素で、(b) により $B^*R^*$ は平滑化作用素。$(RBu,v)=(Bu,R^*v)=(u,B^*R^*v)$ と (a) の計算を逆にたどると、$RB$ は $B^*R^*$ の核 $L$ から作った核 $L(p',p)^*$ の平滑化作用素である。
+\end{proof}
+
+\begin{prop}[代数的性質]\label{C:prop:psidoMalg}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $\Psi^m(M;E,F)$ は線形空間で、$m\le m'$ なら $\Psi^m\subset\Psi^{m'}$。$\Psi^m_{\mathrm{cl}}\subset\Psi^m$、$\Psi^{m}_{\mathrm{cl}}\subset\Psi^{m+1}_{\mathrm{cl}}$。
+\item $k$ 階の微分作用素（基礎4 定義 3.1）は $\Psi^k_{\mathrm{cl}}(M;E,F)$ に入る。
+\item $A\in\Psi^{m_1}(M;F,G)$、$B\in\Psi^{m_2}(M;E,F)$ なら $AB\in\Psi^{m_1+m_2}(M;E,G)$。$A,B$ が古典的なら $AB$ も古典的。
+\item $A\in\Psi^m(M;E,F)$ はただ一つの形式的随伴 $A^*:\Gamma(F)\to\Gamma(E)$、$(Au,v)=(u,A^*v)$、をもち、$A^*\in\Psi^m(M;F,E)$。$A$ が古典的なら $A^*$ も古典的。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 定義と $S^m\subset S^{m'}$、$S^m_{\mathrm{cl}}\subset S^{m+1}_{\mathrm{cl}}$（$a\sim\sum_ja_{m-j}$ を $m+1$ 次の項 $0$ を加えた展開とみる）から明らか。
+
+(b) $P$ を $k$ 階の微分作用素とする。台が交わらない $\psi_1,\psi_2$ について $\psi_1P\psi_2=0$。チャート $(U,\varphi,\tau)$ で $P$ が $\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$ と表されるとき、$\psi_1,\psi_2\in\Cinf_c(U)$ について Leibniz 則から
+\[
+\begin{gathered}
+P^\varphi_{\psi_1,\psi_2}f=\sum_{|\alpha|\le k}\sum_{\beta\le\alpha}\binom\alpha\beta(\psi_1)_\varphi a_\alpha\,D^{\alpha-\beta}(\psi_2)_\varphi\,D^\beta f=\Op(p)f,\\
+p(x,\xi):=\sum_{|\alpha|\le k}\sum_{\beta\le\alpha}\binom\alpha\beta(\psi_1)_\varphi a_\alpha\,D^{\alpha-\beta}(\psi_2)_\varphi\,\xi^\beta .
+\end{gathered}
+\]
+$p$ は係数が $\Cinf_c$ の $\xi$ の多項式なので $S^k$ に入り（例~\ref{B:ex:symbol}(b)）、$\xi$ について次数 $k-j$ の斉次部分を $p_{k-j}$ とすると $p=\sum_{j\le k}p_{k-j}$ で、$p_{k-j}$ は $\xi\ne0$ で $k-j$ 次斉次。よって $p\in S^k_{\mathrm{cl}}$、$\sigma_k(p)=(\psi_1\psi_2)_\varphi\sum_{|\alpha|=k}a_\alpha\xi^\alpha$。
+
+(c) (i)：$\psi_1,\psi_2\in\Cinf(M)$ の台が交わらないとし、$\chi\in\Cinf(M)$ を $\supp\psi_2$ の近傍で $1$、$\supp\chi\cap\supp\psi_1=\emptyset$ ととる。$\psi_1AB\psi_2=(\psi_1A\chi)B\psi_2+\psi_1A((1-\chi)B\psi_2)$。$\psi_1A\chi$ と $(1-\chi)B\psi_2$ は平滑化作用素で、補題~\ref{C:lem:compsmooth}(b)(c)（$B^*$ の存在は (d)。(d) の証明は (c) を使わない）により両項は平滑化作用素。
+
+(ii)：チャート $(U,\varphi,\tau)$、$\psi_1,\psi_2\in\Cinf_c(U)$ をとり、$\chi'',\chi'\in\Cinf_c(U)$ を、$\chi''$ は $\supp\psi_2$ の近傍で $1$、$\chi'$ は $\supp\chi''$ の近傍で $1$ ととる。
+\[
+\psi_1AB\psi_2=\psi_1A\chi'(\chi''B\psi_2)+\psi_1A\chi'(1-\chi'')B\psi_2+\psi_1A(1-\chi')B\psi_2 .
+\]
+第 2 項・第 3 項は (i) と同じ理由で平滑化作用素で、局所シンボルは $S^{-\infty}$ に入る（補題~\ref{C:lem:smoothloc}）。第 1 項：$b$ を $B^\varphi_{\chi'',\psi_2}$ の局所シンボル、$a$ を $A^\varphi_{\psi_1,\chi'}$ の局所シンボルとする。$f\in\Sch$ について $\chi''B(\psi_2f^\varphi)=(\Op(b)f)^\varphi$ は $\supp\chi''$ の外で $0$ で、そこで $\chi'=1$ なので $=\chi'(\Op(b)f)^\varphi$。$\Op(b)f\in\Sch$（命題~\ref{B:prop:opS}）なので、
+\[
+\bigl(\psi_1A\chi'(\chi''B\psi_2f^\varphi)\bigr)_\varphi=A^\varphi_{\psi_1,\chi'}(\Op(b)f)=\Op(a)\Op(b)f=\Op(a\#b)f
+\]
+（定理~\ref{B:thm:comp}(b)）。よって局所シンボルは $a\#b+S^{-\infty}\subset S^{m_1+m_2}$。古典的なら系~\ref{B:cor:classical}(b) により $a\#b\in S^{m_1+m_2}_{\mathrm{cl}}$ で、$S^{-\infty}\subset S^{m_1+m_2}_{\mathrm{cl}}$。
+
+(d) 一意性：$(u,w)=0$ がすべての $u\in\Gamma(E)$ で成り立てば $w=0$。存在：命題~\ref{C:prop:structure} により $A=\sum_a\Op_{\varphi_a}(q_a,\chi_a)+R_A$。補題~\ref{C:lem:localadj} と補題~\ref{C:lem:compsmooth}(a) により $A^*:=\sum_a\Op_{\varphi_a}(q_a^\sharp,\tilde\chi_a)+R_A^*$ が随伴で、命題~\ref{C:prop:structure} の逆により $\Psi^m$ に入る（古典的なら古典的）。
+\end{proof}
+
+\begin{prop}[平滑化作用素と核]\label{C:prop:kernelM}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $\Psi^{-\infty}(M;E,F)$ は平滑化作用素全体に等しく、$\Psi^m_{\mathrm{cl}}$（すべての $m$）に含まれる。
+\item $A\in\Psi^m(M;E,F)$ について、$M\times M$ から対角線 $\Delta$ を除いた集合の上の滑らかな切断 $K_A$ がただ一つあって、$\Cinf(M)$ の元 $\psi_1,\psi_2$ の台が交わらなければ $\psi_1A\psi_2$ の核は $\psi_1(p)K_A(p,p')\psi_2(p')$ である。とくに $p\notin\supp u$ なら $Au(p)=\int K_A(p,p')u(p')\,\dd\mu(p')$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 平滑化作用素が $\Psi^{-\infty}$ に入り古典的であることは補題~\ref{C:lem:smoothloc}。逆に $A\in\Psi^{-\infty}$ とすると、命題~\ref{C:prop:structure} の $q_a$ はすべての $m$ について $S^m$ に入る（局所シンボルの一意性）ので $q_a\in S^{-\infty}$。$q\in S^{-\infty}$ の $x$ 台が $K_q$ に入るとき、命題~\ref{B:prop:kernel}(c) と補題~\ref{B:lem:smoothker} により $\Op(q)f(x)=\int k_q(x,x-y)f(y)\,\dd y$、$k_q$ は滑らかで $x\notin K_q$ で $0$。よって $\Op_\varphi(q,g)$ は、命題~\ref{C:prop:localop} の証明の $L$ と同じ形の核（$k$ を $k_q(x,x-y)g_\varphi(y)$ に替えたもの）の平滑化作用素である。
+
+(b) $(p_0,p_0')\notin\Delta$ について、台が交わらず、$p_0$、$p_0'$ の近傍でそれぞれ $1$ となる $\psi_1,\psi_2$ をとり、$\psi_1A\psi_2$ の核を $L_{\psi_1,\psi_2}$ とする。$\psi_1',\psi_2'$ も同じ条件をみたすなら、$\psi_1'\psi_1A\psi_2\psi_2'$ の核は $\psi_1'(p)L_{\psi_1,\psi_2}(p,p')\psi_2'(p')=\psi_1(p)L_{\psi'_1,\psi'_2}(p,p')\psi_2(p')$（核の一意性）で、四つの関数がすべて $1$ となる $(p_0,p_0')$ の近傍で $L_{\psi_1,\psi_2}=L_{\psi_1',\psi_2'}$。よって $K_A:=L_{\psi_1,\psi_2}$（$(p_0,p_0')$ の近くで）は $M\times M\setminus\Delta$ 上の滑らかな切断として矛盾なく定まる。台が交わらない $\psi_1,\psi_2$ について、$\psi_1A\psi_2$ の核 $L$ と $\psi_1K_A\psi_2$ は、$\supp\psi_1\times\supp\psi_2$ の各点の近くで、上と同じ議論により一致し、その外ではどちらも $0$。最後の主張は、$\psi_1$ を $p$ の近傍で $1$、$\psi_2$ を $\supp u$ の近傍で $1$ として台が交わらないようにとればよい。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{主シンボルと完全列}\label{C:ss:prsymb}
+$T^*M\setminus0$ を零切断を除いた余接束、$\pi:T^*M\setminus0\to M$ を射影とする。$S^{(m)}(M;E,F)$ を、$\pi^*\Hom(E,F)$ の滑らかな切断 $\sigma$ で $\sigma(p,t\xi)=t^m\sigma(p,\xi)$（$t>0$）をみたすもの全体とする。チャート $(U,\varphi,\tau)$ での\emph{局所表示}を
+\[
+\sigma_\varphi(x,\eta):=\tau_F\,\sigma\Bigl(\varphi^{-1}(x),\sum_j\eta_j\,\dd x^j\Bigr)\,\tau_E^{-1}\qquad(x\in\varphi(U),\ \eta\in\R^n\setminus0)
+\]
+とする（$x^j$ は $\varphi$ の成分）。別のチャートについて $\kappa$、$G_E$、$G_F$ を補題~\ref{C:lem:chartchange} のとおりとすると、$\sum_k\eta_k\,\dd y^k=\sum_j({}^t\kappa'(x)\eta)_j\,\dd x^j$（$y=\kappa(x)$）なので
+\begin{equation}\label{C:eq:symbtrans}
+\sigma_{\varphi'}(\kappa(x),\eta)=G_F(x)\,\sigma_\varphi\bigl(x,{}^t\kappa'(x)\eta\bigr)\,G_E(x)^{-1}.
+\end{equation}
+逆に、各チャートで $\varphi(U)\times(\R^n\setminus0)$ 上の滑らかで $\eta$ について $m$ 次斉次な関数 $\sigma_\varphi$ が与えられ、\eqref{C:eq:symbtrans} をみたせば、それらはただ一つの $\sigma\in S^{(m)}$ の局所表示である。
+
+\begin{lem}[主シンボルの定義の整合性]\label{C:lem:prsymbwd}
+\tP $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ とする。$\sigma\in S^{(m)}(M;E,F)$ がただ一つあって、すべてのチャート $(U,\varphi,\tau)$ と $\psi_1,\psi_2\in\Cinf_c(U)$ について、局所シンボル $a$ は $\sigma_m(a)=(\psi_1\psi_2)_\varphi\,\sigma_\varphi$ をみたす（$\varphi(U)\times(\R^n\setminus0)$ 上。$\varphi(U)$ の外では $\sigma_m(a)=0$）。
+\end{lem}
+\begin{proof}
+チャートを一つ固定し、$a_{\psi_1,\psi_2}$ を局所シンボルとする。$\psi_1',\psi_2'\in\Cinf_c(U)$ について $A^\varphi_{\psi_1'\psi_1,\psi_2\psi_2'}f=(\psi_1')_\varphi\Op(a_{\psi_1,\psi_2})((\psi_2')_\varphi f)$ なので、一意性と定理~\ref{B:thm:comp}(b) により $a_{\psi_1'\psi_1,\psi_2\psi_2'}=(\psi_1')_\varphi(a_{\psi_1,\psi_2}\#(\psi_2')_\varphi)$。系~\ref{B:cor:classical}(b) と主シンボルの一意性から
+\[
+\sigma_m(a_{\psi_1\psi_1',\psi_2\psi_2'})=(\psi_1'\psi_2')_\varphi\,\sigma_m(a_{\psi_1,\psi_2})=(\psi_1\psi_2)_\varphi\,\sigma_m(a_{\psi_1',\psi_2'})
+\]
+（後半は役割を入れ替えたもの）。$x_0\in\varphi(U)$ について、$x_0$ の近傍で $1$ となる $\psi\in\Cinf_c(U)$（$\psi_\varphi(x_0)=1$ の近傍で）をとり、その近傍で $\sigma_\varphi:=\sigma_m(a_{\psi,\psi})$ と定める。上の式（$\psi_1=\psi_2=\psi$、$\psi'_1=\psi'_2=\psi'$）により、これは $\psi$ のとり方によらず、$\varphi(U)\times(\R^n\setminus0)$ 上の滑らかで $m$ 次斉次な関数 $\sigma_\varphi$ が定まり、上の式（$\psi'=\psi$）から一般の $\psi_1,\psi_2$ について $\sigma_m(a_{\psi_1,\psi_2})=(\psi_1\psi_2)_\varphi\sigma_\varphi$。$x\notin\varphi(\supp\psi_1)$ では $a_{\psi_1,\psi_2}(x,\cdot)=0$ なので補題~\ref{C:lem:clpoint} により $\sigma_m(a)=0$。
+
+チャートを取り替える。$p\in U\cap U'$ と、$p$ の近傍で $1$ となる $\psi\in\Cinf_c(U\cap U')$、$\supp\psi$ の近傍で $1$ となる $\tilde\psi\in\Cinf_c(U\cap U')$ をとる。$a:=a_{\psi,\psi}$（チャート $\varphi$）について $\psi A\psi=\Op_\varphi(a,\tilde\psi)$（命題~\ref{C:prop:structure} の証明と同じ）で、$a$ の $x$ 台は $\varphi(\supp\psi)$ に入る。補題~\ref{C:lem:chartchange} により $\psi A\psi=\Op_{\varphi'}(a',\tilde\psi)$ で、チャート $\varphi'$ での局所シンボルは $a'\#\tilde\psi_{\varphi'}$、その主シンボルは $\sigma_m(a')\tilde\psi_{\varphi'}$。$\varphi'(p)$ の近くでは $\psi=\tilde\psi=1$ なので、補題~\ref{C:lem:chartchange} の主シンボルの式から $\sigma_{\varphi'}(\kappa(x),\eta)=G_F(x)\sigma_\varphi(x,{}^t\kappa'(x)\eta)G_E(x)^{-1}$（$x$ は $\varphi(p)$ の近く）。これは \eqref{C:eq:symbtrans} なので、$\sigma_\varphi$ たちは一つの $\sigma\in S^{(m)}$ を定める。一意性は、$\sigma_\varphi$ が局所シンボルで決まることから明らか。
+\end{proof}
+
+\begin{defn}[主シンボル]\label{C:def:prsymb}
+$A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ について、補題~\ref{C:lem:prsymbwd} の $\sigma$ を $A$ の\emph{主シンボル}といい、$\sigma_m(A)$ と書く。$\sigma_m(A)(p,\xi)\in\Hom(E_p,F_p)$（$\xi\in T^*_pM\setminus0$）。
+\end{defn}
+
+\begin{lem}[局所的な作用素の主シンボル]\label{C:lem:prsymblocal}
+\tP $q\in S^m_{\mathrm{cl}}$、$g$ を命題~\ref{C:prop:localop} のとおりとする。$\sigma_m(\Op_\varphi(q,g))$ は、$U$ 上では局所表示が $g_\varphi\,\sigma_m(q)$ の切断で、$U$ の外では $0$ である。
+\end{lem}
+\begin{proof}
+$\psi_1,\psi_2\in\Cinf_c(U)$ について、命題~\ref{C:prop:localop} の証明と同じく
+\[
+\bigl(\psi_1\Op_\varphi(q,g)\psi_2f^\varphi\bigr)_\varphi=(\psi_1)_\varphi\Op(q)\bigl((g\psi_2)_\varphi f\bigr)
+\]
+なので、局所シンボルは $(\psi_1)_\varphi(q\#(g\psi_2)_\varphi)$、主シンボルは $(\psi_1\psi_2)_\varphi\,g_\varphi\sigma_m(q)$。補題~\ref{C:lem:prsymbwd} により $\sigma_\varphi=g_\varphi\sigma_m(q)$。$p\notin U$ なら $p\notin\varphi^{-1}(K_q)\cup\supp g$（コンパクトで $U$ に入る）なので、$p$ の近傍で $1$ でこの集合と交わらない台をもつ $\psi$ について $\psi\Op_\varphi(q,g)\psi=0$、よって $p$ の近くで $\sigma_m=0$。
+\end{proof}
+
+局所化のデータ $\cD$ を固定し、$\psi(\eta):=1-\chi(2\eta)$ とおく（$\chi$ は式~\eqref{B:eq:chi}。$|\eta|\ge1$ で $\psi=1$、$|\eta|\le1/2$ で $\psi=0$）。$\sigma\in S^{(m)}(M;E,F)$ について、$\sigma_a:=\sigma_{\varphi_a}$ と書き、
+\[
+q_a(\sigma)(x,\eta):=(\rho_a)_{\varphi_a}(x)\,\psi(\eta)\,\sigma_a(x,\eta),\qquad
+\Op_\cD(\sigma):=\sum_a\Op_{\varphi_a}\bigl(q_a(\sigma),\chi_a\bigr),
+\]
+\[
+\|\sigma\|_{(k)}:=\max_a\max_{|\beta|+|\alpha|\le k}\sup\bigl\{|\partial_x^\beta\partial_\eta^\alpha\sigma_a(x,\eta)|:x\in\varphi_a(\supp\rho_a),\ |\eta|=1\bigr\}
+\]
+とおく（$q_a(\sigma)$ は $x\notin\varphi_a(\supp\rho_a)$ で $0$ とする）。
+
+\begin{thm}[主シンボルの完全列]\label{C:thm:symbexact}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma_m:\Psi^m_{\mathrm{cl}}(M;E,F)\to S^{(m)}(M;E,F)$ は線形で、核は $\Psi^{m-1}_{\mathrm{cl}}(M;E,F)$ である。
+\item $q_a(\sigma)\in S^m_{\mathrm{cl}}$ で、$|q_a(\sigma)|^{(m)}_k\le C_k\|\sigma\|_{(k)}$（$C_k$ は $\cD,m,k$ による）。$\Op_\cD:S^{(m)}\to\Psi^m_{\mathrm{cl}}$ は線形で $\sigma_m(\Op_\cD(\sigma))=\sigma$。したがって
+\[
+0\longrightarrow\Psi^{m-1}_{\mathrm{cl}}(M;E,F)\longrightarrow\Psi^m_{\mathrm{cl}}(M;E,F)\xrightarrow{\ \sigma_m\ }S^{(m)}(M;E,F)\longrightarrow0
+\]
+は完全で、$\Op_\cD$ は $\sigma_m$ の線形な右逆である。
+\item $A\in\Psi^{m_1}_{\mathrm{cl}}(M;F,G)$、$B\in\Psi^{m_2}_{\mathrm{cl}}(M;E,F)$ なら $\sigma_{m_1+m_2}(AB)=\sigma_{m_1}(A)\sigma_{m_2}(B)$。$A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ なら $\sigma_m(A^*)=\sigma_m(A)^*$（各ファイバーの Hermite 計量についての随伴）。
+\item $k$ 階の微分作用素 $P$ について、$\sigma_k(P)$ は基礎4 定義 3.3 の主シンボル $\sigma_P$ に等しい。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) 線形性は局所シンボルの線形性と補題~\ref{C:lem:prsymbwd} の一意性による。$\Psi^{m-1}_{\mathrm{cl}}\subset\Psi^m_{\mathrm{cl}}$ の元の局所シンボルは $S^{m-1}_{\mathrm{cl}}$ に入り、$S^m_{\mathrm{cl}}$ の元とみると $m$ 次の項が $0$ なので $\sigma_m=0$。逆に $\sigma_m(A)=0$ なら、すべての局所シンボル $a\sim\sum_ja_{m-j}$ について $a_m=0$（$|\xi|\ge1$）で、$a\sim\sum_{j\ge1}a_{m-j}$ は $S^{m-1}_{\mathrm{cl}}$ の元。(i) は階数によらないので $A\in\Psi^{m-1}_{\mathrm{cl}}$。
+
+(b) $\sigma_a$ は $\eta\ne0$ で $m$ 次斉次なので、$\partial_x^\beta\partial_\eta^\alpha\sigma_a$ は $m-|\alpha|$ 次斉次で、$|\eta|\ge1/2$、$x\in\varphi_a(\supp\rho_a)$ で
+\[
+|\partial_x^\beta\partial_\eta^\alpha\sigma_a(x,\eta)|=|\eta|^{m-|\alpha|}|\partial_x^\beta\partial_\eta^\alpha\sigma_a(x,\eta/|\eta|)|\le5^{(|m|+|\alpha|)/2}\|\sigma\|_{(|\beta|+|\alpha|)}\jp\eta^{m-|\alpha|}
+\]
+（$|\eta|\ge1/2$ なら $\jp\eta/\sqrt5\le|\eta|\le\jp\eta$）。$\psi$ は $|\eta|\le1/2$ で $0$、導関数は有界なので、Leibniz 則から $|q_a(\sigma)|^{(m)}_k\le C_k\|\sigma\|_{(k)}$。$|\eta|\ge1$ で $\psi=1$ なので $q_a(\sigma)$ は $|\eta|\ge1$ で $m$ 次斉次で、$q_a(\sigma)\in S^m_{\mathrm{cl}}$、$\sigma_m(q_a(\sigma))=(\rho_a)_{\varphi_a}\sigma_a$。命題~\ref{C:prop:localop} により $\Op_\cD(\sigma)\in\Psi^m_{\mathrm{cl}}$、補題~\ref{C:lem:prsymblocal} により $\sigma_m(\Op_\cD(\sigma))=\sum_a\chi_a\rho_a\sigma=\sum_a\rho_a\sigma=\sigma$。完全性は (a) とこれによる。
+
+(c) 命題~\ref{C:prop:psidoMalg}(c) の証明の (ii) で、$AB$ の局所シンボルは $a\#b+S^{-\infty}$、$a$ は $A^\varphi_{\psi_1,\chi'}$、$b$ は $B^\varphi_{\chi'',\psi_2}$ の局所シンボル。主シンボルは $(\psi_1\chi')_\varphi\sigma_\varphi(A)\,(\chi''\psi_2)_\varphi\sigma_\varphi(B)=(\psi_1\psi_2)_\varphi\sigma_\varphi(A)\sigma_\varphi(B)$（$\chi'\chi''=\chi''$、$\chi''\psi_2=\psi_2$）。随伴：$\langle\sigma e,f\rangle_F=\langle e,\sigma^*f\rangle_E$ を局所表示で書くと $f^*H_F\sigma_\varphi e=(\sigma^*_\varphi f)^*H_Ee$、すなわち $(\sigma^*)_\varphi=H_E^{-1}\sigma_\varphi^\dagger H_F$。命題~\ref{C:prop:psidoMalg}(d) の証明の $A^*=\sum_a\Op_{\varphi_a}(q_a^\sharp,\tilde\chi_a)+R_A^*$ と補題~\ref{C:lem:localadj}、\ref{C:lem:prsymblocal} により、$\sigma_m(A^*)$ の局所表示は $\sum_a\tilde\chi_a\chi_aH_E^{-1}\sigma_m(q_a)^\dagger H_F$ で、$\sigma_m(q_a)=(\chi_a\rho_a)_{\varphi_a}\sigma_{\varphi_a}(A)$（補題~\ref{C:lem:prsymbwd}）。$\tilde\chi_a\chi_a\chi_a\rho_a=\rho_a$ なので、和は $H_E^{-1}\sigma(A)^\dagger H_F=\sigma(A)^*$ の局所表示。
+
+(d) 命題~\ref{C:prop:psidoMalg}(b) の証明により、局所シンボルの主シンボルは $(\psi_1\psi_2)_\varphi\sum_{|\alpha|=k}a_\alpha\xi^\alpha$。補題~\ref{C:lem:prsymbwd} により $\sigma_k(P)_\varphi(x,\xi)=\sum_{|\alpha|=k}a_\alpha(x)\xi^\alpha$ で、これは基礎4 定義 3.3 の $\sigma_P$（$\xi=\sum_j\xi_j\,\dd x^j$）の局所表示である。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{多様体上の Sobolev 空間}\label{C:ss:sobM}
+Sobolev ノルムの座標不変性は、次の補題に帰着する。
+
+\begin{lem}[滑らかな核の Sobolev 評価]\label{C:lem:smoothbd}
+\tP $L\subset\R^n$ をコンパクト集合、$s,t\in\R$ とし、$t':=\max(\lceil t\rceil,0)$、$s':=\max(\lceil-s\rceil,0)$、$j:=t'+s'$ とおく。$k\in\Cinf_c(\R^{2n};\Mat_{N'\times N}(\C))$ の台が $L\times L$ に入るとき、$f\in\Sch$ について $F(x):=\int k(x,x')f(x')\,\dd x'$ は
+\[
+\|F\|_t\le C\max_{|\beta|+|\beta'|\le j}\sup|\partial_x^\beta\partial_{x'}^{\beta'}k|\;\|f\|_s
+\]
+をみたす（$C$ は $L,s,t,n,N,N'$ だけによる）。
+\end{lem}
+\begin{proof}
+命題~\ref{A:prop:sobbasic}(d)(f) により $\|F\|_t\le\|F\|_{t'}\le c\sum_{|\gamma|\le t'}\|D^\gamma F\|_{L^2}$。$F\in\Cinf_c$、台は $L$ に入り、$|D^\gamma F(x)|=|\int D_x^\gamma k(x,x')f(x')\,\dd x'|\le\|f\|_s\|D_x^\gamma k(x,\cdot)\|_{-s}$（命題~\ref{A:prop:sobbasic}(g)。行列の各成分ごとに）。$\phi:=D^\gamma_xk(x,\cdot)$ について $\|\phi\|_{-s}\le\|\phi\|_{s'}\le c\sum_{|\beta'|\le s'}\|D^{\beta'}\phi\|_{L^2}\le c\,|L|^{1/2}\max_{|\beta'|\le s'}\sup|\partial^{\beta'}\phi|$。$\|D^\gamma F\|_{L^2}\le|L|^{1/2}\sup|D^\gamma F|$ と合わせて主張を得る。
+\end{proof}
+
+\begin{lem}[微分同相による引き戻し]\label{C:lem:pullback}
+\tP $\kappa:U\to V$ を $\R^n$ の開集合の間の微分同相、$\ell:=\kappa^{-1}$、$L\subset U$ をコンパクト集合、$G\in\Cinf(U;\Mat_{N'\times N}(\C))$、$s\in\R$ とする。台が $L$ に入る $v\in\Cinf_c(U;\C^N)$ について、$(Gv)\circ\ell$（$V$ の外で $0$）は
+\[
+\|(Gv)\circ\ell\|_s\le C\|v\|_s
+\]
+をみたす（$C$ は $\kappa,L,G,s$ による）。
+\end{lem}
+\begin{proof}
+$g_1\in\Cinf_c(U)$ を $L$ の近傍で $1$ とすると $Gv=(g_1G)v$ で、命題~\ref{A:prop:multsob}(a)（成分ごと）により $\|(g_1G)v\|_s\le C\|v\|_s$、$(g_1G)v$ の台は $L_1:=\supp g_1$ に入る。よって $G=I$（$N'=N$）、$L$ を $L_1$ に替えて示せば十分で、さらに成分ごとに $N=1$ としてよい。$w:=v\circ\ell\in\Cinf_c(V)$、台は $\kappa(L)$ に入る。$g_3\in\Cinf_c(V)$ を $\kappa(L)$ の近傍で $1$、$g_2\in\Cinf_c(V)$ を $\supp g_3$ の近傍で $1$ とする。$\Lambda^s=\Op(\jp\eta^s)$ と $w=g_3w$ から
+\[
+\|w\|_s=\|\Lambda^sw\|_0\le\|g_2\Lambda^s(g_3w)\|_0+\|(1-g_2)\Lambda^s(g_3w)\|_0 .
+\]
+\emph{第 1 項。}定理~\ref{C:thm:coord} を微分同相 $\ell:V\to U$、シンボル $a(y,\eta):=g_2(y)\jp\eta^s\in S^s$（$x$ 台は $\supp g_2$）、切り落とし $g_3$ に使うと、$b\in S^s$ があって、$f\in\Sch$ について $\Op(a)(g_3\cdot(f\circ\ell))(\kappa(x))=\Op(b)f(x)$（$x\in U$）、$b$ の $x$ 台は $\ell(\supp g_2)$ に入る。$f=v$ とおくと $g_3\cdot(v\circ\ell)=w$ なので $g_2\Lambda^sw=(\Op(b)v)\circ\ell$（$V$ 上。$V$ の外では両辺 $0$）。(L7) により
+\[
+\|g_2\Lambda^sw\|_0^2=\int_U|\Op(b)v(x)|^2|\det\kappa'(x)|\,\dd x\le\max_{\ell(\supp g_2)}|\det\kappa'|\;\|\Op(b)v\|_0^2\le C\|v\|_s^2
+\]
+（系~\ref{B:cor:Hs}(a)）。
+
+\emph{第 2 項。}$\supp(1-g_2)$ と $\supp g_3$ の距離 $d$ は正である。$k^{(s)}(z)$ をシンボル $\jp\eta^s$（$x$ によらない）の命題~\ref{B:prop:kernel} の核とすると、系~\ref{B:cor:disjoint} により $(1-g_2)\Lambda^s(g_3w)(y)=\int k_1(y,y')w(y')\,\dd y'$、$k_1(y,y'):=(1-g_2(y))k^{(s)}(y-y')g_3(y')$。(L7) で $y'=\kappa(x)$ とおくと $=\int k_2(y,x)v(x)\,\dd x$、$k_2(y,x):=k_1(y,\kappa(x))|\det\kappa'(x)|g_1(x)$（$x\in U$、それ以外で $0$）。$k_2$ の $x$ についての台は $L_1$ に入り、$|y-y'|\ge d$、$y'\in\supp g_3$（コンパクト）なので、命題~\ref{B:prop:kernel}(a) と連鎖律により、すべての $M,\beta'$ について $|\partial_x^{\beta'}k_2(y,x)|\le C_{M,\beta'}\jp y^{-M}$。命題~\ref{A:prop:sobbasic}(g) と補題~\ref{C:lem:smoothbd} の証明と同じ評価により
+\[
+\Bigl|\int k_2(y,x)v(x)\,\dd x\Bigr|\le\|v\|_s\|k_2(y,\cdot)\|_{-s}\le C\jp y^{-n}\|v\|_s,
+\]
+二乗して $y$ で積分すると $\|(1-g_2)\Lambda^s(g_3w)\|_0\le C\|v\|_s$。
+\end{proof}
+
+\begin{defn}[Sobolev 空間]\label{C:def:sobM}
+局所化のデータ $\cD$（命題~\ref{C:prop:structure}。ここでは $\tau_a$ のうち $E$ の自明化だけを使う）と $s\in\R$ について、$u\in\Gamma(E)$ のノルムを
+\[
+\|u\|_{s}=\|u\|_{s,\cD}:=\Bigl(\sum_a\bigl\|(\rho_au)_{\varphi_a}\bigr\|_{H^s(\R^n)}^2\Bigr)^{1/2}
+\]
+と定め（$\sum_a\rho_au=u$ なので $\|u\|_s=0$ なら $u=0$）、$\Gamma(E)$ のこのノルムについての完備化を $H^s(M;E)$ と書く。
+\end{defn}
+完備化は具体的に次のように実現できる。$J:\Gamma(E)\to\bigoplus_aH^s(\R^n;\C^{N_E})$、$Ju:=((\rho_au)_{\varphi_a})_a$ は等長なので、$H^s(M;E)$ は $J(\Gamma(E))$ の閉包と同一視できる。各成分は $H^s_{K_a}$（$K_a:=\varphi_a(\supp\rho_a)$）に入る。
+
+\begin{lem}[局所表示と大域ノルム]\label{C:lem:locnorm}
+\tP $\cD$ を局所化のデータ、$(U,\varphi,\tau)$ をチャート、$s\in\R$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\chi\in\Cinf_c(U)$ について、$u\in\Gamma(E)$ で $\|(\chi u)_\varphi\|_{H^s(\R^n)}\le C\|u\|_{s,\cD}$。
+\item $\varphi(U)$ のコンパクト部分集合 $L$ について、台が $L$ に入る $w\in\Cinf_c(\varphi(U);\C^{N_E})$ で $\|w^\varphi\|_{s,\cD}\le C\|w\|_{H^s(\R^n)}$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\chi u=\sum_a\chi\rho_au$。$\kappa_a:=\varphi\circ\varphi_a^{-1}:\varphi_a(U\cap U_a)\to\varphi(U\cap U_a)$、$G_a:=\tau_E\tau_{a,E}^{-1}$ とおく。$\tilde\rho_a\in\Cinf_c(U_a)$ を $\supp\rho_a$ の近傍で $1$ とし、$v_a:=((\chi\tilde\rho_a)_{\varphi_a})\cdot(\rho_au)_{\varphi_a}=(\chi\rho_au)_{\varphi_a}$ とおくと、命題~\ref{A:prop:multsob}(a) により $\|v_a\|_s\le C\|(\rho_au)_{\varphi_a}\|_s$。$v_a$ の台はコンパクト集合 $\varphi_a(\supp\chi\cap\supp\rho_a)\subset\varphi_a(U\cap U_a)$ に入り、$(\chi\rho_au)_\varphi=(G_av_a)\circ\kappa_a^{-1}$。補題~\ref{C:lem:pullback} により $\|(\chi\rho_au)_\varphi\|_s\le C\|v_a\|_s$。和をとる。
+
+(b) $\|w^\varphi\|_{s,\cD}^2=\sum_a\|(\rho_aw^\varphi)_{\varphi_a}\|_s^2$。$L_a:=L\cap\varphi(\supp\rho_a\cap U)$ は $\varphi(U\cap U_a)$ のコンパクト部分集合で、$\lambda_a\in\Cinf_c(\varphi(U\cap U_a))$ を $L_a$ の近傍で $1$ とすると、$v:=\lambda_a(\rho_a)_\varphi w$（$\lambda_a(\rho_a)_\varphi\in\Cinf_c$）の台は $L_a$ に入り、命題~\ref{A:prop:multsob}(a) により $\|v\|_s\le C\|w\|_s$。$(\rho_aw^\varphi)_{\varphi_a}=(G_a^{-1}v)\circ\kappa_a$ で、補題~\ref{C:lem:pullback}（微分同相 $\kappa_a^{-1}$）により $\le C\|v\|_s$。
+\end{proof}
+
+$L^2(M;E)$ は $\int_M|u|^2\,\dd\mu<\infty$ となる可測な切断の空間（ほとんど至る所で等しいものを同一視）で、内積は $(u,v)$ である。
+
+\begin{thm}[多様体上の Sobolev 空間]\label{C:thm:sobM}
+\tP $s,t\in\R$ とする。
+\begin{enumerate}[label=(\arabic*)]
+\item 二つの局所化のデータ $\cD,\cD'$ について、$\|\cdot\|_{s,\cD}$ と $\|\cdot\|_{s,\cD'}$ は $\Gamma(E)$ 上で同値。したがって $H^s(M;E)$ はデータによらない。
+\item $\varphi_a(U_a)\subset(-\pi,\pi)^n$ となるデータについて、$\|u\|_{s,\cD}$ は基礎4 §2.6 の式 (7) のノルム $(\sum_a\|u_a\|_{H^s(T^n)}^2)^{1/2}$（$u_a$ は $(\rho_au)_{\varphi_a}$ の周期化）と同値である。とくに、整数 $s$ について $H^s(M;E)$ は基礎4 §2.6 の $H^s(M;E)$ に等しい（同じ $\Gamma(E)$ の、同値なノルムによる完備化）。
+\item $s\ge t$ なら、恒等写像 $\Gamma(E)\to\Gamma(E)$ は単射な有界線形写像 $H^s(M;E)\to H^t(M;E)$ に延びる。$H^0(M;E)=L^2(M;E)$（ノルムは同値）。
+\item（Rellich）$s>t$ なら $H^s(M;E)\to H^t(M;E)$ はコンパクト。
+\item（Sobolev の埋め込み）整数 $k\ge0$ と $s>k+n/2$ について $H^s(M;E)\subset C^k(M;E)$ で、$\max_a\max_{|\alpha|\le k}\sup|\partial^\alpha(\rho_au)_{\varphi_a}|\le C\|u\|_s$。$\bigcap_sH^s(M;E)=\Gamma(E)$。
+\item（双対性）$L^2$ 内積は $H^s(M;E)\times H^{-s}(M;E)$ 上の連続な半双線形形式に延び、$|(u,v)|\le C\|u\|_s\|v\|_{-s}$。さらに
+\[
+C^{-1}\|v\|_{-s}\le\sup\{|(u,v)|:u\in\Gamma(E),\ \|u\|_s\le1\}\le C\|v\|_{-s}\qquad(v\in H^{-s}(M;E))
+\]
+で、$v\mapsto(\,\cdot\,,v)$ は $H^{-s}(M;E)$ から $H^s(M;E)$ の双対空間への共役線形な同型である。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(1) 補題~\ref{C:lem:locnorm}(a)（$\chi=\rho'_b$、チャート $\varphi'_b$）により $\|(\rho'_bu)_{\varphi'_b}\|_s\le C\|u\|_{s,\cD}$。和をとり、$\cD,\cD'$ を入れ替える。
+
+(2) $(\rho_au)_{\varphi_a}$ の台はコンパクト集合 $\varphi_a(\supp\rho_a)\subset(-\pi,\pi)^n$ に入るので、命題~\ref{A:prop:fourierseries}(a)(b) により $\|(\rho_au)_{\varphi_a}\|_{H^s(\R^n)}$ と $(2\pi)^{n/2}\|u_a\|_{H^s(T^n)}$ は同値。基礎4 §2.6 の $H^s(M;E)$ も $\Gamma(E)$ の (7) による完備化なので、両者は一致する。
+
+(3) $\|u\|_{t,\cD}\le\|u\|_{s,\cD}$（命題~\ref{A:prop:sobbasic}(d)）から有界な延長 $\iota$ を得る。単射性：$H^s(M;E)$ を $J(\Gamma(E))$ の閉包 $\subset\bigoplus_aH^s(\R^n)$ とみると、$\iota$ は成分ごとの包含 $H^s(\R^n)\to H^t(\R^n)$ の制限で、これは単射。$L^2$：$|u|^2\le A_0\sum_a\rho_a^2|u|^2$（Cauchy--Schwarz、$A_0$ はチャートの数）と、$m_{\varphi_a}$、$H_E$ がコンパクト集合 $\varphi_a(\supp\rho_a)$ 上で上下から正の定数で抑えられることから、$\Gamma(E)$ 上で $\int|u|^2\,\dd\mu$ と $\|u\|_{0,\cD}^2$ は同値。$\Gamma(E)$ は $L^2(M;E)$ で稠密（$f\in L^2$ について $(\rho_af)_{\varphi_a}$ を $\Cinf_c$ の元 $g_k$ で $L^2$ 近似し（命題~\ref{A:prop:sobbasic}(c)）、$\varphi_a(\supp\rho_a)$ の近傍で $1$ となる $\lambda_a\in\Cinf_c(\varphi_a(U_a))$ を掛けた $\sum_a(\lambda_ag_k)^{\varphi_a}$ をとる）なので、$L^2(M;E)$ も $\Gamma(E)$ の同値なノルムによる完備化である。
+
+(4) $H^s(M;E)$ の有界列 $(u_k)$ をとる。$J$ の各成分 $(\rho_au_k)_{\varphi_a}$ は $H^s_{K_a}$ の有界列なので、定理~\ref{A:thm:rellich} により部分列をとれば $H^t(\R^n)$ で収束する。$a$ について順に部分列をとると、$(u_k)$ の部分列は $\|\cdot\|_{t,\cD}$ について Cauchy 列で、$H^t(M;E)$ で収束する。
+
+(5) 定理~\ref{A:thm:sobemb} により、$f\in H^s(\R^n)$ は $\sup_{|\alpha|\le k}|\partial^\alpha f|\le C\|f\|_s$ をみたす $C^k$ 関数。$u\in H^s(M;E)$ を $\Gamma(E)$ の Cauchy 列 $(u_k)$ の極限とすると、$f_a:=\lim(\rho_au_k)_{\varphi_a}$ は $C^k$ 位相でも収束し、$\tilde u:=\sum_a(f_a)^{\varphi_a}$ は $C^k$ 級の切断で、$u_k\to\tilde u$（$C^k$ 位相）。$(\rho_a\tilde u)_{\varphi_a}=\lim(\rho_au_k)_{\varphi_a}=f_a$（一様収束と $H^s$ 収束の極限は $\Sch'$ で一致）なので、$u\mapsto\tilde u$ は単射で、評価をみたす。$u\in\bigcap_sH^s$ ならすべての $k$ で $C^k$ 級なので滑らか。逆は明らか。
+
+(6) $\lambda_a\in\Cinf_c(\varphi_a(U_a))$ を $K_a$ の近傍で $1$ とし、$h_a:=\lambda_a m_{\varphi_a}H_E$ とおく。$u,v\in\Gamma(E)$ について
+\[
+(u,v)=\sum_a(\rho_au,v)=\sum_a\bigl((\rho_au)_{\varphi_a},\,h_a(\chi_av)_{\varphi_a}\bigr)_{L^2(\R^n)} .
+\]
+命題~\ref{A:prop:dualsob}(a)、\ref{A:prop:multsob}(a)、補題~\ref{C:lem:locnorm}(a) により $|(u,v)|\le C\|u\|_s\|v\|_{-s}$。これで連続な延長を得る。下からの評価：$v\in\Gamma(E)$、$f_a:=(\rho_av)_{\varphi_a}$ とする。命題~\ref{A:prop:dualsob}(a)(c)（$\phi=\bar g$、$\|\bar g\|_s=\|g\|_s$）により、$g_a\in\Sch$、$\|g_a\|_s\le1$、$|(g_a,f_a)_0|\ge\|f_a\|_{-s}/2$ ととれる。$u_a:=\rho_a(m_{\varphi_a}^{-1}H_E^{-1}\lambda_ag_a)^{\varphi_a}\in\Gamma(E)$ とおくと、
+\[
+(u_a,v)=\int f_a^*H_E\,m_{\varphi_a}^{-1}H_E^{-1}\lambda_ag_a\,m_{\varphi_a}\,\dd x=(\lambda_ag_a,f_a)_0=(g_a,f_a)_0
+\]
+（$K_a$ 上で $\lambda_a=1$）、補題~\ref{C:lem:locnorm}(b) と命題~\ref{A:prop:multsob}(a) により $\|u_a\|_s\le C$。よって
+\[
+\|v\|_{-s}\le\sum_a\|f_a\|_{-s}\le2\sum_a|(u_a,v)|\le2A_0C\sup\{|(u,v)|:\|u\|_s\le1\}.
+\]
+これを $v\in\Gamma(E)$ で示したが、両辺は $H^{-s}$ で連続なので（上の評価）、$v\in H^{-s}(M;E)$ で成り立つ（上限は $u\in\Gamma(E)$ でとってよい）。$s$ と $-s$、$u$ と $v$ の役割を入れ替えた同じ評価も成り立つ。同型：$\Theta v:=(\,\cdot\,,v)$ は下からの評価により単射で値域は閉。値域が $(H^s)^*$ 全体でなければ、$H^s(M;E)$ は Hilbert 空間（$J$ による）なので、Riesz の表現定理により $0\ne u\in H^s$ で $(u,v)=0$（すべての $v\in H^{-s}$）となるものがある。入れ替えた評価により $\|u\|_s\le C\sup_{v}|(u,v)|=0$ となり矛盾。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{Sobolev 空間での有界性}\label{C:ss:bddM}
+局所化のデータ $\cD$ を固定する。平滑化作用素 $R$ の核 $K_R$ について、$K_{ab}(x,x'):=\tau_{a,F}K_R(\varphi_a^{-1}x,\varphi_b^{-1}x')\tau_{b,E}^{-1}$ とおき、
+\[
+\|K_R\|_{(j)}:=\max_{a,b}\max_{|\beta|+|\beta'|\le j}\sup\bigl\{|\partial_x^\beta\partial_{x'}^{\beta'}K_{ab}(x,x')|:x\in\varphi_a(\supp\chi_a),\ x'\in\varphi_b(\supp\chi_b)\bigr\}
+\]
+とおく。$j(s,t):=\max(\lceil t\rceil,0)+\max(\lceil-s\rceil,0)$、$k(s,m):=2K(n)+n+1+\lceil|s-m|\rceil$（$K(n)$ は定理~\ref{B:thm:L2} の数）と書く。
+
+\begin{thm}[有界性とコンパクト性]\label{C:thm:bddM}
+\tP $s\in\R$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $A\in\Psi^m(M;E,F)$ はただ一つの有界線形写像 $A:H^s(M;E)\to H^{s-m}(M;F)$ に延びる。$s'\ge s$ の延長は $s$ の延長の制限である。
+\item 平滑化作用素 $R$ は、すべての $s,t$ について有界 $H^s\to H^t$ で、$\|R\|_{H^s\to H^t}\le C\|K_R\|_{(j(s,t))}$。$R:H^s\to H^s$ はコンパクト。
+\item $m'<m$ なら $A\in\Psi^{m'}(M;E,F)$ はコンパクト $H^s\to H^{s-m}$。とくに $m<0$ なら $A\in\Psi^m(M;E)$ はコンパクト $H^s\to H^s$。
+\item $A\in\Psi^{m_1}(M;F,G)$、$B\in\Psi^{m_2}(M;E,F)$ なら、延長について $AB=A\circ B:H^s\to H^{s-m_1-m_2}$。$A\in\Psi^m(M;E,F)$、$u\in H^s(M;E)$、$v\in H^{m-s}(M;F)$ について $(Au,v)=(u,A^*v)$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(b) $u\in\Gamma(E)$ について $(\rho_aRu)_{\varphi_a}(x)=\sum_b\int k_{ab}(x,x')(\rho_bu)_{\varphi_b}(x')\,\dd x'$、$k_{ab}(x,x'):=(\rho_a)_{\varphi_a}(x)K_{ab}(x,x')m_{\varphi_b}(x')\lambda_b(x')$。ここで $\lambda_b\in\Cinf_c(\varphi_b(U_b))$ は $K_b=\varphi_b(\supp\rho_b)$ の近傍で $1$、台は $\chi_b=1$ となる集合の $\varphi_b$ による像の内部に入るようにとる。補題~\ref{C:lem:smoothbd} により $\|(\rho_aRu)_{\varphi_a}\|_t\le C\|K_R\|_{(j)}\sum_b\|(\rho_bu)_{\varphi_b}\|_s$。コンパクト性：$R:H^s\to H^{s+1}$ は有界で、$H^{s+1}\to H^s$ はコンパクト（定理~\ref{C:thm:sobM}(4)）。
+
+(a) 命題~\ref{C:prop:structure} により、$A=\Op_\varphi(q,g)$ について示せば十分。$K_q$ を $q$ の $x$ 台を含む $\varphi(U)$ のコンパクト部分集合とする。補題~\ref{C:lem:locnorm}(b)、系~\ref{B:cor:Hs}(a)、補題~\ref{C:lem:locnorm}(a) により
+\[
+\|\Op_\varphi(q,g)u\|_{s-m}\le C\|\Op(q)((gu)_\varphi)\|_{s-m}\le C|q|^{(m)}_{k(s,m)}\|(gu)_\varphi\|_s\le C|q|^{(m)}_{k(s,m)}\|u\|_s .
+\]
+$\Gamma(E)$ は $H^s(M;E)$ で稠密なので延長はただ一つ。$s'\ge s$ のとき、$H^{s'}\to H^s$ と $H^{s'-m}\to H^{s-m}$ は連続な単射で、二つの延長は稠密な $\Gamma(E)$ で一致するので、制限は一致する。
+
+(c) $A:H^s\to H^{s-m'}$ は有界、$H^{s-m'}\to H^{s-m}$ はコンパクト（定理~\ref{C:thm:sobM}(4)）。
+
+(d) $\Gamma$ 上では成り立ち、両辺は連続（(a) と定理~\ref{C:thm:sobM}(6)：$(Au,v)$ は $H^{s-m}\times H^{m-s}$、$(u,A^*v)$ は $H^s\times H^{-s}$ の対）。稠密性で延ばす。
+\end{proof}
+
+\begin{prop}[作用素ノルムの評価]\label{C:prop:normdep}
+\tP $\cD$ を局所化のデータ、$s,m\in\R$、$k:=k(s,m)$、$j:=j(s,s-m)$ とし、各 $a$ について $\varphi_a(U_a)$ のコンパクト部分集合 $L_a$ と $g_a\in\Cinf_c(U_a)$ を固定する。
+\begin{enumerate}[label=(\alph*)]
+\item 定数 $C$ があって、$x$ 台が $L_a$ に入る $q_a\in S^m$ と平滑化作用素 $R$ について
+\[
+\Bigl\|\sum_a\Op_{\varphi_a}(q_a,g_a)+R\Bigr\|_{H^s\to H^{s-m}}\le C\Bigl(\sum_a|q_a|^{(m)}_k+\|K_R\|_{(j)}\Bigr).
+\]
+とくに $A\in\Psi^m(M;E,F)$ について、$q_a$ を $A^{\varphi_a}_{\chi_a,\rho_a}$ の局所シンボルとすると $\|A\|_{H^s\to H^{s-m}}\le C(\sum_a|q_a|^{(m)}_k+\|K_{R_A}\|_{(j)})$（$L_a:=\varphi_a(\supp\chi_a)$、$g_a:=\chi_a$）。
+\item $\sigma\in S^{(m)}(M;E,F)$ について $\|\Op_\cD(\sigma)\|_{H^s\to H^{s-m}}\le C\|\sigma\|_{(k)}$。
+\item パラメータ空間 $Y$（距離空間）上の族 $y\mapsto q_a(y)$（$x$ 台は $L_a$）、$y\mapsto R(y)$ が、$y\mapsto|q_a(y)-q_a(y_0)|^{(m)}_k$ と $y\mapsto\|K_{R(y)}-K_{R(y_0)}\|_{(j)}$ が $y\to y_0$ で $0$ に収束する意味で連続なら、$y\mapsto\sum_a\Op_{\varphi_a}(q_a(y),g_a)+R(y)$ は作用素ノルムについて連続。同様に、$\|\sigma(y)-\sigma(y_0)\|_{(k)}\to0$ なら $\Op_\cD(\sigma(y))$ は作用素ノルムについて連続。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) は定理~\ref{C:thm:bddM}(a)(b) の証明の評価（定数は $L_a$、$g_a$、$\cD$ だけによる）。(b) は (a) と定理~\ref{C:thm:symbexact}(b) の $|q_a(\sigma)|^{(m)}_k\le C\|\sigma\|_{(k)}$（$x$ 台は $\varphi_a(\supp\rho_a)$）。(c) は (a)(b) を差に使う（作用素は $q_a$、$R$、$\sigma$ について線形）。
+\end{proof}
+
+\begin{rem}
+命題~\ref{C:prop:normdep} は、指数定理4 で作用素のホモトピーを作るときに使う形である。シンボルのセミノルムの指数 $k$ は $s$ と $m$ に依存するが、$s$ を固定すれば有限個のセミノルムで足りる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§5 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em]
+\item 主シンボルの変換則 $\sigma(\kappa(x),\eta)=\sigma(x,{}^t\kappa'(x)\eta)$ で、$\xi$ に掛かるのは $\kappa'$ ではなく転置 ${}^t\kappa'$ である。余ベクトルは $\sum_k\eta_k\,\dd y^k=\sum_j({}^t\kappa'\eta)_j\,\dd x^j$ と変換する。
+\item シンボル全体 $b$ は $a(x,{}^t\kappa'\eta)$ に等しくない。差は一般に $S^{m-1}$ の元で、0 ではない（例~\ref{C:ex:d2} の $-i\kappa''\eta$）。座標によらないのは主シンボルだけである。
+\item 局所シンボルは切り落とし $\psi_1,\psi_2$ にも依存する。主シンボルは $\psi_1\psi_2\sigma$ と依存の仕方が単純だが、低次の項は $\psi_1,\psi_2$ の微分を含む。
+\item 定義~\ref{C:def:psidoM} の (i) を忘れると、たとえば $\psi_1A\psi_2$ が遠く離れた点の値を拾う作用素も「局所的には擬微分作用素」になってしまう。(i) は核が対角線の外で滑らかなことの言い換えである（命題~\ref{C:prop:kernelM}）。
+\item $H^s(M;E)$ は完備化なので、その元は（$s<0$ では）切断ではない。$s>n/2$ で初めて連続な切断になる（定理~\ref{C:thm:sobM}(5)）。
+\end{itemize}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=2em]
+\item 座標変換で $\Op(a)$ は $\Op(b)$ に移り、$b(\kappa(x),\eta)\equiv a(x,{}^t\kappa'(x)\eta)\pmod{S^{m-1}}$、$a\mapsto b$ は線形・連続、古典的シンボルの主シンボルは余接束上の関数（定理~\ref{C:thm:coord}）。
+\item $\Psi^m(M;E,F)$：台の離れた部分は平滑化、局所的には $\Op(a)$。合成・随伴で閉じ、$\Psi^{-\infty}$ は滑らかな核の作用素（命題~\ref{C:prop:psidoMalg}、\ref{C:prop:kernelM}）。
+\item $0\to\Psi^{m-1}_{\mathrm{cl}}\to\Psi^m_{\mathrm{cl}}\to S^{(m)}\to0$ は完全で、$\Op_\cD$ が線形な右逆。$\sigma(AB)=\sigma(A)\sigma(B)$、$\sigma(A^*)=\sigma(A)^*$（定理~\ref{C:thm:symbexact}）。
+\item $H^s(M;E)$ はデータによらず、整数 $s$ で基礎4 の空間と一致。Rellich・埋め込み・双対性（定理~\ref{C:thm:sobM}）。
+\item $A\in\Psi^m$ は $H^s\to H^{s-m}$ 有界、ノルムは局所シンボルの有限個のセミノルムと核の $C^j$ ノルムで抑えられる。低い階数の作用素はコンパクト（定理~\ref{C:thm:bddM}、命題~\ref{C:prop:normdep}）。
+\end{itemize}
+\end{keybox}
+
+\Needspace*{8\baselineskip}
+\subsection*{§5 の問題}
+\begin{probl}{基本}{C_lin}
+$B\in GL_n(\R)$、$c\in\R^n$、$\kappa(x):=Bx+c$、$\ell:=\kappa^{-1}$、$a\in S^m$ とする。$f\in\Sch$ について $\Op(a)(f\circ\kappa)(\ell(y))=\Op(b)f(y)$、$b(y,\eta):=a(\ell(y),{}^tB\eta)$ を直接示せ。また、$a$ の $x$ 台がコンパクト集合 $K$ に入り、$g\in\Cinf_c(\R^n)$ が $K$ の近傍で $1$ のとき、定理~\ref{C:thm:coord}(c) の $b_\alpha$ が $\alpha\ne0$ で $0$ になることを確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{C_d2}
+例~\ref{C:ex:d2} の設定（$n=1$、$\kappa'>0$、$a=h(x)\xi^2$、$g$ は $\supp h$ の近傍で $1$）で、定理~\ref{C:thm:coord}(c) の $b_0,b_1,b_2$ を計算し、$b_0+b_1+b_2$ が例~\ref{C:ex:d2} の $b$ に一致すること、とくに $b_2=0$ を示せ。
+\end{probl}
+
+\begin{probl}{★基本}{C_comm}
+$A\in\Psi^m_{\mathrm{cl}}(M;E)$、$f\in\Cinf(M)$ とする。交換子 $[A,f]=Af-fA$ が $\Psi^{m-1}_{\mathrm{cl}}(M;E)$ に入り、したがって $H^s(M;E)\to H^{s-m}(M;E)$ のコンパクト作用素であることを示せ。また、$\sigma_m(A)=0$ なら $A$ 自身が $H^s\to H^{s-m}$ でコンパクトであることを示せ。
+\end{probl}
+
+\begin{probl}{標準}{C_torus}
+$T^n=\R^n/2\pi\Z^n$、$E=T^n\times\C$ とする。$u\in\Cinf(T^n)$ について、定義~\ref{C:def:sobM} のノルム $\|u\|_s$ が $\bigl(\sum_{k\in\Z^n}\jp k^{2s}|\hat u(k)|^2\bigr)^{1/2}$（$\hat u(k)$ は Fourier 係数）と同値であることを、すべての実数 $s$ について示せ。
+\end{probl}
