@@ -1,0 +1,676 @@
+%==================================================
+% 指数定理 第2巻　担当 B：§4（Bott 周期性：Atiyah--Bott の初等的証明）
+%==================================================
+\setcounter{section}{3}
+\providecommand{\Aut}{\operatorname{Aut}}
+\providecommand{\lin}{\operatorname{lin}}
+\providecommand{\pr}{\mathrm{pr}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Bott 周期性（Atiyah--Bott の初等的証明）}\label{B:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em]
+\item コンパクト Hausdorff 空間 $X$ について、$\mu:K(X)\otimes K(S^2)\to K(X\times S^2)$、$a\otimes b\mapsto\pr_1^*a\cdot\pr_2^*b$ は環の同型である（定理~\ref{B:thm:bott}）。$X=\mathrm{pt}$ の場合の証明から $K(S^2)=\Z[\ell]/(\ell-1)^2$（$\ell=[L]$、$L=\cO(-1)$。系~\ref{B:cor:S2}）。
+\item 証明は初等的である。$X\times S^2$ 上の束を \emph{clutching 関数} $f$（$X\times S^1$ 上の自己同型）で $[E,f]$ と表し、$f$ を Laurent 多項式（Fejér の定理）、多項式（$z^m$ を掛ける）、1 次式 $az+b$（行列の変形）と順に取り替える。1 次式は射影 $Q=\frac1{2\pi i}\oint(az+b)^{-1}a\,\dd z$ で $[E,az+b]\cong[E_+,z]\oplus[E_-,1]$ と分解できる。ここから逆写像 $\nu$ を作る。
+\item 周期性：$\Kt(X)\cong\Kt(S^2\wedge X)$、$K^{-n}(X,Y)\cong K^{-n-2}(X,Y)$、$\Kc(Y)\cong\Kc(Y\times\C)$（$a\mapsto a\boxtimes\beta$。系~\ref{B:cor:per}）。
+\item 規約：$L$ の clutching 関数は $z$（補題~\ref{B:lem:L}）、$[E,z^mf]\cong[E,f]\otimes\pr_2^*L^{\otimes m}$（補題~\ref{B:lem:zm}）、$\beta\leftrightarrow\ell-1$。
+\end{enumerate}
+§5 以降で使うのは、定理~\ref{B:thm:bott}、系~\ref{B:cor:S2}、系~\ref{B:cor:per} と、clutching の記号 $[E,f]$ とその性質（補題~\ref{B:lem:clutchbasic}、\ref{B:lem:zm}）である。前提は §2 のベクトル束の位相（Hermite 計量、補束、ホモトピー不変性、clutching）と §3 の $K$ 群の定義で、§\ref{B:ss:per} だけ §3 の外積と相対 $K$ 群を使う。
+\end{goalbox}
+
+\paragraph{動機と証明の流れ。}指数定理1 で見たように、楕円型作用素の指数はシンボルの安定ホモトピー類だけで決まり、その類は $\Kc$ の元である（§1）。指数定理1 では $\Kc(\C)\cong\Z$（生成元 $\beta$。指数定理1 例 7.4）と Bott 周期性・Thom 同型（指数定理1 定理 7.7）を引用した。この節では、その出発点である $K(X\times S^2)$ の計算を、Atiyah--Bott の方法で、行列と 1 変数の積分だけを使って完全に証明する。Thom 同型（§6）、射影束の定理（§5）はこの節の定理から導かれる。証明は次の順に進む。
+\begin{enumerate}[label=(\arabic*)]
+\item $X\times S^2$ 上のすべての束は clutching 関数 $f$ で $[E,f]$ と書け、$f$ のホモトピー類だけで決まる（§\ref{B:ss:clutch}）。
+\item Fejér の定理（パラメータ $x$ について一様な形）を証明し、$f$ を Laurent 多項式 $g=\sum_{|k|\le m}a_k(x)z^k$ で近似する。可逆性は近似で保たれる（§\ref{B:ss:prep}、§\ref{B:ss:fejer}）。
+\item $z^m$ を掛けて多項式 $q=z^mg$ にし、$[E,g]=[E,q]\otimes\pr_2^*H^{\otimes m}$ とする。次数 $n$ の多項式は、$(n+1)E$ 上の 1 次式 $\lin_n(q)$ に取り替えられる（§\ref{B:ss:poly}）。
+\item 1 次式 $az+b$ は射影 $Q$ で分解できる（§\ref{B:ss:split}）。
+\item 以上から逆写像 $\nu:K(X\times S^2)\to K(X)\otimes K(S^2)$ を定め、well-defined 性と $\mu\nu=\id$、$\nu\mu=\id$ を示す（§\ref{B:ss:nu}）。最後に周期性の各形を導く（§\ref{B:ss:per}）。
+\end{enumerate}
+出典は Atiyah『K-Theory』\mbox{§2.2}\tQ、Atiyah--Bott「On the periodicity theorem for complex vector bundles」(Acta Math.\ 112, 1964)、Hatcher『Vector Bundles and K-Theory』\mbox{§2.2}\tQ で、ここでは Hatcher の構成に沿い、省略されがちな連続性・一様性・選び方によらないことをすべて書く。
+
+%--------------------------------------------------
+\subsection{規約と主定理}\label{B:ss:statement}
+\paragraph{球面と直線束。}$S^2=\C\cup\{\infty\}$ を $z\mapsto[z:1]$、$\infty\mapsto[1:0]$ で $\CP^1$ と同一視する。
+\[
+D_0:=\{z:|z|\le1\},\qquad D_\infty:=\{z:|z|\ge1\}\cup\{\infty\},\qquad D_0\cap D_\infty=S^1=\{|z|=1\}
+\]
+とおく。$D_\infty$ は座標 $u=1/z$（$u(\infty)=0$）で閉円板 $\{|u|\le1\}$ と同相である。$S^2$ の基点は $\infty$ とする（$\C^+=\C\cup\{\infty\}$ の基点と同じ）。$L:=\cO(-1)=\{([\xi],v)\in\CP^1\times\C^2:v\in\C\xi\}$ をトートロジー直線束、$H:=L^*=\cO(1)$ とし、
+\[
+\ell:=[L],\qquad h:=[H]\in K(S^2)
+\]
+と書く。$X$ を空間とするとき $\pr_1:X\times S^2\to X$、$\pr_2:X\times S^2\to S^2$ を射影とし、$a\in K(X)$、$b\in K(S^2)$ について $a\boxtimes b:=\pr_1^*a\cdot\pr_2^*b\in K(X\times S^2)$ と書く（§3 の外積。% REF-A: A:def:prod
+）。
+
+\begin{thm}[Bott の周期性定理（積の形）]\label{B:thm:bott}\tP\
+$X$ をコンパクト Hausdorff 空間とする。
+\[
+\mu:K(X)\otimes K(S^2)\to K(X\times S^2),\qquad a\otimes b\mapsto a\boxtimes b=\pr_1^*a\cdot\pr_2^*b
+\]
+は環の同型である（左辺は環のテンソル積）。
+\end{thm}
+$\mu$ が環準同型であることは、引き戻しが環準同型で $K(X\times S^2)$ が可換環であることから直ちに分かる。問題は全単射性で、証明は §\ref{B:ss:nu} の終わりで完成する。$X=\mathrm{pt}$ では $\mu$ は恒等写像 $\Z\otimes K(S^2)=K(S^2)$ で、何も言っていない。$K(S^2)$ の計算（系~\ref{B:cor:S2}）は、定理の主張ではなく\emph{証明}を $X=\mathrm{pt}$ に使って得る（§\ref{B:ss:nu} の初めの注意）。
+
+\paragraph{§2・§3 から使うこと。}この節では次を使う。いずれも $X$（または $X\times[0,1]$、$X\times D_0$ など）がコンパクト Hausdorff であることを仮定する。
+\begin{enumerate}[label=(U\arabic*)]
+\item （§2 の命題（Hermite 計量の存在）% REF-A: A:prop:metric
+）ベクトル束は Hermite 計量をもつ。
+\item （§2 の命題（補束）とその系 % REF-A: A:prop:complement, A:lem:projbundle, A:cor:proj
+）各ベクトル束 $V$ に $V\oplus V'\cong\triv N$ となる $V'$ がある。連続な射影の像はベクトル束である：$Q\in\Gamma(\End V)$ が $Q^2=Q$ をみたせば、$\Ran Q$ と $\Ker Q=\Ran(1-Q)$ は部分束で $V=\Ran Q\oplus\Ker Q$。（$V\oplus V'=\triv N$ の中で $Q\oplus0$ は $\Mat_N(\C)$ に値をとる連続な射影なので、系がそのまま使える。）
+\item （§2 の定理（ホモトピー不変性）とその系 % REF-A: A:thm:htpy, A:cor:htpy
+）$Z$ がコンパクト Hausdorff で $F\to Z\times[0,1]$ なら、$F|_{Z\times\{0\}}\cong F|_{Z\times\{1\}}$。ホモトピックな写像 $g_0,g_1:Z\to W$ と $W$ 上の束 $F$ について $g_0^*F\cong g_1^*F$。
+\item （§2 の命題（clutching）(a)(c)(d)(e) % REF-A: A:prop:clutch
+）$Z=Z_1\cup Z_2$（$Z_k$ は閉集合）、$A=Z_1\cap Z_2$、$E_k\to Z_k$ をベクトル束、$\phi:E_1|_A\to E_2|_A$ を同型とする。$E_1\sqcup E_2$ で $v\in E_1|_A$ と $\phi(v)$ を同一視した商 $E_1\cup_\phi E_2$ は $Z$ 上のベクトル束で、自然な写像 $\iota_k:E_k\to(E_1\cup_\phi E_2)|_{Z_k}$ は同型、$A$ 上で $\iota_2^{-1}\iota_1=\phi$。$E_1\cup_\phi E_2$ の同型類は $\phi$ のホモトピー類で決まり、直和・引き戻しと両立する。§2 では $E_k$ が自明束で $\phi$ が行列値関数 $g$ のとき $E_1\cup_\phi E_2$ を $E_g$ と書いた。この節の $[E,f]$ はそのパラメータつきの形である。
+\item （§3 の定義 % REF-A: A:def:K
+）$K(Z)$ は $\Vect(Z)$ の Grothendieck 群で、$\Vect(Z)$ 上の加法的な写像は $K(Z)$ からの準同型に一意に延びる。$K(\mathrm{pt})=\Z$。引き戻しは環準同型。
+\end{enumerate}
+§\ref{B:ss:per} ではさらに §3 の外積・相対 $K$ 群・$\Kc$ と $\beta$ の対応を使う（そこで述べる）。ほかに「位相の初歩」として、貼り合わせの補題（2 つの閉集合の上で連続な写像は和集合の上で連続）、チューブ補題、コンパクト空間から Hausdorff 空間への連続な全単射は同相、を使う。
+
+\begin{rem}[clutching の向きと $L$ の規約]\label{B:rem:conv}
+この節では、$X\times S^2$ 上の束を「$X\times D_0$ 側の点 $(x,z,v)$ を $X\times D_\infty$ 側の点 $(x,z,f(x,z)v)$ と同一視する」向きで貼る（定義~\ref{B:def:clutch}、図~\ref{B:fig:clutch}）。この向きで $L=\cO(-1)$ の clutching 関数は $z$ である（補題~\ref{B:lem:L}）。これは基礎1 例 7.5・例 7.9 の $L_1\cong\cO(-1)$（貼り合わせ関数 $g_{10}=z$）と同じ向きで、基礎1 例 10.4 の $\int_{\CP^1}c_1(\cO(-1))=-1$ と合わせると、clutching 関数 $z^k$ の束の $c_1$ の積分は $-k$ である。§2 の命題（$S^2$ 上の束）% REF-A: A:prop:S2, A:prop:vectsn
+も同じ向きである（逆向きに貼る規約では $L$ の clutching 関数は $z^{-1}$ になる）。また §3 の命題（$\beta$ と $[L]-1$ の対応）% REF-A: A:prop:betaL
+により、$\C^+\cong S^2$ の同一視で $\beta=[\triv1,\triv1,z]\in\Kc(\C)$ は $\ell-1\in\Kt(S^2)$ に対応する。これは指数定理1 例 7.5 の $\int_\C\ch(\beta)=-1$ と $\int_{\CP^1}c_1(L)=-1$ の一致とも整合する。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{clutching 関数}\label{B:ss:clutch}
+以下、$X$ をコンパクト Hausdorff 空間とし、
+\[
+\pi:X\times S^1\to X,\qquad\pi_0:X\times D_0\to X,\qquad\pi_\infty:X\times D_\infty\to X
+\]
+を射影とする。$X\times S^2=(X\times D_0)\cup(X\times D_\infty)$ で、共通部分は $X\times S^1$ である。
+
+\begin{defn}[clutching 関数と $\lbrack E,f\rbrack$]\label{B:def:clutch}
+$E\to X$ をベクトル束とする。$\pi^*E$ の自己同型 $f$、すなわち各 $(x,z)\in X\times S^1$ について $f(x,z)\in\GL(E_x)$ で $(x,z)$ について連続なものを、$E$ 上の \emph{clutching 関数}という。§2 の clutching（(U4)）で $Z_1=X\times D_0$、$Z_2=X\times D_\infty$、$E_1=\pi_0^*E$、$E_2=\pi_\infty^*E$、$\phi=f$ として
+\[
+[E,f]:=\pi_0^*E\cup_f\pi_\infty^*E\qquad\bigl((x,z,v)\sim(x,z,f(x,z)v),\ |z|=1\bigr)
+\]
+とおく。$X\times S^2$ 上のベクトル束である。$\pi_0^*E$ の点 $(x,z,v)$ は「$z$ の上の $E_x$ のベクトル $v$」を表す。clutching 関数の\emph{ホモトピー}とは、$X\times S^1\times[0,1]$ への $\pi^*E$ の引き戻しの自己同型 $F$、すなわち連続な族 $f_t=F(\cdot,\cdot,t)$ のことである。$K(X\times S^2)$ の中では束 $[E,f]$ の類も同じ記号 $[E,f]$ で書く。
+\end{defn}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1]
+\fill[red!7] (-1.5,0) arc[start angle=180,end angle=0,radius=1.5] arc[start angle=0,end angle=-180,x radius=1.5,y radius=0.35];
+\fill[blue!7] (-1.5,0) arc[start angle=180,end angle=360,radius=1.5] arc[start angle=0,end angle=-180,x radius=1.5,y radius=0.35];
+\draw[thick] (0,0) circle (1.5);
+\draw[thick,densely dashed,gray] (1.5,0) arc[start angle=0,end angle=180,x radius=1.5,y radius=0.35];
+\draw[very thick,violet] (-1.5,0) arc[start angle=180,end angle=360,x radius=1.5,y radius=0.35];
+\fill (0,-1.5) circle (1.6pt) node[below=2pt] {$0=[0:1]$};
+\fill (0,1.5) circle (1.6pt) node[above=2pt] {$\infty=[1:0]$};
+\node[blue!60!black] at (0,-0.85) {$D_0$};
+\node[red!60!black] at (0,0.8) {$D_\infty$};
+\node[violet,anchor=west] at (1.55,-0.25) {$S^1=\{|z|=1\}$};
+% 右：貼り合わせの模式図
+\draw[thick,blue!60!black] (5.0,-1.2)--(5.0,1.2);
+\draw[thick,red!60!black] (8.0,-1.2)--(8.0,1.2);
+\node[blue!60!black,align=center,font=\small] at (5.0,-1.75) {$\pi_0^*E$ の $(x,z)$ での\\ファイバー $E_x$};
+\node[red!60!black,align=center,font=\small] at (8.0,-1.75) {$\pi_\infty^*E$ の $(x,z)$ での\\ファイバー $E_x$};
+\fill (5.0,-0.2) circle (1.6pt);
+\node[anchor=east] at (4.95,-0.2) {$v$};
+\fill (8.0,0.55) circle (1.6pt);
+\node[anchor=west] at (8.05,0.55) {$f(x,z)v$};
+\draw[->,thick] (5.08,-0.17)--(7.92,0.52);
+\node[above,sloped,font=\small] at (6.5,0.25) {同一視 $\sim$};
+\node[font=\small] at (6.5,1.55) {$|z|=1$ での貼り合わせ};
+\end{tikzpicture}
+\caption{$X\times S^2$ 上の束 $[E,f]$（$x\in X$ を固定した図）。左：$S^2=D_0\cup D_\infty$（下半球 $D_0$ が $|z|\le1$、上半球 $D_\infty$ が $|z|\ge1$）。右：赤道 $|z|=1$ の上では、$D_0$ 側のベクトル $v$ と $D_\infty$ 側のベクトル $f(x,z)v$ を同一視する。$L=\cO(-1)$ は $E=\triv1$、$f=z$ のとき（補題~\ref{B:lem:L}）。}
+\label{B:fig:clutch}
+\end{figure}
+
+まず (U4) から、clutching の扱いに使う 2 つの事実を導く。
+
+\begin{lem}[clutching の特徴づけとホモトピー不変性]\label{B:lem:clutchchar}\tP\
+(U4) の記号で、$Z$ をコンパクト Hausdorff とする。
+(a) $F\to Z$ がベクトル束で、同型 $\psi_k:E_k\to F|_{Z_k}$ が $A$ 上で $\psi_2^{-1}\psi_1=\phi$ をみたせば、$E_1\cup_\phi E_2\cong F$。
+(b)（§2 の命題（clutching）(c) と同じ）$\Phi$ が $A\times[0,1]$ 上の $E_1$ と $E_2$ の引き戻しの間の同型で、$\Phi_0=\phi$、$\Phi_1=\phi'$ なら、$E_1\cup_\phi E_2\cong E_1\cup_{\phi'}E_2$。
+\end{lem}
+\begin{proof}
+(a) $G:=E_1\cup_\phi E_2$ とし、$G|_{Z_k}$ 上で $\Theta_k:=\psi_k\circ\iota_k^{-1}:G|_{Z_k}\to F|_{Z_k}$ とおく。$A$ 上の点では $\Theta_2=\psi_2\iota_2^{-1}=\psi_2\phi\,\iota_1^{-1}=\psi_1\iota_1^{-1}=\Theta_1$（$\iota_2^{-1}\iota_1=\phi$ と $\psi_2^{-1}\psi_1=\phi$）なので、$\Theta_1,\Theta_2$ は写像 $\Theta:G\to F$ に貼り合う。$G|_{Z_k}$ は $G$ の閉集合（$Z_k$ の逆像）で、$\Theta$ はその上で連続なので、貼り合わせの補題により $\Theta$ は連続。逆写像 $\psi_k\iota_k^{-1}$ の逆 $\iota_k\psi_k^{-1}$ も同様に貼り合って連続なので、$\Theta$ は束の同型である。
+(b) $Z\times[0,1]=(Z_1\times[0,1])\cup(Z_2\times[0,1])$ に (U4) を使い、$\tilde G:=\mathrm{pr}^*E_1\cup_\Phi\mathrm{pr}^*E_2$ とおく（$\mathrm{pr}$ は $[0,1]$ を忘れる射影）。$t=0$ への制限は、(a) を $\psi_k=\iota_k|_{t=0}$ に使って $E_1\cup_\phi E_2$ と同型、$t=1$ でも同様に $E_1\cup_{\phi'}E_2$ と同型。(U3) により $\tilde G|_{Z\times\{0\}}\cong\tilde G|_{Z\times\{1\}}$。
+\end{proof}
+
+\begin{lem}[clutching の基本性質]\label{B:lem:clutchbasic}\tP\
+$E,E'\to X$ をベクトル束、$f,f'$ をそれぞれの上の clutching 関数とする。
+\begin{enumerate}[label=(\alph*)]
+\item $f$ と $f'$（同じ $E$ 上）がホモトピックなら $[E,f]\cong[E,f']$。
+\item $\alpha$ が $\pi_0^*E$ の（$X\times D_0$ 上の）自己同型、$\gamma$ が $\pi_\infty^*E$ の自己同型なら、$[E,\gamma f\alpha]\cong[E,f]$（$\gamma,\alpha$ は $X\times S^1$ に制限する）。とくに $a,c\in\Aut(E)$ について $[E,(\pi^*c)f(\pi^*a)]\cong[E,f]$。
+\item $\varphi:E\to E'$ が同型なら $[E,f]\cong[E',\varphi f\varphi^{-1}]$。
+\item $[E\oplus E',f\oplus f']\cong[E,f]\oplus[E',f']$、$[E\otimes E',f\otimes f']\cong[E,f]\otimes[E',f']$。
+\item $[E,1]\cong\pr_1^*E$。連続写像 $\kappa:X'\to X$（$X'$ コンパクト Hausdorff）について $(\kappa\times\id_{S^2})^*[E,f]\cong[\kappa^*E,(\kappa\times\id_{S^1})^*f]$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$\iota_0,\iota_\infty$ を $[E,f]$ の (U4) の同型とし、補題~\ref{B:lem:clutchchar}(a) を使う。
+(a) 補題~\ref{B:lem:clutchchar}(b) そのもの。
+(b) $F=[E,f]$、$\psi_0:=\iota_0\alpha$、$\psi_\infty:=\iota_\infty\gamma^{-1}$ とおくと、$X\times S^1$ 上で $\psi_\infty^{-1}\psi_0=\gamma\,\iota_\infty^{-1}\iota_0\,\alpha=\gamma f\alpha$。よって $[E,\gamma f\alpha]\cong F$。
+(c) $F=[E',\varphi f\varphi^{-1}]$ の同型 $\iota_0',\iota_\infty'$ を使い、$\psi_0:=\iota_0'\circ\pi_0^*\varphi$、$\psi_\infty:=\iota_\infty'\circ\pi_\infty^*\varphi$ とおくと $\psi_\infty^{-1}\psi_0=\varphi^{-1}(\varphi f\varphi^{-1})\varphi=f$。よって $[E,f]\cong F$。
+(d) $F=[E,f]\oplus[E',f']$ に $\psi_k:=\iota_k\oplus\iota_k'$ を使うと、$\pi_k^*(E\oplus E')=\pi_k^*E\oplus\pi_k^*E'$ から $F|_{X\times D_k}$ への同型で、$\psi_\infty^{-1}\psi_0=f\oplus f'$。テンソル積も $\psi_k:=\iota_k\otimes\iota_k'$ で同じ（$(f\otimes f')(v\otimes v')=fv\otimes f'v'$）。
+(e) $\pr_1^*E$ の $X\times D_k$ への制限は $\pi_k^*E$ そのものなので、$\psi_k=\id$ で $\psi_\infty^{-1}\psi_0=1$。引き戻しは、$(\kappa\times\id)^*\iota_k$ が $\pi_k'^*\kappa^*E=(\kappa\times\id)^*\pi_k^*E$ から制限への同型で、その比が $(\kappa\times\id)^*f$ であることから。
+\end{proof}
+
+\begin{lem}[$L$ の clutching 関数]\label{B:lem:L}\tP\
+$X=\mathrm{pt}$、$E=\C$ として、$L=\cO(-1)\cong[\C,z]$。
+\end{lem}
+これは §2 の命題（$S^2$ 上の束）(b) の $L\cong E_z$ と同じ主張である。% REF-A: A:prop:S2
+向きの確認のため、この節の記号で証明を書いておく。
+\begin{proof}
+$z\in D_0$ について $s_0(z):=(z,1)$、$z\in D_\infty$ について $s_\infty(z):=(1,1/z)$（$s_\infty(\infty):=(1,0)$）とおく。$s_0(z)$ は $[z:1]$ の直線の、$s_\infty(z)$ は $[z:1]=[1:1/z]$ の直線の零でないベクトルで、$s_\infty$ は座標 $u=1/z$ で $(1,u)$ と書けるので $D_\infty$ 上で連続。$\psi_0:D_0\times\C\to L|_{D_0}$、$(z,v)\mapsto([z:1],vs_0(z))$ は連続な全単射で、逆写像は第 2 成分を取る写像なので連続。同様に $\psi_\infty(z,v):=([z:1],vs_\infty(z))$ の逆は第 1 成分を取る写像。$|z|=1$ では
+\[
+vs_0(z)=v\,(z,1)=vz\,(1,1/z)=(zv)\,s_\infty(z)
+\]
+なので $\psi_\infty^{-1}\psi_0(z,v)=(z,zv)$。補題~\ref{B:lem:clutchchar}(a) により $L\cong[\C,z]$。
+\end{proof}
+
+\begin{lem}[$z^m$ 倍と $L$ のテンソル]\label{B:lem:zm}\tP\
+$m\in\Z$ について
+\[
+[\C,z^m]\cong\begin{cases}L^{\otimes m}&(m\ge0)\\H^{\otimes(-m)}&(m<0)\end{cases},\qquad[E,z^mf]\cong[E,f]\otimes\pr_2^*[\C,z^m].
+\]
+とくに $[E,z]\cong\pr_1^*E\otimes\pr_2^*L$、$[E,z^{-1}]\cong\pr_1^*E\otimes\pr_2^*H$。$K(S^2)$ で $\ell h=1$ で、$[\C,z^m]=\ell^m$（$\ell^{-1}=h$）。$K(X\times S^2)$ では $[E,z^mf]=[E,f]\cdot(1\boxtimes\ell^m)$。
+\end{lem}
+\begin{proof}
+補題~\ref{B:lem:clutchbasic}(d) と補題~\ref{B:lem:L} から、$m\ge0$ で $[\C,z^m]\cong[\C,z]^{\otimes m}\cong L^{\otimes m}$、また $[\C,z^{-1}]\otimes[\C,z]\cong[\C,1]$ は自明束。直線束 $M$ が $L\otimes M\cong\triv1$ をみたせば、$L^*\otimes L\cong\End(L)$ は恒等写像という零にならない切断をもつので自明で、$M\cong L^*\otimes L\otimes M\cong L^*\otimes\triv1=H$。よって $[\C,z^{-1}]\cong H$、$m<0$ では $[\C,z^m]\cong H^{\otimes(-m)}$。$E\otimes\triv1=E$ に補題~\ref{B:lem:clutchbasic}(d) を使い、$[\triv1_X,z^m]=\pr_2^*[\C,z^m]$（同 (e) を $X\to\mathrm{pt}$ に使う）から $[E,z^mf]\cong[E,f]\otimes\pr_2^*[\C,z^m]$。$f=1$ では同 (e) から $[E,z^m]\cong\pr_1^*E\otimes\pr_2^*[\C,z^m]$。
+\end{proof}
+
+符号を確認しておく。この規約では $z\leftrightarrow L=\cO(-1)$、$z^{-1}\leftrightarrow H=\cO(1)$ で、$z^m$ を掛けると $L^{\otimes m}$ がテンソルされる（Hatcher『Vector Bundles and K-Theory』の「canonical line bundle $H$」はここでの $L$ である）。
+
+\begin{lem}[$(\ell-1)^2=0$]\label{B:lem:ell2}\tP\
+$K(S^2)$ で $(\ell-1)^2=0$。したがって $h=\ell^{-1}=2-\ell$、すべての $m\in\Z$ について $\ell^m=1+m(\ell-1)$。
+\end{lem}
+\begin{proof}
+$R_t:=\begin{pmatrix}\cos\frac{\pi t}2&-\sin\frac{\pi t}2\\ \sin\frac{\pi t}2&\cos\frac{\pi t}2\end{pmatrix}$ とし、$\C^2$ 上の clutching 関数の族
+\[
+h_t(z):=\begin{pmatrix}z&0\\0&1\end{pmatrix}R_t\begin{pmatrix}1&0\\0&z\end{pmatrix}R_t^{-1}\qquad(t\in[0,1])
+\]
+を考える。各因子は $|z|=1$ で可逆、$(z,t)$ について連続。$h_0=\mathrm{diag}(z,z)$、$R_1\,\mathrm{diag}(1,z)R_1^{-1}=\mathrm{diag}(z,1)$ から $h_1=\mathrm{diag}(z^2,1)$。補題~\ref{B:lem:clutchbasic}(a)(d) と補題~\ref{B:lem:zm} から $L\oplus L\cong[\C^2,h_0]\cong[\C^2,h_1]\cong L^{\otimes2}\oplus\triv1$、すなわち $2\ell=\ell^2+1$。$\ell(2-\ell)=1-(\ell-1)^2=1$ なので $\ell^{-1}=2-\ell=1-(\ell-1)$。$\ell=1+(\ell-1)$ と $(\ell-1)^2=0$ から、$m\ge0$ で $\ell^m=1+m(\ell-1)$（二項展開）、$\ell^{-m}=(1-(\ell-1))^m=1-m(\ell-1)$。
+\end{proof}
+
+\begin{prop}[すべての束は clutching で表せる]\label{B:prop:allclutch}\tP\
+$X\times S^2$ 上の任意のベクトル束 $F$ について、$E:=F|_{X\times\{0\}}$（$X$ 上の束とみる）と、$f(x,1)=\id$ をみたす $E$ 上の clutching 関数 $f$ があって $F\cong[E,f]$。
+\end{prop}
+\begin{proof}
+$c_0:X\times D_0\to X\times D_0$、$(x,w)\mapsto(x,0)$ は恒等写像と $(x,w,t)\mapsto(x,tw)$ でホモトピックなので、(U3) により $F|_{X\times D_0}\cong c_0^*(F|_{X\times D_0})=\pi_0^*E$。同型 $\alpha_0:\pi_0^*E\to F|_{X\times D_0}$ をとる。$E':=F|_{X\times\{\infty\}}$ とし、$D_\infty$ を座標 $u=1/w$ で閉円板とみて同様に（$(x,u,t)\mapsto(x,tu)$）同型 $\alpha_\infty:\pi_\infty^*E'\to F|_{X\times D_\infty}$ をとる。$X\times S^1$ 上で $\gamma:=\alpha_\infty^{-1}\alpha_0:\pi^*E\to\pi^*E'$ は同型で、$\gamma_1:=\gamma(\cdot,1):E\to E'$ は $X$ 上の束の同型。$\psi_0:=\alpha_0$、$\psi_\infty:=\alpha_\infty\circ\pi_\infty^*\gamma_1$ とおくと、$f:=\psi_\infty^{-1}\psi_0=(\pi^*\gamma_1)^{-1}\gamma$ は $\pi^*E$ の自己同型で $f(x,1)=\id$。補題~\ref{B:lem:clutchchar}(a) により $F\cong[E,f]$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{準備：ノルム、パラメータつきの積分、可逆性}\label{B:ss:prep}
+近似の議論のため、ファイバーのノルムを固定する。$Y$ をコンパクト Hausdorff 空間、$V\to Y$ を Hermite 計量 $\langle\,,\rangle$ をもつベクトル束とする（(U1)）。$A\in\End(V_y)$ の作用素ノルムを $\|A\|:=\sup_{|v|=1}|Av|$ と書く。引き戻し $\mathrm{pr}^*V$（$Y\times S^1$、$Y\times[0,1]$ などの上）には引き戻した計量を使う。
+
+\begin{lem}[ノルムと逆写像の連続性]\label{B:lem:norm}\tP\
+(a) $A$ が $\End(V)$ の連続な切断なら、$y\mapsto\|A(y)\|$ は連続。
+(b) $A$ が連続な切断で各 $A(y)$ が可逆なら、$y\mapsto A(y)^{-1}$ も連続な切断。とくに、各ファイバーで同型な連続な準同型は束の同型である。
+(c) （Neumann 級数）有限次元の内積空間で、$T$ が可逆で $\|S\|\,\|T^{-1}\|<1$ なら $T+S$ は可逆で、$\|(T+S)^{-1}\|\le\|T^{-1}\|/(1-\|S\|\,\|T^{-1}\|)$。
+\end{lem}
+\begin{proof}
+(a) $y_0$ の近傍 $U$ 上の局所枠 $e_1,\dots,e_r$ に Gram--Schmidt の直交化を施すと、係数は内積と $\langle e,e\rangle^{-1/2}$ の多項式で表されるので連続で、正規直交な局所枠 $\epsilon_1,\dots,\epsilon_r$ が得られる。この枠で $A(y)$ は連続な行列値関数 $(A^i{}_j(y))$ になり、正規直交なので $\|A(y)\|$ はその行列の作用素ノルムに等しい。行列の作用素ノルムは $\bigl|\|M\|-\|N\|\bigr|\le\|M-N\|\le\bigl(\sum_{i,j}|M^i{}_j-N^i{}_j|^2\bigr)^{1/2}$ をみたすので連続。
+(b) 局所枠で逆行列の成分は Cramer の公式により成分の多項式を $\det$（$\ne0$）で割ったもので連続。準同型 $\Theta:V\to V'$ が各ファイバーで同型なら、局所枠で同じ議論により $\Theta^{-1}$ も連続。
+(c) $\|T^{-1}S\|\le\|T^{-1}\|\,\|S\|<1$ なので $\sum_{k\ge0}(-T^{-1}S)^k$ は絶対収束し（有限次元なので完備）、$1+T^{-1}S$ の逆を与える。$T+S=T(1+T^{-1}S)$ で、ノルムの評価は等比級数の和から。
+\end{proof}
+
+\begin{lem}[パラメータつきの積分]\label{B:lem:paramint}\tP\
+$Y$ を位相空間、$W\to Y$ をベクトル束、$g:Y\times[\alpha_1,\alpha_2]\to W$ を $g(y,s)\in W_y$ をみたす連続写像とする。$G(y):=\int_{\alpha_1}^{\alpha_2}g(y,s)\,\dd s\in W_y$（有限次元空間 $W_y$ の中の Riemann 積分）は連続な切断である。束の準同型 $\Theta$ について $\int\Theta g\,\dd s=\Theta\int g\,\dd s$、計量があれば $|G(y)|\le\int|g(y,s)|\,\dd s$。
+\end{lem}
+\begin{proof}
+$y_0$ の近傍 $U$ 上の局所自明化 $W|_U\cong U\times\C^r$ で $g$ は連続写像 $U\times[\alpha_1,\alpha_2]\to\C^r$ になる。$\varepsilon>0$ を与える。各 $s$ について、$(y_0,s)$ での連続性から $y_0$ の近傍 $U_s$ と $s$ の開区間 $J_s$ があって、$(y,s')\in U_s\times J_s$ なら $|g(y,s')-g(y_0,s)|<\varepsilon/2$。$[\alpha_1,\alpha_2]$ はコンパクトなので有限個の $J_{s_1},\dots,J_{s_N}$ で覆われる。$U':=\bigcap_iU_{s_i}$ とすると、$y\in U'$ と任意の $s'$（$s'\in J_{s_i}$）について $|g(y,s')-g(y_0,s')|\le|g(y,s')-g(y_0,s_i)|+|g(y_0,s_i)-g(y_0,s')|<\varepsilon$。よって $|G(y)-G(y_0)|\le\varepsilon(\alpha_2-\alpha_1)$。線形性とノルムの評価は、固定したファイバーでの Riemann 和の性質から。
+\end{proof}
+
+\begin{lem}[一様連続性]\label{B:lem:unif}\tP\
+$Y$ をコンパクト Hausdorff、$f$ を $Y\times S^1$ 上の $\End(\pi^*V)$ の連続な切断（$\pi:Y\times S^1\to Y$）とする。任意の $\varepsilon>0$ に $\delta>0$ があって、すべての $y\in Y$、$\theta\in\R$、$|\varphi|<\delta$ について $\|f(y,e^{i(\theta+\varphi)})-f(y,e^{i\theta})\|<\varepsilon$。
+\end{lem}
+\begin{proof}
+$G(y,\theta,\varphi):=\|f(y,e^{i(\theta+\varphi)})-f(y,e^{i\theta})\|$ は、$Y\times\R^2$ 上の（$y$ への射影による）$\End(V)$ の引き戻しの連続な切断の差のノルムなので、補題~\ref{B:lem:norm}(a) により連続で、$G(y,\theta,0)=0$。各 $(y,\theta)\in Y\times[0,2\pi]$ について、近傍 $U\times J\times(-\eta,\eta)$ で $G<\varepsilon$ となるものがある。$Y\times[0,2\pi]$ はコンパクトなので、有限個の $U_i\times J_i$ で覆え、$\delta:=\min_i\eta_i$ とおけばよい（$\theta$ は $2\pi$ 周期なので $[0,2\pi]$ で十分）。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{Fejér の定理と Laurent 多項式による近似}\label{B:ss:fejer}
+基礎1 §6.5 と基礎4 §5 では Fejér の定理を引用した。ここで、パラメータについて一様な形で証明する。
+
+\begin{lem}[Fejér 核]\label{B:lem:fejerkernel}\tP\
+$N\ge1$ について $\Phi_N(\theta):=\sum_{|k|<N}\bigl(1-\frac{|k|}N\bigr)e^{ik\theta}$（\emph{Fejér 核}）とおく。
+\begin{enumerate}[label=(\alph*)]
+\item $\Phi_N(\theta)=\dfrac1N\Bigl|\sum_{j=0}^{N-1}e^{ij\theta}\Bigr|^2$。とくに $\Phi_N\ge0$。$\theta\notin2\pi\Z$ では $\Phi_N(\theta)=\dfrac{\sin^2(N\theta/2)}{N\sin^2(\theta/2)}$。
+\item $\dfrac1{2\pi}\displaystyle\int_{-\pi}^{\pi}\Phi_N(\theta)\,\dd\theta=1$。
+\item $0<\delta\le|\theta|\le\pi$ なら $\Phi_N(\theta)\le\dfrac1{N\sin^2(\delta/2)}$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\bigl|\sum_je^{ij\theta}\bigr|^2=\sum_{j,j'=0}^{N-1}e^{i(j-j')\theta}$ で、$j-j'=k$ となる組 $(j,j')$ の数は $N-|k|$（$|k|<N$）。よって右辺は $\frac1N\sum_{|k|<N}(N-|k|)e^{ik\theta}=\Phi_N(\theta)$。$\theta\notin2\pi\Z$ では $\sum_je^{ij\theta}=\frac{e^{iN\theta}-1}{e^{i\theta}-1}$ と $|e^{i\alpha}-1|=2|\sin\frac\alpha2|$ から閉じた式を得る。
+(b) $k\ne0$ では $\int_{-\pi}^\pi e^{ik\theta}\dd\theta=0$ なので、$k=0$ の項 $1$ だけが残る。
+(c) $\sin^2(N\theta/2)\le1$、$\sin$ は $[0,\pi/2]$ で増加なので $\delta\le|\theta|\le\pi$ で $|\sin(\theta/2)|\ge\sin(\delta/2)$。
+\end{proof}
+
+\begin{thm}[Fejér の定理（パラメータつき）]\label{B:thm:fejer}\tP\
+$Y$ をコンパクト Hausdorff、$V\to Y$ を Hermite 計量つきのベクトル束、$f$ を $Y\times S^1$ 上の $\End(\pi^*V)$ の連続な切断とする。$k\in\Z$ について
+\[
+\hat f_k(y):=\frac1{2\pi}\int_0^{2\pi}f(y,e^{i\theta})e^{-ik\theta}\,\dd\theta\in\End(V_y),\qquad\sigma_Nf(y,z):=\sum_{|k|<N}\Bigl(1-\frac{|k|}N\Bigr)\hat f_k(y)z^k
+\]
+とおく。$\hat f_k$ は $\End(V)$ の連続な切断で、$N\to\infty$ のとき $\sup_{(y,z)\in Y\times S^1}\|\sigma_Nf(y,z)-f(y,z)\|\to0$。
+\end{thm}
+\begin{proof}
+$f(y,e^{i\theta})\in\End(V_y)$ なので、$\hat f_k$ の連続性は補題~\ref{B:lem:paramint}（$W=\End V$）から。定義を代入すると、有限和と積分の交換で
+\[
+\sigma_Nf(y,e^{i\theta})=\frac1{2\pi}\int_0^{2\pi}\sum_{|k|<N}\Bigl(1-\frac{|k|}N\Bigr)e^{ik(\theta-\varphi)}f(y,e^{i\varphi})\,\dd\varphi=\frac1{2\pi}\int_{-\pi}^{\pi}\Phi_N(\varphi)f(y,e^{i(\theta-\varphi)})\,\dd\varphi
+\]
+（最後は $\varphi\mapsto\theta-\varphi$ の置換と被積分関数の $2\pi$ 周期性）。補題~\ref{B:lem:fejerkernel}(b) から $f(y,e^{i\theta})=\frac1{2\pi}\int_{-\pi}^\pi\Phi_N(\varphi)f(y,e^{i\theta})\dd\varphi$ なので、
+\[
+\sigma_Nf(y,e^{i\theta})-f(y,e^{i\theta})=\frac1{2\pi}\int_{-\pi}^{\pi}\Phi_N(\varphi)\bigl(f(y,e^{i(\theta-\varphi)})-f(y,e^{i\theta})\bigr)\dd\varphi .
+\]
+$C:=\max\|f\|$（補題~\ref{B:lem:norm}(a) とコンパクト性で有限）とおく。$\varepsilon>0$ に補題~\ref{B:lem:unif} の $\delta\in(0,\pi)$ をとり、積分を $|\varphi|<\delta$ と $\delta\le|\varphi|\le\pi$ に分ける。$\Phi_N\ge0$ と補題~\ref{B:lem:paramint} のノルムの評価から、前者は $\varepsilon\cdot\frac1{2\pi}\int\Phi_N=\varepsilon$ 以下、後者は補題~\ref{B:lem:fejerkernel}(c) により $2C\cdot\frac1{N\sin^2(\delta/2)}$ 以下。よって $N\ge\frac{2C}{\varepsilon\sin^2(\delta/2)}$ なら、すべての $(y,\theta)$ で差のノルムは $2\varepsilon$ 以下。
+\end{proof}
+
+\begin{defn}[Laurent 多項式の clutching 関数]\label{B:def:laurent}
+$E\to X$ 上の clutching 関数 $g$ が \emph{Laurent 多項式}であるとは、$\End(E)$ の連続な切断 $a_k$ があって $g(x,z)=\sum_{k=-m}^{m'}a_k(x)z^k$（有限和）と書けることをいう。$m'\le0$ のもの（$z$ の非負べきだけ）を\emph{多項式}、とくに $g=a(x)z+b(x)$ の形のものを \emph{1 次式}の clutching 関数という。
+\end{defn}
+
+\begin{cor}[Laurent 多項式による近似]\label{B:cor:laurent}\tP\
+$E\to X$ に Hermite 計量を固定し、$f$ を clutching 関数、$M_f:=\max_{X\times S^1}\|f^{-1}\|$ とする。
+(a) $\End(\pi^*E)$ の連続な切断 $g$ がすべての点で $\|g-f\|<1/M_f$ をみたせば、$f_t:=(1-t)f+tg$（$t\in[0,1]$）はすべて可逆で、$g$ は $f$ とホモトピックな clutching 関数である。
+(b) $N$ が十分大きければ $\sigma_Nf$ は (a) をみたす。とくに、任意の clutching 関数は Laurent 多項式の clutching 関数とホモトピックである。
+\end{cor}
+\begin{proof}
+$M_f$ は補題~\ref{B:lem:norm}(a)(b) とコンパクト性で有限。(a) $f_t=f+t(g-f)$、$\|t(g-f)\|\,\|f^{-1}\|<\frac1{M_f}M_f=1$ なので補題~\ref{B:lem:norm}(c) により可逆。$(x,z,t)$ について連続なので、ホモトピーである。(b) 定理~\ref{B:thm:fejer}（$Y=X$、$V=E$）から。$\sigma_Nf=\sum_{|k|<N}(1-\frac{|k|}N)\hat f_kz^k$ は Laurent 多項式。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{多項式から 1 次式へ}\label{B:ss:poly}
+\paragraph{Laurent 多項式から多項式へ。}$g=\sum_{k=-m}^{m'}a_kz^k$（$m\ge0$）なら $q:=z^mg$ は多項式で、補題~\ref{B:lem:zm} により
+\begin{equation}\label{B:eq:laurentpoly}
+[E,g]=[E,z^{-m}q]\cong[E,q]\otimes\pr_2^*H^{\otimes m},\qquad K(X\times S^2)\text{ で }[E,g]=[E,q]\cdot(1\boxtimes\ell^{-m}).
+\end{equation}
+
+\paragraph{1 次式化。}$q(x,z)=\sum_{j=0}^na_j(x)z^j$ を $E$ 上の多項式の clutching 関数（次数 $n$ 以下）とし、$q_k:=\sum_{j=k}^na_jz^{j-k}$（$0\le k\le n$）とおく。$q_0=q$、$q_n=a_n$、$q_k=a_k+zq_{k+1}$ である。$(n+1)E:=E^{\oplus(n+1)}$ の成分を $0,1,\dots,n$ と番号づけ、ブロック行列
+\begin{equation}\label{B:eq:lin}
+\lin_n(q):=\begin{pmatrix}a_0&a_1&a_2&\cdots&a_n\\-z&1&0&\cdots&0\\0&-z&1&\cdots&0\\ \vdots&&\ddots&\ddots&\vdots\\0&\cdots&0&-z&1\end{pmatrix}
+\end{equation}
+を考える（第 $0$ 行が係数、第 $j$ 行（$1\le j\le n$）は第 $j-1$ 列に $-z$、第 $j$ 列に $1$）。$\lin_n(q)$ は $z$ について 1 次式である。
+
+\begin{lem}[1 次式化]\label{B:lem:linearize}\tP\
+$t\in[0,1]$ について、ブロック行列 $U_t$、$V_t$ を
+\[
+(U_t)_{jk}:=\begin{cases}(tz)^{j-k}&(j\ge k)\\0&(j<k)\end{cases},\qquad V_t:=1-t\sum_{k=1}^nq_kE_{0k}
+\]
+で定める（$E_{0k}$ は第 $(0,k)$ ブロックだけが $1$ の行列、各ブロックは $E$ の自己準同型）。
+\begin{enumerate}[label=(\alph*)]
+\item $U_t$、$V_t$ はすべての点で可逆で、$V_1\lin_n(q)U_1=q\oplus1_{nE}$。とくに $\lin_n(q)$ がすべての点で可逆であることと $q$ が可逆であることは同値。
+\item $q$ が clutching 関数なら、$H_t:=V_t\lin_n(q)U_t$ は $\lin_n(q)$ と $q\oplus1_{nE}$ を結ぶ clutching 関数のホモトピーで、
+\[
+[(n+1)E,\lin_n(q)]\cong[E,q]\oplus\pr_1^*(nE),\qquad K(X\times S^2)\text{ で }[(n+1)E,\lin_n(q)]=[E,q]+n[E]\boxtimes1 .
+\]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $U_t=1+N_t$、$V_t=1+N_t'$ で、$N_t$ は真に下三角、$N_t'$ は第 $0$ 行の第 $1$ 列以降だけが零でないブロック行列なので、$N_t^{n+1}=0$、$N_t'^2=0$。よって $U_t^{-1}=\sum_{i=0}^n(-N_t)^i$、$V_t^{-1}=1-N_t'$。次に $\lin_n(q)U_1$ を計算する。第 $0$ 行の第 $k$ 成分は $\sum_{j\ge k}a_jz^{j-k}=q_k$。第 $j$ 行（$j\ge1$）の第 $k$ 成分は
+\[
+-z\,(U_1)_{j-1,k}+(U_1)_{jk}=\begin{cases}-z\cdot z^{j-1-k}+z^{j-k}=0&(k\le j-1)\\1&(k=j)\\0&(k>j)\end{cases}
+\]
+なので、第 $j$ 行は単位行列の第 $j$ 行になる。したがって $\lin_n(q)U_1$ は第 $0$ 行が $(q_0,q_1,\dots,q_n)$ で残りが単位行列の行。左から $V_1$ を掛けると第 $0$ 行から $\sum_{k\ge1}q_k\cdot$（第 $k$ 行）が引かれ、第 $0$ 行は $(q,0,\dots,0)$ になる。よって $V_1\lin_n(q)U_1=q\oplus1$。後半は $\lin_n(q)=V_1^{-1}(q\oplus1)U_1^{-1}$ から。
+(b) $H_t$ は可逆な行列の積なので可逆、$(x,z,t)$ について連続。$H_0=\lin_n(q)$、$H_1=q\oplus1$。補題~\ref{B:lem:clutchbasic}(a)(d)(e) から $[(n+1)E,\lin_n(q)]\cong[E,q]\oplus[nE,1]\cong[E,q]\oplus\pr_1^*(nE)$。
+\end{proof}
+
+次数 $n$ のとり方を変えたときの比較に、次の 2 つのホモトピーを使う。ここで「1 次式の clutching 関数のホモトピー」とは、各 $t$ で $z$ について 1 次式であるホモトピー（$X\times[0,1]$ 上の 1 次式の clutching 関数）のことである。
+
+\begin{lem}[次数の上げ下げ]\label{B:lem:linshift}\tP\
+$q$ を $E$ 上の次数 $n$ 以下の多項式の clutching 関数とする。
+\begin{enumerate}[label=(\roman*)]
+\item $q$ を次数 $n+1$ 以下とみた（$a_{n+1}=0$）$\lin_{n+1}(q)$ は、$\lin_n(q)\oplus1_E$ と 1 次式の clutching 関数としてホモトピックである。
+\item $zq$（係数は $0,a_0,\dots,a_n$）について、$\lin_{n+1}(zq)$ は $\Pi\circ\bigl((-z\cdot1_E)\oplus\lin_n(q)\bigr)$ と 1 次式の clutching 関数としてホモトピックである。ここで $\Pi$ は $(n+2)E$ の第 $0$ 成分と第 $1$ 成分を入れ替える（$x,z$ によらない）自己同型で、$(-z)\oplus\lin_n(q)$ は $E\oplus(n+1)E=(n+2)E$ 上の行列とみる。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(i) $\lin_{n+1}(q)$ の第 $n+1$ 列は（$a_{n+1}=0$ なので）第 $n+1$ 行の $1$ だけで、第 $n+1$ 行は $(0,\dots,0,-z,1)$。この $-z$ を $-(1-s)z$ に置き換えた行列を $G_s$ とすると、
+\[
+G_s=\begin{pmatrix}\lin_n(q)&0\\ \ast&1\end{pmatrix}
+\]
+はブロック下三角で、対角ブロックが可逆なので可逆、$z$ について 1 次式、$G_0=\lin_{n+1}(q)$、$G_1=\lin_n(q)\oplus1$。
+(ii) $\lin_{n+1}(zq)$ の第 $0$ 列は第 $1$ 行の $-z$ だけ（第 $0$ 行の第 $0$ 成分は $zq$ の定数項 $0$）。第 $1$ 行は $(-z,1,0,\dots,0)$。第 $0,2,3,\dots,n+1$ 行と第 $1,\dots,n+1$ 列からなる部分は、第 $0$ 行が $(a_0,\dots,a_n)$、第 $j+1$ 行（$j\ge1$）が第 $j$ 列（部分の番号で $j-1$）に $-z$、第 $j+1$ 列に $1$ なので、ちょうど $\lin_n(q)$。第 $1$ 行の第 $1$ 成分 $1$ を $(1-s)$ に置き換えた行列を $G_s$ とすると、第 $0$ 行と第 $1$ 行を入れ替えて
+\[
+\Pi G_s=\begin{pmatrix}-z&(1-s)&0&\cdots&0\\0&&&&\\ \vdots&&\lin_n(q)&&\\0&&&&\end{pmatrix}
+\]
+はブロック上三角で、対角ブロック $-z$、$\lin_n(q)$ が可逆なので可逆。$z$ について 1 次式で、$G_0=\lin_{n+1}(zq)$、$\Pi G_1=(-z)\oplus\lin_n(q)$。$\Pi^{-1}=\Pi$ なので $G_1=\Pi\bigl((-z)\oplus\lin_n(q)\bigr)$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{1 次式の clutching 関数の分解}\label{B:ss:split}
+この小節では $Y$ をコンパクト Hausdorff 空間、$V\to Y$ をベクトル束とし、$p(y,z)=a(y)z+b(y)$（$a,b\in\Gamma(\End V)$）を $V$ 上の 1 次式の clutching 関数とする（すべての $y$ と $|z|=1$ で可逆）。各ファイバーでは $p(z)$ は $z\in\C$ の行列値の 1 次式で、$|z|=1$ 以外では可逆とは限らない。円周上の積分を
+\[
+\oint_{|z|=\rho}g(z)\,\dd z:=\int_0^{2\pi}g(\rho e^{i\theta})\,i\rho e^{i\theta}\,\dd\theta\qquad(\text{反時計回り})
+\]
+で定める。複素関数論からは、次の補題で証明する 2 つの事実だけを使う。
+
+\begin{lem}[円周上の積分]\label{B:lem:contour}\tP\
+(a) $\rho>0$、$\lambda\in\C$、$|\lambda|\ne\rho$ について
+\[
+\frac1{2\pi i}\oint_{|z|=\rho}\frac{\dd z}{z-\lambda}=\begin{cases}1&(|\lambda|<\rho)\\0&(|\lambda|>\rho)\end{cases}
+\]
+とくに $\frac1{2\pi i}\oint z^k\dd z=\delta_{k,-1}$（$k\in\Z$）。
+(b) $\Omega\subset\C$ を開集合、$g:\Omega\to\Mat_r(\C)$ を複素微分可能で導関数 $g'$ が連続なものとする。閉円環 $\{\rho_1\le|z|\le\rho_2\}$ が $\Omega$ に含まれれば、$\oint_{|z|=\rho}g\,\dd z$ は $\rho\in[\rho_1,\rho_2]$ によらない。
+\end{lem}
+\begin{proof}
+(a) $\oint_{|z|=\rho}z^k\dd z=i\rho^{k+1}\int_0^{2\pi}e^{i(k+1)\theta}\dd\theta=2\pi i\,\delta_{k,-1}$。$|\lambda|<\rho$ なら $|z|=\rho$ 上で $\frac1{z-\lambda}=\sum_{k\ge0}\lambda^kz^{-k-1}$ が（公比 $|\lambda|/\rho<1$ で）一様に収束するので項別に積分して $2\pi i$。$|\lambda|>\rho$ なら $\frac1{z-\lambda}=-\sum_{k\ge0}z^k\lambda^{-k-1}$ が一様収束し、各項の積分は $0$。
+(b) $G(\rho,\theta):=g(\rho e^{i\theta})\,i\rho e^{i\theta}$ とおく。複素微分可能性から（実の）連鎖律で $\partial_\rho g(\rho e^{i\theta})=g'e^{i\theta}$、$\partial_\theta g(\rho e^{i\theta})=g'\,i\rho e^{i\theta}$ なので
+\[
+\partial_\rho G=g'\,i\rho e^{2i\theta}+g\,ie^{i\theta},\qquad\partial_\theta G=g'\,i\rho e^{i\theta}\cdot i\rho e^{i\theta}+g\,i\rho\cdot ie^{i\theta}=i\rho\,\partial_\rho G .
+\]
+$\partial_\rho G$ は $[\rho_1,\rho_2]\times[0,2\pi]$ 上で連続なので積分記号下で微分でき、$\frac{\dd}{\dd\rho}\int_0^{2\pi}G\,\dd\theta=\frac1{i\rho}\int_0^{2\pi}\partial_\theta G\,\dd\theta=\frac1{i\rho}\bigl(G(\rho,2\pi)-G(\rho,0)\bigr)=0$。
+\end{proof}
+
+\begin{defn}[1 次式の射影]\label{B:def:Q}
+\[
+Q_p(y):=\frac1{2\pi i}\oint_{|z|=1}p(y,z)^{-1}a(y)\,\dd z,\qquad Q_p'(y):=\frac1{2\pi i}\oint_{|z|=1}a(y)p(y,z)^{-1}\,\dd z
+\]
+とおき、$V_+(p):=\Ran Q_p$、$V_-(p):=\Ker Q_p$ と書く。
+\end{defn}
+
+基本となるのは、$p(w)-p(z)=(w-z)a$ から従う\emph{レゾルベント等式}
+\begin{equation}\label{B:eq:resolvent}
+p(z)^{-1}-p(w)^{-1}=p(z)^{-1}\bigl(p(w)-p(z)\bigr)p(w)^{-1}=(w-z)\,p(z)^{-1}a\,p(w)^{-1}
+\end{equation}
+（$p(z)$、$p(w)$ が可逆な $z,w$ について）である。
+
+\begin{prop}[射影 $Q_p$]\label{B:prop:Q}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item すべての $z\in\C$ について $p(z)Q_p=Q_p'\,p(z)$。また $aQ_p=Q_p'a$、$bQ_p=Q_p'b$、$Q_p'=p(1)Q_pp(1)^{-1}$。
+\item $Q_p$ は $\End(V)$ の連続な切断で、$Q_p^2=Q_p$。したがって $V_\pm(p)$ は部分束で $V=V_+(p)\oplus V_-(p)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $|w|=1$ とする。$p(z)=p(w)+(z-w)a$ から
+\[
+p(z)p(w)^{-1}a=a+(z-w)\,ap(w)^{-1}a=ap(w)^{-1}p(z).
+\]
+$w$ について $|w|=1$ 上で積分して $\frac1{2\pi i}$ を掛けると $p(z)Q_p=Q_p'p(z)$。$aQ_p$ と $Q_p'a$ はどちらも $\frac1{2\pi i}\oint ap^{-1}a\,\dd w$。$b=p(z)-za$ から $bQ_p=Q_p'b$。$z=1$ とおき、$p(1)$ が可逆なことから $Q_p'=p(1)Q_pp(1)^{-1}$。
+(b) 被積分関数 $(y,\theta)\mapsto p(y,e^{i\theta})^{-1}a(y)ie^{i\theta}$ は補題~\ref{B:lem:norm}(b) により $\End(V)$ に値をとる連続写像なので、補題~\ref{B:lem:paramint} から $Q_p$ は連続。$Q_p^2=Q_p$ は各 $y$ で示せばよい。$y$ を固定する。$\{z:p(z)\text{ は可逆}\}=\{z:\det p(z)\ne0\}$ は開集合で $S^1$ を含み、$S^1$ はコンパクトなので、ある $\delta>0$ について円環 $1-\delta<|z|<1+\delta$ を含む。この円環で、\eqref{B:eq:resolvent} を $w-z$ で割って $w\to z$ とすると（逆行列の連続性から）$z\mapsto p(z)^{-1}$ は複素微分可能で導関数 $-p(z)^{-1}ap(z)^{-1}$ は連続。補題~\ref{B:lem:contour}(b) により、$1-\delta<\rho<1+\delta$ なら $Q_p=\frac1{2\pi i}\oint_{|z|=\rho}p(z)^{-1}a\,\dd z$。$1-\delta<\rho_1<\rho_2<1+\delta$ をとり、$Q_p$ の一方を半径 $\rho_1$（変数 $z$）、他方を半径 $\rho_2$（変数 $w$）で表すと、\eqref{B:eq:resolvent} から
+\begin{align*}
+Q_p^2&=\frac1{(2\pi i)^2}\oint_{|z|=\rho_1}\oint_{|w|=\rho_2}p(z)^{-1}a\,p(w)^{-1}a\,\dd w\,\dd z\\
+&=\frac1{(2\pi i)^2}\oint_{|z|=\rho_1}\oint_{|w|=\rho_2}\frac{p(z)^{-1}a-p(w)^{-1}a}{w-z}\,\dd w\,\dd z .
+\end{align*}
+（2 重積分は連続関数のトーラス上の積分なので順序を交換できる。）第 1 項では先に $w$ で積分すると、補題~\ref{B:lem:contour}(a)（$|z|=\rho_1<\rho_2$）から $\frac1{2\pi i}\oint_{|w|=\rho_2}\frac{\dd w}{w-z}=1$ で、$\frac1{2\pi i}\oint_{|z|=\rho_1}p(z)^{-1}a\,\dd z=Q_p$ が残る。第 2 項では先に $z$ で積分すると $\oint_{|z|=\rho_1}\frac{\dd z}{w-z}=-\oint_{|z|=\rho_1}\frac{\dd z}{z-w}=0$（$|w|=\rho_2>\rho_1$）。よって $Q_p^2=Q_p$。部分束であることは (U2) から。
+\end{proof}
+
+次の補題が分解の要である。証明では、行列の固有値と補題~\ref{B:lem:contour}(a) だけを使う。
+
+\begin{lem}[$Q_p=1$ と $Q_p=0$ の場合]\label{B:lem:Lpm}\tP\
+$W\to Y$ をベクトル束、$p=az+b$ を $W$ 上の 1 次式の clutching 関数とする。
+\begin{enumerate}[label=(\alph*)]
+\item $Q_p=1$ なら $a\in\Aut(W)$ で、$T_+:=-a^{-1}b$ の各点の固有値はすべて $|\lambda|<1$。$p_t:=a(z-tT_+)$（$t\in[0,1]$）は $p$ と $az$ を結ぶ 1 次式の clutching 関数のホモトピーで、$[W,p]\cong[W,z]$。
+\item $Q_p=0$ なら $b\in\Aut(W)$ で、$T_-:=b^{-1}a$ の各点の固有値はすべて $|\mu|<1$。$p_t:=b(1+tzT_-)$ は $b$ と $p$ を結ぶ 1 次式の clutching 関数のホモトピーで、$[W,p]\cong[W,1]$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+点 $y$ を固定して議論する。
+(a) $av=0$ なら $Q_pv=\frac1{2\pi i}\oint p^{-1}av\,\dd z=0$ で、$Q_p=1$ から $v=0$。よって $a(y)$ は単射、したがって可逆で、補題~\ref{B:lem:norm}(b) により $a^{-1}$、$T_+$ は連続な切断。$p(z)=a(z-T_+)$ なので $Q_p=\frac1{2\pi i}\oint(z-T_+)^{-1}\dd z$。$T_+v=\lambda v$（$v\ne0$）とすると、$|z|=1$ で $z-T_+$ は可逆なので $|\lambda|\ne1$、$(z-T_+)^{-1}v=(z-\lambda)^{-1}v$。補題~\ref{B:lem:contour}(a) から $Q_pv=v$（$|\lambda|<1$）または $Q_pv=0$（$|\lambda|>1$）で、$Q_p=1$ なので $|\lambda|<1$。$|z|=1$、$t\in[0,1]$ では $tT_+$ の固有値 $t\lambda$ は $|t\lambda|<1$ なので $z$ は $tT_+$ の固有値でなく、$z-tT_+$ は可逆。$p_t$ は $(y,z,t)$ について連続で $p_1=p$、$p_0=az$。補題~\ref{B:lem:clutchbasic}(a)(b) から $[W,p]\cong[W,az]\cong[W,z]$。
+(b) $bv=0$ なら $p(z)v=zav$、すなわち $p(z)^{-1}av=z^{-1}v$（$|z|=1$）。補題~\ref{B:lem:contour}(a) から $Q_pv=\frac1{2\pi i}\oint z^{-1}\dd z\,v=v$ で、$Q_p=0$ から $v=0$。よって $b(y)$ は可逆。$p(z)=b(1+zT_-)$。$T_-v=\mu v$（$v\ne0$）とすると $p(z)^{-1}av=(1+zT_-)^{-1}T_-v=\frac{\mu}{1+\mu z}v$（$|z|=1$ で $1+\mu z\ne0$。$1+zT_-$ が可逆だから）。$\mu=0$ ならこれは $0$。$\mu\ne0$ なら $\frac{\mu}{1+\mu z}=\frac1{z-(-\mu^{-1})}$ で、$|\mu|\ne1$（$|\mu|=1$ なら $z=-\mu^{-1}$ が単位円上にある）、補題~\ref{B:lem:contour}(a) から $Q_pv=v$（$|\mu|>1$）または $0$（$|\mu|<1$）。$Q_p=0$ なので $|\mu|<1$。$|z|=1$、$t\in[0,1]$ で $1+tzT_-$ の固有値は $1+tz\mu\ne0$（$|tz\mu|<1$）なので可逆。$p_1=p$、$p_0=b$。補題~\ref{B:lem:clutchbasic}(a)(b) から $[W,p]\cong[W,b]\cong[W,1]$。
+\end{proof}
+
+\begin{thm}[1 次式の clutching 関数の分解]\label{B:thm:linsplit}\tP\
+$Y$ をコンパクト Hausdorff、$p=az+b$ を $V\to Y$ 上の 1 次式の clutching 関数とし、$V_\pm=V_\pm(p)$ とする。このとき
+\[
+[V,p]\cong[V_+,z]\oplus[V_-,1]\cong(\pr_1^*V_+\otimes\pr_2^*L)\oplus\pr_1^*V_-,\qquad K(Y\times S^2)\text{ で }[V,p]=[V_+]\boxtimes(\ell-1)+[V]\boxtimes1 .
+\]
+\end{thm}
+\begin{proof}
+$Q:=Q_p$ とする。$f:=p(1)^{-1}p=a'z+b'$（$a':=p(1)^{-1}a$、$b':=p(1)^{-1}b$）とおく。命題~\ref{B:prop:Q}(a) から
+\[
+a'Q=p(1)^{-1}Q_p'a=p(1)^{-1}\bigl(p(1)Qp(1)^{-1}\bigr)a=Qa',
+\]
+同様に $b'Q=Qb'$。よって $a',b'$ は $V_+$ と $V_-$ をそれぞれ保ち、$f=f_+\oplus f_-$（$f_\pm=a'_\pm z+b'_\pm$ は $V_\pm$ 上の 1 次式。$f$ が可逆なので $f_\pm$ も可逆）。$f^{-1}a'=p^{-1}p(1)p(1)^{-1}a=p^{-1}a$ なので $Q_f=Q$ で、$f^{-1}a'$ がブロック対角であることから $Q_{f_+}=Q|_{V_+}=1$、$Q_{f_-}=Q|_{V_-}=0$。補題~\ref{B:lem:clutchbasic}(b)(c)(d)（$V\cong V_+\oplus V_-$ のもとで $f$ は $f_+\oplus f_-$）と補題~\ref{B:lem:Lpm} から
+\[
+[V,p]\cong[V,f]\cong[V_+,f_+]\oplus[V_-,f_-]\cong[V_+,z]\oplus[V_-,1].
+\]
+補題~\ref{B:lem:zm} と補題~\ref{B:lem:clutchbasic}(e) から 2 つめの同型。$K$ では $[V_+]\boxtimes\ell+[V_-]\boxtimes1=[V_+]\boxtimes(\ell-1)+([V_+]+[V_-])\boxtimes1$、$[V_+]+[V_-]=[V]$。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1]
+\draw[gray!60,->] (-3.2,0)--(3.6,0) node[right,black,font=\small] {$\Re z$};
+\draw[gray!60,->] (0,-2.2)--(0,2.3) node[above,black,font=\small] {$\Im z$};
+\draw[very thick,violet,postaction={decorate},decoration={markings,mark=at position 0.13 with {\arrow{Stealth[length=2.4mm]}}}] (0,0) circle (1.4);
+\node[violet,font=\small,anchor=north west] at (1.05,-1.05) {$|z|=1$};
+% 内側の零点（V_+）
+\foreach \p in {(0.6,0.4),(-0.5,-0.55)} {\fill[blue!70!black] \p circle (2.2pt);}
+\draw[->,blue!70!black,densely dashed] (0.55,0.37)--(0.1,0.07);
+\draw[->,blue!70!black,densely dashed] (-0.46,-0.5)--(-0.09,-0.1);
+\node[blue!70!black,font=\small] at (-0.55,0.45) {$V_+$};
+% 外側の零点（V_-）
+\fill[red!70!black] (2.3,0.9) circle (2.2pt);
+\fill[red!70!black] (-2.25,-1.05) circle (2.2pt);
+\draw[->,red!70!black,densely dashed] (2.38,0.93)--(3.1,1.22);
+\draw[->,red!70!black,densely dashed] (-2.33,-1.09)--(-3.0,-1.4);
+\node[red!70!black,font=\small,anchor=north] at (2.3,0.75) {$V_-$};
+\node[red!70!black,font=\small,anchor=west] at (3.15,1.35) {$\infty$ へ};
+\end{tikzpicture}
+\caption{1 次式の clutching 関数 $p(z)=az+b$ の分解（1 点 $y$ での図）。点は $\det p(z)=0$ となる $z$。単位円の内側の零点に対応する部分が $V_+=\Ran Q_p$ で、$z$ と貼る（ホモトピー $a(z-tT_+)$ で零点を $0$ に縮める。青の破線）。外側の零点と、$a$ が特異なときの「$\infty$ にある零点」に対応する部分が $V_-=\Ker Q_p$ で、$1$ と貼る（$b(1+tzT_-)$ で零点 $-1/(t\mu)$ を $\infty$ に送る。赤の破線）。$Q_p=\frac1{2\pi i}\oint_{|z|=1}p^{-1}a\,\dd z$ は内側の部分への射影である。}
+\label{B:fig:split}
+\end{figure}
+
+次の性質は、逆写像 $\nu$ が選び方によらないことを示すのに使う。
+
+\begin{lem}[$V_+(p)$ の性質]\label{B:lem:Vplus}\tP\
+$p=az+b$ を $V\to Y$ 上の 1 次式の clutching 関数とする。
+\begin{enumerate}[label=(\alph*)]
+\item （自然性）$\varphi:V\to V'$ が同型なら $Q_{\varphi p\varphi^{-1}}=\varphi Q_p\varphi^{-1}$、$V'_+(\varphi p\varphi^{-1})=\varphi(V_+(p))\cong V_+(p)$。$\kappa:Y'\to Y$ が連続なら $Q_{\kappa^*p}=\kappa^*Q_p$、$V_+(\kappa^*p)=\kappa^*V_+(p)$。
+\item （定数を左から掛ける）$C\in\Aut(V)$（$z$ によらない）なら $Q_{Cp}=Q_p$。
+\item （直和）$Q_{p\oplus p'}=Q_p\oplus Q_{p'}$、$V_+(p\oplus p')=V_+(p)\oplus V_+(p')$。
+\item （ホモトピー不変性）$p_t$（$t\in[0,1]$）が 1 次式の clutching 関数のホモトピーなら $V_+(p_0)\cong V_+(p_1)$。
+\item $a=0$（$p=b$ は定数）なら $V_+(p)=0$。$p=cz$（$c\in\Aut(V)$）なら $V_+(p)=V$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $(\varphi p\varphi^{-1})^{-1}(\varphi a\varphi^{-1})=\varphi p^{-1}a\varphi^{-1}$ を積分して（補題~\ref{B:lem:paramint} の線形性）。引き戻しは定義から各点で同じ積分。(b) $(Cp)^{-1}Ca=p^{-1}C^{-1}Ca=p^{-1}a$。(c) 被積分関数がブロック対角。(d) $p_t$ を $Y\times[0,1]$ 上の $\mathrm{pr}^*V$ の 1 次式の clutching 関数とみる。命題~\ref{B:prop:Q} により $\tilde V_+:=V_+(p_\bullet)$ は $Y\times[0,1]$ 上の束で、(a) から $\tilde V_+|_{Y\times\{t\}}=V_+(p_t)$。(U3) により $V_+(p_0)\cong V_+(p_1)$。(e) $a=0$ なら被積分関数が $0$。$p=cz$ なら $p^{-1}c=z^{-1}$ で、補題~\ref{B:lem:contour}(a) から $Q_p=1$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{逆写像 \texorpdfstring{$\nu$}{ν} と主定理の証明}\label{B:ss:nu}
+\paragraph{循環を避けるための環 $R$。}$X=\mathrm{pt}$ のとき定理~\ref{B:thm:bott} の主張は自明なので、$K(S^2)$ の構造は主張からは出ない。そこで $K(S^2)$ の代わりに、抽象的な環
+\[
+R:=\Z[\eta]/\bigl((\eta-1)^2\bigr)
+\]
+を使う。$R$ は $1,\eta$（または $1,\eta-1$）を基底とする自由加群で、$\eta(2-\eta)=1-(\eta-1)^2=1$ から $\eta$ は可逆、$\eta^{-1}=2-\eta$、すべての $m\in\Z$ で $\eta^m=1+m(\eta-1)$。補題~\ref{B:lem:ell2} により $\iota:R\to K(S^2)$、$\eta\mapsto\ell$ は well-defined な環準同型である（この段階では全単射かどうか分からない）。
+\[
+\mu_R:=\mu\circ(\id\otimes\iota):K(X)\otimes R\to K(X\times S^2),\qquad a\otimes r\mapsto a\boxtimes\iota(r)
+\]
+とおく。以下で $\mu_R$ が環の同型であることを示し（命題~\ref{B:prop:bottR}）、$X=\mathrm{pt}$ として $\iota$ が同型であること（系~\ref{B:cor:S2}）、最後に定理~\ref{B:thm:bott} を導く。
+
+\begin{defn}[$\nu_0$]\label{B:def:nu0}
+$E\to X$ 上の Laurent 多項式の clutching 関数 $g$ について、整数の組 $(m,n)$（$m,n\ge0$）が \emph{$g$ に適合する}とは、$z^mg$ が次数 $n$ 以下の多項式であることをいう。このとき
+\begin{gather*}
+P_{m,n}(g):=V_+\bigl(\lin_n(z^mg)\bigr)\subset(n+1)E,\\
+\nu_0(E,g;m,n):=[E]\otimes1+\bigl([P_{m,n}(g)]-m[E]\bigr)\otimes(\eta-1)\in K(X)\otimes R
+\end{gather*}
+とおく（$\lin_n(z^mg)$ は補題~\ref{B:lem:linearize}(a) により $(n+1)E$ 上の 1 次式の clutching 関数）。
+\end{defn}
+
+\begin{lem}[$(m,n)$ によらないこと]\label{B:lem:nu0mn}\tP\
+$\nu_0(E,g;m,n)$ は適合する $(m,n)$ によらない。これを $\nu_0(E,g)$ と書く。
+\end{lem}
+\begin{proof}
+$(m,n)$ が適合すれば $(m,n+1)$ と $(m+1,n+1)$ も適合する。$q:=z^mg$ とする。補題~\ref{B:lem:linshift}(i) と補題~\ref{B:lem:Vplus}(d)(c)(e) から
+\[
+P_{m,n+1}(g)=V_+(\lin_{n+1}(q))\cong V_+(\lin_n(q)\oplus1_E)=P_{m,n}(g)\oplus0 .
+\]
+補題~\ref{B:lem:linshift}(ii) と補題~\ref{B:lem:Vplus}(d)(b)(c)(e)（$-z\cdot1_E=(-1_E)z$）から
+\[
+P_{m+1,n+1}(g)=V_+(\lin_{n+1}(zq))\cong V_+\bigl(\Pi((-z)\oplus\lin_n(q))\bigr)=V_+(-z)\oplus V_+(\lin_n(q))=E\oplus P_{m,n}(g).
+\]
+よって $\nu_0(E,g;m,n+1)=\nu_0(E,g;m,n)$、また $[P_{m+1,n+1}]-(m+1)[E]=[P_{m,n}]-m[E]$ から $\nu_0(E,g;m+1,n+1)=\nu_0(E,g;m,n)$。適合する 2 組 $(m,n)$、$(m',n')$ は、$M:=\max(m,m')$ として $(m,n)\to(M,n+M-m)$、$(m',n')\to(M,n'+M-m')$ と上の 2 種の操作で移り、さらに $n$ だけを大きい方にそろえれば一致する。
+\end{proof}
+
+\begin{lem}[$\mu_R\nu_0$]\label{B:lem:munu0}\tP\
+$\mu_R(\nu_0(E,g))=[E,g]$（$K(X\times S^2)$ の中で）。
+\end{lem}
+\begin{proof}
+適合する $(m,n)$ をとり、$q:=z^mg$、$P:=P_{m,n}(g)$ とする。定理~\ref{B:thm:linsplit}（$Y=X$、$V=(n+1)E$）と補題~\ref{B:lem:linearize}(b) から
+\[
+[E,q]+n[E]\boxtimes1=[(n+1)E,\lin_n(q)]=[P]\boxtimes(\ell-1)+(n+1)[E]\boxtimes1,
+\]
+すなわち $[E,q]=[P]\boxtimes(\ell-1)+[E]\boxtimes1$。\eqref{B:eq:laurentpoly} と補題~\ref{B:lem:ell2}（$\ell^{-m}=1-m(\ell-1)$、$(\ell-1)^2=0$）から
+\[
+[E,g]=[E,q]\cdot(1\boxtimes\ell^{-m})=[P]\boxtimes(\ell-1)+[E]\boxtimes1-m[E]\boxtimes(\ell-1)=\mu_R\bigl([E]\otimes1+([P]-m[E])\otimes(\eta-1)\bigr).
+\]
+（$(a\boxtimes b)(a'\boxtimes b')=aa'\boxtimes bb'$ を使った。）
+\end{proof}
+
+\begin{lem}[族について一定]\label{B:lem:nu0fam}\tP\
+$\mathrm{pr}:X\times[0,1]\to X$ とし、$g$ を $X\times[0,1]$ 上の $\mathrm{pr}^*E$ の Laurent 多項式の clutching 関数とする（係数が $(x,t)$ について連続な族 $g_t$）。このとき $\nu_0(E,g_0)=\nu_0(E,g_1)$。
+\end{lem}
+\begin{proof}
+$g$ に適合する $(m,n)$ は各 $g_t$ に適合する。$\tilde P:=V_+(\lin_n(z^mg))$ は $X\times[0,1]$ 上の束で、補題~\ref{B:lem:Vplus}(a) から $\tilde P|_{X\times\{t\}}=P_{m,n}(g_t)$。(U3) により $P_{m,n}(g_0)\cong P_{m,n}(g_1)$。
+\end{proof}
+
+\begin{prop}[$\nu_0$ の性質]\label{B:prop:nu0}\tP\
+$g,g'$ を $E\to X$ 上の Laurent 多項式の clutching 関数とする。
+\begin{enumerate}[label=(\alph*)]
+\item $g$ と $g'$ が clutching 関数として（Laurent 多項式とは限らないホモトピーで）ホモトピックなら、$\nu_0(E,g)=\nu_0(E,g')$。
+\item 同型 $\varphi:E\to E'$ について $\nu_0(E',\varphi g\varphi^{-1})=\nu_0(E,g)$。
+\item $c\in\Aut(E)$ について $\nu_0(E,(\pi^*c)g)=\nu_0(E,g)$。
+\item $\nu_0(E\oplus E',g\oplus g'')=\nu_0(E,g)+\nu_0(E',g'')$（$g''$ は $E'$ 上の Laurent 多項式の clutching 関数）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $E$ に Hermite 計量を固定し、$X\times[0,1]$ 上の $\mathrm{pr}^*E$ の clutching 関数 $F$ を $g$ と $g'$ を結ぶホモトピーとする。$M_F:=\max\|F^{-1}\|$ とおき、定理~\ref{B:thm:fejer}（$Y=X\times[0,1]$）により $\|\Lambda-F\|<1/M_F$ となる Laurent 多項式 $\Lambda=\sigma_NF$ をとる。系~\ref{B:cor:laurent}(a) により $\Lambda$ は clutching 関数で、補題~\ref{B:lem:nu0fam} から $\nu_0(E,\Lambda_0)=\nu_0(E,\Lambda_1)$。次に $G_s:=(1-s)g+s\Lambda_0$（$s\in[0,1]$）は Laurent 多項式の族で、$\|G_s-F_0\|=s\|\Lambda_0-F_0\|<1/M_F\le1/\|F_0^{-1}\|$（$g=F_0$）なので補題~\ref{B:lem:norm}(c) により可逆。補題~\ref{B:lem:nu0fam} から $\nu_0(E,g)=\nu_0(E,\Lambda_0)$。同様に $\nu_0(E,g')=\nu_0(E,\Lambda_1)$。
+(b) $\Phi:=\varphi^{\oplus(n+1)}$ とすると、$\lin_n$ の第 $j$ 行（$j\ge1$）の $-z$、$1$ は $\varphi$ と可換なので $\lin_n(z^m\varphi g\varphi^{-1})=\Phi\lin_n(z^mg)\Phi^{-1}$。補題~\ref{B:lem:Vplus}(a) から $P_{m,n}(\varphi g\varphi^{-1})\cong P_{m,n}(g)$、また $[E']=[E]$。
+(c) $\lin_n(z^mcg)$ は $\lin_n(z^mg)$ の第 $0$ 行に左から $c$ を掛けたもの、すなわち $\mathrm{diag}(c,1,\dots,1)\lin_n(z^mg)$。補題~\ref{B:lem:Vplus}(b) から $P$ は変わらない。
+(d) 共通の適合する $(m,n)$ をとると、$(n+1)(E\oplus E')$ の成分を並べ替える同型 $\Psi:(n+1)(E\oplus E')\to(n+1)E\oplus(n+1)E'$ について $\Psi\lin_n(z^m(g\oplus g''))\Psi^{-1}=\lin_n(z^mg)\oplus\lin_n(z^mg'')$。補題~\ref{B:lem:Vplus}(a)(c) から $P_{m,n}(g\oplus g'')\cong P_{m,n}(g)\oplus P_{m,n}(g'')$。$[E\oplus E']=[E]+[E']$ と合わせて和になる。
+\end{proof}
+
+\begin{defn}[$\nu(E,f)$]\label{B:def:nu}
+$f$ を $E\to X$ 上の任意の clutching 関数とする。系~\ref{B:cor:laurent} により $f$ とホモトピックな Laurent 多項式の clutching 関数 $g$ があり、命題~\ref{B:prop:nu0}(a) により $\nu_0(E,g)$ は $g$ のとり方によらない。これを $\nu(E,f)$ とおく。
+\end{defn}
+命題~\ref{B:prop:nu0} の (a)〜(d) は $\nu$ についても成り立つ：(a) ホモトピックな $f$ について $\nu$ は等しい、(b) $\nu(E',\varphi f\varphi^{-1})=\nu(E,f)$、(c) $\nu(E,(\pi^*c)f)=\nu(E,f)$、(d) 直和について加法的。実際、$g\simeq f$ なら $\varphi g\varphi^{-1}\simeq\varphi f\varphi^{-1}$、$cg\simeq cf$、$g\oplus g''\simeq f\oplus f''$（ホモトピーにも $\varphi$、$c$ を作用させ、直和をとる）。また補題~\ref{B:lem:munu0} と補題~\ref{B:lem:clutchbasic}(a) から
+\begin{equation}\label{B:eq:munu}
+\mu_R(\nu(E,f))=\mu_R(\nu_0(E,g))=[E,g]=[E,f].
+\end{equation}
+
+\begin{prop}[$\nu$ は $K(X\times S^2)$ 上で定まる]\label{B:prop:nuwell}\tP\
+群準同型 $\nu:K(X\times S^2)\to K(X)\otimes R$ で、$F\cong[E,f]$ ならば $\nu([F])=\nu(E,f)$ となるものが一意に存在する。
+\end{prop}
+\begin{proof}
+\emph{表し方によらないこと。}$\Theta:[E,f]\to[E',f']$ を同型とする。$\Theta$ を $X\times D_0$、$X\times D_\infty$ に制限し、(U4) の同型 $\iota$ で引き戻すと、同型 $\Theta_0:\pi_0^*E\to\pi_0^*E'$、$\Theta_\infty:\pi_\infty^*E\to\pi_\infty^*E'$ が得られ、$X\times S^1$ 上の貼り合わせとの両立から $f'\Theta_0=\Theta_\infty f$。$t\in[0,1]$ について
+\[
+\Theta_0^{(t)}(x,z):=\Theta_0(x,tz),\qquad\Theta_\infty^{(t)}(x,z):=\Theta_\infty(x,z/t)\quad(t>0),\qquad\Theta_\infty^{(0)}(x,z):=\Theta_\infty(x,\infty)
+\]
+とおく。$D_\infty$ の座標 $u=1/w$ で書けば $\Theta_\infty^{(t)}$ は点 $u=t\bar z$（$|z|=1$ なので $1/z=\bar z$）での値なので、これらは $t=0$ を含めて $(x,z,t)$ について連続な $\pi^*E\to\pi^*E'$ の同型の族で、$f'_t:=\Theta_\infty^{(t)}f(\Theta_0^{(t)})^{-1}$ は $E'$ 上の clutching 関数のホモトピーである。$f'_1=\Theta_\infty f\Theta_0^{-1}=f'$、$f'_0=\pi^*(\theta_\infty)\,f\,\pi^*(\theta_0)^{-1}$（$\theta_0:=\Theta_0(\cdot,0)$、$\theta_\infty:=\Theta_\infty(\cdot,\infty):E\to E'$）。$\nu$ の性質 (a)(c)(b) から
+\[
+\nu(E',f')=\nu\bigl(E',(\theta_\infty\theta_0^{-1})\cdot\theta_0f\theta_0^{-1}\bigr)=\nu(E',\theta_0f\theta_0^{-1})=\nu(E,f).
+\]
+\emph{加法性と延長。}命題~\ref{B:prop:allclutch} により $X\times S^2$ 上の任意の束 $F$ は $[E,f]$ と同型なので、$\nu(F):=\nu(E,f)$ は同型類 $\Vect(X\times S^2)$ 上の写像として定まる。$F\cong[E,f]$、$F'\cong[E',f']$ なら補題~\ref{B:lem:clutchbasic}(d) から $F\oplus F'\cong[E\oplus E',f\oplus f']$ なので、$\nu$ は加法的。(U5) により $K(X\times S^2)$ からの準同型に一意に延びる。
+\end{proof}
+
+\begin{prop}[$\mu_R$ は同型]\label{B:prop:bottR}\tP\
+$X$ をコンパクト Hausdorff とする。$\mu_R:K(X)\otimes R\to K(X\times S^2)$ は環の同型で、逆写像は $\nu$ である。
+\end{prop}
+\begin{proof}
+\emph{$\mu_R\nu=\id$。}$K(X\times S^2)$ は束の類で生成され、$F\cong[E,f]$ なら \eqref{B:eq:munu} から $\mu_R(\nu([F]))=[E,f]=[F]$。両辺とも準同型なので全体で等しい。
+\emph{$\nu\mu_R=\id$。}$R$ は $1,\eta$ を基底とする自由加群で、$K(X)$ は束の類 $[E]$ で生成されるので、$K(X)\otimes R$ は $[E]\otimes1$ と $[E]\otimes\eta$ で生成される。補題~\ref{B:lem:clutchbasic}(e) と補題~\ref{B:lem:zm} から
+\[
+\mu_R([E]\otimes1)=[\pr_1^*E]=[E,1],\qquad\mu_R([E]\otimes\eta)=[\pr_1^*E\otimes\pr_2^*L]=[E,z].
+\]
+$g=1$ には $(m,n)=(0,0)$ が適合し、$\lin_0(1)=1$ は定数なので補題~\ref{B:lem:Vplus}(e) から $P=0$、$\nu(E,1)=[E]\otimes1$。$g=z$ には $(0,1)$ が適合し、$\lin_1(z)=\begin{pmatrix}0&1\\-z&1\end{pmatrix}$（$2E$ 上）。$a=\begin{pmatrix}0&0\\-1&0\end{pmatrix}$、$\lin_1(z)^{-1}=\frac1z\begin{pmatrix}1&-1\\z&0\end{pmatrix}$ から $\lin_1(z)^{-1}a=\frac1z\begin{pmatrix}1&0\\0&0\end{pmatrix}$、補題~\ref{B:lem:contour}(a) から $Q=\mathrm{diag}(1,0)$、$P=E\oplus0\cong E$。よって $\nu(E,z)=[E]\otimes1+[E]\otimes(\eta-1)=[E]\otimes\eta$。したがって生成元の上で $\nu\mu_R=\id$。
+$\mu_R$ は環準同型（$\mu$ と $\id\otimes\iota$ が環準同型）なので、環の同型である。
+\end{proof}
+
+\begin{cor}[$K(S^2)$]\label{B:cor:S2}\tP\
+$\iota:R\to K(S^2)$ は環の同型である。すなわち
+\[
+K(S^2)=\Z[\ell]/(\ell-1)^2=\Z\cdot1\oplus\Z\cdot(\ell-1),\qquad\Kt(S^2)=\Z\cdot(\ell-1),\qquad h=[H]=2-\ell .
+\]
+\end{cor}
+\begin{proof}
+命題~\ref{B:prop:bottR} を $X=\mathrm{pt}$ に使う。$K(\mathrm{pt})=\Z$（$[\C^r]\mapsto r$）で、$\Z\otimes R=R$、$\mathrm{pt}\times S^2=S^2$ のもとで $\mu_R(1\otimes r)=\iota(r)$ なので、$\iota$ は同型。$\Kt(S^2)$ は基点 $\infty$ への制限 $K(S^2)\to K(\infty)=\Z$ の核で、$1\mapsto1$、$\ell-1\mapsto0$ なので $\Z(\ell-1)$。$h=2-\ell$ は補題~\ref{B:lem:ell2}。
+\end{proof}
+
+\begin{proof}[定理~\ref{B:thm:bott} の証明]
+系~\ref{B:cor:S2} により $\id\otimes\iota:K(X)\otimes R\to K(X)\otimes K(S^2)$ は環の同型で、$\mu=\mu_R\circ(\id\otimes\iota)^{-1}$。命題~\ref{B:prop:bottR} により $\mu_R$ は環の同型なので、$\mu$ も環の同型である。
+\end{proof}
+
+\begin{rem}
+系~\ref{B:cor:S2} は指数定理1 例 7.2(2)（$K^0(S^2)=\Z\oplus\Z([L]-1)$、$([L]-1)^2=0$）の証明で、注意~\ref{B:rem:conv} の対応 $\beta\leftrightarrow\ell-1$ と合わせて、指数定理1 例 7.4 の $\Kc(\C)=\Kt(\C^+)\cong\Z\beta$ の証明でもある。定理~\ref{B:thm:bott} と系~\ref{B:cor:S2} から、$K(X\times S^2)$ は $K(X)$ 加群として $1$ と $\ell-1$ を基底とする自由加群で、任意の $c\in K(X\times S^2)$ は $c=a_0\boxtimes1+a_1\boxtimes(\ell-1)$（$a_0,a_1\in K(X)$）と一意に書ける。証明の中の $\nu$ は具体的に $a_0=[E]$、$a_1=[P_{m,n}(g)]-m[E]$ を与える。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{周期性の各形}\label{B:ss:per}
+\paragraph{§3 から使うこと。}基点つきコンパクト Hausdorff 空間 $(X,x_0)$、$(Y,y_0)$ について $X\wedge Y:=X\times Y/(X\times\{y_0\}\cup\{x_0\}\times Y)$、$\mathsf q:X\times Y\to X\wedge Y$ を商写像とする。
+\begin{enumerate}[label=(P\arabic*)]
+\item （§3 の分裂と外積 % REF-A: A:prop:prodpt, A:def:prod
+）$\mathsf q^*:\Kt(X\wedge Y)\to K(X\times Y)$ は単射で、その像は $X\vee Y=X\times\{y_0\}\cup\{x_0\}\times Y$ への制限の核、すなわち（$\Kt(X\vee Y)\cong\Kt(X)\oplus\Kt(Y)$ により）$c|_{X\times\{y_0\}}=0$ かつ $c|_{\{x_0\}\times Y}=0$ となる $c$ 全体。$a\in\Kt(X)$、$b\in\Kt(Y)$ の簡約外積 $a*b\in\Kt(X\wedge Y)$ は $\mathsf q^*(a*b)=\pr_1^*a\cdot\pr_2^*b$ で定まる。
+\item （§3 の定義 % REF-A: A:def:Krel, A:def:Kn, A:def:Kc
+）コンパクトな対 $(X,Y)$（$Y$ は閉集合、空でもよい）について $K^{-n}(X,Y)=\Kt(\Sus^n(X/Y))$（$\Sus Z=S^1\wedge Z$、$S^1=I/\partial I$、$X/\emptyset=X_+$）。局所コンパクト Hausdorff 空間 $Y$ について $\Kc(Y)=\Kt(Y^+)$（基点 $\infty$）で、外積 $\Kc(Y)\otimes\Kc(Y')\to\Kc(Y\times Y')$、$a\otimes b\mapsto a\boxtimes b$ は、下の補題~\ref{B:lem:onept} の同相 $(Y\times Y')^+\cong Y^+\wedge Y'^+$ を通した簡約外積 $a*b$ である。
+\item （§3 の命題 % REF-A: A:prop:betaL
+）$\C^+\cong S^2$（$z\mapsto[z:1]$、$\infty\mapsto[1:0]$）のもとで $\beta\in\Kc(\C)$ は $\ell-1\in\Kt(S^2)$ に対応する。
+\end{enumerate}
+
+\begin{lem}[1 点コンパクト化と smash 積]\label{B:lem:onept}\tP\
+$Y,Y'$ を局所コンパクト Hausdorff 空間とする。$Y^+\times Y'^+\to(Y\times Y')^+$、$(y,y')\mapsto(y,y')$（$y,y'\ne\infty$）、どちらかの成分が $\infty$ の点 $\mapsto\infty$ は、基点つきの同相 $Y^+\wedge Y'^+\cong(Y\times Y')^+$ を誘導する。
+\end{lem}
+\begin{proof}
+この写像 $k$ は全射で、$Y\times Y'$（開集合）の上では恒等写像なので連続。$\infty$ の近傍は $(Y\times Y')^+\setminus C$（$C\subset Y\times Y'$ コンパクト）で、射影の像 $C_1,C_2$ はコンパクト、$C\subset C_1\times C_2$。逆像は $\bigl((Y^+\setminus C_1)\times Y'^+\bigr)\cup\bigl(Y^+\times(Y'^+\setminus C_2)\bigr)$ を含む開集合で、成分に $\infty$ をもつ点をすべて含む。よって $k$ は連続。$k$ は $Y^+\vee Y'^+$ を 1 点 $\infty$ に送り、それ以外では単射なので、連続な全単射 $Y^+\wedge Y'^+\to(Y\times Y')^+$ を誘導する。左辺はコンパクト、右辺は Hausdorff なので同相。
+\end{proof}
+
+\begin{cor}[Bott 周期性]\label{B:cor:per}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item $X$ を基点 $x_0$ つきのコンパクト Hausdorff 空間とし、$S^2$ の基点を $\infty$ とする。$\Kt(X)\to\Kt(S^2\wedge X)$、$a\mapsto(\ell-1)*a$ は群の同型である。
+\item コンパクトな対 $(X,Y)$ と $n\ge0$ について、(a) は同型 $K^{-n}(X,Y)\cong K^{-n-2}(X,Y)$ を与える。とくに $K(X)\cong K^{-2}(X)$。
+\item 局所コンパクト Hausdorff 空間 $Y$ について、$\Kc(Y)\to\Kc(Y\times\C)$、$a\mapsto a\boxtimes\beta$ は群の同型である。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) 交換 $S^2\times X\cong X\times S^2$ で定理~\ref{B:thm:bott}、系~\ref{B:cor:S2} を使うと、任意の $c\in K(S^2\times X)$ は $c=\pr_1^*1\cdot\pr_2^*a_0+\pr_1^*(\ell-1)\cdot\pr_2^*a_1$（$a_0,a_1\in K(X)$）と一意に書ける。$\{\infty\}\times X$ への制限は、$\ell|_\infty=1$（階数）から $(\ell-1)|_\infty=0$ なので $a_0$。$S^2\times\{x_0\}$ への制限は $\varepsilon(a_0)\cdot1+\varepsilon(a_1)(\ell-1)$（$\varepsilon:K(X)\to K(x_0)=\Z$）。したがって $c$ が (P1) の像に入る条件は、$a_0=0$ かつ $\varepsilon(a_1)=0$、すなわち $c=\pr_1^*(\ell-1)\cdot\pr_2^*a_1$（$a_1\in\Kt(X)$）。$\mathsf q^*((\ell-1)*a)=\pr_1^*(\ell-1)\cdot\pr_2^*a$ なので、$a\mapsto\mathsf q^*((\ell-1)*a)$ は $\Kt(X)$ から $\mathsf q^*$ の像への全単射（単射性は表示の一意性から）。$\mathsf q^*$ は単射なので、$a\mapsto(\ell-1)*a$ は同型。
+(b) $W:=\Sus^n(X/Y)$ は基点つきコンパクト Hausdorff 空間。$S^1=\R^+$（立体射影）と補題~\ref{B:lem:onept} から $S^1\wedge S^1\cong(\R^2)^+=\C^+\cong S^2$（基点つき同相）。smash 積の結合性（コンパクト Hausdorff 空間では、どちらも $S^1\times S^1\times W$ を同じ部分集合で割った空間で、連続な全単射がコンパクト空間から Hausdorff 空間への写像なので同相）と合わせて $\Sus^{n+2}(X/Y)=S^1\wedge(S^1\wedge W)\cong S^2\wedge W$。よって (a) を $W$ に使って
+\[
+K^{-n}(X,Y)=\Kt(W)\xrightarrow{\ \cong\ }\Kt(S^2\wedge W)\cong\Kt(\Sus^{n+2}(X/Y))=K^{-n-2}(X,Y).
+\]
+$Y=\emptyset$、$n=0$ では $K(X)=\Kt(X_+)\cong K^{-2}(X)$。
+(c) (P2) と補題~\ref{B:lem:onept}、(P3) により、$\Kc(Y\times\C)=\Kt((Y\times\C)^+)\cong\Kt(Y^+\wedge\C^+)\cong\Kt(Y^+\wedge S^2)$ で、$a\boxtimes\beta$ は $a*(\ell-1)$ に対応する。交換 $\tau:Y^+\wedge S^2\to S^2\wedge Y^+$ について $\tau^*((\ell-1)*a)=a*(\ell-1)$（$\mathsf q^*$ で比べると $\pr_1^*$ と $\pr_2^*$ が入れ替わるだけで、$K$ の積は可換）。よって (a)（$X=Y^+$、基点 $\infty$）から同型。
+\end{proof}
+
+(c) で $Y=\mathrm{pt}$ とすると $\Kc(\C)=\Z\beta$ で、$Y=\C^{n-1}$ と帰納法で $\Kc(\C^n)\cong\Z$ が得られる（生成元と Koszul 類 $\lambda_{\C^n}$ との関係は §6）。(b) の同型は、同相 $S^1\wedge S^1\cong S^2$ のとり方に（符号の分だけ）依存する。ここでは立体射影と $\R^2=\C$ による同相に固定した。
+
+%--------------------------------------------------
+\subsection*{§4 のつまずきやすい点}
+\begin{itemize}
+\item \emph{貼り合わせの向きと符号。}$D_0$ 側の $v$ を $D_\infty$ 側の $f(x,z)v$ と同一視する向きでは、$L=\cO(-1)$ は $z$、$H=\cO(1)$ は $z^{-1}$ に対応し、$[E,z^mf]\cong[E,f]\otimes\pr_2^*L^{\otimes m}$（補題~\ref{B:lem:zm}）。逆向きの規約の文献では $z$ と $z^{-1}$ が入れ替わる。どちらでも $c_1$ を計算すれば確かめられる（$\int c_1(L)=-1$）。
+\item \emph{循環論法。}$X=\mathrm{pt}$ で定理~\ref{B:thm:bott} は空虚である。$K(S^2)$ の計算は、抽象的な環 $R$ を使った命題~\ref{B:prop:bottR} を $X=\mathrm{pt}$ に使って得る。$(\ell-1)^2=0$（補題~\ref{B:lem:ell2}）は直接の clutching の計算で先に示しておく。
+\item \emph{$\nu$ の well-defined 性。}選び方は 4 つある：近似する Laurent 多項式、適合する $(m,n)$、表示 $F\cong[E,f]$、射影 $Q$ のとり方（これは一意）。それぞれ命題~\ref{B:prop:nu0}(a)、補題~\ref{B:lem:nu0mn}、命題~\ref{B:prop:nuwell} で処理した。
+\item \emph{$Q_p$ は直交射影ではない。}$Q_p^2=Q_p$ だが $Q_p^*\ne Q_p$ でよい。必要なのは像と核が補い合う部分束であることだけである。
+\item \emph{$a$ が特異な場合。}$a$ が可逆なら $V_+$ は $-a^{-1}b$ の単位円の内側の固有値の一般化固有空間の和である。$a$ が特異でも、補題~\ref{B:lem:Lpm} の議論は $Q_p=1$ のときに $a$ が可逆になることを示すので、場合分けは要らない（図~\ref{B:fig:split}）。
+\item \emph{コンパクト性の役割。}Hermite 計量・補束・ホモトピー不変性（§2）、ノルムの最大値 $M_f$、Fejér の定理の一様収束は、すべて $X$ がコンパクト Hausdorff であることを使う。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§4 の要点}
+\begin{itemize}
+\item clutching：$X\times S^2$ 上の束はすべて $[E,f]$（$f\in\Aut(\pi^*E)$）と書け、$f$ のホモトピー類で決まる。$[\C,z]\cong L=\cO(-1)$、$[E,z^mf]\cong[E,f]\otimes\pr_2^*L^{\otimes m}$、$(\ell-1)^2=0$。
+\item 近似：Fejér 核 $\Phi_N\ge0$、$\frac1{2\pi}\int\Phi_N=1$ により $\sigma_Nf\to f$（$x$ について一様）。$\|g-f\|<1/\max\|f^{-1}\|$ なら $g\simeq f$。
+\item 1 次式化：$[(n+1)E,\lin_n(q)]\cong[E,q]\oplus nE$。
+\item 1 次式の分解：$Q=\frac1{2\pi i}\oint(az+b)^{-1}a\,\dd z$ は射影で、
+\[
+[E,az+b]\cong[E_+,z]\oplus[E_-,1],\qquad E_+=\Ran Q,\ E_-=\Ker Q .
+\]
+\item 逆写像：$\nu([E,f])=[E]\otimes1+([P_{m,n}(g)]-m[E])\otimes(\ell-1)$（$g\simeq f$ は Laurent 多項式、$P=V_+(\lin_n(z^mg))$）。
+\item 結論：$K(X\times S^2)\cong K(X)\otimes K(S^2)$、$K(S^2)=\Z[\ell]/(\ell-1)^2$、$\Kt(X)\cong\Kt(S^2\wedge X)$、$K^{-n}\cong K^{-n-2}$、$\Kc(Y)\cong\Kc(Y\times\C)$（$a\mapsto a\boxtimes\beta$）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§4 の問題}
+\begin{probl}{★基本}{B_linpt}
+$X=\mathrm{pt}$ とする。(a) $\C^2$ 上の 1 次式の clutching 関数 $p(z)=\begin{pmatrix}2z-1&z\\0&1\end{pmatrix}$ について、$a,b$ を書き、$|z|=1$ で可逆であることを確かめよ。$p(z)^{-1}a$ を計算し、補題~\ref{B:lem:contour}(a) を使って $Q_p$、$Q_p'$ を求めよ。$Q_p^2=Q_p$、$Q_p'=p(1)Q_pp(1)^{-1}$ を確かめ、$V_\pm$ を求めよ。さらに $f=p(1)^{-1}p$ を $V_+\oplus V_-$ に合った基底で書き、$[\C^2,p]$ の $K(S^2)$ での類を求めよ。
+(b) $\C$ 上の多項式の clutching 関数 $q(z)=2z^2-5z+2$ について、$\lin_2(q)=Az+B$ を書き、$\det\lin_2(q)=q$ を示せ。$\lin_2(q)^{-1}A=\operatorname{adj}(\lin_2(q))A/q$（$\operatorname{adj}$ は余因子行列）と部分分数分解を使って $Q:=Q_{\lin_2(q)}$ を求め、$Q^2=Q$、$\rk Q=1$ を確かめよ。$[\C,q]$ の $K(S^2)$ での類を求め、$q$ と $z$ を直接結ぶホモトピーと比べよ。
+\end{probl}
+
+\begin{probl}{標準}{B_fejer}
+(a) $0<|\theta|\le\pi$ で $\Phi_N(\theta)\le\min\{N,\ \pi^2/(N\theta^2)\}$ を示せ。\hint{$|\theta|\le\pi$ で $|\sin(\theta/2)|\ge|\theta|/\pi$。}
+(b) $g$ を $2\pi$ 周期の関数で $|g(\theta)-g(\theta')|\le|\theta-\theta'|$（$|\theta-\theta'|\le\pi$）をみたすものとする。$\sup_\theta|\sigma_Ng(\theta)-g(\theta)|\le\frac\pi N\bigl(\frac12+\log N\bigr)$ を示せ。
+(c) $g(\theta)=|\theta|$（$-\pi\le\theta\le\pi$ を $2\pi$ 周期に延ばす）の Fourier 係数 $\hat g_k$ を求めよ。
+(d) $X=\mathrm{pt}$、$E=\C$ の clutching 関数 $f(e^{i\theta}):=e^{i\theta}+\frac{|\theta|}{2\pi}$（$-\pi\le\theta\le\pi$）について、$|f|\ge\frac12$ を示せ。$N\ge4$ なら $\sigma_Nf$ が系~\ref{B:cor:laurent}(a) の条件をみたすことを示し、$\sigma_4f$ を書いて適合する $(m,n)$ を一組挙げよ。また $[\C,f]\cong L$ を示せ。
+\end{probl}
+
+\begin{probl}{★基本}{B_S2S2}
+$x_i:=\pr_i^*(\ell-1)\in K(S^2\times S^2)$（$i=1,2$）とする。
+(a) 定理~\ref{B:thm:bott} と系~\ref{B:cor:S2} を使い、$K(S^2\times S^2)$ は $1,x_1,x_2,x_1x_2$ を基底とする自由加群で、環として $\Z[x_1,x_2]/(x_1^2,x_2^2)$ に同型であることを示せ。
+(b) $\pr_1^*L\otimes\pr_2^*H$ と $\pr_1^*L\otimes\pr_2^*L$ の類をこの基底で書け。
+(c) 対角写像 $\Delta:S^2\to S^2\times S^2$ について $\Delta^*x_1x_2=0$ を示し、$\Delta^*[\pr_1^*L\otimes\pr_2^*L]$ を補題~\ref{B:lem:zm} の $[\C,z^2]$ と比べよ。
+(d) 系~\ref{B:cor:per}(a) を $X=S^2$ に使い、$\Kt(S^2\wedge S^2)\cong\Z$ で、生成元 $(\ell-1)*(\ell-1)$ の $\mathsf q^*$ による像が $x_1x_2$ であることを示せ。
+\end{probl}
