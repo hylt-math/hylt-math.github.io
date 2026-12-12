@@ -1,0 +1,110 @@
+%==================================================
+\providecommand{\Szego}{Szeg{\Lat ő}}% ő は本文フォントにないので \Cech と同じく DejaVu Serif で組む
+% 指数定理 第3巻　冒頭（担当 A）：表紙・この巻で分かるようになること・前提・読み方・目次・規約
+%==================================================
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：指数定理}\\[6mm]
+{\Large\sffamily 第 3 巻}\\[8mm]
+{\Huge\sffamily\bfseries 擬微分作用素}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 12 日（v1）}\\[24mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査、計算での検算、表記と図の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は基礎1（多様体・ベクトル束・計量・1 の分割）と基礎4（トーラスと閉多様体の Sobolev 空間、微分作用素と主シンボル、楕円評価、Fredholm 作用素と指数）。指数定理1・2 は例と展望でだけ使う。この巻は基礎4 で評価だけから示した楕円理論を、主シンボルの逆から作るパラメトリクスで組み立て直し、指数が主シンボルのホモトピー類だけで決まることを証明する。指数定理4（$K$ 理論による指数定理の証明）、指数定理5（族の指数定理）、指数定理7（b 計算）の準備である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{$\R^n$ 上の Fourier 解析（§2）：}Fourier 変換の反転公式と Plancherel の定理、緩増加超関数、実数 $s$ の Sobolev 空間 $H^s(\R^n)$ の性質（双対性、掛け算、埋め込み、Rellich、補間）を、Lebesgue 積分の基本だけから証明できる。
+\item \textbf{シンボルと記号計算（§3--§4）：}シンボル類 $S^m$ と振動積分を扱い、合成・随伴のシンボルの漸近展開 $a\#b\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$ を剰余項の評価まで証明できる。$L^2$ 有界性と $H^s$ 有界性を、定数がシンボルのどのセミノルムによるかまで含めて示せる。
+\item \textbf{多様体上の擬微分作用素（§5）：}座標変換の公式から閉多様体上の $\Psi^m(M;E,F)$ と主シンボル $\sigma_m$ を定義し、完全列 $0\to\Psi^{m-1}_{\mathrm{cl}}\to\Psi^m_{\mathrm{cl}}\to S^{(m)}\to0$（量子化）と $H^s(M;E)$ 上の有界性・コンパクト性を証明できる。
+\item \textbf{楕円型作用素と指数（§6--§7）：}楕円型擬微分作用素のパラメトリクスを構成し、楕円正則性と Fredholm 性を導ける。指数が主シンボルの（可逆性を保つ）ホモトピー類だけで決まることを証明し、Toeplitz 作用素や Dirac 型作用素の例で確かめられる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}次の巻と節を使う（必要な箇所で「基礎4 定理 5.8」のように参照する）。
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 基礎1：§2.6（1 の分割、定理 2.29）、§7（ベクトル束：定義 7.1、定理 7.8 の貼り合わせ定理、定理 7.19 の計量の存在）。
+\item 基礎4：§2（トーラスの Sobolev 空間：補題 2.1、命題 2.2、定義 2.3、定理 2.11、定理 2.13。§2.6 の閉多様体上の $H^s(M;E)$ と定理 2.14）、§3（定義 3.3 の主シンボル、命題 3.4）、§4（定理 4.14 の楕円評価、定理 4.15 の楕円正則性、付録 A）、§5（§5.1 の (F1)〜(F4)、定理 5.7 の Atkinson の定理、定理 5.8 の指数の安定性、補題 5.11 と定理 5.12 の Toeplitz 作用素、定理 5.13、系 5.14）。
+\item 指数定理1：命題 3.16（Dirac 型作用素の主シンボル）、定理 7.6（解析的指数。この巻はその前提を証明する）。例と展望でだけ使う。
+\item 指数定理2：定義 3.23 と定理 3.25（差の三つ組）。§1 と §7 の展望でだけ使う。
+\end{itemize}
+Lebesgue 積分の基本（優収束定理、Fubini--Tonelli、積分記号下の微分、$L^p$ の完備性、$\Cinf_c$ の稠密性）と Hilbert 空間の初歩は §2 の冒頭にまとめた形で引用する。それ以外（Fourier 変換、Sobolev 空間、振動積分、記号計算、座標変換、パラメトリクス）はすべて証明する。
+
+\textbf{最短で読むなら。}指数定理4 で使う形（多様体上の $\Psi^m_{\mathrm{cl}}$、主シンボル、量子化、Fredholm 性、指数とシンボルのホモトピー）に最短で着くには次の順に読む。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \emph{主張と使い方：}§\ref{A:ss:kiso4} と §\ref{A:ss:htpy}；§2 の定義~\ref{A:def:schwartz}・\ref{A:def:tempered}・\ref{A:def:sobolev}、補題~\ref{A:lem:peetre}、命題~\ref{A:prop:dualsob}・\ref{A:prop:multsob}、定理~\ref{A:thm:rellich} の主張；§3 の定義~\ref{B:def:symbol}・\ref{B:def:op}、命題~\ref{B:prop:borel}、定理~\ref{B:thm:amplitude} の主張；§4 の定理~\ref{B:thm:comp}・\ref{B:thm:adj}・\ref{B:thm:L2}、系~\ref{B:cor:Hs}；§5 の定義~\ref{C:def:psidoM}・\ref{C:def:prsymb}・\ref{C:def:sobM}、定理~\ref{C:thm:symbexact}・\ref{C:thm:bddM}；§6 の定理~\ref{D:thm:param}・\ref{D:thm:fred}、命題~\ref{D:prop:indprop}；§7 の定理~\ref{D:thm:htpy}、系~\ref{D:cor:indsym}、例~\ref{D:ex:toeplitz}。
+\item \emph{証明：}§2 の反転公式と Rellich の補題、§3 の振幅の定理（定理~\ref{B:thm:amplitude}）、§4 の合成と $L^2$ 有界性、§5 の座標変換（定理~\ref{C:thm:coord}）と完全列、§6 のパラメトリクス、§7 のホモトピー不変性。
+\item \emph{初読で飛ばしてよい：}§\ref{A:ss:torus} の証明（§5 で整数 $s$ の比較に使うまで）、問~\ref{pr:A_sign}、§3 の振動積分の一般論のうち定義~\ref{B:def:osc} の後の技術的な補題（主張だけ見て §4 へ進んでよい）。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。次の問題である（括弧内は節）。\par{\raggedright\noindent 問\,\ref{pr:A_resolv}（§1）、\ref{pr:A_delta}（§2）、［§3〜§7 の★問題：統合時に記入］\par}% REF-B/C/D: ★問題のキー（B_xx、C_xx、D_xx）を統合時に \ref で記入
+
+\textbf{3 つのタグ。}\tC は標準的な結果で、出典（書名と章）を付けた。本文では証明しない。\tP は本文中に証明がある。\tQ は出典の章番号や細部が記憶に基づき、確認できていないもの。定理番号は書かず、章までにとどめた。
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。先頭に★の付いたものが必須問題。問題は全 \kisoprobtotal{} 問で各節の末にあり、途中式つきの解答は巻末にある。
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§1 & 動機と地図：楕円型作用素の逆は微分作用素でない、微分作用素との合成と Leibniz 則、\Szego{} 射影と Toeplitz 作用素、指数とシンボルのホモトピー \\
+§2 & $\R^n$ 上の Fourier 解析と Sobolev 空間：$\Sch$、反転公式、Plancherel、$\Sch'$、$H^s$、Peetre、双対性、掛け算、埋め込み、Rellich、補間、トーラスとの比較 \\
+§3 & シンボルと振動積分：$S^m$、漸近和、$\Op(a)$ の $\Sch$・$\Sch'$ 上の連続性、振動積分、振幅の作用素の簡約、Schwartz 核と擬局所性 \\
+§4 & 記号計算と有界性：合成、随伴、$L^2$ 有界性、$H^s$ 有界性、$\R^n$ 上のパラメトリクス \\
+§5 & 座標変換と多様体上の擬微分作用素：座標変換の公式、$\Psi^m(M;E,F)$、主シンボルと量子化、$H^s(M;E)$、有界性とコンパクト性、平滑化作用素 \\
+§6 & 楕円性・パラメトリクス・Fredholm 性：楕円正則性と楕円評価、Fredholm 性、指数の基本性質 \\
+§7 & 指数とシンボル：ホモトピー不変性、階数の引き下げ、指数がシンボルのホモトピー類で決まること、Toeplitz 作用素と Dirac 型作用素の例 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+§2→§3→§4→§5→§6→§7 は一本道である。§5 の Sobolev 空間は §2 の Rellich の補題とトーラスとの比較を直接使う。§1 の図~\ref{A:fig:map} も参照。
+\end{keybox}
+
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\clearpage
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+基礎1 §1.1 の規約表、基礎2〜基礎4 と指数定理1・2 の規約表をそのまま継承する。とくに $D_j=-i\partial_j$、主シンボルは $\sigma(\partial_j)=i\xi_j$（基礎4 定義 3.3）、Hermite 内積は第1成分で線形。この巻で加わる規約を表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意・他書との違い \\
+\midrule
+記号 & $\jp\xi=(1+|\xi|^2)^{1/2}$、$\dslash\xi=(2\pi)^{-n}\dd\xi$。多重指数 $\alpha$ の $\xi^\alpha$、$\partial^\alpha$、$D^\alpha$。$x\cdot\xi=\sum_jx_j\xi_j$（添字は番号）。 & $\R^n$ の標準内積で上下を区別しない。 \\
+Fourier 変換 & $\hat u(\xi)=\int e^{-ix\cdot\xi}u(x)\,\dd x$、$u(x)=\int e^{ix\cdot\xi}\hat u(\xi)\,\dslash\xi$。$\widehat{D^\alpha u}=\xi^\alpha\hat u$。Plancherel は $\int|\hat u|^2\dslash\xi=\int|u|^2\dd x$。 & $2\pi$ はすべて $\dslash\xi$ に入れる。定理~\ref{A:thm:fourier}、定理~\ref{A:thm:plancherel}。 \\
+ペアリング & $\langle\ell,\phi\rangle$（$\ell\in\Sch'$、$\phi\in\Sch$）は双線形。$(u,v)_0=\int\hat u\,\overline{\hat v}\,\dslash\xi$ は第1成分で線形。$(u,\phi)_0=\langle u,\bar\phi\rangle$。 & $\Sch'$ の演算は $\langle\hat\ell,\phi\rangle=\langle\ell,\hat\phi\rangle$ など双対で定義（定義~\ref{A:def:tempered}）。 \\
+Sobolev 空間 & $H^s(\R^n)=\{u\in\Sch':\jp\xi^s\hat u\in L^2\}$、$\|u\|_s^2=\int\jp\xi^{2s}|\hat u|^2\dslash\xi$（$s\in\R$）。 & 基礎4 のトーラスのノルムとは $(2\pi)^{n/2}$ の因子だけ違い、同値（命題~\ref{A:prop:fourierseries}）。 \\
+シンボル類 & $S^m$：$|\partial_x^\beta\partial_\xi^\alpha a|\le C_{\alpha\beta}\jp\xi^{m-|\alpha|}$（$x$ について一様）。セミノルム $|a|^{(m)}_k=\max_{|\alpha|+|\beta|\le k}\sup\jp\xi^{-m+|\alpha|}|\partial_x^\beta\partial_\xi^\alpha a|$。$S^{-\infty}=\bigcap_mS^m$。 & Hörmander の $S^m_{1,0}$。行列値も同じ（定義~\ref{B:def:symbol}）。 \\
+量子化 & $\Op(a)u(x)=\int e^{ix\cdot\xi}a(x,\xi)\hat u(\xi)\,\dslash\xi$（左量子化）。$\Psi^m(\R^n)=\{\Op(a):a\in S^m\}$。 & 微分作用素 $\sum a_\alpha D^\alpha$ は $\Op(\sum a_\alpha\xi^\alpha)$。 \\
+記号計算 & $a\#b\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$、$a^*\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha D_x^\alpha a^\dagger$（$a^\dagger$ は共役転置）。 & 定理~\ref{B:thm:comp}、定理~\ref{B:thm:adj}。微分作用素では Leibniz 則（補題~\ref{A:lem:leibniz}）。 \\
+漸近和 & $a\sim\sum_ja_j$（$a_j\in S^{m_j}$、$m_j\searrow-\infty$）：すべての $N$ で $a-\sum_{j<N}a_j\in S^{m_N}$。古典的シンボル $S^m_{\mathrm{cl}}$：$a\sim\sum_ja_{m-j}$、$a_{m-j}$ は $|\xi|\ge1$ で $m-j$ 次斉次。 & 命題~\ref{B:prop:borel}。 \\
+多様体 & $M$ は閉多様体（コンパクト・境界なし）で滑らかな正の密度を固定。$E,F$ は Hermite 計量つきの複素ベクトル束。$\Psi^m(M;E,F)$、$\Psi^m_{\mathrm{cl}}$、$\Psi^{-\infty}$（核が $\Cinf(M\times M;F\boxtimes E^*)$）。 & 定義~\ref{C:def:psidoM}。 \\
+主シンボル & $\sigma_m(A)\in\Cinf(T^*M\setminus0;\Hom(\pi^*E,\pi^*F))$、$m$ 次斉次。$S^*M$ に制限して扱うことも多い。 & 微分作用素では基礎4 定義 3.3 と一致（定義~\ref{C:def:prsymb}）。 \\
+楕円型・指数 & $a\in S^m$ が楕円型：$|\xi|\ge R$ で $a$ が可逆、$|a^{-1}|\le C\jp\xi^{-m}$。$\ind A=\dim\Ker A-\dim\Coker A$。 & 古典的なら $\sigma_m(A)$ が $\xi\ne0$ で可逆なことと同値。 \\
+\Szego{} 射影 & $S^1$ 上で $\Pi_+u=\sum_{k\ge0}\hat u(k)e^{ik\theta}$、$T_f=\Pi_+f\Pi_+$、$\ind T_f=-\wind f$。 & 基礎4 §5.4 の $\Pi$ と同じ。§\ref{A:ss:szego}、例~\ref{D:ex:toeplitz}。 \\
+\bottomrule
+\end{tabular}
+\caption{この巻で加わる規約。}
+\label{A:tab:conv}
+\end{table}

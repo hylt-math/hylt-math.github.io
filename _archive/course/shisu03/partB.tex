@@ -1,0 +1,1118 @@
+%==================================================
+% 指数定理 第3巻　担当 B：§3（シンボルと振動積分）、§4（記号計算と有界性）
+%==================================================
+\setcounter{section}{2}
+\providecommand{\Os}{\operatorname{Os}}
+\providecommand{\Opt}{\widetilde{\Op}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{シンボルと振動積分}\label{B:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item シンボル類 $S^m$ は、$\xi$ について 1 回微分するごとに $\jp\xi^{-1}$ だけ小さくなる滑らかな関数の空間で、積・微分で閉じる（補題~\ref{B:lem:symbolalg}）。次数の下がる列 $a_j\in S^{m_j}$ には漸近和 $a\sim\sum_ja_j$ が $S^{-\infty}$ を法として一意に存在する（命題~\ref{B:prop:borel}）。
+\item 量子化 $\Op(a)u(x)=\int e^{ix\cdot\xi}a(x,\xi)\hat u(\xi)\,\dslash\xi$ は $\Sch\to\Sch$ の連続写像で、転置を使って $\Sch'\to\Sch'$ に延びる（命題~\ref{B:prop:opS}、\ref{B:prop:opSprime}）。シンボルは作用素から決まる（補題~\ref{B:lem:opinj}）。
+\item 振動積分 $\Os\text{-}\iint e^{-iy\cdot\eta}g(y,\eta)\,\dd y\,\dslash\eta$ を切り落とし関数の極限で定義し、部分積分作用素で絶対収束する積分に書き直す（定理~\ref{B:thm:osc}）。パラメータについての微分、$y^\alpha$ と $D_\eta^\alpha$ の入れ替え、$\Os[g(y)]=g(0)$ を示す（命題~\ref{B:prop:osprop}）。
+\item 振幅 $a(x,y,\xi)$ の作用素は左量子化 $\Op(p)$ に等しく、$p\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha D_y^\alpha a|_{y=x}$（定理~\ref{B:thm:amplitude}）。剰余はセミノルムまで評価する。これが §4 の随伴、§5 の座標変換の共通の道具である。
+\item $\Op(a)$ の核は対角線の外で滑らかで、遠方で急減少する。台の離れた切り落とし関数で挟むと $S^{-\infty}$ の作用素になる（命題~\ref{B:prop:kernel}、系~\ref{B:cor:disjoint}）。
+\end{enumerate}
+§4 以降で使うのは、定義~\ref{B:def:symbol}、補題~\ref{B:lem:symbolalg}、\ref{B:lem:funcalc}、命題~\ref{B:prop:borel}、命題~\ref{B:prop:opSprime}、補題~\ref{B:lem:opinj}、定理~\ref{B:thm:osc}、命題~\ref{B:prop:osprop}、補題~\ref{B:lem:Iest}、定理~\ref{B:thm:amplitude}、系~\ref{B:cor:disjoint} である。前提は §2 の Fourier 変換・$\Sch$・$\Sch'$ と Peetre の不等式である。
+\end{goalbox}
+
+\paragraph{方針と出典。}振動積分の扱いは Kumano-go『Pseudo-Differential Operators』\mbox{第1章}\tQ と Abels『Pseudodifferential and Singular Integral Operators』\mbox{第3章}\tQ の方針に沿う。シンボル類と漸近和は Hörmander『The Analysis of Linear Partial Differential Operators III』\mbox{§18.1}\tQ、Shubin『Pseudodifferential Operators and Spectral Theory』\mbox{第I章 §1--§3}\tQ も参照した。ここでは、どの積分がなぜ収束するか、極限と微分・積分の交換がなぜ許されるか、定数が何に依存するかをすべて書く。Lebesgue 積分の事実は §2 の (L1)〜(L6)（優収束定理、Fubini--Tonelli、積分記号下の微分、変数変換など）だけを使う。% REF-A: A:ss:cite
+
+\paragraph{記号。}§2 の記号（多重指数、$\jp\xi$、$\dslash\xi$、$\Sch$ のセミノルム $p_N$）をそのまま使う。% REF-A: A:def:schwartz
+$\R^n$ の点を $x,y$、余接方向の変数を $\xi,\eta,\zeta$ と書く。行列 $A$ のノルム $|A|$ は作用素ノルムで、$|AB|\le|A||B|$、各成分の絶対値は $|A|$ 以下である。$C^\infty_b(\R^d)$ は、すべての導関数が有界な滑らかな関数の空間である。$\lceil t\rceil$ は $t$ 以上の最小の整数を表す。
+
+この節と次の節では、切り落とし関数 $\chi\in\Cinf_c(\R^n)$ を一つ固定する：
+\begin{equation}\label{B:eq:chi}
+0\le\chi\le1,\qquad\chi(\xi)=1\ (|\xi|\le1),\qquad\chi(\xi)=0\ (|\xi|\ge2).
+\end{equation}
+
+%--------------------------------------------------
+\subsection{シンボル類}\label{B:ss:symb}
+まず、何度も使う部分積分の形を確かめておく。
+
+\begin{lem}[部分積分]\label{B:lem:ibp}
+\tP (a) $f\in C^1(\R^d)$ で $f$ と $\partial_jf$ がともに可積分なら $\int_{\R^d}\partial_jf\,\dd z=0$。
+
+(b) $f,g\in C^1(\R^d)$ で $fg$、$(\partial_jf)g$、$f\partial_jg$ がすべて可積分なら $\int(D_jf)g\,\dd z=-\int fD_jg\,\dd z$。とくに $f,g$ が $C^k$ 級で、$|\theta|+|\theta'|\le k$ のすべての $\partial^\theta f\,\partial^{\theta'}g$ が可積分なら、$|\alpha|\le k$ について $\int(D^\alpha f)g\,\dd z=\int f\,(-D)^\alpha g\,\dd z$。
+\end{lem}
+\begin{proof}
+(a) $\rho\in\Cinf_c(\R^d)$ を $\rho(0)=1$ ととり、$0<\varepsilon\le1$ について $f_\varepsilon(z):=\rho(\varepsilon z)f(z)$ とおく。$f_\varepsilon$ はコンパクト台の $C^1$ 級関数なので、$z_j$ についての微分積分学の基本定理と Fubini（(L2)）により $\int\partial_jf_\varepsilon\,\dd z=0$。$\partial_jf_\varepsilon=\rho(\varepsilon z)\partial_jf+\varepsilon(\partial_j\rho)(\varepsilon z)f$ は $\varepsilon\to0$ で $\partial_jf$ に各点収束し、$\sup|\rho|\,|\partial_jf|+\sup|\partial_j\rho|\,|f|$（可積分）で抑えられる。優収束定理（(L1)）により $0=\int\partial_jf_\varepsilon\to\int\partial_jf$。
+
+(b) (a) を $fg$ に使うと $\int(\partial_jf)g+\int f\partial_jg=0$。$D_j=-i\partial_j$ を掛ける。後半は $j$ と $|\alpha|$ についての帰納法。
+\end{proof}
+
+\begin{defn}[シンボル類 $S^m$]\label{B:def:symbol}
+$m\in\R$ とする。$a\in\Cinf(\R^n_x\times\R^n_\xi;\Mat_{N'\times N}(\C))$ が\emph{$m$ 次のシンボル}であるとは、すべての多重指数 $\alpha,\beta$ について定数 $C_{\alpha\beta}$ があって
+\[
+|\partial_x^\beta\partial_\xi^\alpha a(x,\xi)|\le C_{\alpha\beta}\jp\xi^{m-|\alpha|}\qquad((x,\xi)\in\R^n\times\R^n)
+\]
+となることをいう。その全体を $S^m=S^m(\R^n\times\R^n)$ と書く（値域を明示するときは $S^m(\R^n\times\R^n;\Mat_{N'\times N}(\C))$）。整数 $k\ge0$ について
+\[
+|a|^{(m)}_k:=\max_{|\alpha|+|\beta|\le k}\ \sup_{(x,\xi)}\jp\xi^{-m+|\alpha|}\,|\partial_x^\beta\partial_\xi^\alpha a(x,\xi)|
+\]
+を $a$ の \emph{$k$ 次のセミノルム}という。$S^{-\infty}:=\bigcap_{m}S^m$ とおく。
+\end{defn}
+定義から $|a|^{(m)}_0\le|a|^{(m)}_1\le\cdots$、$m\le m'$ なら $|a|^{(m')}_k\le|a|^{(m)}_k$ である。$x$ について一様な評価を要求していることに注意する（§5 で多様体上に移すときは、$x$ についてコンパクトな台をもつシンボルを使う）。% REF-C: C:def:psidoM
+シンボルの空間の位相は使わず、セミノルムの評価の形だけを使う。
+
+\begin{ex}[シンボルの例]\label{B:ex:symbol}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $m\in\R$ について $\jp\xi^m\in S^m$。
+\item $a_\alpha\in C^\infty_b(\R^n)$（$|\alpha|\le k$）なら、微分作用素 $P=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$ の全シンボル $p(x,\xi)=\sum_{|\alpha|\le k}a_\alpha(x)\xi^\alpha$ は $S^k$ に入る。$C^\infty_b(\R^n_x)$ の関数は（$\xi$ によらない）$0$ 次のシンボルである。
+\item $h\in\Cinf(\R^n\times(\R^n\setminus0))$ が $\xi$ について $m$ 次斉次（$h(x,t\xi)=t^mh(x,\xi)$、$t>0$）で、すべての $\alpha,\beta$ について $\sup_{x\in\R^n,|\omega|=1}|\partial_x^\beta\partial_\xi^\alpha h(x,\omega)|<\infty$ とする。$\psi\in\Cinf(\R^n)$ が $|\xi|\le\frac12$ で $0$、$|\xi|\ge1$ で $1$（例えば $\psi(\xi)=1-\chi(2\xi)$）なら $\psi h\in S^m$。
+\item $\phi\in\Sch(\R^n_\xi)$ なら $\phi(\xi)\in S^{-\infty}$。$\xi$ について有界な集合の外で $0$ となる $a\in\Cinf$ で、すべての導関数が有界なものは $S^{-\infty}$ に入る。
+\end{enumerate}
+\end{ex}
+\begin{proof}
+(a) $\partial_\xi^\alpha\jp\xi^m=\sum_{j=0}^{|\alpha|}p_{\alpha,j}(\xi)\jp\xi^{m-2j}$、$p_{\alpha,j}$ は次数 $2j-|\alpha|$ 以下の多項式（$2j<|\alpha|$ なら $0$）、を $|\alpha|$ についての帰納法で示す。$\alpha=0$ では $p_{0,0}=1$。$\alpha$ で成り立てば
+\[
+\partial_{\xi_l}\bigl(p_{\alpha,j}\jp\xi^{m-2j}\bigr)=(\partial_{\xi_l}p_{\alpha,j})\jp\xi^{m-2j}+(m-2j)\xi_lp_{\alpha,j}\jp\xi^{m-2(j+1)}
+\]
+で、$\partial_{\xi_l}p_{\alpha,j}$ の次数は $2j-(|\alpha|+1)$ 以下、$\xi_lp_{\alpha,j}$ の次数は $2(j+1)-(|\alpha|+1)$ 以下なので、$\alpha+e_l$ でも成り立つ。次数 $d\ge0$ の多項式は $C\jp\xi^d$ で抑えられるので $|\partial_\xi^\alpha\jp\xi^m|\le C_\alpha\jp\xi^{m-|\alpha|}$。$x$ にはよらない。
+
+(b) $\gamma\le\alpha$ なら $|\partial_\xi^\gamma\xi^\alpha|=\frac{\alpha!}{(\alpha-\gamma)!}|\xi^{\alpha-\gamma}|\le\frac{\alpha!}{(\alpha-\gamma)!}\jp\xi^{|\alpha|-|\gamma|}\le\frac{\alpha!}{(\alpha-\gamma)!}\jp\xi^{k-|\gamma|}$、$\gamma\not\le\alpha$ なら $\partial_\xi^\gamma\xi^\alpha=0$。$\partial_x^\beta a_\alpha$ は有界。
+
+(c) $h(x,t\xi)=t^mh(x,\xi)$ を $\xi$ で微分すると $t^{|\alpha|}(\partial_\xi^\alpha h)(x,t\xi)=t^m\partial_\xi^\alpha h(x,\xi)$、すなわち $\partial_x^\beta\partial_\xi^\alpha h$ は $m-|\alpha|$ 次斉次である。よって $\xi\ne0$ で
+\[
+|\partial_x^\beta\partial_\xi^\alpha h(x,\xi)|=|\xi|^{m-|\alpha|}\,|\partial_x^\beta\partial_\xi^\alpha h(x,\xi/|\xi|)|\le C_{\alpha\beta}|\xi|^{m-|\alpha|}.
+\]
+$|\xi|\ge\frac12$ では $\jp\xi^2=1+|\xi|^2\le5|\xi|^2$ なので、すべての実数 $s$ について $|\xi|^s\le5^{|s|/2}\jp\xi^s$。$\psi$ の導関数は $\frac12\le|\xi|\le1$ に台をもつ有界関数で、$\psi h$ は $|\xi|<\frac12$ で $0$ なので $\R^n\times\R^n$ 上で滑らか。Leibniz 則から $|\partial_x^\beta\partial_\xi^\alpha(\psi h)|\le C\jp\xi^{m-|\alpha|}$。
+
+(d) $\phi\in\Sch$ なら $\jp\xi^M|\partial^\alpha\phi|$ はすべての $M$ で有界。後半も、台の上で $\jp\xi$ が有界なので同じ。
+\end{proof}
+
+\begin{lem}[シンボルの演算]\label{B:lem:symbolalg}
+\tP $a\in S^{m_1}$、$b\in S^{m_2}$（積が定義される行列の大きさ）とする。
+\begin{enumerate}[label=(\alph*)]
+\item $m_1\le m'$ なら $a\in S^{m'}$。
+\item $ab\in S^{m_1+m_2}$ で、$|ab|^{(m_1+m_2)}_k\le2^k|a|^{(m_1)}_k|b|^{(m_2)}_k$。
+\item $\partial_x^\beta\partial_\xi^\alpha a\in S^{m_1-|\alpha|}$ で、$|\partial_x^\beta\partial_\xi^\alpha a|^{(m_1-|\alpha|)}_k\le|a|^{(m_1)}_{k+|\alpha|+|\beta|}$。
+\item $a^\dagger(x,\xi):=a(x,\xi)^\dagger$（共役転置）は $S^{m_1}$ に入り、セミノルムは $a$ と同じ。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\jp\xi^{m_1-|\alpha|}\le\jp\xi^{m'-|\alpha|}$。(b) Leibniz 則
+\[
+\partial_x^\beta\partial_\xi^\alpha(ab)=\sum_{\alpha'\le\alpha,\beta'\le\beta}\binom\alpha{\alpha'}\binom\beta{\beta'}\,\partial_x^{\beta'}\partial_\xi^{\alpha'}a\;\partial_x^{\beta-\beta'}\partial_\xi^{\alpha-\alpha'}b
+\]
+の各項は $|a|^{(m_1)}_k\jp\xi^{m_1-|\alpha'|}\cdot|b|^{(m_2)}_k\jp\xi^{m_2-|\alpha-\alpha'|}=|a|_k|b|_k\jp\xi^{m_1+m_2-|\alpha|}$ 以下で、二項係数の和は $2^{|\alpha|+|\beta|}\le2^k$。(c) 定義から明らか。(d) 共役転置は作用素ノルムを保ち、微分と可換である。
+\end{proof}
+
+次の補題は、逆行列と関数の合成がシンボル類を保つことを述べる。§4 の $L^2$ 有界性とパラメトリクスで使う。
+
+\begin{lem}[逆行列と関数の合成]\label{B:lem:funcalc}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $q\in S^0$ を実数値（スカラー）とし、$I\subset\R$ を開区間、$F\in\Cinf(I)$ とする。$q$ の値域の閉包が $I$ に含まれ、$F$ の各導関数がその閉包の上で有界なら、$F\circ q\in S^0$ で、各 $k$ について
+\[
+|F\circ q|^{(0)}_k\le C_{k,n}\,\max_{j\le k}\sup_{t\in\overline{q(\R^{2n})}}|F^{(j)}(t)|\,\bigl(1+|q|^{(0)}_k\bigr)^k .
+\]
+\item $a\in S^m$ を $N\times N$ 行列値とし、$R>0$、$C_0>0$ について、$|\xi|\ge R$ で $a(x,\xi)$ が可逆かつ $|a(x,\xi)^{-1}|\le C_0\jp\xi^{-m}$ とする。$\psi\in S^0$ がスカラーで $|\xi|\le R$ で $0$ なら、$|\xi|\ge R$ で $\psi a^{-1}$、$|\xi|<R$ で $0$ と定めた関数 $\psi a^{-1}$ は $S^{-m}$ に入る。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$(x,\xi)$ をまとめて $z\in\R^{2n}$ と書き、$\partial^\theta$（$\theta$ は $2n$ 成分の多重指数）を $\partial_x^\beta\partial_\xi^\alpha$、$\theta=(\beta,\alpha)$、の意味で使う。$|\theta|_\xi:=|\alpha|$ とおく。
+
+(a) $|\theta|\ge1$ について、$\partial^\theta(F\circ q)$ は
+\begin{equation}\label{B:eq:faa}
+F^{(j)}(q)\,\partial^{\theta_1}q\cdots\partial^{\theta_j}q\qquad(1\le j\le|\theta|,\ \theta_1+\dots+\theta_j=\theta,\ \theta_i\ne0)
+\end{equation}
+の形の項の和で、項の数と係数は $\theta$ だけで決まる（$|\theta|$ についての帰納法：\eqref{B:eq:faa} を $z_l$ で微分すると、$F^{(j+1)}(q)\,\partial_lq\,\partial^{\theta_1}q\cdots$ と、$\partial^{\theta_i}q$ のどれか一つを $\partial_l\partial^{\theta_i}q$ に替えた項の和になる）。$|\partial^{\theta_i}q|\le|q|^{(0)}_k\jp\xi^{-|\theta_i|_\xi}$ で $\sum_i|\theta_i|_\xi=|\theta|_\xi$ なので、各項は $\sup|F^{(j)}|\,(|q|^{(0)}_k)^j\jp\xi^{-|\theta|_\xi}$ 以下。$F\circ q$ 自身は $\sup|F|$ 以下。
+
+(b) 可逆行列の集合は開集合なので、$\{|\xi|\ge R\}$ を含む開集合 $W$ の上で $a$ は可逆で、$a^{-1}$ は $W$ 上で滑らか（Cramer の公式）。$\psi a^{-1}$ は $W$ の上で $\psi\cdot a^{-1}$、$\{|\xi|<R\}$ の上で $0$ であり、二つの開集合の共通部分では $\psi=0$ なので、$\R^{2n}$ 上の滑らかな関数である。$W$ の上で $\partial_l(a^{-1})=-a^{-1}(\partial_la)a^{-1}$ で、帰納法により $\partial^\theta(a^{-1})$ は
+\[
+\pm\,a^{-1}(\partial^{\theta_1}a)a^{-1}(\partial^{\theta_2}a)a^{-1}\cdots(\partial^{\theta_j}a)a^{-1}\qquad(\theta_1+\dots+\theta_j=\theta,\ \theta_i\ne0)
+\]
+の形の項の有限和である。$|\xi|\ge R$ では各項のノルムは $C_0^{j+1}\jp\xi^{-m(j+1)}\prod_i|a|^{(m)}_{|\theta|}\jp\xi^{m-|\theta_i|_\xi}=C\jp\xi^{-m-|\theta|_\xi}$ 以下。$\psi$ との積に Leibniz 則を使えば、$|\xi|\ge R$ で $|\partial^\theta(\psi a^{-1})|\le C_\theta\jp\xi^{-m-|\theta|_\xi}$。$|\xi|<R$ では $0$ である。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{漸近和}\label{B:ss:asym}
+\begin{defn}[漸近和]\label{B:def:asym}
+$m_0\ge m_1\ge m_2\ge\cdots$、$m_j\to-\infty$ とし、$a_j\in S^{m_j}$ とする。$a\in\Cinf(\R^n\times\R^n)$ について、すべての $N\ge1$ で
+\[
+a-\sum_{j<N}a_j\in S^{m_N}
+\]
+となるとき $a\sim\sum_ja_j$ と書き、$a$ を $\sum_ja_j$ の\emph{漸近和}という。このとき $a\in S^{m_0}$（$a=a_0+(a-a_0)$、$a-a_0\in S^{m_1}\subset S^{m_0}$）。
+\end{defn}
+
+\begin{prop}[漸近和の存在と一意性（Borel の補題の形）]\label{B:prop:borel}
+\tP $m_j$、$a_j$ を定義~\ref{B:def:asym} のとおりとする。
+\begin{enumerate}[label=(\alph*)]
+\item 単調増加列 $1\le t_0<t_1<\cdots$、$t_j\to\infty$ をうまく選ぶと、
+\[
+a(x,\xi):=\sum_{j\ge0}\bigl(1-\chi(\xi/t_j)\bigr)a_j(x,\xi)
+\]
+は（各点で有限和として）滑らかで、$a\sim\sum_ja_j$。
+\item $a\sim\sum_ja_j$ かつ $a'\sim\sum_ja_j$ なら $a-a'\in S^{-\infty}$。逆に $a\sim\sum_ja_j$、$a-a'\in S^{-\infty}$ なら $a'\sim\sum_ja_j$。
+\item すべての $a_j$ が、ある閉集合 $K\subset\R^n$ について $x\notin K$ で $0$ なら、(a) の $a$ も $x\notin K$ で $0$ である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$t\ge1$ について $\psi_t(\xi):=1-\chi(\xi/t)$ とおく。$\psi_t$ は $|\xi|\le t$ で $0$ である。
+
+\emph{第 1 段：$\psi_t$ は $t\ge1$ について一様に $S^0$ で有界。}$\gamma\ne0$ なら $\partial^\gamma\psi_t(\xi)=-t^{-|\gamma|}(\partial^\gamma\chi)(\xi/t)$ は $t\le|\xi|\le2t$ に台をもち、そこでは $\jp\xi\le(1+4t^2)^{1/2}\le\sqrt5\,t$ なので $t^{-|\gamma|}\le5^{|\gamma|/2}\jp\xi^{-|\gamma|}$。よって
+\begin{equation}\label{B:eq:psit}
+|\psi_t|^{(0)}_k\le c_k:=1+5^{k/2}\max_{|\gamma|\le k}\sup|\partial^\gamma\chi|\qquad(t\ge1).
+\end{equation}
+
+\emph{第 2 段：次数を 1 だけ上げると小さくなる。}$b\in S^\mu$、$t\ge1$ なら、補題~\ref{B:lem:symbolalg}(b) と \eqref{B:eq:psit} により $|\psi_tb|^{(\mu)}_k\le2^kc_k|b|^{(\mu)}_k$。$\psi_tb$ は $|\xi|<t$ で $0$ で、$|\xi|\ge t$ では $\jp\xi^{-1}\le t^{-1}$ なので
+\begin{equation}\label{B:eq:gain}
+|\psi_tb|^{(\mu+1)}_k\le t^{-1}\,2^kc_k\,|b|^{(\mu)}_k .
+\end{equation}
+また $(1-\psi_t)b=\chi(\xi/t)b$ は $|\xi|\ge2t$ で $0$ で、すべての導関数が有界なので $S^{-\infty}$ に入る（例~\ref{B:ex:symbol}(d) の後半）。
+
+\emph{第 3 段：構成。}$t_j\ge\max(t_{j-1}+1,\ 2^j\cdot2^jc_j(|a_j|^{(m_j)}_j+1))$ と帰納的に選ぶ。\eqref{B:eq:gain} により
+\begin{equation}\label{B:eq:tj}
+|\psi_{t_j}a_j|^{(m_j+1)}_j\le2^{-j}.
+\end{equation}
+$\psi_{t_j}a_j$ は $|\xi|<t_j$ で $0$ なので、$|\xi|<T$ の範囲では $t_j\ge T$ の項はすべて $0$ で、和は有限和である。よって $a$ は滑らかで、微分は項別にとれる。
+
+\emph{第 4 段：$a\sim\sum a_j$。}$N\ge1$ を止める。
+\[
+a-\sum_{j<N}a_j=-\sum_{j<N}\chi(\xi/t_j)a_j+\sum_{j\ge N}\psi_{t_j}a_j .
+\]
+右辺の第 1 項は第 2 段により $S^{-\infty}$ に入る。第 2 項が $S^{m_N}$ に入ることを示す。$k$ を止め、$J\ge\max(N,k)$ を、$j\ge J$ で $m_j+1\le m_N$ となるようにとる（$m_j\to-\infty$）。$j\ge J$ では \eqref{B:eq:tj} とセミノルムの単調性から
+\[
+|\psi_{t_j}a_j|^{(m_N)}_k\le|\psi_{t_j}a_j|^{(m_j+1)}_k\le|\psi_{t_j}a_j|^{(m_j+1)}_j\le2^{-j}.
+\]
+したがって $|\alpha|+|\beta|\le k$ について $\jp\xi^{-m_N+|\alpha|}|\partial_x^\beta\partial_\xi^\alpha\sum_{j\ge J}\psi_{t_j}a_j|\le\sum_{j\ge J}2^{-j}<\infty$（項別微分は各点で有限和なので正当）。残りの有限個 $N\le j<J$ は $\psi_{t_j}a_j\in S^{m_j}\subset S^{m_N}$。$k$ は任意なので第 2 項は $S^{m_N}$ に入る。
+
+(b) $a-a'=(a-\sum_{j<N}a_j)-(a'-\sum_{j<N}a_j)\in S^{m_N}$ がすべての $N$ で成り立ち、$m_N\to-\infty$。逆も同じ式から。
+
+(c) 構成から明らか。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth,xscale=1.05,yscale=1.6]
+\draw[->] (0,0)--(11.2,0) node[right] {$|\xi|$};
+\draw[->] (0,0)--(0,1.35);
+\draw (0.08,1)--(-0.08,1) node[left] {$1$};
+\node[left] at (-0.08,0) {$0$};
+\foreach \t/\c/\lab in {1/blue!70!black/0,2.2/red!70!black/1,4.6/green!45!black/2}{
+  \draw[very thick,\c] (0,0)--(\t,0) .. controls (\t+0.5*\t,0) and (1.5*\t,1) .. (2*\t,1)--(11,1);
+  \draw[densely dotted,gray] (\t,0)--(\t,-0.12);
+  \node[below,\c] at (\t,-0.12) {$t_{\lab}$};
+}
+\node[anchor=west,font=\small,blue!70!black] at (2.05,1.16) {$1-\chi(\xi/t_0)$};
+\node[anchor=west,font=\small,red!70!black] at (4.45,1.16) {$1-\chi(\xi/t_1)$};
+\node[anchor=west,font=\small,green!45!black] at (8.6,1.16) {$1-\chi(\xi/t_2)$};
+\node[font=\small,align=center] at (5.45,0.66) {$|\xi|<t_j$ では\\$j$ 番目の項は $0$};
+\end{tikzpicture}
+\caption{漸近和の構成（命題~\ref{B:prop:borel}）。$j$ 番目の項 $a_j\in S^{m_j}$ は $|\xi|\ge t_j$ でだけ使う。$t_j$ を十分大きくとると、$|\xi|\ge t_j$ では $\jp\xi^{-1}\le t_j^{-1}$ なので、$a_j$ は $S^{m_j+1}$ のセミノルムで小さくなり、和が収束する。}
+\label{B:fig:borel}
+\end{figure}
+
+漸近展開を確かめるには、剰余の大きさ（$0$ 階の評価）と各導関数の多項式的な増大だけで足りる。§5 以降で、具体的に計算した関数の漸近展開を確かめるときに便利である。
+
+\begin{lem}[漸近展開の判定法]\label{B:lem:asymptest}
+\tP $m_j$、$a_j$ を定義~\ref{B:def:asym} のとおりとし、$a\in\Cinf(\R^n\times\R^n)$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item 各 $N$ について $\mu_N\in\R$ があって $a-\sum_{j<N}a_j\in S^{\mu_N}$、$\mu_N\to-\infty$ なら、$a\sim\sum_ja_j$。
+\item 次の二つを仮定する。(i) 各 $\alpha,\beta$ について $\nu_{\alpha\beta}\in\R$ と $C$ があって $|\partial_x^\beta\partial_\xi^\alpha a|\le C\jp\xi^{\nu_{\alpha\beta}}$。(ii) 各 $N$ について $\mu_N$ と $C_N$ があって $|a-\sum_{j<N}a_j|\le C_N\jp\xi^{\mu_N}$、$\mu_N\to-\infty$。このとき $a\in S^{m_0}$ かつ $a\sim\sum_ja_j$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $N$ を止め、$M\ge N$ を $\mu_M\le m_N$ ととる。$a-\sum_{j<N}a_j=(a-\sum_{j<M}a_j)+\sum_{N\le j<M}a_j\in S^{m_N}$。
+
+(b) 命題~\ref{B:prop:borel} の $b\sim\sum_ja_j$ をとり、$r:=a-b$ とおく。$r$ のすべての導関数は多項式的に増大し（$a$ は (i)、$b\in S^{m_0}$）、$|r|\le|a-\sum_{j<N}a_j|+|b-\sum_{j<N}a_j|\le C\jp\xi^{\max(\mu_N,m_N)}$ なので、すべての $M$ で $|r|\le C_M\jp\xi^{-M}$。$r\in S^{-\infty}$ を示せばよい（$a=b+r$）。
+
+\emph{主張：}$f\in C^2(\R^{2n})$ がすべての $M$ で $|f|\le A_M\jp\xi^{-M}$ をみたし、2 階の導関数がすべて $|\partial^\theta f|\le B\jp\xi^\nu$（$|\theta|=2$）をみたせば、1 階の導関数もすべての $P$ で $|\partial_lf|\le C_P\jp\xi^{-P}$ をみたす。
+
+$e_l$ を $z_l$ 方向の単位ベクトル、$0<h\le1$ とする。Taylor の公式 $f(z+he_l)=f(z)+h\partial_lf(z)+\int_0^h(h-s)\partial_l^2f(z+se_l)\,\dd s$ から
+\[
+|\partial_lf(z)|\le\frac{|f(z+he_l)|+|f(z)|}h+\frac h2\sup_{0\le s\le h}|\partial_l^2f(z+se_l)| .
+\]
+$z+se_l$ の $\xi$ 成分 $\xi'$ は $|\xi'-\xi|\le1$ をみたす。$\jp\xi$ は $(1,\xi)\in\R^{n+1}$ の長さなので三角不等式から $\jp\xi\le\jp{\xi'}+1\le2\jp{\xi'}$、同様に $\jp{\xi'}\le2\jp\xi$。よって $M\ge0$ について
+\[
+|\partial_lf(z)|\le\frac{2^{M+1}A_M}h\jp\xi^{-M}+\frac h2\,2^{|\nu|}B\jp\xi^\nu .
+\]
+$K:=\max(\nu+P,0)$、$h:=\jp\xi^{-K}$、$M:=K+P$ とおけば、右辺は $(2^{M+1}A_M+2^{|\nu|}B)\jp\xi^{-P}$ 以下。主張が示された。
+
+主張を $f=\partial^\theta r$ に使い（$\partial^\theta r$ の 2 階の導関数は $r$ の導関数なので多項式的に増大する）、$|\theta|$ についての帰納法で、$r$ のすべての導関数がすべての $P$ で $C\jp\xi^{-P}$ 以下であることが分かる。これは $r\in S^{-\infty}$ ということである。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{量子化と $\Sch$、$\Sch'$ への作用}\label{B:ss:op}
+\begin{defn}[量子化]\label{B:def:op}
+$a\in S^m$（$\Mat_{N'\times N}(\C)$ 値）と $u\in\Sch(\R^n;\C^N)$ について
+\[
+\Op(a)u(x):=\int e^{ix\cdot\xi}a(x,\xi)\hat u(\xi)\,\dslash\xi
+\]
+とおく（左量子化）。$\Psi^m(\R^n):=\{\Op(a):a\in S^m\}$、$\Psi^{-\infty}(\R^n):=\{\Op(a):a\in S^{-\infty}\}$ と書く。
+\end{defn}
+$\hat u\in\Sch$（§2 の命題（$\Sch$ 上の Fourier 変換））% REF-A: A:prop:FS
+で $|a(x,\xi)\hat u(\xi)|\le|a|^{(m)}_0\jp\xi^m|\hat u(\xi)|$ は $\xi$ について可積分なので、積分は絶対収束する。§1 で見たとおり、微分作用素 $P=\sum a_\alpha(x)D^\alpha$ は $P=\Op(\sum a_\alpha(x)\xi^\alpha)$ である。$a=a(\xi)$ が $x$ によらなければ、$\Op(a)$ は §2 の Fourier 乗数 $\mathcal F^{-1}a\mathcal F$ である。とくに $\Op(\jp\xi^\mu)=\Lambda^\mu$。% REF-A: A:prop:sobbasic
+
+行列値の場合は成分ごとに考えればよい（$(\Op(a)u)_i=\sum_j\Op(a_{ij})u_j$、各成分のセミノルムは $|a|^{(m)}_k$ 以下）。以下この小節では $a$ をスカラーとして書く。
+
+\begin{prop}[$\Op(a)$ は $\Sch$ を保つ]\label{B:prop:opS}
+\tP $a\in S^m$ なら $\Op(a)$ は $\Sch\to\Sch$ の連続線形写像である。詳しくは、各 $N$ について $L:=N+n+2+\lceil|m|\rceil$ とおくと、$n,m,N$ だけによる $C$ があって
+\[
+p_N(\Op(a)u)\le C\,|a|^{(m)}_{2N+1}\,p_{2L+n+1}(u)\qquad(u\in\Sch).
+\]
+\end{prop}
+\begin{proof}
+$|\beta|\le N$ とする。$|\partial_x^\beta(e^{ix\cdot\xi}a(x,\xi))\hat u(\xi)|$ は Leibniz 則により $2^{|\beta|}|a|^{(m)}_{|\beta|}\jp\xi^{m+|\beta|}|\hat u(\xi)|$ 以下で、これは $x$ によらない可積分関数である。積分記号下の微分（(L3)）を繰り返して $\Op(a)u\in\Cinf$、
+\[
+\partial^\beta\Op(a)u(x)=\sum_{\beta'\le\beta}\binom\beta{\beta'}\int e^{ix\cdot\xi}g_{\beta'}(x,\xi)\,\dslash\xi,\qquad g_{\beta'}:=(i\xi)^{\beta'}\partial_x^{\beta-\beta'}a(x,\xi)\,\hat u(\xi).
+\]
+次に $|\gamma|\le N+1$ とする。$x^\gamma e^{ix\cdot\xi}=D_\xi^\gamma e^{ix\cdot\xi}$ で、$\xi\mapsto g_{\beta'}(x,\xi)$ のすべての導関数は $\xi$ について急減少するので、補題~\ref{B:lem:ibp}(b) により
+\[
+x^\gamma\int e^{ix\cdot\xi}g_{\beta'}\,\dslash\xi=\int e^{ix\cdot\xi}(-D_\xi)^\gamma g_{\beta'}\,\dslash\xi .
+\]
+Leibniz 則から $|(-D_\xi)^\gamma g_{\beta'}|\le C|a|^{(m)}_{2N+1}\jp\xi^{|m|+N}\max_{|\gamma'|\le N+1}|\partial^{\gamma'}\hat u(\xi)|\le C|a|^{(m)}_{2N+1}\jp\xi^{-n-1}p_L(\hat u)$。$\int\jp\xi^{-n-1}\dslash\xi<\infty$（§2 の補題（$\jp x$ の基本性質）(b)）% REF-A: A:lem:jpint
+なので $|x^\gamma\partial^\beta\Op(a)u(x)|\le C|a|^{(m)}_{2N+1}p_L(\hat u)$。$\jp x^N\le\jp x^{2\lceil N/2\rceil}$ は $|\gamma|\le N+1$ の $x^{2\gamma'}$ の正係数の和なので（同補題 (a)）、$p_N(\Op(a)u)\le C|a|^{(m)}_{2N+1}p_L(\hat u)$。最後に $p_L(\hat u)\le C\,p_{2L+n+1}(u)$（§2 の命題（$\Sch$ 上の Fourier 変換））。% REF-A: A:prop:FS
+\end{proof}
+
+$\Op(a)$ を $\Sch'$ に延ばすには、転置写像が $\Sch$ を保つことを直接示し、双対をとる。随伴が擬微分作用素になること（§4）は使わない。
+
+\begin{prop}[転置と $\Sch'$ への延長]\label{B:prop:opSprime}
+\tP $a\in S^m$ とする。$v\in\Sch$ について
+\[
+w_v(\xi):=\int e^{ix\cdot\xi}a(x,\xi)v(x)\,\dd x,\qquad T_av(y):=\int e^{-iy\cdot\xi}w_v(\xi)\,\dslash\xi
+\]
+とおく。
+\begin{enumerate}[label=(\alph*)]
+\item $w_v\in\Sch$、$T_av\in\Sch$ で、$T_a:\Sch\to\Sch$ は連続線形写像である。
+\item $u,v\in\Sch$ について $\int(\Op(a)u)\,v\,\dd x=\int u\,(T_av)\,\dd x$。
+\item $\ell\in\Sch'$ について $\langle\Op(a)\ell,\phi\rangle:=\langle\ell,T_a\phi\rangle$（$\phi\in\Sch$）とおくと $\Op(a)\ell\in\Sch'$ で、$\ell=u\in\Sch$ のときは定義~\ref{B:def:op} の $\Op(a)u$ と一致する。$\Sch'$ で $\ell_j\to\ell$ なら $\Op(a)\ell_j\to\Op(a)\ell$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $|\partial_\xi^\alpha(e^{ix\cdot\xi}a(x,\xi))v(x)|\le C\jp x^{|\alpha|}\jp\xi^{|m|}|v(x)|$ は $\xi$ を有界集合に制限すれば $x$ について一様に可積分な関数で抑えられるので、(L3) により $w_v\in\Cinf$ で微分は積分の中に入る：
+\[
+\partial^\alpha w_v(\xi)=\sum_{\alpha'\le\alpha}\binom\alpha{\alpha'}\int e^{ix\cdot\xi}(ix)^{\alpha'}\partial_\xi^{\alpha-\alpha'}a(x,\xi)v(x)\,\dd x .
+\]
+$\xi^\theta e^{ix\cdot\xi}=D_x^\theta e^{ix\cdot\xi}$ と補題~\ref{B:lem:ibp}(b)（$x$ について。被積分関数の $x$ 微分はすべて急減少）から
+\[
+\xi^\theta\partial^\alpha w_v(\xi)=\sum_{\alpha'\le\alpha}\binom\alpha{\alpha'}\int e^{ix\cdot\xi}(-D_x)^\theta\bigl[(ix)^{\alpha'}\partial_\xi^{\alpha-\alpha'}a(x,\xi)v(x)\bigr]\dd x,
+\]
+これは $C|a|^{(m)}_{|\theta|+|\alpha|}\jp\xi^{|m|}p_{|\theta|+|\alpha|+n+1}(v)$ 以下である（$\int\jp x^{-n-1}\dd x<\infty$）。整数 $K$ を $2K\ge N+|m|$ ととり、$\jp\xi^{2K}=\sum_{|\theta|\le K}c_{K,\theta}\xi^{2\theta}$ を使うと、$|\alpha|\le N$ について $\jp\xi^N|\partial^\alpha w_v|\le\jp\xi^{-|m|}\jp\xi^{2K}|\partial^\alpha w_v|\le C|a|^{(m)}_{2K+N}p_{2K+N+n+1}(v)$。よって $w_v\in\Sch$ で、$v\mapsto w_v$ は連続。$T_av(y)=(2\pi)^{-n}\hat w_v(y)$ なので、§2 の命題（$\Sch$ 上の Fourier 変換）により $T_a$ も連続。% REF-A: A:prop:FS
+
+(b) $|v(x)a(x,\xi)\hat u(\xi)|\le C|v(x)|\jp\xi^m|\hat u(\xi)|$ は $(x,\xi)$ について可積分なので、Fubini により $\int(\Op(a)u)v\,\dd x=\int w_v(\xi)\hat u(\xi)\,\dslash\xi$。$\hat u(\xi)=\int e^{-iy\cdot\xi}u(y)\,\dd y$ を代入し、$|w_v(\xi)u(y)|$ の可積分性から再び Fubini を使うと $\int u(y)\int e^{-iy\cdot\xi}w_v(\xi)\,\dslash\xi\,\dd y=\int u\,T_av$。
+
+(c) $\ell\in\Sch'$ なら $|\langle\ell,\phi\rangle|\le Cp_M(\phi)$ となる $M$、$C$ があり、(a) により $p_M(T_a\phi)\le C'p_{M'}(\phi)$ なので、$\phi\mapsto\langle\ell,T_a\phi\rangle$ は $\Sch'$ の元である。$\ell=u\in\Sch$ のときの一致は (b)。収束についての主張は定義から明らか。
+\end{proof}
+
+\begin{rem}[微分作用素と Fourier 乗数との整合性]\label{B:rem:opconsist}
+(1) $p(x,\xi)=\sum_{|\alpha|\le k}a_\alpha(x)\xi^\alpha$（$a_\alpha\in C^\infty_b$）なら、命題~\ref{B:prop:opSprime}(c) の $\Op(p)\ell$ は §2 の双対で定義した $\sum_\alpha a_\alpha D^\alpha\ell$ に一致する。% REF-A: A:def:tempered
+実際 $\xi^\alpha e^{ix\cdot\xi}=D_x^\alpha e^{ix\cdot\xi}$ と部分積分から $w_\phi(\xi)=\int e^{ix\cdot\xi}g(x)\,\dd x$、$g:=\sum_\alpha(-D)^\alpha(a_\alpha\phi)\in\Sch$ で、反転公式により $T_p\phi(y)=\int e^{-iy\cdot\xi}\hat g(-\xi)\,\dslash\xi=g(y)$。一方 $\langle\sum_\alpha a_\alpha D^\alpha\ell,\phi\rangle=\sum_\alpha(-1)^{|\alpha|}\langle\ell,D^\alpha(a_\alpha\phi)\rangle=\langle\ell,g\rangle$。
+
+(2) $a=a(\xi)\in S^m$ が $x$ によらなければ、$\Op(a)\ell=\mathcal F^{-1}(a\,\mathcal F\ell)$（$\Sch'$ の Fourier 変換と掛け算）。実際 $T_a\phi(y)=\int e^{iy\cdot\xi}a(-\xi)\hat\phi(\xi)\,\dslash\xi$ で、これは $\mathcal F(a\,\mathcal F^{-1}\phi)(y)$ に等しい（$\mathcal F^{-1}\phi(\xi)=(2\pi)^{-n}\hat\phi(-\xi)$ を代入する）ので、$\langle\Op(a)\ell,\phi\rangle=\langle\ell,\mathcal F(a\mathcal F^{-1}\phi)\rangle=\langle\mathcal F^{-1}(a\mathcal F\ell),\phi\rangle$。とくに §2 の $\Lambda^\mu$ は $\Sch'$ 上でも $\Op(\jp\xi^\mu)$ である。% REF-A: A:prop:sobbasic
+\end{rem}
+
+\begin{lem}[シンボルは作用素で決まる]\label{B:lem:opinj}
+\tP $c\in S^m$ がすべての $u\in\Sch$ で $\Op(c)u=0$ をみたせば $c=0$。とくに $\Op:S^m\to\Psi^m(\R^n)$ は単射である。
+\end{lem}
+\begin{proof}
+$\xi_0\in\R^n$ を止め、$\phi\in\Cinf_c(\R^n)$ を $\int\phi\,\dslash\zeta=1$ ととる。$0<t\le1$ について $u_t\in\Sch$ を $\hat u_t(\xi)=t^{-n}\phi((\xi-\xi_0)/t)$ で定める（$\mathcal F$ は $\Sch$ の全単射）。変数変換 $\xi=\xi_0+t\zeta$ により
+\[
+0=\Op(c)u_t(x)=\int e^{ix\cdot(\xi_0+t\zeta)}c(x,\xi_0+t\zeta)\phi(\zeta)\,\dslash\zeta .
+\]
+$t\to0$ で被積分関数は $e^{ix\cdot\xi_0}c(x,\xi_0)\phi(\zeta)$ に収束し、$\sup_{|\xi-\xi_0|\le1}|c(x,\xi)|\,|\phi(\zeta)|$ で抑えられるので、優収束定理により $0=e^{ix\cdot\xi_0}c(x,\xi_0)$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{振動積分}\label{B:ss:osc}
+$a\in S^m$ と $u\in\Sch$ について $\Op(a)u(x)=\int e^{ix\cdot\xi}a(x,\xi)\int e^{-iy\cdot\xi}u(y)\,\dd y\,\dslash\xi$ は累次積分としては収束するが、$(y,\xi)$ についての 2 重積分としては一般に絶対収束しない（$m\ge-n$ なら $\xi$ について可積分でない）。合成や随伴の計算では積分の順序を入れ替えたいので、「振動による打ち消し合い」を部分積分で取り出し、絶対収束する積分に書き直す。これが振動積分である。この小節では変数を $(y,\eta)\in\R^n\times\R^n$ と書く。
+
+\begin{defn}[振幅のクラス $\cB^\nu_l$]\label{B:def:ampB}
+$\nu,l\in\R$ とする。$g\in\Cinf(\R^n_y\times\R^n_\eta;\Mat_{N'\times N}(\C))$ で、すべての $\beta,\delta$ について $|\partial_y^\delta\partial_\eta^\beta g(y,\eta)|\le C_{\beta\delta}\jp y^l\jp\eta^\nu$ となるもの全体を $\cB^\nu_l$ と書く。整数 $K_1,K_2\ge0$ について
+\[
+\|g\|^{\nu,l}_{K_1,K_2}:=\max_{|\beta|\le K_1,\ |\delta|\le K_2}\ \sup_{(y,\eta)}\jp y^{-l}\jp\eta^{-\nu}|\partial_y^\delta\partial_\eta^\beta g(y,\eta)|
+\]
+とおく。
+\end{defn}
+$S^m$ と違い、微分しても $\jp\eta$ の次数は下がらなくてよい。$g\in\cB^\nu_l$ と $\phi\in C^\infty_b(\R^{2n})$ について $\phi g\in\cB^\nu_l$ で、Leibniz 則から
+\begin{equation}\label{B:eq:Bprod}
+\|\phi g\|^{\nu,l}_{K_1,K_2}\le2^{K_1+K_2}\max_{|\beta|\le K_1,|\delta|\le K_2}\sup|\partial_y^\delta\partial_\eta^\beta\phi|\cdot\|g\|^{\nu,l}_{K_1,K_2}.
+\end{equation}
+また $g\in\cB^\nu_l$ のすべての導関数は $\jp{(y,\eta)}^{|l|+|\nu|}$ で抑えられるので、$g$ は $\R^{2n}$ 上の緩増加関数で、$\Sch(\R^{2n})$ の元との積は $\Sch(\R^{2n})$ に入る（§2 の命題（$\Sch$ の基本性質）(c)）。% REF-A: A:prop:Sbasic
+
+\begin{lem}[部分積分作用素]\label{B:lem:Lops}
+\tP $\R^n_y\times\R^n_\eta$ 上の微分作用素
+\[
+L_1:=\jp y^{-2}\bigl(1-y\cdot D_\eta\bigr),\qquad L_2:=\jp\eta^{-2}\bigl(1-\eta\cdot D_y\bigr)
+\]
+と、その転置 ${}^tL_1g:=\jp y^{-2}(g+y\cdot D_\eta g)$、${}^tL_2g:=\jp\eta^{-2}(g+\eta\cdot D_yg)$ を考える（$y\cdot D_\eta=\sum_jy_jD_{\eta_j}$ など）。
+\begin{enumerate}[label=(\alph*)]
+\item $L_1e^{-iy\cdot\eta}=L_2e^{-iy\cdot\eta}=e^{-iy\cdot\eta}$。
+\item $h\in\Sch(\R^{2n})$ なら ${}^tL_jh\in\Sch(\R^{2n})$ で、$\iint e^{-iy\cdot\eta}h\,\dd y\,\dslash\eta=\iint e^{-iy\cdot\eta}\,{}^tL_jh\,\dd y\,\dslash\eta$（$j=1,2$）。
+\item 整数 $K_1,K_2\ge0$ について、滑らかな関数 $c_{\beta\delta}$ で $|c_{\beta\delta}(y,\eta)|\le C_{n,K_1,K_2}\jp y^{-K_1}\jp\eta^{-K_2}$ をみたすものがあって、すべての滑らかな $g$ について
+\[
+({}^tL_2)^{K_2}({}^tL_1)^{K_1}g=\sum_{|\beta|\le K_1,\ |\delta|\le K_2}c_{\beta\delta}(y,\eta)\,\partial_y^\delta\partial_\eta^\beta g .
+\]
+\item ${}^tL_1$ は $\cB^\nu_l$ を $\cB^\nu_{l-1}$ に、${}^tL_2$ は $\cB^\nu_l$ を $\cB^{\nu-1}_l$ に写す。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $D_{\eta_j}e^{-iy\cdot\eta}=-y_je^{-iy\cdot\eta}$ なので $(1-y\cdot D_\eta)e^{-iy\cdot\eta}=(1+|y|^2)e^{-iy\cdot\eta}$。$L_2$ も同様。
+
+(b) ${}^tL_j$ の係数は緩増加なので ${}^tL_jh\in\Sch$。補題~\ref{B:lem:ibp}(b)（$f=e^{-iy\cdot\eta}$、$g=y_j\jp y^{-2}h$。積はすべて急減少）により $\iint(D_{\eta_j}e^{-iy\cdot\eta})y_j\jp y^{-2}h=-\iint e^{-iy\cdot\eta}y_j\jp y^{-2}D_{\eta_j}h$ なので、(a) から
+\[
+\iint e^{-iy\cdot\eta}h=\iint(L_1e^{-iy\cdot\eta})h=\iint e^{-iy\cdot\eta}\jp y^{-2}(h+y\cdot D_\eta h).
+\]
+$L_2$ も同じ。
+
+(c) 例~\ref{B:ex:symbol}(a)(b) と補題~\ref{B:lem:symbolalg}(b) を変数 $y$ について使うと、$|\partial_y^\delta\jp y^{-2}|\le C\jp y^{-2}$、$|\partial_y^\delta(y_j\jp y^{-2})|\le C\jp y^{-1}$。$K_1$ についての帰納法で、$({}^tL_1)^{K_1}g=\sum_{|\beta|\le K_1}c_\beta(y)\partial_\eta^\beta g$、$|\partial_y^\delta c_\beta|\le C_\delta\jp y^{-K_1}$ となる：実際
+\[
+{}^tL_1(c\,\partial_\eta^\beta g)=\jp y^{-2}c\,\partial_\eta^\beta g+\sum_j(-i)y_j\jp y^{-2}c\,\partial_{\eta_j}\partial_\eta^\beta g
+\]
+で、新しい係数 $\jp y^{-2}c$、$y_j\jp y^{-2}c$ の導関数は Leibniz 則により $C\jp y^{-K_1-1}$ で抑えられる。同様に $({}^tL_2)^{K_2}h=\sum_{|\delta|\le K_2}d_\delta(\eta)\partial_y^\delta h$、$|d_\delta|\le C\jp\eta^{-K_2}$（係数は $\eta$ だけの関数なので、$D_y$ は係数に作用しない）。二つを合わせ、Leibniz 則で $\partial_y^\delta(c_\beta\partial_\eta^\beta g)=\sum_{\delta'\le\delta}\binom\delta{\delta'}\partial^{\delta-\delta'}c_\beta\,\partial_y^{\delta'}\partial_\eta^\beta g$ と展開すると、$c_{\beta\delta'}:=\sum_{\delta\ge\delta'}\binom\delta{\delta'}d_\delta\,\partial^{\delta-\delta'}c_\beta$ が求めるものである。
+
+(d) ${}^tL_1g$ の各項は $\jp y^{-2}\cdot\jp y^l\jp\eta^\nu$ または $\jp y^{-1}\cdot\jp y^l\jp\eta^\nu$ で抑えられ、導関数も (c) の係数の評価から同様。${}^tL_2$ も同じ。
+\end{proof}
+
+\begin{defn}[正則化族]\label{B:def:regfam}
+$\Sch(\R^{2n})$ の元の族 $(\phi_\varepsilon)_{0<\varepsilon\le1}$ が次をみたすとき、\emph{定数 $c$ に収束する族}という。
+\begin{enumerate}[label=(R\arabic*)]
+\item すべての $\beta,\delta$ について $\sup_{0<\varepsilon\le1}\sup_{(y,\eta)}|\partial_y^\delta\partial_\eta^\beta\phi_\varepsilon(y,\eta)|<\infty$。
+\item $\varepsilon\to0$ で、各点 $(y,\eta)$ において $\phi_\varepsilon\to c$、$(\beta,\delta)\ne0$ なら $\partial_y^\delta\partial_\eta^\beta\phi_\varepsilon\to0$。
+\end{enumerate}
+$c=1$ のとき\emph{正則化族}という。例えば $\phi\in\Sch(\R^{2n})$ について $\phi_\varepsilon(y,\eta):=\phi(\varepsilon y,\varepsilon\eta)$ は定数 $\phi(0,0)$ に収束する族である（$\partial_y^\delta\partial_\eta^\beta\phi_\varepsilon=\varepsilon^{|\beta|+|\delta|}(\partial^\delta\partial^\beta\phi)(\varepsilon y,\varepsilon\eta)$）。
+\end{defn}
+
+\begin{thm}[振動積分の存在]\label{B:thm:osc}
+\tP $g\in\cB^\nu_l$ とし、整数 $K_1,K_2\ge0$ を $K_1>l+n$、$K_2>\nu+n$ ととる。
+\begin{enumerate}[label=(\alph*)]
+\item 積分
+\[
+I(g):=\iint e^{-iy\cdot\eta}\,({}^tL_2)^{K_2}({}^tL_1)^{K_1}g(y,\eta)\,\dd y\,\dslash\eta
+\]
+は絶対収束する。$(\phi_\varepsilon)$ が定数 $c$ に収束する族なら
+\[
+\lim_{\varepsilon\to0}\iint e^{-iy\cdot\eta}\phi_\varepsilon(y,\eta)g(y,\eta)\,\dd y\,\dslash\eta=c\,I(g).
+\]
+とくに $I(g)$ は $K_1$、$K_2$ のとり方によらない。
+\item $|I(g)|\le C\,\|g\|^{\nu,l}_{K_1,K_2}$。$C$ は $n,l,\nu,K_1,K_2$ だけによる。
+\item $g$ が $\R^{2n}$ 上で可積分なら $I(g)=\iint e^{-iy\cdot\eta}g\,\dd y\,\dslash\eta$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) 補題~\ref{B:lem:Lops}(c) と $g\in\cB^\nu_l$ から $|({}^tL_2)^{K_2}({}^tL_1)^{K_1}g|\le C\jp y^{l-K_1}\jp\eta^{\nu-K_2}\|g\|^{\nu,l}_{K_1,K_2}$。$K_1-l>n$、$K_2-\nu>n$ なので、これは $\R^{2n}$ 上で可積分である（§2 の補題（$\jp x$ の基本性質）(b)）。% REF-A: A:lem:jpint
+次に、$\phi_\varepsilon g\in\Sch(\R^{2n})$ なので、補題~\ref{B:lem:Lops}(b) を $K_1+K_2$ 回使って
+\[
+\iint e^{-iy\cdot\eta}\phi_\varepsilon g=\iint e^{-iy\cdot\eta}({}^tL_2)^{K_2}({}^tL_1)^{K_1}(\phi_\varepsilon g)=\iint e^{-iy\cdot\eta}\sum_{\beta,\delta}c_{\beta\delta}\,\partial_y^\delta\partial_\eta^\beta(\phi_\varepsilon g).
+\]
+Leibniz 則で $\partial_y^\delta\partial_\eta^\beta(\phi_\varepsilon g)$ を展開すると、(R2) により、$\phi_\varepsilon$ が微分されない項は $c\,\partial_y^\delta\partial_\eta^\beta g$ に、それ以外の項は $0$ に各点収束する。(R1) により被積分関数は $\varepsilon$ によらない定数倍の $\jp y^{l-K_1}\jp\eta^{\nu-K_2}$ で抑えられるので、優収束定理により右辺は $c\,I(g)$ に収束する。$c=1$ の族（例えば $\phi(\varepsilon y,\varepsilon\eta)$、$\phi(0)=1$）を一つ固定すると、左辺は $K_1,K_2$ によらないので、$I(g)$ もよらない。
+
+(b) (a) の最初の評価を積分する。
+
+(c) $c=1$ の族について $|\phi_\varepsilon g|\le(\sup_\varepsilon\sup|\phi_\varepsilon|)|g|$ は可積分で、各点で $\phi_\varepsilon g\to g$ なので、優収束定理により左辺は $\iint e^{-iy\cdot\eta}g$ に収束する。
+\end{proof}
+
+\begin{defn}[振動積分]\label{B:def:osc}
+$g\in\cB^\nu_l$ について、定理~\ref{B:thm:osc} の $I(g)$ を
+\[
+\Os[g]=\Os\text{-}\iint e^{-iy\cdot\eta}g(y,\eta)\,\dd y\,\dslash\eta:=\lim_{\varepsilon\to0}\iint e^{-iy\cdot\eta}\phi(\varepsilon y,\varepsilon\eta)g(y,\eta)\,\dd y\,\dslash\eta
+\]
+と書き、$g$ の\emph{振動積分}という（$\phi\in\Sch(\R^{2n})$、$\phi(0,0)=1$ は任意）。$\Os$ は $\bigcup_{\nu,l}\cB^\nu_l$ 上の線形写像である。
+\end{defn}
+
+\begin{prop}[振動積分の性質]\label{B:prop:osprop}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item （パラメータ）$Z\subset\R^p$ を開集合、$g\in\Cinf(Z\times\R^{2n})$ とする。各多重指数 $\theta$ について $\nu_\theta\in\R$ があり、各コンパクト集合 $Q\subset Z$ とすべての $K_1,K_2$ について $\sup_{z\in Q}\|\partial_z^\theta g(z,\cdot)\|^{\nu_\theta,l}_{K_1,K_2}<\infty$ とする。このとき $G(z):=\Os[g(z,\cdot)]$ は $Z$ 上で滑らかで、$\partial^\theta G(z)=\Os[\partial_z^\theta g(z,\cdot)]$。
+\item （パラメータについての積分）$g(t,y,\eta)$（$t\in[0,1]$）が、すべての $\beta,\delta$ について $\partial_y^\delta\partial_\eta^\beta g$ が $[0,1]\times\R^{2n}$ 上で連続で、すべての $K_1,K_2$ について $\sup_t\|g(t,\cdot)\|^{\nu,l}_{K_1,K_2}<\infty$ をみたすとする。このとき $\int_0^1g(t,\cdot)\,\dd t\in\cB^\nu_l$ で、
+\[
+\Os\Bigl[\int_0^1g(t,\cdot)\,\dd t\Bigr]=\int_0^1\Os[g(t,\cdot)]\,\dd t .
+\]
+\item （掛け算と微分の入れ替え）$g\in\cB^\nu_l$ なら $\eta^\alpha g\in\cB^{\nu+|\alpha|}_l$、$y^\alpha g\in\cB^\nu_{l+|\alpha|}$ で
+\[
+\Os[\eta^\alpha g]=\Os[D_y^\alpha g],\qquad\Os[y^\alpha g]=\Os[D_\eta^\alpha g].
+\]
+\item （$\eta$ によらない振幅）$h\in\Cinf(\R^n)$ がすべての $\delta$ について $|\partial^\delta h(y)|\le C_\delta\jp y^l$ をみたせば、$h(y)$ を $(y,\eta)$ の関数とみて $\Os[h]=h(0)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\theta=e_i$（1 階）の場合を示せば、帰納法で一般の場合が従う。$z_0\in Z$ と閉球 $Q=\overline B(z_0,r)\subset Z$ をとり、$K_1>l+n$、$K_2>\max(\nu_0,\nu_{e_i})+n$ とする。定理~\ref{B:thm:osc}(a) により $G(z)=\iint e^{-iy\cdot\eta}F(z,y,\eta)\,\dd y\,\dslash\eta$、$F:=({}^tL_2)^{K_2}({}^tL_1)^{K_1}g$。${}^tL_j$ の係数は $z$ によらないので $\partial_{z_i}F=({}^tL_2)^{K_2}({}^tL_1)^{K_1}\partial_{z_i}g$ で、補題~\ref{B:lem:Lops}(c) から $z\in Q$ で
+\[
+|\partial_{z_i}F(z,y,\eta)|\le C\jp y^{l-K_1}\jp\eta^{\nu_{e_i}-K_2}\sup_{z\in Q}\|\partial_{z_i}g(z,\cdot)\|^{\nu_{e_i},l}_{K_1,K_2}
+\]
+（可積分）。(L3) により $G$ は $Q$ の内部で $C^1$ 級、$\partial_{z_i}G=\iint e^{-iy\cdot\eta}\partial_{z_i}F=\Os[\partial_{z_i}g]$（同じ $K_1,K_2$ が $\partial_{z_i}g$ についても許される）。$\partial_{z_i}g$ も同じ仮定をみたすので、帰納法で $G\in\Cinf$。
+
+(b) $\partial_y^\delta\partial_\eta^\beta g$ は $[0,1]\times$（コンパクト集合）の上で一様連続で有界なので、(L3) により $\int_0^1g\,\dd t$ は滑らかで、微分は積分の中に入る。よって $\|\int_0^1g\,\dd t\|^{\nu,l}_{K_1,K_2}\le\sup_t\|g(t)\|^{\nu,l}_{K_1,K_2}$。同様に $({}^tL_2)^{K_2}({}^tL_1)^{K_1}\int_0^1g\,\dd t=\int_0^1({}^tL_2)^{K_2}({}^tL_1)^{K_1}g\,\dd t$ で、被積分関数は $t$ によらない可積分関数 $C\jp y^{l-K_1}\jp\eta^{\nu-K_2}$ で抑えられる。Fubini（(L2)）で積分の順序を入れ替える（$t\mapsto\Os[g(t)]$ は優収束定理により連続）。
+
+(c) クラスについての主張は Leibniz 則から明らか（$|\partial^\beta\eta^\alpha|\le C\jp\eta^{|\alpha|}$）。$D_{y_j}e^{-iy\cdot\eta}=-\eta_je^{-iy\cdot\eta}$ なので $\eta^\alpha e^{-iy\cdot\eta}=(-D_y)^\alpha e^{-iy\cdot\eta}$。$\phi_\varepsilon(y,\eta)=\phi(\varepsilon y,\varepsilon\eta)$（$\phi(0)=1$）をとると、$\phi_\varepsilon g\in\Sch$ と補題~\ref{B:lem:ibp}(b) により
+\[
+\iint e^{-iy\cdot\eta}\phi_\varepsilon\,\eta^\alpha g=\iint e^{-iy\cdot\eta}D_y^\alpha(\phi_\varepsilon g)=\sum_{\delta\le\alpha}\binom\alpha\delta\iint e^{-iy\cdot\eta}(D_y^{\alpha-\delta}\phi_\varepsilon)(D_y^\delta g).
+\]
+$\delta=\alpha$ の項は定理~\ref{B:thm:osc}(a)（$c=1$）により $\Os[D_y^\alpha g]$ に収束する。$\delta<\alpha$ なら $(D_y^{\alpha-\delta}\phi_\varepsilon)$ は定数 $0$ に収束する族なので、その項は $0$ に収束する。左辺は $\Os[\eta^\alpha g]$ に収束する。$y^\alpha$ についても、$y^\alpha e^{-iy\cdot\eta}=(-D_\eta)^\alpha e^{-iy\cdot\eta}$ から同じ。
+
+(d) $h(y)$ は $\cB^0_l$ に入る。$\rho\in\Sch(\R^n)$、$\rho(0)=1$ をとり、$\phi(y,\eta):=\rho(y)\rho(\eta)$ とする。$\phi(\varepsilon y,\varepsilon\eta)h(y)$ は可積分なので Fubini を使い、内側の積分で $\eta=\eta'/\varepsilon$ と変数変換（(L6)）すると
+\[
+\iint e^{-iy\cdot\eta}\rho(\varepsilon y)\rho(\varepsilon\eta)h(y)\,\dd y\,\dslash\eta=\int\rho(\varepsilon y)h(y)\,(2\pi)^{-n}\varepsilon^{-n}\hat\rho(y/\varepsilon)\,\dd y=\int\rho(\varepsilon^2z)h(\varepsilon z)\hat\rho(z)\,\dslash z
+\]
+（最後に $y=\varepsilon z$）。被積分関数は $\varepsilon\to0$ で $h(0)\hat\rho(z)$ に収束し、$\sup|\rho|\,C_0\jp z^{|l|}|\hat\rho(z)|$（可積分。$\jp{\varepsilon z}^l\le\jp z^{|l|}$）で抑えられる。優収束定理と反転公式 $\int\hat\rho(z)\,\dslash z=\rho(0)=1$（§2 の定理（Fourier の反転公式））により、極限は $h(0)$。% REF-A: A:thm:fourier
+\end{proof}
+
+次の補題は、§3.5 と §4 で、振動積分で定義したシンボルのセミノルムを評価する共通の道具である。
+
+\begin{lem}[振動積分で定義したシンボル]\label{B:lem:Iest}
+\tP $\mu,l\in\R$、$\nu\ge0$ とし、$f\in\Cinf(\R^n_x\times\R^n_\xi\times\R^n_y\times\R^n_\eta;\Mat_{N'\times N}(\C))$ がすべての多重指数について
+\begin{equation}\label{B:eq:Iesthyp}
+|\partial_x^\gamma\partial_\xi^\alpha\partial_y^\delta\partial_\eta^\beta f(x,\xi,y,\eta)|\le C_{\gamma\alpha\delta\beta}\jp y^l\jp\xi^{\mu-|\alpha|}\jp\eta^{\nu+|\alpha|}
+\end{equation}
+をみたすとする。$K_1:=n+1+\lceil|l|\rceil$、$K_2(k):=k+n+1+\lceil\nu\rceil$ とし、
+\[
+M_k(f):=\max_{\substack{|\gamma|+|\alpha|\le k\\|\beta|\le K_1,\ |\delta|\le K_2(k)}}\ \sup\ \jp y^{-l}\jp\xi^{-\mu+|\alpha|}\jp\eta^{-\nu-|\alpha|}|\partial_x^\gamma\partial_\xi^\alpha\partial_y^\delta\partial_\eta^\beta f|
+\]
+とおく。このとき $I(x,\xi):=\Os[f(x,\xi,\cdot,\cdot)]$ は $S^\mu$ に入り、$\partial_x^\gamma\partial_\xi^\alpha I=\Os[\partial_x^\gamma\partial_\xi^\alpha f]$、
+\[
+|I|^{(\mu)}_k\le C\,M_k(f)\qquad(C\text{ は }n,l,\nu,k\text{ だけによる})。
+\]
+\end{lem}
+\begin{proof}
+$(x,\xi)$ を止めると、$\partial_x^\gamma\partial_\xi^\alpha f(x,\xi,\cdot)$ は $\cB^{\nu+|\alpha|}_l$ に入り、$|\gamma|+|\alpha|\le k$ なら
+\[
+\|\partial_x^\gamma\partial_\xi^\alpha f(x,\xi,\cdot)\|^{\nu+|\alpha|,l}_{K_1,K_2(k)}\le\jp\xi^{\mu-|\alpha|}M_k(f).
+\]
+右辺は $(x,\xi)$ について局所有界なので、命題~\ref{B:prop:osprop}(a)（$Z=\R^{2n}$、$\nu_\theta=\nu+|\alpha|$）により $I$ は滑らかで $\partial_x^\gamma\partial_\xi^\alpha I=\Os[\partial_x^\gamma\partial_\xi^\alpha f]$。$K_1>l+n$、$K_2(k)>\nu+k+n\ge\nu+|\alpha|+n$ なので、定理~\ref{B:thm:osc}(b) により $|\partial_x^\gamma\partial_\xi^\alpha I|\le C_{n,l,\nu+|\alpha|,K_1,K_2(k)}\jp\xi^{\mu-|\alpha|}M_k(f)$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{振幅の作用素}\label{B:ss:amp}
+\begin{defn}[振幅と振幅の作用素]\label{B:def:amp}
+$m,l\in\R$ とする。$a\in\Cinf(\R^n_x\times\R^n_y\times\R^n_\xi;\Mat_{N'\times N}(\C))$ で、すべての多重指数について
+\[
+|\partial_x^\gamma\partial_y^\delta\partial_\xi^\alpha a(x,y,\xi)|\le C_{\gamma\delta\alpha}\jp{x-y}^l\jp\xi^{m-|\alpha|}
+\]
+となるもの全体を $\cA^m_l$ と書き、$|a|^{(m,l)}_k:=\max_{|\gamma|+|\delta|+|\alpha|\le k}\sup\jp{x-y}^{-l}\jp\xi^{-m+|\alpha|}|\partial_x^\gamma\partial_y^\delta\partial_\xi^\alpha a|$ とおく。$a\in\cA^m_l$ を\emph{振幅}といい、$u\in\Sch(\R^n;\C^N)$ について
+\[
+\Opt(a)u(x):=\Os\text{-}\iint e^{-iy\cdot\xi}a(x,x+y,\xi)\,u(x+y)\,\dd y\,\dslash\xi
+\]
+とおく。形式的には $\Opt(a)u(x)=\iint e^{i(x-y)\cdot\xi}a(x,y,\xi)u(y)\,\dd y\,\dslash\xi$ である。
+\end{defn}
+$x$ を止めると $g_x(y,\xi):=a(x,x+y,\xi)u(x+y)$ は $\cB^m_l$ に入る（$|\partial_y^\delta\partial_\xi^\beta g_x|\le C\jp y^l\jp\xi^{m-|\beta|}\max_{\delta'\le\delta}\sup|\partial^{\delta'}u|$）ので、定義は意味をもつ。例：$a\in S^m$ なら $a(x,\xi)$ と $a(y,\xi)$（$y$ だけ、$x$ だけによる）はどちらも $\cA^m_0$ に入り、$|a|^{(m,0)}_k=|a|^{(m)}_k$。$a\in S^{m_1}$、$b\in S^{m_2}$ なら $a(x,\xi)b(y,\xi)\in\cA^{m_1+m_2}_0$。
+
+\begin{lem}[累次積分による表示]\label{B:lem:iterated}
+\tP $a\in\cA^m_l$、$u\in\Sch$、$x\in\R^n$ とし、$w_x(\xi):=\int e^{-iy\cdot\xi}a(x,y,\xi)u(y)\,\dd y$ とおく。各整数 $M\ge0$ について
+\begin{equation}\label{B:eq:wx}
+|w_x(\xi)|\le C_M\jp x^{|l|}\jp\xi^{m-2M}\qquad(C_M\text{ は }x,\xi\text{ によらない})
+\end{equation}
+で、
+\[
+\Opt(a)u(x)=\int e^{ix\cdot\xi}w_x(\xi)\,\dslash\xi .
+\]
+とくに $a=a(x,\xi)\in S^m$ が $y$ によらなければ $w_x(\xi)=a(x,\xi)\hat u(\xi)$ で、$\Opt(a)=\Op(a)$。
+\end{lem}
+\begin{proof}
+$\rho\in\Sch(\R^n)$、$\rho(0)=1$ をとり、$0<\varepsilon\le1$ について $w_{x,\varepsilon}(\xi):=\int e^{-iy\cdot\xi}\rho(\varepsilon(y-x))a(x,y,\xi)u(y)\,\dd y$ とおく（$\varepsilon=0$ のとき $w_x$）。$\jp\xi^{2M}e^{-iy\cdot\xi}=(1-\Delta_y)^Me^{-iy\cdot\xi}$ と補題~\ref{B:lem:ibp}(b) から
+\[
+w_{x,\varepsilon}(\xi)=\jp\xi^{-2M}\int e^{-iy\cdot\xi}(1-\Delta_y)^M\bigl[\rho(\varepsilon(y-x))a(x,y,\xi)u(y)\bigr]\dd y .
+\]
+括弧の中の $y$ についての導関数は、$\varepsilon\in[0,1]$ について一様に $C\jp{x-y}^l\jp\xi^m\max_{|\delta|\le2M}|\partial^\delta u(y)|$ で抑えられ、Peetre の不等式 $\jp{x-y}^l\le2^{|l|}\jp x^{|l|}\jp y^{|l|}$（§2 の補題（Peetre の不等式））% REF-A: A:lem:peetre
+と $|\partial^\delta u(y)|\le p_{K}(u)\jp y^{-K}$（$K\ge|l|+n+1$、$K\ge2M$）から、被積分関数は $C\jp x^{|l|}\jp\xi^m\jp y^{-n-1}$ で抑えられる。よって \eqref{B:eq:wx} が $w_{x,\varepsilon}$ について $\varepsilon$ に一様に成り立ち、優収束定理により各 $\xi$ で $w_{x,\varepsilon}(\xi)\to w_x(\xi)$。
+
+$\phi(y,\xi):=\rho(y)\rho(\xi)$ とおくと、定義~\ref{B:def:osc} により
+\[
+\Opt(a)u(x)=\lim_{\varepsilon\to0}\iint e^{-iy\cdot\xi}\rho(\varepsilon y)\rho(\varepsilon\xi)a(x,x+y,\xi)u(x+y)\,\dd y\,\dslash\xi=\lim_{\varepsilon\to0}\int e^{ix\cdot\xi}\rho(\varepsilon\xi)w_{x,\varepsilon}(\xi)\,\dslash\xi .
+\]
+2 つ目の等号は、$y$ を $y-x$ に変数変換し（(L6)）、可積分性（$\rho(\varepsilon\xi)$ と $u$ の急減少性）から Fubini を使った。$2M>m+n$ ととれば、被積分関数は $\varepsilon$ によらない可積分関数 $C\jp\xi^{m-2M}$ で抑えられ、$e^{ix\cdot\xi}w_x(\xi)$ に収束するので、優収束定理により主張が従う。$a$ が $y$ によらなければ $w_x(\xi)=a(x,\xi)\hat u(\xi)$ は定義から明らか。
+\end{proof}
+
+\begin{thm}[振幅の還元]\label{B:thm:amplitude}
+\tP $a\in\cA^m_l$ とし、
+\[
+p(x,\xi):=\Os\text{-}\iint e^{-iy\cdot\eta}a(x,x+y,\xi+\eta)\,\dd y\,\dslash\eta
+\]
+とおく。以下、$C$ は $n,m,l$ と（現れれば）$N,k$ だけによる定数である。
+\begin{enumerate}[label=(\alph*)]
+\item $p\in S^m$ で、$|p|^{(m)}_k\le C|a|^{(m,l)}_{2k+2n+2+\lceil|m|\rceil+\lceil|l|\rceil}$。
+\item $u\in\Sch$ について $\Opt(a)u=\Op(p)u$。
+\item 各整数 $N\ge1$ について
+\[
+r_N:=p-\sum_{|\alpha|<N}\frac1{\alpha!}\,\partial_\xi^\alpha D_y^\alpha a(x,y,\xi)\Big|_{y=x}\in S^{m-N},\qquad|r_N|^{(m-N)}_k\le C|a|^{(m,l)}_{3N+2k+2n+2+\lceil|m|\rceil+\lceil|l|\rceil}.
+\]
+とくに $p\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha D_y^\alpha a|_{y=x}$（$|\alpha|=j$ の項をまとめたものを $j$ 番目の項とする）。
+\end{enumerate}
+\end{thm}
+ここで $\partial_\xi^\alpha D_y^\alpha a|_{y=x}$ は関数 $(x,\xi)\mapsto(\partial_\xi^\alpha D_y^\alpha a)(x,x,\xi)$ のことで、連鎖律から $S^{m-|\alpha|}$ に入る（$\jp{x-x}=1$）。
+\begin{proof}
+\emph{第 1 段：(a) と (c) の評価の形。}$t\in[0,1]$ と多重指数 $\alpha$ について
+\[
+f^\alpha_t(x,\xi,y,\eta):=(\partial_\xi^\alpha D_y^\alpha a)(x,x+y,\xi+t\eta)
+\]
+とおく（$D_y$ は $a$ の第 2 変数についての微分）。$|\alpha|=N$（$N=0$ も含む）とし、$\mu:=m-N$、$\nu:=|m-N|$ とおく。$\partial_x$ は $a$ の第 1 変数と第 2 変数の両方に作用するので、$\partial_x^\gamma\partial_\xi^{\alpha'}\partial_y^\delta\partial_\eta^\beta f^\alpha_t$ は $2^{|\gamma|}$ 個の項の和で、各項は
+\[
+2^{|\gamma|}\,|a|^{(m,l)}_{2N+|\gamma|+|\alpha'|+|\delta|+|\beta|}\;t^{|\beta|}\jp y^l\jp{\xi+t\eta}^{m-N-|\alpha'|-|\beta|}
+\]
+以下である。$\jp{\xi+t\eta}^{-|\beta|}\le1$、Peetre の不等式 $\jp{\xi+t\eta}^s\le2^{|s|}\jp\xi^s\jp{t\eta}^{|s|}$ と $\jp{t\eta}\le\jp\eta$、$|m-N-|\alpha'||\le\nu+|\alpha'|$ から
+\begin{equation}\label{B:eq:ftbound}
+|\partial_x^\gamma\partial_\xi^{\alpha'}\partial_y^\delta\partial_\eta^\beta f^\alpha_t|\le2^{|\gamma|+\nu+|\alpha'|}\,|a|^{(m,l)}_{2N+|\gamma|+|\alpha'|+|\delta|+|\beta|}\;\jp y^l\jp\xi^{\mu-|\alpha'|}\jp\eta^{\nu+|\alpha'|}.
+\end{equation}
+すなわち $f^\alpha_t$ は $t\in[0,1]$ について一様に \eqref{B:eq:Iesthyp} をみたし、補題~\ref{B:lem:Iest} の $M_k(f^\alpha_t)$ は $C|a|^{(m,l)}_{2N+k+K_1+K_2(k)}$ 以下である。$K_1=n+1+\lceil|l|\rceil$、$K_2(k)=k+n+1+\lceil\nu\rceil\le k+n+1+\lceil|m|\rceil+N$ なので、添字は $3N+2k+2n+2+\lceil|m|\rceil+\lceil|l|\rceil$ 以下である。
+
+(a) $N=0$、$t=1$ とすると $f^0_1(x,\xi,y,\eta)=a(x,x+y,\xi+\eta)$ で $p=\Os[f^0_1]$。補題~\ref{B:lem:Iest} と第 1 段から従う。
+
+(c) $\eta$ についての Taylor の公式（積分形の剰余）を $s\mapsto a(x,x+y,\xi+s\eta)$ に使うと
+\[
+a(x,x+y,\xi+\eta)=\sum_{|\alpha|<N}\frac{\eta^\alpha}{\alpha!}(\partial_\xi^\alpha a)(x,x+y,\xi)+\sum_{|\alpha|=N}\frac{N\eta^\alpha}{\alpha!}\int_0^1(1-t)^{N-1}(\partial_\xi^\alpha a)(x,x+y,\xi+t\eta)\,\dd t .
+\]
+各項は $(y,\eta)$ の関数として $\cB^{\nu'}_l$（適当な $\nu'$）に入り、命題~\ref{B:prop:osprop}(b) の仮定をみたす。振動積分をとり、命題~\ref{B:prop:osprop}(c) で $\eta^\alpha$ を $D_y^\alpha$ に替える。第 1 の和の項は $\eta$ によらない関数 $(D_y^\alpha\partial_\xi^\alpha a)(x,x+y,\xi)/\alpha!$ の振動積分になり、命題~\ref{B:prop:osprop}(d) により $(\partial_\xi^\alpha D_y^\alpha a)(x,x,\xi)/\alpha!$ に等しい。第 2 の和には命題~\ref{B:prop:osprop}(b) を使う。結果は
+\[
+r_N(x,\xi)=\Os[F_N(x,\xi,\cdot,\cdot)],\qquad F_N:=\sum_{|\alpha|=N}\frac N{\alpha!}\int_0^1(1-t)^{N-1}f^\alpha_t\,\dd t .
+\]
+$F_N$ の導関数は積分の中で微分してよく（(L3)）、\eqref{B:eq:ftbound} を積分して $F_N$ も \eqref{B:eq:Iesthyp}（$\mu=m-N$、$\nu=|m-N|$）をみたし、$M_k(F_N)\le C|a|^{(m,l)}_{3N+2k+2n+2+\lceil|m|\rceil+\lceil|l|\rceil}$。補題~\ref{B:lem:Iest} から (c) の評価が従う。漸近展開については、$j$ 番目の項 $\sum_{|\alpha|=j}\frac1{\alpha!}\partial_\xi^\alpha D_y^\alpha a|_{y=x}\in S^{m-j}$ で、$p$ からの最初の $N$ 項の差が $r_N\in S^{m-N}$ なので定義~\ref{B:def:asym} どおりである。
+
+(b) $u\in\Sch$、$x\in\R^n$ を止める。$\phi\in\Sch(\R^{2n})$、$\phi(0)=1$ をとると、定義から
+\[
+\Opt(a)u(x)=\lim_{\varepsilon\to0}\iint e^{-iy\cdot\xi}\phi(\varepsilon y,\varepsilon\xi)a(x,x+y,\xi)u(x+y)\,\dd y\,\dslash\xi .
+\]
+反転公式 $u(x+y)=\int e^{i(x+y)\cdot\zeta}\hat u(\zeta)\,\dslash\zeta$ を代入する。$(y,\xi,\zeta)\mapsto\phi(\varepsilon y,\varepsilon\xi)a(x,x+y,\xi)\hat u(\zeta)$ は可積分なので（$\phi$ は急減少、$a$ は多項式的に増大、$\hat u\in\Sch$）、Fubini と変数変換 $\xi=\zeta+\eta$ により
+\[
+\Opt(a)u(x)=\lim_{\varepsilon\to0}\int e^{ix\cdot\zeta}\hat u(\zeta)J_\varepsilon(\zeta)\,\dslash\zeta,\qquad J_\varepsilon(\zeta):=\iint e^{-iy\cdot\eta}\phi\bigl(\varepsilon y,\varepsilon(\zeta+\eta)\bigr)g_\zeta(y,\eta)\,\dd y\,\dslash\eta,
+\]
+$g_\zeta(y,\eta):=a(x,x+y,\zeta+\eta)$。ここで $e^{-iy\cdot\xi}e^{i(x+y)\cdot\zeta}=e^{ix\cdot\zeta}e^{-iy\cdot(\xi-\zeta)}$ を使った。$\zeta$ を止めると、$\phi_\varepsilon(y,\eta):=\phi(\varepsilon y,\varepsilon(\zeta+\eta))$ は正則化族である（(R1) は $\varepsilon^{|\beta|+|\delta|}|\partial\phi|\le\sup|\partial\phi|$、(R2) は $\phi$ の連続性から）。定理~\ref{B:thm:osc}(a) により $J_\varepsilon(\zeta)\to\Os[g_\zeta]=p(x,\zeta)$。さらに、$\phi_\varepsilon g_\zeta$ は可積分なので定理~\ref{B:thm:osc}(c)(b) と \eqref{B:eq:Bprod} により
+\[
+|J_\varepsilon(\zeta)|=|\Os[\phi_\varepsilon g_\zeta]|\le C\|\phi_\varepsilon g_\zeta\|^{|m|,l}_{K_1,K_2}\le C'\|g_\zeta\|^{|m|,l}_{K_1,K_2}\le C'2^{|m|}|a|^{(m,l)}_{K_1+K_2}\jp\zeta^m
+\]
+（最後は $|\partial_y^\delta\partial_\eta^\beta g_\zeta|\le|a|\jp y^l\jp{\zeta+\eta}^m$ と Peetre の不等式）。$C'$ は $\varepsilon,\zeta$ によらない。$\jp\zeta^m|\hat u(\zeta)|$ は可積分なので、優収束定理により $\Opt(a)u(x)=\int e^{ix\cdot\zeta}p(x,\zeta)\hat u(\zeta)\,\dslash\zeta=\Op(p)u(x)$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{Schwartz 核と擬局所性}\label{B:ss:kernel}
+\begin{prop}[$\Op(a)$ の核]\label{B:prop:kernel}
+\tP $a\in S^m$ とし、$0<\varepsilon\le1$ について $k_\varepsilon(x,z):=\int e^{iz\cdot\xi}\chi(\varepsilon\xi)a(x,\xi)\,\dslash\xi$ とおく（$\chi$ は \eqref{B:eq:chi}）。
+\begin{enumerate}[label=(\alph*)]
+\item $z\ne0$ で極限 $k_a(x,z):=\lim_{\varepsilon\to0}k_\varepsilon(x,z)$ が存在し、$k_a\in\Cinf(\R^n\times(\R^n\setminus0))$。整数 $M$ が $M>m+|\delta|+n$ をみたせば
+\[
+|z|^{M}\,|\partial_x^\gamma\partial_z^\delta k_a(x,z)|\le C\,|a|^{(m)}_{M+|\gamma|}\qquad(z\ne0),
+\]
+$C$ は $n,m,M,\delta$ だけによる。とくに $k_a$ とその導関数は $|z|\to\infty$ で急減少し、$z\to0$ では高々 $|z|^{-M}$ の発散である。
+\item $u\in\Sch$ と $x\notin\supp u$ について
+\[
+\Op(a)u(x)=\int k_a(x,x-y)\,u(y)\,\dd y .
+\]
+\item $a\in S^{-\infty}$ なら $k_a$ は $\R^{2n}$ 全体で滑らかで、すべての $\gamma,\delta,M$ について $\jp z^{M}|\partial_x^\gamma\partial_z^\delta k_a(x,z)|$ は有界、(b) の等式はすべての $x$ で成り立つ。
+\end{enumerate}
+\end{prop}
+$K(x,y):=k_a(x,x-y)$ を $\Op(a)$ の \emph{Schwartz 核}という。(a) から、$x\ne y$ で $K$ は滑らかで、$|\partial_x^\gamma\partial_y^\delta K(x,y)|\le C|x-y|^{-M}$（$M>m+|\gamma|+|\delta|+n$。$|x-y|\ge1$ ではすべての $M$）である（$\partial_x$、$\partial_y$ は連鎖律で $\partial_x$、$\partial_z$ の和になる）。
+\begin{proof}
+\emph{第 1 段：一様な評価。}$\chi(\varepsilon\xi)=1-\psi_{1/\varepsilon}(\xi)$ なので、\eqref{B:eq:psit} により $|\chi(\varepsilon\,\cdot)|^{(0)}_k\le1+c_k$（$\varepsilon\in(0,1]$ について一様）。被積分関数 $e^{iz\cdot\xi}\chi(\varepsilon\xi)a(x,\xi)$ は $\xi$ について急減少するので、$k_\varepsilon$ は $\Cinf$ で、積分記号下で微分できる：$\partial_x^\gamma\partial_z^\delta k_\varepsilon=\int e^{iz\cdot\xi}(i\xi)^\delta\chi(\varepsilon\xi)\partial_x^\gamma a\,\dslash\xi$。$M=2M'$ が偶数のときは $|z|^{2M'}e^{iz\cdot\xi}=(-\Delta_\xi)^{M'}e^{iz\cdot\xi}$ と補題~\ref{B:lem:ibp}(b) により
+\begin{equation}\label{B:eq:keps}
+|z|^{2M'}\partial_x^\gamma\partial_z^\delta k_\varepsilon(x,z)=\int e^{iz\cdot\xi}(-\Delta_\xi)^{M'}\bigl[(i\xi)^\delta\chi(\varepsilon\xi)\partial_x^\gamma a(x,\xi)\bigr]\dslash\xi .
+\end{equation}
+括弧の中は $\varepsilon$ について一様に $S^{m+|\delta|}$ で有界（セミノルムは $C|a|^{(m)}_{2M'+|\gamma|}$ 以下）なので、$(-\Delta_\xi)^{M'}[\cdots]$ は $C|a|^{(m)}_{2M'+|\gamma|}\jp\xi^{m+|\delta|-2M'}$ 以下で、$2M'>m+|\delta|+n$ なら可積分。しかも $\varepsilon\to0$ で、$\chi(\varepsilon\xi)$ が微分されない項は $\chi(\varepsilon\xi)\to1$ により、微分される項は $\varepsilon^{|\theta|}(\partial^\theta\chi)(\varepsilon\xi)\to0$ により各点収束する。
+
+\emph{第 2 段：(a)。}優収束定理により、\eqref{B:eq:keps} の右辺は $\varepsilon\to0$ で $(x,z)$ について一様に収束する（差の絶対値は $(x,z)$ によらない量 $\int\sup_x|\cdots|\,\dslash\xi$ で抑えられ、それが $0$ に収束する）。$r>0$ を止めると、$|z|\ge r$ で $\partial_x^\gamma\partial_z^\delta k_\varepsilon$ がすべての $(\gamma,\delta)$ について一様収束するので（$2M'>m+|\delta|+n$ をみたす $M'$ を各 $\delta$ ごとにとる）、極限 $k_a$ は $|z|>r$ で滑らかで、導関数は極限と交換する。$r$ は任意。評価を示す。$D_{\xi_j}e^{iz\cdot\xi}=z_je^{iz\cdot\xi}$ なので、\eqref{B:eq:keps} と同様に
+\[
+z_j^M\partial_x^\gamma\partial_z^\delta k_\varepsilon(x,z)=\int e^{iz\cdot\xi}(-D_{\xi_j})^M\bigl[(i\xi)^\delta\chi(\varepsilon\xi)\partial_x^\gamma a(x,\xi)\bigr]\dslash\xi .
+\]
+$M>m+|\delta|+n$ なら、上と同じ理由で $\varepsilon\to0$ の極限がとれ、
+\[
+|z_j|^M\,|\partial_x^\gamma\partial_z^\delta k_a(x,z)|\le C|a|^{(m)}_{M+|\gamma|}\int\jp\xi^{m+|\delta|-M}\,\dslash\xi\qquad(z\ne0).
+\]
+$|z|^M\le n^{M/2}\max_j|z_j|^M$ と合わせて (a) の評価を得る。
+
+\emph{第 3 段：(b)。}優収束定理により $\Op(a)u(x)=\lim_{\varepsilon\to0}\int e^{ix\cdot\xi}\chi(\varepsilon\xi)a(x,\xi)\hat u(\xi)\,\dslash\xi$。$\hat u(\xi)=\int e^{-iy\cdot\xi}u(y)\,\dd y$ を代入し、$\chi(\varepsilon\xi)a(x,\xi)u(y)$ の可積分性から Fubini を使うと、右辺の積分は $\int k_\varepsilon(x,x-y)u(y)\,\dd y$。$r:=\operatorname{dist}(x,\supp u)>0$ とおくと、$y\in\supp u$ で $|x-y|\ge r$ で、第 2 段により $k_\varepsilon(x,x-y)\to k_a(x,x-y)$、$|k_\varepsilon(x,x-y)|\le C r^{-2M'}$（$\varepsilon$ によらない）。優収束定理で極限をとる。
+
+\emph{第 4 段：(c)。}$a\in S^{-\infty}$ なら \eqref{B:eq:keps} を $(1-\Delta_\xi)^{M'}$ と $\jp z^{2M'}$ に替えた式が、$M'$ も $\delta$ も任意で成り立ち、右辺はすべての $z$ で一様収束する。(b) の等式も、第 3 段で $|k_\varepsilon|\le C\jp{x-y}^{-n-1}$ を使えば $x$ の制限なしに成り立つ。
+\end{proof}
+
+\begin{lem}[滑らかな核の作用素]\label{B:lem:smoothker}
+\tP $\kappa\in\Cinf(\R^n_x\times\R^n_z;\Mat_{N'\times N}(\C))$ がすべての $\gamma,\delta,M$ について $\sup\jp z^M|\partial_x^\gamma\partial_z^\delta\kappa(x,z)|<\infty$ をみたすとする。$c(x,\xi):=\int e^{-iz\cdot\xi}\kappa(x,z)\,\dd z$ とおくと $c\in S^{-\infty}$ で、$u\in\Sch$ について
+\[
+\Op(c)u(x)=\int\kappa(x,x-y)u(y)\,\dd y .
+\]
+逆に、$a\in S^{-\infty}$ の $\Op(a)$ はこの形（$\kappa=k_a$）である（命題~\ref{B:prop:kernel}(c)）。
+\end{lem}
+\begin{proof}
+(L3) により $c$ は滑らかで、$\partial_x^\gamma\partial_\xi^\alpha c=\int e^{-iz\cdot\xi}(-iz)^\alpha\partial_x^\gamma\kappa\,\dd z$。$\xi^\theta e^{-iz\cdot\xi}=(-D_z)^\theta e^{-iz\cdot\xi}$ と部分積分から $\xi^\theta\partial_x^\gamma\partial_\xi^\alpha c=\int e^{-iz\cdot\xi}D_z^\theta[(-iz)^\alpha\partial_x^\gamma\kappa]\,\dd z$ は有界なので、$\jp\xi^{2K}=\sum c_{K,\theta}\xi^{2\theta}$ からすべての $K$ で $\jp\xi^{2K}|\partial_x^\gamma\partial_\xi^\alpha c|$ は有界、すなわち $c\in S^{-\infty}$。$\Op(c)u(x)=\int e^{ix\cdot\xi}\int e^{-iz\cdot\xi}\kappa(x,z)\,\dd z\,\hat u(\xi)\,\dslash\xi$ で、$|\kappa(x,z)\hat u(\xi)|$ は $(z,\xi)$ について可積分なので Fubini と反転公式により $=\int\kappa(x,z)u(x-z)\,\dd z=\int\kappa(x,x-y)u(y)\,\dd y$。
+\end{proof}
+
+\begin{cor}[台の離れた切り落とし]\label{B:cor:disjoint}
+\tP $a\in S^m$、$\varphi,\psi\in C^\infty_b(\R^n)$ とし、$\supp\varphi$ と $\supp\psi$ の距離が正とする。このとき $S^{-\infty}$ の元 $c$ があって、$u\in\Sch$ について $\varphi\,\Op(a)(\psi u)=\Op(c)u$。核は $\varphi(x)k_a(x,x-y)\psi(y)$ である。
+\end{cor}
+\begin{proof}
+$r:=\operatorname{dist}(\supp\varphi,\supp\psi)>0$ とし、$\kappa(x,z):=\varphi(x)k_a(x,z)\psi(x-z)$ とおく。$\kappa$ は $|z|<r$ で $0$ なので、命題~\ref{B:prop:kernel}(a) により $\R^{2n}$ 上で滑らかで、$|z|\ge r$ では $\jp z\le(1+r^{-2})^{1/2}|z|$ だから、すべての $\gamma,\delta,M$ について $\jp z^M|\partial_x^\gamma\partial_z^\delta\kappa|$ は有界。$\varphi(x)\ne0$ なら $x\notin\supp(\psi u)$ なので、命題~\ref{B:prop:kernel}(b) により $\varphi\Op(a)(\psi u)(x)=\int\kappa(x,x-y)u(y)\,\dd y$（$\varphi(x)=0$ なら両辺 $0$）。補題~\ref{B:lem:smoothker} を使う。
+\end{proof}
+擬局所性（$u$ が開集合で滑らかなら $\Op(a)u$ もそこで滑らか）は、§4 で $H^s$ 有界性を示してから系~\ref{B:cor:pseudoloc} で述べる。
+
+\Needspace*{8\baselineskip}
+\subsection*{§3 のつまずきやすい点}
+\begin{itemize}
+\item \emph{$x$ について一様。}$S^m$ の評価は $x\in\R^n$ 全体で一様である。$\cos(x\cdot\xi)$ は $|\cos|\le1$ だが、$x$ で微分すると $\xi$ が出るので $S^0$ に入らない。逆に、$\xi$ で微分するたびに $\jp\xi^{-1}$ が得られることが本質で、すべての導関数が有界なだけでは足りない（問~\ref{pr:B_symb}）。
+\item \emph{漸近和は $S^{-\infty}$ を法としてだけ決まる。}級数 $\sum_ja_j$ そのものは一般に収束しない。切り落とし $1-\chi(\xi/t_j)$ で $|\xi|$ の小さいところの項を消して初めて和が意味をもつ。
+\item \emph{振動積分は絶対収束しない。}$\Os\text{-}\iint$ に Fubini や変数変換をそのまま使ってはいけない。この節の証明では、必ず正則化族 $\phi_\varepsilon$ を掛けた絶対収束する積分で操作し、定理~\ref{B:thm:osc}(a) で極限をとった。$\phi_\varepsilon(y,\eta)=\phi(\varepsilon y,\varepsilon(\zeta+\eta))$ のような平行移動した族も許されることが、定理~\ref{B:thm:amplitude}(b) で効いている。
+\item \emph{符号。}$\eta^\alpha e^{-iy\cdot\eta}=(-D_y)^\alpha e^{-iy\cdot\eta}$ で、部分積分で符号が戻るので $\Os[\eta^\alpha g]=\Os[D_y^\alpha g]$（$-D_y$ ではない）。漸近展開 $\sum\frac1{\alpha!}\partial_\xi^\alpha D_y^\alpha a|_{y=x}$ の $D_y=-i\partial_y$ はここから来る。
+\item \emph{転置と随伴。}$\Sch'$ への延長には双線形な対 $\langle\cdot,\cdot\rangle$ についての転置 $T_a$ を使う（命題~\ref{B:prop:opSprime}）。§4 の随伴 $\Op(a^*)$ は $L^2$ 内積（共役線形）についてのもので、$T_a\bar v=\overline{\Op(a^*)v}$ の関係にある（§4 の後で確かめられる）。
+\item \emph{核の特異性。}$\Op(a)$ の核は対角線上で一般に特異で、特異性の強さは次数 $m$ で決まる（$M>m+n$ で $|z|^{-M}$ 以下）。$m<-n$ なら核は連続である（§4 の補題~\ref{B:lem:L2neg}）。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§3 の要点}
+\begin{itemize}
+\item $S^m$：$|\partial_x^\beta\partial_\xi^\alpha a|\le C\jp\xi^{m-|\alpha|}$。積・微分・逆行列（楕円的な所）・関数の合成で閉じる。漸近和 $a\sim\sum a_j$ は $S^{-\infty}$ を法として一意に存在。
+\item $\Op(a)u=\int e^{ix\cdot\xi}a\hat u\,\dslash\xi$：$\Sch\to\Sch$ 連続、転置で $\Sch'\to\Sch'$。$\Op$ は単射。
+\item 振動積分：$\Os[g]=\lim\iint e^{-iy\cdot\eta}\phi(\varepsilon y,\varepsilon\eta)g=\iint e^{-iy\cdot\eta}({}^tL_2)^{K_2}({}^tL_1)^{K_1}g$。性質：
+\[
+\Os[\eta^\alpha g]=\Os[D_y^\alpha g],\qquad\Os[h(y)]=h(0),\qquad|\Os[g]|\le C\|g\|^{\nu,l}_{K_1,K_2}.
+\]
+\item 振幅の還元：$\Opt(a)=\Op(p)$、$p=\Os[a(x,x+y,\xi+\eta)]\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha D_y^\alpha a|_{y=x}$、剰余 $r_N\in S^{m-N}$ はセミノルムで評価できる。
+\item 核：対角線の外で滑らか、遠方で急減少。台の離れた切り落とし関数で挟むと $\Op(S^{-\infty})$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§3 の問題}
+\begin{probl}{標準}{B_symb}
+(a) $a(\xi):=\sin\jp\xi$ はすべての導関数が有界であるが、$S^0$ に入らないことを示せ。
+(b) $b(\xi):=\log\jp\xi$ はすべての $\varepsilon>0$ について $S^\varepsilon$ に入るが、$S^0$ には入らないことを示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_comm}
+$a\in S^m$、$u\in\Sch$ とする。
+(a) $[\Op(a),x_j]u:=\Op(a)(x_ju)-x_j\Op(a)u=\Op(D_{\xi_j}a)u$ を示せ。\hint{$\widehat{x_ju}=-D_{\xi_j}\hat u$ と部分積分}
+(b) $[D_j,\Op(a)]u=\Op(D_{x_j}a)u$ を示せ。
+(c) $\Sch$ 上の作用素 $T$ について $\mathrm{ad}_{x_j}T:=[T,x_j]$、$\mathrm{ad}_{D_j}T:=[D_j,T]$ とおく。多重指数 $\alpha,\beta$ について、$\mathrm{ad}_x^\alpha\mathrm{ad}_D^\beta\Op(a)=\Op(D_\xi^\alpha D_x^\beta a)\in\Psi^{m-|\alpha|}(\R^n)$ を示せ（$\mathrm{ad}_x^\alpha=\mathrm{ad}_{x_1}^{\alpha_1}\cdots\mathrm{ad}_{x_n}^{\alpha_n}$ など）。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{記号計算と有界性}\label{B:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 合成：$\Op(a)\Op(b)=\Op(a\#b)$、$a\#b\in S^{m_1+m_2}$、$a\#b\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$（定理~\ref{B:thm:comp}）。随伴：$\Op(a)^*=\Op(a^*)$、$a^*\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha D_x^\alpha a^\dagger$（定理~\ref{B:thm:adj}）。微分作用素ではどちらも有限和で、Leibniz 則と一致する。剰余はセミノルムで評価する。
+\item 古典的シンボルの類 $S^m_{\mathrm{cl}}$ は合成・随伴・漸近和で閉じ、主シンボルは積・共役転置になる（系~\ref{B:cor:classical}）。
+\item $L^2$ 有界性：$a\in S^0$ なら $\|\Op(a)\|_{L^2\to L^2}\le C_n\,|a|^{(0)}_{K(n)}$、$K(n)=24n^2+28n+6$（定理~\ref{B:thm:L2}）。$a\in S^m$ は $H^s\to H^{s-m}$ 有界（系~\ref{B:cor:Hs}）。
+\item 楕円型のシンボルにはパラメトリクス $b\in S^{-m}$（$b\#a-1,\ a\#b-1\in S^{-\infty}$）がある（命題~\ref{B:prop:elliptic-param}）。古典的なら $b$ も古典的。
+\item Gårding の不等式（弱い形、スカラー）：$\Re a\ge c\jp\xi^m$（$|\xi|$ 大）なら $\Re(\Op(a)u,u)\ge\frac c2\|u\|_{m/2}^2-C\|u\|_{(m-1)/2}^2$（命題~\ref{B:prop:garding}）。
+\end{enumerate}
+§5 以降（多様体上の擬微分作用素、パラメトリクス、指数）で使うのは、この節のすべての主張である。前提は §2 の $H^s$ と §3 の全体である。
+\end{goalbox}
+
+\paragraph{方針。}合成と随伴は、§3 の振動積分（定理~\ref{B:thm:osc}、命題~\ref{B:prop:osprop}、補題~\ref{B:lem:Iest}）で記号を書き、$\eta$ について Taylor 展開して剰余を評価する。随伴は振幅の還元（定理~\ref{B:thm:amplitude}）の特別な場合である。$L^2$ 有界性は Hörmander の方法（$m<-n$ では核の評価、次数を半分にする $T^*T$ の議論、$0$ 次では $M^2-|a|^2=b^2$）による。出典は Hörmander『The Analysis of Linear Partial Differential Operators III』\mbox{§18.1}\tQ、Kumano-go『Pseudo-Differential Operators』\mbox{第2章}\tQ、Taylor『Pseudodifferential Operators』\mbox{第II章}\tQ。
+
+内積は $(u,v)=(u,v)_{L^2}:=\int\langle u(x),v(x)\rangle\,\dd x$（$\C^N$ の標準内積、第 1 変数について線形）と書く。
+
+%--------------------------------------------------
+\subsection{合成}\label{B:ss:comp}
+\begin{thm}[合成]\label{B:thm:comp}
+\tP $a\in S^{m_1}$、$b\in S^{m_2}$（$a$ は $N''\times N'$、$b$ は $N'\times N$ 行列値）とし、
+\[
+a\#b(x,\xi):=\Os\text{-}\iint e^{-iy\cdot\eta}a(x,\xi+\eta)\,b(x+y,\xi)\,\dd y\,\dslash\eta
+\]
+とおく。以下 $C$ は $n,m_1,m_2$ と（現れれば）$N,k$ だけによる定数である。
+\begin{enumerate}[label=(\alph*)]
+\item $a\#b\in S^{m_1+m_2}$、$|a\#b|^{(m_1+m_2)}_k\le C|a|^{(m_1)}_{k+n+1}|b|^{(m_2)}_{2k+n+1+\lceil|m_1|\rceil}$。
+\item $u\in\Sch$ について $\Op(a)\Op(b)u=\Op(a\#b)u$。
+\item 各整数 $N\ge1$ について
+\begin{gather*}
+r_N:=a\#b-\sum_{|\alpha|<N}\frac1{\alpha!}\,\partial_\xi^\alpha a\;D_x^\alpha b\in S^{m_1+m_2-N},\\
+|r_N|^{(m_1+m_2-N)}_k\le C|a|^{(m_1)}_{N+k+n+1}|b|^{(m_2)}_{2N+2k+n+1+\lceil|m_1|\rceil}.
+\end{gather*}
+とくに $a\#b\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$ で、$a\#b-ab\in S^{m_1+m_2-1}$。
+\item $b=b(\xi)$ が $x$ によらなければ $a\#b=ab$。$a$ が $\xi$ について次数 $d$ 以下の多項式なら、$N>d$ で $r_N=0$、すなわち $a\#b=\sum_{|\alpha|\le d}\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$（§1 の Leibniz 則の補題と同じ式）。% REF-A: A:lem:leibniz
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{第 1 段：被積分関数の評価。}$t\in[0,1]$、多重指数 $\alpha$（$|\alpha|=N\ge0$）について
+\[
+f^\alpha_t(x,\xi,y,\eta):=(\partial_\xi^\alpha a)(x,\xi+t\eta)\,(D_x^\alpha b)(x+y,\xi)
+\]
+とおく。$\mu:=m_1+m_2-N$、$\nu:=|m_1-N|$ とする。$\partial_x^\gamma\partial_\xi^{\alpha'}\partial_y^\delta\partial_\eta^\beta f^\alpha_t$ を Leibniz 則で展開すると、$\partial_\eta^\beta$ は第 1 因子に、$\partial_y^\delta$ は第 2 因子にだけ作用し、各項は
+\[
+|a|^{(m_1)}_{N+k+K_1}\,t^{|\beta|}\jp{\xi+t\eta}^{m_1-N-|\alpha''|-|\beta|}\cdot|b|^{(m_2)}_{N+k+K_2}\jp\xi^{m_2-|\alpha'-\alpha''|}\qquad(\alpha''\le\alpha')
+\]
+以下である（$|\gamma|+|\alpha'|\le k$、$|\beta|\le K_1$、$|\delta|\le K_2$ のとき）。$\jp{\xi+t\eta}^{-|\beta|}\le1$ と Peetre の不等式 $\jp{\xi+t\eta}^s\le2^{|s|}\jp\xi^s\jp\eta^{|s|}$（$s=m_1-N-|\alpha''|$、$|s|\le\nu+|\alpha'|$）により、各項は
+\[
+2^{\nu+|\alpha'|}|a|^{(m_1)}_{N+k+K_1}|b|^{(m_2)}_{N+k+K_2}\jp\xi^{\mu-|\alpha'|}\jp\eta^{\nu+|\alpha'|}
+\]
+以下である。よって $f^\alpha_t$ は $t$ について一様に補題~\ref{B:lem:Iest} の仮定 \eqref{B:eq:Iesthyp}（$l=0$）をみたし、$K_1=n+1$、$K_2=K_2(k)=k+n+1+\lceil\nu\rceil\le k+n+1+\lceil|m_1|\rceil+N$ として
+\begin{equation}\label{B:eq:Mcomp}
+M_k(f^\alpha_t)\le C|a|^{(m_1)}_{N+k+n+1}|b|^{(m_2)}_{2N+2k+n+1+\lceil|m_1|\rceil}.
+\end{equation}
+
+(a) $N=0$、$t=1$ では $f^0_1=a(x,\xi+\eta)b(x+y,\xi)$ で $a\#b=\Os[f^0_1]$。補題~\ref{B:lem:Iest} と \eqref{B:eq:Mcomp}。
+
+(c) $\eta$ について Taylor の公式を使う：
+\[
+a(x,\xi+\eta)=\sum_{|\alpha|<N}\frac{\eta^\alpha}{\alpha!}\partial_\xi^\alpha a(x,\xi)+\sum_{|\alpha|=N}\frac{N\eta^\alpha}{\alpha!}\int_0^1(1-t)^{N-1}(\partial_\xi^\alpha a)(x,\xi+t\eta)\,\dd t .
+\]
+$b(x+y,\xi)$ を掛けて振動積分をとる。命題~\ref{B:prop:osprop}(c) により $\eta^\alpha$ は $D_y^\alpha$ に替わり、$D_y^\alpha$ は $y$ によらない $a$ の因子には作用せず、$D_y^\alpha[b(x+y,\xi)]=(D_x^\alpha b)(x+y,\xi)$。第 1 の和の項は $\frac1{\alpha!}\partial_\xi^\alpha a(x,\xi)\Os[(D_x^\alpha b)(x+y,\xi)]=\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$（命題~\ref{B:prop:osprop}(d)）。第 2 の和は命題~\ref{B:prop:osprop}(b) により
+\[
+r_N=\Os[F_N],\qquad F_N:=\sum_{|\alpha|=N}\frac N{\alpha!}\int_0^1(1-t)^{N-1}f^\alpha_t\,\dd t .
+\]
+$F_N$ は（積分の中で微分して）\eqref{B:eq:Iesthyp} をみたし、$M_k(F_N)$ は \eqref{B:eq:Mcomp} の右辺の定数倍以下。補題~\ref{B:lem:Iest} から評価が従う。$a\#b\sim\sum$ は定義~\ref{B:def:asym} どおり。
+
+(b) $v:=\Op(b)u\in\Sch$ とする（命題~\ref{B:prop:opS}）。補題~\ref{B:lem:iterated}（$y$ によらない振幅 $a(x,\eta)$）と定義~\ref{B:def:osc} により、$\phi\in\Sch(\R^{2n})$、$\phi(0)=1$ について
+\[
+\Op(a)v(x)=\Opt(a)v(x)=\lim_{\varepsilon\to0}\iint e^{-iy\cdot\eta}\phi(\varepsilon y,\varepsilon\eta)a(x,\eta)v(x+y)\,\dd y\,\dslash\eta .
+\]
+$v(x+y)=\int e^{i(x+y)\cdot\xi}b(x+y,\xi)\hat u(\xi)\,\dslash\xi$ を代入する。$|\phi(\varepsilon y,\varepsilon\eta)a(x,\eta)b(x+y,\xi)\hat u(\xi)|\le C_\varepsilon|\phi(\varepsilon y,\varepsilon\eta)|\jp\eta^{m_1}\jp\xi^{m_2}|\hat u(\xi)|$ は $(y,\eta,\xi)$ について可積分なので、Fubini と変数変換 $\eta\mapsto\xi+\eta$ により
+\[
+\Op(a)v(x)=\lim_{\varepsilon\to0}\int e^{ix\cdot\xi}\hat u(\xi)J_\varepsilon(\xi)\,\dslash\xi,\qquad J_\varepsilon(\xi):=\iint e^{-iy\cdot\eta}\phi\bigl(\varepsilon y,\varepsilon(\xi+\eta)\bigr)g_\xi(y,\eta)\,\dd y\,\dslash\eta,
+\]
+$g_\xi(y,\eta):=a(x,\xi+\eta)b(x+y,\xi)$。ここで $e^{-iy\cdot\eta}e^{i(x+y)\cdot\xi}=e^{ix\cdot\xi}e^{-iy\cdot(\eta-\xi)}$ を使った。$\xi$ を止めると $\phi(\varepsilon y,\varepsilon(\xi+\eta))$ は正則化族なので、定理~\ref{B:thm:osc}(a) により $J_\varepsilon(\xi)\to\Os[g_\xi]=a\#b(x,\xi)$。また $|\partial_y^\delta\partial_\eta^\beta g_\xi|\le|a|^{(m_1)}_{K_1}|b|^{(m_2)}_{K_2}\jp{\xi+\eta}^{m_1}\jp\xi^{m_2}\le2^{|m_1|}|a||b|\jp\xi^{m_1+m_2}\jp\eta^{|m_1|}$ なので、定理~\ref{B:thm:osc}(b)(c) と \eqref{B:eq:Bprod} により $|J_\varepsilon(\xi)|\le C\jp\xi^{m_1+m_2}$（$C$ は $\varepsilon,\xi$ によらない）。優収束定理により $\Op(a)\Op(b)u(x)=\int e^{ix\cdot\xi}a\#b(x,\xi)\hat u(\xi)\,\dslash\xi$。
+
+(d) $b=b(\xi)$ なら $\Op(a)\Op(b)u=\int e^{ix\cdot\xi}a(x,\xi)b(\xi)\hat u(\xi)\,\dslash\xi=\Op(ab)u$ で、補題~\ref{B:lem:opinj} により $a\#b=ab$。多項式の場合は、(c) の $r_N=\Os[F_N]$ で $F_N$ が $\partial_\xi^\alpha a$（$|\alpha|=N>d$）を含むので $0$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{随伴と記号の代数}\label{B:ss:adj}
+\begin{thm}[形式的随伴]\label{B:thm:adj}
+\tP $a\in S^m$（$N'\times N$ 行列値）とし、
+\[
+a^*(x,\xi):=\Os\text{-}\iint e^{-iy\cdot\eta}a^\dagger(x+y,\xi+\eta)\,\dd y\,\dslash\eta
+\]
+とおく（$a^\dagger$ は共役転置）。$C$ は $n,m$ と（現れれば）$N,k$ だけによる。
+\begin{enumerate}[label=(\alph*)]
+\item $a^*\in S^m$、$|a^*|^{(m)}_k\le C|a|^{(m)}_{2k+2n+2+\lceil|m|\rceil}$。$u\in\Sch(\R^n;\C^N)$、$v\in\Sch(\R^n;\C^{N'})$ について
+\[
+(\Op(a)u,v)=(u,\Op(a^*)v).
+\]
+\item 各整数 $N\ge1$ について
+\[
+a^*-\sum_{|\alpha|<N}\frac1{\alpha!}\partial_\xi^\alpha D_x^\alpha a^\dagger\in S^{m-N},\qquad\Bigl|a^*-\sum_{|\alpha|<N}\cdots\Bigr|^{(m-N)}_k\le C|a|^{(m)}_{3N+2k+2n+2+\lceil|m|\rceil}.
+\]
+とくに $a^*\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha D_x^\alpha a^\dagger$、$a^*-a^\dagger\in S^{m-1}$。$a$ が $\xi$ の多項式なら和は有限で、等号が成り立つ。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+$\tilde a(x,y,\xi):=a^\dagger(y,\xi)$ は $\cA^m_0$ に入り、$|\tilde a|^{(m,0)}_k=|a|^{(m)}_k$。定理~\ref{B:thm:amplitude} の $p$ はちょうど $a^*$ で、$\partial_\xi^\alpha D_y^\alpha\tilde a|_{y=x}=\partial_\xi^\alpha D_x^\alpha a^\dagger$ なので、評価と漸近展開は定理~\ref{B:thm:amplitude}(a)(c)（$l=0$）から従う。多項式の場合は、定理~\ref{B:thm:amplitude} の証明の剰余 $F_N$ が $\partial_\xi^\alpha$（$|\alpha|=N$ が次数より大）を含むので $0$。
+
+等式を示す。$w(\xi):=\int e^{-iy\cdot\xi}a^\dagger(y,\xi)v(y)\,\dd y$ とおくと、補題~\ref{B:lem:iterated}（振幅 $\tilde a$）により $w$ は急減少し、$\Opt(\tilde a)v(x)=\int e^{ix\cdot\xi}w(\xi)\,\dslash\xi$。一方 Fubini（$|v(x)||a(x,\xi)\hat u(\xi)|$ は可積分）により
+\[
+(\Op(a)u,v)=\iint v(x)^\dagger e^{ix\cdot\xi}a(x,\xi)\hat u(\xi)\,\dslash\xi\,\dd x=\int w(\xi)^\dagger\hat u(\xi)\,\dslash\xi
+\]
+（$w(\xi)^\dagger=\int e^{ix\cdot\xi}v(x)^\dagger a(x,\xi)\,\dd x$）。$\hat u(\xi)=\int e^{-ix\cdot\xi}u(x)\,\dd x$ を代入し、$|w(\xi)||u(x)|$ の可積分性から再び Fubini を使うと
+\[
+(\Op(a)u,v)=\int\Bigl(\int e^{ix\cdot\xi}w(\xi)\,\dslash\xi\Bigr)^\dagger u(x)\,\dd x=(u,\Opt(\tilde a)v)=(u,\Op(a^*)v)
+\]
+（最後は定理~\ref{B:thm:amplitude}(b)）。
+\end{proof}
+
+\begin{cor}[記号の代数]\label{B:cor:algebra}
+\tP シンボルの大きさと次数は積が定義されるように任意とする。
+\begin{enumerate}[label=(\alph*)]
+\item $(a\#b)\#c=a\#(b\#c)$、$(a^*)^*=a$、$(a\#b)^*=b^*\#a^*$。
+\item $a\in S^{-\infty}$ または $b\in S^{-\infty}$ なら $a\#b\in S^{-\infty}$。$a\in S^{-\infty}$ なら $a^*\in S^{-\infty}$。
+\item $a_j\sim$ の漸近和は $\#$ と両立する：$c\sim\sum_jc_j$（$c_j\in S^{\mu_j}$）なら $c\#b\sim\sum_jc_j\#b$、$b\#c\sim\sum_jb\#c_j$。
+\item $\#$ は双線形、$a\mapsto a^*$ は共役線形で、$1\#a=a\#1=a$（$1$ は単位行列のシンボル）。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $u\in\Sch$ について $\Op((a\#b)\#c)u=\Op(a)\Op(b)\Op(c)u=\Op(a\#(b\#c))u$（定理~\ref{B:thm:comp}(b) を 2 回ずつ）。補題~\ref{B:lem:opinj} により等しい。$u,v\in\Sch$ について $(u,\Op((a^*)^*)v)=(\Op(a^*)u,v)=\overline{(v,\Op(a^*)u)}=\overline{(\Op(a)v,u)}=(u,\Op(a)v)$。$u$ は $\Sch$ の任意の元なので $\Op((a^*)^*)v=\Op(a)v$（$\Sch$ は $L^2$ で稠密）、補題~\ref{B:lem:opinj} により $(a^*)^*=a$。同様に $(\Op(a)\Op(b)u,v)=(u,\Op(b^*)\Op(a^*)v)$ から $(a\#b)^*=b^*\#a^*$。
+(b) 定理~\ref{B:thm:comp}(a) をすべての $m_1$（または $m_2$）について使う。随伴も同じ。
+(c) $c-\sum_{j<N}c_j\in S^{\mu_N}$ なら、双線形性と定理~\ref{B:thm:comp}(a) から $c\#b-\sum_{j<N}c_j\#b\in S^{\mu_N+m_2}$。
+(d) 双線形性は定義から明らか（$\Os$ は線形）。$1\#a=a$ は (c) の多項式の場合（$d=0$）、$a\#1=a$ は $x$ によらない場合。
+\end{proof}
+
+\begin{cor}[交換子]\label{B:cor:comm}
+\tP $a\in S^{m_1}$ をスカラー、$b\in S^{m_2}$ を行列値とすると、$[\Op(a),\Op(b)]=\Op(c)$、$c:=a\#b-b\#a\in S^{m_1+m_2-1}$ で
+\[
+c+i\{a,b\}\in S^{m_1+m_2-2},\qquad\{a,b\}:=\sum_{j=1}^n\bigl(\partial_{\xi_j}a\,\partial_{x_j}b-\partial_{x_j}a\,\partial_{\xi_j}b\bigr).
+\]
+\end{cor}
+\begin{proof}
+定理~\ref{B:thm:comp}(c)（$N=2$）を $a\#b$ と $b\#a$ に使う。$ab=ba$（$a$ はスカラー）なので $c\equiv\sum_j(\partial_{\xi_j}a\,D_{x_j}b-\partial_{\xi_j}b\,D_{x_j}a)=-i\{a,b\}$ を $S^{m_1+m_2-2}$ を法として。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{古典的シンボル}\label{B:ss:classical}
+\begin{defn}[古典的シンボル]\label{B:def:classical}
+$h\in\Cinf(\R^n\times\R^n)$ が \emph{$|\xi|\ge1$ で $\mu$ 次斉次}とは、$|\xi|\ge1$、$t\ge1$ で $h(x,t\xi)=t^\mu h(x,\xi)$ となることをいう。$a\in S^m$ が\emph{古典的}（polyhomogeneous）とは、$a_{m-j}\in S^{m-j}$（$j=0,1,2,\dots$）で $|\xi|\ge1$ で $m-j$ 次斉次なものがあって $a\sim\sum_ja_{m-j}$ となることをいう。その全体を $S^m_{\mathrm{cl}}$ と書く。$a_m$ の $|\xi|\ge1$ への制限を $a$ の\emph{主シンボル}という。
+\end{defn}
+$a_{m-j}$ の $|\xi|\ge1$ での値は $a$ から一意に決まる。実際、$h\in S^{\mu-1}$ が $|\xi|\ge1$ で $\mu$ 次斉次なら、$|\xi|\ge1$ で $|h(x,\xi)|=t^{-\mu}|h(x,t\xi)|\le Ct^{-\mu}\jp{t\xi}^{\mu-1}\to0$（$t\to\infty$）なので $h=0$。これを $a_m-a'_m$、$a_{m-1}-a'_{m-1}$、…に順に使う。逆に $|\xi|\ge1$ で $\mu$ 次斉次な滑らかな $h$ は、$|\xi|\le1$ の上ですべての導関数が有界なら $S^\mu$ に入る（例~\ref{B:ex:symbol}(c)。$h$ を $\xi\ne0$ の斉次関数 $|\xi|^\mu h(x,\xi/|\xi|)$ と比べる）。微分作用素の全シンボル（係数は $C^\infty_b$）は古典的で、主シンボルは最高次の部分である。$S^{-\infty}\subset S^m_{\mathrm{cl}}$（すべての $a_{m-j}=0$）。
+
+\begin{cor}[古典的シンボルの演算]\label{B:cor:classical}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $c_j\in S^{\mu-j}_{\mathrm{cl}}$（$j=0,1,\dots$）の漸近和 $c\sim\sum_jc_j$ は $S^\mu_{\mathrm{cl}}$ に入る。
+\item $a\in S^{m_1}_{\mathrm{cl}}$、$b\in S^{m_2}_{\mathrm{cl}}$ なら $a\#b\in S^{m_1+m_2}_{\mathrm{cl}}$ で、主シンボルは $a_{m_1}b_{m_2}$。
+\item $a\in S^m_{\mathrm{cl}}$ なら $a^*\in S^m_{\mathrm{cl}}$ で、主シンボルは $a_m^\dagger$。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $c_j\sim\sum_kc_{j,\mu-j-k}$ とし、$d_{\mu-l}:=\sum_{j+k=l}c_{j,\mu-j-k}$（$|\xi|\ge1$ で $\mu-l$ 次斉次、$S^{\mu-l}$ の元）とおく。$L\ge1$ について
+\[
+c-\sum_{l<L}d_{\mu-l}=\Bigl(c-\sum_{j<L}c_j\Bigr)+\sum_{j<L}\Bigl(c_j-\sum_{k<L-j}c_{j,\mu-j-k}\Bigr)\in S^{\mu-L}.
+\]
+(b) $a=A_L+a'_L$、$A_L:=\sum_{j<L}a_{m_1-j}$、$a'_L\in S^{m_1-L}$、同様に $b=B_L+b'_L$ と書く。定理~\ref{B:thm:comp}(c) と補題~\ref{B:lem:symbolalg} から
+\[
+a\#b\equiv\sum_{|\alpha|<L}\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b\equiv\sum_{|\alpha|<L}\frac1{\alpha!}\partial_\xi^\alpha A_L\,D_x^\alpha B_L\equiv\sum_{l<L}c_{m_1+m_2-l}\pmod{S^{m_1+m_2-L}},
+\]
+$c_{m_1+m_2-l}:=\sum_{|\alpha|+j+k=l}\frac1{\alpha!}\partial_\xi^\alpha a_{m_1-j}\,D_x^\alpha b_{m_2-k}$。最後の $\equiv$ では $|\alpha|+j+k\ge L$ の項がすべて $S^{m_1+m_2-L}$ に入ることを使った。$\partial_\xi^\alpha$ は斉次の次数を $|\alpha|$ 下げ（例~\ref{B:ex:symbol}(c) の証明）、$D_x$ と積は斉次性を保つので、$c_{m_1+m_2-l}$ は $|\xi|\ge1$ で $m_1+m_2-l$ 次斉次。$l=0$ の項は $a_{m_1}b_{m_2}$。
+(c) 定理~\ref{B:thm:adj}(b) を同じように使う。$\partial_\xi^\alpha D_x^\alpha a_{m-j}^\dagger$ は $|\xi|\ge1$ で $m-j-|\alpha|$ 次斉次（$\xi$ は実数なので共役は斉次性を保つ）。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{$L^2$ 有界性}\label{B:ss:L2}
+証明の流れを図~\ref{B:fig:L2} に示す。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  box/.style={draw,rounded corners,align=center,inner sep=4pt,minimum width=33mm,minimum height=13mm},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (a) at (0,0) {$m<-n$：\\核の評価と\\Schur の判定法};
+\node[box] (b) at (4.3,0) {$S^{2\mu}\Rightarrow S^\mu$\\$\|\Op(a)u\|^2$\\$=(\Op(a^*\#a)u,u)$};
+\node[box] (c) at (9.0,0) {$S^{-1}$\\$\mu=-2^{j},\dots,-2,-1$\\の順に};
+\node[box] (d) at (9.0,-2.3) {$S^0$：$4-|a|^2=b^2$\\剰余は $S^{-1}$};
+\node[box] (e) at (4.3,-2.3) {行列値\\成分ごと};
+\node[box] (f) at (0,-2.3) {$S^m$：$H^s\to H^{s-m}$\\$\jp\xi^{s-m}\#(a\jp\xi^{-s})$};
+\draw[arr] (a)--(b);
+\draw[arr] (b)--node[above]{反復}(c);
+\draw[arr] (c)--(d);
+\draw[arr] (d)--(e);
+\draw[arr] (e)--(f);
+\end{tikzpicture}
+\caption{$L^2$ 有界性（定理~\ref{B:thm:L2}）と $H^s$ 有界性（系~\ref{B:cor:Hs}）の証明の流れ。}\label{B:fig:L2}
+\end{figure}
+
+\begin{lem}[Schur の判定法]\label{B:lem:schur}
+\tP $K:\R^n\times\R^n\to\Mat_{N'\times N}(\C)$ を連続とし、
+\[
+A:=\sup_x\int|K(x,y)|\,\dd y<\infty,\qquad B:=\sup_y\int|K(x,y)|\,\dd x<\infty
+\]
+とする（$|\cdot|$ は作用素ノルム）。$u\in L^2(\R^n;\C^N)$ について、ほとんどすべての $x$ で $Tu(x):=\int K(x,y)u(y)\,\dd y$ は絶対収束し、$\|Tu\|_{L^2}\le\sqrt{AB}\,\|u\|_{L^2}$。
+\end{lem}
+\begin{proof}
+Cauchy--Schwarz の不等式により
+\[
+\int|K(x,y)||u(y)|\,\dd y\le\Bigl(\int|K(x,y)|\,\dd y\Bigr)^{1/2}\Bigl(\int|K(x,y)||u(y)|^2\,\dd y\Bigr)^{1/2}.
+\]
+両辺を 2 乗して $x$ で積分し、Tonelli の定理（(L2)）を使うと、左辺の 2 乗の積分は $A\iint|K(x,y)||u(y)|^2\,\dd y\,\dd x\le AB\|u\|^2$ 以下。とくに左辺はほとんどすべての $x$ で有限で、$|Tu(x)|$ は左辺以下である。
+\end{proof}
+
+\begin{lem}[次数が $-n$ より小さい場合]\label{B:lem:L2neg}
+\tP $m<-n$、$a\in S^m$ とする。$u\in\Sch$ について
+\[
+\|\Op(a)u\|_{L^2}\le C_{n,m}\,|a|^{(m)}_{n+2}\,\|u\|_{L^2},\qquad C_{n,m}:=(1+n)^{N_0}\int\jp\xi^m\,\dslash\xi\int\jp z^{-2N_0}\,\dd z,
+\]
+$N_0:=\lfloor n/2\rfloor+1$。
+\end{lem}
+\begin{proof}
+$k(x,z):=\int e^{iz\cdot\xi}a(x,\xi)\,\dslash\xi$ は絶対収束し、優収束定理により連続である。Fubini の定理（$a(x,\cdot)$ と $u$ は可積分）により $\Op(a)u(x)=\int k(x,x-y)u(y)\,\dd y$。$z_je^{iz\cdot\xi}=D_{\xi_j}e^{iz\cdot\xi}$ と部分積分（$\partial_\xi^\alpha a=O(\jp\xi^{m})$ は可積分で、境界項は消える）により $z^\alpha k(x,z)=\int e^{iz\cdot\xi}(-D_\xi)^\alpha a(x,\xi)\,\dslash\xi$、よって $|z^\alpha k(x,z)|\le|a|^{(m)}_{|\alpha|}\int\jp\xi^m\,\dslash\xi$。$\jp z^{2N_0}=\sum_{j\le N_0}\binom{N_0}{j}\sum_{|\alpha|=j}\frac{j!}{\alpha!}z^{2\alpha}$ の係数の和は $(1+n)^{N_0}$ で、$2N_0\le n+2$ だから
+\[
+\jp z^{2N_0}|k(x,z)|\le(1+n)^{N_0}\,|a|^{(m)}_{n+2}\int\jp\xi^m\,\dslash\xi .
+\]
+$2N_0>n$ なので $\jp z^{-2N_0}$ は可積分（§2 の補題（$\jp x$ の積分））。% REF-A: A:lem:jpint
+$K(x,y):=k(x,x-y)$ について $\int|K(x,y)|\,\dd y$ と $\int|K(x,y)|\,\dd x$ はどちらも $\int\sup_{x'}|k(x',z)|\,\dd z\le C_{n,m}|a|^{(m)}_{n+2}$ 以下。補題~\ref{B:lem:schur} を使う。
+\end{proof}
+
+\begin{lem}[次数を半分にする]\label{B:lem:L2half}
+\tP $\mu\in\R$、整数 $\kappa'\ge0$、$C'\ge0$ について、すべてのスカラーの $c\in S^{2\mu}$ と $u\in\Sch$ で $\|\Op(c)u\|\le C'|c|^{(2\mu)}_{\kappa'}\|u\|$ が成り立つとする。このとき、$\kappa:=2\kappa'+4n+4+\lceil|\mu|\rceil$ と $n,\mu,\kappa',C'$ だけによる $C''$ があって、すべてのスカラーの $a\in S^\mu$ と $u\in\Sch$ で $\|\Op(a)u\|\le C''|a|^{(\mu)}_\kappa\|u\|$。
+\end{lem}
+\begin{proof}
+定理~\ref{B:thm:adj}(a) と定理~\ref{B:thm:comp}(b) により
+\[
+\|\Op(a)u\|^2=(\Op(a^*)\Op(a)u,u)=(\Op(a^*\#a)u,u)\le C'|a^*\#a|^{(2\mu)}_{\kappa'}\|u\|^2 .
+\]
+定理~\ref{B:thm:comp}(a) と定理~\ref{B:thm:adj}(a) により
+\[
+|a^*\#a|^{(2\mu)}_{\kappa'}\le C|a^*|^{(\mu)}_{\kappa'+n+1}|a|^{(\mu)}_{2\kappa'+n+1+\lceil|\mu|\rceil}\le C|a|^{(\mu)}_{2\kappa'+4n+4+\lceil|\mu|\rceil}\,|a|^{(\mu)}_{2\kappa'+n+1+\lceil|\mu|\rceil}\le C(|a|^{(\mu)}_\kappa)^2 .\qedhere
+\]
+\end{proof}
+
+\begin{thm}[$L^2$ 有界性]\label{B:thm:L2}
+\tP $K(n):=24n^2+28n+6$ とおく。$n$ だけによる定数 $C_n$ があって、次が成り立つ。
+\begin{enumerate}[label=(\alph*)]
+\item $a\in S^0$ がスカラーなら、$u\in\Sch$ について $\|\Op(a)u\|_{L^2}\le C_n|a|^{(0)}_{K(n)}\|u\|_{L^2}$。
+\item $a\in S^0$ が $N'\times N$ 行列値なら、$\|\Op(a)u\|_{L^2}\le C_n\sqrt{NN'}\,|a|^{(0)}_{K(n)}\|u\|_{L^2}$。
+\item $\Op(a)$ は $L^2(\R^n;\C^N)\to L^2(\R^n;\C^{N'})$ の有界作用素に一意に延長され、それは命題~\ref{B:prop:opSprime} の $\Sch'$ 上の $\Op(a)$ の $L^2$ への制限と一致する。$\Op(a)$ の $L^2$ 上の随伴作用素は $\Op(a^*)$ である。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{第 1 段：$S^{-1}$。}$j$ を $2^j>n$ となる最小の整数とする（$2^{j-1}\le n$、$2^j\le2n$）。$\kappa_j:=n+2$、$\kappa_i:=2\kappa_{i+1}+4n+4+2^i$（$i=j-1,\dots,0$）とおく。補題~\ref{B:lem:L2neg}（$m=-2^j<-n$）から始めて補題~\ref{B:lem:L2half} を $\mu=-2^{j-1},\dots,-2,-1$ に順に使うと、$n$ だけによる $C_1$ があって、スカラーの $c\in S^{-1}$ について
+\begin{equation}\label{B:eq:L2m1}
+\|\Op(c)u\|\le C_1|c|^{(-1)}_{\kappa_0}\|u\| .
+\end{equation}
+$i<j$ では $2^i\le n$ なので $\kappa_i\le2\kappa_{i+1}+5n+4$、よって $\kappa_0\le2^j(n+2)+(2^j-1)(5n+4)<2^j(6n+6)\le12n^2+12n$。
+
+\emph{第 2 段：$e^*\#e-|e|^2$ の評価。}スカラーの $e\in S^0$ と整数 $k\ge0$ について
+\[
+e^*\#e-\bar ee=(e^*-\bar e)\#e+(\bar e\#e-\bar ee).
+\]
+定理~\ref{B:thm:adj}(b)（$N=1$）と定理~\ref{B:thm:comp}(a)（$m_1=-1$）から $|(e^*-\bar e)\#e|^{(-1)}_k\le C|e^*-\bar e|^{(-1)}_{k+n+1}|e|^{(0)}_{2k+n+2}\le C|e|^{(0)}_{2k+4n+7}|e|^{(0)}_{2k+n+2}$。定理~\ref{B:thm:comp}(c)（$N=1$）から $|\bar e\#e-\bar ee|^{(-1)}_k\le C|e|^{(0)}_{k+n+2}|e|^{(0)}_{2k+n+3}$。よって
+\begin{equation}\label{B:eq:ee}
+|e^*\#e-|e|^2|^{(-1)}_k\le C_{n,k}\bigl(|e|^{(0)}_{2k+4n+7}\bigr)^2 .
+\end{equation}
+
+\emph{第 3 段：スカラーの $S^0$。}$2\kappa_0+4n+7\le24n^2+28n+5<K(n)$ に注意する。$A:=|a|^{(0)}_{K(n)}=0$ なら $a=0$。$A>0$ なら $a':=a/A$ について $|a'|^{(0)}_{K(n)}=1$ で、$\|\Op(a')u\|\le C_n\|u\|$ を示せばよい。$|a'|\le1$ なので $q:=|a'|^2=\bar a'a'\in S^0$ は $[0,1]$ に値をとる実数値で、補題~\ref{B:lem:symbolalg}(b) から $|q|^{(0)}_k\le2^k$（$k\le K(n)$）。$F(s):=(4-s)^{1/2}$（$s<4$）に補題~\ref{B:lem:funcalc}(a) を使うと、$b:=F\circ q\in S^0$ は実数値で、$|b|^{(0)}_k\le C_{n,k}$（$k\le K(n)$）、$b^2+|a'|^2=4$。$r:=(a'^*\#a'-|a'|^2)+(b^*\#b-b^2)$ とおくと \eqref{B:eq:ee}（$k=\kappa_0$）により $|r|^{(-1)}_{\kappa_0}\le C_n$ で、
+\[
+a'^*\#a'+b^*\#b=4+r .
+\]
+$u\in\Sch$ について、定理~\ref{B:thm:adj}(a)・\ref{B:thm:comp}(b) と \eqref{B:eq:L2m1} により
+\[
+\|\Op(a')u\|^2+\|\Op(b)u\|^2=4\|u\|^2+(\Op(r)u,u)\le(4+C_1C_n)\|u\|^2 .
+\]
+
+\emph{第 4 段：行列値。}$a=(a_{pq})$ とすると $|a_{pq}|^{(0)}_k\le|a|^{(0)}_k$ で、$u=(u_1,\dots,u_N)$ について
+\[
+\|\Op(a)u\|^2=\sum_{p=1}^{N'}\Bigl\|\sum_{q=1}^N\Op(a_{pq})u_q\Bigr\|^2\le\sum_{p=1}^{N'}\Bigl(\sum_{q=1}^NC_n|a|^{(0)}_{K(n)}\|u_q\|\Bigr)^2\le N'N\,C_n^2(|a|^{(0)}_{K(n)})^2\|u\|^2
+\]
+（最後は Cauchy--Schwarz の不等式 $(\sum_q\|u_q\|)^2\le N\sum_q\|u_q\|^2$）。
+
+\emph{第 5 段：延長。}$\Sch$ は $L^2$ で稠密なので（§2 の (L5)）、$\Op(a)$ は有界作用素 $\overline{\Op}(a)$ に一意に延長される。$L^2$ で $u_j\to u$（$u_j\in\Sch$）なら、$\phi\in\Sch$ について $|\langle u_j-u,\phi\rangle|\le\|u_j-u\|\|\phi\|$ だから $\Sch'$ でも $u_j\to u$。命題~\ref{B:prop:opSprime}(c) により $\Sch'$ で $\Op(a)u_j\to\Op(a)u$、一方 $L^2$（したがって $\Sch'$）で $\Op(a)u_j\to\overline{\Op}(a)u$ なので一致する。随伴は、$(\Op(a)u,v)=(u,\Op(a^*)v)$（$u,v\in\Sch$）の両辺が $L^2$ で連続なことから従う。
+\end{proof}
+定数 $K(n)$ は最良からはほど遠い（$x$ と $\xi$ についてそれぞれ $\lfloor n/2\rfloor+1$ 回程度の微分で足りることが知られている。Hörmander III \mbox{§18.1}\tQ）。この巻で使うのは、有界性の評価が\emph{有限個のセミノルムだけ}で決まることである。
+
+%--------------------------------------------------
+\subsection{Sobolev 空間での有界性と擬局所性}\label{B:ss:Hs}
+\begin{cor}[$H^s$ 有界性]\label{B:cor:Hs}
+\tP $a\in S^m$（$N'\times N$ 行列値）、$s\in\R$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $u\in\Sch$ について
+\[
+\|\Op(a)u\|_{s-m}\le C\,|a|^{(m)}_{2K(n)+n+1+\lceil|s-m|\rceil}\,\|u\|_s
+\]
+（$C$ は $n,N,N',m,s$ だけによる）。$\Op(a)$ は $H^s\to H^{s-m}$ の有界作用素に一意に延長され、それは $\Sch'$ 上の $\Op(a)$ の制限と一致する。
+\item $f\in C^\infty_b(\R^n;\Mat_{N'\times N}(\C))$ なら、掛け算 $u\mapsto fu$ は $H^s\to H^s$ 有界で、$\|fu\|_s\le C\max_{|\beta|\le2K(n)+n+1+\lceil|s|\rceil}\sup|\partial^\beta f|\cdot\|u\|_s$。
+\item $a\in S^{m_1}$、$b\in S^{m_2}$ なら、$H^s$ 上で $\Op(a)\Op(b)=\Op(a\#b)$。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $\Lambda^\mu=\Op(\jp\xi^\mu)$（注意~\ref{B:rem:opconsist}(2)）と $\|v\|_t=\|\Lambda^tv\|_{L^2}$（§2 の命題（$H^s$ の基本性質））を使う。% REF-A: A:prop:sobbasic
+$u\in\Sch$ なら $\Lambda^su\in\Sch$ で、定義から直接 $\Op(a)u=\Op(a\jp\xi^{-s})\Lambda^su$。定理~\ref{B:thm:comp}(b) により
+\[
+\Lambda^{s-m}\Op(a)u=\Op(c)\Lambda^su,\qquad c:=\jp\xi^{s-m}\#(a\jp\xi^{-s})\in S^0 .
+\]
+定理~\ref{B:thm:L2} により $\|\Op(a)u\|_{s-m}\le C_n\sqrt{NN'}|c|^{(0)}_{K(n)}\|u\|_s$。定理~\ref{B:thm:comp}(a) と補題~\ref{B:lem:symbolalg}(b) により
+\[
+|c|^{(0)}_{K(n)}\le C\,|\jp\xi^{s-m}|^{(s-m)}_{K(n)+n+1}\,|a\jp\xi^{-s}|^{(m-s)}_{2K(n)+n+1+\lceil|s-m|\rceil}\le C'|a|^{(m)}_{2K(n)+n+1+\lceil|s-m|\rceil}.
+\]
+$\Sch$ は $H^s$ で稠密（§2 の命題（$H^s$ の基本性質））なので延長は一意。% REF-A: A:prop:sobbasic
+$\Sch'$ 上の作用との一致は定理~\ref{B:thm:L2}(c) と同じ議論による：$H^s$ で $u_j\to u$ なら $|\langle u_j-u,\phi\rangle|\le\|u_j-u\|_s\|\phi\|_{-s}$（§2 の命題（双対性））により $\Sch'$ でも収束する。% REF-A: A:prop:dualsob
+
+(b) $f\in S^0$ で $\Op(f)u=fu$（$u\in\Sch$）。(a) を $m=0$ で使う。$\Sch'$ 上の掛け算（命題~\ref{B:prop:opSprime}、注意~\ref{B:rem:opconsist}(1)）とも一致する。
+
+(c) 両辺は $H^s\to H^{s-m_1-m_2}$ 連続で、$\Sch$ 上で一致する（定理~\ref{B:thm:comp}(b)）。
+\end{proof}
+
+\begin{cor}[擬局所性]\label{B:cor:pseudoloc}
+\tP $a\in S^m$、$U\subset\R^n$ を開集合、$u\in H^s$ とし、すべての $\varphi\in C^\infty_c(U)$ で $\varphi u\in H^\infty:=\bigcap_tH^t$ とする。このとき、すべての $\varphi\in C^\infty_c(U)$ で $\varphi\Op(a)u\in H^\infty$。とくに $\Op(a)u$ は $U$ 上で滑らかな関数である。
+\end{cor}
+\begin{proof}
+$\varphi\in C^\infty_c(U)$ をとり、$\psi\in C^\infty_c(U)$ を $\supp\varphi$ の近傍で $1$ となるようにとる（$\supp\varphi$ と $\supp(1-\psi)$ の距離は正）。
+\[
+\varphi\Op(a)u=\varphi\Op(a)(\psi u)+\varphi\Op(a)\bigl((1-\psi)u\bigr).
+\]
+第 1 項：$\psi u\in H^t$（すべての $t$）なので、系~\ref{B:cor:Hs}(a) により $\Op(a)(\psi u)\in H^{t-m}$、$\varphi\in\Sch$ を掛けても $H^{t-m}$ に入る（§2 の命題（$\Sch$ の元との積））。% REF-A: A:prop:multsob
+第 2 項：系~\ref{B:cor:disjoint} により $c\in S^{-\infty}$ があって、$w\in\Sch$ について $\varphi\Op(a)((1-\psi)w)=\Op(c)w$。両辺は $w$ について $H^s\to H^{s-m}$ 連続（系~\ref{B:cor:Hs}(a)(b)）なので、$w=u$ でも成り立ち、$\Op(c)u\in H^t$（すべての $t$）。最後の主張は Sobolev の埋め込み（§2 の定理（Sobolev の埋め込み））による：$x_0\in U$ の近傍で $1$ となる $\varphi$ について $\varphi\Op(a)u\in C^\infty$。% REF-A: A:thm:sobemb
+\end{proof}
+
+%--------------------------------------------------
+\subsection{楕円型シンボルとパラメトリクス}\label{B:ss:ell}
+\begin{defn}[楕円型]\label{B:def:elliptic}
+$a\in S^m$ が $N\times N$ 行列値で、$R>0$、$c>0$ があって $|\xi|\ge R$ で $a(x,\xi)$ が可逆かつ $|a(x,\xi)^{-1}|\le c^{-1}\jp\xi^{-m}$ となるとき、$a$（と $\Op(a)$）を\emph{楕円型}という。
+\end{defn}
+微分作用素では、これは基礎4 定義 3.8 の楕円型（主シンボルが $\xi\ne0$ で可逆）を $x\in\R^n$ について一様にした条件である（次の補題）。
+
+\begin{lem}[古典的シンボルの楕円性]\label{B:lem:ellcl}
+\tP $a\in S^m_{\mathrm{cl}}$ を $N\times N$ 行列値、$a_m$ を主シンボルとする。$a$ が楕円型であるための必要十分条件は、$c_0>0$ があってすべての $x\in\R^n$、$|\omega|=1$ で $a_m(x,\omega)$ が可逆かつ $|a_m(x,\omega)^{-1}|\le c_0^{-1}$ となることである。
+\end{lem}
+\begin{proof}
+$a-a_m\in S^{m-1}$ なので $|a-a_m|\le C\jp\xi^{m-1}$。$|\xi|\ge1$ では $\jp\xi\le\sqrt2|\xi|$、$|\xi|\le\jp\xi$。
+
+十分性：$|\xi|\ge1$ で $a_m(x,\xi)=|\xi|^ma_m(x,\xi/|\xi|)$ なので $|a_m(x,\xi)^{-1}|\le c_0^{-1}|\xi|^{-m}\le c_0^{-1}2^{|m|/2}\jp\xi^{-m}$。よって $|a_m^{-1}(a-a_m)|\le C'\jp\xi^{-1}\le\frac12$（$|\xi|\ge R$、$R$ 大）で、$a=a_m(1+a_m^{-1}(a-a_m))$ は可逆、Neumann 級数により $|a^{-1}|\le2|a_m^{-1}|\le2^{1+|m|/2}c_0^{-1}\jp\xi^{-m}$。
+
+必要性：$|\xi|\ge R$ で $|a^{-1}|\le c^{-1}\jp\xi^{-m}$ とする。$|a^{-1}(a-a_m)|\le c^{-1}C\jp\xi^{-1}\le\frac12$（$|\xi|\ge R'$）で、同様に $a_m=a(1-a^{-1}(a-a_m))$ は可逆、$|a_m^{-1}|\le2c^{-1}\jp\xi^{-m}$。$|\omega|=1$、$t\ge R'$ について $a_m(x,\omega)=t^{-m}a_m(x,t\omega)$ だから $|a_m(x,\omega)^{-1}|\le2c^{-1}t^m\jp t^{-m}\le2^{1+|m|/2}c^{-1}$。
+\end{proof}
+
+\begin{prop}[楕円型シンボルのパラメトリクス]\label{B:prop:elliptic-param}
+\tP $a\in S^m$ を楕円型とする。
+\begin{enumerate}[label=(\alph*)]
+\item $b\in S^{-m}$ があって $b\#a-1\in S^{-\infty}$、$a\#b-1\in S^{-\infty}$。$b$ は $S^{-\infty}$ を法として一意で、$b-\psi_Ra^{-1}\in S^{-m-1}$（$\psi_R(\xi):=1-\chi(\xi/R)$、$R$ は定義~\ref{B:def:elliptic} のもの。$|\xi|<R$ では $\psi_Ra^{-1}:=0$）。$b$ を $a$ の\emph{パラメトリクス}という。
+\item $a\in S^m_{\mathrm{cl}}$ なら $b\in S^{-m}_{\mathrm{cl}}$ で、$b$ の主シンボルは $|\xi|\ge1$ で $a_m(x,\xi)^{-1}$。
+\item（楕円正則性）$u\in H^t$、$\Op(a)u\in H^{s-m}$ なら $u\in H^s$ で、$\|u\|_s\le C(\|\Op(a)u\|_{s-m}+\|u\|_t)$（$C$ は $u$ によらない）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $R$ を定義~\ref{B:def:elliptic} のとおりとし、$\psi_R(\xi):=1-\chi(\xi/R)$（$|\xi|\le R$ で $0$、$|\xi|\ge2R$ で $1$）とおく。$\psi_R\in S^0$ で、補題~\ref{B:lem:funcalc}(b) により $b_0:=\psi_Ra^{-1}\in S^{-m}$。定理~\ref{B:thm:comp}(c) により $b_0\#a\equiv b_0a=\psi_R$、$a\#b_0\equiv\psi_R$ を $S^{-1}$ を法として、$1-\psi_R=\chi(\xi/R)\in S^{-\infty}$（例~\ref{B:ex:symbol}(d)）。よって
+\[
+r:=1-b_0\#a\in S^{-1},\qquad r':=1-a\#b_0\in S^{-1}.
+\]
+$r^{\#j}:=r\#\cdots\#r$（$j$ 個、$r^{\#0}:=1$）は $S^{-j}$ に入る。命題~\ref{B:prop:borel} により $b'\sim\sum_{j\ge0}r^{\#j}\#b_0$、$b''\sim\sum_{j\ge0}b_0\#r'^{\#j}$ をとる（第 $j$ 項は $S^{-m-j}$）。系~\ref{B:cor:algebra}(a)(c) により、各 $L$ について $S^{-L}$ を法として
+\[
+b'\#a\equiv\sum_{j<L}r^{\#j}\#(b_0\#a)=\sum_{j<L}\bigl(r^{\#j}-r^{\#(j+1)}\bigr)=1-r^{\#L}\equiv1 .
+\]
+よって $b'\#a-1\in S^{-\infty}$。同様に $a\#b''-1\in S^{-\infty}$。系~\ref{B:cor:algebra} により $S^{-\infty}$ を法として $b'\equiv b'\#(a\#b'')=(b'\#a)\#b''\equiv b''$ なので、$b:=b'$ は両側のパラメトリクス。$c\#a-1\in S^{-\infty}$ なら $c\equiv c\#a\#b\equiv b$ なので一意。$b-b_0\in S^{-m-1}$ は漸近展開の第 0 項から。
+
+(b) $\xi\ne0$ で $a_m^h(x,\xi):=|\xi|^ma_m(x,\xi/|\xi|)$ とおく。$|\xi|\ge1$ で $a_m^h=a_m$。補題~\ref{B:lem:ellcl} により $a_m^h$ は $\xi\ne0$ で可逆で、$(a_m^h)^{-1}$ は $-m$ 次斉次。$\partial(A^{-1})=-A^{-1}(\partial A)A^{-1}$ を繰り返し使うと、$(a_m^h)^{-1}$ の導関数は $|\omega|=1$ の上で有界なので、例~\ref{B:ex:symbol}(c) により $b_0:=(1-\chi(2\xi))(a_m^h)^{-1}\in S^{-m}$ で、$|\xi|\ge1$ で $-m$ 次斉次、とくに $b_0\in S^{-m}_{\mathrm{cl}}$。系~\ref{B:cor:classical}(b) により $b_0\#a\in S^0_{\mathrm{cl}}$ で主シンボルは $|\xi|\ge1$ で $(a_m)^{-1}a_m=1$。よって $r:=1-b_0\#a\in S^0_{\mathrm{cl}}$ の展開の第 0 項 $r_0$ は $|\xi|\ge1$ で $0$ で、$r_0\in S^{-\infty}$（例~\ref{B:ex:symbol}(d)）。したがって $r\sim\sum_{j\ge1}r_{-j}$ で $r\in S^{-1}_{\mathrm{cl}}$。系~\ref{B:cor:classical}(b) により $r^{\#j}\#b_0\in S^{-m-j}_{\mathrm{cl}}$。(a) の証明を、この $b_0$ と $r$ でくり返すと（右側も同様）$b'\sim\sum_jr^{\#j}\#b_0$ がパラメトリクスで、系~\ref{B:cor:classical}(a) により古典的、主シンボルは $b_0$ の主シンボル $(a_m)^{-1}$。パラメトリクスは $S^{-\infty}$ を法として一意なので、(a) の $b$ も古典的である。
+
+(c) $s\le t$ なら明らか（$\|u\|_s\le\|u\|_t$）。$r_\infty:=b\#a-1\in S^{-\infty}$ とすると、系~\ref{B:cor:Hs}(c) により $H^t$ 上で $u=\Op(b)\Op(a)u-\Op(r_\infty)u$。系~\ref{B:cor:Hs}(a) により $\|\Op(b)\Op(a)u\|_s\le C\|\Op(a)u\|_{s-m}$、$\|\Op(r_\infty)u\|_s\le C\|u\|_t$。
+\end{proof}
+
+%--------------------------------------------------
+\subsection{Gårding の不等式}\label{B:ss:garding}
+\begin{prop}[Gårding の不等式（弱い形）]\label{B:prop:garding}
+\tP $a\in S^m$ をスカラーとし、$R>0$、$c>0$ があって $|\xi|\ge R$ で $\Re a(x,\xi)\ge c\jp\xi^m$ とする。このとき $C$ があって、すべての $u\in\Sch$ で
+\[
+\Re(\Op(a)u,u)\ge\frac c2\|u\|_{m/2}^2-C\|u\|_{(m-1)/2}^2 .
+\]
+$\Sch$ の稠密性により、$u\in H^{m/2}$ でも成り立つ。
+\end{prop}
+\begin{proof}
+\emph{第 1 段：実部の記号。}$h:=\frac12(a+a^*)\in S^m$ とおく。$(u,\Op(a)u)=(\Op(a^*)u,u)$（定理~\ref{B:thm:adj}(a)）なので
+\[
+\Re(\Op(a)u,u)=\tfrac12\bigl((\Op(a)u,u)+(u,\Op(a)u)\bigr)=(\Op(h)u,u),
+\]
+定理~\ref{B:thm:adj}(b) により $h-\Re a=\frac12(a^*-\bar a)\in S^{m-1}$。
+
+\emph{第 2 段：平方根。}$g:=\jp\xi^{-m}\Re a\in S^0$ は実数値で、$|\xi|\ge R$ で $g\ge c$。$F\in\Cinf(\R)$ を実数値で、$s\ge c$ で $F(s)=(s-\frac c2)^{1/2}$ となるようにとる（$s\ge c$ で $s-\frac c2\ge\frac c2>0$ なので、$s>\frac{3c}4$ での $(s-\frac c2)^{1/2}$ を切り落とし関数でつなげばよい）。$g$ の値域は有界なので補題~\ref{B:lem:funcalc}(a) により $F\circ g\in S^0$、$e:=\jp\xi^{m/2}F\circ g\in S^{m/2}$ は実数値で、$|\xi|\ge R$ で $e^2=\Re a-\frac c2\jp\xi^m$。よって $s_0:=\Re a-\frac c2\jp\xi^m-e^2\in S^m$ は $|\xi|\ge R$ で $0$ となり、$s_0\in S^{-\infty}$（例~\ref{B:ex:symbol}(d)）。定理~\ref{B:thm:adj}・\ref{B:thm:comp} により $e^*\#e-e^2\in S^{m-1}$ なので
+\[
+t:=h-\frac c2\jp\xi^m-e^*\#e=(h-\Re a)+s_0-(e^*\#e-e^2)\in S^{m-1}.
+\]
+
+\emph{第 3 段：評価。}$(\Op(\jp\xi^m)u,u)=\int\jp\xi^m|\hat u|^2\,\dslash\xi=\|u\|_{m/2}^2$（Plancherel の定理）、% REF-A: A:thm:plancherel
+$(\Op(e^*\#e)u,u)=\|\Op(e)u\|^2\ge0$。また §2 の命題（双対性）と系~\ref{B:cor:Hs}(a) により % REF-A: A:prop:dualsob
+\[
+|(\Op(t)u,u)|\le\|\Op(t)u\|_{-(m-1)/2}\|u\|_{(m-1)/2}\le C\|u\|_{(m-1)/2}^2 .
+\]
+以上から $(\Op(h)u,u)=\frac c2\|u\|^2_{m/2}+\|\Op(e)u\|^2+(\Op(t)u,u)\ge\frac c2\|u\|^2_{m/2}-C\|u\|^2_{(m-1)/2}$。$H^{m/2}$ への延長は、両辺が $H^{m/2}$ で連続（系~\ref{B:cor:Hs}(a)、§2 の命題（双対性））なことから従う。
+\end{proof}
+系として、$m>0$ なら任意の $\delta>0$ について $\|u\|_{(m-1)/2}^2\le\delta\|u\|_{m/2}^2+C_\delta\|u\|_0^2$（$\jp\xi^{m-1}\le\delta\jp\xi^m+C_\delta$）だから、$\Re(\Op(a)u,u)\ge\frac c4\|u\|_{m/2}^2-C'\|u\|_0^2$ の形にもなる。
+
+\Needspace*{8\baselineskip}
+\subsection*{§4 のつまずきやすい点}
+\begin{itemize}
+\item \emph{合成の公式の向き。}$a\#b\sim\sum\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$ では、左の $a$ を $\xi$ で、右の $b$ を $x$ で微分する。微分作用素 $D_j\circ f=fD_j+(D_jf)$ では左が $\xi_j$、右が $f$ なので $\partial_{\xi_j}\xi_j\cdot D_{x_j}f=D_jf$ で一致する（問~\ref{pr:B_leib}）。$D_x=-i\partial_x$ を $\partial_x$ と取り違えると、交換子の主シンボルが $-i\{a,b\}$ でなく $\{a,b\}$ になってしまう。
+\item \emph{随伴の第 1 項は共役転置。}$a^*\equiv a^\dagger$（$S^{m-1}$ を法として）であって $\bar a$ ではない（行列値のとき）。また $a^*$ の次の項 $\sum_j\partial_{\xi_j}D_{x_j}a^\dagger$ は、$x$ によるシンボルでは一般に $0$ でない。$\Op(a)$ が自己共役であることと $a$ がエルミートであることは別である。
+\item \emph{$\sup|a|$ では $L^2$ ノルムは抑えられない。}$\|\Op(a)\|$ は $\sup|a|$ より大きくなりうる（問~\ref{pr:B_norm}）。定理~\ref{B:thm:L2} の評価に高階のセミノルムが要るのはこのためである。ただし主シンボルの $\sup$ は「コンパクト作用素を法とするノルム」を決める（§6 以降で扱う）。
+\item \emph{パラメトリクスは真の逆ではない。}$b\#a-1\in S^{-\infty}$ は $\Op(b)\Op(a)=1+(\text{平滑化作用素})$ を意味するだけで、$\Op(a)$ が可逆とは限らない。$\R^n$ 上では $S^{-\infty}$ の作用素はコンパクトとは限らない（$x$ について減衰しないので）。閉多様体の上で初めてコンパクトになり、Fredholm 性が従う（§6）。
+\item \emph{ellipticity は一様に。}$\R^n$ 上では、$a$ の逆行列の評価が $x$ について一様であることを要求する。各点で可逆なだけでは $|a^{-1}|$ が $x\to\infty$ で大きくなりうる。
+\item \emph{Gårding の剰余項。}$\Re(\Op(a)u,u)\ge\frac c2\|u\|_{m/2}^2$ だけでは一般に成り立たず、低い次数のノルムの剰余項 $C\|u\|^2_{(m-1)/2}$ が必要である（$\Re a$ が $|\xi|$ の小さいところで負でもよいので）。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§4 の要点}
+\begin{itemize}
+\item $\Op(a)\Op(b)=\Op(a\#b)$、$a\#b\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha a\,D_x^\alpha b$。$\Op(a)^*=\Op(a^*)$、$a^*\sim\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha D_x^\alpha a^\dagger$。剰余は有限個のセミノルムで抑えられる。微分作用素では Leibniz 則そのもの。
+\item 交換子：$[\Op(a),\Op(b)]$ のシンボル $\equiv-i\{a,b\}$（$a$ スカラー）。古典的シンボルは $\#$、$^*$、漸近和で閉じ、主シンボルは積・共役転置。
+\item $L^2$：$\|\Op(a)\|\le C_n\sqrt{NN'}|a|^{(0)}_{K(n)}$。証明は核の評価（$m<-n$）$\to$ $T^*T$ で次数を半分 $\to$ $4-|a|^2=b^2$。
+\item $H^s$：$\Op(a):H^s\to H^{s-m}$、ノルムは $|a|^{(m)}_{2K(n)+n+1+\lceil|s-m|\rceil}$ で抑えられる。擬局所性。
+\item 楕円型 $\Rightarrow$ パラメトリクス $b\sim\sum_jr^{\#j}\#(\psi_Ra^{-1})$、楕円正則性 $\|u\|_s\le C(\|\Op(a)u\|_{s-m}+\|u\|_t)$。古典的なら $b$ も古典的で主シンボルは $a_m^{-1}$。
+\item Gårding：$\Re a\ge c\jp\xi^m$ $\Rightarrow$ $\Re(\Op(a)u,u)\ge\frac c2\|u\|^2_{m/2}-C\|u\|^2_{(m-1)/2}$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§4 の問題}
+\begin{probl}{★基本}{B_leib}
+$P=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$、$Q=\sum_{|\beta|\le l}b_\beta(x)D^\beta$ を $C^\infty_b$ 係数の（行列値の）微分作用素とし、全シンボルを $p(x,\xi)=\sum_\alpha a_\alpha(x)\xi^\alpha$、$q(x,\xi)=\sum_\beta b_\beta(x)\xi^\beta$ とする。
+(a) Leibniz 則 $D^\alpha(fu)=\sum_{\gamma\le\alpha}\binom\alpha\gamma(D^\gamma f)(D^{\alpha-\gamma}u)$ を使って、$PQ$ の全シンボルが $\sum_\gamma\frac1{\gamma!}\partial_\xi^\gamma p\,D_x^\gamma q$ であることを直接示せ。
+(b) $u,v\in\Sch$ について $(Pu,v)=(u,P^*v)$ となる微分作用素は $P^*v=\sum_\alpha D^\alpha(a_\alpha^\dagger v)$ であることを示し、その全シンボルが $\sum_\gamma\frac1{\gamma!}\partial_\xi^\gamma D_x^\gamma p^\dagger$ であることを確かめよ。
+(c) (a)(b) が定理~\ref{B:thm:comp}(d)・定理~\ref{B:thm:adj}(b) と一致すること、主シンボルについては基礎4 命題 3.4(2)・命題 3.6 と一致することを確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{B_expo}
+$\zeta\in\R^n$ とし、$e_\zeta(x):=e^{ix\cdot\zeta}$ とおく（$e_\zeta\in S^0$）。$g=g(\xi)\in S^m$ は $x$ によらないとする。
+(a) $u\in\Sch$ について $\Op(g)(e_\zeta u)=e_\zeta\Op(g(\cdot+\zeta))u$ を示し、$g\#e_\zeta(x,\xi)=e^{ix\cdot\zeta}g(\xi+\zeta)$ を導け。また $e_\zeta\#g=e_\zeta g$ を示せ。
+(b) 漸近展開 $\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha g\,D_x^\alpha e_\zeta$ は $g(\xi+\zeta)$ の $\xi$ のまわりの Taylor 級数に $e_\zeta$ を掛けたものであることを確かめ、剰余 $r_N$ が $|r_N(x,\xi)|\le C_N|\zeta|^N\jp\zeta^{|m-N|}\jp\xi^{m-N}$ をみたすことを示せ。
+(c) 交換子 $[\Op(g),e_\zeta]$ のシンボルを求め、系~\ref{B:cor:comm} の $-i\{g,e_\zeta\}$ と $S^{m-2}$ を法として一致することを確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{B_norm}
+$n=1$ とする。$g_1\in C^\infty_c(\R)$ を $0\le g_1\le1$、$\supp g_1\subset(-\frac14,\frac34)$、$[0,\frac12]$ で $g_1=1$ となるようにとり、$a(x,\xi):=g_1(\xi)+e^{ix}g_1(\xi+1)$ とおく。
+(a) $a\in S^0$ で $\sup|a|=1$ を示せ。
+(b) $h\in C^\infty_c(\R)$、$h\ne0$、$\supp h\subset[0,\frac12]$ とし、$\hat u(\xi)=h(\xi)+h(\xi+1)$ となる $u\in\Sch$ をとる。$\Op(a)u=2\mathcal F^{-1}h$ を示し、$\|\Op(a)u\|_{L^2}=\sqrt2\|u\|_{L^2}$ を導け。したがって $\|\Op(a)\|_{L^2\to L^2}\ge\sqrt2>\sup|a|$。
+(c) $c(x,\xi)=e^{ix}g(\xi)$（$g\in S^m$）について、$c^*(x,\xi)=e^{-ix}\overline{g(\xi-1)}$ を、定理~\ref{B:thm:adj}(a) の等式を直接確かめることと、漸近展開を足し上げることの両方で示せ。
+\end{probl}

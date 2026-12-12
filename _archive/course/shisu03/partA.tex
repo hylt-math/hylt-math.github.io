@@ -1,0 +1,776 @@
+%==================================================
+% 指数定理 第3巻　担当 A：§1〜§2
+%==================================================
+\providecommand{\Szego}{Szeg{\Lat ő}}% ő は本文フォントにないので \Cech と同じく DejaVu Serif で組む
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{動機と地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 楕円型の微分作用素の逆（あるいは平滑化作用素を法とした逆）は、一般に微分作用素にならない。$1+\sum_jD_j^2$ の逆は Fourier 側で $\jp\xi^{-2}$ を掛ける作用素で、その積分核は対角線の上で特異になり、台を広げる。
+\item 擬微分作用素 $\Op(a)u(x)=\int e^{ix\cdot\xi}a(x,\xi)\hat u(\xi)\,\dslash\xi$ は、シンボル $a(x,\xi)$ の「掛け算」を Fourier 側で行う作用素である。微分作用素との合成は、シンボルの積に Leibniz 則の補正を加えた有限和で正確に書ける（補題~\ref{A:lem:leibniz}）。一般の合成ではこれが漸近展開になり、それで逆を作る。
+\item 円周の \Szego{} 射影 $\Pi_+$ は 0 階の擬微分作用素で、Toeplitz 作用素の指数は擬微分作用素の指数の最も簡単な例である。楕円型擬微分作用素の指数は主シンボルのホモトピー類だけで決まる（§7）。
+\item §2 はこの巻の解析の土台である。$\R^n$ 上の Fourier 変換、Schwartz 空間 $\Sch$ と緩増加超関数 $\Sch'$、実数 $s$ の Sobolev 空間 $H^s(\R^n)$ を、引用を最小限にして証明する。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{基礎4 で示したことと、足りなかったこと}\label{A:ss:kiso4}
+基礎4 §4 では、閉多様体 $M$ 上の $k$ 階の楕円型微分作用素 $P:\Gamma(E)\to\Gamma(F)$ について、楕円評価
+\[
+\|u\|_{s+k}\le C\bigl(\|Pu\|_s+\|u\|_s\bigr)
+\]
+（基礎4 定理 4.14）と楕円正則性（基礎4 定理 4.15）を、「係数の凍結・1 の分割・低階の項の吸収」の 3 段階で示した。細部は基礎4 付録 A（定理 A.3、補題 A.4〜A.10）にある。§5 ではこの評価と Rellich の補題から $P$ の Fredholm 性を導き（基礎4 定理 5.13）、指数が低階の項によらず、主シンボルの楕円性を保つ連続変形で変わらないことを示した（基礎4 系 5.14(c)(d)）。
+
+この方法は評価を与えるが、逆作用素を与えない。逆作用素がどんな形をしているかを、最も簡単な例で見る。$\R^n$ 上の
+\[
+P=1+\sum_{j=1}^nD_j^2=1-\sum_{j=1}^n\partial_j^2\qquad(D_j=-i\partial_j)
+\]
+を考える。§2 の Fourier 変換 $\hat u(\xi)=\int e^{-ix\cdot\xi}u(x)\,\dd x$ では $\widehat{D_ju}=\xi_j\hat u$ なので、$\widehat{Pu}=\jp\xi^2\hat u$（$\jp\xi=(1+|\xi|^2)^{1/2}$）である。したがって $Pu=f$ の解は
+\begin{equation}\label{A:eq:resolvent}
+u(x)=\int e^{ix\cdot\xi}\jp\xi^{-2}\hat f(\xi)\,\dslash\xi,\qquad\dslash\xi=(2\pi)^{-n}\dd\xi
+\end{equation}
+で、$P^{-1}$ は Fourier 側で $\jp\xi^{-2}$ を掛ける作用素（Fourier 乗数）である。これは微分作用素ではない。実際 $n=1$ では
+\[
+P^{-1}f(x)=\frac12\int_{\R}e^{-|x-y|}f(y)\,\dd y
+\]
+となり（問~\ref{pr:A_resolv}）、$f\ge0$、$f\not\equiv0$ なら $P^{-1}f$ はいたるところ正である。微分作用素は台を広げない（$\supp Qf\subset\supp f$）ので、$P^{-1}$ は微分作用素ではありえない。一方、核 $\frac12e^{-|x-y|}$ は対角線 $x=y$ の外では滑らかで、$|x-y|\to\infty$ で急減少する。擬微分作用素の核はいつもこの性質をもつ（§3）。% REF-B: B:prop:kernel
+
+変数係数の楕円型作用素 $P=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha$ では、逆は Fourier 乗数ですらない。そこで $x$ にも依存する「掛け算」を許す。$a(x,\xi)$ に対し
+\begin{equation}\label{A:eq:Op}
+\Op(a)u(x):=\int e^{ix\cdot\xi}a(x,\xi)\hat u(\xi)\,\dslash\xi
+\end{equation}
+とおく（左量子化）。Fourier の反転公式（§2 の定理~\ref{A:thm:fourier}）により $D^\alpha u(x)=\int e^{ix\cdot\xi}\xi^\alpha\hat u(\xi)\,\dslash\xi$ なので、
+\[
+P=\Op(p),\qquad p(x,\xi):=\sum_{|\alpha|\le k}a_\alpha(x)\xi^\alpha
+\]
+である。$p$ を $P$ の全シンボル、最高次の部分 $p_k(x,\xi)=\sum_{|\alpha|=k}a_\alpha(x)\xi^\alpha$ を主シンボルという（基礎4 定義 3.3 と同じ規約。$\sigma(\partial_j)=i\xi_j$）。
+
+微分作用素と $\Op(q)$ の合成は、次の Leibniz 則で正確に計算できる。
+
+\begin{lem}[微分作用素との合成]\label{A:lem:leibniz}
+\tP $P=\sum_{|\beta|\le k}a_\beta(x)D^\beta$（$a_\beta\in\Cinf(\R^n)$）、$p(x,\xi)=\sum_\beta a_\beta(x)\xi^\beta$ とする。$q\in\Cinf(\R^n\times\R^n)$ が、各 $\gamma$ について定数 $C_\gamma$、$M$ をもち $|\partial_x^\gamma q(x,\xi)|\le C_\gamma\jp\xi^M$（$x$ について一様）をみたすとする。このとき $u\in\Sch(\R^n)$ について $\Op(q)u\in\Cinf(\R^n)$ で、
+\begin{equation}\label{A:eq:leibniz}
+P\,\Op(q)u=\Op(r)u,\qquad r(x,\xi)=\sum_{|\alpha|\le k}\frac1{\alpha!}\,\partial_\xi^\alpha p(x,\xi)\,D_x^\alpha q(x,\xi).
+\end{equation}
+\end{lem}
+\begin{proof}
+$u\in\Sch$ なら $\hat u\in\Sch$（§2 の命題~\ref{A:prop:FS}）なので、$|\partial_x^\gamma(e^{ix\cdot\xi}q(x,\xi))\hat u(\xi)|$ は Leibniz 則により $C\jp\xi^{M+|\gamma|}|\hat u(\xi)|$ で抑えられ、これは $x$ によらない可積分関数である。積分記号下の微分（§2 冒頭の (L3)）により $\Op(q)u$ は滑らかで、$D^\beta$ を積分の中に入れてよい。$D_j(e^{ix\cdot\xi}v)=e^{ix\cdot\xi}(\xi_j+D_j)v$ を繰り返して
+\[
+D^\beta\bigl(e^{ix\cdot\xi}q\bigr)=e^{ix\cdot\xi}(\xi+D_x)^\beta q=e^{ix\cdot\xi}\sum_{\alpha\le\beta}\binom\beta\alpha\xi^{\beta-\alpha}D_x^\alpha q .
+\]
+ここで $(\xi+D_x)^\beta=\prod_j(\xi_j+D_j)^{\beta_j}$ で、$\xi_j$ と $D_l$ は可換なので二項展開できる。$\alpha\le\beta$ のとき $\frac1{\alpha!}\partial_\xi^\alpha\xi^\beta=\frac{\beta!}{\alpha!(\beta-\alpha)!}\xi^{\beta-\alpha}=\binom\beta\alpha\xi^{\beta-\alpha}$、$\alpha\not\le\beta$ なら $\partial_\xi^\alpha\xi^\beta=0$ なので、$a_\beta(x)$ を掛けて $\beta$ について和をとると \eqref{A:eq:leibniz} の $r$ が出る。
+\end{proof}
+
+とくに $q$ も微分作用素の全シンボルなら、\eqref{A:eq:leibniz} は微分作用素の合成の Leibniz 則そのものである。§4 の合成定理 % REF-B: B:thm:comp
+は、$p$ が多項式でない一般のシンボルのとき、有限和 \eqref{A:eq:leibniz} が漸近展開 $\sum_\alpha\frac1{\alpha!}\partial_\xi^\alpha p\,D_x^\alpha q$ に置き換わることを示す。
+
+\paragraph{逆を作る考え方。}$P$ が楕円型なら、$|\xi|$ が大きいところで $p_k(x,\xi)$ は可逆で $|p_k^{-1}|\le C\jp\xi^{-k}$ である。$\chi(\xi)$ を $|\xi|\le R$ で $0$、$|\xi|\ge2R$ で $1$ の滑らかな関数として $q_0:=\chi\,p_k^{-1}$ とおくと、\eqref{A:eq:leibniz} の $\alpha=0$ の項は $p\,q_0=1+(p-p_k)q_0$（$|\xi|\ge2R$）で、$(p-p_k)q_0$ は $\xi$ について $-1$ 次の大きさである。$\alpha\ne0$ の項 $\partial_\xi^\alpha p\,D_x^\alpha q_0$ も $k-|\alpha|-k\le-1$ 次の大きさである。したがって
+\[
+P\,\Op(q_0)=I-\Op(r_1),\qquad r_1\ \text{は $-1$ 次}
+\]
+となる。$q_1:=q_0r_1$ を加えると誤差は $-2$ 次になり、これを繰り返して得られる $q\sim q_0+q_1+q_2+\cdots$（§3 の漸近和）% REF-B: B:prop:borel
+について $P\,\Op(q)-I$ は「$-\infty$ 次」、すなわち平滑化作用素になる。これがパラメトリクスで、§4（$\R^n$ 上）% REF-B: B:prop:elliptic-param
+と §6（閉多様体上）% REF-D: D:thm:param
+で正確に構成する。こうして作った逆は、§4 の $H^s$ 有界性 % REF-B: B:cor:Hs
+と合わせて、基礎4 §4 の楕円評価・楕円正則性の別証明を与える（§6）。
+
+\subsection{\texorpdfstring{\Szego{}}{Szegő} 射影と Toeplitz 作用素}\label{A:ss:szego}
+$S^1=\R/2\pi\Z$ 上の関数 $u$ の Fourier 係数を $\hat u(k)=(2\pi)^{-1}\int_0^{2\pi}u(\theta)e^{-ik\theta}\,\dd\theta$（$k\in\Z$）とする（基礎4 §2.1 の $n=1$ の場合）。基礎4 §5.4 の Hardy 空間への直交射影を、この巻では $\Pi_+$ と書く：
+\[
+\Pi_+u(\theta)=\sum_{k\ge0}\hat u(k)e^{ik\theta}.
+\]
+滑らかな関数 $h:\R\to[0,1]$ を、$\xi\ge-\frac13$ で $h(\xi)=1$、$\xi\le-\frac23$ で $h(\xi)=0$ となるようにとる。$h(k)$ は $k\ge0$ で $1$、$k\le-1$ で $0$ なので
+\[
+\Pi_+u(\theta)=\sum_{k\in\Z}e^{ik\theta}h(k)\hat u(k)
+\]
+で、これは \eqref{A:eq:Op} の積分を Fourier 級数に置き換えたもので、シンボルが $h(\xi)$ の作用素である。$h$ は $|\xi|\ge1$ で $0$ 次斉次（$\xi\ge1$ で $1$、$\xi\le-1$ で $0$）であり、どの導関数もコンパクト台なので $|\partial_\xi^\alpha h(\xi)|\le C_\alpha\jp\xi^{-\alpha}$ をみたす。§3 の言葉では $h$ は 0 階の古典的シンボルで、§7 で $\Pi_+$ が $S^1$ 上の 0 階の古典的擬微分作用素であり、主シンボルが
+\[
+\sigma_0(\Pi_+)(\theta,\xi)=\begin{cases}1&(\xi>0)\\0&(\xi<0)\end{cases}
+\]
+であることを示す。% REF-D: D:ex:toeplitz
+
+滑らかな $f:S^1\to\C$ に対し、Toeplitz 作用素 $T_f=\Pi_+f\Pi_+$（Hardy 空間 $\Pi_+L^2(S^1)$ の上の作用素）は、基礎4 定理 5.12 により $f$ がどこでも $0$ でなければ Fredholm で $\ind T_f=-\wind f$ である。その証明の要は「$T_fT_g-T_{fg}$ がコンパクト」（基礎4 補題 5.11）だった。擬微分作用素の言葉では、これは次のように読める。
+\begin{itemize}
+\item 交換子 $[\Pi_+,f]$ は $0+0-1=-1$ 階の擬微分作用素である（§4 の交換子の主張）。% REF-B: B:thm:comp
+\item 負の階数の擬微分作用素は閉多様体上で $L^2\to L^2$ のコンパクト作用素である（§5）。% REF-C: C:thm:bddM
+\item $T_fT_g-T_{fg}=-\Pi_+f(1-\Pi_+)g\Pi_+=-[\Pi_+,f]\,(1-\Pi_+)g\Pi_+$（$\Pi_+(1-\Pi_+)=0$ を使った） はしたがってコンパクトである。
+\end{itemize}
+さらに $L^2(S^1)$ 全体の上の作用素
+\[
+P_f:=\Pi_+f\Pi_++(1-\Pi_+)
+\]
+を考える。$u=u_++u_-$（$u_+=\Pi_+u$、$u_-=(1-\Pi_+)u$）と分けると $P_fu=T_fu_++u_-$ なので、$P_f=T_f\oplus\id$ で $\ind P_f=\ind T_f=-\wind f$ である。$P_f$ は 0 階の楕円型擬微分作用素で、主シンボルは $\xi>0$ で $f(\theta)$、$\xi<0$ で $1$ になる（§7）。余接球面束 $S^*S^1=S^1\times\{\pm1\}$ は 2 つの円周の非交和で、シンボルはその上の $0$ にならない関数の組 $(f,1)$ である。指数はこの組のホモトピー類、すなわち回転数の組で決まる。
+
+\subsection{指数とシンボルのホモトピー}\label{A:ss:htpy}
+基礎4 系 5.14 は、微分作用素の指数が主シンボルの「楕円性を保つ連続変形による類」で決まることを示した。しかし微分作用素の範囲では、変形の途中も $\xi$ の多項式でなければならない。この制約を外すには擬微分作用素が要る。理由は 3 つある。
+\begin{enumerate}[label=(\roman*)]
+\item 楕円型のシンボルのホモトピーは、途中で $\xi$ の多項式でなくなるのが普通である。§\ref{A:ss:szego} の $P_f$ のシンボルはそもそも多項式ではない。
+\item 階数の異なる作用素を比べるには、$|\xi|^{-m}$ を主シンボルにもつ作用素 $\Lambda_{-m}$ を掛けて 0 階にそろえる（§7 の階数の引き下げ）。% REF-D: D:prop:orderred
+たとえば Dirac 型作用素 $D$ の主シンボル $ic(\xi)$（指数定理1 命題 3.16(a)）は、$D\Lambda_{-1}$ では $ic(\xi)/|\xi|$ になる。
+\item 指数定理1 定理 7.6 で【文献】として引用した「指数はシンボル類 $[\pi^*E,\pi^*F,\sigma]\in\Kc(T^*M)$ だけで決まり、$\Kc(T^*M)$ のすべての元が楕円型作用素のシンボル類として現れる」という主張の後半は、微分作用素では成り立たない。差の三つ組 $[E_0,E_1,\sigma]$（指数定理2 定義 3.23、定理 3.25）の任意の $\sigma$ を量子化するには、任意の斉次シンボルを主シンボルにもつ作用素が要る（§5 の完全列）。% REF-C: C:thm:symbexact
+\end{enumerate}
+この巻の結論（§7）は次の形である。% REF-D: D:thm:htpy, D:cor:indsym
+楕円型 $A\in\Psi^m_{\mathrm{cl}}(M;E,F)$ の指数は、余接球面束 $S^*M$ 上の可逆な束写像 $\sigma_m(A)|_{S^*M}:\pi^*E\to\pi^*F$ の、可逆性を保つホモトピー類だけで決まる。指数定理4 はこれを $\Kc(T^*M)$ 上の準同型 $\inda$ に延ばし、位相的指数と比べる。
+
+\Needspace*{10\baselineskip}
+\subsection{巻の地図}\label{A:ss:map}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,thick,align=center,font=\small,inner sep=4pt,minimum width=3.3cm,minimum height=1.05cm,fill=white},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box,draw=blue!60!black] (S2) at (0,0) {§2 Fourier 解析\\$\Sch$、$\Sch'$、$H^s(\R^n)$};
+\node[box,draw=blue!60!black] (S3) at (4.6,0) {§3 シンボル $S^m$\\振動積分・振幅};
+\node[box,draw=blue!60!black] (S4) at (9.2,0) {§4 記号計算\\合成・随伴・$L^2$ 有界性};
+\node[box,draw=red!60!black] (S5) at (9.2,-2.4) {§5 多様体上の $\Psi^m$\\座標変換・主シンボル};
+\node[box,draw=red!60!black] (S6) at (4.6,-2.4) {§6 パラメトリクス\\Fredholm 性};
+\node[box,draw=red!60!black] (S7) at (0,-2.4) {§7 指数とシンボル\\ホモトピー不変性};
+\node[box,draw=gray!60!black] (I4) at (0,-4.8) {指数定理4\\$K$ 理論による証明};
+\node[box,draw=gray!60!black] (I5) at (4.6,-4.8) {指数定理5\\族の指数};
+\node[box,draw=gray!60!black] (I7) at (9.2,-4.8) {指数定理7\\b 計算};
+\draw[arr] (S2) -- (S3);
+\draw[arr] (S3) -- (S4);
+\draw[arr] (S4) -- (S5);
+\draw[arr] (S5) -- (S6);
+\draw[arr] (S6) -- (S7);
+\draw[arr] (S7) -- (I4);
+\draw[arr] (S6) -- (I5);
+\draw[arr] (S5) -- (I7);
+\end{tikzpicture}
+\caption{この巻の地図。青は $\R^n$ 上の道具（§2〜§4）、赤は閉多様体上の理論（§5〜§7）、灰色はこの巻を使う後の巻。§5 の Sobolev 空間は §2 の結果（Rellich の補題、トーラスとの比較）を直接使う。}
+\label{A:fig:map}
+\end{figure}
+
+各節の役割は次のとおりである。
+\begin{itemize}
+\item §2：$\R^n$ 上の Fourier 変換（反転公式、Plancherel）、$\Sch$ と $\Sch'$、実数 $s$ の Sobolev 空間とその性質（双対性、掛け算、埋め込み、Rellich、補間、トーラスとの比較）。
+\item §3：シンボル類 $S^m$、漸近和、$\Op(a)$ の定義と $\Sch$・$\Sch'$ 上の連続性、振動積分、振幅の作用素の簡約、Schwartz 核と擬局所性。
+\item §4：合成・随伴の記号計算、$L^2$ 有界性（定数のシンボルのセミノルムへの依存を含む）と $H^s$ 有界性、$\R^n$ 上のパラメトリクス。
+\item §5：座標変換、閉多様体上の $\Psi^m(M;E,F)$ と $\Psi^m_{\mathrm{cl}}$、主シンボルの完全列（量子化）、$H^s(M;E)$、有界性とコンパクト性。
+\item §6：楕円型作用素のパラメトリクス、楕円正則性、Fredholm 性、指数の基本性質。
+\item §7：指数のホモトピー不変性、階数の引き下げ、指数がシンボルのホモトピー類で決まること、例（Toeplitz、Dirac 型）。
+\end{itemize}
+
+\paragraph{後の巻で使う形。}
+\begin{itemize}
+\item 指数定理4（$K$ 理論による証明）：$\Psi^m_{\mathrm{cl}}(M;E,F)$ と主シンボル $\sigma_m$（§5）、量子化（§5 の完全列）、楕円型の Fredholm 性と指数の性質（§6）、指数が主シンボルのホモトピー類で決まること・階数の引き下げ（§7）。
+\item 指数定理5（族）：シンボルが連続なパラメータに依存すれば作用素ノルムで連続、という形の評価（§4 の $L^2$ 有界性の定数、§5 の作用素ノルムの評価）。% REF-B: B:thm:L2 ; REF-C: C:prop:normdep
+\item 指数定理7（b 計算）：シンボル類、振動積分、漸近和、Schwartz 核の特異台、合成公式の証明の型（§3・§4）。
+\end{itemize}
+
+\subsection*{§1 のつまずきやすい点}
+\begin{itemize}
+\item \emph{全シンボルと主シンボル。}$D_j=-i\partial_j$ の規約で、微分作用素 $\sum a_\alpha D^\alpha$ の全シンボルは $\sum a_\alpha\xi^\alpha$ である。$\partial_j=iD_j$ のシンボルは $i\xi_j$ で、Laplacian $-\sum\partial_j^2$ のシンボルは $|\xi|^2$（正）になる。$\Op$ は「左量子化」で、係数 $a(x,\xi)$ を微分の左に置く順序に対応する。
+\item \emph{擬微分作用素は台を広げる。}微分作用素と違い、$\Op(a)$ は $\supp u$ の外にも値をもつ（$P^{-1}$ の例）。保たれるのは「滑らかでない場所」で、これが §3 の擬局所性である。% REF-B: B:prop:kernel
+\item \emph{$\R$ 上と $S^1$ 上の $\Pi_+$。}$\R$ 上で $\xi>0$ に制限する乗数のシンボル $1_{\xi>0}$ は $\xi=0$ で滑らかでないので $S^0$ に入らない。$S^1$ では $\xi$ は整数しかとらないので、$\xi=0$ の近くを滑らかに直した $h$ で同じ作用素が書ける。
+\end{itemize}
+
+\subsection*{§1 の問題}
+\begin{probl}{★基本}{A_resolv}
+$n=1$ とし、$P=1+D^2=1-\frac{\dd^2}{\dd x^2}$ とする。
+(a) $\displaystyle\int_\R e^{-ix\xi}e^{-|x|}\,\dd x=\frac2{1+\xi^2}$ を示せ。
+(b) $f\in\Cinf_c(\R)$ に対し $u(x):=\frac12\int_\R e^{-|x-y|}f(y)\,\dd y$ とおく。$u$ が $C^2$ 級で $u-u''=f$ をみたすことを、積分を $y<x$ と $y>x$ に分けて直接確かめよ。
+(c) $u\in\Sch(\R)$ を示せ。さらに §2 の補題~\ref{A:lem:Fdiff} と定理~\ref{A:thm:fourier} から $\hat u=\jp\xi^{-2}\hat f$ を導き、$u$ が \eqref{A:eq:resolvent} の右辺に一致することを確かめよ。これは (a) と、Fubini の定理による $\widehat{g*f}=\hat g\hat f$（$g=\frac12e^{-|x|}$）とも合う。\hint{$\supp f$ の外では $u$ は $e^{\pm x}$ の定数倍。$u''=u-f$ を繰り返し使う}
+(d) $f\ge0$、$f\not\equiv0$ なら、すべての $x$ で $u(x)>0$ であることを示せ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{\texorpdfstring{$\R^n$}{Rⁿ} 上の Fourier 解析と Sobolev 空間}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Fourier 変換 $\hat u(\xi)=\int e^{-ix\cdot\xi}u(x)\,\dd x$ は Schwartz 空間 $\Sch$ の連続な全単射で、逆は $\int e^{ix\cdot\xi}\hat u(\xi)\,\dslash\xi$（定理~\ref{A:thm:fourier}）。$L^2$ へはユニタリ（$(2\pi)^{-n/2}$ 倍で）に延びる（定理~\ref{A:thm:plancherel}）。微分は Fourier 側で $\xi^\alpha$ の掛け算になる。
+\item 緩増加超関数 $\Sch'$ は $\Sch$ 上の連続線形汎関数で、微分・掛け算・Fourier 変換は双対で定義する（定義~\ref{A:def:tempered}）。この巻で使う超関数の理論はこれだけである。
+\item 実数 $s$ の Sobolev 空間 $H^s(\R^n)$ は「$\jp\xi^s\hat u\in L^2$」で定義し、$u\mapsto\jp\xi^s\hat u$ で $L^2$ と同型な Hilbert 空間になる（定義~\ref{A:def:sobolev}）。Peetre の不等式（補題~\ref{A:lem:peetre}）は、Fourier 側の畳み込みで重み $\jp\xi^s$ を動かすための道具である。
+\item $H^{-s}$ は $H^s$ の双対、$\Sch$ の関数の掛け算は $H^s$ 上有界、$s>k+n/2$ なら $H^s\subset C^k_b$、台をコンパクト集合 $K$ に固定すれば $s>t$ で $H^s\to H^t$ はコンパクト（Rellich）。台が $(-\pi,\pi)^n$ の中にある関数では、$H^s(\R^n)$ のノルムと基礎4 のトーラスのノルムは同値である（命題~\ref{A:prop:fourierseries}）。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{記号と引用する事実}\label{A:ss:cite}
+\paragraph{記号。}$x\cdot\xi=\sum_jx_j\xi_j$、$|x|^2=\sum_jx_j^2$ は $\R^n$ の標準内積とその長さで、ここでの添字は番号として使い、和は明記する（基礎4 §2.1 と同じ）。多重指数 $\alpha=(\alpha_1,\dots,\alpha_n)\in\Z_{\ge0}^n$ について $|\alpha|=\sum_j\alpha_j$、$\alpha!=\prod_j\alpha_j!$、$x^\alpha=\prod_jx_j^{\alpha_j}$、$\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}$、$D^\alpha=D_1^{\alpha_1}\cdots D_n^{\alpha_n}$（$D_j=-i\partial_j$）、$\beta\le\alpha\iff$ すべての $j$ で $\beta_j\le\alpha_j$、$\binom\alpha\beta=\prod_j\binom{\alpha_j}{\beta_j}$ と書く。Leibniz 則は $\partial^\alpha(fg)=\sum_{\beta\le\alpha}\binom\alpha\beta\partial^\beta f\,\partial^{\alpha-\beta}g$。さらに
+\[
+\jp x:=(1+|x|^2)^{1/2},\qquad\dslash\xi:=(2\pi)^{-n}\dd\xi .
+\]
+$\R^n$ 上の関数の空間 $L^p$、$\Sch$ などは、とくに断らなければ複素数値で、$\C^r$ 値のものは成分ごとに考える。
+
+\paragraph{引用する事実。}次の事実は証明せずに使う\tC。出典は Folland『Real Analysis』の\mbox{第2章}（(L1)〜(L3)、(L6)）、\mbox{第6章}（(L4)）、\mbox{第8章}（(L5)）である。
+\begin{itemize}[leftmargin=2.6em]
+\item[(L1)] 単調収束定理と優収束定理。
+\item[(L2)] Fubini--Tonelli の定理。
+\item[(L3)] 積分記号下の微分：$f(x,t)$ が $x$ について可積分、$t$ について $C^1$ 級で、$t$ の近傍で一様に $|\partial_tf(x,t)|\le g(x)$（$g$ は可積分）なら、$\int f(x,t)\,\dd x$ は $t$ について $C^1$ 級で、微分は積分の中に入る。連続性についても同様（優収束定理）。
+\item[(L4)] $L^p$（$1\le p\le\infty$）の完備性と、$L^p$ で収束する列が a.e. 収束する部分列をもつこと（$1\le p<\infty$）。Hölder と Minkowski の不等式。
+\item[(L5)] $\Cinf_c(\R^n)$ は $L^p(\R^n)$（$1\le p<\infty$）で稠密。
+\item[(L6)] アフィン変換 $x\mapsto Ax+b$（$A$ は可逆な行列）による変数変換：$\int f(Ax+b)\,\dd x=|\det A|^{-1}\int f(y)\,\dd y$。
+\end{itemize}
+関数解析は Hilbert 空間の初歩（Riesz の表現定理を含む）と、基礎4 §5.1 の (F1)〜(F4)、基礎4 定義 2.10（コンパクト作用素）を使う\tC。とくに「有限階数の有界作用素のノルム極限はコンパクト」（基礎4 の (F3)）を §\ref{A:ss:rellich} で使う。1 の分割は基礎1 定理 2.29 を使う。
+
+\begin{lem}[$\jp x$ の基本性質]\label{A:lem:jpint}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $|x^\alpha|\le\jp x^{|\alpha|}$。整数 $k\ge0$ について $\jp x^{2k}=\sum_{|\alpha|\le k}c_{k,\alpha}x^{2\alpha}$、$c_{k,\alpha}=\dfrac{k!}{(k-|\alpha|)!\,\alpha!}$ は正の整数。
+\item $t\in\R$ について $\displaystyle\int_{\R^n}\jp x^{-2t}\,\dd x<\infty\iff t>\frac n2$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $|x_j|\le\jp x$ を掛け合わせる。$\jp x^{2k}=(1+x_1^2+\dots+x_n^2)^k$ を多項定理で展開すると、$x^{2\alpha}$（$|\alpha|\le k$）の係数が $c_{k,\alpha}$ である。
+
+(b) $|x|_\infty:=\max_j|x_j|$ とおき、$N\ge1$ について $A_N:=\{x:N-1\le|x|_\infty<N\}$ とする。$A_N$ の体積は $V_N=(2N)^n-(2N-2)^n$ で、平均値の定理により $2n(2N-2)^{n-1}\le V_N\le2n(2N)^{n-1}$。$A_N$ 上で $|x|_\infty\le|x|\le\sqrt n|x|_\infty$ だから、$N\ge2$ なら $\frac N2\le N-1\le|x|<\sqrt nN$ である。$t\ge0$ のとき、$A_N$（$N\ge2$）の上で
+\[
+(1+nN^2)^{-t}\le\jp x^{-2t}\le(1+N^2/4)^{-t}\le(N/2)^{-2t},
+\]
+$(1+nN^2)^{-t}\ge(2nN^2)^{-t}$ である。単調収束定理により $\int\jp x^{-2t}\dd x=\sum_N\int_{A_N}\jp x^{-2t}\dd x$ で、各項は $N\ge2$ で $N^{n-1}N^{-2t}$ の正の定数倍で上下から挟まれる。したがって積分は $\sum_NN^{n-1-2t}$ と同時に収束し、それは $2t-n+1>1$、すなわち $t>n/2$ と同値である。$t<0$ では被積分関数が $1$ 以上なので発散し、$t>n/2$ とはならないので主張と合う。
+\end{proof}
+
+\subsection{Schwartz 空間}\label{A:ss:schwartz}
+\begin{defn}[Schwartz 空間]\label{A:def:schwartz}
+整数 $N\ge0$ と $u\in\Cinf(\R^n)$ について
+\[
+p_N(u):=\max_{|\beta|\le N}\,\sup_{x\in\R^n}\jp x^N|\partial^\beta u(x)|\ \in[0,\infty]
+\]
+とおく。すべての $N$ で $p_N(u)<\infty$ となる $u$ 全体を $\Sch=\Sch(\R^n)$（Schwartz 空間）といい、$p_N$ をそのセミノルムという。$p_0\le p_1\le p_2\le\cdots$ である。
+\begin{enumerate}[label=(\alph*)]
+\item 列 $u_j\in\Sch$ が $u\in\Sch$ に \emph{$\Sch$ で収束する}とは、すべての $N$ で $p_N(u_j-u)\to0$ となることをいう。
+\item 線形写像 $T:\Sch\to\Sch$ が\emph{連続}とは、すべての $N$ に対し $M$ と $C$ があって $p_N(Tu)\le Cp_M(u)$（$u\in\Sch$）となることをいう。ノルム空間 $X$ への線形写像 $T:\Sch\to X$ が連続とは、$M$ と $C$ があって $\|Tu\|_X\le Cp_M(u)$ となることをいう。
+\end{enumerate}
+\end{defn}
+$\sup|x^\alpha\partial^\beta u|$（$|\alpha|,|\beta|\le N$）を使う定義もよく使われるが、補題~\ref{A:lem:jpint}(a) により $|x^\alpha|\le\jp x^N$、$\jp x^N\le\jp x^{2\lceil N/2\rceil}=\sum c\,x^{2\alpha}$（$|2\alpha|\le N+1$）なので、二つのセミノルムの族は互いに抑えあい、収束・連続の概念は同じである。$\Sch$ はセミノルムの族で距離づけられる位相ベクトル空間で、(b) はその位相での連続性と同値だが、この巻では評価の形 (b) だけを使う。$\Sch$ 上の線形汎関数については、連続性は点列連続性と同値である。
+
+\begin{lem}\label{A:lem:seqcont}
+\tP 線形写像 $\ell:\Sch\to\C$ について、次は同値である。(i) $M$、$C$ があって $|\ell(u)|\le Cp_M(u)$。(ii) $\Sch$ で $u_j\to0$ ならば $\ell(u_j)\to0$。
+\end{lem}
+\begin{proof}
+(i)$\Rightarrow$(ii) は明らか。(ii) を仮定して (i) が成り立たないとすると、各 $M$ について $|\ell(u_M)|>Mp_M(u_M)$ となる $u_M$ がある。$p_M(u_M)=0$ なら $u_M=0$（$p_0(u)=\sup|u|$）で $\ell(u_M)=0$ となり矛盾するので $p_M(u_M)>0$。$v_M:=u_M/(Mp_M(u_M))$ とおくと $|\ell(v_M)|>1$ で、$M\ge N$ なら $p_N(v_M)\le p_M(v_M)=1/M$。よって $\Sch$ で $v_M\to0$ だが $\ell(v_M)\not\to0$ となり、(ii) に反する。
+\end{proof}
+
+関数 $f\in\Cinf(\R^n)$ が\emph{緩増加}（$f\in\cO_M$ と書く）とは、各 $\beta$ について $C_\beta$、$N_\beta$ があって $|\partial^\beta f(x)|\le C_\beta\jp x^{N_\beta}$ となることをいう。多項式、$\jp x^s$（$s\in\R$）、$\Sch$ の元、有界な導関数をもつ滑らかな関数はどれも緩増加である（$\jp x^s$ については、$\partial^\beta\jp x^s$ が $\jp x^{s-2|\beta|}$ と次数 $|\beta|$ 以下の多項式の積の和になることから）。
+
+\begin{prop}[$\Sch$ の基本性質]\label{A:prop:Sbasic}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $\Cinf_c(\R^n)\subset\Sch$、$e^{-|x|^2/2}\in\Sch$。
+\item $u\in\Sch$ なら $\|u\|_{L^\infty}\le p_0(u)$、$\|u\|_{L^1}\le C_np_{n+1}(u)$、$\|u\|_{L^2}\le C_np_{n}(u)$。とくに $\Sch\subset L^p$（$p=1,2,\infty$）。
+\item $f\in\cO_M$ の掛け算と $\partial^\beta$ は $\Sch\to\Sch$ の連続写像である。
+\item $\chi\in\Cinf_c(\R^n)$ を $|x|\le1$ で $1$ となるようにとり、$\chi_R(x):=\chi(x/R)$ とおく。$u\in\Sch$ なら、$R\to\infty$ で $\Sch$ において $\chi_Ru\to u$。とくに $\Cinf_c$ は $\Sch$ で稠密である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 前半は明らか。$\partial^\beta e^{-|x|^2/2}=q_\beta(x)e^{-|x|^2/2}$（$q_\beta$ は次数 $|\beta|$ の多項式）で、$\jp x^me^{-|x|^2/2}$ はどの $m$ でも有界。
+(b) $|u(x)|\le\jp x^{-n-1}p_{n+1}(u)$ を積分し、補題~\ref{A:lem:jpint}(b)（$t=(n+1)/2$）を使う。$L^2$ も同様（$|u|^2\le\jp x^{-2n}p_n(u)^2$、$t=n$）。
+(c) $|\beta|\le N$ について Leibniz 則から
+\[
+\jp x^N|\partial^\beta(fu)|\le\sum_{\gamma\le\beta}\binom\beta\gamma C_\gamma\jp x^{N+N_\gamma}|\partial^{\beta-\gamma}u|\le C\,p_{N+N'}(u),\qquad N':=\max_{|\gamma|\le N}N_\gamma .
+\]
+$\partial^\beta$ については $p_N(\partial^\beta u)\le p_{N+|\beta|}(u)$。
+(d) $\partial^\gamma\chi_R=R^{-|\gamma|}(\partial^\gamma\chi)(x/R)$ は有界で、$\gamma\ne0$ なら $|x|\ge R$ でしか $0$ にならない。$1-\chi_R$ も $|x|\le R$ で $0$。$|\beta|\le N$ について
+\[
+\partial^\beta\bigl((1-\chi_R)u\bigr)=(1-\chi_R)\partial^\beta u-\sum_{0\ne\gamma\le\beta}\binom\beta\gamma\partial^\gamma\chi_R\,\partial^{\beta-\gamma}u
+\]
+の各項は $|x|\ge R$ でだけ $0$ でなく、そこで $\jp x^N|\partial^\delta u|\le\jp x^{-1}p_{N+1}(u)\le R^{-1}p_{N+1}(u)$。$R\ge1$ なら $|\partial^\gamma\chi_R|\le\sup|\partial^\gamma\chi|$ なので、$p_N((1-\chi_R)u)\le C_{N,\chi}R^{-1}p_{N+1}(u)\to0$。
+\end{proof}
+
+\subsection{Fourier 変換と反転公式}\label{A:ss:fourier}
+$u\in L^1(\R^n)$ の Fourier 変換を
+\[
+\hat u(\xi)=\mathcal Fu(\xi):=\int e^{-ix\cdot\xi}u(x)\,\dd x
+\]
+とし、$v\in L^1$ について $\bar{\mathcal F}v(x):=\int e^{ix\cdot\xi}v(\xi)\,\dslash\xi$ とおく。$\bar{\mathcal F}v(x)=(2\pi)^{-n}\hat v(-x)$ である。優収束定理 (L1) により $\hat u$ は連続で、$|\hat u(\xi)|\le\|u\|_{L^1}$。
+
+\begin{lem}[微分と掛け算の入れ替え]\label{A:lem:Fdiff}
+\tP $u\in\Sch$ なら $\hat u\in\Cinf$ で、すべての $\alpha$、$\beta$ について
+\[
+\partial_\xi^\beta\hat u=\mathcal F\bigl((-ix)^\beta u\bigr),\qquad\xi^\alpha\hat u=\mathcal F(D^\alpha u),\qquad\text{とくに}\quad\xi^\alpha\partial_\xi^\beta\hat u=\mathcal F\bigl(D^\alpha((-ix)^\beta u)\bigr).
+\]
+\end{lem}
+\begin{proof}
+$|\partial_\xi^\beta(e^{-ix\cdot\xi}u(x))|=|x^\beta u(x)|$ は $\xi$ によらない可積分関数（命題~\ref{A:prop:Sbasic}(b)(c)）なので、(L3) により微分は積分の中に入る。次に $\int e^{-ix\cdot\xi}\partial_ju\,\dd x=i\xi_j\hat u(\xi)$ を示す。$x_j$ 以外の変数を止めると、部分積分で
+\[
+\int_{-R}^Re^{-ix\cdot\xi}\partial_ju\,\dd x_j=\Bigl[e^{-ix\cdot\xi}u\Bigr]_{x_j=-R}^{x_j=R}+i\xi_j\int_{-R}^Re^{-ix\cdot\xi}u\,\dd x_j ,
+\]
+$R\to\infty$ で境界項は $0$ に、積分は $\R$ 上の積分に収束する（$u$、$\partial_ju$ は $x_j$ について可積分）。両辺を残りの変数で積分し、Fubini (L2) を使う（$u$、$\partial_ju\in L^1$）。$D_j=-i\partial_j$ なので $\mathcal F(D_ju)=\xi_j\hat u$。繰り返して $\mathcal F(D^\alpha u)=\xi^\alpha\hat u$。最後の式は二つを合わせたもの（$(-ix)^\beta u\in\Sch$）。
+\end{proof}
+
+\begin{prop}\label{A:prop:FS}
+\tP $\mathcal F$ は $\Sch\to\Sch$ の連続線形写像で、$p_N(\hat u)\le C_{N,n}\,p_{2N+n+1}(u)$。
+\end{prop}
+\begin{proof}
+$|\alpha|\le2\lceil N/2\rceil\le N+1$、$|\beta|\le N$ について、補題~\ref{A:lem:Fdiff} と命題~\ref{A:prop:Sbasic}(b) から
+\[
+|\xi^\alpha\partial_\xi^\beta\hat u|\le\|D^\alpha(x^\beta u)\|_{L^1}\le C_np_{n+1}\bigl(D^\alpha(x^\beta u)\bigr).
+\]
+Leibniz 則で $D^\alpha(x^\beta u)$ は $x^{\beta-\gamma}\partial^{\alpha-\gamma}u$（$\gamma\le\alpha$、$\gamma\le\beta$）の定数倍の和なので、$p_{n+1}(D^\alpha(x^\beta u))\le Cp_{2N+n+1}(u)$。$\jp\xi^N\le\jp\xi^{2\lceil N/2\rceil}=\sum_{|\alpha|\le\lceil N/2\rceil}c\,\xi^{2\alpha}$（補題~\ref{A:lem:jpint}(a)）を使えば $\jp\xi^N|\partial^\beta\hat u|\le Cp_{2N+n+1}(u)$。
+\end{proof}
+
+\begin{lem}[Gauss 関数]\label{A:lem:gauss}
+\tP $\varepsilon>0$ について
+\[
+\mathcal F\bigl(e^{-\varepsilon|x|^2/2}\bigr)(\xi)=\Bigl(\frac{2\pi}\varepsilon\Bigr)^{n/2}e^{-|\xi|^2/(2\varepsilon)} .
+\]
+\end{lem}
+\begin{proof}
+(i) $I:=\int_\R e^{-x^2/2}\dd x=\sqrt{2\pi}$。Tonelli (L2) により
+\[
+\frac{I^2}4=\int_0^\infty\!\!\int_0^\infty e^{-(x^2+y^2)/2}\,\dd y\,\dd x .
+\]
+$x>0$ を止めて内側で $y=xt$ と変数変換すると $\int_0^\infty e^{-(x^2+y^2)/2}\dd y=\int_0^\infty xe^{-x^2(1+t^2)/2}\dd t$。Tonelli で積分の順序を入れ替えて
+\[
+\frac{I^2}4=\int_0^\infty\Bigl(\int_0^\infty xe^{-x^2(1+t^2)/2}\dd x\Bigr)\dd t=\int_0^\infty\frac{\dd t}{1+t^2}=\frac\pi2 .
+\]
+(ii) $n=1$、$\varepsilon=1$。$g(\xi):=\int e^{-ix\xi}e^{-x^2/2}\dd x$ とおく。$-ixe^{-x^2/2}=i\,\partial_x(e^{-x^2/2})$ なので、補題~\ref{A:lem:Fdiff} により $g'(\xi)=\mathcal F(i\partial_xe^{-x^2/2})=i\cdot i\xi\,g(\xi)=-\xi g(\xi)$。よって $(e^{\xi^2/2}g)'=0$ で $g(\xi)=g(0)e^{-\xi^2/2}=\sqrt{2\pi}\,e^{-\xi^2/2}$。
+(iii) $n=1$、一般の $\varepsilon$。$x=y/\sqrt\varepsilon$ と変数変換（(L6)）して $\int e^{-ix\xi}e^{-\varepsilon x^2/2}\dd x=\varepsilon^{-1/2}g(\xi/\sqrt\varepsilon)$。
+(iv) 一般の $n$。$e^{-ix\cdot\xi}e^{-\varepsilon|x|^2/2}=\prod_je^{-ix_j\xi_j}e^{-\varepsilon x_j^2/2}$ を Fubini で各変数ごとに積分する。
+\end{proof}
+
+\begin{thm}[Fourier の反転公式]\label{A:thm:fourier}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal F:\Sch\to\Sch$ は連続な線形全単射で、逆写像は $\mathcal F^{-1}=\bar{\mathcal F}$、すなわち
+\[
+u(x)=\int e^{ix\cdot\xi}\hat u(\xi)\,\dslash\xi\qquad(u\in\Sch,\ x\in\R^n).
+\]
+$\mathcal F^{-1}$ も連続で、$\mathcal F\mathcal Fu(x)=(2\pi)^nu(-x)$。
+\item $u,v\in\Sch$ について $\displaystyle\int\hat u\,v\,\dd x=\int u\,\hat v\,\dd x$（積の公式）、$\displaystyle\int u\bar v\,\dd x=\int\hat u\,\overline{\hat v}\,\dslash\xi$（Parseval の等式）。
+\item $u,v\in\Sch$ なら畳み込み $u*v(x):=\int u(x-y)v(y)\,\dd y$ は $\Sch$ に入り、
+\[
+\widehat{u*v}=\hat u\,\hat v,\qquad\widehat{uv}=(2\pi)^{-n}\,\hat u*\hat v .
+\]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(b) の積の公式：$|e^{-ix\cdot\xi}u(x)v(\xi)|=|u(x)||v(\xi)|$ は $\R^n\times\R^n$ で可積分なので、Fubini により $\iint e^{-ix\cdot\xi}u(x)v(\xi)\,\dd x\,\dd\xi$ を二通りに計算する。
+
+(a) $u\in\Sch$、$x\in\R^n$、$\varepsilon>0$ を止め、
+\[
+J_\varepsilon:=\int e^{ix\cdot\xi}e^{-\varepsilon|\xi|^2/2}\hat u(\xi)\,\dslash\xi
+\]
+を二通りに計算する。$\hat u\in\Sch\subset L^1$ なので、優収束定理により $\varepsilon\to0$ で $J_\varepsilon\to\bar{\mathcal F}\hat u(x)$。一方 $|u(y)e^{-\varepsilon|\xi|^2/2}|$ は $(y,\xi)$ について可積分なので、Fubini と補題~\ref{A:lem:gauss}（変数 $\xi$、$y-x$ について）により
+\[
+J_\varepsilon=\int u(y)\Bigl(\int e^{-i(y-x)\cdot\xi}e^{-\varepsilon|\xi|^2/2}\,\dslash\xi\Bigr)\dd y=\int u(y)\,(2\pi\varepsilon)^{-n/2}e^{-|y-x|^2/(2\varepsilon)}\,\dd y .
+\]
+$y=x+\sqrt\varepsilon z$ と変数変換して $J_\varepsilon=(2\pi)^{-n/2}\int u(x+\sqrt\varepsilon z)e^{-|z|^2/2}\dd z$。$u$ は有界連続なので、優収束定理により $\varepsilon\to0$ で $J_\varepsilon\to(2\pi)^{-n/2}u(x)\int e^{-|z|^2/2}\dd z=u(x)$。こうして $\bar{\mathcal F}\mathcal Fu=u$。
+
+次に $v\in\Sch$ について $\mathcal F\bar{\mathcal F}v=v$ を示す。$\bar{\mathcal F}v(x)=(2\pi)^{-n}\hat v(-x)$ なので、$x=-y$ と変数変換して
+\[
+\mathcal F\bar{\mathcal F}v(\xi)=(2\pi)^{-n}\int e^{-ix\cdot\xi}\hat v(-x)\,\dd x=\int e^{iy\cdot\xi}\hat v(y)\,\dslash y=\bar{\mathcal F}\mathcal Fv(\xi)=v(\xi).
+\]
+よって $\mathcal F$ は全単射で $\mathcal F^{-1}=\bar{\mathcal F}$。$\mathcal F$ の連続性は命題~\ref{A:prop:FS}、$\mathcal F^{-1}v=(2\pi)^{-n}(\mathcal Fv)(-\,\cdot\,)$ の連続性は、$u\mapsto u(-\,\cdot\,)$ がセミノルム $p_N$ を保つことから。$\mathcal F\mathcal Fu(x)=(2\pi)^n\bar{\mathcal F}\mathcal Fu(-x)=(2\pi)^nu(-x)$。
+
+(b) の Parseval の等式：$w:=(2\pi)^{-n}\overline{\hat v}\in\Sch$ とおくと $\hat w(x)=\overline{\int e^{ix\cdot\xi}\hat v(\xi)\,\dslash\xi}=\overline{v(x)}$（(a)）。積の公式により $\int u\bar v\,\dd x=\int u\hat w\,\dd x=\int\hat u\,w\,\dd\xi=\int\hat u\,\overline{\hat v}\,\dslash\xi$。
+
+(c) $\hat u\hat v\in\Sch$ なので $\mathcal F^{-1}(\hat u\hat v)\in\Sch$ である。$|\hat u(\xi)v(y)|$ は $(\xi,y)$ について可積分なので、Fubini と (a) により
+\[
+\begin{aligned}
+\mathcal F^{-1}(\hat u\hat v)(x)&=\int e^{ix\cdot\xi}\hat u(\xi)\Bigl(\int e^{-iy\cdot\xi}v(y)\,\dd y\Bigr)\dslash\xi\\
+&=\int v(y)\Bigl(\int e^{i(x-y)\cdot\xi}\hat u(\xi)\,\dslash\xi\Bigr)\dd y=\int v(y)u(x-y)\,\dd y .
+\end{aligned}
+\]
+よって $u*v=\mathcal F^{-1}(\hat u\hat v)\in\Sch$、$\widehat{u*v}=\hat u\hat v$。後半：$\hat u,\hat v\in\Sch$ に前半を使うと、(a) の $\mathcal F\hat u=(2\pi)^nu(-\,\cdot\,)$ により
+\[
+\hat u*\hat v=\mathcal F^{-1}\bigl(\mathcal F\hat u\cdot\mathcal F\hat v\bigr)=(2\pi)^{2n}\mathcal F^{-1}\bigl((uv)(-\,\cdot\,)\bigr)=(2\pi)^n\,\widehat{uv}.
+\]
+最後の等号は $\mathcal F^{-1}(g(-\,\cdot\,))(\xi)=(2\pi)^{-n}\int e^{ix\cdot\xi}g(-x)\,\dd x=(2\pi)^{-n}\hat g(\xi)$ による。
+\end{proof}
+
+\begin{thm}[Plancherel]\label{A:thm:plancherel}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item $u\in\Sch$ について $\displaystyle\int|\hat u|^2\,\dslash\xi=\int|u|^2\,\dd x$。
+\item $\mathcal F$ は有界作用素 $\mathcal F:L^2(\R^n)\to L^2(\R^n)$ にただ 1 通りに延び、$\|\mathcal Fu\|_{L^2(\dslash\xi)}=\|u\|_{L^2}$。$\mathcal F$ は全単射で、逆は $\mathcal F^{-1}=\bar{\mathcal F}$ の延長である。$(2\pi)^{-n/2}\mathcal F$ はユニタリ。
+\item $u\in L^1\cap L^2$ なら、(b) の延長 $\mathcal Fu$ は積分で定めた $\hat u$ と a.e. で一致する。
+\item $u\in L^2$、$v\in\Sch$ について $\int(\mathcal Fu)v\,\dd\xi=\int u\hat v\,\dd x$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) Parseval の等式で $v=u$。(b) $\Sch\supset\Cinf_c$ は $L^2$ で稠密（(L5)）。$u\in L^2$ に $\Sch$ の列 $u_j\to u$ をとると、(a) により $(\hat u_j)$ は $L^2$ の Cauchy 列で、極限は列のとり方によらない（二つの列を交互に並べればよい）。これを $\mathcal Fu$ とおけば、$\mathcal F$ は線形で (a) の等式を保つ。像は完備な空間の等長像なので閉で、$\mathcal F(\Sch)=\Sch$ を含むので稠密、よって $L^2$ 全体。同様に $\bar{\mathcal F}$ も延び、$\bar{\mathcal F}\mathcal F=\id$、$\mathcal F\bar{\mathcal F}=\id$ は $\Sch$ 上で成り立ち、両辺連続なので $L^2$ 上で成り立つ。
+
+(c) まず、$\Cinf_c$ の列 $u_j$ で $L^1$ と $L^2$ の両方で $u$ に収束するものをとる。$v_R:=u\,1_{\{|x|\le R\}}$ は優収束定理により $R\to\infty$ で $L^1$ と $L^2$ の両方で $u$ に収束する。$R$ を止め、(L5) により $\phi_j\in\Cinf_c$ を $L^2$ で $\phi_j\to v_R$ ととり、$\chi\in\Cinf_c$ を $0\le\chi\le1$、$|x|\le R$ で $1$、$\supp\chi\subset\{|x|\le R+1\}$ とする。$\|\chi\phi_j-v_R\|_{L^2}=\|\chi(\phi_j-v_R)\|_{L^2}\le\|\phi_j-v_R\|_{L^2}\to0$ で、Cauchy--Schwarz により $\|\chi\phi_j-v_R\|_{L^1}\le|B_{R+1}|^{1/2}\|\chi\phi_j-v_R\|_{L^2}\to0$。対角線的に選んで $u_j$ を得る。すると $\hat u_j\to\hat u$（積分）は一様に（$|\hat u_j-\hat u|\le\|u_j-u\|_{L^1}$）、$\hat u_j\to\mathcal Fu$ は $L^2$ で収束する。(L4) により後者の部分列は a.e. 収束するので、$\mathcal Fu=\hat u$ a.e.
+
+(d) 両辺は $u\in L^2$ について連続（Cauchy--Schwarz、$v,\hat v\in L^2$）で、$u\in\Sch$ では定理~\ref{A:thm:fourier}(b) の積の公式。
+\end{proof}
+
+\subsection{緩増加超関数}\label{A:ss:tempered}
+\begin{defn}[緩増加超関数]\label{A:def:tempered}
+線形写像 $\ell:\Sch\to\C$ で、ある $M$ と $C$ について $|\ell(\phi)|\le Cp_M(\phi)$（$\phi\in\Sch$）となるもの（補題~\ref{A:lem:seqcont} により、点列連続なもの）を\emph{緩増加超関数}といい、その全体を $\Sch'=\Sch'(\R^n)$ と書く。値を $\langle\ell,\phi\rangle:=\ell(\phi)$ と書く（双線形。複素共役はとらない）。列 $\ell_j\in\Sch'$ が $\ell$ に \emph{$\Sch'$ で収束する}とは、すべての $\phi\in\Sch$ で $\langle\ell_j,\phi\rangle\to\langle\ell,\phi\rangle$ となることをいう。
+\begin{enumerate}[label=(\alph*)]
+\item \emph{関数。}可測関数 $f$ で、ある $N$ について $\jp x^{-N}f\in L^1$ となるものは、$\langle f,\phi\rangle:=\int f\phi\,\dd x$ により $\Sch'$ の元を定める（$|\langle f,\phi\rangle|\le\|\jp x^{-N}f\|_{L^1}p_N(\phi)$）。
+\item \emph{微分。}$\langle\partial^\alpha\ell,\phi\rangle:=(-1)^{|\alpha|}\langle\ell,\partial^\alpha\phi\rangle$。したがって $\langle D^\alpha\ell,\phi\rangle=(-1)^{|\alpha|}\langle\ell,D^\alpha\phi\rangle$。
+\item \emph{掛け算。}$f\in\cO_M$ について $\langle f\ell,\phi\rangle:=\langle\ell,f\phi\rangle$。
+\item \emph{Fourier 変換。}$\langle\hat\ell,\phi\rangle=\langle\mathcal F\ell,\phi\rangle:=\langle\ell,\hat\phi\rangle$、$\langle\mathcal F^{-1}\ell,\phi\rangle:=\langle\ell,\mathcal F^{-1}\phi\rangle$。
+\end{enumerate}
+\end{defn}
+(b)(c)(d) の右辺が再び $\Sch'$ の元を定めることは、$\partial^\alpha$、$f\cdot$、$\mathcal F$、$\mathcal F^{-1}$ が $\Sch\to\Sch$ の連続写像であること（命題~\ref{A:prop:Sbasic}(c)、定理~\ref{A:thm:fourier}(a)）から従う。$1\le p\le\infty$ の $L^p$ の関数と多項式で抑えられる連続関数は (a) の条件をみたす（Hölder の不等式と、$Np'>n$ なら $\jp x^{-N}\in L^{p'}$ であること。$1/p+1/p'=1$）。
+
+\begin{lem}[整合性と単射性]\label{A:lem:inj}
+\tP
+\begin{enumerate}[label=(\alph*)]
+\item 局所可積分な $f$ が、すべての $\phi\in\Cinf_c$ で $\int f\phi\,\dd x=0$ をみたせば $f=0$ a.e.。とくに (a) の対応 $f\mapsto\langle f,\cdot\rangle$ は（a.e. で等しい関数を同一視して）単射。
+\item $u\in\Sch$ について、(b)(c)(d) は関数としての $\partial^\alpha u$、$fu$、$\hat u$、$\mathcal F^{-1}u$ と一致する。$u\in L^2$ の Fourier 変換 (d) は定理~\ref{A:thm:plancherel} の延長 $\mathcal Fu$ と一致し、$u\in L^1$ の Fourier 変換 (d) は積分 $\hat u$ と一致する。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 閉球 $K$ を止め、$g:=\overline{\sgn f}\,1_K$（$\sgn f=f/|f|$、$f=0$ では $0$）とおく。(L5) により $L^1$ で $g_j\to g$ となる $g_j\in\Cinf_c$ をとり、(L4) により a.e. 収束するとしてよい。$\rho\in\Cinf(\R)$ を $[0,1]$ で $1$、$[4,\infty)$ で $0$、$0\le\rho\le1$ とし、$\theta(z):=z\rho(|z|^2)$（$z\in\C$）とおく。$\theta$ は $\C=\R^2$ 上で滑らか、$|\theta|\le2$、$\theta(0)=0$、$|z|\le1$ なら $\theta(z)=z$。$\chi\in\Cinf_c$ を $K$ の上で $1$、$0\le\chi\le1$ とすると $\chi\cdot\theta\circ g_j\in\Cinf_c$ で、a.e. で $\chi\cdot\theta(g_j)\to\chi\,\theta(g)=g$。$|f\chi\theta(g_j)|\le2|f|1_{\supp\chi}$ は可積分なので、優収束定理により $0=\int f\chi\theta(g_j)\to\int fg=\int_K|f|$。よって $K$ 上で $f=0$ a.e.。$K$ は任意。
+(b) 部分積分（補題~\ref{A:lem:Fdiff} の証明と同じ）、定義、定理~\ref{A:thm:fourier}(b) の積の公式（$\mathcal F^{-1}$ については (a) の $\mathcal F^{-1}=\bar{\mathcal F}$ と Fubini）、定理~\ref{A:thm:plancherel}(d)、Fubini による。
+\end{proof}
+
+\begin{prop}[$\Sch'$ 上の Fourier 変換]\label{A:prop:Sprime}
+\tP $\mathcal F:\Sch'\to\Sch'$ は全単射で、逆は $\mathcal F^{-1}$ である。$\ell\in\Sch'$ について
+\[
+\mathcal F(D^\alpha\ell)=\xi^\alpha\,\mathcal F\ell,\qquad\mathcal F(x^\alpha\ell)=(-D_\xi)^\alpha\mathcal F\ell .
+\]
+\end{prop}
+\begin{proof}
+$\langle\mathcal F^{-1}\mathcal F\ell,\phi\rangle=\langle\ell,\mathcal F\mathcal F^{-1}\phi\rangle=\langle\ell,\phi\rangle$、逆も同様。補題~\ref{A:lem:Fdiff} から $\partial^\beta\hat\phi=\mathcal F((-ix)^\beta\phi)$、すなわち $(-D)^\beta\hat\phi=\mathcal F(x^\beta\phi)$ と、$\xi^\alpha\hat\phi=\mathcal F(D^\alpha\phi)$ が従う。よって
+\[
+\langle\mathcal F(D^\alpha\ell),\phi\rangle=\langle\ell,(-D)^\alpha\hat\phi\rangle=\langle\ell,\mathcal F(x^\alpha\phi)\rangle=\langle\xi^\alpha\mathcal F\ell,\phi\rangle,
+\]
+\[
+\langle\mathcal F(x^\alpha\ell),\phi\rangle=\langle\ell,x^\alpha\hat\phi\rangle=\langle\ell,\mathcal F(D^\alpha\phi)\rangle=\langle\mathcal F\ell,D^\alpha\phi\rangle=\langle(-D)^\alpha\mathcal F\ell,\phi\rangle .\qedhere
+\]
+\end{proof}
+
+\begin{ex}[$\delta$ と定数]\label{A:ex:delta}
+$\langle\delta,\phi\rangle:=\phi(0)$ は $|\phi(0)|\le p_0(\phi)$ なので $\Sch'$ の元。$\langle\hat\delta,\phi\rangle=\hat\phi(0)=\int\phi\,\dd x$ なので $\hat\delta=1$。また定理~\ref{A:thm:fourier}(a) により $\langle\hat1,\phi\rangle=\int\hat\phi\,\dd\xi=(2\pi)^n\mathcal F^{-1}\hat\phi(0)=(2\pi)^n\phi(0)$ なので $\hat1=(2\pi)^n\delta$。命題~\ref{A:prop:Sprime} により $\mathcal F(D^\alpha\delta)=\xi^\alpha$。
+\end{ex}
+
+\paragraph{台。}閉集合 $F\subset\R^n$ について、$\ell\in\Sch'$ が「$\supp\ell\subset F$」をみたすとは、$\supp\phi\cap F=\emptyset$ となるすべての $\phi\in\Cinf_c$ で $\langle\ell,\phi\rangle=0$ となることとする。連続関数 $f$ については、補題~\ref{A:lem:inj}(a) を $\R^n\setminus F$ の上で使えば、これは通常の意味の $\supp f\subset F$ と同値である。
+
+\begin{lem}[台の性質]\label{A:lem:supp}
+\tP $\ell\in\Sch'$、$\supp\ell\subset F$（$F$ は閉）とする。
+\begin{enumerate}[label=(\alph*)]
+\item $\psi\in\Sch$ が $F$ を含むある開集合 $V$ の上で $0$ なら $\langle\ell,\psi\rangle=0$。
+\item $f\in\cO_M$ が $F$ を含むある開集合の上で $1$ なら $f\ell=\ell$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 命題~\ref{A:prop:Sbasic}(d) の $\chi_R$ について $\chi_R\psi\in\Cinf_c$ で、その台は $\supp\psi\subset\R^n\setminus V$ に含まれるので $F$ と交わらない。$\Sch$ で $\chi_R\psi\to\psi$ で、$\ell$ は連続なので $\langle\ell,\psi\rangle=\lim\langle\ell,\chi_R\psi\rangle=0$。(b) $\langle f\ell-\ell,\phi\rangle=\langle\ell,(f-1)\phi\rangle$ で、$(f-1)\phi\in\Sch$ は $V$ の上で $0$。
+\end{proof}
+
+\subsection{Sobolev 空間}\label{A:ss:sobolev}
+\begin{defn}[Sobolev 空間]\label{A:def:sobolev}
+$s\in\R$ とする。$u\in\Sch'$ で、$\hat u$ が可測関数 $g$（$\jp\xi^sg\in L^2$）で与えられるもの、すなわち
+\[
+\langle\hat u,\phi\rangle=\int g\phi\,\dd\xi\qquad(\phi\in\Sch)
+\]
+となるもの全体を $H^s=H^s(\R^n)$ と書き、$g$ を $\hat u$ と書く。内積とノルムを
+\[
+(u,v)_s:=\int\jp\xi^{2s}\hat u(\xi)\overline{\hat v(\xi)}\,\dslash\xi,\qquad\|u\|_s:=(u,u)_s^{1/2}
+\]
+とする。$\C^r$ 値の $H^s(\R^n;\C^r)$ も成分ごとに同じ。
+\end{defn}
+$\jp\xi^sg\in L^2$ なら、$N+s>n/2$ となる $N$ について $\jp\xi^{-N}g=\jp\xi^{-N-s}\cdot\jp\xi^sg\in L^1$（Cauchy--Schwarz と補題~\ref{A:lem:jpint}(b)）なので、$g$ は定義~\ref{A:def:tempered}(a) により $\Sch'$ の元である。補題~\ref{A:lem:inj}(a) により $g$ は a.e. で決まるので、ノルムは well-defined。
+
+\begin{prop}[$H^s$ の基本性質]\label{A:prop:sobbasic}
+\tP $s,t\in\R$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $J_s:H^s\to L^2(\R^n,\dslash\xi)$、$u\mapsto\jp\xi^s\hat u$ は内積を保つ線形全単射。とくに $H^s$ は Hilbert 空間。
+\item $H^0=L^2$（$\Sch'$ の部分空間として）で、$\|u\|_0=\|u\|_{L^2}$。
+\item $\Sch\subset H^s$ で、$\|\phi\|_s\le C_{s,n}p_{M}(\phi)$（$M=M(s,n)$）。$\Sch$ と $\Cinf_c$ は $H^s$ で稠密。
+\item $s\ge t$ なら $H^s\subset H^t$、$\|u\|_t\le\|u\|_s$。
+\item （Fourier 乗数）$m$ が可測で $|m(\xi)|\le C\jp\xi^\mu$ なら、$u\mapsto\mathcal F^{-1}(m\hat u)$ は有界作用素 $H^s\to H^{s-\mu}$ で、ノルムは $C$ 以下。とくに $D^\alpha:H^s\to H^{s-|\alpha|}$ は $\|D^\alpha u\|_{s-|\alpha|}\le\|u\|_s$ をみたし、$\Lambda^\mu:=\mathcal F^{-1}\jp\xi^\mu\mathcal F$ は $H^s\to H^{s-\mu}$ の内積を保つ全単射。
+\item 整数 $k\ge0$ について、$u\in H^k$ であることと、$u\in L^2$ かつ $|\alpha|\le k$ のすべての $D^\alpha u$（$\Sch'$ の微分）が $L^2$ に入ることは同値で、
+\[
+\|u\|_k^2=\sum_{|\alpha|\le k}c_{k,\alpha}\|D^\alpha u\|_{L^2}^2,\qquad\sum_{|\alpha|\le k}\|D^\alpha u\|_{L^2}^2\le\|u\|_k^2\le c_k\sum_{|\alpha|\le k}\|D^\alpha u\|_{L^2}^2
+\]
+（$c_{k,\alpha}$ は補題~\ref{A:lem:jpint}(a)、$c_k:=\max_\alpha c_{k,\alpha}$）。
+\item $u\in H^s$、$\phi\in\Sch$ について
+\[
+\langle u,\phi\rangle=\int\hat u(\xi)\hat\phi(-\xi)\,\dslash\xi,\qquad|\langle u,\phi\rangle|\le\|u\|_s\|\phi\|_{-s}.
+\]
+とくに $H^s$ で $u_j\to u$ なら $\Sch'$ で $u_j\to u$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 内積を保つことは定義。全射：$h\in L^2$ に対し $g:=\jp\xi^{-s}h$ は上の注意により $\Sch'$ の元で、$u:=\mathcal F^{-1}g$ は $\hat u=g$ をみたすので $u\in H^s$、$J_su=h$。単射：$J_su=0$ なら $\hat u=0$ a.e. なので $\mathcal Fu=0$、命題~\ref{A:prop:Sprime} により $u=0$。
+
+(b) $u\in L^2$ なら補題~\ref{A:lem:inj}(b) により $\Sch'$ の Fourier 変換は $\mathcal Fu\in L^2$ で、定理~\ref{A:thm:plancherel} により $\|u\|_0=\|\mathcal Fu\|_{L^2(\dslash\xi)}=\|u\|_{L^2}$。逆に $u\in H^0$ なら $\hat u\in L^2$ で、$w:=\mathcal F^{-1}\hat u\in L^2$（定理~\ref{A:thm:plancherel}(b)）の $\Sch'$ の Fourier 変換は $\hat u$。命題~\ref{A:prop:Sprime} の単射性により $u=w\in L^2$。
+
+(c) $\jp\xi^s|\hat\phi|\le\jp\xi^{-n}p_{M'}(\hat\phi)$（$M'\ge|s|+n$ の整数）を 2 乗して積分し、命題~\ref{A:prop:FS} を使う。稠密性：$J_s(\Sch)=\{\jp\xi^s\hat\phi\}\supset\Cinf_c$（$\psi\in\Cinf_c$ なら $\jp\xi^{-s}\psi\in\Cinf_c\subset\Sch=\mathcal F(\Sch)$）は $L^2$ で稠密（(L5)）で、$J_s$ はユニタリ。$\Cinf_c$ は $\Sch$ で稠密（命題~\ref{A:prop:Sbasic}(d)）で、前半の評価により $\Sch$ の収束は $H^s$ の収束を導く。
+
+(d) $\jp\xi^{2t}\le\jp\xi^{2s}$。
+
+(e) $\jp\xi^{s-\mu}|m\hat u|\le C\jp\xi^s|\hat u|$ なので、(a) の全射の議論で $\mathcal F^{-1}(m\hat u)\in H^{s-\mu}$。$D^\alpha$ については命題~\ref{A:prop:Sprime} により $\mathcal F(D^\alpha u)=\xi^\alpha\hat u$ で、$|\xi^\alpha|\le\jp\xi^{|\alpha|}$。$\Lambda^\mu$ の逆は $\Lambda^{-\mu}$。
+
+(f) $u\in H^k$ なら (e) により $D^\alpha u\in H^{k-|\alpha|}\subset L^2$。逆に $u\in L^2$、$D^\alpha u\in L^2$ なら、(b) により $\hat u\in L^2$ で、$\mathcal F(D^\alpha u)=\xi^\alpha\hat u$ は $L^2$ に入る。$\jp\xi^{2k}|\hat u|^2=\sum_\alpha c_{k,\alpha}|\xi^\alpha\hat u|^2$ を積分し、Plancherel で $\int|\xi^\alpha\hat u|^2\dslash\xi=\|D^\alpha u\|_{L^2}^2$。$1\le c_{k,\alpha}\le c_k$。
+
+(g) 定義と定理~\ref{A:thm:fourier}(a) により
+\[
+\langle u,\phi\rangle=\langle\mathcal F^{-1}\hat u,\phi\rangle=\langle\hat u,\mathcal F^{-1}\phi\rangle=\int\hat u(\xi)(2\pi)^{-n}\hat\phi(-\xi)\,\dd\xi .
+\]
+$\jp{-\xi}=\jp\xi$ なので、$\jp\xi^s\hat u$ と $\jp\xi^{-s}\hat\phi(-\xi)$ に Cauchy--Schwarz を使う。
+\end{proof}
+
+\begin{lem}[Peetre の不等式]\label{A:lem:peetre}
+\tP $s\in\R$、$\xi,\eta\in\R^n$ について
+\[
+\jp{\xi+\eta}^s\le2^{|s|/2}\jp\xi^s\jp\eta^{|s|}\quad\bigl(\le2^{|s|}\jp\xi^s\jp\eta^{|s|}\bigr).
+\]
+\end{lem}
+\begin{proof}
+$|\xi+\eta|^2\le2|\xi|^2+2|\eta|^2$ から $1+|\xi+\eta|^2\le2(1+|\xi|^2)(1+|\eta|^2)$、すなわち $\jp{\xi+\eta}\le\sqrt2\jp\xi\jp\eta$。$s\ge0$ ならこれを $s$ 乗する。$s<0$ なら、同じ不等式を $\xi=(\xi+\eta)+(-\eta)$ に使って $\jp\xi\le\sqrt2\jp{\xi+\eta}\jp\eta$、すなわち $\jp{\xi+\eta}^{-1}\le\sqrt2\jp\xi^{-1}\jp\eta$ を $|s|$ 乗する。
+\end{proof}
+
+\begin{prop}[双対性]\label{A:prop:dualsob}
+\tP $s\in\R$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $u\in H^{-s}$、$v\in H^s$ について $(v,u)_0:=\int\hat v\,\overline{\hat u}\,\dslash\xi$ は絶対収束し、$|(v,u)_0|\le\|v\|_s\|u\|_{-s}$。$u,v\in L^2$ ならこれは $L^2$ 内積 $\int v\bar u\,\dd x$ に等しく、$\phi\in\Sch$ について $(u,\phi)_0=\langle u,\bar\phi\rangle$。
+\item $u\mapsto\ell_u$、$\ell_u(v):=(v,u)_0$ は、$H^{-s}$ から $H^s$ の双対空間 $(H^s)^*$ への共役線形な等長全単射である。
+\item $u\in H^{-s}$ について $\|u\|_{-s}=\sup\{|\langle u,\phi\rangle|:\phi\in\Sch,\ \|\phi\|_s\le1\}$。逆に $\ell\in\Sch'$ について右辺（$u$ を $\ell$ に替えたもの）が有限なら $\ell\in H^{-s}$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\jp\xi^s\hat v$ と $\jp\xi^{-s}\hat u$ に Cauchy--Schwarz。$L^2$ の場合は Plancherel（定理~\ref{A:thm:plancherel}(b) の等長性を極化したもの）。$\phi\in\Sch$ なら $\widehat{\bar\phi}(-\xi)=\int e^{ix\cdot\xi}\bar\phi\,\dd x=\overline{\hat\phi(\xi)}$ なので、命題~\ref{A:prop:sobbasic}(g) により $\langle u,\bar\phi\rangle=\int\hat u\,\overline{\hat\phi}\,\dslash\xi=(u,\phi)_0$。
+
+(b) (a) により $\|\ell_u\|\le\|u\|_{-s}$。$\hat v:=\jp\xi^{-2s}\hat u$ で $v\in H^s$ を定めると（命題~\ref{A:prop:sobbasic}(a)）、$\|v\|_s=\|u\|_{-s}$、$\ell_u(v)=\|u\|_{-s}^2$ なので等長。全射：$\lambda\in(H^s)^*$ に Riesz の表現定理を使うと $\lambda(v)=(v,w)_s$ となる $w\in H^s$ がある。$\hat u:=\jp\xi^{2s}\hat w$ で $u\in H^{-s}$ を定めると $\ell_u(v)=\int\hat v\jp\xi^{2s}\overline{\hat w}\,\dslash\xi=\lambda(v)$。
+
+(c) $\|\bar\phi\|_s=\|\phi\|_s$（$|\widehat{\bar\phi}(\xi)|=|\hat\phi(-\xi)|$）と (a) により、右辺は $\sup\{|\ell_u(\psi)|:\psi\in\Sch,\|\psi\|_s\le1\}$ に等しい。$\Sch$ は $H^s$ で稠密で $\ell_u$ は連続なので、これは $\|\ell_u\|=\|u\|_{-s}$。後半：$\psi\in\Sch$ について $\lambda(\psi):=\overline{\langle\ell,\bar\psi\rangle}$ は線形で、仮定により $|\lambda(\psi)|\le C\|\psi\|_s$。稠密性により $\lambda$ は $(H^s)^*$ の元に延び、(b) により $\lambda=\ell_u$（$u\in H^{-s}$）。すると $\overline{\langle\ell,\bar\psi\rangle}=(\psi,u)_0=\overline{\langle u,\bar\psi\rangle}$ がすべての $\psi\in\Sch$ で成り立つので、$\ell=u$。
+\end{proof}
+
+\begin{prop}[掛け算]\label{A:prop:multsob}
+\tP $s\in\R$ とする。
+\begin{enumerate}[label=(\alph*)]
+\item $f\in\Sch$ なら、$u\in H^s$ について $fu\in H^s$ で
+\[
+\|fu\|_s\le c_s(f)\|u\|_s,\qquad c_s(f):=(2\pi)^{-n}2^{|s|/2}\int\jp\zeta^{|s|}|\hat f(\zeta)|\,\dd\zeta\ \le C_{s,n}\,p_{M}(f)
+\]
+（$M=M(s,n)$）。さらに積分 $\int\hat f(\xi-\eta)\hat u(\eta)\,\dd\eta$ はすべての $\xi$ で絶対収束し、a.e. で $\widehat{fu}(\xi)=(2\pi)^{-n}\int\hat f(\xi-\eta)\hat u(\eta)\,\dd\eta$。
+\item $f\in\Cinf$ のすべての導関数が有界（$f\in C_b^\infty$）で $s$ が整数なら、$\|fu\|_s\le C_s\max_{|\beta|\le|s|}\sup|\partial^\beta f|\,\|u\|_s$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 第 1 段：$u\in\Sch$。$fu\in\Sch$ で、定理~\ref{A:thm:fourier}(c) により $\widehat{fu}=(2\pi)^{-n}\hat f*\hat u$。Peetre の不等式（$\xi=(\xi-\eta)+\eta$）により $\jp\xi^s\le2^{|s|/2}\jp{\xi-\eta}^{|s|}\jp\eta^s$ なので、$k(\zeta):=2^{|s|/2}\jp\zeta^{|s|}|\hat f(\zeta)|$、$g(\eta):=\jp\eta^s|\hat u(\eta)|$ とおくと
+\[
+\jp\xi^s|\widehat{fu}(\xi)|\le(2\pi)^{-n}\int k(\xi-\eta)g(\eta)\,\dd\eta .
+\]
+Cauchy--Schwarz により $\bigl(\int k(\xi-\eta)g(\eta)\dd\eta\bigr)^2\le\|k\|_{L^1}\int k(\xi-\eta)g(\eta)^2\dd\eta$ で、これを $\xi$ について積分すると（Tonelli）$\|k\|_{L^1}^2\|g\|_{L^2}^2$ 以下。$(2\pi)^{-n}$ を両辺にそろえて $\|fu\|_s\le(2\pi)^{-n}\|k\|_{L^1}\|u\|_s=c_s(f)\|u\|_s$。$c_s(f)$ の評価は $\jp\zeta^{|s|}|\hat f|\le\jp\zeta^{-n-1}p_{M'}(\hat f)$ と命題~\ref{A:prop:FS}。
+
+第 2 段：$u\in H^s$。命題~\ref{A:prop:sobbasic}(c) により $\Sch$ の列 $u_j\to u$（$H^s$）をとる。第 1 段により $(fu_j)$ は $H^s$ の Cauchy 列で、極限 $w\in H^s$ をもつ。命題~\ref{A:prop:sobbasic}(g) により $\Sch'$ で $fu_j\to w$。一方 $\langle fu_j,\phi\rangle=\langle u_j,f\phi\rangle\to\langle u,f\phi\rangle=\langle fu,\phi\rangle$。よって $fu=w\in H^s$ で、評価は極限で保たれる。各 $\xi$ で、Peetre の不等式から $|\hat f(\xi-\eta)|\jp\eta^{-s}\le2^{|s|/2}\jp\xi^{-s}\jp{\xi-\eta}^{|s|}|\hat f(\xi-\eta)|$ は $\eta$ について $L^2$ なので、Cauchy--Schwarz により
+\[
+\int|\hat f(\xi-\eta)||\hat u_j(\eta)-\hat u(\eta)|\,\dd\eta\le\bigl\|\hat f(\xi-\cdot)\jp\cdot^{-s}\bigr\|_{L^2}(2\pi)^{n/2}\|u_j-u\|_s\to0
+\]
+（$u$ についても同じ評価で絶対収束）。一方 $J_s(fu_j)\to J_s(fu)$ は $L^2$ 収束なので a.e. 収束する部分列がある。よって公式は a.e. で成り立つ。
+
+(b) $s=k\ge0$：$u\in\Sch$ なら Leibniz 則と命題~\ref{A:prop:sobbasic}(f) により $\|D^\alpha(fu)\|_{L^2}\le\sum_{\beta\le\alpha}\binom\alpha\beta\sup|D^\beta f|\,\|D^{\alpha-\beta}u\|_{L^2}\le C\max_{|\beta|\le k}\sup|\partial^\beta f|\,\|u\|_k$。一般の $u$ へは (a) の第 2 段と同じ議論（$f\in\cO_M$ なので $\Sch'$ で $fu_j\to fu$）。$s=-k<0$：$u\in H^{-k}$、$\phi\in\Sch$ について $\langle fu,\phi\rangle=\langle u,f\phi\rangle$ で、命題~\ref{A:prop:sobbasic}(g) と前半から $|\langle fu,\phi\rangle|\le\|u\|_{-k}\|f\phi\|_k\le C\|u\|_{-k}\|\phi\|_k$。命題~\ref{A:prop:dualsob}(c) により $fu\in H^{-k}$、$\|fu\|_{-k}\le C\|u\|_{-k}$。
+\end{proof}
+
+\begin{rem}\label{A:rem:multCb}
+(b) は実数の $s$ でも成り立つが、それには $f(x)$ を $\xi$ によらないシンボルとみて §4 の $H^s$ 有界性を使う（$f\in C_b^\infty$ なら $f\in S^0$）。% REF-B: B:cor:Hs
+この巻では、閉多様体上の議論に必要な掛け算はコンパクト台の滑らかな関数（1 の分割と切り落とし関数）の掛け算なので、(a) で足りる。
+\end{rem}
+
+\begin{thm}[Sobolev の埋め込み]\label{A:thm:sobemb}
+\tP $k\ge0$ を整数、$s>k+n/2$ とする。$u\in H^s$ は、$C^k$ 級で $|\alpha|\le k$ の導関数がすべて有界連続な関数
+\[
+u(x)=\int e^{ix\cdot\xi}\hat u(\xi)\,\dslash\xi
+\]
+（右辺は絶対収束）で与えられ（$\Sch'$ の元として）、
+\[
+\sup_x|\partial^\alpha u(x)|\le C_{s,k}\|u\|_s\quad(|\alpha|\le k),\qquad C_{s,k}:=\Bigl(\int\jp\xi^{-2(s-k)}\dslash\xi\Bigr)^{1/2}<\infty .
+\]
+とくに $\bigcap_sH^s$ の元は、すべての導関数が有界な $\Cinf$ 関数である。
+\end{thm}
+\begin{proof}
+$|\xi^\alpha\hat u|\le\jp\xi^{k-s}\cdot\jp\xi^s|\hat u|$ と Cauchy--Schwarz により $\int|\xi^\alpha\hat u|\,\dslash\xi\le C_{s,k}\|u\|_s$。$C_{s,k}<\infty$ は補題~\ref{A:lem:jpint}(b)（$s-k>n/2$）。$w(x):=\int e^{ix\cdot\xi}\hat u(\xi)\,\dslash\xi$ とおくと、$|\partial_x^\alpha(e^{ix\cdot\xi}\hat u)|=|\xi^\alpha\hat u|$ は $x$ によらない可積分関数なので、(L3) により $w\in C^k$、$\partial^\alpha w(x)=\int e^{ix\cdot\xi}(i\xi)^\alpha\hat u\,\dslash\xi$ で、評価が成り立つ。$w=u$（$\Sch'$）を示す。$\phi\in\Sch$ について、$|\hat u(\xi)\phi(x)|$ は可積分なので Fubini と命題~\ref{A:prop:sobbasic}(g) により
+\[
+\langle w,\phi\rangle=\int\hat u(\xi)\Bigl(\int e^{ix\cdot\xi}\phi(x)\,\dd x\Bigr)\dslash\xi=\int\hat u(\xi)\hat\phi(-\xi)\,\dslash\xi=\langle u,\phi\rangle .\qedhere
+\]
+\end{proof}
+
+\subsection{Rellich の補題}\label{A:ss:rellich}
+コンパクト集合 $K\subset\R^n$ と $s\in\R$ について
+\[
+H^s_K:=\{u\in H^s:\supp u\subset K\}
+\]
+とおく。命題~\ref{A:prop:sobbasic}(g) により $H^s$ の収束は $\Sch'$ の収束を導くので、$H^s_K$ は $H^s$ の閉部分空間であり、Hilbert 空間である。
+
+\begin{lem}[コンパクト台の元の Fourier 変換]\label{A:lem:cptsupp}
+\tP $u\in H^s_K$ とし、$\chi\in\Cinf_c$ を $K$ を含む開集合の上で $1$ となるようにとる。$e_{-\xi}(x):=e^{-ix\cdot\xi}$ と書く。
+\begin{enumerate}[label=(\alph*)]
+\item $\tilde u(\xi):=\langle u,\chi e_{-\xi}\rangle$ は $\chi$ のとり方によらない $\xi$ の関数で、
+\[
+\tilde u(\xi)=(2\pi)^{-n}\int\hat\chi(\xi-\eta)\hat u(\eta)\,\dd\eta
+\]
+（絶対収束）、a.e. で $\tilde u=\hat u$。以後 $\hat u$ としてこの $\tilde u$ をとる。$u$ が $K$ に台をもつ連続関数なら $\tilde u(\xi)=\int e^{-ix\cdot\xi}u(x)\,\dd x$。
+\item $|\hat u(\xi)|\le C_1\jp\xi^{-s}\|u\|_s$、$C_1:=(2\pi)^{-n/2}2^{|s|/2}\bigl\|\jp\cdot^{|s|}\hat\chi\bigr\|_{L^2}$。
+\item $R>0$ について、$|\xi|,|\xi'|\le R$ なら $|\hat u(\xi)-\hat u(\xi')|\le C_2(R)|\xi-\xi'|\,\|u\|_s$（$C_2(R)$ は $\chi,s,n,R$ だけによる）。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\chi'$ も同じ条件をみたせば $(\chi-\chi')e_{-\xi}\in\Cinf_c$ は $K$ の近くで $0$ なので、補題~\ref{A:lem:supp}(a) により $\langle u,\chi e_{-\xi}\rangle=\langle u,\chi'e_{-\xi}\rangle$。$\mathcal F(\chi e_{-\xi})(\zeta)=\hat\chi(\zeta+\xi)$ と命題~\ref{A:prop:sobbasic}(g)（$\phi=\chi e_{-\xi}$、$\hat\phi(-\eta)=\hat\chi(\xi-\eta)$）により、$\tilde u(\xi)$ は主張の積分に等しい。一方、補題~\ref{A:lem:supp}(b) により $u=\chi u$ で、命題~\ref{A:prop:multsob}(a)（$f=\chi$）により a.e. で $\hat u=\widehat{\chi u}=(2\pi)^{-n}\hat\chi*\hat u=\tilde u$。連続関数の場合は定義~\ref{A:def:tempered}(a) で $\langle u,\chi e_{-\xi}\rangle=\int u\chi e_{-\xi}\,\dd x$、$\chi u=u$。
+
+(b) Peetre の不等式で $\jp\eta^{-s}\le2^{|s|/2}\jp\xi^{-s}\jp{\xi-\eta}^{|s|}$ なので
+\[
+|\hat u(\xi)|\le(2\pi)^{-n}2^{|s|/2}\jp\xi^{-s}\int\jp{\xi-\eta}^{|s|}|\hat\chi(\xi-\eta)|\,\jp\eta^s|\hat u(\eta)|\,\dd\eta,
+\]
+Cauchy--Schwarz と $\int\jp\eta^{2s}|\hat u|^2\dd\eta=(2\pi)^n\|u\|_s^2$ による。
+
+(c) $N:=\lceil|s|\rceil+n$ とし、$c_N:=\sup_\zeta\jp\zeta^N|\nabla\hat\chi(\zeta)|$ とおく（$\hat\chi\in\Sch$）。$\xi_\theta:=(1-\theta)\xi'+\theta\xi$ とおくと平均値の定理と Peetre の不等式（指数 $-N$）により
+\[
+|\hat\chi(\xi-\eta)-\hat\chi(\xi'-\eta)|\le|\xi-\xi'|\sup_{0\le\theta\le1}c_N\jp{\xi_\theta-\eta}^{-N}\le|\xi-\xi'|\,c_N2^{N/2}\jp R^N\jp\eta^{-N}
+\]
+（$|\xi_\theta|\le R$）。したがって
+\[
+|\hat u(\xi)-\hat u(\xi')|\le(2\pi)^{-n}c_N2^{N/2}\jp R^N|\xi-\xi'|\int\jp\eta^{-N-s}\jp\eta^s|\hat u(\eta)|\,\dd\eta,
+\]
+$N+s\ge n>n/2$ なので Cauchy--Schwarz と補題~\ref{A:lem:jpint}(b) により最後の積分は $C\|u\|_s$ 以下。
+\end{proof}
+
+\begin{thm}[Rellich の補題]\label{A:thm:rellich}
+\tP $K\subset\R^n$ をコンパクト、$s>t$ とする。包含 $\iota:H^s_K\to H^t$ はコンパクトである。すなわち、$H^s$ で有界で台が $K$ に含まれる列は、$H^t$ で収束する部分列をもつ。
+\end{thm}
+\begin{proof}
+$R>0$ について $P_Ru:=\mathcal F^{-1}(1_{\{|\xi|\le R\}}\hat u)$ とおく（命題~\ref{A:prop:sobbasic}(e)。$P_R:H^s_K\to H^t$ は有界）。図~\ref{A:fig:rellich} のように、周波数の高いところと低いところに分ける。
+
+(i) 高周波は小さい：$|\xi|>R$ では $\jp\xi^{2t}\le\jp R^{2(t-s)}\jp\xi^{2s}$ なので
+\[
+\|u-P_Ru\|_t^2=\int_{|\xi|>R}\jp\xi^{2t}|\hat u|^2\,\dslash\xi\le\jp R^{2(t-s)}\|u\|_s^2,
+\]
+すなわち作用素ノルムで $\|\iota-P_R\|\le\jp R^{t-s}\to0$（$R\to\infty$）。
+
+(ii) 各 $P_R$ はコンパクト：$\delta\in(0,1]$ とし、$\R^n$ を一辺 $\delta$ の半開立方体に分けて、閉球 $B_R=\{|\xi|\le R\}$ と交わるものを $Q_1,\dots,Q_L$ とする。$\xi_i\in Q_i\cap B_R$ を選び、
+\[
+S_\delta u:=\mathcal F^{-1}\Bigl(\sum_{i=1}^L1_{Q_i\cap B_R}\,\hat u(\xi_i)\Bigr)
+\]
+とおく。補題~\ref{A:lem:cptsupp}(a)(b) により $u\mapsto\hat u(\xi_i)=\langle u,\chi e_{-\xi_i}\rangle$ は $H^s_K$ 上の有界線形汎関数なので、$S_\delta:H^s_K\to H^t$ は像が $L$ 個の元 $\mathcal F^{-1}1_{Q_i\cap B_R}$ で張られる有界作用素で、有限階数である。$\xi\in Q_i\cap B_R$ では $|\xi-\xi_i|\le\sqrt n\delta$ なので、補題~\ref{A:lem:cptsupp}(c) により $|\hat u(\xi)-\hat u(\xi_i)|\le C_2(R)\sqrt n\delta\|u\|_s$。$|\xi|\le R$ で $\jp\xi^{2t}\le\jp R^{2|t|}$ だから
+\[
+\|P_Ru-S_\delta u\|_t^2=\int_{B_R}\jp\xi^{2t}\Bigl|\hat u(\xi)-\sum_i1_{Q_i}(\xi)\hat u(\xi_i)\Bigr|^2\dslash\xi\le(2\pi)^{-n}|B_R|\jp R^{2|t|}C_2(R)^2n\delta^2\|u\|_s^2 .
+\]
+よって $\delta\to0$ で $\|P_R-S_\delta\|\to0$ で、$P_R$ は有限階数の作用素のノルム極限なのでコンパクト（基礎4 の (F3)）。
+
+(i)(ii) と (F3) により $\iota$ はコンパクト。後半は基礎4 定義 2.10 の言い換え。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!8] (-2,-2) rectangle (2,2);
+\foreach \x in {-2,-1.5,...,2} {\draw[blue!35] (\x,-2) -- (\x,2);}
+\foreach \y in {-2,-1.5,...,2} {\draw[blue!35] (-2,\y) -- (2,\y);}
+\draw[thick,blue!60!black] (0,0) circle (1.9);
+\draw[-{Stealth[length=2mm]}] (-3.2,0) -- (3.4,0) node[right] {$\xi_1$};
+\draw[-{Stealth[length=2mm]}] (0,-3.0) -- (0,3.1) node[above] {$\xi_2$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0.95,-0.75) {$|\xi|\le R$};
+\node[font=\small,align=left,anchor=west] at (2.5,1.9) {低周波：一辺 $\delta$ の立方体 $Q_i$ ごとに\\$\hat u(\xi)\approx\hat u(\xi_i)$（有限階数で近似）};
+\node[font=\small,align=left,anchor=west] at (2.5,-1.9) {高周波 $|\xi|>R$：\\$\jp\xi^{2t}\le\jp R^{2(t-s)}\jp\xi^{2s}$ で小さい};
+\end{tikzpicture}
+\caption{Rellich の補題の証明（$n=2$）。台が $K$ に固定されているので $\hat u$ は滑らかで、立方体の上でほとんど一定になる（補題~\ref{A:lem:cptsupp}(c)）。}
+\label{A:fig:rellich}
+\end{figure}
+
+台を固定しなければ、$s>t$ でも $H^s(\R^n)\to H^t(\R^n)$ はコンパクトでない（問~\ref{pr:A_rellich}）。トーラス（基礎4 定理 2.11）や閉多様体ではこの問題は起きない。
+
+\subsection{補間の不等式}\label{A:ss:interp}
+\begin{prop}[補間の不等式]\label{A:prop:interp}
+\tP $r<s$、$0\le\theta\le1$、$t=\theta r+(1-\theta)s$ とする。$u\in H^s$ について
+\[
+\|u\|_t\le\|u\|_r^\theta\|u\|_s^{1-\theta}.
+\]
+さらに $0<\theta<1$ なら、すべての $\varepsilon>0$ について $\|u\|_t\le\varepsilon\|u\|_s+\varepsilon^{-(1-\theta)/\theta}\|u\|_r$。
+\end{prop}
+\begin{proof}
+$\theta\in\{0,1\}$ は自明。$0<\theta<1$ なら $\jp\xi^{2t}|\hat u|^2=(\jp\xi^{2r}|\hat u|^2)^\theta(\jp\xi^{2s}|\hat u|^2)^{1-\theta}$ に指数 $1/\theta$、$1/(1-\theta)$ の Hölder の不等式を使う。後半は相加相乗平均の重みつき版 $a^\theta b^{1-\theta}\le\theta a+(1-\theta)b$（$a,b\ge0$。$\log$ の凹性）を $a=\varepsilon^{-(1-\theta)/\theta}\|u\|_r$、$b=\varepsilon\|u\|_s$ に使う：$a^\theta b^{1-\theta}=\|u\|_r^\theta\|u\|_s^{1-\theta}$。
+\end{proof}
+
+\subsection{トーラスの Sobolev 空間との比較}\label{A:ss:torus}
+基礎4 §2 のトーラス $T^n=\R^n/2\pi\Z^n$ では、$w\in\Cinf(T^n)$ の Fourier 係数を $\hat w(m)=(2\pi)^{-n}\int_{T^n}w(x)e^{-im\cdot x}\dd x$（$m\in\Z^n$）とし、$\|w\|_{H^s(T^n)}^2=\sum_m\jp m^{2s}|\hat w(m)|^2$ とした（基礎4 定義 2.3）。$H^s(T^n)$ は重み $\jp m^{2s}$ の数列空間である。この正規化では $\|w\|_{H^0(T^n)}^2=(2\pi)^{-n}\|w\|_{L^2(T^n)}^2$ なので、比較には $(2\pi)^{n/2}$ の因子が入る。
+
+$Q:=(-\pi,\pi)^n$ とする。$\supp u\subset Q$ となる滑らかな $u$ を $2\pi$ 周期的に延ばしたものを $u^{\mathrm{per}}\in\Cinf(T^n)$ と書く（基礎4 §2.6 の $u_a$ の作り方）。
+
+\begin{prop}[トーラスとの比較]\label{A:prop:fourierseries}
+\tP $K\subset Q$ をコンパクト、$s\in\R$ とする。$u\in H^s_K$ について $a_u(m):=(2\pi)^{-n}\hat u(m)$（$\hat u$ は補題~\ref{A:lem:cptsupp}(a) の表示）とおく。
+\begin{enumerate}[label=(\alph*)]
+\item $u\in\Cinf_c$、$\supp u\subset K$ なら $a_u(m)=\widehat{u^{\mathrm{per}}}(m)$（$u^{\mathrm{per}}$ の Fourier 係数）。
+\item $K$ と $s$ だけによる定数 $C\ge1$ があって、すべての $u\in H^s_K$ について
+\[
+C^{-1}\|u\|_{H^s(\R^n)}\le(2\pi)^{n/2}\|a_u\|_{H^s(T^n)}\le C\|u\|_{H^s(\R^n)}.
+\]
+\end{enumerate}
+とくに、$\chi\in\Cinf_c(Q)$ を止めると、$v\in\Cinf(T^n)$（$\R^n$ 上の周期関数とみる）について $\|\chi v\|_{H^s(\R^n)}$ と $(2\pi)^{n/2}\|(\chi v)^{\mathrm{per}}\|_{H^s(T^n)}$ は、$\supp\chi$ と $s$ だけによる定数の範囲で同値である。$s=0$ では両者は等しい。
+\end{prop}
+\begin{proof}
+(a) $\supp u\subset Q$ なので $\widehat{u^{\mathrm{per}}}(m)=(2\pi)^{-n}\int_Qu(x)e^{-im\cdot x}\dd x=(2\pi)^{-n}\hat u(m)$（補題~\ref{A:lem:cptsupp}(a) の最後の主張）。
+
+(b) $\chi,\chi'\in\Cinf_c(Q)$ を、$\chi$ は $K$ の近くで $1$、$\chi'$ は $\supp\chi$ の近くで $1$ となるようにとる。$\chi$ について
+\[
+h(\zeta):=2^{|s|/2}\jp\zeta^{|s|}|\hat\chi(\zeta)|,\qquad A_h:=\sup_{\eta\in\R^n}\sum_{m\in\Z^n}h(m-\eta)
+\]
+とおき、$\chi'$ についても同様に $h'$、$A_{h'}$ を定める。
+
+\emph{$A_h<\infty$。}$\hat\chi\in\Sch$ なので $h(\zeta)\le c\jp\zeta^{-n-1}$。$\eta$ に対し $k\in\Z^n$ を $|\eta-k|\le\sqrt n/2$ となるようにとると、Peetre の不等式により $\jp{m-\eta}^{-n-1}\le2^{(n+1)/2}\jp{k-\eta}^{n+1}\jp{m-k}^{-n-1}\le2^{(n+1)/2}(1+n/4)^{(n+1)/2}\jp{m-k}^{-n-1}$。$\sum_m\jp{m-k}^{-n-1}=\sum_m\jp m^{-n-1}<\infty$（基礎4 補題 2.1、$t=(n+1)/2$）。
+
+\emph{右の不等式。}$u\in H^s_K$ とする。補題~\ref{A:lem:cptsupp}(a) と Peetre の不等式 $\jp m^s\le2^{|s|/2}\jp{m-\eta}^{|s|}\jp\eta^s$ により、$g(\eta):=\jp\eta^s|\hat u(\eta)|$ とおくと
+\[
+\jp m^s|\hat u(m)|\le(2\pi)^{-n}\int h(m-\eta)g(\eta)\,\dd\eta .
+\]
+Cauchy--Schwarz で $\bigl(\int h(m-\eta)g\,\dd\eta\bigr)^2\le\|h\|_{L^1}\int h(m-\eta)g(\eta)^2\dd\eta$。$m$ について和をとり Tonelli を使うと
+\[
+\sum_m\jp m^{2s}|\hat u(m)|^2\le(2\pi)^{-2n}\|h\|_{L^1}A_h\int g^2\,\dd\eta=(2\pi)^{-n}\|h\|_{L^1}A_h\|u\|_s^2 .
+\]
+$(2\pi)^n\|a_u\|_{H^s(T^n)}^2=(2\pi)^{-n}\sum_m\jp m^{2s}|\hat u(m)|^2$ なので、$(2\pi)^{n/2}\|a_u\|_{H^s(T^n)}\le C_\chi\|u\|_s$、$C_\chi:=(2\pi)^{-n}(\|h\|_{L^1}A_h)^{1/2}$。$\chi'$ は $\supp\chi$ の近くで $1$ なので、台が $\supp\chi$ に含まれる $u$ には同じ評価が $C_{\chi'}$ で成り立つ。
+
+\emph{左の不等式（滑らかな場合）。}まず $u\in\Cinf_c$、$\supp u\subset K$ とする。$\R^n$ 上で $u=\chi u^{\mathrm{per}}$（$Q$ の上では $u^{\mathrm{per}}=u$ で $\chi u=u$、$Q$ の外では両辺 $0$）。(a) と基礎4 命題 2.2 により $u^{\mathrm{per}}(x)=\sum_ma_u(m)e^{im\cdot x}$ は一様に絶対収束するので、コンパクト集合 $\supp\chi$ の上で項別積分して
+\[
+\hat u(\xi)=\int\chi(x)\sum_ma_u(m)e^{im\cdot x}e^{-ix\cdot\xi}\,\dd x=\sum_ma_u(m)\hat\chi(\xi-m).
+\]
+Peetre の不等式 $\jp\xi^s\le2^{|s|/2}\jp{\xi-m}^{|s|}\jp m^s$ と Cauchy--Schwarz により
+\[
+\jp\xi^{2s}|\hat u(\xi)|^2\le\Bigl(\sum_mh(\xi-m)\jp m^s|a_u(m)|\Bigr)^2\le A_h\sum_mh(\xi-m)\jp m^{2s}|a_u(m)|^2,
+\]
+$\xi$ について積分して
+\[
+\int\jp\xi^{2s}|\hat u|^2\dd\xi\le A_h\|h\|_{L^1}\|a_u\|_{H^s(T^n)}^2,\qquad\text{すなわち}\quad\|u\|_s\le C_\chi(2\pi)^{n/2}\|a_u\|_{H^s(T^n)} .
+\]
+同じ議論は、$\supp u\subset\supp\chi$ の滑らかな $u$ に $\chi'$ で使え、定数は $C_{\chi'}$ になる。
+
+\emph{左の不等式（一般の場合）。}$u\in H^s_K$ に対し、命題~\ref{A:prop:sobbasic}(c) により $\Sch$ の列 $\phi_j\to u$（$H^s$）をとり、$u_j:=\chi\phi_j\in\Cinf_c$ とおく。命題~\ref{A:prop:multsob}(a) と補題~\ref{A:lem:supp}(b) により $H^s$ で $u_j\to\chi u=u$。$u_j$ と $u_j-u$ の台は $\supp\chi$ に含まれるので、前段（$\chi'$ による）と右の不等式（$\chi'$ による）から
+\[
+\|u_j\|_s\le C_{\chi'}(2\pi)^{n/2}\|a_{u_j}\|_{H^s(T^n)},\qquad(2\pi)^{n/2}\|a_{u_j}-a_u\|_{H^s(T^n)}\le C_{\chi'}\|u_j-u\|_s\to0
+\]
+（$u\mapsto a_u$ は線形）。$j\to\infty$ として $\|u\|_s\le C_{\chi'}(2\pi)^{n/2}\|a_u\|_{H^s(T^n)}$。$C:=\max(C_\chi,C_{\chi'},1)$ とすればよい。
+
+最後の主張は $K=\supp\chi$ とし、$u=\chi v$ に (a)(b) を使う。$s=0$ では $\|\chi v\|_{L^2(\R^n)}^2=\|(\chi v)^{\mathrm{per}}\|_{L^2(T^n)}^2=(2\pi)^n\|(\chi v)^{\mathrm{per}}\|_{H^0(T^n)}^2$。
+\end{proof}
+
+\begin{rem}
+§5 では、閉多様体上の $H^s(M;E)$ を 1 の分割と局所座標で $H^s(\R^n)$ から定義し、整数 $s$ では基礎4 §2.6 の定義（トーラスに移す定義）と同じ空間・同値なノルムになることを、命題~\ref{A:prop:fourierseries} を各座標近傍に使って示す。% REF-C: C:def:sobM
+\end{rem}
+
+\subsection*{§2 のつまずきやすい点}
+\begin{itemize}
+\item \emph{正規化。}この巻の Fourier 変換は $\hat u=\int e^{-ix\cdot\xi}u\,\dd x$ で、$2\pi$ はすべて $\dslash\xi=(2\pi)^{-n}\dd\xi$ に入れる。Plancherel は $\int|\hat u|^2\dslash\xi=\int|u|^2\dd x$、$\|u\|_s^2=\int\jp\xi^{2s}|\hat u|^2\dslash\xi$。基礎4 のトーラスでは $(2\pi)^{-n}$ を Fourier 係数の側に入れたので、比較に $(2\pi)^{n/2}$ が出る（命題~\ref{A:prop:fourierseries}）。
+\item \emph{ペアリングと内積。}$\langle u,\phi\rangle$ は双線形、$(u,v)_0$ は第 1 成分について線形で第 2 成分について共役線形で、$(u,\phi)_0=\langle u,\bar\phi\rangle$。$\Sch'$ の Fourier 変換は $\langle\hat u,\phi\rangle=\langle u,\hat\phi\rangle$（共役なし）で定める。
+\item \emph{$s<0$ の元は関数とは限らない。}$\delta\in H^s\iff s<-n/2$（問~\ref{pr:A_delta}）。$H^s$ は $\Sch'$ の部分空間で、$\hat u$ が関数であることだけを要求している。
+\item \emph{Peetre の不等式の指数。}$\jp{\xi+\eta}^s\le2^{|s|/2}\jp\xi^s\jp\eta^{|s|}$ の $\jp\eta$ の指数は $s$ が負でも $|s|$（正）である（問~\ref{pr:A_peetre}）。
+\item \emph{Rellich には台の条件が要る。}$\R^n$ 全体では平行移動した列が反例になる（問~\ref{pr:A_rellich}）。
+\end{itemize}
+
+\subsection*{§2 の問題}
+\begin{probl}{★基本}{A_delta}
+(a) $\delta\in H^s(\R^n)\iff s<-n/2$ を示せ。$n=1$ のとき $\|\delta\|_{-1}^2$ を求めよ。
+(b) $n=1$ とする。$u(x)=e^{-|x|}$ について、$u\in H^s(\R)\iff s<\frac32$ を示せ。\hint{問~\ref{pr:A_resolv}(a)}
+(c) 命題~\ref{A:prop:dualsob}(c) を使って、「すべての $\phi\in\Sch$ で $|\phi(0)|\le C\|\phi\|_s$ となる $C$ がある」ことと $s>n/2$ が同値であることを示し、そのような $C$ の最小値が定理~\ref{A:thm:sobemb} の $C_{s,0}$ に等しいことを示せ。
+\end{probl}
+
+\begin{probl}{基本}{A_peetre}
+(a) $s>0$ とする。$r<s$ なら、どんな定数 $C$ についても $\jp{\xi+\eta}^s\le C\jp\xi^s\jp\eta^r$ がすべての $\xi,\eta$ で成り立つことはないことを示せ。$s<0$ で $r<|s|$ のときも同様に示せ。
+(b) $s=2$ のとき、$\jp{\xi+\eta}^2\le\frac43\jp\xi^2\jp\eta^2$ を示し、$\frac43$ が最良であることを示せ（Peetre の不等式の定数 $2^{|s|/2}=2$ は最良ではない）。\hint{$a=|\xi|$、$b=|\eta|$ とおき、$|\xi+\eta|\le a+b$ と $a^2+b^2\ge2ab$ を使う}
+\end{probl}
+
+\begin{probl}{発展}{A_sign}
+$n=1$ とし、$\sgn x$ を $x>0$ で $1$、$x<0$ で $-1$ とする。
+(a) $\varepsilon>0$ について $\mathcal F\bigl(e^{-\varepsilon|x|}\sgn x\bigr)(\xi)=\dfrac{-2i\xi}{\varepsilon^2+\xi^2}$ を示せ。
+(b) $\varepsilon\to0$ で $\Sch'$ において $e^{-\varepsilon|x|}\sgn x\to\sgn x$ を示し、$\phi\in\Sch$ について
+\[
+\langle\widehat{\sgn},\phi\rangle=-2i\lim_{\delta\to0}\int_{|\xi|\ge\delta}\frac{\phi(\xi)}\xi\,\dd\xi
+\]
+を示せ（右辺の極限が存在することも示す）。右辺の $-2i$ を除いた部分を $\langle\mathrm{p.v.}\frac1\xi,\phi\rangle$ と書く。
+(c) Heaviside 関数 $H=\frac12(1+\sgn)$ について $\hat H=\pi\delta-i\,\mathrm{p.v.}\frac1\xi$ を示せ。
+(d) $\Sch'$ で $D\sgn=-2i\delta$ を示し、命題~\ref{A:prop:Sprime} の $\mathcal F(D\ell)=\xi\mathcal F\ell$ が $\ell=\sgn$ で成り立つことを (b) の式で確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{A_rellich}
+(a) $u\in\Cinf_c(\R^n)$、$u\ne0$ とし、$e_1=(1,0,\dots,0)$、$\tau_ju(x):=u(x-je_1)$（$j\in\Z$）とおく。$s>t$ とする。$\|\tau_ju\|_s=\|u\|_s$ と、$|j-k|\to\infty$ で $\|\tau_ju-\tau_ku\|_t^2\to2\|u\|_t^2$ を示し、包含 $H^s(\R^n)\to H^t(\R^n)$ がコンパクトでないことを結論せよ。\hint{$\widehat{\tau_ju}=e^{-ij\xi_1}\hat u$。$\xi_1$ について部分積分}
+(b) $\chi\in\Cinf_c(\R^n)$、$\chi\ne0$ とし、$u_j(x):=e^{ijx_1}\chi(x)$ とおく。$(u_j)$ は $L^2$ で有界で台は固定されているが、$L^2$ で収束する部分列をもたないことを示せ（定理~\ref{A:thm:rellich} では $s>t$ が要る）。
+\end{probl}
