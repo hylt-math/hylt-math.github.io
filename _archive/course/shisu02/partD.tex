@@ -1,0 +1,629 @@
+%==================================================
+% 指数定理 第2巻　担当 D：§7（Chern 指標）
+%==================================================
+\setcounter{section}{6}
+\providecommand{\Su}{\mathrm{S}}
+\providecommand{\Cn}{\mathrm{C}}
+\providecommand{\pr}{\mathrm{pr}}
+\providecommand{\chodd}{\ch^{\mathrm{odd}}}
+\providecommand{\chc}{\ch_{\mathrm c}}
+\providecommand{\Mb}{\overline M}
+\providecommand{\Hev}{H^{\mathrm{ev}}}
+\providecommand{\Hodd}{H^{\mathrm{odd}}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Chern 指標}\label{D:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item コンパクトな多様体（境界つきでもよい）$M$ の上で、Chern--Weil の Chern 指標は環準同型 $\ch:K(M)\to\Hev(M;\R)$ を定める（定義~\ref{D:def:ch}、命題~\ref{D:prop:ch}）。§2 の「連続な束は滑らかな束と同型」がこの定義の土台である。
+\item コンパクトな境界つき多様体 $\Mb$、内部 $U$ について、$\Kc(U)\cong K(\Mb,\pa\Mb)$ の元を滑らかな三つ組 $(E_0,E_1,\sigma)$ で表し、境界の近くで $\nabla_1=\sigma\nabla_0\sigma^{-1}$ となる接続で $\chc=[\ch(\nabla_0)-\ch(\nabla_1)]\in\Hc^{\mathrm{ev}}(U;\R)$ と定める。これは well-defined な準同型である（定理~\ref{D:thm:chc}）。
+\item 符号：$\int_\C\ch(\beta)=-1$、$\int_{\C^n}\ch(\lambda_{\C^n})=(-1)^n$。Koszul 類について $i^*\ch(\lambda_E)=\prod_j(1-e^{x_j})=(-1)^rc_r(E)\,e^{c_1(E)}\Td(E)^{-1}$、ファイバー積分では $\prod_j\frac{1-e^{x_j}}{x_j}$（命題~\ref{D:prop:chlambda}）。
+\item 奇数次：$K^{-1}(M)\ni[g]$ に $\chodd[g]=\sum_{n\ge1}(-1)^{n-1}\bigl(\frac i{2\pi}\bigr)^n\frac{(n-1)!}{(2n-1)!}\tr\bigl((g^{-1}\dd g)^{2n-1}\bigr)$（定理~\ref{D:thm:chodd}）。$\int_{S^1}\chodd[z]=-1$。
+\item 有限 CW 複体 $X$ について $\ch:K^0(X)\otimes\Q\cong\Hev(X;\Q)$、$K^{-1}(X)\otimes\Q\cong\Hodd(X;\Q)$（定理~\ref{D:thm:chQ}）。証明は球面での計算、長完全列との両立、胞体についての帰納法と 5 項補題。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{動機と流れ。}$K$ 群の元は「束の差」で、整数値の不変量（指数）はその元から作られる。一方、指数定理の右辺はコホモロジー類の積分である。両者をつなぐのが Chern 指標で、指数定理1 では、指数定理1 定義 2.7 の $\ch$ を $\Kc$ の三つ組に拡張する処方（指数定理1 定義 7.3 の後）と、$\int_\C\ch(\beta)=-1$（指数定理1 例 7.5）、Koszul 類の $\ch$（指数定理1 補題 7.8）を使った。この節では、それらを §2〜§6 の $K$ 群の定義に合わせて定義し直し、well-defined であることと符号を証明する。最後に、$\ch$ が有理係数では同型であることを示す。これは「$K$ 群は、ねじれを除けばコホモロジーと同じ大きさ」という意味で、指数定理4 で位相的指数をコホモロジーで書くときの背景になる。
+
+前提は基礎1 §10 の Chern--Weil 理論（接続 $\nabla=\dd+A$、曲率 $F=\dd A+A\wedge A$、$c(E)=\det(I+\frac i{2\pi}F)$、$\ch(E)=\tr\exp(\frac i{2\pi}F)$、超越公式）と、§2 の命題（連続な束と滑らかな束）% REF-A: A:prop:smooth
+（命題~\ref{A:prop:smooth}）、§3 の差の三つ組（定理~\ref{A:thm:triple}、系~\ref{A:cor:Kctriple}）である。§\ref{D:ss:chQ} だけは、特異コホモロジーと位相的 Chern 類を【文献】として引用する。
+
+%--------------------------------------------------
+\subsection{滑らかな多様体の上の Chern 指標}\label{D:ss:smooth}
+この小節では $M$ をコンパクトな滑らかな多様体（境界つきでもよい。基礎1 定義 2.32）とする。滑らかなベクトル束 $E\to M$ と接続 $\nabla$（曲率 $F$）について、基礎1 定義 10.1 と同じく
+\begin{equation}\label{D:eq:chform}
+\ch(\nabla):=\tr\exp\Bigl(\frac i{2\pi}F\Bigr)=\rk E+\sum_{k\ge1}\frac1{k!}\Bigl(\frac i{2\pi}\Bigr)^k\tr F^k\in\Om^{\mathrm{ev}}(M;\C)
+\end{equation}
+とおく（$k>\frac12\dim M$ の項は $0$）。基礎1 定理 10.2 により $\ch(\nabla)$ は閉形式で、その類は $\nabla$ によらない。基礎1 定理 10.2 の証明は局所的な計算と、$[0,1]$ 方向の微分だけを使うので、境界つきの $M$ でもそのまま成り立つ。$\nabla$ が Hermite 計量について計量的（ユニタリ接続）なら、ユニタリ枠で $A$、$F$ は歪 Hermite 行列に値をとる形式で（基礎1 命題 8.19）、$\overline{\tr((iF)^k)}=\tr((-i\bar F)^k)=\tr((-i\bar F^{\mathsf T})^k)=\tr((iF)^k)$（偶数次の形式は互いに可換なので転置してもトレースは変わらない）。よって $\ch(\nabla)$ は実形式である。ユニタリ接続は存在する（基礎1 定理 7.19 の計量と命題 7.20 のユニタリ枠を 1 の分割で貼り合わせる）。
+
+\begin{defn}[滑らかな多様体上の $\ch$]\label{D:def:ch}
+$M$ 上の連続なベクトル束 $E$ について、§2 の命題~\ref{A:prop:smooth}(a) で滑らかな束 $\tilde E\cong E$ をとり、
+\[
+\ch(E):=[\ch(\nabla)]\in\Hev(M;\R)\qquad(\nabla\text{ は }\tilde E\text{ のユニタリ接続})
+\]
+と定める。$K(M)$ の元 $[E_0]-[E_1]$ には $\ch(E_0)-\ch(E_1)$ を対応させる。
+\end{defn}
+
+\begin{prop}[$\ch$ の基本性質]\label{D:prop:ch}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item $\ch(E)$ は $\tilde E$、$\nabla$ のとり方によらず、$E$ の同型類だけで決まる。$\ch:K(M)\to\Hev(M;\R)$ は well-defined な環準同型である。
+\item 滑らかな写像 $f:N\to M$（$N$ もコンパクト、境界つきでもよい）について $\ch(f^*a)=f^*\ch(a)$（$a\in K(M)$）。
+\item 直線束 $L$ について $\ch(L)=e^{c_1(L)}$。$M$ が閉なら $\ch_0(a)=\rk a$（各連結成分の上の階数）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\tilde E,\tilde E'$ が $E$ と連続に同型なら、$\tilde E\cong\tilde E'$ は連続な同型で、命題~\ref{A:prop:smooth}(b) により滑らかな同型 $\phi$ がある。$\tilde E'$ の接続 $\nabla'$ について $\phi^{-1}\nabla'\phi$ は $\tilde E$ の接続で、曲率は $\phi^{-1}F'\phi$ なので $\ch(\phi^{-1}\nabla'\phi)=\ch(\nabla')$（形式として）。類が接続によらないこと（基礎1 定理 10.2）と合わせて $\ch$ は $E$ の同型類だけで決まる。直和・テンソル積については指数定理1 命題 2.8(a)（直和接続・テンソル積接続の曲率の計算）により $\ch(E\oplus E')=\ch(E)+\ch(E')$、$\ch(E\otimes E')=\ch(E)\ch(E')$。命題~\ref{A:prop:smooth} の最後の主張により、連続な束の直和・テンソル積の滑らかな代表は、滑らかな代表の直和・テンソル積でとれる。$\ch$ は $\Vect(M)$ 上の加法的な写像なので Grothendieck 群 $K(M)$ に延び、積も保つ。
+(b) 引き戻し接続 $f^*\nabla$ の曲率は $f^*F$ なので $\ch(f^*\nabla)=f^*\ch(\nabla)$。$f^*\tilde E$ は $f^*E$ の滑らかな代表である。
+(c) 1 次の行列なので $\tr\exp(\frac i{2\pi}F)=\exp(\frac i{2\pi}F)$ で、$\frac i{2\pi}F$ は $c_1(L)$ を表す（基礎1 定義 10.1）。0 次の部分は $\tr I=\rk E$。
+\end{proof}
+
+\begin{ex}[$S^2$]\label{D:ex:S2}
+$S^2=\CP^1$（複素構造の向き）上で、$L=\cO(-1)$ について $\ch([L]-1)=e^{c_1(L)}-1=c_1(L)$（$H^4(S^2)=0$）、基礎1 例 10.4 により
+\[
+\int_{S^2}\ch([L]-1)=\int_{\CP^1}c_1(L)=-1,\qquad\int_{S^2}\ch([H]-1)=+1 .
+\]
+§4 の系~\ref{B:cor:S2} により $\Kt(S^2)=\Z([L]-1)$ なので、$\int_{S^2}\ch:\Kt(S^2)\to\Z$ は同型で、生成元 $[L]-1$ を $-1$ に移す。
+\end{ex}
+
+%--------------------------------------------------
+\subsection{コンパクト台の Chern 指標}\label{D:ss:chc}
+\paragraph{設定。}この小節では $\Mb$ をコンパクトな滑らかな境界つき多様体（$\pa\Mb=\emptyset$ でもよい）、$U:=\Mb\setminus\pa\Mb$ をその内部とする。$U$ は局所コンパクト Hausdorff で、§3 の命題~\ref{A:prop:Kc}(c) により $U^+\cong\Mb/\pa\Mb$（$U$ 上で恒等写像）、したがって $\Kc(U)\cong K(\Mb,\pa\Mb)$。さらに定理~\ref{A:thm:triple}(a) により $\chi:L(\Mb,\pa\Mb)\cong K(\Mb,\pa\Mb)$ である。この同一視のもとで、$\Kc(U)$ からコンパクト台のコホモロジー $\Hc^{\mathrm{ev}}(U;\R)$（基礎1 定義 5.22）への $\chc$ を作る。束にはすべて滑らかな Hermite 計量を固定し（基礎1 定理 7.19）、準同型のノルム $\|\cdot\|$ はそれについての作用素ノルムとする。
+
+\begin{defn}[滑らかな三つ組・適合する接続]\label{D:def:smtriple}
+\begin{itemize}[before=\raggedright]
+\item $\Mb$ 上の\emph{滑らかな三つ組} $t=(E_0,E_1,\sigma)$ とは、$\Mb$ 上の滑らかな束 $E_0,E_1$ と、$\Hom(E_0,E_1)$ の滑らかな切断 $\sigma$（$\Mb$ 全体で定義）で、$\pa\Mb$ の各点で同型であるものの組である。$W_\sigma:=\{x:\sigma_x\text{ は可逆}\}$ は（局所枠で $\det\ne0$ という条件なので）$\pa\Mb$ を含む開集合で、$W_\sigma$ 上で $\sigma^{-1}$ は（Cramer の公式により）滑らか。$t$ の類を $[t]:=\chi(E_0,E_1,\sigma|_{\pa\Mb})\in K(\Mb,\pa\Mb)$ とする。
+\item $E_0,E_1$ の接続の組 $(\nabla_0,\nabla_1)$ が $\sigma$ に\emph{適合する}とは、$\pa\Mb$ の開近傍 $V\subset W_\sigma$ があって、$V$ 上で $\nabla_1=\sigma\nabla_0\sigma^{-1}$（すなわち $\nabla_1\xi=\sigma\nabla_0(\sigma^{-1}\xi)$）となることをいう。
+\end{itemize}
+\end{defn}
+
+\paragraph{切り落とし関数。}$\pa\Mb$ を含む開集合 $W$ に対し、滑らかな $\rho:\Mb\to[0,1]$ で、$\pa\Mb$ のある開近傍 $V$ 上で $\rho=1$、$\supp\rho\subset W$ となるものがある。実際、$\pa\Mb$ と $\Mb\setminus W$ は交わらない閉集合なので（$\Mb$ はコンパクト Hausdorff で正規。(T2)）、開集合 $V\supset\pa\Mb$ を $\overline V\subset W$ ととれる。開被覆 $\{W,\ \Mb\setminus\overline V\}$ に従属する滑らかな 1 の分割 $\{\rho,\rho'\}$（基礎1 定理 2.29。境界つきでも同じ証明。§2 の補題~\ref{A:lem:smapprox} の証明を参照）をとれば、$V$ 上で $\rho'=0$、$\rho=1$。以下このような $\rho$ を「$W$ に入る切り落とし関数」とよぶ。
+
+\begin{lem}[適合する接続と $\chc$ の形式]\label{D:lem:adapted}\tP\
+$t=(E_0,E_1,\sigma)$ を滑らかな三つ組とする。
+\begin{enumerate}[label=(\alph*)]
+\item 適合する接続の組が存在し、$\nabla_0$ はユニタリにとれる。
+\item 適合する組について、$\ch(\nabla_0)-\ch(\nabla_1)$ は閉形式で、その台は $U$ のコンパクト集合に含まれる。
+\item その $\Hc^{\mathrm{ev}}(U;\C)$ での類は、適合する組のとり方によらない。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\nabla_0$ をユニタリ接続、$\nabla'_1$ を $E_1$ の任意の接続、$\rho$ を $W_\sigma$ に入る切り落とし関数とし、
+\[
+\nabla_1:=\rho\,\sigma\nabla_0\sigma^{-1}+(1-\rho)\nabla'_1
+\]
+とおく（第 1 項は $W_\sigma$ 上で定義され、$\supp\rho$ の外では $0$ と読む）。係数の和が $1$ の接続の 1 次結合は接続なので、$\nabla_1$ は $E_1$ の接続で、$\rho=1$ となる開近傍 $V$ の上で $\sigma\nabla_0\sigma^{-1}$ に一致する。
+
+(b) $V$ 上で $\nabla_1^2=\sigma\nabla_0^2\sigma^{-1}$ なので曲率は $F_1=\sigma F_0\sigma^{-1}$、$\tr F_1^k=\tr F_0^k$ で、$\ch(\nabla_0)=\ch(\nabla_1)$。よって台は $\Mb\setminus V$ に含まれ、これは $U$ に含まれるコンパクト集合である。閉形式であることは基礎1 定理 10.2(i)。
+
+(c) 適合する組 $(\nabla_0,\nabla_1)$、$(\nabla'_0,\nabla'_1)$ をとり、両方の等式が成り立つ $\pa\Mb$ の開近傍を $V$ とする。$a_i:=\nabla'_i-\nabla_i$、$\nabla_i^s:=\nabla_i+sa_i$（$s\in[0,1]$）、その曲率を $F_i^s$ とし、基礎1 定理 10.2(ii) の超越形式 $T_k^{(i)}:=k\int_0^1\tr(a_i(F_i^s)^{k-1})\,\dd s$ を考えると $\tr(F_i')^k-\tr F_i^k=\dd T_k^{(i)}$。$V$ 上では $\nabla_1^s=\sigma\nabla_0^s\sigma^{-1}$ なので $a_1=\sigma a_0\sigma^{-1}$、$F_1^s=\sigma F_0^s\sigma^{-1}$、したがって $T_k^{(1)}=T_k^{(0)}$。よって
+\[
+\bigl(\ch(\nabla'_0)-\ch(\nabla'_1)\bigr)-\bigl(\ch(\nabla_0)-\ch(\nabla_1)\bigr)=\dd\sum_{k\ge1}\frac1{k!}\Bigl(\frac i{2\pi}\Bigr)^k\bigl(T_k^{(0)}-T_k^{(1)}\bigr)
+\]
+で、右辺の括弧の中は $V$ の上で $0$、すなわちコンパクト台をもつ。
+\end{proof}
+
+この類を
+\begin{equation}\label{D:eq:chc}
+\chc(t)=\chc(E_0,E_1,\sigma):=[\ch(\nabla_0)-\ch(\nabla_1)]\in\Hc^{\mathrm{ev}}(U;\C)
+\end{equation}
+と書く。$\pa\Mb=\emptyset$ なら条件はなく、$\chc(t)=\ch(E_0)-\ch(E_1)$ である。図~\ref{D:fig:collar} に状況を示す。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line cap=round]
+\fill[blue!8] (0,0) ellipse (3.4 and 1.9);
+\fill[white] (0,0) ellipse (2.0 and 0.95);
+\fill[orange!18] (-0.15,0.08) ellipse (1.25 and 0.55);
+\draw[very thick] (0,0) ellipse (3.4 and 1.9);
+\draw[dashed,blue!60!black] (0,0) ellipse (2.0 and 0.95);
+\node[font=\small] at (3.2,1.35) {$\pa\Mb$};
+\node[font=\small,blue!50!black] at (0,1.42) {$V$：$\nabla_1=\sigma\nabla_0\sigma^{-1}$};
+\node[font=\small,align=center,orange!50!black] at (-0.15,0.08) {$\ch(\nabla_0)-\ch(\nabla_1)$\\ の台};
+\node[font=\small] at (0.75,-0.55) {$U$};
+\end{tikzpicture}
+\caption{適合する接続。境界の近く（$V$、青）では $\nabla_1=\sigma\nabla_0\sigma^{-1}$ なので二つの Chern 形式は一致し、差の台は内部 $U$ のコンパクト集合（橙）に入る。}
+\label{D:fig:collar}
+\end{figure}
+
+\begin{lem}[$\sigma$ の滑らかな族]\label{D:lem:family}\tP\
+$\sigma_s$（$s\in[0,1]$）を $\Hom(E_0,E_1)$ の切断の族で、局所枠での成分が $(x,s)$ について $\Mb\times[0,1]$ 上で滑らかなものとし、$\pa\Mb$ の開近傍 $W$ があって、$W\times[0,1]$ のすべての点で $\sigma_s(x)$ が可逆であるとする。このとき $\chc(E_0,E_1,\sigma_0)=\chc(E_0,E_1,\sigma_1)$。
+\end{lem}
+\begin{proof}
+$\nabla_0$、$\nabla'_1$ を固定し、$\rho$ を $W$ に入る切り落とし関数（$\pa\Mb$ の開近傍 $V$ 上で $\rho=1$）として、$\nabla^s:=\rho\,\sigma_s\nabla_0\sigma_s^{-1}+(1-\rho)\nabla'_1$ とおく。各 $s$ で $(\nabla_0,\nabla^s)$ は $\sigma_s$ に適合する。局所枠での接続行列 $A_s$ は $(x,s)$ について滑らかで、$a_s:=\pa_s\nabla^s$（枠では $\pa_sA_s$）は $\Om^1(\Mb;\End E_1)$ の元である。$F_s=\dd A_s+A_s\wedge A_s$ を $s$ で微分すると
+\[
+\pa_sF_s=\dd a_s+a_s\wedge A_s+A_s\wedge a_s=\dd^{\nabla^s}a_s
+\]
+で、基礎1 定理 10.2(ii) の証明と同じく（基礎1 補題 8.16 と Bianchi $\dd^{\nabla^s}F_s=0$）、$\pa_s\tr F_s^k=k\tr((\dd^{\nabla^s}a_s)F_s^{k-1})=\dd\bigl(k\tr(a_sF_s^{k-1})\bigr)$。よって
+\[
+\tr F_1^k-\tr F_0^k=\dd T_k,\qquad T_k:=k\int_0^1\tr(a_sF_s^{k-1})\,\dd s .
+\]
+$V$ の上で $T_k$ を調べる。$h_s:=\dot\sigma_s\sigma_s^{-1}\in\Gam(V;\End E_1)$（$\dot\sigma_s=\pa_s\sigma_s$）とおく。$V$ 上の切断 $\xi$ について、$\pa_s(\sigma_s^{-1})=-\sigma_s^{-1}\dot\sigma_s\sigma_s^{-1}$ から
+\[
+\pa_s(\nabla^s\xi)=\dot\sigma_s\nabla_0(\sigma_s^{-1}\xi)-\sigma_s\nabla_0(\sigma_s^{-1}h_s\xi)=h_s\nabla^s\xi-\nabla^s(h_s\xi)=-(\nabla^sh_s)\,\xi
+\]
+（$\nabla^sh_s=\dd^{\nabla^s}h_s$ は $\End E_1$ の誘導接続による共変微分）なので、$V$ 上で $a_s=-\dd^{\nabla^s}h_s$。$h_s$ は 0 形式なので、基礎1 補題 8.16 と Bianchi により
+\begin{gather*}
+\tr(a_sF_s^{k-1})=-\tr\bigl((\dd^{\nabla^s}h_s)F_s^{k-1}\bigr)=-\dd\tr(h_sF_s^{k-1}),\\
+T_k=-\dd S_k,\qquad S_k:=k\int_0^1\tr(h_sF_s^{k-1})\,\dd s\in\Om^{2k-2}(V).
+\end{gather*}
+$\rho_1$ を $V$ に入る切り落とし関数とすると、$\rho_1S_k$ は $\Mb$ 上の滑らかな形式で、$\hat T_k:=T_k+\dd(\rho_1S_k)$ は $\rho_1=1$ となる $\pa\Mb$ の近傍で $0$、すなわちコンパクト台をもち、$\dd\hat T_k=\tr F_1^k-\tr F_0^k$。したがって
+\[
+\bigl(\ch(\nabla_0)-\ch(\nabla^1)\bigr)-\bigl(\ch(\nabla_0)-\ch(\nabla^0)\bigr)=-\dd\sum_{k\ge1}\frac1{k!}\Bigl(\frac i{2\pi}\Bigr)^k\hat T_k\in\dd\,\Om_c(U).\qedhere
+\]
+\end{proof}
+
+\begin{lem}[境界でのホモトピー]\label{D:lem:htpy}\tP\
+$\sigma,\sigma'$ を $\Hom(E_0,E_1)$ の $\Mb$ 上の滑らかな切断で、$\pa\Mb$ の各点で同型なものとする。$\sigma|_{\pa\Mb}$ と $\sigma'|_{\pa\Mb}$ が $\pa\Mb$ 上の同型の連続な族 $h_s$（$s\in[0,1]$、$\pa\Mb\times[0,1]$ 上の連続な切断で各点で可逆）で結べれば、$\chc(E_0,E_1,\sigma)=\chc(E_0,E_1,\sigma')$。
+\end{lem}
+\begin{proof}
+\emph{近い場合。}まず $\pa\Mb$ の各点で $\|(\sigma'-\sigma)\sigma^{-1}\|<1$ と仮定する。$\sigma_s:=(1-s)\sigma+s\sigma'=(1+s(\sigma'-\sigma)\sigma^{-1})\sigma$ は $\pa\Mb\times[0,1]$ の各点で可逆（Neumann 級数）。$\sigma_s(x)$ が可逆な点 $(x,s)$ の集合 $O$ は $\Mb\times[0,1]$ の開集合で $\pa\Mb\times[0,1]$ を含む。各 $x\in\pa\Mb$ について、$\{x\}\times[0,1]\subset O$ とチューブ補題 (T4)（$[0,1]$ はコンパクト）から開近傍 $V_x$ で $V_x\times[0,1]\subset O$ となるものがあり、$W:=\bigcup_xV_x$ について補題~\ref{D:lem:family} が使える。
+
+\emph{一般の場合。}$(x,s)\mapsto\|h_s(x)^{-1}\|$ はコンパクト集合 $\pa\Mb\times[0,1]$ 上の連続関数なので、$\le C$ となる $C$ がある。写像 $s\mapsto h_s$ は、上限ノルム $\|h\|_\infty:=\max_{x\in\pa\Mb}\|h(x)\|$ について連続である：$s_0$ と $\varepsilon>0$ について、$\{(x,s):\|h_s(x)-h_{s_0}(x)\|<\varepsilon\}$ は開集合で $\pa\Mb\times\{s_0\}$ を含むので、(T4) により $s_0$ の近傍 $J$ で $\pa\Mb\times J$ がそれに含まれるものがある。(T7) によりこの写像は一様連続なので、$0=s_0<s_1<\dots<s_m=1$ を $\|h_{s_{j+1}}-h_{s_j}\|_\infty<\frac1{4C}$ ととれる。$0<j<m$ について、§2 の補題~\ref{A:lem:extsec} で $h_{s_j}$ を $\Mb$ 上の連続な切断に延ばし、補題~\ref{A:lem:smapprox}（Hilbert--Schmidt ノルム $\ge$ 作用素ノルム）で滑らかな $\tau_j$ を $\pa\Mb$ 上 $\|\tau_j-h_{s_j}\|<\frac1{4C}$ ととる。$\tau_0:=\sigma$、$\tau_m:=\sigma'$ とおく。$\pa\Mb$ 上で $\tau_j=h_{s_j}(1+h_{s_j}^{-1}(\tau_j-h_{s_j}))$、$\|h_{s_j}^{-1}(\tau_j-h_{s_j})\|<\frac14$ なので $\tau_j$ は可逆で $\|\tau_j^{-1}\|\le\frac{C}{1-1/4}=\frac{4C}3$。また
+\[
+\|\tau_{j+1}-\tau_j\|\le\|\tau_{j+1}-h_{s_{j+1}}\|+\|h_{s_{j+1}}-h_{s_j}\|+\|h_{s_j}-\tau_j\|<\frac3{4C}
+\]
+なので $\|(\tau_{j+1}-\tau_j)\tau_j^{-1}\|<1$。近い場合を $j=0,\dots,m-1$ に使えば $\chc(E_0,E_1,\tau_0)=\chc(E_0,E_1,\tau_m)$。
+\end{proof}
+
+\begin{lem}[同型で移す]\label{D:lem:smiso}\tP\
+滑らかな三つ組 $t=(E_0,E_1,\sigma)$、$t'=(E'_0,E'_1,\sigma')$ と滑らかな同型 $\phi_i:E_i\to E'_i$ があって、$\pa\Mb$ 上で $\sigma'\phi_0=\phi_1\sigma$ なら、$\chc(t)=\chc(t')$。
+\end{lem}
+\begin{proof}
+$\tau:=\phi_1\sigma\phi_0^{-1}$ は $\Mb$ 上の滑らかな切断で、$\pa\Mb$ 上で $\sigma'$ に一致するので、補題~\ref{D:lem:htpy}（定数の族）により $\chc(t')=\chc(E'_0,E'_1,\tau)$。$t$ に適合する組 $(\nabla_0,\nabla_1)$ をとり、$\nabla'_i:=\phi_i\nabla_i\phi_i^{-1}$ とおくと、$\pa\Mb$ の近くで $\nabla'_1=\phi_1\sigma\nabla_0\sigma^{-1}\phi_1^{-1}=\tau\nabla'_0\tau^{-1}$ なので $(\nabla'_0,\nabla'_1)$ は $\tau$ に適合し、曲率は $\phi_iF_i\phi_i^{-1}$ なので $\ch(\nabla'_i)=\ch(\nabla_i)$（形式として）。
+\end{proof}
+
+\paragraph{連続な三つ組の滑らかなモデル。}$(\Mb,\pa\Mb)$ 上の（連続な）三つ組 $t=(E_0,E_1,\sigma)$（§3 の定義~\ref{A:def:triple}。$\sigma:E_0|_{\pa\Mb}\to E_1|_{\pa\Mb}$ は同型）について、滑らかな三つ組 $\tilde t=(\tilde E_0,\tilde E_1,\tilde\sigma)$ と連続な同型 $\psi_i:E_i\to\tilde E_i$ の組で、$\pa\Mb$ 上で $\tilde\sigma$ と $\psi_1\sigma\psi_0^{-1}$ が同型の連続な族で結べるものを、$t$ の\emph{滑らかなモデル}とよぶ。
+
+\begin{lem}[滑らかなモデル]\label{D:lem:model}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item すべての三つ組は滑らかなモデルをもち、$\chi(t)=[\tilde t]$。
+\item $\chc(\tilde t)$ はモデルのとり方によらない。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 命題~\ref{A:prop:smooth}(a) で滑らかな $\tilde E_i$ と連続な同型 $\psi_i$ をとり、$\sigma':=\psi_1\sigma\psi_0^{-1}$、$C:=\max_{\pa\Mb}\|\sigma'^{-1}\|$ とおく。補題~\ref{A:lem:extsec} で $\sigma'$ を $\Mb$ 上の連続な切断に延ばし、補題~\ref{A:lem:smapprox} で滑らかな $\tilde\sigma$ を $\pa\Mb$ 上 $\|\tilde\sigma-\sigma'\|<1/C$ ととる。$(1-s)\sigma'+s\tilde\sigma=\sigma'(1+s\sigma'^{-1}(\tilde\sigma-\sigma'))$ は $\pa\Mb$ 上で可逆なので、$\tilde t$ はモデルである。$\psi$ は三つ組の同型 $t\cong(\tilde E_0,\tilde E_1,\sigma')$ を与え、系~\ref{A:cor:triple}(a) により $[\tilde E_0,\tilde E_1,\sigma']=[\tilde E_0,\tilde E_1,\tilde\sigma|_{\pa\Mb}]$。
+
+(b) $(\tilde t,\psi)$、$(\tilde t',\psi')$ を二つのモデルとする。$\phi_i^c:=\psi'_i\psi_i^{-1}:\tilde E_i\to\tilde E'_i$ は連続な同型。$C_i:=\max_{\Mb}\|(\phi_i^c)^{-1}\|$ とし、補題~\ref{A:lem:smapprox} で滑らかな $\phi_i$ を $\|\phi_i-\phi_i^c\|<1/C_i$ ととると、命題~\ref{A:prop:smooth}(b) の証明と同じく $\phi_i$ は滑らかな同型で、$(1-s)\phi_i^c+s\phi_i$ はすべて同型である。$\pa\Mb$ 上で、同型の連続な族による結び方を $\simeq$ と書くと
+\[
+\tilde\sigma'\simeq\psi'_1\sigma\psi_0'^{-1}=\phi_1^c(\psi_1\sigma\psi_0^{-1})(\phi_0^c)^{-1}\simeq\phi_1^c\tilde\sigma(\phi_0^c)^{-1}\simeq\phi_1\tilde\sigma\phi_0^{-1}
+\]
+（同型の連続な族の合成は同型の連続な族）。$\tilde\sigma'$ と $\phi_1\tilde\sigma\phi_0^{-1}$ はどちらも $\Mb$ 上の滑らかな切断なので、補題~\ref{D:lem:htpy} により $\chc(\tilde t')=\chc(\tilde E'_0,\tilde E'_1,\phi_1\tilde\sigma\phi_0^{-1})$、補題~\ref{D:lem:smiso} によりこれは $\chc(\tilde t)$ に等しい。
+\end{proof}
+
+\begin{thm}[コンパクト台の Chern 指標]\label{D:thm:chc}\tP\
+準同型
+\[
+\chc:\Kc(U)\cong K(\Mb,\pa\Mb)\longrightarrow\Hc^{\mathrm{ev}}(U;\R)
+\]
+で、すべての三つ組 $t$ とその滑らかなモデル $\tilde t$ について $\chc(\chi(t))=\chc(\tilde t)$ となるものがただ一つある。とくに滑らかな三つ組 $t$ については、適合する接続の組で $\chc([t])=[\ch(\nabla_0)-\ch(\nabla_1)]$。さらに次が成り立つ。
+\begin{enumerate}[label=(\alph*)]
+\item $\pa\Mb=\emptyset$ なら $\chc$ は定義~\ref{D:def:ch} の $\ch:K(\Mb)\to\Hev(\Mb;\R)$ に一致する。一般に、台を忘れる写像 $\Hc(U)\to H(\Mb)$（形式を $0$ で延ばす）は $\chc(x)$ を $\ch(q^*x)$ に移す（$q^*:K(\Mb,\pa\Mb)\to K(\Mb)$。定理~\ref{A:thm:triple}(c) により $\chi(t)\mapsto[E_0]-[E_1]$）。
+\item 自然性：$F:\Mb'\to\Mb$ が滑らかで $F(\pa\Mb')\subset\pa\Mb$ をみたせば、$\bar F:\Mb'/\pa\Mb'\to\Mb/\pa\Mb$ について $\chc(\bar F^*x)=F^*\chc(x)$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+三つ組 $t$ に $\Gam(t):=\chc(\tilde t)\in\Hc^{\mathrm{ev}}(U;\C)$ を対応させる（補題~\ref{D:lem:model}(b) により well-defined）。
+\emph{同型で不変。}$t\cong t'$（同型 $\phi_i$）で $(\tilde t,\psi)$ が $t$ のモデルなら、$(\tilde t,\psi\circ\phi^{-1})$ は $t'$ のモデルなので $\Gam(t)=\Gam(t')$。
+\emph{加法的。}モデルの直和は直和のモデルで、適合する組の直和は適合するので、$\Gam(t\oplus t')=\Gam(t)+\Gam(t')$。
+\emph{初等的なら $0$。}$e=(E,E,\sigma)$、$\sigma\simeq\id$ なら、$\psi_0=\psi_1=\psi$ として $(\tilde E,\tilde E,\id)$ はモデルで（$\psi\sigma\psi^{-1}\simeq\id$）、$\nabla_1=\nabla_0$ が適合するので $\Gam(e)=0$。
+よって $t\oplus e\cong t'\oplus e'$ なら $\Gam(t)=\Gam(t')$ で、$\Gam$ は $L(\Mb,\pa\Mb)$ 上の加法的な写像、したがって群準同型（補題~\ref{A:lem:Lgroup}）を定める。$\chc:=\Gam\circ\chi^{-1}$ とおけばよい。一意性は $\chi$ の全射性から。
+
+\emph{値は実。}滑らかな三つ組 $t$ について示せば十分（補題~\ref{D:lem:model}(a)）。接続 $\nabla$ の\emph{随伴接続} $\nabla^\dagger$ を $\dd\langle\xi,\eta\rangle=\langle\nabla\xi,\eta\rangle+\langle\xi,\nabla^\dagger\eta\rangle$ で定める。ユニタリ枠で $\nabla=\dd+A$ なら $\nabla^\dagger=\dd-A^*$（$A^*$ は形式の行列の共役転置）で、$(A\wedge A)^*=-A^*\wedge A^*$ から曲率は $F^\dagger=-\dd A^*+A^*\wedge A^*=-F^*$。偶数次の形式は可換なので $\tr((X^{\mathsf T})^k)=\tr(X^k)$ で、
+\[
+\overline{\tr\bigl((\tfrac i{2\pi}F)^k\bigr)}=\tr\bigl((-\tfrac i{2\pi}F^*)^k\bigr)=\tr\bigl((\tfrac i{2\pi}F^\dagger)^k\bigr),\qquad\overline{\ch(\nabla)}=\ch(\nabla^\dagger).
+\]
+$(\nabla_0,\nabla_1)$ を $\nabla_0$ がユニタリな適合する組とする（補題~\ref{D:lem:adapted}(a)）。$\nabla_0^\dagger=\nabla_0$。$\pa\Mb$ の近くで $\nabla_1=\sigma\nabla_0\sigma^{-1}$ から、$\dd\langle\sigma\xi,\eta\rangle=\dd\langle\xi,\sigma^*\eta\rangle$ を両側で展開して $\nabla_1^\dagger=(\sigma^*)^{-1}\nabla_0\sigma^*$。$\rho$ を $W_\sigma$ に入る切り落とし関数とし $\hat\tau:=(1-\rho)\sigma+\rho(\sigma^*)^{-1}$ とおくと、$(\nabla_0,\nabla_1^\dagger)$ は $\hat\tau$ に適合する。よって $\overline{\chc(t)}=\chc(E_0,E_1,\hat\tau)$。$\pa\Mb$ 上で $\sigma^*\sigma$ は正定値なので $(1-s)\sigma+s(\sigma^*)^{-1}=(\sigma^*)^{-1}((1-s)\sigma^*\sigma+s)$ は可逆で、補題~\ref{D:lem:htpy} により $\chc(E_0,E_1,\hat\tau)=\chc(t)$。$\chc(t)$ は共役で不変なので、実形式の類である（$\Hc(U;\C)=\Hc(U;\R)\oplus i\Hc(U;\R)$）。
+
+(a) $\pa\Mb=\emptyset$ なら $L(\Mb,\emptyset)$ の元 $(E_0,E_1)$ について $\chi=[E_0]-[E_1]$、モデルは滑らかな代表で、条件のない接続の組について $\ch(E_0)-\ch(E_1)$。一般の場合、$\ch(\nabla_0)-\ch(\nabla_1)$ を $\Mb$ 上の形式とみれば $\ch(\tilde E_0)-\ch(\tilde E_1)=\ch(q^*\chi(t))$ を表す。
+(b) モデル $(\tilde t,\psi)$ と適合する組を $F$ で引き戻すと、$F^*\tilde t$ は $F^*t$ のモデルで（$\pa\Mb'$ 上の族も引き戻す）、$(F^*\nabla_0,F^*\nabla_1)$ は適合し、Chern 形式は引き戻しになる。$F^*\omega$ の台は $F^{-1}(\supp\omega)$ に含まれ、これはコンパクトで $\pa\Mb'$ と交わらない。定理~\ref{A:thm:triple}(c) により $\chi(F^*t)=\bar F^*\chi(t)$。
+\end{proof}
+
+\paragraph{三つ組の類との照合。}§3 では、局所コンパクト Hausdorff 空間 $Y$ 上の三つ組 $(E_0,E_1,\sigma)$（$\sigma$ はコンパクト集合の外で同型）の類 $[E_0,E_1,\sigma]\in\Kc(Y)$ を系~\ref{A:cor:Kctriple} で定めた。指数定理1 定義 7.3 の後の処方（$\Kc$ の三つ組に、無限遠の近くで $\nabla_1=\sigma\nabla_0\sigma^{-1}$ となる接続をとって $\ch(\nabla_0)-\ch(\nabla_1)$ を対応させる）は、次の補題により定理~\ref{D:thm:chc} の $\chc$ と一致する。
+
+\begin{lem}[三つ組の類との一致]\label{D:lem:compat}\tP\
+$(E_0,E_1,\sigma)$ を $\Mb$ 上の滑らかな三つ組で、$\sigma$ が $U$ のコンパクト集合 $K$ の外で同型であるものとする。このとき系~\ref{A:cor:Kctriple} の類 $[E_0|_U,E_1|_U,\sigma|_U]\in\Kc(U)$ は、同一視 $\Kc(U)\cong K(\Mb,\pa\Mb)$ で $\chi(E_0,E_1,\sigma|_{\pa\Mb})$ に対応する。したがって $\chc[E_0|_U,E_1|_U,\sigma|_U]=[\ch(\nabla_0)-\ch(\nabla_1)]$。
+\end{lem}
+\begin{proof}
+$K$ と $\pa\Mb$ は交わらない閉集合なので、(T2) により開集合 $V\supset K$ で $\overline V\cap\pa\Mb=\emptyset$ となるものがある。$\overline V$ はコンパクトで $U$ に含まれる。系~\ref{A:cor:Kctriple} の類は $c_V^*\chi(t_V)$、$t_V=(E_0|_{\overline V},E_1|_{\overline V},\sigma|_{\pa V})$ である（$V^+\cong\overline V/\pa V$）。対 $(\Mb,\Mb\setminus V)$ 上の三つ組 $t':=(E_0,E_1,\sigma|_{\Mb\setminus V})$ を考える（$\Mb\setminus V$ では $\sigma$ は同型）。包含 $i:(\overline V,\pa V)\to(\Mb,\Mb\setminus V)$ と恒等写像 $j:(\Mb,\pa\Mb)\to(\Mb,\Mb\setminus V)$ について $i^*t'=t_V$、$j^*t'=(E_0,E_1,\sigma|_{\pa\Mb})$ なので、定理~\ref{A:thm:triple}(c) により $\chi(t_V)=\bar i^*\chi(t')$、$\chi(E_0,E_1,\sigma|_{\pa\Mb})=\bar j^*\chi(t')$。$h:U^+\to\Mb/\pa\Mb$ を命題~\ref{A:prop:Kc}(c) の同相写像とすると、$\bar i\circ c_V$ と $\bar j\circ h$ はどちらも $U^+\to\Mb/(\Mb\setminus V)$ の「$V$ 上で恒等写像、それ以外を基点へ」なので等しい。よって $c_V^*\chi(t_V)=h^*\chi(E_0,E_1,\sigma|_{\pa\Mb})$。
+\end{proof}
+
+\paragraph{標準的なコンパクト化。}$X$ を閉多様体（1 点でもよい）、$\pi:E\to X$ を Hermite 計量つきの滑らかな複素ベクトル束とする。$D(E):=\{v:|v|\le1\}$ は、$E$ 上の関数 $f=1-|v|^2$ に基礎1 命題 2.33 を使うと（局所ユニタリ枠でファイバー座標 $\zeta$ を使えば $f=1-|\zeta|^2$ で、$|\zeta|=1$ では $\zeta$ 方向の微分が $0$ でないので $0$ は正則値）、境界 $S(E):=\{|v|=1\}$ をもつコンパクトな境界つき多様体で、内部は $B(E):=\{|v|<1\}$。
+\[
+\eta_E:E\to B(E),\qquad v\mapsto\frac v{\sqrt{1+|v|^2}},\qquad\eta_E^{-1}(w)=\frac w{\sqrt{1-|w|^2}}
+\]
+はファイバーを保つ微分同相写像である。$\eta_E$ は同相 $E^+\cong B(E)^+$ を誘導するので、
+\[
+\chc:\Kc(E)\cong\Kc(B(E))\cong K(D(E),S(E))\xrightarrow{\ \chc\ }\Hc^{\mathrm{ev}}(B(E);\R)\xrightarrow{\ \eta_E^*\ }\Hc^{\mathrm{ev}}(E;\R)
+\]
+と定める（以下この合成も $\chc$ と書く）。$X=\mathrm{pt}$、$E=\C^n$ なら $D(\C^n)$ は閉単位球 $\overline B{}^{2n}$ である。$\eta_E$ はファイバーの中で正の数を掛ける写像なので、向き（ファイバーの複素向き）を保つ。
+
+\begin{lem}[線形な三つ組]\label{D:lem:linear}\tP\
+$F_0,F_1$ を $X$ 上の滑らかな束、$v\mapsto\sigma_v\in\Hom(F_{0,\pi v},F_{1,\pi v})$ を $E$ 上の滑らかな切断で、ファイバーの上で実線形（とくに $t>0$ について $\sigma_{tv}=t\sigma_v$）、かつ $v\ne0$ で同型なものとする。このとき $[\pi^*F_0,\pi^*F_1,\sigma]\in\Kc(E)$ について
+\[
+\chc[\pi^*F_0,\pi^*F_1,\sigma]=\eta_E^*[\ch(\nabla_0)-\ch(\nabla_1)],
+\]
+ここで右辺の $(\nabla_0,\nabla_1)$ は $D(E)$ 上の滑らかな三つ組 $(\pi^*F_0,\pi^*F_1,\sigma|_{D(E)})$ に適合する組である。
+\end{lem}
+\begin{proof}
+$\eta_E$ で移した三つ組は $B(E)$ 上の $(\pi^*F_0,\pi^*F_1,\sigma')$、$\sigma'_w=\sigma_{\eta_E^{-1}(w)}=(1-|w|^2)^{-1/2}\sigma_w$ である（系~\ref{A:cor:Kctriple} の類は定義から同相写像で移る）。$\sigma^s_w:=\bigl((1-s)(1-|w|^2)^{-1/2}+s\bigr)\sigma_w$ は $B(E)\times[0,1]$ 上の連続な族で、コンパクト集合（零切断）の外で同型なので、系~\ref{A:cor:Kctriple}(c) により $[\pi^*F_0,\pi^*F_1,\sigma']=[\pi^*F_0,\pi^*F_1,\sigma|_{B(E)}]$。$\sigma|_{D(E)}$ は $D(E)$ 上の滑らかな三つ組で零切断の外で同型なので、補題~\ref{D:lem:compat} が使える。
+\end{proof}
+
+\begin{lem}[1 点につぶす写像]\label{D:lem:collapse}\tP\
+$N$ を閉多様体、$p\in N$、$f:\Mb\to N$ を滑らかな写像で、$f(\pa\Mb)=\{p\}$、$f|_U:U\to N\setminus\{p\}$ が向きを保つ微分同相写像であるものとする。$\bar f:\Mb/\pa\Mb\to N$ は同相写像で（コンパクトから Hausdorff への連続な全単射）、$x\in\Kt(N)$（基点 $p$）について、$\ch(x)\in\Hev(N;\R)$ は $(f|_U^{-1})^*\chc(\bar f^*x)\in\Hc^{\mathrm{ev}}(N\setminus\{p\};\R)$ を $N$ 上に $0$ で延ばした類に等しい。とくに $\int_N\ch(x)=\int_U\chc(\bar f^*x)$。
+\end{lem}
+\begin{proof}
+$x=[G]-[\triv{N_0}]$（$G$ は滑らかな束で $\rk G_p=N_0$。命題~\ref{A:prop:smooth}）と書く。$p$ の近傍 $V$ 上の滑らかな局所枠から同型 $\alpha:G|_V\to V\times\C^{N_0}$ をとる。$\rho$ を $p$ の近くで $1$、$\supp\rho\subset V$ の滑らかな関数とし、$G$ の接続 $\nabla_G:=\rho\,\alpha^{-1}\dd\alpha+(1-\rho)\nabla'$（$\nabla'$ は任意）をとると、$p$ の近くで $\nabla_G$ は枠 $\alpha$ について自明な接続で、$\omega:=\ch(\nabla_G)-N_0$ は $p$ の近くで $0$、すなわち台は $N\setminus\{p\}$ のコンパクト集合に含まれる。$\Mb$ 上の滑らかな三つ組 $t:=(f^*G,\triv{N_0},f^*(\rho\alpha))$ を考える。$\pa\Mb$ 上で $f^*(\rho\alpha)=f^*\alpha$ は同型で、§3 の補題~\ref{A:lem:quot}(e)(a) により（$G$ と $p$ 上の自明化 $\alpha|_p$ に使う。$N/\{p\}=N$） $(f^*G)/(f^*\alpha)\cong\bar f^*(G/\alpha)\cong\bar f^*G$ なので、定理~\ref{A:thm:triple}(b) により $[t]=[\bar f^*G]-[\triv{N_0}]=\bar f^*x$。$\pa\Mb$ の近く（$f^*\rho=1$ のところ）で $f^*\alpha\,(f^*\nabla_G)\,(f^*\alpha)^{-1}=\dd$ なので、$(f^*\nabla_G,\dd)$ は $t$ に適合し、$\chc(\bar f^*x)=[f^*\ch(\nabla_G)-N_0]=[(f|_U)^*\omega]$。$\omega$ は $\ch(x)$ を表す。
+\end{proof}
+
+\begin{ex}[$S^{2n}$ へのつぶし]\label{D:ex:sphere}
+$\overline B=\overline B{}^{2n}\subset\C^n$、$N=S^{2n}\subset\C^n\times\R$、$p=(0,1)$ とし、
+\[
+f(w):=\frac{\bigl(2w(1-|w|^2),\ |w|^2-(1-|w|^2)^2\bigr)}{|w|^2+(1-|w|^2)^2}
+\]
+とおく。分母は $\overline B$ 上で正なので $f$ は滑らかで、$|w|=1$ で $f(w)=p$。$f$ は $w\mapsto y=w/(1-|w|^2)$（$B\to\C^n$ の微分同相写像。$r\mapsto r/(1-r^2)$ は $[0,1)\to[0,\infty)$ の増加する全単射で導関数 $(1+r^2)/(1-r^2)^2>0$、逆写像は $y\mapsto2y/(1+\sqrt{1+4|y|^2})$）と立体射影の逆 $y\mapsto(2y,|y|^2-1)/(|y|^2+1)$ の合成なので、$f|_B:B\to S^{2n}\setminus\{p\}$ は微分同相写像である。$S^{2n}$ には $f|_B$ が向きを保つ向きを入れる。補題~\ref{D:lem:collapse} により、$x\in\Kt(S^{2n})$ について $\int_{S^{2n}}\ch(x)=\int_B\chc(\bar f^*x)$。
+\end{ex}
+
+%--------------------------------------------------
+\subsection{\texorpdfstring{$\beta$}{β} と Koszul 類の Chern 指標}\label{D:ss:beta}
+まず二つの初等的な積分を用意する。
+
+\begin{lem}[二つの積分]\label{D:lem:integrals}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item $k\ge1$ について $\displaystyle\int_0^1(s^2-s)^{k-1}\,\dd s=(-1)^{k-1}\frac{((k-1)!)^2}{(2k-1)!}$。
+\item $\C$ の座標 $\zeta$、$t:=|\zeta|^2$ について $\dd t\wedge\frac{\dd\zeta}\zeta=\dd\bar\zeta\wedge\dd\zeta=2i\,\dd x\wedge\dd y$（$\zeta\ne0$）。とくに $[0,1]$ 上の連続関数 $g$ について、単位円板 $D$（複素向き）で $\displaystyle\int_Dg(|\zeta|^2)\,\dd\bar\zeta\wedge\dd\zeta=2\pi i\int_0^1g(t)\,\dd t$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $J(a,b):=\int_0^1s^a(1-s)^b\,\dd s$ とおくと、部分積分で $J(a,b)=\frac b{a+1}J(a+1,b-1)$（$b\ge1$）、$J(a+b,0)=\frac1{a+b+1}$ なので $J(a,b)=\frac{a!\,b!}{(a+b+1)!}$。$(s^2-s)^{k-1}=(-1)^{k-1}s^{k-1}(1-s)^{k-1}$ に使う。
+(b) $\dd t=\bar\zeta\,\dd\zeta+\zeta\,\dd\bar\zeta$ なので $\dd t\wedge\dd\zeta/\zeta=\dd\bar\zeta\wedge\dd\zeta=(\dd x-i\dd y)\wedge(\dd x+i\dd y)=2i\,\dd x\wedge\dd y$。極座標で $\int_Dg(r^2)\,2i\,r\,\dd r\,\dd\theta=2\pi i\int_0^1g(r^2)\,2r\,\dd r=2\pi i\int_0^1g(t)\,\dd t$。
+\end{proof}
+
+\begin{ex}[$\int_\C\ch(\beta)=-1$]\label{D:ex:beta}
+$\beta=[\triv1,\triv1,z]\in\Kc(\C)$（§3 の命題~\ref{A:prop:betaL}）。$\sigma_z=z$ は複素線形で $z\ne0$ で同型なので、補題~\ref{D:lem:linear} により閉円板 $D=D(\C)$ 上の三つ組 $(\triv1,\triv1,w)$ で計算できる。$\rho:[0,1]\to[0,1]$ を滑らかで $t\le\frac14$ で $0$、$1$ の近くで $1$ とし、$\nabla_0=\dd$、$\nabla_1:=\dd-\rho(|w|^2)\frac{\dd w}w$ とおく。$|w|=1$ の近くで $w\,\dd(w^{-1}\xi)=\dd\xi-\frac{\dd w}w\xi$ なので、この組は適合する。$\nabla_1$ の曲率は $F_1=-\dd\bigl(\rho\frac{\dd w}w\bigr)=-\rho'(t)\,\dd t\wedge\frac{\dd w}w=-\rho'(t)\,\dd\bar w\wedge\dd w$（$t=|w|^2$。補題~\ref{D:lem:integrals}(b)）。よって
+\[
+\chc(\beta)=\bigl[1-e^{\frac i{2\pi}F_1}\bigr]=\Bigl[\frac i{2\pi}\rho'(|w|^2)\,\dd\bar w\wedge\dd w\Bigr],\qquad
+\int_\C\ch(\beta)=\frac i{2\pi}\cdot2\pi i\int_0^1\rho'(t)\,\dd t=-1 .
+\]
+（$\eta_\C$ は向きを保つので $\int_\C\eta_\C^*=\int_D$。）これは指数定理1 例 7.5 と一致し、例~\ref{D:ex:S2} の $\int_{S^2}\ch([L]-1)=-1$ と命題~\ref{A:prop:betaL} の $\beta=h^*([L]-1)$ とも、補題~\ref{D:lem:collapse} を通して整合する（$h:\C^+\to\CP^1$ は正則なので向きを保つ）。
+\end{ex}
+
+\begin{lem}[球の上の三つ組と境界の積分]\label{D:lem:stokes}\tP\
+$\overline B=\overline B{}^{2n}\subset\C^n$ を閉単位球、$\sigma:\overline B\to\Mat_N(\C)$ を滑らかな写像で、$S^{2n-1}=\pa\overline B$ の各点で可逆なものとする。$S^{2n-1}$ に境界の向き（外向き法線を先頭に置く。基礎1 定理 4.22）を入れると
+\[
+\int_B\chc(\triv N,\triv N,\sigma)=c_n\int_{S^{2n-1}}\tr\bigl((\sigma^{-1}\dd\sigma)^{2n-1}\bigr),\qquad c_n:=(-1)^{n-1}\Bigl(\frac i{2\pi}\Bigr)^n\frac{(n-1)!}{(2n-1)!}.
+\]
+\end{lem}
+\begin{proof}
+$\rho$ を $W_\sigma$ に入る切り落とし関数、$\tilde\theta:=\dd\sigma\,\sigma^{-1}$（$W_\sigma$ 上）とし、$\nabla_0=\dd$、$\nabla_1:=\dd+A$、$A:=-\rho\tilde\theta$ とおく。$\pa\overline B$ の近くで $\sigma\,\dd(\sigma^{-1}\xi)=\dd\xi-\tilde\theta\xi$ なので適合する。$\chc$ の $2n$ 次の成分は $-\frac1{n!}(\frac i{2\pi})^n\tr F_1^n$ で、基礎1 定理 10.2(ii)（$\nabla_0=\dd$ から $\nabla_1$ への線分。$F_0=0$）により $\tr F_1^n=\dd T_n$、$T_n=n\int_0^1\tr(AF_s^{n-1})\,\dd s$、$F_s=s\,\dd A+s^2A\wedge A$ は $\dd+sA$ の曲率。Stokes の定理（基礎1 定理 4.22。$\overline B$ はコンパクト）により
+\[
+\int_B\chc=-\frac1{n!}\Bigl(\frac i{2\pi}\Bigr)^n\int_{S^{2n-1}}T_n .
+\]
+$S^{2n-1}$ の近くでは $\rho=1$ で、$\dd\tilde\theta=-\dd\sigma\wedge\dd(\sigma^{-1})=\dd\sigma\,\sigma^{-1}\dd\sigma\,\sigma^{-1}=\tilde\theta^2$ から $\dd A=-\tilde\theta^2$、$A\wedge A=\tilde\theta^2$、したがって $F_s=(s^2-s)\tilde\theta^2$。補題~\ref{D:lem:integrals}(a) により
+\[
+T_n|_{S^{2n-1}}=-n\int_0^1(s^2-s)^{n-1}\dd s\cdot\tr\tilde\theta^{2n-1}=-n(-1)^{n-1}\frac{((n-1)!)^2}{(2n-1)!}\tr\tilde\theta^{2n-1}.
+\]
+$\sigma^{-1}\tilde\theta\sigma=\sigma^{-1}\dd\sigma$ なので $\tr\tilde\theta^{2n-1}=\tr((\sigma^{-1}\dd\sigma)^{2n-1})$。代入して $-\frac1{n!}\cdot(-n)\frac{((n-1)!)^2}{(2n-1)!}=\frac{(n-1)!}{(2n-1)!}$ から主張を得る。
+\end{proof}
+
+\paragraph{Koszul 類。}$\C^n$ の標準 Hermite 内積（第 1 成分について線形）を使い、$v\in\C^n$ について $\Lambda\C^n=\Lambda^{\mathrm{ev}}\oplus\Lambda^{\mathrm{odd}}$ 上の
+\[
+S_v:=\ext_v+\iota_v,\qquad\ext_v\xi=v\wedge\xi,\quad\iota_v=(\ext_v)^*
+\]
+を考える。$\iota_v(u)=\langle u,v\rangle$（$u\in\C^n$）で、$\iota_v$ は反微分（$\iota_v(u\wedge\xi)=\langle u,v\rangle\xi-u\wedge\iota_v\xi$）なので $\iota_a\ext_b+\ext_b\iota_a=\langle b,a\rangle$。$\ext$ は $v$ について複素線形、$\iota$ は反線形（$\iota_{cv}=\bar c\,\iota_v$）で、$S_v$ は $v$ について実線形、自己共役で
+\begin{equation}\label{D:eq:clifford}
+S_aS_b+S_bS_a=\langle a,b\rangle+\langle b,a\rangle=2\Re\langle a,b\rangle,\qquad S_v^2=|v|^2 .
+\end{equation}
+$S_v$ は偶奇を入れ替えるので、$\sigma_v:=S_v|_{\Lambda^{\mathrm{ev}}}:\Lambda^{\mathrm{ev}}\to\Lambda^{\mathrm{odd}}$ は $v\ne0$ で単射、次元が等しい（$2^{n-1}$）ので同型である。§6 の Koszul 類 % REF-C: C:def:lambda
+$\lambda_{\C^n}=[\Lambda^{\mathrm{ev}}\C^n,\Lambda^{\mathrm{odd}}\C^n,\sigma]\in\Kc(\C^n)$ は補題~\ref{D:lem:linear} の形をしている。$n=1$ では $\Lambda^{\mathrm{ev}}=\Lambda^0=\C$、$\Lambda^{\mathrm{odd}}=\C$、$\sigma_v=v$ なので $\lambda_\C=\beta$。$n=2$ では基底 $(1,e_1\wedge e_2)$、$(e_1,e_2)$ で $\sigma_v(1)=v$、$\sigma_v(e_1\wedge e_2)=\bar v_1e_2-\bar v_2e_1$ なので
+\begin{equation}\label{D:eq:su2}
+\sigma_v=\begin{pmatrix}v_1&-\bar v_2\\v_2&\bar v_1\end{pmatrix}.
+\end{equation}
+
+\begin{prop}[$\int_{\C^n}\ch(\lambda_{\C^n})=(-1)^n$]\label{D:prop:koszulCn}\tP\
+$\C^n$ に複素向きを入れると $\int_{\C^n}\chc(\lambda_{\C^n})=(-1)^n$。
+\end{prop}
+\begin{proof}
+補題~\ref{D:lem:linear} と補題~\ref{D:lem:stokes}（$\Lambda^{\mathrm{ev}}$、$\Lambda^{\mathrm{odd}}$ の基底で行列とみる）により、$g:=\sigma|_{S^{2n-1}}$、$\omega:=\tr((g^{-1}\dd g)^{2n-1})$ として $\int_{\C^n}\chc(\lambda_{\C^n})=c_n\int_{S^{2n-1}}\omega$。$|w|=1$ では $S_w^2=1$ なので $g^{-1}=S_w|_{\Lambda^{\mathrm{odd}}}$、また $\sigma$ は $w$ について実線形なので接ベクトル $X$ について $\dd\sigma(X)=S_X|_{\Lambda^{\mathrm{ev}}}$。よって $\theta:=g^{-1}\dd g$ は $\theta(X)=(S_wS_X)|_{\Lambda^{\mathrm{ev}}}$。
+
+\emph{不変性。}$u\in\U(n)$ について $\Lambda u$ はユニタリで偶奇を保ち、$\Lambda u\,\ext_w(\Lambda u)^{-1}=\ext_{uw}$、随伴をとって $\Lambda u\,\iota_w(\Lambda u)^{-1}=\iota_{uw}$、したがって $\Lambda u\,S_w(\Lambda u)^{-1}=S_{uw}$。$L_u(w):=uw$ について $(L_u^*\theta)_w(X)=(S_{uw}S_{uX})|_{\Lambda^{\mathrm{ev}}}=\Lambda u(S_wS_X)(\Lambda u)^{-1}|_{\Lambda^{\mathrm{ev}}}$ で、トレースは共役で不変なので $L_u^*\omega=\omega$。$S^{2n-1}$ の（境界の向きの）体積形式を $\vol$ とし $\omega=f\vol$ と書く。$u$ は $\R^{2n}$ の等長写像で $\det_\R u=|\det u|^2=1$、外向き法線を保つので $L_u^*\vol=\vol$、したがって $f(uw)=f(w)$。$\U(n)$ は $S^{2n-1}$ に推移的に働く（単位ベクトルはユニタリ基底に延びる）ので $f$ は定数で、$\int_{S^{2n-1}}\omega=f(e_1)\vol(S^{2n-1})$。
+
+\emph{$e_1$ での値。}$\C^n=\R^{2n}$ の複素向きでは $(e_1,ie_1,e_2,ie_2,\dots,e_n,ie_n)$ が正の正規直交基底で、$e_1$ での外向き法線は $e_1$ なので、$(v_1,\dots,v_{2n-1}):=(ie_1,e_2,ie_2,\dots,e_n,ie_n)$ は $T_{e_1}S^{2n-1}$ の正の正規直交基底である。$\gamma_a:=S_{e_1}S_{v_a}$ とおくと、\eqref{D:eq:clifford} と $\Re\langle e_1,v_a\rangle=0$ から $S_{v_a}S_{e_1}=-S_{e_1}S_{v_a}$、したがって $\gamma_a\gamma_b+\gamma_b\gamma_a=-(S_{v_a}S_{v_b}+S_{v_b}S_{v_a})=-2\delta_{ab}$。行列値 1 形式の積の値は $\theta^{m}(v_1,\dots,v_m)=\sum_{\pi\in\mathfrak S_m}\sgn(\pi)\theta(v_{\pi(1)})\cdots\theta(v_{\pi(m)})$ で、$\gamma_a$ は互いに反可換なので各項は $\gamma_1\cdots\gamma_{2n-1}$ に等しく、
+\[
+f(e_1)=(2n-1)!\,\tr_{\Lambda^{\mathrm{ev}}}(\gamma_1\gamma_2\cdots\gamma_{2n-1}).
+\]
+$\gamma_a\gamma_b=S_{e_1}S_{v_a}S_{e_1}S_{v_b}=-S_{v_a}S_{v_b}$ なので、$2n-2$ 個を対にして $\gamma_1\cdots\gamma_{2n-2}=(-1)^{n-1}S_{v_1}\cdots S_{v_{2n-2}}$、さらに $\gamma_{2n-1}=S_{e_1}S_{v_{2n-1}}$ を掛けて $S_{e_1}$ を偶数個の $S_{v_a}$ の前に移すと
+\[
+\gamma_1\cdots\gamma_{2n-1}=(-1)^{n-1}S_{e_1}S_{ie_1}S_{e_2}S_{ie_2}\cdots S_{e_n}S_{ie_n}.
+\]
+$e=e_j$ について $S_{ie}=i\,\ext_e-i\,\iota_e$、$\ext_e^2=\iota_e^2=0$ なので $S_eS_{ie}=i(\iota_e\ext_e-\ext_e\iota_e)=i(1-2N_j)$、ここで $N_j:=\ext_{e_j}\iota_{e_j}$ は $e_{j_1}\wedge\dots\wedge e_{j_q}$ に $j$ が含まれれば $1$、含まれなければ $0$ を掛ける作用素。よって積は $i^n(-1)^{N_1+\dots+N_n}=i^n(-1)^{\deg}$ で、$\Lambda^{\mathrm{ev}}$ の上では $i^n$。したがって
+\[
+f(e_1)=(2n-1)!\,(-1)^{n-1}i^n2^{n-1}.
+\]
+\emph{まとめ。}$\vol(S^{2n-1})=\frac{2\pi^n}{(n-1)!}$（極座標で $\pi^n=\int_{\R^{2n}}e^{-|x|^2}\dd x=\vol(S^{2n-1})\int_0^\infty r^{2n-1}e^{-r^2}\dd r=\vol(S^{2n-1})\frac{(n-1)!}2$）。よって
+\[
+c_n\int_{S^{2n-1}}\omega=(-1)^{n-1}\frac{i^n}{(2\pi)^n}\frac{(n-1)!}{(2n-1)!}\cdot(2n-1)!(-1)^{n-1}i^n2^{n-1}\cdot\frac{2\pi^n}{(n-1)!}=i^{2n}=(-1)^n.\qedhere
+\]
+\end{proof}
+
+\begin{cor}[$\int_{\C^n}\ch(\beta^n)=(-1)^n$]\label{D:cor:betan}\tP\
+$\beta^n:=\beta\boxtimes\dots\boxtimes\beta\in\Kc(\C^n)$ について $\int_{\C^n}\chc(\beta^n)=(-1)^n$。とくに $\int_{\C^n}\chc:\Kc(\C^n)\to\Z$ は同型である。
+\end{cor}
+\begin{proof}
+§6 の系 % REF-C: C:cor:bottCn
+により $\lambda_{\C^n}=\beta^n$ で、$\Kc(\C^n)=\Z\beta^n$（これは §4 の系~\ref{B:cor:per}(c) を $n$ 回使っても分かる）。命題~\ref{D:prop:koszulCn} から従う。
+\end{proof}
+
+\paragraph{一般の Koszul 類。}$X$ を閉多様体、$\pi:E\to X$ を階数 $r$ の Hermite 計量つき滑らかな複素ベクトル束とし、$\lambda_E=[\pi^*\Lambda^{\mathrm{ev}}E,\pi^*\Lambda^{\mathrm{odd}}E,S_v]\in\Kc(E)$（§6 の定義 % REF-C: C:def:lambda
+）とする。$i:X\to E$ を零切断とし、$i^*\chc$ は $\chc$ を $H(E)$ に移して（台を忘れて）から $i^*$ で引き戻したものを表す。$x_1,\dots,x_r$ は Chern 根で、$x_j$ の対称べき級数は指数定理1 命題 2.3 の意味で $c_k(E)$ のべき級数を表す。$\Td(E)=\prod_j\frac{x_j}{1-e^{-x_j}}$（指数定理1 定義 2.7）。
+
+\begin{prop}[Koszul 類の Chern 指標]\label{D:prop:chlambda}
+\begin{enumerate}[label=(\alph*)]
+\item \tP\ $\displaystyle i^*\chc(\lambda_E)=\sum_{q=0}^r(-1)^q\ch(\Lambda^qE)=\prod_{j=1}^r(1-e^{x_j})=(-1)^rc_r(E)\,e^{c_1(E)}\,\Td(E)^{-1}$。
+\item \tC\ de Rham の Thom 同型 $\Phi:H^k(X;\R)\to\Hc^{k+2r}(E;\R)$、$\Phi(a)=\pi^*a\wedge U_E$ の逆はファイバー積分 $\pi_*$ で、$i^*U_E=c_r(E)$ である（Bott--Tu 第I章 §6、§12、Milnor--Stasheff 第14章\tQ）。したがって $c_r(E)\cdot\Phi^{-1}\chc(\lambda_E)=\prod_j(1-e^{x_j})$。
+\item \tP\ $r=1$、$E=L$、$x=c_1(L)$ なら $\displaystyle\pi_*\chc(\lambda_L)=\frac{1-e^x}x=-1-\frac x2-\frac{x^2}6-\cdots$。
+\item \tC\ 一般の $E$ で $\displaystyle\Phi^{-1}\chc(\lambda_E)=\pi_*\chc(\lambda_E)=\prod_{j=1}^r\frac{1-e^{x_j}}{x_j}=(-1)^re^{c_1(E)}\Td(E)^{-1}$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 台を忘れると $\chc(\lambda_E)$ は $\ch(\pi^*\Lambda^{\mathrm{ev}}E)-\ch(\pi^*\Lambda^{\mathrm{odd}}E)$（定理~\ref{D:thm:chc}(a)、$D(E)$ 上）、$i^*\pi^*=\id$ なので最初の等号。$\nabla$ を $E$ の接続、$F$ をその曲率とする。$\Lambda^qE$ の誘導接続 $\nabla(s_1\wedge\dots\wedge s_q)=\sum_js_1\wedge\dots\wedge\nabla s_j\wedge\dots\wedge s_q$ の接続行列は、$E$ の枠での接続行列 $A$ に $\mathfrak{gl}(r)$ の作用 $D_q$（$\Lambda^q$ への微分としての延長。Lie 環準同型）を施した $D_q(A)$ で、曲率は $\dd D_q(A)+D_q(A)\wedge D_q(A)=D_q(\dd A+A\wedge A)=D_q(F)$（$A\wedge A=\frac12[A\wedge A]$ と $D_q$ が括弧を保つことから）。共役不変なべき級数 $P_q(Z):=\tr\exp(D_q(Z))$（$Z\in\mathfrak{gl}(r)$）を考えると、対角行列 $Z=\operatorname{diag}(z_1,\dots,z_r)$ では $D_q(Z)$ は基底 $e_{j_1}\wedge\dots\wedge e_{j_q}$ 上で $z_{j_1}+\dots+z_{j_q}$ 倍なので、$\sum_q(-1)^qP_q(Z)=\sum_q(-1)^qe_q(e^{z_1},\dots,e^{z_r})=\prod_j(1-e^{z_j})$。一方
+\[
+\prod_j(1-e^{z_j})=\prod_j(-z_j)\cdot\prod_je^{z_j}\cdot\prod_j\frac{1-e^{-z_j}}{z_j}
+\]
+（$1-e^z=-e^z(1-e^{-z})$）で、右辺は共役不変なべき級数 $(-1)^r\det Z\cdot e^{\tr Z}\cdot\det\bigl(\frac{1-e^{-Z}}Z\bigr)$ の対角行列での値である。指数定理1 命題 2.3 により、二つの共役不変なべき級数（各次数の部分は多項式）は一致し、成分が偶数次の形式の行列 $Z=\frac i{2\pi}F$ に代入してよい。$\det(\frac i{2\pi}F)=c_r(\nabla)$、$\tr\frac i{2\pi}F=c_1(\nabla)$ なので形式として $\sum_q(-1)^q\ch(\Lambda^q\nabla)=(-1)^rc_r\,e^{c_1}\Td^{-1}$ が成り立つ。
+
+(b) 引用した事実から、$b:=\Phi^{-1}\chc(\lambda_E)$ について $i^*\chc(\lambda_E)=i^*(\pi^*b\wedge U_E)=b\cdot c_r(E)$。(a) と合わせる。
+
+(c) $L$ のユニタリ接続 $\nabla$（曲率 $F$、$x$ は $\frac i{2\pi}F$ で表される）をとる。$\lambda_L=[\triv1,\pi^*L,v]$（$\Lambda^0=\C$、$\Lambda^1=L$、$S_v|_{\Lambda^0}=\ext_v$ は $1\mapsto v$）。補題~\ref{D:lem:linear} により $D(L)$ で計算する。$v$ を $\pi^*L$ のトートロジー切断とみて、$v\ne0$ で $\theta:=(\pi^*\nabla)v/v$ とおく（$(\pi^*\nabla)v=\theta\otimes v$ となる 1 形式）。局所ユニタリ枠 $e$（$\nabla e=A\otimes e$）とファイバー座標 $\zeta$（$v=\zeta e$）では $\theta=\frac{\dd\zeta}\zeta+\pi^*A$、$\dd\theta=\pi^*F$。$\sigma=v$ について $\sigma\,\dd(\sigma^{-1}(fv))=\dd f\otimes v=(\pi^*\nabla-\theta)(fv)$ なので、$\rho$ を例~\ref{D:ex:beta} のものとして
+\[
+\nabla_0=\dd,\qquad\nabla_1:=\pi^*\nabla-\rho(t)\theta\quad(t=|v|^2)
+\]
+は適合する組である（$\rho\theta$ は零切断の近くで $0$ なので滑らか）。曲率は $F_1=\pi^*F-\dd(\rho\theta)=(1-\rho)\pi^*F-\rho'(t)\,\dd t\wedge\theta$。$\hat x:=\frac i{2\pi}\pi^*F$ とおくと、偶数次の形式は可換で $(\dd t\wedge\theta)^2=0$ なので
+\[
+\chc(\lambda_L)=\bigl[1-e^{\frac i{2\pi}F_1}\bigr]=\Bigl[1-e^{(1-\rho)\hat x}+\frac i{2\pi}\rho'(t)\,e^{(1-\rho)\hat x}\,\dd t\wedge\theta\Bigr].
+\]
+ファイバー方向に 2 次の成分は最後の項の $\dd t\wedge\frac{\dd\zeta}\zeta=\dd\bar\zeta\wedge\dd\zeta$ の部分だけで（$\hat x$、$\pi^*A$ は底空間の形式）、補題~\ref{D:lem:integrals}(b) により
+\[
+\pi_*\chc(\lambda_L)=\frac i{2\pi}\cdot2\pi i\int_0^1\rho'(t)e^{(1-\rho(t))x}\,\dd t=-\int_0^1e^{(1-s)x}\,\dd s=-\frac{e^x-1}x
+\]
+（$s=\rho(t)$ と置換。$x$ はべき零なので $\int_0^1e^{(1-s)x}\dd s=\sum_{k\ge0}\frac{x^k}{(k+1)!}$）。
+
+(d) $r=1$ は (b) の $\Phi^{-1}=\pi_*$ と (c)。一般の場合は、分解原理（旗多様体束 $f:\mathrm{Fl}(E)\to X$ で $f^*E$ は直線束の直和、$f^*$ はコホモロジーで単射。Bott--Tu 第IV章 §21\tC）、$\chc$ と $\pi_*$ の引き戻しとの両立（定理~\ref{D:thm:chc}(b)、Bott--Tu 第I章 §6\tC）、Koszul 類の乗法性 $\lambda_{E\oplus F}=\iota^*(\lambda_E\boxtimes\lambda_F)$（§6 の命題（Koszul 類の性質）(c)。% REF-C: C:prop:lambda
+）と、外積に対する $\chc$ の乗法性およびファイバー積分の Fubini 性（この巻では証明しない。Bott--Tu 第I章 §6\tQ）から、直線束の場合の積に帰着する。$\frac{1-e^x}x=-e^x\frac{1-e^{-x}}x$ から最後の等号。
+\end{proof}
+
+\begin{rem}[符号の照合]\label{D:rem:chlambda}
+(a) は指数定理1 補題 7.8 と同じ式で、Todd の生成関数 $\frac x{1-e^{-x}}$ の向きまで一致する。(b) と (d) は整合する：$c_r\prod_j\frac{1-e^{x_j}}{x_j}=\prod_j(1-e^{x_j})$。$r=1$、$X=\mathrm{pt}$ では (c) の値 $-1$ は例~\ref{D:ex:beta} の $\int_\C\ch(\beta)=-1$ である。(d) の証明のうち、直線束の場合 (c) は完全な計算で、一般の $E$ への拡張だけが引用に依存する。指数定理4 では (d) を $\ch(\lambda_E)$ と $\Td$ をつなぐ式として使う。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{奇数次の Chern 指標}\label{D:ss:odd}
+\paragraph{$K^{-1}$ を三つ組で書く。}$X$ を空でないコンパクト Hausdorff 空間、$I=[0,1]$ とする。包含 $I\times X\to I\times X_+$ は連続な全単射 $(I\times X)/(\pa I\times X)\to\Sus(X_+)=I\times X_+/(\pa I\times X_+\cup I\times\{+\})$ を誘導し（$+$ は孤立点）、コンパクトから Hausdorff への写像なので同相である（§3 の補題~\ref{A:lem:samefib}）。よって
+\[
+K^{-1}(X)=\Kt(\Sus(X_+))\cong K(I\times X,\pa I\times X).
+\]
+一方 §3 の命題~\ref{A:prop:K1GL} により $\GL(X)\cong K^{-1}(X)$、$[g]\mapsto(s^*)^{-1}\Theta[g]$（$s=s_{X_+}:\Su(X_+)\to\Sus(X_+)$、$g$ は $+$ で $1$ と延ばす）。
+
+\begin{lem}[$\GL$ と三つ組]\label{D:lem:K1triple}\tP\
+$g:X\to\GL_N(\C)$ について、$(I\times X,\pa I\times X)$ 上の三つ組 $t_g:=(\triv N,\triv N,\alpha_g)$、$\alpha_g(0,x)=1$、$\alpha_g(1,x)=g(x)$ をとると、上の同一視で $[g]\in\GL(X)$ は $\chi(t_g)$ に対応する。
+\end{lem}
+\begin{proof}
+$Y':=\pa I\times X_+\cup I\times\{+\}$ とし、$(I\times X_+,Y')$ 上の三つ組 $(\triv N,\triv N,\hat\alpha)$（$\hat\alpha$ は $\{0\}\times X_+\cup I\times\{+\}$ で $1$、$\{1\}\times X$ で $g$）を考えると、包含 $(I\times X,\pa I\times X)\to(I\times X_+,Y')$ による引き戻しは $t_g$ なので、定理~\ref{A:thm:triple}(c) により二つの $\chi$ は上の同相で対応する。定理~\ref{A:thm:triple}(b) により $\chi(\triv N,\triv N,\hat\alpha)=[G]-[\triv N]$、$G:=\triv N/\hat\alpha$ は $\Sus(X_+)$ 上の束で、補題~\ref{A:lem:quot}(a) により $\Psi:I\times X_+\times\C^N\to G$、$(t,x,c)\mapsto[(t,x,c)]$ は連続でファイバーごとに同型、$Y'$ の上では基点のファイバーの元 $\hat\alpha(t,x)c$ を与える。$s^*G$ を $\Su(X_+)$ の閉被覆 $C_\pm$ の上で自明化する。$C_-$ 上で $\Psi_-([t,x],c):=\Psi(t,x,c)$（$t\le\frac12$）とおくと、$t=0$ では $\hat\alpha=1$ により値は $x$ によらないので、$\Su(X_+)$ の同一視と両立する。$C_+$ 上では $\Psi_+([t,x],c):=\Psi(t,x,g(x)^{-1}c)$（$t\ge\frac12$）とおくと、$t=1$ では値は $g(x)g(x)^{-1}c=c$ で $x$ によらない。どちらも連続である：$[0,\frac12]\times X_+\times B_R\to C_-\times B_R$（$B_R$ は閉球）はコンパクトから Hausdorff への連続な全射なので商写像（(T1)）で、$\Psi_-$ はその上で連続、$R$ は任意（$C_+$ も同様）。ファイバーごとに同型なので、$\Psi_\pm$ は $s^*G|_{C_\pm}$ の自明化で（補題~\ref{A:lem:mor}(b)）、$t=\frac12$ で $\Psi_-([\tfrac12,x],c)=\Psi_+([\tfrac12,x],g(x)c)$。$\psi_\pm:=\Psi_\pm^{-1}$ について $\psi_+\psi_-^{-1}=g$ なので、命題~\ref{A:prop:clutch}(f) により $s^*G\cong E_g$（命題~\ref{A:prop:K1GL} の前の貼り合わせ）。よって $s^*\chi=[E_g]-[\triv N]=\Theta[g]$。
+\end{proof}
+
+\paragraph{$[0,1]$ 方向の積分。}$M$ を閉多様体とする。$I\times M$ は境界 $\pa I\times M$ をもつコンパクトな境界つき多様体で、内部は $(0,1)\times M$。$(0,1)\times M$ 上のコンパクト台の形式は $\omega=\alpha+\dd t\wedge\beta$（$\alpha$、$\beta$ は $\dd t$ を含まない）と一意に書け、
+\[
+\int_I\omega:=\int_0^1\beta\,\dd t\in\Om(M)
+\]
+（係数を $t$ で積分する）とおく。$\dd\omega=\dd_M\alpha+\dd t\wedge(\pa_t\alpha-\dd_M\beta)$ で、$\alpha$ は $t$ について台がコンパクトなので $\int_0^1\pa_t\alpha\,\dd t=0$、したがって $\int_I\dd\omega=-\dd\int_I\omega$。よって $\int_I$ は $\Hc^k((0,1)\times M)\to H^{k-1}(M)$ を誘導する。
+
+\begin{defn}[奇数次の Chern 指標]\label{D:def:chodd}
+閉多様体 $M$ について
+\[
+\chodd:K^{-1}(M)\cong K(I\times M,\pa I\times M)\xrightarrow{\ \chc\ }\Hc^{\mathrm{ev}}((0,1)\times M;\R)\xrightarrow{\ \int_I\ }\Hodd(M;\R).
+\]
+\end{defn}
+
+\begin{thm}[$\chodd$ の明示式]\label{D:thm:chodd}\tP\
+$M$ を閉多様体、$g:M\to\GL_N(\C)$ を滑らかな写像とすると
+\[
+\chodd[g]=\sum_{n\ge1}c_n\tr\bigl((g^{-1}\dd g)^{2n-1}\bigr),\qquad c_n=(-1)^{n-1}\Bigl(\frac i{2\pi}\Bigr)^n\frac{(n-1)!}{(2n-1)!}
+\]
+（$c_1=\frac i{2\pi}$、$c_2=\frac1{24\pi^2}$、$c_3=-\frac i{480\pi^3}$）。連続な $g$ については、ホモトピックな滑らかな $g'$ をとって右辺を計算すればよい。$\chodd$ は群準同型で、滑らかな写像について自然である。
+\end{thm}
+\begin{proof}
+$\varphi:[0,1]\to[0,1]$ を滑らかで、$0$ の近くで $0$、$1$ の近くで $1$ とし、$I\times M$ 上の滑らかな三つ組 $(\triv N,\triv N,\sigma)$、$\sigma(t,x):=(1-\varphi(t))+\varphi(t)g(x)$ をとる（内部では可逆でなくてよい）。$\pa I\times M$ 上で $\sigma=\alpha_g$ なので、補題~\ref{D:lem:K1triple} によりこの類は $[g]$ である。$\tilde\theta:=\dd g\,g^{-1}$（$M$ 上の形式を $I\times M$ に引き戻したもの）とし、
+\[
+\nabla_0=\dd,\qquad\nabla_1:=\dd-\varphi(t)\tilde\theta
+\]
+とおく。$t=0$ の近くでは $\sigma=1$、$\nabla_1=\dd$。$t=1$ の近くでは $\sigma=g$ で $g\,\dd(g^{-1}\xi)=\dd\xi-\tilde\theta\xi$ なので、この組は適合する。$\dd\tilde\theta=\tilde\theta^2$（補題~\ref{D:lem:stokes} の証明）から、$\nabla_1$ の曲率は
+\[
+F=-\varphi'\,\dd t\wedge\tilde\theta-\varphi\tilde\theta^2+\varphi^2\tilde\theta^2=-\varphi'\,\dd t\wedge\tilde\theta+u\,\tilde\theta^2,\qquad u:=\varphi^2-\varphi .
+\]
+$\dd t$ は 2 形式 $\tilde\theta^2$ と可換なので、$F^k$ の $\dd t$ を含む部分は $\dd t$ の位置 $k$ 通りの和で、トレースをとると $\tr F^k=u^k\tr\tilde\theta^{2k}-k\varphi'u^{k-1}\,\dd t\wedge\tr\tilde\theta^{2k-1}$。よって補題~\ref{D:lem:integrals}(a)（置換 $s=\varphi(t)$）により
+\[
+\int_I\tr F^k=-k\int_0^1\varphi'(t)(\varphi^2-\varphi)^{k-1}\dd t\cdot\tr\tilde\theta^{2k-1}=-k(-1)^{k-1}\frac{((k-1)!)^2}{(2k-1)!}\tr\tilde\theta^{2k-1}.
+\]
+$\chc=[\ch(\nabla_0)-\ch(\nabla_1)]=-\sum_{k\ge1}\frac1{k!}(\frac i{2\pi})^k[\tr F^k]$ なので
+\[
+\chodd[g]=\sum_{k\ge1}\frac k{k!}(-1)^{k-1}\frac{((k-1)!)^2}{(2k-1)!}\Bigl(\frac i{2\pi}\Bigr)^k\tr\tilde\theta^{2k-1}=\sum_{k\ge1}c_k\tr\tilde\theta^{2k-1},
+\]
+$\tr\tilde\theta^{2k-1}=\tr((g^{-1}\dd g)^{2k-1})$（$g^{-1}\tilde\theta g=g^{-1}\dd g$）。連続な $g$ は、補題~\ref{A:lem:smapprox} で $\|g'-g\|<1/\max\|g^{-1}\|$ となる滑らかな $g'$ をとれば線分でホモトピックで、$[g]=[g']$。準同型であることと自然性は、$\chc$（定理~\ref{D:thm:chc}）と $\int_I$ の性質から。
+\end{proof}
+
+\begin{ex}[$S^1$ と $S^3$]\label{D:ex:chodd}
+(1) $M=S^1$、$g=z$：$g^{-1}\dd g=\dd z/z$ で $\int_{S^1}\chodd[z]=\frac i{2\pi}\int_{S^1}\frac{\dd z}z=\frac i{2\pi}\cdot2\pi i=-1$。§3 の命題~\ref{A:prop:K1S1} により $K^{-1}(S^1)\cong\Z$（$[f]\mapsto\wind\det f$）なので、$\int_{S^1}\chodd[f]=-\wind\det f$。これは命題~\ref{A:prop:toeplitz} の $\ind T_f=-\wind\det f$ と同じ符号である。
+(2) $M=S^3\subset\C^2$（$\overline B{}^4$ の境界の向き）、$g=\sigma|_{S^3}$（\eqref{D:eq:su2}、$\SU(2)$ に値をとる）：補題~\ref{D:lem:stokes} と命題~\ref{D:prop:koszulCn} により $\int_{S^3}\chodd[g]=c_2\int_{S^3}\tr((g^{-1}\dd g)^3)=\int_{\C^2}\chc(\lambda_{\C^2})=+1$（問~\ref{pr:D_chodd} で直接確かめる）。
+\end{ex}
+
+\begin{rem}[境界写像との関係]\label{D:rem:oddbdry}
+補題~\ref{D:lem:stokes} は、$\overline B$ 上の三つ組の $\chc$ の積分が、境界での $\sigma$ の $\chodd$ の積分に等しいことを言っている：$\int_B\chc(\sigma)=\int_{S^{2n-1}}\chodd[\sigma|_{S^{2n-1}}]$（$\chodd$ の $2n-1$ 次の項 $c_n\tr((\sigma^{-1}\dd\sigma)^{2n-1})$ だけが効く）。$K$ 理論の長完全列の境界写像 $\delta$ が「三つ組の境界の値」をとる写像であることの、Chern 指標での影である。
+\end{rem}
+
+%--------------------------------------------------
+\subsection{有理係数での同型}\label{D:ss:chQ}
+この小節では、有限 CW 複体の上で $\ch:K^*(X)\otimes\Q\to H^*(X;\Q)$ が同型であることを示す。$K$ 理論の側はこの巻で証明したことだけを使い、コホモロジーの側は次を【文献】として引用する。
+
+\paragraph{引用する事実。}\tC\ 空間はすべて基点つきの有限 CW 複体（基点は 0 胞体）、写像は基点つき連続写像とし、$\tilde H^*(\cdot)=\tilde H^*(\cdot;\Q)$ は簡約特異コホモロジーとする（Hatcher『Algebraic Topology』第2章・第3章\tQ、Milnor--Stasheff 第14章と付録C）。
+\begin{enumerate}[label=(H\arabic*),leftmargin=3em,before=\raggedright]
+\item $\tilde H^k$ は反変関手で、ホモトピックな写像は同じ写像を誘導する。各 $\tilde H^k(X)$ は有限次元で、$k>\dim X$ なら $0$。
+\item 部分複体 $Y\ni x_0$ について $\tilde H^k(X/Y)\to\tilde H^k(X)\to\tilde H^k(Y)$ は完全。$Y$ が可縮なら $q^*:\tilde H^k(X/Y)\to\tilde H^k(X)$ は同型。
+\item $X/Y$、$X\cup\Cn Y$、$\Su X$、$\Sus X$、$X_+$ は自然な CW 構造をもつ有限 CW 複体で、§3 の構成に現れる部分空間は部分複体である。懸垂同型 $\tilde H^{k+1}(\Sus X)\cong\tilde H^k(X)$ があり、$\Sus^nS^m\cong S^{m+n}$。
+\item $\tilde H^k(S^m)=\Q$（$k=m$）、$0$（$k\ne m$）。$S^0$ は 2 点 $\{x_0,p\}$ で $\tilde H^0(S^0)=H^0(\{p\})$。
+\item （普遍係数）$\tilde H^k(X;\Q)\otimes_\Q\R\cong\tilde H^k(X;\R)$。とくに $\tilde H^k(X;\Q)\to\tilde H^k(X;\R)$ は単射。
+\item （胞体の付加）$X$ の胞体を次元の小さい順に $e_1,\dots,e_m$ と並べ、$X_j:=e_1\cup\dots\cup e_j$ とすると $X_j$ は部分複体で、$X_j/X_{j-1}\cong S^{\dim e_j}$（$\dim e_j=0$ のとき $X_0:=\emptyset$ と読んで $(X_j)_+/(X_{j-1})_+\cong S^0$）。
+\item （Chern 類）$X$ 上の束 $E$ に $c_k(E)\in H^{2k}(X;\Z)$ が定まり、引き戻しと両立し、$k>\rk E$ で $0$、Whitney の和公式 $c(E\oplus F)=c(E)c(F)$ が成り立つ。$X$ が閉多様体で $E$ が滑らかなら、$c_k(E)$ の実係数での像は de Rham の定理（基礎1 定理 5.32）で Chern--Weil の $c_k(E)=[c_k(\nabla)]$ に対応する（$c(\nabla)=\det(I+\frac i{2\pi}F)$ の規約で）。
+\end{enumerate}
+使う場所：(H1)〜(H4) は下の補題~\ref{D:lem:Hles} と定理~\ref{D:thm:chQ} の球面の計算、(H5)(H7) は球面の場合に滑らかな $\ch$ と比べるところ、(H6) は胞体についての帰納法、(H7) は位相的な $\ch$ の定義である。
+
+\paragraph{位相的な Chern 指標。}Newton の多項式 $s_k$ を $x_1^k+\dots+x_r^k=s_k(e_1,\dots,e_k)$（$e_j$ は基本対称式、$r\ge k$。$r<k$ なら $e_j=0$（$j>r$）とおいた式も正しい）で定め、有限 CW 複体 $X$ 上の束 $E$ に
+\[
+\ch(E):=\rk E+\sum_{k\ge1}\frac1{k!}s_k\bigl(c_1(E),\dots,c_k(E)\bigr)\in\Hev(X;\Q)
+\]
+を対応させる。滑らかな場合には、指数定理1 命題 2.3(b) を共役不変な多項式 $\tr Z^k$（対角行列で $\sum_jz_j^k$）に使うと $\tr(\frac i{2\pi}F)^k=s_k(c_1(\nabla),\dots,c_k(\nabla))$ なので、\eqref{D:eq:chform} の $\ch(\nabla)$ も同じ式で書ける。
+
+\begin{lem}[位相的な $\ch$]\label{D:lem:topch}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item 可換環 $k$ 上の多項式 $Q(u_1,\dots,u_r)\in k[u]$ が $Q(e_1(x),\dots,e_r(x))=0$（$k[x_1,\dots,x_r]$ で）をみたせば $Q=0$。
+\item $\ch(E\oplus F)=\ch(E)+\ch(F)$。したがって $\ch$ は群準同型 $K(X)\to\Hev(X;\Q)$ を定め、連続写像について自然で、$\Kt(X)$ を $\tilde H^{\mathrm{ev}}(X;\Q)$ に移す。
+\item $X$ が閉多様体なら、$\ch(a)$ の実係数での像は de Rham の同型で定義~\ref{D:def:ch} の $\ch(a)$ に対応する。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 単項式に辞書式順序を入れる。$e^a:=e_1^{a_1}\cdots e_r^{a_r}$ の最高の単項式は、各 $e_j$ の最高の単項式 $x_1\cdots x_j$ の積 $x_1^{a_1+\dots+a_r}x_2^{a_2+\dots+a_r}\cdots x_r^{a_r}$（係数 $1$）で、指数の差から $a$ が復元できるので、$a$ が違えば違う。$Q=\sum_aq_au^a\ne0$ なら、$q_a\ne0$ となる $a$ のうち $e^a$ の最高の単項式が最も高いものをとると、その単項式は $Q(e)$ の中で係数 $q_a$ をもち（他の項の単項式はすべてそれより低い）、$Q(e)\ne0$。
+
+(b) $\Z[x_1,\dots,x_r,y_1,\dots,y_{r'}]$ で、べき和は $p_k(x,y)=p_k(x)+p_k(y)$、基本対称式は $e_k(x,y)=\sum_{a+b=k}e_a(x)e_b(y)$（$e_0=1$）。よって
+\[
+R(u,w):=s_k\Bigl(\sum_{a+b=1}u_aw_b,\dots,\sum_{a+b=k}u_aw_b\Bigr)-s_k(u)-s_k(w)\qquad(u_0=w_0=1)
+\]
+は $R(e(x),e(y))=0$ をみたす。$R(e(x),w)$ を係数環 $\Q[x]$ 上の $w$ の多項式とみて (a) を使うと $R(e(x),w)=0$、その各係数（$u$ の多項式に $e(x)$ を代入したもの）に (a) を使うと $R=0$。Whitney の和公式 (H7) により $c_k(E\oplus F)=\sum_{a+b=k}c_a(E)c_b(F)$ で、$\Hev(X;\Q)$ は可換環なので、恒等式 $R=0$ に $u=c(E)$、$w=c(F)$ を代入できる。0 次の部分は階数の和。自然性は (H7) から。基点での階数が $0$ の元の $\ch$ は、基点に制限すると $0$ である。
+
+(c) (H7) と、上で見た $\ch(\nabla)$ の Newton の多項式による表示から。
+\end{proof}
+
+\begin{lem}[$\Q$ を掛けることの完全性]\label{D:lem:Qexact}\tP\
+アーベル群の完全列 $A\xrightarrow fB\xrightarrow gC$ について $A\otimes\Q\to B\otimes\Q\to C\otimes\Q$ は完全。
+\end{lem}
+\begin{proof}
+アーベル群 $A$ について、$A\times\Z_{>0}$ に $(a,m)\sim(b,n)\iff k(na-mb)=0$（ある $k\ge1$）で同値関係を入れた集合を $A_\Q$ とし、$a/m$ を類とする（推移律は $k$ を掛け合わせればよい）。和 $a/m+b/n:=(na+mb)/(mn)$ で群になり、$f$ は $f_\Q(a/m)=f(a)/m$ を誘導する。
+
+\emph{$A_\Q\cong A\otimes\Q$。}$(p/q,a)\mapsto pa/q$ は双線形で well-defined（$p/q=p'/q'$ なら $pq'a=p'qa$）なので $\mu:A\otimes\Q\to A_\Q$ を誘導する。逆向きに $\nu(a/m):=\frac1m\otimes a$ とおく。$k(na-mb)=0$ なら $\frac1m\otimes a=\frac1{kmn}\otimes kna=\frac1{kmn}\otimes kmb=\frac1n\otimes b$ なので well-defined で、$\nu(a/m+b/n)=\frac1{mn}\otimes(na+mb)=\nu(a/m)+\nu(b/n)$。$\mu\nu(a/m)=a/m$、$\nu\mu(\frac pq\otimes a)=\frac1q\otimes pa=\frac pq\otimes a$。この同型は $f$ と両立する。
+
+\emph{完全性。}$g_\Q f_\Q=(gf)_\Q=0$。$g_\Q(b/m)=0$ なら $kg(b)=0$（ある $k\ge1$）、$g(kb)=0$ なので $kb=f(a)$ となる $a$ があり、$b/m=kb/(km)=f_\Q(a/(km))$。
+\end{proof}
+
+\begin{lem}[5 項補題]\label{D:lem:five}\tP\
+可換図式
+\[
+\begin{array}{ccccccccc}
+A_1&\to&A_2&\to&A_3&\to&A_4&\to&A_5\\
+\downarrow{\scriptstyle\alpha_1}&&\downarrow{\scriptstyle\alpha_2}&&\downarrow{\scriptstyle\alpha_3}&&\downarrow{\scriptstyle\alpha_4}&&\downarrow{\scriptstyle\alpha_5}\\
+B_1&\to&B_2&\to&B_3&\to&B_4&\to&B_5
+\end{array}
+\]
+の行が完全とする（行の写像を $f_i:A_i\to A_{i+1}$、$g_i:B_i\to B_{i+1}$ と書く）。
+(a) $\alpha_1$ が全射、$\alpha_2,\alpha_4$ が単射なら $\alpha_3$ は単射。（$A_5$、$B_5$ は使わない。）
+(b) $\alpha_2,\alpha_4$ が全射、$\alpha_5$ が単射なら $\alpha_3$ は全射。
+とくに $\alpha_1,\alpha_2,\alpha_4,\alpha_5$ が同型なら $\alpha_3$ は同型である。
+\end{lem}
+\begin{proof}
+(a) $\alpha_3(a)=0$ とする。$\alpha_4f_3(a)=g_3\alpha_3(a)=0$ と $\alpha_4$ の単射性から $f_3(a)=0$、完全性から $a=f_2(a')$。$g_2\alpha_2(a')=\alpha_3(a)=0$ なので $\alpha_2(a')=g_1(b)$、$\alpha_1$ の全射性から $b=\alpha_1(a'')$。$\alpha_2(f_1(a''))=g_1\alpha_1(a'')=\alpha_2(a')$ と $\alpha_2$ の単射性から $a'=f_1(a'')$、$a=f_2f_1(a'')=0$。
+(b) $b\in B_3$ をとる。$g_3(b)=\alpha_4(a_4)$ となる $a_4$ がある。$\alpha_5f_4(a_4)=g_4g_3(b)=0$ と $\alpha_5$ の単射性から $f_4(a_4)=0$、$a_4=f_3(a_3)$。$g_3(b-\alpha_3(a_3))=\alpha_4(a_4)-\alpha_4(a_4)=0$ なので $b-\alpha_3(a_3)=g_2(b_2)$、$b_2=\alpha_2(a_2)$。$b=\alpha_3(a_3+f_2(a_2))$。
+\end{proof}
+
+\begin{lem}[コホモロジーの列と $\ch$ の両立]\label{D:lem:Hles}\tP\
+$Y\subset X$ を基点を含む部分複体、$i$、$q$、$X_1=X\cup\Cn Y$、$k:X_1\to X/Y$、$l:X_1\to\Su Y$、$s_Y:\Su Y\to\Sus Y$ を §3 の定理~\ref{A:thm:les} の証明のものとし、$\delta_H:=(k^*)^{-1}l^*s_Y^*:\tilde H^{\mathrm{ev}}(\Sus Y)\to\tilde H^{\mathrm{ev}}(X/Y)$ とおく（(H2) により $k^*$、$s_Y^*$ は同型）。このとき
+\[
+\tilde H^{\mathrm{ev}}(\Sus X)\xrightarrow{(\Sus i)^*}\tilde H^{\mathrm{ev}}(\Sus Y)\xrightarrow{\delta_H}\tilde H^{\mathrm{ev}}(X/Y)\xrightarrow{q^*}\tilde H^{\mathrm{ev}}(X)\xrightarrow{i^*}\tilde H^{\mathrm{ev}}(Y)
+\]
+は完全で、$\ch$ は定理~\ref{A:thm:les} の $K$ の 5 項の列からこの列への写像（各項で可換な図式）を与える。
+\end{lem}
+\begin{proof}
+定理~\ref{A:thm:les} の証明の段 0〜2 を $\tilde H^k$（各 $k$ ごと）でくり返す。使ったのは、(*) 対の 3 項の完全性（(H2)）、可縮な部分複体をつぶすと同型（(H2)）、ホモトピー不変性（(H1)）だけで、段 2 の最後で $\tau^*=-1$ を使ったところは次のように置き換える：$\varphi=e^*m^*=b^*(\Su i)^*=\tau_Y^*a^*(\Su i)^*=\tau_Y^*(\Su i)^*$（$a\simeq\id$）、$\Su i\circ\tau_Y=\tau_X\circ\Su i$ から $\varphi=(\Su i)^*\tau_X^*$、$\tau_X^*$ は全単射（$\tau_X^2=\id$）なので $\operatorname{im}\varphi=\operatorname{im}(\Su i)^*$。出てくる空間はすべて有限 CW 複体である（(H3)）。
+$\ch$ との可換性：$i^*$、$q^*$、$(\Sus i)^*$ では $\ch$ の自然性（補題~\ref{D:lem:topch}(b)）。$\delta$ では、$y\in\Kt(\Sus Y)$ について $k^*\ch(\delta y)=\ch(k^*\delta y)=\ch(l^*s_Y^*y)=l^*s_Y^*\ch(y)$ なので $\ch(\delta y)=\delta_H\ch(y)$。
+\end{proof}
+
+\begin{thm}[有理係数の $\ch$ は同型]\label{D:thm:chQ}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item 有限 CW 複体 $X$ とすべての $n\ge0$ について、$Z=X_+$ とおくと $\ch:\Kt(\Sus^nZ)\otimes\Q\to\tilde H^{\mathrm{ev}}(\Sus^nZ;\Q)$ は同型である。
+\item 有限 CW 複体 $X$ について、$\ch:K^0(X)\otimes\Q\to\Hev(X;\Q)$ は同型で、$K^{-1}(X)\otimes\Q=\Kt(\Sus(X_+))\otimes\Q\cong\tilde H^{\mathrm{ev}}(\Sus(X_+);\Q)\cong\Hodd(X;\Q)$（最後は懸垂同型 (H3)）。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+基点つきの有限 CW 複体 $Z$ について「すべての $n\ge0$ で $\ch:\Kt(\Sus^nZ)\otimes\Q\to\tilde H^{\mathrm{ev}}(\Sus^nZ;\Q)$ は同型」という主張を $P(Z)$ と書く。
+
+\emph{段 1：球面。}$\Sus^nS^m\cong S^{m+n}$ (H3) なので、すべての $k\ge0$ について $\ch:\Kt(S^k)\otimes\Q\to\tilde H^{\mathrm{ev}}(S^k)$ が同型であることを示せばよい。$k=0$：$\Kt(S^0)\cong K(\{p\})=\Z$（$p$ での階数）、$\tilde H^{\mathrm{ev}}(S^0)=H^0(\{p\})=\Q$ (H4) で、$\ch$ の 0 次の部分は階数なので同型。$k\ge1$ では立体射影により $S^k\cong(\R^k)^+$、$\Kt(S^k)=\Kc(\R^k)$。$k=2j+1$ なら、§4 の系~\ref{B:cor:per}(c) を $j$ 回使って $\Kc(\R\times\C^j)\cong\Kc(\R)=\Kt(S^1)=0$（§3 の命題~\ref{A:prop:K1S1}(a)）、$\tilde H^{\mathrm{ev}}(S^k)=0$ (H4)。$k=2j\ge2$ なら、同じく $\Kc(\C^j)\cong\Kc(\mathrm{pt})=\Z$、$\tilde H^{\mathrm{ev}}(S^{2j})=\Q$ (H4) なので、生成元 $x\in\Kt(S^{2j})$ について $\ch(x)\ne0$ を示せばよい。例~\ref{D:ex:sphere} の $f:\overline B\to S^{2j}$ をとると $\bar f^*$ は同型で、$\Kt(S^{2j})\cong K(\overline B,\pa\overline B)\cong\Kc(B)\cong\Kc(\C^j)$（標準的なコンパクト化）の生成元は $\bar f^*x$ に対応する。よって $\lambda_{\C^j}$ は $m\,\bar f^*x$（$m\in\Z$）に対応し、命題~\ref{D:prop:koszulCn} により $m\int_B\chc(\bar f^*x)=(-1)^j$、とくに $\int_B\chc(\bar f^*x)\ne0$。補題~\ref{D:lem:collapse}、補題~\ref{D:lem:topch}(c) により、$\ch(x)$ の実係数の像の $S^{2j}$ 上の積分は $\int_B\chc(\bar f^*x)\ne0$ で、(H5) により $\ch(x)\ne0$。
+
+\emph{段 2：胞体を一つ付ける。}$Z'\subset Z$ を基点を含む部分複体で $Z/Z'\cong S^m$ とし、$P(Z')$ を仮定する。段 1 により $P(Z/Z')$ も成り立つ。対 $(\Sus^nZ,\Sus^nZ')$（$\Sus^nZ/\Sus^nZ'\cong\Sus^n(Z/Z')$）に定理~\ref{A:thm:les} と補題~\ref{D:lem:Hles} を使い、補題~\ref{D:lem:Qexact} で $\Q$ を掛けると、行が完全な可換図式
+\[
+\begin{array}{ccccccccc}
+\Kt(\Sus^{n+1}Z')_\Q&\to&\Kt(\Sus^n(Z/Z'))_\Q&\to&\Kt(\Sus^nZ)_\Q&\to&\Kt(\Sus^nZ')_\Q&\to&\Kt(\Sus^{n-1}(Z/Z'))_\Q\\
+\downarrow&&\downarrow&&\downarrow&&\downarrow&&\downarrow\\
+\tilde H^{\mathrm{ev}}(\Sus^{n+1}Z')&\to&\tilde H^{\mathrm{ev}}(\Sus^n(Z/Z'))&\to&\tilde H^{\mathrm{ev}}(\Sus^nZ)&\to&\tilde H^{\mathrm{ev}}(\Sus^nZ')&\to&\tilde H^{\mathrm{ev}}(\Sus^{n-1}(Z/Z'))
+\end{array}
+\]
+を得る（$(\cdot)_\Q=(\cdot)\otimes\Q$。右端の項と写像は $n\ge1$ のとき、対 $(\Sus^{n-1}Z,\Sus^{n-1}Z')$ の列の $\delta$）。$n\ge1$ なら縦の 4 本は $P(Z')$、$P(Z/Z')$ により同型で、5 項補題~\ref{D:lem:five} により $\Kt(\Sus^nZ)_\Q\cong\tilde H^{\mathrm{ev}}(\Sus^nZ)$。$n=0$ では右端の列がないが、補題~\ref{D:lem:five}(a) により $\ch:\Kt(Z)_\Q\to\tilde H^{\mathrm{ev}}(Z)$ は単射。さらに §4 の系~\ref{B:cor:per}(a) と $\Sus^2Z=S^1\wedge S^1\wedge Z\cong S^2\wedge Z$（$S^1\wedge S^1\cong(\R^2)^+=\C^+=S^2$。命題~\ref{A:prop:Kc}(a)(b)）により $\Kt(Z)\cong\Kt(\Sus^2Z)$、すでに示した $n=2$ の場合と懸垂同型 (H3) により
+\[
+\dim_\Q\Kt(Z)_\Q=\dim_\Q\Kt(\Sus^2Z)_\Q=\dim_\Q\tilde H^{\mathrm{ev}}(\Sus^2Z)=\dim_\Q\tilde H^{\mathrm{ev}}(Z)<\infty
+\]
+（(H1)）。単射で次元が等しいので同型。よって $P(Z)$。
+
+\emph{段 3：帰納法。}有限 CW 複体 $X$ について、(H6) の $Z_j:=(X_j)_+$ は $Z_0=\{+\}$（$P$ は自明：すべての群が $0$）から始まり、$Z_j/Z_{j-1}\cong S^{\dim e_j}$。段 2 をくり返して $P(X_+)$、すなわち (a) を得る。
+
+(b) $K^0(X)=\Kt(X_+)$、$\Hev(X;\Q)=\tilde H^{\mathrm{ev}}(X_+)$、$K^{-1}(X)=\Kt(\Sus(X_+))$ なので、(a) を $Z=X_+$、$n=0,1$ に使う。
+\end{proof}
+
+\begin{rem}
+ねじれは消える：$\Kt(\R\mathrm P^2)\cong\Z/2$ のような群は $\otimes\Q$ で $0$ になる。また $\ch$ の像は一般に整数係数のコホモロジーには入らない（例~\ref{D:ex:CPn}、問~\ref{pr:D_CP2}）。整数性は Todd 類を掛けて積分したときに現れ（指数定理1 命題 2.14(b)）、指数定理4 で指数として説明される。
+\end{rem}
+
+\begin{ex}[$\CP^n$]\label{D:ex:CPn}
+$x:=c_1(\cO(1))\in H^2(\CP^n;\R)$ とすると、基礎1 例 10.4 により $\int_{\CP^1}x=-\int_{\CP^1}c_1(L)=1$、$\Hev(\CP^n;\R)=\R[x]/(x^{n+1})$（基礎1 例 5.31\tC）、$\int_{\CP^n}x^n=1$（指数定理1 §2.6\tC）。§5 の定理 % REF-C: C:thm:CPn
+により $K(\CP^n)=\Z[H]/(H-1)^{n+1}$（$H=[\cO(1)]$）で、$1,(H-1),\dots,(H-1)^n$ は基底である。命題~\ref{D:prop:ch} により $\ch(H)=e^x$、
+\[
+\ch\bigl((H-1)^j\bigr)=(e^x-1)^j=x^j+\frac j2x^{j+1}+\cdots
+\]
+で、基底 $1,x,\dots,x^n$ に関して上三角で対角成分は $1$。よって $\ch:K(\CP^n)\otimes\R\to\Hev(\CP^n;\R)$ は同型で（係数を $\Q$ にしても同じ）、逆に $x=\ch(\log H)$、$\log H:=\sum_{k=1}^n\frac{(-1)^{k-1}}k(H-1)^k\in K(\CP^n)\otimes\Q$。また $\int_{\CP^n}\ch(H^k)=\int e^{kx}=\frac{k^n}{n!}$ は一般に整数でない。
+\end{ex}
+
+\Needspace*{8\baselineskip}
+\paragraph{つまずきやすい点。}
+\begin{itemize}
+\item \emph{$\beta$ の符号。}$\int_\C\ch(\beta)=-1$ で、$\beta=[L]-1$（$L=\cO(-1)$）に対応する。$\beta=[H]-1$ ではない（§3 の注意~\ref{A:rem:betasign}）。$\int_{\C^n}\ch(\beta^n)=(-1)^n$ と、$\prod_j\frac{1-e^{x_j}}{x_j}$ の $0$ 次の項 $(-1)^r$ は同じ符号である。
+\item \emph{$\chc$ は接続の差の形式。}$\ch(\nabla_0)-\ch(\nabla_1)$ がコンパクト台になるのは、境界の近くで $\nabla_1=\sigma\nabla_0\sigma^{-1}$ ととったときだけである。勝手な接続では差は閉形式だが台はコンパクトでない。
+\item \emph{$\chodd$ の係数。}$c_1=\frac i{2\pi}$ なので $\int_{S^1}\chodd[z]=-1$。$\tr((g^{-1}\dd g)^{2n})=0$（巡回性と 1 形式の反可換性）なので偶数べきは現れない。
+\item \emph{Thom 同型の形。}$i^*\ch(\lambda_E)=\prod(1-e^{x_j})$ は $c_r(E)$ で割れるとは限らないので、$\Phi^{-1}\ch(\lambda_E)$ はファイバー積分で直接計算する（命題~\ref{D:prop:chlambda}(c)）。
+\item \emph{有理係数。}$\ch$ は $\Q$ を掛けて初めて同型になる。$K$ 群のねじれと、像が整数係数に入らないことの両方が理由である。
+\end{itemize}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§7 の要点}
+\begin{itemize}
+\item $\ch(E)=[\tr\exp(\frac i{2\pi}F)]$ は $K(M)\to\Hev(M;\R)$ の環準同型（$M$ はコンパクトな多様体、境界つき可）。
+\item $\Kc(U)\cong K(\Mb,\pa\Mb)$ の元 $[E_0,E_1,\sigma]$ に、境界の近くで $\nabla_1=\sigma\nabla_0\sigma^{-1}$ となる接続で $\chc=[\ch(\nabla_0)-\ch(\nabla_1)]\in\Hc^{\mathrm{ev}}(U;\R)$。境界での同型のホモトピー類だけで決まる。
+\item $\int_\C\ch(\beta)=-1$、$\int_{\C^n}\ch(\lambda_{\C^n})=\int_{\C^n}\ch(\beta^n)=(-1)^n$。$\int_B\chc(\sigma)=c_n\int_{S^{2n-1}}\tr((\sigma^{-1}\dd\sigma)^{2n-1})$。
+\item $i^*\ch(\lambda_E)=\prod_j(1-e^{x_j})=(-1)^rc_r\,e^{c_1}\Td^{-1}$、$\pi_*\ch(\lambda_E)=\prod_j\frac{1-e^{x_j}}{x_j}=(-1)^re^{c_1}\Td^{-1}$。
+\item $\chodd[g]=\sum_{n\ge1}(-1)^{n-1}(\frac i{2\pi})^n\frac{(n-1)!}{(2n-1)!}\tr((g^{-1}\dd g)^{2n-1})$。
+\item 有限 CW 複体で $K^0\otimes\Q\cong\Hev(\,\cdot\,;\Q)$、$K^{-1}\otimes\Q\cong\Hodd(\,\cdot\,;\Q)$。$\CP^n$ では $\ch(H)=e^x$ が三角行列を与える。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§7 の問題}
+\begin{probl}{★基本}{D_chodd}
+(a) $S^1$ 上の $f(z)=\begin{pmatrix}z&1\\0&z\end{pmatrix}$ について $f^{-1}\dd f$ を計算し、定理~\ref{D:thm:chodd} で $\int_{S^1}\chodd[f]$ を求めよ。命題~\ref{A:prop:K1S1} の $\wind\det f$ と比べよ。
+(b) $S^3\subset\C^2$（$\overline B{}^4$ の境界の向き）上の $g(v)=\begin{pmatrix}v_1&-\bar v_2\\v_2&\bar v_1\end{pmatrix}$ について、$e_1=(1,0)$ での正の正規直交基底 $X_1=(i,0)$、$X_2=(0,1)$、$X_3=(0,i)$ に対し $\dd g(X_a)$ を書き、$\omega=\tr((g^{-1}\dd g)^3)$ の値 $\omega_{e_1}(X_1,X_2,X_3)$ を計算せよ。命題~\ref{D:prop:koszulCn} の証明の不変性と $\vol(S^3)=2\pi^2$ を使って $\int_{S^3}\chodd[g]=1$ を示せ。
+\end{probl}
+
+\begin{probl}{基本}{D_CP2}
+$\CP^2$ で $x=c_1(\cO(1))$、$H=[\cO(1)]$ とする。
+(a) $\ch(H-1)$、$\ch((H-1)^2)$ を求め、$x$、$x^2$ を $K(\CP^2)\otimes\Q$ の元の $\ch$ として書け。
+(b) $\int_{\CP^2}\ch(H^k)$（$k\in\Z$）と $\int_{\CP^2}\ch(\cO(-1))$ を求めよ。
+(c) $\ch(a)=x$ となる $a\in K(\CP^2)$ は存在しないことを示せ。
+\end{probl}
+
+\begin{probl}{標準}{D_lambda}
+(a) $r=2$ のとき、$\prod_{j=1}^2(1-e^{x_j})$ を $c_1,c_2$ で次数 8（$c_1$、$c_2$ の次数をそれぞれ 2、4 とする）まで展開し、$c_2\,e^{c_1}\Td^{-1}$ の展開と一致することを確かめよ。$\Td=1+\frac{c_1}2+\frac{c_1^2+c_2}{12}+\frac{c_1c_2}{24}+\cdots$ を使ってよい。
+(b) $r=1$ で $\frac{1-e^x}x$ を $x^3$ まで展開し、$-e^x\Td(x)^{-1}$、$\Td(x)=\frac x{1-e^{-x}}=1+\frac x2+\frac{x^2}{12}-\frac{x^4}{720}+\cdots$ と比べよ。
+(c) $X=\CP^1$、$L=\cO(-1)$ のとき、$\int_{\CP^1}\pi_*\chc(\lambda_L)$ を求めよ。
+\end{probl}
