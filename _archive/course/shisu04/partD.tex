@@ -1,0 +1,705 @@
+%==================================================
+% 指数定理 第4巻　§5 Thom 同型との整合と位相的指数、§6 コホモロジー形と例
+%==================================================
+\setcounter{section}{4}
+\providecommand{\Lev}{\Lambda^{\mathrm{ev}}}
+\providecommand{\Lodd}{\Lambda^{\mathrm{odd}}}
+\providecommand{\Om}{\Omega}
+\providecommand{\Vc}{V_{\C}}
+\providecommand{\thom}{\vartheta}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Thom 同型との整合と位相的指数}\label{D:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 実ベクトル束 $V\to X$ の全空間の余接束 $T^*V$ は、水平部分と計量を選ぶと、向きを込めて $T^*X\oplus V_\C$ の全空間と微分同相になる（補題~\ref{D:lem:TV}）。
+\item Thom 写像 $\thom_V(a):=\Phi^*\Delta^*(a\boxtimes\lambda_{V_\C})$ を定め（定義~\ref{D:def:thomV}）、$\ind_V\circ\thom_V=\inda^X$ を示す（定理~\ref{D:thm:thomcomp}）。証明は球面束 $Y=P\times_{O(k)}S^k$ に §3 のねじれ積の乗法性（系~\ref{B:cor:Gfree}）と §4 の同変 Bott 三つ組（系~\ref{C:cor:Gbott}）を当てはめ、$V\subset Y$ への零延長で $\thom_V(a)$ を読む。
+\item 埋め込み $X\subset\R^N$ と管状近傍で位相的指数 $\indt$ を定義し（定義~\ref{D:def:indt}）、$\inda=\indt$ を得る（定理~\ref{D:thm:main}）。指数は指数定理1 の公理 (A)(B)(C) で特徴づけられる（系~\ref{D:cor:axioms}）。
+\end{enumerate}
+\end{goalbox}
+
+この節を通じて、$X$ は $n$ 次元の閉多様体（$n\ge0$）とする。実ベクトル束 $V\to X$ の階数は一定で $k$ とし、射影を $\mathrm p:V\to X$ と書く。ファイバー計量 $g$ は基礎1 定理 7.19 によって存在する。$V_\C:=V\otimes_\R\C=V\oplus iV$ には $g$ を延ばした Hermite 計量を入れる。三つ組の類は指数定理2 系 3.27 の意味で、三つ組の積 $\mu(\sigma,\tau)=\begin{pmatrix}\sigma\otimes1&-1\otimes\tau^*\\1\otimes\tau&\sigma^*\otimes1\end{pmatrix}$ は指数定理2 定義 5.6 のものである。指数定理2 補題 5.7(a) により、$\mu(\sigma,\tau)$ は $\sigma$ または $\tau$ が同型である点で同型である。Koszul 三つ組の写像を $s(u):=\ext_u+\iota_u$（$u$ は複素ベクトル束のタウトロジー切断）と書く（指数定理2 定義 6.3）。
+
+\Needspace*{12\baselineskip}
+\subsection{余接束の向きと $T^*V$ の構造}\label{D:ss:TV}
+
+\begin{lem}[余接束の標準的な向き]\label{D:lem:orient}
+\tP\ $M$ を $m$ 次元の多様体とする。局所座標 $(x^1,\dots,x^m)$ と、それから決まる $T^*M$ の座標 $(x,\xi)$（$\zeta=\sum_j\xi_j\dd x^j$）について
+\[
+\Om_M:=\dd x^1\wedge\dd\xi_1\wedge\dd x^2\wedge\dd\xi_2\wedge\cdots\wedge\dd x^m\wedge\dd\xi_m
+\]
+とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $\Om_M$ は座標のとり方によらず、$T^*M$ 上のいたるところ 0 でない $2m$ 形式を定める。これが定める向きを $T^*M$ の\emph{標準的な向き}という。$M$ が向きづけられていなくてもよい。
+\item $f:M\to M'$ を開埋め込みとすると、$f_\natural^*\Om_{M'}=\Om_M$（$f_\natural$ は定義~\ref{A:def:jstar}）。とくに $f_\natural$ は向きを保つ。
+\item $M=\R^N$ のとき、$(x,\xi)\mapsto x+i\xi$ による同一視 $T^*\R^N=\C^N$ で、標準的な向きは $\C^N$ の複素向きに一致する。
+\item $\alpha_M(x,\xi):=(x,-\xi)$ について $\alpha_M^*\Om_M=(-1)^m\Om_M$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) $T^*M$ 上の 1 形式 $\theta^{\mathrm L}_M$（Liouville 形式）を $(\theta^{\mathrm L}_M)_\zeta(Y):=\zeta(\dd\pi(Y))$（$Y\in T_\zeta(T^*M)$、$\pi:T^*M\to M$）で定める。これは座標を使わずに定義されている。座標で $Y=\sum_j(a^j\partial_{x^j}+b_j\partial_{\xi_j})$ なら $\dd\pi(Y)=\sum_ja^j\partial_{x^j}$ なので $(\theta^{\mathrm L}_M)_\zeta(Y)=\sum_j\xi_ja^j$、すなわち $\theta^{\mathrm L}_M=\sum_j\xi_j\dd x^j$。$\omega_M:=-\dd\theta^{\mathrm L}_M=\sum_j\dd x^j\wedge\dd\xi_j$ とおく。2 形式 $\omega_j:=\dd x^j\wedge\dd\xi_j$ は互いに可換で $\omega_j\wedge\omega_j=0$ なので
+\[
+\omega_M^m=\sum_{j_1,\dots,j_m}\omega_{j_1}\wedge\cdots\wedge\omega_{j_m}=m!\,\omega_1\wedge\cdots\wedge\omega_m=m!\,\Om_M .
+\]
+よって $\Om_M=\omega_M^m/m!$ は座標によらず、座標で見て 0 でない。
+
+(b) $\pi'\circ f_\natural=f\circ\pi$ なので、$Y\in T_\zeta(T^*M)$ について
+\[
+(\theta^{\mathrm L}_{M'})_{f_\natural(\zeta)}(\dd f_\natural Y)=\bigl(\zeta\circ(\dd f)^{-1}\bigr)\bigl(\dd\pi'\,\dd f_\natural Y\bigr)=\bigl(\zeta\circ(\dd f)^{-1}\bigr)\bigl(\dd f\,\dd\pi Y\bigr)=(\theta^{\mathrm L}_M)_\zeta(Y).
+\]
+よって $f_\natural^*\theta^{\mathrm L}_{M'}=\theta^{\mathrm L}_M$ で、$\dd$ と可換なので $f_\natural^*\omega_{M'}=\omega_M$、$f_\natural^*\Om_{M'}=\Om_M$。
+
+(c) $z_j=x_j+iy_j$ について $\C^N$ の複素向きは $\dd x_1\wedge\dd y_1\wedge\cdots\wedge\dd x_N\wedge\dd y_N$ で定まる。$y_j=\xi_j$ とおけば $\Om_{\R^N}$ である。
+
+(d) $\alpha_M^*\theta^{\mathrm L}_M=-\theta^{\mathrm L}_M$ なので $\alpha_M^*\omega_M=-\omega_M$、$\alpha_M^*\omega_M^m=(-1)^m\omega_M^m$。
+\end{proof}
+
+$T^*\R^N=\C^N$ の同一視は §4 の冒頭と同じで、(c) により 定理~\ref{A:thm:maincoh} の向きと $\C^N$ の複素向きは一致する。以下、余接束にはつねに標準的な向きを入れる。
+
+次に実ベクトル束 $\mathrm p:V\to X$ の全空間 $V$（$n+k$ 次元の多様体）の余接束を調べる。$v\in V_x$ での縦方向の接空間 $T_{\mathrm v,v}V:=\Ker\dd\mathrm p_v$ はファイバー $V_x$ の接空間で、$V_x$ はベクトル空間なので $T_{\mathrm v,v}V=V_x$ と標準的に同一視される。$TV=H\oplus T_{\mathrm v}V$ となる滑らかな部分束 $H\subset TV$ を\emph{水平部分}という（たとえば $V$ の Riemann 計量についての $T_{\mathrm v}V$ の直交補空間。§\ref{B:ss:twist} と同じ用語）。$\zeta\in T^*_vV$（$v\in V_x$）について
+\[
+\xi_H(\zeta):=\zeta|_{H_v}\circ(\dd\mathrm p|_{H_v})^{-1}\in T^*_xX,\qquad w_g(\zeta)\in V_x:\ g(w_g(\zeta),u)=\zeta(u)\ \ (u\in V_x=T_{\mathrm v,v}V)
+\]
+とおく。$\xi_H(\zeta)$ は水平成分、$w_g(\zeta)$ は縦成分を計量で $V_x$ の元に直したものである。
+
+$Z:=T^*X\oplus V_\C$ を Whitney 和の全空間とし、射影を $p_1:Z\to T^*X$、$p_2:Z\to V_\C$ と書く。$Z$ は $T^*X$ 上の複素ベクトル束 $p_1^*V_\C$ の全空間でもある。$Z$ には「底空間 $T^*X$ の標準的な向き、続いてファイバーの複素向き」で向きを入れる。すなわち、$X$ の座標 $(x^j)$、$T^*X$ の座標 $(x,\xi)$、$V|_U$ の正規直交枠 $(e_a)$ とそれによる $V_\C$ のファイバー座標 $u=\sum_az_ae_a$（$z_a=y^a+i\eta_a$）について、$\Om_X\wedge\dd y^1\wedge\dd\eta_1\wedge\cdots\wedge\dd y^k\wedge\dd\eta_k$ が正である（$(e_a)$ は $V_\C$ のユニタリ枠で、ユニタリ枠の取り替えは複素線形なので、この向きは枠によらない）。
+
+\begin{lem}[$T^*V$ の構造]\label{D:lem:TV}
+\tP\ 計量 $g$ と水平部分 $H$ について
+\[
+\Phi_{g,H}:T^*V\to Z,\qquad\Phi_{g,H}(\zeta):=\bigl(\xi_H(\zeta),\ v+i\,w_g(\zeta)\bigr)\qquad(\zeta\in T^*_vV)
+\]
+とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item 座標による表示：$X$ の座標 $(x^j)$ と $V|_U$ の $g$ についての正規直交枠 $(e_a)$ をとり、$V|_U$ に座標 $(x,y)$（$v=\sum_ay^ae_a(x)$）を、$T^*V|_{V|_U}$ に座標 $(x,y,\xi,\eta)$（$\zeta=\sum_j\xi_j\dd x^j+\sum_a\eta_a\dd y^a$）を入れる。$H$ が $\partial_{x^j}+\sum_aL^a_j(x,y)\partial_{y^a}$（$j=1,\dots,n$）で張られるとき
+\[
+\Phi_{g,H}(x,y,\xi,\eta)=\Bigl(\bigl(x,\ \xi_j+\textstyle\sum_aL^a_j\eta_a\bigr),\ \textstyle\sum_a(y^a+i\eta_a)e_a(x)\Bigr).
+\]
+\item $\Phi_{g,H}$ は向きを保つ微分同相写像である。
+\item 二つの選び方 $(g_0,H_0)$、$(g_1,H_1)$ について、$F(\zeta,s):=\Phi_{g_s,H_s}(\zeta)$ が固有写像 $T^*V\times[0,1]\to Z$ となる族 $(g_s,H_s)$ がある。したがってすべての $c\in\Kc(Z)$ について $\Phi_{g_0,H_0}^*c=\Phi_{g_1,H_1}^*c$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) $\dd\mathrm p(\partial_{x^j}+\sum_aL^a_j\partial_{y^a})=\partial_{x^j}$ なので $\xi_H(\zeta)(\partial_{x^j})=\zeta(\partial_{x^j}+\sum_aL^a_j\partial_{y^a})=\xi_j+\sum_aL^a_j\eta_a$。縦方向では $\partial_{y^a}$ が $e_a\in V_x$ に対応し、$\zeta(e_a)=\eta_a$ で $(e_a)$ は正規直交なので $w_g(\zeta)=\sum_a\eta_ae_a$。
+
+(b) (a) により、座標で $\Phi_{g,H}$ は $(x,y,\xi,\eta)\mapsto(x,\xi',y,\eta)$、$\xi'_j=\xi_j+\sum_aL^a_j(x,y)\eta_a$ で、逆写像 $\xi_j=\xi'_j-\sum_aL^a_j\eta_a$ も滑らかである。$\Phi_{g,H}$ はファイバー $T^*V|_{V_x}$ を $Z_x$ に移すので、各 $U$ の上での全単射をつなげて $T^*V\to Z$ の全単射で、局所的に滑らかな逆をもつので微分同相写像である。向き：$T^*V$ の標準的な向きは座標 $(x,y)$ について $\Om_X\wedge\dd y^1\wedge\dd\eta_1\wedge\cdots\wedge\dd y^k\wedge\dd\eta_k$（$\Om_X=\dd x^1\wedge\dd\xi_1\wedge\cdots$）、$Z$ の向きは座標 $(x,\xi',y,\eta)$ について同じ形の式である。変数を $(x,y,\eta,\xi)$ と $(x,y,\eta,\xi')$ の順に並べると、$\Phi_{g,H}$ の Jacobi 行列は対角ブロックが単位行列の下三角ブロック行列なので、行列式は 1 である。同じ並べ替えを両側で行っても行列式は変わらないので、$\Phi_{g,H}$ は向きを保つ。
+
+(c) $H_0$ を固定すると、水平部分 $H$ は $H=\{Y+L(Y):Y\in H_0\}$ となる滑らかな束写像 $L:H_0\to T_{\mathrm v}V$ と 1 対 1 に対応する。$H_1$ に対応するものを $L_1$ とし、$H_s:=\{Y+sL_1(Y)\}$、$g_s:=(1-s)g_0+sg_1$ とおく。$F$ は連続である。固有性：$K\subset Z$ をコンパクトとし、$F(\zeta,s)\in K$ とする。$\zeta\in T^*_vV$ について、$v$ の $g_0$ ノルムと $w_{g_s}(\zeta)$ の $g_s$ ノルムは $K$ で決まる定数で抑えられる。$X$ はコンパクトなので $g_s$ のノルムは $s$ と $x$ について一様に $g_0$ のノルムと同値で、縦成分 $\zeta|_{V_x}$ の大きさも抑えられる。$Y\in H_{0,v}$ について $\zeta(Y+sL_1Y)=\zeta(Y)+s\,\zeta(L_1Y)$ なので
+\[
+\xi_{H_0}(\zeta)=\xi_{H_s}(\zeta)-s\,\zeta|_{V_x}\circ L_1\circ(\dd\mathrm p|_{H_{0,v}})^{-1},
+\]
+$L_1$ は $v$ の有界集合の上で有界なので $\xi_{H_0}(\zeta)$ も抑えられる。よって $\Phi_{g_0,H_0}(\zeta)$ は $Z$ のある有界閉集合 $K'$（コンパクト）に入り、$F^{-1}(K)$ は $\Phi_{g_0,H_0}^{-1}(K')\times[0,1]$ の閉集合なのでコンパクトである。指数定理2 命題 6.1(a) により $F_0^*=F_1^*$。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{Thom 写像}\label{D:ss:thom}
+
+$\lambda_{V_\C}=[\pi^*\Lev V_\C,\pi^*\Lodd V_\C,s(u)]\in\Kc(V_\C)$ を $V_\C$ の Koszul 類とする（指数定理2 定義 6.3。$X$ はコンパクト）。$\Delta:Z\to T^*X\times V_\C$、$(\xi,u)\mapsto(\xi,u)$ は閉埋め込みなので固有である。
+
+\begin{defn}[Thom 写像]\label{D:def:thomV}
+$a\in\Kc(T^*X)$ について
+\[
+\thom_V(a):=\Phi_{g,H}^*\,\Delta^*\bigl(a\boxtimes\lambda_{V_\C}\bigr)\in\Kc(T^*V)
+\]
+と定める（$\boxtimes$ は指数定理2 §5 の $\Kc$ の外積、$\Delta^*$ と $\Phi_{g,H}^*$ は命題 6.1(a) の引き戻し）。
+\end{defn}
+
+$X$ がコンパクトなら $K(X)\to\Kc(V)$ の Thom 写像は指数定理2 定理 6.5 により同型である。ここでの $\thom_V$ は $T^*X$（コンパクトでない）の上の $\Kc$ に対するもので、同型であることはこの巻では使わない。必要なのは次の性質だけである。
+
+\begin{lem}[Thom 写像の性質]\label{D:lem:thomtriple}
+\tP\ 
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $\thom_V$ は群準同型で、$g$ と $H$ のとり方によらない。
+\item $T=(E'_0,E'_1,\sigma')$ を $T^*X$ 上の三つ組（$E'_i$ は $T^*X$ 上の束、$\sigma'$ はコンパクト集合 $K$ の外で同型）、$F_0:=\pi^*\Lev V_\C$、$F_1:=\pi^*\Lodd V_\C$ とする。$Z$ 上の三つ組
+\[
+T_Z:=\bigl(p_1^*E'_0\otimes p_2^*F_0\oplus p_1^*E'_1\otimes p_2^*F_1,\ \ p_1^*E'_1\otimes p_2^*F_0\oplus p_1^*E'_0\otimes p_2^*F_1,\ \ \mu(p_1^*\sigma',p_2^*s)\bigr)
+\]
+は $Z$ のコンパクト集合 $\{p_1\in K,\ p_2=0\}$ の外で同型で、$\Delta^*([T]\boxtimes\lambda_{V_\C})=[T_Z]$、$\thom_V[T]=[\Phi_{g,H}^*T_Z]$。
+\item とくに $n\ge1$ で $a=[E_0,E_1,\sigma]_{\hom}$ なら、$\zeta\in T^*_vV$ について $\xi:=\xi_H(\zeta)$、$w:=w_g(\zeta)$ と書くと
+\[
+\thom_V(a)=\Bigl[\pi^*G^V_0,\ \pi^*G^V_1,\ \mu\bigl(m(\xi)\sigma(\xi),\ s(v+iw)\bigr)\Bigr],
+\]
+\[
+G^V_0:=\mathrm p^*E_0\otimes\Lev V_\C\oplus\mathrm p^*E_1\otimes\Lodd V_\C,\qquad G^V_1:=\mathrm p^*E_1\otimes\Lev V_\C\oplus\mathrm p^*E_0\otimes\Lodd V_\C
+\]
+（$V$ 上の束。$\Lev V_\C$ などは $\mathrm p^*$ で $V$ に引き戻したもの）。
+\item $k=0$ なら $V=X$、$Z=T^*X$ で $\thom_V=\id$。$X=\mathrm{pt}$、$V=\R^k$（標準計量）なら、$T^*\R^k=\C^k$ の同一視で $\thom_V(1)=\lambda_{\C^k}$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(b) $T$ と Koszul 三つ組 $\kappa:=(F_0,F_1,s)$ に計量を入れる。指数定理2 命題 5.9 により $[T]\boxtimes\lambda_{V_\C}=[T\boxtimes\kappa]$ で、$T\boxtimes\kappa$ は $\mathrm{pr}_1^*T$ と $\mathrm{pr}_2^*\kappa$ の積の三つ組であり、$K\times X$（$X$ は $V_\C$ の零切断）の外で同型である。命題 6.1(a) により $\Delta^*[T\boxtimes\kappa]=[\Delta^*(T\boxtimes\kappa)]$ で、補題 5.7(c)（積は引き戻しと可換）と $\mathrm{pr}_i\circ\Delta=p_i$ により $\Delta^*(T\boxtimes\kappa)=T_Z$。$T_Z$ が同型でない点は $\Delta^{-1}(K\times X)=\{p_1\in K,\ p_2=0\}$ に含まれ、これは $Z$ の有界閉集合なのでコンパクトである。最後の式も命題 6.1(a)。
+
+(a) 外積は双線形、$\Delta^*$ と $\Phi^*_{g,H}$ は準同型なので $\thom_V$ は準同型。指数定理2 命題 6.4(a) により $\lambda_{V_\C}$ は Hermite 計量によらないので、$\Delta^*(a\boxtimes\lambda_{V_\C})$ は $g$ によらない $\Kc(Z)$ の元で、補題~\ref{D:lem:TV}(c) により $\Phi_{g,H}^*$ で引き戻した結果も $(g,H)$ によらない。
+
+(c) (b) を $T=(\pi^*E_0,\pi^*E_1,m\sigma)$ に使う。$\Phi_{g,H}(\zeta)=(\xi,v+iw)$ なので $\Phi^*_{g,H}T_Z$ の写像は $\mu(m(\xi)\sigma(\xi),s(v+iw))$。束は $X$ 上の束を引き戻したもので、$\pi_X\circ p_1\circ\Phi_{g,H}=\mathrm p\circ\pi$（$\pi_X:T^*X\to X$、$\pi:T^*V\to V$）と $\pi_{V_\C}\circ p_2\circ\Phi_{g,H}=\mathrm p\circ\pi$ により、$\pi^*G^V_0$、$\pi^*G^V_1$ に一致する。
+
+(d) $k=0$：$V_\C=0$（全空間は $X$）で、$\lambda_{V_\C}=[\C,0,0]=1\in K(X)$（指数定理2 定理 6.5 の証明の $r=0$ の場合）。$Z=T^*X$、$\Delta(\xi)=(\xi,\pi_X(\xi))$ で、指数定理2 系 5.10 により $[T]\boxtimes[\C]=[\mathrm{pr}_1^*T]$ なので $\Delta^*([T]\boxtimes1)=[T]$。縦方向がないので $H=TX$、$\Phi_{g,H}=\id$。$X=\mathrm{pt}$：$Z=V_\C=\C^k$、$\Delta=\id$ で、補題~\ref{D:lem:TV}(a)（$L=0$、$e_a$ は標準基底）により $\Phi_{g,H}(y,\eta)=y+i\eta$ は同一視 $T^*\R^k=\C^k$ そのもの。系 5.10 により $1\boxtimes\lambda_{\C^k}=\lambda_{\C^k}$。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{Thom 同型との整合}\label{D:ss:thomcomp}
+
+$k\ge1$ とし、$P$ を $(V,g)$ の正規直交枠束とする（基礎1 例 9.3(2)）。$P_x$ は等長線形写像 $p:\R^k\to V_x$ の全体で、$O(k)$ は $p\cdot h:=p\circ h$ で右から作用し、$P$ は主 $O(k)$ 束である。$O(k)$ を $S^k\subset\R^{k+1}$ に最初の $k$ 座標で作用させ、§4 と同じく $S^k=\R^k\cup\{N\}$ と見る（北極 $N$ からの立体射影 $\varphi_N$ の逆による。$\varphi_N$ は $O(k)$ 同変）。§\ref{B:ss:twist} の構成を $G=O(k)$、$F=S^k$ で行い
+\[
+Y:=P\times_{O(k)}S^k,\qquad\mathrm p_Y:Y\to X
+\]
+とおく。$Y$ は $n+k$ 次元の閉多様体である（$X$ はコンパクト、ファイバー $S^k$ はコンパクト）。$V$ の 1 点コンパクト化をファイバーごとに行ったもので、球面束 $S(V\oplus\R)$ と微分同相であるが、この同一視は使わない。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[thick] (-0.5,0) -- (8.5,0) node[right] {$X$};
+\foreach \x in {0.5,2.5,4.5,6.5} {
+  \draw[blue!60!black] (\x+0.6,2.2) ellipse (0.6 and 1.0);
+  \fill[red!70!black] (\x+0.6,1.2) circle (1.6pt);
+  \fill[white,draw=black] (\x+0.6,3.2) circle (1.6pt);
+  \draw[dashed,gray] (\x+0.6,0) -- (\x+0.6,1.2);
+}
+\draw[red!70!black,thick] (0.5,1.2) .. controls (3,1.15) and (5,1.25) .. (8,1.2) node[right] {$\jmath(\text{零切断})$};
+\draw[gray,thick] (0.5,3.2) .. controls (3,3.15) and (5,3.25) .. (8,3.2) node[right] {北極の切断 $\{[p,N]\}$};
+\node[blue!60!black] at (4,4.0) {ファイバー $Y_x\cong S^k$、$\jmath(V_x)=Y_x\setminus\{[p,N]\}$};
+\end{tikzpicture}
+\caption{$V\subset Y=P\times_{O(k)}S^k$。各ファイバー $V_x$ は $S^k$ から北極を除いたものとして埋め込まれ、零切断は南極の切断に移る。$\thom_V(a)$ の三つ組が同型でない点は零切断の上の零ベクトルだけなので、$\jmath(V)$ の中のコンパクト集合に収まる。}
+\label{D:fig:sphere}
+\end{figure}
+
+\begin{lem}[$V$ の $Y$ への埋め込み]\label{D:lem:iota}
+\tP\ $\jmath:V\to Y$、$\jmath(v):=[p,p^{-1}v]$（$v\in V_x$、$p\in P_x$。$p^{-1}v\in\R^k\subset S^k$）は well-defined な開埋め込みで、$\mathrm p_Y\circ\jmath=\mathrm p$、像は $Y\setminus\{[p,N]:p\in P\}$。$s_i:U_i\to P$ を局所切断（正規直交枠 $e^{(i)}_a:=s_i(\varepsilon_a)$。$\varepsilon_a$ は $\R^k$ の標準基底）、$\Phi_i(x,f)=[s_i(x),f]$ を §\ref{B:ss:twist} のチャート、$\tau_i:V|_{U_i}\to U_i\times\R^k$、$v\mapsto(x,s_i(x)^{-1}v)$ を枠による自明化とすると $\Phi_i^{-1}\circ\jmath\circ\tau_i^{-1}=\id_{U_i}\times j$（$j:\R^k\to S^k$ は包含）。
+\end{lem}
+
+\begin{proof}
+$p\cdot h$ に替えると $[p\circ h,h^{-1}p^{-1}v]=[p,p^{-1}v]$（$Y$ の定義の同値関係 $(ph,f)\sim(p,hf)$）なので well-defined。$\jmath(\tau_i^{-1}(x,y))=[s_i(x),y]=\Phi_i(x,j(y))$ から最後の式が出る。$\id\times j$ は開埋め込みなので $\jmath$ は局所的に像の上への微分同相で、$\jmath(v)=\jmath(v')$ なら $\mathrm p(v)=\mathrm p(v')=x$ で、$\Phi_i(x,\cdot)$ の単射性から $s_i(x)^{-1}v=s_i(x)^{-1}v'$、$v=v'$。像についても $\Phi_i(U_i\times\R^k)=\mathrm p_Y^{-1}(U_i)\setminus\{[s_i(x),N]\}$ から明らか。
+\end{proof}
+
+とくに $V$ は閉多様体への開埋め込みをもち、$\ind_V:=\inda^Y\circ\jmath_*$ が定まる（定義~\ref{A:def:indU}。値は埋め込みによらない）。
+
+\begin{thm}[Thom 同型との整合]\label{D:thm:thomcomp}
+\tP\ $X$ を $n$ 次元の閉多様体、$V\to X$ を階数 $k$ の実ベクトル束とする（$n,k\ge0$）。$V$ は閉多様体への開埋め込みをもち、すべての $a\in\Kc(T^*X)$ について
+\[
+\ind_V\bigl(\thom_V(a)\bigr)=\inda^X(a).
+\]
+\end{thm}
+
+\begin{proof}
+\emph{$k=0$ の場合。}$V=X$ は閉多様体で、補題~\ref{D:lem:thomtriple}(d) により $\thom_V=\id$、定義~\ref{A:def:indU} により $\ind_X=\inda^X$。
+
+以下 $k\ge1$ とする。補題~\ref{D:lem:iota} により $V$ は $Y$ に開埋め込みされる。
+
+\emph{$n=0$ の場合。}$X$ は有限集合で、$T^*X=X$、$a=\sum_xk_x[\{x\}\times\C]$（定理~\ref{A:thm:inda}(a)）。点 $x$ の上に $\C$、他の点の上に $0$ をおいた束を $\C_x$ と書くと $[\{x\}\times\C]=[\C_x,0,0]$。補題~\ref{D:lem:thomtriple}(b) により $\thom_V[\C_x,0,0]$ は、$T^*V_x$ の上で $(F_0,F_1,s(v+iw))$、他の成分の上で $(0,0,0)$ の三つ組の類である（$n=0$ なので $\xi_H=0$）。これは $T^*V_x$ の零ベクトル $0_0$ の外で同型なので、補題~\ref{A:lem:zeroext} により包含 $J_x:V_x\to V$ について $J_{x*}[F_0|,F_1|,s(v+iw)]$ に等しい。正規直交基底 $p_x:\R^k\to V_x$ をとると、$p_{x\natural}(y,\eta)=(p_xy,\eta\circ p_x^{-1})$ について $w_g(p_{x\natural}(y,\eta))=p_x\eta$（$p_x$ は等長）なので、$p_{x\natural}$ の後に $(v,\zeta)\mapsto v+iw$ を合成したものは $y+i\eta\mapsto p_{x\C}(y+i\eta)$、すなわちユニタリな線形同型 $p_{x\C}:\C^k\to V_{x,\C}$ である。指数定理2 命題 6.4(a) により $p_{x\C}^*\lambda_{V_{x,\C}}=\lambda_{\C^k}$ なので $[F_0|,F_1|,s(v+iw)]=p_{x*}\lambda_{\C^k}$（$p_x$ は $V_x$ の上への微分同相）。系~\ref{A:cor:excision}（開埋め込み $J_x\circ p_x:\R^k\to V$）と定理~\ref{C:thm:bottn} により
+\[
+\ind_V\thom_V(a)=\sum_xk_x\,\ind_V\bigl((J_x\circ p_x)_*\lambda_{\C^k}\bigr)=\sum_xk_x\,\ind_{\R^k}(\lambda_{\C^k})=\sum_xk_x=\inda^X(a).
+\]
+
+\emph{$n\ge1$、$k\ge1$ の場合。}§\ref{B:ss:twist} の記号を $G=O(k)$、$F=S^k$、$E'_l:=E^k_l$（系~\ref{C:cor:Gbott} の $O(k)$ 束）として使う。$\mathcal E'_l=P\times_{O(k)}E^k_l$ である。
+
+第 1 段：ねじれ積の類。補題~\ref{A:lem:triplerep}(b) により $a=[E_0,E_1,\sigma]_{\hom}$ と書く。$Y$ の水平部分 $H$ を一つ固定する。$s'=\beta_k$ は $S^k$ 上の $O(k)$ 三つ組 $b_k$ の写像で、$T^*S^k$ のコンパクト集合（原点の零ベクトル）の外で同型である（系~\ref{C:cor:Gbott}(a)）。補題~\ref{B:lem:twistprod} の三つ組
+\[
+\Theta:=\Bigl[\pi^*G_0,\ \pi^*G_1,\ \mu\bigl(m(\xi_H)\sigma(\xi_H),\ \beta_k(\eta)\bigr)\Bigr]\in\Kc(T^*Y)
+\]
+について、系~\ref{C:cor:Gbott}(b) の $\ind^{S^k}_{O(k)}(b_k)=1$ と系~\ref{B:cor:Gfree}(b) により
+\[
+\inda^Y(\Theta)=\inda^X(a).
+\]
+
+第 2 段：$\Theta$ は $\jmath(V)$ からの零延長。$\mu(\cdots)$ は $\xi_H\ne0$ の点と $\beta_k(\eta)$ が同型な点で同型である。$\xi_H=0$ かつ $\beta_k(\eta)$ が同型でない点は、$\eta=0$ で、底点が各ファイバーの $S^k$ の原点 $0\in\R^k$ にあたる点、すなわち $\zeta=0$ かつ $y\in\jmath(0_V)$（$0_V$ は $V$ の零切断）である。この集合 $K_\Theta:=\{0_y:y\in\jmath(0_V)\}$ は $X$ と同相でコンパクトで、開集合 $T^*\jmath(V)$ に含まれる。補題~\ref{A:lem:zeroext} と定義~\ref{A:def:jstar} により
+\[
+\Theta=\jmath_*\bigl[\jmath_\natural^*(\text{$\Theta$ の三つ組}|_{T^*\jmath(V)})\bigr].
+\]
+
+第 3 段：引き戻した三つ組。$V$ の水平部分 $H^V:=\dd\jmath^{-1}(H|_{\jmath(V)})$ をとる（$\mathrm p_Y\circ\jmath=\mathrm p$ なので $\dd\jmath$ は縦方向の接空間どうしを同型に移し、$H^V$ は $T_{\mathrm v}V$ の補空間である）。$\zeta\in T^*_vV$、$v\in V_x$ とし、$\zeta':=\jmath_\natural(\zeta)=\zeta\circ\dd\jmath^{-1}\in T^*_{\jmath(v)}Y$ の成分を計算する。
+
+水平成分：$\dd\mathrm p_Y\circ\dd\jmath=\dd\mathrm p$ なので
+\[
+\xi_H(\zeta')=\zeta\circ\dd\jmath^{-1}|_{H}\circ(\dd\mathrm p_Y|_H)^{-1}=\zeta|_{H^V}\circ(\dd\mathrm p|_{H^V})^{-1}=\xi_{H^V}(\zeta).
+\]
+
+縦成分：$p\in P_x$ を一つとる。$\Phi_p:=[p,\cdot]:S^k\to Y_x$ はファイバーの微分同相で、$\jmath|_{V_x}=\Phi_p\circ p^{-1}$。§\ref{B:ss:twist} の規約では縦の余接ベクトル $\eta$ を $\Phi_p$ で $T^*S^k$ の元とみる（$\beta_k$ は $O(k)$ 同変なので $p$ の選び方によらない）。$\jmath(v)=\Phi_p(x')$、$x':=p^{-1}v\in\R^k$ で、
+\[
+\eta_F:=\zeta'|_{T_{\mathrm v}Y}\circ\dd\Phi_p=\zeta|_{V_x}\circ\dd(\jmath|_{V_x})^{-1}\circ\dd\Phi_p=\zeta|_{V_x}\circ p .
+\]
+$T^*_{x'}\R^k$ を標準内積で $\R^k$ と同一視すると、$\eta_F$ は $\xi'\cdot y=\zeta(py)=g(w,py)=(p^{-1}w)\cdot y$ をみたす $\xi'=p^{-1}w$（$w:=w_g(\zeta)$。$p$ は等長）である。
+
+束：系~\ref{C:cor:Gbott}(a) により $\R^k$ の上で $E^k_0=\R^k\times\Lev\C^k$、$E^k_1=\R^k\times\Lodd\C^k$ で、$O(k)$ は $\Lambda h$ で作用する。
+\[
+\Psi_0:\mathcal E'_0|_{\jmath(V)}\to(\jmath^{-1})^*\mathrm p^*\Lev V_\C,\qquad[p,(x',\omega)]\mapsto\Lambda p_\C\,\omega
+\]
+（$p_\C:\C^k\to V_{x,\C}$ は $p$ の複素化でユニタリ）は well-defined である：$[p\circ h,(h^{-1}x',\Lambda h^{-1}\omega)]$ は $\Lambda(p_\C h)\Lambda h^{-1}\omega=\Lambda p_\C\,\omega$ に移る。局所切断 $s_i$ で書けば $\Psi_0$ は定数行列 $\Lambda(s_i)_\C$ による写像なので、滑らかでユニタリな束の同型である。同様に $\Psi_1:\mathcal E'_1|_{\jmath(V)}\to(\jmath^{-1})^*\mathrm p^*\Lodd V_\C$。これらと $\jmath^*\mathrm p_Y^*E_l=\mathrm p^*E_l$ により、$\jmath^*G_l$ は補題~\ref{D:lem:thomtriple}(c) の $G^V_l$ とユニタリに同型になる。
+
+写像：C の定義~\ref{C:def:bk} により $\beta_k(x',\xi')=s_k(x',\theta_k(x')\xi')=\ext_{x'+i\theta_k(x')\xi'}+\iota_{x'+i\theta_k(x')\xi'}$ で、$\theta_k$ は $O(k)$ 不変なので $\theta_k(x')=\hat\theta(|x'|)$ と書ける。補題~\ref{C:lem:kappa}(a) の証明と同じ計算（$\Lambda p_\C(w'\wedge\Lambda p_\C^{-1}\omega)=p_\C w'\wedge\omega$ と、$\Lambda p_\C$ がユニタリなので随伴をとった式）により $\Lambda p_\C\,\ext_{w'}\,\Lambda p_\C^{-1}=\ext_{p_\C w'}$、$\Lambda p_\C\,\iota_{w'}\,\Lambda p_\C^{-1}=\iota_{p_\C w'}$。$p_\C(x'+i\hat\theta(|x'|)\xi')=v+i\hat\theta(|v|)w$ なので
+\[
+\Psi_1\,\beta_k(\eta_F)\,\Psi_0^{-1}=s\bigl(v+i\hat\theta(|v|)w\bigr).
+\]
+$\mu$ はテンソル積と随伴で書かれ、$\Psi_l$ はユニタリなので、ユニタリな束の同型は $\mu$ と可換である。以上から、$\jmath_\natural^*(\Theta\text{ の三つ組})$ は $T^*V$ 上の三つ組
+\[
+T_1:=\Bigl(\pi^*G^V_0,\ \pi^*G^V_1,\ \mu\bigl(m(\xi)\sigma(\xi),\ s(v+i\hat\theta(|v|)w)\bigr)\Bigr)\qquad(\xi:=\xi_{H^V}(\zeta),\ w:=w_g(\zeta))
+\]
+と同型である。
+
+第 4 段：ホモトピー。$r\in[0,1]$ について $c_r:=(1-r)\hat\theta(|v|)+r$ とし、写像 $\mu(m(\xi)\sigma(\xi),s(v+ic_rw))$ を考える。これは $T^*V\times[0,1]$ 上で連続で、同型でないのは $\xi=0$ かつ $v+ic_rw=0$、すなわち $v=0$、$c_rw=0$ の点である。$v=0$ では $c_r=(1-r)\hat\theta(0)+r=1$（$\theta_k$ は $|x'|\le1$ で 1）なので $w=0$。よって同型でない点は $r$ によらず零切断の上の零ベクトルの集合（$X$ と同相でコンパクト）に含まれ、指数定理2 系 3.27(c) により $[T_1]$ は $r=1$ の三つ組の類に等しい。$r=1$ の三つ組は補題~\ref{D:lem:thomtriple}(c) の $\thom_V(a)$ の三つ組（$H=H^V$）そのものである。
+
+第 5 段：結論。補題~\ref{D:lem:thomtriple}(a) により $\thom_V(a)$ は $H$ のとり方によらないので、第 2〜4 段から $\Theta=\jmath_*\thom_V(a)$。定義~\ref{A:def:indU} と第 1 段により
+\[
+\ind_V\thom_V(a)=\inda^Y(\jmath_*\thom_V(a))=\inda^Y(\Theta)=\inda^X(a).
+\]
+\end{proof}
+
+\begin{rem}[証明の要点]\label{D:rem:thomcomp}
+証明の中心は第 3 段の、$\jmath$ による同一視のもとで同変 Bott 三つ組 $\beta_k$ が $V_\C$ の Koszul 写像 $s(v+iw)$ と一致することである。ここで $T^*\R^k=\C^k$ の規約 $x+i\xi$（§4）と、$T^*V\cong T^*X\oplus V_\C$ の規約 $v+iw$（補題~\ref{D:lem:TV}）が噛み合っている。$\beta_k$ が単に $\ind=1$ であるだけでなく、$O(k)$ 同変で同変指数が自明表現 1 であることが、ファイバーを貼り合わせた $Y$ で使える理由である（系~\ref{B:cor:Gfree}）。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{位相的指数と主定理}\label{D:ss:main}
+
+$X$ を $n$ 次元の閉多様体とし、埋め込み $e:X\to\R^N$（$N\ge1$）をとる。基礎1 付録 定理 A.7 により $N=2n+1$ でとれる（$n=0$ なら $X$ は有限集合で $N=1$）。$e$ は単射なはめ込みで、$X$ はコンパクトなので像の上への同相写像である。
+\[
+\nu_x:=\bigl(\dd e_x(T_xX)\bigr)^\perp\subset\R^N,\qquad\nu:=\{(x,v)\in X\times\R^N:v\in\nu_x\}
+\]
+とおく。座標で $\dd e_x$ の行列を $A(x)$（$N\times n$、階数 $n$）とすると、$\dd e_x(T_xX)$ への直交射影は $A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ で $x$ について滑らかなので、$\nu$ は自明束 $X\times\R^N$ の階数 $q:=N-n$ の滑らかな部分束で、$\R^N$ の内積からファイバー計量を受け継ぐ。$\nu$ を $e$ の\emph{法束}という。$TX\oplus\nu\to X\times\R^N$、$(u,v)\mapsto\dd e_x(u)+v$ は束の同型である。
+
+\begin{lem}[管状近傍]\label{D:lem:tube}
+\tP\ 開埋め込み $\psi:\nu\to\R^N$ で $\psi(x,0)=e(x)$ となるものがある。
+\end{lem}
+
+\begin{proof}
+$\psi_0:\nu\to\R^N$、$\psi_0(x,v):=e(x)+v$ とおく。零切断の点 $(x,0)$ で $\dd\psi_0$ は $T_xX\oplus\nu_x\to\R^N$、$(u,v)\mapsto\dd e_x(u)+v$ なので同型である。$\dd\psi_0$ が同型な点の集合は開集合で零切断を含み、$X$ はコンパクトなので、ある $\varepsilon_1>0$ について $\{|v|\le\varepsilon_1\}$ はこの開集合に含まれる。そこでは $\psi_0$ は局所微分同相である（基礎1 定理 1.14）。
+
+$0<\varepsilon\le\varepsilon_1$ を小さくとれば $\psi_0$ は $B_\varepsilon(\nu):=\{|v|<\varepsilon\}$ の上で単射である。そうでなければ、$(x_m,v_m)\ne(x'_m,v'_m)$、$|v_m|,|v'_m|<1/m$、$\psi_0(x_m,v_m)=\psi_0(x'_m,v'_m)$ となる列があり、部分列をとって $x_m\to x$、$x'_m\to x'$ とできる。極限で $e(x)=e(x')$ なので $x=x'$。$(x_m,v_m)$ と $(x'_m,v'_m)$ はどちらも $(x,0)$ に収束するが、$\psi_0$ は $(x,0)$ の近傍で単射なので矛盾する。
+
+よって $\psi_0|_{B_\varepsilon(\nu)}$ は単射な局所微分同相で、開集合の上への微分同相である。$r_\varepsilon:\nu\to B_\varepsilon(\nu)$、$r_\varepsilon(x,v):=(x,\varepsilon v/\sqrt{1+|v|^2})$ はファイバーを保つ微分同相（逆は $w\mapsto w/\sqrt{\varepsilon^2-|w|^2}$）なので、$\psi:=\psi_0\circ r_\varepsilon$ が求めるものである。
+\end{proof}
+
+この補題は管状近傍定理（\tC\ Lang『Differential and Riemannian Manifolds』第IV章\tQ）の、ここで使う形である。$\R^N$ は $S^N$ に開埋め込みされるので $\ind_{\R^N}$ が定まり（系~\ref{A:cor:excision} の後の注意）、定理~\ref{C:thm:bottn} により $\ind_{\R^N}(\lambda_{\C^N})=1$。ここで $T^*\R^N=\C^N$ と同一視している。指数定理2 系 6.6 により $\Kc(\C^N)=\Z\beta^{\boxtimes N}=\Z\lambda_{\C^N}$ で、$\ind_{\R^N}$ は準同型なので $\lambda_{\C^N}$ の位数は無限である。よって $\Kc(T^*\R^N)$ の各元はただ一つの整数 $k$ によって $k\lambda_{\C^N}$ と書ける。
+
+\begin{defn}[位相的指数]\label{D:def:indt}
+$e:X\to\R^N$、法束 $\nu$、補題~\ref{D:lem:tube} の $\psi$ をとる。$a\in\Kc(T^*X)$ について、定義~\ref{D:def:thomV} の $\thom_\nu$ と定義~\ref{A:def:jstar} の $\psi_*$ により
+\[
+\psi_*\thom_\nu(a)=k\,\lambda_{\C^N}\in\Kc(T^*\R^N)=\Kc(\C^N)
+\]
+となる整数 $k$ を $\indt(a)$ と書き、$a$ の\emph{位相的指数}という。
+\end{defn}
+
+$\indt:\Kc(T^*X)\to\Z$ は準同型である（$\thom_\nu$、$\psi_*$ は準同型）。これは指数定理1 §7.2 で述べた手順そのものである：Thom 写像で $T^*\nu$ に送り、管状近傍から $T^*\R^N$ に零延長し、$\Kc(\C^N)=\Z$ の係数を読む。
+
+\begin{thm}[Atiyah--Singer の指数定理]\label{D:thm:main}
+\tP\ $X$ を閉多様体とすると $\inda=\indt:\Kc(T^*X)\to\Z$。とくに、すべての $m$ と楕円型 $P\in\Psi^m_{\mathrm{cl}}(X;E_0,E_1)$ について $\ind P=\indt[\sigma_P]$。これで定理~\ref{A:thm:main} が証明された。
+\end{thm}
+
+\begin{proof}
+$a\in\Kc(T^*X)$、$\psi_*\thom_\nu(a)=k\lambda_{\C^N}$ とする。定理~\ref{D:thm:thomcomp}（$V=\nu$）、系~\ref{A:cor:excision}（開埋め込み $\psi:\nu\to\R^N$）、定理~\ref{C:thm:bottn} により
+\[
+\inda^X(a)=\ind_\nu\bigl(\thom_\nu(a)\bigr)=\ind_{\R^N}\bigl(\psi_*\thom_\nu(a)\bigr)=k\,\ind_{\R^N}(\lambda_{\C^N})=k=\indt(a).
+\]
+後半は定理~\ref{A:thm:inda}(b)。
+\end{proof}
+
+\begin{cor}[位相的指数の不変性]\label{D:cor:indep}
+\tP\ $\indt(a)$ は埋め込み $e$、$N$、$\psi$ のとり方によらない。
+\end{cor}
+
+\begin{proof}
+どの選び方でも $\indt(a)=\inda(a)$ で、右辺は選び方を含まない。
+\end{proof}
+
+位相的指数を直接比べてこれを示すのは易しくない（二つの埋め込みを $\R^{N}\times\R^{N'}$ の中で結ぶ必要がある）。ここでは解析的指数の側に切除（定理~\ref{A:thm:excision}）があるので、その手間が省けた。
+
+\begin{cor}[公理による特徴づけ]\label{D:cor:axioms}
+\tP\ 閉多様体への開埋め込みをもつ多様体 $U$ のそれぞれに準同型 $I_U:\Kc(T^*U)\to\Z$ が与えられ、次をみたすとする。
+\begin{itemize}[leftmargin=2.6em]
+\item[(A)] $I_{\mathrm{pt}}:\Kc(T^*\mathrm{pt})=\Z\to\Z$ は恒等写像。
+\item[(B)] 開埋め込み $i:U\to U'$ について $I_{U'}\circ i_*=I_U$。
+\item[(C)] 閉多様体 $X$ と階数一定の実ベクトル束 $V\to X$ について $I_V\circ\thom_V=I_X$。
+\end{itemize}
+このとき、すべての $U$ について $I_U=\ind_U$。とくに閉多様体 $X$ について $I_X=\inda^X=\indt$。逆に、$I_U:=\ind_U$ は (A)(B)(C) をみたす。
+\end{cor}
+
+\begin{proof}
+後半：(A) は命題~\ref{A:prop:indabasic}(a)、(B) は系~\ref{A:cor:excision}、(C) は定理~\ref{D:thm:thomcomp}（閉多様体 $X$ について $\ind_X=\inda^X$）。
+
+前半：(C) を $X=\mathrm{pt}$、$V=\R^N$ に使うと、補題~\ref{D:lem:thomtriple}(d) と (A) により $I_{\R^N}(\lambda_{\C^N})=I_{\R^N}(\thom_{\R^N}(1))=I_{\mathrm{pt}}(1)=1$。閉多様体 $X$ と $a\in\Kc(T^*X)$ について、定義~\ref{D:def:indt} の記号で (C)、(B) から
+\[
+I_X(a)=I_\nu(\thom_\nu(a))=I_{\R^N}(\psi_*\thom_\nu(a))=k\,I_{\R^N}(\lambda_{\C^N})=k=\indt(a)=\inda^X(a).
+\]
+一般の $U$ では、開埋め込み $j:U\to X$ について (B) により $I_U=I_X\circ j_*=\inda^X\circ j_*=\ind_U$。
+\end{proof}
+
+(A)(B)(C) は指数定理1 §7.2 で述べた公理で、この巻の表~\ref{A:tab:axioms} の 3 行がそれぞれ命題~\ref{A:prop:indabasic}(a)、系~\ref{A:cor:excision}、定理~\ref{D:thm:thomcomp} に当たる。(C) の $X=\mathrm{pt}$ の場合が「Bott 類の指数は 1」（定理~\ref{C:thm:bottn}）で、一般の $X$ への拡張に §3 と §4 の同変な議論が要った。
+
+\subsection*{§5 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $T^*X$ の標準的な向き $\dd x^1\wedge\dd\xi_1\wedge\cdots\wedge\dd x^n\wedge\dd\xi_n$ は、$\dd x^1\wedge\cdots\wedge\dd x^n\wedge\dd\xi_1\wedge\cdots\wedge\dd\xi_n$ と符号 $(-1)^{n(n-1)/2}$ だけ違う（問~\ref{pr:D_orient}）。前者は $X$ の向きを使わずに定まり、余接写像 $f_\natural$ で保たれる。$T^*\R^N=\C^N$（$x+i\xi$）の複素向きと一致するのも前者である。
+\item $T^*V\cong T^*X\oplus V_\C$ の同一視は水平部分 $H$ と計量 $g$ に依存するが、$\Kc$ の引き戻しは依存しない（補題~\ref{D:lem:TV}(c)）。依存しないことを示すには、族 $\Phi_{g_s,H_s}$ が固有であることを確かめる必要がある。単に連続な族では $\Kc$ の引き戻しは定まらない。
+\item 縦成分は $v+iw$ の虚部に入る。実部はファイバーの点 $v$ そのものである。§4 の規約 $x+i\xi$（点が実部、余接ベクトルが虚部）と同じ向きにそろえたので、定理~\ref{D:thm:thomcomp} の証明の第 3 段で $\beta_k$ が $s(v+iw)$ にそのまま移る。
+\item 定理~\ref{D:thm:thomcomp} で $V$ を閉多様体 $Y$ に埋め込むとき、$V$ の零切断は南極の切断に、無限遠は北極の切断に行く。三つ組が同型でない点は零切断の上にしかないので、$Y$ の上の類は $V$ からの零延長になる。北極の切断の近くでは $\beta_k=\id$ なので、そこでは何も起こらない。
+\item $\Kc(\C^N)=\Z\lambda_{\C^N}$ の係数が well-defined であることには、指数定理2 系 6.6（生成されること）に加えて、$\lambda_{\C^N}$ の位数が無限であることが要る。この巻ではこれを $\ind_{\R^N}(\lambda_{\C^N})=1$（定理~\ref{C:thm:bottn}）から得た。
+\end{itemize}
+
+\subsection*{§5 の問題}
+\begin{probl}{★基本}{D_orient}
+$M$ を $m$ 次元の多様体とする。
+(a) $T^*M$ の局所座標 $(x,\xi)$ について $\dd x^1\wedge\dd\xi_1\wedge\cdots\wedge\dd x^m\wedge\dd\xi_m=(-1)^{m(m-1)/2}\,\dd x^1\wedge\cdots\wedge\dd x^m\wedge\dd\xi_1\wedge\cdots\wedge\dd\xi_m$ を示せ。
+(b) $X=\mathrm{pt}$ とし、$e(\mathrm{pt})=0\in\R^N$ とする。法束は $\nu=\R^N$ で、補題~\ref{D:lem:tube} の証明の $\psi$ は $\psi(v)=\varepsilon v/\sqrt{1+|v|^2}$ である。定理~\ref{D:thm:main} を使わずに、補題~\ref{D:lem:thomtriple}(d)、系~\ref{A:cor:excision}、定理~\ref{C:thm:bottn} から $\psi_*\lambda_{\C^N}=\lambda_{\C^N}$、したがって $\indt=\id:\Kc(T^*\mathrm{pt})=\Z\to\Z$ を導け。
+\end{probl}
+
+\begin{probl}{標準}{D_trivial}
+$X$ を $n\ge1$ 次元の閉多様体、$V=X\times\R^k$（$k\ge1$）を標準計量つきの自明束とする。
+(a) 水平部分 $H:=TX\times0$ をとると、補題~\ref{D:lem:TV} の $\Phi_{g,H}$ は $T^*V=T^*X\times T^*\R^k$ と $Z=T^*X\times\C^k$ の間の $\id\times(\text{同一視 }T^*\R^k=\C^k)$ であることを示し、$\thom_V(a)=a\boxtimes\lambda_{\C^k}$ を導け。
+(b) 定理~\ref{B:thm:mult}(c) と指数定理2 命題 6.1(c) を使って、この場合の定理~\ref{D:thm:thomcomp} を、球面束と同変指数を使わずに示せ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{コホモロジー形と例}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item コンパクト台の Chern 指標 $\ch_c$ を、ベクトル束の全空間と微分同相な多様体の上で整える：滑らかな三つ組と適合する接続による式、微分同相と零延長との両立（補題~\ref{D:lem:chc}）。
+\item 外積を対角に引き戻した類の $\ch_c$ は $\ch_c$ の積である（補題~\ref{D:lem:thomch}）。接続の補正で交差項を消すのが要点である。
+\item ファイバー積分で $\int_{T^*X}$ に還元し、指数定理2 命題 7.20(d) と Todd 類の乗法性から $\inda(a)=(-1)^n\int_{T^*X}\ch(a)\,\pi^*\Td(T_\C X)$ を得る（定理~\ref{D:thm:coh}）。
+\item 例：Toeplitz 作用素、奇数次元での消滅（$\inda(\alpha^*a)=(-1)^n\inda(a)$）、Euler 標数、Riemann--Roch（Kähler を仮定しない形）、Dirac 作用素。
+\end{enumerate}
+\end{goalbox}
+
+この節では、指数定理2 §7 のコンパクト台の Chern 指標 $\ch_c$ を使う。Chern 形式は $\ch(\nabla)=\tr\exp(\frac{i}{2\pi}F)$（指数定理1 定義 2.7）で、$\ch(\nabla_0)-\ch(\nabla_1)$ が閉形式であることは基礎1 定理 10.2(i) による。偶数次の形式は互いに可換なので、積の順序は気にしなくてよい。
+
+\Needspace*{12\baselineskip}
+\subsection{コンパクト台の Chern 指標}\label{D:ss:chc}
+
+$B$ を閉多様体（1 点でもよい）、$W\to B$ をファイバー計量つきの実ベクトル束とする。指数定理2 §7 の「標準的なコンパクト化」と同じく、$D(W):=\{|w|\le1\}$ は境界 $S(W)$ をもつコンパクトな境界つき多様体で、内部は $B(W):=\{|w|<1\}$、
+\[
+\eta_W:W\to B(W),\qquad\eta_W(w)=\frac{w}{\sqrt{1+|w|^2}}
+\]
+はファイバーを保つ微分同相である（指数定理2 では複素ベクトル束で述べたが、実ベクトル束でも証明は同じ）。
+\[
+\ch_c:\Kc(W)\xrightarrow{(\eta_W^{-1})^*}\Kc(B(W))\cong K(D(W),S(W))\xrightarrow{\ \ch_c\ }H^{\mathrm{ev}}_c(B(W);\R)\xrightarrow{\ \eta_W^*\ }H^{\mathrm{ev}}_c(W;\R)
+\]
+と定める（中央は指数定理2 定理 7.10）。$W$ が Hermite 計量つきの複素ベクトル束なら、これは指数定理2 の $\ch_c$ そのものである。定理~\ref{A:thm:maincoh} の $\ch:\Kc(T^*X)\to H^{\mathrm{ev}}_c(T^*X;\Q)$ は、$W=T^*X$ とした $\ch_c$ である（値が有理数係数の類であることは以下では使わない）。
+
+多様体 $M$ が\emph{ベクトル束型}であるとは、閉多様体上の実ベクトル束の全空間への微分同相 $h:M\to W$ があることをいう。この巻に現れる $T^*X$、$\C^N$、$V_\C$、$Z=T^*X\oplus V_\C$、$T^*V$（補題~\ref{D:lem:TV} の $\Phi$ による）はどれもベクトル束型である。$M$ 上の\emph{滑らかな三つ組} $t=(E_0,E_1,\sigma)$ とは、滑らかな束 $E_i\to M$ と、コンパクト集合 $K$ の外で同型な滑らかな $\sigma\in\Gamma(\Hom(E_0,E_1))$ の組をいう。接続の組 $(\nabla_0,\nabla_1)$ が\emph{無限遠で $\sigma$ に適合する}とは、コンパクト集合 $K'\supset K$ の外で $\nabla_1\sigma=\sigma\nabla_0$（すなわち $\nabla_1=\sigma\nabla_0\sigma^{-1}$）となることをいう。このとき $K'$ の外で曲率は $F_1=\sigma F_0\sigma^{-1}$ なので $\ch(\nabla_0)=\ch(\nabla_1)$ で、$\ch(\nabla_0)-\ch(\nabla_1)$ の台は $K'$ に含まれる。
+
+\begin{lem}[$\ch_c$ の性質]\label{D:lem:chc}
+\tP\ $W\to B$ を上のとおりとする。
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item $W$ 上の滑らかな三つ組 $t$ と、無限遠で $\sigma$ に適合する接続の組 $(\nabla_0,\nabla_1)$ について $\ch_c[t]=[\ch(\nabla_0)-\ch(\nabla_1)]$。
+\item $\Kc(W)$ のすべての元は、無限遠で適合する接続の組をもつ滑らかな三つ組の類である（$\nabla_0$ はユニタリにとれる）。
+\item $\phi:W'\to W$ を（別の閉多様体上の実ベクトル束の全空間からの）微分同相写像とすると $\ch_c(\phi^*x)=\phi^*\ch_c(x)$。したがって、ベクトル束型の多様体 $M$ では $\ch_c:=h^*\circ\ch_c\circ(h^{-1})^*$ は $h$ とファイバー計量のとり方によらず、(a)(b) と (c) が $M$ の上でも成り立つ。
+\item $J:M'\to M$ をベクトル束型の多様体の間の開埋め込みとし、$J_*:\Kc(M')\to\Kc(M)$ を同相写像 $J:M'\to J(M')$ による移送と零延長の合成とする。$x\in\Kc(M')$ の $\ch_c(x)$ をコンパクト台の閉形式 $\omega$ で表すと、$\ch_c(J_*x)$ は $(J^{-1})^*\omega$ を $M$ に 0 で延ばした形式で表される。とくに $M$、$M'$ が向きづけられ $J$ が向きを保つなら $\int_M\ch_c(J_*x)=\int_{M'}\ch_c(x)$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) $K\cup K'\subset\{|w|<R_0\}$ となる $R_0>0$ をとる。滑らかな非減少関数 $h:[0,\infty)\to[0,R_0+1]$ を、$r\le R_0$ で $h(r)=r$、$r\ge R_0+2$ で $h(r)=R_0+1$ となるようにとり、$f(w):=h(|w|)\,w/|w|$（$w=0$ では 0）とおく。$|w|\le R_0$ の近傍で $f=\id$ なので $f:W\to W$ は滑らかで、$|w|\ge R_0$ なら $|f(w)|\ge R_0$ である。
+
+$f^*t=(f^*E_0,f^*E_1,f^*\sigma)$ は $f^{-1}(K)=K$ の外で同型で、$\{|w|\le R_0\}$ の上では $t$ と一致する。指数定理2 系 3.27(a) により、どちらの類も閉包が $\{|w|\le R_0\}$ の開集合 $\{|w|<R_0\}$ への制限から計算できるので、$[f^*t]=[t]$。$(f^*\nabla_0,f^*\nabla_1)$ は $f^{-1}(K')=K'$ の外で $f^*\sigma$ に適合し、$\omega:=\ch(\nabla_0)-\ch(\nabla_1)$ について $f^*\omega=\omega$ である：$|w|<R_0$ の近傍では $f=\id$、$|w|\ge R_0$ では $f(w)\notin K'$ なので両辺とも 0。
+
+$\hat F:=f\circ\eta_W^{-1}:B(W)\to W$ は、$|\eta_W^{-1}(u)|\ge R_0+2$ となる $u$ の上で $(R_0+1)u/|u|$ に等しいので、$D(W)$ 上の滑らかな写像に延びる。$\hat t:=\hat F^*t$ は $D(W)$ 上の滑らかな三つ組で、$\eta_W(K)$（$B(W)$ のコンパクト集合）の外で同型、とくに $S(W)$ の上で同型である。$(\hat F^*\nabla_0,\hat F^*\nabla_1)$ は $\eta_W(K')$ の外、とくに $S(W)$ の近傍で適合する（指数定理2 定義 7.4）。指数定理2 補題 7.11 により $\ch_c[\hat t|_{B(W)}]=[\hat F^*\omega]$。$\hat t|_{B(W)}=(\eta_W^{-1})^*f^*t$ なので、定義と命題 6.1(a) により
+\[
+\ch_c[t]=\ch_c[f^*t]=\eta_W^*\ch_c\bigl[\hat t|_{B(W)}\bigr]=\eta_W^*[\hat F^*\omega]=[f^*\omega]=[\omega].
+\]
+
+(b) $x\in\Kc(W)$ について $(\eta_W^{-1})^*x\in K(D(W),S(W))$ は、指数定理2 補題 7.9(a) により滑らかなモデル $\tilde t=(\tilde E_0,\tilde E_1,\tilde\sigma)$（$D(W)$ 上の滑らかな三つ組で $S(W)$ の上で同型）の類で、補題 7.5(a) により適合する組（$\tilde\nabla_0$ はユニタリ）がある。$\tilde\sigma$ は $S(W)$ の開近傍で同型なので、$B(W)$ のコンパクト集合の外で同型で、補題 7.11 により $[\tilde t|_{B(W)}]$ は $(\eta_W^{-1})^*x$ に等しい。$t:=\eta_W^*(\tilde t|_{B(W)})$ と $\eta_W^*\tilde\nabla_i$ が求めるものである。
+
+(c) (b) で $x=[t]$ と書くと、$\phi^*t$ と $(\phi^*\nabla_0,\phi^*\nabla_1)$ は $W'$ の上の同じ条件をみたし（$\phi$ は固有なので、コンパクト集合の逆像はコンパクト）、$\phi^*[t]=[\phi^*t]$（命題 6.1(a)）。(a) により $\ch_c(\phi^*x)=[\phi^*\omega]=\phi^*\ch_c(x)$。ファイバー計量を取り替えた $\ch_c$ も (a) の右辺で計算されるので一致する。$h$ の取り替えは $\phi=h'\circ h^{-1}$ の場合である。
+
+(d) (b)(c) により $x=[t]$、$t=(E_0,E_1,\sigma)$ は $M'$ 上の滑らかな三つ組で、$\sigma$ は $K$ の外で同型、$(\nabla_0,\nabla_1)$ は $K'$ の外で適合するとしてよい（$K\subset K'$ はコンパクト）。$J$ で移して $M'$ を $M$ の開集合とみなす。
+
+閉包がコンパクトで $\bar O\subset M'$ となる開集合 $O\supset K'$ をとる。$\bar O$ を覆う有限個の開集合 $U_\alpha$ と $E_1|_{U_\alpha}$ の局所枠、$\sum_\alpha\varphi_\alpha>0$ が $\bar O$ の上で成り立つ $\varphi_\alpha\in\Cinf_c(U_\alpha)$ をとり、局所枠による座標を $\varphi_\alpha$ 倍して並べると、$O$ の上の滑らかな単射な束写像 $E_1|_O\to O\times\C^r$ を得る。その像の直交補空間を $F$ とすると $E_1|_O\oplus F\cong O\times\C^r$（滑らかな同型）。$F$ に接続 $\nabla^F$ を入れ、$O$ の上で
+\[
+\sigma'':=\sigma\oplus\id_F:E_0|_O\oplus F\to O\times\C^r,\qquad\nabla''_0:=\nabla_0\oplus\nabla^F,\qquad\nabla''_1:=\nabla_1\oplus\nabla^F
+\]
+とおく（$\nabla''_1$ は同型で $O\times\C^r$ に移す）。$\sigma''$ は $O\setminus K$ で同型、$(\nabla''_0,\nabla''_1)$ は $O\setminus K'$ で適合し、$\ch(\nabla''_0)-\ch(\nabla''_1)=\ch(\nabla_0)-\ch(\nabla_1)$。
+
+$M$ 上の束 $\hat E_0$ を、$O$ の上の $E_0|_O\oplus F$ と $M\setminus K$ の上の $\C^r$ を $O\setminus K$ の上で $\sigma''$ によって貼り合わせて作る（基礎1 定理 7.8）。$\hat E_1:=M\times\C^r$、$\hat\sigma$ は $O$ の上で $\sigma''$、$M\setminus K$ の上で $\id$ とすると、$\hat T:=(\hat E_0,\hat E_1,\hat\sigma)$ は $M$ 上の滑らかな三つ組で $K$ の外で同型である。$\rho\in\Cinf_c(O)$ を $K'$ の近傍で 1 となるようにとり、
+\[
+\hat\nabla_1:=\rho\,\nabla''_1+(1-\rho)\,\dd,\qquad\hat\nabla_0:=\rho\,\nabla''_0+(1-\rho)\,\hat\sigma^{-1}\dd\,\hat\sigma
+\]
+とおく（第 2 項は $1-\rho\ne0$ の点、すなわち $K$ の外でだけ現れる）。$\hat\sigma^{-1}\hat\nabla_1\hat\sigma=\rho\,\hat\sigma^{-1}\nabla''_1\hat\sigma+(1-\rho)\hat\sigma^{-1}\dd\,\hat\sigma$ は、$K'$ の外では（$\rho=0$ の点でも $\nabla''_0=\sigma''^{-1}\nabla''_1\sigma''$ の点でも）$\hat\nabla_0$ に等しい。よって $(\hat\nabla_0,\hat\nabla_1)$ は $K'$ の外で $\hat\sigma$ に適合し、$\hat\omega:=\ch(\hat\nabla_0)-\ch(\hat\nabla_1)$ の台は $K'$ に含まれる。$K'$ の近傍では $\rho=1$ なので $\hat\omega=\ch(\nabla_0)-\ch(\nabla_1)=\omega$。よって $\hat\omega$ は $\omega$ を 0 で延ばした形式である。
+
+一方、補題~\ref{A:lem:zeroext}（$W=O$）を $M$ と $M'$ の両方で使うと、$[\hat T]=j_{O!}[\hat T|_O]$、$[t]=j'_{O!}[t|_O]$（$j_O:O\to M$、$j'_O:O\to M'$）。$[\hat T|_O]=[t|_O]+[F,F,\id]=[t|_O]$ で、零延長は合成と両立する（指数定理2 命題 6.1(b)）ので $J_*[t]=[\hat T]$。(a) により $\ch_c(J_*x)=[\hat\omega]$。積分の式は $\int_M\hat\omega=\int_{M'}\omega$ から。
+\end{proof}
+
+次の補題は、$\ch_c$ を計算する三つ組を、無限遠でユニタリかつ平行なものにとり直す。
+
+\begin{lem}[無限遠での正規化]\label{D:lem:normal}
+\tP\ $M$ をベクトル束型の多様体、$x\in\Kc(M)$ とする。Hermite 計量つきの滑らかな束 $E_0,E_1\to M$、滑らかな $\tilde\sigma\in\Gamma(\Hom(E_0,E_1))$、ユニタリ接続 $\nabla_0,\nabla_1$、コンパクト集合 $K^\sharp\subset M$ で、$x=[E_0,E_1,\tilde\sigma]$、かつ $K^\sharp$ の外で $\tilde\sigma$ がユニタリで $\nabla_1\tilde\sigma=\tilde\sigma\nabla_0$ となるものがある。
+\end{lem}
+
+\begin{proof}
+補題~\ref{D:lem:chc}(b) により $x=[E_0,E_1,\sigma]$（$\sigma$ はコンパクト集合 $K$ の外で同型）と書き、$E_i$ に Hermite 計量を入れる（基礎1 定理 7.19）。滑らかな $\theta:M\to[0,1]$ を、$K$ の近傍で 0、あるコンパクト集合 $K_1$ の外で 1 となるようにとる。$M\setminus K$ の上で $\sigma^*\sigma$ は正定値で、補題~\ref{A:lem:sqrt} により $(\sigma^*\sigma)^{-1/2}$ は滑らか（局所ユニタリ枠で行列として）。
+\[
+\sigma_r:=\sigma\bigl((1-r\theta)+r\theta(\sigma^*\sigma)^{-1/2}\bigr)\qquad(r\in[0,1])
+\]
+は $M$ 全体で滑らか（$\theta=0$ の近傍では $\sigma$）で、$M\setminus K$ の上では正定値な二つの行列の凸結合を $\sigma$ に掛けたものなので同型である。指数定理2 系 3.27(c) により $x=[E_0,E_1,\sigma_1]$。$\tilde\sigma:=\sigma_1$ は $\theta=1$ の点で $\sigma(\sigma^*\sigma)^{-1/2}$、すなわちユニタリである。
+
+$\nabla_0$、$\nabla'_1$ をユニタリ接続とし、$\rho\in\Cinf_c(M)$ を $K_1$ の近傍で 1 となるようにとって $\nabla_1:=\rho\nabla'_1+(1-\rho)\tilde\sigma\nabla_0\tilde\sigma^{-1}$ とおく。第 2 項は $K_1$ の外でだけ現れ、そこでは $\tilde\sigma$ はユニタリなので $\tilde\sigma\nabla_0\tilde\sigma^{-1}$ もユニタリ接続である。ユニタリ接続の凸結合はユニタリなので $\nabla_1$ はユニタリで、$K^\sharp:=\operatorname{supp}\rho$ の外で $\nabla_1=\tilde\sigma\nabla_0\tilde\sigma^{-1}$。
+\end{proof}
+
+$\tilde\sigma$ がユニタリで $\nabla_1\tilde\sigma=\tilde\sigma\nabla_0$ なら、随伴をとって $\nabla_0\tilde\sigma^*=\tilde\sigma^*\nabla_1$ も成り立つ（ユニタリ接続は随伴と可換）。以下、$\Hom$ の切断 $\phi$ について $\nabla\phi:=\nabla_1\circ\phi-\phi\circ\nabla_0$ と書く。
+
+閉多様体 $X$ 上の実ベクトル束 $W_1,W_2$ をとり、$Z:=W_1\oplus W_2$（全空間）、射影を $p_1,p_2$、閉埋め込み $\Delta:Z\to W_1\times W_2$ とする。$r_l:=|p_l|$ と書く。$W_l$ のコンパクト台の閉形式 $\alpha$、$\beta$ について $p_1^*\alpha\wedge p_2^*\beta$ の台は $\{r_1\le R_1,\ r_2\le R_2\}$ の形の集合に含まれるのでコンパクトで、$\alpha$ を $\alpha+\dd\gamma$（$\gamma$ はコンパクト台）に替えると $\dd(p_1^*\gamma\wedge p_2^*\beta)$ だけ変わる。よって積 $H_c(W_1)\times H_c(W_2)\to H_c(Z)$、$([\alpha],[\beta])\mapsto[p_1^*\alpha\wedge p_2^*\beta]$ が定まる。
+
+\begin{lem}[積の Chern 指標]\label{D:lem:thomch}
+\tP\ $x\in\Kc(W_1)$、$y\in\Kc(W_2)$ について $\ch_c\bigl(\Delta^*(x\boxtimes y)\bigr)=[p_1^*\alpha\wedge p_2^*\beta]$。ここで $\alpha$、$\beta$ は $\ch_c(x)$、$\ch_c(y)$ を表すコンパクト台の閉形式である。
+\end{lem}
+
+\begin{proof}
+第 1 段：代表。補題~\ref{D:lem:normal} により $x=[E_0,E_1,\sigma]$、$y=[F_0,F_1,\tau]$ で、ユニタリ接続 $\nabla^E_i$、$\nabla^F_i$ について、$r_1\ge R_1$ では $\sigma$ がユニタリで $\nabla\sigma=0$、$r_2\ge R_2$ では $\tau$ がユニタリで $\nabla\tau=0$ となるもの（$R_1,R_2\ge1$）をとる。補題~\ref{D:lem:chc}(a) により $\alpha:=\ch(\nabla^E_0)-\ch(\nabla^E_1)$、$\beta:=\ch(\nabla^F_0)-\ch(\nabla^F_1)$ が $\ch_c(x)$、$\ch_c(y)$ を表す（表し方による違いは上で見たとおり完全形式なので、これらで示せばよい）。$Z$ の上の束
+\[
+G_0:=p_1^*E_0\otimes p_2^*F_0\oplus p_1^*E_1\otimes p_2^*F_1,\qquad G_1:=p_1^*E_1\otimes p_2^*F_0\oplus p_1^*E_0\otimes p_2^*F_1
+\]
+と、$G_0\to G_1$ の写像
+\[
+A:=\mu(p_1^*\sigma,0)=\begin{pmatrix}\sigma\otimes1&0\\0&\sigma^*\otimes1\end{pmatrix},\qquad B:=\mu(0,p_2^*\tau)=\begin{pmatrix}0&-1\otimes\tau^*\\1\otimes\tau&0\end{pmatrix}
+\]
+をとる。指数定理2 命題 5.9、命題 6.1(a)、補題 5.7(c) により $\Delta^*(x\boxtimes y)=[G_0,G_1,A+B]$（$A+B=\mu(p_1^*\sigma,p_2^*\tau)$）。行列の計算で
+\begin{gather}
+A^*B+B^*A=0,\qquad AB^*+BA^*=0,\label{D:eq:cross}\\
+A^*A=\begin{pmatrix}\sigma^*\sigma\otimes1&0\\0&\sigma\sigma^*\otimes1\end{pmatrix},\qquad BB^*=\begin{pmatrix}1\otimes\tau^*\tau&0\\0&1\otimes\tau\tau^*\end{pmatrix}\notag
+\end{gather}
+で、$AA^*$、$B^*B$ も同様（たとえば $A^*B$ の右上の成分は $-\sigma^*\otimes\tau^*$、$B^*A$ の右上の成分は $(1\otimes\tau^*)(\sigma^*\otimes1)=\sigma^*\otimes\tau^*$）。
+
+第 2 段：回転。$\rho:=r_1^2+r_2^2$（滑らか）とし、滑らかな $\chi:[0,\infty)\to[0,1]$ を $[0,1/4]$ で 0、$[1,\infty)$ で 1、滑らかな非減少関数 $h:[0,1]\to[0,1]$ を $[0,1/4]$ で 0、$[3/4,1]$ で 1 となるようにとる。
+\[
+\phi:=\chi(\rho)\frac{r_2^2}{\rho}+\frac{1-\chi(\rho)}{2},\qquad c:=\frac\pi2h(\phi),\qquad\mu':=\cos c\cdot A+\sin c\cdot B=\mu\bigl(\cos c\,p_1^*\sigma,\ \sin c\,p_2^*\tau\bigr)
+\]
+とおく。$c$ は $Z$ 上で滑らかで、$\rho\ge1$ では $\phi=r_2^2/\rho$。$R:=4(R_1^2+R_2^2)$ とし、$\rho\ge R$ の点を三つに分ける。
+\begin{itemize}[leftmargin=2em]
+\item $\phi\le1/4$：$c=0$ かつ $\dd c=0$（$h$ は $[0,1/4]$ で定数なので $h'(\phi)=0$）で、$r_1^2\ge\frac34\rho\ge R_1^2$。
+\item $\phi\ge3/4$：$c=\pi/2$ かつ $\dd c=0$ で、$r_2^2\ge\frac34\rho\ge R_2^2$。
+\item $1/4<\phi<3/4$：$r_1^2,r_2^2>\frac14\rho\ge R_1^2,R_2^2$。
+\end{itemize}
+$f_r:=(1-r)+r\cos c$、$g_r:=(1-r)+r\sin c$（$r\in[0,1]$）について、$\mu(f_r\sigma,g_r\tau)$ は $\rho\ge R$ で同型である：第 1 の場合は $f_r=1$ で $\sigma$ が同型、第 2 の場合は $g_r=1$ で $\tau$ が同型、第 3 の場合は $\sigma$、$\tau$ がともに同型で $f_r,g_r$ の一方は 0 でない（指数定理2 補題 5.7(a)）。$\{\rho\le R\}$ はコンパクトなので、系 3.27(c) により $\Delta^*(x\boxtimes y)=[G_0,G_1,\mu']$。
+
+第 3 段：接続。$\nabla^{G_0}$、$\nabla^{G_1}_\otimes$ を $\nabla^E_i$、$\nabla^F_j$ のテンソル積と直和の接続（ユニタリ、$G_1=p_1^*E_1\otimes p_2^*F_0\oplus p_1^*E_0\otimes p_2^*F_1$ の分解についてブロック対角）とし、
+\[
+J:=BA^*\in\Gamma(\End G_1),\qquad\nabla^{G_1}:=\nabla^{G_1}_\otimes-\dd c\otimes J
+\]
+とおく。$\nabla$ を $\nabla^{G_0}$ と $\nabla^{G_1}_\otimes$ による $\Hom(G_0,G_1)$ の共変微分とすると
+\[
+\nabla^{G_1}\mu'-\mu'\nabla^{G_0}=\dd c\,(-\sin c\,A+\cos c\,B)+\cos c\,\nabla A+\sin c\,\nabla B-\dd c\,J\mu'.
+\]
+$\rho\ge R$ の点でこれが 0 であることを示す。第 1 の場合：$\dd c=0$、$\sin c=0$ で、$r_1\ge R_1$ から $\nabla\sigma=\nabla\sigma^*=0$、したがって $\nabla A=0$。第 2 の場合も同様に $\nabla B=0$。第 3 の場合：$\sigma$、$\tau$ はユニタリで平行なので $\nabla A=\nabla B=0$、$A^*A=1$、$BB^*=1$。\eqref{D:eq:cross} により $A^*B=-B^*A$ なので
+\[
+J\mu'=\cos c\,BA^*A+\sin c\,BA^*B=\cos c\,B-\sin c\,BB^*A=\cos c\,B-\sin c\,A,
+\]
+と打ち消し合う。よって $(\nabla^{G_0},\nabla^{G_1})$ は $\{\rho\le R\}$ の外で $\mu'$ に適合する。
+
+第 4 段：Chern 形式。$\nabla^{G_1}$ の曲率は
+\[
+F^{G_1}=F^{G_1}_\otimes-\dd(\dd c)\,J+\dd c\wedge\nabla^{G_1}_\otimes J+(\dd c\wedge\dd c)J^2=F^{G_1}_\otimes+\varepsilon,\qquad\varepsilon:=\dd c\wedge\nabla^{G_1}_\otimes J .
+\]
+$J=BA^*=\begin{pmatrix}0&-\sigma\otimes\tau^*\\\sigma^*\otimes\tau&0\end{pmatrix}$ は $G_1$ の分解について非対角で、$\nabla^{G_1}_\otimes$ はブロック対角なので $\nabla^{G_1}_\otimes J$ も非対角、$F^{G_1}_\otimes$ はブロック対角である。$\tr(F^{G_1})^j$ を展開すると、$\varepsilon$ を 2 個以上含む項は 1 形式 $\dd c$ を 2 回含むので 0、ちょうど 1 個含む項は（ブロック対角）$\cdots$（非対角）$\cdots$（ブロック対角）の形で非対角なので跡は 0 である。よって $\ch(\nabla^{G_1})=\ch(\nabla^{G_1}_\otimes)$。テンソル積接続と直和接続の Chern 形式は形式として積と和になる（指数定理1 命題 2.8(a) の証明）ので
+\begin{align*}
+\ch(\nabla^{G_0})-\ch(\nabla^{G_1})&=p_1^*\ch(\nabla^E_0)\,p_2^*\ch(\nabla^F_0)+p_1^*\ch(\nabla^E_1)\,p_2^*\ch(\nabla^F_1)\\
+&\quad-p_1^*\ch(\nabla^E_1)\,p_2^*\ch(\nabla^F_0)-p_1^*\ch(\nabla^E_0)\,p_2^*\ch(\nabla^F_1)=p_1^*\alpha\wedge p_2^*\beta .
+\end{align*}
+$Z$ はベクトル束型（$X$ 上の $W_1\oplus W_2$）なので、補題~\ref{D:lem:chc}(a) により $\ch_c[G_0,G_1,\mu']=[p_1^*\alpha\wedge p_2^*\beta]$。
+\end{proof}
+
+\begin{rem}[交差項の補正について]\label{D:rem:cross}
+$\mu(\sigma,\tau)$ に接続のテンソル積をそのまま使うと、$\sigma$ だけが同型な領域（$r_1$ が大きく $r_2$ が小さい）では $\tau$ が平行でないため適合しない。回転 $\mu'=\cos c\,A+\sin c\,B$ は、$r_2/r_1$ が小さい所では $A$ だけ、大きい所では $B$ だけを使い、その間では $A$、$B$ がともにユニタリで平行である。回転による $\dd c$ の項は $\nabla^{G_1}$ の補正 $-\dd c\otimes J$ で吸収され、その曲率への寄与は非対角なので Chern 形式に効かない。指数定理2 注意 7.21 で述べたとおり、指数定理2 の命題 7.20(d) の証明は外積に対する $\ch_c$ の乗法性を使っていない。この巻ではこの補題で乗法性を補う。
+\end{rem}
+
+最後にファイバー積分を準備する。$W_2\to X$ を偶数階数 $2r$ のファイバーが向きづけられた実ベクトル束とする（この巻では複素ベクトル束で、複素向き）。$\pi_{2*}:\Om_c(W_2)\to\Om(X)$ をファイバー積分とする：ファイバーの向きを保つ局所自明化 $W_2|_U\cong U\times\R^{2r}$、$X$ の座標 $x$、ファイバー座標 $t$ について $\beta=\sum_{I,J}b_{IJ}(x,t)\,\dd x^I\wedge\dd t^J$ なら
+\[
+\pi_{2*}\beta:=\sum_I\Bigl(\int_{\R^{2r}}b_{I,(1,\dots,2r)}(x,t)\,\dd t\Bigr)\dd x^I .
+\]
+これが自明化と座標によらず、$\dd$ と可換であることは \tC\ Bott--Tu『Differential Forms in Algebraic Topology』第I章 §6 による。指数定理2 命題 7.20(b)(d) の $\pi_*$ はこれである（ファイバーの次元が偶数なので、$\dd t$ を $\dd x^I$ の前に置く規約でも同じ）。
+
+\begin{lem}[ファイバーごとの積分]\label{D:lem:fubini}
+\tP\ $W_1,W_2\to X$ を上のとおりとし、$W_1$ の全空間は向きづけられているとする。$Z=W_1\oplus W_2$ を、$W_1$ 上の束 $\pi_1^*W_2$ の全空間として「底空間 $W_1$、続いてファイバー」で向きづける。$\alpha\in\Om_c(W_1)$、$\beta\in\Om_c(W_2)$ について
+\[
+\int_Zp_1^*\alpha\wedge p_2^*\beta=\int_{W_1}\alpha\wedge\pi_1^*(\pi_{2*}\beta).
+\]
+$W_1=0$（全空間は $X$。$X$ は向きづけられているとする）の場合は $\int_{W_2}\pi_2^*\gamma\wedge\beta=\int_X\gamma\wedge\pi_{2*}\beta$（$\gamma\in\Om(X)$）。
+\end{lem}
+
+\begin{proof}
+$W_2$ を自明化する $X$ の座標近傍 $U_l$ の有限被覆と、従属する 1 の分割 $\varphi_l$ をとり、$\beta=\sum_l(\pi_2^*\varphi_l)\beta$ と分ける。両辺は $\beta$ について線形なので、$\beta$ の台が $\pi_2^{-1}(U)$（$U=U_l$）に入る場合に示せばよい。$Z|_U\cong W_1|_U\times\R^{2r}$（$(z_1,z_2)\mapsto(z_1,t(z_2))$）で、定義によりこの同一視は向き（$W_1|_U$ の向き、続いて $\R^{2r}$ の向き）を保つ。$p_2^*\beta=\sum_{I,J}b_{IJ}(\pi_1(z_1),t)\,\pi_1^*\dd x^I\wedge\dd t^J$ で、$p_1^*\alpha\wedge p_2^*\beta$ の最高次の成分に寄与するのは $|J|=2r$ の項だけである（$|J|<2r$ なら $W_1|_U$ の方向の次数が $\dim W_1$ を超える）。$\alpha\wedge\pi_1^*\dd x^I$ の最高次の成分を $a_I(z_1)\,\mathrm{vol}_{W_1}$ と書くと、積の向きについての Fubini の定理により
+\[
+\int_{W_1|_U\times\R^{2r}}\sum_Ia_I(z_1)\,b_{I,(1,\dots,2r)}(\pi_1(z_1),t)\,\mathrm{vol}_{W_1}\wedge\dd t=\int_{W_1|_U}\sum_Ia_I(z_1)\Bigl(\int_{\R^{2r}}b_{I,(1,\dots,2r)}\,\dd t\Bigr)\mathrm{vol}_{W_1},
+\]
+これは $\int_{W_1}\alpha\wedge\pi_1^*\pi_{2*}\beta$ である。$W_1=0$ の場合も同じ計算である。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{コホモロジー形}\label{D:ss:coh}
+
+$X$ を $n$ 次元の閉多様体とし、定義~\ref{D:def:indt} のとおり $e:X\to\R^N$、法束 $\nu$（階数 $q=N-n$）、$\psi$ をとる。$\nu_\C$ の Koszul 類 $\lambda_{\nu_\C}\in\Kc(\nu_\C)$ の $\ch_c$ を表すコンパクト台の閉形式 $\omega_\lambda$ をとり、$\gamma_\nu:=\pi_{\nu_\C*}\,\omega_\lambda\in\Om(X)$ とおく。
+
+\begin{lem}[積分による表示]\label{D:lem:indtint}
+\tP\ $a\in\Kc(T^*X)$ の $\ch_c(a)$ をコンパクト台の閉形式 $\omega_a$ で表すと
+\[
+(-1)^N\inda(a)=\int_{T^*X}\omega_a\wedge\pi^*\gamma_\nu .
+\]
+右辺は $\omega_a$、$\omega_\lambda$ の選び方によらない。
+\end{lem}
+
+\begin{proof}
+定理~\ref{D:thm:main} により $\psi_*\thom_\nu(a)=k\lambda_{\C^N}$、$k=\inda(a)$。指数定理2 命題 6.4(c) により $\lambda_{\C^N}=\beta^{\boxtimes N}$ で、系 7.19 により $\int_{\C^N}\ch_c(\lambda_{\C^N})=(-1)^N$（$\C^N$ の複素向き。補題~\ref{D:lem:orient}(c) により $T^*\R^N$ の標準的な向き）。よって
+\begin{align*}
+(-1)^Nk&=\int_{\C^N}\ch_c(\psi_*\thom_\nu(a))=\int_{T^*\nu}\ch_c(\thom_\nu(a))\\
+&=\int_{T^*\nu}\Phi^*\ch_c\bigl(\Delta^*(a\boxtimes\lambda_{\nu_\C})\bigr)=\int_Z\ch_c\bigl(\Delta^*(a\boxtimes\lambda_{\nu_\C})\bigr).
+\end{align*}
+第 2 の等号は補題~\ref{D:lem:chc}(d)（$J=\psi_\natural:T^*\nu\to T^*\R^N$ は補題~\ref{D:lem:orient}(b) により向きを保つ）、第 3 は補題~\ref{D:lem:chc}(c)（$\Phi=\Phi_{g,H}$）、第 4 は $\Phi$ が向きを保つ微分同相であること（補題~\ref{D:lem:TV}(b)）による。補題~\ref{D:lem:thomch}（$W_1=T^*X$、$W_2=\nu_\C$）と補題~\ref{D:lem:fubini} により、最後の積分は
+\[
+\int_Zp_1^*\omega_a\wedge p_2^*\omega_\lambda=\int_{T^*X}\omega_a\wedge\pi^*\gamma_\nu .
+\]
+左辺が $\inda(a)$ だけで決まるので、右辺は選び方によらない。
+\end{proof}
+
+\begin{thm}[指数定理のコホモロジー形]\label{D:thm:coh}
+\tP\ 定理~\ref{A:thm:maincoh} が成り立つ：$X$ を $n$ 次元の閉多様体とし、$T^*X$ に標準的な向きを入れると、すべての $a\in\Kc(T^*X)$ について
+\[
+\inda(a)=(-1)^n\int_{T^*X}\ch_c(a)\,\pi^*\Td(T_\C X).
+\]
+とくに楕円型 $P\in\Psi^m_{\mathrm{cl}}(X;E_0,E_1)$ について $\ind P=(-1)^n\int_{T^*X}\ch_c[\sigma_P]\,\pi^*\Td(T_\C X)$。ただし、指数定理2 命題 7.20(d)（一般の階数の部分は【文献】）を使う。
+\end{thm}
+
+\begin{proof}
+第 1 段：$\gamma_\nu$ の類。$\pi_{\nu_\C*}$ は $\dd$ と可換なので $\gamma_\nu$ は閉形式で、指数定理2 命題 7.20(d)（$E=\nu_\C$、階数 $q$）により、Chern 根 $x_j$ を使って
+\[
+[\gamma_\nu]=\prod_{j=1}^q\frac{1-e^{x_j}}{x_j}=(-1)^q\,e^{c_1(\nu_\C)}\,\Td(\nu_\C)^{-1}\in H^{\mathrm{ev}}(X;\R).
+\]
+（$\frac{1-e^x}{x}=-e^x\cdot\frac{1-e^{-x}}{x}$ と $\Td$ の生成関数 $\frac{x}{1-e^{-x}}$。）
+
+第 2 段：$c_1(\nu_\C)=0$。$\nu$ の計量接続（たとえば自明な接続の直交射影 $(1-P)\dd$）をとると、実の正規直交枠での曲率行列 $\Om$ は実の交代行列で、$\nu_\C$ の上でも同じ行列なので $c_1=\frac{i}{2\pi}\tr\Om=0$（形式として）。
+
+第 3 段：$\Td(\nu_\C)^{-1}=\Td(T_\C X)$。$TX\oplus\nu\cong X\times\R^N$ を複素化して $T_\C X\oplus\nu_\C\cong X\times\C^N$。指数定理1 命題 2.8(b) と、類が束の同型類だけで決まること（指数定理1 命題 2.6）により $\Td(T_\C X)\Td(\nu_\C)=\Td(X\times\C^N)=1$（自明な接続では曲率 0 で $\Td=1$）。$\Td(\nu_\C)$ の 0 次の成分は 1 なので可逆で、$\Td(\nu_\C)^{-1}=\Td(T_\C X)$。
+
+第 4 段：結論。第 1〜3 段により $\gamma_\nu-(-1)^q\tau=\dd\eta$（$\tau$ は $\Td(T_\C X)$ を表す閉形式、$\eta\in\Om(X)$）。$\omega_a$ は偶数次の閉形式でコンパクト台なので $\omega_a\wedge\pi^*\dd\eta=\dd(\omega_a\wedge\pi^*\eta)$ の積分は Stokes の定理により 0 で、補題~\ref{D:lem:indtint} から
+\[
+(-1)^N\inda(a)=(-1)^q\int_{T^*X}\omega_a\wedge\pi^*\tau .
+\]
+$N+q=2N-n\equiv n\pmod 2$ なので主張を得る。後半は定理~\ref{A:thm:inda}(b)。
+\end{proof}
+
+\begin{rem}[証明したことと引用したこと]\label{D:rem:cited}
+定理~\ref{D:thm:coh} の証明のうち、補題~\ref{D:lem:indtint} までは完全に証明した（$\ch_c$ の定義と補題 7.11、系 7.19 は指数定理2 で証明済み）。引用に依存するのは第 1 段の命題 7.20(d) だけで、その中身は (i) de Rham の Thom 同型とファイバー積分の性質（$\dd$ との可換性、引き戻しとの両立。Bott--Tu 第I章 §6・§12）と、(ii) Grassmann 多様体のコホモロジー（Milnor--Stasheff『Characteristic Classes』第14章\tQ）である。直線束の場合（命題 7.20(c)）は指数定理2 で完全に計算されている。とくに $X$ が $\R^{n+1}$ に埋め込めるとき（$S^n$、$\R^3$ の中の閉曲面など）は、$N=n+1$、$q=1$ にとれば命題 7.20(c) だけで済み、定理~\ref{D:thm:coh} は引用なしに証明される（系~\ref{D:cor:indep} により埋め込みは何でもよい）。このとき実直線束 $\nu$ の計量接続は平坦なので $[\gamma_\nu]=-1$、$\Td(T_\C X)=\Td(\nu_\C)^{-1}=1$ で、公式は $\inda(a)=(-1)^n\int_{T^*X}\ch_c(a)$ となる。次の命題~\ref{D:prop:odd} は補題~\ref{D:lem:indtint} だけから導くので、引用に依存しない。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{例}\label{D:ss:ex}
+
+\begin{ex}[円周の Toeplitz 作用素]\label{D:ex:toeplitz}
+$S^1=\R/2\pi\Z$、$T^*S^1=S^1\times\R$（座標 $(\theta,\xi)$、標準的な向き $\dd\theta\wedge\dd\xi$）とし、$f:S^1\to\C^\times$ を滑らかな関数とする。指数定理3 例 7.11 の $P_f=\Pi_+f\Pi_++(1-\Pi_+)$ は $\Psi^0_{\mathrm{cl}}$ の楕円型作用素で、主シンボルは $\xi>0$ で $f(\theta)$、$\xi<0$ で $1$ である（指数定理1 §7.3 の $A_f=fP_++P_-$ と同じシンボル）。
+
+\emph{$\ch_c$ の計算。}滑らかな $\chi:\R\to[0,1]$ を $\xi\le-1$ で 0、$\xi\ge1$ で 1 とし、$\tilde\sigma(\theta,\xi):=(1-\chi(\xi))+\chi(\xi)f(\theta)$ とおく。$|\xi|\ge1$ では $\tilde\sigma$ は $m\sigma_0(P_f)$（$m=\min(|\xi|,1)$）に等しいので、族 $(1-r)m\sigma_0(P_f)+r\tilde\sigma$ は $S^1\times[-1,1]$ の外で同型で、指数定理2 系 3.27(c) により $[\sigma_{P_f}]=[\C,\C,\tilde\sigma]$。接続を $\nabla_0:=\dd$、$\nabla_1:=\dd-\chi(\xi)f^{-1}\dd f$ とおくと、$\xi\ge1$ では $\tilde\sigma\nabla_0\tilde\sigma^{-1}=f\circ\dd\circ f^{-1}=\dd-f^{-1}\dd f=\nabla_1$、$\xi\le-1$ では $\tilde\sigma=1$、$\nabla_1=\dd$ なので、無限遠で適合する。$\nabla_1$ の曲率は $F_1=-\dd\bigl(\chi(\xi)f^{-1}\dd f\bigr)=-\chi'(\xi)\,\dd\xi\wedge\frac{f'}{f}\dd\theta$ なので、補題~\ref{D:lem:chc}(a) により $\ch_c[\sigma_{P_f}]$ は
+\[
+\ch(\nabla_0)-\ch(\nabla_1)=-\frac{i}{2\pi}F_1=-\frac{i}{2\pi}\chi'(\xi)\frac{f'(\theta)}{f(\theta)}\,\dd\theta\wedge\dd\xi
+\]
+で表される。$\int_0^{2\pi}f'/f\,\dd\theta=2\pi i\wind f$、$\int_\R\chi'=1$ なので
+\[
+\int_{T^*S^1}\ch_c[\sigma_{P_f}]=-\frac{i}{2\pi}\cdot2\pi i\wind f=\wind f .
+\]
+
+\emph{指数公式との照合。}$H^2(S^1)=0$ で、$\pi^*\Td(T_\C S^1)$ の正の次数の成分は $S^1$ の上の 2 次以上の形式の引き戻しなので 0、$\Td(T_\C S^1)=1$ である。定理~\ref{D:thm:coh}（$n=1$）により
+\[
+\ind P_f=-\int_{T^*S^1}\ch_c[\sigma_{P_f}]=-\wind f .
+\]
+これは指数定理3 例 7.11(3) で直接計算した値で、指数定理1 §7.3 の計算（$\indt=-\wind f$）とも一致する。$S^1\subset\R^2$ は超曲面なので、注意~\ref{D:rem:cited} により、この計算は引用に依存しない。$f=e^{i\theta}$ なら $\ind P_f=-1$ で、定理~\ref{C:thm:bott1}(b) とも合う。
+\end{ex}
+
+\begin{prop}[余接ベクトルの反転]\label{D:prop:odd}
+\tP\ $X$ を $n$ 次元の閉多様体、$\alpha_X:T^*X\to T^*X$、$(x,\xi)\mapsto(x,-\xi)$ とする。すべての $a\in\Kc(T^*X)$ について $\inda(\alpha_X^*a)=(-1)^n\inda(a)$。とくに $n$ が奇数で $\alpha_X^*a=a$ なら $\inda(a)=0$。
+\end{prop}
+
+\begin{proof}
+$\alpha_X$ は $T^*X$ の微分同相写像で $\pi\circ\alpha_X=\pi$。補題~\ref{D:lem:chc}(c) により $\ch_c(\alpha_X^*a)$ は $\alpha_X^*\omega_a$ で表され、補題~\ref{D:lem:orient}(d) により $\alpha_X$ は $n$ が偶数なら向きを保ち、奇数なら逆にする。補題~\ref{D:lem:indtint} により
+\begin{align*}
+(-1)^N\inda(\alpha_X^*a)&=\int_{T^*X}\alpha_X^*\omega_a\wedge\pi^*\gamma_\nu=\int_{T^*X}\alpha_X^*\bigl(\omega_a\wedge\pi^*\gamma_\nu\bigr)\\
+&=(-1)^n\int_{T^*X}\omega_a\wedge\pi^*\gamma_\nu=(-1)^{N+n}\inda(a).
+\end{align*}
+\end{proof}
+
+\begin{ex}[奇数次元の微分作用素]\label{D:ex:odd}
+$X$ を奇数次元の閉多様体、$P$ を $\ell$ 階の楕円型\emph{微分}作用素とすると $\ind P=0$。実際、主シンボル $\sigma_\ell(P)(x,\xi)$ は $\xi$ について $\ell$ 次の斉次多項式なので $\sigma_\ell(P)(x,-\xi)=(-1)^\ell\sigma_\ell(P)(x,\xi)$。$\alpha_X$ は $|\xi|$ を保つので、指数定理2 命題 6.1(a) の三つ組の公式により $\alpha_X^*[\sigma_P]=[\pi^*E_0,\pi^*E_1,(-1)^\ell m|\xi|^{-\ell}\sigma_\ell(P)]$（$m=\min(|\xi|,1)$）。族 $e^{i\pi\ell r}m|\xi|^{-\ell}\sigma_\ell(P)$（$r\in[0,1]$）は零切断の外で同型なので、系 3.27(c) により $\alpha_X^*[\sigma_P]=[\sigma_P]$。命題~\ref{D:prop:odd} により $\ind P=\inda[\sigma_P]=0$。
+
+$X=S^1$ の場合は指数定理1 注意 7.11 で直接確かめた。たとえば向きづけられた奇数次元の閉 Riemann 多様体の $\dd+\dd^*:\Om^{\mathrm{ev}}\to\Om^{\mathrm{odd}}$ に使うと、基礎4 系 6.12(a) により $\chi(X)=0$ を得る。擬微分作用素では一般に成り立たない：$S^1$ の $P_f$ は $\ind P_f=-\wind f$ で、$\alpha^*[\sigma_{P_f}]$ は $\xi>0$ と $\xi<0$ の役割を入れ替えたシンボルの類である（問~\ref{pr:D_odd}）。
+\end{ex}
+
+\begin{ex}[Euler 標数]\label{D:ex:euler}
+$X$ を向きづけられた $n$ 次元の閉 Riemann 多様体とし、$D:=\dd+\dd^*:\Om^{\mathrm{ev}}(X)\otimes\C\to\Om^{\mathrm{odd}}(X)\otimes\C$ とする。基礎4 系 6.12(a)（Hodge の定理）により $\ind D=\chi(X)$。主シンボルは $\sigma_1(D)(x,\xi)=i(\ext_\xi-\iota_\xi)$（基礎4 例 3.11）である。定理~\ref{D:thm:coh} により
+\[
+\chi(X)=(-1)^n\int_{T^*X}\ch_c[\sigma_D]\,\pi^*\Td(T_\C X).
+\]
+$n$ が奇数なら両辺は 0（例~\ref{D:ex:odd}）。$X=S^2$ では $\Td(T_\C S^2)=1$（注意~\ref{D:rem:cited}。$S^2\subset\R^3$）なので $\int_{T^*S^2}\ch_c[\sigma_D]=\chi(S^2)=2$。一般の偶数次元で右辺が Euler 類の積分 $\int_Xe(TX)$ に等しいこと、したがって Gauss--Bonnet--Chern の定理が従うことは、右辺の特性類の計算による（\tC\ Atiyah--Singer『The index of elliptic operators III』、Lawson--Michelsohn『Spin Geometry』第III章\tQ）。この計算はこの巻では行わない。
+\end{ex}
+
+次の命題は、指数定理1 定理 4.8 では Kähler 多様体に限って証明した Hirzebruch--Riemann--Roch の定理を、一般のコンパクト複素多様体で与える。
+
+\begin{prop}[Hirzebruch--Riemann--Roch]\label{D:prop:RR}
+\tP\ $X$ を複素 $m$ 次元のコンパクト複素多様体（$m\ge1$）、$V\to X$ を正則ベクトル束とすると
+\[
+\chi(X,V)=\sum_q(-1)^q\dim H^q(X,V)=\int_X\ch(V)\Td(T^{1,0}X).
+\]
+ただし定理~\ref{D:thm:coh} を通じて指数定理2 命題 7.20(d) を使う。
+\end{prop}
+
+\begin{proof}
+$X$ に Hermite 計量、$V$ に Hermite 計量を入れ、$D:=\dbar_V+\dbar_V^*:A^{0,\mathrm{ev}}(X,V)\to A^{0,\mathrm{odd}}(X,V)$ とする。基礎4 系 6.12(b) により $\ind D=\chi(X,V)$。
+
+第 1 段：シンボル。$\xi\in T^*_xX$（実）を $\xi=\xi^{1,0}+\xi^{0,1}$ と分けると、基礎4 例 3.12 により $\sigma_1(\dbar_V)(\xi)=i\ext_{\xi^{0,1}}\otimes1$、$\sigma_1(\dbar_V^*)(\xi)=-i\iota_{\xi^{0,1}}\otimes1$。ここで $\iota_u:=(\ext_u)^*$ は $u$ について共役線形なので $\iota_{iu}=-i\iota_u$、したがって\[
+\sigma_1(D)(\xi)=\bigl(\ext_{i\xi^{0,1}}+\iota_{i\xi^{0,1}}\bigr)\otimes1=s(J\xi)\otimes1,\qquad J\xi:=i\xi^{0,1}.
+\]
+$E:=\Lambda^{0,1}X$ は複素 $m$ 次元のベクトル束で $\Lambda^{0,q}=\Lambda^qE$。$J:T^*X\to E$ は各ファイバーで実線形な同型で、全空間の微分同相である（$\pi_E\circ J=\pi$）。$\sigma_1(D)$ は $\xi$ について線形なので、族 $((1-r)\min(|\xi|,1)|\xi|^{-1}+r)\sigma_1(D)$ は零切断の外で同型で、$[\sigma_D]=[\pi^*(\Lambda^{\mathrm{ev}}E\otimes V),\pi^*(\Lambda^{\mathrm{odd}}E\otimes V),s(J\xi)\otimes1]=[V]\cdot J^*\lambda_E$（指数定理2 命題 6.1(a)(d)）。
+
+第 2 段：$\ch_c$。補題~\ref{D:lem:chc}(b) で $J^*\lambda_E=[t]$ と適合する接続の組 $(\nabla_0,\nabla_1)$ をとると、$[V]\cdot[t]=[t\otimes\pi^*V]$ で、$(\nabla_i\otimes\pi^*\nabla^V)$ は無限遠で適合する。テンソル積の Chern 形式は積なので、補題~\ref{D:lem:chc}(a)(c) により $\ch_c[\sigma_D]=\pi^*\ch(V)\cdot J^*\ch_c(\lambda_E)$。
+
+第 3 段：向き。$E$ の全空間を「底空間 $X$（複素向き）、続いてファイバー（複素向き）」で向きづける。正則座標 $z_j=x_j+iy_j$ と $T^*X$ の座標 $\xi=\sum_j(a_j\dd x_j+b_j\dd y_j)$ をとると、$\dd x_j=\frac12(\dd z_j+\dd\bar z_j)$、$\dd y_j=\frac1{2i}(\dd z_j-\dd\bar z_j)$ から $\xi^{0,1}=\sum_j\frac{a_j+ib_j}2\dd\bar z_j$、$J\xi=\sum_ju_j\dd\bar z_j$、$u_j=\frac{-b_j+ia_j}2$。$\dd(\mathrm{Re}\,u_j)\wedge\dd(\mathrm{Im}\,u_j)=\frac14\dd a_j\wedge\dd b_j$ なので、$J$ で引き戻した $E$ の向きは $\prod_j(\dd x_j\wedge\dd y_j)\wedge\prod_j(\dd a_j\wedge\dd b_j)$ で定まる。一方、標準的な向きは（座標を $x_1,y_1,\dots,x_m,y_m$ の順に並べて）
+\[
+\Om_X=\prod_j\bigl(\dd x_j\wedge\dd a_j\wedge\dd y_j\wedge\dd b_j\bigr)=(-1)^m\prod_j(\dd x_j\wedge\dd y_j)\wedge\prod_j(\dd a_j\wedge\dd b_j)
+\]
+（2 形式どうしは可換）。よって $\int_{T^*X}J^*\omega=(-1)^m\int_E\omega$。
+
+第 4 段：計算。$n=2m$ は偶数なので、定理~\ref{D:thm:coh}、第 2・3 段、補題~\ref{D:lem:fubini}（$W_1=0$）、命題 7.20(d) により
+\begin{align*}
+\chi(X,V)&=\int_{T^*X}J^*\ch_c(\lambda_E)\wedge\pi^*\bigl(\ch(V)\Td(T_\C X)\bigr)=(-1)^m\int_E\ch_c(\lambda_E)\wedge\pi_E^*\bigl(\ch(V)\Td(T_\C X)\bigr)\\
+&=(-1)^m\int_X\ch(V)\Td(T_\C X)\,\pi_{E*}\ch_c(\lambda_E)=\int_X\ch(V)\Td(T_\C X)\,e^{c_1(E)}\Td(E)^{-1}.
+\end{align*}
+$E\cong T^{1,0}X$（複素線形）：$\C$ 双線形に延ばした Riemann 計量 $g_\C$ について $v\mapsto g_\C(v,\cdot)|_{T^{0,1}}$ は $T^{1,0}\to(T^{0,1})^*=\Lambda^{0,1}$ の複素線形な単射で、階数が等しい。$T_\C X=T^{1,0}\oplus T^{0,1}$、$T^{0,1}=\overline{T^{1,0}}$ で、共役束の Chern 根は $-x_j$（直線束では Hermite 計量により $\bar L\cong L^*$、$c_1(L^*)=-c_1(L)$。分解原理、指数定理1 命題 2.3）。$T^{1,0}$ の Chern 根 $x_j$ で、指数定理1 命題 2.8(b) により
+\begin{align*}
+\Td(T_\C X)\,e^{c_1(E)}\Td(E)^{-1}&=\prod_j\frac{x_j}{1-e^{-x_j}}\cdot\frac{-x_j}{1-e^{x_j}}\cdot e^{x_j}\cdot\frac{1-e^{-x_j}}{x_j}\\
+&=\prod_j\frac{-x_je^{x_j}}{1-e^{x_j}}=\prod_j\frac{x_j}{1-e^{-x_j}}=\Td(T^{1,0}X).
+\end{align*}
+\end{proof}
+
+\begin{ex}[射影直線]\label{D:ex:RR}
+$X=\CP^1$、$V=\mathcal O(d)$ とする。$\Td(T^{1,0}\CP^1)=1+\frac12c_1(T^{1,0})$、$\int c_1(T^{1,0}\CP^1)=\chi(\CP^1)=2$（基礎1 §10.4 の Gauss--Bonnet）、$\int c_1(\mathcal O(d))=d$ から、命題~\ref{D:prop:RR} は $\chi(\CP^1,\mathcal O(d))=d+1$ を与える。これは基礎4 系 6.12(b) の後で確かめた値 $\chi(\mathcal O(d))=d+1$ と一致する（$d\ge0$ なら $H^0$ は $d$ 次の斉次多項式の空間で $H^1=0$）。一般のコンパクト Riemann 面では問~\ref{pr:D_RR} の Riemann--Roch の公式になる。$\CP^1=S^2\subset\R^3$ なので、注意~\ref{D:rem:cited} によりこの場合は引用に依存しない。
+\end{ex}
+
+\begin{ex}[Dirac 型作用素]\label{D:ex:dirac}
+$X$ を偶数次元 $n=2l$ の向きづけられた閉 Riemann 多様体、$E$ を Clifford 加群、$D$ を Dirac 型作用素とする（指数定理1 定義 3.15）。定理~\ref{D:thm:coh} により $\ind D^+=(-1)^n\int_{T^*X}\ch_c[\sigma_{D^+}]\,\pi^*\Td(T_\C X)$ で、ここまではこの巻で証明した。右辺が $\int_X\Ahat(X)\ch(E/S)$ に等しいことは、$\sigma_{D^+}(\xi)=ic(\xi)$ の $\ch_c$ を Thom 同型で計算する特性類の計算による（\tC\ Atiyah--Singer『The index of elliptic operators III』、Lawson--Michelsohn『Spin Geometry』第III章 §12\tQ）。こうして指数定理1 定理 4.1（熱核による証明）の結論が K 理論の側からも得られるが、この最後の特性類の計算はこの巻では証明しない。二つの証明はまったく別の道筋をたどる：熱核の証明は $\Ahat$ が局所的な漸近展開から直接現れるのに対し、K 理論の証明は Thom 同型と Bott 周期性を通じて $\Td$ を経由する。
+\end{ex}
+
+\subsection*{§6 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\ch_c[E_0,E_1,\sigma]$ は $\ch(\nabla_0)-\ch(\nabla_1)$ で、$\nabla_1$ は無限遠で $\sigma\nabla_0\sigma^{-1}$ に一致する。$\nabla_0$ と $\nabla_1$ の役割を逆にすると符号が変わる。符号の確認には $\int_{\C}\ch(\beta)=-1$（指数定理2 系 7.19）や $\ind P_{e^{i\theta}}=-1$（例~\ref{D:ex:toeplitz}）が便利である。
+\item 積分 $\int_{T^*X}$ は $T^*X$ の標準的な向きでとる。複素多様体で $T^*X$ を $\Lambda^{0,1}$ と同一視すると、複素向きとは $(-1)^m$ だけ違う（命題~\ref{D:prop:RR} の証明の第 3 段）。これを忘れると Riemann--Roch の符号が $m$ の偶奇で変わってしまう。
+\item 定理~\ref{D:thm:coh} の $\Td(T_\C X)$ は実の接束を複素化したものの Todd 類である。複素多様体では $T_\C X=T^{1,0}\oplus T^{0,1}$ で、$\Td(T_\C X)$ は $\Td(T^{1,0}X)$ ではない。Riemann--Roch の $\Td(T^{1,0}X)$ は、$\Td(T_\C X)$ と $\pi_{E*}\ch_c(\lambda_E)$ の積として現れる。
+\item 命題~\ref{D:prop:odd} は $\alpha_X^*a=a$ のときにしか消滅を与えない。微分作用素のシンボル類はこの条件をみたすが、擬微分作用素では一般にみたさない（Toeplitz 作用素。問~\ref{pr:D_odd}）。
+\item 定理~\ref{D:thm:coh} の証明は、指数定理2 命題 7.20(d)（一般の階数の Thom 類の Chern 指標）を引用する。$\R^{n+1}$ の超曲面では 7.20(c)（階数 1）で足り、引用はいらない（注意~\ref{D:rem:cited}）。Euler 標数と Dirac 作用素の例で特性類を $e(TX)$ や $\Ahat(X)$ に書き直す計算は、この巻では証明しない。
+\end{itemize}
+
+\subsection*{§6 の問題}
+\begin{probl}{★標準}{D_toep}
+$f,g:S^1\to\C^\times$ を滑らかな関数とし、$P_{f,g}=\Pi_+f\Pi_++(1-\Pi_+)g(1-\Pi_+)$ とする（指数定理3 例 7.11。主シンボルは $\xi>0$ で $f$、$\xi<0$ で $g$）。
+(a) 例~\ref{D:ex:toeplitz} にならって適合する接続の組を作り、$\int_{T^*S^1}\ch_c[\sigma_{P_{f,g}}]=\wind f-\wind g$ を示せ。
+(b) 定理~\ref{D:thm:coh} から $\ind P_{f,g}=\wind g-\wind f$ を導き、指数定理3 例 7.11 と照合せよ。$f=e^{ia\theta}$、$g=e^{ib\theta}$ のときの指数を求めよ。
+\end{probl}
+
+\begin{probl}{標準}{D_odd}
+問~\ref{pr:D_toep} の記号で、$\alpha:T^*S^1\to T^*S^1$、$(\theta,\xi)\mapsto(\theta,-\xi)$ とする。
+(a) $\alpha^*[\sigma_{P_{f,g}}]=[\sigma_{P_{g,f}}]$ を示せ。
+(b) 命題~\ref{D:prop:odd} から $\ind P_{g,f}=-\ind P_{f,g}$ を導き、問~\ref{pr:D_toep}(b) と照合せよ。$P_{f,g}$ の指数が 0 にならないことは、命題~\ref{D:prop:odd} と矛盾しないか。
+\end{probl}
+
+\begin{probl}{発展}{D_RR}
+$X$ を種数 $g$ のコンパクト Riemann 面（連結、複素 1 次元）とし、$\int_Xc_1(T^{1,0}X)=\chi(X)=2-2g$ を認める（基礎1 §10.4 の Gauss--Bonnet）。
+(a) 正則直線束 $L$ について、$d:=\int_Xc_1(L)$ とおくと $\chi(X,L)=d+1-g$ であることを命題~\ref{D:prop:RR} から導け。
+(b) $L$ を自明な束とし、$H^0(X,\mathcal O)=\C$（コンパクト連結な複素多様体の正則関数は定数）を使って $\dim H^1(X,\mathcal O)=g$ を示せ。
+\end{probl}
