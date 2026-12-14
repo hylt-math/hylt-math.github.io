@@ -1,0 +1,509 @@
+%==================================================
+% 指数定理 第5巻　担当 C：§5
+%==================================================
+\setcounter{section}{4}
+\providecommand{\cJ}{\mathcal J}% 両立する複素構造の束
+\providecommand{\cZ}{\mathcal Z}
+\providecommand{\Lev}{\Lambda^{\mathrm{ev}}}
+\providecommand{\Lodd}{\Lambda^{\mathrm{odd}}}
+\providecommand{\thom}{\vartheta}
+\providecommand{\Om}{\Omega}
+\providecommand{\cv}{\mathrm{cv}}% ファイバー方向にコンパクトな台
+\providecommand{\Sym}{\operatorname{Sym}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Chern 指標と Grothendieck--Riemann--Roch}\label{C:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 沈め込みにそった積分 $\int_{M/N}$ を、座標を使わない式で定義し、Stokes（$\dd$ との可換性）・射影公式・引き戻し・合成を証明する（補題~\ref{C:lem:fibint}）。$T^*_vZ\to B$ は各ファイバー $T^*Z_b$ の標準的な向きで積分するので、$Z_b$ が向きづけ可能でなくてよい。
+\item 族の指数定理のコホモロジー形 $\ch\Ind P=(-1)^n\int_{T^*_vZ/B}\ch_c[\sigma_P]\,\pi^*\Td(T_vZ\otimes\C)$（定理~\ref{C:thm:coh}）。第4巻 §6 の議論を $B$ の上で行う。$B$ が 1 点なら第4巻の公式そのものである。
+\item Dirac 型の族では $\ch\Ind D^+=\int_{Z/B}\Ahat(T_vZ)\ch(E/S)$（系~\ref{C:cor:dirac}）。$T_vZ$ にスピン構造も複素構造も仮定しない。両立する複素構造の束に引き戻すと $E=S_J\otimes W$ と分かれ、引き戻しはコホモロジーで単射である（補題~\ref{C:lem:Jbundle}）。
+\item 正則な族の Grothendieck--Riemann--Roch（定理~\ref{C:thm:GRR}）：$\ch\Ind(\dbar_V+\dbar_V^*)=\int_{Z/B}\ch(V)\Td(T^{1,0}_vZ)$ はいつも成り立ち、$\dim H^q(Z_b;V)$ が一定なら左辺は $\ch\sum_q(-1)^q[R^q\pi_*V]$ である。例：$\CP^1$ 束、トーラスの族（問題）。
+\end{enumerate}
+\end{goalbox}
+
+この節では、とくに断らない限り $B$ は閉多様体（コンパクトで境界のない滑らかな多様体）である。$\pi:Z\to B$ が\emph{滑らかなファイバー束}であるとは、$Z$ が滑らかな多様体、$\pi$ が滑らかで、定義~\ref{A:def:fibbdl} の族のチャート $\Theta:\pi^{-1}(V)\to V\times X$ が微分同相にとれることをいう（このとき変換 $\kappa_b$ は $(b,x)$ について滑らかで、とくに $C^{0,\infty}$）。$Z$ はコンパクトで境界をもたない、すなわち閉多様体で、$T_vZ=\Ker\dd\pi$ は滑らかなベクトル束、$Z$ 上の滑らかな束は縦に滑らかである。族のチャートで見て係数が滑らかな縦の微分作用素の族は、命題~\ref{A:prop:famL2}(c) により §2 の意味の連続な族である。
+
+指数定理4 §6.1 にならい、閉多様体（そこでの $B$。ここでは $Z$ や $B$ がその役をする）上の実ベクトル束の全空間と微分同相な多様体を\emph{ベクトル束型}という。$T^*_vZ$（$Z$ 上のベクトル束）、$B\times\C^N$、$\cZ=T^*_vZ\oplus\nu_\C$ はベクトル束型で、ベクトル束型の多様体 $M$ の上で $\ch_c:\Kc(M)\to H^{\mathrm{ev}}_c(M;\R)$ が定まる（指数定理4 補題 6.1）。偶数次の形式は互いに可換なので、偶数次の形式の積の順序は気にしない。
+
+前の巻の番号は印刷版の番号で引く。この節で使う番号は次のとおり。
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 指数定理4：補題 5.1・5.2、§6（補題 6.1・6.3・6.5・6.6、定理 6.7 とその証明、注意 6.8、例 6.11、命題 6.13 とその証明、例 6.15）。
+\item 指数定理2：補題 2.3(b)、命題 2.24(a)、系 3.27、命題 3.3(c)、命題 6.1・6.4、定義 6.3、例 7.3、系 7.19、命題 7.20、補題 7.27(c)。
+\item 指数定理1：系 2.5、命題 2.6・2.8・2.10、定義 2.9、定義 3.5・3.8・3.15・3.21、補題 3.7・3.17・3.26、命題 3.9・3.11・3.16・3.20・3.27(a)、定理 4.1。
+\item 基礎1：定理 1.15、定理 4.22、定理 5.5、§7.6。基礎3：定理 5.10。基礎4：例 3.12、命題 3.16、定理 6.7・6.11、系 6.12(b)、例 6.15・6.17。
+\end{itemize}
+
+\Needspace*{12\baselineskip}
+\subsection{ファイバーにそった積分}\label{C:ss:fibint}
+
+ファイバーにそった積分は第4巻ではベクトル束についてだけ使い、局所座標の式で定義して性質は Bott--Tu を引いた。この巻では $Z\to B$、$T^*_vZ\to B$、$T^*_vZ\to Z$ などいくつもの写像で使うので、沈め込み一般について座標によらない式で定義し、必要な性質をすべて証明しておく。
+
+$p:M\to N$ を多様体の全射な沈め込み（各点で $\dd p$ が全射）とし、$k:=\dim M-\dim N$ とおく。各ファイバー $M_y:=p^{-1}(y)$ は $M$ の $k$ 次元の閉部分多様体（コンパクトとは限らない）で、$T_mM_y=\Ker\dd p_m$ である。$T(M/N):=\Ker\dd p$ を\emph{縦接束}といい、その向き（すなわち各ファイバーの、$y$ について滑らかな向き）を\emph{縦の向き}という。各点 $m$ のまわりに、$M$ の座標 $(u,w)=(u^1,\dots,u^s,w^1,\dots,w^k)$ と $N$ の座標 $u$ で $p(u,w)=u$ となるものがある（沈め込みの局所標準形。基礎1 定理 1.15 の陰関数定理による）。$w^1$ の符号を必要なら替えて、$\partial_{w^1},\dots,\partial_{w^k}$ が縦の向きについて正の基底となるようにとる。これを\emph{$p$ に適合する座標}という。
+
+$M$ 上の形式 $\omega$ が\emph{ファイバー方向にコンパクトな台}をもつとは、$N$ のすべてのコンパクト集合 $K$ について $\supp\omega\cap p^{-1}(K)$ がコンパクトであることをいい、その全体を $\Om_\cv(M)$ と書く。$N$ がコンパクトなら $\Om_\cv(M)=\Om_c(M)$、ファイバーがコンパクトなら $p$ は固有写像で $\Om_\cv(M)=\Om(M)$ である。
+
+\begin{defn}[ファイバーにそった積分]\label{C:def:fibint}
+縦の向きをもつ全射な沈め込み $p:M\to N$ と $\omega\in\Om^{r+k}_\cv(M)$ について、$N$ 上の $r$ 形式 $\int_{M/N}\omega$ を
+\[
+\Bigl(\int_{M/N}\omega\Bigr)_y(v_1,\dots,v_r):=\int_{M_y}\omega(\tilde v_1,\dots,\tilde v_r,\,\cdot\,)\Big|_{M_y}\qquad(y\in N,\ v_i\in T_yN)
+\]
+で定める。ここで $\tilde v_i$ は $M_y$ に沿った $TM$ の滑らかな切断で $\dd p(\tilde v_i)=v_i$ となるもの、右辺の被積分関数は $M_y$ 上の $k$ 形式 $(w_1,\dots,w_k)\mapsto\omega(\tilde v_1,\dots,\tilde v_r,w_1,\dots,w_k)$（$w_j\in T_mM_y$）で、$M_y$ の縦の向きで積分する（台は $\supp\omega\cap M_y$ に入り、コンパクト）。$\omega$ の次数が $k$ より小さければ $\int_{M/N}\omega:=0$ とする。$N$ が 1 点なら $\int_{M/\mathrm{pt}}\omega=\int_M\omega$ である。
+\end{defn}
+
+\begin{lem}[ファイバーにそった積分の性質]\label{C:lem:fibint}
+\tP\ $p:M\to N$ を縦の向きをもつ全射な沈め込み、$\omega\in\Om_\cv(M)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\int_{M/N}\omega$ は持ち上げ $\tilde v_i$ のとり方によらず、$N$ 上の滑らかな形式である。$p$ に適合する座標 $(u,w)$ の定義域に台をもつ $\omega=\sum_{I,J}a_{IJ}(u,w)\,\dd u^I\wedge\dd w^J$ については
+\[
+\int_{M/N}\omega=\sum_I\Bigl(\int_{\R^k}a_{I,(1,\dots,k)}(u,w)\,\dd w\Bigr)\dd u^I .
+\]
+\item （Stokes）$\int_{M/N}\dd\omega=\dd\int_{M/N}\omega$。とくに $\int_{M/N}$ は $H^\bullet_\cv(M)\to H^{\bullet-k}(N)$ を定め、$N$ がコンパクトなら $H_c^\bullet(M)\to H^{\bullet-k}(N)$ を定める。
+\item （射影公式）$\tau\in\Om(N)$ について $\int_{M/N}p^*\tau\wedge\omega=\tau\wedge\int_{M/N}\omega$。
+\item （引き戻し）$f:N'\to N$ を滑らかな写像、$M':=N'\times_NM=\{(y',m):f(y')=p(m)\}$、$p'(y',m):=y'$、$\tilde f(y',m):=m$ とする。$M'$ は多様体で $p'$ は全射な沈め込み、$\tilde f$ はファイバー $M'_{y'}$ を $M_{f(y')}$ に微分同相に移すので、縦の向きを引き戻せる。このとき $\tilde f^*\omega\in\Om_\cv(M')$ で、$f^*\int_{M/N}\omega=\int_{M'/N'}\tilde f^*\omega$。
+\item （合成）$q:M\to L$、$r:L\to N$ を縦の向きをもつ全射な沈め込みとし、$p=r\circ q$ の縦の向きを「$T(L/N)$ の正の基底の持ち上げ、続いて $T(M/L)$ の正の基底」で定める。このとき $\int_{M/L}\omega\in\Om_\cv(L)$（$r$ について）で、$\int_{M/N}\omega=\int_{L/N}\int_{M/L}\omega$。とくに $N$ が向きづけられ、$M$ を「$N$、続いてファイバー」で向きづけると $\int_M\omega=\int_N\int_{M/N}\omega$（$\omega\in\Om_c(M)$）。
+\item （開埋め込み）$p':M'\to N$ も縦の向きをもつ全射な沈め込み、$\phi:M'\to M$ を開集合の上への微分同相で $p\circ\phi=p'$ かつ各ファイバーで向きを保つものとする。$\omega'\in\Om_c(M')$ について、$(\phi^{-1})^*\omega'$ を $M$ に $0$ で延ばした形式を $\phi_!\omega'$ と書くと $\int_{M/N}\phi_!\omega'=\int_{M'/N}\omega'$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) \emph{持ち上げによらないこと。}$\tilde v_1$ を $\tilde v_1+w$（$w\in T_mM_y$）に替えると、被積分関数は $\omega(w,\tilde v_2,\dots,\tilde v_r,w_1,\dots,w_k)$ だけ変わる。$w,w_1,\dots,w_k$ は $k$ 次元の空間 $T_mM_y$ の $k+1$ 個のベクトルなので一次従属で、交代形式の値は $0$ である。ほかの $\tilde v_i$ も同様。被積分関数は $(v_1,\dots,v_r)$ について多重線形かつ交代的なので、$\int_{M/N}\omega$ は各点で $T_yN$ 上の交代 $r$ 形式である。
+
+\emph{局所表示。}$\omega$ の台が $p$ に適合する座標 $(u,w)$ の定義域に入るとき、$v_i=\partial_{u^{i}}$（$i\in I$）の持ち上げとして座標ベクトル場 $\partial_{u^i}$ をとると、$\omega(\partial_{u^{i_1}},\dots,\partial_{u^{i_r}},\cdot\,)|_{M_y}$ は $a_{I,(1,\dots,k)}(u,w)\,\dd w^1\wedge\cdots\wedge\dd w^k$ で（$I=(i_1<\dots<i_r)$。$\dd u$ を含む項は $M_y$ に制限すると消え、$\dd w$ の次数が $k$ より小さい項も消える）、$\partial_w$ は正の基底なので局所表示の式を得る。
+
+\emph{滑らかさ。}$M$ を $p$ に適合する座標の定義域で覆い、局所有限な 1 の分割 $(\chi_\alpha)$ をとる。$y_0\in N$ のコンパクトな近傍 $K$ について $\supp\omega\cap p^{-1}(K)$ はコンパクトなので、それと交わる $\supp\chi_\alpha$ は有限個で、$p^{-1}(\mathrm{int}\,K)$ の上で $\omega=\sum_\alpha\chi_\alpha\omega$ は有限和である。定義は $\omega$ について線形で、各点の値はその点のファイバーの上の $\omega$ だけで決まるので、$\mathrm{int}\,K$ の上で $\int_{M/N}\omega=\sum_\alpha\int_{M/N}\chi_\alpha\omega$。各項は局所表示によりコンパクト台の滑らかな関数の $w$ についての積分を係数にもち、積分記号下の微分により滑らかである。
+
+(b) (a) の分解により、$\omega$ の台が適合する座標の定義域に入る場合に示せばよい。$\omega=a\,\dd u^I\wedge\dd w^J$ とする。$|J|=k$ なら $\dd\omega=\sum_j\partial_{u^j}a\,\dd u^j\wedge\dd u^I\wedge\dd w^J$（$\partial_wa$ の項は $\dd w$ の次数が $k+1$ になり消える）で、$\int_{M/N}\dd\omega=\sum_j\partial_{u^j}\bigl(\int a\,\dd w\bigr)\dd u^j\wedge\dd u^I=\dd\int_{M/N}\omega$（積分記号下の微分）。$|J|=k-1$ なら $\int_{M/N}\omega=0$ で、$\dd\omega$ のうち $\dd w$ の次数が $k$ の項は $(-1)^{|I|}\partial_{w^l}a\,\dd u^I\wedge\dd w^l\wedge\dd w^J$ の形、その $w$ についての積分は $a$ が $w$ についてコンパクト台なので $0$。$|J|\le k-2$ なら両辺とも $0$。最後の主張は、閉形式は閉形式に、完全形式 $\dd\eta$（$\eta\in\Om_\cv$）は完全形式 $\dd\int_{M/N}\eta$ に移ることから。
+
+(c) 定義の被積分関数で $(p^*\tau\wedge\omega)(\tilde v_1,\dots,\tilde v_r,w_1,\dots,w_k)$ を展開すると、$p^*\tau$ は縦のベクトル $w_j$ を 1 つでも含む値では $0$ なので、$p^*\tau$ が $\tilde v$ だけを、$\omega$ が残りの $\tilde v$ と $w_1,\dots,w_k$ をとる項だけが残る。これは $(\tau\wedge\int_{M/N}\omega)(v_1,\dots,v_r)$ の展開の各項を、$M_y$ 上で積分したものである（$\tau$ の値は $y$ だけで決まり積分の外に出る）。
+
+(d) $M'$ は $N'\times M$ の中で $f\circ\pr_1=p\circ\pr_2$ の解集合で、$p$ が沈め込みなので横断的、したがって多様体である。$p$ に適合する座標 $(u,w)$ と $N'$ の座標 $u'$ について $(u',w)$ は $p'$ に適合する $M'$ の座標で、$\tilde f(u',w)=(f(u'),w)$。$\omega=\sum a_{IJ}\,\dd u^I\wedge\dd w^J$ なら $\tilde f^*\omega=\sum a_{IJ}(f(u'),w)\,f^*\dd u^I\wedge\dd w^J$ で、(a) の局所表示（$f^*\dd u^I$ は $u'$ の形式）から等式を得る。台：$\supp\tilde f^*\omega\cap p'^{-1}(K')\subset K'\times(\supp\omega\cap p^{-1}(f(K')))$ はコンパクト。
+
+(e) 台：$q^{-1}(K_L)\subset p^{-1}(r(K_L))$ なので $\omega\in\Om_\cv(M)$（$q$ について）。$K\subset N$ をコンパクト、$K'$ をそのコンパクトな近傍とすると、$C:=q(\supp\omega\cap p^{-1}(K'))$ はコンパクトで、$q(\supp\omega)\cap r^{-1}(\mathrm{int}\,K')\subset C$。$\supp\int_{M/L}\omega$ は $q(\supp\omega)$ の閉包に入るので、それと $r^{-1}(K)$ の交わりは $C$ に入りコンパクト。等式：$m\in M$ のまわりに、$r$ に適合する $L$ の座標 $(u,v)$ と、$q$ に適合する $M$ の座標 $(u,v,w)$（$q(u,v,w)=(u,v)$）をとる。$(u,(v,w))$ は $p$ に適合する座標で、定め方から $\partial_v,\partial_w$ の順の基底が正である。(a) の分解により台がこの座標の定義域に入る $\omega=\sum a\,\dd u^I\wedge\dd v^J\wedge\dd w^{J'}$ で示せばよく、両辺とも $\sum_I\bigl(\iint a_{I,\mathrm{full},\mathrm{full}}\,\dd w\,\dd v\bigr)\dd u^I$ に等しい（Fubini の定理）。後半は $N\to\mathrm{pt}$ に使う。
+
+(f) $\phi$ は各ファイバー $M'_y$ を開集合 $\phi(M'_y)\subset M_y$ の上に向きを保って移す。$\tilde v'_i$ を $p'$ についての持ち上げとすると $\dd\phi(\tilde v'_i)$ は $p$ についての持ち上げで、$\phi_!\omega'$ の被積分関数は $\phi(M'_y)$ の外で $0$、その上で $(\phi^{-1})^*$ で移した $\omega'$ の被積分関数である。変数変換の公式により両辺の $y$ での値は等しい。
+\end{proof}
+
+$\int_{M/N}$ は、ファイバーの次数 $k$ の成分だけを積分する。したがって $\omega$ の次数が $k$ のとき $\int_{M/N}\omega$ は $N$ 上の関数 $y\mapsto\int_{M_y}\omega|_{M_y}$ で、$\omega$ が閉形式なら (b) によりこれは局所定数である。
+
+\paragraph{縦の余接束の向き.}
+$\pi:Z\to B$ を滑らかなファイバー束とし、$n=\dim X$ とする。$T^*_vZ\to B$（合成 $T^*_vZ\to Z\to B$）は全射な沈め込みで、そのファイバーは $T^*Z_b$ である。指数定理4 補題 5.1(a) により $T^*Z_b$ には座標 $(x,\xi)$ の $\dd x^1\wedge\dd\xi_1\wedge\cdots\wedge\dd x^n\wedge\dd\xi_n$ による標準的な向きがあり、族のチャートで見るとこれは $b$ について滑らかな縦の向きを与える。以下、$\int_{T^*_vZ/B}$ はつねにこの向きでとる。$Z_b$ が向きづけ可能である必要はない。
+
+$T_vZ$ が向きづけられているとき（ファイバーの各点で $T_zZ_b$ に向きがあり、$z$ について滑らかなとき）は、$Z\to B$ にも縦の向きが入り $\int_{Z/B}$ が定まる。さらに $T^*_zZ_b$ に向きを次で定める：$T_zZ_b$ の正の基底 $(e_1,\dots,e_n)$ の双対基底を $(e^1,\dots,e^n)$ とし、
+\[
+(-1)^{n(n-1)/2}\,\dd\xi_1\wedge\cdots\wedge\dd\xi_n\qquad(\xi=\textstyle\sum_j\xi_je^j)
+\]
+を正とする。これを\emph{余接の向き}と呼び、$T^*_vZ\to Z$ の縦の向きとして $\int_{T^*_vZ/Z}$ をとる。$(-1)^{n(n-1)/2}$ の因子は、$\dd x^1\wedge\dd\xi_1\wedge\cdots\wedge\dd x^n\wedge\dd\xi_n$ を $\dd x^1\wedge\cdots\wedge\dd x^n\wedge\dd\xi_1\wedge\cdots\wedge\dd\xi_n$ に並べ替える符号である（$\dd\xi_j$ を右へ移すとき $\dd x^{j+1},\dots,\dd x^n$ の $n-j$ 個を越えるので、合計 $\sum_j(n-j)=n(n-1)/2$ 回）。
+
+\begin{lem}[$T^*_vZ$ についての積分の分解]\label{C:lem:Tvsplit}
+\tP\ $T_vZ$ が向きづけられていれば、$\omega\in\Om_c(T^*_vZ)$ について
+\[
+\int_{T^*_vZ/B}\omega=\int_{Z/B}\int_{T^*_vZ/Z}\omega .
+\]
+とくに $\tau\in\Om(Z)$ について $\int_{T^*_vZ/B}\omega\wedge\pi^*\tau=\int_{Z/B}\Bigl(\int_{T^*_vZ/Z}\omega\Bigr)\wedge\tau$（$\tau$ が偶数次のとき）。
+\end{lem}
+\begin{proof}
+補題~\ref{C:lem:fibint}(e)（$q:T^*_vZ\to Z$、$r:Z\to B$）により、合成の縦の向き「$Z_b$ の向き、続いて余接の向き」が $T^*Z_b$ の標準的な向きに等しいことを示せばよい。正の向きの座標 $x$ について、前者は $\dd x^1\wedge\cdots\wedge\dd x^n\wedge(-1)^{n(n-1)/2}\dd\xi_1\wedge\cdots\wedge\dd\xi_n=\dd x^1\wedge\dd\xi_1\wedge\cdots\wedge\dd x^n\wedge\dd\xi_n$ で定まる。後半は $\omega\wedge\pi^*\tau=\pi^*\tau\wedge\omega$（$\tau$ は偶数次）と射影公式（補題~\ref{C:lem:fibint}(c)）による。
+\end{proof}
+
+\begin{rem}[$B$ が 1 点の場合と各点への制限]\label{C:rem:fibpt}
+$B$ が 1 点なら $\int_{T^*_vZ/B}=\int_{T^*X}$（標準的な向き）で、指数定理4 定理 6.7 の積分そのものである。一般の $B$ でも、$b\in B$ の包含 $i_b:\mathrm{pt}\to B$ に補題~\ref{C:lem:fibint}(d) を使うと $i_b^*\int_{T^*_vZ/B}\omega=\int_{T^*Z_b}\omega|_{T^*Z_b}$（$0$ 次の成分の $b$ での値）である。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{族の指数定理のコホモロジー形}\label{C:ss:coh}
+
+指数定理4 補題 6.1 の $\ch_c$ について、引き戻しと $K$ 加群の構造との両立を補っておく。
+
+\begin{lem}[$\ch_c$ の自然性と乗法性]\label{C:lem:chcfam}
+\tP\ $M$、$M'$ をベクトル束型の多様体とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $f:M'\to M$ を滑らかな固有写像とすると、$x\in\Kc(M)$ について $\ch_c(f^*x)=f^*\ch_c(x)$。ここで右辺の $f^*$ は、コンパクト台の閉形式をコンパクト台の閉形式に引き戻す写像 $H_c(M)\to H_c(M')$ である。
+\item $Y$ を閉多様体、$g:M\to Y$ を滑らかな写像とし、$\xi\in K(Y)$、$y\in\Kc(M)$ について $\xi\cdot y:=(g^*\xi)\,y\in\Kc(M)$（指数定理2 命題 6.1(d)。ベクトル束 $V$ については $[V]\cdot[T]=[g^*V\otimes T]$）とおく。このとき $\ch_c(\xi\cdot y)=g^*\ch(\xi)\wedge\ch_c(y)$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 指数定理4 補題 6.1(b) により、$x=[t]$、$t=(E_0,E_1,\sigma)$ を滑らかな三つ組（$\sigma$ はコンパクト集合 $K$ の外で同型）、$(\nabla_0,\nabla_1)$ をコンパクト集合 $K'$ の外で $\sigma$ に適合する接続の組とできる。$f$ は固有なので $f^{-1}(K)$、$f^{-1}(K')$ はコンパクトで、$f^*t$ は $M'$ 上の滑らかな三つ組、$(f^*\nabla_0,f^*\nabla_1)$ は $f^{-1}(K')$ の外で $f^*\sigma$ に適合する。$f^*[t]=[f^*t]$（指数定理2 命題 6.1(a)）と同 補題 6.1(a) により $\ch_c(f^*x)=[\ch(f^*\nabla_0)-\ch(f^*\nabla_1)]=[f^*(\ch(\nabla_0)-\ch(\nabla_1))]=f^*\ch_c(x)$。
+
+(b) 両辺は $\xi$ について加法的なので、$\xi=[V]$、$V$ は滑らかな束としてよい（指数定理2 命題 2.24(a)）。$V$ に接続 $\nabla^V$ をとり、$y=[t]$ と $(\nabla_0,\nabla_1)$ を (a) と同じくとる。$[V]\cdot[t]=[(g^*V\otimes E_0,\ g^*V\otimes E_1,\ 1\otimes\sigma)]$ で、接続の組 $(g^*\nabla^V\otimes1+1\otimes\nabla_i)_{i=0,1}$ は $K'$ の外で $1\otimes\sigma$ に適合する。テンソル積の接続の Chern 形式は形式として積なので（指数定理1 命題 2.8(a) の証明）、指数定理4 補題 6.1(a) により
+\[
+\ch_c(\xi\cdot y)=\bigl[g^*\ch(\nabla^V)\wedge(\ch(\nabla_0)-\ch(\nabla_1))\bigr]=g^*\ch(\xi)\wedge\ch_c(y).\qedhere
+\]
+\end{proof}
+
+$H_c(T^*_vZ)$ の類 $u$ と $H(Z)$ の類 $\tau$ について、$\int_{T^*_vZ/B}u\,\pi^*\tau\in H(B)$ は代表元によらない：$u$ をコンパクト台の閉形式 $\omega+\dd\gamma$（$\gamma$ はコンパクト台）に、$\tau$ の代表を $\tau+\dd\eta$ に替えると、被積分形式は $\dd$（コンパクト台の形式）だけ変わり、補題~\ref{C:lem:fibint}(b) により積分は完全形式だけ変わる。
+
+\begin{thm}[族の指数定理のコホモロジー形]\label{C:thm:coh}
+\tP\ $B$ を閉多様体、$\pi:Z\to B$ をファイバーの次元 $n\ge1$ の滑らかなファイバー束とし、$T^*_vZ\to B$ をファイバー $T^*Z_b$ の標準的な向きで向きづける。すべての $a\in\Kc(T^*_vZ)$ について、$H^{\mathrm{ev}}(B;\R)$ で
+\[
+\ch\inda^{Z/B}(a)=(-1)^n\int_{T^*_vZ/B}\ch_c(a)\,\pi^*\Td(T_vZ\otimes\C).
+\]
+とくに楕円型の族 $P\in\Psi^m_{\mathrm{cl}}(Z/B;E_0,E_1)$ について $\ch\Ind P=(-1)^n\int_{T^*_vZ/B}\ch_c[\sigma_P]\,\pi^*\Td(T_vZ\otimes\C)$。左辺は有理係数の類 $\ch\Ind P\in H^{\mathrm{ev}}(B;\Q)$ の実係数での像である（指数定理2 補題 7.27(c)）。これで定理~\ref{A:thm:maincoh} が（実係数の等式として）証明された。ただし、指数定理2 命題 7.20(d)（一般の階数の部分は【文献】）を使う。
+\end{thm}
+
+\begin{proof}
+\emph{第 1 段：滑らかな選び方。}族の位相的指数は、補題~\ref{B:lem:embed} の $e$、縦の法束 $\nu$、補題~\ref{B:lem:tube} の $\psi$ のとり方によらない（系~\ref{B:cor:indep}）ので、すべてを滑らかにとる。$Z\to B$ の族のチャートを微分同相に、$f:X\to\R^M$ を滑らかな埋め込みに、$(\rho_i)$ を滑らかな 1 の分割にとれば、補題~\ref{B:lem:embed} の証明の $e$ は滑らかで、$(\pi,e):Z\to B\times\R^N$ は滑らかである。このとき $\nu_z$ への直交射影 $1-A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$ は $Z$ 上の滑らかな行列値関数なので、$\nu$ は $Z\times\R^N$ の滑らかな部分束で（基礎1 §7.6 の、階数一定の準同型の核が部分束であること）、$T_vZ\oplus\nu\cong Z\times\R^N$（$(u,v)\mapsto\dd e(u)+v$）である。補題~\ref{B:lem:tube} の証明の $\psi_0$ と $r_\varepsilon$ は滑らかなので $\psi=\psi_0\circ r_\varepsilon$ は滑らかで、各ファイバーで開埋め込み、$\pr_1\circ\psi$ は $\nu\to Z\to B$ に等しいので、$\dd\psi$ は各点で同型（$B$ の方向とファイバーの方向に分けると三角行列）で、$\psi$ は開集合の上への微分同相である。$\nu$ の計量 $g$ を $\R^N$ の内積、水平部分 $H$ を滑らかな 1 の分割で作る（§\ref{B:ss:thom} の構成）と、補題~\ref{B:lem:TV}(a) の座標の式から、$\Phi:=\Phi_{g,H}:T^*_v\nu\to\cZ:=T^*_vZ\oplus\nu_\C$ は微分同相である（逆写像の式も滑らか）。$\cZ$ は閉多様体 $Z$ 上の実ベクトル束 $T^*_vZ\oplus\nu_\C$ の全空間なので、$T^*_v\nu$ はベクトル束型である。$T^*_v(B\times\R^N)=B\times\C^N$ もベクトル束型で、$\psi_\natural:T^*_v\nu\to B\times\C^N$、$\zeta\mapsto\zeta\circ(\dd\psi_b)^{-1}$ は開集合の上への微分同相である。
+
+$a\in\Kc(T^*_vZ)$ をとり、$x:=\inda^{Z/B}(a)$ とおく。定理~\ref{B:thm:main} により $x=\indt^{Z/B}(a)$、すなわち
+\[
+\psi_*\thom_\nu(a)=x\cdot\lambda_B\in\Kc(B\times\C^N).\tag{$*$}
+\]
+$B\times\C^N\to B$ を $\C^N$ の複素向きで縦に向きづける。これは各ファイバー $T^*\R^N$ の標準的な向きである（指数定理4 補題 5.1(c)）。$(*)$ の両辺の $\ch_c$ を $\int_{B\times\C^N/B}$ で積分して比べる。
+
+\emph{第 2 段：右辺。}$\lambda_B=\pr_2^*\lambda_{\C^N}$ で、$\pr_2:B\times\C^N\to\C^N$ は（$B$ がコンパクトなので）固有である。$\ch_c(\lambda_{\C^N})$ をコンパクト台の閉形式 $\omega_\lambda$ で、$\ch(x)$ を閉形式 $\kappa_x$（$x=[V]-[V']$ の接続の Chern 形式の差）で表す。補題~\ref{C:lem:chcfam}(b)（$g=\pr_1$）と (a)（$f=\pr_2$）により、$\ch_c(x\cdot\lambda_B)$ は $\pr_1^*\kappa_x\wedge\pr_2^*\omega_\lambda$ で表される。補題~\ref{C:lem:fibint}(c)(d)（$B\to\mathrm{pt}$ に引き戻す）と指数定理2 命題 6.4(c)・系 7.19 により
+\[
+\int_{B\times\C^N/B}\pr_1^*\kappa_x\wedge\pr_2^*\omega_\lambda=\kappa_x\wedge\int_{B\times\C^N/B}\pr_2^*\omega_\lambda=\kappa_x\cdot\int_{\C^N}\omega_\lambda=(-1)^N\kappa_x .
+\]
+よって $\int_{B\times\C^N/B}\ch_c(x\cdot\lambda_B)=(-1)^N\ch(x)$。
+
+\emph{第 3 段：左辺の零延長。}$y:=\thom_\nu(a)\in\Kc(T^*_v\nu)$ の $\ch_c$ をコンパクト台の閉形式 $\omega_y$ で表す。$\psi_*$ は $(\psi_\natural^{-1})^*$ と零延長の合成なので、指数定理4 補題 6.1(d) により $\ch_c(\psi_*y)$ は $(\psi_\natural)_!\omega_y$（$(\psi_\natural^{-1})^*\omega_y$ の零延長）で表される。$\psi_\natural$ は各ファイバーで開埋め込み $\psi_b:\nu_b\to\R^N$ の余接持ち上げなので、指数定理4 補題 5.1(b) により $T^*\nu_b$ の標準的な向きを $T^*\R^N$ の標準的な向きに移す。$T^*_v\nu\to B$ をファイバー $T^*\nu_b$ の標準的な向きで向きづけると、補題~\ref{C:lem:fibint}(f) により
+\[
+\int_{B\times\C^N/B}\ch_c(\psi_*y)=\int_{T^*_v\nu/B}\omega_y .
+\]
+
+\emph{第 4 段：$\cZ$ への移送と積の公式。}$\thom_\nu(a)=\Phi^*\Delta^*(a\boxtimes\lambda_{\nu_\C})$（定義~\ref{B:def:thomV}）で、$\Phi$ は微分同相なので、指数定理4 補題 6.1(c) と補題 6.3（$X:=Z$、$W_1:=T^*_vZ$、$W_2:=\nu_\C$）により、$\omega_y$ として
+\[
+\omega_y=\Phi^*\bigl(p_1^*\omega_a\wedge p_2^*\omega_\nu\bigr)
+\]
+がとれる。ここで $\omega_a$、$\omega_\nu$ は $\ch_c(a)$、$\ch_c(\lambda_{\nu_\C})$ を表すコンパクト台の閉形式、$p_1:\cZ\to T^*_vZ$、$p_2:\cZ\to\nu_\C$ は射影である。$\cZ\to B$ の縦の向きを「$T^*Z_b$ の標準的な向き、続いて $\nu_{\C,z}$ の複素向き」で定めると、指数定理4 補題 5.2(b)（$X:=Z_b$、$V:=\nu|_{Z_b}$）により $\Phi$ は各ファイバーで向きを保つので、補題~\ref{C:lem:fibint}(f) により
+\[
+\int_{T^*_v\nu/B}\omega_y=\int_{\cZ/B}p_1^*\omega_a\wedge p_2^*\omega_\nu .
+\]
+$p_1:\cZ\to T^*_vZ$ をファイバー $\nu_{\C,z}$ の複素向きで向きづけると、上の $\cZ\to B$ の向きは補題~\ref{C:lem:fibint}(e) の合成の向きである。$\cZ$ は $\pi:T^*_vZ\to Z$ による $\nu_\C\to Z$ の引き戻し $T^*_vZ\times_Z\nu_\C$ で、$p_2$ はその $\tilde f$ にあたる。補題~\ref{C:lem:fibint}(e)(c)(d) により
+\[
+\int_{\cZ/B}p_1^*\omega_a\wedge p_2^*\omega_\nu=\int_{T^*_vZ/B}\Bigl(\omega_a\wedge\int_{\cZ/T^*_vZ}p_2^*\omega_\nu\Bigr)=\int_{T^*_vZ/B}\omega_a\wedge\pi^*\gamma_\nu,\qquad\gamma_\nu:=\int_{\nu_\C/Z}\omega_\nu .
+\]
+第 2 段・第 3 段と $(*)$ から、$H(B)$ で
+\[
+(-1)^N\ch(x)=\Bigl[\int_{T^*_vZ/B}\omega_a\wedge\pi^*\gamma_\nu\Bigr].\tag{$**$}
+\]
+
+\emph{第 5 段：$\gamma_\nu$ の類。}$\int_{\nu_\C/Z}$ は補題~\ref{C:lem:fibint}(a) の局所表示により第4巻 §6 のファイバー積分 $\pi_{\nu_\C*}$ そのものなので（ファイバーの次元は偶数）、指数定理4 定理 6.7 の証明の第 1〜3 段がそのまま $Z$ の上で使える：指数定理2 命題 7.20(d) により $[\gamma_\nu]=(-1)^qe^{c_1(\nu_\C)}\Td(\nu_\C)^{-1}$（$q:=N-n$ は $\nu$ の階数）、$\nu$ の計量接続について $c_1(\nu_\C)=0$（形式として）、$T_vZ\oplus\nu\cong Z\times\R^N$ の複素化から $\Td(\nu_\C)^{-1}=\Td(T_vZ\otimes\C)$。よって $\Td(T_vZ\otimes\C)$ を表す閉形式 $\tau$ と $\eta\in\Om(Z)$ で $\gamma_\nu=(-1)^q\tau+\dd\eta$。$\omega_a$ は偶数次の閉形式なので $\omega_a\wedge\pi^*\dd\eta=\dd(\omega_a\wedge\pi^*\eta)$（コンパクト台）で、補題~\ref{C:lem:fibint}(b) によりその積分は完全形式である。$(**)$ から
+\[
+(-1)^N\ch(x)=(-1)^q\Bigl[\int_{T^*_vZ/B}\omega_a\wedge\pi^*\tau\Bigr].
+\]
+$N+q=2N-n\equiv n\pmod2$ なので主張を得る。後半は定理~\ref{A:thm:famind}(b)。
+\end{proof}
+
+\begin{rem}[$B$ が 1 点の場合と各点での値]\label{C:rem:cohpt}
+$B$ が 1 点なら、$H^{\mathrm{ev}}(\mathrm{pt};\R)=\R$、$\ch$ は階数、$\int_{T^*_vZ/\mathrm{pt}}=\int_{T^*X}$（標準的な向き）で、定理~\ref{C:thm:coh} は指数定理4 定理 6.7 そのものである。一般の $B$ でも、$b\in B$ の包含 $i_b$ で両辺を引き戻すと、左辺の $0$ 次の成分は $\rank\inda^{Z/B}(a)|_b=\inda^{Z_b}(a|_{T^*Z_b})$（定理~\ref{A:thm:famind}(e)(f)）、右辺の $0$ 次の成分は注意~\ref{C:rem:fibpt} により $(-1)^n\int_{T^*Z_b}\ch_c(a|_{T^*Z_b})\pi^*\Td(T_\C Z_b)$（$\ch_c$ の自然性、補題~\ref{C:lem:chcfam}(a)）で、両者の一致は第4巻の定理である。定理~\ref{C:thm:coh} の新しい内容は、正の次数の成分にある。証明の各段は、$B$ を 1 点にしたときに第4巻の証明の対応する段に戻る：第 2 段は 指数定理4 補題 6.6 の証明の最初の等式、第 3〜4 段は同じ証明の残り（補題 6.5 の Fubini を補題~\ref{C:lem:fibint}(e) が置き換える）、第 5 段は同 定理 6.7 の証明である。
+\end{rem}
+
+\begin{rem}[引用について]\label{C:rem:cited}
+定理~\ref{C:thm:coh} の証明で引用に頼るのは、第4巻と同じく指数定理2 命題 7.20(d) だけである（ファイバー積分の性質は補題~\ref{C:lem:fibint} で証明した）。指数定理4 注意 6.8 と同じく、$Z$ がファイバーを保って $B\times\R^{n+1}$ に埋め込めるとき（たとえば $Z=B\times X$、$X\subset\R^{n+1}$ が超曲面のとき）は、$N=n+1$、$q=1$ にとれば命題 7.20(c) だけで済む（系~\ref{B:cor:indep} により埋め込みは何でもよい）。このとき実直線束 $\nu$ の計量接続は平坦で、$\Td(T_vZ\otimes\C)=\Td(\nu_\C)^{-1}=1$（類として）となり、公式は $\ch\inda(a)=(-1)^n\int_{T^*_vZ/B}\ch_c(a)$ である。
+\end{rem}
+
+\begin{rem}[$n=0$ の場合]\label{C:rem:n0}
+$n=0$ なら $\pi:Z\to B$ は有限被覆で、注意~\ref{A:rem:n0} により $\inda^{Z/B}([E_0]-[E_1])=[\pi_*E_0]-[\pi_*E_1]$。$E$ の接続 $\nabla$ から $\pi_*E$ に、局所的に（$Z|_U=\bigsqcup_kU_k$ と分かれる $U$ の上で）$\bigoplus_k$ の直和接続を入れると、$\ch(\pi_*E)=\sum_k\ch(E|_{U_k})=\int_{Z/B}\ch(E)$（形式として。ファイバーは点で、向きは $+1$）。よって $T^*_vZ=Z$、$\Td=1$ として定理~\ref{C:thm:coh} の公式は $n=0$ でも成り立つ。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{Dirac 型の族}\label{C:ss:dirac}
+
+この小節では、$M$ を閉多様体、$V\to M$ を偶数階数 $2l$（$l\ge1$）の向きづけられた実ベクトル束で、滑らかな Euclid 計量をもつものとする。あとで $M=Z$、$V=T_vZ$ とする。$\xi\in V^*_x$ に対し $\xi^\sharp\in V_x$ を計量で対応するベクトルとする。
+
+\begin{defn}[Clifford 加群と Dirac 型の族]\label{C:def:vcliff}
+(1) $V$ にそった \emph{Clifford 加群}とは、Hermite 計量をもつ $\Z/2$ 次数つきの滑らかな複素ベクトル束 $E=E^+\oplus E^-\to M$（直交分解）と、滑らかな束写像 $c:V\to\End(E)$ で、各 $v\in V_x$ について $c(v)^2=-|v|^2$、$c(v)^*=-c(v)$、$c(v)E^\pm\subset E^\mp$ となるものの組である。各点で $E_x$ は指数定理1 定義 3.15 の意味の $\mathrm{Cl}(V_x)$ 加群で、カイラリティ $\Gamma$（同 定義 3.8。$V$ の向きで定める）と次数作用素 $\varepsilon_E$ について同 補題 3.17 が使える。
+
+(2) $\nabla^V$ を $V$ の計量接続とする。$E$ の接続 $\nabla^E$ が \emph{$\nabla^V$ に関する Clifford 接続}であるとは、$E^\pm$ を保ち、
+\[
+\nabla^E_X\bigl(c(Y)s\bigr)=c(\nabla^V_XY)s+c(Y)\nabla^E_Xs\qquad(X\in\Gamma(TM),\ Y\in\Gamma(V),\ s\in\Gamma(E))
+\]
+をみたすことをいう。指数定理1 定義 3.15 と違い、$\nabla^E$ が計量と両立することは要求しない。
+
+(3) $\pi:Z\to B$ を滑らかなファイバー束で $n=2l$、$T_vZ$ が向きと滑らかな縦の計量をもつとし、$E$ を $T_vZ$ にそった Clifford 加群とする。各ファイバーの 1 階の微分作用素の族 $D^+=(D^+_b:\Gamma(Z_b;E^+)\to\Gamma(Z_b;E^-))_{b\in B}$ で、族のチャートで係数が滑らかで、主シンボルが $\sigma_1(D^+_b)(\xi)=i\,c(\xi^\sharp)$（$\xi\in T^*Z_b$）となるものを \emph{Dirac 型の族}という。たとえば $\nabla^E$ を $T_vZ$ の計量接続に関する Clifford 接続、$(e_i)$ を局所的な縦の正規直交枠として、$D^+:=\sum_ic(e_i)\nabla^E_{e_i}|_{E^+}$ は Dirac 型の族である。
+\end{defn}
+
+Dirac 型の族は命題~\ref{A:prop:famL2}(c) により §2 の意味の連続族で、$\sigma_1(D^+_b)(\xi)^*\sigma_1(D^+_b)(\xi)=|\xi|^2$ なので楕円型である（指数定理1 命題 3.16(a) の計算）。§6 の Bismut 超接続の族 $D$ もこの意味の Dirac 型の族である。
+
+\begin{lem}[Clifford 接続の存在と局所的な形]\label{C:lem:cliffconn}
+\tP\ $E$ を $V$ にそった Clifford 加群、$\nabla^V$ を $V$ の計量接続とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $M$ の各点の近傍 $U$ で、$V$ の正の向きの正規直交枠 $(e_i)$ と、$\R^{2l}$ の Fock 模型 $S_0$（指数定理1 定義 3.5。標準的な複素構造 $e_{2k}=Je_{2k-1}$）について、$\Z/2$ 次数つきのベクトル束 $W=W^+\oplus W^-\to U$ と同型 $E|_U\cong S_0\otimes W$（Clifford 作用は $c(e_i)\mapsto c_0(e_i)\otimes1$、次数は $\Gamma\otimes\varepsilon_W$）がある。
+\item $\nabla^V$ に関する Clifford 接続 $\nabla^E$ は (a) の $U$ の上で、$\nabla^V$ の接続形式 $\omega$（$\nabla^Ve_j=\sum_ie_i\,\omega^i{}_j$）と、$W^\pm$ を保つ $W$ の接続 $\nabla^W$ によって
+\[
+\nabla^E=(\dd+\rho(\omega))\otimes1+1\otimes\nabla^W,\qquad\rho(\omega)=\tfrac14\textstyle\sum_{i,j}\omega^j{}_i\,c_0(e_i)c_0(e_j)
+\]
+と書ける（$S_0$ は枠で自明化する）。逆にこの形の接続は Clifford 接続である。
+\item $\nabla^V$ に関する Clifford 接続（計量と両立するもの）がある。Clifford 接続の凸結合は Clifford 接続である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $W:=\Hom_{\mathrm{Cl}}(S_0,E|_U)$（$c_0(e_i)$ と $c(e_i)$ を絡める準同型の全体）とおく。指数定理1 補題 3.7 により各点で $\dim W_x=\rank E/2^l$ は一定で、$W$ は滑らかな束写像 $\Hom(S_0,E)\to\bigoplus_i\Hom(S_0,E)$、$\varphi\mapsto(c(e_i)\varphi-\varphi c_0(e_i))_i$ の核なので、階数一定の準同型の核として滑らかな部分束である（基礎1 §7.6）。評価写像 $S_0\otimes W\to E$ は滑らかな束写像で各点で同型（同 補題 3.7(a)）なので束の同型である。次数は同 補題 3.17(a) により $\varepsilon_E=\Gamma\otimes\varepsilon_W$ で、$\varepsilon_W$ は滑らかな束の対合なので $W^\pm$ は部分束である。
+
+(b) $\nabla':=(\dd+\rho(\omega))\otimes1+1\otimes\dd'$（$\dd'$ は $W$ の局所枠についての自明な接続。$U$ を小さくとる）は Clifford 接続である：$Y=\sum_jy^je_j$ について $[\nabla'_X,c(Y)]=\sum_jX(y^j)c(e_j)+[\rho(\omega(X)),c(Y)]$ で、指数定理1 命題 3.11(a) により第 2 項は $c(\omega(X)Y)$、合わせて $c(\nabla^V_XY)$。$\rho(\omega)$ は偶数次の元なので $\Gamma$ と可換で、$\nabla'$ は $E^\pm$ を保つ（$W$ の枠を $W^\pm$ の枠を並べたものにとる）。二つの Clifford 接続の差 $\alpha:=\nabla^E-\nabla'$ は $\End(E)$ 値の 1 形式で、Clifford の条件から $[\alpha,c(Y)]=0$、すなわち $\End_{\mathrm{Cl}}(E)=1\otimes\End(W)$（指数定理1 補題 3.7(b)）に値をとる。よって $\alpha=1\otimes\alpha_W$ で、$\nabla^W:=\dd'+\alpha_W$ とおけばよい。$\nabla^E$ と $\nabla'$ は $\varepsilon_E=\Gamma\otimes\varepsilon_W$ と可換なので $\alpha_W$ は $\varepsilon_W$ と可換で、$\nabla^W$ は $W^\pm$ を保つ。逆は $\nabla'$ についての計算と同じ。
+
+(c) Clifford の条件は $\nabla^E$ についてアフィンで（二つの Clifford 接続の差は $\End_{\mathrm{Cl}}(E)$ 値）、$E^\pm$ を保つことと計量との両立も凸結合で保たれる。(b) の局所的な接続 $\nabla'$ は $E$ の計量と両立するとは限らないので、双対接続 $(\nabla')^\dagger$（$X\langle s,t\rangle=\langle\nabla'_Xs,t\rangle+\langle s,(\nabla')^\dagger_Xt\rangle$ で定まる）をとる。$c(Y)$、$c(\nabla^V_XY)$ は歪 Hermite なので、Clifford の条件の随伴をとると $(\nabla')^\dagger$ も Clifford 接続で、$E^\pm$ は直交するので $(\nabla')^\dagger$ も $E^\pm$ を保つ。よって $\frac12(\nabla'+(\nabla')^\dagger)$ は計量と両立する Clifford 接続である。$M$ を有限個のこのような $U_\alpha$ で覆い、従属する 1 の分割で貼り合わせればよい。
+\end{proof}
+
+$\mathrm{so}(V_x)$ の元 $A$ について、指数定理1 §3.5 と同じく $\rho_E(A):=c(\rho(A))=\frac14\sum_{i,j}\langle Ae_i,e_j\rangle c(e_i)c(e_j)$ とおく（正規直交基底によらない）。
+
+\begin{defn}[相対曲率と相対 Chern 指標]\label{C:def:relch}
+$E$ を $V$ にそった Clifford 加群、$\nabla^V$ を $V$ の計量接続（曲率 $R^V\in\Om^2(\mathrm{so}(V))$）、$\nabla^E$ を $\nabla^V$ に関する Clifford 接続（曲率 $F^E$）とする。
+\[
+F^{E/S}:=F^E-\rho_E(R^V),\qquad\ch(E/S;\nabla^V,\nabla^E):=\str_{E/S}\exp\Bigl(\frac{i}{2\pi}F^{E/S}\Bigr)\in\Om^{\mathrm{ev}}(M;\C)
+\]
+とおく。$\str_{E/S}$ は指数定理1 補題 3.17(c) の相対超トレースで、補題~\ref{C:lem:relch}(a) により $F^{E/S}$ は $\End_{\mathrm{Cl}}(E)$ に値をとるので意味をもつ。$\Ahat(V,\nabla^V)$ は指数定理1 定義 2.9 の形式で、$\Ahat(V)$ でその類を表す。
+\end{defn}
+
+\begin{lem}[相対 Chern 指標の性質]\label{C:lem:relch}
+\tP\ 定義~\ref{C:def:relch} の設定で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 補題~\ref{C:lem:cliffconn}(b) の局所表示で $F^{E/S}=1\otimes F^W$（$F^W$ は $\nabla^W$ の曲率）。とくに $F^{E/S}$ は $\End_{\mathrm{Cl}}(E)$ に値をとる偶数次の 2 形式で、局所的に
+\[
+\ch(E/S;\nabla^V,\nabla^E)=\ch(W^+,\nabla^W)-\ch(W^-,\nabla^W).
+\]
+\item $\ch(E/S;\nabla^V,\nabla^E)$ は閉形式で、その類 $\ch(E/S)\in H^{\mathrm{ev}}(M;\C)$ は $(\nabla^V,\nabla^E)$ のとり方によらない。
+\item 滑らかな写像 $f:M'\to M$ について $f^*V$、$f^*E$ は $f^*V$ にそった Clifford 加群で、$f^*\nabla^E$ は $f^*\nabla^V$ に関する Clifford 接続、$\ch(f^*E/S;f^*\nabla^V,f^*\nabla^E)=f^*\ch(E/S;\nabla^V,\nabla^E)$。
+\item $V=TM$（$M$ は向きづけられた Riemann 多様体）、$\nabla^V$ が Levi-Civita 接続で $\nabla^E$ が計量と両立するとき、$\ch(E/S;\nabla^V,\nabla^E)$ は指数定理1 定義 3.21 の $\ch(E/S)$ そのものである。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\nabla^E=\nabla^{S_0}\otimes1+1\otimes\nabla^W$、$\nabla^{S_0}:=\dd+\rho(\omega)$ と書くと $F^E=F^{S_0}\otimes1+1\otimes F^W$。指数定理1 命題 3.11(b) により $\rho$ は Lie 環の準同型なので $F^{S_0}=\dd\rho(\omega)+\rho(\omega)\wedge\rho(\omega)=\rho(\dd\omega+\omega\wedge\omega)=\rho(R^V)$（$R^V$ は枠で $\dd\omega+\omega\wedge\omega$）、したがって $F^{S_0}\otimes1=\rho_E(R^V)$ で $F^{E/S}=1\otimes F^W$。$\nabla^W$ は $W^\pm$ を保つので $F^W$ はブロック対角で、同 補題 3.17(c) により $\str_{E/S}\exp(\frac{i}{2\pi}1\otimes F^W)=\str_W\exp(\frac i{2\pi}F^W)=\ch(W^+,\nabla^W)-\ch(W^-,\nabla^W)$。
+
+(b) 閉であることは局所的な性質なので (a) と Chern 形式が閉であること（指数定理1 命題 2.6）から従う。$(\nabla^V_0,\nabla^E_0)$、$(\nabla^V_1,\nabla^E_1)$ を二つの組とし、$\tilde M:=M\times\R$、$\mathrm{p}:\tilde M\to M$ の上で $\tilde\nabla^V:=(1-t)\mathrm{p}^*\nabla^V_0+t\,\mathrm{p}^*\nabla^V_1$、$\tilde\nabla^E:=(1-t)\mathrm{p}^*\nabla^E_0+t\,\mathrm{p}^*\nabla^E_1$ とおく（$t$ は $\R$ の座標）。$\tilde\nabla^V$ は計量接続、$\tilde\nabla^E$ は $\mathrm p^*E^\pm$ を保ち、$X\in TM$ の方向では Clifford の条件の凸結合、$\partial_t$ の方向では $\tilde\nabla_{\partial_t}=\partial_t$ なので条件は自明に成り立つ。よって $\tilde\omega:=\ch(\mathrm p^*E/S;\tilde\nabla^V,\tilde\nabla^E)$ は $\tilde M$ 上の閉形式で、$i_t:M\to\tilde M$、$x\mapsto(x,t)$ について (c) により $i_t^*\tilde\omega=\ch(E/S;\nabla^V_t,\nabla^E_t)$（$t=0,1$）。$i_0\simeq i_1$ なので基礎1 定理 5.5（ホモトピー不変性）により類は等しい。
+
+(c) 引き戻した接続の曲率は曲率の引き戻しで、定義の各項が引き戻しと可換である。
+
+(d) 定義がそのまま一致する（指数定理1 命題 3.20 の $R^E=\rho_E(R)$）。
+\end{proof}
+
+\paragraph{両立する複素構造の束.}
+$\R^{2l}$（標準的な内積と向き）について、$J\in\mathrm{so}(2l)$、$J^2=-1$ が\emph{向きと両立する}とは、$(e_1,Je_1,\dots,e_l,Je_l)$ が正の向きとなる $h_J$ 正規直交基底 $(e_k)$ があることをいい、
+\[
+\Gamma_l:=\{J\in\mathrm{so}(2l):J^2=-1,\ J\text{ は向きと両立する}\}
+\]
+とおく。ここで $J$ は直交行列で $(\R^{2l},J)$ は複素ベクトル空間、$h_J(v,w):=\langle v,w\rangle+i\langle v,Jw\rangle$ は Hermite 内積（第 1 成分で複素線形）である。$h_J$ 正規直交基底 $(e_k)$ に対し $(e_1,Je_1,\dots,e_l,Je_l)$ は実の正規直交基底で、二つの $h_J$ 正規直交基底は $U(l)$ の元で移り合い $U(l)$ は連結なので、条件は基底のとり方によらない。$(\R^{2l},J)$ の複素構造の向き（指数定理1 命題 3.9(c) で使った向き）が与えられた向きに等しい、という条件である。
+
+\begin{lem}[両立する複素構造の束]\label{C:lem:Jbundle}
+\tP\ 
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Gamma_l$ は $\mathrm{so}(2l)$ の $l(l-1)$ 次元のコンパクトな部分多様体で、$J\in\Gamma_l$ での接空間は $\mathfrak m_J:=\{A\in\mathrm{so}(2l):AJ=-JA\}$、$\mathfrak m_J\ni A\mapsto JA$ は $\mathfrak m_J$ の複素構造である。
+\item $\cJ(V):=\{(x,J):x\in M,\ J\in\mathrm{so}(V_x),\ J^2=-1,\ J\text{ は }V_x\text{ の向きと両立}\}$ は、正の向きの正規直交枠による局所自明化で $U\times\Gamma_l$ と同一視され、$M$ 上のファイバー $\Gamma_l$ の滑らかなファイバー束 $\varrho:\cJ(V)\to M$ である。$\cJ(V)$ はコンパクトで、縦接束は (a) の複素構造で縦に向きづけられる。$\varrho^*V$ にはトートロジカルな複素構造 $J$（点 $(x,J)$ で $J$）があり、$(\varrho^*V,J)$ は向きと両立する。
+\item $\nabla^V$ を $V$ の計量接続、$\nabla:=\varrho^*\nabla^V$ とすると、$\nabla^J:=\frac12(\nabla-J\nabla J)$ は $J$ と可換な計量接続、すなわち $(\varrho^*V,J,h_J)$ のユニタリ接続である。その第 1 Chern 形式を $\theta:=c_1(\varrho^*V,J;\nabla^J)\in\Om^2(\cJ(V))$ とし、$d:=l(l-1)/2$ とおくと、$c:=\int_{\cJ(V)/M}\theta^d$ は $M$ 上の正の局所定数関数である。
+\item 引き戻し $\varrho^*:H(M;\C)\to H(\cJ(V);\C)$ は単射である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) \emph{局所的な径数づけ。}$J\in\Gamma_l$ と $A\in\mathfrak m_J$ について $e^AJ=Je^{-A}$（$AJ=-JA$ から $A^kJ=J(-A)^k$）。$J':=Je^A$ とおくと、$J'^2=Je^AJe^A=J^2e^{-A}e^A=-1$、$J'$ は直交行列の積で直交、$J'^{\mathsf T}=e^{-A}J^{\mathsf T}=-e^{-A}J=-Je^{A}=-J'$ なので $J'\in\mathrm{so}(2l)$、$J'^2=-1$。向きとの両立は $s\mapsto Je^{sA}$ にそって連続に変わる $h_{J'}$ 正規直交基底（Gram--Schmidt）で保たれるので、$J'\in\Gamma_l$。逆に $J'\in\Gamma_l$ が $J$ に近いとき $U:=-JJ'$ は 1 に近い直交行列で、$JUJ^{-1}=JJJ'J=-J'J$、$U^{-1}=U^{\mathsf T}=-J'^{\mathsf T}J^{\mathsf T}=-J'J$ なので $JUJ^{-1}=U^{-1}$。$A:=\log U$（1 の近傍での主対数）は $\mathrm{so}(2l)$ の元で、$JAJ^{-1}=\log(JUJ^{-1})=\log U^{-1}=-A$ なので $A\in\mathfrak m_J$、$Je^A=JU=J'$。よって $\mathfrak m_J$ の $0$ の小さい近傍 $O$ について、$O\ni A\mapsto Je^A$ は $\Gamma_l$ の（$\mathrm{so}(2l)$ の部分空間の位相での）$J$ の近傍の上への全単射で、逆写像は $\mathrm{so}(2l)$ の開集合上の滑らかな写像 $J'\mapsto\log(-JJ')$ の制限である。したがって $\Gamma_l$ は $\mathrm{so}(2l)$ の $\dim\mathfrak m_J$ 次元の部分多様体で、$J$ での接空間は $A\mapsto Je^A$ の $0$ での微分の像 $J\mathfrak m_J=\mathfrak m_J$（$A\in\mathfrak m_J\Rightarrow JA\in\mathfrak m_J$：$(JA)J=-J(JA)$）。
+
+\emph{次元と複素構造。}$\mathrm{so}(2l)=\mathfrak u_J\oplus\mathfrak m_J$（$\mathfrak u_J$ は $J$ と可換な元。$A=\frac12(A-JAJ)+\frac12(A+JAJ)$）で、$\mathfrak u_J$ は $(\R^{2l},J,h_J)$ の歪 Hermite 作用素の空間 $\cong\mathfrak u(l)$、次元 $l^2$。よって $\dim\mathfrak m_J=l(2l-1)-l^2=l(l-1)$。$L(A):=JA$ は $\mathfrak m_J$ を保ち $L^2=-1$。$\Gamma_l$ は有界閉集合なのでコンパクトである。
+
+(b) 正の向きの正規直交枠 $(e_i)$ をもつ開集合 $U$ の上で、$(x,J)\mapsto(x,[J]_{(e_i)})$（枠での行列）は $\cJ(V)|_U$ から $U\times\Gamma_l$ への全単射で、二つの枠の間の変換は $U\times\Gamma_l\ni(x,J_0)\mapsto(x,g(x)J_0g(x)^{-1})$（$g:U\to SO(2l)$ は滑らか）である。これは滑らかで、$\Gamma_l$ の上で $SO(2l)$ の共役は (a) の複素構造を保つ（$\mathfrak m_{gJg^{-1}}=g\mathfrak m_Jg^{-1}$、$L$ と可換）。よって $\cJ(V)$ は $\mathrm{so}(V)$ の部分多様体で、$\varrho$ はファイバー $\Gamma_l$ の滑らかなファイバー束、縦の向きが定まる。$M$ と $\Gamma_l$ がコンパクトなので $\cJ(V)$ はコンパクトである。トートロジカルな $J$ は $\varrho^*V\subset\cJ(V)\times V$ の上で滑らか。
+
+(c) $J^2=-1$ を微分すると $(\nabla J)J+J(\nabla J)=0$ である。$\nabla^J\circ J=\frac12(\nabla\circ J-J\circ\nabla\circ J^2)=\frac12(\nabla\circ J+J\circ\nabla)$、$J\circ\nabla^J=\frac12(J\circ\nabla-J^2\circ\nabla\circ J)=\frac12(J\circ\nabla+\nabla\circ J)$ なので $\nabla^J$ は $J$ と可換である。$J$ は直交なので $v\mapsto-J\nabla(Jv)$ も計量接続で（$X\langle v,w\rangle=X\langle Jv,Jw\rangle=\langle\nabla_XJv,Jw\rangle+\langle Jv,\nabla_XJw\rangle=\langle -J\nabla_XJv,w\rangle+\langle v,-J\nabla_XJw\rangle$）、計量接続の平均 $\nabla^J$ も計量接続である。$J$ と可換な計量接続は $h_J$ を保つのでユニタリ接続である。
+
+$c$ が局所定数であることは補題~\ref{C:lem:fibint}(b) による（$\dd\int\theta^d=\int\dd\theta^d=0$）。正であることを示す。$x\in M$ のファイバー $\Gamma:=\varrho^{-1}(x)$ に $\theta$ を制限する。$\Gamma$ の上で $\varrho^*V=\Gamma\times V_x$、$\nabla=\dd$（定数写像による引き戻し）なので、$\nabla^J=\frac12(\dd-J\dd J)=\dd-\frac12J\,\dd J$（$J\,\dd(Jv)=J(\dd J)v+J^2\dd v$）。曲率は
+\[
+F^J=\dd\bigl(-\tfrac12J\dd J\bigr)+\tfrac14(J\dd J)\wedge(J\dd J)=-\tfrac12\dd J\wedge\dd J+\tfrac14\dd J\wedge\dd J=-\tfrac14\dd J\wedge\dd J
+\]
+（$(J\dd J)\wedge(J\dd J)=J(\dd J)J\wedge\dd J=-J^2\dd J\wedge\dd J$）で、$A,B\in T_J\Gamma=\mathfrak m_J$ について $F^J(A,B)=-\frac14[A,B]$。$J$ と可換な $T$ の複素トレースは $\tr_\C T=\frac12(\tr_\R T-i\tr_\R(JT))$ で（複素基底 $e_k$ で $T$ の行列を $P+iQ$ と書くと $\tr_\R T=2\tr P$、$\tr_\R(JT)=-2\tr Q$）、$\tr_\R[A,B]=0$、$\tr_\R(JBA)=\tr_\R(AJB)=-\tr_\R(JAB)$ なので
+\[
+\theta(A,B)=\frac{i}{2\pi}\tr_\C F^J(A,B)=-\frac{1}{8\pi}\tr_\R(JAB).
+\]
+$A\ne0$ について $JAJ=A$ から $\theta(A,JA)=-\frac1{8\pi}\tr(JAJA)=-\frac1{8\pi}\tr(A^2)=\frac{|A|^2}{8\pi}>0$（$|A|^2=\tr(A^{\mathsf T}A)$）、また $\theta(JA,JB)=-\frac1{8\pi}\tr(-AJB)=\theta(A,B)$。したがって $g(A,B):=\theta(A,LB)$ は正定値対称な内積で（$\theta(B,LA)=\theta(LB,L^2A)=\theta(A,LB)$）、$L$ は $g$ について直交である。$g$ についての正規直交基底 $(f_1,Lf_1,\dots,f_d,Lf_d)$ を帰納的にとる（$f_1$ を単位ベクトルとすると $g(f_1,Lf_1)=-\theta(f_1,f_1)=0$ で、$\{f_1,Lf_1\}$ の直交補空間は $L$ で保たれる）。$\theta(v,w)=-g(v,Lw)$ なので $\theta(f_j,Lf_k)=\delta_{jk}$、$\theta(f_j,f_k)=\theta(Lf_j,Lf_k)=0$ で、双対基底を使って $\theta=\sum_kf^k\wedge(Lf_k)^*$、$\theta^d=d!\,f^1\wedge(Lf_1)^*\wedge\cdots\wedge f^d\wedge(Lf_d)^*$ は $L$ の複素構造の向きについて正である。よって $c(x)=\int_\Gamma\theta^d>0$（$l=1$ なら $\Gamma_1$ は 1 点、$d=0$ で $c=1$）。
+
+(d) $\alpha$ を $M$ 上の閉形式とし、$\varrho^*\alpha=\dd\beta$ とする。補題~\ref{C:lem:fibint}(c)(b) により
+\[
+c\,\alpha=\alpha\wedge\int_{\cJ(V)/M}\theta^d=\int_{\cJ(V)/M}\varrho^*\alpha\wedge\theta^d=\int_{\cJ(V)/M}\dd(\beta\wedge\theta^d)=\dd\int_{\cJ(V)/M}\beta\wedge\theta^d .
+\]
+$c$ は正の局所定数関数なので $\alpha=\dd\bigl(c^{-1}\int\beta\wedge\theta^d\bigr)$ は完全形式である。
+\end{proof}
+
+この補題は、実ベクトル束の特性類の等式を、複素ベクトル束の場合に帰着させる「分解原理」の一種である。$\cJ(V)\to M$ の各ファイバーは $SO(2l)/U(l)$ である（$l=2$ のとき $S^2$。問~\ref{pr:C_gamma}）。
+
+\paragraph{シンボルの類.}
+$E$ を $V$ にそった Clifford 加群とし、$\pi:V^*\to M$ の上の三つ組の類
+\[
+\sigma_E:=\bigl[\pi^*E^+,\ \pi^*E^-,\ i\,c(\xi^\sharp)\bigr]\in\Kc(V^*)
+\]
+を考える（$(ic(\xi^\sharp))^*ic(\xi^\sharp)=|\xi|^2$ なので零切断の外で同型）。$V^*\to M$ は $V^*_x$ の余接の向き（§\ref{C:ss:fibint}。$V_x$ の正の基底の双対基底の向きの $(-1)^{l(2l-1)}=(-1)^l$ 倍）で縦に向きづける。
+
+\begin{prop}[シンボルの類の Chern 指標]\label{C:prop:core}
+\tP\ $H^{\mathrm{ev}}(M;\C)$ で
+\[
+\int_{V^*/M}\ch_c(\sigma_E)=\Ahat(V)^{-1}\ch(E/S).
+\]
+ただし、指数定理2 命題 7.20(d) を使う。
+\end{prop}
+\begin{proof}
+\emph{第 1 段：$V$ が向きと両立する複素構造 $J$（直交、$J^2=-1$）をもつ場合。}$(V,J)$ に $h_J$ を入れ、$S_J:=\Lambda_\C(V,J)$（Fock 模型。各点で指数定理1 定義 3.5）を、$c_S(v):=\ext_v-\ext_v^*$ で $V$ にそった Clifford 加群とみる。指数定理1 命題 3.9(c) により $\Gamma=(-1)^{\deg}$、$S_J^+=\Lev(V,J)$、$S_J^-=\Lodd(V,J)$。$W:=\Hom_{\mathrm{Cl}}(S_J,E)$ は補題~\ref{C:lem:cliffconn}(a) の証明と同じく滑らかな束で、評価写像 $S_J\otimes W\to E$ は Clifford 加群の同型、$\varepsilon_E=\Gamma\otimes\varepsilon_W$、$W=W^+\oplus W^-$。
+$\ext$ は複素線形、$\ext^*$ は共役線形なので
+\[
+i\,c_S(v)=\ext_{iv}+\ext^*_{iv}=s(Jv),\qquad s(u):=\ext_u+\ext_u^*
+\]
+で、$s$ は指数定理2 定義 6.3 の Koszul 類 $\lambda_{(V,J)}=[\pi_V^*\Lev,\pi_V^*\Lodd,s(u)]$ の写像である。$\Theta:V^*\to V$、$\Theta(\xi):=J\xi^\sharp$（ファイバーを保つ線形同型で、全空間の微分同相）とおくと、$E^+=\Lev\otimes W^+\oplus\Lodd\otimes W^-$、$E^-=\Lodd\otimes W^+\oplus\Lev\otimes W^-$ のもとで $ic(\xi^\sharp)=s(\Theta\xi)\otimes1$ はブロック対角で
+\[
+\sigma_E=\bigl[\pi^*(\Lev\otimes W^+),\pi^*(\Lodd\otimes W^+),s_{\mathrm{ev}}(\Theta\xi)\otimes1\bigr]+\bigl[\pi^*(\Lodd\otimes W^-),\pi^*(\Lev\otimes W^-),s_{\mathrm{odd}}(\Theta\xi)\otimes1\bigr]
+\]
+（$s_{\mathrm{ev}},s_{\mathrm{odd}}$ は $s$ の $\Lev$、$\Lodd$ への制限）。第 1 項は $[W^+]\cdot\Theta^*\lambda_{(V,J)}$（指数定理2 命題 6.1(a)(d)）。第 2 項について：$s(u)^2=|u|^2$ なので $|u|\ge1$ で $s_{\mathrm{odd}}(u)=|u|^2s_{\mathrm{ev}}(u)^{-1}$。正値関数の族 $\phi_r(u):=(1-r)+r\max(|u|,1)^{-2}$ について $\phi_rs_{\mathrm{odd}}$ は零切断の外で同型なので、指数定理2 系 3.27(c) により第 2 項の写像を $\phi_1s_{\mathrm{odd}}$ に替えてよく、これは $|u|\ge1$ で $s_{\mathrm{ev}}^{-1}$ に等しい。同 系 3.27(c) の逆写像の規則により第 2 項は $-[W^-]\cdot\Theta^*\lambda_{(V,J)}$。よって
+\[
+\sigma_E=([W^+]-[W^-])\cdot\Theta^*\lambda_{(V,J)} .
+\]
+補題~\ref{C:lem:chcfam}(a)(b)（$g=\pi$、$f=\Theta$）により $\ch_c(\sigma_E)=\pi^*\bigl(\ch W^+-\ch W^-\bigr)\wedge\Theta^*\ch_c(\lambda_{(V,J)})$。
+
+\emph{向き。}$\sharp:V^*_x\to V_x$ は正の正規直交基底の双対基底をその基底に移し、$J$ は $V_x$ の向きを保つ（$\det_\R J=|\det_\C(i)|^2=1$）。よって $\Theta$ は $V^*_x$ の双対の向きを $V_x$ の向き、すなわち $(V,J)$ の複素構造の向き（$J$ は向きと両立）に移す。余接の向きは双対の向きの $(-1)^l$ 倍なので、補題~\ref{C:lem:fibint}(f)（向きを逆にすれば符号が変わる）により $\int_{V^*/M}\Theta^*\omega=(-1)^l\int_{V/M}\omega$（$V$ は複素向き）。射影公式（補題~\ref{C:lem:fibint}(c)）と、$\int_{V/M}$ が局所表示により指数定理2 命題 7.20 の $\pi_*$ であることから、$(V,J)$ の Chern 根 $x_1,\dots,x_l$ について
+\[
+\int_{V^*/M}\ch_c(\sigma_E)=(-1)^l\prod_{j=1}^l\frac{1-e^{x_j}}{x_j}\bigl(\ch W^+-\ch W^-\bigr)=\prod_{j=1}^l\frac{e^{x_j}-1}{x_j}\bigl(\ch W^+-\ch W^-\bigr).
+\]
+
+\emph{右辺。}補題~\ref{C:lem:relch}(b) により接続を選んで計算してよい。$\nabla^V$ として補題~\ref{C:lem:Jbundle}(c) の作り方で $J$ と可換な計量接続（ユニタリ接続）をとり、$S_J$ にその微分としての延長 $\nabla^{S}$（$\nabla^S(v_1\wedge\cdots\wedge v_k)=\sum v_1\wedge\cdots\wedge\nabla^Vv_i\wedge\cdots$）を入れる。$\nabla^S$ は次数を保ち、$\nabla^S\ext_v=\ext_v\nabla^S+\ext_{\nabla^Vv}$、$\nabla^S$ はユニタリなので随伴をとって $\ext^*_v$ についても同じ式が成り立ち、$\nabla^S$ は $\nabla^V$ に関する Clifford 接続である。$W^\pm$ に接続を入れ $\nabla^E:=\nabla^S\otimes1+1\otimes\nabla^W$ とする（評価写像で $E$ に移す）。$\nabla^S$ の曲率は $R^V$ の微分としての延長 $\mathrm d_{R^V}$ で、$R^V$ は $J$ と可換な $\mathrm{so}(V)$ 値の形式なので、指数定理1 補題 3.26（各点の線形代数で $A$ について線形なので、偶数次の形式を係数にしてよい）により $\rho(R^V)=\mathrm d_{R^V}-\frac12\tr_\C R^V$（$S_J$ 上）。よって
+\[
+F^{E/S}=\tfrac12\tr_\C R^V\otimes1+1\otimes F^W,\qquad\ch(E/S;\nabla^V,\nabla^E)=e^{c_1(V,J)/2}\bigl(\ch W^+-\ch W^-\bigr)
+\]
+（$\frac{i}{2\pi}\tr_\C R^V=c_1(V,J;\nabla^V)$、指数定理1 補題 3.17(c)）。指数定理1 命題 2.10 により形式として $\Ahat(V,\nabla^V)=\prod_j\frac{x_j/2}{\sinh(x_j/2)}$ なので
+\[
+\Ahat(V)^{-1}\ch(E/S)=\prod_j\frac{\sinh(x_j/2)}{x_j/2}e^{x_j/2}\bigl(\ch W^+-\ch W^-\bigr)=\prod_j\frac{e^{x_j}-1}{x_j}\bigl(\ch W^+-\ch W^-\bigr).
+\]
+左辺と一致する。
+
+\emph{第 2 段：一般の場合。}補題~\ref{C:lem:Jbundle} の $\varrho:\cJ:=\cJ(V)\to M$ をとる。$\cJ$ は閉多様体、$\varrho^*V$ は向きと両立する複素構造をもち、$\varrho^*E$ は $\varrho^*V$ にそった Clifford 加群である。$\tilde\varrho:\varrho^*V^*\to V^*$ は滑らかな固有写像で、$\tilde\varrho^*\sigma_E=\sigma_{\varrho^*E}$、$\varrho^*V^*$ の余接の向きは $V^*$ のものの引き戻しである。補題~\ref{C:lem:fibint}(d)、補題~\ref{C:lem:chcfam}(a)、第 1 段、補題~\ref{C:lem:relch}(c) と $\Ahat$ の自然性により
+\[
+\varrho^*\int_{V^*/M}\ch_c(\sigma_E)=\int_{\varrho^*V^*/\cJ}\ch_c(\sigma_{\varrho^*E})=\Ahat(\varrho^*V)^{-1}\ch(\varrho^*E/S)=\varrho^*\bigl(\Ahat(V)^{-1}\ch(E/S)\bigr).
+\]
+補題~\ref{C:lem:Jbundle}(d) により $\varrho^*$ は単射なので主張を得る。
+\end{proof}
+
+\begin{cor}[Dirac 型の族の指数定理]\label{C:cor:dirac}
+\tP\ $\pi:Z\to B$ を閉多様体 $B$ 上の滑らかなファイバー束で $n=2l$、$T_vZ$ は向きと縦の計量をもつとし、$E$ を $T_vZ$ にそった Clifford 加群、$D^+$ を Dirac 型の族とする（定義~\ref{C:def:vcliff}）。$T_vZ$ の計量接続 $\nabla^{T_vZ}$ と、それに関する Clifford 接続 $\nabla^E$ をとると、$H^{\mathrm{ev}}(B;\C)$ で
+\[
+\ch\Ind D^+=\int_{Z/B}\Ahat(T_vZ,\nabla^{T_vZ})\,\ch(E/S;\nabla^{T_vZ},\nabla^E)
+\]
+（右辺の類は接続のとり方によらず、左辺は実の類である）。$B$ が 1 点なら、指数定理1 定理 4.1 の $\ind D^+=\int_X\Ahat(X)\ch(E/S)$ である。ただし、指数定理2 命題 7.20(d) を使う。
+\end{cor}
+\begin{proof}
+$[\sigma_{D^+}]=[\pi^*E^+,\pi^*E^-,\ell|\xi|^{-1}ic(\xi^\sharp)]$ で、族 $((1-r)\ell|\xi|^{-1}+r)\,ic(\xi^\sharp)$ は零切断の外で同型なので、指数定理2 系 3.27(c) により $[\sigma_{D^+}]=\sigma_E$（$V:=T_vZ$、$M:=Z$。$V^*=T^*_vZ$）。定理~\ref{C:thm:coh}（$n$ は偶数）、補題~\ref{C:lem:Tvsplit}、命題~\ref{C:prop:core} により
+\[
+\ch\Ind D^+=\int_{Z/B}\Bigl(\int_{T^*_vZ/Z}\ch_c(\sigma_E)\Bigr)\Td(V\otimes\C)=\int_{Z/B}\Ahat(V)^{-1}\ch(E/S)\Td(V\otimes\C).
+\]
+計量接続 $\nabla^V$ について、$\Td(V\otimes\C)$ と $\Ahat(V)^2$ はどちらも $\mathrm{so}(2l)$ 上の $SO(2l)$ 不変なべき級数で曲率から作られ、ブロック対角 $\mathrm{blk}(a)$ では $V\otimes\C$ の Chern 根が $\pm y_j$ なので
+\[
+\prod_j\frac{y_j}{1-e^{-y_j}}\cdot\frac{-y_j}{1-e^{y_j}}=\prod_j\frac{y_j^2}{(e^{y_j/2}-e^{-y_j/2})^2}=\prod_j\Bigl(\frac{y_j/2}{\sinh(y_j/2)}\Bigr)^2 .
+\]
+指数定理1 系 2.5 により $\Td(V\otimes\C,\nabla^V)=\Ahat(V,\nabla^V)^2$（形式として）。よって被積分形式は $\Ahat(V)\ch(E/S)$ の類を表し、$\int_{Z/B}$ は完全形式を完全形式に移す（補題~\ref{C:lem:fibint}(b)）。$B$ が 1 点の場合は補題~\ref{C:lem:relch}(d) と、$\ind=\ch$ の $0$ 次の成分（定理~\ref{A:thm:famind}(f)）による。
+\end{proof}
+
+系~\ref{C:cor:dirac} で $B$ を 1 点にしたものは、指数定理1 定理 4.1（熱核による証明）の K 理論による別証明である（指数定理4 例 6.15 で【文献】として残した特性類の計算は、命題~\ref{C:prop:core} で行った）。§6・§7 で証明する Bismut の局所族指数定理（定理~\ref{A:thm:bismut}）は、系~\ref{C:cor:dirac} の右辺を微分形式のレベルで超接続の Chern 指標の極限として実現し、(a) の類の同定はこの系から従う。§6 では水平分布から作る $T_vZ$ の計量接続を使うが、系~\ref{C:cor:dirac} の右辺の類は接続のとり方によらないので、そのまま使える。
+
+\Needspace*{12\baselineskip}
+\subsection{正則な族と Grothendieck--Riemann--Roch}\label{C:ss:GRR}
+
+\begin{defn}[正則な族]\label{C:def:holfam}
+$\pi:Z\to B$ を閉多様体 $B$ 上の滑らかなファイバー束で $n=2m$（$m\ge1$）とする。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item $Z$ の\emph{族の正則座標}とは、開集合 $O\subset Z$ と滑らかな $w=(w^1,\dots,w^m):O\to\C^m$ で、$(\pi,w):O\to B\times\C^m$ が開集合の上への微分同相となるものをいう。族の正則座標で $Z$ が覆われ、二つの族の正則座標の変換 $(b,w)\mapsto(b,w'(b,w))$ が各 $b$ について $w$ の正則関数であるとき、$Z\to B$ を\emph{正則な族}という。各ファイバー $Z_b$ は複素 $m$ 次元のコンパクト複素多様体で、$T_vZ$ には滑らかな複素構造 $J$ が入る。$T^{1,0}_vZ:=(T_vZ,J)$ を複素ベクトル束とみたものとし、$T_vZ$ を複素構造の向きで向きづける。
+\item 正則な族の上の\emph{縦に正則なベクトル束}とは、滑らかな複素ベクトル束 $V\to Z$ と、族の正則座標の定義域の上の局所枠の族で、変換行列が各ファイバーの上で正則なものの組をいう。各 $V|_{Z_b}$ は正則ベクトル束である。
+\item $\Lambda^{0,q}_v:=\Lambda^q(T^{0,1}_vZ)^*$ とする（$T^{0,1}_vZ\subset T_vZ\otimes\C$ は $J$ の $-i$ 固有空間）。実の $\xi\in T^*_vZ$ を $\xi=\xi^{1,0}+\xi^{0,1}$ と分ける。縦の $\dbar$ 作用素 $\dbar_V:\Gamma(\Lambda^{0,q}_v\otimes V)\to\Gamma(\Lambda^{0,q+1}_v\otimes V)$ を、局所枠 $(s_\alpha)$ について $\dbar_V(\sum_\alpha f_\alpha s_\alpha):=\sum_\alpha\dbar_wf_\alpha\otimes s_\alpha$（$\dbar_w$ は族の正則座標で $\dd\bar w^j$ と $\partial/\partial\bar w^j$ による微分。変換行列が $w$ について正則なので枠によらない）で定める。$J$ 不変な滑らかな縦の計量 $g_v$ と $V$ の Hermite 計量 $h$ をとり、各ファイバーで $\dbar_V$ の形式的随伴 $\dbar_V^*$ をとって
+\[
+D=\dbar_V+\dbar_V^*:\Gamma(\Lambda^{0,\mathrm{ev}}_v\otimes V)\to\Gamma(\Lambda^{0,\mathrm{odd}}_v\otimes V)
+\]
+とおく。
+\end{enumerate}
+\end{defn}
+
+$D$ と、各 $q$ の Laplace 作用素 $\square^q:=\dbar_V\dbar_V^*+\dbar_V^*\dbar_V$ は、族の正則座標（族のチャート）で係数が $(b,x)$ について滑らかな縦の微分作用素で、各ファイバーで楕円型（基礎4 定理 6.11 と命題 3.16）なので、命題~\ref{A:prop:famL2}(c) により §2 の意味の楕円型の族である。例：(i) $Z=B\times X$（$X$ はコンパクト複素多様体）で $V=\pr_B^*L\otimes\pr_X^*V_0$（問~\ref{pr:C_product}）。(ii) $E\to B$ を階数 $r$ の滑らかな複素ベクトル束として、射影束 $Z=P(E)$（ファイバーは $P(E_b)\cong\CP^{r-1}$。$E$ の局所枠から族の正則座標が得られ、変換は $GL_r(\C)$ の射影変換で正則）。(iii) トーラスの族（問~\ref{pr:C_torus}）。複素多様体の間の固有な正則沈め込みは正則な族であるが、その証明には Ehresmann の定理の正則版が要る（\tC\ 小平邦彦『複素多様体論』第2章）。この巻では使わない。
+
+$\Ind D\in K(B)$ を $\Ind(\dbar_V+\dbar_V^*)$ と書く。
+
+\begin{thm}[Grothendieck--Riemann--Roch（de Rham 形）]\label{C:thm:GRR}
+\tP\ 定義~\ref{C:def:holfam} の設定で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $H^{\mathrm{ev}}(B;\R)$ で
+\[
+\ch\Ind(\dbar_V+\dbar_V^*)=\int_{Z/B}\ch(V)\,\Td(T^{1,0}_vZ).
+\]
+\item $\dim H^q(Z_b;V)$（$V|_{Z_b}$ の層係数コホモロジー。基礎3 定理 5.10 により Dolbeault コホモロジー）がすべての $q$ について $b$ によらなければ、$\mathcal H^q:=\Ker\square^q$ は $H^q(Z_b;V)$ をファイバーとするベクトル束で（これを $R^q\pi_*V$ と書く）、
+\[
+\Ind(\dbar_V+\dbar_V^*)=\sum_q(-1)^q[R^q\pi_*V]\in K(B).
+\]
+\item $\Ind(\dbar_V+\dbar_V^*)$ と、(b) の仮定のもとでの $[R^q\pi_*V]\in K(B)$ は、計量 $g_v$、$h$ のとり方によらない。
+\end{enumerate}
+したがって (b) の仮定のもとで $\sum_q(-1)^q\ch(R^q\pi_*V)=\int_{Z/B}\ch(V)\Td(T^{1,0}_vZ)$。ただし、定理~\ref{C:thm:coh} を通じて指数定理2 命題 7.20(d) を使う。
+\end{thm}
+
+\begin{proof}
+(a) \emph{第 1 段：シンボル。}指数定理4 命題 6.13 の証明の第 1 段は各点の計算なので、そのまま
+\[
+\sigma_1(D)(\xi)=s(\kappa\xi)\otimes1,\qquad\kappa\xi:=i\xi^{0,1}\in\mathcal E:=\Lambda^{0,1}_v,\qquad s(u)=\ext_u+\iota_u
+\]
+を与え（基礎4 例 3.12）、$\kappa:T^*_vZ\to\mathcal E$ はファイバーを保つ実線形な同型、全空間の微分同相である。$\Lambda^{0,q}_v=\Lambda^q\mathcal E$ で、同じ証明により $[\sigma_D]=[V]\cdot\kappa^*\lambda_{\mathcal E}$（$[V]\in K(Z)$ は $\pi:T^*_vZ\to Z$ で作用する）。補題~\ref{C:lem:chcfam} により $\ch_c[\sigma_D]=\pi^*\ch(V)\wedge\kappa^*\ch_c(\lambda_{\mathcal E})$。
+
+\emph{第 2 段：向き。}$\mathcal E\to B$ を「$Z_b$ の複素向き、続いて $\mathcal E_z$ の複素向き」で縦に向きづける（補題~\ref{C:lem:fibint}(e) の合成の向き）。指数定理4 命題 6.13 の証明の第 3 段の計算は、各ファイバー $Z_b$ の正則座標での各点の線形代数なので、$\kappa$ は $T^*Z_b$ の標準的な向きを $\mathcal E|_{Z_b}$ の上の向きの $(-1)^m$ 倍に移す。補題~\ref{C:lem:fibint}(f) により $\int_{T^*_vZ/B}\kappa^*\omega=(-1)^m\int_{\mathcal E/B}\omega$。
+
+\emph{第 3 段：計算。}$n=2m$ は偶数なので、定理~\ref{C:thm:coh}、第 1〜2 段、補題~\ref{C:lem:fibint}(e)(c) と指数定理2 命題 7.20(d)（$\int_{\mathcal E/Z}$ は局所表示により同命題の $\pi_*$）により、$\tau:=\ch(V)\Td(T_vZ\otimes\C)$（偶数次の閉形式）とおくと
+\begin{align*}
+\ch\Ind D&=\int_{T^*_vZ/B}\kappa^*\bigl(\ch_c(\lambda_{\mathcal E})\wedge\pi_{\mathcal E}^*\tau\bigr)=(-1)^m\int_{Z/B}\Bigl(\int_{\mathcal E/Z}\ch_c(\lambda_{\mathcal E})\Bigr)\tau\\
+&=\int_{Z/B}e^{c_1(\mathcal E)}\Td(\mathcal E)^{-1}\ch(V)\Td(T_vZ\otimes\C).
+\end{align*}
+$\mathcal E\cong T^{1,0}_vZ$（複素線形。指数定理1 命題 3.27(a) の各点の線形代数）、$T_vZ\otimes\C=T^{1,0}_v\oplus T^{0,1}_v$、$T^{0,1}_v=\overline{T^{1,0}_v}$ なので、指数定理4 命題 6.13 の証明の第 4 段と同じく、$T^{1,0}_vZ$ の Chern 根 $x_j$ で
+\[
+e^{c_1(\mathcal E)}\Td(\mathcal E)^{-1}\Td(T_vZ\otimes\C)=\prod_j\frac{-x_je^{x_j}}{1-e^{x_j}}=\Td(T^{1,0}_vZ)
+\]
+（$Z$ の上の類として）。$\int_{Z/B}$ は完全形式を完全形式に移すので (a) を得る。
+
+(b) 基礎4 定理 6.7（Dolbeault コホモロジーの Hodge の定理。$Z_b$ の Hermite 計量 $g_v|_{Z_b}$ と $h$ で）と基礎3 定理 5.10 により $\dim\Ker\square^q_b=\dim H^q(Z_b;V)$ は一定で、系~\ref{A:cor:kercoker}（$P=\square^q$）により $\mathcal H^q$ はベクトル束である（どの $\mathcal H^s$ の位相でも同じ）。基礎4 定理 6.11 により $\Ker D_b=\bigoplus_{q\text{ 偶}}\mathcal H^q_b$、$\Ker D_b^*=\bigoplus_{q\text{ 奇}}\mathcal H^q_b$（$D_b^*=\dbar_V+\dbar_V^*$ の奇数次の部分）で、とくに $\dim\Ker D_b$ は一定である。$\Ker D$ と $\bigoplus_{q\text{ 偶}}\mathcal H^q$ は $\mathcal H^s(Z/B;\Lambda^{0,\mathrm{ev}}_v\otimes V)=\bigoplus_{q\text{ 偶}}\mathcal H^s(Z/B;\Lambda^{0,q}_v\otimes V)$ の同じ部分集合で、どちらも部分空間の位相をもつので同じベクトル束である。$\Ker D^*$ も同様。系~\ref{A:cor:kercoker} により
+\[
+\Ind D=[\Ker D]-[\Ker D^*]=\sum_{q\text{ 偶}}[\mathcal H^q]-\sum_{q\text{ 奇}}[\mathcal H^q].
+\]
+
+(c) 計量の二つの組 $(g_0,h_0)$、$(g_1,h_1)$ について $g_t:=(1-t)g_0+tg_1$、$h_t:=(1-t)h_0+th_1$ は $J$ 不変な計量と Hermite 計量で、$Z\times[0,1]\to B\times[0,1]$ の上の族 $\tilde D=(D_{(b,t)})$ は $B\times[0,1]$（コンパクト Hausdorff）上の楕円型の連続族である（$t$ についても係数が滑らか）。命題~\ref{A:prop:Ind}(a) により $\Ind D_{(\cdot,0)}=\Ind D_{(\cdot,1)}$。(b) の仮定のもとでは、$\tilde{\mathcal H}^q:=\Ker\tilde\square^q$ も $B\times[0,1]$ 上のベクトル束で（系~\ref{A:cor:kercoker}）、$i_t:B\to B\times[0,1]$ について $i_t^*\tilde{\mathcal H}^q$ は $g_t,h_t$ で作った $\mathcal H^q$ である（同じ部分集合で同じ位相。命題~\ref{A:prop:Ind}(b) の証明と同じ）。指数定理2 命題 3.3(c) により $[i_0^*\tilde{\mathcal H}^q]=[i_1^*\tilde{\mathcal H}^q]$。
+
+最後の主張は (a)(b) と $\ch$ の加法性。
+\end{proof}
+
+\begin{rem}[第4巻との関係]\label{C:rem:GRRpt}
+$B$ が 1 点なら (b) の仮定は自明にみたされ、(a)(b) は $\chi(X,V)=\sum_q(-1)^q\dim H^q(X;V)=\int_X\ch(V)\Td(T^{1,0}X)$、すなわち指数定理4 命題 6.13（Hirzebruch--Riemann--Roch）である。証明も同命題の証明をそのまま族にしたもので、Kähler 条件は使わない。Grothendieck の定理は代数多様体の固有射 $f:Z\to B$ と連接層について $\ch(f_!\mathcal F)\Td(B)=f_*(\ch(\mathcal F)\Td(Z))$ を主張する（\tC\ Borel--Serre「Le théorème de Riemann--Roch」）。滑らかな沈め込みでは $\Td(Z)=\pi^*\Td(B)\Td(T^{1,0}_vZ)$ なので、射影公式によりこれは (a)(b) の形になる。(b) の仮定が成り立たないときも、$\Ind(\dbar_V+\dbar_V^*)$ は $\sum_q(-1)^q[R^q\pi_*V]$ の「K 理論での代わり」で、(a) はいつも成り立つ。
+\end{rem}
+
+\begin{ex}[$\CP^1$ 束]\label{C:ex:cp1}
+$E\to B$ を階数 2 の滑らかな複素ベクトル束（Hermite 計量つき）、$Z:=P(E)$、$S\subset\pi^*E$ をトートロジカルな直線束（点 $L\in P(E_b)$ で $L$ 自身）、$H:=S^*$、$x:=c_1(H)\in H^2(Z)$ とし、$k\ge0$ について $V:=H^k$ とする。$H$ は縦に正則で（$E$ の局所枠による $P(E)|_U\cong U\times\CP^1$ で、$H$ は $\mathcal O(1)$ の引き戻し）、各ファイバーで $H|_{Z_b}=\mathcal O(1)$ である。
+
+\emph{左辺。}基礎4 例 6.17 により $H^0(P(E_b);\mathcal O(k))$ は $E_b$ 上の $k$ 次の斉次多項式の空間 $\Sym^kE_b^*$（多項式 $p$ に、点 $L$ で $e^{\otimes k}\mapsto p(e)$ となる切断を対応させる）で、$H^1=0$。$E$ の局所枠で単項式に対応する切断は $Z$ 上の滑らかな切断なので、$\Sym^kE^*\to\mathcal H^0$ は連続な準同型で、各点で同型（$\mathcal H^0_b$ は正則切断の空間）、指数定理2 補題 2.3(b) により束の同型である。定理~\ref{C:thm:GRR}(b) により $\Ind(\dbar_V+\dbar_V^*)=[\Sym^kE^*]$。
+
+\emph{右辺。}$Q:=\pi^*E/S$ とすると、$T_LP(E_b)\cong\Hom(L,E_b/L)$（$L$ の補空間 $L'$ について $\Hom(L,L')\ni\phi\mapsto$ グラフ $\{v+\phi v\}$ が正則座標で、その $0$ での微分）から $T^{1,0}_vZ\cong\Hom(S,Q)=H\otimes Q$。$\pi^*E\cong S\oplus Q$（計量による分裂）と指数定理1 命題 2.8 により $c(\pi^*E)=(1-x)(1+c_1(Q))$、すなわち $c_1(Q)=c_1(E)+x$、$c_2(E)=-x(c_1(E)+x)$：
+\[
+x^2+c_1(E)\,x+c_2(E)=0,\qquad c_1(T^{1,0}_vZ)=2x+c_1(E).
+\]
+ファイバーの上で $x$ は $c_1(\mathcal O(1))$ なので $\int_{Z/B}x=1$（指数定理2 例 7.3 の $\int c_1(\mathcal O(-1))=-1$）、$\int_{Z/B}1=0$。$H(B)$ 係数の多項式 $f$ について、関係式で $f(x)=\pi^*\alpha+\pi^*\beta\,x$ と書くと、射影公式により $\int_{Z/B}f(x)=\beta$。$E$ の形式的な Chern 根を $a,b$（$c_1=a+b$、$c_2=ab$）とすると関係式は $(x+a)(x+b)=0$ なので、$\beta=\frac{f(-a)-f(-b)}{b-a}$（$a,b$ について対称なので $c_1(E),c_2(E)$ の式）。$f(x)=e^{kx}\Td(2x+a+b)$、$u:=b-a$、$\Td(y)=\frac{y}{1-e^{-y}}$ とすると、$\Td(-u)=\frac{ue^{-u}}{1-e^{-u}}$ から
+\begin{align*}
+\int_{Z/B}\ch(H^k)\Td(T^{1,0}_vZ)&=\frac{e^{-ka}\Td(u)-e^{-kb}\Td(-u)}{u}=e^{-ka}\,\frac{1-e^{-(k+1)u}}{1-e^{-u}}\\
+&=\sum_{i=0}^ke^{-(k-i)a-ib}=\ch(\Sym^kE^*).
+\end{align*}
+定理~\ref{C:thm:GRR} の両辺が一致する。$k=0$ では $\int_{Z/B}\Td(T^{1,0}_vZ)=1$、すなわち各ファイバーの $\chi(\CP^1,\mathcal O)=1$ が $B$ 上の等式に持ち上がる。この計算は \texttt{check\_C.py} で $k\le3$ について検算した。
+\end{ex}
+
+\subsection*{§5 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\int_{M/N}$ は「底空間が先、ファイバーが後」の規約で、局所表示は $\sum_I(\int a_{I,\mathrm{full}}\dd w)\dd u^I$。$\int_{M/N}\dd\omega=\dd\int_{M/N}\omega$ に符号はつかない。ファイバーを先に書く規約では $\dd$ との交換に $(-1)^k$ がつき、射影公式の形も変わる。第4巻・指数定理2 ではファイバーの次元が偶数だったので区別が要らなかった。
+\item $T^*_vZ\to B$ の向きはファイバー $T^*Z_b$ の標準的な向きで、$Z_b$ の向きを使わない。$T_vZ$ が向きづけられているときに $\int_{T^*_vZ/B}=\int_{Z/B}\int_{T^*_vZ/Z}$ と分けるには、$T^*_zZ_b$ に双対の向きの $(-1)^{n(n-1)/2}$ 倍（余接の向き）を入れる（補題~\ref{C:lem:Tvsplit}）。この符号は命題~\ref{C:prop:core} で $(-1)^l$ として現れ、$\prod(1-e^{x})/x$ の符号を $\prod(e^x-1)/x$ に変える。
+\item 定理~\ref{C:thm:coh} は実係数の de Rham コホモロジーでの等式である。$\Ind P\in K(B)$ のねじれ部分は $\ch$ では見えない（問~\ref{pr:C_odd} の消滅も $\ch$ についての主張である）。
+\item 相対 Chern 指標 $\ch(E/S)$ は、$T_vZ$ の計量接続と、それに関する Clifford 接続の組で作る。接続の組を替えても類は変わらない（補題~\ref{C:lem:relch}）が、$\nabla^E$ だけを替えて $\nabla^{T_vZ}$ を替えないと Clifford の条件が崩れる。
+\item $\cJ(V)$ への引き戻しは、$V$ に複素構造がない場合を複素構造がある場合に帰着させる。単射性は、ファイバーにそった積分が正の定数になる形式 $\theta^d$ があること（補題~\ref{C:lem:Jbundle}(c)）による。分解原理と同じく、コホモロジーで等式を示すときにだけ使える。
+\item Grothendieck--Riemann--Roch の $\Td(T^{1,0}_vZ)$ は縦接束の Todd 類で、$Z$ の Todd 類ではない。(a) は層係数コホモロジーの次元が一定でなくても成り立つが、そのときの左辺は個々の $R^q\pi_*V$ ではなく指数束の Chern 指標である（トーラスの族、問~\ref{pr:C_torus}）。
+\end{itemize}
+
+\subsection*{§5 の問題}
+\begin{probl}{★基本}{C_odd}
+$\pi:Z\to B$ を閉多様体 $B$ 上の滑らかなファイバー束で $n$ は奇数、$P$ を $k$ 階の楕円型の\emph{微分}作用素の族（係数は族のチャートで滑らか）とする。$\alpha:T^*_vZ\to T^*_vZ$、$\xi\mapsto-\xi$ とする。
+(a) $\alpha^*[\sigma_P]=[\sigma_P]$ を示せ（指数定理4 例 6.11）。
+(b) $\alpha$ が各ファイバー $T^*Z_b$ の標準的な向きを逆にすることを使って、定理~\ref{C:thm:coh} から $\ch\Ind P=0\in H^{\mathrm{ev}}(B;\R)$ を導け。
+\end{probl}
+
+\begin{probl}{★標準}{C_torus}
+例~\ref{A:ex:torus} の記号で、$X=\C/(\Z+i\Z)$、$B=\R^2/\Z^2$、$b=(s,t)$、$z=x+iy$ とする。$\R^2\times X\times\C$ を $(b,z,c)\sim(b+(m,n),z,e_{-m,-n}(z)c)$ で割った直線束を $\mathcal P\to Z:=B\times X$ とする（その切断は $u(b+(m,n),z)=e_{-m,-n}(z)u(b,z)$ をみたす関数 $u$）。
+(a) $u\mapsto\dbar_bu$ が $\mathcal P$ の切断に作用する族を定めること、局所枠 $f_b(z):=e^{2\pi(tx-sy)}$（$b$ の持ち上げを固定する）が $\dbar_bf_b=0$ をみたし、持ち上げを替えたときの変換が $z$ について正則であることを示し、$\mathcal P$ が縦に正則で $\dbar_{\mathcal P}$ が例~\ref{A:ex:torus} の族であることを確かめよ。
+(b) 接続 $\nabla:=\dd+2\pi i(s\,\dd x+t\,\dd y)$ が $\mathcal P$ の接続を定めることを示し、定理~\ref{C:thm:GRR}(a) で $\ch\Ind\dbar_{\mathcal P}=-\dd s\wedge\dd t$ を計算せよ（$X$ は $\dd x\wedge\dd y$、$B$ は $\dd s\wedge\dd t$ で向きづける）。
+(c) 安定化 $\iota_b(c):=c\,\chi(b)e_{00}$（$\chi$ は $0\in B$ の小さい円板に台をもち $0$ で $1$。円板の上では持ち上げを $(-\frac12,\frac12)^2$ にとる）について $\Ind\dbar_{\mathcal P}=[K]-[\C]$ となる直線束 $K$ を求め、$\int_Bc_1(K)=-1$ を直接確かめよ。基礎4 例 6.15 の、核の跳びとの関係を述べよ。
+\end{probl}
+
+\begin{probl}{標準}{C_product}
+$X$ を複素 $m$ 次元のコンパクト複素多様体、$V_0\to X$ を正則ベクトル束、$L\to B$ を複素ベクトル束とし、$Z:=B\times X$、$V:=\pr_B^*L\otimes\pr_X^*V_0$ とする。$\Ind(\dbar_V+\dbar_V^*)=\chi(X,V_0)[L]$ を直接示し、定理~\ref{C:thm:GRR}(a) の右辺も $\chi(X,V_0)\ch(L)$ に等しいことを、補題~\ref{C:lem:fibint} と指数定理4 命題 6.13 から確かめよ。
+\end{probl}
+
+\begin{probl}{発展}{C_gamma}
+$l=2$ とし、$\R^4$ を四元数 $\mathbb H$（正の基底 $1,\mathbf i,\mathbf j,\mathbf k$）と同一視する。$L_q$、$R_q$ を $q$ の左・右からの掛け算とする。
+(a) $\mathrm{so}(4)=\{L_u+R_v:u,v\in\operatorname{Im}\mathbb H\}$（直和）を示し、$\Gamma_2=\{L_q:q\in\operatorname{Im}\mathbb H,\ |q|=1\}\cong S^2$ を示せ。
+(b) $T_{L_q}\Gamma_2=\{L_u:u\perp q,\ u\in\operatorname{Im}\mathbb H\}$ で、$\theta(L_u,L_{qu})=|u|^2/2\pi$ を示し、補題~\ref{C:lem:Jbundle}(c) の定数が $c=\int_{\Gamma_2}\theta=2$ であることを確かめよ。
+\end{probl}
