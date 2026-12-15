@@ -1,0 +1,783 @@
+%==================================================
+% 指数定理 第6巻　担当 A：§1〜§2
+%==================================================
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主定理と証明の地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 境界のあるコンパクト多様体の上では、Dirac 型作用素 $D^+$ は境界条件なしでは無限次元の核をもつ。境界値を部分束に制限する局所的な境界条件では、核か余核のどちらかが無限次元のまま残ることがある（例~\ref{A:ex:disc}）。
+\item Atiyah--Patodi--Singer は、境界の近くで $D^+=\sigma(\partial_u+A)$ と書いたときの境界作用素 $A$ のスペクトル射影 $P_{\ge0}$ を使う大域的な境界条件 $P_{\ge0}(f|_Y)=0$ を課した。このとき $D^+$ は Fredholm で、指数は $\int_X\Ahat(X)\ch(E/S)-\frac{h+\eta_A(0)}2$ に等しい（定理~\ref{A:thm:main}）。右辺の積分は局所的な量だが整数とは限らず、そのずれをスペクトルの非対称性 $\eta_A(0)$ が補う。
+\item 証明は、§2 の境界作用素と半円柱の解析、§3 の Fredholm 性と円柱端の $L^2$ 解、§4 の $\eta$ 関数の正則性、§5 の熱核の構成とその $t\to0$ の極限からなる。§6・§7 は変分公式・スペクトル流と応用である（図~\ref{A:fig:map}）。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{閉多様体の指数定理と境界の困難}\label{A:ss:closed}
+指数定理1 では、$n=2m$ 次元の向きづけられた閉 Riemann 多様体 $M$ の上の Clifford 加群 $E=E^+\oplus E^-$（指数定理1 定義 3.15）と Clifford 接続 $\nabla^E$ について、Dirac 型作用素 ${D^+:\Gam(E^+)\to\Gam(E^-)}$ の指数を
+\[
+\ind D^+=\int_M\bigl[\Ahat(M)\ch(E/S)\bigr]_{(n)}
+\]
+と表した（指数定理1 定理 4.1）。$\Ahat(M)$ は Levi-Civita 接続の曲率で書いた $\Ahat$ 形式（指数定理1 定義 2.9）、$\ch(E/S)$ は相対 Chern 指標（指数定理1 定義 3.21）、$[\ \cdot\ ]_{(n)}$ は $n$ 次の部分である。証明は二つの事実からなっていた。McKean--Singer の公式（指数定理1 定理 5.26）
+\[
+\ind D^+=\int_M\str k_t(x,x)\,\vol_g(x)\qquad(\text{すべての }t>0)
+\]
+（$k_t$ は $D^2$ の熱核）と、局所指数定理（指数定理1 定理 6.1）：$t\to0$ で $\str k_t(x,x)\vol_g\to[\Ahat(M)\ch(E/S)]_{(n)}(x)$ が各点で一様に成り立つこと、である。
+
+$M$ に境界がある場合を考える。McKean--Singer の公式は、$D^-D^+$ と $D^+D^-$ の 0 でない固有値が重複度込みで一致することから出ていた。そのためには、$D^\pm$ に何らかの境界条件をつけて、$D^-$ が $D^+$ の（境界条件まで込めた）随伴になり、両者の核が有限次元になっていなければならない。ところが、境界条件をつけない $D^+$ の核は無限次元であり、素朴な境界条件では有限次元にできないことがある。
+
+\begin{ex}[円板の Cauchy--Riemann 作用素]\label{A:ex:disc}
+$B:=\{w\in\C:|w|\le1\}$ に Euclid 計量を入れ、$E:=\Lambda^{0,\bullet}$（指数定理1 命題 3.27、$V$ は自明）を考える。$E^+=\Lambda^{0,0}$ は自明な直線束、$E^-=\Lambda^{0,1}$ は単位切断 $\varepsilon:=\dd\bar w/\sqrt2$ で自明化され（$|\dd\bar w|^2=|\dd x|^2+|\dd y|^2=2$）、指数定理1 命題 3.27(c) により
+\[
+D^+f=\sqrt2\,\dbar f=\sqrt2\,\partial_{\bar w}f\,\dd\bar w=2\partial_{\bar w}f\ \varepsilon,\qquad \partial_{\bar w}=\tfrac12(\partial_x+i\partial_y).
+\]
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item \emph{境界条件なし。}$w^k$（$k=0,1,2,\dots$）は $B$ の上で滑らかで $\partial_{\bar w}w^k=0$。これらは一次独立なので、$D^+$ の核（$\Cinf(B)$ の中でも $H^1(B)$ の中でも）は無限次元である。
+\item \emph{Dirichlet 条件。}$f|_{\partial B}=0$ を課すと、核は $0$ になる。実際、$\partial_{\bar w}f=0$ なら $f$ は内部で正則で、$B$ 上連続、境界で $0$ なので、最大値の原理により $f=0$。しかし余核は無限次元である。$f\in\Cinf(B)$、$f|_{\partial B}=0$ と $k\ge0$ について、$\dd(fw^k\,\dd w)=\partial_{\bar w}(fw^k)\,\dd\bar w\wedge\dd w=2i\,\partial_{\bar w}(fw^k)\,\dd x\wedge\dd y$ と Stokes の定理から
+\[
+\bigl(D^+f,\ \bar w^k\varepsilon\bigr)_{L^2}=2\int_B\partial_{\bar w}f\cdot w^k\,\dd x\,\dd y=2\int_B\partial_{\bar w}(fw^k)\,\dd x\,\dd y=\frac1i\int_{\partial B}fw^k\,\dd w=0 .
+\]
+よって一次独立な $\bar w^k\varepsilon$（$k\ge0$）はすべて値域に直交し、値域の閉包の余次元は無限大である。
+\item \emph{局所的な境界条件一般。}$E^+|_{\partial B}$ の部分束 $L$ をとり、条件 $f|_{\partial B}\in\Gam(L)$ を課すことを\emph{局所的な境界条件}という。$E^+$ は直線束なので $L$ の階数は $1$ か $0$ で、(i) か (ii) の場合に帰着する。どちらでも Fredholm にならない。
+\end{enumerate}
+\end{ex}
+
+(iii) の現象は偶然ではない。偶数次元のスピン多様体の Dirac 作用素 $D^+$ については、Fredholm になる（楕円型の）局所的な境界条件が一般には存在しないことが、Atiyah と Bott により示されている\tC（Booß-Bavnbek--Wojciechowski『Elliptic Boundary Problems for Dirac Operators』第 18 章\tQ）。この巻ではこの事実は使わない。
+
+Atiyah--Patodi--Singer の考えは次のとおりである。§2 で示すように、境界の近くの襟 $[0,1)_u\times Y$（$u$ は境界からの距離）で計量と $E$ が直積型なら
+\[
+D^+=\sigma\bigl(\partial_u+A\bigr)
+\]
+と書ける。ここで $\sigma$ は束の同型、$A$ は境界 $Y$ の上の自己随伴な Dirac 型作用素（\emph{境界作用素}）で、実数の離散スペクトルをもつ。$A\phi_\lambda=\lambda\phi_\lambda$ について、$(\partial_u+A)f=0$ の解は $e^{-\lambda u}\phi_\lambda$ の重ね合わせである。$\lambda>0$ の成分は内部へ向かって減衰し、$\lambda<0$ の成分は増大する。境界値の「半分」を指定するとは、固有値の符号で境界値を分け、その一方を消すことだと考えられる。APS の境界条件は
+\[
+P_{\ge0}\bigl(f|_Y\bigr)=0\qquad(P_{\ge0}\text{ は }A\text{ の非負の固有値の固有空間への直交射影})
+\]
+である。境界値は負の固有値の成分だけからなる。§2 で見るように、これは「$X$ に外向きに円柱 $(-\infty,0]_u\times Y$ をつけたとき、$f$ が円柱の上の $L^2$ 解に延びる」という条件と同じである（系~\ref{A:cor:ext}）。条件は $A$ のスペクトル分解を使うので大域的であり、局所的な境界条件の障害を受けない。
+
+\Needspace*{12\baselineskip}
+\subsection{主定理}\label{A:ss:main}
+以下この巻では次の設定をとる（正確な定義は §2 の定義~\ref{A:def:product}）。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $X$ は境界 $Y=\partial X$ をもつ $n=2m$ 次元の向きづけられたコンパクト Riemann 多様体で、$Y$ は閉多様体（連結とは限らない）。$Y$ には外向きの法線を先に置く向きを入れる（§\ref{A:ss:collar}）。
+\item 境界の近くに襟 $[0,1)_u\times Y\subset X$ があり、そこで計量は直積 $\dd u^2+g_Y$ である（$u$ は境界からの距離で、内向きに増える）。
+\item $E=E^+\oplus E^-$ は $X$ 上の Clifford 加群、$\nabla^E$ は Clifford 接続で、襟の上で直積型である。
+\end{itemize}
+このとき襟の上で $D^+=\sigma(\partial_u+A)$ と書け、$\sigma:=c(\partial_u)$、$A$ は $E^+|_Y$ の上の自己随伴な 1 階の楕円型作用素で $u$ によらない（命題~\ref{A:prop:bdryop}）。$A$ は離散スペクトルをもち、$L^2(Y;E^+|_Y)$ は $A$ の滑らかな固有切断からなる正規直交基底 $\{\phi_j\}$、$A\phi_j=\lambda_j\phi_j$ をもつ（定理~\ref{A:thm:spec}）。$P_{\ge0}$、$P_{>0}$、$P_{<0}$、$P_0$ を、それぞれ $\lambda_j\ge0$、$\lambda_j>0$、$\lambda_j<0$、$\lambda_j=0$ の固有切断が張る閉部分空間への直交射影とし、
+\[
+h:=\dim\Ker A=\rank P_0
+\]
+とおく。$H^1(X;E^+)$ を境界まで込めた 1 階の Sobolev 空間（定義~\ref{A:def:HkX}）とすると、境界への制限は有界作用素 $H^1(X;E^+)\to H^{1/2}(Y;E^+|_Y)$ に延び、$P_{\ge0}$ は $H^{1/2}(Y;E^+|_Y)$ の直交射影である（命題~\ref{A:prop:trace}）。
+
+\begin{defn}[APS 境界問題]\label{A:def:APS}
+$H^1_{\mathrm{APS}}(X;E^+):=\{f\in H^1(X;E^+):P_{\ge0}(f|_Y)=0\}$（$H^1(X;E^+)$ の閉部分空間）とし、
+\[
+D^+_{\mathrm{APS}}:=D^+|_{H^1_{\mathrm{APS}}}:\ H^1_{\mathrm{APS}}(X;E^+)\to L^2(X;E^-)
+\]
+を \emph{APS 境界問題}という。
+\end{defn}
+
+\begin{defn}[$\eta$ 関数と $\eta$ 不変量]\label{A:def:eta}
+$s\in\C$、$\Re s>n-1$ について
+\[
+\eta_A(s):=\sum_{\lambda_j\ne0}\sgn(\lambda_j)\,|\lambda_j|^{-s},\qquad \zeta_{A^2}(s):=\sum_{\lambda_j\ne0}|\lambda_j|^{-2s}\quad(\Re s>\tfrac{n-1}2)
+\]
+とおく（和は重複度込み）。これらは絶対収束し、それぞれの半平面で正則である（定理~\ref{A:thm:spec}(c)）。§4 で $\eta_A$ が $\C$ 全体に有理型に延び、$s=0$ で正則であることを示す。その値 $\eta_A(0)$ を $A$ の \emph{$\eta$ 不変量}といい、
+\[
+\xi_A:=\frac{h+\eta_A(0)}2
+\]
+とおく。
+\end{defn}
+% REF: §4 の C:cor:etareg（η の s=0 での正則性）
+$\eta_A(0)$ は「正の固有値の個数 $-$ 負の固有値の個数」を正則化したもので、$A$ のスペクトルの正負の非対称性を測る。$-A$ では $\eta_{-A}=-\eta_A$、$\xi_{-A}=h-\xi_A$ である。
+
+\begin{thm}[Atiyah--Patodi--Singer の指数定理]\label{A:thm:main}
+\tP\ 上の設定で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $D^+_{\mathrm{APS}}$ は Fredholm 作用素で、その核は $X$ の上で（境界まで）滑らかな切断からなる。
+\item
+\[
+\ind D^+_{\mathrm{APS}}=\int_X\bigl[\Ahat(X)\ch(E/S)\bigr]_{(n)}-\frac{h+\eta_A(0)}2 .
+\]
+\end{enumerate}
+\end{thm}
+% REF: (a) は §3 の B:thm:fred と B:thm:reg、(b) は §5 の D:thm:main
+(a) は §3 で、(b) は §5 で証明する。$Y=\emptyset$ なら指数定理1 定理 4.1 そのものである。積分の被積分形式は各点の曲率で決まる局所的な量で、襟の上では計量・接続が直積なので境界の近くでも滑らかにふるまう。しかしその積分は整数とは限らない（例~\ref{A:ex:cigar} では $\tfrac12$）。$\xi_A$ は $A$ の固有値全体で決まる大域的な量であり、その差が整数になることが定理の内容である。
+
+\begin{cor}[$\xi_A$ の法 $\Z$ での局所性]\label{A:cor:modZ}
+\tP\ 定理~\ref{A:thm:main} の設定で、$\xi_A\equiv\int_X[\Ahat(X)\ch(E/S)]_{(n)}\pmod{\Z}$。とくに $\xi_A$ の法 $\Z$ での値は、$X$ の上の局所的な幾何（曲率）の積分で決まる。
+\end{cor}
+\begin{proof}
+定理~\ref{A:thm:main}(b) の左辺は整数である。
+\end{proof}
+
+系~\ref{A:cor:modZ} の「局所性」は、$A$ を連続に動かしたときにさらにはっきりする。$A_s$（$s\in[0,1]$）を $Y$ の上の Dirac 型作用素の滑らかな族とすると、$\xi_{A_s}$ は固有値が $0$ を横切るときに整数だけ跳ぶが、法 $\Z$ では $s$ について滑らかで、その微分は $Y$ の上の局所的な量の積分で書ける。§6 でこれを示し（変分公式）、跳びの総数を\emph{スペクトル流}として定義する。
+% REF: §6 の C:thm:var・C:thm:sf、§7 の円柱の指数とスペクトル流の一致
+§7 では、円柱 $[0,1]\times Y$ の上の APS 指数がスペクトル流に等しいことと、境界つきの符号数定理 $\operatorname{sign}(X)=\int_XL(X)-\eta_{B^{\mathrm{ev}}}(0)$ を導く。
+
+\begin{ex}[葉巻形の円板]\label{A:ex:cigar}
+$w\in\C$、$|w|\le1$ の円板 $X$ に、$r=|w|$ の滑らかな実数値関数 $\varphi(r)$ による共形な計量 $g=e^{2\varphi(r)}|\dd w|^2$ を入れる。$\varphi$ は $e^{-1}\le r\le1$ で $e^{\varphi(r)}=r^{-1}$、$r$ が $0$ の近くで定数とする。$w=e^{-u+i\theta}$（$0\le u\le1$）とおくと $|\dd w|^2=r^2(\dd u^2+\dd\theta^2)$ なので、$e^{-1}\le r\le1$ で $g=\dd u^2+\dd\theta^2$、すなわち襟 $[0,1)_u\times S^1$ の上で直積である（境界の円周の長さは $2\pi$）。複素構造は $w$ のもので、曲面の計量は Kähler なので、$E=\Lambda^{0,\bullet}$ は指数定理1 命題 3.27 の Clifford 加群で、$D^+=\sqrt2\,\dbar$ である。
+
+§2 の例~\ref{A:ex:dbar} により境界作用素は $A=-i\frac{\dd}{\dd\theta}$（$\theta\in\R/2\pi\Z$）で、固有値は $k\in\Z$、固有関数は $e^{ik\theta}$。よって $h=1$、$\eta_A(s)=\sum_{k\ne0}\sgn(k)|k|^{-s}=0$ で、$\xi_A=\tfrac12$。
+
+右辺の積分：指数定理1 命題 3.27(d) により $\ch(E/S)=e^{c_1(X)/2}$、2 次元では $\Ahat(X)$ の 2 次の部分は $0$ なので、被積分形式は $\tfrac12c_1(X)$ である。$T^{1,0}X$ の Hermite 計量は正則枠 $\partial_w$ について $h=|\partial_w|^2=\kappa e^{2\varphi}$（$\kappa>0$ は規約による定数）で、基礎2 §6.3 の式 (11) により $c_1(X)=\frac i{2\pi}\dbar\partial\log h$。$\partial\partial=0$ から $\dbar\partial\log h=\dd(\partial\log h)$ なので、Stokes の定理と、$|w|=1$ の近くで $\log h=\log\kappa-\log(w\bar w)$、$\partial\log h=-\dd w/w$ であることから
+\[
+\int_Xc_1(X)=\frac i{2\pi}\int_{|w|=1}\Bigl(-\frac{\dd w}w\Bigr)=\frac i{2\pi}\cdot(-2\pi i)=1,\qquad \int_X\bigl[\Ahat(X)\ch(E/S)\bigr]_{(2)}=\frac12 .
+\]
+定理~\ref{A:thm:main}(b) の右辺は $\frac12-\frac12=0$ である。
+
+左辺の核は直接わかる。核の元は滑らか（定理~\ref{A:thm:main}(a)）で $\dbar f=0$ なので、$f=\sum_{k\ge0}a_kw^k$（$|w|<1$ で収束）。襟の上で $w^k=e^{-ku}e^{ik\theta}$ なので $f(u,\theta)=\sum_ka_ke^{-ku}e^{ik\theta}$ で、境界値 $f|_Y=\sum_{k\ge0}a_ke^{ik\theta}$ は非負の固有値の成分だけからなる。APS 条件 $P_{\ge0}(f|_Y)=0$ はすべての $a_k=0$ を強いるので $\Ker D^+_{\mathrm{APS}}=0$。余核も $0$ であることは §3 の問題で確かめる。
+% REF: §3 の問題（円板の dbar の APS 指数の直接計算）
+\end{ex}
+
+例~\ref{A:ex:disc}(i) の無限次元の核 $w^k$ は、ちょうど境界値が $P_{\ge0}$ の像に入るものだった。APS 条件はそれを過不足なく消す。
+
+\begin{ex}[円柱と $\xi$ の跳び]\label{A:ex:cyl}
+指数定理1 例 7.13 の $S^1$ 上の作用素 $A_a:=-i\frac{\dd}{\dd\theta}+a$（$a\in\R$）は、固有値 $k+a$（$k\in\Z$）、固有関数 $e^{ik\theta}$ をもつ。$h(a):=\dim\Ker A_a$ は $a\in\Z$ なら $1$、それ以外で $0$。$e^{-i\theta}A_ae^{i\theta}=A_{a+1}$ なので $\xi_{A_a}$ は $a$ について周期 $1$ で、指数定理1 例 7.13 の値 $\eta_{A_a}(0)=1-2a$（$0<a<1$。Hurwitz のゼータ関数の値【文献】による。§4 で証明する）と $a=0$ での $h=1$、$\eta=0$ から
+\[
+\xi_{A_a}=\tfrac12-\{a\}\qquad(\{a\}:=a-\lfloor a\rfloor\in[0,1))
+\]
+である。$\xi_{A_a}$ は $a$ が整数を下から越えるとき $1$ だけ下がり、それ以外では連続で傾き $-1$ をもつ（問~\ref{pr:A_jump}）。
+% REF: §4 の S^1 の η の証明（C の例）
+
+これを境界作用素にもつ多様体をつくる。平坦な円柱 $X:=[0,1]_u\times S^1_\theta$ に、自明な直線束 $L$ と接続 $\nabla^L:=\dd+ia(u)\,\dd\theta$ を入れる。$a$ は滑らかな実数値関数で、$[0,\tfrac14]$ で $a_0$、$[\tfrac34,1]$ で $a_1$ に等しいとする。$E:=\Lambda^{0,\bullet}\otimes L$ の Dirac 型作用素（$\nabla^L$ は正則構造 $\nabla^{L,0,1}$ の Chern 接続（基礎2 定理 6.2）で、指数定理1 命題 3.27(c) により $D^+=\sqrt2\,\dbar_L$）について、§2 の例~\ref{A:ex:dbar} と注意~\ref{A:rem:twoend} により、$u=0$ の境界成分の境界作用素は $A_{a_0}$、$u=1$ の境界成分の境界作用素は $-A_{a_1}$ である。被積分形式は、Levi-Civita 接続が平坦なので $\frac i{2\pi}F^L=-\frac1{2\pi}a'(u)\,\dd u\wedge\dd\theta$ で、$X$ の向き（$\dd\theta\wedge\dd u>0$。§2 の例~\ref{A:ex:dbar}）について $\int_X=a_1-a_0$。$\xi_{-A}=h-\xi_A$ を使うと、定理~\ref{A:thm:main} の右辺は
+\[
+(a_1-a_0)-\xi_{A_{a_0}}-\xi_{-A_{a_1}}=\lfloor a_1\rfloor-\lfloor a_0\rfloor-h(a_1)
+\]
+となる（問~\ref{pr:A_jump}）。
+
+左辺の核は Fourier 展開で直接求まる。$f=\sum_kf_k(u)e^{ik\theta}$ について $D^+f=0$ は $f_k'+(k+a(u))f_k=0$、すなわち $f_k(u)=c_k\exp(-\int_0^u(k+a))$ で、$u=0$ の APS 条件は $k+a_0\ge0$ なら $c_k=0$、$u=1$ の APS 条件（境界作用素 $-A_{a_1}$ の非負の固有値の成分が $0$）は $k+a_1\le0$ なら $f_k(1)=0$、すなわち $c_k=0$。よって
+\[
+\dim\Ker D^+_{\mathrm{APS}}=\#\{k\in\Z:k+a_0<0<k+a_1\}=\#\{j\in\Z:a_0<j<a_1\}.
+\]
+$a_0<a_1$ のとき、これは右辺 $\lfloor a_1\rfloor-\lfloor a_0\rfloor-h(a_1)$ に等しい（$a_0<j<a_1$ となる整数は $\lfloor a_0\rfloor+1$ から $\lceil a_1\rceil-1$ まで）。このとき余核が $0$ であることは §7 で確かめる。
+% REF: §7（D）の円柱の APS 指数とスペクトル流
+$a$ が一定（$a_0=a_1=a$）なら右辺は $-h(a)$ で、核は $0$、余核は $h(a)$ 次元である（問~\ref{pr:A_cyl} で直接確かめる）。$u$ を $0$ から $1$ へ動かすと固有値 $k+a(u)$ が動き、負から正へ $0$ を横切る固有値の数（スペクトル流）が指数に現れる。指数の右辺では、それが $\xi_{A_a}$ の跳びとして現れている。
+\end{ex}
+
+\Needspace*{12\baselineskip}
+\subsection{証明の地図}\label{A:ss:map}
+主定理の証明は、指数定理1 の熱核による証明（§5・§6）を、境界条件をつけた作用素について繰り返すものである。そのために、境界の近くを模型の半円柱 $[0,\infty)\times Y$ で置き換え、その上ではすべてを $A$ の固有展開で明示的に計算する。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,thick,align=center,font=\small,inner sep=4pt,minimum width=3.7cm,minimum height=1.05cm,fill=white},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box,draw=gray!60!black] (V1) at (0,2.4) {指数定理1\\熱核・Getzler};
+\node[box,draw=gray!60!black] (K4) at (5,2.4) {基礎4\\楕円評価・固有値分解};
+\node[box,draw=blue!60!black] (S2) at (5,0) {§2 境界作用素 $A$\\半円柱の解・$\hat X$};
+\node[box,draw=blue!60!black] (S3) at (10,0) {§3 Fredholm 性・正則性\\$L^2$ 解との対応};
+\node[box,draw=blue!60!black] (S4) at (0,0) {§4 $\eta$ 関数\\$s=0$ での正則性};
+\node[box,draw=red!60!black] (S5) at (5,-2.4) {§5 熱核と\\主定理の証明};
+\node[box,draw=red!60!black] (S6) at (0,-2.4) {§6 変分公式と\\スペクトル流};
+\node[box,draw=red!60!black] (S7) at (10,-2.4) {§7 応用：円柱・\\符号数定理・例};
+\draw[arr] (K4) -- (S2);
+\draw[arr] (V1) -- (S4);
+\draw[arr] (S2) -- (S3);
+\draw[arr] (S2) -- (S4);
+\draw[arr] (S3) -- (S5);
+\draw[arr] (S4) -- (S5);
+\draw[arr] (S2) -- (S5);
+\draw[arr] (S5) -- (S7);
+\draw[arr] (S4) -- (S6);
+\draw[arr] (S5) -- (S6);
+\draw[arr] (S6.south) -- (0,-3.5) -| (S7.south);
+\end{tikzpicture}
+\caption{この巻の地図。青は境界問題の解析（§2〜§4）、赤は主定理の証明と応用（§5〜§7）、灰色は前提の巻。矢印は「後の節が前の節の結果を使う」の意味で、§6 は §4 の $\eta$ の正則性と §5 の主定理を使う。}
+\label{A:fig:map}
+\end{figure}
+
+各節の役割を述べる。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item §2：襟の上で $D^+=\sigma(\partial_u+A)$ と書き、$\sigma$ と $A$ の関係式、$A$ が $Y$ の上の自己随伴な Dirac 型作用素であることを示す。$A$ のスペクトル、固有値の個数の評価、Sobolev ノルムと固有展開の係数の関係を整え、半円柱の上の解を固有値ごとに書き下す。円柱端をつけた $\hat X$ を定義し、APS 条件と $\hat X$ の上の $L^2$ 解の関係を示す。
+\item §3：半円柱の模型の逆を固有展開で明示し、内部のパラメトリクスと貼り合わせて $D^+_{\mathrm{APS}}$ が Fredholm であること、解が境界まで滑らかであることを示す。随伴問題を決定し、指数を $\hat X$ の上の $L^2$ 解と拡張 $L^2$ 解で表す。$D^-D^+$、$D^+D^-$ に境界条件をつけた作用素のスペクトルを調べる。
+\item §4：$A^2$ の熱核の漸近展開と Mellin 変換で $\eta_A(s)$ を有理型に延ばし、Bismut--Freed の評価 $\Tr(Ae^{-tA^2})=O(t^{1/2})$ を Getzler の再スケーリングで示して、$s=0$ での正則性を得る。
+\item §5：半円柱の上の APS 問題の熱核を固有値ごとに（誤差関数 $\operatorname{erfc}$ を使って）書き、内部の熱核と貼り合わせる。McKean--Singer の公式の $t\to0$ の極限から主定理を得る。
+\item §6・§7：$\xi_A$ の変分公式とスペクトル流、円柱の APS 指数、境界つきの符号数定理、例。
+\end{itemize}
+
+\subsection*{§1 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item APS 条件は「境界値の非負の固有値の成分が $0$」であり、$\Ker A$ の成分も消す。$\Ker A$ をどちら側に入れるかで指数は $h$ だけ変わる。主定理の $-\frac{h}2$ はこの選択から来る（例~\ref{A:ex:cyl} で $a\in\Z$ のとき核ではなく余核に $h$ が現れる）。
+\item $u$ は境界からの距離で内向きに増える。$D^+=\sigma(\partial_u+A)$ の符号と $A$ の符号は $u$ の向きと結びついており、外向きの座標 $r=-u$ で書くと $D^+=-\sigma(\partial_r-A)$ である。$\eta_A$ の符号を取り違えると主定理の右辺の符号が変わる。
+\item $\int_X\Ahat\ch(E/S)$ は境界があると整数とは限らない。閉多様体の場合のように「右辺が整数だから整数」とはならず、$\xi_A$ との差だけが整数である（系~\ref{A:cor:modZ}）。
+\item $\eta_A(s)$ の級数は $\Re s>n-1$ でしか収束しない。$\eta_A(0)$ は級数の値ではなく、解析接続の値である。
+\end{itemize}
+
+\subsection*{§1 の問題}
+\begin{probl}{基本}{A_jump}
+例~\ref{A:ex:cyl} の $A_a=-i\frac{\dd}{\dd\theta}+a$ について、指数定理1 例 7.13 の値 $\eta_{A_a}(0)=1-2a$（$0<a<1$）を認める。
+(a) $e^{-i\theta}A_ae^{i\theta}=A_{a+1}$ を示し、$\xi_{A_a}=\frac12-\{a\}$（すべての $a\in\R$）を導け。
+(b) $\xi_{-A_a}=h(a)-\xi_{A_a}$ を示せ。
+(c) 例~\ref{A:ex:cyl} の右辺 $(a_1-a_0)-\xi_{A_{a_0}}-\xi_{-A_{a_1}}$ が $\lfloor a_1\rfloor-\lfloor a_0\rfloor-h(a_1)$ に等しいことを示せ。$a_0=-\tfrac12$、$a_1=\tfrac32$ のとき、核の次元 $\#\{j\in\Z:a_0<j<a_1\}$ と比べよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{襟・円柱と境界作用素}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 襟の上で計量と Clifford 加群が直積型なら $D^+=\sigma(\partial_u+A)$、$D^-=(-\partial_u+A)\sigma^{-1}$ と書ける。$\sigma=c(\partial_u)$ は $\sigma^2=-1$、$\sigma^*=-\sigma$ をみたし、$A=\sum_j\gamma(e_j)\nabla_{e_j}$ は $E^+|_Y$ の上の Clifford 加群 $\gamma(v):=c(v)\sigma$ の Dirac 作用素で、形式的に自己随伴である（命題~\ref{A:prop:bdryop}）。
+\item $A$ の固有切断は $L^2(Y)$ の正規直交基底をなし、$|\lambda|\le\Lambda$ の固有値の個数は $C(1+\Lambda)^{n-1}$ 以下である。Sobolev ノルムは $\|f\|_{H^k(Y)}^2\simeq\sum_j(1+\lambda_j^2)^k|f_j|^2$ と固有展開で書ける（定理~\ref{A:thm:spec}、命題~\ref{A:prop:sobY}）。これで $H^{1/2}$ を定め、$H^1(X)$ の境界値が $H^{1/2}(Y)$ に入ることを示す（命題~\ref{A:prop:trace}）。
+\item 半円柱の上の $(\partial_u+A)f=0$ の解は $f=\sum_jc_je^{-\lambda_ju}\phi_j$ で、$L^2$ か有界かは $c_j$ が消える固有値の範囲で決まる（命題~\ref{A:prop:halfcyl}）。$X$ に外向きの円柱端をつけた $\hat X$ の上で、APS 条件をみたす解はちょうど $L^2$ 解に延びる（系~\ref{A:cor:ext}）。
+\end{enumerate}
+\end{goalbox}
+
+この節で使う前の巻の結果は次のとおりである。基礎4 の閉多様体上の Sobolev 空間（定理 2.14）、楕円評価（定理 4.14）、延長と弱い意味の一致（付録の補題 A.8）、自己随伴な楕円型作用素の固有値分解（付録の定理 A.13）、du Bois-Reymond の補題（付録の補題 A.15）、Hodge の定理（系 6.4）。指数定理1 の Clifford 加群（定義 3.15、命題 3.16、補題 3.17、命題 3.25、命題 3.27、定義 3.8 のカイラリティ $\Gamma$）と、一般化 Laplacian の熱核（§5 の定理 5.23・定理 5.25）。基礎1 の余微分の公式（命題 6.8）。
+
+\Needspace*{12\baselineskip}
+\subsection{直積構造と境界作用素}\label{A:ss:collar}
+
+\begin{defn}[直積構造]\label{A:def:product}
+$X$ を境界 $Y$ をもつ $n=2m$ 次元の向きづけられたコンパクト Riemann 多様体とする。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item \emph{襟}とは、$Y$ の開近傍への微分同相 ${\kappa:[0,1)\times Y\to X}$ で $\kappa(0,y)=y$、$\kappa^*g=\dd u^2+g_Y$（$u$ は $[0,1)$ の座標、$g_Y$ は $Y$ の計量）となるものである。以後 $\kappa$ で襟と $[0,1)\times Y$ を同一視する。$u$ は $Y$ からの距離で、$\partial_u$ は内向きの単位法線である。
+\item $Y$ の向きは、\emph{外向きの単位法線 $\nu:=-\partial_u$ を先に置く}規約で定める：$Y$ の正規直交枠 $(f_1,\dots,f_{n-1})$ が正の向きであるとは、$(\nu,f_1,\dots,f_{n-1})$ が $X$ の正の向きであることをいう。
+\item $X$ の上の Clifford 加群 $E=E^+\oplus E^-$（指数定理1 定義 3.15）と Clifford 接続 $\nabla^E$ が襟の上で\emph{直積型}であるとは、$E_Y:=E|_Y$ として、次数と Hermite 計量を保つ束の同型 $E|_{[0,1)\times Y}\cong\pr^*E_Y$（$\pr$ は $Y$ への射影）があって、この同一視のもとで
+\[
+\nabla^E=\dd u\otimes\partial_u+\pr^*\nabla^{E_Y}
+\]
+となることをいう。ここで $\nabla^{E_Y}$ は $\nabla^E$ の $Y$ への制限で、$\pr^*\nabla^{E_Y}$ は $Y$ 方向のベクトル $v$ について $\nabla_v$ を各 $\{u\}\times Y$ の上で $\nabla^{E_Y}_v$ とおき、$\nabla_{\partial_u}$ を $0$ とおいたものである。すなわち $\nabla_{\partial_u}=\partial_u$ で、$Y$ 方向の共変微分は $u$ によらない。
+\end{enumerate}
+\end{defn}
+
+直積型の Clifford 加群では、Clifford 作用も $u$ によらない。
+
+\begin{lem}\label{A:lem:cconst}
+\tP\ 定義~\ref{A:def:product} の状況で、同一視 $E|_{[0,1)\times Y}\cong\pr^*E_Y$ のもとで $c(\partial_u)$ と、$Y$ の接ベクトル $v$ の（$u$ によらない）持ち上げについての $c(v)$ は、$u$ によらない $E_Y$ の自己準同型である。
+\end{lem}
+\begin{proof}
+計量が直積なので、Levi-Civita 接続について $\nabla_{\partial_u}\partial_u=0$、$Y$ の接ベクトル場 $v$ の持ち上げについて $\nabla_{\partial_u}v=0$（直積計量の Christoffel 記号は $u$ と $Y$ の座標をまたぐものが $0$）。Clifford 接続の条件（指数定理1 定義 3.15 の (14)）を $X=\partial_u$ で使うと、切断 $s$ について $\partial_u(c(Z)s)=c(\nabla_{\partial_u}Z)s+c(Z)\partial_us=c(Z)\partial_us$（$Z=\partial_u$ または $v$）。$s$ として $u$ によらない切断をとれば $\partial_u(c(Z)s)=0$、すなわち $c(Z)$ は $u$ によらない。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,
+  lab/.style={font=\small,fill=white,inner sep=1.5pt},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+% X の内部（左側）
+\fill[gray!12] (-5.2,-1.3) rectangle (-2.6,1.3);
+\fill[blue!8] (-2.6,-1.3) rectangle (0,1.3);
+\fill[orange!12] (0,-1.3) rectangle (5.0,1.3);
+\draw[thick] (-5.2,1.3) -- (5.0,1.3);
+\draw[thick] (-5.2,-1.3) -- (5.0,-1.3);
+\draw[very thick,blue!60!black] (0,-1.3) -- (0,1.3);
+\draw[dashed,gray!70!black] (-2.6,-1.3) -- (-2.6,1.3);
+\node[lab] at (-3.9,0.45) {$X$ の内部};
+\node[lab] at (-1.3,0.45) {襟};
+\node[lab] at (-1.3,-0.2) {$[0,1)_u\times Y$};
+\node[lab] at (2.5,0.45) {円柱端 $Z_-$};
+\node[lab] at (2.5,-0.2) {$(-\infty,0]_u\times Y$};
+\node[font=\small,blue!60!black,below] at (0,-1.35) {$Y=\{u=0\}$};
+\node[font=\small,below] at (-2.6,-1.35) {$u=1$};
+% 座標の矢印
+\draw[arr] (-0.3,-2.45) -- (-1.5,-2.45) node[left,font=\small] {$u$ が増える（内向き）};
+\draw[arr] (0.3,-2.45) -- (1.5,-2.45) node[right,font=\small] {$r=-u$ が増える（外向き）};
+\draw[arr,blue!60!black] (0.05,0.95) -- (0.95,0.95) node[right,font=\small] {$\nu=-\partial_u$};
+\node[font=\small] at (5.6,0) {$\cdots$};
+\node[font=\small,anchor=west] at (-5.2,1.65) {$\hat X=X\cup_YZ_-$};
+\end{tikzpicture}
+\caption{襟と円柱端。$u$ は境界 $Y$ からの距離で内向きに増え、$X$ の襟 $[0,1)\times Y$ を覆う。円柱端 $Z_-=(-\infty,0]_u\times Y$ は外向きにつけ、外向きの座標 $r=-u\ge0$ をもつ。$\hat X$ の上では $u\in(-\infty,1)$ が一つの座標になり、そこで $D^+=\sigma(\partial_u+A)$。$Y$ の向きは外向きの法線 $\nu=-\partial_u$ を先に置いて定める。}
+\label{A:fig:collar}
+\end{figure}
+
+以下、襟の上で $Y$ の局所的な正規直交枠 $(e_2,\dots,e_n)$ をとり（$u$ によらないものとして持ち上げる）、$e_1:=\partial_u$ とする（$(e_1,\dots,e_n)$ は $X$ の正規直交枠だが、正の向きとは限らない）。$E_Y^+:=E^+|_Y$ とおく。
+
+\begin{prop}[境界作用素]\label{A:prop:bdryop}
+\tP\ 定義~\ref{A:def:product} の状況で、$\sigma:=c(\partial_u)\in\End(E_Y)$ とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\sigma$ は $E_Y^\pm$ を $E_Y^\mp$ に写すユニタリな同型で、$\sigma^2=-1$、$\sigma^*=-\sigma=\sigma^{-1}$。
+\item $Y$ の接ベクトル $v$ について $\gamma(v):=c(v)\sigma=-\sigma c(v)$ とおくと、$\gamma(v)$ は $E_Y^+$ を保ち、$E^+_Y$ の上で
+\[
+\gamma(v)\gamma(w)+\gamma(w)\gamma(v)=-2\langle v,w\rangle,\qquad \gamma(v)^*=-\gamma(v).
+\]
+$\nabla^{E_Y}$ は $\gamma$ について Clifford 接続である：$Y$ のベクトル場 $X'$、$Z$ について $\nabla^{E_Y}_{X'}(\gamma(Z)s)=\gamma(\nabla^Y_{X'}Z)s+\gamma(Z)\nabla^{E_Y}_{X'}s$。したがって $E_Y^+$ は $Y$ の上の（次数のない）Clifford 加群である。
+\item $A:=\sum_{j=2}^n\gamma(e_j)\nabla^{E_Y}_{e_j}:\Gam(E_Y^+)\to\Gam(E_Y^+)$ は枠によらず、襟の上で
+\[
+D^+=\sigma\bigl(\partial_u+A\bigr),\qquad A=-\sigma\sum_{j=2}^nc(e_j)\nabla_{e_j}.
+\]
+\item $A$ は 1 階の楕円型微分作用素で、主シンボルは $\sigma_A(y,\xi)=i\gamma(\xi)$（$\xi$ を計量でベクトルとみる）、$\sigma_A(y,\xi)^2=|\xi|^2$。$A$ は形式的に自己随伴である。さらに $A^2=\nabla^*\nabla+\mathcal F$ と書け、$\nabla^*\nabla$ は $\nabla^{E_Y}$ の接続 Laplacian、$\mathcal F\in\Gam(\End E_Y^+)$ は各点で自己随伴である（$A^2$ は指数定理1 §5.1 の一般化 Laplacian）。
+\item 襟の上で、$E^-$ の切断 $g$ を $g=\sigma h$（$h$ は $E^+$ の切断）と書くと
+\[
+D^-g=(-\partial_u+A)h,\qquad\text{すなわち}\quad D^-=(-\partial_u+A)\sigma^{-1}=\sigma\bigl(\partial_u-A^-\bigr),\quad A^-:=\sigma A\sigma^{-1}.
+\]
+したがって $D^-D^+=-\partial_u^2+A^2$、$D^+D^-=\sigma(-\partial_u^2+A^2)\sigma^{-1}$（襟の上）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $c(v)^2=-|v|^2$、$c(v)^*=-c(v)$、$c(v)E^\pm\subset E^\mp$（指数定理1 定義 3.15）を $v=\partial_u$ で使う。$\sigma^*\sigma=-\sigma^2=1$ なのでユニタリ。
+
+(b) $v\perp\partial_u$ なので $c(v)\sigma=-\sigma c(v)$（Clifford 関係式 $c(v)c(w)+c(w)c(v)=-2\langle v,w\rangle$）。$\gamma(v)$ は奇の元二つの積なので次数を保つ。$v,w\perp\partial_u$ について
+\[
+\gamma(v)\gamma(w)=c(v)\sigma c(w)\sigma=-c(v)c(w)\sigma^2=c(v)c(w)
+\]
+なので $\gamma(v)\gamma(w)+\gamma(w)\gamma(v)=c(v)c(w)+c(w)c(v)=-2\langle v,w\rangle$。$\gamma(v)^*=\sigma^*c(v)^*=(-\sigma)(-c(v))=\sigma c(v)=-\gamma(v)$。Clifford 接続であること：$X'$、$Z$ を $Y$ のベクトル場（$u$ によらず持ち上げる）とする。直積計量では $\nabla^{LC}_{X'}\partial_u=0$、$\nabla^{LC}_{X'}Z=\nabla^Y_{X'}Z$（直積の Levi-Civita 接続は各因子の Levi-Civita 接続の和）。$X$ の上の Clifford 接続の条件を二回使うと
+\[
+\nabla_{X'}(c(Z)\sigma s)=c(\nabla^Y_{X'}Z)\sigma s+c(Z)\bigl(c(\nabla^{LC}_{X'}\partial_u)s+\sigma\nabla_{X'}s\bigr)=\gamma(\nabla^Y_{X'}Z)s+\gamma(Z)\nabla_{X'}s.
+\]
+$u=0$ に制限して主張を得る。
+
+(c) 枠によらないこと：$\sum_j\gamma(e_j)\nabla_{e_j}=(\gamma\otimes1)\circ(\sum_je_j\otimes\nabla_{e_j})$ で、$\sum_je_j\otimes e_j$ は $Y$ の正規直交枠のとり方によらない（指数定理1 定義 3.15 の後の注意と同じ）。$X$ の Dirac 型作用素は枠 $(e_1,\dots,e_n)$ で $D=\sum_{i=1}^nc(e_i)\nabla_{e_i}$（$D$ は正規直交枠の向きによらない）。直積構造により $\nabla_{e_1}=\partial_u$、$\nabla_{e_j}$（$j\ge2$）は $u$ によらない $\nabla^{E_Y}_{e_j}$ なので、$E^+$ の切断 $f$ について
+\[
+D^+f=\sigma\partial_uf+\sum_{j\ge2}c(e_j)\nabla_{e_j}f=\sigma\Bigl(\partial_uf+\sigma^{-1}\sum_{j\ge2}c(e_j)\nabla_{e_j}f\Bigr).
+\]
+$\sigma^{-1}c(e_j)=-\sigma c(e_j)=\gamma(e_j)$ なので括弧の中は $\partial_uf+Af$。
+
+(d) 主シンボル：局所座標で $\nabla_{e_j}$ の主要部は $e_j$ 方向の微分なので、基礎4 の規約 $\sigma(\partial_k)=i\xi_k$ で $\sigma_A(y,\xi)=\sum_j\gamma(e_j)\,i\xi(e_j)=i\gamma(\xi)$。(b) から $(i\gamma(\xi))^2=-\gamma(\xi)^2=|\xi|^2$ で、$\xi\ne0$ で可逆。
+
+形式的自己随伴性（指数定理1 命題 3.16(b) の証明と同じ）：点 $p\in Y$ を固定し、$p$ で $\nabla^Ye_j=0$ となる正規直交枠をとる（$p$ での正規座標の座標ベクトル場を Gram--Schmidt で直交化したもの）。$p$ では (b) の Clifford 接続の条件から $\nabla_{e_j}(\gamma(e_j)\phi)=\gamma(e_j)\nabla_{e_j}\phi$。$\gamma(e_j)$ は歪 Hermite、$\nabla^{E_Y}$ は計量と両立するので、$p$ で
+\[
+\langle A\psi,\phi\rangle=-\sum_j\langle\nabla_{e_j}\psi,\gamma(e_j)\phi\rangle=-\sum_je_j\langle\psi,\gamma(e_j)\phi\rangle+\langle\psi,A\phi\rangle .
+\]
+$Y$ の複素ベクトル場 $W$ を $\langle W,Z\rangle=-\langle\psi,\gamma(Z)\phi\rangle$（$Z$ について実線形に延ばす）で定めると、$p$ で $\operatorname{div}W=\sum_je_j\langle W,e_j\rangle$ なので、$\langle A\psi,\phi\rangle-\langle\psi,A\phi\rangle=\operatorname{div}W$ が各点で成り立つ。$Y$ は閉なので $\int_Y\operatorname{div}W\vol_{g_Y}=0$ で、$(A\psi,\phi)_{L^2(Y)}=(\psi,A\phi)_{L^2(Y)}$。
+
+$A^2$ の形：同じ枠で $p$ では $\nabla_{e_k}\gamma(e_l)=\gamma(e_l)\nabla_{e_k}$、$[e_k,e_l]=0$ なので
+\[
+A^2=\sum_{k,l}\gamma(e_k)\gamma(e_l)\nabla_{e_k}\nabla_{e_l}=-\sum_k\nabla_{e_k}\nabla_{e_k}+\sum_{k<l}\gamma(e_k)\gamma(e_l)F^{E_Y}(e_k,e_l)\qquad(p\text{ で})
+\]
+（$k=l$ の項は $\gamma(e_k)^2=-1$、$k\ne l$ の項は $\gamma(e_l)\gamma(e_k)=-\gamma(e_k)\gamma(e_l)$ で組にした。指数定理1 定理 3.22 の証明の最初の計算と同じ）。$p$ では $\nabla^*\nabla=-\sum_k\nabla_{e_k}\nabla_{e_k}$ なので、$\mathcal F:=A^2-\nabla^*\nabla$ は各点で 0 階の作用素、すなわち $\End E_Y^+$ の滑らかな切断である。$A^2$ と $\nabla^*\nabla$ はどちらも形式的に自己随伴なので $\mathcal F$ も形式的に自己随伴で、各点で自己随伴である（台の小さい切断 $s,t$ で $(\mathcal Fs,t)=(s,\mathcal Ft)$ を使う）。
+
+(e) $\sigma$ は襟の上で平行（補題~\ref{A:lem:cconst}）なので $\nabla_{e_j}(\sigma h)=\sigma\nabla_{e_j}h$。
+\[
+D^-(\sigma h)=\sigma\partial_u(\sigma h)+\sum_{j\ge2}c(e_j)\sigma\nabla_{e_j}h=-\partial_uh+\sum_{j\ge2}\gamma(e_j)\nabla_{e_j}h=(-\partial_u+A)h .
+\]
+$\sigma^{-1}=-\sigma$ から $(-\partial_u+A)\sigma^{-1}=\sigma^{-1}\sigma(-\partial_u+A)\sigma^{-1}=-\sigma(-\partial_u+A^-)=\sigma(\partial_u-A^-)$。最後に $D^-D^+=(-\partial_u+A)\sigma^{-1}\sigma(\partial_u+A)=(-\partial_u+A)(\partial_u+A)=-\partial_u^2+A^2$（$A$ は $u$ によらないので $\partial_u$ と可換）。$D^+D^-$ も同様。
+\end{proof}
+
+$A$ を \emph{境界作用素}という。$A^-=\sigma A\sigma^{-1}$ は $E^-_Y$ の上の作用素で、$A$ とユニタリ同値である。(e) は、$D^-$ の境界作用素が「$-A^-$」、すなわち $-A$ と同値であることを示している。
+
+\begin{lem}[境界の体積元]\label{A:lem:vol}
+\tP\ $(f_1,\dots,f_{n-1})$ を $Y$ の正の向きの正規直交基底（定義~\ref{A:def:product}(ii)）とし、$\Gamma:=i^mc(\nu)c(f_1)\cdots c(f_{n-1})$ を $X$ のカイラリティ（指数定理1 定義 3.8。$(\nu,f_1,\dots,f_{n-1})$ は正の向き）とする。$E_Y^+$ の上で
+\[
+\gamma(f_1)\gamma(f_2)\cdots\gamma(f_{n-1})=i^{-m}\,\Gamma .
+\]
+とくに $E=S$ がスピノル束（次数は $\Gamma$）なら、$S^+_Y$ の上で $i^m\gamma(f_1)\cdots\gamma(f_{n-1})=1$。一般の Clifford 加群では、指数定理1 補題 3.17(a) の分解 $E\cong S\otimes W$ で $E^+$ の上の $\Gamma$ は $1\otimes\varepsilon_W$ である。
+\end{lem}
+\begin{proof}
+$\gamma(f_j)=c(f_j)c(\partial_u)=-c(f_j)c(\nu)$。$j\ne k$ について $c(f_j)c(\nu)c(f_k)c(\nu)=-c(f_j)c(f_k)c(\nu)^2=c(f_j)c(f_k)$ なので、$n-1=2m-1$ 個の積を前から二つずつまとめると
+\[
+\prod_{j=1}^{2m-1}\bigl(-c(f_j)c(\nu)\bigr)=-\,c(f_1)c(f_2)\cdots c(f_{2m-2})\,c(f_{2m-1})c(\nu)=-c(f_1)\cdots c(f_{2m-1})c(\nu).
+\]
+$c(\nu)$ を $2m-1$ 個の $c(f_j)$ の前に移すと符号 $(-1)^{2m-1}=-1$ がつくので、これは $c(\nu)c(f_1)\cdots c(f_{2m-1})=i^{-m}\Gamma$。最後の主張：指数定理1 補題 3.17(a) により $\varepsilon_E=\Gamma\otimes\varepsilon_W$、$\Gamma^2=1$ なので $\Gamma=\varepsilon_E(1\otimes\varepsilon_W)$ で、$E^+$ の上では $\varepsilon_E=1$。
+\end{proof}
+
+\begin{lem}[Green の公式]\label{A:lem:green}
+\tP\ $f\in\Cinf(X;E^+)$、$g\in\Cinf(X;E^-)$（境界まで滑らか）について
+\[
+(D^+f,g)_{L^2(X)}-(f,D^-g)_{L^2(X)}=-\bigl(\sigma f|_Y,\ g|_Y\bigr)_{L^2(Y)}=\bigl(f|_Y,\ \sigma g|_Y\bigr)_{L^2(Y)} .
+\]
+\end{lem}
+\begin{proof}
+$[0,\tfrac13]$ で $1$、$[\tfrac23,1)$ で $0$ となる滑らかな $\chi(u)$ をとり、$f=\chi f+(1-\chi)f$ と分ける。$(1-\chi)f$ は $X$ の内部 $X^\circ$ にコンパクトな台をもつので、指数定理1 命題 3.16(b) の証明（発散定理。片方がコンパクト台なら境界項はない）を $X^\circ$ で使って $(D^+(1-\chi)f,g)=((1-\chi)f,D^-g)$。$\chi f$ については襟の上で計算する。$g=\sigma h$ と書くと、$\sigma$ はユニタリなので命題~\ref{A:prop:bdryop}(c)(e) から
+\[
+\begin{aligned}
+(D^+(\chi f),g)-(\chi f,D^-g)&=\int_0^1\Bigl[\bigl((\partial_u+A)\chi f,h\bigr)_Y-\bigl(\chi f,(-\partial_u+A)h\bigr)_Y\Bigr]\dd u\\
+&=\int_0^1\partial_u(\chi f,h)_Y\,\dd u=-(f,h)_Y\big|_{u=0}.
+\end{aligned}
+\]
+ここで $A$ の形式的自己随伴性（命題~\ref{A:prop:bdryop}(d)）を使った。$h=\sigma^{-1}g=-\sigma g$ で、$\sigma^*=-\sigma$ から $(f,-\sigma g)_Y=(\sigma f,g)_Y$。よって $-(f,h)_Y=-(\sigma f,g)_Y=(f,\sigma g)_Y$。
+\end{proof}
+
+\begin{rem}[境界が複数の成分をもつ場合・両端のある円柱]\label{A:rem:twoend}
+$Y$ が複数の連結成分をもつとき、上の構成は成分ごとに行えばよく、$A$ は各成分の境界作用素の直和である。とくに $X=[0,1]\times Y_0$（$Y_0$ は閉多様体）で、計量が $X$ 全体で直積、$D^+=\sigma(\partial_u+A_u)$ の形のとき、$u=1$ の成分での内向きの距離は $u':=1-u$、内向きの法線は $\partial_{u'}=-\partial_u$ なので、そこでの $\sigma'=c(\partial_{u'})=-\sigma$ と境界作用素 $A'$ は
+\[
+D^+=\sigma(\partial_u+A_1)=-\sigma\bigl(-\partial_u-A_1\bigr)=\sigma'\bigl(\partial_{u'}-A_1\bigr),\qquad A'=-A_1
+\]
+で決まる（$u=1$ の近くで $A_u=A_1$ とする）。$Y_0\times\{1\}$ の向き（外向きの法線 $\partial_u$ を先に置く）は $Y_0\times\{0\}$ の向きと逆である。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{例}\label{A:ss:examples}
+
+\begin{ex}[2 次元の $\Lambda^{0,\bullet}$：$A=-i\frac{\dd}{\dd\theta}$]\label{A:ex:dbar}
+$X$ を Riemann 面で、襟 $[0,1)_u\times S^1_\theta$（$\theta\in\R/2\pi\Z$）の上で計量が $\dd u^2+\dd\theta^2$、複素構造が $\rho:=-u$、$\theta$ について $z:=\rho+i\theta$ を局所的な正則座標とするもの（例~\ref{A:ex:cigar} では $z=\log w$）とする。$\partial_\rho=\nu$ は外向きの法線で、複素構造の向きは $(\partial_\rho,\partial_\theta)$ が正なので、定義~\ref{A:def:product}(ii) の $Y$ の向きは $\partial_\theta$ が正の向きである。$E=\Lambda^{0,\bullet}\otimes L$（$L$ は Hermite 直線束で、襟の上で自明化され、接続が $\nabla^L=\dd+ia\,\dd\theta$、$a\in\R$ は定数）とすると、$D^+f=\sqrt2(\nabla^Lf)^{0,1}$（指数定理1 命題 3.27(c)）で、
+\[
+\sigma=c(\partial_u)\text{ は }1\mapsto-\varepsilon,\qquad A=-i\frac{\dd}{\dd\theta}+a .
+\]
+実際、$\varepsilon:=\dd\bar z/\sqrt2$ とおく。$(\dd\rho)^{0,1}=\frac12\dd\bar z$、$(\dd\theta)^{0,1}=\frac i2\dd\bar z$ で、$c(v)=\sqrt2\bigl((v^\flat)^{0,1}\wedge-\iota((v^\flat)^{0,1})\bigr)$（指数定理1 命題 3.27(b)）から $c(\partial_\rho)1=\sqrt2\cdot\frac12\dd\bar z=\varepsilon$、$c(\partial_\theta)1=i\varepsilon$。$\iota(\beta)$ は $\beta\wedge$ の随伴で $\iota(\tfrac12\dd\bar z)\varepsilon=\langle\varepsilon,\tfrac12\dd\bar z\rangle=\frac1{\sqrt2}$ なので $c(\partial_\rho)\varepsilon=-1$。また $\langle\varepsilon,\dd\bar z\rangle=\frac2{\sqrt2}=\sqrt2$ から $\iota(\tfrac i2\dd\bar z)\varepsilon=\langle\varepsilon,\tfrac i2\dd\bar z\rangle=\overline{(i/2)}\sqrt2=-\frac i{\sqrt2}$ なので $c(\partial_\theta)\varepsilon=-\sqrt2\cdot(-\frac i{\sqrt2})=i$。よって $\sigma1=-c(\partial_\rho)1=-\varepsilon$、$\gamma(\partial_\theta)1=c(\partial_\theta)\sigma1=-c(\partial_\theta)\varepsilon=-i$、すなわち $\Lambda^{0,0}$ の上で $\gamma(\partial_\theta)=-i$。よって $A=\gamma(\partial_\theta)\nabla^L_{\partial_\theta}=-i(\partial_\theta+ia)=-i\partial_\theta+a$。$D^+$ を直接書くと $\sqrt2(\nabla^Lf)^{0,1}=(\nabla^L_\rho+i\nabla^L_\theta)f\,\varepsilon$ で、これは $\sigma(\partial_u+A)f=-(-\partial_\rho f+Af)\varepsilon=(\partial_\rho f+i\nabla^L_\theta f)\varepsilon$ と一致する。補題~\ref{A:lem:vol}（$m=1$）の $i\gamma(\partial_\theta)=1$ とも合う。
+\end{ex}
+
+\begin{ex}[スピン Dirac 作用素]\label{A:ex:spin}
+$X$ がスピン多様体で $E=S$ がスピノル束（指数定理1 例 3.18）のとき、$S^+_Y$ は階数 $2^{m-1}$ の $\Cl(TY)$ 加群で、補題~\ref{A:lem:vol} により体積元が $i^m\gamma(f_1)\cdots\gamma(f_{n-1})=1$ と作用する。奇数次元 $2m-1$ の Clifford 代数の複素表現で階数 $2^{m-1}$ のものは既約で、体積元の作用（$\pm1$）で 2 種類に分かれる\tC（Lawson--Michelsohn『Spin Geometry』第 I 章 §5\tQ）。$A$ は、この既約加群と（直積構造から誘導される）Clifford 接続についての $Y$ の Dirac 作用素である。これが $Y$ の誘導されたスピン構造のスピノル束の Dirac 作用素と一致することは\tC（同書 第 II 章）で、この巻では使わない。ねじれ $S\otimes W$ では $A$ は $W|_Y$ でねじった Dirac 作用素である。
+\end{ex}
+
+\begin{prop}[符号数作用素の境界作用素]\label{A:prop:sign}
+\tP\ $n=4l$ とし、$E=\Lambda T^*X\otimes\C$、$c(v)=v\wedge-\iota_v$、次数を $\Gamma=i^{p(p-1)+2l}\star$（$\Omega^p$ 上。指数定理1 命題 3.25(c)・命題 4.5）、接続を Levi-Civita 接続から誘導されたものとする。$D=\dd+\dd^*$ は符号数作用素である。襟の上の直積構造は、$u$ 方向の平行移動による同一視で与えられる。$Y$ の外積代数の次数 $q$ の部分の上で $\tau:=(-1)^{q(q+1)/2}$ とおき、$\star_Y$ を $Y$ の（定義~\ref{A:def:product}(ii) の向きについての）Hodge の星作用素とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Phi(\phi):=2^{-1/2}(\phi+\Gamma\phi)$ は、$\Lambda T^*Y\otimes\C$（$\nu$ を含まない形式）から $E^+_Y$ へのユニタリな同型である。
+\item $J:=(-1)^l\star_Y\tau$ とおくと $J^2=1$ で、$J$ は偶数次と奇数次を入れ替え、
+\[
+\Phi^{-1}A\,\Phi=J\,(\dd_Y+\dd_Y^*)\quad\text{on }\Omega^\bullet(Y;\C).
+\]
+$J$ は $\Phi^{-1}A\Phi$ と可換である。
+\item $A_Y:=\Phi^{-1}A\Phi$ は $\Omega^{\mathrm{ev}}(Y)$、$\Omega^{\mathrm{odd}}(Y)$ を保つ。$B^{\mathrm{ev}}:=A_Y|_{\Omega^{\mathrm{ev}}}$、$B^{\mathrm{odd}}:=A_Y|_{\Omega^{\mathrm{odd}}}$ とおくと、$\Omega^{2p}(Y)$ の上で
+\[
+B^{\mathrm{ev}}\phi=(-1)^{l+p+1}\bigl(\star_Y\dd\phi-\dd\star_Y\phi\bigr),
+\]
+$JB^{\mathrm{ev}}=B^{\mathrm{odd}}J$。したがって $A$ のスペクトルは $B^{\mathrm{ev}}$ のスペクトルを重複度 2 倍にしたもので、$\eta_A(s)=2\eta_{B^{\mathrm{ev}}}(s)$、$\dim\Ker A=2\dim\Ker B^{\mathrm{ev}}$。
+\item $A_Y^2=(\dd_Y+\dd_Y^*)^2=\Delta_Y$（Hodge Laplacian）。$\Ker A$ は $Y$ の調和形式の空間と同型で、$h=\dim\Ker A=\sum_q b_q(Y)$、$\dim\Ker B^{\mathrm{ev}}=\sum_{q\text{ 偶}}b_q(Y)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\emph{第 1 段：$\Lambda T^*X$ の分解。}襟の上で $\Lambda T^*X=\Lambda T^*Y\oplus\nu\wedge\Lambda T^*Y$（$\nu$ は $\nu^\flat=-\dd u$ と同一視）。$\vol_X=\nu\wedge\vol_Y$（向きの規約）と $\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\vol$ から、$q$ 次の $\beta\in\Lambda^qT^*Y$ について
+\[
+\star_X(\nu\wedge\beta)=\star_Y\beta,\qquad \star_X\beta=(-1)^q\,\nu\wedge\star_Y\beta
+\]
+（基底 $f^I$ で確かめる：$(\nu\wedge f^I)\wedge\star_Yf^I=\nu\wedge\vol_Y$、$f^I\wedge\nu\wedge\star_Yf^I=(-1)^q\nu\wedge f^I\wedge\star_Yf^I$）。よって $\Gamma$ は $\Lambda T^*Y$ と $\nu\wedge\Lambda T^*Y$ を入れ替える。
+
+(a) $\phi\in\Lambda T^*Y$ について $\phi$ と $\Gamma\phi$ は直交する二つの部分にあり、$\Gamma$ はユニタリなので $|\phi+\Gamma\phi|^2=2|\phi|^2$。$\Gamma(\phi+\Gamma\phi)=\phi+\Gamma\phi$ なので像は $E^+$ に入る。$E^+$ の元 $\omega=\omega_0+\nu\wedge\omega_1$ は $\Gamma\omega=\omega$ から $\nu\wedge\omega_1=\Gamma\omega_0$ をみたすので $\omega=\sqrt2\,\Phi(\omega_0)$。よって $\Phi$ は全単射で、逆は「$\nu$ を含まない部分をとって $\sqrt2$ 倍する」写像である。
+
+\emph{第 2 段：$\gamma(f_j)$ の引き戻し。}$\gamma(f_j)=-c(f_j)c(\nu)$。$\phi\in\Lambda T^*Y$ について $c(\nu)\phi=\nu\wedge\phi$、$c(f_j)(\nu\wedge\phi)=-\nu\wedge c_Y(f_j)\phi$（$f_j\wedge\nu=-\nu\wedge f_j$、$\iota_{f_j}(\nu\wedge\phi)=-\nu\wedge\iota_{f_j}\phi$。$c_Y(v):=v\wedge-\iota_v$ は $\Lambda T^*Y$ の上の作用）。よって $\gamma(f_j)\phi=\nu\wedge c_Y(f_j)\phi$ は $\nu$ を含む部分にある。$\gamma(f_j)$ は $\Gamma$ と可換（偶数個の $c$ の積）なので
+\[
+\gamma(f_j)\Phi(\phi)=2^{-1/2}\bigl(\gamma(f_j)\phi+\Gamma\gamma(f_j)\phi\bigr)
+\]
+の $\nu$ を含まない部分は $2^{-1/2}\Gamma(\nu\wedge c_Y(f_j)\phi)$。$\psi:=c_Y(f_j)\phi$ の $q'$ 次の部分について、第 1 段から $\Gamma(\nu\wedge\psi)=i^{(q'+1)q'+2l}\star_Y\psi=(-1)^l(-1)^{q'(q'+1)/2}\star_Y\psi=J\psi$。よって $\Phi^{-1}\gamma(f_j)\Phi=Jc_Y(f_j)$。
+
+\emph{第 3 段：(b)。}$\Phi$ と $J$ は襟の上で平行（$\Gamma$ は平行（指数定理1 命題 3.25(a) の証明）で、$\nu$ も平行）なので、第 2 段から
+\[
+\Phi^{-1}A\Phi=\sum_jJc_Y(f_j)\nabla_{f_j}=J\sum_j\bigl(f_j\wedge-\iota_{f_j}\bigr)\nabla_{f_j}=J(\dd_Y+\dd_Y^*)
+\]
+（指数定理1 命題 3.25(b)。その証明は多様体の次元の偶奇を使わない）。$J^2=\star_Y\tau\star_Y\tau$ で、$q$ 次の形式について $\star_Y$ は $n-1-q$ 次に写し、$\star_Y\star_Y=(-1)^{q(n-1-q)}=1$（$n-1$ は奇数なので $q(n-1-q)$ は偶数）、$\tau(q)\tau(n-1-q)=(-1)^{[q(q+1)+(4l-1-q)(4l-q)]/2}=1$（指数は $q(q+1)-4lq+8l^2-2l$ に等しく、偶数）。$J$ が $A_Y$ と可換であることは、$J=\Phi^{-1}\hat c(\nu)\Phi$（$\hat c(v):=v\wedge+\iota_v$）であることから従う。実際、$\hat c(\nu)$ は $\Gamma$ と可換で（$\hat c$ は各 $c$ と反可換（指数定理1 §3.1 の式 (10)）で、$\Gamma$ は偶数個の $c$ の積）、$\gamma(f_j)=-c(f_j)c(\nu)$ とも可換、平行である。$\phi\in\Lambda^qT^*Y$ について $\hat c(\nu)\Phi(\phi)$ の $\nu$ を含まない部分は $2^{-1/2}\iota_\nu\Gamma\phi=2^{-1/2}i^{q(q-1)+2l}(-1)^q\star_Y\phi=2^{-1/2}(-1)^l(-1)^{q(q+1)/2}\star_Y\phi$ なので $\Phi^{-1}\hat c(\nu)\Phi=J$。
+
+\emph{第 4 段：(c)。}$\dd_Y+\dd_Y^*$ は次数の偶奇を変え、$\star_Y$ も（$n-1$ が奇数なので）偶奇を変えるので、$A_Y=J(\dd_Y+\dd_Y^*)$ は偶奇を保つ。$\phi\in\Omega^{2p}(Y)$ について、$\dd\phi$ は $2p+1$ 次で $\tau=(-1)^{(2p+1)(p+1)}=(-1)^{p+1}$、$\dd^*\phi$ は $2p-1$ 次で $\tau=(-1)^{(2p-1)p}=(-1)^p$ なので
+\[
+B^{\mathrm{ev}}\phi=(-1)^l\bigl((-1)^{p+1}\star_Y\dd\phi+(-1)^p\star_Y\dd^*\phi\bigr)=(-1)^{l+p+1}\bigl(\star_Y\dd\phi-\star_Y\dd^*\phi\bigr).
+\]
+基礎1 命題 6.8 により $k$ 次の形式の上で $\dd^*=(-1)^{N(k+1)+1}\star\dd\star$（$N=4l-1$ は $Y$ の次元）で、$k=2p$ なら指数は偶数なので $\dd^*=\star_Y\dd\star_Y$、$\star_Y\dd^*=\star_Y\star_Y\dd\star_Y=\dd\star_Y$。$J$ は $A_Y$ と可換で偶奇を入れ替えるので $JB^{\mathrm{ev}}=B^{\mathrm{odd}}J$、$J$ はユニタリなので $B^{\mathrm{ev}}$ と $B^{\mathrm{odd}}$ はユニタリ同値である。
+
+\emph{第 5 段：(d)。}$J$ はユニタリで $A_Y$ は自己随伴なので $A_Y^2=A_Y^*A_Y=(\dd_Y+\dd_Y^*)J^*J(\dd_Y+\dd_Y^*)=(\dd_Y+\dd^*_Y)^2=\dd\dd^*+\dd^*\dd=\Delta_Y$（$\dd^2=0$）。$\Ker A_Y=\Ker A_Y^2$（$(A_Y^2\phi,\phi)=\|A_Y\phi\|^2$）は調和形式の空間で、Hodge の定理（基礎4 系 6.4）により各次数で $b_q(Y)$ 次元。
+\end{proof}
+
+符号 $(-1)^{l+p+1}$ は APS の論文の境界作用素 $B^{\mathrm{ev}}$ と同じである。§7 の境界つきの符号数定理では、主定理の右辺の $-\xi_A=-\frac{h+2\eta_{B^{\mathrm{ev}}}(0)}2$ が現れる。
+% REF: §7 の境界つきの符号数定理（D）
+
+\Needspace*{12\baselineskip}
+\subsection{境界作用素のスペクトルと Sobolev 空間}\label{A:ss:spec}
+この小節では $Y$ を $n-1$ 次元の閉 Riemann 多様体（$n-1\ge1$）、$E_Y^+\to Y$ を Hermite ベクトル束、$A$ を命題~\ref{A:prop:bdryop}(b)〜(d) の性質をもつ作用素（$Y$ の上の Clifford 加群の Dirac 作用素）とする。$L^2$ 内積を $(\cdot,\cdot)$ と書く。$\|\cdot\|_k$ は基礎4 §2.6 の $H^k(Y;E_Y^+)$ のノルム（$k\in\Z$）、$\jp{\lambda}:=(1+\lambda^2)^{1/2}$。
+
+\begin{thm}[境界作用素のスペクトル]\label{A:thm:spec}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $L^2(Y;E^+_Y)$ は $A$ の固有切断からなる正規直交基底 $\{\phi_j\}_{j\ge1}$ をもつ。各 $\phi_j$ は滑らかで $A\phi_j=\lambda_j\phi_j$、$\lambda_j\in\R$、$|\lambda_1|\le|\lambda_2|\le\dots\to\infty$。$A$ の固有値（$u\in H^1$、$u\ne0$、$Au=\lambda u$）は $\lambda_j$ たちで尽き、固有値 $\lambda$ の固有空間は $\lambda_j=\lambda$ となる有限個の $\phi_j$ で張られる。
+\item 定数 $C$ があって、$N(\Lambda):=\#\{j:|\lambda_j|\le\Lambda\}\le C(1+\Lambda)^{n-1}$（$\Lambda\ge0$）。
+\item $0<t\le1$ で $\sum_je^{-t\lambda_j^2}\le Ct^{-(n-1)/2}$。実数 $s>n-1$ について $\sum_{\lambda_j\ne0}|\lambda_j|^{-s}<\infty$、$2N>n-1$ について $\sum_j\jp{\lambda_j}^{-2N}<\infty$。したがって $\eta_A(s)$、$\zeta_{A^2}(s)$（定義~\ref{A:def:eta}）の級数は $\Re s\ge s_0$（$s_0>n-1$、$s_0>\frac{n-1}2$）で一様に絶対収束し、正則である。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $P:=A^2$ は 2 階の楕円型作用素（主シンボル $|\xi|^2$）で、形式的に自己随伴、$(Pu,u)=\|Au\|^2\ge0$。基礎4 付録の定理 A.13 により、$L^2$ は $P$ の滑らかな固有切断からなる正規直交基底をもち、固有値 $\mu$ は $0\le\mu\to\infty$、各固有空間 $V_\mu$ は有限次元である。$A$ は $P$ と可換なので $V_\mu$ を保ち、$V_\mu$ の上で（形式的自己随伴性から）Hermite である。各 $V_\mu$ で $A$ を対角化すれば、$A$ の固有切断からなる $V_\mu$ の正規直交基底が得られ、固有値は $\lambda^2=\mu$ をみたす。$\mu\to\infty$ でこれらを並べたものが $\{\phi_j\}$ で、$|\lambda_j|\to\infty$。固有値が尽きること：$u\in H^1$、$Au=\lambda u$ なら、基礎4 付録の補題 A.8(1) により $\lambda_j(u,\phi_j)=(u,A\phi_j)=(Au,\phi_j)=\lambda(u,\phi_j)$。よって $(u,\phi_j)\ne0$ なら $\lambda_j=\lambda$ で、$u$ は $\lambda_j=\lambda$ となる（$|\lambda_j|\to\infty$ なので有限個の）$\phi_j$ の一次結合である。
+
+(b) 命題~\ref{A:prop:bdryop}(d) により $H:=A^2$ は指数定理1 §5.1 の一般化 Laplacian $\nabla^*\nabla+\mathcal F$ である（指数定理1 §5 は閉多様体の次元を偶数と仮定しない）。その熱核 $k_t$ について、指数定理1 定理 5.25（$N=0$、$l=0$）により $0<t\le1$ で $|k_t(x,x)-(4\pi t)^{-(n-1)/2}\id|\le Ct^{1-(n-1)/2}$、したがって $|\tr k_t(x,x)|\le C't^{-(n-1)/2}$（$C'$ は階数と $C$ による）。指数定理1 定理 5.23(d) により
+\[
+\sum_je^{-t\lambda_j^2}=\Tr e^{-tH}=\int_Y\tr k_t(x,x)\vol(x)\le C'\vol(Y)\,t^{-(n-1)/2}\qquad(0<t\le1).
+\]
+（$H$ の固有値の重複度込みの列は $\lambda_j^2$ の列である：(a) の構成で $V_\mu$ の基底をとり直しただけ。）これで (c) の第 1 の評価が示された。$\Lambda\ge1$ について $t:=\Lambda^{-2}$ とおくと、$|\lambda_j|\le\Lambda$ なら $e^{-t\lambda_j^2}\ge e^{-1}$ なので
+\[
+N(\Lambda)\le e\sum_je^{-t\lambda_j^2}\le eC'\vol(Y)\Lambda^{n-1}.
+\]
+$0\le\Lambda<1$ では $N(\Lambda)\le N(1)$。
+
+(c) 残りの和。$\delta:=\min\{|\lambda_j|:\lambda_j\ne0\}>0$ とし、$|\lambda_j|$ が $[2^k\delta,2^{k+1}\delta)$（$k\ge0$）に入る $j$ ごとにまとめると、(b) から
+\[
+\sum_{\lambda_j\ne0}|\lambda_j|^{-s}\le\sum_{k\ge0}N(2^{k+1}\delta)(2^k\delta)^{-s}\le C\sum_{k\ge0}(1+2^{k+1}\delta)^{n-1}(2^k\delta)^{-s}<\infty\qquad(s>n-1).
+\]
+$\sum_j\jp{\lambda_j}^{-2N}$ も、$|\lambda_j|<1$ の有限個を除けば $\jp{\lambda_j}^{-2N}\le|\lambda_j|^{-2N}$ なので同じ。$\Re s\ge s_0$ では $|\sgn(\lambda)|\lambda|^{-s}|=|\lambda|^{-\Re s}\le|\lambda|^{-s_0}$（$|\lambda|\ge1$ のとき。$|\lambda|<1$ は有限個）なので Weierstrass の判定法で一様収束し、各項は $s$ の整関数なので和は正則である。
+\end{proof}
+
+以下、$f\in L^2(Y;E_Y^+)$ の係数を $f_j:=(f,\phi_j)$ と書く（$f=\sum_jf_j\phi_j$、$\|f\|^2=\sum_j|f_j|^2$）。実数 $s$ について
+\[
+N_s(f):=\Bigl(\sum_j\jp{\lambda_j}^{2s}|f_j|^2\Bigr)^{1/2}\in[0,\infty]
+\]
+とおく。
+
+\begin{prop}[Sobolev ノルムと固有展開]\label{A:prop:sobY}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 整数 $k\ge0$ について定数 $C_k$ があって、$f\in H^k(Y;E^+_Y)$ なら $C_k^{-1}N_k(f)\le\|f\|_k\le C_kN_k(f)$。逆に $f\in L^2$ で $N_k(f)<\infty$ なら $f\in H^k$。$\phi_j$ の有限一次結合は $H^k$ で稠密である。
+\item 整数 $k<0$ について、$f\in H^k(Y;E_Y^+)$ の係数を $f_j:=(f,\phi_j)$（基礎4 定理 2.14(5) の対）とおくと、$C_k^{-1}N_k(f)\le\|f\|_k\le C_kN_k(f)$。逆に $\sum_j\jp{\lambda_j}^{2k}|c_j|^2<\infty$ となる任意の列 $(c_j)$ について、$\sum_jc_j\phi_j$ は $H^k$ で収束し、その係数は $c_j$ である。
+\item $f$ が滑らかであることと、すべての $k$ で $N_k(f)<\infty$ であることは同値で、そのとき $\sum_jf_j\phi_j$ はすべての $C^l$ ノルムで $f$ に収束する。とくに $\|\phi_j\|_{C^l}\le C_l\jp{\lambda_j}^{k_l}$（$k_l$ は $k_l>l+\frac{n-1}2$ となる整数）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) \emph{第 1 段：$f\in H^1$ なら $(Af)_j=\lambda_jf_j$。}基礎4 付録の補題 A.8(1) により $(Af,\phi_j)=(f,A\phi_j)=\lambda_jf_j$。
+
+\emph{第 2 段：$N_k(f)\le C\|f\|_k$。}$k$ についての帰納法。$k=0$ は Parseval の等式。$k\ge1$、$f\in H^k$ とすると $Af\in H^{k-1}$ で、第 1 段から
+\[
+N_k(f)^2=\sum_j\jp{\lambda_j}^{2(k-1)}(1+\lambda_j^2)|f_j|^2=N_{k-1}(f)^2+N_{k-1}(Af)^2\le C\bigl(\|f\|_{k-1}^2+\|Af\|_{k-1}^2\bigr)\le C'\|f\|_k^2 .
+\]
+最後に基礎4 定理 2.14(6)（1 階の微分作用素 $A:H^k\to H^{k-1}$ の有界性）と $\|f\|_{k-1}\le\|f\|_k$ を使った。
+
+\emph{第 3 段：$\|f\|_k\le CN_k(f)$。}$k=0$ は Parseval。$k\ge1$ では基礎4 定理 4.14（楕円評価。$A$ は 1 階の楕円型）と帰納法の仮定から
+\[
+\|f\|_k\le C\bigl(\|Af\|_{k-1}+\|f\|_{k-1}\bigr)\le C'\bigl(N_{k-1}(Af)+N_{k-1}(f)\bigr)\le 2C'N_k(f).
+\]
+
+\emph{第 4 段：稠密性と逆。}$f\in H^k$ について部分和 $S_Mf:=\sum_{j\le M}f_j\phi_j$ は滑らかで、第 3 段を $f-S_Mf\in H^k$ に使うと $\|f-S_Mf\|_k\le CN_k(f-S_Mf)=C(\sum_{j>M}\jp{\lambda_j}^{2k}|f_j|^2)^{1/2}\to0$（第 2 段により級数は収束する）。逆に $f\in L^2$、$N_k(f)<\infty$ なら、第 3 段を $S_{M'}f-S_Mf$ に使うと $(S_Mf)$ は $H^k$ の Cauchy 列で、極限 $g\in H^k$ をもつ。$H^k\subset L^2$ は連続な単射で、$S_Mf\to f$（$L^2$）なので $g=f$。
+
+(b) $k=-l$（$l>0$）とする。基礎4 定理 2.14(5) により、$f\mapsto(f,\cdot)$ は $H^{-l}$ から $H^l$ の上の連続な共役線形汎関数の空間への位相線形同型で、$\|f\|_{-l}$ は $\sup\{|(f,g)|:\|g\|_l\le1\}$ と同値である。(a) の稠密性から、この上限は $\phi_j$ の有限一次結合 $g=\sum_{j\in F}g_j\phi_j$ についてとればよい。$(f,g)=\sum_F\bar g_jf_j$ と Cauchy--Schwarz から $|(f,g)|\le N_{-l}(f)N_l(g)\le C N_{-l}(f)\|g\|_l$。逆に $g_j:=\jp{\lambda_j}^{-2l}f_j$（$j\in F$）とおくと $(f,g)=\sum_F\jp{\lambda_j}^{-2l}|f_j|^2$、$N_l(g)=(\sum_F\jp{\lambda_j}^{-2l}|f_j|^2)^{1/2}$ なので、$\sum_F\jp{\lambda_j}^{-2l}|f_j|^2\le C\|f\|_{-l}\|g\|_l\le C'\|f\|_{-l}(\sum_F\jp{\lambda_j}^{-2l}|f_j|^2)^{1/2}$。$F$ を大きくして $N_{-l}(f)\le C'\|f\|_{-l}$。後半：部分和は上の評価により $H^{-l}$ の Cauchy 列で、極限の係数は対の連続性から $c_j$。
+
+(c) $f$ が滑らかならすべての $H^k$ に入るので (a) から $N_k(f)<\infty$。逆に $N_k(f)<\infty$（すべての $k$）なら (a) から $f\in\bigcap_kH^k=\Gam(E^+_Y)$（基礎4 定理 2.14(3)）で、(a) の第 4 段から部分和はすべての $H^k$ で収束し、基礎4 定理 2.14(3) の $\|g\|_{C^l}\le C\|g\|_{k_l}$ によりすべての $C^l$ で収束する。最後の評価は $\|\phi_j\|_{C^l}\le C\|\phi_j\|_{k_l}\le CC_{k_l}N_{k_l}(\phi_j)=CC_{k_l}\jp{\lambda_j}^{k_l}$。
+\end{proof}
+
+命題~\ref{A:prop:sobY} により、整数でない $s$ についても固有展開で Sobolev 空間を定めるのが自然である。
+
+\begin{defn}[$Y$ の上の Sobolev 空間]\label{A:def:Hs}
+実数 $s$ について、$\phi_j$ の有限一次結合の空間をノルム $N_s$ で完備化したものを $H^s(Y;E^+_Y)$ と書き、$\|f\|_{(s)}:=N_s(f)$ とおく。整数 $s$ では、命題~\ref{A:prop:sobY} によりこれは基礎4 §2.6 の $H^s(Y;E^+_Y)$ と（ノルムの同値を除いて）一致する。$s\ge0$ なら $H^s=\{f\in L^2:N_s(f)<\infty\}\subset L^2$ である。
+\end{defn}
+この巻では $A$ を固定して $H^{s}$ を使うので、整数でない $s$ の $H^s$ が $A$ のとり方によらないことは使わない。$H^s$ の元は係数の列 $(f_j)$ と同一視でき、$f\mapsto\jp{\lambda_j}^sf_j$ は $H^s$ から $\ell^2$ への等長同型である。
+
+\begin{defn}[スペクトル射影]\label{A:def:proj}
+$I\subset\R$ について $P_I f:=\sum_{\lambda_j\in I}f_j\phi_j$ とおき、$P_{\ge0}:=P_{[0,\infty)}$、$P_{>0}:=P_{(0,\infty)}$、$P_{<0}:=P_{(-\infty,0)}$、$P_{\le0}:=P_{(-\infty,0]}$、$P_0:=P_{\{0\}}$ と書く。
+\end{defn}
+$P_I$ はすべての $H^s$ の上の直交射影で（係数への掛け算なので）、$A$ と可換で、滑らかな切断を滑らかな切断に写す（命題~\ref{A:prop:sobY}(c)）。$P_0$ は $\Ker A$（有限次元で滑らかな切断からなる）への射影で、$P_{\ge0}=P_{>0}+P_0$。$P_{\ge0}$ と $P_{<0}$ の像はどちらも無限次元である（$A$ が Dirac 型なので、$\lambda_j\to+\infty$ と $\lambda_j\to-\infty$ の両方の固有値が無限個ある：問~\ref{pr:A_count}(c) の考え方。この巻ではこの事実を使わない）。
+
+\begin{lem}[固有展開の滑らかさ]\label{A:lem:series}
+\tP\ $I\subset\R$ を区間（端点を含んでもよい）、$g_j:I\to\C$ を $C^\infty$ 関数とし、$I$ の各コンパクト部分集合 $K$ と整数 $a\ge0$、$M\ge0$ について
+\[
+\sup_j\sup_{u\in K}\jp{\lambda_j}^M\bigl|g_j^{(a)}(u)\bigr|<\infty
+\]
+とする。このとき $F(u,y):=\sum_jg_j(u)\phi_j(y)$ は $I\times Y$ の上の滑らかな切断で、すべての導関数は項別の微分の級数として $K\times Y$ 上一様に収束する。
+\end{lem}
+\begin{proof}
+$Y$ の有限個の座標近傍と自明化を固定し、$u$ について $a$ 回、$y$ について $|\beta|\le l$ 回微分した項の絶対値は、命題~\ref{A:prop:sobY}(c) により $|g_j^{(a)}(u)|\,\|\phi_j\|_{C^l}\le C_l\jp{\lambda_j}^{k_l}|g_j^{(a)}(u)|$ 以下である。仮定で $M:=k_l+n$ とおくと、これは $K$ 上で $C\jp{\lambda_j}^{-n}$ 以下で、定理~\ref{A:thm:spec}(c) により $\sum_j\jp{\lambda_j}^{-n}<\infty$（$2N=n>n-1$）。Weierstrass の判定法により、項別に微分したすべての級数が $K\times Y$ 上一様に収束する。一様収束する導関数の級数の和は和の導関数に等しい（1 変数ずつ、微分と一様極限の交換）ので、$F$ は滑らかである。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{$X$ の上の Sobolev 空間と境界値}\label{A:ss:trace}
+
+\begin{defn}[$X$ の上の Sobolev 空間]\label{A:def:HkX}
+整数 $k\ge0$ について、$\Cinf(X;E^\pm)$（境界まで滑らかな切断）をノルム
+\[
+\|f\|_{H^k(X)}^2:=\sum_{i=0}^k\|\nabla^if\|^2_{L^2(X)}
+\]
+で完備化したものを $H^k(X;E^\pm)$ と書く（$\nabla^i$ は $\nabla^E$ と Levi-Civita 接続から作った $i$ 階の共変微分）。
+\end{defn}
+完備化は $L^2(X;E^\pm)$ の部分空間とみなせる。実際、$f_\nu\in\Cinf(X)$ が $H^k$ の Cauchy 列で $f_\nu\to0$（$L^2$）、$\nabla^if_\nu\to G_i$（$L^2$）なら、$X^\circ$ にコンパクトな台をもつ滑らかな $\Psi$ について $(G_i,\Psi)=\lim(\nabla^if_\nu,\Psi)=\lim(f_\nu,(\nabla^i)^*\Psi)=0$（$(\nabla^i)^*$ は形式的随伴。台が内部にあるので境界項はない）。このような $\Psi$ は $L^2$ で稠密なので $G_i=0$。$H^0(X)=L^2(X)$ である。
+
+襟の上の切断 $f$ について、$f(u):=f(u,\cdot)\in\Gam(E^+_Y)$、$f_j(u):=(f(u),\phi_j)_{L^2(Y)}$ と書く。$E^-$ の切断は $g=\sigma h$ と書いて $h$ の係数で表す。
+
+\begin{lem}[襟の上の $H^1$ ノルム]\label{A:lem:H1collar}
+\tP\ 定数 $C$ があって、$f\in\Cinf(X;E^+)$ の台が $[0,1-\delta]\times Y$（$0<\delta<1$）に含まれるなら
+\[
+C^{-1}\|f\|^2_{H^1(X)}\le\sum_j\int_0^1\Bigl(|f_j'(u)|^2+\jp{\lambda_j}^2|f_j(u)|^2\Bigr)\dd u\le C\|f\|^2_{H^1(X)} .
+\]
+$C$ は $\delta$ によらない。$E^-$ の切断 $g=\sigma h$ についても、$h$ の係数で同じ評価が成り立つ。
+\end{lem}
+\begin{proof}
+直積計量なので、正規直交枠 $(\partial_u,e_2,\dots,e_n)$ で $|\nabla f|^2=|\partial_uf|^2+\sum_{j\ge2}|\nabla_{e_j}f|^2$、体積は $\dd u\,\vol_{g_Y}$。よって
+\[
+\|f\|^2_{H^1(X)}=\int_0^1\Bigl(\|f(u)\|^2_{L^2(Y)}+\|\nabla^{E_Y}f(u)\|^2_{L^2(Y)}+\|\partial_uf(u)\|^2_{L^2(Y)}\Bigr)\dd u .
+\]
+基礎4 定理 2.14(2) と命題~\ref{A:prop:sobY}(a) により、$\|g\|^2_{L^2(Y)}+\|\nabla^{E_Y}g\|^2_{L^2(Y)}$ は $\|g\|_1^2$ と、したがって $\sum_j\jp{\lambda_j}^2|g_j|^2$ と同値（定数は $Y$ だけによる）。$f$ は滑らかなので積分記号下で微分でき、$(\partial_uf(u),\phi_j)=f_j'(u)$、Parseval により $\|\partial_uf(u)\|^2=\sum_j|f_j'(u)|^2$。$E^-$ では $\sigma$ がユニタリで平行なので同じ。
+\end{proof}
+
+\begin{lem}[1 次元の跡の不等式]\label{A:lem:trace1d}
+\tP\ $\mu>0$ と、$[0,\infty)$ の上の $C^1$ 関数 $g$ で台がコンパクトなものについて
+\[
+\mu|g(0)|^2\le\int_0^\infty\bigl(|g'(u)|^2+\mu^2|g(u)|^2\bigr)\dd u .
+\]
+$g(u)=e^{-\mu u}$ では（台はコンパクトでないが右辺は収束し）等号が成り立つ。
+\end{lem}
+\begin{proof}
+$|g(0)|^2=-\int_0^\infty\frac{\dd}{\dd u}|g|^2\dd u=-2\Re\int_0^\infty\bar gg'\,\dd u\le2\int_0^\infty|g||g'|\,\dd u\le\mu^{-1}\int|g'|^2+\mu\int|g|^2$（$2ab\le\mu^{-1}a^2+\mu b^2$）。$\mu$ 倍する。$e^{-\mu u}$ では左辺 $\mu$、右辺 $\mu^2\cdot\frac1{2\mu}+\mu^2\cdot\frac1{2\mu}=\mu$。
+\end{proof}
+
+\begin{prop}[境界値]\label{A:prop:trace}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 定数 $C$ があって、$f\in\Cinf(X;E^+)$ について $\|f|_Y\|_{(1/2)}\le C\|f\|_{H^1(X)}$。したがって制限 $f\mapsto f|_Y$ は有界作用素 ${H^1(X;E^+)\to H^{1/2}(Y;E^+_Y)}$ に一意に延びる（これも $f|_Y$ と書く）。$E^-$ についても同様で、$\sigma^{-1}(g|_Y)$ は有界作用素 ${H^1(X;E^-)\to H^{1/2}(Y;E^+_Y)}$。
+\item $[0,\tfrac13]$ で $1$、$[\tfrac23,1)$ で $0$ となる滑らかな $\chi(u)$ を固定し、$h\in\Gam(E^+_Y)$ について
+\[
+Rh:=\chi(u)\sum_je^{-\jp{\lambda_j}u}h_j\phi_j
+\]
+とおくと、$Rh\in\Cinf(X;E^+)$、$(Rh)|_Y=h$、$\|Rh\|_{H^1(X)}\le C\|h\|_{(1/2)}$。$R$ は有界作用素 $H^{1/2}(Y;E^+_Y)\to H^1(X;E^+)$ に延び、$(Rh)|_Y=h$。とくに制限 $H^1(X;E^+)\to H^{1/2}(Y;E^+_Y)$ は全射である。
+\item スペクトル射影 $P_I$ について、$f\mapsto P_I(f|_Y)$ は有界作用素 $H^1(X;E^+)\to H^{1/2}(Y;E^+_Y)$ である。とくに定義~\ref{A:def:APS} の $H^1_{\mathrm{APS}}(X;E^+)$ は閉部分空間である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $g:=\chi f$ は台が $[0,\tfrac23]\times Y$ にある滑らかな切断で $g|_Y=f|_Y$。係数 $g_j$ は $[0,1)$ の上の $C^1$ 関数で台が $[0,\tfrac23]$ に入る。補題~\ref{A:lem:trace1d} を $\mu=\jp{\lambda_j}$ で使って $j$ について和をとり、補題~\ref{A:lem:H1collar} を使うと
+\[
+\|f|_Y\|^2_{(1/2)}=\sum_j\jp{\lambda_j}|g_j(0)|^2\le\sum_j\int_0^1\bigl(|g_j'|^2+\jp{\lambda_j}^2|g_j|^2\bigr)\dd u\le C\|\chi f\|^2_{H^1(X)}\le C'\|f\|^2_{H^1(X)} .
+\]
+最後に $\nabla(\chi f)=\dd\chi\otimes f+\chi\nabla f$ を使った。$\Cinf(X;E^+)$ は定義により $H^1(X;E^+)$ で稠密なので、制限は一意に延びる。$E^-$ は $g=\sigma h$ と書いて同じ。
+
+(b) $h$ が滑らかなら係数は急減少で（命題~\ref{A:prop:sobY}(c)）、$g_j(u):=e^{-\jp{\lambda_j}u}h_j$ は $u\ge0$ で $|g^{(a)}_j(u)|\le\jp{\lambda_j}^a|h_j|$ をみたすので、補題~\ref{A:lem:series}（$I=[0,\infty)$）により $\sum_jg_j\phi_j$ は $[0,\infty)\times Y$ で滑らか、$Rh\in\Cinf(X;E^+)$、$(Rh)|_Y=\sum_jh_j\phi_j=h$。補題~\ref{A:lem:H1collar}（$\delta=\tfrac13$）と、$(\chi g_j)'=\chi'g_j+\chi g_j'$、$|\chi|\le1$ から
+\[
+\begin{aligned}
+\|Rh\|^2_{H^1(X)}&\le C\sum_j|h_j|^2\int_0^\infty\Bigl(2\|\chi'\|_\infty^2e^{-2\jp{\lambda_j}u}+3\jp{\lambda_j}^2e^{-2\jp{\lambda_j}u}\Bigr)\dd u\\
+&\le C\sum_j|h_j|^2\Bigl(\|\chi'\|^2_\infty+\tfrac32\jp{\lambda_j}\Bigr)\le C'\|h\|^2_{(1/2)}
+\end{aligned}
+\]
+（$\jp{\lambda_j}\ge1$）。滑らかな切断は $H^{1/2}$ で稠密なので $R$ は延び、(a) の制限の連続性から $(Rh)|_Y=h$ が極限でも成り立つ。
+
+(c) $P_I$ は $H^{1/2}$ の直交射影なので (a) と合わせて有界。有界作用素 $f\mapsto P_{\ge0}(f|_Y)$ の核は閉である。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{半円柱の上の解}\label{A:ss:halfcyl}
+二つの半円柱を使う。
+\[
+Z_+:=[0,\infty)_u\times Y,\qquad Z_-:=(-\infty,0]_u\times Y .
+\]
+$Z_+$ は $X$ の境界の近くの模型で、襟 $[0,1)\times Y$ を内側へ無限に延ばしたものである（§3・§5 で使う）。$Z_-$ は $X$ に外向きにつける円柱端で、外向きの座標は $r=-u\ge0$ である（図~\ref{A:fig:collar}）。どちらにも直積計量 $\dd u^2+g_Y$ と束 $\pr^*E_Y$、作用素 $D^+=\sigma(\partial_u+A)$、$D^-=(-\partial_u+A)\sigma^{-1}$ を入れる。
+
+開区間 $J\subset\R$ について、$f\in L^2_{\mathrm{loc}}(J\times Y;E^+_Y)$（$J$ の各コンパクト部分集合 $K$ について $f\in L^2(K\times Y)$）が $(\partial_u+B)f=0$（$B=A$ または $B=-A$）の\emph{弱解}であるとは、$J\times Y$ にコンパクトな台をもつすべての滑らかな切断 $\Psi$ について
+\[
+\int_J\bigl(f(u),(-\partial_u+B)\Psi(u)\bigr)_{L^2(Y)}\dd u=0
+\]
+となることをいう。$D^+f=0$ の弱解（$(f,D^-\Psi')=0$ がすべての $\Psi'\in\Cinf_c(J\times Y;E^-)$ で成り立つ）は、$\Psi'=\sigma\Psi$ と書けば $(\partial_u+A)f=0$ の弱解と同じである。同様に $D^-g=0$ の弱解は、$g=\sigma h$ について $(\partial_u-A)h=0$ の弱解と同じである（$D^-\sigma=-(\partial_u-A)$）。
+
+\begin{lem}[弱解の固有展開]\label{A:lem:weak}
+\tP\ $f\in L^2_{\mathrm{loc}}(J\times Y;E^+_Y)$ が $(\partial_u+A)f=0$ の弱解なら、定数 $c_j\in\C$ があって、ほとんどすべての $u\in J$ で $f_j(u)=c_je^{-\lambda_ju}$。$f$ は（ほとんどいたるところ等しいものに取り替えて）$J\times Y$ で滑らかで、$f=\sum_jc_je^{-\lambda_ju}\phi_j$ はすべての導関数とともに $J$ のコンパクト部分集合の上で一様に収束する。$(\partial_u-A)h=0$ の弱解では $\lambda_j$ を $-\lambda_j$ に替える。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：係数の常微分方程式。}Fubini の定理により $f(u)\in L^2(Y)$ がほとんどすべての $u$ で定まり、Cauchy--Schwarz から $f_j\in L^2_{\mathrm{loc}}(J)$。$\psi\in\Cinf_c(J)$ について $\Psi:=\psi(u)\phi_j$ とおくと $(-\partial_u+A)\Psi=(-\psi'+\lambda_j\psi)\phi_j$ なので、弱解の条件は $\int_Jf_j\,\overline{(-\psi'+\lambda_j\psi)}\,\dd u=0$。
+
+\emph{第 2 段：積分因子。}実数値の $\chi\in\Cinf_c(J)$ について $\psi:=e^{\lambda_ju}\chi$ とおくと $-\psi'+\lambda_j\psi=-e^{\lambda_ju}\chi'$ なので、$w:=e^{\lambda_ju}f_j\in L^2_{\mathrm{loc}}(J)$ について $\int_Jw\chi'\,\dd u=0$。複素数値の $\chi$ でも実部・虚部に分けて成り立つ。基礎4 付録の補題 A.15（du Bois-Reymond。証明は $\phi_0$ の台を $J$ の中にとれば区間 $J$ でもそのまま通る）により $w$ はほとんどいたるところ定数 $c_j$。
+
+\emph{第 3 段：滑らかさ。}ほとんどすべての $u$ で $\|f(u)\|^2=\sum_j|c_j|^2e^{-2\lambda_ju}$ が有限であることに注意する。$J$ のコンパクト部分集合 $K=[\alpha,\beta]$ について、$[\alpha-\varepsilon,\alpha)$ と $(\beta,\beta+\varepsilon]$（$\varepsilon>0$ は $J$ の中に収まるようにとる）から $\sum_j|c_j|^2e^{-2\lambda_ju}<\infty$ となる $u_-<\alpha$、$u_+>\beta$ をとる。$u\in K$ で、$\lambda_j\ge0$ なら $e^{-\lambda_ju}=e^{-\lambda_ju_-}e^{-\lambda_j(u-u_-)}\le e^{-\lambda_ju_-}e^{-\lambda_j(\alpha-u_-)}$、$\lambda_j<0$ なら $e^{-\lambda_ju}\le e^{-\lambda_ju_+}e^{-|\lambda_j|(u_+-\beta)}$。$\delta:=\min(\alpha-u_-,u_+-\beta)>0$ とおくと
+\[
+\jp{\lambda_j}^M|\lambda_j|^a|c_j|e^{-\lambda_ju}\le\Bigl(\sup_{x\ge0}\jp{x}^{M+a}e^{-\delta x}\Bigr)\cdot\max\bigl(|c_j|e^{-\lambda_ju_-},|c_j|e^{-\lambda_ju_+}\bigr)
+\]
+で、右辺の最後の因子は $j$ について有界（2 乗和が有限）。補題~\ref{A:lem:series} により $\sum_jc_je^{-\lambda_ju}\phi_j$ は $J\times Y$ で滑らかで、その係数はほとんどすべての $u$ で $f_j(u)$ に等しいので、$L^2_{\mathrm{loc}}$ の元として $f$ に等しい。
+\end{proof}
+
+\begin{prop}[半円柱の上の解]\label{A:prop:halfcyl}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item （模型の半円柱 $Z_+$）$f$ を $(0,\infty)\times Y$ の上の $(\partial_u+A)f=0$ の弱解とし、補題~\ref{A:lem:weak} により $f=\sum_jc_je^{-\lambda_ju}\phi_j$ と書く。$f\in L^2(Z_+)$ であるための必要十分条件は、$\lambda_j\le0$ ならば $c_j=0$ で $\sum_{\lambda_j>0}|c_j|^2/\lambda_j<\infty$ となることで、そのとき
+\[
+\|f\|^2_{L^2(Z_+)}=\sum_{\lambda_j>0}\frac{|c_j|^2}{2\lambda_j}.
+\]
+$\sup_{u\ge1}\|f(u)\|_{L^2(Y)}<\infty$ であるための必要十分条件は、$\lambda_j<0$ ならば $c_j=0$ となることである。
+\item （円柱端 $Z_-$）$f$ を $(-\infty,0)\times Y$ の上の $(\partial_u+A)f=0$ の弱解とし、$f=\sum_jc_je^{-\lambda_ju}\phi_j$ と書く。$f\in L^2(Z_-)$ であるための必要十分条件は、$\lambda_j\ge0$ ならば $c_j=0$ で $\sum_{\lambda_j<0}|c_j|^2/|\lambda_j|<\infty$ となることで、そのとき $\|f\|^2_{L^2(Z_-)}=\sum_{\lambda_j<0}|c_j|^2/(2|\lambda_j|)$。$\sup_{u\le-1}\|f(u)\|_{L^2(Y)}<\infty$ であるための必要十分条件は、$\lambda_j>0$ ならば $c_j=0$ となることで、そのとき $f_\infty:=\sum_{\lambda_j=0}c_j\phi_j\in\Ker A$ について、$u\to-\infty$ で $f(u)\to f_\infty$ がすべての $C^l(Y)$ ノルムで指数的に成り立ち、$f-f_\infty\in L^2(Z_-)$。
+\item $(\partial_u-A)h=0$ の弱解（$D^-g=0$、$g=\sigma h$）については、(a)(b) で $\lambda_j$ を $-\lambda_j$ に替えたものが成り立つ。とくに $Z_-$ の上で $h=\sum_jc_je^{\lambda_ju}\phi_j$ が $L^2$ であることは「$\lambda_j\le0$ なら $c_j=0$」と、有界であることは「$\lambda_j<0$ なら $c_j=0$」と同値である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Parseval と単調収束定理（非負の項の和と積分の交換）から
+\[
+\int_0^\infty\|f(u)\|^2_{L^2(Y)}\dd u=\sum_j|c_j|^2\int_0^\infty e^{-2\lambda_ju}\dd u .
+\]
+$\lambda_j\le0$ なら積分は $+\infty$ なので、有限であるためには $c_j=0$ が必要。$\lambda_j>0$ では積分は $1/(2\lambda_j)$。有界性：$\|f(u)\|^2=\sum_j|c_j|^2e^{-2\lambda_ju}$ で、$c_j\ne0$ となる $\lambda_j<0$ があれば $u\to\infty$ で発散する。逆に $\lambda_j\ge0$ だけなら $u\ge1$ で $\|f(u)\|^2\le\|f(1)\|^2$（各項が $u$ について減少）。
+(b) $u\mapsto-u$ で (a) に帰着する。後半：$\lambda_j>0$ の $c_j=0$ なら $f(u)-f_\infty=\sum_{\lambda_j<0}c_je^{|\lambda_j|u}\phi_j$。$\lambda_j<0$ のうち $|\lambda_j|$ の最小値を $\delta$ とすると、$u\le-1$ で $e^{|\lambda_j|u}=e^{|\lambda_j|(u+1)}e^{-|\lambda_j|}\le e^{\delta(u+1)}e^{-|\lambda_j|}$ なので、補題~\ref{A:lem:weak} の第 3 段と補題~\ref{A:lem:series} の評価から $\|f(u)-f_\infty\|_{C^l}\le C_le^{\delta(u+1)}$。$f-f_\infty$ が $L^2$ であることは前半と同じ計算。
+(c) 補題~\ref{A:lem:weak} の最後の主張から同じ議論。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,
+  lab/.style={font=\small,fill=white,inner sep=1.5pt}]
+\fill[orange!10] (-4.2,0) rectangle (0,3.2);
+\fill[blue!6] (0,0) rectangle (4.2,3.2);
+\draw[-{Stealth[length=2mm]}] (-4.4,0) -- (4.5,0) node[right] {$u$};
+\draw[-{Stealth[length=2mm]}] (0,0) -- (0,3.4);
+\node[font=\small,below] at (0,0) {$0$};
+\node[font=\small,below] at (-2.1,-0.05) {円柱端 $Z_-$};
+\node[font=\small,below] at (2.1,-0.05) {$X$ の襟・模型 $Z_+$};
+% λ>0 : e^{-λu}
+\draw[thick,blue!70!black,domain=-0.9:4.2,samples=60] plot (\x,{exp(-0.95*\x)});
+% λ<0 : e^{|λ|u}
+\draw[thick,red!70!black,domain=-4.2:0.9,samples=60] plot (\x,{exp(0.95*\x)});
+% λ=0
+\draw[thick,gray!60!black] (-4.2,1) -- (4.2,1);
+\node[lab,text=blue!70!black] at (2.9,0.55) {$\lambda>0$：$e^{-\lambda u}$};
+\node[lab,text=red!70!black] at (-2.9,0.55) {$\lambda<0$：$e^{|\lambda|u}$};
+\node[lab,text=gray!60!black] at (3.1,1.3) {$\lambda=0$：定数};
+\node[lab] at (-2.3,2.7) {$Z_-$ で $L^2$：$\lambda<0$};
+\node[lab] at (2.3,2.7) {$Z_+$ で $L^2$：$\lambda>0$};
+\end{tikzpicture}
+\caption{$(\partial_u+A)f=0$ の解の固有値ごとの成分 $|f_j(u)|=|c_j|e^{-\lambda_ju}$（$|c_j|=1$ の場合）。$\lambda>0$ の成分は内向き（$u\to+\infty$）に減衰し、$\lambda<0$ の成分は外向き（$u\to-\infty$）に減衰する。$\lambda=0$ の成分は定数で、どちらの半円柱でも $L^2$ でない。APS 条件 $P_{\ge0}(f|_Y)=0$ は、境界値を「円柱端で $L^2$ に延びる」成分（赤）だけに制限する。}
+\label{A:fig:modes}
+\end{figure}
+
+\Needspace*{12\baselineskip}
+\subsection{円柱端をつけた多様体 $\hat X$}\label{A:ss:hatX}
+
+\begin{defn}[円柱端と拡張 $L^2$ 解]\label{A:def:hatX}
+$\hat X:=X\cup_YZ_-$ を、$X$ の襟 $[0,1)\times Y$ と $Z_-=(-\infty,0]\times Y$ を $\{0\}\times Y$ で貼り合わせた多様体とする。$u\in(-\infty,1)$ が $(-\infty,1)\times Y\subset\hat X$ の座標になり、計量 $\dd u^2+g_Y$、束 $\hat E=\pr^*E_Y$、作用素 $\hat D^+=\sigma(\partial_u+A)$、$\hat D^-=(-\partial_u+A)\sigma^{-1}$ は $X$ のものと滑らかに貼り合わさる（直積構造による）。$\hat X$ は境界のない完備な Riemann 多様体である。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item $\hat D^\pm$ の \emph{$L^2$ 解}とは、$\hat X$ の上の滑らかな切断 $f$ で $\hat D^\pm f=0$、$f\in L^2(\hat X)$ となるものをいう。その空間の次元を $h_{L^2}(\hat D^\pm)$ と書く。
+\item $\hat D^+$ の\emph{拡張 $L^2$ 解}とは、$\hat X$ の上の滑らかな切断 $f$ で $\hat D^+f=0$ となり、$f_\infty\in\Ker A$ があって $Z_-$ の上で $f-f_\infty\in L^2(Z_-)$ となるものをいう（$f_\infty$ は $u$ によらない切断とみる）。$f_\infty$ を $f$ の\emph{極限値}という。$\hat D^-$ では $g=\sigma h$ と書いて $h-h_\infty\in L^2(Z_-)$（$h_\infty\in\Ker A$）とし、$g_\infty:=\sigma h_\infty$ を極限値とする。拡張 $L^2$ 解の極限値の空間の次元を $h_\infty(\hat D^\pm)$ と書く。
+\end{enumerate}
+\end{defn}
+命題~\ref{A:prop:halfcyl}(b)(c) により、$Z_-$ の上で $\hat D^\pm f=0$ の解は、有界であることと拡張 $L^2$ 解の条件をみたすことが同値で、極限値は $u\to-\infty$ での極限である。$h_\infty(\hat D^\pm)\le h$ で、極限値が $0$ の拡張 $L^2$ 解は $L^2$ 解である。
+
+\begin{cor}[APS 条件と $L^2$ への延長]\label{A:cor:ext}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $f\in\Cinf(X;E^+)$ が $D^+f=0$ をみたすとする。$f$ が $\hat X$ の上の $L^2$ 解に延びるための必要十分条件は $P_{\ge0}(f|_Y)=0$、拡張 $L^2$ 解に延びるための必要十分条件は $P_{>0}(f|_Y)=0$ で、延長は（滑らかな解として）一意である。延長の極限値は $P_0(f|_Y)$。
+\item $g\in\Cinf(X;E^-)$ が $D^-g=0$ をみたすとする。$g$ が $\hat X$ の上の $L^2$ 解に延びるための必要十分条件は $P_{\le0}(\sigma^{-1}g|_Y)=0$、拡張 $L^2$ 解に延びるための必要十分条件は $P_{<0}(\sigma^{-1}g|_Y)=0$ で、延長は一意、極限値は $\sigma P_0(\sigma^{-1}g|_Y)$。
+\item 逆に $\hat X$ の上の $L^2$ 解（拡張 $L^2$ 解）を $X$ に制限したものは (a)(b) の条件をみたす。したがって制限は
+\[
+\{\hat D^+\text{ の }L^2\text{ 解}\}\cong\{f\in\Cinf(X;E^+):D^+f=0,\ P_{\ge0}(f|_Y)=0\}
+\]
+などの線形同型を与える。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) 襟 $(0,1)\times Y$ の上で $f$ は $(\partial_u+A)f=0$ の解なので、補題~\ref{A:lem:weak} により $f_j(u)=c_je^{-\lambda_ju}$（$0<u<1$）、$u\to0$ の連続性から $c_j=(f|_Y)_j$。延長があれば、それは $(-\infty,1)\times Y$ 全体の上の解で、補題~\ref{A:lem:weak} により $u<1$ 全体で同じ $c_j$ をもつ。よって延長は一意で、$Z_-$ の上で $\sum_jc_je^{-\lambda_ju}\phi_j$ に等しい。命題~\ref{A:prop:halfcyl}(b) により、これが $L^2$ であることは「$\lambda_j\ge0$ なら $c_j=0$」、すなわち $P_{\ge0}(f|_Y)=0$ と同値（このとき $\sum_{\lambda_j<0}|c_j|^2/|\lambda_j|\le\sum|c_j|^2/\delta<\infty$）。有界であることは $P_{>0}(f|_Y)=0$ と同値で、極限値は $\sum_{\lambda_j=0}c_j\phi_j=P_0(f|_Y)$。
+存在：$P_{\ge0}(f|_Y)=0$（または $P_{>0}(f|_Y)=0$）とし、$(-\infty,1)\times Y$ の上で $F:=\sum_jc_je^{-\lambda_ju}\phi_j$ とおく。$u'\in(0,1)$ で $f(u')$ は滑らかなので、$|c_j|e^{-\lambda_ju'}$ は $j$ について急減少（命題~\ref{A:prop:sobY}(c)）。$u\le u''<u'$ では $\lambda_j\le0$ の項について $|c_j|e^{-\lambda_ju}=|c_j|e^{|\lambda_j|u}\le|c_j|e^{|\lambda_j|u'}e^{-|\lambda_j|(u'-u'')}$ なので、補題~\ref{A:lem:series}（$I=(-\infty,u'']$）が使え、$F$ は $(-\infty,u'']\times Y$ で滑らか。$F=f$ が $(0,u'')\times Y$ で成り立つ（係数が等しい）ので、$X$ の上で $f$、$Z_-$ の上で $F$ とおいたものは $\hat X$ の上の滑らかな解である。
+(b) $g=\sigma h$ と書き、命題~\ref{A:prop:halfcyl}(c) を使って (a) と同じ議論をする。$h_j(u)=c_je^{\lambda_ju}$ で $c_j=(\sigma^{-1}g|_Y)_j$。
+(c) $\hat X$ の上の解の $Z_-$ への制限は命題~\ref{A:prop:halfcyl}(b)(c) の形で、係数は $u=0$ での値なので、(a)(b) の条件をみたす。(a)(b) の一意性と合わせて同型を得る。
+\end{proof}
+
+\begin{rem}[§3 への予告：指数と $\hat X$ の上の解]\label{A:rem:preview}
+系~\ref{A:cor:ext} により、$D^+_{\mathrm{APS}}$ の滑らかな核は $\hat D^+$ の $L^2$ 解の空間と同型である。随伴問題については、Green の公式（補題~\ref{A:lem:green}）から次のことがわかる。$f,g$ が境界まで滑らかで $P_{\ge0}(f|_Y)=0$ のとき、境界項は
+\[
+(f|_Y,\ \sigma g|_Y)_Y=-(f|_Y,\ \sigma^{-1}g|_Y)_Y=-\sum_{\lambda_j<0}(f|_Y)_j\,\overline{(\sigma^{-1}g|_Y)_j}
+\]
+で、これがそのようなすべての $f$ について消えることは $P_{<0}(\sigma^{-1}g|_Y)=0$ と同値である（$f:=R(P_{<0}\sigma^{-1}g|_Y)$ が許される）。§3 で、APS 問題の随伴が $D^-$ にこの境界条件 $P_{<0}(\sigma^{-1}g|_Y)=0$ を課したものであることを示す。系~\ref{A:cor:ext}(b) により、その滑らかな核は $\hat D^-$ の拡張 $L^2$ 解の空間と同型である。拡張 $L^2$ 解の空間の次元は $h_{L^2}(\hat D^-)+h_\infty(\hat D^-)$ なので
+\[
+\ind D^+_{\mathrm{APS}}=h_{L^2}(\hat D^+)-h_{L^2}(\hat D^-)-h_\infty(\hat D^-)
+\]
+となる（§3 で、正則性とあわせて証明する）。$\Ker A$ が APS 条件の「消す側」に入っていることが、右辺の $-h_\infty(\hat D^-)$ に現れる。
+% REF: §3 の B:prop:adj、B:thm:L2
+\end{rem}
+
+\subsection*{§2 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\sigma=c(\partial_u)$ は内向きの単位法線の Clifford 作用である。$\sigma^{-1}=-\sigma=\sigma^*$ で、$E^+$ から $E^-$ への写像としても $E^-$ から $E^+$ への写像としても使う。$\gamma(v)=c(v)\sigma$ と $-\sigma c(v)$ は等しいが、$\sigma c(v)$ とは符号が逆である。
+\item $Y$ の向きは外向きの法線を先に置いて定める。$X=[0,1]\times Y_0$ では二つの境界成分の向きが逆で、境界作用素も $A$ と $-A$ になる（注意~\ref{A:rem:twoend}）。
+\item $D^-$ の境界作用素は「$-A$ と同値」である（命題~\ref{A:prop:bdryop}(e)）。$D^-$ の解 $g=\sigma h$ では $h_j(u)=c_je^{+\lambda_ju}$ で、内部へ減衰するのは $\lambda<0$ の成分である。
+\item 整数でない $s$ の $H^s(Y)$ は固有展開で定義した（定義~\ref{A:def:Hs}）。$H^1(X)$ の境界値は $H^{1/2}(Y)$ に入り、$H^1(Y)$ に入るとは限らない（命題~\ref{A:prop:trace}）。
+\item 半円柱 $Z_+$ の上の $L^2$ 解の境界値は $\sum_{\lambda_j>0}|c_j|^2/\lambda_j<\infty$、すなわち $H^{-1/2}(Y)$ に入るだけで、$L^2(Y)$ に入るとは限らない（命題~\ref{A:prop:halfcyl}(a)）。
+\end{itemize}
+
+\subsection*{§2 の問題}
+\begin{probl}{基本}{A_count}
+$Y=S^1=\R/2\pi\Z$、$A_a=-i\frac{\dd}{\dd\theta}+a$（$a\in\R$）とする。
+(a) $\#\{k\in\Z:|k+a|\le\Lambda\}\le2\Lambda+1$ を示し、定理~\ref{A:thm:spec}(b) の評価（$n-1=1$）と比べよ。
+(b) $(1+(k+a)^2)\le2(1+a^2)(1+k^2)$ と $(1+k^2)\le2(1+a^2)(1+(k+a)^2)$ を示し、$H^s(S^1)$ のノルム $\sum_k(1+k^2)^s|\hat f(k)|^2$ と $N_s$ の同値（命題~\ref{A:prop:sobY} の $Y=S^1$ の場合）を、整数でない $s\ge0$ も含めて直接確かめよ。
+(c) $\eta_{A_a}(s)$ の級数が $s>1$ で絶対収束し、$s=1$ で絶対収束しないことを示せ。$A_a$ の正の固有値も負の固有値も無限個あることを確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{A_halfcyl}
+$Y=S^1$、$A=A_a$（$0<a<1$）とし、模型の半円柱 $Z_+=[0,\infty)\times S^1$ と円柱端 $Z_-=(-\infty,0]\times S^1$ の上で $(\partial_u+A)f=0$ を考える。
+(a) 境界値 $f(0)=e^{ik\theta}$ の解 $f$ を書き、それが $Z_+$ で $L^2$ になる $k$、$Z_-$ で $L^2$ になる $k$ をそれぞれ求めよ。$L^2$ になるときの $\|f\|_{L^2}^2$ を求めよ。
+(b) 境界値 $h=\sum_kh_ke^{ik\theta}$ で $Z_-$ の上の $L^2$ 解に延びるものの条件を APS 条件 $P_{\ge0}h=0$ の形で書け。$a=0$ ではどう変わるか。$a=0$ で $Z_-$ の上の有界解の極限値の空間を求めよ。
+(c) 補題~\ref{A:lem:trace1d} の不等式が $\mu=\jp{k+a}$、$g(u)=e^{-\mu u}$ で等号になることを確かめ、命題~\ref{A:prop:trace}(b) の $R$ について $\|R(e^{ik\theta})\|_{H^1}$ が $\jp{k+a}^{1/2}$ の定数倍で上下から抑えられることを示せ（$\chi$ の影響は $k$ によらない定数で抑えてよい）。
+\end{probl}
+
+\begin{probl}{★標準}{A_cyl}
+平坦な円柱 $X=[0,1]_u\times S^1_\theta$ に、例~\ref{A:ex:cyl} の $E=\Lambda^{0,\bullet}\otimes L$ を $a(u)\equiv a$（定数）で考え、$D^+=\sigma(\partial_u+A_a)$（$A_a=-i\frac{\dd}{\dd\theta}+a$）とする。$u=0$ の境界作用素は $A_a$、$u=1$ の境界作用素は $-A_a$ である（注意~\ref{A:rem:twoend}）。$f\in H^1(X)$ を $f=\sum_kf_k(u)e^{ik\theta}$ と展開し、$\lambda_k:=k+a$ とおく。
+(a) APS 条件は「$\lambda_k\ge0$ なら $f_k(0)=0$、$\lambda_k\le0$ なら $f_k(1)=0$」であることを確かめ、$\Ker D^+_{\mathrm{APS}}=0$ を示せ。
+(b) $g\in L^2(X;E^-)$ を $g=\sigma\sum_kg_k(u)e^{ik\theta}$ と書く。$\lambda_k\ne0$ のモードでは、$f_k'+\lambda_kf_k=g_k$ の解で境界条件をみたすものがただ一つあり、$\|f_k\|_{L^2}\le\|g_k\|_{L^2}/|\lambda_k|$、$\|f_k'\|_{L^2}\le2\|g_k\|_{L^2}$ となることを示せ。（ヒント：$\lambda_k>0$ なら $f_k(u)=\int_0^ue^{-\lambda_k(u-s)}g_k(s)\,\dd s$ と Young の不等式）
+(c) $\lambda_k=0$ のモード（$a\in\Z$、$k=-a$）では、$f_k'=g_k$、$f_k(0)=f_k(1)=0$ が解けるための必要十分条件が $\int_0^1g_k\,\dd u=0$ であることを示せ。(b) と合わせて、$D^+_{\mathrm{APS}}$ の値域が閉で余核が $h(a)$ 次元、$\ind D^+_{\mathrm{APS}}=-h(a)$ であることを示し、例~\ref{A:ex:cyl} の右辺 $\lfloor a\rfloor-\lfloor a\rfloor-h(a)$ と比べよ。（$H^1$ ノルムは補題~\ref{A:lem:H1collar} の形のものを使ってよい。）
+\end{probl}
+
+\begin{probl}{標準}{A_bdry2}
+$\R^2=\C$（平坦）のスピノル束 $S$ を、指数定理1 例 3.19 の行列表示 $c_1=c(\partial_1)$、$c_2=c(\partial_2)$（$D^+=2\partial_{\bar z}$、$D^-=-2\partial_z$）で考える。半平面 $\{x_1\le0\}$ を $X$ の襟の模型とし、外向きの法線を $\nu=\partial_1$、$u=-x_1$、$Y=\{x_1=0\}$（座標 $x_2$）とする。
+(a) $\sigma=c(\partial_u)$ を $2\times2$ 行列で書き、$\sigma^2=-1$、$\sigma^*=-\sigma$ を確かめよ。
+(b) $\gamma(\partial_2)=c_2\sigma$ を $S^+$ の上で計算し、$A=-i\partial_2$ であること、補題~\ref{A:lem:vol}（$m=1$）の $i\gamma(\partial_2)=1$ を確かめよ。
+(c) $D^+=\sigma(\partial_u+A)$ と $D^-\sigma=-\partial_u+A$ を、$D^\pm$ の式から直接確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{A_sign}
+$l=1$（$\dim X=4$、$\dim Y=3$）とし、命題~\ref{A:prop:sign} の $B^{\mathrm{ev}}$ を考える。
+(a) $\Omega^{\mathrm{ev}}(Y)=\Omega^0\oplus\Omega^2$ の元 $(\varphi,\beta)$ について、$B^{\mathrm{ev}}(\varphi,\beta)=(-\star\dd\beta,\ \star\dd\varphi+\dd\star\beta)$ と書けることを示せ（成分を次数で並べる）。
+(b) $(B^{\mathrm{ev}})^2=\Delta$ を $\Omega^0\oplus\Omega^2$ の上で直接確かめよ。（ヒント：$\dd^*=\pm\star\dd\star$ を次数ごとに使う）
+(c) $Y=T^3=\R^3/(2\pi\Z)^3$（平坦）とする。$e^{im\cdot x}$（$m\in\Z^3$）の上で $B^{\mathrm{ev}}$ は $4\times4$ 行列で表される。その固有値が $m\ne0$ では $\pm|m|$（それぞれ重複度 2）、$m=0$ では $0$（重複度 4）であることを示し、$\eta_{B^{\mathrm{ev}}}(s)=0$、$\dim\Ker B^{\mathrm{ev}}=4=b_0+b_2$ を確かめよ。
+\end{probl}
