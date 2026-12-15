@@ -1,0 +1,812 @@
+%==================================================
+% 指数定理 第5巻　担当 A：§1〜§2
+%==================================================
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主定理と証明の地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item パラメータ空間 $B$ の上の楕円型作用素の族 $P=(P_b)_{b\in B}$ では、$\dim\Ker P_b$ が $b$ とともに跳ぶ。それでも「核から余核を引いたもの」は $B$ 上のベクトル束の形式差 $\Ind P\in K(B)$（指数束）として意味をもつ。§2 はこれを有限次元の安定化で定義し、性質を証明する。
+\item この巻の主定理は Atiyah--Singer の族の指数定理 $\inda^{Z/B}=\indt^{Z/B}$（定理~\ref{A:thm:main}）、その Chern 指標による形（定理~\ref{A:thm:maincoh}）、Bismut の局所族指数定理（定理~\ref{A:thm:bismut}）である。
+\item 証明は第4巻の $K$ 理論による証明を、すべての段でパラメータ $b$ についての連続性を確かめながら $B$ の上に延ばす（§2〜§4）。コホモロジー形は §5 で、局所形は超接続と族の熱核で §6・§7 で示す（図~\ref{A:fig:map}）。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{作用素の族と指数束}\label{A:ss:families}
+指数定理1〜4 では、閉多様体 $X$ の上の 1 つの楕円型作用素 $P$ の指数 $\ind P=\dim\Ker P-\dim\Coker P\in\Z$ を扱った。この巻では、コンパクト Hausdorff 空間 $B$ の点 $b$ で添字づけられた楕円型作用素の族 $P=(P_b)_{b\in B}$ を考える。各 $P_b$ の指数は整数で、族が連続なら $b$ について局所定数である（基礎4 定理 5.8(a)）。しかし $\Ker P_b$ と $\Coker P_b$ の次元は一般に $b$ とともに跳ぶので、$\Ker P_b$ を並べたものはベクトル束にならない。それでも「$\Ker P-\Coker P$」は $K(B)$ の元として意味をもつ、というのが指数束の考え方である。
+
+\begin{ex}[円周の上の 1 階の作用素の族とスペクトル流]\label{A:ex:sflow}
+$S^1=\R/2\pi\Z$ の座標を $\theta$、$e_k:=e^{ik\theta}$（$k\in\Z$）とし、$a\in\R$ について
+\[
+D_a:=-i\frac{\dd}{\dd\theta}+a:\ H^1(S^1)\to L^2(S^1),\qquad D_ae_k=(k+a)e_k
+\]
+とおく。$D_a$ は形式的に自己随伴な楕円型作用素で、$\ind D_a=0$（指数定理3 命題 6.12(a)）。$\Ker D_a$ は $a\in\Z$ のとき $\C e_{-a}$、それ以外で $0$ で、次元が跳ぶ。また
+\[
+e_{-1}\,D_a\,e_1=D_{a+1}\qquad(\text{$e_{\pm1}$ は掛け算作用素})
+\]
+が成り立つ（$-i(e^{i\theta}u)'=e^{i\theta}(u-iu')$ による）。したがって $a\in\R$ の族は、$(a,u)\sim(a+1,e_{-1}u)$ で貼り合わせた $B=\R/\Z$ の上の作用素の族とみなせる。これは $Z=B\times S^1$ の上の直線束 $L:=(\R\times S^1\times\C)/\{(a,\theta,v)\sim(a+1,\theta,e^{-i\theta}v)\}$ の切断に、各ファイバー $\{a\}\times S^1$ ごとに作用する作用素の族である（問~\ref{pr:A_gauge}）。
+$a$ を $-\tfrac12$ から $\tfrac12$ まで動かすと、固有値 $a$（固有関数 $e_0$）がただ 1 つ負から正へ $0$ を横切る。横切る固有値の符号つきの個数 $+1$ を\emph{スペクトル流}という。各 $D_a$ の指数は $0$ で、§2 の指数束も $\Ind D=0\in K(B)$ である（問~\ref{pr:A_sflow}）。スペクトル流は自己随伴な族の「奇数次の指数」$K^{-1}(B)$ の元が捉える量で、この巻では扱わない。指数定理6（APS）で $\eta$ 不変量の跳びとして再び現れる（指数定理1 例 7.13 も参照）。
+\end{ex}
+
+\begin{ex}[Toeplitz 作用素の族]\label{A:ex:toep}
+$H^2\subset L^2(S^1)$ を $e_k$（$k\ge0$）が張る閉部分空間（Hardy 空間）、$\Pi$ をその上への直交射影とする。連続関数 $f:B\times S^1\to\C^\times$ について $f_b:=f(b,\cdot)$ とおき、Toeplitz 作用素 $T_{f_b}:=\Pi M_{f_b}|_{H^2}:H^2\to H^2$ を考える。基礎4 定理 5.12 により $T_{f_b}$ は Fredholm で $\ind T_{f_b}=-\wind f_b$。$\|T_{f_b}-T_{f_{b'}}\|\le\sup_{S^1}|f_b-f_{b'}|$ なので、$b\mapsto T_{f_b}$ は作用素ノルムで連続な Fredholm 作用素の族である。§2 の指数束 $\Ind T_f\in K(B)$ は各点の階数が $-\wind f_b$ の形式差で、$B=S^1$ なら $K(S^1)\cong\Z$（階数）なので $\Ind T_f=-\wind f_b\cdot[\C]$ である。
+
+行列値の $f:B\times S^1\to\GL_N(\C)$ でも同じ構成ができ、$\Ind T_f$ は $\widetilde K(B)$ の 0 でない元になりうる。Atiyah は Bott 周期性の証明にこの族を使った。この巻ではこの種の計算は族の指数定理の帰結として扱う。問~\ref{pr:A_toep} では、零点が単位円板の中を動く関数 $f_w(z)=z-w$ の族について、余核が束をなすことを直接確かめる。
+\end{ex}
+
+\begin{ex}[トーラスの Dolbeault 作用素の族]\label{A:ex:torus}
+$X:=\C/(\Z+i\Z)$、$z=x+iy$、$e_{mn}:=e^{2\pi i(mx+ny)}$ とする。$b=(s,t)\in\R^2$ について
+\[
+\bar\partial_b:=\bar\partial+\pi i(s+it):\ H^1(X)\to L^2(X),\qquad \bar\partial=\tfrac12(\partial_x+i\partial_y)
+\]
+とおくと $\bar\partial_be_{mn}=\pi i\bigl((m+s)+i(n+t)\bigr)e_{mn}$ なので、$\bar\partial_b$ が単射でないのは $(s,t)\in\Z^2$ のときだけで、そのとき核と余核はともに 1 次元である（余核は $\bar\partial_b^*$ の核、指数定理3 定理 6.10(b)）。$e_{-m,-n}\bar\partial_{b}e_{mn}=\bar\partial_{b+(m,n)}$ なので、例~\ref{A:ex:sflow} と同じく、この族はトーラス $B:=\R^2/\Z^2$ の上の直線束（Poincaré 束）の切断に作用する族とみなせる。各 $\bar\partial_b$ の指数は $0$ だが、$\Ind\bar\partial\in K(B)$ は階数 $0$ の $0$ でない元で、その Chern 指標は §5 の公式で計算する（§5 の問題）。核の跳びが $K(B)$ の位相的な情報として残る例である。
+\end{ex}
+
+指数束 $\Ind P\in K(B)$ の定義には次の考え方を使う（§\ref{A:ss:Ind}）。$B$ はコンパクトなので、有限次元の空間 $W$ を足して $P_b\oplus\iota_b:H_0\oplus W\to H_1$ をすべての $b$ で全射にできる（安定化）。全射な Fredholm 作用素の族の核の次元は局所定数で、核はベクトル束をなす。そこで $\Ind P:=[\Ker(P\oplus\iota)]-[B\times W]$ と定める。各点では $\dim\Ker(P_b\oplus\iota_b)-\dim W=\ind P_b$ である。
+
+\Needspace*{12\baselineskip}
+\subsection{主定理}\label{A:ss:main}
+以下この巻では、$B$ をコンパクト Hausdorff 空間（§5 以降は閉多様体）、$\pi:Z\to B$ を閉多様体 $X$（$n=\dim X\ge1$）をファイバーとする局所自明なファイバー束で、構造群が $\Diff(X)$ の連続族であるものとする（正確な定義は §\ref{A:ss:famPsi} の定義~\ref{A:def:fibbdl}）。$Z_b:=\pi^{-1}(b)$ は $X$ と微分同相な閉多様体で、縦接束 $T_vZ$ はファイバーの接束 $TZ_b$ を並べたもの、$T^*_vZ$ はその双対である（§5 以降、$Z$ が滑らかなら $T_vZ=\Ker\dd\pi$）。
+
+$E_0,E_1\to Z$ を「縦に滑らかな」複素ベクトル束（定義~\ref{A:def:vsbdl}）とし、各 $P_b\in\Psi^m_{\mathrm{cl}}(Z_b;E_0|_{Z_b},E_1|_{Z_b})$ が楕円型で、局所自明化で見て $b$ について連続な族（定義~\ref{A:def:family}）$P=(P_b)$ を考える。§2 で次を示す（定理~\ref{A:thm:famind}）。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $P$ は Sobolev 空間の Hilbert 束の間の Fredholm 作用素の連続族で、その指数束 $\Ind P\in K(B)$ が定まる。
+\item 主シンボル類 $[\sigma_P]:=[E_0,E_1,|\xi|^{-m}\sigma_m(P)]_{\hom}\in\Kc(T^*_vZ)$ が定まり、$\Ind P$ は $[\sigma_P]$ だけで決まる。こうして族の解析的指数 $\inda^{Z/B}:\Kc(T^*_vZ)\to K(B)$ が $K(B)$ 加群の準同型として定まる。$B$ が 1 点なら第4巻の $\inda$ に一致する。
+\end{itemize}
+$B$ はコンパクトなので $\Kc(T^*_vZ)=\widetilde K((T^*_vZ)^+)$ は 1 点コンパクト化に対する $K$ 群である（指数定理2 定義 3.21）。
+
+族の位相的指数 $\indt^{Z/B}:\Kc(T^*_vZ)\to K(B)$ は §4 で、第4巻 §5 の手順を $B$ 上で行って定義する。$Z$ をファイバーを保って $B\times\R^N$ に埋め込み（$B$ がコンパクトなのでできる）、縦の法束 $\nu$ についての Thom 同型と零延長で $\Kc(T^*_vZ)\to\Kc(B\times\C^N)$ と送り、Bott 周期性 $\Kc(B\times\C^N)\cong K(B)$（指数定理2 系 4.36）で $K(B)$ に戻す。
+
+\begin{thm}[Atiyah--Singer の族の指数定理]\label{A:thm:main}
+\tP\ ファイバーの次元を $n\ge1$ とする。$\inda^{Z/B}=\indt^{Z/B}:\Kc(T^*_vZ)\to K(B)$。とくに楕円型の連続族 $P$ について $\Ind P=\indt^{Z/B}[\sigma_P]$。
+\end{thm}
+証明は §4 の定理~\ref{B:thm:main} で完成する（$n=0$ では $Z\to B$ は有限被覆で、$\inda^{Z/B}$ は注意~\ref{A:rem:n0} の $\pi_*$ そのものである）。$B$ が 1 点なら第4巻の主定理（指数定理4 定理 1.1）そのものである。
+
+$B$ が閉多様体で $Z\to B$ が滑らかなファイバー束のとき、$K(B)$ の元の Chern 指標 $\ch:K(B)\to H^{\mathrm{ev}}(B;\Q)$（指数定理2 §7）をとれる。$T^*_vZ\to B$ の各ファイバー $T^*Z_b$ には指数定理1 §7.2 の向き（局所座標の $x+i\xi$ による複素構造の向き）が入り、ファイバーにそった積分 $\int_{T^*_vZ/B}$ が定まる（§5 冒頭で規約を固定する）。
+
+\begin{thm}[族の指数定理のコホモロジー形]\label{A:thm:maincoh}
+\tP\ $B$ を閉多様体、$Z\to B$ を滑らかなファイバー束とする。楕円型の連続族 $P$ について、$H^{\mathrm{ev}}(B;\R)$ で
+\[
+\ch\Ind P=(-1)^n\int_{T^*_vZ/B}\ch_c[\sigma_P]\ \pi^*\Td(T_vZ\otimes\C).
+\]
+\end{thm}
+ここで $\ch_c$ はファイバー方向にコンパクトな台をもつ Chern 指標、$\pi:T^*_vZ\to Z$ は射影である。証明は §5 の定理~\ref{C:thm:coh} で、$B$ が 1 点なら第4巻の定理 1.2（指数定理4 定理 6.7）に戻る。§5 ではその系として、Dirac 型の族について $\ch\Ind D=\int_{Z/B}\hat A(T_vZ)\ch(E/S)$ と、正則な族の Grothendieck--Riemann--Roch の公式（de Rham 形）を導く。
+
+最後の主定理は、Dirac 型の族について、定理~\ref{A:thm:maincoh} の両辺を微分形式のレベルで結ぶものである。$B$ を閉多様体、$Z\to B$ を滑らかなファイバー束で $n$ は偶数とし、水平分布 $T_HZ$（$TZ=T_HZ\oplus T_vZ$）、縦の Riemann 計量、ファイバーにそった $\Z/2$ 次数つきの Clifford 加群 $E\to Z$ と Clifford 接続を固定する。各ファイバーの Dirac 作用素の族を $D=(D_b)$ とする。§6 で、ファイバーの滑らかな切断の（無限次元の）束 $\cE\to B$ の上の Bismut 超接続
+\[
+\mathbb B_t=\sqrt t\,D+\nabla^{\cE,u}-\frac{c(T)}{4\sqrt t}\qquad(t>0)
+\]
+を定義する（$\nabla^{\cE,u}$ は水平方向の微分から作るユニタリ接続、$T$ は $T_HZ$ の曲率で、$c$ は Clifford 作用）。Quillen の規約の正規化 $\varphi$ を使って $\ch(\mathbb B_t):=\varphi\,\str\exp(-\mathbb B_t^2)$ とおく（§6）。
+
+\begin{thm}[Bismut の局所族指数定理]\label{A:thm:bismut}
+\tP\ 上の設定で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\ch(\mathbb B_t)$ は $B$ 上の閉形式で、その de Rham 類は $t$ によらず $\ch\Ind D^+$ に等しい。
+\item $t\to0$ のとき、$\ch(\mathbb B_t)$ は $B$ 上一様に（すべての導関数とともに）$\int_{Z/B}\hat A(T_vZ)\ch(E/S)$ に収束する。ここで $\hat A(T_vZ)$ と相対 Chern 指標 $\ch(E/S)$ は §6 で定める接続の曲率で書いた微分形式である。
+\item $\dim\Ker D_b$ が $b$ について局所定数なら、$t\to\infty$ のとき $\ch(\mathbb B_t)$ は射影接続 $\nabla^{\Ker}$ をもつ $\Z/2$ 次数つきの束 $\Ker D$ の Chern 指標形式 $\ch(\Ker D,\nabla^{\Ker})$ に収束し、超越形式 $\tilde\eta_t$（§6）によって
+\[
+\ch(\Ker D,\nabla^{\Ker})-\int_{Z/B}\hat A(T_vZ)\ch(E/S)=-\dd\int_0^\infty\tilde\eta_t\,\dd t .
+\]
+\end{enumerate}
+\end{thm}
+(a) の閉性と $t$ によらないことは §6 の定理~\ref{D:thm:transg}、(b) は §7 の定理~\ref{D:thm:tzero}、(c) は §7 の定理~\ref{D:thm:tinf} と系~\ref{D:cor:local} で示す。(a) の類の同定は、(b) と §5 の Dirac 型の族の公式から従う。$B$ が 1 点なら (b) は指数定理1 の局所指数定理（指数定理1 定理 6.1）で、(a) は McKean--Singer の公式（指数定理1 定理 5.26）である。
+
+\Needspace*{12\baselineskip}
+\subsection{証明の地図}\label{A:ss:map}
+第4巻の証明は次の段からなっていた：(i) 0 階の擬微分作用素の作用素ノルムの閉包 $\cA$ と、主シンボルで決まる解析的指数 $\inda$、(ii) 切除、(iii) 積と同変指数の乗法性、(iv) Bott 類の指数が 1 であること、(v) Thom 同型との整合と $\inda=\indt$、(vi) Chern 指標による書き直し。この巻の §2〜§5 は、それぞれの段を $B$ 上の族に延ばす（表~\ref{A:tab:vol4}）。§6・§7 は第1巻の熱核の方法の族版である。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+第4巻 & この巻 & パラメータで新しく要ること \\
+\midrule
+$\ind$、Fredholm 作用素 & §2.1--2.2 指数束 $\Ind T\in K(B)$ & 有限次元の安定化、核の束 \\
+$\cA(X)$、本質的ノルム & §2.3--2.4 族の擬微分作用素、$\cA(Z/B)$ & 座標変換・Sobolev ノルムの連続性 \\
+$\inda$（定理 2.15） & §2.5 $\inda^{Z/B}$（定理~\ref{A:thm:famind}） & 三つ組の表示の族版、$K(B)$ 加群性 \\
+切除・乗法性（§2・§3） & §3 族の切除と乗法性 & 安定化を $B$ 上一様にとる \\
+Thom 同型と $\inda=\indt$（§5） & §4 族の位相的指数と主定理 & ファイバーを保つ埋め込み \\
+コホモロジー形（§6） & §5 $\ch\Ind P$、GRR & ファイバー積分 \\
+（第1巻 §5・§6 の熱核） & §6・§7 超接続と Bismut の定理 & 族の熱核、$\Lambda T^*B$ 係数の再スケーリング \\
+\bottomrule
+\end{tabular}
+\caption{第4巻の段とこの巻の対応。}
+\label{A:tab:vol4}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,thick,align=center,font=\small,inner sep=4pt,minimum width=3.6cm,minimum height=1.05cm,fill=white},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box,draw=blue!60!black] (S2) at (0,0) {§2 指数束と $\inda^{Z/B}$\\安定化、$\cA(Z/B)$};
+\node[box,draw=blue!60!black] (S3) at (4.8,0) {§3 族の切除と乗法性};
+\node[box,draw=blue!60!black] (S4) at (9.6,0) {§4 $\indt^{Z/B}$ と\\$\inda^{Z/B}=\indt^{Z/B}$};
+\node[box,draw=red!60!black] (S5) at (9.6,-2.4) {§5 $\ch\Ind P$ と GRR};
+\node[box,draw=red!60!black] (S6) at (0,-2.4) {§6 超接続と族の熱核};
+\node[box,draw=red!60!black] (S7) at (4.8,-2.4) {§7 Bismut の\\局所族指数定理};
+\node[box,draw=gray!60!black] (V4) at (4.8,2.2) {指数定理4\\$\cA$、切除、乗法性、$\indt$};
+\node[box,draw=gray!60!black] (V1) at (0,2.2) {指数定理2・3\\$K$ 理論、擬微分作用素};
+\node[box,draw=gray!60!black] (V0) at (9.6,2.2) {指数定理1\\熱核、Getzler};
+\draw[arr] (V1) -- (S2);
+\draw[arr] (V4) -- (S2);
+\draw[arr] (S2) -- (S3);
+\draw[arr] (S3) -- (S4);
+\draw[arr] (V4) -- (S3);
+\draw[arr] (S4) -- (S5);
+\draw[arr] (S6) -- (S7);
+\draw[arr] (S5) -- (S7);
+\draw[arr] (S2) -- (S6);
+\draw[arr] (V0.east) -- (11.8,2.2) -- (11.8,-3.5) -| (S7.south);
+\end{tikzpicture}
+\caption{この巻の地図。青は族の解析的指数と主定理（§2〜§4）、赤はその Chern 指標による形と局所形（§5〜§7）、灰色は前提の巻。§7 は §5 の Dirac 型の族の公式で類を同定し、§2 の命題~\ref{A:prop:Ind}(e)（核が一定次元のときの指数束）を $t\to\infty$ の極限で使う。}
+\label{A:fig:map}
+\end{figure}
+
+各節の役割を述べる。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item §2：Fredholm 作用素の連続族の指数束を定義して性質を示し（§\ref{A:ss:hilb}・§\ref{A:ss:Ind}）、ファイバー束の上の擬微分作用素の族、族の Sobolev 束、族の $\cA(Z/B)$ を整えて（§\ref{A:ss:famPsi}・§\ref{A:ss:famA}）、族の解析的指数 $\inda^{Z/B}$ を定義する（§\ref{A:ss:famind}）。
+\item §3：開部分束への零延長について $\inda^{Z/B}$ が外側の束によらないこと（切除）と、ねじれ積の乗法性を示す。
+\item §4：$Z$ を $B\times\R^N$ にファイバーを保って埋め込み、族の Thom 同型との整合と規格化から $\inda^{Z/B}=\indt^{Z/B}$ を導く。
+\item §5：Thom 同型の Chern 指標の公式で $\indt^{Z/B}$ を書き直して定理~\ref{A:thm:maincoh} を得て、Dirac 型の族と Grothendieck--Riemann--Roch を導く。
+\item §6・§7：Bismut 超接続と族の熱核を構成し、Getzler の再スケーリングに $\Lambda T^*B$ の次数を加えて定理~\ref{A:thm:bismut} を示す。
+\end{itemize}
+
+\paragraph{有限次元の安定化を使う理由。}
+可分な無限次元 Hilbert 空間 $H$ の Fredholm 作用素の空間 $\Fred(H)$ について $[B,\Fred(H)]\cong K(B)$（Atiyah--Jänich）が知られ、その証明には Kuiper の定理（$H$ の可逆作用素の群は可縮）が使われる。Kuiper の定理は、Hilbert 束がすべて自明であることも導く。この巻は Kuiper の定理を使わない。必要なのは $[B,\Fred]\to K(B)$ の向きの写像（指数束）だけで、これは有限次元の安定化だけで構成でき、そのホモトピー不変性も有限次元のベクトル束の議論で示せる。そのかわり、ファイバー束 $Z\to B$ の上の Sobolev 空間の束は自明とは限らない Hilbert 束として扱い、その変換関数が作用素ノルムで連続でない（強連続でしかない）ことに注意を払う（§\ref{A:ss:hilb}）。
+
+\subsection*{§1 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\Ker P_b$ の次元が跳ぶので、「核の束」は一般には存在しない。指数束 $\Ind P$ は束そのものではなく $K(B)$ の形式差である。次元が一定のときだけ $\Ind P=[\Ker P]-[\Coker P]$ と書ける（命題~\ref{A:prop:Ind}(e)）。
+\item 各 $P_b$ の指数がすべて $0$ でも $\Ind P$ は $0$ とは限らない（例~\ref{A:ex:torus}）。逆に、自己随伴な族のスペクトル流（例~\ref{A:ex:sflow}）は $K(B)=K^0(B)$ の指数束には現れない。
+\item 族が「連続」であるとは、局所自明化で見たときにすべての作用素が同じ空間に作用し、それがパラメータについて連続であることをいう。$Z_b$ も $E|_{Z_b}$ も $b$ とともに変わるので、自明化を取り替えたときに連続性が保たれることを確かめる必要がある（§\ref{A:ss:famPsi}）。
+\end{itemize}
+
+\subsection*{§1 の問題}
+\begin{probl}{基本}{A_gauge}
+例~\ref{A:ex:sflow} の記号で、$e_{\pm1}$ を $e^{\pm i\theta}$ の掛け算作用素とする。
+(a) $e_{-1}D_ae_1=D_{a+1}$ を示し、$D_a$ の固有値と固有関数を求めよ。
+(b) $\R\times L^2(S^1)$ の同値関係 $(a,u)\sim(a+1,e_{-1}u)$ について、$D_a$ が同値な点を同値な点に写すこと、すなわち $u\mapsto D_au$ が商の上の写像を誘導することを示せ。
+(c) 区間 $a\in[-\tfrac12,\tfrac12]$ で、$0$ を横切る固有値の連続な枝をすべて求め、スペクトル流が $+1$ であることを確かめよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Fredholm 作用素の族と指数束}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Fredholm 作用素の連続族 $T$ は、有限次元の安定化 $(\cW,\iota)$ で $T\oplus\iota$ を全射にでき、核 $\Ker(T\oplus\iota)$ はベクトル束になる。指数束 $\Ind T:=[\Ker(T\oplus\iota)]-[\cW]\in K(B)$ は安定化のとり方によらない（補題~\ref{A:lem:stab}、定義~\ref{A:def:Ind}）。ホモトピー不変性・合成・コンパクト摂動・$K(B)$ 加群性が成り立つ（命題~\ref{A:prop:Ind}）。
+\item ファイバー束 $Z\to B$ の上の擬微分作用素の族の連続性を、局所自明化で見た全シンボルのセミノルムで定める（定義~\ref{A:def:family}）。座標変換の連続依存（補題~\ref{A:lem:paramcoord}）により、この定義は自明化によらず、族は Sobolev 空間の Hilbert 束の間の作用素ノルムで連続な族になる（命題~\ref{A:prop:famL2}）。
+\item 第4巻の $\cA$ を族に延ばした $\cA(Z/B)$ では、主シンボルが $S^*_vZ$ 上の連続な切断で、族の本質的ノルムがその上限に等しい（命題~\ref{A:prop:famA}）。これを使って族の解析的指数 $\inda^{Z/B}:\Kc(T^*_vZ)\to K(B)$ を $K(B)$ 加群の準同型として定義する（定理~\ref{A:thm:famind}）。
+\end{enumerate}
+\end{goalbox}
+
+この節では、とくに断らない限り $B$ をコンパクト Hausdorff 空間とする。ベクトル束は指数定理2 定義 2.2 の意味の複素ベクトル束（階数は局所定数）、$K(B)$ は指数定理2 定義 3.1 の $K$ 群である。コンパクト Hausdorff 空間の位相の事実（Urysohn の補題、1 の分割、チューブ補題）は指数定理2 §2 の (T1)〜(T5) を使う。関数解析は基礎4 §5.1 の (F1)〜(F4)、定理 5.7（Atkinson）、定理 5.8（指数の安定性）を使う。Hilbert 空間 $H,H'$ の間の有界作用素の空間を $\cB(H,H')$、作用素ノルムを $\|\cdot\|$ と書く。
+
+\Needspace*{12\baselineskip}
+\subsection{Hilbert 束と作用素の連続族}\label{A:ss:hilb}
+ファイバー束 $Z\to B$ のファイバーの Sobolev 空間を並べたものは、局所自明化 $Z|_V\cong V\times X$ で $V\times H^s(X)$ と同一視できる。しかし二つの自明化の間の変換は微分同相による引き戻しで、これはパラメータについて作用素ノルムで連続ではない（例：$S^1$ の回転 $u\mapsto u(\cdot+b)$ は $L^2(S^1)$ の上で、各 $u$ については $b$ に連続だが、$0<|b|\le\pi$ なら $\|e_k(\cdot+b)-e_k\|=|e^{ikb}-1|\,\|e_k\|$ で、$kb$ が $[\tfrac\pi2,\tfrac{3\pi}2]$（法 $2\pi$）に入る $k$ をとれば $|e^{ikb}-1|\ge\sqrt2$ なので、作用素ノルムでは $b=0$ で連続でない）。そこで、どの自明化で作用素を見るかを「型」として指定しておく。
+
+\begin{defn}[Hilbert 束]\label{A:def:hilb}
+$B$ を位相空間とする。集合 $\mathfrak T$ と、$B$ を覆う開集合の族 $(V_\tau)_{\tau\in\mathfrak T}$ を固定し、これを\emph{型}という。型 $\mathfrak T$ の \emph{Hilbert 束} $\cH$ とは、集合 $\cH$ と全射 $p:\cH\to B$ で各ファイバー $H_b:=p^{-1}(b)$ が複素ベクトル空間であるものと、各 $\tau\in\mathfrak T$ についての Hilbert 空間 $H_\tau$ とファイバーごとに線形な全単射（\emph{チャート}）
+\[
+h_\tau:p^{-1}(V_\tau)\to V_\tau\times H_\tau,\qquad h_\tau(b):=\pr_2\circ h_\tau|_{H_b}:H_b\to H_\tau
+\]
+の組で、$V_\tau\cap V_{\tau'}$ の上の変換 $g_{\tau'\tau}(b):=h_{\tau'}(b)h_\tau(b)^{-1}\in\cB(H_\tau,H_{\tau'})$ が次をみたすものをいう。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item （強連続）各 $v\in H_\tau$ について $b\mapsto g_{\tau'\tau}(b)v$ は連続。
+\item （局所有界）各点の近傍で $\|g_{\tau'\tau}(b)\|$ は有界。
+\item （随伴も強連続）$b\mapsto g_{\tau'\tau}(b)^*\in\cB(H_{\tau'},H_\tau)$ も強連続。
+\end{enumerate}
+\end{defn}
+$g_{\tau\tau'}(b)=g_{\tau'\tau}(b)^{-1}$ も (i)〜(iii) をみたす。自明な束 $B\times H$ は、1 点からなる型 $\{\tau\}$（$V_\tau=B$、$h_\tau=\id$）の Hilbert 束である。
+
+\begin{lem}\label{A:lem:strong}
+\tP\ $U$ を位相空間、$H,H',H''$ を Hilbert 空間、$g:U\to\cB(H,H')$ を強連続で局所有界な写像とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $U\times H\to H'$、$(b,v)\mapsto g(b)v$ は連続である。
+\item $\mathcal C\subset H$ がコンパクトなら $\sup_{v\in\mathcal C}\|g(b)v-g(b_0)v\|\to0$（$b\to b_0$）。したがってコンパクト作用素 $R\in\cB(H'',H)$ について $b\mapsto g(b)R$ は作用素ノルムで連続。$g^*$ も強連続なら、コンパクト作用素 $R'\in\cB(H',H'')$ について $b\mapsto R'g(b)$ も作用素ノルムで連続。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $b_0$ の近傍 $N$ で $\|g(b)\|\le C$ とする。$\|g(b)v-g(b_0)v_0\|\le C\|v-v_0\|+\|g(b)v_0-g(b_0)v_0\|$ で、第 2 項は (i) により $b\to b_0$ で $0$ に近づく。
+(b) $\varepsilon>0$ について、$\mathcal C$ を半径 $\varepsilon$ の有限個の球 $B(v_j,\varepsilon)$ で覆う。$N$ を、$\|g(b)\|\le C$ かつすべての $j$ で $\|g(b)v_j-g(b_0)v_j\|<\varepsilon$ となる近傍にとると、$v\in B(v_j,\varepsilon)$ について $\|g(b)v-g(b_0)v\|\le 2C\varepsilon+\varepsilon$。$R$ がコンパクトなら単位球の $R$ による像の閉包 $\mathcal C$ はコンパクトで（(F3)）、$\|(g(b)-g(b_0))R\|\le\sup_{v\in\mathcal C}\|(g(b)-g(b_0))v\|$ に前半を使う。最後に $\|R'(g(b)-g(b_0))\|=\|(g(b)^*-g(b_0)^*)R'^*\|$ で、$R'^*$ はコンパクト（(F3)）、$\|g(b)^*\|=\|g(b)\|$ なので前半を $g^*$ に使う。
+\end{proof}
+
+補題~\ref{A:lem:strong}(a) により、各チャート $h_\tau$ が同相写像 $p^{-1}(V_\tau)\cong V_\tau\times H_\tau$ になるような $\cH$ の位相がただ一つある（変換 $(b,v)\mapsto(b,g_{\tau'\tau}(b)v)$ とその逆が連続なので、チャートで引き戻した位相が重なりの上で一致する）。$H_b$ には $h_\tau(b)$ で Hilbert 空間の位相（ノルムは $\tau$ によって同値なものに替わる）が入る。$\cH$ の\emph{連続な切断}とは連続写像 $s:B\to\cH$ で $p\circ s=\id$ のものをいう。ベクトル束 $\cW\to B$ からの\emph{連続な束写像} $\iota:\cW\to\cH$ とは、ファイバーごとに線形な連続写像 $\iota:\cW\to\cH$ で $p\circ\iota$ が $\cW$ の射影であるものをいう。これらは全空間の位相で定まり、チャートによらない。$\cW$ の局所枠 $e_1,\dots,e_r$ について、$\iota$ が連続であることと各 $b\mapsto h_\tau(b)\iota_b e_j(b)$ が連続であることは同値で、そのとき $b\mapsto h_\tau(b)\iota_b\varphi(b)^{-1}\in\cB(\C^r,H_\tau)$（$\varphi$ は枠の定める自明化）は作用素ノルムで連続である（有限個の列の連続性）。
+
+\begin{defn}[作用素の連続族]\label{A:def:contfam}
+$\cH_0,\cH_1$ を同じ型 $\mathfrak T$ の Hilbert 束とする。各 $b$ について $T_b\in\cB(H_{0,b},H_{1,b})$ が与えられた族 $T=(T_b)_{b\in B}$ が\emph{連続}であるとは、各 $\tau\in\mathfrak T$ について
+\[
+T^\tau_b:=h^1_\tau(b)\,T_b\,h^0_\tau(b)^{-1}\in\cB(H^0_\tau,H^1_\tau)
+\]
+が $V_\tau$ の上で作用素ノルムについて連続であることをいう（$h^i_\tau$ は $\cH_i$ のチャート）。すべての $T_b$ が Fredholm（コンパクト、可逆）のとき、\emph{Fredholm 作用素の連続族}（コンパクト作用素の連続族、可逆な連続族）という。
+\end{defn}
+
+次の性質は定義からすぐ従う。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item 連続族の和、連続関数 $B\to\C$ との積、合成（$(ST)^\tau_b=S^\tau_bT^\tau_b$）、直和 $T\oplus T'$（$\cH_0\oplus\cH_0'$ のチャートは $h_\tau\oplus h'_\tau$）は連続族である。連続族 $T$ は全空間の連続写像 $\cH_0\to\cH_1$ を定める（チャートで $(b,v)\mapsto(b,T^\tau_bv)$）。
+\item 可逆な連続族の逆 $T^{-1}$ は連続族である。実際、$\|T^\tau_b-T^\tau_{b_0}\|<\|(T^\tau_{b_0})^{-1}\|^{-1}$ なら Neumann 級数 $(T^\tau_b)^{-1}=\sum_{k\ge0}\bigl((T^\tau_{b_0})^{-1}(T^\tau_{b_0}-T^\tau_b)\bigr)^k(T^\tau_{b_0})^{-1}$ が収束し、$\|(T^\tau_b)^{-1}-(T^\tau_{b_0})^{-1}\|\le\sum_{k\ge1}(\|(T^\tau_{b_0})^{-1}\|\|T^\tau_b-T^\tau_{b_0}\|)^k\|(T^\tau_{b_0})^{-1}\|\to0$。同じ評価から、可逆な作用素の集合は開集合である。
+\item （引き戻し）連続写像 $f:B'\to B$ について、$f^*\cH:=B'\times_B\cH$ は型 $f^*\mathfrak T:=(f^{-1}(V_\tau))_\tau$ の Hilbert 束（チャート $(b',v)\mapsto(b',h_\tau(f(b'))v)$）で、$f^*T:=(T_{f(b')})_{b'}$ は連続族である。とくに $\pr:B\times[0,1]\to B$ について $\pr^*\cH$ は型 $(V_\tau\times[0,1])_\tau$ の Hilbert 束で、$B\times[0,1]$ 上の連続族を\emph{$B$ 上の連続族のホモトピー}という。
+\item （有限階数の束とのテンソル積）ベクトル束 $V\to B$ の局所自明化 $\varphi_\lambda:V|_{U_\lambda}\cong U_\lambda\times\C^r$ をとる。$\cH\otimes V$ は、型 $\mathfrak T\times\Lambda$（$(\tau,\lambda)$ の開集合 $V_\tau\cap U_\lambda$）の Hilbert 束で、チャートは $h_\tau\otimes\varphi_\lambda:H_b\otimes V_b\to H_\tau\otimes\C^r$ である（変換 $g_{\tau'\tau}\otimes(\varphi_{\lambda'}\varphi_\lambda^{-1})$ は (i)〜(iii) をみたす）。連続族 $T$ について $T\otimes1_V$ は連続族である（$(T\otimes1_V)^{(\tau,\lambda)}_b=T^\tau_b\otimes1$）。
+\end{itemize}
+型の役割は、ここで変換を $\tau$ ごとに固定することにある。同じ $\tau$ のチャートで見ることにより、恒等写像のような「自明に連続な」族が変換の強連続性だけのせいで不連続になることを避ける。
+
+\begin{lem}[核の束]\label{A:lem:kerbdl}
+\tP\ $B$ を位相空間、$T:\cH_0\to\cH_1$ を連続族、$\cW\to B$ をベクトル束、$\iota:\cW\to\cH_1$ を連続な束写像とし、$(T\oplus\iota)_b:H_{0,b}\oplus\cW_b\to H_{1,b}$、$(u,w)\mapsto T_bu+\iota_bw$ とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\{b\in B:(T\oplus\iota)_b\text{ は全射}\}$ は開集合である。
+\item すべての $b$ で $(T\oplus\iota)_b$ が全射で、$\Ker(T\oplus\iota)_b$ が有限次元なら、$\Ker(T\oplus\iota):=\bigcup_b\Ker(T\oplus\iota)_b\subset\cH_0\oplus\cW$ は（部分空間の位相で）ベクトル束である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$b_0\in B$ を固定し、$b_0\in V_\tau$ となる $\tau$ と、$\cW$ の局所自明化 $\varphi:\cW|_U\cong U\times\C^r$（$b_0\in U\subset V_\tau$）をとる。$H:=H^0_\tau\oplus\C^r$、$H':=H^1_\tau$ とおき、$b\in U$ について
+\[
+S_b:=\bigl(T^\tau_b,\ h^1_\tau(b)\iota_b\varphi(b)^{-1}\bigr):H\to H'
+\]
+とおく。上の注意により $b\mapsto S_b$ は作用素ノルムで連続で、$(T\oplus\iota)_b$ が全射（単射）であることは $S_b$ が全射（単射）であることと同値である。
+
+(a) $S_{b_0}$ が全射とする。$K_0:=\Ker S_{b_0}$ とおくと、$S_{b_0}|_{K_0^\perp}:K_0^\perp\to H'$ は有界な全単射で、開写像定理（(F2)）により逆 $Q$ は有界である。$\|S_b-S_{b_0}\|<\|Q\|^{-1}$ なら $S_bQ=1-(S_{b_0}-S_b)Q$ は Neumann 級数により可逆なので、$S_b$ は全射である。
+(b) 第 1 段：局所自明化。$K_0:=\Ker S_{b_0}$（有限次元）への直交射影を $P_0$ とし、$R_b:=(S_b,P_0):H\to H'\oplus K_0$ とおく。$R_{b_0}$ は全単射である。実際、$R_{b_0}u=0$ なら $u\in K_0$ かつ $P_0u=0$ なので $u=0$。$(f,k)\in H'\oplus K_0$ について $S_{b_0}u_1=f$ となる $u_1$ をとり $u:=u_1-P_0u_1+k$ とおくと、$P_0u_1-k\in K_0$ なので $S_{b_0}u=f$、$P_0u=k$。開写像定理により $R_{b_0}^{-1}$ は有界で、上の注意により $b_0$ の近傍 $N\subset U$ で $R_b$ は可逆、$b\mapsto R_b^{-1}$ は作用素ノルムで連続である。$b\in N$、$k\in K_0$ について $\phi_b(k):=R_b^{-1}(0,k)$ とおく。$S_b\phi_b(k)=0$、$P_0\phi_b(k)=k$ なので $\phi_b$ は単射で $\phi_b(K_0)\subset\Ker S_b$。逆に $u\in\Ker S_b$ なら $R_bu=(0,P_0u)$ なので $u=\phi_b(P_0u)$。よって $\phi_b:K_0\to\Ker S_b$ は線形同型で、逆は $P_0|_{\Ker S_b}$ である。
+第 2 段：同相であること。$\Phi:N\times K_0\to\Ker(T\oplus\iota)|_N$、$\Phi(b,k):=(h^0_\tau(b)^{-1}\oplus\varphi(b)^{-1})\phi_b(k)$ は、ファイバーごとに線形同型な全単射である。$(b,k)\mapsto\phi_b(k)$ は連続で（$\|\phi_b(k)-\phi_{b_0'}(k_0)\|\le\|R_b^{-1}\|\|k-k_0\|+\|R_b^{-1}-R_{b_0'}^{-1}\|\|k_0\|$）、$h^0_\tau\oplus\varphi$ は同相写像なので $\Phi$ は連続。逆写像 $(b,(u,w))\mapsto(b,P_0((h^0_\tau(b)\oplus\varphi(b))(u,w)))$ も連続である。したがって $\Phi$ は局所自明化で、$\Ker(T\oplus\iota)$ はベクトル束である（$\dim\Ker S_b=\dim K_0$ は $N$ の上で一定）。
+\end{proof}
+
+\begin{lem}[ベクトル束の短完全列]\label{A:lem:split}
+\tP\ $B$ をコンパクト Hausdorff 空間、$E',E,E''\to B$ をベクトル束、$i:E'\to E$、$q:E\to E''$ を準同型とし、各 $b$ で $0\to E'_b\to E_b\to E''_b\to0$ が完全とする。このとき $E\cong E'\oplus E''$、とくに $[E]=[E']+[E'']\in K(B)$。
+\end{lem}
+\begin{proof}
+$E$、$E''$ に Hermite 計量をとる（指数定理2 命題 2.9）。$q_b$ は全射なので随伴 $q_b^*$ は単射で、$\langle q_bq_b^*v,v\rangle=|q_b^*v|^2$ から $q_bq_b^*$ は単射、したがって可逆である。ユニタリな局所枠（指数定理2 命題 2.9 の後の注意）で $q$ を行列 $a(b)$ で書くと $q^*$ は $a(b)^*$ で、Cramer の公式により $(aa^*)^{-1}$ は連続なので、$s:=q^*(qq^*)^{-1}:E''\to E$ は準同型で $qs=\id$。$\Phi:E'\oplus E''\to E$、$(e',e'')\mapsto i(e')+s(e'')$ はファイバーごとに単射（$\Phi(e',e'')=0$ に $q$ を施すと $e''=0$、$i$ は単射なので $e'=0$）で、次元は完全性から等しいので同型。指数定理2 補題 2.3(b) により $\Phi$ は束の同型である。
+\end{proof}
+
+\begin{lem}[階数一定の準同型]\label{A:lem:constrank}
+\tP\ $B$ を位相空間、$q:E\to F$ をベクトル束の準同型とし、$b\mapsto\rank q_b$ が局所定数とする。このとき $\Ker q:=\bigcup_b\Ker q_b\subset E$ と $\operatorname{im}q:=\bigcup_bq_b(E_b)\subset F$ は（部分空間の位相で）ベクトル束である。
+\end{lem}
+\begin{proof}
+$b_0$ の近傍 $U$ で $E$、$F$ を自明化し、$q_b$ を $N'\times N$ 行列 $a(b)$（連続）で書く。$U$ を小さくとって $\rank a(b)=r$ が一定とする。$a(b_0)$ の $r$ 次の小行列 $a_{IJ}(b_0)$（行の添字集合 $I$、列の添字集合 $J$、$|I|=|J|=r$）で $\det a_{IJ}(b_0)\ne0$ となるものをとり、$U$ をさらに小さくして $U$ 上で $\det a_{IJ}(b)\ne0$ とする。
+像：$J$ の列 $a(b)e_j$（$j\in J$）は一次独立（小行列が可逆）で、$\rank a(b)=r$ なので $\operatorname{im}a(b)$ の基底である。$S(b):=[a(b)e_j]_{j\in J}$（$N'\times r$ 行列）について $(b,c)\mapsto(b,S(b)c)$ は $U\times\C^r$ から $\operatorname{im}q|_U$ への連続な全単射で、逆 $(b,v)\mapsto(b,(S^*S)^{-1}S^*v)$ も連続（$S^*S$ は可逆）。これが局所自明化である（指数定理2 補題 2.10 の証明と同じ）。
+核：$I$ の行は一次独立で行空間の次元は $r$ なので、$a(b)$ の行はすべて $I$ の行の一次結合であり、$\Ker a(b)=\Ker a_{I\bullet}(b)$（$a_{I\bullet}$ は $I$ の行からなる $r\times N$ 行列）。$x=(x_J,x_{J^c})$ と分けると $a_{I\bullet}x=a_{IJ}x_J+a_{IJ^c}x_{J^c}$ なので
+\[
+\Ker a(b)=\{(-a_{IJ}(b)^{-1}a_{IJ^c}(b)y,\ y):y\in\C^{N-r}\}.
+\]
+$K(b)y:=(-a_{IJ}^{-1}a_{IJ^c}y,y)$ は単射な連続行列値関数なので、像の場合と同じ議論で $\Ker q|_U$ は局所自明である。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{指数束}\label{A:ss:Ind}
+以下、$B$ はコンパクト Hausdorff 空間、$\cH_0,\cH_1$ は同じ型の Hilbert 束、$T:\cH_0\to\cH_1$ は Fredholm 作用素の連続族とする。各 $V_\tau$ の上で $T^\tau_b$ は作用素ノルムで連続な Fredholm 作用素なので、$\ind T_b$ は $b$ について局所定数である（基礎4 定理 5.8(a)）。
+
+\begin{defn}[安定化]\label{A:def:stabilizer}
+$T$ の\emph{安定化}とは、ベクトル束 $\cW\to B$ と連続な束写像 $\iota:\cW\to\cH_1$ の組 $(\cW,\iota)$ で、すべての $b$ で $T_b\oplus\iota_b:H_{0,b}\oplus\cW_b\to H_{1,b}$ が全射、すなわち $\operatorname{im}T_b+\iota_b(\cW_b)=H_{1,b}$ となるものをいう。
+\end{defn}
+安定化 $(\cW,\iota)$ について、$T_b\oplus\iota_b$ は $T_b\oplus0$（指数 $\ind T_b+\rank\cW_b$、核 $\Ker T_b\oplus\cW_b$、余核 $\Coker T_b$）と有限階の作用素 $0\oplus\iota_b$ の和なので Fredholm で、指数は $\ind T_b+\rank\cW_b$（基礎4 定理 5.8(b)、(F3)）。全射なので
+\begin{equation}\label{A:eq:rank}
+\dim\Ker(T_b\oplus\iota_b)=\ind T_b+\rank\cW_b .
+\end{equation}
+補題~\ref{A:lem:kerbdl}(b) により $\Ker(T\oplus\iota)\subset\cH_0\oplus\cW$ はベクトル束である。
+
+\begin{lem}[安定化]\label{A:lem:stab}
+\tP
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\mathcal S$ を $\cH_1$ の連続な切断の集合で、各 $b$ について $\{s(b):s\in\mathcal S\}$ の張る部分空間が $H_{1,b}$ で稠密なものとする。このとき有限個の $s_1,\dots,s_N\in\mathcal S$ があって、$\iota_b(c):=\sum_jc_js_j(b)$ と定めた $(B\times\C^N,\iota)$ は $T$ の安定化である。
+\item $\cH_1$ の連続な切断全体は (a) の仮定をみたす。とくに安定化は存在する。
+\item $\cH_0=B\times H_0$、$\cH_1=B\times H_1$ が自明な束（1 点の型）で、$T:B\to\cB(H_0,H_1)$ が作用素ノルムで連続な Fredholm 作用素の族のとき、有限次元の部分空間 $W\subset H_1$ で、すべての $b$ で $\operatorname{im}T_b+W=H_1$ となるものがある。このとき
+\[
+T^{-1}(W):=\{(b,u)\in B\times H_0:T_bu\in W\}
+\]
+は（部分空間の位相で）階数 $\ind T_b+\dim W$ のベクトル束である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $b_0\in B$ を固定する。$\operatorname{im}T_{b_0}$ は閉で余次元 $k$ は有限なので、商写像 $\varpi:H_{1,b_0}\to H_{1,b_0}/\operatorname{im}T_{b_0}\cong\C^k$ は連続な全射である。$\{s(b_0)\}$ の張る稠密な部分空間の $\varpi$ による像は $\C^k$ で稠密な部分空間、したがって $\C^k$ 全体なので、$s_1,\dots,s_k\in\mathcal S$ を $\varpi(s_j(b_0))$ が基底となるようにとれる。$\iota^{(b_0)}_b(c):=\sum_{j\le k}c_js_j(b)$ は連続な束写像 $B\times\C^k\to\cH_1$ で、$T_{b_0}\oplus\iota^{(b_0)}_{b_0}$ は全射である。補題~\ref{A:lem:kerbdl}(a) により、$b_0$ の開近傍 $N_{b_0}$ のすべての $b$ で $T_b\oplus\iota^{(b_0)}_b$ は全射である。$B$ はコンパクトなので有限個の $N_{b_1},\dots,N_{b_m}$ で覆われる。これらに現れる切断をすべて並べたもの $s_1,\dots,s_N$ について、$b\in N_{b_i}$ なら $\operatorname{im}(T_b\oplus\iota_b)\supset\operatorname{im}(T_b\oplus\iota^{(b_i)}_b)=H_{1,b}$。
+(b) $b_0\in B$、$v\in H_{1,b_0}$ をとる。$b_0\in V_\tau$ とし、指数定理2 (T2) により開集合 $V\ni b_0$ で $\overline V\subset V_\tau$ となるものと、Urysohn の関数 $\rho:B\to[0,1]$（$\rho(b_0)=1$、$B\setminus V$ で $0$）をとる。$s(b):=h_\tau(b)^{-1}\bigl(\rho(b)h_\tau(b_0)v\bigr)$（$b\in V_\tau$）、$s(b):=0$（$b\notin V_\tau$）とおく。$s$ は $V_\tau$ の上でチャートにより連続、開集合 $B\setminus\overline V$ の上で $0$ なので連続で、$s(b_0)=v$。
+(c) 定数の切断 $b\mapsto(b,v)$（$v\in H_1$）の集合は (a) の仮定をみたす。(a) の $s_j$ の値を $v_1,\dots,v_N$ とし、$W$ をそれらの張る空間とすればよい。包含 $j_W:B\times W\to B\times H_1$ について $(B\times W,-j_W)$ は安定化で、写像
+\[
+\Ker(T\oplus(-j_W))\to T^{-1}(W),\qquad (b,u,w)\mapsto(b,u)
+\]
+は連続な全単射で、逆 $(b,u)\mapsto(b,u,T_bu)$ も連続である（$b\mapsto T_b$ はノルム連続）。ファイバーごとに線形なので、$T^{-1}(W)$ は $\Ker(T\oplus(-j_W))$ と同型なベクトル束で、階数は \eqref{A:eq:rank} から $\ind T_b+\dim W$。
+\end{proof}
+
+\begin{defn}[指数束]\label{A:def:Ind}
+$T$ の安定化 $(\cW,\iota)$ をとり、
+\[
+\Ind T:=[\Ker(T\oplus\iota)]-[\cW]\in K(B)
+\]
+を $T$ の\emph{指数束}という。補題~\ref{A:lem:stab}(c) の状況では $\Ind T=[T^{-1}(W)]-[B\times W]$ である。
+\end{defn}
+
+\begin{lem}\label{A:lem:Indwd}
+\tP\ $\Ind T$ は安定化のとり方によらない。
+\end{lem}
+\begin{proof}
+$(\cW,\iota)$、$(\cW',\iota')$ を安定化とする。$(\cW\oplus\cW',\iota+\iota')$（$(w,w')\mapsto\iota w+\iota'w'$）も安定化である。$E:=\Ker(T\oplus\iota)$、$E_2:=\Ker(T\oplus\iota\oplus\iota')$ とおき、
+\[
+i:E\to E_2,\ (u,w)\mapsto(u,w,0),\qquad q:E_2\to\cW',\ (u,w,w')\mapsto w'
+\]
+を考える。どちらも全空間の連続写像の制限なので準同型である。各 $b$ で $0\to E_b\to E_{2,b}\to\cW'_b\to0$ は完全である：$q_b$ の核は $E_b\oplus0$ で、$w'\in\cW'_b$ について $T_b\oplus\iota_b$ が全射なので $T_bu+\iota_bw=-\iota'_bw'$ となる $(u,w)$ があり、$q_b(u,w,w')=w'$。補題~\ref{A:lem:split} により $[E_2]=[E]+[\cW']$、したがって
+\[
+[E_2]-[\cW\oplus\cW']=[E]-[\cW].
+\]
+$(\cW,\iota)$ と $(\cW',\iota')$ の役割を入れ替えて（$\cW'\oplus\cW\cong\cW\oplus\cW'$ で、核も対応する）、右辺は $[\Ker(T\oplus\iota')]-[\cW']$ にも等しい。補題~\ref{A:lem:stab}(c) の等式は、その証明の同型による。
+\end{proof}
+
+\eqref{A:eq:rank} により、$\Ind T$ の点 $b$ での階数（形式差の階数）は $\ind T_b$ である。指数束は全空間の位相と族 $T$ だけで決まる。とくに、全空間に同じ位相を定める二つの型 $\mathfrak T,\mathfrak T'$ の両方について $T$ が連続族なら、どちらの型で考えても $\Ind T$ は同じである（安定化 $(\cW,\iota)$ の条件と核の束 $\Ker(T\oplus\iota)$ は全空間の位相だけで定まり、補題~\ref{A:lem:Indwd} により安定化を共通にとってよい）。
+
+\begin{prop}[指数束の性質]\label{A:prop:Ind}
+\tP\ $T:\cH_0\to\cH_1$ を Fredholm 作用素の連続族とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item （ホモトピー不変性）$\tilde T$ が $B\times[0,1]$ 上の Fredholm 作用素の連続族（$\pr^*\cH_0\to\pr^*\cH_1$）なら、$\Ind\tilde T_0=\Ind\tilde T_1$。ここで $\tilde T_t:=(\tilde T_{(b,t)})_{b\in B}$。
+\item （引き戻し）コンパクト Hausdorff 空間 $B'$ と連続写像 $f:B'\to B$ について $\Ind(f^*T)=f^*\Ind T$。
+\item （直和と合成）$\Ind(T\oplus T')=\Ind T+\Ind T'$。$S:\cH_1\to\cH_2$ も Fredholm 作用素の連続族なら $\Ind(ST)=\Ind S+\Ind T$。可逆な連続族 $U$ について $\Ind U=0$。
+\item （コンパクト摂動）$K:\cH_0\to\cH_1$ がコンパクト作用素の連続族なら $\Ind(T+K)=\Ind T$。
+\item （核の次元が一定の場合）$\dim\Ker T_b$ が $b$ について局所定数なら（とくに $b$ によらなければ）、$\Ker T\subset\cH_0$ は（部分空間の位相で）ベクトル束で、ベクトル束 $C$ と連続な束写像 $j:C\to\cH_1$ で、各 $b$ で $j_b$ が単射かつ $H_{1,b}=\operatorname{im}T_b\oplus j_b(C_b)$ となるものがある。このような $(C,j)$ についてつねに
+\[
+\Ind T=[\Ker T]-[C]
+\]
+で、とくに $[C]\in K(B)$ は $(C,j)$ のとり方によらない。この $C$ を $\Coker T$ と書く（$C_b\cong\Coker T_b$）。とくに $T_b$ がすべて全射なら $\Ind T=[\Ker T]$。
+\item （1 点）$B$ が 1 点なら、$K(\mathrm{pt})\cong\Z$（指数定理2 命題 3.3(d)）で $\Ind T=\ind T$。
+\item （$K(B)$ 加群）ベクトル束 $V\to B$ について $\Ind(T\otimes1_V)=\Ind T\cdot[V]$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(b) $(\cW,\iota)$ を $T$ の安定化とすると $(f^*\cW,f^*\iota)$ は $f^*T$ の安定化で、$\Ker(f^*T\oplus f^*\iota)$ と $f^*\Ker(T\oplus\iota)$ はどちらも $B'\times_B(\cH_0\oplus\cW)$ の同じ部分集合 $\{(b',u,w):(u,w)\in\Ker(T\oplus\iota)_{f(b')}\}$ である。$f^*\cH_0$ の全空間の位相は $B'\times\cH_0$ の部分空間の位相に一致する（チャート $(b',v)\mapsto(b',h_\tau(f(b'))v)$ で見ればよい）ので、両者は同じベクトル束である。よって $\Ind(f^*T)=[f^*\Ker(T\oplus\iota)]-[f^*\cW]=f^*\Ind T$（指数定理2 命題 3.3(b)）。
+
+(a) $i_t:B\to B\times[0,1]$、$b\mapsto(b,t)$ について $\tilde T_t=i_t^*\tilde T$（$i_t^*\pr^*\cH=\cH$）。(b) により $\Ind\tilde T_t=i_t^*\Ind\tilde T$。$i_0\simeq i_1$ なので指数定理2 命題 3.3(c) により $i_0^*=i_1^*$。
+
+(c) 直和：$(\cW\oplus\cW',\iota\oplus\iota')$ は $T\oplus T'$ の安定化で、核は $\Ker(T\oplus\iota)\oplus\Ker(T'\oplus\iota')$。$U:\cH_0\to\cH_1$ が可逆なら $(0,0)$ が安定化で核は $0$ なので $\Ind U=0$。
+次に、可逆な連続族 $U:\cH_0'\to\cH_0$、$U':\cH_1\to\cH_1'$ について $\Ind(U'TU)=\Ind T$ を示す。$(\cW,\iota)$ を $T$ の安定化とすると $(\cW,U'\iota)$ は $U'TU$ の安定化で、
+\[
+\Ker(U'TU\oplus U'\iota)\to\Ker(T\oplus\iota),\qquad(u',w)\mapsto(Uu',w)
+\]
+は全空間の連続写像 $U\oplus1$ の制限で、ファイバーごとに線形同型なので、指数定理2 補題 2.3(b) により束の同型である。
+合成：$t\in[0,\pi/2]$ について $\cH_1\oplus\cH_1$ の可逆な連続族 $R_t:=\begin{pmatrix}\cos t&-\sin t\\ \sin t&\cos t\end{pmatrix}$ をとり、$B\times[0,\pi/2]$ 上の族
+\[
+F_t:=(1\oplus S)\,R_t\,(T\oplus1):\cH_0\oplus\cH_1\to\cH_1\oplus\cH_2
+\]
+を考える（区間 $[0,\pi/2]$ は $[0,1]$ と同相）。$1\oplus S$ と $T\oplus1$ は Fredholm、$R_t$ は可逆なので $F_t$ は Fredholm 作用素の連続族で、(a) により $\Ind F_0=\Ind F_{\pi/2}$。$F_0=T\oplus S$、$F_{\pi/2}(u,v)=(-v,STu)$ である。後者は $\Sigma\circ(ST\oplus(-1))$（$\Sigma:\cH_2\oplus\cH_1\to\cH_1\oplus\cH_2$ は成分の入れ替え）なので
+\[
+\Ind T+\Ind S=\Ind F_0=\Ind F_{\pi/2}=\Ind(ST)+\Ind(-1)=\Ind(ST).
+\]
+
+(d) $\tilde T_{(b,t)}:=T_b+tK_b$ は $B\times[0,1]$ 上の連続族で、各 $\tilde T_{(b,t)}$ は Fredholm（基礎4 定理 5.8(b)）。(a) を使う。
+
+(e) 第 1 段：$\Ker T$ と $\cW_0$。安定化 $(\cW,\iota)$ をとり、$E:=\Ker(T\oplus\iota)$、$q:E\to\cW$、$(u,w)\mapsto w$ とおく。$\Ker q_b=\Ker T_b\oplus0$ なので $\rank q_b=\rank E_b-\dim\Ker T_b$ は局所定数である。補題~\ref{A:lem:constrank} により $\Ker q$ と $\cW_0:=\operatorname{im}q\subset\cW$ はベクトル束である。$u\mapsto(u,0)$ は $\cH_0$ から $\cH_0\oplus\cW$ の閉部分集合 $\cH_0\oplus0$ への同相写像なので、$\Ker T$ は $\Ker q$ と同相で、ベクトル束である。補題~\ref{A:lem:split} により $[E]=[\Ker T]+[\cW_0]$。
+第 2 段：$C$ の存在。$\cW$ に Hermite 計量をとり、$C:=\cW_0^\perp$ とおく。$\cW_0$ の局所枠を並べた行列 $S(b)$（補題~\ref{A:lem:constrank} の証明）について直交射影は $S(S^*S)^{-1}S^*$ で連続なので、$C$ はベクトル束（指数定理2 補題 2.10）で、$\cW=\cW_0\oplus C$。$j:=\iota|_C$ とおく。$\cW_{0,b}=\{w:\iota_bw\in\operatorname{im}T_b\}$ なので、$c\in C_b$ で $\iota_bc\in\operatorname{im}T_b$ なら $c\in\cW_{0,b}\cap C_b=0$。よって $j_b$ は単射で $\operatorname{im}T_b\cap j_b(C_b)=0$。また $\operatorname{im}T_b+\iota_b(\cW_b)=H_{1,b}$ と $\iota_b(\cW_{0,b})\subset\operatorname{im}T_b$ から $\operatorname{im}T_b+j_b(C_b)=H_{1,b}$。
+第 3 段：公式。$(C,j)$ を主張の性質をもつ任意の組とする。$(C,j)$ は $T$ の安定化で、$(u,c)\in\Ker(T\oplus j)_b$ なら $T_bu=-j_bc\in\operatorname{im}T_b\cap j_b(C_b)=0$ なので $c=0$、$u\in\Ker T_b$。よって $\Ker(T\oplus j)=\Ker T\oplus0$ で、$\Ind T=[\Ker T]-[C]$。$T_b$ がすべて全射なら $(0,0)$ がこの性質をもつ。
+
+(f) $\Ind T=\dim\Ker(T\oplus\iota)-\dim\cW=\ind T$（\eqref{A:eq:rank}）。
+
+(g) $(\cW\otimes V,\iota\otimes1)$ は $T\otimes1_V$ の安定化である（$V_b$ の基底で書けば $T_b\otimes1$ は $T_b$ の直和）。全空間の連続写像 $(\cH_0\oplus\cW)\otimes V\to(\cH_1)\otimes V$ の核について、自然な写像 $\Ker(T\oplus\iota)\otimes V\to\Ker((T\oplus\iota)\otimes1_V)$ は連続な準同型で、各ファイバーで線形同型（$V_b$ の基底で直和に分ければよい）なので、指数定理2 補題 2.3(b) により同型である。よって $\Ind(T\otimes1_V)=[\Ker(T\oplus\iota)\otimes V]-[\cW\otimes V]=\Ind T\cdot[V]$（指数定理2 命題 3.3(a)）。
+\end{proof}
+
+\begin{rem}\label{A:rem:fd}
+$\cH_0,\cH_1$ がともに有限階数のベクトル束なら、$(\cH_1,\id)$ が安定化で、$\Ker(T\oplus\id)=\{(u,-Tu)\}\cong\cH_0$ なので $\Ind T=[\cH_0]-[\cH_1]$。これは $n=0$（ファイバーが有限集合）の場合の族の指数に使う（注意~\ref{A:rem:n0}）。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{ファイバー束の上の擬微分作用素の族}\label{A:ss:famPsi}
+この小節では、パラメータについては連続、ファイバー方向には滑らかな対象を扱う。$B$ はファイバー方向に動かないので、「$b$ について連続、$x$ について滑らか」という型の関数の言葉を最初に用意する。
+
+\paragraph{$C^{0,\infty}$ の関数.}
+$\Lambda$ を位相空間、$Y$ を滑らかな多様体、$O\subset Y$ を開集合とする。関数 $f:\Lambda\times O\to\C^N$ が \emph{$C^{0,\infty}$} であるとは、各 $\lambda$ で $f(\lambda,\cdot)$ が滑らかで、$Y$ のすべての局所座標 $y$ とすべての多重指数 $\gamma$ について $(\lambda,y)\mapsto\partial_y^\gamma f(\lambda,y)$ が（座標の定義域の上で）連続であることをいう。連鎖律と Leibniz 則により、$C^{0,\infty}$ の関数の和・積、$C^{0,\infty}$ の写像との合成、可逆な行列に値をとる $C^{0,\infty}$ の関数の逆行列（Cramer の公式）は $C^{0,\infty}$ である。$Y$ の滑らかなベクトル束 $F$ の切断の族についても、局所枠の成分で同じように定める。
+\begin{enumerate}[label=(C\arabic*),leftmargin=2.6em,before=\raggedright]
+\item\label{A:C1} $f$ が $C^{0,\infty}$、$K\subset O$ がある座標近傍に入るコンパクト集合なら、各 $\gamma$ と $\lambda_0$ について $\sup_{y\in K}|\partial^\gamma_yf(\lambda,y)-\partial^\gamma_yf(\lambda_0,y)|\to0$（$\lambda\to\lambda_0$）。実際、$\varepsilon>0$ について $\{(\lambda,y):|\partial^\gamma f(\lambda,y)-\partial^\gamma f(\lambda_0,y)|<\varepsilon\}$ は $\{\lambda_0\}\times K$ を含む開集合なので、チューブ補題（指数定理2 (T4)）により $\lambda_0$ の近傍 $N$ で $N\times K$ がこれに入るものがある。
+\end{enumerate}
+滑らかな多様体 $Y$ の微分同相の族 $(\kappa_\lambda)_{\lambda\in\Lambda}$ が \emph{$C^{0,\infty}$} であるとは、$(\lambda,y)\mapsto\kappa_\lambda(y)$ と $(\lambda,y)\mapsto\kappa_\lambda^{-1}(y)$ がともに（座標で見て）$C^{0,\infty}$ であることをいう。
+
+\begin{defn}[ファイバー束]\label{A:def:fibbdl}
+$B$ をコンパクト Hausdorff 空間、$X$ を $n$ 次元の閉多様体（$n\ge0$）とする。Hausdorff 空間 $Z$ と連続写像 $\pi:Z\to B$ について、開集合 $V\subset B$ と同相写像 $\Theta:\pi^{-1}(V)\to V\times X$ で $\pr_1\circ\Theta=\pi$ となるものの組 $(V,\Theta)$ を\emph{族のチャート}という。$B$ を覆う族のチャートの族 $\mathfrak C$ で、どの二つ $(V,\Theta)$、$(V',\Theta')$ についても
+\[
+\Theta'\circ\Theta^{-1}(b,x)=(b,\kappa_b(x))\qquad(b\in V\cap V',\ x\in X)
+\]
+の $\kappa_b\in\Diff(X)$ が $C^{0,\infty}$ の族となるものが与えられたとき、$\pi:Z\to B$ を（ファイバー $X$ の）\emph{ファイバー束}という。$\mathfrak C$ のすべての元と $C^{0,\infty}$ の族で移り合う族のチャートをすべて $\mathfrak C$ に加えておく（加えたもの同士も $C^{0,\infty}$ で移り合う：合成は $C^{0,\infty}$）。$Z_b:=\pi^{-1}(b)$ と書く。
+\end{defn}
+$B$ を覆う有限個の閉集合 $K_i\subset V_i$ について $Z=\bigcup\Theta_i^{-1}(K_i\times X)$ なので $Z$ はコンパクトである。各 $Z_b$ は $\Theta_b:=\pr_2\circ\Theta|_{Z_b}:Z_b\to X$ によって閉多様体の構造をもち、これはチャートによらない（$\kappa_b$ は微分同相）。例：直積 $B\times X$（$\Theta=\id$）。連続写像 $f:B'\to B$ について $f^*Z:=B'\times_BZ$ は族のチャート $(b',z)\mapsto(b',\pr_2\Theta(z))$ でファイバー束になる。$Z\times[0,1]\to B\times[0,1]$ はその特別な場合である。定義ではモデル $X$ を一つに固定したが、ねじれ積や球面束のようにモデル（とその次元）が $B$ の開かつ閉な部分ごとに違う場合もある。そのときは $B$ を有限個の開かつ閉な部分に分けて各部分でこの定義を使い、§2 の構成と結果を部分ごとに適用する（$K(B)$ は各部分の $K$ 群の直和。注意~\ref{B:rem:model}）。
+
+\emph{縦の接束} $T_vZ:=\bigcup_bTZ_b$ は、族のチャートと $X$ の座標近傍 $U$ について $d\Theta_b:TZ_b|_{\Theta_b^{-1}U}\cong TU\cong U\times\R^n$ で局所自明化した実ベクトル束である（変換 $d\kappa_b$ は $(b,x)$ について連続）。その双対を $T^*_vZ$ と書く。$B$ を覆う有限個の族のチャート $(V_i,\Theta_i)$、$\supp\rho_i\subset V_i$ となる 1 の分割 $(\rho_i)$（指数定理2 (T3)）、$X$ の Riemann 計量 $g_X$ をとり、$g_v:=\sum_i\rho_i(b)\,\Theta_{i,b}^*g_X$ とおくと、各 $Z_b$ の Riemann 計量で、どの族のチャートで見ても $X$ の上の Riemann 計量の $C^{0,\infty}$ の族になる。これを\emph{縦の計量}といい、固定する。$B^*_vZ:=\{|\xi|\le1\}$、$S^*_vZ:=\{|\xi|=1\}\subset T^*_vZ$ はコンパクト Hausdorff 空間である（族のチャートで $V\times X$ 上の閉単位球束・単位球面束と同相）。
+
+\begin{defn}[縦に滑らかな束]\label{A:def:vsbdl}
+$E\to Z$ を（連続な）複素ベクトル束とする。$E$ の\emph{族の自明化} $\tau$ とは、族のチャート $(V_\tau,\Theta_\tau)$、$X$ 上の滑らかなベクトル束 $E_\tau$、各 $(b,x)\in V_\tau\times X$ についての線形同型 $\Phi_\tau(b,x):E_{\tau,x}\to E_{\Theta_\tau^{-1}(b,x)}$ の組で、$\Phi_\tau$ が束の同型 $\Theta_\tau^*\pr_X^*E_\tau\to E|_{\pi^{-1}V_\tau}$ を定めるものをいう。二つの族の自明化 $\tau,\tau'$ は、変換
+\[
+G_{\tau'\tau}(b,x):=\Phi_{\tau'}(b,\kappa_b(x))^{-1}\Phi_\tau(b,x):E_{\tau,x}\to E_{\tau',\kappa_b(x)}
+\]
+（$\kappa_b$ は $\Theta_{\tau'}\Theta_\tau^{-1}$ の成分）が $E_\tau,E_{\tau'}$ の局所枠で見て $C^{0,\infty}$ のとき\emph{両立する}という。$E$ と、互いに両立する族の自明化の集合 $\mathcal T_E$ の組で、\emph{すべての}族のチャート $(V,\Theta)$ とすべての $b_0\in V$ について、$b_0\in V_\tau\subset V$、$\Theta_\tau=\Theta|_{\pi^{-1}V_\tau}$ となる $\tau\in\mathcal T_E$ があるものを\emph{縦に滑らかな束}という。
+\end{defn}
+各 $E_b:=E|_{Z_b}$ は $Z_b$ 上の滑らかなベクトル束である。例：$T_vZ$、$T^*_vZ$、$T_vZ\otimes\C$（$E_\tau=TX$ など、$\Phi_\tau=(d\Theta_{\tau,b})^{-1}$）、自明束 $Z\times\C^r$、$B$ 上のベクトル束 $V$ の引き戻し $\pi^*V$（$V$ を自明にする $V_\tau$ をとり $E_\tau=X\times\C^r$。変換は $b$ だけの連続関数）。縦に滑らかな束 $E,F$ の直和・テンソル積・$\Hom(E,F)$ は、同じ族のチャートの上の族の自明化を組にして縦に滑らかな束になる。以下、二つの束 $E,F$ を同時に扱うときは、同じ $(V_\tau,\Theta_\tau)$ の上の族の自明化の組を $\tau$ と書き、その全体を $\mathcal T_{E,F}$ とする（定義の条件により $B$ を覆う）。縦に滑らかな束の\emph{$C^{0,\infty}$ の切断}とは、すべての族の自明化で見て $C^{0,\infty}$ の切断のことである。
+
+\emph{Hermite 計量。} 縦に滑らかな束 $E$ に、どの族の自明化で見ても $C^{0,\infty}$ の Hermite 計量がある：上の $(\rho_i)$ と $V_i$ の上の族の自明化 $\tau_i$（定義の条件で $V_i$ を細かくとり直す）、$E_{\tau_i}$ の滑らかな Hermite 計量 $h_i$ について $\sum_i\rho_i(b)\,(\Phi_{\tau_i}^{-1})^*h_i$ とすればよい。以下、縦に滑らかな束にはこうした計量を固定し、$Z_b$ には縦の計量の密度 $\mu_b$ を使う。
+
+\begin{lem}[$C^{0,\infty}$ の近似]\label{A:lem:approx}
+\tP\ 縦に滑らかな束 $E\to Z$ の連続な切断 $s$ と $\varepsilon>0$ について、$C^{0,\infty}$ の切断 $s'$ で $\sup_Z|s'-s|<\varepsilon$ となるものがある。
+\end{lem}
+\begin{proof}
+指数定理2 補題 2.23 の証明を、「滑らか」を「$C^{0,\infty}$」に替えて繰り返す。必要なのは次の二つである。
+第 1 段：局所的な定数係数の切断。$z_0\in Z$ について、$\pi(z_0)\in V_\tau$ となる $\tau\in\mathcal T_E$ と、$x_0:=\Theta_{\tau,b_0}(z_0)$ の近傍 $U$ の上の $E_\tau$ の滑らかな枠 $e_1,\dots,e_r$ をとる。$s(z_0)=\Phi_\tau(b_0,x_0)\sum_jc_je_j(x_0)$ とし、$s_{z_0}(\Theta_\tau^{-1}(b,x)):=\Phi_\tau(b,x)\sum_jc_je_j(x)$（$(b,x)\in V_\tau\times U$）とおくと、$s_{z_0}$ は $O:=\Theta_\tau^{-1}(V_\tau\times U)$ の上の $C^{0,\infty}$ の切断で、$\{z\in O:|s_{z_0}(z)-s(z)|<\varepsilon\}$ は $z_0$ の開近傍である。
+第 2 段：$C^{0,\infty}$ の隆起関数。$z_0$ の任意の開近傍 $O'$ について、$C^{0,\infty}$ の関数 $\psi\ge0$ で $\psi(z_0)>0$、$\supp\psi\subset O'$ となるものがある。実際、$O'\cap O\supset\Theta_\tau^{-1}(V_0\times U_0)$ となる開集合 $V_0\ni b_0$、$U_0\ni x_0$（$\overline{V_0}\subset V_\tau$、$\overline{U_0}$ はコンパクトで $U$ に入る）をとり、Urysohn の関数 $\rho$（$\rho(b_0)=1$、$\supp\rho\subset V_0$）と滑らかな $\chi$（$\chi(x_0)=1$、$\supp\chi\subset U_0$）について $\psi(\Theta_\tau^{-1}(b,x)):=\rho(b)\chi(x)$、それ以外で $0$ とおく。$\supp\psi$ は $\Theta_\tau^{-1}(\supp\rho\times\supp\chi)$ に入るコンパクト集合で、その外では $\psi$ は局所的に $0$、別の族のチャートで見ると $\rho(b)\chi(\kappa_b^{-1}(x'))$ なので $C^{0,\infty}$ である。
+これらから、指数定理2 補題 2.23 の証明と同じく、有限個の $z_j$、$\psi_j$ で $\Psi:=\sum_j\psi_j>0$ となるものをとって（コンパクト性）、$s':=\sum_j(\psi_j/\Psi)s_{z_j}$ が求めるものである（$|s'-s|\le\sum_j(\psi_j/\Psi)|s_{z_j}-s|<\varepsilon$）。
+\end{proof}
+
+\begin{lem}[連続な束と縦に滑らかな束]\label{A:lem:vsmooth}
+\tP\ $Z$ 上の連続なベクトル束は、ある縦に滑らかな束と（連続に）同型である。
+\end{lem}
+\begin{proof}
+第 1 段：$C^{0,\infty}$ の射影。指数定理2 命題 2.11 により $E\cong\operatorname{im}p$、$p:Z\to M_N(\C)$ は連続な直交射影の値をとる。指数定理2 命題 2.24(a) の証明を、補題 2.23 を補題~\ref{A:lem:approx}（自明束 $Z\times M_N(\C)$ に使う）に替えて繰り返すと、$\|q-p\|<1$ となる直交射影に値をとる $C^{0,\infty}$ の関数 $q$ を得る（Riesz の積分 $q=\frac1{2\pi i}\oint_\Gamma(\zeta-q_1)^{-1}d\zeta$ の被積分関数は $C^{0,\infty}$ で、$x$ による微分は積分の中に入る）。指数定理2 補題 2.13 により $E\cong\operatorname{im}p\cong\operatorname{im}q$。
+第 2 段：$\operatorname{im}q$ の族の自明化。族のチャート $(V,\Theta)$ と $b_0\in V$ をとり、$q(b,x):=q(\Theta^{-1}(b,x))$ と書く。$E_\tau:=\operatorname{im}q(b_0,\cdot)\subset X\times\C^N$ は $X$ 上の滑らかな束である（指数定理2 命題 2.24(a) の証明の最後と同じ）。(C1) により $V_\tau:=\{b\in V:\sup_x\|q(b,x)-q(b_0,x)\|<1\}$ は $b_0$ の開近傍で、$b\in V_\tau$ について
+\[
+\Phi_\tau(b,x):=q(b,x)|_{E_{\tau,x}}:E_{\tau,x}\to\operatorname{im}q(b,x)
+\]
+は単射（$v\in E_{\tau,x}$、$q(b,x)v=0$ なら $|v|=|(q(b_0,x)-q(b,x))v|<|v|$ でない限り $v=0$）、同じ議論で $q(b_0,x)|_{\operatorname{im}q(b,x)}$ も単射なので次元は等しく、同型である。$\Phi_\tau$ は連続でファイバーごとに同型な準同型なので、指数定理2 補題 2.3(b) により束の同型である。
+第 3 段：両立性。$\tau$（基点 $b_0$、チャート $\Theta$）と $\tau'$（基点 $b_1$、チャート $\Theta'=\kappa\circ\Theta$）について、$p_1(b,x):=q'(b_1,\kappa_b(x))$（$q'(b,x'):=q(\Theta'^{-1}(b,x'))$）は $E_{\tau',\kappa_b(x)}$ への直交射影で、$q'(b,\kappa_b(x))=q(b,x)$ である。$v\in E_{\tau,x}$ について $w:=G_{\tau'\tau}(b,x)v$ は $w\in\operatorname{im}p_1$、$q(b,x)w=q(b,x)v$ で決まる。$M:=p_1q(b,x)p_1+(1-p_1)$ は可逆（$Mv'=0$ なら $v'\in\operatorname{im}p_1$ で $|v'|=|p_1(p_1-q(b,x))v'|<|v'|$ でない限り $v'=0$）で、$Mw=p_1q(b,x)v$ から $w=M^{-1}p_1q(b,x)v$。$M$、$p_1$、$q$ は $C^{0,\infty}$（$p_1$ は滑らかな関数と $C^{0,\infty}$ の写像 $\kappa$ の合成）なので、Cramer の公式により $G_{\tau'\tau}$ は $C^{0,\infty}$ である。こうして得た族の自明化の全体は定義~\ref{A:def:vsbdl} の条件をみたす。
+\end{proof}
+
+\paragraph{固定した $X$ の上の族.}
+以下この段落では $X$ を閉多様体、$E,F\to X$ を滑らかな束、$\Lambda$ を位相空間とし、指数定理3 命題 5.16 の局所化のデータ $D=(U_a,\varphi_a,\tau_a,\rho_a,\chi_a)$（$\tau_a$ は $E$ と $F$ の自明化）を固定する。$A\in\Psi^m_{\mathrm{cl}}(X;E,F)$ について $q_a(A)$ を $A^{\varphi_a}_{\chi_a,\rho_a}$ の局所シンボル、$R_A:=\sum_a(1-\chi_a)A\rho_a$ をその命題の平滑化作用素とし、$\|K\|_{(j)}$ を指数定理3 §5.5 の核の $C^j$ ノルムとする。
+
+\begin{defn}[$X$ 上の連続な族]\label{A:def:famX}
+族 $A_\lambda\in\Psi^m_{\mathrm{cl}}(X;E,F)$（$\lambda\in\Lambda$）が $\lambda_0$ で \emph{$D$ について連続}であるとは、すべての $a$、$k$、$j$ について
+\[
+|q_a(A_\lambda)-q_a(A_{\lambda_0})|^{(m)}_k\to0,\qquad\|K_{R_{A_\lambda}}-K_{R_{A_{\lambda_0}}}\|_{(j)}\to0\qquad(\lambda\to\lambda_0)
+\]
+となることをいう。すべての $\lambda_0$ で連続なとき、単に連続という。
+\end{defn}
+
+\begin{lem}[座標変換のパラメータへの連続依存]\label{A:lem:paramcoord}
+\tP\ $\Lambda$ を位相空間、$\lambda_0\in\Lambda$ とし、$h:\Lambda\times\R^n\to\R^n$ が次をみたすとする：各 $h_\lambda:=h(\lambda,\cdot)$ は $\R^n$ の微分同相、$h$ は $C^{0,\infty}$、$h_{\lambda_0}=\id$、あるコンパクト集合 $L_0$ の外ですべての $\lambda$ について $h_\lambda(x)=x$。$K\subset\R^n$ をコンパクト集合、$g\in C^\infty_c(\R^n)$ とし、$a_\lambda\in S^m$（$x$ 台は $K$）が $|a_\lambda-a_{\lambda_0}|^{(m)}_k\to0$（すべての $k$）をみたすとする。指数定理3 定理 5.6(a)（$U=V=\R^n$、$\kappa=h_\lambda$）の $b_\lambda\in S^m$、すなわち
+\[
+\Op(a_\lambda)\bigl(g\cdot(f\circ h_\lambda)\bigr)\circ h_\lambda^{-1}=\Op(b_\lambda)f\qquad(f\in\Sch)
+\]
+となるものについて、すべての $k$ で $|b_\lambda-b_{\lambda_0}|^{(m)}_k\to0$（$\lambda\to\lambda_0$）。
+\end{lem}
+\begin{proof}
+第 1 段：一様な定数。$h_\lambda-\id$ は $L_0$ の外で $0$ なので、(C1) により各 $\gamma$ で $\sup_x|\partial^\gamma(h_\lambda-\id)|\to0$。$\ell_\lambda:=h_\lambda^{-1}$ についても同じである：$\ell_\lambda(y)-y=-(h_\lambda-\id)(\ell_\lambda(y))$ から $\sup|\ell_\lambda-\id|\le\sup|h_\lambda-\id|$。$\ell'_\lambda=(h'_\lambda\circ\ell_\lambda)^{-1}$ を帰納的に微分すると、$\partial^\gamma\ell_\lambda(y)$（$|\gamma|\ge1$）は $(\partial^{\gamma'}h_\lambda)(\ell_\lambda(y))$（$1\le|\gamma'|\le|\gamma|$）と $\det h'_\lambda(\ell_\lambda(y))^{-1}$ の、$\lambda$ によらない多項式 $P_\gamma$ で書ける。$h_\lambda$ の導関数は一様に恒等写像のそれに近づき、$P_\gamma$ に恒等写像の値を入れたものは $\partial^\gamma\id$ なので、$\sup_y|\partial^\gamma(\ell_\lambda-\id)|\to0$。
+$\lambda_0$ の近傍 $N$ を、$\lambda\in N$ で $\sup|h'_\lambda-I|\le1/8$、$\sup|h_\lambda-\id|\le1$ となるようにとる。$\Phi_\lambda(x,z):=\int_0^1h'_\lambda(z+t(x-z))\,dt$ はすべての $(x,z)$ で $|\Phi_\lambda-I|\le1/8$、したがって可逆で $|\Phi_\lambda^{-1}|\le8/7$。また $|h'_\lambda(w)-h'_\lambda(w')|\le1/4<7/16$。よって指数定理3 定理 5.6 の証明の第 1 段は、$\lambda\in N$ によらず $\delta_1=\delta=1$、$c_1\le8/7$（$1/(2c_1)\ge7/16$）でみたされ、$\theta$ も共通にとれる（$|w|\le1/4$ で $1$、$|w|\ge1/2$ で $0$）。こうして、その証明の第 2〜5 段により
+\[
+b_\lambda=p(c_\lambda)+r_\lambda
+\]
+で、$p$ は振幅の還元（指数定理3 定理 3.23）、$c_\lambda\in A^m_0$ は第 2 段の振幅、$r_\lambda$ は第 3 段の核 $\tilde k_\lambda$ から作った $S^{-\infty}$ の元である。$p$ と $\tilde k\mapsto r$ は線形で、定理 3.23(a) と第 3 段の評価（定数は $\tilde k$ の台を含む固定したコンパクト集合だけによる）により
+\[
+|b_\lambda-b_{\lambda_0}|^{(m)}_k\le C|c_\lambda-c_{\lambda_0}|^{(m,0)}_{k'}+C\max_{|\nu|\le j}\sup|\partial^\nu(\tilde k_\lambda-\tilde k_{\lambda_0})|.
+\]
+$\lambda\in N$ では $c_\lambda$、$\tilde k_\lambda$ の台は $\lambda$ によらないコンパクト集合（$x$ について $\{\operatorname{dist}(\cdot,K)\le1\}$、$y'$ について $\{\operatorname{dist}(\cdot,\supp g)\le1\}$ の近く）に入る。以下、右辺の二つの項が $0$ に近づくことを示す。
+
+第 2 段：振幅を $(x,z)$ で書く。第 2 段の振幅は $c_\lambda(y,y',\eta)=F_\lambda(\ell_\lambda(y),\ell_\lambda(y'),\eta)$、
+\[
+F_\lambda(x,z,\eta):=m_\lambda(x,z)\,a_\lambda\bigl(x,{}^t\Phi_\lambda(x,z)\eta\bigr),\qquad m_\lambda(x,z):=\theta(x-z)\,g(z)\,|\det h'_\lambda(z)|^{-1}\det\Phi_\lambda(x,z)
+\]
+である（$|\det\ell'_\lambda(y')|=|\det h'_\lambda(z)|^{-1}$、$\det\Phi_\lambda>0$）。$m_\lambda$ の台は固定したコンパクト集合 $L:=\{(x,z):z\in\supp g,\ |x-z|\le1/2\}$ に入り、$\Phi_\lambda$ の $(x,z)$ による導関数は $h'_\lambda$ の導関数の積分なので、$m_\lambda$ のすべての導関数は $m_{\lambda_0}$ のそれに $L$ 上一様に近づく。
+指数定理3 補題 5.4（$W=\R^{2n}$、$X(x,z)=x$、$\Phi=\Phi_\lambda$）を使う。その証明（第 2 段の係数は $X,\Phi$ の導関数の多項式、第 1 段の $c_L$）から、定数は $L$ 上の $X$、$\Phi$ の有限階の導関数の上限と $c_L$ だけで決まるので、$\lambda\in N$ で一様にとれる。よって $T_\lambda a(x,z,\eta):=a(x,{}^t\Phi_\lambda(x,z)\eta)$ について
+\begin{equation}\label{A:eq:Tla}
+\sup_{(x,z)\in L}|\partial^\gamma_{x,z}\partial^\alpha_\eta T_\lambda a|\le C|a|^{(m)}_{|\gamma|+|\alpha|}\jp{\eta}^{m-|\alpha|}\qquad(\lambda\in N,\ a\in S^m).
+\end{equation}
+差を三つに分ける：
+\[
+F_\lambda-F_{\lambda_0}=(m_\lambda-m_{\lambda_0})T_\lambda a_\lambda+m_{\lambda_0}T_\lambda(a_\lambda-a_{\lambda_0})+m_{\lambda_0}(T_\lambda-T_{\lambda_0})a_{\lambda_0}.
+\]
+第 1 項と第 2 項の $A^m_0$ のセミノルムは、Leibniz 則と \eqref{A:eq:Tla}（$|a_\lambda|^{(m)}_k$ は $\lambda_0$ の近くで有界）から $0$ に近づく。第 3 項：$\Phi_{\lambda,s}:=(1-s)\Phi_{\lambda_0}+s\Phi_\lambda$（$|\Phi_{\lambda,s}-I|\le1/8$）とおくと
+\[
+(T_\lambda-T_{\lambda_0})a(x,z,\eta)=\sum_{j,k}\int_0^1(\partial_{\xi_j}a)\bigl(x,{}^t\Phi_{\lambda,s}\eta\bigr)\,ds\;\epsilon^\lambda_{jk}(x,z)\,\eta_k,\qquad\epsilon^\lambda:={}^t\Phi_\lambda-{}^t\Phi_{\lambda_0}.
+\]
+補題 5.4 を $W=\R^{2n}\times(-1,2)$（変数 $(x,z,s)$）、コンパクト集合 $L\times[0,1]$、$\partial_{\xi_j}a\in S^{m-1}$ に使うと、積分の中は \eqref{A:eq:Tla} の $m$ を $m-1$ に、$|a|_{k}$ を $|a|_{k+1}$ に替えた評価を $s$ と $\lambda\in N$ について一様にみたす。$\epsilon^\lambda$ のすべての導関数は $L$ 上一様に $0$ に近づくので、Leibniz 則（$\eta_k$ の微分は次数を 1 下げる）により第 3 項のセミノルムも $0$ に近づく。こうして $|F_\lambda-F_{\lambda_0}|^{(m,0)}_k\to0$。
+
+第 3 段：$c_\lambda$ に戻す。$c_\lambda-c_{\lambda_0}=(F_\lambda-F_{\lambda_0})\circ(\ell_\lambda\times\ell_\lambda)+\bigl(F_{\lambda_0}\circ(\ell_\lambda\times\ell_\lambda)-F_{\lambda_0}\bigr)$（$\ell_{\lambda_0}=\id$。$\circ(\ell_\lambda\times\ell_\lambda)$ は $(y,y')$ への合成で $\eta$ はそのまま）。第 1 項は連鎖律と $\ell_\lambda$ の導関数の一様な有界性から $C|F_\lambda-F_{\lambda_0}|^{(m,0)}_k$ で抑えられる。第 2 項は、$w_t:=(1-t)(y,y')+t(\ell_\lambda(y),\ell_\lambda(y'))$ について
+\[
+\int_0^1\sum_i(\partial_{w_i}F_{\lambda_0})(w_t,\eta)\,\bigl((\ell_\lambda\times\ell_\lambda)-\id\bigr)_i(y,y')\,dt
+\]
+と書ける。$F_{\lambda_0}\in A^m_0$ の導関数は $(x,z)$ の微分で $\eta$ の次数が変わらないので、$(y,y',\eta)$ の導関数は $C\max_{|\gamma|\le k}\sup|\partial^\gamma(\ell_\lambda-\id)|\cdot\jp{\eta}^{m-|\alpha|}$ で抑えられ、$0$ に近づく。よって $|c_\lambda-c_{\lambda_0}|^{(m,0)}_k\to0$。
+
+第 4 段：核。第 3 段の核は $\tilde k_\lambda(y,y')=k^\theta_{a_\lambda}\bigl(\ell_\lambda(y),\ell_\lambda(y)-\ell_\lambda(y')\bigr)\,|\det\ell'_\lambda(y')|\,g(\ell_\lambda(y'))$ である（$k^\theta_a$ は指数定理3 補題 5.3(b)）。$a\mapsto k^\theta_a$ は線形で、5.3(b) により $k^\theta_{a_\lambda}-k^\theta_{a_{\lambda_0}}$ のすべての導関数は $(x,w)$ について一様に $0$ に近づく。残りは第 3 段と同じく、滑らかな関数 $k^\theta_{a_{\lambda_0}}$ と $g$ に $\ell_\lambda$ を合成したものの差で、固定したコンパクト集合の上で（平均値の定理と連鎖律により）すべての導関数が一様に $0$ に近づく。$|\det\ell'_\lambda|$ の導関数も一様に収束する。よって $\max_{|\nu|\le j}\sup|\partial^\nu(\tilde k_\lambda-\tilde k_{\lambda_0})|\to0$。
+\end{proof}
+
+\begin{prop}[$X$ 上の連続な族の性質]\label{A:prop:famX}
+\tP\ $A=(A_\lambda)$ を $\Psi^m_{\mathrm{cl}}(X;E,F)$ の族とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $A$ が $D$ について連続なら、$X$ の任意のチャート $(U,\varphi,\tau)$ と $\psi_1,\psi_2\in C^\infty_c(U)$ について $A_\lambda{}^{\varphi}_{\psi_1,\psi_2}$ の局所シンボルはすべての $S^m$ のセミノルムで連続で、台の交わらない $\psi_1,\psi_2\in C^\infty(X)$ について $\psi_1A_\lambda\psi_2$ の核はすべての $\|\cdot\|_{(j)}$ で連続である。とくに、連続性は $D$ のとり方によらない。
+\item 逆に、チャート $(U_i,\varphi_i,\tau_i)$、$x$ 台が $\varphi_i(U_i)$ の固定したコンパクト集合に入りセミノルムで連続な $q_{i,\lambda}\in S^m_{\mathrm{cl}}$、$g_i\in C^\infty_c(U_i)$、核がすべての $\|\cdot\|_{(j)}$ で連続な平滑化作用素 $R_\lambda$ について、$\sum_i\Op_{\varphi_i}(q_{i,\lambda},g_i)+R_\lambda$ は連続な族である。連続関数 $\Lambda\to\C$ を掛けても、和をとっても連続である。
+\item $E',F'\to X$ を滑らかな束、$(\kappa_\lambda)$ を $X$ の微分同相の $C^{0,\infty}$ の族、$G^E_\lambda(x):E_x\to E'_{\kappa_\lambda(x)}$、$G^F_\lambda(x):F_x\to F'_{\kappa_\lambda(x)}$ を $C^{0,\infty}$ の束の同型の族とし、$(T^E_\lambda u)(x'):=G^E_\lambda(x)u(x)$（$x=\kappa_\lambda^{-1}(x')$）とおく（$T^F_\lambda$ も同様）。$A$ が連続なら $T^F_\lambda A_\lambda(T^E_\lambda)^{-1}\in\Psi^m_{\mathrm{cl}}(X;E',F')$ も連続である。また $C^{0,\infty}$ の束写像 $M_\lambda\in C^\infty(X;\Hom(F,F''))$、$M'_\lambda\in C^\infty(X;\Hom(E'',E))$ について $M_\lambda A_\lambda M'_\lambda$ も連続である。
+\item $A$ が連続なら、すべての $s$ について $\lambda\mapsto A_\lambda\in\cB(H^s(X;E),H^{s-m}(X;F))$ は作用素ノルムで連続で、主シンボル $\sigma_m(A_\lambda)$ は $\Lambda\times(T^*X\setminus0)$ 上の $C^{0,\infty}$ の切断である（$\xi$ についての導関数も $(\lambda,x,\xi)$ について連続）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 指数定理3 命題 5.16 により $A_\lambda=\sum_a\Op_{\varphi_a}(q_a(A_\lambda),\chi_a)+R_{A_\lambda}$。指数定理3 命題 5.13 により、$\Op_{\varphi_a}(q,\chi_a)$ の $(U,\varphi,\tau)$、$\psi_1,\psi_2$ についての局所シンボルは $q$ について線形で $|\cdot|^{(m)}_k\le C|q|^{(m)}_{k'}$、台の交わらない切り落としではさんだものの核も $q$ について線形で $C^j$ ノルムが $C|q|^{(m)}_{j'}$ で抑えられる。平滑化作用素 $R$ の局所シンボルは補題 5.11 により核について線形で、そのセミノルムは核の有限階の導関数で抑えられ、$\psi_1R\psi_2$ の核は $\psi_1(p)K_R(p,p')\psi_2(p')$ である。これらを差 $A_\lambda-A_{\lambda_0}$ に使えばよい。別の局所化のデータ $D'$ について、局所シンボルの連続性は今示したことで、$R'_{A_\lambda}=\sum_a(1-\chi'_a)A_\lambda\rho'_a$ の核の連続性は台の交わらない場合の主張による。
+(b) 各項の $D$ についての局所シンボルと $R$ の核の連続性を、(a) の証明の評価（命題 5.13、補題 5.11）で確かめればよい。$R_A$ の核は、$(1-\chi_a)\Op_{\varphi_i}(q,g_i)\rho_a$ の核（台が交わらない）と $(1-\chi_a)R_\lambda\rho_a$ の核の和である。スカラー倍と和は定義から明らか。
+(c) 掛け算：チャート $(U_a,\varphi_a,\tau_a)$ で $M_\lambda$、$M'_\lambda$ を行列値関数 $\mathfrak m_\lambda$、$\mathfrak m'_\lambda$ で書くと、$(M_\lambda A_\lambda M'_\lambda)^{\varphi_a}_{\chi_a,\rho_a}$ の局所シンボルは $\tilde{\mathfrak m}_\lambda\cdot\bigl(q_a(A_\lambda)\#\tilde{\mathfrak m}'_\lambda\bigr)$ である（$\tilde{\mathfrak m}$ は $\varphi_a(\supp\chi_a)$ の近傍で $\mathfrak m$ に等しい $C^\infty_c$ の関数。指数定理3 定理 4.1(b)）。(C1) により $\tilde{\mathfrak m}_\lambda$ は $S^0$ のすべてのセミノルムで連続で、定理 4.1(a) の双線形評価から局所シンボルは連続。$R_{MAM'}=\sum_a(1-\chi_a)MAM'\rho_a=MR_AM'$ の核は $M_\lambda(p)K_{R_{A_\lambda}}(p,p')M'_\lambda(p')$ で、$C^j$ ノルムで連続。
+
+共役：$\lambda_0$ を固定する。$\kappa_\lambda=\kappa_{\lambda_0}\circ k_\lambda$、$G_\lambda=G_{\lambda_0}\circ\tilde G_\lambda$（$k_\lambda:=\kappa_{\lambda_0}^{-1}\kappa_\lambda$、$\tilde G_\lambda(x):=G_{\lambda_0}(k_\lambda(x))^{-1}G_\lambda(x):E_x\to E_{k_\lambda(x)}$）と分ける。固定した $(\kappa_{\lambda_0},G_{\lambda_0})$ による共役は、局所化のデータ $D$ を $\kappa_{\lambda_0}$ で移したデータ $D'$ についての局所シンボルと核を、$D$ についてのものに一致させるので、(a) により連続性を保つ。よって $\kappa_{\lambda_0}=\id$、$E'=E$、$F'=F$、$G_{\lambda_0}=\id$ としてよい。$R_{A_\lambda}$ の部分：$T^F_\lambda R(T^E_\lambda)^{-1}$ の核は $G^F_\lambda(\ell_\lambda x)K(\ell_\lambda x,\ell_\lambda y)G^E_\lambda(\ell_\lambda y)^{-1}J_\lambda(y)$（$\ell_\lambda:=\kappa_\lambda^{-1}$、$J_\lambda$ は密度の比で $C^{0,\infty}$）で、(C1) と平均値の定理により $C^j$ ノルムで連続である。
+局所的な部分：$a$ を固定し、$K_a:=\varphi_a(\supp\chi_a)$ とする。$\mu\in C^\infty_c(\varphi_a(U_a))$ を $K_a$ の近傍で $1$ とし、$h_\lambda:=\id+\mu\cdot(\varphi_a\kappa_\lambda\varphi_a^{-1}-\id)$（$\lambda$ が $\lambda_0$ に近く、$\kappa_\lambda(\varphi_a^{-1}(\supp\mu))\subset U_a$ のときに定義）とおく。(C1) により $\sup|\partial^\gamma(h_\lambda-\id)|\to0$ なので、$\lambda_0$ の近傍で $\sup|h'_\lambda-I|\le1/8$ となり、$h_\lambda$ は $\R^n$ の微分同相である（$|h_\lambda(x)-h_\lambda(y)-(x-y)|\le|x-y|/8$ から単射、局所微分同相で、コンパクト集合の外で恒等写像なので像は開かつ閉）。$h_\lambda$ は補題~\ref{A:lem:paramcoord} の仮定をみたす。チャートで $G^E_\lambda$、$G^F_\lambda$ を行列値関数 $\mathfrak g^E_\lambda$、$\mathfrak g^F_\lambda$（$C^{0,\infty}$、$\lambda_0$ で $I$）で書くと、$u\in\Gamma(E)$ について $(\chi_a(T^E_\lambda)^{-1}u)_{\varphi_a}(x)=\tilde g_\lambda(x)\,u_{\varphi_a}(h_\lambda(x))$、$\tilde g_\lambda:=(\chi_a)_{\varphi_a}(\mathfrak g^E_\lambda)^{-1}$ である。$g_1\in C^\infty_c$ を $K_a$ の近傍で $1$ とすると、指数定理3 定理 4.1(b) により
+\[
+\Op(q_{a,\lambda})\bigl(\tilde g_\lambda\cdot(f\circ h_\lambda)\bigr)=\Op(q_{a,\lambda}\#\tilde g_\lambda)\bigl(g_1\cdot(f\circ h_\lambda)\bigr),\qquad q_{a,\lambda}:=q_a(A_\lambda),
+\]
+で、$q_{a,\lambda}\#\tilde g_\lambda$ は（$x$ 台は $K_a$ に入り）定理 4.1(a) によりセミノルムで連続。補題~\ref{A:lem:paramcoord} によりこれは $\Op(b_\lambda)f\circ\ell_\lambda$ の形（$\ell_\lambda=h_\lambda^{-1}$）で、$b_\lambda$ は連続。$T^F_\lambda$ を施すと $y$ で $\mathfrak g^F_\lambda(\ell_\lambda(y))$ が左から掛かる（$h_\lambda(K_a)$ の近くでは $\ell_\lambda$ は $\varphi_a\kappa_\lambda^{-1}\varphi_a^{-1}$ に一致する）。$\tilde{\mathfrak f}_\lambda$ を $h_\lambda(K_a)$ の近傍で $\mathfrak g^F_\lambda\circ\ell_\lambda$ に等しい $C^\infty_c$ の関数（$\lambda$ によらない切り落としを掛ける）とすると、$T^F_\lambda\Op_{\varphi_a}(q_{a,\lambda},\chi_a)(T^E_\lambda)^{-1}=\Op_{\varphi_a}(\tilde{\mathfrak f}_\lambda b_\lambda,g')$ で（$g'\in C^\infty_c(U_a)$ は、$\lambda_0$ の近くのすべての $\lambda$ について $h_\lambda(\supp g_1)$ の近傍で $1$）、$\tilde{\mathfrak f}_\lambda b_\lambda$ は連続である。(b) により共役は連続。
+(d) 作用素ノルム：指数定理3 命題 5.31(a) を差 $A_\lambda-A_{\lambda_0}$ に使う（同 (c) の証明と同じ。パラメータ空間が距離空間であることは使わない）。主シンボル：古典的なシンボル $q\in S^m_{\mathrm{cl}}$ の主シンボルは $|\eta|=1$ で $\partial^\beta_x\partial^\alpha_\eta\sigma_m(q)(x,\eta)=\lim_{t\to\infty}t^{-m+|\alpha|}(\partial^\beta_x\partial^\alpha_\eta q)(x,t\eta)$（展開 $q-q_m\in S^{m-1}$ による）なので、
+\[
+\sup_{x,\ |\eta|=1}|\partial^\beta_x\partial^\alpha_\eta(\sigma_m(q)-\sigma_m(q'))|\le|q-q'|^{(m)}_{|\alpha|+|\beta|}.
+\]
+指数定理3 補題 5.23 により $\sigma_m(A_\lambda)=\sum_a(\chi_a\sigma_m(q_a(A_\lambda)))\circ(\text{チャート})$ なので、主シンボルとその導関数は $|\eta|=1$ の上で $\lambda$ について一様に連続に変わり、各 $\lambda$ で滑らかなので、$(\lambda,x,\xi)$ について連続である（斉次性で $T^*X\setminus0$ に延びる）。
+\end{proof}
+
+\paragraph{Sobolev 空間の Hilbert 束.}
+以下、$\pi:Z\to B$ をファイバー束、$E,F\to Z$ を縦に滑らかな束とする。$s\in\R$ と族の自明化 $\tau$ について、$X$ に密度を、$E_\tau$ に滑らかな Hermite 計量を固定し、指数定理3 命題 7.1 の $\Lambda_s=\Lambda^{E_\tau}_s$（$s=0$ では $\Lambda_0:=1$ ととる）を使って $H^s(X;E_\tau)$ に内積
+\[
+(u,v)_{\tau,s}:=(\Lambda_su,\Lambda_sv)_{L^2}
+\]
+を入れる（命題 7.1(c) により $\Lambda_s:H^s\to L^2$ は有界な逆をもつ全単射なので、これは $H^s$ の位相を定める Hilbert 内積である）。$b\in V_\tau$ について
+\[
+h_\tau(b):H^s(Z_b;E_b)\to H^s(X;E_\tau),\qquad (h_\tau(b)u)(x):=\Phi_\tau(b,x)^{-1}u\bigl(\Theta_\tau^{-1}(b,x)\bigr)
+\]
+とおく。これは滑らかな切断の間の全単射で、$X$ の局所化のデータを $\Theta_{\tau,b}^{-1}$ と $\Phi_\tau(b,\cdot)$ で $Z_b$ に移したデータの Sobolev ノルムを保つので、$H^s$ の同型に延びる（指数定理3 定理 5.29(1)：$H^s(Z_b;E_b)$ の位相はデータによらない）。
+
+\begin{lem}[引き戻しの族]\label{A:lem:pullback}
+\tP\ $E,E'\to X$ を滑らかな束、$(\kappa_\lambda)_{\lambda\in\Lambda}$ を $X$ の微分同相の $C^{0,\infty}$ の族、$G_\lambda(x):E_x\to E'_{\kappa_\lambda(x)}$ を $C^{0,\infty}$ の束の同型の族とし、$(T_\lambda u)(\kappa_\lambda(x)):=G_\lambda(x)u(x)$ とおく。$H^s(X;E)$、$H^s(X;E')$ に上の内積を入れると、$T_\lambda$ は有界作用素 $H^s(X;E)\to H^s(X;E')$ に延び、$\lambda\mapsto T_\lambda$ は定義~\ref{A:def:hilb} の (i)〜(iii) をみたす。
+\end{lem}
+\begin{proof}
+各 $T_\lambda$ が $H^s$ の同型に延びることは、上の $h_\tau(b)$ と同じ理由による。$T_\lambda^{-1}$ も同じ形（$\kappa_\lambda^{-1}$ と $G_\lambda(\kappa_\lambda^{-1}(\cdot))^{-1}$）の族である。$\Lambda:=\Lambda^E_s$、$\Lambda':=\Lambda^{E'}_s$ と書く。
+(ii) 局所有界性。滑らかな $u$ について
+\[
+\|T_\lambda u\|_{s}=\|\Lambda'T_\lambda u\|_{0}=\|T_\lambda(T_\lambda^{-1}\Lambda'T_\lambda)u\|_0\le\|T_\lambda\|_{L^2\to L^2}\,\|T_\lambda^{-1}\Lambda'T_\lambda\|_{H^s\to L^2}\,\|u\|_s .
+\]
+$\|T_\lambda u\|_0^2=\int_X|G_\lambda(x)u(x)|^2J_\lambda(x)\,d\mu(x)$（$J_\lambda$ は $\kappa_\lambda^*\mu/\mu$ で $C^{0,\infty}$）なので、(C1) により $\|T_\lambda\|_{L^2\to L^2}$ は局所有界。$T_\lambda^{-1}\Lambda'T_\lambda$ は定数の族 $\Lambda'$ を命題~\ref{A:prop:famX}(c) で共役したものなので連続な族で、同 (d) により $H^s\to L^2$ の作用素ノルムで連続、とくに局所有界。稠密性（指数定理3 (M5)）により評価はすべての $u\in H^s$ で成り立つ。
+(i) 強連続性。滑らかな $u$ について、(C1) により $T_\lambda u$ のすべての導関数は $T_{\lambda_0}u$ のそれに一様に近づく（$X$ を有限個のコンパクトな座標近傍で覆う）。整数 $k\ge|s|$ について $H^k$ ノルムは $C^k$ ノルムで抑えられるので（(M5) の後半、基礎4 §2.6 の $H^k$）、$T_\lambda u\to T_{\lambda_0}u$（$H^s$）。一般の $u$ は、滑らかな $u'$ で $\|u-u'\|_s<\varepsilon$ ととり、(ii) の局所的な上界 $C$ で $\|T_\lambda u-T_{\lambda_0}u\|_s\le2C\varepsilon+\|T_\lambda u'-T_{\lambda_0}u'\|_s$。
+(iii) 随伴。$T_\lambda$ の $L^2$ についての随伴 $T^\dagger_\lambda$ は $(T^\dagger_\lambda v)(x)=J_\lambda(x)G_\lambda(x)^*v(\kappa_\lambda(x))$ で、これも同じ形の族（$\kappa_\lambda^{-1}$）である。$u\in H^s(E)$、$v\in H^s(E')$ について、$\Lambda'$ が形式的に自己随伴であることと (M5) の双対性（$H^s\times H^{-s}$ の対）により
+\[
+(T_\lambda u,v)_{s}=(T_\lambda u,\Lambda'^2v)_{0}=(u,T^\dagger_\lambda\Lambda'^2v)_0=(\Lambda u,\Lambda^{-1}T^\dagger_\lambda\Lambda'^2v)_0=(u,\Lambda^{-2}T^\dagger_\lambda\Lambda'^2v)_s
+\]
+（各等式は滑らかな $u,v$ で成り立ち、両辺が連続なので延びる。$\Lambda^{\pm1}$ は命題 7.1(c) により各 $H^t$ の間の同型）。よって $H^s$ の内積についての随伴は $T_\lambda^{*}=\Lambda^{-2}T^\dagger_\lambda\Lambda'^2$。$\Lambda'^2v\in H^{-s}$ は固定され、$T^\dagger_\lambda$ は $H^{-s}$ の上で (i) により強連続、$\Lambda^{-2}:H^{-s}\to H^s$ は有界なので、$\lambda\mapsto T_\lambda^*v$ は連続である。
+\end{proof}
+
+二つの族の自明化 $\tau,\tau'$ の上で $h_{\tau'}(b)h_\tau(b)^{-1}$ は、補題~\ref{A:lem:pullback} の $T_b$（$\kappa_b$ は $\Theta_{\tau'}\Theta_\tau^{-1}$ の成分、$G_b=G_{\tau'\tau}(b,\cdot)$）である。したがって次が成り立つ。
+
+\begin{defn}[Sobolev 空間の Hilbert 束]\label{A:def:Hs}
+$\mathcal T\subset\mathcal T_E$ を $B$ を覆う族の自明化の集合とする。$\mathcal H^s(Z/B;E):=\bigsqcup_bH^s(Z_b;E_b)$ は、チャート $h_\tau$（$\tau\in\mathcal T$）により型 $\mathcal T$ の Hilbert 束である。$\mathcal T$ を替えても、チャートが互いに補題~\ref{A:lem:pullback} の変換で移り合うので、全空間の位相は同じである。$\mathcal L^2(Z/B;E):=\mathcal H^0(Z/B;E)$ と書く。二つの束 $E,F$ の間の作用素の族を考えるときは、型を $\mathcal T_{E,F}$ にとる。
+\end{defn}
+
+$P_b\in\Psi^m_{\mathrm{cl}}(Z_b;E_b,F_b)$ について $P^\tau_b:=h^F_\tau(b)P_bh^E_\tau(b)^{-1}$ は $\Psi^m_{\mathrm{cl}}(X;E_\tau,F_\tau)$ の元で、$\sigma_m(P^\tau_b)$ は $\sigma_m(P_b)$ を $\Theta_{\tau,b}$ と $\Phi_\tau$ で移したものである（指数定理3 定義 5.10、5.22 はチャートで述べられていて、$\Theta_{\tau,b}$ は $X$ のチャートと $Z_b$ のチャートを 1 対 1 に対応させる）。
+
+\begin{defn}[擬微分作用素の連続な族]\label{A:def:family}
+族 $P=(P_b)_{b\in B}$、$P_b\in\Psi^m_{\mathrm{cl}}(Z_b;E_b,F_b)$ が\emph{連続な族}であるとは、各 $b_0\in B$ について $b_0\in V_\tau$ となる $\tau\in\mathcal T_{E,F}$ があって、$(P^\tau_b)_{b\in V_\tau}$ が $b_0$ で定義~\ref{A:def:famX} の意味で連続（全シンボルのセミノルムと平滑化部分の核について連続）であることをいう。その全体を $\Psi^m_{\mathrm{cl}}(Z/B;E,F)$ と書く。各 $P_b$ が楕円型のとき\emph{楕円型の族}という。
+\end{defn}
+
+\begin{prop}[族の Sobolev 空間と作用素ノルム]\label{A:prop:famL2}
+\tP\ $P\in\Psi^m_{\mathrm{cl}}(Z/B;E,F)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item すべての $\tau\in\mathcal T_{E,F}$ について、$(P^\tau_b)_{b\in V_\tau}$ は $V_\tau$ 上で連続な族である。
+\item すべての $s$ について、$P$ は Hilbert 束の作用素の連続族 $\mathcal H^s(Z/B;E)\to\mathcal H^{s-m}(Z/B;F)$ である（定義~\ref{A:def:contfam}）。主シンボル $\sigma_m(P):=(\sigma_m(P_b))_b$ は $T^*_vZ\setminus0$ 上の $\Hom(\pi^*E,\pi^*F)$ の連続な切断で、族の自明化で見て $C^{0,\infty}$ である。
+\item $\Hom(E,F)$ の $C^{0,\infty}$ の切断 $M$ の掛け算は $\Psi^0_{\mathrm{cl}}(Z/B;E,F)$ に入る。族のチャートで見て係数が $C^{0,\infty}$ の縦の微分作用素の族（$P^\tau_b=\sum_{|\alpha|\le m}a_\alpha(b,x)\partial^\alpha_x$ が $X$ の各座標で成り立ち、$a_\alpha$ は $C^{0,\infty}$）は $\Psi^m_{\mathrm{cl}}(Z/B;E,F)$ に入る。
+\item ファイバーの $L^2$ 内積 $(u,v)_b:=\int_{Z_b}\langle u,v\rangle\,d\mu_b$ は、チャートで $(u,v)_b=(\mathcal G^\tau_bh_\tau(b)u,h_\tau(b)v)_{\tau,0}$ と書け、$\mathcal G^\tau_b$ は正定値 Hermite 行列に値をとる $C^{0,\infty}$ の関数の掛け算で、$b\mapsto\mathcal G^\tau_b,(\mathcal G^\tau_b)^{-1}\in\cB(H^r(X;E_\tau))$ はすべての $r$ で作用素ノルムで連続である。
+\item 形式的随伴の族 $P^*=(P_b^*)$（$(u,v)_b$ についての随伴）は、すべての $s$ について作用素の連続族 $\mathcal H^s(Z/B;F)\to\mathcal H^{s-m}(Z/B;E)$ である。
+\item $s\ge t$ について、包含 $\mathcal H^s(Z/B;E)\to\mathcal H^t(Z/B;E)$ は作用素の連続族である（チャートでは固定した包含）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $b_1\in V_\tau$ とし、$P^{\tau'}$ が $b_1$ で連続となる $\tau'$ をとる。$V_\tau\cap V_{\tau'}$ の上で $P^\tau_b=T_bP^{\tau'}_bT_b^{-1}$、$T_b=h_\tau(b)h_{\tau'}(b)^{-1}$ は命題~\ref{A:prop:famX}(c) の形（$E$ と $F$ のそれぞれについて）なので、$P^\tau$ は $b_1$ で連続。
+(b) (a) と命題~\ref{A:prop:famX}(d)。主シンボルの連続性は、族のチャートが $T^*_vZ|_{\pi^{-1}V_\tau}\cong V_\tau\times T^*X$ を与えることによる。
+(c) 掛け算：チャートで $M^\tau_b$ は $C^{0,\infty}$ の束写像の掛け算で、命題~\ref{A:prop:famX}(c) を定数の族 $1\in\Psi^0_{\mathrm{cl}}(X;E_\tau)$ に使う。微分作用素：$D$ のチャートで、$(P^\tau_b)^{\varphi_a}_{\chi_a,\rho_a}$ の局所シンボルは $(\chi_a)_{\varphi}(x)\sum_\alpha a_{\alpha}(b,x)\sum_{\beta\le\alpha}\binom\alpha\beta\partial^{\alpha-\beta}(\rho_a)_\varphi(x)(i\xi)^\beta$ で（$a_\alpha$ は $\varphi_a$ の座標での係数）、(C1) によりすべてのセミノルムで連続。微分作用素は局所的なので $R_{P^\tau_b}=0$。
+(d) $\mathcal G^\tau_b$ は密度の比と Hermite 計量の Gram 行列の積で、$C^{0,\infty}$ である。掛け算の連続性は (c) と命題~\ref{A:prop:famX}(d)。
+(e) 滑らかな $u,v$ について $(P_bu,v)_b=(\mathcal G^F_bP^\tau_bu^\tau,v^\tau)_{0}=(\mathcal G^E_bu^\tau,(\mathcal G^E_b)^{-1}(P^\tau_b)^\dagger\mathcal G^F_bv^\tau)_0$（$u^\tau:=h_\tau(b)u$、$\dagger$ は $X$ の固定した構造についての形式的随伴）なので、$(P^*)^\tau_b=(\mathcal G^E_b)^{-1}(P^\tau_b)^\dagger\mathcal G^F_b$。$A\in\Psi^m$ について、(M5) の双対性 $H^{s-m}\cong(H^{m-s})^*$ と $|(A^\dagger f,g)|=|(f,Ag)|\le C\|f\|_s\|A\|_{H^{m-s}\to H^{-s}}\|g\|_{m-s}$ から $\|A^\dagger\|_{H^s\to H^{s-m}}\le C'\|A\|_{H^{m-s}\to H^{-s}}$。これを $A=P^\tau_b-P^\tau_{b_0}$ に使い、(b) と (d) を合わせる。
+(f) 定義から明らか。
+\end{proof}
+
+\paragraph{族の量子化と階数の引き下げ.}
+$T^*_vZ\setminus0$ 上の $\Hom(\pi^*E,\pi^*F)$ の切断 $p$ が \emph{$\mu$ 次斉次の $C^{0,\infty}$ のシンボル}であるとは、$p(\lambda\zeta)=\lambda^\mu p(\zeta)$（$\lambda>0$）で、族の自明化で見て $V_\tau\times(T^*X\setminus0)$ 上の $C^{0,\infty}$ の関数であることをいう。
+
+\begin{lem}[族の量子化]\label{A:lem:famOp}
+\tP\ $\mu\in\R$ と $\mu$ 次斉次の $C^{0,\infty}$ のシンボル $p$ について、$P\in\Psi^\mu_{\mathrm{cl}}(Z/B;E,F)$ で $\sigma_\mu(P)=p$ となるものがある。
+\end{lem}
+\begin{proof}
+第 1 段：$X$ の上。指数定理3 補題 7.3 は $\mu$ 次斉次の $h$ にも同じ証明で延びる：$g:=(1-\chi(2\eta))h$ は $S^\mu$ に入り $|g|^{(\mu)}_k\le C[h]_k$（$|\eta|\ge1/2$ で $5^{-1/2}\jp\eta\le|\eta|\le\jp\eta$ なので $|\eta|^{\mu-|\alpha|}\le5^{|\mu-|\alpha||/2}\jp\eta^{\mu-|\alpha|}$）。$X$ の被覆のデータ $(U_i,\kappa_i,\varphi_i,\psi_i)$（指数定理3 §7 の (18)）について、$p'$ を $X$ 上の $\mu$ 次斉次の滑らかなシンボルとし、$q_i:=(\varphi_i\circ\kappa_i^{-1})(1-\chi(2\eta))p'_i$、$\Op^\mu_X(p'):=\sum_i\Op_{\kappa_i}(q_i,\psi_i)$ とおくと、指数定理3 補題 7.4(a) の証明と同じく $\Op^\mu_X(p')\in\Psi^\mu_{\mathrm{cl}}$、$\sigma_\mu=p'$ である。$p'=p'_b$ が $b$ について $C^{0,\infty}$ なら、(C1) により $[q_i(b)-q_i(b_0)]_k\to0$ なので $|q_i(b)-q_i(b_0)|^{(\mu)}_k\to0$ で、命題~\ref{A:prop:famX}(b) により $\Op^\mu_X(p'_b)$ は連続な族である。
+第 2 段：貼り合わせ。有限個の $\tau_j\in\mathcal T_{E,F}$ と、$\supp\rho_j\subset V_{\tau_j}$ となる $B$ の 1 の分割 $(\rho_j)$ をとり、
+\[
+P_b:=\sum_j\rho_j(b)\,h^F_{\tau_j}(b)^{-1}\,\Op^\mu_X(p^{\tau_j}_b)\,h^E_{\tau_j}(b)\qquad(\rho_j(b)=0\text{ の項は }0)
+\]
+とおく。$P_b\in\Psi^\mu_{\mathrm{cl}}(Z_b)$ で $\sigma_\mu(P_b)=\sum_j\rho_j(b)p_b=p_b$。$b_0\in V_\tau$ での連続性：$b_0\notin\supp\rho_j$ の項は $b_0$ の近傍で $0$。$b_0\in\supp\rho_j\subset V_{\tau_j}$ の項は、$\tau$ のチャートで $\rho_j(b)T_b\Op^\mu_X(p^{\tau_j}_b)T_b^{-1}$（$T_b=h_\tau h_{\tau_j}^{-1}$）なので、命題~\ref{A:prop:famX}(c)(b) により連続。
+\end{proof}
+この $P$ を $\Op^{Z/B}(p)$ と書く（被覆と 1 の分割を固定する）。$p\mapsto\Op^{Z/B}(p)$ は線形である。
+
+\begin{lem}[族の階数の引き下げ]\label{A:lem:orderred}
+\tP\ $m>0$ とする。族 $L=(L_b)$、$L_b\in\Psi^m_{\mathrm{cl}}(Z_b;E_b,E_b)$ で、$\sigma_m(L_b)=|\xi|^m\id$（したがって $L_b$ は楕円型）、すべての $s$ について $L$ は作用素の連続族 $\mathcal H^s\to\mathcal H^{s-m}$ で、すべての $s$ と $b$ について $L_b:H^s(Z_b;E_b)\to H^{s-m}(Z_b;E_b)$ が全単射となるものがある。とくに $L^{-1}=(L_b^{-1})$ も作用素の連続族 $\mathcal H^{s-m}\to\mathcal H^s$ である。
+\end{lem}
+\begin{proof}
+$|\xi|^{m/2}\id$ は縦の計量について $m/2$ 次斉次の $C^{0,\infty}$ のシンボルなので、補題~\ref{A:lem:famOp} により $Q:=\Op^{Z/B}(|\xi|^{m/2}\id)$ がある。$L_b:=1+Q_b^*Q_b\in\Psi^m_{\mathrm{cl}}(Z_b)$（指数定理3 (M1)）で、(M4) により $\sigma_m(L_b)=|\xi|^m\id$ なので楕円型。作用素の連続族であること：$Q:\mathcal H^s\to\mathcal H^{s-m/2}$ と $Q^*:\mathcal H^{s-m/2}\to\mathcal H^{s-m}$ は命題~\ref{A:prop:famL2}(b)(e) により連続族で、合成と和は連続族（$1$ は (f) の包含）。全単射性：$L_b$ は形式的に自己随伴で、指数定理3 命題 6.12(a) により指数 $0$。$L_bu=0$ なら $u$ は滑らか（系 6.7）で $0=(L_bu,u)_b=\|u\|^2+\|Q_bu\|^2$ から $u=0$。よって $L_b:H^s\to H^{s-m}$ は単射で指数 $0$ の Fredholm 作用素（定理 6.10）なので全単射、開写像定理により逆も有界。定義~\ref{A:def:contfam} の後の注意（Neumann 級数）により $L^{-1}$ は連続族。
+\end{proof}
+$L$ が全シンボルについても連続な族であること（$Q^*$ と合成の全シンボルの連続性）は示していないが、以下で使うのは作用素の連続族であることと、各 $L_b$ の性質だけである。
+
+\Needspace*{12\baselineskip}
+\subsection{族の作用素ノルム閉包 $\cA(Z/B)$}\label{A:ss:famA}
+この小節では $n\ge1$ とする（$n=0$ は注意~\ref{A:rem:n0}）。$L^2(Z_b;E_b)$ には命題~\ref{A:prop:famL2}(d) の内積 $(\cdot,\cdot)_b$ を入れ、その作用素ノルムを $\|\cdot\|_b$ と書く。第4巻の $\cA(Z_b;E_b,F_b)$（指数定理4 定義 2.6）、本質的ノルム $\|\cdot\|_{\mathrm{ess}}$（同 定義 2.1）、主シンボル $\sigma$（同 命題 2.7(b)）は、この $L^2$ の構造について使う。
+
+\begin{defn}\label{A:def:famA}
+$\cA(Z/B;E,F)$ を、作用素の連続族 $A:\mathcal L^2(Z/B;E)\to\mathcal L^2(Z/B;F)$（型 $\mathcal T_{E,F}$）で、すべての $b$ で $A_b\in\cA(Z_b;E_b,F_b)$ となるものの全体とする。コンパクト作用素の連続族の全体を $\cK(Z/B;E,F)$ と書く。$\|A\|_\infty:=\sup_b\|A_b\|_b$ とおく。
+\end{defn}
+
+\begin{lem}[ファイバーのノルム]\label{A:lem:fibnorm}
+\tP\ $T:\mathcal L^2(Z/B;E)\to\mathcal L^2(Z/B;F)$ を作用素の連続族とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $b\mapsto\|T_b\|_b$ は連続である。とくに $\|T\|_\infty<\infty$。
+\item 各 $b$ に作用素 $T_b$ が与えられ、作用素の連続族 $T^{(k)}$ で $\sup_b\|T^{(k)}_b-T_b\|_b\to0$ となるものがあれば、$T$ は作用素の連続族である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$b_0\in V_\tau$ とし、チャートで $H_\tau:=L^2(X;E_\tau)$ と同一視する。$\|w\|_b^2=(\mathcal G_bw,w)_{\tau,0}$ で、$\mathcal G_b$ は作用素ノルムで連続かつ可逆（命題~\ref{A:prop:famL2}(d)）。$\delta>0$ について、$b_0$ の近傍 $N$ で $\|\mathcal G_b-\mathcal G_{b_0}\|\,\|\mathcal G_{b_0}^{-1}\|\le\delta$ とすると、$|(\mathcal G_bw,w)-(\mathcal G_{b_0}w,w)|\le\delta(\mathcal G_{b_0}w,w)$ から
+\begin{equation}\label{A:eq:normcomp}
+(1-\delta)\|w\|^2_{b_0}\le\|w\|^2_b\le(1+\delta)\|w\|^2_{b_0}\qquad(b\in N).
+\end{equation}
+$E$ と $F$ の両方でこれが成り立つ近傍をとると、$\|S\|_b\le\bigl(\tfrac{1+\delta}{1-\delta}\bigr)^{1/2}\|S\|_{b_0}$ と逆向きの評価がすべての $S\in\cB(H^E_\tau,H^F_\tau)$ で成り立つ。
+(a) $\bigl|\|T_b\|_b-\|T_{b_0}\|_{b_0}\bigr|\le\bigl|\|T^\tau_b\|_b-\|T^\tau_b\|_{b_0}\bigr|+\|T^\tau_b-T^\tau_{b_0}\|_{b_0}$ で、第 1 項は $\bigl((\frac{1+\delta}{1-\delta})^{1/2}-1\bigr)\|T^\tau_b\|_{b_0}$ 以下、第 2 項は $T^\tau$ のノルム連続性から小さい。$B$ はコンパクトなので上限は有限。
+(b) \eqref{A:eq:normcomp} により $N$ の上で $\|T^{(k),\tau}_b-T^\tau_b\|_{b_0}\le C\sup_{b'}\|T^{(k)}_{b'}-T_{b'}\|_{b'}$（$C$ は $b\in N$ によらない）。ノルム連続な写像の一様収束極限はノルム連続である。
+\end{proof}
+
+\begin{prop}[$\cA(Z/B)$ の性質]\label{A:prop:famA}
+\tP
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\cA(Z/B;E,F)$ は合成、ファイバーごとの随伴、直和、$C(B)$ の元の掛け算で閉じていて、$\|\cdot\|_\infty$ について閉じている。$\cK(Z/B;E,F)$、$\Psi^0_{\mathrm{cl}}(Z/B;E,F)$、連続な束写像 $\phi\in C(Z;\Hom(E,F))$ の掛け算 $M_\phi$ を含む。
+\item $A\in\cA(Z/B;E,F)$ について $\sigma(A):=(\sigma(A_b))_b$ は $S^*_vZ$ 上の $\Hom(\pi^*E,\pi^*F)$ の連続な切断で、$\sigma(AB)=\sigma(A)\sigma(B)$、$\sigma(A^*)=\sigma(A)^*$、$\sigma(A\oplus A')=\sigma(A)\oplus\sigma(A')$、$\sigma(M_\phi)=\pi^*\phi$、$\Psi^0_{\mathrm{cl}}(Z/B)$ の上では $\sigma=\sigma_0|_{S^*_vZ}$。
+\item （族の本質的ノルム）$A\in\cA(Z/B;E,F)$ について
+\[
+\inf_{K\in\cK(Z/B;E,F)}\|A+K\|_\infty=\sup_b\|A_b\|_{\mathrm{ess}}=\sup_{S^*_vZ}|\sigma(A)|.
+\]
+\item $\Ker\sigma=\cK(Z/B;E,F)$。$A$ が Fredholm 作用素の族であることと、$\sigma(A)$ が $S^*_vZ$ の各点で可逆であることは同値で、そのとき $A'\in\cA(Z/B;F,E)$ で $A'A-1$、$AA'-1$ がコンパクト作用素の連続族となるものがある。
+\item $\sigma:\cA(Z/B;E,F)\to C(S^*_vZ;\Hom(\pi^*E,\pi^*F))$ は全射である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 合成・直和・$C(B)$ の掛け算で連続族が保たれることは定義~\ref{A:def:contfam} の後の注意、各ファイバーで $\cA$ に入ることは指数定理4 命題 2.7(a)。随伴：チャートで $(A^*)^\tau_b=(\mathcal G^E_b)^{-1}(A^\tau_b)^{\star}\mathcal G^F_b$（$\star$ は $H_\tau$ の内積についての随伴。命題~\ref{A:prop:famL2}(e) の証明と同じ計算）で、$\|S^{\star}\|=\|S\|$ なのでノルム連続。閉じていること：補題~\ref{A:lem:fibnorm}(b) と、各 $\cA(Z_b)$ が閉じていること。$\cK$：各ファイバーで $\cK\subset\cA$。$\Psi^0_{\mathrm{cl}}(Z/B)$：命題~\ref{A:prop:famL2}(b)（$s=0$）。$M_\phi$：各ファイバーで指数定理4 命題 2.7(a)。連続性は、チャートで $M_\phi$ が $V_\tau\times X$ 上の連続な行列値関数 $\phi^\tau(b,x)$ の掛け算で、$\|M_{\phi^\tau_b}-M_{\phi^\tau_{b_0}}\|\le C\sup_x|\phi^\tau(b,x)-\phi^\tau(b_0,x)|$ が (C1) と同じチューブ補題の議論で $0$ に近づくことによる。
+(b) 等式は各ファイバーで指数定理4 命題 2.7(b)。連続性：$b_0\in V_\tau$ とする。$h_\tau(b)$ は $\Psi^0_{\mathrm{cl}}(Z_b)$ を共役で $\Psi^0_{\mathrm{cl}}(X)$ に移し、$L^2$ の上で有界な逆をもつので、閉包 $\cA(Z_b)$ を $\cA(X;E_\tau,F_\tau)$ に移す。主シンボルは $\Psi^0_{\mathrm{cl}}$ の上で $\Theta_{\tau,b}$ と $\Phi_\tau$ による移しと可換で、両辺が作用素ノルムについて連続（指数定理4 命題 2.7(b)）なので、$\sigma(A^\tau_b)$ は $\sigma(A_b)$ を移したものである。$X$ の固定した構造について同 2.7(b) を使うと
+\[
+\sup_{S^*X}|\sigma(A^\tau_b)-\sigma(A^\tau_{b_0})|\le\|A^\tau_b-A^\tau_{b_0}\|_{\tau,0}\to0 .
+\]
+各 $\sigma(A^\tau_b)$ は $S^*X$ 上連続なので、$(b,x,\xi)\mapsto\sigma(A^\tau_b)(x,\xi)$ は $V_\tau\times S^*X$ 上連続である。族のチャートは $0$ 次斉次の切断の対応 $S^*_vZ|_{V_\tau}\leftrightarrow V_\tau\times S^*X$（動径方向の射影）を与え、$\Phi_\tau$ は連続なので、$\sigma(A)$ は連続である。
+(c) 第 2 の等号は各ファイバーで指数定理4 命題 2.7(b)。$s:=\sup|\sigma(A)|$ とおく。$\ge$：$K\in\cK$ なら各 $b$ で $\|A_b+K_b\|_b\ge\|A_b\|_{\mathrm{ess}}$。$\le$：$\varepsilon>0$ とする。各 $b_0$ について、$\|A_{b_0}+K'\|_{b_0}<s+\varepsilon$ となるコンパクト作用素 $K'$ をとり、$b_0\in V_\tau$ となる $\tau$ について $K^{(b_0)}_b:=h^F_\tau(b)^{-1}\bigl(h^F_\tau(b_0)K'h^E_\tau(b_0)^{-1}\bigr)h^E_\tau(b)$（$b\in V_\tau$）とおく。チャート $\tau$ では定数なのでコンパクト作用素の連続族で、補題~\ref{A:lem:fibnorm}(a)（族 $A+K^{(b_0)}$ に使う）により $b_0$ の開近傍 $N_{b_0}\subset V_\tau$ の上で $\|A_b+K^{(b_0)}_b\|_b<s+\varepsilon$。有限個の $N_i:=N_{b_i}$ で $B$ を覆い、$\supp\rho_i\subset N_i$ となる 1 の分割 $(\rho_i)$ をとって $K_b:=\sum_i\rho_i(b)K^{(b_i)}_b$（$\rho_i(b)=0$ の項は $0$）とおく。$\rho_iK^{(b_i)}$ は $B$ 全体でコンパクト作用素の連続族である：$\supp\rho_i$ の外では局所的に $0$、$\supp\rho_i$ の点の近くでは任意のチャート $\tau'$ で $\rho_i(b)g(b)\,C\,g'(b)$（$C$ は固定したコンパクト作用素、$g,g'$ は変換）の形で、補題~\ref{A:lem:strong}(b) によりノルム連続。よって $K\in\cK$ で、$A_b+K_b=\sum_i\rho_i(b)(A_b+K^{(b_i)}_b)$ から $\|A_b+K_b\|_b<s+\varepsilon$。
+(d) $\Ker\sigma$：各ファイバーで指数定理4 命題 2.7(c)。Fredholm 性：各ファイバーで同 2.7(d)。$\sigma(A)$ が可逆なら $\sigma(A)^{-1}$ は連続な切断で、(e) により $\sigma(A')=\sigma(A)^{-1}$ となる $A'$ をとると、$\sigma(A'A-1)=0$、$\sigma(AA'-1)=0$。
+(e) 第 1 段：近似。$S^*_vZ$ は、族のチャートから作った $(V_\tau,\hat\Theta_\tau)$、$\hat\Theta_\tau(\zeta):=(b,(x,\omega))$（$\omega$ は $(d\Theta_{\tau,b}^{-1})^*\zeta$ を $X$ の固定した計量で正規化したもの）を族のチャートとする、ファイバー $S^*X$ のファイバー束である（変換は $\kappa_b,\kappa_b^{-1}$ の 1 階の導関数の滑らかな式で $C^{0,\infty}$）。$\pi^*\Hom(E,F)|_{S^*_vZ}$ は族の自明化 $\pr^*\Hom(E_\tau,F_\tau)$ で縦に滑らかな束になる。補題~\ref{A:lem:approx} により、$q\in C(S^*_vZ;\Hom)$ と $k$ について、$C^{0,\infty}$ の切断 $p_k$ で $\sup|p_k-q|<2^{-k}$ となるものがある。$p_k$ の $0$ 次斉次の延長は $0$ 次斉次の $C^{0,\infty}$ のシンボルである。
+第 2 段：Cauchy 列。$A_k:=\Op^{Z/B}(p_k)\in\Psi^0_{\mathrm{cl}}(Z/B)\subset\cA(Z/B)$（補題~\ref{A:lem:famOp}）、$\sigma(A_k)=p_k$。(c) により $\inf_K\|A_{k+1}-A_k+K\|_\infty=\sup|p_{k+1}-p_k|<2^{-k+1}$ なので、$K_k\in\cK$ で $\|A_{k+1}-A_k+K_k\|_\infty<2^{-k+1}$ となるものがある。$B_k:=A_k+\sum_{j<k}K_j$ は $\|\cdot\|_\infty$ の Cauchy 列で、各ファイバーで極限 $B_b$ があり、$\sup_b\|B_{k,b}-B_b\|_b\to0$。補題~\ref{A:lem:fibnorm}(b) と (a) により $B\in\cA(Z/B)$。$|\sigma(B)-p_k|\le\|B-B_k\|_\infty\to0$（(c) と $\sigma(K_j)=0$）なので $\sigma(B)=q$。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{主シンボル類と族の解析的指数}\label{A:ss:famind}
+この小節でも $n\ge1$ とし、$T^*_vZ$ の縦の計量のノルムを $|\xi|$ と書く。$T^*_vZ$ は局所コンパクト Hausdorff 空間なので、指数定理2 定義 3.21 の $\Kc(T^*_vZ)$ と、同 系 3.27 の前の三つ組の類 $[F_0,F_1,\alpha]\in\Kc(T^*_vZ)$ が使える。$\ell(\zeta):=\min(|\xi|,1)$ とおく。
+
+\begin{defn}[斉次な三つ組]\label{A:def:famhom}
+$E_0,E_1\to Z$ をベクトル束、$\sigma$ を $S^*_vZ$ 上の $\Hom(\pi^*E_0,\pi^*E_1)$ の可逆な連続切断（$T^*_vZ\setminus0$ 上の $0$ 次斉次の切断と同一視する）とし、
+\[
+[E_0,E_1,\sigma]_{\hom}:=[\pi^*E_0,\pi^*E_1,\ell\sigma]\in\Kc(T^*_vZ)
+\]
+とおく。楕円型の族 $P\in\Psi^m_{\mathrm{cl}}(Z/B;E_0,E_1)$ について $[\sigma_P]:=[E_0,E_1,|\xi|^{-m}\sigma_m(P)]_{\hom}$ とおく（命題~\ref{A:prop:famL2}(b) により $|\xi|^{-m}\sigma_m(P)$ は可逆な連続切断）。
+\end{defn}
+
+\begin{lem}[$\Kc(T^*_vZ)$ の表示]\label{A:lem:famhom}
+\tP\ 指数定理4 補題 2.11(a)〜(d) と補題 2.12(a)(b)(c) は、$X$ を $Z$ に、$T^*X$、$B^*X$、$S^*X$ を $T^*_vZ$、$B^*_vZ$、$S^*_vZ$ に、「滑らかな束」を「縦に滑らかな束」に替えてそのまま成り立つ。とくに $\Kc(T^*_vZ)$ のすべての元は、縦に滑らかな束 $E_0,E_1$（$E_1$ は自明にとれる）による $[E_0,E_1,\sigma]_{\hom}$ の形に書け、$[E_0,E_1,\sigma]_{\hom}=[E_0',E_1',\sigma']_{\hom}$ となるのは、縦に滑らかな束 $G,G'$ と束の連続な同型 $\varphi_i:E_i\oplus G\to E_i'\oplus G'$ があって $\pi^*\varphi_1\circ(\sigma\oplus\id)\circ\pi^*\varphi_0^{-1}\simeq\sigma'\oplus\id$（$S^*_vZ$ 上の可逆な連続切断のホモトピー）となるとき、かつそのときに限る。
+\end{lem}
+\begin{proof}
+指数定理4 の二つの補題の証明で使われているのは、$X$ がコンパクト Hausdorff 空間であること、$T^*X$ が連続なノルムをもつ実ベクトル束であること（$B^*X$、$S^*X$、$\ell$、ホモトピー $\Phi_s$、$r_s$ の定義）、指数定理2 の系 3.27、定義 3.23、定理 3.25、命題 3.22、命題 3.3(c)、系 2.15(a)、命題 2.11、そして束を滑らかにとるための命題 2.24(a) だけである。$Z$ はコンパクト Hausdorff、$T^*_vZ$ は縦の計量のノルムをもつ実ベクトル束なので、命題 2.24(a) を補題~\ref{A:lem:vsmooth} に替えて同じ証明が通る。
+\end{proof}
+
+\paragraph{$K(B)$ 加群の構造と引き戻し.}
+$B$ 上のベクトル束 $V$ と $x=[E_0,E_1,\sigma]_{\hom}$ について
+\[
+[V]\cdot x:=[E_0\otimes\pi^*V,\ E_1\otimes\pi^*V,\ \sigma\otimes\id]_{\hom}
+\]
+とおく。これは well-defined である：補題~\ref{A:lem:famhom} の条件の $G,G',\varphi_i$ とホモトピーに $\pi^*V$ をテンソルすれば、テンソルした三つ組についての同じ条件が得られる。指数定理4 補題 2.11(c)(d) により $x$ についても $V$ についても加法的（$\otimes$ は $\oplus$ に分配する）なので、$K(B)$ の Grothendieck 群としての性質（指数定理2 定義 3.1）により双線形写像 $K(B)\times\Kc(T^*_vZ)\to\Kc(T^*_vZ)$ に延び、$[V\otimes V']\cdot x=[V]\cdot([V']\cdot x)$、$[\C]\cdot x=x$ から $\Kc(T^*_vZ)$ は $K(B)$ 加群である。同様に、連続写像 $f:B'\to B$、$Z':=f^*Z$、$\tilde f:Z'\to Z$ について $T^*_vZ'=\tilde f^*T^*_vZ$ で、
+\[
+f^*[E_0,E_1,\sigma]_{\hom}:=[\tilde f^*E_0,\tilde f^*E_1,\tilde f^*\sigma]_{\hom}
+\]
+は well-defined な準同型 $\Kc(T^*_vZ)\to\Kc(T^*_vZ')$ を定める（縦に滑らかな束の引き戻しは縦に滑らか）。
+
+\begin{lem}[可逆なシンボルの族の指数]\label{A:lem:Indsigma}
+\tP\ 縦に滑らかな束 $E_0,E_1$ と $\sigma\in C(S^*_vZ;\Iso(\pi^*E_0,\pi^*E_1))$ について、命題~\ref{A:prop:famA}(e)(d) により $\sigma(A)=\sigma$ となる Fredholm な $A\in\cA(Z/B;E_0,E_1)$ があり、
+\[
+\Ind[\sigma]:=\Ind A\in K(B)
+\]
+は $A$ のとり方によらない。さらに次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $S^*_vZ\times[0,1]$ 上の可逆な連続切断 $\sigma_t$ について $\Ind[\sigma_0]=\Ind[\sigma_1]$。
+\item $\Ind[\sigma\oplus\sigma']=\Ind[\sigma]+\Ind[\sigma']$、$\Ind[\sigma'\sigma]=\Ind[\sigma']+\Ind[\sigma]$。
+\item 縦に滑らかな束の連続な同型 $\phi:E_0\to E_1$ について $\Ind[\pi^*\phi]=0$。
+\item $B$ 上のベクトル束 $V$ について $\Ind[\sigma\otimes\id_{\pi^*V}]=\Ind[\sigma]\cdot[V]$。
+\item $f:B'\to B$ について $\Ind[\tilde f^*\sigma]=f^*\Ind[\sigma]$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$\sigma(A)=\sigma(A')=\sigma$ なら $A'-A\in\cK$（命題~\ref{A:prop:famA}(d)）なので、命題~\ref{A:prop:Ind}(d) により $\Ind A=\Ind A'$。
+(a) $Z\times[0,1]\to B\times[0,1]$ に命題~\ref{A:prop:famA}(e) を使い、$\sigma(\tilde A)=(\sigma_t)$ となる $\tilde A$ をとる。$i_t:B\to B\times[0,1]$ について $i_t^*\tilde A\in\cA(Z/B)$ で $\sigma(i_t^*\tilde A)=\sigma_t$ なので、命題~\ref{A:prop:Ind}(a) により $\Ind[\sigma_0]=\Ind i_0^*\tilde A=\Ind i_1^*\tilde A=\Ind[\sigma_1]$。
+(b) $A\oplus A'$、$A'A$ について命題~\ref{A:prop:famA}(b) と命題~\ref{A:prop:Ind}(c)。
+(c) $M_\phi\in\cA(Z/B)$ は可逆（逆は $M_{\phi^{-1}}$）で $\sigma(M_\phi)=\pi^*\phi$ なので、命題~\ref{A:prop:Ind}(c) により $\Ind M_\phi=0$。
+(d) $V$ に Hermite 計量を入れると、$\mathcal L^2(Z/B;E_i\otimes\pi^*V)=\mathcal L^2(Z/B;E_i)\otimes V$ で、$A\otimes1_V$ は連続族（定義~\ref{A:def:contfam} の後の注意）、各ファイバーで $V_b$ の正規直交基底により $A_b$ の直和なので $\cA$ に入り、主シンボルは $\sigma(A)\otimes\id$。命題~\ref{A:prop:Ind}(g)。
+(e) $f^*A\in\cA(Z'/B')$ で $\sigma(f^*A)=\tilde f^*\sigma(A)$（各ファイバーで $Z'_{b'}=Z_{f(b')}$）。命題~\ref{A:prop:Ind}(b)。
+\end{proof}
+
+\begin{thm}[族の解析的指数]\label{A:thm:famind}
+\tP\ $\pi:Z\to B$ をファイバー $X$（$n=\dim X\ge1$）のファイバー束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 群準同型 $\inda=\inda^{Z/B}:\Kc(T^*_vZ)\to K(B)$ で、縦に滑らかなすべての $E_0,E_1$ と $\sigma\in C(S^*_vZ;\Iso(\pi^*E_0,\pi^*E_1))$ について $\inda[E_0,E_1,\sigma]_{\hom}=\Ind[\sigma]$ となるものがただ一つある。とくに、Fredholm な $A\in\cA(Z/B;E_0,E_1)$ について $\inda[E_0,E_1,\sigma(A)]_{\hom}=\Ind A$。
+\item 楕円型の族 $P\in\Psi^m_{\mathrm{cl}}(Z/B;E_0,E_1)$ は、すべての $s$ について Fredholm 作用素の連続族 $\mathcal H^s(Z/B;E_0)\to\mathcal H^{s-m}(Z/B;E_1)$ で、$\Ind P$ は $s$ によらず、
+\[
+\Ind P=\inda[\sigma_P].
+\]
+\item $\Kc(T^*_vZ)$ のすべての元は、ある楕円型の族 $P\in\Psi^0_{\mathrm{cl}}(Z/B;E_0,E_1)$ の $[\sigma_P]$ である。
+\item $\inda$ は $K(B)$ 加群の準同型である：$\inda([V]\cdot x)=[V]\cdot\inda(x)$。
+\item 連続写像 $f:B'\to B$ について $\inda^{f^*Z/B'}(f^*x)=f^*\inda^{Z/B}(x)$。
+\item $B$ が 1 点なら、$K(\mathrm{pt})=\Z$ のもとで $\inda^{Z/\mathrm{pt}}$ は指数定理4 定理 2.15 の $\inda^X$ に一致する。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) 一意性は補題~\ref{A:lem:famhom}（すべての元は $[E_0,E_1,\sigma]_{\hom}$ の形）による。存在：$[E_0,E_1,\sigma]_{\hom}=[E_0',E_1',\sigma']_{\hom}$ とし、補題~\ref{A:lem:famhom} の $G,G',\varphi_i$ をとる（$G,G'$ は縦に滑らかにとれる）。補題~\ref{A:lem:Indsigma}(c) により $\Ind[\id_{\pi^*G}]=0$ なので、同 (a)(b)(c) から
+\[
+\Ind[\sigma']=\Ind[\sigma'\oplus\id]=\Ind[\pi^*\varphi_1]+\Ind[\sigma\oplus\id]+\Ind[\pi^*\varphi_0^{-1}]=\Ind[\sigma].
+\]
+よって $\inda$ は well-defined で、補題 2.11(d) の族版と補題~\ref{A:lem:Indsigma}(b) により準同型。最後の主張は $\Ind[\cdot]$ の定義。
+(b) 第 1 段：Fredholm 性と $s$ によらないこと。命題~\ref{A:prop:famL2}(b) と指数定理3 定理 6.10 により、$P$ は Fredholm 作用素の連続族 $P^{(s)}:\mathcal H^s\to\mathcal H^{s-m}$ である。$s<s'$ とする。$\mathcal S$ を、$\tau\in\mathcal T_{E_1}$、$w\in C^\infty(X;E_{1,\tau})$、$\supp\rho\subset V_\tau$ となる $\rho\in C(B)$ について $b\mapsto\rho(b)h_\tau(b)^{-1}w$（$V_\tau$ の外で $0$）の形の切断の全体とする。各元はすべての $r$ について $\mathcal H^r(Z/B;E_1)$ の連続な切断で（チャート $\tau'$ で $\rho(b)g_{\tau'\tau}(b)w$、補題~\ref{A:lem:pullback}）、各 $b$ での値の張る空間は $C^\infty(Z_b;E_{1,b})$ を含むので、すべての $H^r$ で稠密である。補題~\ref{A:lem:stab}(a) を $P^{(s')}$ に使って安定化 $(B\times\C^N,\iota)$、$\iota_b(c)=\sum_jc_js_j(b)$（$s_j\in\mathcal S$）をとる。
+$(B\times\C^N,\iota)$ は $P^{(s)}$ の安定化でもある。実際、$v\in\Ker P_b^*$（滑らか）がすべての $c$ で $(\iota_bc,v)_b=0$ をみたせば、$v$ は $\operatorname{im}P^{(s')}_b$（指数定理3 定理 6.10(b)）と $\iota_b(\C^N)$ に直交し、これらの和は $H^{s'-m}$ なので、$C^\infty\subset H^{s'-m}$ との対で $v=0$。よって $c\mapsto((\iota_bc,v)_b)_v$ は $(\Ker P^*_b)^*$ への全射で、$f\in H^{s-m}$ について $(f-\iota_bc,v)_b=0$（$v\in\Ker P_b^*$）となる $c$ をとると、定理 6.10(b) により $f-\iota_bc\in\operatorname{im}P^{(s)}_b$。
+核：$(u,c)\in\Ker(P^{(s)}\oplus\iota)_b$ なら $P_bu=-\iota_bc$ は滑らかなので、系 6.7 により $u$ は滑らか。よって二つの核の束は同じ集合で、包含 $\mathcal H^{s'}\oplus\C^N\to\mathcal H^s\oplus\C^N$（命題~\ref{A:prop:famL2}(f)）の制限はファイバーごとに全単射な連続準同型 $\Ker(P^{(s')}\oplus\iota)\to\Ker(P^{(s)}\oplus\iota)$ なので、指数定理2 補題 2.3(b) により同型。よって $\Ind P^{(s)}=\Ind P^{(s')}$。
+第 2 段：指数公式。$m=0$ なら $P\in\Psi^0_{\mathrm{cl}}(Z/B)\subset\cA(Z/B)$（$s=0$）で $\sigma(P)=\sigma_0(P)|_{S^*_vZ}$ なので、(a) による。$m>0$ とする。補題~\ref{A:lem:orderred} の $L$（$E_0$ 上、階数 $m$）をとり、$A:=PL^{-1}:\mathcal L^2(E_0)\to\mathcal L^2(E_1)$ とおく（$s=m$。作用素の連続族の合成）。各 $b$ で、指数定理3 定理 6.5 のパラメトリクス $R_b\in\Psi^{-m}_{\mathrm{cl}}$（$R_bL_b-1=:S_b$ は平滑化作用素）について $L_b^{-1}=R_b-S_bL_b^{-1}$ なので
+\[
+A_b=P_bR_b-(P_bS_b)L_b^{-1},
+\]
+第 1 項は $\Psi^0_{\mathrm{cl}}$、第 2 項は平滑化作用素 $P_bS_b$（(M1)）と有界作用素の合成で $L^2$ 上コンパクト（(M6)）。よって $A_b\in\cA(Z_b)$（指数定理4 命題 2.7(a)）で $\sigma(A_b)=\sigma_0(P_bR_b)=|\xi|^{-m}\sigma_m(P_b)$（(M4)、$\sigma(\text{コンパクト})=0$）。$A\in\cA(Z/B)$ は Fredholm で、$P=AL$ と命題~\ref{A:prop:Ind}(c) により $\Ind P=\Ind A+\Ind L=\Ind A=\inda[E_0,E_1,|\xi|^{-m}\sigma_m(P)]_{\hom}$。$m<0$ なら $s=0$ とし、$E_1$ 上の階数 $-m$ の $L$ について $A:=LP:\mathcal L^2\to\mathcal L^2$ とおく。$A_b=L_bP_b\in\Psi^0_{\mathrm{cl}}$、$\sigma_0(A_b)=|\xi|^{-m}\sigma_m(P_b)$ で、$\Ind A=\Ind L+\Ind P=\Ind P$。
+(c) 補題~\ref{A:lem:famhom} により元は $[E_0,E_1,\sigma]_{\hom}$ と書ける。$\nu:=\min_{S^*_vZ}\|\sigma^{-1}\|^{-1}>0$ とし、命題~\ref{A:prop:famA}(e) の証明の第 1 段で $C^{0,\infty}$ の $p$、$\sup|p-\sigma|<\nu$ をとる。$(1-t)\sigma+tp$ は各点で可逆（Neumann 級数）なので、補題 2.11(b) の族版により $[E_0,E_1,\sigma]_{\hom}=[E_0,E_1,p]_{\hom}$。$P:=\Op^{Z/B}(p)$（補題~\ref{A:lem:famOp}、$0$ 次斉次の延長）は楕円型で $[\sigma_P]=[E_0,E_1,p]_{\hom}$。
+(d) 補題~\ref{A:lem:Indsigma}(d) と、両辺が $[V]$ についても $x$ についても加法的であること。
+(e) 補題~\ref{A:lem:Indsigma}(e)。
+(f) 命題~\ref{A:prop:Ind}(f) と指数定理4 定理 2.15(d)：Fredholm な $A$ について $\Ind A=\ind A=\inda^X[E_0,E_1,\sigma(A)]_{\hom}$。
+\end{proof}
+
+\begin{rem}[$n=0$ の場合]\label{A:rem:n0}
+$n=0$ のとき $X$ は有限集合で、族のチャートの変換 $\kappa_b$ は $X$ の置換で $b$ について局所定数、$\pi:Z\to B$ は有限被覆である。$T^*_vZ=Z$、$\Kc(T^*_vZ)=K(Z)$ で、$\mathcal H^s(Z/B;E)$ は階数有限のベクトル束 $\pi_*E$（$(\pi_*E)_b=\bigoplus_{z\in Z_b}E_z$）である。このとき $\inda^{Z/B}([E_0]-[E_1]):=[\pi_*E_0]-[\pi_*E_1]$ と定め、楕円型の族は $\pi_*E_0\to\pi_*E_1$ の連続な準同型、$[\sigma_P]:=[E_0]-[E_1]$ と読む。注意~\ref{A:rem:fd} により (b) が成り立ち、$\pi_*(E\otimes\pi^*V)=\pi_*E\otimes V$ と $\pi_*$ の引き戻しとの可換性から (d)(e) も成り立つ。
+\end{rem}
+
+\begin{cor}[核の次元が一定の場合]\label{A:cor:kercoker}
+\tP\ 楕円型の族 $P\in\Psi^m_{\mathrm{cl}}(Z/B;E_0,E_1)$ について $\dim\Ker P_b$ が $b$ について局所定数なら、$\Ker P:=\bigcup_b\Ker P_b$ と $\Ker P^*$ は（どの $\mathcal H^s$ の部分空間の位相でも同じ）ベクトル束で、
+\[
+\inda[\sigma_P]=\Ind P=[\Ker P]-[\Ker P^*].
+\]
+\end{cor}
+\begin{proof}
+$\dim\Ker P^*_b=\dim\Ker P_b-\ind P_b$（指数定理3 定理 6.10(c)）も局所定数で、$P^*$ は Fredholm 作用素の連続族（命題~\ref{A:prop:famL2}(e)）。命題~\ref{A:prop:Ind}(e) により $\Ker P\subset\mathcal H^s(E_0)$、$\Ker P^*\subset\mathcal H^{s-m}(E_1)$ はベクトル束で、核は滑らかな切断からなるので、異なる $s$ の位相は定理~\ref{A:thm:famind}(b) の証明と同じく補題 2.3(b) で一致する。$C:=\Ker P^*$、$j$ をその包含とすると、定理 6.10(b) により $H^{s-m}=\operatorname{im}P_b\oplus\Ker P^*_b$（$f\in\operatorname{im}P_b\cap\Ker P_b^*$ なら $(f,f)_b=0$。次元は $\Coker P_b\cong\Ker P^*_b$ から）。命題~\ref{A:prop:Ind}(e) の公式と定理~\ref{A:thm:famind}(b)。
+\end{proof}
+
+\subsection*{§2 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item 安定化 $(\cW,\iota)$ は $T$ の像を補うために有限次元の空間を\emph{足す}操作で、$\Ker T$ を束にするわけではない。束になるのは $\Ker(T\oplus\iota)$ のほうで、$\Ker T_b$ はその中で次元が跳ぶ部分空間である（問~\ref{pr:A_stab}）。
+\item Hilbert 束の変換は強連続でしかない。ファイバーの微分同相による引き戻しは作用素ノルムで連続でないので、ある自明化で作用素ノルムについて連続な族が、別の自明化でも連続であるとは限らない。擬微分作用素の族の連続性を全シンボルのセミノルムで定義し、座標変換のパラメータへの連続依存（補題~\ref{A:lem:paramcoord}）を示したのはこのためである。コンパクト作用素は例外で、強連続な変換ではさむとノルム連続になる（補題~\ref{A:lem:strong}(b)）。族の本質的ノルムの証明（命題~\ref{A:prop:famA}(c)）はこれを使う。
+\item 主シンボルだけが連続に変わっても、作用素の族が連続とは限らない（低階の項が不連続に変わりうる）。逆に $\cA(Z/B)$ の元の主シンボルの連続性は、作用素ノルムの連続性から本質的ノルムの公式で従う。
+\item 階数 $m\ne0$ の楕円型の族の指数束は Sobolev の指数 $s$ によらない。証明には、すべての $H^r$ で同時に連続な（滑らかな切断からなる）安定化を使う（定理~\ref{A:thm:famind}(b) の証明）。
+\item $[\sigma_P]$ の定義で $|\xi|^{-m}$ を掛けるのは、$S^*_vZ$ の外まで $0$ 次斉次に延ばすためで、$S^*_vZ$ の上では $\sigma_m(P)$ そのものである。
+\end{itemize}
+
+\subsection*{§2 の問題}
+\begin{probl}{★基本}{A_stab}
+$H:=\ell^2$（正規直交基底 $e_0,e_1,\dots$）、$B:=[-1,1]$ とし、$T_b:=b\,P_0+(1-P_0)$（$P_0$ は $\C e_0$ への直交射影）とおく。
+(a) $b\mapsto T_b$ は作用素ノルムで連続な Fredholm 作用素の族で、$\ind T_b=0$ であることを示せ。$\Ker T_b$ を求め、$\bigcup_b\Ker T_b$ が $B$ 上のベクトル束でないことを確かめよ。
+(b) $W:=\C e_0$ がすべての $b$ で $\operatorname{im}T_b+W=H$ をみたすことを示し、$T^{-1}(W)$ を求めて $\Ind T=0$ を確かめよ。
+(c) $W':=\C e_1$ は安定化にならないことを示せ。
+\end{probl}
+
+\begin{probl}{標準}{A_sflow}
+例~\ref{A:ex:sflow} の族 $D_a:H^1(S^1)\to L^2(S^1)$ を考える。
+(a) $B=[-\tfrac12,\tfrac12]$ の上で $W:=\C e_0$ が安定化であることを示し、$D^{-1}(W)$ を求めて $\Ind D=0$ を確かめよ。$\Ker D_a$ はどの $a$ で $0$ でないか。
+(b) 問~\ref{pr:A_gauge} の貼り合わせで得られる $B=\R/\Z$ 上の Hilbert 束の間の族 $D$ について、$D+i$ が可逆な連続族で、$i$（包含 $H^1\subset L^2$ の $i$ 倍）がコンパクト作用素の連続族であることを示し、命題~\ref{A:prop:Ind}(c)(d) から $\Ind D=0\in K(\R/\Z)$ を導け。
+(c) $K(S^1)\cong\Z$（階数）を使って (b) を確かめ、スペクトル流 $+1$ が $\Ind D$ に現れない理由を説明せよ。
+\end{probl}
+
+\begin{probl}{★標準}{A_toep}
+$H^2$、$\Pi$ を例~\ref{A:ex:toep} のものとし、$0<r<1$、$B:=\{w\in\C:|w|\le r\}$、$f_w(z):=z-w$（$z=e^{i\theta}$）とおく。$T_w:=T_{f_w}:H^2\to H^2$ とする。
+(a) $T_wu=(z-w)u$ であることと、$T_w$ が単射であることを示せ。
+(b) $k_w:=\sum_{k\ge0}\bar w^ke_k$ とおく。$L^2(S^1)$ の内積は $\int_0^{2\pi}u\bar v\,\dd\theta$ なので $(e_k,e_l)=2\pi\delta_{kl}$ である。$g=\sum_{k\ge0}g_ke_k\in H^2$（$g_k=\hat g(k)$）について $(g,k_w)=2\pi\sum_kg_kw^k=:2\pi\,g(w)$ を示し、$\operatorname{im}T_w=\{g\in H^2:g(w)=0\}$、$(\operatorname{im}T_w)^\perp=\C k_w$ を導け。$\ind T_w=-1=-\wind f_w$ を確かめよ。
+(c) $W:=\C\cdot1$（定数関数）が安定化であることを示し、$T^{-1}(W)$ を求めて $\Ind T=-[\C]$ を導け。
+(d) 命題~\ref{A:prop:Ind}(e) の $(C,j)$ として $C=B\times\C$、$j(w,c)=c\cdot1$ がとれることを確かめ、(c) と一致することを見よ。
+\end{probl}
+
+\begin{probl}{標準}{A_comp}
+$T:\cH_0\to\cH_1$、$S:\cH_1\to\cH_2$ を Fredholm 作用素の連続族とし、すべての $b$ で $T_b$、$S_b$ は全射とする。
+(a) $S_bT_b$ も全射で、$\Ker T$、$\Ker S$、$\Ker ST$ がベクトル束であることを示せ。
+(b) $T$ が $\Ker ST$ を $\Ker S$ の上に写し、ベクトル束の短完全列 $0\to\Ker T\to\Ker ST\to\Ker S\to0$ を与えることを示せ。
+(c) 補題~\ref{A:lem:split} から $\Ind(ST)=\Ind S+\Ind T$ を導け（命題~\ref{A:prop:Ind}(c) のホモトピーを使わない証明）。
+\end{probl}
+
+\begin{probl}{標準}{A_module}
+$S$ を $\ell^2$ の片側シフト $Se_k=e_{k+1}$ とする。
+(a) $B$ 上のベクトル束 $V$ について、$\ell^2\otimes V$ 上の族 $S\otimes1_V$ の指数束が $-[V]$ であることを、命題~\ref{A:prop:Ind}(e) を使って直接示せ。
+(b) $p:B\to M_N(\C)$ を直交射影に値をとる連続関数とし、自明な Hilbert 束 $B\times(\ell^2\otimes\C^N)$ 上の族 $T_p:=S\otimes p+1\otimes(1-p)$ を考える。$T_p$ は単射な Fredholm 作用素の連続族で、$\Ind T_p=-[\operatorname{im}p]$ であることを示せ。また $\Ind T_p^*=[\operatorname{im}p]$ を示せ。
+(c) $K(B)$ のすべての元が、自明な Hilbert 束の上の Fredholm 作用素の連続族の指数束であることを示せ。
+\end{probl}

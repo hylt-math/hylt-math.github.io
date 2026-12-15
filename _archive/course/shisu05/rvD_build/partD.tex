@@ -1,0 +1,1157 @@
+%==================================================
+% 指数定理 第5巻　担当 D：§6〜§7
+%==================================================
+\setcounter{section}{5}
+\providecommand{\bbA}{\mathbb A}
+\providecommand{\bbB}{\mathbb B}
+\providecommand{\bbF}{\mathbb F}
+\providecommand{\cC}{\mathcal C}
+\providecommand{\cF}{\mathcal F}
+\providecommand{\cN}{\mathcal N}
+\providecommand{\cR}{\mathcal R}
+\providecommand{\cV}{\mathcal V}
+\providecommand{\Lev}{\Lambda^{\mathrm{ev}}}
+\providecommand{\Lodd}{\Lambda^{\mathrm{odd}}}
+\providecommand{\Om}{\Omega}
+\providecommand{\Sym}{\operatorname{Sym}}
+\providecommand{\hnabla}{\widehat\nabla}
+\providecommand{\Str}{\operatorname{Str}}
+\providecommand{\ad}{\operatorname{ad}}
+\providecommand{\divg}{\operatorname{div}}
+\providecommand{\grad}{\operatorname{grad}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{超接続と族の熱核}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Quillen の超接続 $\bbA$ の Chern 指標 $\ch(\bbA)=\varphi\str e^{-\bbA^2}$ は閉形式で、超接続を動かすと完全形式だけ変わる（定理~\ref{D:thm:qclosed}）。正規化 $\varphi$ は第1巻の $\ch$ と一致する（命題~\ref{D:prop:phinorm}）。
+\item ファイバー束 $Z\to B$ の幾何（水平分布、縦の計量、Clifford 接続）から Bismut 超接続 $\bbB$ を作り、その 2 乗が Lichnerowicz 型の公式 $\bbB^2=\hnabla^*\hnabla+\frac r4+\bbF$ をみたすことを示す（定理~\ref{D:thm:lich}）。$\bbB^2$ はファイバー方向の一般化 Laplacian に $\Lambda T^*B$ 係数の冪零な 1 階の項を加えたものである。
+\item そのような作用素の族の熱作用素を、Volterra 級数（有限和）で作り、パラメータについて滑らかな核をもつことを示す（命題~\ref{D:prop:heat}、命題~\ref{D:prop:kernel}）。$t\to0$ の漸近展開は第1巻 §5 の構成をパラメータつきで行う（定理~\ref{D:thm:famasym}）。
+\item 無限次元でも $\ch(\bbB_t)$ は閉形式で、$\frac{d}{dt}\ch(\bbB_t)=-\dd\tilde\eta_t$（定理~\ref{D:thm:transg}）。
+\end{enumerate}
+\end{goalbox}
+
+前の巻の番号は印刷版の番号で引く。§6・§7 で使う番号は次のとおり。
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 指数定理1：定義 2.7・2.9；命題 3.11、補題 3.14(d)、定義 3.15、命題 3.20(c)、定義 3.21、定理 3.22；§5 の (S3)・(19)、補題 5.3・5.8〜5.12、命題 5.13、補題 5.15・5.16・5.17(c)；§6 の定理 6.1(c)、系 6.2、命題 6.5・6.6、補題 6.7・6.8(a)、定義 6.9、補題 6.10(e)、命題 6.11、定理 6.13(a)(b)・6.14、補題 6.17・6.18。問題と解答では、ほかに命題 3.25(a)(b)(d)・4.2(a)、定理 4.3・5.26。
+\item 基礎4：定理 2.14（とくに (3)(5)(6)）、定理 4.14、定理 A.13、系 6.4（解答）。基礎1：定理 10.2（Chern--Weil）。指数定理2：定義 7.1、例 7.16。
+\end{itemize}
+第1巻では閉多様体の次元を $n=2m$ と書いたが、この巻ではファイバーの次元を $n=2l$ と書く（§5 と同じ）。第1巻 §6 の $m$ はここでの $l$ である。
+
+\Needspace*{12\baselineskip}
+\subsection{Quillen の超接続}\label{D:ss:quillen}
+
+この小節では $B$ は多様体（コンパクトとは限らない）、$E=E^+\oplus E^-\to B$ は有限階数の $\Z/2$ 次数つき複素ベクトル束である。
+
+\paragraph{次数つきの代数。}$\Om(B;E):=\Gamma(B;\Lambda T^*B\otimes E)$ に、形式の次数と $E$ の次数の和の偶奇で $\Z/2$ 次数を入れる。$\End E$ も $\Z/2$ 次数つきで（$E^\pm$ を保つものが偶、入れ替えるものが奇）、$\Om(B;\End E):=\Gamma(\Lambda T^*B\otimes\End E)$ に同じく全次数を入れる。$\omega\otimes a\in\Om(B;\End E)$ は
+\[
+(\omega\otimes a)(\eta\otimes s):=(-1)^{|a||\eta|}\,\omega\wedge\eta\otimes as
+\]
+で $\Om(B;E)$ に作用し、積も $(\omega\otimes a)(\eta\otimes b)=(-1)^{|a||\eta|}\omega\wedge\eta\otimes ab$ と定める（$|\cdot|$ は次数の偶奇）。こうして $\Om(B;\End E)$ は $\Om(B;E)$ に作用する次数つきの代数で、その元は $\Om(B)$ の元の左からの積と次数つきで可換である：$\alpha\,(\omega\sigma)=(-1)^{|\alpha||\omega|}\omega\,(\alpha\sigma)$。以下、次数つきの交換子（超交換子）を
+\[
+[\alpha,\beta]:=\alpha\beta-(-1)^{|\alpha||\beta|}\beta\alpha
+\]
+と書く。$\Om(B;E)$ に作用する斉次な作用素 $P$、$Q$ についても同じ記号を使う。超トレース $\str:\Om(B;\End E)\to\Om(B)$ を $\str(\omega\otimes a):=\omega\,\str a$（$\str a=\tr(a|_{E^+})-\tr(a|_{E^-})$）で定める。
+
+\begin{lem}[超トレースの性質]\label{D:lem:strfd}
+\tP\ (a) $\alpha,\beta\in\Om(B;\End E)$ について $\str[\alpha,\beta]=0$。
+
+(b) $\nabla$ を $E^\pm$ を保つ $E$ の接続とし、$\Om(B;E)$ に $\nabla(\omega\otimes s)=\dd\omega\otimes s+(-1)^{|\omega|}\omega\wedge\nabla s$ で延ばす。$\alpha\in\Om(B;\End E)$ について $[\nabla,\alpha]$ は $\Om(B;\End E)$ の元で、$\str[\nabla,\alpha]=\dd\str\alpha$。
+\end{lem}
+\begin{proof}
+(a) 線形性により $\alpha=\omega\otimes a$、$\beta=\eta\otimes b$（すべて斉次）としてよい。有限次元の超トレースは $\str(ab)=(-1)^{|a||b|}\str(ba)$ をみたす（$|a|\ne|b|$ なら $ab$、$ba$ は奇で両辺 0。$a$、$b$ がともに偶なら通常のトレースの循環性、ともに奇なら $ab$ の $E^+$ 上の部分と $ba$ の $E^-$ 上の部分のトレースが等しいことから $\str(ab)=-\str(ba)$）。$\eta\wedge\omega=(-1)^{|\omega||\eta|}\omega\wedge\eta$ と合わせると
+\[
+\str(\beta\alpha)=(-1)^{|b||\omega|}\eta\wedge\omega\,\str(ba)=(-1)^{|b||\omega|+|\omega||\eta|+|a||b|}\,\omega\wedge\eta\,\str(ab)
+\]
+で、$\str(\alpha\beta)=(-1)^{|a||\eta|}\omega\wedge\eta\,\str(ab)$。$(-1)^{(|\omega|+|a|)(|\eta|+|b|)}$ を掛けて比べると指数の差は偶数なので $\str[\alpha,\beta]=0$。
+
+(b) $[\nabla,\alpha]$ が $\Om(B)$ 線形（次数つき）であることは、$\nabla$ の Leibniz 則から $[\nabla,\alpha](\eta\sigma)=(-1)^{|\eta|(|\alpha|+1)}\eta\,[\nabla,\alpha]\sigma$ を確かめればよく、直接の計算である。主張は局所的なので、開集合 $U$ の上で $E^\pm$ を保つ斉次な枠で $E|_U\cong U\times\C^{p|q}$ とし、$\nabla=\dd+\Gamma$（$\Gamma\in\Om^1(U;\End E)$ は $E^\pm$ を保つ。全次数は奇）と書く。定数行列 $a$ と $\alpha=\omega\otimes a$ について、$\sigma=\eta\otimes v$（$v$ は定数ベクトル）に作用させると
+\[
+\dd(\alpha\sigma)-(-1)^{|\alpha|}\alpha\,\dd\sigma=(-1)^{|a||\eta|}\bigl(\dd(\omega\wedge\eta)-(-1)^{|\omega|}\omega\wedge\dd\eta\bigr)\otimes av=(-1)^{|a||\eta|}\dd\omega\wedge\eta\otimes av,
+\]
+すなわち $[\dd,\omega\otimes a]=\dd\omega\otimes a$。よって $\str[\dd,\alpha]=\dd\str\alpha$。(a) により $\str[\Gamma,\alpha]=0$ なので主張を得る。
+\end{proof}
+
+\begin{defn}[超接続]\label{D:def:superconn}
+$E$ の\emph{超接続}とは、$\Om(B;E)$ 上の奇な（全次数を 1 ずらす）線形作用素 $\bbA$ で
+\[
+\bbA(\omega\sigma)=\dd\omega\,\sigma+(-1)^{|\omega|}\omega\,\bbA\sigma\qquad(\omega\in\Om(B),\ \sigma\in\Om(B;E))
+\]
+をみたすものをいう。$E^\pm$ を保つ接続 $\nabla$ を 1 つ固定すると、$\bbA-\nabla$ は $\Om(B)$ 線形（次数つき）な奇な作用素、すなわち $\Om(B;\End E)$ の奇な元で、$\bbA=\nabla+\sum_{k\ge0}\bbA_{[k]}$（$\bbA_{[k]}\in\Om^k(B;\End E)$、全次数は奇）と書ける。$\bbA_{[0]}$ は $E$ の奇な自己準同型、$\nabla+\bbA_{[1]}$ は $E^\pm$ を保つ接続である。
+\end{defn}
+
+$\bbA-\nabla$ が $\Om(B;\End E)$ の元であることは、点ごとの作用素であること（$\Om(B)$ 線形な作用素は台を広げず、局所的な枠で行列値の形式の積になる）による。
+
+\begin{lem}[超接続の 2 乗]\label{D:lem:sqlin}
+\tP\ 超接続 $\bbA$ について $\bbA^2$ は $\Om(B)$ 線形で、$\Om(B;\End E)$ の偶な元（$\bbA$ の\emph{曲率}）である。$[\bbA,\bbA^2]=0$。$\alpha\in\Om(B;\End E)$ について $[\bbA,\alpha]\in\Om(B;\End E)$ で
+\[
+\str[\bbA,\alpha]=\dd\str\alpha .
+\]
+\end{lem}
+\begin{proof}
+$\bbA^2(\omega\sigma)=\bbA\bigl(\dd\omega\,\sigma+(-1)^{|\omega|}\omega\bbA\sigma\bigr)=\dd^2\omega\,\sigma+(-1)^{|\omega|+1}\dd\omega\,\bbA\sigma+(-1)^{|\omega|}\dd\omega\,\bbA\sigma+\omega\,\bbA^2\sigma=\omega\,\bbA^2\sigma$。$[\bbA,\bbA^2]=\bbA^3-\bbA^3=0$。$\bbA=\nabla+\theta$（$\theta\in\Om(B;\End E)$ は奇）と書くと $[\bbA,\alpha]=[\nabla,\alpha]+[\theta,\alpha]$ で、補題~\ref{D:lem:strfd} から主張が従う。
+\end{proof}
+
+\paragraph{指数関数。}$\alpha\in\Om(B;\End E)$ が偶なら、各点で $\alpha$ は有限次元の代数 $\Lambda T^*_bB\otimes\End E_b$ の元で、$e^{-\alpha}:=\sum_k(-1)^k\alpha^k/k!$ はその中で絶対収束する。係数とその偏導関数は、局所的な枠で $\alpha$ の成分とその偏導関数の多項式の和で、コンパクト集合の上で一様に絶対収束するので、$e^{-\alpha}$ は滑らかで、偏微分は項別にできる。$\alpha=\alpha_{[0]}+\alpha_+$（$\alpha_+$ は正の次数の部分）と分けると、$\alpha_+$ は冪零（$(\dim B+1)$ 乗で 0）で、$e^{-\alpha}$ は $e^{-s\alpha_{[0]}}$ と $\alpha_+$ の有限個の反復積分で書ける（下の Duhamel の公式を $\alpha_{[0]}$ と $\alpha$ に使って $\alpha_+$ の次数で展開する）。
+
+\begin{lem}[有限次元の Duhamel の公式]\label{D:lem:duhfd}
+\tP\ $X$、$Y$ を有限次元の代数の元とすると
+\[
+e^{-X}-e^{-Y}=-\int_0^1e^{-sX}(X-Y)e^{-(1-s)Y}\,\dd s .
+\]
+したがって $X_r$ が $r$ について $C^1$ なら $\frac{d}{dr}e^{-X_r}=-\int_0^1e^{-sX_r}\dot X_re^{-(1-s)X_r}\dd s$。
+\end{lem}
+\begin{proof}
+$f(s):=e^{-sX}e^{-(1-s)Y}$ とおくと $f'(s)=e^{-sX}(-X+Y)e^{-(1-s)Y}$。$f(1)-f(0)$ が左辺である。後半は $X=X_{r+h}$、$Y=X_r$ として $h$ で割り、$h\to0$ とする（被積分関数は $(s,h)$ について連続）。
+\end{proof}
+
+\begin{defn}[超接続の Chern 指標]\label{D:def:phi}
+$\Om^k(B)$ の上で $(2\pi i)^{-\lceil k/2\rceil}$ 倍する写像を $\varphi:\Om(B)\to\Om(B)$ とする（$\Om^{2j}$ と $\Om^{2j-1}$ の上でともに $(2\pi i)^{-j}$ 倍）。超接続 $\bbA$ について
+\[
+\ch(\bbA):=\varphi\,\str e^{-\bbA^2}\in\Om^{\mathrm{ev}}(B;\C)
+\]
+とおく。
+\end{defn}
+
+$\varphi$ は奇数次の形式の上で $\dd$ と可換である：$\omega\in\Om^{2j-1}$ なら $\varphi\dd\omega=(2\pi i)^{-j}\dd\omega=\dd\varphi\omega$。偶数次の形式の上では $\varphi(\omega\wedge\eta)=\varphi\omega\wedge\varphi\eta$（問~\ref{pr:D_phi}）。
+
+\begin{prop}[正規化の一致]\label{D:prop:phinorm}
+\tP\ $\nabla$ が $E^\pm$ を保つ接続（$\nabla=\nabla^+\oplus\nabla^-$）なら
+\[
+\ch(\nabla)=\ch(E^+,\nabla^+)-\ch(E^-,\nabla^-)
+\]
+で、右辺は指数定理1 定義 2.7 の Chern 指標形式 $\ch(E,\nabla)=\tr\exp\bigl(\frac{i}{2\pi}F\bigr)$ である。
+\end{prop}
+\begin{proof}
+$\nabla^2=F=F^+\oplus F^-$ は $E^\pm$ を保つ 2 形式（偶）で、偶数次の形式は互いに可換なので $F^k$ は行列値の形式の通常の積である。$\str e^{-F}=\sum_k\frac{(-1)^k}{k!}(\tr(F^+)^k-\tr(F^-)^k)$ の $2k$ 次の項に $\varphi$ を施すと $(2\pi i)^{-k}(-1)^k=(\frac{-1}{2\pi i})^k=(\frac{i}{2\pi})^k$ 倍になる。よって $\ch(\nabla)=\tr\exp(\frac{i}{2\pi}F^+)-\tr\exp(\frac{i}{2\pi}F^-)$。
+\end{proof}
+
+この巻の規約（$\int_{\C}\ch\beta=-1$。front の規約表）も第1巻・指数定理2 と同じ $\ch$ を使っているので、§5 の $\ch\Ind D^+$ と $\ch(\bbB_t)$ は同じ正規化で比べられる。問~\ref{pr:D_bott} で、$\C$ 上の Bott の超接続について $\int_\C\ch(\bbA_t)=-1$ を直接確かめる。
+
+\begin{thm}[Quillen]\label{D:thm:qclosed}
+\tP\ (a) 超接続 $\bbA$ について $\ch(\bbA)$ は閉形式である。
+
+(b) $\bbA_r$（$r\in I$、$I$ は区間）を超接続の滑らかな族（$\bbA_r-\nabla$ の係数が $(r,b)$ について滑らか）とし、$\dot\bbA_r:=\frac{d}{dr}\bbA_r\in\Om(B;\End E)$（奇）とおくと
+\[
+\frac{d}{dr}\ch(\bbA_r)=-\dd\,\varphi\str\bigl(\dot\bbA_re^{-\bbA_r^2}\bigr).
+\]
+
+(c) $\ch(\bbA)$ の de Rham 類は $\ch(E^+)-\ch(E^-)\in H^{\mathrm{ev}}(B;\C)$ である。
+\end{thm}
+\begin{proof}
+(a) 補題~\ref{D:lem:sqlin} により $\dd\str e^{-\bbA^2}=\str[\bbA,e^{-\bbA^2}]$。$\bbA$ は $\bbA^2$ と可換なのでその冪とも可換で、$[\bbA,\cdot\,]$ は係数の 1 階の微分作用素なので級数と項別に交換する（指数関数の段落）。よって $[\bbA,e^{-\bbA^2}]=0$。$\dd$ は偶数次の形式に $\varphi$ を施しても閉性を保つ。
+
+(b) $\frac{d}{dr}\bbA_r^2=\dot\bbA_r\bbA_r+\bbA_r\dot\bbA_r=[\bbA_r,\dot\bbA_r]$。補題~\ref{D:lem:duhfd}（各点で使う）と補題~\ref{D:lem:strfd}(a) により（$e^{-s\bbA^2}$ は偶）
+\[
+\frac{d}{dr}\str e^{-\bbA_r^2}=-\int_0^1\str\bigl(e^{-s\bbA^2}[\bbA,\dot\bbA]e^{-(1-s)\bbA^2}\bigr)\dd s=-\str\bigl([\bbA,\dot\bbA]e^{-\bbA^2}\bigr).
+\]
+$[\bbA,e^{-\bbA^2}]=0$ と超交換子の Leibniz 則 $[\bbA,\alpha\beta]=[\bbA,\alpha]\beta+(-1)^{|\alpha|}\alpha[\bbA,\beta]$ から $[\bbA,\dot\bbA]e^{-\bbA^2}=[\bbA,\dot\bbA e^{-\bbA^2}]$ なので、補題~\ref{D:lem:sqlin} により右辺は $-\dd\str(\dot\bbA e^{-\bbA^2})$。$\str(\dot\bbA e^{-\bbA^2})$ は奇数次の形式で、$\varphi$ は奇数次の形式の上で $\dd$ と可換、偶数次の形式の上で $r$ 微分と可換なので主張を得る。
+
+(c) $E^\pm$ を保つ接続 $\nabla$ をとり $\bbA_r:=\nabla+r(\bbA-\nabla)$（$r\in[0,1]$）とすると、(b) を積分して
+\[
+\ch(\bbA)-\ch(\nabla)=-\dd\int_0^1\varphi\str\bigl((\bbA-\nabla)e^{-\bbA_r^2}\bigr)\dd r .
+\]
+命題~\ref{D:prop:phinorm} と Chern--Weil の理論（基礎1 定理 10.2）により $[\ch(\nabla)]=\ch(E^+)-\ch(E^-)$。
+\end{proof}
+
+\begin{ex}[$\nabla+\sqrt t V$]\label{D:ex:fd}
+$V$ を $E$ の奇な自己随伴な自己準同型とし、$\bbA_t:=\nabla+\sqrt tV$（$t>0$）とおく。$\bbA_t^2=tV^2+\sqrt t[\nabla,V]+\nabla^2$。$V$ がいたるところ可逆なら $tV^2\ge tc>0$ で、$t\to\infty$ のとき $\ch(\bbA_t)\to0$、したがって $\ch E^+-\ch E^-$ は完全形式の類で 0 である（問~\ref{pr:D_inv}）。$V$ の核が一定の階数をもつときは、$t\to\infty$ で $\ch(\bbA_t)$ は束 $\Ker V$ と射影した接続の Chern 指標形式に収束する。§7.4 の $t\to\infty$ の定理はこの無限次元版である。
+\end{ex}
+
+\Needspace*{12\baselineskip}
+\subsection{Bismut 超接続}\label{D:ss:bismut}
+
+\paragraph{設定。}§6・§7 を通じて次を固定する。$B$ は閉多様体、$q:=\dim B$、$\pi:Z\to B$ は滑らかなファイバー束（§5 冒頭の意味）でファイバーは $n=2l$ 次元の閉多様体、$T_vZ=\Ker\dd\pi$ は向きと縦の Riemann 計量 $g^v$ をもつ。$T_HZ\subset TZ$ は $TZ=T_HZ\oplus T_vZ$ となる滑らかな部分束（水平分布）で、$P^v$、$P^H$ をそれぞれの成分への射影とする。$X\in T_bB$ の水平な持ち上げを $X^H\in T_HZ$ と書く（$\dd\pi(X^H)=X$）。$B$ 上のベクトル場 $X$ について $X^H$ は $Z$ 上の滑らかなベクトル場で、$U$ が縦のベクトル場なら $[X^H,U]$ は縦である（$\dd\pi[X^H,U]=[X,0]=0$。$X^H$ と $U$ はそれぞれ $X$ と $0$ に $\pi$ 関連する）。
+
+局所的な計算では、$B$ の局所座標 $(y^\alpha)$ について $f_\alpha:=\partial/\partial y^\alpha$、$f^\alpha:=\dd y^\alpha$ とし、$f^\alpha$ は $\pi^*$ で $Z$ 上の形式とみる。$(e_a)$ は $T_vZ$ の局所的な正規直交枠である。和は $\sum$ で明記する。
+
+\begin{defn}[第 2 基本形式と曲率]\label{D:def:ST}
+$X\in T_bB$、$z\in Z_b$ について、$T_zZ_b$ の対称な自己準同型 $S_X$ と縦のベクトル $T(X,Y)$ を
+\[
+\langle S_Xu,v\rangle:=(L_{X^H}g^v)(u,v):=X^H\langle u,v\rangle-\langle[X^H,u],v\rangle-\langle u,[X^H,v]\rangle,\]\[T(X,Y):=-P^v[X^H,Y^H]
+\]
+で定める（右辺では $X$、$Y$ を $B$ 上のベクトル場に、$u$、$v$ を縦のベクトル場に延ばす）。$k(X):=\frac12\tr S_X$ とおく。$S_\alpha:=S_{f_\alpha}$、$k_\alpha:=k(f_\alpha)$、$T_{\alpha\beta}:=T(f_\alpha,f_\beta)$ と書く。
+\end{defn}
+
+$S_X$、$T(X,Y)$ は延長のとり方によらず各点の値だけで決まる：$u$ を $hu$ に替えると $[X^H,hu]=(X^Hh)u+h[X^H,u]$ で $X^Hh$ の項は打ち消し合い、$X$ を $\phi X$ に替えると $(\phi X)^H=\pi^*\phi\,X^H$、$[\pi^*\phi X^H,u]=\pi^*\phi[X^H,u]$（$u\pi^*\phi=0$）である。$T$ についても $[\pi^*\phi X^H,Y^H]=\pi^*\phi[X^H,Y^H]-(Y\phi)X^H$ の第 2 項は水平である。また $[X^H,Y^H]-[X,Y]^H$ は $0$ に $\pi$ 関連するので縦であり、
+\begin{equation}
+[X^H,Y^H]=[X,Y]^H-T(X,Y),\qquad\text{とくに}\quad[f_\alpha^H,f_\beta^H]=-T_{\alpha\beta}.\label{D:eq:bracket}
+\end{equation}
+$S$ はファイバーの計量の水平方向の変化率（$Z$ に計量 $g^v\oplus\pi^*g^B$ を入れたときのファイバーの第 2 基本形式に対応する量）、$T$ は水平分布の曲率である。直積 $Z=B\times X$ で計量が $b$ によらず $T_HZ=TB$ なら $S=0$、$T=0$。
+
+\begin{defn}[縦の接続]\label{D:def:nablav}
+$T_vZ$ の接続 $\nabla^v$ を、縦のベクトル場 $U$、$V$ と $B$ 上のベクトル場 $X$ について
+\[
+\nabla^v_UV:=\text{（各ファイバーの Levi-Civita 接続）},\qquad\nabla^v_{X^H}V:=[X^H,V]+\tfrac12S_XV
+\]
+で定め、一般の $W\in TZ$ には $\nabla^v_W:=\nabla^v_{P^vW}+\nabla^v_{P^HW}$（$P^HW=\sum_\alpha w^\alpha f_\alpha^H$ と書いて $\sum w^\alpha\nabla^v_{f^H_\alpha}$）で延ばす。
+\end{defn}
+
+\begin{lem}[縦の接続の性質]\label{D:lem:nablav}
+\tP\ (a) $\nabla^v$ は well-defined で、$g^v$ と両立する接続である。
+
+(b)（ファイバー積分の微分）$h\in C^\infty(Z)$、$B$ 上のベクトル場 $X$ について、$\dd v$ をファイバーの Riemann 体積として
+\[
+X\Bigl(\int_{Z_b}h\,\dd v\Bigr)=\int_{Z_b}\bigl(X^Hh+k(X)h\bigr)\dd v .
+\]
+
+(c) $\sum_{\mathrm{cyc}(\alpha\beta\gamma)}\nabla^v_{f_\alpha^H}T_{\beta\gamma}=\frac12\sum_{\mathrm{cyc}(\alpha\beta\gamma)}S_\alpha T_{\beta\gamma}$（$\alpha\beta\gamma$ の巡回和）。
+
+(d) $f_\alpha k_\beta-f_\beta k_\alpha=-\divg T_{\alpha\beta}$。ここで $f_\alpha k_\beta$ は $k_\beta$ の $f^H_\alpha$ 方向の微分、$\divg$ はファイバーの発散である。
+\end{lem}
+\begin{proof}
+(a) $\nabla^v_{X^H}V$ は $X$ について $C^\infty(B)$ 線形である（定義~\ref{D:def:ST} の後の計算）ので、$P^HW$ の局所的な表し方によらない。$V$ についての Leibniz 則は $[X^H,hV]=(X^Hh)V+h[X^H,V]$ から。計量との両立は、縦の方向では Levi-Civita 接続であることから、水平方向では
+\[
+\langle\nabla^v_{X^H}U,V\rangle+\langle U,\nabla^v_{X^H}V\rangle=\langle[X^H,U],V\rangle+\langle U,[X^H,V]\rangle+\langle S_XU,V\rangle=X^H\langle U,V\rangle
+\]
+（$S_X$ の対称性と定義）。
+
+(b) $X$ の流れを $\psi_s$、$X^H$ の流れを $\phi_s$ とする（$Z$ はコンパクトなので完備）。$\pi\circ\phi_s=\psi_s\circ\pi$ なので $\phi_s$ は $Z_b$ を $Z_{\psi_s(b)}$ に微分同相に写す。縦の体積形式 $\omega_v$ を、$T_HZ$ を代入すると 0 になる $n$ 形式として $Z$ 上に延ばすと $\int_{Z_{\psi_sb}}h\,\dd v=\int_{Z_b}(h\circ\phi_s)\,(\phi_s^*\omega_v)|_{Z_b}$（$\phi_s$ は縦の向きを保つ。$s=0$ で恒等写像で連続だから）。$s=0$ で微分すると $\int_{Z_b}\bigl((X^Hh)\omega_v+h\,L_{X^H}\omega_v\bigr)|_{Z_b}$。正の向きの正規直交枠で
+\[
+\begin{split}(L_{X^H}\omega_v)(e_1,\dots,e_n)&=X^H\bigl(\omega_v(e_1,\dots,e_n)\bigr)-\sum_a\omega_v(e_1,\dots,[X^H,e_a],\dots,e_n)\\&=-\sum_a\langle[X^H,e_a],e_a\rangle\end{split}
+\]
+で、定義から $\langle S_Xe_a,e_a\rangle=-2\langle[X^H,e_a],e_a\rangle$ なので、これは $\frac12\tr S_X=k(X)$。
+
+(c) Jacobi の恒等式と \eqref{D:eq:bracket} から $\sum_{\mathrm{cyc}}[f^H_\alpha,T_{\beta\gamma}]=-\sum_{\mathrm{cyc}}[f^H_\alpha,[f^H_\beta,f^H_\gamma]]=0$。$\nabla^v_{f_\alpha^H}T_{\beta\gamma}=[f_\alpha^H,T_{\beta\gamma}]+\frac12S_\alpha T_{\beta\gamma}$ を巡回的に足す。
+
+(d) (b) を $f_\alpha$、$f_\beta$ の順に 2 回使うと $f_\beta f_\alpha\int h\,\dd v=\int\bigl(f^H_\beta(f^H_\alpha h+k_\alpha h)+k_\beta(f^H_\alpha h+k_\alpha h)\bigr)\dd v$。$\alpha$ と $\beta$ を入れ替えて引くと、左辺は $[f_\beta,f_\alpha]=0$ から 0 で、\eqref{D:eq:bracket} により
+\[
+0=\int_{Z_b}\bigl(T_{\alpha\beta}h+(f_\beta k_\alpha-f_\alpha k_\beta)h\bigr)\dd v=\int_{Z_b}\bigl(-\divg T_{\alpha\beta}+f_\beta k_\alpha-f_\alpha k_\beta\bigr)h\,\dd v
+\]
+（閉多様体 $Z_b$ 上の発散定理 $\int Th\,\dd v=-\int(\divg T)h\,\dd v$）。$h$ は任意なので主張を得る。
+\end{proof}
+
+\begin{lem}[縦の接続の曲率]\label{D:lem:Rmix}
+\tP\ $\nabla^v$ の曲率を $R^v$ とする。縦のベクトル $u,v,w$ について
+\begin{align}
+\langle R^v(u,f^H_\alpha)v,w\rangle&=\tfrac12\bigl(\langle(\nabla^v_wS_\alpha)v,u\rangle-\langle(\nabla^v_vS_\alpha)w,u\rangle\bigr),\tag{R1}\label{D:eq:R1}\\
+\langle R^v(f^H_\alpha,f^H_\beta)u,v\rangle&=\tfrac12\bigl(\langle\nabla^v_uT_{\alpha\beta},v\rangle-\langle\nabla^v_vT_{\alpha\beta},u\rangle\bigr)-\tfrac14\langle[S_\alpha,S_\beta]u,v\rangle .\tag{R2}\label{D:eq:R2}
+\end{align}
+ここで $\nabla^v_wS_\alpha$ はファイバーの Levi-Civita 接続による $S_\alpha$ の共変微分である。縦の 2 ベクトルについては $R^v$ はファイバーの Riemann 曲率である。
+\end{lem}
+\begin{proof}
+$f^H_\alpha$ を $X$ と略し、縦のベクトル場 $V$ について $L_XV:=[X,V]$、縦のテンソルについても $L_X$ を Lie 微分（縦の引数に縦のベクトル場を入れたもの）とする。$X$ の流れ $\phi_s$ でファイバーの計量と Levi-Civita 接続を引き戻して $s$ で微分すると、$\dot g=L_Xg^v=\langle S_\alpha\cdot,\cdot\rangle$、$\dot\nabla:=L_X\nabla$、$(L_X\nabla)(U,V)=L_X(\nabla_UV)-\nabla_{L_XU}V-\nabla_UL_XV$（$\nabla$ はファイバーの Levi-Civita 接続）である。Koszul の公式 $2g(\nabla_UV,W)=Ug(V,W)+Vg(U,W)-Wg(U,V)+g([U,V],W)-g([U,W],V)-g([V,W],U)$ を $s$ で微分すると（$U,V,W$ は固定）、標準的な計算で
+\begin{equation}
+\langle(L_X\nabla)(U,V),W\rangle=\tfrac12\bigl(\langle(\nabla_US_\alpha)V,W\rangle+\langle(\nabla_VS_\alpha)U,W\rangle-\langle(\nabla_WS_\alpha)U,V\rangle\bigr).\label{D:eq:varLC}
+\end{equation}
+（微分した右辺から $2\dot g(\nabla_UV,W)$ を引くと、$\dot g$ の共変微分の 3 項にまとまる。）
+
+(R1) $[U,X]=-L_XU$ は縦で、$\nabla^v_X=L_X+\frac12S_\alpha$（縦のベクトル場の上で）なので
+\[
+R^v(U,X)V=\nabla_U\bigl(L_XV+\tfrac12S_\alpha V\bigr)-L_X\nabla_UV-\tfrac12S_\alpha\nabla_UV+\nabla_{L_XU}V=-(L_X\nabla)(U,V)+\tfrac12(\nabla_US_\alpha)V .
+\]
+\eqref{D:eq:varLC} を代入し、$\nabla S_\alpha$ が対称であることを使うと $\langle R^v(U,X)V,W\rangle=\frac12(\langle(\nabla_WS_\alpha)U,V\rangle-\langle(\nabla_VS_\alpha)U,W\rangle)$ で、これは (R1) の右辺である。
+
+(R2) $X=f^H_\alpha$、$Y=f^H_\beta$ とする。$\nabla^v_X\nabla^v_YU=L_XL_YU+\frac12(L_XS_\beta)U+\frac12S_\beta L_XU+\frac12S_\alpha L_YU+\frac14S_\alpha S_\beta U$（$(L_XS_\beta)U:=L_X(S_\beta U)-S_\beta L_XU$）。$\alpha$、$\beta$ について反対称化すると、$\frac12(S_\beta L_X+S_\alpha L_Y)$ の項は消え、$[L_X,L_Y]=L_{[X,Y]}=-L_{T_{\alpha\beta}}$ なので
+\[
+R^v(X,Y)U=-[T_{\alpha\beta},U]+\nabla_{T_{\alpha\beta}}U+\tfrac12(L_XS_\beta-L_YS_\alpha)U+\tfrac14[S_\alpha,S_\beta]U
+\]
+（最後の $-\nabla^v_{[X,Y]}U=\nabla_{T_{\alpha\beta}}U$）。ファイバーの接続は捩れがないので $\nabla_TU-[T,U]=\nabla_UT$。一方 $\langle S_\beta U,V\rangle=(L_Yg)(U,V)$ を $L_X$ で微分すると $(L_XL_Yg)(U,V)=\langle S_\alpha S_\beta U,V\rangle+\langle(L_XS_\beta)U,V\rangle$ で、反対称化して $L_XL_Y-L_YL_X=L_{[X,Y]}=-L_{T_{\alpha\beta}}$、$(L_Tg)(U,V)=\langle\nabla_UT,V\rangle+\langle U,\nabla_VT\rangle$ を使うと
+\[
+\langle(L_XS_\beta-L_YS_\alpha)U,V\rangle=-\langle\nabla_UT_{\alpha\beta},V\rangle-\langle U,\nabla_VT_{\alpha\beta}\rangle-\langle[S_\alpha,S_\beta]U,V\rangle .
+\]
+代入すると $\langle R^v(X,Y)U,V\rangle=\frac12\langle\nabla_UT,V\rangle-\frac12\langle\nabla_VT,U\rangle-\frac14\langle[S_\alpha,S_\beta]U,V\rangle$。
+\end{proof}
+
+\paragraph{Clifford 加群と無限次元の束。}$E\to Z$ を $T_vZ$ にそった Clifford 加群（定義~\ref{C:def:vcliff}(1)）、$\nabla^E$ を $\nabla^v$ に関する Hermite な Clifford 接続（定義~\ref{C:def:vcliff}(2)。存在は補題~\ref{C:lem:cliffconn}(c)）とする。$c_a:=c(e_a)$、$D_b:=\sum_ac_a\nabla^E_{e_a}$（$Z_b$ の上）とする。各ファイバーで $\nabla^v$ は Levi-Civita 接続なので、$D_b$ は $Z_b$ 上の Clifford 加群 $E|_{Z_b}$ の Dirac 作用素（指数定理1 定義 3.15・3.21）で、形式的に自己随伴、$D_b^2$ は一般化 Laplacian である（指数定理1 定理 3.22）。$D^+=(D_b|_{E^+})$ は Dirac 型の族（定義~\ref{C:def:vcliff}(3)）である。
+
+各 $b$ について $\cE_b:=\Gamma(Z_b;E|_{Z_b})$ とおく。$\cE=\bigcup_b\cE_b$ を「$B$ 上の無限次元の束」とみるが、この巻では無限次元の束の一般論は作らず、$\cE$ に値をもつ形式の空間を直接
+\[
+\Om(B;\cE):=\Gamma\bigl(Z;\pi^*\Lambda T^*B\otimes E\bigr)
+\]
+と定義する。$\Lambda^kT^*B$ 成分は $Z$ 上の滑らかな切断で、各 $b$ では $\Lambda^kT^*_bB\otimes\cE_b$ の元である。$\Om(B)$ は $\pi^*$ で左から作用し、§6.1 と同じく全次数で $\Z/2$ 次数を入れる。$E$ の自己準同型 $a$ と縦のベクトル $v$ は $(\omega\otimes s)\mapsto(-1)^{|a||\omega|}\omega\otimes as$ で作用し、とくに $f^\alpha c(v)=-c(v)f^\alpha$、$D$ は奇で $f^\alpha$ と反可換である。$\cE$ の超接続とは、$\Om(B;\cE)$ 上の奇な作用素で定義~\ref{D:def:superconn} の Leibniz 則をみたすものをいう。
+
+\begin{defn}[ユニタリ接続と Bismut 超接続]\label{D:def:Bismut}
+$X\in\Gamma(TB)$、$s\in\Gamma(Z;E)$ について $\nabla^{u}_Xs:=\nabla^E_{X^H}s+\frac12k(X)s$ とし、局所座標で
+\[
+\nabla^{\cE,u}\Bigl(\sum_I\dd y^I\otimes s_I\Bigr):=\sum_{I,\alpha}\dd y^\alpha\wedge\dd y^I\otimes\nabla^u_{f_\alpha}s_I
+\]
+とおく。$c(T):=\frac12\sum_{\alpha,\beta}f^\alpha f^\beta c(T_{\alpha\beta})$（$\Om^2(B)$ 係数の奇な自己準同型）とし、
+\[
+\bbB:=D+\nabla^{\cE,u}-\tfrac14c(T),\qquad\bbB_t:=\sqrt t\,D+\nabla^{\cE,u}-\frac{c(T)}{4\sqrt t}\quad(t>0)
+\]
+を \emph{Bismut 超接続}という。$\ch(\bbB_t):=\varphi\str e^{-\bbB_t^2}$ の意味は §6.4・§6.5 で与える。
+\end{defn}
+
+$\nabla^{\cE,u}$ は局所座標のとり方によらない：$\sum_\alpha\dd y^\alpha\wedge\partial_\alpha$ が外微分 $\dd$ であることと、$\nabla^u_X$ が $X$ について $C^\infty(B)$ 線形であることから、$\nabla^{\cE,u}(\omega\sigma)=\dd\omega\,\sigma+(-1)^{|\omega|}\omega\nabla^{\cE,u}\sigma$ をみたす唯一の作用素で $\Om^0(B;\cE)$ の上で $\sum f^\alpha\nabla^u_{f_\alpha}$ に等しいものである。よって $\nabla^{\cE,u}$、$\bbB$、$\bbB_t$ は $\cE$ の超接続である。$c(T)$ も局所座標のとり方によらない（$T$ は 2 形式）。
+
+\begin{lem}[ユニタリ性と再スケーリング]\label{D:lem:resc}
+\tP\ (a) $s,s'\in\Gamma(Z;E)$ について $X\int_{Z_b}\langle s,s'\rangle\dd v=\int_{Z_b}(\langle\nabla^u_Xs,s'\rangle+\langle s,\nabla^u_Xs'\rangle)\dd v$。すなわち $\nabla^u$ はファイバーの $L^2$ 内積を保つ。
+
+(b) $\delta_t$ を $\pi^*\Lambda^kT^*B$ の上で $t^{-k/2}$ 倍する作用素とすると、$\bbB_t=\sqrt t\,\delta_t\bbB\delta_t^{-1}$、$\bbB_t^2=t\,\delta_t\bbB^2\delta_t^{-1}$。
+\end{lem}
+\begin{proof}
+(a) 補題~\ref{D:lem:nablav}(b) を $h=\langle s,s'\rangle$ に使い、$\nabla^E$ が Hermite であることから $X^H\langle s,s'\rangle=\langle\nabla_{X^H}s,s'\rangle+\langle s,\nabla_{X^H}s'\rangle$。$k(X)$ を半分ずつ配る。
+(b) $\delta_t$ は $D$ と可換、$\delta_tf^\alpha\delta_t^{-1}=t^{-1/2}f^\alpha$ なので $\delta_t\nabla^{\cE,u}\delta_t^{-1}=t^{-1/2}\nabla^{\cE,u}$、$\delta_tc(T)\delta_t^{-1}=t^{-1}c(T)$。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{Lichnerowicz 型の公式}\label{D:ss:lich}
+
+$\bbB^2$ は補題~\ref{D:lem:sqlin} と同じ計算で $\Om(B)$ 線形であり、各 $b$ で $\Lambda T^*_bB\otimes\cE_b$ に作用する $Z_b$ 上の微分作用素の族である。これを一般化 Laplacian の形に書く。
+
+\begin{defn}[修正した接続と曲率項]\label{D:def:Theta}
+縦のベクトル $v$ について
+\[
+\Theta(v):=\frac14\sum_\alpha f^\alpha c(S_\alpha v)+\frac18\sum_{\alpha,\beta}\langle T_{\alpha\beta},v\rangle f^\alpha f^\beta
+\]
+（$\pi^*\Lambda T^*B\otimes\End E$ の偶な切断）とおき、縦の方向の接続 $\hnabla_v:=\nabla^E_v+\Theta(v)$ を $\pi^*\Lambda T^*B\otimes E$ の上に定める（$\pi^*\Lambda T^*B$ は各ファイバーの上で自明なので、ファイバー方向には定数として微分する）。各ファイバーで
+\[
+\hnabla^*\hnabla:=-\sum_a\bigl(\hnabla_{e_a}\hnabla_{e_a}-\hnabla_{\nabla^v_{e_a}e_a}\bigr)
+\]
+とおく（$\hnabla$ は計量と両立しないので、これは形式的な記号で、第1巻 §5 の $\nabla^*\nabla$ と同じ式である）。$F^{E/S}:=F^E-\rho(R^v)$（定義~\ref{C:def:relch}）を $TZ$ 全体の 2 形式とみて
+\[
+\bbF:=\sum_{a<b}c_ac_bF^{E/S}(e_a,e_b)+\sum_{a,\alpha}c_af^\alpha F^{E/S}(e_a,f^H_\alpha)+\frac12\sum_{\alpha,\beta}f^\alpha f^\beta F^{E/S}(f^H_\alpha,f^H_\beta)
+\]
+とおく。$r$ はファイバーのスカラー曲率である。
+\end{defn}
+
+$F^{E/S}$ は $\End_{\Cl}(E)$ の偶な元に値をとる（補題~\ref{C:lem:relch}(a)、指数定理1 命題 3.20(c)。$\nabla^E$ は $E^\pm$ を保つ）ので、$f^\alpha$ とも $c_a$ とも可換である。$\Theta$ と $\bbF$ は局所的な枠のとり方によらない。
+
+\begin{thm}[Bismut 超接続の Lichnerowicz の公式]\label{D:thm:lich}
+\tP\ 
+\[
+\bbB^2=\hnabla^*\hnabla+\frac r4+\bbF .
+\]
+\end{thm}
+
+$B$ が 1 点なら $\Theta=0$、$\bbF=c(F^{E/S})$ で、指数定理1 定理 3.22 そのものである。証明では、$\bbB^2$ を展開して各項を計算し、右辺の展開と比べる。
+
+\begin{proof}
+$\nabla:=\nabla^{\cE,u}=\sum_\alpha f^\alpha\nabla^u_\alpha$（$\nabla^u_\alpha:=\nabla^u_{f_\alpha}$）、$C:=-\frac14c(T)$、$\nabla_a:=\nabla^E_{e_a}$、$T^a_{\alpha\beta}:=\langle T_{\alpha\beta},e_a\rangle$ と書く。
+
+\emph{第 1 段：展開。}$D$、$\nabla$、$C$ は奇なので $\bbB^2=D^2+[D,\nabla]+[D,C]+\nabla^2+[\nabla,C]+C^2$（奇な元どうしの $[\cdot,\cdot]$ は反交換子）。$D$ と $f^\alpha$ は反可換、$\nabla^u_\alpha$ と $f^\beta$ は可換なので $[D,\nabla]=\sum_\alpha f^\alpha[\nabla^u_\alpha,D]$（右辺は通常の交換子）。$D$ は $f^\alpha f^\beta$ と可換なので $[D,C]=-\frac18\sum f^\alpha f^\beta\{D,c(T_{\alpha\beta})\}$（$\{\,,\}$ は反交換子）。座標の枠では $\nabla^2=\sum f^\alpha f^\beta\nabla^u_\alpha\nabla^u_\beta=\frac12\sum f^\alpha f^\beta[\nabla^u_\alpha,\nabla^u_\beta]$。$\nabla^E$ は全方向で Clifford 接続なので $[\nabla^u_\alpha,c(v)]=c(\nabla^v_{f^H_\alpha}v)$、また $f^\alpha C=-Cf^\alpha$ なので
+\[
+[\nabla,C]=\sum_\alpha\bigl(f^\alpha\nabla^u_\alpha C+Cf^\alpha\nabla^u_\alpha\bigr)=\sum_\alpha f^\alpha[\nabla^u_\alpha,C]=-\frac18\sum_{\alpha,\beta,\gamma}f^\alpha f^\beta f^\gamma c(\nabla^v_{f^H_\alpha}T_{\beta\gamma}).
+\]
+補題~\ref{D:lem:nablav}(c) により、$f^\alpha f^\beta f^\gamma$ の反対称性で巡回和に置き換えると、これは $-\frac1{16}\sum f^\alpha f^\beta f^\gamma c(S_\alpha T_{\beta\gamma})$ である。最後に、$f^\alpha f^\beta$ どうしは可換なので
+\[
+C^2=\frac1{16}\cdot\frac14\sum f^\alpha f^\beta f^\gamma f^\delta\cdot\frac12\{c(T_{\alpha\beta}),c(T_{\gamma\delta})\}=-\frac1{64}\sum f^\alpha f^\beta f^\gamma f^\delta\langle T_{\alpha\beta},T_{\gamma\delta}\rangle .
+\]
+
+\emph{第 2 段：$[\nabla^u_\alpha,D]$。}$[\nabla_{X},\nabla_{Y}]=R^E(X,Y)+\nabla_{[X,Y]}$ と Clifford 接続の条件から
+\[
+[\nabla^u_\alpha,D]=\sum_ac(\nabla^v_{f^H_\alpha}e_a)\nabla_a+\sum_ac_a\nabla_{[f^H_\alpha,e_a]}+\sum_ac_aR^E(f^H_\alpha,e_a)-\tfrac12c(\grad k_\alpha).
+\]
+$m_{ba}:=\langle[f^H_\alpha,e_a],e_b\rangle$、$S_{ba}:=\langle S_\alpha e_a,e_b\rangle$ とおくと、定義から $S_{ba}=-m_{ba}-m_{ab}$、$\nabla^v_{f^H_\alpha}e_a=\sum_b(m_{ba}+\frac12S_{ba})e_b$ なので、最初の 2 つの和は $\sum_{a,b}(m_{ba}+\frac12S_{ba}+m_{ab})c_b\nabla_a=-\frac12\sum_{a,b}S_{ba}c_b\nabla_a$。よって
+\begin{equation}
+[\nabla^u_\alpha,D]=-\frac12\sum_ac(S_\alpha e_a)\nabla_a-\frac12c(\grad k_\alpha)+\sum_ac_aR^E(f^H_\alpha,e_a).\label{D:eq:nablaD}
+\end{equation}
+
+\emph{第 3 段：残りの項。}縦のベクトル場 $v$ について $\{D,c(v)\}=\sum_ac_ac(\nabla_av)+\sum_a\{c_a,c(v)\}\nabla_a=\sum_ac_ac(\nabla_av)-2\nabla_v$。\eqref{D:eq:bracket} と補題~\ref{D:lem:nablav}(d) により
+\[
+[\nabla^u_\alpha,\nabla^u_\beta]=R^E(f^H_\alpha,f^H_\beta)-\nabla_{T_{\alpha\beta}}+\tfrac12(f_\alpha k_\beta-f_\beta k_\alpha)=R^E(f^H_\alpha,f^H_\beta)-\nabla_{T_{\alpha\beta}}-\tfrac12\divg T_{\alpha\beta}.
+\]
+$\tau_{ab}:=\langle\nabla_aT_{\alpha\beta},e_b\rangle$（$\alpha\beta$ は省略）とおくと $\sum_ac_ac(\nabla_aT_{\alpha\beta})=-\divg T_{\alpha\beta}+\frac12\sum_{a,b}(\tau_{ab}-\tau_{ba})c_ac_b$。以上をまとめると、$D^2$ を除いた $\bbB^2-D^2$ は
+\begin{align*}
+&\underbrace{-\tfrac12\textstyle\sum f^\alpha c(S_\alpha e_a)\nabla_a-\tfrac14\sum f^\alpha f^\beta\nabla_{T_{\alpha\beta}}}_{\text{1 階}}
+-\tfrac12\textstyle\sum f^\alpha c(\grad k_\alpha)+\sum f^\alpha c_aR^E(f^H_\alpha,e_a)\\
+&\quad+\tfrac12\textstyle\sum f^\alpha f^\beta R^E(f^H_\alpha,f^H_\beta)-\tfrac18\textstyle\sum f^\alpha f^\beta\divg T_{\alpha\beta}-\tfrac1{16}\sum f^\alpha f^\beta(\tau_{ab}-\tau_{ba})c_ac_b\\
+&\quad-\tfrac1{16}\textstyle\sum f^\alpha f^\beta f^\gamma c(S_\alpha T_{\beta\gamma})-\tfrac1{64}\sum f^\alpha f^\beta f^\gamma f^\delta\langle T_{\alpha\beta},T_{\gamma\delta}\rangle
+\end{align*}
+（1 階の項の $\nabla_T$ の係数は $\frac14-\frac12$、$\divg T$ の係数は $\frac18-\frac14$）。
+
+\emph{第 4 段：右辺の展開。}$(\nabla_u\Theta)(v):=[\nabla^E_u,\Theta(v)]-\Theta(\nabla^v_uv)$ とおくと、$\hnabla_a=\nabla_a+\Theta_a$（$\Theta_a:=\Theta(e_a)$）から
+\[
+\hnabla^*\hnabla=\nabla^*\nabla-2\sum_a\Theta_a\nabla_a-\sum_a(\nabla_{e_a}\Theta)(e_a)-\sum_a\Theta_a^2 .
+\]
+指数定理1 定理 3.22 により $D^2=\nabla^*\nabla+\frac r4+c(F^{E/S}_{vv})$（$c(F^{E/S}_{vv})$ は $\bbF$ の第 1 項）。各項は
+\begin{align*}
+-2\textstyle\sum_a\Theta_a\nabla_a&=-\tfrac12\textstyle\sum f^\alpha c(S_\alpha e_a)\nabla_a-\tfrac14\sum f^\alpha f^\beta\nabla_{T_{\alpha\beta}},\\
+-\textstyle\sum_a(\nabla_{e_a}\Theta)(e_a)&=-\tfrac14\textstyle\sum_\alpha f^\alpha c(\delta S_\alpha)-\tfrac18\sum f^\alpha f^\beta\divg T_{\alpha\beta}\qquad\bigl(\delta S_\alpha:=\textstyle\sum_a(\nabla_aS_\alpha)e_a\bigr),\\
+-\textstyle\sum_a\Theta_a^2&=\tfrac1{32}\textstyle\sum f^\alpha f^\beta[S_\alpha,S_\beta]_{bc}c_bc_c-\tfrac1{16}\sum f^\alpha f^\beta f^\gamma c(S_\alpha T_{\beta\gamma})\\
+&\quad-\tfrac1{64}\textstyle\sum f^\alpha f^\beta f^\gamma f^\delta\langle T_{\alpha\beta},T_{\gamma\delta}\rangle .
+\end{align*}
+最後の式は次のとおり：$\Theta_a=A_a+B_a$、$A_a:=\frac14\sum f^\alpha c(S_\alpha e_a)$、$B_a:=\frac18\sum T^a_{\beta\gamma}f^\beta f^\gamma$ と分けると $B_a$ は中心的で、$\sum_aA_a^2=-\frac1{16}\sum f^\alpha f^\beta\sum_ac(S_\alpha e_a)c(S_\beta e_a)=-\frac1{32}\sum f^\alpha f^\beta\sum_{b,c}[S_\alpha,S_\beta]_{bc}c_bc_c$（$[S,S]_{bc}:=\langle[S_\alpha,S_\beta]e_c,e_b\rangle$。$S_\alpha$ の対称性で $\sum_ac(S_\alpha e_a)c(S_\beta e_a)=\sum_{b,c}(S_\alpha S_\beta)_{bc}c_bc_c$）、$\sum_a2A_aB_a=\frac1{16}\sum f^\alpha f^\beta f^\gamma c(S_\alpha T_{\beta\gamma})$、$\sum_aB_a^2=\frac1{64}\sum ffff\langle T,T\rangle$。
+
+\emph{第 5 段：比較。}1 階の項、3 次と 4 次の形式の項、$\divg T$ の項（右辺 $-\frac18$、左辺 $-\frac18$）は一致する。$R^E=\rho(R^v)+F^{E/S}$（全方向で）と $c_af^\alpha=-f^\alpha c_a$ から、$F^{E/S}$ の項は $\bbF$ の第 2・第 3 項に一致する。残りは
+\[
+\text{(i)}\ \ -\tfrac12\textstyle\sum f^\alpha c(\grad k_\alpha)+\sum f^\alpha c_a\rho(R^v(f^H_\alpha,e_a))=-\tfrac14\sum f^\alpha c(\delta S_\alpha),
+\]
+\[
+\text{(ii)}\ \ -\tfrac1{16}\textstyle\sum f^\alpha f^\beta(\tau_{ab}-\tau_{ba})c_ac_b+\tfrac12\sum f^\alpha f^\beta\rho(R^v(f^H_\alpha,f^H_\beta))=\tfrac1{32}\sum f^\alpha f^\beta[S_\alpha,S_\beta]_{bc}c_bc_c
+\]
+である。(ii)：$\rho(A)=\frac14\sum_{b,c}\langle Ae_b,e_c\rangle c_bc_c$（指数定理1 命題 3.11）と (R2) から $\langle R^v(f^H_\alpha,f^H_\beta)e_b,e_c\rangle=\frac12(\tau_{bc}-\tau_{cb})+\frac14[S_\alpha,S_\beta]_{bc}$ なので、$\frac12\rho(\cdots)=\frac1{16}\sum(\tau_{bc}-\tau_{cb})c_bc_c+\frac1{32}\sum[S,S]_{bc}c_bc_c$ で、(ii) が成り立つ。
+
+(i)：$\sigma_{abc}:=\langle(\nabla_aS_\alpha)e_b,e_c\rangle$（$b$、$c$ について対称）とおくと (R1) から $\langle R^v(f^H_\alpha,e_a)e_b,e_c\rangle=\frac12(\sigma_{bac}-\sigma_{cab})$。Clifford の関係式から
+\[
+c_ac_bc_c=c_{[abc]}-\delta_{ab}c_c+\delta_{ac}c_b-\delta_{bc}c_a
+\]
+（$c_{[abc]}$ は $a,b,c$ が相異なるときだけ $c_ac_bc_c$ でそれ以外 0。$a,b,c$ の一致の仕方で場合分けして確かめる）。$\sigma_{bac}$ は $a$、$c$ について、$\sigma_{cab}$ は $a$、$b$ について対称なので $c_{[abc]}$ の部分は消え、$\sum_a\sigma_{baa}=\tr\nabla_bS_\alpha=2e_b(k_\alpha)$、$\sum_a\sigma_{aac}=\sum_b\sigma_{bcb}=\langle\delta S_\alpha,e_c\rangle$ を使うと
+\[
+\textstyle\sum\sigma_{bac}c_ac_bc_c=2c(\grad k_\alpha)-2c(\delta S_\alpha),\qquad\sum\sigma_{cab}c_ac_bc_c=-2c(\grad k_\alpha).
+\]
+よって $\sum_af^\alpha c_a\rho(R^v(f^H_\alpha,e_a))=\frac18\sum_\alpha f^\alpha\bigl(4c(\grad k_\alpha)-2c(\delta S_\alpha)\bigr)$ で、(i) が成り立つ。
+\end{proof}
+
+\begin{cor}[$\bbB^2$ の形]\label{D:cor:Bsq}
+\tP\ (a) $\bbB^2=D^2+N$ で、$N$ は $\pi^*\Lambda^{\ge1}T^*B$ に係数をもつ各ファイバーの 1 階以下の微分作用素の族（$\Lambda T^*B$ の次数を 1 以上上げる）である。$N^{q+1}=0$。
+
+(b) $\sum_ac_a\hnabla_{e_a}=D+\frac12\sum_\alpha f^\alpha k_\alpha+\frac14c(T)$。とくに $D+\frac14c(T)=\sum_ac_a\hnabla_{e_a}-\frac12\sum_\alpha f^\alpha k_\alpha$。
+\end{cor}
+\begin{proof}
+(a) 定理の右辺から $D^2$ を引いたものは、$\hnabla^*\hnabla-\nabla^*\nabla$ の 1 階以下の項（係数は $\Theta$ とその微分で $\Lambda^{\ge1}$ に入る）と $\bbF-c(F^{E/S}_{vv})$ である。(b) $\sum_ac_af^\alpha c(S_\alpha e_a)=-f^\alpha\sum_ac_ac(S_\alpha e_a)=f^\alpha\tr S_\alpha$（$S_\alpha$ の対称性で $c_ac_b$ の反対称部分は消える）、$\sum_ac_a\langle T_{\alpha\beta},e_a\rangle=c(T_{\alpha\beta})$。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{族の熱作用素と熱核}\label{D:ss:heat}
+
+$\bbB_t$ のほかに、滑らかな核をもつ項を加えた超接続（§7.4 の注意~\ref{D:rem:nonconst}）も同じ議論で扱えるよう、次のクラスで考える。$\Om(B)$ 線形な作用素 $\cS$ が\emph{滑らかな核の族}であるとは、$Z\times_BZ:=\{(x,y)\in Z\times Z:\pi(x)=\pi(y)\}$（$Z$ と同じくコンパクトな多様体）上の滑らかな切断 $S(x,y)\in\Lambda T^*_{\pi(x)}B\otimes\Hom(E_y,E_x)$ によって $(\cS\sigma)(x)=\int_{Z_{\pi(x)}}S(x,y)\sigma(y)\,\dd v(y)$ と書けることをいう（$\Lambda$ の因子は §6.1 の規約で掛ける）。
+
+\begin{defn}[許容的な超接続と作用素の族]\label{D:def:adm}
+(1) $\cE$ の超接続 $\bbA$ が\emph{許容的}であるとは、定数 $a>0$、$\pi^*\Lambda^{\ge1}T^*B\otimes\End E$ の奇な切断 $\bbA_0$、$\Lambda^{\ge1}$ に値をもつ奇な滑らかな核の族 $\bbA_s$ があって $\bbA=aD+\nabla^{\cE,u}+\bbA_0+\bbA_s$ となることをいう。$\bbB_t$ は $a=\sqrt t$、$\bbA_0=-c(T)/4\sqrt t$、$\bbA_s=0$ として許容的である。
+
+(2) $P$ を多様体、$\beta:P\to B$ を滑らかな写像とする。$p\in P$ ごとに $\Lambda T^*_{\beta(p)}B\otimes\cE_{\beta(p)}$ に作用する作用素 $L_p=a(p)^2D_{\beta(p)}^2+N_p$ が\emph{許容的な族}であるとは、$a>0$ が $P$ 上の滑らかな関数で、$N_p=N_{1,p}+N_{s,p}$、$N_{1,p}$ は $Z_{\beta(p)}$ 上の 1 階以下の微分作用素で係数が $\Lambda^{\ge1}T^*_{\beta(p)}B\otimes\End E$ に入り、$N_{s,p}$ は $\Lambda^{\ge1}$ に値をもつ滑らかな核の作用素で、係数と核が $p$ について滑らかであることをいう（次の段落の局所自明化で、係数と核が $(p,x)$、$(p,x,y)$ について滑らか）。
+\end{defn}
+
+\begin{lem}[許容的な超接続の 2 乗]\label{D:lem:Asq}
+\tP\ 許容的な超接続 $\bbA$ について、$\bbA^2=a^2D^2+N$ は（$P=B$、$\beta=\id$ とした）許容的な族である。
+\end{lem}
+\begin{proof}
+$Y:=\bbA_0+\bbA_s$ とおくと $\bbA^2=a^2D^2+a[D,\nabla^{\cE,u}]+(\nabla^{\cE,u})^2+a[D,Y]+[\nabla^{\cE,u},Y]+Y^2$ で、各項は $\Om(B)$ 線形である。$[D,\nabla^{\cE,u}]=\sum f^\alpha[\nabla^u_\alpha,D]$ は \eqref{D:eq:nablaD} により 1 階、$(\nabla^{\cE,u})^2=\frac12\sum f^\alpha f^\beta[\nabla^u_\alpha,\nabla^u_\beta]$ は定理~\ref{D:thm:lich} の証明の第 3 段により 1 階。$[D,\bbA_0]$ は 1 階、$[\nabla^{\cE,u},\bbA_0]$ は 0 階。滑らかな核の作用素に左右から微分作用素を合成したものは滑らかな核の作用素で（核に $x$ 変数の作用素、$y$ 変数の形式的な転置を施す）、$[\nabla^{\cE,u},\bbA_s]$ も滑らかな核の作用素である（下の補題~\ref{D:lem:strker}(c) の証明の核の公式）。$Y^2$ も同様。どの項も $\Lambda^{\ge1}$ に値をもつ。
+\end{proof}
+
+\paragraph{局所自明化と Sobolev ノルム。}$p_0\in P$ をとり、$\beta(p_0)$ の座標球 $U$ の上で、ファイバー束のチャート $\pi^{-1}(U)\cong U\times X$（$X$ は閉多様体）と、$\Z/2$ 次数を保つ束の同型 $E|_{\pi^{-1}(U)}\cong\pr_X^*E_0$ を固定する（$U$ の中心からの線分にそった $E$ の平行移動で作れる）。$\pi^*\Lambda T^*B$ は $\dd y^I$ で自明化する。$p$ が $p_0$ のコンパクトな近傍 $K\subset\beta^{-1}(U)$ を動くとき、$L_p$ は固定した空間 $\Gamma(X;\Lambda\otimes E_0)$（$\Lambda:=\Lambda(\R^q)^*\otimes\C$）上の作用素で、係数は $(p,x)$ について滑らかである。$X$ の Riemann 計量、$E_0$ の Hermite 計量、$\Lambda$ の内積を 1 つ固定し、整数 $k$ について Sobolev 空間 $H^k:=H^k(X;\Lambda\otimes E_0)$ とノルム $\|\cdot\|_k$ を基礎4 定理 2.14 のとおりに定める（$k<0$ は双対性で定まる。同 (5)）。$\|\cdot\|:=\|\cdot\|_0$。各 $p$ の $L^2$ 内積 $(f,h)_p:=\int_X\langle f,h\rangle_{p}\,\dd v_p$ は $(f,h)_p=(f,m_ph)_0$（$m_p$ は正定値な自己準同型の値をとる、$(p,x)$ について滑らかな関数）と書け、$K$ の上で一様に $\|\cdot\|$ と同値である。$D_p:=a(p)D_{\beta(p)}$ は $(\ ,\ )_p$ について形式的に自己随伴である。以下 $C$ は $p\in K$ によらない定数（場所ごとに変わる）とする。
+
+\begin{lem}[一様な評価]\label{D:lem:unif}
+\tP\ (a) 整数 $k$ について $\|f\|_{k+1}\le C(\|D_pf\|_k+\|f\|_k)$（$f\in H^{k+1}$、$p\in K$）。
+
+(b) 整数 $k$、$j\ge0$ と $s>0$ について $\|e^{-sD_p^2}f\|_{k+j}\le C(1+s^{-j/2})\|f\|_k$。$e^{-sD_p^2}$ は $(\ ,\ )_p$ について自己随伴で $\|e^{-sD_p^2}f\|_p\le\|f\|_p$。
+\end{lem}
+\begin{proof}
+(a) $p_1\in K$ を固定する。$D_{p_1}$ は 1 階の楕円型作用素なので基礎4 定理 4.14 により $\|f\|_{k+1}\le C_1(\|D_{p_1}f\|_k+\|f\|_k)$。$D_p-D_{p_1}$ は係数が $p\to p_1$ で（$|k|+1$ 階までの $x$ 微分を含めて）一様に 0 に近づく 1 階の作用素なので、基礎4 定理 2.14(6) の定数が係数の $C^{|k|+1}$ ノルムで抑えられること（局所的には微分 $H^{k+1}\to H^k$ と掛け算の合成で、関数 $g$ を掛ける作用素の $H^k$ 上のノルムは $k\ge0$ なら Leibniz 則により $C\|g\|_{C^{k}}$ 以下、$k<0$ なら同 (5) の双対性により $C\|g\|_{C^{|k|}}$ 以下）から $\|(D_p-D_{p_1})f\|_k\le\epsilon(p)\|f\|_{k+1}$、$\epsilon(p)\to0$。$\epsilon(p)C_1\le\frac12$ となる $p_1$ の近傍で吸収すると $\|f\|_{k+1}\le2C_1(\|D_pf\|_k+\|f\|_k)$。$K$ はコンパクトなので有限個の近傍で覆える。
+
+(b) $D_p^2$ は一般化 Laplacian（$a^2$ 倍）なので、基礎4 定理 A.13 により $(\ ,\ )_p$ について正規直交な固有切断の基底 $\phi_\nu$、$D_p^2\phi_\nu=\lambda_\nu\phi_\nu$、$\lambda_\nu\ge0$ がある（指数定理1 (S3)）。$e^{-sD^2}f:=\sum e^{-s\lambda_\nu}(f,\phi_\nu)_p\phi_\nu$ は指数定理1 補題 5.3 の熱作用素で、自己随伴、ノルム 1 以下。(a) を繰り返すと、整数 $k\ge0$ について $\|f\|_k$ は $\sum_{i\le k}\|D_p^if\|_p$ と一様に同値である。$\|D_p^ie^{-sD^2}f\|_p\le\sup_{\lambda\ge0}\lambda^{i/2}e^{-s\lambda}\|f\|_p\le C_is^{-i/2}\|f\|_p$（$i\ge1$）で、$D_p^i$ は滑らかな切断の上で $e^{-sD^2}$ と可換なので、$k\ge0$ では $\|e^{-sD^2}f\|_{k+j}\le C\sum_{i\le k+j}\|D^ie^{-sD^2}f\|_p\le C(1+s^{-j/2})\|f\|_k$（$D^i=D^{i_1}D^{i_2}$、$i_2\le k$、$i_1\le j$ と分ける）。$k<0$ では、$(\ ,\ )_0$ についての随伴が $m_pe^{-sD^2}m_p^{-1}$ であることと双対性（基礎4 定理 2.14(5)）から $\|e^{-sD^2}\|_{H^{-k-j}\to H^{-k}}=\|m_pe^{-sD^2}m_p^{-1}\|_{H^{k}\to H^{k+j}}$ で、$m_p^{\pm1}$ の積はすべての $H^k$ で一様に有界なので、$k\ge0$ の場合に帰着する。$H^{k}\to H^{k+j}$ で $k<0<k+j$ のときは $e^{-sD^2}=e^{-sD^2/2}e^{-sD^2/2}$ と分ける。
+\end{proof}
+
+滑らかな核の作用素は、核が $C^{M}$ 級なら $H^{-M}\to H^M$ で有界で、ノルムは核の $C^M$ ノルムで抑えられる（$x$ を止めた核と $f$ の対を双対性で評価し、$x$ で微分する）。とくにすべての $H^k\to H^{k'}$ で有界である。
+
+\begin{prop}[熱作用素]\label{D:prop:heat}
+\tP\ $L=L_p=H+N$（$H:=D_p^2$）を許容的な族とする。$s>0$ について
+\[
+\cK_s:=\sum_{j=0}^q(-1)^j\int_{s\Delta_j}e^{-\sigma_0H}Ne^{-\sigma_1H}N\cdots Ne^{-\sigma_jH}\,\dd\sigma,\]\[s\Delta_j:=\Bigl\{(\sigma_0,\dots,\sigma_j):\sigma_i\ge0,\ \sum\sigma_i=s\Bigr\}
+\]
+（$\dd\sigma=\dd\sigma_1\cdots\dd\sigma_j$。$q+1$ 個以上の $N$ の積は $\Lambda$ の次数が $q$ を超えるので 0）とおき、$\cK_0:=1$ とする。$T>0$ を止める。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 整数 $k$、$m\ge0$ と $0<s\le T$ について $\|\cK_sf\|_{k+m}\le C(1+s^{-m/2})\|f\|_k$（$C$ は $p\in K$ によらない）。
+\item 滑らかな $f$ について $s\mapsto\cK_sf$ はすべての $H^k$ に値をもつ $[0,\infty)$ 上の $C^1$ 写像で、$\frac{d}{ds}\cK_sf=-L\cK_sf=-\cK_sLf$。
+\item（一意性）$u\in C([0,T];H^2)\cap C^1([0,T];H^0)$ が $u'=-Lu$、$u(0)=0$ をみたせば $u=0$。
+\item $\cK_{s+s'}=\cK_s\cK_{s'}$。$\cK_s$ は滑らかな切断を滑らかな切断に写す。
+\end{enumerate}
+$\cK_s$ を $e^{-sL}$ と書く。$N=0$ なら $e^{-sH}$ そのものである。
+\end{prop}
+\begin{proof}
+\emph{第 1 段：評価。}$N$ は $H^{k+1}\to H^k$ で一様に有界なので、補題~\ref{D:lem:unif}(b) により $\|Ne^{-\sigma H}\|_{H^k\to H^k}\le C(1+\sigma^{-1/2})$。被積分関数を滑らかな $f$ に施したものは $s\Delta_j$ の内部で $H^k$ 値の連続関数で、ノルムは $C\prod_{i\ge1}(1+\sigma_i^{-1/2})\|f\|_k$ 以下、これは $s\Delta_j$ 上可積分（Dirichlet 積分）で積分は $C(1+s)^j$ 以下である。よって積分は $H^k$ 値の広義 Riemann 積分として収束し、$\cK_s$ は $H^k$ 上有界な作用素に延びる。(a) の $m>0$ の場合：$s\Delta_j$ の各点で、ある $i$ について $\sigma_i\ge s/(j+1)$ である。$s\Delta_j$ をこの条件で（重なりを除いて）$j+1$ 個に分け、その $i$ の因子 $e^{-\sigma_iH}$ を $H^{k}\to H^{k+m}$（ノルムは $C(1+s^{-m/2})$ 以下）で評価する。それより右では $N$ を右隣の熱作用素と組にした $Ne^{-\sigma_{i'}H}$（$i'>i$）を $H^k$ の上で、左では $N$ を左隣の熱作用素と組にした $e^{-\sigma_{i'}H}N$（$i'<i$。$H^{k+m}\to H^{k+m}$ でノルム $C(1+\sigma_{i'}^{-1/2})$ 以下）を $H^{k+m}$ の上で評価する。残る因子 $\prod_{i'\ne i}(1+\sigma_{i'}^{-1/2})$ は $s\Delta_j$ 上可積分である（$\sigma_i$ 以外の $j$ 個の変数を座標にとる）。
+
+\emph{第 2 段：方程式。}$\Gamma g(s):=\int_0^se^{-(s-\sigma)H}Ng(\sigma)\dd\sigma$ とおくと、変数変換により $j$ 番目の項は $\Gamma^j(e^{-\cdot H}f)(s)$ で、$\Gamma^{q+1}=0$ なので $v:=\cK_\cdot f=\sum_j(-\Gamma)^je^{-\cdot H}f$ は $v=e^{-\cdot H}f-\Gamma v$ をみたす（$(1+\Gamma)\sum_{j\le q}(-\Gamma)^j=1$）。次の事実を使う：$g$ がすべての $H^k$ に値をもつ $[0,T]$ 上の連続関数なら、$w(s):=\int_0^se^{-(s-\sigma)H}g(\sigma)\dd\sigma$ もそうで、$C^1$ かつ $w'=g-Hw$。実際 $w(s+h)-w(s)=\int_s^{s+h}e^{-(s+h-\sigma)H}g(\sigma)\dd\sigma+(e^{-hH}-1)w(s)$ で、第 1 項を $h$ で割ると $g(s)$ に収束し（$e^{-\tau H}$ は $H^k$ 上一様有界かつ強連続）、$\phi\in H^{k+2}$ について $h^{-1}(e^{-hH}-1)\phi\to-H\phi$（$H^k$ で。固有展開で $|h^{-1}(e^{-h\lambda}-1)|\le\lambda$ と優収束）。$h<0$ も同様。滑らかな $f$ について $e^{-sH}f$ はすべての $H^k$ に値をもつ $C^1$ 関数で、$N$ は $\Lambda$ の次数を上げるので、$v$ の $\Lambda^{\le r}$ 成分について $r$ の帰納法でこの事実を使うと、$v$ はすべての $H^k$ に値をもつ $C^1$ 関数で $v'=-Hv-Nv=-Lv$。
+
+\emph{第 3 段：一意性。}$u_{[r]}$ を $\Lambda^r$ 成分とする。$(Nu)_{[r]}$ は $u_{[<r]}$ だけで決まるので、$r$ の帰納法で $u_{[<r]}=0$ と仮定すると $u_{[r]}'=-Hu_{[r]}$。$(\ ,\ )_p$ について $\frac{d}{ds}\|u_{[r]}\|_p^2=-2\|D_pu_{[r]}\|_p^2\le0$ なので $u_{[r]}=0$。
+
+\emph{第 4 段：可換性と半群。}滑らかな $f$ について $u(s):=L\cK_sf-\cK_sLf$ は第 2 段により $C^1$ で $u'=-Lu$、$u(0)=0$ なので 0。これで (b) が示せた。(d)：$s'$ と $f$ を止めると、$s\mapsto\cK_{s+s'}f$ と $s\mapsto\cK_s(\cK_{s'}f)$（$\cK_{s'}f$ は (a) により滑らか）はともに (c) の方程式の解で $s=0$ で一致するので等しい。滑らかな切断は $H^k$ で稠密なので作用素として等しい。
+\end{proof}
+
+\begin{lem}[Duhamel の公式]\label{D:lem:duh}
+\tP\ $L$、$L'$ を同じ $p$ の許容的な族（$a$ や $N$ が異なってよい）とし、$0<s\le T$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $e^{-sL'}-e^{-sL}=-\int_0^se^{-(s-\sigma)L'}(L'-L)e^{-\sigma L}\dd\sigma$（滑らかな $f$ に施して）。
+\item $Q$ を $\Om(B)$ 線形な斉次な作用素で、1 階以下の微分作用素と滑らかな核の作用素の和とすると、$[Q,e^{-sL}]=-\int_0^se^{-(s-\sigma)L}[Q,L]e^{-\sigma L}\dd\sigma$。
+\item 局所自明化で、$p\mapsto e^{-sL_p}$ は、各整数 $k$ と $r\ge0$ について $\cL(H^{k+4r},H^k)$ に値をもつ $C^r$ 写像で、$\partial_{p}e^{-sL}=-\int_0^se^{-(s-\sigma)L}(\partial_pL)e^{-\sigma L}\dd\sigma$。$r$ 階までの導関数のノルムは $p\in K$、$0<s\le T$ について一様に有界である。
+\item $p$ についての導関数 $\partial_p^\gamma e^{-sL}$（$s>0$）は、すべての $H^k\to H^{k'}$ で有界で、ノルムは $C(1+s^{-M})$（$M$ は $k,k',\gamma$ による）以下である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 滑らかな $f$ について $w(\sigma):=e^{-(s-\sigma)L'}e^{-\sigma L}f$ とおく。命題~\ref{D:prop:heat}(a)(b) により $e^{-\tau L'}$ はすべての $H^k$ で一様有界・強連続、$\sigma\mapsto e^{-\sigma L}f$ は $C^1$ で、$\frac{d}{d\tau}e^{-\tau L'}g=-e^{-\tau L'}L'g$（$g$ 滑らか）なので、積の微分により $w'(\sigma)=e^{-(s-\sigma)L'}(L'-L)e^{-\sigma L}f$。$0$ から $s$ まで積分する。(b) 同様に $w(\sigma):=e^{-(s-\sigma)L}Qe^{-\sigma L}f$ とすると $w'=e^{-(s-\sigma)L}(LQ-QL)e^{-\sigma L}f$（$Q$ が奇でも $L$ は偶なので $[Q,L]=QL-LQ$）。
+
+(c) (a) を $L'=L_{p'}$ に使う。$\|L_{p'}-L_p\|_{H^{k+2}\to H^k}\le C|p'-p|$ と命題~\ref{D:prop:heat}(a) から $\|e^{-sL_{p'}}-e^{-sL_p}\|_{H^{k+2}\to H^k}\le C|p'-p|$。これを (a) の右辺の $e^{-(s-\sigma)L_{p'}}$ に使うと、差分商と右辺の候補の差は $\cL(H^{k+4},H^k)$ で $O(|p'-p|)$ と、$\cL(H^{k+3},H^k)$ で 0 に近づく項の和で、微分可能性と公式が従う。導関数の連続性も同じ評価から。高階は帰納法（公式の右辺を同じ議論で微分する）。
+
+(d) $|\gamma|$ についての帰納法。$e^{-sL}=e^{-sL/2}e^{-sL/2}$ に Leibniz 則を使うと、$\partial^\gamma e^{-sL}$ は $\partial^{\gamma'}e^{-sL/2}\,\partial^{\gamma-\gamma'}e^{-sL/2}$ の和である。$\gamma'$、$\gamma-\gamma'$ がともに 0 でない項は帰納法の仮定から、$\gamma'=0$ の項は (c)（$H^k\to H^{k-4|\gamma|}$）のあとに命題~\ref{D:prop:heat}(a)（平滑化）を、$\gamma'=\gamma$ の項は先に平滑化してから (c) を使えばよい。
+\end{proof}
+
+\begin{lem}[作用素の核]\label{D:lem:kernelop}
+\tP\ $m\ge0$ を整数、$M>\frac n2+m+1$ を整数とし、$T$ を $H^{-M}\to H^M$ の有界作用素とする。$X$ の点 $y$ と $e\in(\Lambda\otimes E_0)_y$ について $\delta_{y,e}\in H^{-M}$ を $(\phi,\delta_{y,e})_0=\langle\phi(y),e\rangle$（$\phi\in H^M$）で定め、$k(x,y)e:=(T\delta_{y,e})(x)$ とおく。このとき $k$ は $X\times X$ 上の $C^m$ 級の切断で、$\|k\|_{C^m}\le C\|T\|_{H^{-M}\to H^M}$、滑らかな $f$ について $(Tf)(x)=\int_Xk(x,y)f(y)\,\dd v_0(y)$。
+\end{lem}
+\begin{proof}
+Sobolev の埋め込み（基礎4 定理 2.14(3)）により $H^M\subset C^{m+1}$ なので $\phi\mapsto\langle\phi(y),e\rangle$ は $H^M$ 上の有界な汎関数で、双対性（同 (5)）により $\delta_{y,e}$ が定まり $\|\delta_{y,e}\|_{-M}\le C|e|$（$e$ について線形）。$e$ を $y$ の近くの滑らかな局所切断 $e(y)$ にすると、$y\mapsto\delta_{y,e(y)}$ は $H^{-M}$ 値の $C^m$ 写像である：差分商を $\phi\in H^M$ と対にしたものは $\langle\phi(y),e(y)\rangle$ の差分商で、$\phi\in C^{m+1}$ なので $\|\phi\|_M\le1$ について一様に収束する。よって $k(x,y)e(y)=(T\delta_{y,e(y)})(x)$ は $y$ について $H^M\subset C^m$ 値の $C^m$ 写像で、$(x,y)$ について $C^m$、ノルムの評価も従う。最後に、滑らかな $f$ について $y\mapsto\delta_{y,f(y)}$ は $H^{-M}$ 値の連続写像で、その積分は $f$ である（$\phi$ と対にすると $\int\langle\phi(y),f(y)\rangle\dd v_0=(\phi,f)_0$）。有界作用素 $T$ と点での値をとる写像 $H^M\to(\Lambda\otimes E_0)_x$ は積分と交換するので $(Tf)(x)=\int(T\delta_{y,f(y)})(x)\dd v_0(y)=\int k(x,y)f(y)\dd v_0(y)$。
+\end{proof}
+
+\begin{prop}[熱核]\label{D:prop:kernel}
+\tP\ 許容的な族 $L$ について、$s>0$ の $e^{-sL_p}$ は滑らかな核 $K_s(p;x,y)\in\Lambda T^*_{\beta(p)}B\otimes\Hom(E_y,E_x)$（$x,y\in Z_{\beta(p)}$、Riemann 体積 $\dd v$ についての核）をもち、$K$ は $(s,p,x,y)\in(0,\infty)\times P\times_BZ\times_BZ$ について滑らかである。$\partial_sK_s=-L_xK_s$。$s\mapsto e^{-sL}$ は $(0,\infty)$ 上で $\cL(H^{-M},H^M)$ に値をもつ $C^1$ 写像で、導関数は $-Le^{-sL}$。
+\end{prop}
+\begin{proof}
+局所自明化で考える。補題~\ref{D:lem:duh}(d) により $\partial_p^\gamma e^{-sL}$ は $H^{-M}\to H^{M}$ で有界である。$s$ について：滑らかな $g$ について命題~\ref{D:prop:heat}(b)(d) から $(e^{-hL}-1)g=-\int_0^he^{-\sigma L}Lg\,\dd\sigma$ で、両辺は $g\in H^{k+2}$ について連続なのでそこでも成り立ち、$\|(e^{-hL}-1)g\|_k\le Ch\|g\|_{k+2}$、さらに $\|h^{-1}(e^{-hL}-1)g+Lg\|_k\le\sup_{\sigma\le h}\|(e^{-\sigma L}-1)Lg\|_k\le Ch\|g\|_{k+4}$。$g=e^{-sL}f$（$\|g\|_{k+4}\le C(s)\|f\|_{-M}$）とすると、$e^{-(s+h)L}-e^{-sL}=(e^{-hL}-1)e^{-sL}$ から $s\mapsto e^{-sL}$ は $\cL(H^{-M},H^M)$ で微分可能で導関数は $-Le^{-sL}$（$h<0$ も $e^{-(s+h)L}$ の一様有界性から同様）、連続性も同じ評価から。$p$ についての導関数も補題~\ref{D:lem:duh}(c)(d) の評価から作用素ノルムで連続である。補題~\ref{D:lem:kernelop} により、核は $(s,p)$ について作用素ノルムで $C^1$、$C^r$ な写像の像として、$C^m(X\times X)$ 値の $C^1$、$C^r$ 写像で、$\partial_s$ の公式も従う。$\partial_s^jK=(-L_x)^jK$ を繰り返して、$K$ はすべての変数について滑らかである。最後に、固定した体積 $\dd v_0$ から $\dd v$ への密度の比を掛けて $\dd v$ についての核にする。
+\end{proof}
+
+\begin{defn}[超トレース]\label{D:def:strker}
+$\cK$ を滑らかな核 $K(x,y)$ の族（$P=B$）とするとき、$\str\cK\in\Om(B)$ を
+\[
+(\str\cK)(b):=\int_{Z_b}\str_EK(x,x)\,\dd v(x)
+\]
+で定める（$\str_E(\omega\otimes A):=\omega\str A$）。命題~\ref{D:prop:kernel} と補題~\ref{D:lem:nablav}(b) の局所自明化での表示から、$\str\cK$ は滑らかな形式である。許容的な超接続 $\bbA$ について
+\[
+\ch(\bbA):=\varphi\,\str e^{-\bbA^2}
+\]
+とおく（$e^{-\bbA^2}$ は命題~\ref{D:prop:heat} の $s=1$）。
+\end{defn}
+
+\begin{lem}[超トレースの性質（無限次元）]\label{D:lem:strker}
+\tP\ $\cK$、$\cK'$ を滑らかな核の族、$A$ を $\Om(B)$ 線形な、$\pi^*\Lambda T^*B$ に係数をもつ各ファイバーの微分作用素の族とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\cK\cK'$、$A\cK$、$\cK A$ は滑らかな核の族で、$\str[\cK,\cK']=0$、$\str[A,\cK]=0$。
+\item $X\in\Gamma(TB)$ について $[\nabla^u_X,\cK]$ は滑らかな核の族で、核は $\nabla_{(X^H,X^H)}K(x,y)+\frac12(k_X(x)+k_X(y))K(x,y)$。ここで $\nabla_{(X^H,X^H)}$ は $Z\times_BZ$ 上の束 $\Hom(E_y,E_x)$ の誘導接続による $(X^H(x),X^H(y))$ 方向の微分（$\Lambda$ の係数は局所座標の $\dd y^I$ について微分する）、$k_X:=k(X)$。
+\item $\str[\nabla^{\cE,u},\cK]=\dd\str\cK$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 核の公式 $\int K(x,z)K'(z,y)\dd v(z)$、$A_xK(x,y)$、$A^{\mathrm t}_yK(x,y)$（$A^{\mathrm t}$ は $\dd v$ についての形式的な転置）から滑らかな核の族である。超トレースの等式は局所自明化で各 $b$ ごとに示せばよい。$\Lambda$ の因子は補題~\ref{D:lem:strfd}(a) と同じ符号の計算で処理できるので、$K$、$K'$、$A$ が $\End E$ の斉次な成分だけをもつとしてよい。$\str[\cK,\cK']=0$ は Fubini の定理と $\str(ab)=(-1)^{|a||b|}\str(ba)$ による。$\str[A,\cK]$：$K(x,y)$ を $Z_b\times Z_b$ 上で $u(x)\otimes v(y)^*$ の形の有限和で $C^{k}$ 位相で近似できる（座標近傍の上で多重 Fourier 級数で近似し、1 の分割でつなぐ）。両辺は $K$ の $C^{k}$ ノルム（$k$ は $A$ の階数）について連続なので、$K=u\otimes v^*$ のときに示せばよい。このとき $A\cK$ の核は $Au\otimes v^*$、$\cK A$ の核は $u\otimes(A^*v)^*$（$A^*$ は $L^2$ 形式的随伴）で、$\str$ は $\pm(\varepsilon Au,v)$ と $\pm(\varepsilon u,A^*v)$ になり、符号の規則で打ち消し合う（$\varepsilon$ は次数作用素で、$A$ の偶奇に応じて $\varepsilon A=\pm A\varepsilon$）。
+
+(b) $(\nabla^u_X\cK\sigma)(x)=\nabla_{X^H}\int_{Z_{\pi(x)}}K(x,y)\sigma(y)\dd v(y)+\frac12k_X(x)(\cK\sigma)(x)$。$Z\times_BZ\to Z$（第 1 成分への射影）は $Z\to B$ を引き戻したファイバー束で、ベクトル場 $(X^H,X^H)$ はそのファイバーを写し合う流れをもつ。補題~\ref{D:lem:nablav}(b) の証明をこの束で（$E_x$ 値の関数について、$\nabla^E$ の平行移動で比べて）くり返すと
+\[
+\nabla_{X^H}\int K(x,y)\sigma(y)\dd v(y)=\int\bigl(\nabla_{(X^H,X^H)}(K(x,y)\sigma(y))+k_X(y)K(x,y)\sigma(y)\bigr)\dd v(y).
+\]
+$\nabla_{(X^H,X^H)}(K\sigma)=(\nabla_{(X^H,X^H)}K)\sigma+K\nabla_{X^H}\sigma$ と $\nabla^u_X\sigma=\nabla_{X^H}\sigma+\frac12k_X\sigma$ から主張の核を得る。
+
+(c) 局所座標で $\cK=\sum_I\dd y^I\cK_I$ と書くと、超交換子の符号の計算（$\cK_If^\alpha=(-1)^{|\cK_I|}f^\alpha\cK_I$）から $[\nabla^{\cE,u},\dd y^I\cK_I]=\sum_\alpha f^\alpha\dd y^I[\nabla^u_\alpha,\cK_I]$。(b) の核の対角での超トレースを積分すると、補題~\ref{D:lem:nablav}(b) を $h=\str K_I(x,x)$ に使って（$\str$ は $\nabla$ について平行）
+\[
+\int\str\bigl(\nabla_{(f^H_\alpha,f^H_\alpha)}K_I+k_\alpha K_I\bigr)(x,x)\dd v=\int\bigl(f^H_\alpha\str K_I(x,x)+k_\alpha\str K_I(x,x)\bigr)\dd v=f_\alpha\str\cK_I .
+\]
+よって $\str[\nabla^{\cE,u},\cK]=\sum f^\alpha\wedge\dd y^I\,f_\alpha(\str\cK_I)=\dd\str\cK$。
+\end{proof}
+
+\paragraph{$t\to0$ の漸近展開。}§7 で使うため、$L=\bbB^2$（$P=B$）の熱核の $t\to0$ の漸近展開を、第1巻 §5 の構成を各ファイバーで行って求める。定理~\ref{D:thm:lich} により $L_b=\hnabla^*\hnabla+\frac r4+\bbF$ は $Z_b$ 上の束 $\Lambda T^*_bB\otimes E|_{Z_b}$ の「一般化 Laplacian」の形をしている。ただし $\hnabla$ は計量と両立せず、$\bbF$ は自己随伴でない。第1巻 §5 のうち補題 5.8〜5.12、命題 5.13、補題 5.15〜5.17 は、接続の計量との両立も $F$ の自己随伴性も使わない（補題 5.11 の積の公式は $\nabla^*\nabla$ の定義の式だけから従い、命題 5.13 は動径方向の平行移動による常微分方程式の解の構成である）。$Z$ はコンパクトなので、すべてのファイバーで正規座標が使える $\epsilon>0$ がとれる。$\chi$ を $Z\times_BZ$ 上の滑らかな関数で、$d(x,y)<\epsilon/2$ で 1、$d(x,y)\ge\epsilon$ で 0 となるもの（$d$ はファイバーの距離）、$q_t(x,y):=(4\pi t)^{-l}e^{-d(x,y)^2/4t}$ とし、$\Phi_i(x,y)$（$d(x,y)<\epsilon$）を各ファイバーで $L_b$ について指数定理1 命題 5.13 で作った係数とする。
+
+\begin{thm}[族の熱核の漸近展開]\label{D:thm:famasym}
+\tP\ $K_t$ を $e^{-tL}$（$L=\bbB^2$）の核とする。$\Phi_i$ は $\{(x,y)\in Z\times_BZ:d(x,y)<\epsilon\}$ 上で滑らかで、整数 $N,m,r\ge0$ について、局所自明化で $p=b$ についての $r$ 階までの微分 $\partial_b^\gamma$ を含めて
+\[
+\Bigl\|\partial_b^\gamma\Bigl(K_t-\chi q_t\sum_{i=0}^Nt^i\Phi_i\Bigr)\Bigr\|_{C^m}\le C\,t^{N+1-(n+m)/2}\qquad(0<t\le1).
+\]
+とくに $K_t(x,x)=(4\pi t)^{-l}\sum_{i\le N}t^ia_i(x)+O(t^{N+1-l})$（$a_i(x):=\Phi_i(x,x)$、$x$ について一様、$b$ 微分つき）。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：係数。}指数定理1 命題 5.13 の $\Phi_i$ は、正規座標 $w$ と、$L_b$ の接続 $\hnabla$ の動径方向の平行移動 $\tau$（§7.2 の $\hat\tau$）で $\Psi_i=\mu^{1/2}\tau^{-1}\Phi_i$ と書いたとき $\Psi_0=1$、$\Psi_i(w)=-\int_0^1\sigma^{i-1}(\tilde L\Psi_{i-1})(\sigma w)\dd\sigma$ で与えられる（$\tilde L:=\mu^{1/2}\tau^{-1}L\tau\mu^{-1/2}$）。指数写像、$\mu$、$\tau$ は常微分方程式の解としてパラメータ $b$ と $(y,w)$ について滑らかで（指数定理1 補題 5.8・5.9。係数が $b$ に滑らかに依存する常微分方程式の解の滑らかさ）、$L$ の係数も $b$ について滑らかなので、帰納的に $\Phi_i$ は $(x,y)$ について滑らかである。
+
+\emph{第 2 段：パラメトリクスの誤差。}$k^N_t:=\chi q_t\sum_{i\le N}t^i\Phi_i$、$r^N_t:=(\partial_t+L_x)k^N_t$ とおく。指数定理1 (19) と補題 5.16 により $|\partial^{\alpha}_{x,y}r^N_t|\le Ct^{N-(n+|\alpha|)/2}$。$b$ 微分を含めても同じ評価が成り立つ：$\rho:=d^2$ は各 $b$ で対角線上 0 で 1 階微分も 0 なので、$\partial_b^{\gamma}\rho$ も同じ性質をもち、$|\partial_b^\gamma\rho|\le C\rho$。よって $\partial_b^\gamma e^{-\rho/4t}$ は $(\rho/t)^je^{-\rho/4t}\le C_je^{-\rho/8t}$ の形の項の和で抑えられ、指数定理1 補題 5.15 の証明（$e^{-\rho/4t}$ を $e^{-\rho/8t}$ に替えるだけ）がそのまま使える。
+
+\emph{第 3 段：Duhamel の公式。}$K^N_t$、$R^N_t$ を核 $k^N_t$、$r^N_t$ の作用素とする。滑らかな $f$ について $w(s):=e^{-(t-s)L}K^N_sf$（$0<s\le t$）は、命題~\ref{D:prop:heat}(b) と積の微分により $w'(s)=e^{-(t-s)L}R^N_sf$。$s\to0$ で $K^N_sf\to f$（$L^2$ で。指数定理1 補題 5.17(c)）と $e^{-\tau L}$ の一様有界性・強連続性から $w(s)\to e^{-tL}f$。よって
+\[
+K^N_t-e^{-tL}=\int_0^te^{-(t-s)L}R^N_s\,\dd s .
+\]
+$M>\frac n2+m+1$ とすると、核 $r^N_s$ の作用素は $H^{-M-4r}\to H^{M+4r}$ でノルム $C\|r^N_s\|_{C^{M+4r}}$ 以下（補題~\ref{D:lem:kernelop} の前の注意）、その $b$ 微分も同様で、補題~\ref{D:lem:duh}(c) と合わせて、$|\gamma|\le r$ について
+\[
+\Bigl\|\partial_b^\gamma\bigl(e^{-(t-s)L}R^N_s\bigr)\Bigr\|_{H^{-M}\to H^M}\le Cs^{N-(n+2M+8r)/2}.
+\]
+$N$ を大きくとれば $s$ について可積分で、右辺の作用素の積分の $\partial_b^\gamma$ は $H^{-M}\to H^M$ のノルムで $Ct^{N+1-(n+2M+8r)/2}$ 以下、補題~\ref{D:lem:kernelop} によりその核の $C^m$ ノルムも同様である。
+
+\emph{第 4 段：まとめ。}与えられた $N$ について $N':=N+M+4r+m+n$ として第 3 段を $N'$ で使い、$K_t-k^N_t=(k^{N'}_t-k^N_t)-(k^{N'}_t-K_t)$ と分ける。第 1 項は $\chi q_t\sum_{N<i\le N'}t^i\Phi_i$ で、$b$ 微分を含めて指数定理1 補題 5.15 により $C^m$ ノルムが $Ct^{N+1-(n+m)/2}$ 以下。第 2 項は第 3 段により $Ct^{N'+1-(n+2M+8r)/2}\le Ct^{N+1}$ 以下。対角線上の形は $q_t(x,x)=(4\pi t)^{-l}$ と $\chi=1$ による。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{閉性と超越公式}\label{D:ss:transg}
+
+\begin{prop}[無限次元の閉性]\label{D:prop:admclosed}
+\tP\ $\bbA$ を許容的な超接続、$L:=\bbA^2$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $s>0$ について $[\bbA,e^{-sL}]=0$（$\Om(B;\cE)$ の上の作用素として）。
+\item $\ch(\bbA)$ は $B$ 上の閉形式である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\bbA=\nabla^{\cE,u}+\bbA'$、$\bbA':=aD+\bbA_0+\bbA_s$ と分ける。$\bbA'$ は $\Om(B)$ 線形で、補題~\ref{D:lem:duh}(b) により $[\bbA',e^{-sL}]=-\int_0^se^{-(s-\sigma)L}[\bbA',L]e^{-\sigma L}\dd\sigma$。$\nabla^{\cE,u}$ について：$B$ の局所座標と局所自明化 $\pi^{-1}(U)\cong U\times X$、$E\cong\pr^*E_0$ で、$f^H_\alpha=\partial_\alpha+v_\alpha$（$\partial_\alpha$ は $U$ 方向の座標微分、$v_\alpha$ は縦のベクトル場）と書くと、$\nabla^u_\alpha=\partial_\alpha+Q_\alpha$ で、$Q_\alpha$ は各ファイバーの 1 階の微分作用素である。滑らかな $\sigma$ について、補題~\ref{D:lem:duh}(c) により $\partial_\alpha(e^{-sL}\sigma)=(\partial_\alpha e^{-sL})\sigma+e^{-sL}\partial_\alpha\sigma$ なので
+\[
+\begin{split}[\nabla^u_\alpha,e^{-sL}]&=\partial_\alpha e^{-sL}+[Q_\alpha,e^{-sL}]=-\int_0^se^{-(s-\sigma)L}\bigl(\partial_\alpha L+[Q_\alpha,L]\bigr)e^{-\sigma L}\dd\sigma\\&=-\int_0^se^{-(s-\sigma)L}[\nabla^u_\alpha,L]e^{-\sigma L}\dd\sigma .\end{split}
+\]
+$e^{-sL}$ は偶で $f^\alpha$ と可換なので $[\nabla^{\cE,u},e^{-sL}]=\sum f^\alpha[\nabla^u_\alpha,e^{-sL}]$、同様に $[\nabla^{\cE,u},L]=\sum f^\alpha[\nabla^u_\alpha,L]$。足し合わせて
+\[
+[\bbA,e^{-sL}]=-\int_0^se^{-(s-\sigma)L}[\bbA,L]e^{-\sigma L}\dd\sigma=0
+\]
+（$[\bbA,L]=[\bbA,\bbA^2]=0$）。
+
+(b) 補題~\ref{D:lem:strker}(c)(a) と (a) により $\dd\str e^{-L}=\str[\nabla^{\cE,u},e^{-L}]=\str[\bbA,e^{-L}]-\str[\bbA',e^{-L}]=0$（$\bbA'$ は微分作用素と滑らかな核の作用素の和）。$\varphi$ は偶数次の形式の閉性を保つ。
+\end{proof}
+
+\begin{thm}[超越公式]\label{D:thm:transg}
+\tP\ (a) $\bbA_r$（$r\in I$）を許容的な超接続の滑らかな族（$a(r)$、$\bbA_0$、$\bbA_s$ の係数と核が $r$ について滑らか）とし、$\dot\bbA_r:=\frac{d}{dr}\bbA_r$ とおくと
+\[
+\frac{d}{dr}\ch(\bbA_r)=-\dd\,\varphi\str\bigl(\dot\bbA_re^{-\bbA_r^2}\bigr).
+\]
+(b) とくに $t>0$ について
+\[
+\tilde\eta_t:=\varphi\,\str\Bigl(\frac{d\bbB_t}{dt}e^{-\bbB_t^2}\Bigr),\qquad\frac{d\bbB_t}{dt}=\frac1{2\sqrt t}\Bigl(D+\frac{c(T)}{4t}\Bigr)
+\]
+は $B$ 上の奇数次の滑らかな形式で、$\frac{d}{dt}\ch(\bbB_t)=-\dd\tilde\eta_t$。したがって $0<t_1<t_2$ について $\ch(\bbB_{t_2})-\ch(\bbB_{t_1})=-\dd\int_{t_1}^{t_2}\tilde\eta_t\dd t$ で、$\ch(\bbB_t)$ の de Rham 類は $t$ によらない。
+\end{thm}
+\begin{proof}
+(a) $L_r:=\bbA_r^2$ は $P=B\times I$ 上の許容的な族である。補題~\ref{D:lem:duh}(c) を $r$ 方向に使うと $\partial_re^{-L}=-\int_0^1e^{-(1-\sigma)L}(\partial_rL)e^{-\sigma L}\dd\sigma$。各 $\sigma\in[0,1]$ で $\sigma$ と $1-\sigma$ の一方は $\frac12$ 以上なので、補題~\ref{D:lem:duh}(c) と命題~\ref{D:prop:heat}(a) により被積分関数は $\cL(H^{-M},H^M)$ で一様に有界かつ強連続で（$\sigma\to0,1$ でも熱作用素は強連続）、積分は強収束し、そのノルムは被積分関数のノルムの上限以下である。補題~\ref{D:lem:kernelop} により核の対角での値も積分と交換するので、命題~\ref{D:prop:kernel} の核の $r$ についての滑らかさと合わせて
+\[
+\partial_r\str e^{-L_r}=-\int_0^1\str\bigl(e^{-(1-\sigma)L}[\bbA,\dot\bbA]e^{-\sigma L}\bigr)\dd\sigma
+\]
+（$\partial_rL=\dot\bbA\bbA+\bbA\dot\bbA=[\bbA,\dot\bbA]$。これは $\Om(B)$ 線形な 2 階以下の微分作用素と滑らかな核の作用素の和）。$0<\sigma<1$ では $[\bbA,\dot\bbA]e^{-\sigma L}$ は滑らかな核の族なので、補題~\ref{D:lem:strker}(a) と半群の性質から被積分関数は $\str([\bbA,\dot\bbA]e^{-L})$ に等しい。命題~\ref{D:prop:admclosed}(a) と Leibniz 則から $[\bbA,\dot\bbA]e^{-L}=[\bbA,\dot\bbA e^{-L}]$ で、$\bbA=\nabla^{\cE,u}+\bbA'$ と補題~\ref{D:lem:strker}(c)(a) により $\str[\bbA,\dot\bbA e^{-L}]=\dd\str(\dot\bbA e^{-L})$。$\varphi$ を施すと、奇数次の形式の上で $\varphi\dd=\dd\varphi$ なので主張を得る。
+
+(b) $\bbB_t$（$t\in(0,\infty)$）は許容的な超接続の滑らかな族である。
+\end{proof}
+
+\begin{rem}[再スケーリングと熱核]\label{D:rem:resc}
+補題~\ref{D:lem:resc}(b) により $\bbB_t^2=t\,\delta_t\bbB^2\delta_t^{-1}$。$\delta_t\,e^{-t\bbB^2}\delta_t^{-1}$ は $\bbB_t^2$ の熱方程式の解なので、命題~\ref{D:prop:heat}(c) により $e^{-\bbB_t^2}=\delta_te^{-t\bbB^2}\delta_t^{-1}$、とくに
+\[
+\str e^{-\bbB_t^2}=\delta_t\,\str e^{-t\bbB^2},\qquad\str e^{-\bbB_t^2}(b)=\int_{Z_b}\delta_t\str_EK_t(x,x)\,\dd v(x)
+\]
+（$K_t$ は $e^{-t\bbB^2}$ の核）。$t\to0$ の解析は、定理~\ref{D:thm:famasym} の展開に $\delta_t$ を施したものの極限である。$\delta_t$ は $\Lambda^j$ 成分を $t^{-j/2}$ 倍するので、展開の各項の $\Lambda$ の次数と $t$ の冪を同時に数える必要があり、それが §7 の Getzler の再スケーリングである。
+\end{rem}
+
+\subsection*{§6 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\varphi$ は偶数次の形式の上では $\dd$ と可換で\emph{ない}（$f\in\Om^0$ なら $\varphi\dd f=(2\pi i)^{-1}\dd f$）。奇数次の形式の上でだけ $\varphi\dd=\dd\varphi$ なので、超越形式は $\varphi$ を $\str$ の外側に掛けた $\tilde\eta_t=\varphi\str(\dot\bbB_te^{-\bbB_t^2})$ の形で定義する（定理~\ref{D:thm:transg}）。問~\ref{pr:D_phi}。
+\item 符号の規約：$f^\alpha$ は $c(v)$ とも $D$ とも反可換で、$\nabla^u_\alpha$ とは可換である。$[D,\nabla^{\cE,u}]$ は反交換子で、$\Om(B)$ 線形になる（$D\nabla+\nabla D$ の $\dd$ の項が打ち消し合う）。$\bbB^2$ を展開するときにこの符号を落とすと、定理~\ref{D:thm:lich} の 1 階の項が合わなくなる。
+\item $\nabla^u=\nabla^E_{X^H}+\frac12k(X)$ の $\frac12k$ は、ファイバーの体積が水平方向に変わる分の補正である（補題~\ref{D:lem:nablav}(b)）。これがないと $\nabla^{\cE,u}$ は $L^2$ 内積を保たず、$\str[\nabla^{\cE,u},\cK]=\dd\str\cK$（補題~\ref{D:lem:strker}(c)）も成り立たない。
+\item $\bbB_t$ は $\sqrt t\,\bbB$ では\emph{ない}。$\sqrt tD$、$\nabla^{\cE,u}$、$c(T)/4\sqrt t$ の 3 つの項の $t$ の冪が違い、$\bbB_t=\sqrt t\,\delta_t\bbB\delta_t^{-1}$（補題~\ref{D:lem:resc}(b)）と底空間の形式の再スケーリング込みで $\bbB$ と結びつく。$\ch(\bbB_t)$ の各次数の成分が $t\to0$ で発散しないのは、この $\delta_t$ のおかげである（§7）。
+\item $\bbB^2=\hnabla^*\hnabla+\frac r4+\bbF$ の $\hnabla$ は計量と両立せず、$\bbB^2$ は自己随伴でない。第1巻 §5 の熱核の構成のうち自己随伴性を使う部分（固有展開）は使えないので、熱作用素は $D^2$ の熱作用素からの Volterra 級数で作った（命題~\ref{D:prop:heat}）。級数が有限和なのは $N$ が $\Lambda T^*B$ の次数を上げるからで、収束の問題はない。
+\item $\str e^{-\bbB_t^2}$ は $B$ 上の\emph{形式}で、0 次の成分だけが第1巻の $\str e^{-tD_b^2}=\ind D_b^+$ である。正の次数の成分が $\Ker D_b$ の束の曲率の情報をもつ。
+\end{itemize}
+
+\subsection*{§6 の問題}
+\begin{probl}{基本}{D_phi}
+定義~\ref{D:def:phi} の $\varphi$ について次を示せ。
+(a) 偶数次の形式 $\omega$、$\eta$ について $\varphi(\omega\wedge\eta)=\varphi\omega\wedge\varphi\eta$。奇数次の形式 $\omega$ について $\varphi\dd\omega=\dd\varphi\omega$。偶数次では後者が一般には成り立たない例を挙げよ。
+(b) $E$、$E'$ の超接続 $\bbA$、$\bbA'$ について $\bbA\oplus\bbA'$ は $E\oplus E'$ の超接続で、$\ch(\bbA\oplus\bbA')=\ch(\bbA)+\ch(\bbA')$。
+(c) $E$ の次数を入れ替えた束 $\Pi E$（$(\Pi E)^\pm:=E^\mp$）について、同じ作用素 $\bbA$ は $\Pi E$ の超接続でもあり、$\ch_{\Pi E}(\bbA)=-\ch_E(\bbA)$。
+\end{probl}
+
+\begin{probl}{★基本}{D_inv}
+例~\ref{D:ex:fd} の設定で $B$ はコンパクト、$\nabla$ は $E^\pm$ を保つ Hermite 接続、$V$ は $E$ の奇な自己随伴な自己準同型、$\bbA_t:=\nabla+\sqrt tV$ とする。
+(a) $V$ がいたるところ可逆なら、定数 $c>0$、$C$ があって、$t\ge1$ で各点のノルムについて $\|\ch(\bbA_t)\|\le Ct^{q/2}e^{-ct}$（$q=\dim B$）。これと定理~\ref{D:thm:qclosed} から $\ch E^+=\ch E^-\in H^{\mathrm{ev}}(B;\C)$ を導け。
+(b) $E=E_0\oplus E_1$（どちらも $\Z/2$ 次数つき）、$\nabla=\nabla_0\oplus\nabla_1$、$V=0\oplus V_1$ で $V_1$ がいたるところ可逆なら、$t\to\infty$ で $\ch(\bbA_t)\to\ch(\nabla_0)$（$B$ 上一様）を示せ。
+\hint{(a) 補題~\ref{D:lem:duhfd} をくり返し使って $e^{-\bbA_t^2}$ を $e^{-\sigma tV^2}$ と $N:=\sqrt t[\nabla,V]+\nabla^2$ の有限個の反復積分で書く。}
+\end{probl}
+
+\begin{probl}{標準}{D_bott}
+$B=\C$（座標 $z=x+iy$）、$E=\C^{1|1}$（$E^+=\C e_+$、$E^-=\C e_-$）、$\nabla=\dd$、$V:=\begin{pmatrix}0&\bar z\\ z&0\end{pmatrix}$（$Ve_+=ze_-$、$Ve_-=\bar ze_+$）、$\bbA_t:=\dd+\sqrt tV$ とする。
+(a) $\ch(\bbA_t)=-\dfrac t\pi\,e^{-t|z|^2}\dd x\wedge\dd y$ を示せ。
+(b) $\int_\C\ch(\bbA_t)=-1$ を確かめ、指数定理2 例 7.16 の $\int_\C\ch\beta=-1$（$\beta=[\C,\C,z]$）と比べよ。
+(c) $\tilde\eta_t:=\varphi\str\bigl(\frac{d\bbA_t}{dt}e^{-\bbA_t^2}\bigr)=\dfrac1{2\pi}e^{-t|z|^2}(x\,\dd y-y\,\dd x)$ を示し、$\frac{d}{dt}\ch(\bbA_t)=-\dd\tilde\eta_t$（定理~\ref{D:thm:qclosed}(b)）を直接確かめよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Bismut の局所族指数定理}\label{D:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 底空間の形式と Clifford 代数を合わせた代数 $\Lambda T^*_bB\hat\otimes\Cl(T_yZ_b)$ に全次数のフィルトレーションを入れると、第1巻 §6 の Getzler の機構がそのまま族に延びる（§7.1・§7.2）。放射状ゲージは $\hnabla$ の平行移動でとる。
+\item $t\to0$ で $\ch(\bbB_t)$ は $\int_{Z/B}\Ahat(T_vZ,\nabla^v)\ch(E/S;\nabla^v,\nabla^E)$ に $C^r$ で収束し、超越形式 $\tilde\eta_t$ は有界である（定理~\ref{D:thm:tzero}、命題~\ref{D:prop:etazero}）。とくに $\ch(\bbB_t)$ の類は $\ch\Ind D^+$ である（系~\ref{D:cor:class}）。
+\item $\dim\Ker D_b$ が一定なら、$t\to\infty$ で $\ch(\bbB_t)$ は $\ch(\Ker D,\nabla^{\Ker})$ に収束し、$\tilde\eta_t=O(t^{-3/2})$（定理~\ref{D:thm:tinf}）。両端をつなぐと形式の等式としての局所族指数定理を得る（系~\ref{D:cor:local}）。
+\end{enumerate}
+\end{goalbox}
+
+§6.2 の設定（$B$ は閉多様体、$q=\dim B$、ファイバーは $n=2l$ 次元）を続けて使う。$\Ahat(T_vZ,\nabla^v)$ は指数定理1 定義 2.9 の形式（$T_vZ$ と計量接続 $\nabla^v$ から作る）、$\ch(E/S;\nabla^v,\nabla^E)$ は定義~\ref{C:def:relch} の形式で、どちらも $Z$ 上の偶数次の形式である。
+
+\begin{rem}[底空間について局所的であること]\label{D:rem:local}
+§6.2〜§6.5 と以下の §7.1〜§7.3 の構成と評価は、$B$ の座標球の上の局所自明化で行い、定数は $B$ のコンパクト集合 $K$ の上の点についてとっている。$B$ のコンパクト性を使ったのは、$B$ を有限個の座標球で覆うことと、すべてのファイバーで正規座標が使える $\epsilon>0$ をとることだけで、どちらも $B$ のコンパクト集合の上なら成り立つ。したがって、$B$ がコンパクトでない多様体で $\pi$ がコンパクトなファイバーをもつファイバー束のときも、§6.2〜§7.3 の結果は「$B$ のコンパクト集合の上で一様な評価」として成り立つ。命題~\ref{D:prop:etazero} でこれを $B\times\R_{>0}$ の上で使う。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{族の Getzler フィルトレーション}\label{D:ss:filt}
+
+この小節は 1 点の線形代数である。$b\in B$、$y\in Z_b$ を止め、$V:=T_yZ_b$（$=T_vZ$ の $y$ でのファイバー）、$e_1,\dots,e_n$ をその正の向きの正規直交基底、$e^1,\dots,e^n$ を双対基底とする。$B$ の局所座標の $f^\alpha=\dd y^\alpha$ を $T^*_bB$ の基底とし、$\Lambda_B:=\Lambda T^*_bB\otimes\C$ とおく。
+
+\paragraph{代数 $\cC$ と記号。}$\cC:=\Lambda_B\hat\otimes\Cl(V)$ を、ベクトル空間としては $\Lambda_B\otimes\Cl(V)$、積を
+\[
+(\omega\otimes a)(\eta\otimes a'):=(-1)^{|a||\eta|}\,\omega\wedge\eta\otimes aa'
+\]
+（$a$、$\eta$ は斉次）で定めた代数とする。$\cB:=\End_{\Cl}(E_y)^{\mathrm{ev}}$ を、$E_y$ の偶な自己準同型で Clifford 作用と可換なものの全体とする。$\cB$ の元は $\Lambda_B\hat\otimes\End(E_y)$ の中で $f^\alpha$ とも $c(v)$ とも可換なので、
+\[
+\cC\otimes\cB\longrightarrow\Lambda_B\hat\otimes\End(E_y),\qquad(\omega\otimes a)\otimes\beta\longmapsto\omega\otimes c(a)\beta
+\]
+は代数の準同型で、指数定理1 §6.3 の同型 $\Cl(V)\otimes\End_{\Cl}(E_y)\cong\End(E_y)$ を制限したものなので単射である。以下この写像で $\cC\otimes\cB$ を $\Lambda_B\hat\otimes\End(E_y)$ の部分代数とみる。
+
+$T_yZ=T_HZ_y\oplus V$ と $\dd\pi:T_HZ_y\cong T_bB$ により $T^*_yZ=T^*_bB\oplus V^*$ とみる。すなわち $f^\alpha$ を $\pi^*\dd y^\alpha$ と、$e^a$ を $T_HZ$ の上で 0 になる余接ベクトルと同一視する。$\Lambda_y:=\Lambda T^*_yZ\otimes\C=\Lambda_B\hat\otimes\Lambda V^*$ とおき、\emph{記号写像}
+\[
+\sigma:\cC\to\Lambda_y,\qquad\sigma(\omega\otimes a):=\omega\wedge\sigma_{\Cl}(a)
+\]
+を定める（$\sigma_{\Cl}$ は指数定理1 §6.2 の記号写像。$\sigma(f^Jc_I)=f^J\wedge e^I$）。$\sigma$ は線形同型である。$\cC_{(k)}:=\sigma^{-1}(\bigoplus_{i\le k}\Lambda^i_y)=\bigoplus_j\Lambda^j_B\otimes\Cl_{(k-j)}$ とおき、$x\in\cC_{(k)}$ について $\gr_k(x):=\sigma(x)_{(k)}\in\Lambda^k_y$（$k$ 次の部分）を $x$ の（全次数 $k$ の）Getzler 記号とよぶ。$\cB$ の係数は掛けるだけとして、$\cC_{(k)}\otimes\cB$、$\gr_k:\cC_{(k)}\otimes\cB\to\Lambda^k_y\otimes\cB$ に延ばす。$\Lambda_y\otimes\cB$ の積は $(\alpha\otimes\beta)(\alpha'\otimes\beta')=\alpha\wedge\alpha'\otimes\beta\beta'$ とする。
+
+$\alpha\in\Lambda_y\otimes\cB$ について、$\Lambda_B\wedge\Lambda^nV^*$ の成分を $\sum_Jf^J\wedge e^1\wedge\dots\wedge e^n\otimes\beta_J$ と書いたとき
+\[
+[\alpha]_{[n]}:=\sum_Jf^J\otimes\beta_J\in\Lambda_B\otimes\cB
+\]
+とおく（指数定理1 §6.3 の $[\,\cdot\,]_{[n]}$ の族版）。
+
+\begin{lem}[族の Getzler フィルトレーション]\label{D:lem:famfilt}
+\tP\ (a) $x\in\cC_{(k)}\otimes\cB$、$x'\in\cC_{(k')}\otimes\cB$ なら $xx'\in\cC_{(k+k')}\otimes\cB$ で、$\gr_{k+k'}(xx')=\gr_k(x)\wedge\gr_{k'}(x')$。
+
+(b) $x=\sum_Jf^J\otimes A_J\in\cC\otimes\cB$（$A_J\in\Cl(V)\otimes\cB$）について、$\str_E(x):=\sum_Jf^J\str_E(A_J)\in\Lambda_B$（定義~\ref{D:def:strker} の規約）とおくと
+\[
+\str_E(x)=(-2i)^l\,\str_{E/S}\bigl([\sigma(x)]_{[n]}\bigr).
+\]
+とくに $x\in\cC_{(k)}\otimes\cB$ なら $\str_E(x)\in\bigoplus_{j\le k-n}\Lambda^j_B$ で、その $\Lambda^{k-n}_B$ 成分は $(-2i)^l\str_{E/S}\bigl([\gr_k(x)]_{[n]}\bigr)$ である。
+
+(c) $x\in\cC\otimes\cB$ が全次数で偶（$x=\sum f^J\otimes A_J$ で $|J|$ と $A_J$ の次数の和が偶数）なら、$\str_E(x)$ は偶数次の形式である。
+\end{lem}
+\begin{proof}
+(a) 双線形性により $x=f^J\otimes c(\alpha)\beta$、$x'=f^K\otimes c(\alpha')\beta'$（$\alpha\in\Lambda^iV^*$、$\alpha'\in\Lambda^{i'}V^*$ は斉次、$|J|+i\le k$、$|K|+i'\le k'$、$\beta,\beta'\in\cB$）の場合に示せばよい。$c(\alpha)$ の次数は $i$ の偶奇なので
+\[
+xx'=(-1)^{i|K|}f^J\wedge f^K\otimes c(\alpha)c(\alpha')\,\beta\beta' .
+\]
+指数定理1 命題 6.5 により $c(\alpha)c(\alpha')\in\Cl_{(i+i')}$ で $\gr_{i+i'}(c(\alpha)c(\alpha'))=\alpha\wedge\alpha'$。よって $xx'\in\Lambda^{|J|+|K|}_B\otimes\Cl_{(i+i')}\otimes\cB\subset\cC_{(k+k')}\otimes\cB$。$|J|+i<k$ なら $\gr_k(x)=0$ で、$xx'$ の記号の全次数は $k+k'$ 未満なので両辺 0（$|K|+i'<k'$ も同様）。$|J|+i=k$、$|K|+i'=k'$ なら左辺は $(-1)^{i|K|}f^J\wedge f^K\wedge\alpha\wedge\alpha'\otimes\beta\beta'=(f^J\wedge\alpha)\wedge(f^K\wedge\alpha')\otimes\beta\beta'$ で右辺に等しい。
+
+(b) $A_J=\sum_Ic_I\beta_{JI}$（$\beta_{JI}\in\cB$）と書くと $\sigma(x)=\sum_{J,I}f^J\wedge e^I\otimes\beta_{JI}$、$[\sigma(x)]_{[n]}=\sum_Jf^J\otimes\beta_{J,[n]}$。指数定理1 命題 6.6 により $\str_E(A_J)=(-2i)^l\str_{E/S}(\beta_{J,[n]})$。$x\in\cC_{(k)}\otimes\cB$ なら $|J|+|I|\le k$ の項しかないので、$I=[n]$ の項は $|J|\le k-n$ で、$|J|=k-n$ の項は $\gr_k(x)$ に現れる項そのものである。
+
+(c) $\str_E(A_J)\ne0$ なら $A_J$ は偶（奇な自己準同型の超トレースは 0）なので $|J|$ は偶数。
+\end{proof}
+
+再スケーリングとの関係を述べておく。$\lambda>0$ について $\Lambda^k_y$ を $\lambda^{-k}$ 倍する写像を $\delta_\lambda$ とすると、$\delta_\lambda$ は $\Lambda_B$ の部分の $\lambda^{-j}$ 倍と Clifford の部分の $\lambda^{-i}$ 倍の積で、前者は $\lambda=\sqrt t$ のとき補題~\ref{D:lem:resc}(b) の $\delta_t$ である。第1巻では Clifford の部分の再スケーリングが熱核の $t$ の冪を打ち消したが（指数定理1 §6.7）、族では $\delta_t$ が底空間の形式の次数の分の $t$ の冪も打ち消す。次の 2 つの小節の結果は、$\Lambda_B$ と $\Lambda V^*$ の区別をせずに、全次数だけを数えればよいことを示している。
+
+\Needspace*{12\baselineskip}
+\subsection{放射状ゲージと熱核の係数の記号}\label{D:ss:gauge}
+
+$b\in B$、$y\in Z_b$ を止める。ファイバー $Z_b$ の $y$ を中心とする正規座標 $w=(w^1,\dots,w^n)$（$x=\exp_yw$、$|w|<\epsilon$）、Euler ベクトル場 $Z=\sum w^k\partial_k$、体積の密度 $\mu$、$e_a$ を動径方向に Levi-Civita 接続で平行移動した正規直交枠 $e_a(w)$ を、指数定理1 §6.4 のとおりに使う。$\tau(y,w):E_y\to E_x$ を $\nabla^E$ の動径方向の平行移動とする。
+
+$\hnabla=\nabla^E+\Theta$（定義~\ref{D:def:Theta}）は $Z_b$ 上の束 $\Lambda_B\otimes E|_{Z_b}$ の接続で、$\Theta(v)$ は全次数が偶なので $f^\alpha$ と可換、したがって $\hnabla$ は $\Lambda_B$ 線形である。$\hat\tau(y,w):\Lambda_B\otimes E_y\to\Lambda_B\otimes E_x$ を $\hnabla$ の動径方向の平行移動とし、$\hat\tau$ で $\Lambda_B\otimes E|_{B(y,\epsilon)}$ を $B(y,\epsilon)\times(\Lambda_B\otimes E_y)$ と自明化する（\emph{$\hnabla$ の放射状ゲージ}）。$\hat\tau$ は $\Lambda_B$ 線形なので、自己準同型 $\Phi$ はこのゲージで $\tilde\Phi:=\hat\tau^{-1}\Phi\hat\tau$、すなわち $\Lambda_B\hat\otimes\End(E_y)$ 値の関数になる。$\hnabla_Z(\hat\tau e)=0$ なので、このゲージで $\hnabla_Z=Z$ で、自己準同型の場 $\Phi$ について $\hat\tau^{-1}[\hnabla_Z,\Phi]\hat\tau=Z\tilde\Phi$。第1巻と違い $\hat\tau$ は $E$ の計量を保たないが、以下では使わない。
+
+\begin{lem}[$\hnabla$ の放射状ゲージ]\label{D:lem:famgauge}
+\tP\ (a) $\hat\tau=\tau g$ と書くと、$g(w)$ は（$\Lambda_B\hat\otimes\End(E_y)$ の中で）$\cC$ に値をとる滑らかな可逆な関数で、$g(0)=1$。
+
+(b) $\beta$ が $\End_{\Cl}(E)$ の偶な切断なら、$\hat\tau^{-1}\beta\hat\tau=\tau^{-1}\beta\tau$ で、これは $\cB$ に値をとる。
+
+(c) $\tilde c_a(w):=\hat\tau^{-1}c(e_a(w))\hat\tau=c_a+\sum_\alpha\gamma_{a\alpha}(w)f^\alpha$。ここで $c_a:=c(e_a)$、$\gamma_{a\alpha}$ は $\gamma_{a\alpha}(0)=0$ をみたす滑らかなスカラー関数である。とくに $\tilde c_a(w)\in\cC_{(1)}$、$\gr_1(\tilde c_a(w))=e^a+\sum_\alpha\gamma_{a\alpha}(w)f^\alpha$、$\gr_1(\tilde c_a(0))=e^a$。
+\end{lem}
+\begin{proof}
+まず $v$、$u$ を縦のベクトルとすると、$\Theta(v)$ の $T$ の項はスカラーと $f^\alpha f^\beta$ の積で中心的なので
+\begin{equation}
+[\Theta(v),c(u)]=\frac14\sum_\alpha\bigl(f^\alpha c(S_\alpha v)c(u)-c(u)f^\alpha c(S_\alpha v)\bigr)=\frac14\sum_\alpha f^\alpha\{c(S_\alpha v),c(u)\}=-\frac12\sum_\alpha\langle S_\alpha v,u\rangle f^\alpha\label{D:eq:Thetac}
+\end{equation}
+（$c(u)f^\alpha=-f^\alpha c(u)$）。
+
+(a) 指数定理1 補題 6.8(a) により $\tau^{-1}c(e_a(w))\tau=c_a$。$\nabla^E$ の放射状ゲージで $\nabla^E_Z=Z$ なので、$g=\tau^{-1}\hat\tau$ は $Zg+\theta g=0$、$g(0)=1$ をみたす。ここで
+\[
+\theta(w):=\tau^{-1}\Theta(Z)\tau=\frac14\sum_{\alpha,a}\langle S_\alpha Z,e_a(w)\rangle f^\alpha c_a+\frac18\sum_{\alpha,\beta}\langle T_{\alpha\beta},Z\rangle f^\alpha f^\beta
+\]
+は係数が滑らかなスカラー関数の $\cC$ 値関数で、$Z$ について線形なので $\theta(sw)=s\,\theta_1(s,w)$（$\theta_1$ は $(s,w)$ について滑らかな $\cC$ 値関数）と書ける。$h(s):=g(sw)$ は $h'(s)=-\theta_1(s,w)h(s)$、$h(0)=1$ をみたすので、有限次元の代数 $\cC$ の中の線形常微分方程式の解として $\cC$ に値をとり、$w$ について滑らかで可逆（逆は $h'=h\theta_1$ の解）である。
+
+(b) $\beta$ は $c(e_a(w))$ と可換で次数を保ち、$\tau$ も次数を保つので、$\tau^{-1}\beta\tau$ は $c_a$ と可換な偶な自己準同型、すなわち $\cB$ に値をとる。$g^{\pm1}$ は $\cC$ に値をとり $\cB$ と可換なので $\hat\tau^{-1}\beta\hat\tau=g^{-1}(\tau^{-1}\beta\tau)g=\tau^{-1}\beta\tau$。
+
+(c) $e_a(w)$ は動径方向に平行なので $[\nabla^E_Z,c(e_a)]=c(\nabla_Ze_a)=0$ で、\eqref{D:eq:Thetac} から
+\[
+Z\tilde c_a=\hat\tau^{-1}[\hnabla_Z,c(e_a)]\hat\tau=\hat\tau^{-1}[\Theta(Z),c(e_a)]\hat\tau=-\frac12\sum_\alpha\langle S_\alpha Z,e_a(w)\rangle f^\alpha
+\]
+（右辺はスカラーと $f^\alpha$ の積なので $\hat\tau$ で変わらない）。$s\in(0,1]$ について $\frac{d}{ds}\tilde c_a(sw)=s^{-1}(Z\tilde c_a)(sw)$ で、右辺は $s$ を約して $(s,w)$ について滑らかなので、$0$ から $1$ まで積分して $\gamma_{a\alpha}(w):=-\frac12\int_0^1\langle S_\alpha(\sum_kw^k\partial_k)|_{sw},e_a(sw)\rangle\dd s$ を得る。$\gr_1$ は定義から。
+\end{proof}
+
+$\nabla^E$ の放射状ゲージ（第1巻と同じ）をとると、$\Theta$ の項が Clifford 次数 1 と $\Lambda^1_B$ の積なので、接続形式の次数が上がって次数の計算が合わない。$\hnabla$ の放射状ゲージでは、その代わりに $\tilde c_a$ が $f^\alpha$ の項を含むが、それは全次数 1 のままである。
+
+\paragraph{曲率。}縦のベクトル $u$、$v$ について、$\hnabla$ のファイバー方向の曲率を $\hat F(u,v):=[\hnabla_u,\hnabla_v]-\hnabla_{[u,v]}$（$u$、$v$ を縦のベクトル場に延ばす）とする。$x\in Z$ と縦のベクトル $u,v\in T_xZ_b$ について、$T_xZ$ 上の 2 形式
+\[
+\mathbf\Omega_{uv}(X,Y):=\langle R^v(X,Y)v,u\rangle\qquad(X,Y\in T_xZ)
+\]
+を定める（$R^v$ は $\nabla^v$ の曲率。$\mathbf\Omega_{uv}=-\mathbf\Omega_{vu}$）。$\mathbf\Omega_{ab}:=\mathbf\Omega_{e_ae_b}$ は、縦縦の成分が第1巻 §6.4 の $\Omega_{ab}$ と同じ形で、さらに $e^a\wedge f^\alpha$、$f^\alpha\wedge f^\beta$ の成分をもつ。$\mathbf q:\Lambda^2T^*_xZ\to\Lambda_B\hat\otimes\Cl(T_xZ_b)$ を $e^a\wedge e^b\mapsto c_ac_b$（$a\ne b$）、$f^\alpha\wedge e^a\mapsto f^\alpha c_a$、$f^\alpha\wedge f^\beta\mapsto f^\alpha f^\beta$ で定まる線形写像とする（$\sigma\circ\mathbf q=\id$）。
+
+\begin{lem}[$\hnabla$ の曲率]\label{D:lem:famcurv}
+\tP\ 縦のベクトル $u$、$v$ について
+\[
+\hat F(u,v)=-\frac12\,\mathbf q(\mathbf\Omega_{uv})+F^{E/S}(u,v).
+\]
+\end{lem}
+\begin{proof}
+$\hnabla=\nabla^E+\Theta$ と $\Theta$ が偶であることから
+\[
+\hat F(u,v)=R^E(u,v)+(\nabla_u\Theta)(v)-(\nabla_v\Theta)(u)+[\Theta(u),\Theta(v)],\qquad(\nabla_u\Theta)(v):=[\nabla^E_u,\Theta(v)]-\Theta(\nabla^v_uv).
+\]
+$R^E=\rho(R^v)+F^{E/S}$ なので、$\rho(R^v(u,v))$、$(\nabla_u\Theta)(v)-(\nabla_v\Theta)(u)$ の $S$ の項と $T$ の項、$[\Theta(u),\Theta(v)]$ が、それぞれ $-\frac12\mathbf q(\mathbf\Omega_{uv})$ の縦縦、縦横、横横の成分に等しいことを示せばよい。
+
+\emph{縦縦の成分。}$\mathbf\Omega_{uv}$ の縦縦の成分は $\frac12\sum_{a,b}\langle R^v(e_a,e_b)v,u\rangle e^a\wedge e^b$ で、曲率の組の対称性（指数定理1 補題 3.14(d)）により $\langle R^v(e_a,e_b)v,u\rangle=\langle R^v(u,v)e_b,e_a\rangle$。よって
+\[
+-\tfrac12\mathbf q(\cdot)=-\tfrac14\textstyle\sum_{a,b}\langle R^v(u,v)e_b,e_a\rangle c_ac_b=\tfrac14\sum_{a,b}\langle R^v(u,v)e_a,e_b\rangle c_ac_b=\rho(R^v(u,v))
+\]
+（指数定理1 命題 3.11。$a=b$ の項は $R^v(u,v)$ の歪対称性で 0）。
+
+\emph{縦横の成分。}$\mathbf\Omega_{uv}$ の $f^\alpha\wedge e^a$ の係数は $\langle R^v(f^H_\alpha,e_a)v,u\rangle$ で、(R1)（補題~\ref{D:lem:Rmix}）により $\langle R^v(f_\alpha^H,e_a)v,u\rangle=-\frac12(\langle(\nabla_uS_\alpha)v,e_a\rangle-\langle(\nabla_vS_\alpha)u,e_a\rangle)$。よって
+\[
+-\tfrac12\mathbf q(\cdot)=\tfrac14\textstyle\sum_\alpha f^\alpha c\bigl((\nabla_uS_\alpha)v-(\nabla_vS_\alpha)u\bigr).
+\]
+一方 $\nabla^E$ は Clifford 接続でファイバー方向には $f^\alpha$ を定数として微分するので $(\nabla_u\Theta)(v)=\frac14\sum f^\alpha c((\nabla_uS_\alpha)v)+\frac18\sum\langle\nabla_uT_{\alpha\beta},v\rangle f^\alpha f^\beta$ で、その $S$ の項の反対称化が上式である。
+
+\emph{横横の成分。}$\mathbf\Omega_{uv}$ の横横の成分は $\frac12\sum\langle R^v(f^H_\alpha,f^H_\beta)v,u\rangle f^\alpha\wedge f^\beta$ で、(R2) により
+\[
+-\tfrac12\mathbf q(\cdot)=-\tfrac18\textstyle\sum\bigl(\langle\nabla_vT_{\alpha\beta},u\rangle-\langle\nabla_uT_{\alpha\beta},v\rangle\bigr)f^\alpha f^\beta+\tfrac1{16}\sum\langle[S_\alpha,S_\beta]v,u\rangle f^\alpha f^\beta .
+\]
+第 1 項は $(\nabla_u\Theta)(v)-(\nabla_v\Theta)(u)$ の $T$ の項である。$[\Theta(u),\Theta(v)]$ は、中心的な $T$ の項を除いて $\frac1{16}\sum_{\alpha,\beta}[f^\alpha c(S_\alpha u),f^\beta c(S_\beta v)]$ で、$f^\alpha c(X)f^\beta c(Y)=-f^\alpha f^\beta c(X)c(Y)$、$f^\beta c(Y)f^\alpha c(X)=f^\alpha f^\beta c(Y)c(X)$ から $[f^\alpha c(X),f^\beta c(Y)]=-f^\alpha f^\beta\{c(X),c(Y)\}=2\langle X,Y\rangle f^\alpha f^\beta$。よって
+\[
+\begin{split}[\Theta(u),\Theta(v)]&=\tfrac18\textstyle\sum\langle S_\alpha u,S_\beta v\rangle f^\alpha f^\beta\\&=\tfrac1{16}\textstyle\sum\bigl(\langle S_\beta S_\alpha u,v\rangle-\langle S_\alpha S_\beta u,v\rangle\bigr)f^\alpha f^\beta=\tfrac1{16}\textstyle\sum\langle[S_\alpha,S_\beta]v,u\rangle f^\alpha f^\beta\end{split}
+\]
+（$f^\alpha f^\beta$ の反対称性で反対称化し、$[S_\alpha,S_\beta]$ の歪対称性を使った）で、第 2 項に等しい。
+\end{proof}
+
+\paragraph{形式的べき級数と Getzler 次数。}$\mathcal S$ を $\cC\otimes\cB$ に係数をもつ $w$ の形式的べき級数 $\sum_\alpha w^\alpha x_\alpha$ の全体とし、
+\[
+\mathcal S_p:=\Bigl\{\sum_\alpha w^\alpha x_\alpha:x_\alpha\in\cC_{(p+|\alpha|)}\otimes\cB\Bigr\},\qquad\gr_p\Bigl(\sum w^\alpha x_\alpha\Bigr):=\sum_\alpha w^\alpha\gr_{p+|\alpha|}(x_\alpha)\in(\Lambda_y\otimes\cB)[w]
+\]
+とおく（指数定理1 定義 6.9 の $\Cl(V)$ を $\cC$ に、Clifford 次数を全次数に替えたもの）。指数定理1 補題 6.10 とその証明は、命題 6.5 を補題~\ref{D:lem:famfilt}(a) に替えてそのまま成り立つ（他の部分は係数ごとの操作である）。作用素の Getzler 次数とその記号も第1巻 §6.5 のとおりに定め、同じ合成と和の規則が成り立つ。
+
+$x\in Z_b$ の近くで $\cC_{(p)}\otimes\cB$ に値をとる滑らかな関数 $\phi(w)$ の Taylor 級数 $\hat\phi$ は、各係数が $\cC_{(p)}\otimes\cB\subset\cC_{(p+|\alpha|)}\otimes\cB$ に入るので $\mathcal S_p$ に入り、$|\alpha|\ge1$ の係数の $\gr_{p+|\alpha|}$ は 0 なので $\gr_p(\hat\phi)=\gr_p(\phi(0))$（定数）である。
+
+\begin{prop}[$\bbB^2$ の Getzler 記号]\label{D:prop:famsymb}
+\tP\ $L:=\bbB^2$ を $Z_b$ 上の作用素とし、$\tilde L:=\mu^{1/2}\hat\tau^{-1}L\hat\tau\mu^{-1/2}$ を（係数を Taylor 級数に置き換えて）$\mathcal S$ の上の作用素とみる。$\tilde L$ は Getzler 次数 2 以下で、
+\[
+\gr(\tilde L)=K:=-\sum_{k=1}^n\Bigl(\partial_k+\frac14\sum_{l=1}^n\mathbf\Omega_{kl}w^l\Bigr)^2+\mathbf F_y .
+\]
+ここで $\mathbf\Omega_{kl}=\mathbf\Omega_{e_ke_l}(y)\in\Lambda^2_y$、$\mathbf F_y\in\Lambda^2_y\otimes\cB$ は $F^{E/S}$ の $y$ での値を $T_yZ$ 全体の 2 形式とみたもの（$\cB$ 値は補題~\ref{D:lem:famgauge}(b)）である。
+\end{prop}
+\begin{proof}
+ゲージで $\hnabla_{\partial_k}$ を $\partial_k+\hat A_k$ と書く。$\hat A_Z=\sum w^k\hat A_k=0$ で、$\hat F_{jk}:=\hat\tau^{-1}\hat F(\partial_j,\partial_k)\hat\tau=\partial_j\hat A_k-\partial_k\hat A_j+[\hat A_j,\hat A_k]$。指数定理1 補題 6.7（代数に値をとる 1 形式についての主張で、そのまま使える）により $(Z+1)\hat A_k=\sum_jw^j\hat F_{jk}$。
+
+\emph{$\hat F_{jk}$ の次数。}補題~\ref{D:lem:famcurv} により $\hat F(\partial_j,\partial_k)$ は、点 $x$ の枠 $e_a(w)$ についての $c(e_a)c(e_b)$、$f^\alpha c(e_a)$、$f^\alpha f^\beta$ のスカラー係数の 1 次結合と、$F^{E/S}(\partial_j,\partial_k)$ の和である。ゲージで前者は $\tilde c_a\tilde c_b$、$f^\alpha\tilde c_a$、$f^\alpha f^\beta$ の 1 次結合になり、補題~\ref{D:lem:famgauge}(c) と補題~\ref{D:lem:famfilt}(a) により $\cC_{(2)}$ に入る。後者は補題~\ref{D:lem:famgauge}(b) により $\cB$ に値をとる。よって $\hat F_{jk}(w)\in\cC_{(2)}\otimes\cB$ がすべての $w$ で成り立ち、上の注意により $\hat F_{jk}\in\mathcal S_2$、$\gr_2(\hat F_{jk})=\gr_2(\hat F_{jk}(0))=-\frac12\mathbf\Omega_{jk}$（$w=0$ で $\partial_j=e_j$、$\tilde c_a=c_a$、$\sigma\circ\mathbf q=\id$）。
+
+\emph{$\hat A_k$ の次数。}$\sum_jw^j\hat F_{jk}\in\mathcal S_1$ で記号は $-\frac12\sum_jw^j\mathbf\Omega_{jk}$。指数定理1 補題 6.10(e) により $\hat A_k=(Z+1)^{-1}\sum_jw^j\hat F_{jk}\in\mathcal S_1$ で、記号は（$w$ について 1 次なので $(Z+1)^{-1}$ は $\frac12$ 倍）
+\[
+\gr_1(\hat A_k)=-\frac14\sum_jw^j\mathbf\Omega_{jk}=\frac14\sum_l\mathbf\Omega_{kl}w^l .
+\]
+したがって $\hnabla_{\partial_k}$ は Getzler 次数 1 以下で、記号は $\partial_k+\frac14\sum_l\mathbf\Omega_{kl}w^l$。
+
+\emph{残りの項。}定理~\ref{D:thm:lich} により $L=\hnabla^*\hnabla+\frac r4+\bbF$。$\hnabla^*\hnabla$ はテンソル的な 2 階の共変微分 $\hnabla^2_{X,Y}=\hnabla_X\hnabla_Y-\hnabla_{\nabla_XY}$ の計量によるトレースの $-1$ 倍なので、座標で $-g^{jk}(\hnabla_j\hnabla_k-\Gamma^l{}_{jk}\hnabla_l)$。指数定理1 命題 6.11 の証明と同じく、$g^{jk}-\delta^{jk}$ と $\Gamma^l{}_{jk}$ の項は次数 1 以下で、2 階の部分の記号は $-\sum_k(\partial_k+\frac14\sum_l\mathbf\Omega_{kl}w^l)^2$。$\frac r4$ と $\mu^{\pm1/2}$ はスカラーで次数 0 以下、$\mu^{\pm1/2}$ の記号は 1。$\bbF$ はゲージで
+\[
+\sum_{a<b}\tilde c_a\tilde c_bF_{ab}(w)+\sum_{a,\alpha}\tilde c_af^\alpha F_{a\alpha}(w)+\frac12\sum_{\alpha,\beta}f^\alpha f^\beta F_{\alpha\beta}(w)
+\]
+（$F_{ab}(w):=\hat\tau^{-1}F^{E/S}(e_a(w),e_b(w))\hat\tau$ などは補題~\ref{D:lem:famgauge}(b) により $\cB$ 値）で、各項は $\cC_{(2)}\otimes\cB$ に値をとるので $\mathcal S_2$ に入り、記号は $w=0$ での値の $\gr_2$、すなわち $\sum_{a<b}e^a\wedge e^bF^{E/S}_{ab}+\sum e^a\wedge f^\alpha F^{E/S}_{a\alpha}+\frac12\sum f^\alpha\wedge f^\beta F^{E/S}_{\alpha\beta}=\mathbf F_y$ である（$e_a$、$f^H_\alpha$ が $T_yZ$ の基底で、$e^a$、$f^\alpha$ がその双対基底）。合成と和の規則でまとめると主張を得る。
+\end{proof}
+
+\begin{thm}[熱核の係数の記号]\label{D:thm:famcoef}
+\tP\ $\Phi_i$ を定理~\ref{D:thm:famasym} の係数、$\Psi_i(w):=\mu^{1/2}\hat\tau^{-1}\Phi_i(\exp_yw,y)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\hat\Psi_i\in\mathcal S_{2i}$ で、$\eta_i:=\gr_{2i}(\hat\Psi_i)\in(\Lambda_y\otimes\cB)[w]$ は $\eta_0=1$、$(Z+i)\eta_i=-K\eta_{i-1}$ をみたす。
+\item $a_i(y):=\Phi_i(y,y)$ は $\cC_{(2i)}\otimes\cB$ に入り、$\gr_{2i}(a_i(y))=\eta_i(0)\in\Lambda^{2i}_y\otimes\cB$。
+\item $u>0$ の多項式として
+\[
+\sum_iu^i\eta_i(0)=\det{}^{1/2}\Bigl(\frac{u\mathbf\Omega/2}{\sinh(u\mathbf\Omega/2)}\Bigr)\exp(-u\mathbf F_y)
+\]
+（$\mathbf\Omega=(\mathbf\Omega_{kl})$ は成分が $\Lambda^2_y$ の歪対称行列。$\det^{1/2}$ は指数定理1 §6.6 の意味）。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+定理~\ref{D:thm:famasym} の証明の第 1 段のとおり、$\Psi_i$ は $\Psi_0=1$、$(Z+i)\Psi_i=-\tilde L\Psi_{i-1}$ をみたす（指数定理1 命題 5.13 は $\hnabla$ の平行移動 $\hat\tau$ で作られている）。
+
+(a)(b) 指数定理1 定理 6.13(a)(b) の証明を、命題 6.11 を命題~\ref{D:prop:famsymb} に替えてくり返す。$a_i(y)=\Psi_i(0)$ は $\hat\Psi_i$ の定数項なので (b) を得る。
+
+(c) 指数定理1 定理 6.14 とその証明は、可換な代数 $A:=\Lambda^{\mathrm{ev}}_y$（正の次数の部分は冪零）を成分とする $n$ 次の歪対称行列 $\Omega$ と $F\in\Lambda^2_y\otimes\cB$ について、そのまま成り立つ（行列のサイズ $n$ は $\tr1=n$ と $q_u=(4\pi u)^{-l}e^{-|w|^2/4u}$ にだけ現れる）。$\Lambda^{\mathrm{ev}}_y\otimes1$ の元は $\Lambda_y\otimes\cB$ のすべての元と可換で、$\sum_kw^k\cdot\frac14\sum_l\mathbf\Omega_{kl}w^l=0$、$\sum_k\partial_k(\frac14\sum_l\mathbf\Omega_{kl}w^l)=0$ は $\mathbf\Omega$ の歪対称性から従う。よって定理 6.14(c) と (a) の漸化式の解の一意性（定理 6.13(b)）から主張を得る。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{$t\to0$ の極限}\label{D:ss:tzero}
+
+$B$ 上の形式 $\omega$ の $C^r$ ノルム $\|\omega\|_{C^r}$ を、$B$ を覆う有限個の座標球（の少し小さいコンパクトな部分）の上で、$\dd y^I$ についての係数の $r$ 階までの偏導関数の上限の和で定める。
+
+\begin{thm}[$t\to0$ の極限]\label{D:thm:tzero}
+\tP\ 各 $r\ge0$ について定数 $C$ があって、$0<t\le1$ で
+\[
+\Bigl\|\ch(\bbB_t)-\int_{Z/B}\Ahat(T_vZ,\nabla^v)\,\ch(E/S;\nabla^v,\nabla^E)\Bigr\|_{C^r}\le C\,t .
+\]
+\end{thm}
+\begin{proof}
+\emph{第 1 段：対角の展開。}注意~\ref{D:rem:resc} により
+\[
+\str e^{-\bbB_t^2}(b)=\int_{Z_b}\delta_t\,\str_EK_t(x,x)\,\dd v(x).
+\]
+$N:=l+q$ として定理~\ref{D:thm:famasym} を使うと、$K_t(x,x)=(4\pi t)^{-l}\sum_{i\le N}t^ia_i(x)+\rho_t(x)$ で、剰余 $\rho_t$ は局所自明化で $b$ についての $r$ 階までの導関数を含めて $O(t^{N+1-l})$（$x$ について一様）。$\delta_t$ は $\Lambda^j_B$ を $t^{-j/2}$ 倍するので $\delta_t\rho_t=O(t^{N+1-l-q/2})=O(t)$。
+
+\emph{第 2 段：各項の $t$ の冪。}$a_i(x)$ は全次数が偶（$\bbB^2$ が偶なので、漸化式から $\Psi_i$ も偶）で、定理~\ref{D:thm:famcoef}(b) により $\cC_{(2i)}\otimes\cB$ に入る（$y$ を $x$ に読み替える）。補題~\ref{D:lem:famfilt}(b)(c) により $\str_Ea_i(x)$ は次数 $2i-n=2(i-l)$ 以下の偶数次の形式で、$\Lambda^{2(i-l)}_B$ 成分は $(-2i)^l\str_{E/S}[\eta_i(0)]_{[n]}$（$\eta_i(0)$ は点 $x$ で作ったもの）。$\Lambda^{2j}_B$ 成分（$j\le i-l$）について
+\[
+\delta_t\,(4\pi t)^{-l}t^i\bigl(\str_Ea_i(x)\bigr)_{(2j)}=(4\pi)^{-l}t^{\,i-l-j}\bigl(\str_Ea_i(x)\bigr)_{(2j)}
+\]
+で、$t$ の冪は 0 以上の整数である。冪が 0 になるのは $j=i-l$ のときだけなので
+\[
+\delta_t\str_EK_t(x,x)=(4\pi)^{-l}(-2i)^l\sum_{i}\str_{E/S}\bigl[\eta_i(0)\bigr]_{[n]}+O(t)
+\]
+（$\eta_i(0)\in\Lambda^{2i}_y\otimes\cB$ なので、$[\eta_i(0)]_{[n]}$ は自動的に $\Lambda^{2(i-l)}_B$ に入る。$i>l+q/2$ では 0）。$a_i(x)$ は $Z$ 上の滑らかな切断なので、$O(t)$ は $x$ について一様で、局所自明化で $b$ についての導関数を含めて成り立つ。ファイバーにそった積分は、局所自明化で固定した $X$ 上の積分に滑らかな密度を掛けたものなので、$\str e^{-\bbB_t^2}$ の $C^r$ ノルムでの評価になる。
+
+\emph{第 3 段：正規化。}$\varphi$ は $\Lambda^{2j}_B$ を $(2\pi i)^{-j}$ 倍する。$\kappa:=-\frac{i}{2\pi}$ とおくと $(4\pi)^{-1}(-2i)=\kappa$、$(2\pi i)^{-1}=\kappa$ なので、$\Lambda^{2j}_B$ 成分（全次数 $2i=2(l+j)$）の係数は $(4\pi)^{-l}(-2i)^l(2\pi i)^{-j}=\kappa^{l+j}=\kappa^i$。指数定理1 補題 6.17 の $\theta_\kappa$（$\Lambda^{2k}_y\otimes\cB$ の上で $\kappa^k$ 倍。代数の準同型で $\str_{E/S}$ と可換）を使うと、定理~\ref{D:thm:famcoef}(c)（$u=1$）により
+\[
+\varphi\,\delta_t\str_EK_t(x,x)=\str_{E/S}\Bigl[\theta_\kappa\Bigl(\det{}^{1/2}\frac{\mathbf\Omega/2}{\sinh(\mathbf\Omega/2)}\,e^{-\mathbf F_x}\Bigr)\Bigr]_{[n]}+O(t).
+\]
+指数定理1 補題 6.17 の後の注意と補題 6.18（$T_vZ$ と計量接続 $\nabla^v$ に使う。証明は指数定理1 定義 2.9 を書き直すだけである）により、$\theta_\kappa$ の中は $\det^{1/2}\frac{X/2}{\sinh(X/2)}\exp(\frac{i}{2\pi}\mathbf F_x)$（$X=\frac{i}{2\pi}\mathbf\Omega=-\kappa\mathbf\Omega$）で、$\str_{E/S}$ を施すと $\Ahat(T_vZ,\nabla^v)_x\wedge\ch(E/S;\nabla^v,\nabla^E)_x$（定義~\ref{C:def:relch}）である。ここで $\Lambda T^*_xZ$ を §7.1 のとおり $\Lambda_B\hat\otimes\Lambda(T_xZ_b)^*$ とみている。
+
+\emph{第 4 段：ファイバー積分。}$Z$ 上の形式 $\omega$ の $x$ での値を $\omega_x\in\Lambda_x$ とすると
+\[
+\int_{Z_b}[\omega_x]_{[n]}\,\dd v(x)=\Bigl(\int_{Z/B}\omega\Bigr)(b).
+\]
+実際、$\omega$ の $\pi^*f^J\wedge\omega_v$ 型の成分（$\omega_v$ は $T_HZ$ を代入すると 0 になる縦の $n$ 形式、$|J|=k$）について、定義~\ref{C:def:fibint} の持ち上げ $\tilde v_i$ を水平にとると、$(\pi^*f^J\wedge a\,\omega_v)(\tilde v_1,\dots,\tilde v_k,w_1,\dots,w_n)=f^J(v_1,\dots,v_k)\,a\,\omega_v(w_1,\dots,w_n)$（$w_j$ は縦。$\pi^*f^J$ は縦のベクトルで 0、$\omega_v$ は水平なベクトルで 0 なので、交代和の他の項は消える）。他の型の成分は縦の次数が $n$ 未満で、両辺に寄与しない。$\omega_v|_{Z_b}=\dd v$ は向きを保つ。第 2・第 3 段と合わせて主張を得る。
+\end{proof}
+
+$B$ が 1 点なら、これは指数定理1 定理 6.1(c) を積分したものである。第 2 段で、底空間の形式の次数 $2j$ が $t^{-j}$ を生み、それが Clifford 次数の不足の分の $t^{i-l}$ と打ち消し合うことが、族の再スケーリングの要点である。
+
+\begin{prop}[$\tilde\eta_t$ の $t\to0$ での有界性]\label{D:prop:etazero}
+\tP\ 各 $r\ge0$ について $\|\tilde\eta_t\|_{C^r}\le C$（$0<t\le1$）。
+\end{prop}
+\begin{proof}
+\emph{第 1 段：計量を動かす族。}$\tilde B:=B\times\R_{>0}$（座標 $(b,u)$）、$\tilde Z:=Z\times\R_{>0}\to\tilde B$ とし、縦の計量を $\tilde g^v:=g^v/u$、水平分布を $T_H\tilde Z:=T_HZ\oplus\R\partial_u$、Clifford 加群を $E$ の引き戻しに $\tilde c(v):=u^{-1/2}c(v)$ で作用させたもの、接続を $\nabla^E$ の引き戻し $\tilde\nabla^E$（$\tilde\nabla^E_{\partial_u}=\partial_u$）とする。$\tilde c(v)^2=-|v|^2/u=-\tilde g^v(v,v)$ である。定義~\ref{D:def:ST}・\ref{D:def:nablav} を $\tilde Z$ について計算する。$X\in TB$ について、$L_{X^H}(g^v/u)=u^{-1}L_{X^H}g^v$ から $\tilde S_X=S_X$、$\tilde\nabla^v_{X^H}=\nabla^v_{X^H}$。$\partial_u$ については（$u$ によらない縦のベクトル場 $a$、$a'$ で）$\tilde g^v(\tilde S_{\partial_u}a,a')=\partial_u(g^v(a,a')/u)=-u^{-1}\tilde g^v(a,a')$ なので $\tilde S_{\partial_u}=-u^{-1}$、$\tilde k(\partial_u)=-\frac n{2u}$、$\tilde\nabla^v_{\partial_u}a=-\frac1{2u}a$。ファイバー方向の Levi-Civita 接続は計量の定数倍で変わらない。$\tilde T(X,Y)=T(X,Y)$、$\tilde T(\partial_u,X)=-P^v[\partial_u,X^H]=0$。$\tilde\nabla^E$ は Hermite で、$\tilde\nabla^v$ に関する Clifford 接続である：$TZ$ の方向では $\nabla^E$ がそうであることと $u$ が定数であることから、$\partial_u$ の方向では
+\[
+[\partial_u,\tilde c(a)]=\partial_u(u^{-1/2})c(a)=-\tfrac1{2u}\tilde c(a)=\tilde c(\tilde\nabla^v_{\partial_u}a).
+\]
+よって $\tilde Z\to\tilde B$ は §6.2 の設定をみたす（$\tilde B$ はコンパクトでないが、注意~\ref{D:rem:local} により §6.2〜§7.3 の結果は $\tilde B$ のコンパクト集合の上で成り立つ）。
+
+\emph{第 2 段：Bismut 超接続。}$\tilde g^v$ の正規直交枠は $\sqrt u\,e_a$ なので $\tilde D=\sum_ac(e_a)\sqrt u\nabla^E_{e_a}=\sqrt uD$、$\tilde c(\tilde T)=u^{-1/2}c(T)$、$\tilde\nabla^{\cE,u}=\nabla^{\cE,u}+\dd u\,(\partial_u-\frac n{4u})$。したがって $\tilde Z$ の Bismut 超接続の再スケーリングは
+\[
+\tilde\bbB_t=\bbB_{tu}+\dd u\Bigl(\partial_u-\frac n{4u}\Bigr)=u^{n/4}\bigl(\bbB_{tu}+\dd u\,\partial_u\bigr)u^{-n/4}
+\]
+（$\bbB_{tu}$ は各 $(b,u)$ で $\bbB_{tu}$ として作用する）。$\dd u$ は奇な作用素と反可換、$\partial_u$ と可換で、$(\dd u\,\partial_u)^2=\dd u\wedge\dd u\,\partial_u^2=0$ なので
+\[
+\bigl(\bbB_{tu}+\dd u\,\partial_u\bigr)^2=\bbB_{tu}^2+\dd u\,[\partial_u,\bbB_{tu}]=\bbB_{tu}^2+t\,\dd u\,\dot\bbB_{tu},\qquad\dot\bbB_s:=\frac{d\bbB_s}{ds}.
+\]
+
+\emph{第 3 段：$\dd u$ 成分。}$L:=\bbB_{tu}^2$、$L':=L+t\,\dd u\,\dot\bbB_{tu}$ は $\tilde B$ 上の許容的な族である。補題~\ref{D:lem:duh}(a) と、$\dd u\wedge\dd u=0$ から $e^{-(1-\sigma)L'}\dd u=e^{-(1-\sigma)L}\dd u$（同じ補題で差は $\dd u$ を因子にもつ）であることにより
+\[
+e^{-L'}=e^{-L}-t\int_0^1e^{-(1-\sigma)L}\,\dd u\,\dot\bbB_{tu}\,e^{-\sigma L}\dd\sigma .
+\]
+$\dd u$ は偶な作用素と可換なので前に出せて、$\str(\dd u\,X)=\dd u\wedge\str X$。定理~\ref{D:thm:transg}(a) の証明と同じ循環性の議論で $\int_0^1\str(e^{-(1-\sigma)L}\dot\bbB e^{-\sigma L})\dd\sigma=\str(\dot\bbB e^{-L})$。$u^{\pm n/4}$ による共役は対角の核の値を変えない（命題~\ref{D:prop:heat}(c) により $e^{-u^{n/4}L'u^{-n/4}}=u^{n/4}e^{-L'}u^{-n/4}$）。$\tilde B$ の $\varphi$ は $\dd u\wedge\Lambda^{2j-1}T^*B$ を $(2\pi i)^{-j}$ 倍し、これは $B$ の $\varphi$ が $\Lambda^{2j-1}T^*B$ に施す倍率と同じなので
+\[
+\ch(\tilde\bbB_t)(b,u)=\ch(\bbB_{tu})(b)-t\,\dd u\wedge\tilde\eta_{tu}(b).
+\]
+
+\emph{第 4 段：極限。}定理~\ref{D:thm:tzero} を $\tilde Z\to\tilde B$ とコンパクト集合 $B\times[\frac12,2]$ に使う。$\tilde\nabla^v=\pr^*\nabla^v-\frac{\dd u}{2u}\id$（$\pr:\tilde Z\to Z$。縦のベクトル場 $a$ で $\tilde\nabla^v_{\partial_u}a=\partial_ua-\frac1{2u}a$）で、$\frac{\dd u}{2u}$ は閉じたスカラーの 1 形式なので、曲率は $\tilde R^v=\pr^*R^v$（自己準同型に値をとる形式として）。$\Ahat$ は曲率の不変な多項式なので $\Ahat(T_v\tilde Z,\tilde\nabla^v)=\pr^*\Ahat(T_vZ,\nabla^v)$。$\tilde e_a=\sqrt ue_a$ について $\tilde\rho(A)=\frac14\sum\tilde g^v(A\tilde e_a,\tilde e_b)\tilde c(\tilde e_a)\tilde c(\tilde e_b)=\rho(A)$ なので $\tilde F^{E/S}=\pr^*F^{E/S}$、$\ch(\tilde E/S)=\pr^*\ch(E/S)$。ファイバーにそった積分は引き戻しと可換なので、極限の形式は $\pr_B^*\int_{Z/B}\Ahat\ch(E/S)$ で、$\dd u$ 成分をもたない。よって $\ch(\tilde\bbB_t)$ の $\dd u$ 成分 $-t\,\tilde\eta_{tu}$ は $B\times[\frac12,2]$ の上で $C^r$ ノルムが $Ct$ 以下である。$u=1$ とおいて $t\|\tilde\eta_t\|_{C^r}\le Ct$。
+\end{proof}
+
+\begin{cor}[$\ch(\bbB_t)$ の類]\label{D:cor:class}
+\tP\ $\int_0^t\tilde\eta_s\dd s$ はすべての $C^r$ ノルムで収束して $B$ 上の滑らかな奇数次の形式を定め、$t>0$ について
+\[
+\ch(\bbB_t)-\int_{Z/B}\Ahat(T_vZ,\nabla^v)\ch(E/S;\nabla^v,\nabla^E)=-\dd\int_0^t\tilde\eta_s\,\dd s .
+\]
+とくに $\ch(\bbB_t)$ の de Rham 類は $\ch\Ind D^+\in H^{\mathrm{ev}}(B;\C)$ に等しい。
+\end{cor}
+\begin{proof}
+命題~\ref{D:prop:etazero} により積分は $C^{r}$ で絶対収束する。定理~\ref{D:thm:transg}(b) により $\ch(\bbB_t)-\ch(\bbB_\epsilon)=-\dd\int_\epsilon^t\tilde\eta_s\dd s$。$\epsilon\to0$ とすると、左辺は定理~\ref{D:thm:tzero} により、右辺は $\dd:C^{r+1}\to C^r$ の連続性により収束する。最後の主張は系~\ref{C:cor:dirac}（接続 $\nabla^v$、$\nabla^E$ に使う）。
+\end{proof}
+
+これで定理~\ref{A:thm:bismut} の (a)（命題~\ref{D:prop:admclosed}、定理~\ref{D:thm:transg} と系~\ref{D:cor:class}）と (b)（定理~\ref{D:thm:tzero}）が示せた。
+
+\Needspace*{12\baselineskip}
+\subsection{$t\to\infty$ の極限}\label{D:ss:tinf}
+
+この小節では、$\dim\Ker D_b$ が $b$ について局所定数（$B$ の各連結成分で一定）であると仮定する。§6.4 の局所自明化と記号（$U$、$K$、$H^k$、$\|\cdot\|_k$、$(\ ,\ )_p$、$m_p$）を $P=B$、$\beta=\id$、$a=1$ として使い（$1\le t\le q+1$ のような有界な範囲では、$P=B\times(\frac12,q+2)$、$a=\sqrt t$ として命題~\ref{D:prop:kernel} を使えば $\ch(\bbB_t)$、$\tilde\eta_t$ の $C^r$ ノルムは一様に有界である）、$p=b\in K$、$D_p:=D_b$、$H_p:=D_p^2$ と書く。$C$ は $p\in K$ によらない定数である。
+
+\begin{lem}[一様なスペクトルギャップ]\label{D:lem:gap}
+\tP\ $\lambda_0>0$ があって、すべての $b\in B$ について $D_b^2$ の 0 でない固有値は $\lambda_0$ 以上である。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：min-max。}この証明では $\Lambda$ の因子を除いた $L^2(X;E_0)$、$H^k(X;E_0)$ で考える（$D_p$ は $\Lambda$ の各成分を保つ）。$p\in K$ を止める。基礎4 定理 A.13 により $D_p^2$ は $(\ ,\ )_p$ について正規直交な滑らかな固有切断の基底をもち、各固有空間は有限次元である。$D_p$ は各固有空間を保ちその上で対称なので、固有空間の中で $D_p$ を対角化して、$D_p\phi_\nu=\mu_\nu\phi_\nu$（$\mu_\nu\in\R$）となる正規直交基底 $\{\phi_\nu\}$ がとれる。$f\in H^1$ について $(D_pf,\phi_\nu)_p=(f,D_p\phi_\nu)_p=\mu_\nu(f,\phi_\nu)_p$（滑らかな $f$ について成り立ち、両辺は $H^1$ で連続）なので、Parseval の等式により $\|D_pf\|_p^2=\sum_\nu\mu_\nu^2|(f,\phi_\nu)_p|^2$。$\mu_\nu^2$ を重複込みで小さい順に並べたものを $\lambda_1(p)\le\lambda_2(p)\le\cdots$（$D_p^2$ の固有値）とし、$\phi_\nu$ も同じ順に並べると
+\[
+\lambda_j(p)=\min_{W}\max_{f\in W\setminus0}\frac{\|D_pf\|_p^2}{\|f\|_p^2}\qquad(W\subset H^1,\ \dim W=j).
+\]
+実際、$W=\langle\phi_1,\dots,\phi_j\rangle$ で右辺の max は $\lambda_j(p)$。一般の $W$ は $\phi_1,\dots,\phi_{j-1}$ に直交する $f\ne0$ を含み、その $f$ について $\|D_pf\|_p^2=\sum_{\nu\ge j}\mu_\nu^2|(f,\phi_\nu)_p|^2\ge\lambda_j(p)\|f\|_p^2$。
+
+\emph{第 2 段：連続性。}$\delta\in(0,1)$ を与える。$m_{p'}\to m_p$（一様）と、$\|\cdot\|_0$ と $\|\cdot\|_p$ が一様に同値であることから、$p$ の近傍の $p'$ について $(1-\delta)\|f\|_p^2\le\|f\|_{p'}^2\le(1+\delta)\|f\|_p^2$。補題~\ref{D:lem:unif}(a) の証明の $\|(D_{p'}-D_p)f\|_0\le\epsilon(p')\|f\|_1$（$\epsilon(p')\to0$）と補題~\ref{D:lem:unif}(a) から $\|D_{p'}f\|_0\le(1+C\epsilon)\|D_pf\|_0+C\epsilon\|f\|_0$。ノルムを $\|\cdot\|_p$、$\|\cdot\|_{p'}$ に直し、$(x+y)^2\le(1+\delta)x^2+(1+\delta^{-1})y^2$ を使うと、$p'$ が $p$ に十分近ければ、すべての $f\in H^1$ について
+\[
+\|D_{p'}f\|_{p'}^2\le(1+\delta)\|D_pf\|_p^2+\delta\|f\|_p^2 .
+\]
+補題~\ref{D:lem:unif}(a) の定数は $K$ の上で一様なので、$p$ と $p'$ を入れ替えた不等式も同じ近傍で成り立つ。min-max により
+\[
+\lambda_j(p')\le\frac{(1+\delta)\lambda_j(p)+\delta}{1-\delta},\qquad\lambda_j(p)\le\frac{(1+\delta)\lambda_j(p')+\delta}{1-\delta},
+\]
+したがって $\lambda_j$ は連続である。固有値は局所自明化（束の同型による共役）で変わらないので、$\lambda_j(b)$ は $D_b^2$ の固有値として $B$ 上の連続関数である。
+
+\emph{第 3 段。}$k_0(b):=\dim\Ker D_b$ は局所定数なので、$b\mapsto\lambda_{k_0(b)+1}(b)$ は $B$ 上の正の連続関数で、$B$ はコンパクトなので最小値 $\lambda_0>0$ をもつ。
+\end{proof}
+
+\begin{prop}[核の束]\label{D:prop:kerbundle}
+\tP\ $P_b$ を $L^2(Z_b;E)$ の $\Ker D_b$ への直交射影とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $P_b$ は滑らかな核 $P(x,y)$ をもち、$P$ は $Z\times_BZ$ 上で滑らかである。局所自明化で、$p\mapsto P_p$ はすべての $k,k'$ について $\cL(H^k,H^{k'})$ に値をもつ滑らかな写像である。$P_b$ は次数を保つ。
+\item $\Ker D:=\bigcup_b\Ker D_b$ は滑らかな $\Z/2$ 次数つきの Hermite ベクトル束で（計量は $L^2$ 内積）、その滑らかな切断は、$Z$ 上の $E$ の滑らかな切断 $s$ で各ファイバーで $D_bs=0$ をみたすものである。$\Ker D^\pm$ の階数は局所定数である。
+\item $s\in\Gamma(B;\Ker D)$ と $X\in\Gamma(TB)$ について $\nabla^{\Ker}_Xs:=P\nabla^u_Xs$ とおくと、$\nabla^{\Ker}$ は $\Ker D^\pm$ を保つユニタリ接続である。$\Om(B;\Ker D):=\{\sigma\in\Om(B;\cE):P\sigma=\sigma\}$ の上で $\nabla^{\Ker}=P\nabla^{\cE,u}P$、$(\nabla^{\Ker})^2=P\nabla^{\cE,u}P\nabla^{\cE,u}P$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 局所自明化で考える。$A_p:=e^{-H_p}$ とおくと、命題~\ref{D:prop:kernel} の証明により $p\mapsto A_p$ は各 $M$ について $\cL(H^{-M},H^M)$ に値をもつ滑らかな写像である。$A_p$ は $(\ ,\ )_p$ について自己随伴で、第 1 段の基底で $A_p\phi_\nu=e^{-\mu_\nu^2}\phi_\nu$ なので、補題~\ref{D:lem:gap} によりスペクトルは $\{1\}\cup[0,e^{-\lambda_0}]$ に入る。$\Gamma$ を $1$ を中心とする半径 $\varrho:=\frac12(1-e^{-\lambda_0})$ の円とすると、$\zeta\in\Gamma$ について $\zeta-A_p$ は $L^2$ 上可逆で、$(\ ,\ )_p$ についての作用素ノルムは $\mathrm{dist}(\zeta,\{1\}\cup[0,e^{-\lambda_0}])^{-1}\le\varrho^{-1}$。可逆元の逆元をとる写像は滑らかなので、$(p,\zeta)\mapsto(\zeta-A_p)^{-1}\in\cL(H^0)$ は滑らかである。
+\[
+(\zeta-A)^{-1}=\zeta^{-1}+\zeta^{-2}A+\zeta^{-2}A(\zeta-A)^{-1}A
+\]
+（右から $\zeta-A$ を掛けると $1-\zeta^{-2}A^2+\zeta^{-2}A^2$）と、$\oint_\Gamma\zeta^{-1}\dd\zeta=\oint_\Gamma\zeta^{-2}\dd\zeta=0$（$0\notin$ 円の内部）から
+\[
+\frac1{2\pi i}\oint_\Gamma(\zeta-A_p)^{-1}\dd\zeta=\frac1{2\pi i}\oint_\Gamma\zeta^{-2}A_p(\zeta-A_p)^{-1}A_p\,\dd\zeta .
+\]
+左辺は $\phi_\nu$ に $\frac1{2\pi i}\oint(\zeta-e^{-\mu_\nu^2})^{-1}\dd\zeta$ 倍、すなわち $\mu_\nu=0$ なら 1、それ以外は 0 倍で作用するので $P_p$ である（両辺は $L^2$ 上の有界作用素で、基底の上で一致する）。右辺は $A_p\in\cL(H^{-M},H^0)$、$(\zeta-A_p)^{-1}\in\cL(H^0)$、$A_p\in\cL(H^0,H^M)$ の積の積分なので、$p\mapsto P_p\in\cL(H^{-M},H^M)$ は滑らかである。補題~\ref{D:lem:kernelop} により、核はすべての $C^m$ で $p$ について滑らかで、したがって $(p,x,y)$ について滑らかである。$\dd v$ についての核に直せば (a) の前半を得る。$D_b$ は奇なので $\Ker D_b=\Ker D_b^+\oplus\Ker D_b^-$ で、$P_b$ は次数を保つ。
+
+(b) $P^\pm_b:=P_b|_{E^\pm}$ の階数は $\int_{Z_b}\tr P^\pm(x,x)\dd v(x)$ で、これは $b$ について連続な整数値の関数なので局所定数である。$b_0\in B$ と $\Ker D_{b_0}$ の基底 $s_1,\dots,s_k$ をとり、局所自明化で $\sigma_i(p):=P_ps_i$ とおくと、$\sigma_i$ は $p$ について滑らかな $H^M$ 値（すべての $M$）関数、すなわち $\pi^{-1}(U)$ 上の $E$ の滑らかな切断で、$\sigma_i(p)\in\Ker D_p$。Gram 行列 $((\sigma_i(p),\sigma_j(p))_p)$ は連続で $p=b_0$ で正則なので、$b_0$ の近傍で $\sigma_1,\dots,\sigma_k$ は $\Ker D_p$ の基底である（次元は $k$ で一定）。このような局所枠どうしの変換行列は、Gram 行列とその逆で書けるので滑らかである。$D_bs=0$ をみたす滑らかな切断 $s$ は、局所枠で $s=\sum_jc_j\sigma_j$、$(c_j)=G^{-1}((s,\sigma_i)_p)$ と滑らかな係数で書ける。
+
+(c) Leibniz 則は $\nabla^u_X(\phi s)=(X\phi)s+\phi\nabla^u_Xs$ と $Ps=s$ から。ユニタリ性は補題~\ref{D:lem:resc}(a) と $P$ の自己随伴性から：$X(s,s')=(\nabla^u_Xs,s')+(s,\nabla^u_Xs')=(P\nabla^u_Xs,s')+(s,P\nabla^u_Xs')$。$P$ と $\nabla^u$ は次数を保つ。後半は定義の書き直しである（$P$ は $f^\alpha$ と可換）。
+\end{proof}
+
+$\Ker D^\pm$ の滑らかな構造は、系~\ref{A:cor:kercoker} の連続なベクトル束の構造と両立する（局所枠 $\sigma_i$ は $H^s$ 値の連続写像である）。$\ch(\Ker D,\nabla^{\Ker}):=\ch(\nabla^{\Ker})=\ch(\Ker D^+,\nabla^{\Ker})-\ch(\Ker D^-,\nabla^{\Ker})$（命題~\ref{D:prop:phinorm}）とおく。その類は、指数定理2 定義 7.1 の $\ch(\Ker D^+)-\ch(\Ker D^-)$ である。
+
+\paragraph{射影と余りの熱作用素。}$Q_p:=1-P_p$、$\tau>0$ について $R_\tau=R_{\tau,p}:=e^{-\tau H_p}Q_p=e^{-\tau H_p}-P_p$ とおく（$e^{-\tau H}$ は $\Ker D_p$ の上で恒等写像で、$P$ と可換）。$R_\tau R_{\tau'}=R_{\tau+\tau'}$。$\lambda:=\lambda_0/2$ とする。
+
+\begin{lem}[余りの評価]\label{D:lem:Rest}
+\tP\ 整数 $k$、$m\ge0$、$r\ge0$ について、$p\in K$ によらない $C$ があって
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\|R_\tau\|_{H^k\to H^{k+m}}\le C(1+\tau^{-m/2})e^{-\lambda_0\tau}$（$\tau>0$）。
+\item $p$ についての $|\gamma|\le r$ 階の導関数について、$\|\partial^\gamma R_\tau\|_{H^{k+4r}\to H^k}\le Ce^{-\lambda\tau}$（$\tau>0$）。さらに $\tau\ge1$ なら、すべての $k'$ について $\|\partial^\gamma R_\tau\|_{H^k\to H^{k'}}\le Ce^{-\lambda\tau}$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 補題~\ref{D:lem:unif}(b) の証明のとおり、$k\ge0$ では $\|f\|_k$ は $\sum_{i\le k}\|D_p^if\|_p$ と一様に同値である。第 1 段の基底で、$i\ge0$ について
+\[
+\|D_p^iR_\tau f\|_p\le\sup_{\mu\ge\lambda_0}\mu^{i/2}e^{-\tau\mu}\,\|f\|_p .
+\]
+$\tau\ge1$ なら $\mu^{i/2}e^{-\tau\mu}=\mu^{i/2}e^{-\mu/2}e^{-(\tau-\frac12)\mu}\le C_ie^{-(\tau-\frac12)\lambda_0}$、$\tau\le1$ なら $\mu^{i/2}e^{-\tau\mu}\le C_i\tau^{-i/2}$。どちらも $C_i'(1+\tau^{-i/2})e^{-\lambda_0\tau}$ 以下である。$k\ge0$ では $D^i=D^{i_1}D^{i_2}$（$i_1\le m$、$i_2\le k$）と分け、$D^{i_2}$ が滑らかな切断の上で $R_\tau$ と可換であることを使う。$k<0$ と、$k<0<k+m$ の場合は、補題~\ref{D:lem:unif}(b) の証明と同じく、$R_\tau$ の $(\ ,\ )_p$ についての自己随伴性による双対性と $R_\tau=R_{\tau/2}R_{\tau/2}$ で帰着する。
+
+(b) $p\mapsto P_p$ は命題~\ref{D:prop:kerbundle}(a) によりすべての $\cL(H^k,H^{k'})$ で滑らか、$p\mapsto e^{-\tau H_p}$ は補題~\ref{D:lem:duh}(c) により $\cL(H^{k+4r},H^k)$ で $C^r$ で、$0<\tau\le1$ について導関数は一様に有界である。よって $\tau\le1$ では $\|\partial^\gamma R_\tau\|_{H^{k+4r}\to H^k}\le C\le Ce^{\lambda}e^{-\lambda\tau}$。
+
+$\tau\ge1$ とし、$m:=\lfloor\tau\rfloor$、$\theta:=\tau-m+1\in[1,2)$ とおくと $R_\tau=R_1^{m-1}R_\theta$。$R_\theta=e^{-\theta H}-P$ の $p$ についての導関数（0 階を含む）は、補題~\ref{D:lem:duh}(d) と (a) により、$\theta\in[1,2]$ について一様にすべての $H^k\to H^{k'}$ で有界で、$R_1$ も同様である。Leibniz 則により $\partial^\gamma(R_1^{m-1}R_\theta)$ は、$\gamma$ を $m$ 個の因子に配った項の和で、多項係数の和は $m^{|\gamma|}$ である。各項で微分されない $R_1$ は高々 $|\gamma|+1$ 個の連続した組 $R_1^a=R_a$ をなし、(a) により $\|R_a\|_{H^{k'}\to H^{k'}}\le Ce^{-\lambda_0a}$。右端の因子（$R_\theta$ またはその導関数）を $H^k\to H^{k'}$ で、残りを $H^{k'}\to H^{k'}$ で評価すると、微分されない $R_1$ は $m-1-|\gamma|$ 個以上あるので
+\[
+\|\partial^\gamma R_\tau\|_{H^k\to H^{k'}}\le C\,m^{|\gamma|}e^{-\lambda_0(m-1-|\gamma|)}\le C'e^{-\lambda\tau}.
+\]
+\end{proof}
+
+\paragraph{語。}$\bbB_t=\sqrt tD+\nabla+t^{-1/2}\mathcal T$（$\nabla:=\nabla^{\cE,u}$、$\mathcal T:=-\frac14c(T)$）を 2 乗すると
+\[
+\bbB_t^2=tH+N_t,\qquad N_t=\sum_{a=1}^4t^{1-a/2}N_a,
+\]
+\[
+N_1:=[D,\nabla],\quad N_2:=\nabla^2+[D,\mathcal T],\quad N_3:=[\nabla,\mathcal T],\quad N_4:=\mathcal T^2 .
+\]
+$N_a$ は $\Lambda^a$ に係数をもつ各ファイバーの 1 階以下の微分作用素の族で（補題~\ref{D:lem:Asq} の証明）、局所自明化で係数は $p$ について滑らかである。\emph{語}とは、列 $w=(X_0,a_1,X_1,\dots,a_j,X_j)$（$X_i\in\{\mathsf P,\mathsf R\}$、$a_i\in\{1,2,3,4\}$、$0\le j\le q$）のことで、$\tau=(\tau_0,\dots,\tau_j)\in(0,\infty)^{j+1}$ について
+\[
+W_w(\tau):=X_0(\tau_0)N_{a_1}X_1(\tau_1)\cdots N_{a_j}X_j(\tau_j),\qquad\mathsf P(\tau):=P,\quad\mathsf R(\tau):=R_\tau
+\]
+とおく。$I_{\mathsf P}(w)$、$I_{\mathsf R}(w)$ を $X_i=\mathsf P$、$\mathsf R$ となる添字の集合、$p_w:=|I_{\mathsf P}(w)|$、$|a|:=\sum a_i$（$W_w$ が上げる形式の次数）とする。$\phi(\tau):=(1+\tau^{-1/2})e^{-\lambda\tau}$ とおく。$\int_0^\infty\phi=:c_\phi<\infty$、$\int_0^\infty\tau\phi(\tau)\dd\tau<\infty$。
+
+\begin{lem}[語の評価]\label{D:lem:words}
+\tP\ $Y\in\{1,D,\mathcal T\}$、整数 $M\ge0$、$r\ge0$、$|\gamma|\le r$ とする。$p\in K$ によらない $C$ があって
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $p_w\ge1$ なら $\|\partial^\gamma(YW_w(\tau))\|_{H^{-M}\to H^M}\le C\prod_{i\in I_{\mathsf R}(w)}\phi(\tau_i)$。
+\item $p_w=0$ で $\tau_{i_1}\ge1$ なら $\|\partial^\gamma(YW_w(\tau))\|_{H^{-M}\to H^M}\le Ce^{-\lambda\tau_{i_1}}\prod_{i\ne i_1}\phi(\tau_i)$。
+\end{enumerate}
+ここで $\partial^\gamma$ は局所自明化での $p$ についての導関数で、$YW_w(\tau)$ は $p$ について $C^r$（ある $H^{k_1}\to H^{k_2}$ の作用素ノルムで）、その導関数が $H^{-M}\to H^M$ に延びて上の評価をみたす、という意味である。
+\end{lem}
+\begin{proof}
+$YW_w(\tau)$ を組 $G_0:=YX_0(\tau_0)$、$G_i:=N_{a_i}X_i(\tau_i)$（$1\le i\le j$）の積 $G_0G_1\cdots G_j$ とみる。Leibniz 則により、$\partial^\gamma$ は各組の因子に $\gamma$ を配った項の和である（各因子は命題~\ref{D:prop:kerbundle}(a)、補題~\ref{D:lem:duh}(c)、係数の滑らかさにより適当な Sobolev 空間の間で $C^r$）。1 つの項を評価する。$L:=r(4r+2)$ とおく。各組の（配られた導関数のついた）評価は次のとおりである（$s$ は任意の整数）。
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 導関数がつかない $\mathsf R$ の組：$\|N_aR_\tau\|_{H^s\to H^s}$、$\|DR_\tau\|_{H^s\to H^s}\le C(1+\tau^{-1/2})e^{-\lambda_0\tau}$、$\|R_\tau\|$、$\|\mathcal TR_\tau\|_{H^s\to H^s}\le Ce^{-\lambda_0\tau}$（補題~\ref{D:lem:Rest}(a)）。いずれも $C\phi(\tau)$ 以下。
+\item 導関数がつく $\mathsf R$ の組：$\|(\partial^{\gamma'}N_a)(\partial^{\gamma''}R_\tau)\|_{H^{s+4r+1}\to H^s}\le Ce^{-\lambda\tau}\le C\phi(\tau)$（補題~\ref{D:lem:Rest}(b)。$\partial^{\gamma'}N_a$ も 1 階以下の微分作用素）。$Y=D$ の組も同様。
+\item $\mathsf P$ の組：$\partial^{\gamma'}(\cdot)\partial^{\gamma''}P$ はすべての $H^s\to H^{s'}$ で有界。$Y=D$ なら $DP=0$ なので $G_0=0$（導関数 $\partial^{\gamma'}D\cdot\partial^{\gamma''}P$ は残るが、有界である）。
+\end{itemize}
+導関数がつく組は高々 $r$ 個で、Sobolev の指数の損失は合わせて $L$ 以下である。
+
+(a) $X_{i_0}=\mathsf P$ となる $i_0$ を 1 つ選ぶ（\emph{要}の組）。$f\in H^{-M}$ に右から順に作用させる：$G_j,\dots,G_{i_0+1}$ を $H^{s}\to H^{s-(\text{損失})}$ で評価して $H^{-M-L}$ に入り、要の組 $G_{i_0}$ は $H^{-M-L}\to H^{M+L}$ で有界、$G_{i_0-1},\dots,G_0$ を同様に評価して $H^M$ に入る。要以外の $\mathsf P$ の組は有界、$\mathsf R$ の組は $C\phi(\tau_i)$ 以下なので主張を得る。
+
+(b) $X_{i_1}=\mathsf R$、$\tau_{i_1}\ge1$ の組を要にする。補題~\ref{D:lem:Rest}(a)(b) により $\tau\ge1$ の $R_\tau$ とその導関数は $H^{-M-L-1}\to H^{M+L}$ でノルム $Ce^{-\lambda\tau}$ 以下なので、(a) と同じ議論で主張を得る。
+\end{proof}
+
+\begin{thm}[$t\to\infty$ の極限]\label{D:thm:tinf}
+\tP\ $\dim\Ker D_b$ が局所定数なら、各 $r\ge0$ について定数 $C$ があって、$t\ge1$ で
+\[
+\bigl\|\ch(\bbB_t)-\ch(\Ker D,\nabla^{\Ker})\bigr\|_{C^r}\le Ct^{-1},\qquad\|\tilde\eta_t\|_{C^r}\le Ct^{-3/2}.
+\]
+\end{thm}
+\begin{proof}
+局所自明化で $p\in K$ について示せば十分である（$B$ は有限個の $K$ で覆える）。
+
+\emph{第 1 段：語への展開。}命題~\ref{D:prop:heat}（$L=\bbB_t^2=tH+N_t$、$s=1$）により $e^{-\bbB_t^2}=\sum_{j\le q}(-1)^j\int_{\Delta_j}e^{-\sigma_0tH}N_t\cdots N_te^{-\sigma_jtH}\dd\sigma$。$N_t$ を展開し、各 $e^{-\sigma tH}$ を $P+R_{\sigma t}$ と分けると
+\begin{equation}
+e^{-\bbB_t^2}=\sum_w(-1)^j\,t^{\,j-|a|/2}\int_{\Delta_j}W_w(t\sigma)\,\dd\sigma\label{D:eq:wordexp}
+\end{equation}
+（和はすべての語について。$\Delta_j=\{\sigma_i\ge0,\sum\sigma_i=1\}$、$\dd\sigma=\dd\sigma_1\cdots\dd\sigma_j$）。
+
+\emph{第 2 段：積分の評価。}$\Delta_j$ の測度 $\dd\sigma$ は、どの $j$ 個の座標への射影で測っても同じである。$p_w\ge1$ なら、$i_0\in I_{\mathsf P}(w)$ を除いた $j$ 個の座標で測ると、補題~\ref{D:lem:words}(a) により
+\[
+\int_{\Delta_j}\|\partial^\gamma W_w(t\sigma)\|_{H^{-M}\to H^M}\dd\sigma\le C\prod_{i\in I_{\mathsf R}(w)}\int_0^1\phi(t\sigma_i)\dd\sigma_i\le C\Bigl(\frac{c_\phi}t\Bigr)^{|I_{\mathsf R}(w)|}.
+\]
+$p_w=0$ なら、$t\ge j+1$ のとき $\Delta_j$ の各点である $\sigma_{i_1}\ge\frac1{j+1}$ なので、$\Delta_j$ をこの条件で $j+1$ 個に分けて補題~\ref{D:lem:words}(b) を使うと、積分は $Ce^{-\lambda t/(j+1)}$ 以下である。$|I_{\mathsf R}|=j+1-p_w$ なので、$p_w\ge1$ の語の \eqref{D:eq:wordexp} の項は、$p$ についての $r$ 階までの導関数を含めて $H^{-M}\to H^M$ のノルムが
+\[
+C\,t^{\,j-|a|/2-(j+1-p_w)}=C\,t^{\,p_w-1-|a|/2}
+\]
+以下、$p_w=0$ の語の項は $O(t^{q}e^{-\lambda t/(q+1)})$ である。補題~\ref{D:lem:kernelop}（$M>\frac n2+1$）により、核の対角の値の超トレースとその積分 $\str(\cdot)$ も、局所座標の係数の $r$ 階までの導関数を含めて同じ評価をみたす（局所自明化で $\str\cK(b)=\int_X\str k_b(x,x)\,\dd v_0(x)$、$k_b$ は $\dd v_0$ についての核）。同じことが $D$ や $\mathcal T$ を左から掛けた語についても成り立つ（補題~\ref{D:lem:words} の $Y$）。
+
+\emph{第 3 段：次数の数え上げ。}$PN_1P=0$ である：$DP=0$、$PD=0$（$D$ は自己随伴なので $\operatorname{im}D\perp\Ker D$）から $P[D,\nabla]P=PD\nabla P+P\nabla DP=0$。同様に $P[D,\mathcal T]P=0$、したがって $PN_2P=P\nabla^2P$。よって、隣り合う $X_{i-1}=X_i=\mathsf P$ で $a_i=1$ となる語は 0 である。$p_w\ge1$ の 0 でない語を考える。$I_{\mathsf P}(w)$ の連続する 2 つの元の間（\emph{間隔}、$p_w-1$ 個）には $N$ が 1 つ以上あり、1 つだけならそれは $N_1$ でないので、各間隔の $a_i$ の和は 2 以上である。したがって
+\[
+|a|\ge2(p_w-1),
+\]
+等号は (i) $X_0=X_j=\mathsf P$ で、(ii) 各間隔が $\mathsf PN_2\mathsf P$ か $\mathsf PN_1\mathsf RN_1\mathsf P$ のときに限る。このような語を\emph{主要な語}とよぶ。また、各 $N_a$ は $\Lambda^a$ に係数をもち $E$ の上の次数が $a$ の偶奇なので、語の $\Lambda^{|a|}$ の係数は $E$ の上の次数が $|a|$ の偶奇で、$|a|$ が奇数なら $\str W_w=0$。よって主要でない語で $\str$ が 0 でないものは $|a|\ge2p_w$ をみたし、第 2 段によりその寄与は $O(t^{-1})$ である。
+
+\emph{第 4 段：主要な語の和。}$m$ 個の間隔をもつ主要な語を、各間隔の型 $\beta_i\in\{N_2,\ N_1\mathsf RN_1\}$ の列 $\beta=(\beta_1,\dots,\beta_m)$ で表し、$\mathsf R$ の個数を $s$ とする。$j=m+s$、$|a|=2m$ なので係数は $(-1)^{m+s}t^{\,s}$。$\Delta_j$ の点を $\mathsf P$ の変数 $\rho\in\R^{m+1}_{\ge0}$ と $\mathsf R$ の変数 $\sigma'\in\R^s_{\ge0}$ に分けると、被積分関数は $\rho$ によらず、$\sigma'$ を止めたときの $\rho$ の動く単体の体積は $(1-|\sigma'|)^m/m!$（$|\sigma'|:=\sum\sigma'_i$）。$\tau':=t\sigma'$ と変数変換すると $t^s\dd\sigma'=\dd\tau'$ なので、型 $\beta$ の語の項は
+\[
+\frac1{m!}\int_{\tau'\in\R^s_{\ge0},\,|\tau'|\le t}\Bigl(1-\frac{|\tau'|}t\Bigr)^m\,P\,B_1P\,B_2\cdots B_mP\,\dd\tau',
+\]
+\[
+B_i:=\begin{cases}-N_2&(\beta_i=N_2)\\ N_1R_{\tau'_{(i)}}N_1&(\beta_i=N_1\mathsf RN_1)\end{cases}
+\]
+（$\tau'_{(i)}$ は $i$ 番目の間隔の $\mathsf R$ の変数）。$0\le x\le1$ で $0\le1-(1-x)^m\le\min(1,mx)$ なので、これと
+\[
+\frac1{m!}\int_{\R^s_{\ge0}}PB_1P\cdots B_mP\,\dd\tau'=\frac1{m!}P(-\mathcal Y)P(-\mathcal Y)\cdots(-\mathcal Y)P
+\]
+（$\mathcal Y:=N_2-N_1GN_1$、$G:=\int_0^\infty R_\tau\dd\tau$）との差は、補題~\ref{D:lem:words}(a) により（$|\tau'|>t$ の部分では $1\le|\tau'|/t$ を使って）、導関数を含めて $H^{-M}\to H^M$ のノルムが
+\[
+C\int_{\R^s_{\ge0}}\min\Bigl(1,\frac{m|\tau'|}t\Bigr)\prod_i\phi(\tau'_i)\,\dd\tau'\le\frac{Cm}t\int|\tau'|\prod_i\phi(\tau'_i)\,\dd\tau'\le\frac Ct
+\]
+以下である。$G$ は補題~\ref{D:lem:Rest}(a)（$m=1$）により $\cL(H^k,H^{k+1})$ で絶対収束し、$N_1$ との合成と積分は交換する。$s$ についての和をとると、主要な語の寄与の総和は
+\[
+\sum_{m=0}^q\frac{(-1)^m}{m!}\,(P\mathcal YP)^mP+O(t^{-1})
+\]
+（$m=0$ の項は $P$）である。
+
+\emph{第 5 段：極限の同定。}滑らかな切断 $f$ について $\frac{d}{d\tau}R_\tau f=-HR_\tau f$、$R_\tau f\to Qf$（$\tau\to0$）、$R_\tau f\to0$（$\tau\to\infty$）なので $HGf=Qf$。$D$ は $R_\tau$ と可換（$D$ は $f^\alpha$ と反可換、$R_\tau$ は可換で、$\Lambda_B$ の係数を込めても $DR_\tau=R_\tau D$）なので $DGD=GH=Q$（滑らかな切断の上で）。第 3 段の $DP=0=PD$ から $N_1P=D\nabla P$、$PN_1=P\nabla D$ なので
+\[
+PN_1GN_1P=P\nabla DGD\nabla P=P\nabla Q\nabla P,\qquad P\mathcal YP=P\nabla^2P-P\nabla Q\nabla P=P\nabla P\nabla P=(\nabla^{\Ker})^2
+\]
+（命題~\ref{D:prop:kerbundle}(c)）。したがって主要な語の寄与の極限は、$\Om(B;\Ker D)$ の上で $e^{-(\nabla^{\Ker})^2}$（有限次元の指数関数）として作用し、$\Ker D$ の直交補空間の上で 0 の作用素である。$\alpha\in\Om(B;\End\Ker D)$ について、$\alpha P$ の核の超トレースは $\str_{\Ker D}\alpha$ である：$\Ker D$ の斉次な局所正規直交枠 $(s_i)$ で $\alpha s_j=\sum_is_i\alpha_{ij}$ と書くと核は $\sum_{i,j}s_i(x)\alpha_{ij}s_j(y)^*$ で、対角の超トレースの積分は $\sum_i\epsilon_i\alpha_{ii}$（$\epsilon_i=\pm1$ は $s_i$ の次数）。よって $\varphi$ を施すと $\ch(\nabla^{\Ker})$（定義~\ref{D:def:phi}）。第 2〜第 4 段と合わせて第 1 の評価を得る。
+
+\emph{第 6 段：$\tilde\eta_t$。}$\frac{d\bbB_t}{dt}=\frac1{2\sqrt t}D-\frac1{2t^{3/2}}\mathcal T$ なので
+\[
+\str\Bigl(\frac{d\bbB_t}{dt}e^{-\bbB_t^2}\Bigr)=\sum_w(-1)^jt^{\,j-|a|/2}\int_{\Delta_j}\str\Bigl(\bigl(\tfrac1{2\sqrt t}D-\tfrac1{2t^{3/2}}\mathcal T\bigr)W_w(t\sigma)\Bigr)\dd\sigma .
+\]
+$p_w=0$ の語は $O(t^{-\infty})$。$\mathcal T$ の項：第 3 段により 0 でない語は $|a|\ge2(p_w-1)$ をみたし、第 2 段により $t^{-3/2}\cdot O(t^{\,p_w-1-|a|/2})=O(t^{-3/2})$。$D$ の項：$X_0=\mathsf P$ なら $DP=0$ で 0。$X_j=\mathsf P$ なら、$DX_0(\tau_0)N_{a_1}\cdots N_{a_j}$ も $P$ も滑らかな核の作用素なので、補題~\ref{D:lem:strker}(a) により $\str(D\cdots N_{a_j}P)=\str(PD\cdots N_{a_j})=0$（$PD=0$）。残るのは $X_0=X_j=\mathsf R$、$p_w\ge1$ の語で、最初の $\mathsf P$ より左と最後の $\mathsf P$ より右にそれぞれ $N$ が 1 つ以上あるので $|a|\ge1+1+2(p_w-1)=2p_w$。第 2 段により $t^{-1/2}\cdot O(t^{\,p_w-1-|a|/2})=O(t^{-3/2})$。$\varphi$ は定数倍なので第 2 の評価を得る。
+\end{proof}
+
+有限次元の例~\ref{D:ex:fd} と比べると、$P\mathcal YP=(\nabla^{\Ker})^2$ の $-P\nabla Q\nabla P$ は、核と直交補空間を結ぶ $\nabla$ の成分（第 2 基本形式）の 2 乗で、射影した接続の曲率が $P\nabla^2P$ からずれる分である。$t\to\infty$ でこの項が $N_1GN_1$ から生き残るのは、$N_1$ の $t^{1/2}$ 2 つと、$R_{\sigma t}$ の積分の $t^{-1}$ が釣り合うからである。
+
+\Needspace*{12\baselineskip}
+\subsection{局所族指数定理}\label{D:ss:local}
+
+\begin{cor}[Bismut の局所族指数定理]\label{D:cor:local}
+\tP\ $\dim\Ker D_b$ が局所定数とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\tilde\eta:=\int_0^\infty\tilde\eta_t\,\dd t$ はすべての $C^r$ ノルムで収束し、$B$ 上の滑らかな奇数次の形式である。
+\item 形式の等式として
+\[
+\ch(\Ker D,\nabla^{\Ker})-\int_{Z/B}\Ahat(T_vZ,\nabla^v)\,\ch(E/S;\nabla^v,\nabla^E)=-\dd\tilde\eta .
+\]
+\item $H^{\mathrm{ev}}(B;\C)$ で $\ch(\Ker D^+)-\ch(\Ker D^-)=\bigl[\int_{Z/B}\Ahat(T_vZ,\nabla^v)\ch(E/S;\nabla^v,\nabla^E)\bigr]$ で、左辺は $\ch\Ind D^+$ である。すなわち、この場合には熱核の方法で系~\ref{C:cor:dirac} が（接続 $\nabla^v$、$\nabla^E$ について）独立に示された。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) 命題~\ref{D:prop:etazero}（$0<t\le1$）と定理~\ref{D:thm:tinf}（$t\ge1$、$\int_1^\infty t^{-3/2}\dd t<\infty$）による。
+
+(b) 定理~\ref{D:thm:transg}(b) により $0<\epsilon<T$ について $\ch(\bbB_T)-\ch(\bbB_\epsilon)=-\dd\int_\epsilon^T\tilde\eta_t\dd t$。$\epsilon\to0$、$T\to\infty$ とすると、左辺は定理~\ref{D:thm:tzero}・\ref{D:thm:tinf} により、右辺は (a) と $\dd:C^{r+1}\to C^r$ の連続性により $C^r$ で収束する。
+
+(c) (b) から類が等しい。命題~\ref{D:prop:kerbundle} の後の注意により左辺は $\ch(\Ker D^+)-\ch(\Ker D^-)$ で、$D^+$ の形式的随伴は $D^-$（$D$ は形式的に自己随伴）なので、系~\ref{A:cor:kercoker} により $\Ind D^+=[\Ker D^+]-[\Ker D^-]$。
+\end{proof}
+
+定理~\ref{A:thm:bismut}(c) は定理~\ref{D:thm:tinf} とこの系である。$B$ が 1 点なら、(b) は $\ind D^+=\int_X\Ahat(X)\ch(E/S)$（指数定理1 系 6.2）で、$\tilde\eta$ は 0 次の形式をもたないので消える。系~\ref{C:cor:dirac} は任意の計量接続と Clifford 接続について類の等式を述べ、この系は特定の接続（$\nabla^v$ と $\nabla^E$、および $\nabla^{\Ker}$）について形式の等式を、超越形式 $\tilde\eta$ まで込めて与える。両者の類が一致することは、§5 の位相的な証明と §6・§7 の解析的な証明が同じ $\ch\Ind D^+$ を計算していることの確認である。
+
+\begin{rem}[核の次元が一定でない場合]\label{D:rem:nonconst}
+\tC\ $\dim\Ker D_b$ が一定でなくても、系~\ref{D:cor:class} により $\ch(\bbB_t)$ の類は $\ch\Ind D^+$ である。形式の水準では、次のように一定の場合に帰着できる。$B$ はコンパクトなので、指数束の安定化（§\ref{A:ss:Ind}）と同じく、自明な束 $\C^N\to B$ と滑らかな線形写像 $\iota_b:\C^N\to\Gamma(Z_b;E^-)$ で $D^+_b\oplus\iota_b:\Gamma(Z_b;E^+)\oplus\C^N\to\Gamma(Z_b;E^-)$ がすべての $b$ で全射になるものがとれる。$\C^N$ を偶な部分に加えた次数つきの空間 $(\cE^+\oplus\C^N)\oplus\cE^-$ の上の奇な作用素 $\tilde D:=D+\iota+\iota^*$ の核は $\Ker(D^+\oplus\iota)$ で次元は一定であり、$\iota$、$\iota^*$ は滑らかな核の作用素なので、$\bbB_t$ に $\sqrt t(\iota+\iota^*)$ を加えた超接続について §6.4〜§7.4 の議論がほぼそのまま働く。極限は $\ch(\Ker(D^+\oplus\iota))-N$ の代表形式と $\int_{Z/B}\Ahat\ch(E/S)$ を超越形式で結ぶ等式になる。詳しくは [BGV] 第9章\tQ と [BF] を見よ（巻末の参考文献）。この巻では使わない。
+\end{rem}
+
+\subsection*{§7 のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item Getzler のフィルトレーションは\emph{全次数}（底空間の形式の次数と Clifford 次数の和）で入れる。$\Lambda T^*B$ の元を次数 0 と数えると、$\Theta$ の $f^\alpha c(S_\alpha v)$ が次数 1 の項になり、$\hnabla$ の記号が 1 を超えて Mehler の公式に届かない。
+\item 放射状ゲージは $\nabla^E$ ではなく $\hnabla$ の平行移動でとる。そうしないと接続形式に $\Theta$ がそのまま残り、Getzler 次数が 2 を超える。その代償として $c(e_a)$ はゲージで $c_a+\sum\gamma_{a\alpha}f^\alpha$ になるが、全次数は 1 のままである（補題~\ref{D:lem:famgauge}）。
+\item 極限の形式 $\int_{Z/B}\Ahat\ch(E/S)$ の $\Ahat$ と $\ch(E/S)$ は、縦のベクトルの組の上だけでなく $TZ$ 全体の上の 2 形式としての曲率 $\mathbf\Omega$、$\mathbf F$ から作る。縦縦の成分だけを使うと、ファイバー積分の正の次数の部分（$H^{>0}(B)$ の情報）が落ちる。
+\item $t\to0$ で $\ch(\bbB_t)$ の各成分が有限に収束することは自明でない。$\Lambda^{2j}_B$ 成分は $\delta_t$ で $t^{-j}$ 倍されるが、それが熱核の係数の Clifford 次数の不足から来る $t^{i-l}$ とちょうど打ち消し合う（定理~\ref{D:thm:tzero} の第 2 段）。
+\item $\tilde\eta_t$ の $t\to0$ での有界性は、$\ch(\bbB_t)$ の収束だけからは従わない（導関数の情報が要る）。ここではファイバーの計量を $g^v/u$ と動かす族の $t\to0$ の極限に $\dd u$ 成分がないことから導いた。
+\item $t\to\infty$ の極限で効くのは $P\nabla^2P$ だけではない。$N_1=[D,\nabla]$ は $t^{1/2}$ 倍で現れ、$P N_1P=0$ だが $PN_1R N_1P$ は $t\cdot t^{-1}$ で生き残り、射影接続の曲率 $(P\nabla P)^2$ を正しく作る。
+\item 系~\ref{D:cor:local} は特定の接続についての形式の等式である。系~\ref{C:cor:dirac} はコホモロジーの等式だが、任意の計量接続と Clifford 接続について成り立つ。$\nabla^v$ は $T_HZ$ のとり方に依存するが、類は依存しない。
+\end{itemize}
+
+\subsection*{§7 の問題}
+\begin{probl}{★基本}{D_product}
+閉 Riemann 多様体 $X$（$n=2l$ 次元）、その上の Clifford 加群 $E_0$ と Clifford 接続 $\nabla^{E_0}$、閉多様体 $B$ 上の Hermite 束 $W$ とユニタリ接続 $\nabla^W$ をとり、$Z:=B\times X$、$T_HZ:=TB$、縦の計量は $X$ の計量（$b$ によらない）、$E:=\pr_B^*W\otimes\pr_X^*E_0$（$W$ は偶）、$\nabla^E:=\nabla^W\otimes1+1\otimes\nabla^{E_0}$ とする。$D_0$ を $E_0$ の Dirac 型作用素とする。
+(a) $S=0$、$T=0$、$k=0$ で、$\bbB_t^2=tD_0^2+F^W$（$F^W$ は $\nabla^W$ の曲率）を示せ。
+(b) $\ch(\bbB_t)=\ind D_0^+\,\ch(W,\nabla^W)$、$\tilde\eta_t=0$ を示せ。
+(c) 定理~\ref{D:thm:tzero} の極限が (b) と一致することを、補題~\ref{C:lem:fibint} と指数定理1 系 6.2 を使って直接確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{D_euler}
+$E:=\Lambda T^*_vZ\otimes\C$ に $c(v):=v^\flat\wedge-\iota_v$、次数 $(-1)^p$（$\Lambda^p$ の上）、$\nabla^v$ の誘導する接続 $\nabla^E$ を入れる。
+(a) $\nabla^E$ は $\nabla^v$ に関する Hermite な Clifford 接続で、$D_b=\dd_{Z_b}+\dd_{Z_b}^*$、$\Ker D_b=\mathcal H^\bullet(Z_b)$（調和形式）であり、$\dim\Ker D_b^\pm=\sum_{p\ \text{偶/奇}}b_p(Z_b)$ は $b$ によらないことを示せ。
+(b) 指数定理1 命題 4.2(a) を使って $\Ahat(T_vZ,\nabla^v)\ch(E/S;\nabla^v,\nabla^E)=e(T_vZ,\nabla^v)$（Euler 形式）を示し、$\int_{Z/B}e(T_vZ,\nabla^v)$ が定数関数 $\chi(Z_b)$ であることを示せ。
+(c) 系~\ref{D:cor:local} から、$\ch(\mathcal H^{\mathrm{ev}},\nabla^{\Ker})-\ch(\mathcal H^{\mathrm{odd}},\nabla^{\Ker})=\chi(Z_b)-\dd\tilde\eta$ を導き、$H^{>0}(B;\C)$ で $\ch(\mathcal H^{\mathrm{ev}})=\ch(\mathcal H^{\mathrm{odd}})$ であることを確かめよ（$\mathcal H^{\mathrm{ev/odd}}$ は偶数次・奇数次の調和形式の束）。
+\end{probl}
+
