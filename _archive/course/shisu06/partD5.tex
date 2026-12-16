@@ -1,0 +1,487 @@
+%==================================================
+% 指数定理 第6巻　担当 D：§5
+%==================================================
+\providecommand{\erfc}{\operatorname{erfc}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主定理の熱核による証明}\label{D:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 半直線 $[0,\infty)$ の上の熱方程式は、Dirichlet 条件では鏡像法、Robin 条件 $f'(0)=\kappa f(0)$（$\kappa\ge0$）では鏡像に補誤差関数 $\erfc$ の項を加えた式で、明示的な熱核をもつ（命題~\ref{D:prop:halfline}）。APS 条件は $A$ の固有値 $\lambda$ ごとに、$\Delta_1$ と $\Delta_2$ の一方に Dirichlet 条件、他方に $\kappa=|\lambda|$ の Robin 条件を課す。
+\item 半円柱の模型の熱核の跡の差は、対角に沿って積分すると $-\frac12\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc(|\lambda_j|\sqrt t)-\frac h2$ になる（命題~\ref{D:prop:trace}）。$t\to0$ でこれは $-\frac{h+\eta_A(0)}2$ に近づく（補題~\ref{D:lem:etaerfc}）。
+\item 模型の熱核と、二重 $M$ の上の熱核を切り落とし関数で貼り合わせると、境界条件つきのラプラシアン $\Delta_i$ の熱核との差は $O(t^N)$（すべての $N$）である（命題~\ref{D:prop:duhamel}）。McKean--Singer の公式（系~\ref{B:cor:MS}）と局所指数定理（指数定理1 定理 6.1）を合わせて、定理~\ref{A:thm:main}(b) が従う（§\ref{D:ss:proof}）。
+\end{enumerate}
+\end{goalbox}
+
+この節で定理~\ref{A:thm:main}(b) を証明する。(a) は §3 で示した（定理~\ref{B:thm:fred}、定理~\ref{B:thm:reg}）。記号は §2・§3 のものを使う：襟 $[0,1)_u\times Y$、$\sigma=c(\partial_u)$、境界作用素 $A$ とその固有切断の正規直交基底 $\{\phi_j\}$（$A\phi_j=\lambda_j\phi_j$。定理~\ref{A:thm:spec}）、$h=\dim\Ker A$、境界条件つきのラプラシアン $\Delta_1$、$\Delta_2$ とその固有値 $\mu_k$、$\mu'_k$、固有切断 $e_k$、$e'_k$（命題~\ref{B:prop:Delta}。$\Pi=P_{\ge0}$）、二重 $M=X\cup_YX'$ と $\tilde E^\pm$（定義~\ref{B:def:double}）。
+
+前の巻から使う番号は次のとおり。\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 指数定理1：定義 2.9、定義 3.15、命題 3.16、命題 3.20(b)(c)、定義 3.21、定理 3.22；補題 5.3(b)、補題 5.15、定理 5.23(b)(c)、定理 5.25；定理 6.1(c)。
+\end{itemize}
+
+\paragraph{方針。}閉多様体では、熱核 $k_t$ の対角の超トレースの積分が $t$ によらず指数に等しく（McKean--Singer）、$t\to0$ で局所的な被積分形式に収束した（指数定理1 §5・§6）。境界があると、熱核を各点で「その点の近くの幾何」で近似する議論は内部では同じように使えるが、境界の近くでは境界条件が効く。境界条件は $A$ の固有値ごとの大域的な条件なので、襟の上では局所的な近似の代わりに、半円柱 $[0,\infty)\times Y$ の上の熱核を $A$ の固有展開で\emph{正確に}書き下す。その跡の差が $\eta$ 不変量を生む。
+
+%==================================================
+\Needspace*{12\baselineskip}
+\subsection{半直線の熱核}\label{D:ss:halfline}
+%==================================================
+$t>0$、$x\in\R$ について
+\[
+G_t(x):=\frac1{\sqrt{4\pi t}}\,e^{-x^2/4t},\qquad \erfc(x):=\frac2{\sqrt\pi}\int_x^\infty e^{-w^2}\dd w
+\]
+とおく。$G_t$ は直線の熱核で、$\partial_tG_t=G_t''$、$\int_\R G_t=1$。$G_t$ の $i$ 階導関数は $G^{(i)}_t(x)=t^{-(i+1)/2}H_i(x/\sqrt t)e^{-x^2/4t}$（$H_i$ は多項式）の形なので、$|H_i(z)|e^{-z^2/8}$ の有界性から
+\begin{equation}\label{D:eq:Gder}
+\bigl|G^{(i)}_t(x)\bigr|\le C_i\,t^{-(i+1)/2}e^{-x^2/8t}\qquad(t>0,\ x\in\R).
+\end{equation}
+$\kappa\ge0$、$t>0$、$s\ge0$ について
+\[
+W_\kappa(t,s):=e^{\kappa s}\erfc\Bigl(\frac s{2\sqrt t}+\kappa\sqrt t\Bigr)
+\]
+とおく。
+
+\begin{lem}[補誤差関数の性質]\label{D:lem:W}
+\tP\ $\kappa\ge0$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $x\ge0$ で $0<\erfc(x)\le e^{-x^2}$。したがって $0<W_\kappa(t,s)\le e^{-s^2/4t-\kappa^2t}$。
+\item $\partial_sW_\kappa=\kappa W_\kappa-2e^{-\kappa^2t}G_t(s)$、$\partial_tW_\kappa=\partial_s^2W_\kappa-\kappa^2W_\kappa$。
+\item 整数 $c\ge1$ について $\partial_s^cW_\kappa=\kappa^cW_\kappa-2e^{-\kappa^2t}\sum_{i=0}^{c-1}\kappa^{c-1-i}G^{(i)}_t(s)$。
+\item $\displaystyle\int_0^\infty\kappa W_\kappa(t,2u)\,\dd u=\frac12\bigl(e^{-\kappa^2t}-\erfc(\kappa\sqrt t)\bigr)$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $x,v\ge0$ で $(x+v)^2\ge x^2+v^2$ なので $\int_x^\infty e^{-w^2}\dd w=\int_0^\infty e^{-(x+v)^2}\dd v\le e^{-x^2}\int_0^\infty e^{-v^2}\dd v=\frac{\sqrt\pi}2e^{-x^2}$。$x:=\frac s{2\sqrt t}+\kappa\sqrt t$ とおくと $\kappa s-x^2=-\frac{s^2}{4t}-\kappa^2t$ なので $W_\kappa\le e^{\kappa s-x^2}=e^{-s^2/4t-\kappa^2t}$。
+
+(b) $\erfc'(x)=-\frac2{\sqrt\pi}e^{-x^2}$ と $\kappa s-x^2=-\frac{s^2}{4t}-\kappa^2t$、$\frac2{\sqrt\pi}e^{-s^2/4t}=4\sqrt t\,G_t(s)$ から
+\[
+\partial_sW_\kappa=\kappa W_\kappa-\frac2{\sqrt\pi}e^{\kappa s-x^2}\cdot\frac1{2\sqrt t}=\kappa W_\kappa-2e^{-\kappa^2t}G_t(s).
+\]
+もう一度微分して $G_t'(s)=-\frac s{2t}G_t(s)$ を使うと $\partial_s^2W_\kappa=\kappa^2W_\kappa-2\kappa e^{-\kappa^2t}G_t(s)+\frac st e^{-\kappa^2t}G_t(s)$。一方 $\partial_tx=-\frac s{4t^{3/2}}+\frac\kappa{2\sqrt t}$ なので
+\[
+\partial_tW_\kappa=-\frac2{\sqrt\pi}e^{\kappa s-x^2}\partial_tx=-4\sqrt t\,e^{-\kappa^2t}G_t(s)\Bigl(-\frac s{4t^{3/2}}+\frac\kappa{2\sqrt t}\Bigr)=e^{-\kappa^2t}G_t(s)\Bigl(\frac st-2\kappa\Bigr).
+\]
+両者を比べて $\partial_tW_\kappa=\partial_s^2W_\kappa-\kappa^2W_\kappa$。
+
+(c) $c=1$ は (b)。$c$ で成り立てば、もう一度 $s$ で微分して (b) を使うと $\partial_s^{c+1}W_\kappa=\kappa^c(\kappa W_\kappa-2e^{-\kappa^2t}G_t)-2e^{-\kappa^2t}\sum_{i=0}^{c-1}\kappa^{c-1-i}G^{(i+1)}_t$ で、これは $c+1$ の式である。
+
+(d) (b) から $\frac{\dd}{\dd u}W_\kappa(t,2u)=2\kappa W_\kappa(t,2u)-4e^{-\kappa^2t}G_t(2u)$。$0$ から $\infty$ まで積分すると、(a) により $W_\kappa(t,2u)\to0$（$u\to\infty$）、$W_\kappa(t,0)=\erfc(\kappa\sqrt t)$、$\int_0^\infty G_t(2u)\dd u=\frac14$ なので $-\erfc(\kappa\sqrt t)=2\int_0^\infty\kappa W_\kappa(t,2u)\dd u-e^{-\kappa^2t}$。
+\end{proof}
+
+\begin{defn}[半直線の熱核とモードの核]\label{D:def:modes}
+$\kappa\ge0$、$t>0$、$u,v\ge0$ について
+\[
+p^{\mathrm D}_t(u,v):=G_t(u-v)-G_t(u+v),\qquad
+p^{\kappa}_t(u,v):=G_t(u-v)+G_t(u+v)-\kappa e^{\kappa^2t}W_\kappa(t,u+v)
+\]
+とおく（$p^0_t=G_t(u-v)+G_t(u+v)$ は Neumann 条件の熱核である）。$\lambda\in\R$ について、\emph{モードの核}を
+\[
+m^{(1)}_\lambda:=\begin{cases}e^{-t\lambda^2}p^{\mathrm D}_t&(\lambda\ge0),\\ e^{-t\lambda^2}p^{|\lambda|}_t&(\lambda<0),\end{cases}\qquad
+m^{(2)}_\lambda:=\begin{cases}e^{-t\lambda^2}p^{|\lambda|}_t&(\lambda\ge0),\\ e^{-t\lambda^2}p^{\mathrm D}_t&(\lambda<0)\end{cases}
+\]
+と定める（$(t,u,v)$ の関数）。$\kappa=|\lambda|$ のとき $e^{-t\lambda^2}p^\kappa_t(u,v)=e^{-t\lambda^2}\bigl(G_t(u-v)+G_t(u+v)\bigr)-\kappa W_\kappa(t,u+v)$ である。
+\end{defn}
+$m^{(1)}_\lambda$ は $\Delta_1$ の、$m^{(2)}_\lambda$ は $\Delta_2$ の、固有値 $\lambda$ のモードの境界条件（命題~\ref{B:prop:Delta}(a)）に合わせてある：$\Delta_1$ では $\lambda\ge0$ で Dirichlet 条件、$\lambda<0$ で $f'(0)=-\lambda f(0)=|\lambda|f(0)$、$\Delta_2$ では $\lambda<0$ で Dirichlet 条件、$\lambda\ge0$ で $k'(0)=\lambda k(0)=|\lambda|k(0)$。どちらの Robin 条件も $f'(0)=\kappa f(0)$、$\kappa=|\lambda|\ge0$ の形になることが要点である（$\kappa<0$ だと様子が変わる。問~\ref{pr:D_robin}）。
+
+\begin{prop}[半直線の熱核]\label{D:prop:halfline}
+\tP\ $\lambda\in\R$、$\kappa:=|\lambda|$ とし、$m$ を $m^{(1)}_\lambda$ または $m^{(2)}_\lambda$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item （方程式）$m$ は $(0,\infty)\times[0,\infty)^2$ の上の滑らかな実数値関数で、$m(t,u,v)=m(t,v,u)$、$\bigl(\partial_t-\partial_u^2+\lambda^2\bigr)m=0$。
+\item （境界条件）$v\ge0$ を止めると、$u=0$ で、$m$ が $p^{\mathrm D}$ の型なら $m=0$、$p^\kappa$ の型なら $\partial_um=\kappa m$。
+\item （評価）$|m(t,u,v)|\le4G_t(u-v)$。整数 $a,b\ge0$ について定数 $C$ があって、$0<t\le1$、$u,v\ge0$、$\lambda\in\R$ について
+\[
+\bigl|\partial_u^a\partial_v^bm(t,u,v)\bigr|\le C(1+|\lambda|)^{a+b+1}\,t^{-(a+b+1)}\,e^{-t\lambda^2}\,e^{-(u-v)^2/8t}.
+\]
+\item （初期条件）$F\in L^2(0,\infty)$ について $(M_tF)(u):=\int_0^\infty m(t,u,v)F(v)\,\dd v$ とおくと、$\|M_tF\|\le4\|F\|$ で、$t\to0$ で $M_tF\to F$（$L^2(0,\infty)$ で）。
+\item （一意性）$T>0$ とし、$w$ を $(0,T]\times[0,\infty)$ の上の滑らかな関数で、$\partial_tw=\partial_u^2w-\lambda^2w$、(b) と同じ型の境界条件、$t\to0$ で $\|w(t,\cdot)\|_{L^2(0,\infty)}\to0$ をみたし、各 $t_0>0$ について $|w|+|\partial_uw|+|\partial_tw|\le C_{t_0}(1+u)^{-1}$（$t_0\le t\le T$）となるものとする。このとき $w=0$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $G_t(u\mp v)$ は $\partial_t=\partial_u^2$ をみたす。補題~\ref{D:lem:W}(b) から $\partial_t\bigl(e^{\kappa^2t}W_\kappa\bigr)=e^{\kappa^2t}\bigl(\kappa^2W_\kappa+\partial_s^2W_\kappa-\kappa^2W_\kappa\bigr)=\partial_s^2\bigl(e^{\kappa^2t}W_\kappa\bigr)$ で、$s=u+v$ の関数では $\partial_u^2=\partial_s^2$。よって $p^{\mathrm D}$、$p^\kappa$ は $\partial_t=\partial_u^2$ をみたし、$e^{-t\lambda^2}$ を掛けたものは $(\partial_t-\partial_u^2+\lambda^2)m=0$ をみたす。$G_t$ は偶関数で、残りの項は $u+v$ の関数なので対称。滑らかさは式から明らか（$\erfc$ は整関数の制限）。
+
+(b) Dirichlet：$G_t(-v)-G_t(v)=0$。Robin：$u=0$ で $\partial_u\bigl(G_t(u-v)+G_t(u+v)\bigr)=G_t'(-v)+G_t'(v)=0$（$G_t'$ は奇関数）、値は $2G_t(v)$。補題~\ref{D:lem:W}(b) から $\partial_u\bigl(\kappa e^{\kappa^2t}W_\kappa(t,u+v)\bigr)|_{u=0}=\kappa^2e^{\kappa^2t}W_\kappa(t,v)-2\kappa G_t(v)$。よって $u=0$ で
+\[
+\partial_up^\kappa_t=2\kappa G_t(v)-\kappa^2e^{\kappa^2t}W_\kappa(t,v)=\kappa\bigl(2G_t(v)-\kappa e^{\kappa^2t}W_\kappa(t,v)\bigr)=\kappa p^\kappa_t .
+\]
+
+(c) $u,v\ge0$ では $(u+v)^2\ge(u-v)^2$ なので $G_t(u+v)\le G_t(u-v)$。Dirichlet 型では $|m|\le G_t(u-v)$。Robin 型では、補題~\ref{D:lem:W}(a) と $\sup_{\kappa\ge0}\kappa e^{-\kappa^2t}=(2et)^{-1/2}$ から
+\[
+\kappa W_\kappa(t,s)\le\kappa e^{-\kappa^2t}e^{-s^2/4t}\le(2et)^{-1/2}\sqrt{4\pi t}\,G_t(s)=\sqrt{2\pi/e}\;G_t(s)\le2G_t(s)
+\]
+なので $|m|\le2G_t(u-v)+2G_t(u+v)\le4G_t(u-v)$。導関数：$G_t(u\mp v)$ の項の $\partial_u^a\partial_v^b$ は $\pm G^{(a+b)}_t(u\mp v)$ で、\eqref{D:eq:Gder} により $C t^{-(a+b+1)/2}e^{-(u-v)^2/8t}$ 以下。これに $e^{-t\lambda^2}$ が掛かっている。$\kappa W_\kappa(t,u+v)$ の項の $\partial_u^a\partial_v^b$ は $\kappa\partial_s^{a+b}W_\kappa$ で、補題~\ref{D:lem:W}(a)(c) と \eqref{D:eq:Gder} により
+\[
+\bigl|\kappa\partial_s^cW_\kappa\bigr|\le\kappa^{c+1}e^{-s^2/4t-\kappa^2t}+2e^{-\kappa^2t}\sum_{i=0}^{c-1}\kappa^{c-i}C_it^{-(i+1)/2}e^{-s^2/8t}\le C(1+\kappa)^{c+1}t^{-c/2}e^{-\kappa^2t}e^{-s^2/8t}
+\]
+（$c=a+b$、$s=u+v$、$0<t\le1$）。$e^{-s^2/8t}\le e^{-(u-v)^2/8t}$ と $t^{-c/2},t^{-(c+1)/2}\le t^{-(c+1)}$ から主張を得る。
+
+(d) $|m|\le4G_t(u-v)$ と $\int_\R G_t=1$ から、Cauchy--Schwarz の不等式で $|(M_tF)(u)|^2\le\int|m(t,u,v)|\dd v\int|m(t,u,v)||F(v)|^2\dd v\le4\int|m(t,u,v)||F(v)|^2\dd v$。$u$ で積分して（$m$ の対称性）$\|M_tF\|^2\le16\|F\|^2$。収束：$F$ を $0$ で $\R$ に延ばしたものを $\tilde F$、$\check F(x):=\tilde F(-x)$ とすると
+\[
+\int_0^\infty G_t(u-v)F(v)\dd v=(G_t*\tilde F)(u),\qquad\int_0^\infty G_t(u+v)F(v)\dd v=(G_t*\check F)(u)\qquad(u\ge0).
+\]
+Fourier 変換で $\widehat{G_t*\tilde F}(\xi)=e^{-t\xi^2}\hat{\tilde F}(\xi)$ なので、Plancherel の等式と優収束定理により $L^2(\R)$ で $G_t*\tilde F\to\tilde F$、$G_t*\check F\to\check F$。$\check F$ は $(0,\infty)$ の上で $0$ なので、$(0,\infty)$ に制限すると前者は $F$ に、後者は $0$ に収束する。$e^{-t\lambda^2}\to1$。Robin 型の残りの項は、$\int_0^\infty\kappa W_\kappa(t,u+v)\dd v\le\kappa\int_0^\infty e^{-s^2/4t}\dd s=\kappa\sqrt{\pi t}$ と上と同じ Cauchy--Schwarz の議論により、作用素ノルムが $\kappa\sqrt{\pi t}\to0$ の作用素である。
+
+(e) $E(t):=\int_0^\infty|w(t,u)|^2\dd u$ とおく。仮定の評価により、$t\ge t_0$ で積分記号下の微分と部分積分ができ、$u\to\infty$ の境界項は $0$ なので
+\[
+E'(t)=2\Re\int_0^\infty\bar w\,(\partial_u^2w-\lambda^2w)\,\dd u=-2\Re\bigl(\bar w\,\partial_uw\bigr)\big|_{u=0}-2\int_0^\infty|\partial_uw|^2\dd u-2\lambda^2E(t).
+\]
+境界項は Dirichlet 型で $0$、Robin 型で $-2\kappa|w(t,0)|^2\le0$。よって $E'\le0$ で、$E(t)\le\lim_{s\to0}E(s)=0$。
+\end{proof}
+
+(d) と (e) により、$m$ は「方程式・境界条件・初期条件をみたす解」をただ一つに定める核である。実際、$F$ が有界な台をもつ $L^2$ 関数なら $w:=M_tF$ は (c) の Gauss 型の評価から (e) の仮定をみたす。§5 の証明で使うのは (a)〜(d) で、熱作用素 $e^{-t\Delta_i}$ との比較は (e) の代わりに Duhamel の公式（§\ref{D:ss:glue}）で行う。
+
+%==================================================
+\Needspace*{12\baselineskip}
+\subsection{半円柱の模型と跡}\label{D:ss:model}
+%==================================================
+$Z_+:=[0,\infty)\times Y$ に直積の計量 $\dd u^2+g_Y$ を入れ、$E^\pm_Y$ を $Z_+$ に引き戻す。襟 $[0,1)\times Y$ は $Z_+$ の開部分集合で、直積構造（定義~\ref{A:def:product}）によりその上の $E^\pm$ は $\pr^*E^\pm_Y$ と同一視される。$x=(u,y)$、$x'=(v,y')\in Z_+$、$t>0$ について
+\[
+\begin{aligned}
+\cE^{(1)}_t(x,x')&:=\sum_jm^{(1)}_{\lambda_j}(t,u,v)\,\phi_j(y)\otimes\phi_j(y')^*\in\Hom(E^+_{Y,y'},E^+_{Y,y}),\\
+\cE^{(2)}_t(x,x')&:=\sigma\Bigl[\sum_jm^{(2)}_{\lambda_j}(t,u,v)\,\phi_j(y)\otimes\phi_j(y')^*\Bigr]\sigma^{-1}\in\Hom(E^-_{Y,y'},E^-_{Y,y})
+\end{aligned}
+\]
+とおく（$\phi_j(y)\otimes\phi_j(y')^*$ は $e\mapsto\langle e,\phi_j(y')\rangle\phi_j(y)$）。襟の上では $\Delta_1=D^-D^+=-\partial_u^2+A^2$、$\Delta_2=D^+D^-=\sigma(-\partial_u^2+A^2)\sigma^{-1}$（命題~\ref{A:prop:bdryop}(e)）なので、$Z_+$ の上でも同じ式で $\Delta_1^{\mathrm{cyl}}$、$\Delta_2^{\mathrm{cyl}}$ を定める。
+
+\begin{prop}[半円柱の模型]\label{D:prop:model}
+\tP\ $i=1,2$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\cE^{(i)}_t(x,x')$ の級数は、$t\ge t_0>0$ で一様に、$(t,u,v)$ と $y$、$y'$ の局所座標についてのすべての導関数とともに一様に収束する。$\cE^{(i)}$ は $(0,\infty)\times Z_+\times Z_+$ の上で滑らかで、$(\partial_t+\Delta^{\mathrm{cyl}}_{i,x})\cE^{(i)}_t(x,x')=0$、$\cE^{(i)}_t(x',x)=\cE^{(i)}_t(x,x')^*$。
+\item 整数 $l\ge0$ について定数 $C$、$K$ があって、$0<t\le1$ で、$(u,v,y,y')$ についての $l$ 階以下の導関数がすべて $C\,t^{-K}e^{-(u-v)^2/8t}$ 以下。
+\item $F\in L^2(Z_+;E^\pm)$ について $\cE^{(i)}_tF:=\int_{Z_+}\cE^{(i)}_t(\cdot,x')F(x')\dd x'$ とおくと、$\|\cE^{(i)}_tF\|\le4\|F\|$ で、$t\to0$ で $\cE^{(i)}_tF\to F$（$L^2$ で）。
+\item $F\in L^2(Z_+;E^+)$ の台が $\{u\le\frac12\}$ に含まれるとき、$t>0$ について $\cE^{(1)}_tF$ は $Z_+$ の上で（$u=0$ まで）滑らかで、その係数 $(\cE^{(1)}_tF)_j(u):=\bigl((\cE^{(1)}_tF)(u),\phi_j\bigr)_{L^2(Y)}$ は $\Delta_1$ の境界条件（命題~\ref{B:prop:Delta}(a)）をみたす。$\cE^{(2)}$ と $E^-$、$\Delta_2$ についても同じ。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$k_l$ を命題~\ref{A:prop:sobY}(c) の整数、$2N>n-1$ とする。$0<t\le1$、$p\ge0$ について $\jp\lambda^p\le t^{-p/2}(1+t\lambda^2)^{p/2}$ と $\sup_{r\ge0}(1+r)^{p/2}e^{-r/2}<\infty$ から、定理~\ref{A:thm:spec}(c) により
+\begin{equation}\label{D:eq:sumlambda}
+\sum_j\jp{\lambda_j}^pe^{-t\lambda_j^2/2}\le C_p\,t^{-(p+2N)/2}\sum_j\jp{\lambda_j}^{-2N}\le C'_pt^{-(p+2N)/2}\qquad(0<t\le1).
+\end{equation}
+
+(a)(b) 第 $j$ 項の $\partial_u^a\partial_v^b$ と $y$、$y'$ について合わせて $l'$ 階の導関数は、命題~\ref{D:prop:halfline}(c) と命題~\ref{A:prop:sobY}(c) により
+\[
+C(1+|\lambda_j|)^{a+b+1}t^{-(a+b+1)}e^{-t\lambda_j^2}e^{-(u-v)^2/8t}\cdot C\jp{\lambda_j}^{2k_{l'}}
+\]
+以下である（$t\le1$）。$\partial_t$ は方程式 $\partial_tm=\partial_u^2m-\lambda^2m$ で $u$ の微分に直せる。\eqref{D:eq:sumlambda}（$e^{-t\lambda^2}\le e^{-t\lambda^2/2}$）で和をとると、$l$ 階以下の導関数の級数は $Ct^{-K}e^{-(u-v)^2/8t}$ で抑えられる。$t\ge t_0$ では $t$ を $t_0$ に替えた評価で一様に収束し、$t>1$ でも $e^{-t\lambda_j^2}\le e^{-t_0\lambda_j^2}$ から同じ。Weierstrass の判定法により、和は滑らかで項別に微分できる。各項は命題~\ref{D:prop:halfline}(a) と $A^2\phi_j=\lambda_j^2\phi_j$ により $(\partial_t-\partial_u^2+A^2_y)$ で消える（$\Delta^{\mathrm{cyl}}_2$ では $\sigma$ で挟んだもの）。随伴の関係は $m$ の対称性と実数値性から。
+
+(c) $F=\sum_jF_j(v)\phi_j$（$E^-$ では $F=\sigma\sum_jF_j\phi_j$）と展開すると、(a) の一様収束により $(\cE^{(i)}_tF)_j=M^{(i)}_{\lambda_j,t}F_j$（$M$ は命題~\ref{D:prop:halfline}(d) の作用素）。Parseval の等式から $\|\cE_tF\|^2=\sum_j\|M_{\lambda_j,t}F_j\|^2\le16\sum_j\|F_j\|^2$、$\|\cE_tF-F\|^2=\sum_j\|M_{\lambda_j,t}F_j-F_j\|^2$。各項は $0$ に収束し、$25\|F_j\|^2$ で抑えられるので、優収束定理により和も $0$ に収束する。
+
+(d) 台が $\{u\le\frac12\}$ にあるので $F$ は可積分で、(a)(b) により核の導関数は $t$ を止めると有界かつ連続。積分記号下で微分でき、$\cE_tF$ は滑らか。係数 $\int_0^{1/2}m_{\lambda_j}(t,u,v)F_j(v)\dd v$ は、積分記号下の微分と命題~\ref{D:prop:halfline}(b) により $m_{\lambda_j}$ と同じ境界条件をみたす。これは命題~\ref{B:prop:Delta}(a) の条件そのものである（定義~\ref{D:def:modes} の後の注意）。
+\end{proof}
+
+跡の計算では、対角 $x=x'$ の上の値を使う。$\tr\bigl(\phi_j(y)\otimes\phi_j(y)^*\bigr)=|\phi_j(y)|^2$、$\int_Y|\phi_j|^2=1$、$\tr(\sigma B\sigma^{-1})=\tr B$ なので、
+\begin{equation}\label{D:eq:dlambda}
+\tr\cE^{(1)}_t(x,x)-\tr\cE^{(2)}_t(x,x)=\sum_jd_{\lambda_j}(t,u)|\phi_j(y)|^2,\qquad d_\lambda(t,u):=m^{(1)}_\lambda(t,u,u)-m^{(2)}_\lambda(t,u,u).
+\end{equation}
+
+\begin{prop}[模型の跡]\label{D:prop:trace}
+\tP\ (a) $\lambda\in\R$、$t>0$ について
+\[
+\int_0^\infty d_\lambda(t,u)\,\dd u=\begin{cases}-\frac12\sgn(\lambda)\erfc\bigl(|\lambda|\sqrt t\bigr)&(\lambda\ne0),\\[2pt] -\frac12&(\lambda=0).\end{cases}
+\]
+(b) $\chi$ を $[0,\infty)$ の上の滑らかな関数で、$0\le\chi\le1$、$[0,\frac14]$ の上で $1$、$[\frac12,\infty)$ の上で $0$ とする。定数 $C$ があって、$0<t\le1$ で
+\[
+\Bigl|\int_{Z_+}\chi(u)\bigl(\tr\cE^{(1)}_t(x,x)-\tr\cE^{(2)}_t(x,x)\bigr)\dd x+\frac12\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc\bigl(|\lambda_j|\sqrt t\bigr)+\frac h2\Bigr|\le Ce^{-1/64t}.
+\]
+左辺の級数は絶対収束する。
+\end{prop}
+\begin{proof}
+(a) $\kappa:=|\lambda|$。対角では
+\[
+e^{-t\lambda^2}\bigl(p^\kappa_t-p^{\mathrm D}_t\bigr)(u,u)=2e^{-\kappa^2t}G_t(2u)-\kappa W_\kappa(t,2u)
+\]
+で、$\int_0^\infty G_t(2u)\dd u=\frac14$ と補題~\ref{D:lem:W}(d) から
+\[
+\int_0^\infty e^{-t\lambda^2}\bigl(p^\kappa_t-p^{\mathrm D}_t\bigr)(u,u)\,\dd u=\frac12e^{-\kappa^2t}-\frac12\bigl(e^{-\kappa^2t}-\erfc(\kappa\sqrt t)\bigr)=\frac12\erfc(\kappa\sqrt t).
+\]
+定義~\ref{D:def:modes} により、$\lambda\ge0$ では $d_\lambda=-e^{-t\lambda^2}(p^\kappa-p^{\mathrm D})$、$\lambda<0$ では $d_\lambda=+e^{-t\lambda^2}(p^\kappa-p^{\mathrm D})$。$\lambda=0$ では $\erfc(0)=1$ なので $-\frac12$、$\lambda>0$ では $-\frac12\erfc(\lambda\sqrt t)$、$\lambda<0$ では $+\frac12\erfc(|\lambda|\sqrt t)$。
+
+(b) 上の式と補題~\ref{D:lem:W}(a) から $|d_\lambda(t,u)|\le2e^{-t\lambda^2}G_t(2u)+\kappa e^{-u^2/t-\kappa^2t}$。とくに $|d_\lambda(t,u)|\le C(1+|\lambda|)t^{-1/2}e^{-t\lambda^2}$ なので、\eqref{D:eq:sumlambda} により \eqref{D:eq:dlambda} の級数と $\int_{Z_+}\chi(u)\sum_j|d_{\lambda_j}||\phi_j|^2$ は有限で、和と積分を交換できる：
+\[
+\int_{Z_+}\chi(u)\sum_jd_{\lambda_j}(t,u)|\phi_j(y)|^2\dd x=\sum_j\int_0^\infty\chi(u)d_{\lambda_j}(t,u)\,\dd u .
+\]
+$\chi=1-(1-\chi)$ と書くと、(a) により第 1 の部分の和は $-\frac12\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc(|\lambda_j|\sqrt t)-\frac h2$（$\lambda_j=0$ となる $j$ はちょうど $h$ 個。級数は $\erfc(x)\le e^{-x^2}$ と \eqref{D:eq:sumlambda} により絶対収束）。$1-\chi$ の台は $u\ge\frac14$ にあり、そこで $e^{-u^2/t}\le e^{-1/32t}e^{-u^2/2t}$ なので
+\[
+\int_{1/4}^\infty|d_\lambda(t,u)|\dd u\le e^{-1/32t}\Bigl(\frac{2e^{-t\lambda^2}}{\sqrt{4\pi t}}+\kappa e^{-\kappa^2t}\Bigr)\int_0^\infty e^{-u^2/2t}\dd u\le C(1+|\lambda|)e^{-t\lambda^2}e^{-1/32t}.
+\]
+\eqref{D:eq:sumlambda} で和をとると $Ct^{-K}e^{-1/32t}\le C'e^{-1/64t}$（$0<t\le1$）。
+\end{proof}
+
+$\lambda=0$ のモードだけが $t$ によらない寄与 $-\frac12$ を与え、$\lambda\ne0$ のモードの寄与 $\mp\frac12\erfc(|\lambda|\sqrt t)$ は $t\to\infty$ で $0$ に、$t\to0$ で $\mp\frac12$ に近づく。$\lambda\ne0$ の寄与の和の $t\to0$ の極限が、符号の和 $\sum\sgn\lambda_j$ の正則化 $\eta_A(0)$ である。
+
+\begin{lem}[$\eta_A(0)$ の $\erfc$ による表示]\label{D:lem:etaerfc}
+\tP\ 定数 $C$ があって、$0<t\le1$ で
+\[
+\Bigl|\eta_A(0)-\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc\bigl(|\lambda_j|\sqrt t\bigr)\Bigr|\le Ct .
+\]
+とくに $\eta_A(0)=\lim_{t\to0}\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc(|\lambda_j|\sqrt t)$。
+\end{lem}
+\begin{proof}
+注意~\ref{C:rem:data}(a) により $A$ は Clifford データの Dirac 型作用素なので、系~\ref{C:cor:etareg} により $\eta_A(0)=\pi^{-1/2}\int_0^\infty s^{-1/2}\Tr(Ae^{-sA^2})\dd s$（絶対収束）。$\Tr(Ae^{-sA^2})=\sum_j\lambda_je^{-s\lambda_j^2}$ で、$\lambda\ne0$ について $s=w^2/\lambda^2$ と置換すると
+\[
+\int_t^\infty s^{-1/2}\lambda e^{-s\lambda^2}\dd s=2\sgn(\lambda)\int_{|\lambda|\sqrt t}^\infty e^{-w^2}\dd w=\sqrt\pi\sgn(\lambda)\erfc\bigl(|\lambda|\sqrt t\bigr).
+\]
+$\sum_j\int_t^\infty s^{-1/2}|\lambda_j|e^{-s\lambda_j^2}\dd s\le t^{-1/2}\sum_{\lambda_j\ne0}|\lambda_j|^{-1}e^{-t\lambda_j^2}<\infty$ なので和と積分を交換でき、$\pi^{-1/2}\int_t^\infty s^{-1/2}\Tr(Ae^{-sA^2})\dd s=\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc(|\lambda_j|\sqrt t)$。残りは定理~\ref{C:thm:BF}(a) により $\bigl|\pi^{-1/2}\int_0^ts^{-1/2}\Tr(Ae^{-sA^2})\dd s\bigr|\le\pi^{-1/2}\int_0^tC\dd s=\pi^{-1/2}Ct$。
+\end{proof}
+同じ主張は問~\ref{pr:C_erfc}(3) でもある。誤差が $O(t)$ であることは Bismut--Freed の評価（定理~\ref{C:thm:BF}）による。その評価がなければ、$\Tr(Ae^{-sA^2})$ は一般に $s^{-n/2}$ 程度で発散し得て、$\int_0^ts^{-1/2}\Tr(Ae^{-sA^2})\dd s$ の収束すら分からない。
+
+%==================================================
+\Needspace*{12\baselineskip}
+\subsection{二重の上の熱核}\label{D:ss:double}
+%==================================================
+内部の熱核には、二重 $M=X\cup_YX'$（§\ref{B:ss:sob}）の上の Dirac 作用素の熱核を使う。そのためには $\tilde E=\tilde E^+\oplus\tilde E^-$ が $M$ の上の Clifford 加群で、$P\oplus P^*$ がその Dirac 作用素であることを確かめる必要がある。$M$ には、$X$ の上で $X$ の向き、$X'$ の上で $X$ の写しと逆の向きを入れる。継ぎ目の座標 $u=-u'$ について、$X$ の側の正の向きの枠 $(-\partial_u,f_1,\dots,f_{n-1})$（定義~\ref{A:def:product}(ii)）は、$X'$ の側では $(\partial_{u'},f_1,\dots,f_{n-1})$ で、これは $X'$ の写しの向きでは負なので、逆の向きでは正である。よって $M$ は向きづけられた閉 Riemann 多様体である。
+
+\begin{lem}[二重の Clifford 加群]\label{D:lem:dblcliff}
+\tP\ $X'$ の上で $\tilde E^\pm=E'^\mp$（$X$ の写しの $E$ の次数を逆にしたもの）とし、$\tilde c$ を $X$ の上で $c$、$X'$ の上で $X'$ の写しの $c'$ とする。このとき $(\tilde E,\tilde c,\nabla)$ は $M$ の上の Clifford 加群と Clifford 接続（指数定理1 定義 3.15）で、その Dirac 型作用素は $\tilde D=\begin{pmatrix}0&P^*\\P&0\end{pmatrix}$（$P$ は定義~\ref{B:def:double} の作用素）である。
+\end{lem}
+\begin{proof}
+$X^\circ$ と $X'^\circ$ の上では、$c$、$c'$ は Clifford 加群の条件をみたす（次数を逆にしても $c'(v)$ は奇のまま）。継ぎ目 $(-1,1)\times Y$ で、$X'$ の側の $\tilde c$ が貼り合わせの同一視で $X$ の側と同じ式になることを確かめる。$X'$ の側では $\partial_u=-\partial_{u'}$ なので、$\tilde c(\partial_u)=-c'(\partial_{u'})=-\sigma$（$E'$ の上の作用として）。同一視（定義~\ref{B:def:double}）では、$\tilde E^+$ の元 $h\in E^+_Y$ は $E'^-$ の元 $\sigma h$、$\tilde E^-$ の元 $k\in E^-_Y$ は $E'^+$ の元 $\sigma^{-1}k$ である。
+\begin{itemize}[leftmargin=1.5em,itemsep=0pt,before=\raggedright]
+\item $h\in\tilde E^+$：$-\sigma(\sigma h)=h\in E'^+$ で、これは $\tilde E^-$ の元 $k=\sigma h$。よって $\tilde c(\partial_u)h=\sigma h$。
+\item $k\in\tilde E^-$：$-\sigma(\sigma^{-1}k)=-k\in E'^-$ で、これは $\tilde E^+$ の元 $\sigma^{-1}(-k)=\sigma k$。よって $\tilde c(\partial_u)k=\sigma k$。
+\item $Y$ の接ベクトル $v$：$c(v)\sigma=-\sigma c(v)$ を使うと、$h\in\tilde E^+$ では $c(v)\sigma h=-\sigma c(v)h$ で、これは $\tilde E^-$ の元 $c(v)h$（$\sigma^{-1}k=-\sigma c(v)h$ から $k=c(v)h$）。$k\in\tilde E^-$ では $c(v)\sigma^{-1}k=-\sigma^{-1}c(v)k$ で、これは $\tilde E^+$ の元 $\sigma^{-1}(-\sigma^{-1}c(v)k)=c(v)k$。
+\end{itemize}
+どの場合も $X$ の側の $c$（$c(\partial_u)=\sigma$、$c(v)$）と同じ式なので、$\tilde c$ は滑らかに貼り合わさる。$\sigma$ はユニタリなので Hermite 計量と両立し、接続は補題~\ref{B:lem:double}(a) により滑らかで、各側で Clifford 接続の条件（定義 3.15 の (14)）をみたすので $M$ 全体でみたす。Dirac 型作用素の $\tilde E^+\to\tilde E^-$ の部分は、$X$ の上で $D^+$、$X'$ の上で $E'^-\to E'^+$ の部分すなわち $X'$ の $D^-$ で、定義~\ref{B:def:double} の $P$ に等しい。$\tilde D$ は形式的に自己随伴（指数定理1 命題 3.16(b)）なので、$\tilde E^-\to\tilde E^+$ の部分は $P^*$。
+\end{proof}
+
+$\tilde D^2=\begin{pmatrix}P^*P&0\\0&PP^*\end{pmatrix}$ は一般化 Laplacian（指数定理1 定理 3.22）なので、指数定理1 §5 の熱核 $k^M_t(x,x')\in\Hom(\tilde E_{x'},\tilde E_x)$ が使える。$\tilde D^2$ は次数を保つので $k^M_t$ も次数を保ち、その $\tilde E^\pm$ の成分を $k^{M,1}_t$、$k^{M,2}_t$ と書く。$X^\circ$ の上では $P^*P=D^-D^+$、$PP^*=D^+D^-$ である。
+
+\begin{lem}[二重の熱核]\label{D:lem:kM}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $k^M$ は $(0,\infty)\times M\times M$ の上で滑らかで、$(\partial_t+\tilde D^2_x)k^M_t(x,x')=0$。$L^2(M;\tilde E)$ の元 $f$ について、$t\to0$ で $\int_Mk^M_t(\cdot,x')f(x')\dd x'\to f$（$L^2$ で）。
+\item $\delta>0$、整数 $l\ge0$、$N\ge0$ について定数 $C$ があって、$0<t\le1$、$d(x,x')\ge\delta$ で、$M\times M$ の座標についての $k^M_t(x,x')$ の $l$ 階以下の導関数はすべて $Ct^N$ 以下。
+\item 定数 $C$ があって、$0<t\le1$、$x\in X$ について $\bigl|\str k^M_t(x,x)\vol_g(x)-[\Ahat(X)\ch(E/S)]_{(n)}(x)\bigr|\le Ct$。
+\item 襟 $[0,1)\times Y$ の上で $[\Ahat(X)\ch(E/S)]_{(n)}=0$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 指数定理1 定理 5.23(b)(c) により $k^M$ は滑らかで方程式をみたし、$e^{-t\tilde D^2}$ の核である。後半は同 補題 5.3(b)。
+
+(b) 指数定理1 定理 5.25 により、$\|k^M_t-\chi q_t\sum_{i=0}^{N'}t^i\Phi_i\|_{C^l(M\times M)}\le Ct^{N'+1-(n+l)/2}$（$\chi$、$q_t$、$\Phi_i$ はそこでの記号）。$N'$ を $N'+1-(n+l)/2\ge N$ ととる。$\chi q_t\Phi_i$ の $l$ 階以下の導関数は、同 補題 5.15 により $Ct^{-(n+l)/2}e^{-d(x,x')^2/8t}$ 以下で、$d\ge\delta$ では $Ct^{-(n+l)/2}e^{-\delta^2/8t}\le C't^N$。
+
+(c) 補題~\ref{D:lem:dblcliff} により指数定理1 定理 6.1(c) がそのまま $M$ に使える。$X$ の点では $M$ の向き、計量、$\tilde E=E$ と接続は $X$ のものなので、$[\Ahat(M)\ch(\tilde E/S)]_{(n)}=[\Ahat(X)\ch(E/S)]_{(n)}$。
+
+(d) $\Ahat(X)$ は Levi-Civita 接続の曲率 $R$ の多項式（指数定理1 定義 2.9）、$\ch(E/S)$ は $F^{E/S}=F^E-R^E$、$R^E(V,W)=\frac14\sum_{i,j}\langle R(V,W)e_i,e_j\rangle c(e_i)c(e_j)$ の多項式である（同 命題 3.20(b)(c)、定義 3.21）。襟の上の直積の計量では $R(\partial_u,V)=0$、直積型の接続 $\nabla^E=\dd u\otimes\partial_u+\pr^*\nabla^{E_Y}$ では $F^E(\partial_u,V)=0$。よって曲率形式 $R$、$F^E$、$F^{E/S}$ はすべて $\iota_{\partial_u}$ で消え、$\iota_{\partial_u}$ は微分形式の積について反微分なので、それらの多項式も $\iota_{\partial_u}$ で消える。$n$ 次元の点での $n$ 形式 $\omega$ で $\iota_{\partial_u}\omega=0$ となるものは $0$ である（$\partial_u$ を含む基底で値をとれば分かる）。
+\end{proof}
+
+%==================================================
+\Needspace*{12\baselineskip}
+\subsection{貼り合わせと Duhamel の公式}\label{D:ss:glue}
+%==================================================
+$[0,1)$ の上の滑らかな関数 $\chi_1$、$\rho_1$、$\rho_2$ で、値が $[0,1]$ にあり
+\[
+\chi_1=\begin{cases}1&(u\le\frac14)\\0&(u\ge\frac12)\end{cases},\qquad
+\rho_1=\begin{cases}1&(u\le\frac58)\\0&(u\ge\frac34)\end{cases},\qquad
+\rho_2=\begin{cases}0&(u\le\frac1{16})\\1&(u\ge\frac18)\end{cases}
+\]
+となるものを選ぶ（図~\ref{D:fig:cutoff}）。$u$ の関数として襟の上の関数とみなし、$\chi_1$、$\rho_1$ は襟の外へ $0$、$\rho_2$ は $1$ で延ばして $X$ の上の滑らかな関数とする。$\chi_2:=1-\chi_1$ とおく（第1巻 §5 の $\chi$ とは別のものである）。次が成り立つ。
+\begin{equation}\label{D:eq:cutoff}
+\rho_1\chi_1=\chi_1,\qquad\rho_2\chi_2=\chi_2,\qquad\chi_1+\chi_2=1 .
+\end{equation}
+$\nabla\rho_1$ の台は $\{\frac58\le u\le\frac34\}$、$\chi_1$ の台は $\{u\le\frac12\}$ で、$u$ の差は $\frac18$ 以上。$\nabla\rho_2$ の台は $\{\frac1{16}\le u\le\frac18\}$、$\chi_2$ の台は $\{u\ge\frac14\}\cup(X\setminus\text{襟})$ である。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=11cm,y=1.3cm,lab/.style={font=\small,fill=white,inner sep=1.5pt}]
+\begin{scope}
+\draw[->] (0,0) -- (1.06,0) node[right,font=\small] {$u$};
+\draw[->] (0,0) -- (0,1.35);
+\draw (0,1) -- (-0.01,1) node[left,font=\small] {$1$};
+\draw[thick,blue!70!black] (0,1) -- (0.25,1)
+  plot[domain=0.25:0.5,samples=40] (\x,{0.5+0.5*cos(180*(\x-0.25)/0.25)}) -- (1,0);
+\draw[thick,orange!85!black,dashed] (0,0) -- (0.25,0)
+  plot[domain=0.25:0.5,samples=40] (\x,{0.5-0.5*cos(180*(\x-0.25)/0.25)}) -- (1,1);
+\node[lab,text=blue!70!black] at (0.13,1.2) {$\chi_1$};
+\node[lab,text=orange!85!black] at (0.8,1.2) {$\chi_2=1-\chi_1$};
+\foreach \t/\s in {0.25/\frac14,0.5/\frac12,1/1}{\draw (\t,0) -- (\t,-0.06) node[below,font=\small] {$\s$};}
+\end{scope}
+\begin{scope}[yshift=-2.4cm]
+\draw[->] (0,0) -- (1.06,0) node[right,font=\small] {$u$};
+\draw[->] (0,0) -- (0,1.35);
+\draw (0,1) -- (-0.01,1) node[left,font=\small] {$1$};
+\draw[thick,blue!70!black] (0,1) -- (0.625,1)
+  plot[domain=0.625:0.75,samples=40] (\x,{0.5+0.5*cos(180*(\x-0.625)/0.125)}) -- (1,0);
+\draw[thick,orange!85!black,dashed] (0,0) -- (0.0625,0)
+  plot[domain=0.0625:0.125,samples=40] (\x,{0.5-0.5*cos(180*(\x-0.0625)/0.0625)}) -- (1,1);
+\node[lab,text=blue!70!black] at (0.4,1.2) {$\rho_1$};
+\node[lab,text=orange!85!black] at (0.9,1.2) {$\rho_2$};
+\foreach \t/\s in {0.0625/\frac1{16},0.125/\frac18,0.625/\frac58,0.75/\frac34,1/1}{\draw (\t,0) -- (\t,-0.06) node[below,font=\small] {$\s$};}
+\end{scope}
+\end{tikzpicture}
+\caption{切り落とし関数。上：$\chi_1$（実線）と $\chi_2$（破線）。下：$\rho_1$（実線）と $\rho_2$（破線）。$\rho_i$ は $\chi_i$ の台の上で $1$ で、$\rho_i$ が変化する範囲は $\chi_i$ の台から $u$ で $\frac18$ 以上離れている。}
+\label{D:fig:cutoff}
+\end{figure}
+
+$x,x'\in X$、$t>0$ について、$X$ の上の核を
+\[
+Q^{(i)}_t(x,x'):=\rho_1(x)\,\cE^{(i)}_t(x,x')\,\chi_1(x')+\rho_2(x)\,k^{M,i}_t(x,x')\,\chi_2(x')\qquad(i=1,2)
+\]
+で定める（第 1 項は $x$、$x'$ が襟の点のときだけ意味をもち、それ以外では $0$ とする。$k^{M,i}_t$ は $X\times X$ に制限する）。$Q^{(1)}_t$ は $E^+$、$Q^{(2)}_t$ は $E^-$ の核で、それが定める積分作用素も同じ記号で書く。$\Delta_{i,x}$ で、$x$ の変数に $D^-D^+$（$i=1$）または $D^+D^-$（$i=2$）を施すことを表し、
+\[
+R^{(i)}_t(x,x'):=\bigl(\partial_t+\Delta_{i,x}\bigr)Q^{(i)}_t(x,x')
+\]
+とおく。
+
+\begin{lem}[貼り合わせた核]\label{D:lem:Q}
+\tP\ $i=1,2$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $Q^{(i)}$ は $(0,\infty)\times X\times X$ の上で（境界まで）滑らかである。$f\in L^2(X;E^\pm)$ と $t>0$ について $Q^{(i)}_tf$ は $X$ の上で境界まで滑らかで $\operatorname{Dom}\Delta_i$ に入り、$t\mapsto Q^{(i)}_tf$ は $L^2$ 値関数として微分可能で、導関数は核 $\partial_tQ^{(i)}_t$ の積分作用素を $f$ に施したものである。
+\item $R^{(i)}_t(x,x')$ は $x$ が $K:=\{\frac1{16}\le u\le\frac34\}$ にないとき $0$ で、$(t,x,x')$ について連続。整数 $l$、$N\ge0$ について定数 $C$ があって、$0<t\le1$ で、$x$ についての $l$ 階以下の共変微分がすべて $Ct^N$ 以下。
+\item $f\in L^2(X;E^\pm)$ について、$t\to0$ で $Q^{(i)}_tf\to f$（$L^2$ で）。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$i=1$ で示す（$i=2$ も同じ）。
+
+(a) 第 1 項は $\rho_1$、$\chi_1$ の台が襟の中にあるので命題~\ref{D:prop:model}(a) により滑らか、第 2 項は補題~\ref{D:lem:kM}(a) により滑らか。$X\times X$ はコンパクトなので、$t$ を止めると核のすべての導関数は有界で、積分記号下の微分により $Q_tf$ は滑らか。$t$ についても、$[t_0,t_1]$ の上で $\partial_tQ_t$ は一様連続なので、差分商は $L^2$ で $\partial_tQ_t$ の作用に収束する。定義域：$Q_tf$ は境界まで滑らかなので $H^2$ の元で、$\{u<\frac1{16}\}$ の上では $\rho_2=0$、$\rho_1=1$ だから $Q_tf=\cE^{(1)}_t(\chi_1f)$。命題~\ref{D:prop:model}(d)（$F=\chi_1f$ を $Z_+$ の上の切断とみる）により係数は $\Delta_1$ の境界条件をみたすので、命題~\ref{B:prop:Delta}(a) により $Q_tf\in\operatorname{Dom}\Delta_1$。
+
+(b) 滑らかな関数 $\rho$ について $D^+(\rho w)=\rho D^+w+c(\nabla\rho)w$ なので
+\[
+D^-D^+(\rho w)=\rho D^-D^+w+[\Delta_1,\rho]w,\qquad[\Delta_1,\rho]w:=c(\nabla\rho)D^+w+D^-\bigl(c(\nabla\rho)w\bigr).
+\]
+$[\Delta_1,\rho]$ は係数の台が $\nabla\rho$ の台にある 1 階の作用素である。襟の上で $\Delta_1=\Delta^{\mathrm{cyl}}_1$ なので命題~\ref{D:prop:model}(a) により $(\partial_t+\Delta_{1,x})\cE^{(1)}_t=0$、$X^\circ$ の上で $\tilde D^2=D^-D^+$ なので補題~\ref{D:lem:kM}(a) により $(\partial_t+\Delta_{1,x})k^{M,1}_t=0$。よって
+\[
+R^{(1)}_t(x,x')=[\Delta_1,\rho_1]_x\cE^{(1)}_t(x,x')\chi_1(x')+[\Delta_1,\rho_2]_xk^{M,1}_t(x,x')\chi_2(x').
+\]
+第 1 項は $\frac58\le u(x)\le\frac34$、$u(x')\le\frac12$ でしか $0$ でなく、そこでは $|u-v|\ge\frac18$ なので、命題~\ref{D:prop:model}(b) により $x$ についての $l$ 階以下の導関数は $Ct^{-K}e^{-1/512t}\le C't^N$ 以下。第 2 項は $\frac1{16}\le u(x)\le\frac18$ でしか $0$ でなく、$x'$ は $\chi_2$ の台、すなわち $u(x')\ge\frac14$ または襟の外にある。$M$ の上の関数 $\tilde u$ を、継ぎ目 $(-1,1)\times Y$ の上で $u$、$X$ の襟の外で $1$、$X'$ の襟の外で $-1$ とおくと、$\tilde u$ は連続で（襟の外の点に近づく襟の点では $u\to1$）、継ぎ目では $|\dd\tilde u|=1$、それ以外では局所的に定数なので、$|\tilde u(x)-\tilde u(x')|\le d(x,x')$。よって $d(x,x')\ge\frac18$ で、補題~\ref{D:lem:kM}(b) により第 2 項の導関数も $Ct^N$ 以下。連続性は (a) から。
+
+(c) $Q_tf=\rho_1\,\cE^{(1)}_t(\chi_1f)+\rho_2\,\bigl(k^{M}_t(\chi_2f)\bigr)|_X$（$\chi_2f$ は $X'$ の上へ $0$ で延ばす）。命題~\ref{D:prop:model}(c) と補題~\ref{D:lem:kM}(a) により、$t\to0$ で右辺は $\rho_1\chi_1f+\rho_2\chi_2f$ に収束し、\eqref{D:eq:cutoff} によりこれは $f$ である。
+\end{proof}
+
+次に $\Delta_i$ の熱作用素を固有展開で定める。命題~\ref{B:prop:Delta}(e) の $N$ で $\sum_k(1+\mu_k)^{-2N}<\infty$ となるものを $N_*$、$\|e_k\|_{C^0}\le C_0(1+\mu_k)^{N_0}$ となる $N_0$ をとり、$N_1:=N_0+N_*$ とおく（$\Delta_2$ についても同じ数をとれるように大きくとる）。$\tau\ge0$ と $v\in L^2(X;E^+)$ について $e^{-\tau\Delta_1}v:=\sum_ke^{-\tau\mu_k}(v,e_k)e_k$ とおく（$\Delta_2$ も同様）。
+
+\begin{lem}[$\Delta_i$ の熱作用素]\label{D:lem:Kt}
+\tP\ $\Delta=\Delta_1$ について述べる（$\Delta_2$ も同じ）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $t>0$ について $K_t(x,x'):=\sum_ke^{-t\mu_k}e_k(x)\otimes e_k(x')^*$ は $X\times X$ の上で一様に収束して連続な核を定め、それは $e^{-t\Delta}$ の核である。さらに $\sum_ke^{-t\mu_k}=\int_X\tr K_t(x,x)\,\dd x$。
+\item $v\in L^2$ が $\|v\|_{(N_1)}^2:=\sum_k(1+\mu_k)^{2N_1}|(v,e_k)|^2<\infty$ をみたせば、$\tau\ge0$ について $\sum_ke^{-\tau\mu_k}(v,e_k)e_k$ は $X$ の上で一様に収束し、その和（$e^{-\tau\Delta}v$ の連続な代表）は $\sup_X|e^{-\tau\Delta}v|\le C\|v\|_{(N_1)}$ をみたす（$C$ は $\tau$、$v$ によらない）。
+\item $v$ が滑らかで台が $X^\circ$ のコンパクト集合に含まれるなら、$\|v\|_{(N_1)}=\|(1+D^-D^+)^{N_1}v\|_{L^2}$。
+\item $w\in L^2$、$t>0$ について、$s\mapsto e^{-(t-s)\Delta}w$ は $[0,t]$ から $L^2$ への連続写像で、$0\le s<t$ では $\operatorname{Dom}\Delta$ に値をとり、$L^2$ 値関数として微分可能で導関数は $\Delta e^{-(t-s)\Delta}w$。$f\in\operatorname{Dom}\Delta$ なら $(\Delta f,e^{-\tau\Delta}w)=(f,\Delta e^{-\tau\Delta}w)$。$\|e^{-\tau\Delta}\|\le1$ で、$(e^{-\tau\Delta}v,w)=(v,e^{-\tau\Delta}w)$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(b) 命題~\ref{B:prop:Delta}(e) と Cauchy--Schwarz の不等式から
+\[
+\sum_k\bigl|e^{-\tau\mu_k}(v,e_k)\bigr|\,\|e_k\|_{C^0}\le C_0\sum_k(1+\mu_k)^{-N_*}(1+\mu_k)^{N_1}|(v,e_k)|\le C_0\Bigl(\sum_k(1+\mu_k)^{-2N_*}\Bigr)^{1/2}\|v\|_{(N_1)}.
+\]
+Weierstrass の判定法により一様に収束し、和は連続で、$L^2$ の和と一致する。
+
+(a) $e^{-t\mu}(1+\mu)^{2N_0+2N_*}$ は $\mu\ge0$ で有界なので $\sum_ke^{-t\mu_k}\|e_k\|_{C^0}^2\le C\sum_k(1+\mu_k)^{-2N_*}<\infty$。よって級数は一様に収束し、積分と和を交換して $\int K_t(x,x')f(x')\dd x'=\sum_ke^{-t\mu_k}(f,e_k)e_k(x)=(e^{-t\Delta}f)(x)$。$\tr K_t(x,x)=\sum_ke^{-t\mu_k}|e_k(x)|^2$ を積分すると、$\int_X|e_k|^2=1$ から $\sum_ke^{-t\mu_k}$。
+
+(c) $v$ は境界の近くで $0$ なので、命題~\ref{B:prop:Delta}(a) により $v\in\operatorname{Dom}\Delta$ で、$\Delta v=D^-D^+v$ も同じ性質をもつ。命題~\ref{B:prop:Delta}(b) の $\Delta f=\sum_k\mu_k(f,e_k)e_k$ から $((1+\Delta)v,e_k)=(1+\mu_k)(v,e_k)$。$N_1$ 回繰り返して Parseval の等式を使う。
+
+(d) 係数ごとの計算と優収束定理による：$\tau>0$ では $\sum_k\mu_k^2e^{-2\tau\mu_k}|(w,e_k)|^2<\infty$ なので $e^{-\tau\Delta}w\in\operatorname{Dom}\Delta$（命題~\ref{B:prop:Delta}(b)）。差分商 $\frac1\epsilon\bigl(e^{-(\tau-\epsilon)\mu}-e^{-\tau\mu}\bigr)$ は $\epsilon\to0$ で $\mu e^{-\tau\mu}$ に収束し、$|\epsilon|\le\tau/2$ で平均値の定理により $\mu e^{-\tau\mu/2}$ で抑えられる。連続性は $|e^{-\tau\mu}-e^{-\tau'\mu}|\le2$ と各項の収束から。残りは $\Delta$、$e^{-\tau\Delta}$ がともに $\{e_k\}$ で対角化されていることから。
+\end{proof}
+
+\begin{prop}[Duhamel の公式と誤差の評価]\label{D:prop:duhamel}
+\tP\ $i=1,2$、$K^{(i)}_t$ を $e^{-t\Delta_i}$ の核（補題~\ref{D:lem:Kt}(a)）とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $f,w\in L^2$、$0<t\le1$ について $\displaystyle\bigl((Q^{(i)}_t-e^{-t\Delta_i})f,w\bigr)=\int_0^t\bigl(R^{(i)}_sf,\,e^{-(t-s)\Delta_i}w\bigr)\dd s$。
+\item 整数 $N\ge0$ について定数 $C$ があって、$0<t\le1$、$x,x'\in X$ で $\bigl|Q^{(i)}_t(x,x')-K^{(i)}_t(x,x')\bigr|\le Ct^{N+1}$。
+\item とくに $\Bigl|\sum_ke^{-t\mu_k}-\int_X\tr Q^{(1)}_t(x,x)\dd x\Bigr|\le C't^{N+1}$、$\Delta_2$ についても同じ（$\mu'_k$ と $Q^{(2)}$）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$i=1$ で示す。$Q:=Q^{(1)}$、$R:=R^{(1)}$、$K:=K^{(1)}$、$\Delta:=\Delta_1$。補題~\ref{D:lem:Q}(b) により $R_s$ の核は有界で、Cauchy--Schwarz の不等式から作用素ノルムは $\|R_s\|\le C_1s^N$（$0<s\le1$）。
+
+(a) $0<s<t$ で $h(s):=(Q_sf,e^{-(t-s)\Delta}w)$ とおく。補題~\ref{D:lem:Q}(a) と補題~\ref{D:lem:Kt}(d) により $h$ は微分可能で、$Q_sf\in\operatorname{Dom}\Delta$ なので
+\[
+h'(s)=(\partial_sQ_sf,e^{-(t-s)\Delta}w)+(Q_sf,\Delta e^{-(t-s)\Delta}w)=\bigl((\partial_s+\Delta)Q_sf,\,e^{-(t-s)\Delta}w\bigr)=(R_sf,e^{-(t-s)\Delta}w).
+\]
+ここで $\Delta Q_sf=D^-D^+Q_sf$ は積分記号下の微分で $\int\Delta_{1,x}Q_s(x,x')f(x')\dd x'$ に等しいので、$(\partial_s+\Delta)Q_sf=R_sf$。$h'$ は連続で $|h'(s)|\le C_1s^N\|f\|\|w\|$ なので、$\epsilon\to0$ で $h(t-\epsilon)-h(\epsilon)=\int_\epsilon^{t-\epsilon}h'(s)\dd s\to\int_0^th'(s)\dd s$。補題~\ref{D:lem:Q}(c) と補題~\ref{D:lem:Kt}(d) により $h(\epsilon)\to(f,e^{-t\Delta}w)=(e^{-t\Delta}f,w)$。$Q_{t-\epsilon}f\to Q_tf$（核の連続性）と $e^{-\epsilon\Delta}w\to w$ により $h(t-\epsilon)\to(Q_tf,w)$。
+
+(b) $S_t(x,x'):=Q_t(x,x')-K_t(x,x')$ は連続な核で、作用素 $Q_t-e^{-t\Delta}$ を定める。$x'\in X$ と $e\in E^+_{x'}$（$|e|=1$）を止め、$v_s:=R_s(\cdot,x')e$ とおく。補題~\ref{D:lem:Q}(b) により $v_s$ は滑らかで台は $K\subset X^\circ$ にあり、$(1+D^-D^+)^{N_1}v_s$ は $x$ の $2N_1$ 階以下の導関数で書けるので、補題~\ref{D:lem:Kt}(c) から $\|v_s\|_{(N_1)}\le C_2s^N$（$C_2$ は $x'$、$e$ によらない）。補題~\ref{D:lem:Kt}(b) の連続な代表を使って
+\[
+F(x):=\int_0^t\bigl(e^{-(t-s)\Delta}v_s\bigr)(x)\,\dd s
+\]
+とおくと（被積分関数は $(s,x)$ について連続）、$|F(x)|\le CC_2\int_0^ts^N\dd s\le C_3t^{N+1}$。$F(x)=S_t(x,x')e$ を示せば (b) が従う。
+
+$w$ を $X$ の上の滑らかな切断、$u_s:=e^{-(t-s)\Delta}w$ とする。補題~\ref{D:lem:Kt}(d) と Fubini の定理（被積分関数は有界）から
+\begin{equation}\label{D:eq:Fw}
+\int_X\langle F(x),w(x)\rangle\dd x=\int_0^t(e^{-(t-s)\Delta}v_s,w)\dd s=\int_0^t(v_s,u_s)\dd s .
+\end{equation}
+一方、任意の $f\in L^2$ について (a) から
+\[
+\int_X\!\int_X\langle S_t(x,x')f(x'),w(x)\rangle\dd x'\dd x=\int_0^t\!\!\int_X\!\int_X\langle R_s(x,x')f(x'),u_s(x)\rangle\dd x'\dd x\,\dd s .
+\]
+$\Psi(x')\in E^+_{x'}$ を $\langle e,\Psi(x')\rangle=\int_0^t\int_X\langle R_s(x,x')e,u_s(x)\rangle\dd x\dd s$ で定め、$\Psi_0(x'):=\int_XS_t(x,x')^*w(x)\dd x$ とおくと、上の式は $\int_X\langle f,\Psi_0\rangle=\int_X\langle f,\Psi\rangle$ と書ける（Fubini）。$\Psi$、$\Psi_0$ はともに $x'$ について連続で（核の連続性と優収束定理）、$f$ は任意なので $\Psi=\Psi_0$。$x'$、$e$ で値をとると
+\[
+\int_X\langle S_t(x,x')e,w(x)\rangle\dd x=\int_0^t(v_s,u_s)\dd s=\int_X\langle F(x),w(x)\rangle\dd x
+\]
+（最後は \eqref{D:eq:Fw}）。$S_t(\cdot,x')e$ と $F$ はともに連続で、$w$ は任意なので、$S_t(x,x')e=F(x)$。
+
+(c) 補題~\ref{D:lem:Kt}(a) により $\sum_ke^{-t\mu_k}-\int_X\tr Q_t(x,x)\dd x=-\int_X\tr S_t(x,x)\dd x$ で、(b) により絶対値は $\rank E^+\cdot\vol(X)\cdot Ct^{N+1}$ 以下。
+\end{proof}
+
+%==================================================
+\Needspace*{12\baselineskip}
+\subsection{定理~\ref{A:thm:main}(b) の証明}\label{D:ss:proof}
+%==================================================
+\begin{proof}[定理~\ref{A:thm:main}(b) の証明]
+$0<t\le1$ とする。系~\ref{B:cor:MS}（$\Pi=P_{\ge0}$）と命題~\ref{D:prop:duhamel}(c)（$N=0$）により
+\[
+\ind D^+_{\mathrm{APS}}=\sum_ke^{-t\mu_k}-\sum_ke^{-t\mu'_k}=\int_X\bigl(\tr Q^{(1)}_t(x,x)-\tr Q^{(2)}_t(x,x)\bigr)\dd x+O(t).
+\]
+対角では \eqref{D:eq:cutoff} により $\rho_1\chi_1=\chi_1$、$\rho_2\chi_2=\chi_2$ なので
+\[
+\tr Q^{(1)}_t(x,x)-\tr Q^{(2)}_t(x,x)=\chi_1(x)\bigl(\tr\cE^{(1)}_t-\tr\cE^{(2)}_t\bigr)(x,x)+\chi_2(x)\str k^M_t(x,x)
+\]
+（$X$ の上で $\tilde E^\pm=E^\pm$ なので $\str k^M_t=\tr k^{M,1}_t-\tr k^{M,2}_t$）。第 1 項の積分は、$\chi_1$ の台が $\{u\le\frac12\}$ にあるので $Z_+$ の上の積分と同じで、命題~\ref{D:prop:trace}(b)（$\chi=\chi_1$）により
+\[
+-\frac12\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc\bigl(|\lambda_j|\sqrt t\bigr)-\frac h2+O(e^{-1/64t}).
+\]
+第 2 項の積分は、補題~\ref{D:lem:kM}(c) により $\int_X\chi_2[\Ahat(X)\ch(E/S)]_{(n)}+O(t)$ で、補題~\ref{D:lem:kM}(d) により $\chi_1[\Ahat(X)\ch(E/S)]_{(n)}=0$ なので $\int_X\chi_2[\Ahat(X)\ch(E/S)]_{(n)}=\int_X[\Ahat(X)\ch(E/S)]_{(n)}$。合わせると
+\[
+\ind D^+_{\mathrm{APS}}=\int_X\bigl[\Ahat(X)\ch(E/S)\bigr]_{(n)}-\frac12\sum_{\lambda_j\ne0}\sgn(\lambda_j)\erfc\bigl(|\lambda_j|\sqrt t\bigr)-\frac h2+O(t)+O(e^{-1/64t}).
+\]
+左辺は $t$ によらない。$t\to0$ とすると、補題~\ref{D:lem:etaerfc} により右辺の和は $\eta_A(0)$ に収束するので
+\[
+\ind D^+_{\mathrm{APS}}=\int_X\bigl[\Ahat(X)\ch(E/S)\bigr]_{(n)}-\frac{h+\eta_A(0)}2 .\qedhere
+\]
+\end{proof}
+
+これで定理~\ref{A:thm:main} の (a)(b) がともに証明された。証明から次のことも分かる。
+
+\begin{rem}[証明の構造について]\label{D:rem:structure}
+(a) $t$ を止めたとき、$\ind D^+_{\mathrm{APS}}$ は「内部の局所的な項」$\int_X\chi_2\str k^M_t$ と「境界の大域的な項」$-\frac12\sum\sgn(\lambda_j)\erfc(|\lambda_j|\sqrt t)-\frac h2$ の和に $O(t)$ を除いて分かれる。どちらも $t$ に依存するが、和は $t$ によらない。$t\to0$ で前者は局所指数定理により $\int_X[\Ahat\ch]$ に、後者は $-\xi_A$ に近づく。
+
+(b) 内部の誤差は $O(t^N)$（すべての $N$）である。指数定理1 定理 5.25 は対角から離れたところの熱核を $O(t^\infty)$ としか評価していないので、ここでは $O(e^{-c/t})$ ではなく $O(t^N)$ で述べた。境界の項の誤差 $O(e^{-1/64t})$ は模型の明示式から出る。主定理の証明には $O(t)$ で十分である。
+
+(c) $\Pi=P_{>0}$ でも、$\lambda=0$ のモードの境界条件を入れ替えるだけで同じ証明が通り、$\ind D^+_{P_{>0}}=\int_X[\Ahat\ch]_{(n)}-\frac{\eta_A(0)-h}2$ が得られる（問~\ref{pr:D_Pplus}）。これは定理~\ref{B:thm:fred}(c) と整合する。
+\end{rem}
+
+%==================================================
+\Needspace*{8\baselineskip}
+\subsection*{§5 のつまずきやすい点}
+%==================================================
+\begin{itemize}[leftmargin=1.5em,before=\raggedright]
+\item 半直線の熱核は境界条件ごとに違う。$\Delta_1$ と $\Delta_2$ で、同じ固有値 $\lambda$ のモードに課す条件が逆（一方が Dirichlet、他方が Robin）であることが、跡の差に $\erfc$ の項を生む。両方に同じ条件を課せば差は $0$ である。
+\item Robin 条件 $f'(0)=\kappa f(0)$ の向きに注意。APS 条件から出る Robin 条件はいつも $\kappa=|\lambda|\ge0$ の形で、このときモードの作用素 $-\partial_u^2+\lambda^2$ は $\lambda^2$ 以上（問~\ref{pr:D_robin}）。$\kappa<0$ なら負の固有値が現れ、熱核は $t\to\infty$ で増大する。
+\item $\lambda=0$ のモードは Dirichlet（$\Delta_1$）と Neumann（$\Delta_2$）の差で、跡の積分は $t$ によらず $-\frac12$。$\frac h2$ の項はここから出る。$P_{>0}$ 条件では符号が逆になる。
+\item 模型の熱核は $\{u\le\frac12\}$ の上だけで使い、$\rho_1$ で $u\le\frac34$ に切る。$\rho_1$ の微分が効くところでは $\chi_1$ の台から $u$ で $\frac18$ 離れているので Gauss 型の評価で誤差が小さい。切り落とし関数の台の位置関係（図~\ref{D:fig:cutoff}）が、評価のすべてである。
+\item $Q_tf$ が $\operatorname{Dom}\Delta_i$ に入ること（境界条件をみたすこと）は Duhamel の公式で $\Delta_i$ を $Q_sf$ の側に移すために必要である。境界条件をみたさない近似をとると、Green の公式の境界項が残る。
+\item 二重 $M$ の $X'$ の側では、$E$ の次数を逆にした Clifford 加群を使う。そのままの次数では継ぎ目で $\tilde E^+$ と $E^+$ がつながらない。
+\end{itemize}
+
+%==================================================
+\Needspace*{8\baselineskip}
+\subsection*{§5 の問題}
+%==================================================
+\begin{probl}{基本}{D_robin}
+$\kappa\in\R$ とし、$[0,\infty)$ の上の作用素 $-\frac{\dd^2}{\dd u^2}$ に Robin 条件 $f'(0)=\kappa f(0)$ を課す。
+(1) $f$ が $[0,\infty)$ の上の滑らかな関数で台がコンパクト、$f'(0)=\kappa f(0)$ をみたすとき、$\int_0^\infty(-f'')\bar f\,\dd u=\int_0^\infty|f'|^2\dd u+\kappa|f(0)|^2$ を示せ。とくに $\kappa\ge0$ なら左辺は $0$ 以上。
+(2) $\lambda\in\R$、$\kappa=|\lambda|$ のとき、(1) の $f$ について $\int_0^\infty(-f''+\lambda^2f)\bar f\,\dd u\ge\lambda^2\int_0^\infty|f|^2\dd u$ を示せ。
+(3) $\kappa<0$ なら $f(u)=e^{\kappa u}$ は $L^2(0,\infty)$ に入り、$f'(0)=\kappa f(0)$、$-f''=-\kappa^2f$ をみたすことを示せ（負の固有値 $-\kappa^2$）。このとき、熱方程式 $\partial_tw=\partial_u^2w$ のこの境界条件での解 $w(t,u)=e^{\kappa^2t}e^{\kappa u}$ は $t\to\infty$ で増大することを確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{D_Pplus}
+$\Pi=P_{>0}$ とする。命題~\ref{B:prop:Delta}(a) により、$\Delta_1$ は $\lambda_j>0$ のモードで Dirichlet 条件、$\lambda_j\le0$ のモードで $f_j'+\lambda_jf_j=0$（$\lambda_j=0$ では Neumann 条件）、$\Delta_2$ は $\lambda_j\le0$ のモードで Dirichlet 条件、$\lambda_j>0$ のモードで $-k_j'+\lambda_jk_j=0$ をみたす。
+(1) $\lambda=0$ のモードの核を $\tilde m^{(1)}_0:=p^0_t$、$\tilde m^{(2)}_0:=p^{\mathrm D}_t$ とし、$\lambda\ne0$ では $m^{(i)}_\lambda$ のままとする。これらが $P_{>0}$ の境界条件に合っていることを確かめ、$\tilde d_0(t,u):=\tilde m^{(1)}_0(t,u,u)-\tilde m^{(2)}_0(t,u,u)$ について $\int_0^\infty\tilde d_0\,\dd u=\frac12$ を示せ。
+(2) 命題~\ref{D:prop:trace}(b) に対応する式が、$-\frac h2$ を $+\frac h2$ に替えて成り立つことを示せ。
+(3) §\ref{D:ss:glue}〜§\ref{D:ss:proof} の議論が $P_{>0}$ でもそのまま通ることを確かめ、
+\[
+\ind D^+_{P_{>0}}=\int_X\bigl[\Ahat(X)\ch(E/S)\bigr]_{(n)}-\frac{\eta_A(0)-h}2
+\]
+を導け。これが定理~\ref{A:thm:main}(b) と定理~\ref{B:thm:fred}(c) から得られる式と一致することを確かめよ。
+\end{probl}
