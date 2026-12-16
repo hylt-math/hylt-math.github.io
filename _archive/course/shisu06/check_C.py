@@ -74,3 +74,27 @@ for a in [0.1,0.3,0.75]:
 x=1.3; print("鋸歯:", mp.nsum(lambda l: mp.sin(l*x)/l,[1,mp.inf]), (mp.pi-x)/2)
 # 小さい t での G = O(t^{1/2})：S^1 では指数的に小さい
 print("G(a=0.3,t=0.05) =", GS1p(0.3,0.05))
+
+# --- 5. 円周：erfc 表示（問 C_erfc）と ξ の傾き -1、sf = floor(a1)-floor(a0) ---
+def eta0_erfc(a, T, K=4000):
+    lam = np.arange(-K, K+1) + a; lam = lam[lam != 0]
+    from scipy.special import erfc
+    loc = float(mp.quad(lambda t: t**-0.5*GS1p(a,t), [0,T]))/np.sqrt(np.pi)
+    return loc + np.sum(np.sign(lam)*erfc(np.sqrt(T)*np.abs(lam)))
+for T in [0.05, 0.5, 2.0]:
+    print(f"erfc 表示 a=0.3 T={T}:", eta0_erfc(0.3, T), " (1-2a=0.4)")
+def xi(a): return 0.5 - (a - np.floor(a))
+for a0, a1 in [(-0.7, 2.2), (0.0, 1.0), (0.3, 0.9), (-1.0, 0.0)]:
+    sf_direct = sum(1 for k in range(-50, 50) if k + a0 < 0 <= k + a1)
+    print(f"sf[{a0},{a1}] 直接={sf_direct}  ξ差+∫1={xi(a1)-xi(a0)+(a1-a0):.6f}")
+
+# --- 6. 有限次元：ξ = #{λ>=0} - N/2、η = π^{-1/2}∫ t^{-1/2} G ---
+B = herm(5); w = np.linalg.eigvalsh(B)
+Gf = lambda t: np.sum(w*np.exp(-t*w**2))
+I = float(mp.quad(lambda t: t**-0.5*Gf(float(t)), [0,1,mp.inf]))/np.sqrt(np.pi)
+print("有限次元 η:", I, np.sum(np.sign(w)))
+
+# --- 7. Kato の例：S(r)=Σ λ^2 の微分 ---
+for Adot in [np.diag([1.,-1.]), np.array([[0.,1.],[1.,0.]])]:
+    r=0.3; w,v=np.linalg.eigh(r*Adot)
+    print("Kato:", sum(2*w[i]*(v[:,i]@Adot@v[:,i]) for i in range(2)), 4*r)
