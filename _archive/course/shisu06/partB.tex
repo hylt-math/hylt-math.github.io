@@ -1,0 +1,213 @@
+%==================================================
+% 指数定理 第6巻　担当 B：§3
+%==================================================
+\providecommand{\AC}{\mathrm{AC}}% 1 次元の絶対連続な関数の空間 AC^k
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{APS 境界問題の Fredholm 性}\label{B:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 境界の近くでは、$D^+f=g$ は $A$ の固有値ごとの常微分方程式 $f_j'+\lambda_jf_j=g_j$ になる。APS 条件は「$\lambda_j\ge0$ のモードは $u=0$ で値 $0$」を課す。区間 $[0,1]$ に切った模型では、$\lambda_j\ge0$ と $\lambda_j<0$ で積分の向きを変えた明示的な逆があり、その評価は $\lambda_j=0$ も含めて $j$ によらない（命題~\ref{B:prop:model}）。
+\item 模型の逆と、$X$ の二重 $M$（閉多様体）の上のパラメトリクスを 1 の分割で貼り合わせると、APS 境界問題のパラメトリクスが得られ、誤差はコンパクトである。こうして $D^+_{\mathrm{APS}}$ は Fredholm で（定理~\ref{B:thm:fred}）、解は境界まで滑らか（定理~\ref{B:thm:reg}）。
+\item 随伴問題は $D^-$ に条件 $P_{<0}(\sigma^{-1}g|_Y)=0$ を課したものである（命題~\ref{B:prop:adj}）。$\Ker A$ は APS 条件では「消す側」、随伴条件では「残す側」に入る。その結果 $\ind D^+_{\mathrm{APS}}=h_{L^2}(\hat D^+)-h_{L^2}(\hat D^-)-h_\infty(\hat D^-)$、さらに $h_\infty(\hat D^+)+h_\infty(\hat D^-)=h$（定理~\ref{B:thm:L2}）。
+\item $\Delta_1=D^-D^+$、$\Delta_2=D^+D^-$ に境界条件をつけたものは自己随伴・非負で離散スペクトルをもち、$0$ でない固有値は重複度込みで一致する（命題~\ref{B:prop:Delta}）。§5 の McKean--Singer の公式はこれを使う。
+\end{enumerate}
+\end{goalbox}
+
+この節では §2 の設定と記号をそのまま使う。$X$ は境界 $Y$ をもつ $n=2m$ 次元のコンパクト Riemann 多様体（$Y\ne\emptyset$）で、襟 $[0,1)_u\times Y$ の上で計量・Clifford 加群・接続は直積型（定義~\ref{A:def:product}）、$D^+=\sigma(\partial_u+A)$、$D^-=(-\partial_u+A)\sigma^{-1}$（命題~\ref{A:prop:bdryop}）。$A\phi_j=\lambda_j\phi_j$ は定理~\ref{A:thm:spec} の正規直交基底で、$f\in L^2(Y;E^+_Y)$ の係数を $f_j=(f,\phi_j)$、$E^-$ の切断は $g=\sigma h$ と書いて $h$ の係数で表す（§\ref{A:ss:trace}）。$\jp\lambda=(1+\lambda^2)^{1/2}$。$H^k(X)$ は定義~\ref{A:def:HkX} の空間、$H^s(Y)$ と $\|\cdot\|_{(s)}$ は定義~\ref{A:def:Hs} のものである。
+
+前の巻から使う結果は次のとおりである。基礎4 の閉多様体上の Sobolev 空間（定理 2.14(2)〜(6)）、楕円評価（定理 4.14）、楕円正則性（定理 4.15）、延長と弱い意味の一致（付録の補題 A.8）、Fredholm 作用素（定義 5.1、補題 5.2、Atkinson の定理 5.7、指数の安定性の定理 5.8）、閉多様体上の楕円型作用素の Fredholm 性（定理 5.13）、関数解析の事実 (F1)〜(F3)（§5.1）、コンパクト自己随伴作用素のスペクトル定理（付録の定理 A.12）、du Bois-Reymond の補題（付録の補題 A.15）。指数定理1 からは Clifford 加群の定義（定義 3.15）だけを使う。
+
+\paragraph{1 次元の記号。}
+区間 $J$（以下では $[0,1]$、$[0,1)$、$(-1,1)$ のどれか）と整数 $k\ge1$ について、$\AC^k(J)$ を、$J$ の上の $C^{k-1}$ 級の関数 $c$ で、$c^{(k-1)}$ が $J$ の各コンパクト部分区間で絶対連続、$c^{(k)}\in L^2(J)$ となるもの全体とする。$\AC^0(J):=L^2(J)$。$\|\cdot\|$ は $L^2(J)$ のノルムである。$c\in\AC^1([0,1])$ について
+\begin{equation}\label{B:eq:sup1d}
+\sup_{[0,1]}|c|\le\|c\|+\|c'\| .
+\end{equation}
+実際、$u,v\in[0,1]$ について $|c(u)|\le|c(v)|+\int_0^1|c'|\le|c(v)|+\|c'\|$ で、$v$ について $[0,1]$ で積分して Cauchy--Schwarz を使えばよい。
+
+%==================================================
+\Needspace*{12\baselineskip}
+\subsection{襟の上の Sobolev 空間と二重}\label{B:ss:sob}
+%==================================================
+§2 の補題~\ref{A:lem:H1collar} は、襟に台をもつ切断の $H^1$ ノルムを $A$ の固有展開の係数で書いた。この小節ではこれを $H^k$（$k\ge0$）に広げ、$H^k(X)$ の元とその係数関数の関係を整理する。あわせて、境界のない閉多様体の結果を使うための二重 $M$ を作る。
+
+\paragraph{直積の円柱。}
+区間 $J$ について、$C_J:=J\times Y$ に計量 $\dd u^2+g_Y$、束 $\pr^*F$（$F=E^+_Y$ または $E^-_Y$）と接続 $\nabla=\dd u\otimes\partial_u+\pr^*\nabla^{F}$ を入れたものを\emph{直積の円柱}という（$\nabla^{E_Y}$ は定義~\ref{A:def:product} のもの）。$J=[0,1)$ のものが $X$ の襟であり、$J=(-1,1)$ のものは後で作る二重 $M$ の「継ぎ目」である。$C_J$ の上の切断 $f$ の係数関数を $f_j(u):=(f(u),\phi_j)$（$F=E^-_Y$ では $(\sigma^{-1}f(u),\phi_j)$）と書き、
+\[
+\mathcal N_k(f)^2:=\sum_j\sum_{a=0}^k\jp{\lambda_j}^{2(k-a)}\int_J\bigl|f_j^{(a)}(u)\bigr|^2\dd u\qquad(k\ge0)
+\]
+とおく。$k=1$ では $\mathcal N_1(f)^2=\sum_j\int_J(|f_j'|^2+\jp{\lambda_j}^2|f_j|^2)\dd u$ で、補題~\ref{A:lem:H1collar} の量である。
+
+\begin{lem}[直積の円柱の上の $H^k$ ノルム]\label{B:lem:Hk}
+\tP\ 整数 $k\ge0$ について定数 $C_k\ge1$ があって、直積の円柱 $C_J$ の上の滑らかな切断 $f$ で台が $J'\times Y$（$J'\subset J$ はコンパクトな区間。$J=[0,1)$ では $0\in J'$ でもよい）に入るものについて
+\[
+C_k^{-1}\sum_{i=0}^k\|\nabla^if\|^2_{L^2(C_J)}\le\mathcal N_k(f)^2\le C_k\sum_{i=0}^k\|\nabla^if\|^2_{L^2(C_J)} .
+\]
+$C_k$ は $J$、$J'$ によらない。ここで $\nabla^i$ は $\nabla$ と $C_J$ の Levi-Civita 接続から作った $i$ 階の共変微分である。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：直積の上の共変微分。}直積計量の Levi-Civita 接続では $\dd u$ は平行で、$Y$ の 1 形式 $\alpha$ の引き戻しについて $\nabla_{\partial_u}\pr^*\alpha=0$、$Y$ 方向のベクトル $v$ について $\nabla_v\pr^*\alpha=\pr^*(\nabla^Y_v\alpha)$ である。したがって $T^*C_J=\R\,\dd u\oplus\pr^*T^*Y$ は平行な直交分解で、$i$ 個の積 $(T^*C_J)^{\otimes i}\otimes\pr^*F$ は、各因子に $\dd u$ を置くか $T^*Y$ を置くかの語 $w\in\{0,1\}^i$ ごとの直交和に分かれる。語 $w$ の $0$ の個数を $a$、$1$ の個数を $b$ とし、$(T^*Y)^{\otimes b}\otimes F$ を $w$ の成分へ等長に埋め込む写像（$0$ の位置に $\dd u$ を、$1$ の位置に $T^*Y$ の因子を順に置く）を $\iota_w$ と書く。$\iota_w$ は平行である。$Y$ の上で $\nabla^Y$ と $\nabla^F$ から作った $b$ 階の共変微分を $(\nabla^F)^b$ と書くと
+\[
+\nabla^if=\sum_{w\in\{0,1\}^i}\iota_w\bigl(\partial_u^a(\nabla^F)^bf\bigr)
+\]
+が成り立つ。$i$ についての帰納法で示す。$\nabla^{i+1}f=\nabla(\nabla^if)$ の $\dd u$ 成分は $\partial_u$ で、$\iota_w$ は平行なので $\iota_w(\partial_u\,\cdot)$、新しい語は $(0,w)$。$Y$ 方向の成分は、$\iota_w$ が平行で引き戻しの共変微分が $\pr^*\nabla^Y$・$\pr^*\nabla^F$ なので $\iota_w(\nabla^F\,\cdot)$、新しい語は $(1,w)$。係数は $u$ によらないので $\partial_u$ と $(\nabla^F)^b$ は可換で、$\nabla^F\partial_u^a(\nabla^F)^bf=\partial_u^a(\nabla^F)^{b+1}f$。
+
+\emph{第 2 段：ノルム。}$\iota_w$ は等長で像は互いに直交するので、各点で
+\[
+|\nabla^if|^2=\sum_{a+b=i}\binom ia\,\bigl|\partial_u^a(\nabla^F)^bf\bigr|^2 .
+\]
+体積は $\dd u\,\vol_{g_Y}$ なので
+\[
+\sum_{i=0}^k\|\nabla^if\|^2=\sum_{a=0}^k\sum_{b=0}^{k-a}\binom{a+b}a\int_J\bigl\|(\nabla^F)^b\partial_u^af(u)\bigr\|^2_{L^2(Y)}\dd u .
+\]
+二項係数は $1$ 以上 $2^k$ 以下である。$a$ を固定すると、基礎4 定理 2.14(2) により $\sum_{b\le k-a}\|(\nabla^F)^bh\|^2_{L^2(Y)}$ は $\|h\|^2_{k-a}$ と同値で、命題~\ref{A:prop:sobY}(a) により $N_{k-a}(h)^2=\sum_j\jp{\lambda_j}^{2(k-a)}|h_j|^2$ と同値である（定数は $Y$、$k$ だけによる）。$f$ は滑らかなので積分記号下で微分でき、$(\partial_u^af(u),\phi_j)=f_j^{(a)}(u)$。よって両辺は $\sum_a\int_JN_{k-a}(\partial_u^af(u))^2\dd u=\mathcal N_k(f)^2$ と同値である。$F=E^-_Y$ では $\sigma$ が平行なユニタリ写像なので、$\sigma^{-1}f$ について同じことをすればよい。
+\end{proof}
+
+次の補題で、係数関数が与えられたときに $H^k$ の元を作り、逆に $H^k$ の元の係数関数を調べる。$J=[0,1)$ の場合が $X$ の襟で、$H^k(C_J)$ は $H^k(X)$ の元で台が襟に入るものと読む。$J=(-1,1)$ の場合は二重 $M$ の継ぎ目で、$H^k$ は $H^k(M)$（基礎4 §2.6。定理 2.14(2) により $\sum_{i\le k}\|\nabla^i\cdot\|^2$ と同値なノルムをもつ）と読む。
+
+\begin{lem}[係数関数と $H^k$]\label{B:lem:approx}
+\tP\ $C_J$ を $X$ の襟（$J=[0,1)$）または §\ref{B:ss:sob} の後半で作る $M$ の継ぎ目（$J=(-1,1)$）とし、$J'\subset J$ をコンパクトな区間、$k\ge0$ を整数とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 関数 $c_j\in\AC^k(J)$（$j\ge1$）が $J'$ の外で $0$ で、$\sum_j\sum_{a\le k}\jp{\lambda_j}^{2(k-a)}\|c_j^{(a)}\|^2<\infty$（左辺を $\mathcal N_k((c_j))^2$ と書く）なら、係数関数が（ほとんどいたるところ）$c_j$ に等しく、$J'\times Y$ の外で $0$ となる $H^k$ の元 $F$ がただ一つあり、$\|F\|^2_{H^k}\le C_k\mathcal N_k((c_j))^2$。$k\ge1$ で $C_J$ が $X$ の襟なら、$F|_Y=\sum_jc_j(0)\phi_j$（$H^{1/2}(Y)$ での和）。
+\item $X$ の上の滑らかな関数 $\chi(u)$ で台が $J'\times Y$ に入るものと $f\in H^k(X;E^\pm)$ について、$\chi f$ の係数関数は（代表をとり直して）$\AC^k([0,1))$ に入り、$\mathcal N_k(\chi f)^2\le C_k\|\chi f\|^2_{H^k(X)}$。$M$ の継ぎ目でも同じ。
+\item $f\in H^1(X;E^+)$ で $J'\times Y$ の外で $0$ のものについて、係数関数 $f_j\in\AC^1([0,1))$ は $f_j(0)=(f|_Y)_j$ をみたし、ほとんどすべての $u$ で
+\[
+\bigl(\sigma^{-1}D^+f\bigr)_j(u)=f_j'(u)+\lambda_jf_j(u).
+\]
+$g=\sigma h\in H^1(X;E^-)$ では $(D^-g)_j=-h_j'+\lambda_jh_j$、$h_j(0)=(\sigma^{-1}g|_Y)_j$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) \emph{第 1 段：1 次元の近似。}$J'\subset J''\subset J$ となるコンパクトな区間 $J''$ で $J'$ が $J''$ の（$J$ に対する）内部に入るものと、滑らかな $\theta(u)$ で $J'$ の近くで $1$、$J''$ の外で $0$ のものをとる。$c\in\AC^k(J)$ が $J'$ の外で $0$ なら、$J$ の上の滑らかな関数 $c^\varepsilon$ で $\sum_{a\le k}\|(\theta c^\varepsilon)^{(a)}-c^{(a)}\|\to0$（$\varepsilon\to0$）となるものがある。実際、$J'$ の左端 $u_0$ を固定し、$c^{(k)}\in L^2(J)$ を滑らかな関数 $w^\varepsilon$ で $L^2(J'')$ で近似して（$\Cinf_c$ は $L^2$ で稠密）、$c^\varepsilon(u):=\sum_{a<k}c^{(a)}(u_0)(u-u_0)^a/a!+\int_{u_0}^u\frac{(u-s)^{k-1}}{(k-1)!}w^\varepsilon(s)\dd s$ とおけば、$J''$ の上で $\sum_{a\le k}\|(c^\varepsilon-c)^{(a)}\|_{L^2(J'')}\le C\|w^\varepsilon-c^{(k)}\|_{L^2(J'')}$（Taylor の公式。$c$ は $\AC^k$ なので積分形の剰余で書ける）。$\theta c=c$ なので、Leibniz の公式から $\theta c^\varepsilon\to c$ が $\sum_{a\le k}\|\cdot^{(a)}\|$ で成り立つ。$k=0$ では $c^\varepsilon$ を $c$ の $L^2(J'')$ での滑らかな近似とする。
+
+\emph{第 2 段：$H^k$ の元。}$J$ の上の関数の列 $b=(b_j)_j$（$b_j\in\AC^k(J)$）について $\mathcal N_k(b)$ を上の式で定めると、これは列の空間の上のノルム（の値が $\infty$ になりうるもの）である。$\nu=1,2,\dots$ について、第 1 段により滑らかな $c^\nu_j$ を
+\[
+e_{j,\nu}:=\sum_{a\le k}\jp{\lambda_j}^{k-a}\bigl\|(\theta c^\nu_j)^{(a)}-c_j^{(a)}\bigr\|\le\frac{2^{-j}}\nu
+\]
+となるようにとり、$\mathcal N_k$ の尾 $\sum_{j>N_\nu}\sum_{a\le k}\jp{\lambda_j}^{2(k-a)}\|c_j^{(a)}\|^2$ が $\nu^{-2}$ 以下となる $N_\nu$ をとって、$F^{(\nu)}:=\sum_{j\le N_\nu}\theta c^\nu_j\phi_j$ とおく。$F^{(\nu)}$ は $C_J$ の上の滑らかな切断で台は $J''\times Y$ に入る（$X$ の襟なら $X$ 全体の滑らかな切断で、$M$ の継ぎ目でも同様）。係数の列として $F^{(\nu)}$ と $(c_j)$ の $\mathcal N_k$ での距離は $(\sum_je_{j,\nu}^2)^{1/2}+\nu^{-1}\le2\nu^{-1}$ 以下なので、補題~\ref{B:lem:Hk} により
+\[
+\|F^{(\nu)}-F^{(\nu')}\|^2_{H^k}\le C_k\mathcal N_k\bigl(F^{(\nu)}-F^{(\nu')}\bigr)^2\le C_k\bigl(2\nu^{-1}+2\nu'^{-1}\bigr)^2 .
+\]
+よって $F^{(\nu)}$ は $H^k$ の Cauchy 列で、極限 $F$ について $\|F\|^2_{H^k}=\lim\|F^{(\nu)}\|^2_{H^k}\le C_k\lim\mathcal N_k(F^{(\nu)})^2=C_k\mathcal N_k((c_j))^2$。$H^k\subset L^2$ は連続なので $F^{(\nu)}\to F$（$L^2$）で、係数関数は $L^2(J)$ で収束する（Cauchy--Schwarz と Fubini）。$F^{(\nu)}$ の第 $j$ 係数は $N_\nu\ge j$ のとき $\theta c^\nu_j$ で、これは $L^2(J)$ で $c_j$ に収束するので、$F$ の第 $j$ 係数は $c_j$ である。$F$ は $J''\times Y$ の外で $0$ で、係数関数が $J'$ の外で $0$ なので $J'\times Y$ の外で $0$。一意性は、$L^2$ の元が係数関数で決まることから。
+
+\emph{第 3 段：境界値。}$k\ge1$ で $C_J$ が $X$ の襟のとき、$F^{(\nu)}|_Y=\sum_{j\le N_\nu}\theta c_j^{\nu}(0)\phi_j$ は命題~\ref{A:prop:trace}(a) により $H^{1/2}(Y)$ で $F|_Y$ に収束する。$H^{1/2}$ の収束から係数は収束し、\eqref{B:eq:sup1d} により $\theta c^{\nu}_j(0)\to c_j(0)$。よって $(F|_Y)_j=c_j(0)$。
+
+(b) 定義により滑らかな $f_\nu\to f$（$H^k(X)$）がとれる。$\chi f_\nu\to\chi f$（Leibniz の公式から、滑らかな関数の掛け算は $H^k(X)$ の上で有界）で、$\chi f_\nu$ の台は $J'\times Y$ に入る。補題~\ref{B:lem:Hk} により $\chi f_\nu$ の係数関数の列 $(c_{\nu,j})_j$ は $\mathcal N_k$ について Cauchy 列である。各 $j$、各 $a\le k$ について $c_{\nu,j}^{(a)}$ は $L^2(J)$ の Cauchy 列で、極限を $w_{j,a}$ とする。$k\ge1$ なら、\eqref{B:eq:sup1d} を $c_{\nu,j}^{(a)}-c_{\nu',j}^{(a)}$（$a<k$）に使うと $c^{(a)}_{\nu,j}$ は一様に収束し、$c_{\nu,j}^{(a)}(u)=c_{\nu,j}^{(a)}(u_0)+\int_{u_0}^uc^{(a+1)}_{\nu,j}$ の極限から $w_{j,0}\in\AC^k$、$w_{j,0}^{(a)}=w_{j,a}$。一方 $\chi f_\nu\to\chi f$（$L^2$）なので係数関数は $L^2$ で $(\chi f)_j$ に収束し、$(\chi f)_j=w_{j,0}$。$\mathcal N_k$ の評価は極限をとって得られる（有限個の $j$ の和で評価してから $j$ を増やす）。
+
+(c) $\chi$ を $J'\times Y$ の近くで $1$、台が $[0,1)\times Y$ のコンパクト集合に入るようにとって (b) を $k=1$ で使うと $f_j\in\AC^1([0,1))$。滑らかな $f_\nu\to f$（$H^1$）について、$\chi f_\nu$ の上では命題~\ref{A:prop:bdryop}(c) と $(A\chi f_\nu,\phi_j)=\lambda_j(\chi f_\nu)_j$（$A$ の形式的自己随伴性）から $(\sigma^{-1}D^+\chi f_\nu)_j=(\chi f_\nu)_j'+\lambda_j(\chi f_\nu)_j$。$D^+:H^1\to L^2$ は有界なので左辺は $L^2(J)$ で $(\sigma^{-1}D^+(\chi f))_j=(\sigma^{-1}D^+f)_j$ に、右辺は (b) の証明により $f_j'+\lambda_jf_j$ に収束する。$u=0$ の値は (b) の証明の一様収束と命題~\ref{A:prop:trace}(a) から $(f|_Y)_j$。$D^-$ は命題~\ref{A:prop:bdryop}(e) の $D^-(\sigma h)=(-\partial_u+A)h$ から同じ。
+\end{proof}
+
+\paragraph{二重。}
+$X$ の写し $X'$ を用意し、$X'$ の襟の座標を $u'\in[0,1)$ と書く。$X$ と $X'$ を、$X$ の襟の点 $(u,y)$ と $X'$ の襟の点 $(u',y)$ を $u=-u'$ で $(-1,1)\times Y$ の点とみる座標で貼り合わせたものを $M:=X\cup_YX'$ とする（図~\ref{B:fig:double}）。$X^\circ$、$X'^\circ$ の座標近傍と $(-1,1)\times Y$ の直積の座標で、$M$ は境界のないコンパクトな滑らかな多様体になり、計量 $\dd u^2+g_Y$ は継ぎ目でも滑らかである。
+
+\begin{defn}[二重の上の作用素]\label{B:def:double}
+$M$ の上の Hermite ベクトル束 $\tilde E^\pm$ を、$X$ の上では $E^\pm$、$X'$ の上では $E^\mp$ とし、継ぎ目 $(-1,1)\times Y$ の上で
+\[
+\tilde E^+|_{(-1,1)\times Y}:=\pr^*E^+_Y,\qquad\tilde E^-|_{(-1,1)\times Y}:=\pr^*E^-_Y
+\]
+と次のように同一視して貼り合わせる：$X$ の側（$u\ge0$）では直積構造の同一視 $E^\pm|_{[0,1)\times Y}\cong\pr^*E^\pm_Y$、$X'$ の側（$u\le0$）では直積構造の同一視 $E^\mp|_{[0,1)\times Y}\cong\pr^*E^\mp_Y$ に続けて $\sigma^{\mp1}$（$\tilde E^+$ では $g\mapsto\sigma^{-1}g$、$\tilde E^-$ では $k\mapsto\sigma k$）。接続は $X$、$X'$ の上で $\nabla^E$ とする。作用素 ${P:\Gam(\tilde E^+)\to\Gam(\tilde E^-)}$ を、$X$ の上で $D^+$、$X'$ の上で $X'$ の $D^-$ とおく。
+\end{defn}
+
+\begin{lem}[二重の性質]\label{B:lem:double}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\tilde E^\pm$ は滑らかな Hermite ベクトル束で、接続は滑らかに貼り合わさり、継ぎ目 $(-1,1)\times Y$ の上で $\dd u\otimes\partial_u+\pr^*\nabla^{E_Y}$ である。とくに継ぎ目は直積の円柱 $C_{(-1,1)}$ である。
+\item $P$ は滑らかな係数の 1 階の楕円型作用素で、継ぎ目の上で $P=\sigma(\partial_u+A)$。形式的随伴 $P^*$ は $X$ の上で $D^-$、$X'$ の上で $D^+$。
+\item （零延長と制限）$X$ の上の滑らかな関数 $\psi$ で襟の $\{u\le\delta\}$（$\delta>0$）の上で $0$ のものについて、$f\mapsto\psi f$（$X'$ の上へ $0$ で延ばす）は有界作用素 $H^k(X;E^\pm)\to H^k(M;\tilde E^\pm)$ に延び、$P(\psi f)=D^+(\psi f)$（$f\in H^1(X;E^+)$。右辺も $0$ で延ばす）。逆に $X$ への制限は有界作用素 $H^k(M;\tilde E^\pm)\to H^k(X;E^\pm)$ である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\sigma$ はユニタリで、補題~\ref{A:lem:cconst} により $u$ によらない。さらに $Y$ 方向のベクトル $v$ について $\nabla^{E_Y}_v(\sigma s)=c(\nabla_v\partial_u)s+\sigma\nabla^{E_Y}_vs=\sigma\nabla^{E_Y}_vs$（Clifford 接続の条件と、直積計量で $\nabla_v\partial_u=0$ であること）なので $\sigma$ は $\nabla^{E_Y}$ について平行である。よって貼り合わせの写像 $\sigma^{\mp1}$ は計量と接続 $\dd u\otimes\partial_u+\pr^*\nabla^{E_Y}$ を保ち、両側の直積型の接続は継ぎ目で同じ式になる。
+
+(b) $X$ の側では命題~\ref{A:prop:bdryop}(c) により $P=\sigma(\partial_u+A)$。$X'$ の側の点 $u=-u'\le0$ で、$\tilde E^+$ の切断を $h\in\pr^*E^+_Y$ で表すと、$X'$ の $E^-$ の切断としては $\sigma h$ で、命題~\ref{A:prop:bdryop}(e) により $D^-(\sigma h)=(-\partial_{u'}+A)h=(\partial_u+A)h\in E^+$。これを $\tilde E^-$ の切断として表すと $\sigma(\partial_u+A)h$。よって継ぎ目全体で $P=\sigma(\partial_u+A)$ で、係数は滑らかである。$D^\pm$ の主シンボルは Clifford 作用（指数定理1 定義 3.15 により $c(\xi)^2=-|\xi|^2$）の定数倍で $\xi\ne0$ で可逆なので $P$ は楕円型。$L^2(M)$ の内積は $X$ と $X'$ の上の内積の和（継ぎ目 $\{u=0\}$ は測度 $0$）なので、形式的随伴は各部分の形式的随伴 $D^\mp$ である。
+
+(c) 滑らかな $f$ について $\psi f$ は $M$ の上で滑らかで（$Y$ の近くで $0$）、(a) の接続で $\sum_{i\le k}\|\nabla^i(\psi f)\|^2_{L^2(M)}=\sum_{i\le k}\|\nabla^i(\psi f)\|^2_{L^2(X)}\le C\|f\|^2_{H^k(X)}$（Leibniz の公式）。基礎4 定理 2.14(2) により左辺は $\|\psi f\|^2_{H^k(M)}$ と同値。滑らかな切断は $H^k(X)$ で稠密なので延びる。$P(\psi f)=D^+(\psi f)$ は滑らかな $f$ で成り立ち、両辺は $H^1(X)\to L^2(M)$ として連続。制限：滑らかな $v\in\Gam(\tilde E^\pm)$ の $X$ への制限は境界まで滑らかで $\sum_{i\le k}\|\nabla^iv\|^2_{L^2(X)}\le\sum_{i\le k}\|\nabla^iv\|^2_{L^2(M)}\le C\|v\|^2_{H^k(M)}$。$\Gam(\tilde E^\pm)$ は定義により $H^k(M)$ で稠密である。
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,lab/.style={font=\small,fill=white,inner sep=1.5pt}]
+% 二重 M の模式図
+\begin{scope}[shift={(-4.3,0)}]
+\fill[blue!7] (-2.6,0.2) rectangle (0,2.6);
+\fill[orange!12] (0,0.2) rectangle (2.6,2.6);
+\draw[thick] (0,0.2) -- (0,2.6);
+\fill[gray!25] (-0.9,0.2) rectangle (0.9,2.6);
+\draw[thick] (0,0.2) -- (0,2.6);
+\node[lab] at (-1.75,2.25) {$X$};
+\node[lab] at (1.75,2.25) {$X'$};
+\node[lab] at (0,-0.15) {$Y=\{u=0\}$};
+\draw[-{Stealth[length=2mm]}] (0.6,1.0) -- (-0.6,1.0);
+\node[lab] at (0,1.35) {$u$};
+\node[lab,align=center,font=\footnotesize] at (-1.75,0.9) {$E^\pm$\\$D^+$};
+\node[lab,align=center,font=\footnotesize] at (1.75,0.9) {$E^\mp$\\$D^-$};
+\node[font=\footnotesize] at (0,2.85) {継ぎ目 $(-1,1)\times Y$};
+\end{scope}
+% 切り落とし関数
+\begin{scope}[shift={(0.6,0.2)}]
+\draw[-{Stealth[length=2mm]}] (0,0) -- (6.3,0) node[right] {$u$};
+\draw[-{Stealth[length=2mm]}] (0,0) -- (0,2.6);
+\foreach \x/\t in {0/0,0.75/\tfrac18,1.5/\tfrac14,3/\tfrac12,4.5/\tfrac34,6/1}{\draw (\x,0.05)--(\x,-0.05) node[below,font=\scriptsize] {$\t$};}
+\draw (0.05,2)--(-0.05,2) node[left,font=\scriptsize] {$1$};
+% psi_1
+\draw[thick,blue!70!black] (0,2) -- (1.5,2) .. controls (2.2,2) and (2.3,0) .. (3,0) -- (6,0);
+% phi_1
+\draw[thick,blue!70!black,dashed] (0,2.08) -- (3,2.08) .. controls (3.7,2.08) and (3.8,0.04) .. (4.5,0.04) -- (6,0.04);
+% psi_2
+\draw[thick,red!70!black] (0,0) -- (1.5,0) .. controls (2.2,0) and (2.3,2) .. (3,2) -- (6,2);
+% phi_2
+\draw[thick,red!70!black,dashed] (0,-0.04) -- (0.75,-0.04) .. controls (1.05,-0.04) and (1.2,1.96) .. (1.5,1.96) -- (6,1.96);
+\node[lab,text=blue!70!black] at (1.0,2.4) {$\psi_1$（実線）・$\varphi_1$（破線）};
+\node[lab,text=red!70!black] at (4.9,1.45) {$\psi_2$・$\varphi_2$};
+\end{scope}
+\end{tikzpicture}
+\caption{左：二重 $M=X\cup_YX'$。$\tilde E^\pm$ は $X$ の上で $E^\pm$、$X'$ の上で $E^\mp$ で、継ぎ目では $\sigma$ で貼り合わせる。$P$ は $X$ で $D^+$、$X'$ で $D^-$ で、継ぎ目の上では $\sigma(\partial_u+A)$（補題~\ref{B:lem:double}）。右：襟の上の切り落とし関数（$\psi_1+\psi_2=1$、$\varphi_k\psi_k=\psi_k$）。$\psi_1$ の部分は模型の逆（命題~\ref{B:prop:model}）で、$\psi_2$ の部分は $M$ の上のパラメトリクスで逆にする。}
+\label{B:fig:double}
+\end{figure}
+
+二重を使う理由は二つある。第一に、§2 の直積構造のおかげで $E^+$ と（向きを逆にした側の）$E^-$ が $\sigma$ でそのまま貼り合わさり、$P$ が継ぎ目でも $\sigma(\partial_u+A)$ の形になるので、楕円型であることの確認が式一つで済む。第二に、$X$ を閉多様体に埋め込めば十分で、$\hat X$ の有限部分 $X\cup([-R,0]\times Y)$ は境界をもつので閉多様体にならない（$Y$ が何かの境界になっているとは限らないので、端を閉じることはできない）。$M$ の上では基礎4 の閉多様体の結果がそのまま使える。$P$ は可逆とは限らないので、次の補題でコンパクトな誤差を法とした逆を用意する。
+
+\begin{lem}[二重の上のパラメトリクス]\label{B:lem:Spar}
+\tP\ $\Pi_1$、$\Pi_2$ を $L^2(M;\tilde E^\pm)$ の $\Ker P$、$\Ker P^*$（どちらも滑らかな切断からなる有限次元の空間）への $L^2$ 直交射影とする。有界作用素 ${S:L^2(M;\tilde E^-)\to H^1(M;\tilde E^+)}$ で
+\[
+SPu=u-\Pi_1u\quad(u\in H^1(M;\tilde E^+)),\qquad PSv=v-\Pi_2v\quad(v\in L^2(M;\tilde E^-))
+\]
+となるものがある。$\|\Pi_1v\|_{H^1}\le C\|v\|_{L^2}$（$v\in L^2$）。
+\end{lem}
+\begin{proof}
+基礎4 定理 5.13（$k=1$、$s=0$）により ${P:H^1(M;\tilde E^+)\to L^2(M;\tilde E^-)}$ は Fredholm で、$N:=\Ker P$ は滑らかな切断からなる有限次元の空間、$\operatorname{Im}P=\{v\in L^2:(v,w)=0\ (w\in\Ker P^*)\}$ で、$\Ker P^*$ も滑らかで有限次元。$N$ の $L^2$ 正規直交基底 $e_1,\dots,e_d$ について $\Pi_1v=\sum_i(v,e_i)e_i$ なので $\|\Pi_1v\|_{H^1}\le(\sum_i\|e_i\|_{H^1})\|v\|$。$W:=\{u\in H^1:\Pi_1u=0\}$ は $H^1$ の閉部分空間（$u\mapsto(u,e_i)$ は $H^1$ で連続）で、$P|_W:W\to\operatorname{Im}P$ は有界な全単射である（単射：$Pu=0$、$u\in W$ なら $u\in N\cap W=0$。全射：$Pu=v$ なら $P(u-\Pi_1u)=v$）。$\operatorname{Im}P$ は閉なので Hilbert 空間で、(F2) により逆 ${(P|_W)^{-1}}$ は有界。$S:=(P|_W)^{-1}(1-\Pi_2)$ とおく（$1-\Pi_2$ は $\operatorname{Im}P$ への直交射影）。$PSv=(1-\Pi_2)v$。$u\in H^1$ について $Pu\in\operatorname{Im}P$ なので $SPu$ は $W$ の元で $P$ で $Pu$ に写るもの、すなわち $u-\Pi_1u$ である。
+\end{proof}
+
+最後に、$H^1(X)$ の Rellich の補題と、$H^k(X)$ の元が境界まで滑らかになるための条件を示す。襟の上の部分と内部を分けて扱うため、次の切り落とし関数を固定する（図~\ref{B:fig:double}）。$[0,\tfrac14]$ で $1$、$[\tfrac12,1)$ で $0$ となる滑らかな $\psi_1(u)$ を襟の外へ $0$ で延ばし、$\psi_2:=1-\psi_1$。$[0,\tfrac12]$ で $1$、$[\tfrac34,1)$ で $0$ の $\varphi_1(u)$、襟の外と $[\tfrac14,1)$ で $1$、$[0,\tfrac18]$ で $0$ の $\varphi_2$。どれも値は $[0,1]$ にとる。$\varphi_1\psi_1=\psi_1$、$\varphi_2\psi_2=\psi_2$ で、$\psi_2$、$\varphi_2$ は $u\le\tfrac18$ で $0$ なので補題~\ref{B:lem:double}(c) が使える。
+
+\begin{lem}[Rellich の補題]\label{B:lem:rellich}
+\tP\ 包含 $H^1(X;E^\pm)\to L^2(X;E^\pm)$ はコンパクトである。
+\end{lem}
+\begin{proof}
+$(f_\nu)$ を $H^1(X;E^+)$ の有界列とする（$E^-$ も同じ）。$f_\nu=\psi_1f_\nu+\psi_2f_\nu$ と分ける。
+
+\emph{第 1 段：内部。}補題~\ref{B:lem:double}(c) により $\psi_2f_\nu$ は $H^1(M)$ の有界列で、基礎4 定理 2.14(4) により部分列は $L^2(M)$ で収束する。$X$ に制限して、$\psi_2f_\nu$ は $L^2(X)$ で収束する。
+
+\emph{第 2 段：襟。}補題~\ref{B:lem:approx}(b)（$k=1$、$J'=[0,\tfrac12]$）により $\psi_1f_\nu$ の係数関数 $c_{\nu,j}\in\AC^1([0,1))$ は $\mathcal N_1((c_{\nu,j})_j)\le C$ をみたし、$[\tfrac12,1)$ で $0$。偶関数として延ばした $\tilde c_{\nu,j}(u):=c_{\nu,j}(|u|)$ は $\AC^1((-1,1))$ に入り（$u=0$ で連続で、導関数は $\pm c'_{\nu,j}(|u|)$）、$\mathcal N_1((\tilde c_{\nu,j})_j)^2=2\mathcal N_1((c_{\nu,j})_j)^2$。補題~\ref{B:lem:approx}(a) を $M$ の継ぎ目で使うと、係数関数が $\tilde c_{\nu,j}$ の元 $F_\nu\in H^1(M;\tilde E^+)$ で $\|F_\nu\|_{H^1}\le C$ となるものがある。基礎4 定理 2.14(4) により部分列は $L^2(M)$ で収束し、$X$ の側（$u\ge0$）に制限したものは $\psi_1f_\nu$ なので、$\psi_1f_\nu$ の部分列は $L^2(X)$ で収束する。
+\end{proof}
+
+\begin{lem}[境界までの滑らかさ]\label{B:lem:embed}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 各整数 $l\ge0$ について整数 $K_l$ と定数 $C_l$ があって、$f\in H^{K_l}(X;E^\pm)$ は（ほとんどいたるところ等しいものに取り替えて）境界まで $C^l$ 級で、$\|f\|_{C^l(X)}\le C_l\|f\|_{H^{K_l}(X)}$。
+\item すべての $k$ で $f\in H^k(X;E^\pm)$ なら、$f$ は境界まで滑らかである。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$f=\psi_1f+\psi_2f$ と分ける。内部：補題~\ref{B:lem:double}(c) により $\psi_2f\in H^k(M)$ で、基礎4 定理 2.14(3) により $k>l+\frac n2$ なら $\psi_2f\in C^l(M)$、$\|\psi_2f\|_{C^l}\le C\|f\|_{H^k(X)}$。襟：$c_j$ を $\psi_1f$ の係数関数とすると、補題~\ref{B:lem:approx}(b) により $c_j\in\AC^k$ で $\mathcal N_k((c_j))\le C\|f\|_{H^k}$。$a+b\le k-1$ について \eqref{B:eq:sup1d} から
+\[
+\jp{\lambda_j}^b\sup_{[0,1]}|c_j^{(a)}|\le\jp{\lambda_j}^b\bigl(\|c_j^{(a)}\|+\|c_j^{(a+1)}\|\bigr)\le2\,\mathcal N_{k,j},\qquad\mathcal N_{k,j}^2:=\sum_{a'\le k}\jp{\lambda_j}^{2(k-a')}\|c_j^{(a')}\|^2
+\]
+（$b\le k-a-1$ なので $\jp{\lambda_j}^b\le\jp{\lambda_j}^{k-a'}$、$a'=a,a+1$）。命題~\ref{A:prop:sobY}(c) の $\|\phi_j\|_{C^{l'}}\le C\jp{\lambda_j}^{k_{l'}}$ を使うと、$u$ について $a$ 回、$Y$ の座標について $l'$ 回微分した項の和は、$a+l'\le l$ のとき
+\[
+\sum_j\sup_u|c_j^{(a)}(u)|\,\|\phi_j\|_{C^{l'}}\le C\sum_j\jp{\lambda_j}^{-n}\mathcal N_{k,j}\le C\Bigl(\sum_j\jp{\lambda_j}^{-2n}\Bigr)^{1/2}\mathcal N_k((c_j))
+\]
+で抑えられる。ここで $b:=k_{l}+n$（$k_{l'}\le k_l$ にとってよい）とし、$k\ge l+k_l+n+1$ を仮定した。$\sum_j\jp{\lambda_j}^{-2n}<\infty$（定理~\ref{A:thm:spec}(c)）。よって級数 $\sum_jc_j(u)\phi_j$ とその $l$ 階までの導関数の級数は $[0,1)\times Y$ で一様に収束し、和は $C^l$ 級で、$C^l$ ノルムは $C\|f\|_{H^k}$ 以下。部分和は $L^2$ で $\psi_1f$ に収束するので、和は $\psi_1f$ に等しい。$K_l:=\max(l+\lfloor\frac n2\rfloor+1,\ l+k_l+n+1)$ とおけば (a) を得る。(b) は (a) をすべての $l$ に使えばよい（$C^l$ 級の代表は $l$ によらず一致する）。
+\end{proof}
