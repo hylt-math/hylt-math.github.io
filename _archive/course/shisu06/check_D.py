@@ -191,5 +191,46 @@ for k in [mp.mpf(-1), mp.mpf("-0.3")]:
         approx = -2 * k * mp.e ** (k * 1 + k * k * t)  # -κ e^{κ s+κ^2 t} erfc(...) ~ -2κ e^{κ s+κ^2 t}（s=1）
         check(f"leading growth -2 kappa e^(kappa s + kappa^2 t) at t={float(t)}", abs(gR(t, mp.mpf("0.5"), mp.mpf("0.5"), k) / approx - 1) < 0.2)
 
+# ---------- 9. §7 円柱の指数とスペクトル流（例 D:ex:cylS1、問 D_cyl） ----------
+print("== 9. cylinder over S^1: kernel/cokernel counts vs sf - h(a1)")
+import math, random
+from fractions import Fraction as Fr
+def fl(x): return math.floor(x)
+def hh(a): return 1 if a == int(a) else 0
+def sf_to(a0, a1):
+    return (fl(a1) - fl(a0)) if a0 <= a1 else -(fl(a0) - fl(a1))
+random.seed(1)
+samples = [(Fr(random.randint(-40, 40), random.choice([1, 2, 3, 4])), Fr(random.randint(-40, 40), random.choice([1, 2, 3, 4]))) for _ in range(400)]
+samples += [(Fr(2), Fr(2)), (Fr(-1), Fr(3)), (Fr(3), Fr(-1)), (Fr(1, 2), Fr(1, 2))]
+okc = True
+for a0, a1 in samples:
+    ks = range(-200, 201)
+    ker = sum(1 for k in ks if k + a0 < 0 < k + a1)
+    cok = sum(1 for k in ks if k + a1 <= 0 <= k + a0)
+    if ker - cok != sf_to(a0, a1) - hh(a1): okc = False; print("  fail", a0, a1, ker, cok)
+    if a0 < a1 and cok != 0: okc = False
+    if a0 > a1 and ker != 0: okc = False
+check("ind = #ker - #coker = sf_{a0->a1} - h(a1) for 404 pairs", okc)
+
+# ---------- 10. §7 円板の例（例 D:ex:disk） ----------
+print("== 10. disk with line bundle: dim ker - dim coker = -floor(b) = (1/2 - b) - (1/2 - {b})")
+okd = True
+for b in [Fr(n, d) for n in range(-30, 31) for d in (1, 2, 3, 7)]:
+    ker = sum(1 for k in range(0, 100) if k + b < 0)
+    cok = sum(1 for m in range(0, 100) if b - m - 1 >= 0)
+    frac = b - fl(b)
+    rhs = (Fr(1, 2) - b) - (Fr(1, 2) - frac)
+    if ker != max(0, -fl(b)) or cok != max(0, fl(b)) or ker - cok != rhs or ker * cok != 0: okd = False; print("  fail", b)
+check("disk: ker=max(0,-floor b), coker=max(0,floor b), index=-floor b, never both nonzero", okd)
+# ODE の確認：f_k = r^k e^{B}, psi_k = r^{-k} e^{-B}（B' = beta/r）を数値微分で
+beta = lambda r: mp.mpf("0.7") * r**2 / (1 + r**2)
+Bf = lambda r: mp.quad(lambda s: beta(s) / s, [0, r])
+for k in [0, 2, -3]:
+    r0 = mp.mpf("0.6")
+    fk = lambda r: r**k * mp.e**Bf(r)
+    pk = lambda r: r**(-k) * mp.e**(-Bf(r))
+    check(f"f_k' = (k+beta)/r f_k, k={k}", abs(mp.diff(fk, r0) - (k + beta(r0)) / r0 * fk(r0)) < 1e-10)
+    check(f"psi_k' = -(k+beta)/r psi_k, k={k}", abs(mp.diff(pk, r0) + (k + beta(r0)) / r0 * pk(r0)) < 1e-10)
+
 print()
 print("ALL OK" if OK else "SOME CHECKS FAILED")
