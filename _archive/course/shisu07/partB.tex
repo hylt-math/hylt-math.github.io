@@ -1,0 +1,747 @@
+%==================================================
+% 指数定理 第7巻　担当 B：§3〜§4
+%==================================================
+% 担当 B で加えるマクロ（A と同じものは \providecommand で重ねる。統合時に pre_shisu07.tex へ集約）
+\providecommand{\Vb}{\mathcal V_{\mathrm b}}
+\providecommand{\bT}{{}^{\mathrm b}T}
+\providecommand{\bTs}{{}^{\mathrm b}T^*}
+\providecommand{\Diffb}{\operatorname{Diff}_{\mathrm b}}
+\providecommand{\Mel}{\mathcal M}
+\providecommand{\specb}{\operatorname{spec}_{\mathrm b}}
+\providecommand{\Lb}{L^2_{\mathrm b}}
+\providecommand{\Hb}{H_{\mathrm b}}
+\providecommand{\sigb}{\sigma_{\mathrm b}}
+% 担当 B の新しいマクロ
+\providecommand{\Zc}{Z}% 両側無限の円柱 R_t × Y
+\providecommand{\Nc}{N}% 区切りを移す閉多様体 (R/8Z)_s × Y
+\providecommand{\Cb}{C_{\mathrm b}}% b 滑らかな係数のノルム C^l_b
+\providecommand{\Ib}{I^{\natural}}% 指標作用素を N の上の作用素とみたもの
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Mellin 変換と重みつき b Sobolev 空間}\label{B:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Mellin 変換は $t=-\log x$ で Fourier 変換になり、$x^\alpha\Lb$ を直線 $\Im\lambda=-\alpha$ の上の $L^2$ に（$\frac1{2\pi}$ の因子を除いて）等長に写す。$x>1$ で $0$ となる関数の Mellin 変換は、その直線より上の半平面で正則で、逆も成り立つ（Paley--Wiener。命題~\ref{B:prop:planch}・\ref{B:prop:PW}）。
+\item b Sobolev 空間 $x^\alpha\Hb^k$ は、完全な b 計量で測った Sobolev 空間に重み $x^\alpha$ をつけたものである。円柱の上では、Mellin 変換と $Y$ の固有展開で書いた $\int_{\Im\lambda=-\alpha}\sum_j(1+|\Re\lambda|^2+\nu_j)^k|\Mel u_j(\lambda)|^2$ と同値なノルムをもつ（命題~\ref{B:prop:Hbcyl}）。b 微分作用素は $x^\alpha\Hb^{k+m}\to x^\alpha\Hb^k$ で有界である。
+\item 境界の近くを長さ一定の区切りに分け、各区切りを一つの閉多様体 $\Nc$ に平行移動すると、$x^\alpha\Hb^k$ のノルムは区切りごとのノルムの重みつきの和と同値になる。負の階数 $x^\alpha\Hb^{-k}$ は双対で定める（補題~\ref{B:lem:loc}）。
+\item $\alpha'>\alpha$、$k'>k$ なら $x^{\alpha'}\Hb^{k'}\hookrightarrow x^\alpha\Hb^k$ はコンパクトである。重みと階数の両方が真に下がることが必要である（命題~\ref{B:prop:cpt}、問~\ref{pr:B_noncpt}）。
+\end{enumerate}
+\end{goalbox}
+
+この節と次の節では、§\ref{A:sec2} の記号と規約（表~\ref{A:tab:conv}）をそのまま使う。$X$ は境界 $Y$ をもつ $n$ 次元のコンパクト多様体、$x$ は境界定義関数、$[0,1)_x\times Y$ は $x$ に合った襟、$t=-\log x$、Mellin 変換は $\Mel u(\lambda)=\int_0^\infty x^{-i\lambda}u\frac{\dd x}x=\int_\R e^{i\lambda t}u(e^{-t})\,\dd t$ である。
+
+前の巻から使う結果は次のとおりである。基礎4 の閉多様体の上の Sobolev 空間（定理 2.14(1)〜(6)）、楕円評価（定理 4.14）、楕円正則性（定理 4.15）、補間の不等式（付録の補題 A.9）、楕円型作用素の固有値分解（付録の定理 A.13）、関数解析の事実 (F1)〜(F4)（§5.1）、指数の安定性（定理 5.8）と楕円型作用素の Fredholm 性（定理 5.13）。指数定理3 の Fourier 変換の反転公式と Plancherel の定理（定理 2.8・2.9）、Sobolev 空間の基本性質（命題 2.16(a)(c)）。指数定理6 の直積の円柱の上の共変微分の計算（補題 3.1 の証明の第 1 段・第 2 段）。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Mellin 変換の Plancherel と Paley--Wiener}\label{B:ss:mellin}
+%--------------------------------------------------
+$\mathsf H$ を可分な複素 Hilbert 空間とする（以下では $\mathsf H=L^2(Y;E_Y)$）。$\alpha\in\R$ について、$(0,\infty)$ の上の $\mathsf H$ 値の可測関数 $u$ で
+\[
+\|u\|_{x^\alpha L^2}^2:=\int_0^\infty\|x^{-\alpha}u(x)\|_{\mathsf H}^2\,\frac{\dd x}x<\infty
+\]
+となるもの全体を $x^\alpha L^2=x^\alpha L^2\bigl((0,\infty),\frac{\dd x}x;\mathsf H\bigr)$ と書く。$\mathsf H$ の正規直交基底 $(\phi_j)$ を固定し、$u_j(x):=(u(x),\phi_j)_{\mathsf H}$ とおくと $\|u\|^2_{x^\alpha L^2}=\sum_j\|u_j\|^2_{x^\alpha L^2}$（単調収束定理）である。
+
+\begin{prop}[Mellin 変換の Plancherel の定理]\label{B:prop:planch}
+\tP\ $\alpha\in\R$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Cinf_c((0,\infty);\mathsf H)$ の上の $\Mel$ を直線 $\Im\lambda=-\alpha$ に制限した写像は、有界線形写像
+\[
+\Mel_\alpha:x^\alpha L^2\to L^2(\{\Im\lambda=-\alpha\};\mathsf H),\qquad \|u\|^2_{x^\alpha L^2}=\frac1{2\pi}\int_{\Im\lambda=-\alpha}\|\Mel_\alpha u(\lambda)\|^2_{\mathsf H}\,|\dd\lambda|
+\]
+にただ一通りに延び、$\Mel_\alpha$ は全単射である。$x^{-\alpha}u\in L^1(\frac{\dd x}x;\mathsf H)$ でもあれば、直線の上のほとんどすべての $\lambda$ で $\Mel_\alpha u(\lambda)=\int_0^\infty x^{-i\lambda}u\frac{\dd x}x$。
+\item （反転公式）$u\in x^\alpha L^2$ で、$\Mel_\alpha u$ が直線の上で可積分なら、ほとんどすべての $x$ で
+\[
+u(x)=\frac1{2\pi}\int_{\Im\lambda=-\alpha}x^{i\lambda}\,\Mel_\alpha u(\lambda)\,|\dd\lambda| .
+\]
+\item $\alpha<\beta$、$u\in x^\alpha L^2\cap x^\beta L^2$ とする。$\alpha\le\gamma\le\beta$ なら $u\in x^\gamma L^2$。帯 $S:=\{-\beta<\Im\lambda<-\alpha\}$ の上で $\Mel u(\lambda):=\int_0^\infty x^{-i\lambda}u\frac{\dd x}x$ は絶対収束して正則で、$\alpha<\gamma<\beta$ なら直線 $\Im\lambda=-\gamma$ への制限は $\Mel_\gamma u$ である。$\gamma\to\alpha$ のとき $\int_\R\|\Mel u(\xi-i\gamma)-\Mel_\alpha u(\xi-i\alpha)\|^2\dd\xi\to0$（$\gamma\to\beta$ も同じ）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 成分ごとに考えればよいので、まず $\mathsf H=\C$ とする。補題~\ref{A:lem:Mellin}(a)(b) により、$u\in\Cinf_c$ について $\Mel u(\xi-i\alpha)=\Mel(x^{-\alpha}u)(\xi)=\hat v(-\xi)$、$v(t):=e^{\alpha t}u(e^{-t})$ である。$u\mapsto v$ は $x^\alpha L^2\to L^2(\R,\dd t)$ の等長同型で、$\Cinf_c((0,\infty))$ の像 $\Cinf_c(\R)$ は稠密。指数定理3 の Plancherel の定理（定理 2.9(b)）により $v\mapsto\hat v$ は $L^2(\R,\dd t)\to L^2(\R,\frac{\dd\xi}{2\pi})$ のユニタリ作用素に延びるので、$\Mel_\alpha u(\xi-i\alpha):=(\mathcal Fv)(-\xi)$ が求める延長で、全単射である。一意性は稠密性から。後半は定理 2.9(c)（$v\in L^1\cap L^2$ なら延長は積分と一致）。$\mathsf H$ 値では $(\Mel_\alpha u)_j:=\Mel_\alpha(u_j)$ とおき、各成分の等式を $j$ で足す。全射性は、成分ごとの逆像 $u_j$ について $\sum_j\|u_j\|^2=\frac1{2\pi}\sum_j\|F_j\|^2<\infty$ から。
+
+(b) 指数定理3 の反転公式（定理 2.8 と、定理 2.9(b) の延長）により、$\hat v\in L^1\cap L^2$ なら $v(t)=\int e^{it\xi}\hat v(\xi)\frac{\dd\xi}{2\pi}$（a.e.）。$\xi=-\Re\lambda$ と置き換え、$u(x)=x^\alpha v(t)$、$x^\alpha e^{-it\Re\lambda}=e^{-it(\Re\lambda-i\alpha)}=x^{i\lambda}$（$x=e^{-t}$、$\lambda=\Re\lambda-i\alpha$）を使う。
+
+(c) $\alpha\le\gamma\le\beta$ なら各点で $x^{-\gamma}\le\max(x^{-\alpha},x^{-\beta})$ なので $\|x^{-\gamma}u\|\le\|x^{-\alpha}u\|+\|x^{-\beta}u\|$。$\lambda\in S$、$\eta:=\Im\lambda$ について、$|x^{-i\lambda}|=x^{\eta}$ と Cauchy--Schwarz から
+\[
+\int_0^1x^{\eta}\|u\|\frac{\dd x}x\le\|u\|_{x^\beta L^2}\Bigl(\int_0^1x^{2(\eta+\beta)}\frac{\dd x}x\Bigr)^{\frac12},\qquad\int_1^\infty x^{\eta}\|u\|\frac{\dd x}x\le\|u\|_{x^\alpha L^2}\Bigl(\int_1^\infty x^{2(\eta+\alpha)}\frac{\dd x}x\Bigr)^{\frac12}
+\]
+で、右辺は $\eta+\beta>0>\eta+\alpha$ により有限。$S$ のコンパクト部分集合の上で一様に評価できるので、$\Mel u$ は正則である（積分記号下の微分）。$\alpha<\gamma<\beta$ なら同じ評価で $x^{-\gamma}u\in L^1(\frac{\dd x}x)$ なので、(a) の後半により制限は $\Mel_\gamma u$。最後に $v_\gamma(t):=e^{\gamma t}u(e^{-t})$ は $\|v_\gamma\|\le\|v_\alpha\|+\|v_\beta\|$ で、$\gamma\to\alpha$ で各点 $v_\alpha$ に収束するので、優収束定理により $L^2(\R)$ で収束する。(a) の等長性から主張が従う。
+\end{proof}
+
+\begin{prop}[Paley--Wiener 型の定理]\label{B:prop:PW}
+\tP\ $\alpha\in\R$ とし、$\mathcal U_\alpha:=\{\lambda\in\C:\Im\lambda>-\alpha\}$ とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $u\in x^\alpha L^2$ が $x>1$ で $0$ なら、$\Mel u(\lambda)=\int_0^1x^{-i\lambda}u\frac{\dd x}x$ は $\mathcal U_\alpha$ で絶対収束して正則である。$\gamma<\alpha$ について $u\in x^\gamma L^2$、$\Mel u$ の直線 $\Im\lambda=-\gamma$ への制限は $\Mel_\gamma u$ で、
+\[
+\frac1{2\pi}\int_{\Im\lambda=-\gamma}\|\Mel u(\lambda)\|^2|\dd\lambda|=\|u\|^2_{x^\gamma L^2}\le\|u\|^2_{x^\alpha L^2}.
+\]
+$\gamma\to\alpha$ で、この制限は $L^2$ の意味で $\Mel_\alpha u$ に収束する。
+\item 逆に、$F:\mathcal U_\alpha\to\mathsf H$ が正則で $B^2:=\sup_{\gamma<\alpha}\int_\R\|F(\xi-i\gamma)\|^2\dd\xi<\infty$ なら、$x>1$ で $0$ となる $u\in x^\alpha L^2$ がただ一つあって、$\mathcal U_\alpha$ の上で $\Mel u=F$。$2\pi\|u\|^2_{x^\alpha L^2}\le B^2$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $0<x\le1$、$\gamma<\alpha$ では $x^{-\gamma}\le x^{-\alpha}$ なので $u\in x^\gamma L^2$ でノルムの不等式も成り立つ。$\eta:=\Im\lambda>-\alpha$ なら $\int_0^1x^\eta\|u\|\frac{\dd x}x\le\|u\|_{x^\alpha L^2}(\int_0^1x^{2(\eta+\alpha)}\frac{\dd x}x)^{1/2}<\infty$ で、命題~\ref{B:prop:planch}(c) と同様に正則。$\gamma<\alpha$ なら $x^{-\gamma}u\in L^1$ なので制限は $\Mel_\gamma u$ で、等式は命題~\ref{B:prop:planch}(a)。収束は、$e^{\gamma t}u(e^{-t})$ が $t\ge0$ に台をもち $\|e^{\gamma t}u(e^{-t})\|\le\|e^{\alpha t}u(e^{-t})\|$ であることと、優収束定理・(a) の等長性から。
+
+(b) \emph{第 1 段：直線ごとの逆変換。}$\gamma<\alpha$ について、命題~\ref{B:prop:planch}(a) により $u_\gamma\in x^\gamma L^2$ で $\Mel_\gamma u_\gamma=F|_{\Im\lambda=-\gamma}$、$2\pi\|u_\gamma\|^2_{x^\gamma L^2}\le B^2$ となるものがただ一つある。
+
+\emph{第 2 段：$u_\gamma$ は $\gamma$ によらない。}$\gamma_1<\gamma_2<\alpha$、$\varphi\in\Cinf_c((0,\infty))$（スカラー）、$h\in\mathsf H$ とする。$\Mel\varphi$ は整関数で、$(i\lambda)^N\Mel\varphi=\Mel((x\partial_x)^N\varphi)$（補題~\ref{A:lem:Mellin}(b)）から、各帯 $|\Im\lambda|\le c$ の上で有界である。$\lambda\mapsto\overline{\Mel\varphi(\bar\lambda)}$ も整関数なので、$G(\lambda):=(F(\lambda),h)\,\overline{\Mel\varphi(\bar\lambda)}$ は $\mathcal U_\alpha$ で正則。命題~\ref{B:prop:planch}(a) の等長性を極化すると、$u\in x^\gamma L^2$ について
+\[
+(u,\varphi h)_{L^2(\frac{\dd x}x;\mathsf H)}=(x^{-\gamma}u,x^{\gamma}\varphi h)=\frac1{2\pi}\int_\R\bigl(\Mel_\gamma u(\xi-i\gamma),h\bigr)\,\overline{\Mel\varphi(\xi+i\gamma)}\,\dd\xi
+\]
+（$\Mel(x^{-\gamma}u)(\xi)=\Mel_\gamma u(\xi-i\gamma)$、$\Mel(x^\gamma\varphi)(\xi)=\Mel\varphi(\xi+i\gamma)$）なので、$(u_\gamma,\varphi h)=\frac1{2\pi}\int_{\Im\lambda=-\gamma}G(\lambda)|\dd\lambda|$。$G$ を長方形 $\{-R'\le\Re\lambda\le R,\ -\gamma_2\le\Im\lambda\le-\gamma_1\}$ の周で積分すると、Cauchy の定理により $0$ である。縦の辺の寄与が、適当な $R,R'\to\infty$ で $0$ に近づくことを示す。Cauchy--Schwarz と Fubini から
+\[
+\int_R^{2R}\Bigl(\int_{-\gamma_2}^{-\gamma_1}\|F(\xi+i\eta)\|\dd\eta\Bigr)\dd\xi\le\int_{-\gamma_2}^{-\gamma_1}R^{\frac12}\Bigl(\int_R^{2R}\|F(\xi+i\eta)\|^2\dd\xi\Bigr)^{\frac12}\dd\eta\le(\gamma_2-\gamma_1)BR^{\frac12}
+\]
+なので、ある $\xi_R\in[R,2R]$ で $\int\|F(\xi_R+i\eta)\|\dd\eta\le(\gamma_2-\gamma_1)BR^{-1/2}$。$|\Mel\varphi|$ は帯で有界なので、$\Re\lambda=\xi_R$ の辺の積分は $R\to\infty$ で $0$ に近づく。左の辺も同じ。よって $(u_{\gamma_1},\varphi h)=(u_{\gamma_2},\varphi h)$ がすべての $\varphi$、$h$ で成り立ち、$u_{\gamma_1}=u_{\gamma_2}$（a.e.）。これを $u$ と書く。
+
+\emph{第 3 段：台と重み。}$\gamma<0$、$c>1$ について $c^{-2\gamma}\int_c^\infty\|u\|^2\frac{\dd x}x\le\int_c^\infty x^{-2\gamma}\|u\|^2\frac{\dd x}x\le\frac{B^2}{2\pi}$。$\gamma\to-\infty$ とすれば $\int_c^\infty\|u\|^2\frac{\dd x}x=0$ で、$c>1$ は任意なので $x>1$ で $u=0$。$\gamma\to\alpha$ のとき $x^{-\gamma}\|u\|\to x^{-\alpha}\|u\|$（各点）なので、Fatou の補題により $\|u\|^2_{x^\alpha L^2}\le\frac{B^2}{2\pi}$。
+
+\emph{第 4 段：$\Mel u=F$。}(a) により $\Mel u$ は $\mathcal U_\alpha$ で正則で、直線 $\Im\lambda=-\gamma$ の上で $\Mel_\gamma u=F$（a.e.）。両辺は連続なので直線の上で一致し、$\gamma<\alpha$ は任意なので $\mathcal U_\alpha$ 全体で一致する。一意性は命題~\ref{B:prop:planch}(a) の単射性から。
+\end{proof}
+
+(a) は「$x>1$ で消えている関数の Mellin 変換は、重みの直線より上の半平面に正則に延びる」と言っている。§5 では、方程式 $Pu=f$ から $\Mel u=I(P,\lambda)^{-1}\Mel f$ を直線より下へ有理型に延ばし、積分路を下へ動かして留数を拾う。(b) は、積分路を動かした後の残りが重みの高い空間に入ることを確かめるのに使える。% REF C:thm:asym
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{b Sobolev 空間}\label{B:ss:Hb}
+%--------------------------------------------------
+\paragraph{固定する幾何。}以下 §\ref{B:sec4} の終わりまで、次のデータを固定する。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item 襟の部分 $\{x<\frac12\}$ で完全な b 計量 $g$。そこで $g=\frac{\dd x^2}{x^2}+g_Y=\dd t^2+g_Y$（$t>\log2$）。
+\item Hermite 計量と計量を保つ接続 $\nabla^E$ をもつベクトル束 $E$ と、同型 $E|_{[0,1)\times Y}\cong\pr^*E_Y$（補題~\ref{A:lem:Pj}）で、$\{x<\frac12\}$ の上で計量は $E_Y$ の計量の引き戻し、接続は $\nabla^E=\dd t\otimes\partial_t+\pr^*\nabla^{E_Y}$（\emph{直積型}）となるもの。
+\end{itemize}
+このようなデータは存在する。$\rho\in\Cinf([0,1))$ を $[0,\frac12]$ で $1$、$[\frac34,1)$ で $0$ とし、$X$ の Riemann 計量 $g_0$ について $g:=\rho(x)(\frac{\dd x^2}{x^2}+g_Y)+(1-\rho(x))g_0$ とおけばよい。$1-\rho$ の台は $x\ge\frac12$ にあり、そこでは $g_0$ も b 計量（内部では $\bT X=TX$）なので、$g$ は正定値の b 計量である。$E$ の計量・接続も同じ 1 の分割で貼り合わせる（計量を保つ接続の凸結合は計量を保つ接続である）。以下、単に「襟」と言えば $\{x<\frac12\}$ をさす。
+
+$g$ の Levi-Civita 接続と $\nabla^E$ から、$X^\circ$ の上で $i$ 階の共変微分 $\nabla^iu$ が定まる。$|\cdot|$ を $g$ と $E$ の計量から作ったノルム、$\vol_g$ を体積（b 密度。命題~\ref{A:prop:cylend}(b)）とする。
+
+\begin{defn}[b Sobolev 空間]\label{B:def:Hb}
+整数 $k\ge0$ について、$u\in\Cinf_c(X^\circ;E)$ の
+\[
+\|u\|_{\Hb^k}^2:=\sum_{i=0}^k\int_{X^\circ}|\nabla^iu|^2\,\vol_g
+\]
+による完備化を $\Hb^k(X;E)$ と書く。$\alpha\in\R$ について $x^\alpha\Hb^k(X;E):=\{u:x^{-\alpha}u\in\Hb^k\}$、$\|u\|_{\alpha,k}:=\|x^{-\alpha}u\|_{\Hb^k}$ とおく。$\Hb^0=\Lb$、$\|u\|_{\alpha,0}=\|u\|_{x^\alpha\Lb}$ である。両側無限の円柱 $\Zc:=\R_t\times Y=(0,\infty)_x\times Y$（計量 $\dd t^2+g_Y$、束 $\pr^*E_Y$、直積型の接続）の上の $x^\alpha\Hb^k(\Zc)$ も同じ式で定める。
+\end{defn}
+$\Hb^k$ の元は $\Lb$ の元とみなせる。実際、$\Cinf_c$ の列 $u_\nu$ が $\|\cdot\|_{\Hb^k}$ で Cauchy なら、各 $\nabla^iu_\nu$ は $L^2$ の極限 $w_i$ をもち、コンパクトな台をもつ滑らかなテンソル $\varphi$ について $(w_i,\varphi)=\lim(u_\nu,(\nabla^i)^*\varphi)=(w_0,(\nabla^i)^*\varphi)$ なので、$w_i$ は $w_0$ の弱い意味の共変微分である。とくに $w_0=0$ なら $w_i=0$ で、完備化は $\Lb$ に単射に入る。$X^\circ$ の各コンパクト部分集合に台をもつ切断については、$\Hb^k$ のノルムはふつうの $H^k$ のノルムである（計量 $g$ はそこでふつうの Riemann 計量）。
+
+\paragraph{$Y$ の固有展開。}$\Delta_E:=(\nabla^{E_Y})^*\nabla^{E_Y}$ を $E_Y$ の Bochner Laplacian とする。2 階の楕円型作用素（主シンボル $|\eta|^2$）で、形式的に自己随伴、$(\Delta_Ev,v)=\|\nabla^{E_Y}v\|^2\ge0$ なので、基礎4 付録の定理 A.13 により、$L^2(Y;E_Y)$ は滑らかな固有切断の正規直交基底 $\{\phi_j\}$、$\Delta_E\phi_j=\nu_j\phi_j$、$0\le\nu_1\le\nu_2\le\cdots\to\infty$ をもつ。$v\in L^2(Y;E_Y)$ の係数を $v_j:=(v,\phi_j)$ とし、$\xi\in\R$、整数 $s\ge0$ について
+\begin{equation}\label{B:eq:snorm}
+\|v\|_{s,\xi}^2:=\sum_j(1+\xi^2+\nu_j)^s|v_j|^2\in[0,\infty],\qquad \|v\|_{(s)}:=\|v\|_{s,0}
+\end{equation}
+とおく。二項展開 $(1+\xi^2+\nu)^s=\sum_{a=0}^s\binom sa\xi^{2a}(1+\nu)^{s-a}$ から
+\begin{equation}\label{B:eq:binom}
+\|v\|_{s,\xi}^2=\sum_{a=0}^s\binom sa\,\xi^{2a}\,\|v\|_{(s-a)}^2 .
+\end{equation}
+
+\begin{lem}[$Y$ の Sobolev ノルムと固有展開]\label{B:lem:Yspec}
+\tP\ 整数 $s\ge0$ について定数 $C_s\ge1$ があって、$v\in H^s(Y;E_Y)$ なら
+\[
+C_s^{-1}\|v\|_{(s)}^2\le\sum_{i=0}^s\|(\nabla^{E_Y})^iv\|^2\le C_s\|v\|^2_{(s)} .
+\]
+逆に $v\in L^2$ で $\|v\|_{(s)}<\infty$ なら $v\in H^s$。ここで $(\nabla^{E_Y})^i$ は $g_Y$ の Levi-Civita 接続と $\nabla^{E_Y}$ から作った共変微分である。
+\end{lem}
+\begin{proof}
+中辺は基礎4 定理 2.14(2) により $\|v\|_s^2$ と同値なので、$\|v\|_s$ と $\|v\|_{(s)}$ の同値を示す。$L:=1+\Delta_E$ とおく。まず $v$ が滑らかな場合を示す。
+
+\emph{第 1 段：$s=2l$。}$L^l$ は $2l$ 階の楕円型作用素（主シンボル $|\eta|^{2l}$）で、$(L^lv,\phi_j)=(v,L^l\phi_j)=(1+\nu_j)^lv_j$ から $\|L^lv\|^2=\|v\|_{(2l)}^2$。基礎4 定理 4.14 により $\|v\|_{2l}\le C(\|L^lv\|+\|v\|)\le2C\|L^lv\|$、定理 2.14(6) により $\|L^lv\|\le C\|v\|_{2l}$。
+
+\emph{第 2 段：$s=2l+1$。}$w:=L^lv$ とおくと $\|w\|^2+\|\nabla^{E_Y}w\|^2=(Lw,w)=\|v\|^2_{(2l+1)}$ で、左辺は $\|w\|_1^2$ と同値（定理 2.14(2)）。定理 4.14（$s=1$）と定理 2.14(6) により $\|v\|_{2l+1}\le C(\|w\|_1+\|v\|_1)$、$\|w\|_1\le C\|v\|_{2l+1}$。$\|v\|_1$ は $l=0$ の場合により $C\|v\|_{(1)}\le C\|v\|_{(2l+1)}$ で抑えられる。
+
+\emph{第 3 段：一般の $v$。}部分和 $S_Mv:=\sum_{j\le M}v_j\phi_j$ は滑らかで、$\|S_Mv-S_{M'}v\|_s\le C\|S_Mv-S_{M'}v\|_{(s)}$。$v\in L^2$ で $\|v\|_{(s)}<\infty$ なら、これは $H^s$ の Cauchy 列で、極限は $L^2$ の極限 $v$ に一致する（$H^s\subset L^2$ は連続）。よって $v\in H^s$ で、不等式は極限で成り立つ。$v\in H^s$ なら、滑らかな $v^{(\nu)}\to v$（$H^s$）について $\|v^{(\nu)}\|_{(s)}\le C\|v^{(\nu)}\|_s$ で、係数ごとの収束と Fatou の補題から $\|v\|_{(s)}\le C\|v\|_s<\infty$。
+\end{proof}
+
+\begin{prop}[円柱の上の b Sobolev ノルム]\label{B:prop:Hbcyl}
+\tP\ 整数 $k\ge0$、$\alpha\in\R$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $u\in\Cinf_c(\Zc;\pr^*E_Y)$ について
+\[
+\|u\|^2_{\Hb^k(\Zc)}=\sum_{i=0}^k\sum_{a+b=i}\binom ia\int_\R\bigl\|\partial_t^a(\nabla^{E_Y})^bu(t)\bigr\|^2_{L^2(Y)}\dd t .
+\]
+\item 定数 $C\ge1$（$k$、$\alpha$ による）があって、$u\in x^\alpha\Hb^k(\Zc)$ と $\Mel u:=\Mel_\alpha u$（命題~\ref{B:prop:planch}、$\mathsf H=L^2(Y;E_Y)$）について
+\begin{equation}\label{B:eq:Mnorm}
+C^{-1}\|u\|^2_{\alpha,k}\le\frac1{2\pi}\int_{\Im\lambda=-\alpha}\|\Mel u(\lambda)\|_{k,\Re\lambda}^2\,|\dd\lambda|\le C\|u\|^2_{\alpha,k} .
+\end{equation}
+逆に $u\in x^\alpha\Lb(\Zc)$ で中辺が有限なら $u\in x^\alpha\Hb^k(\Zc)$。
+\item $u\in x^\alpha\Hb^k(\Zc)$、$j+r\le k$、$B$ を $Y$ の上の $r$ 階の微分作用素とすると、直線 $\Im\lambda=-\alpha$ の上のほとんどすべての $\lambda$ で $\Mel\bigl((x\partial_x)^jBu\bigr)(\lambda)=(i\lambda)^jB\,\Mel u(\lambda)$。とくに $P\in\Diffb^m(X;E,F)$、$k\ge m$ なら $\Mel(I(P)u)(\lambda)=I(P,\lambda)\Mel u(\lambda)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 指数定理6 補題 3.1 の証明の第 1 段・第 2 段は、直積の円柱 $J\times Y$ の上の各点の等式 $|\nabla^iu|^2=\sum_{a+b=i}\binom ia|\partial_u^a(\nabla^{F})^bu|^2$ を示している（区間 $J$ が有界であることは使っていない）。$J=\R$、変数 $t$、$F=E_Y$ としてこれを $\dd t\,\vol_{g_Y}$ で積分すればよい。
+
+(b) $x^{-\alpha}$ を掛ける写像は $x^\alpha\Hb^k(\Zc)\to\Hb^k(\Zc)$ の等長同型で、$\Mel(x^{-\alpha}u)(\xi)=\Mel u(\xi-i\alpha)$ なので、$\alpha=0$ としてよい。$u\in\Cinf_c$ とし、$u_j(t):=(u(t),\phi_j)$ とおく。(a) の右辺で $1\le\binom ia\le2^k$ なので、$\|u\|^2_{\Hb^k}$ は $\sum_{a\le k}\int\sum_{b\le k-a}\|(\nabla^{E_Y})^b\partial_t^au\|^2\dd t$ と同値で、補題~\ref{B:lem:Yspec}（$s=k-a$）によりこれは
+\[
+\sum_{a\le k}\sum_j(1+\nu_j)^{k-a}\int_\R|\partial_t^au_j|^2\dd t=\sum_{a\le k}\sum_j(1+\nu_j)^{k-a}\int_\R\xi^{2a}|\hat u_j(\xi)|^2\frac{\dd\xi}{2\pi}
+\]
+と同値である（指数定理3 定理 2.9 と $\widehat{\partial_t^aw}=(i\xi)^a\hat w$）。$\sum_{a\le k}\xi^{2a}(1+\nu)^{k-a}$ と $(1+\xi^2+\nu)^k$ の比は $2^{-k}$ と $1$ の間にあり、$\hat u_j(\xi)=\Mel u_j(-\xi)$（補題~\ref{A:lem:Mellin}(a)）なので、$\Cinf_c$ の上で \eqref{B:eq:Mnorm} が成り立つ。
+
+$u\in\Hb^k(\Zc)$ には $\Cinf_c$ の列 $u_\nu\to u$ をとる。中辺は重み $(1+\xi^2+\nu_j)^k\ge1$ つきの $L^2$ ノルムで、$\Mel u_\nu$ はそのノルムで Cauchy 列、一方 $L^2$ では $\Mel u_\nu\to\Mel u$（命題~\ref{B:prop:planch}(a)）なので、極限は $\Mel u$ に一致し、\eqref{B:eq:Mnorm} は極限で成り立つ。
+
+逆を示す。$\mathcal W_k$ を、$\R$ の上の $\mathsf H$ 値関数 $F$ で $\int\|F(\xi)\|^2_{k,\xi}\dd\xi<\infty$ となるもの全体（その内積で Hilbert 空間）とする。$u\mapsto\Mel u(\cdot-i\alpha)$ による $\Hb^k(\Zc)$ の像は \eqref{B:eq:Mnorm} と完備性により閉部分空間なので、稠密であることを示せばよい。$F\in\mathcal W_k$ が $\Mel(\psi\phi_j)$（$\psi\in\Cinf_c(\R_t)$、$j\ge1$）すべてと $\mathcal W_k$ の内積で直交するとする。$\Mel(\psi\phi_j)(\xi)=\hat\psi(-\xi)\phi_j$ なので、$F_j(\xi):=(F(\xi),\phi_j)$、$G(\xi):=F_j(-\xi)(1+\xi^2+\nu_j)^k(1+\xi^2)^{-k}$ について $\int G(\xi)\overline{\hat\psi(\xi)}(1+\xi^2)^k\dd\xi=0$。$G$ は重み $(1+\xi^2)^k$ の $L^2$ に入り、$\{\hat\psi:\psi\in\Cinf_c\}$ はその空間で稠密（指数定理3 命題 2.16(a)(c)：$w\mapsto(1+\xi^2)^{k/2}\hat w$ は $H^k(\R)$ から $L^2$ への内積を保つ全単射で、$\Cinf_c$ は $H^k(\R)$ で稠密）なので $G=0$。よって $F=0$。
+
+(c) $u\in\Cinf_c$ では補題~\ref{A:lem:Mellin}(b) と、$B$ が $x$ についての積分と交換することから成り立つ。$u\mapsto(x\partial_x)^jBu$ は (a) と補題~\ref{B:lem:Yspec} により $x^\alpha\Hb^k(\Zc)\to x^\alpha\Lb(\Zc)$ で有界、右辺は $\xi=\Re\lambda$ として $|(i\lambda)^j|\|B\Mel u(\lambda)\|\le C(1+\xi^2+\alpha^2)^{j/2}\|\Mel u(\lambda)\|_{(r)}\le C'\|\Mel u(\lambda)\|_{k,\xi}$ なので \eqref{B:eq:Mnorm} により $L^2$ で連続である。$\Cinf_c$ の稠密性から従う。$I(P)$ については $I(P)=\sum_jP_j(0)(x\partial_x)^j$（命題~\ref{A:prop:IP}(a)）に使う。
+\end{proof}
+
+\eqref{B:eq:Mnorm} により、$x^\alpha\Hb^k$ は「直線 $\Im\lambda=-\alpha$ の上で、$\Re\lambda$ を $Y$ 方向の周波数 $\sqrt{\nu_j}$ と同じ重さに数えた Sobolev 空間」である。
+
+\paragraph{b 滑らかな係数。}$X$ の上の滑らかな関数、および $\bT X$、$\bTs X$、$E$ から作ったテンソル束の滑らかな切断 $c$ について、すべての $i$ で $\sup_{X^\circ}|\nabla^ic|<\infty$ である。実際、内部のコンパクト集合の上では明らか。襟の上では直積の枠（$\partial_t$ と $Y$ の局所枠）で係数を書くと、係数は $(x,y)$ の滑らかな関数で、$\partial_t=-x\partial_x$ と $Y$ 方向の微分を何回施しても $x\in[0,\frac12]$ で有界、直積の接続の係数は $t$ によらない。このような $c$（あるいは $X^\circ$ の上の滑らかな $c$ で同じ性質をもつもの）について $\|c\|_{\Cb^l}:=\sum_{i\le l}\sup|\nabla^ic|$ とおく。
+
+\begin{prop}[b Sobolev 空間の基本性質]\label{B:prop:Hbbasic}
+\tP\ $k\ge0$ を整数、$\alpha\in\R$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $f$ を $X^\circ$ の上の滑らかな関数（または $\Hom(E,F)$ の切断）で $\|f\|_{\Cb^k}<\infty$ となるものとすると、$\|fu\|_{\alpha,k}\le C_k\|f\|_{\Cb^k}\|u\|_{\alpha,k}$（$C_k$ は $f$、$\alpha$ によらない）。
+\item $\alpha\ge\alpha'$、$k\ge k'$ なら $x^\alpha\Hb^k\subset x^{\alpha'}\Hb^{k'}$ で、包含は連続。
+\item $P\in\Diffb^m(X;E,F)$ は有界作用素 $x^\alpha\Hb^{k+m}(X;E)\to x^\alpha\Hb^k(X;F)$ に延びる。
+\item 襟に台をもつ $u$ について、$u\in x^\alpha\Hb^k(X)$ であることと、$\Zc$ の上の切断とみて $u\in x^\alpha\Hb^k(\Zc)$ であることは同値で、ノルムは等しい。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\Cinf_c$ の $u$ について、Leibniz の公式 $\nabla^i(fu)=\sum_a\binom ia\nabla^af\otimes\nabla^{i-a}u$（テンソルの因子の並べ替えを除く）から $|\nabla^i(fu)|\le C\sum_a|\nabla^af||\nabla^{i-a}u|$。重み $x^{-\alpha}$ は $f$ の掛け算と可換。
+(b) $k\ge k'$ は定義から。$\alpha\ge\alpha'$ なら、$x^{\alpha-\alpha'}$ は襟の上で $e^{-(\alpha-\alpha')t}$（$t>\log2$）なので $\|x^{\alpha-\alpha'}\|_{\Cb^k}<\infty$ で、(a) から $\|x^{-\alpha'}u\|_{\Hb^k}=\|x^{\alpha-\alpha'}x^{-\alpha}u\|_{\Hb^k}\le C\|u\|_{\alpha,k}$。
+(c) 補題~\ref{A:lem:Diffb}(a) により $P$ は局所的に $a\nabla_{V_1}\cdots\nabla_{V_r}$（$r\le m$、$V_l\in\Vb$）の和で、1 の分割で大域的な有限和に書ける。$V\in\Vb$ は $\bT X$ の滑らかな切断（命題~\ref{A:prop:bT}(b)）で $\nabla_Vu=\langle V,\nabla u\rangle$、$\nabla^i(\nabla_Vu)$ は $\nabla^aV\otimes\nabla^{i+1-a}u$（$a\le i$）の縮約の和なので、上の注意により $\|\nabla_Vu\|_{\Hb^i}\le C\|u\|_{\Hb^{i+1}}$。$a$ の掛け算は (a)。重みについては $x^{-\alpha}Px^\alpha\in\Diffb^m$（補題~\ref{A:lem:Diffb}(c)）に同じ議論を使う。
+(d) 襟の上で $X$ と $\Zc$ の計量・束・接続は一致する。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{区切りへの分解と負の階数}\label{B:ss:loc}
+%--------------------------------------------------
+次の節で b 楕円正則性を示すとき、境界の近くを長さ一定の区切りに分け、各区切りで閉多様体の楕円評価を使う。その準備をする。
+
+\paragraph{区切りと平行移動。}$\psi\in\Cinf(\R)$ を単調非減少で、$s\le0$ で $0$、$s\ge1$ で $1$ となるものとして固定する。整数 $T_0\ge4$ を固定し（§\ref{B:sec4} では作用素に応じて大きくとり直す。以下の定数は $T_0$ にもよる）、整数 $T\ge T_0$ について
+\[
+\chi_T(t):=\psi(t-T)-\psi(t-T-1),\qquad\tilde\chi_T(t):=\psi(2(t-T)+2)-\psi(2(t-T)-5)
+\]
+とおく。$\chi_T\ge0$ の台は $[T,T+2]$ に、$\tilde\chi_T$ の台は $[T-1,T+3]$ に含まれ、$\tilde\chi_T$ は $[T-\frac12,T+\frac52]$ の上で $1$ である。和は打ち消し合い、$\sum_{T=T_0}^M\chi_T=\psi(t-T_0)-\psi(t-M-1)$。そこで $\psi_0:=1-\psi(t-T_0)$（襟の外では $1$）とおくと、$X^\circ$ の上で
+\begin{equation}\label{B:eq:pou}
+1=\psi_0+\sum_{T\ge T_0}\chi_T\qquad(\text{各点で有限和})
+\end{equation}
+である。$\tilde\psi_0:=1-\psi(t-T_0-2)$ は $\psi_0$ の台の上で $1$ である。
+
+閉多様体 $\Nc:=(\R/8\Z)_s\times Y$ に直積の計量 $\dd s^2+g_Y$、束 $\pr^*E_Y$、直積型の接続を入れる。$\R/8\Z$ の代表を $(-4,4]$ にとる。台が $[T-1,T+3]\times Y$（$T\ge T_0$）に含まれる $X^\circ$ の上の切断 $u$ について、$\Nc$ の上の切断 $u^{\sharp T}$ を $s\in(-4,4]$ で $u^{\sharp T}(s,y):=u(T+1+s,y)$（$t$ が襟の外に出るところでは $0$）と定め、逆に台が $[-2,2]\times Y$ に含まれる $\Nc$ の上の切断 $w$ について $w^{\flat T}(t,y):=w(t-T-1,y)$（$t\in(T-3,T+5]$、他で $0$）とおく。$T-1\ge3>\log2$ なので、これらは計量・束・接続を保ち、
+\[
+\|u^{\sharp T}\|_{H^k(\Nc)}=\|u\|_{\Hb^k}
+\]
+である。区切りの上では重みはほぼ定数で、定数 $C=C(k,\alpha)\ge1$（$T$ によらない）があって、台が $[T-1,T+3]\times Y$ に含まれる $u$ について
+\begin{equation}\label{B:eq:transplant}
+C^{-1}e^{\alpha T}\|u\|_{\Hb^k}\le\|u\|_{\alpha,k}\le Ce^{\alpha T}\|u\|_{\Hb^k} .
+\end{equation}
+実際、$\theta\in\Cinf_c((-2,4))$ を $[-1,3]$ で $1$ とすると、$x^{-\alpha}u=e^{\alpha T}f_Tu$、$f_T(t):=\theta(t-T)e^{\alpha(t-T)}$ で、$\|f_T\|_{\Cb^k}$ は $T$ によらない。命題~\ref{B:prop:Hbbasic}(a) から右の不等式が出る。左は $u=e^{-\alpha T}\theta(t-T)e^{-\alpha(t-T)}x^{-\alpha}u$ に同じ議論を使う。
+
+内部については、$X_R:=X\setminus\{t>R\}$（$R\ge T_0$）とおく。$X_R$ は境界 $\{t=R\}\cong Y$ をもつコンパクト多様体で、境界の近くで計量・束・接続は直積型なので、境界で折り返して貼り合わせた\emph{二重} $M_R$ は滑らかな計量・束・接続をもつ閉多様体で、$X_R$ を等長に含む。$M_0:=M_{T_0+4}$ とおく。$\tilde\psi_0$ の台は $X_{T_0+3}$ に含まれるので、$\psi_0u$、$\tilde\psi_0u$ は $M_0$ の上の切断とみなせ、$\|\psi_0u\|_{H^k(M_0)}=\|\psi_0u\|_{\Hb^k}$。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.1cm]
+\draw[-{Stealth[length=2mm]}] (-0.3,0) -- (11.2,0) node[right]{$t$};
+\foreach \T/\l in {2/T_0,3/T_0{+}1,4/T_0{+}2,5/T_0{+}3,6/T_0{+}4}{\draw (\T,0.05)--(\T,-0.05) node[below]{\scriptsize$\l$};}
+\draw[thick,gray] (-0.3,1) -- (2,1) .. controls (2.5,1) and (2.5,0) .. (3,0);
+\node[gray] at (0.8,1.25) {\small$\psi_0$};
+\foreach \T/\c in {2/blue,3/red,4/blue,5/red,6/blue,7/red,8/blue}{
+  \draw[thick,\c!70!black] (\T,0) .. controls (\T+0.5,0) and (\T+0.5,1) .. (\T+1,1) .. controls (\T+1.5,1) and (\T+1.5,0) .. (\T+2,0);
+}
+\node[blue!70!black] at (3,1.25) {\small$\chi_{T_0}$};
+\node[red!70!black] at (4,1.3) {\small$\chi_{T_0+1}$};
+\node at (10.4,0.5) {$\cdots$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (7,-0.25) -- (9,-0.25) node[midway,below=4pt]{\small $\chi_{T_0+5}$ の台};
+\end{tikzpicture}
+\caption{境界の近くの分割 \eqref{B:eq:pou}。各点で高々 2 個（$\tilde\chi_T$ では高々 4 個）の区切りが重なる。区切りは $\Nc=(\R/8\Z)\times Y$ に平行移動して扱う。}
+\label{B:fig:pieces}
+\end{figure}
+
+\paragraph{ほぼ直交性。}$v_T$（$T\ge T_0$）の台が $[T-1,T+3]\times Y$ に含まれ、有限個を除いて $0$ なら、各点で $0$ でない $v_T$ は高々 5 個なので、Cauchy--Schwarz の不等式 $|\sum_{l=1}^5a_l|^2\le5\sum|a_l|^2$ を $\nabla^iv_T$ に使って
+\begin{equation}\label{B:eq:almostorth}
+\Bigl\|\sum_Tv_T\Bigr\|^2_{\Hb^k}\le5\sum_T\|v_T\|^2_{\Hb^k} .
+\end{equation}
+
+\paragraph{負の階数。}$\Lb$ の内積 $(u,v)=\int_{X^\circ}\langle u,v\rangle\vol_g$ は第 1 成分について線形、第 2 成分について共役線形とする。$u\in x^\alpha\Lb$、$v\in x^{-\alpha}\Lb$ なら $|(u,v)|=|(x^{-\alpha}u,x^\alpha v)|\le\|u\|_{\alpha,0}\|v\|_{-\alpha,0}$。
+
+\begin{defn}[負の階数の b Sobolev 空間]\label{B:def:Hneg}
+整数 $l\ge1$ と $\alpha\in\R$ について、$x^\alpha\Hb^{-l}(X;E)$ を $x^{-\alpha}\Hb^l(X;E)$ の上の連続な共役線形汎関数 $\ell$ 全体とし、$(\ell,\varphi):=\ell(\varphi)$、$\|\ell\|_{\alpha,-l}:=\sup_{\varphi\ne0}|(\ell,\varphi)|/\|\varphi\|_{-\alpha,l}$ と書く。
+\end{defn}
+$u\in x^\alpha\Lb$ は $\varphi\mapsto(u,\varphi)$ によって $x^\alpha\Hb^{-l}$ の元とみなせ、$\|u\|_{\alpha,-l}\le\|u\|_{\alpha,0}$。$\Cinf_c(X^\circ;E)$ は $x^{-\alpha}\Hb^l$ で稠密なので、$\ell\in x^\alpha\Hb^{-l}$ は $\Cinf_c(X^\circ;E)$ への制限（$X^\circ$ の上の超関数）で決まる。こうして、すべての整数 $j$ について $x^\alpha\Hb^j\subset\mathcal D'(X^\circ;E)$ とみなす。超関数 $u$ と $P\in\Diffb^m$ について $Pu$ は $(Pu,\varphi):=(u,P^*\varphi)$（$\varphi\in\Cinf_c$。$P^*$ は形式的随伴で、命題~\ref{A:prop:indfam}(f) により $P^*\in\Diffb^m$）で定める。「$u\in x^\alpha\Hb^j$、$Pu\in x^\alpha\Hb^k$」はこの意味である。$\Nc$、$M_0$ の上の $H^{-l}$ も、基礎4 定理 2.14(5) により $H^l$ の上の連続な共役線形汎関数の空間とみなす。$\Nc$ の上の超関数 $w$ が $H^{-l}(\Nc)$ に入ることは、$|(w,\varphi)|\le C\|\varphi\|_{H^l}$（$\varphi\in\Cinf(\Nc)$）と同値で、最小の $C$ がノルムである。
+
+台が $[T-1,T+3]\times Y$ に含まれる超関数 $u$ の平行移動 $u^{\sharp T}$ は $(u^{\sharp T},\varphi):=(u,\tilde\theta_T\varphi^{\flat T})$ で定める。ここで $\tilde\theta_T$ は $u$ の台の近くで $1$、台が $(T-3,T+5)\times Y$ に含まれる切り落とし関数で、$\varphi^{\flat T}$ は $(T-3,T+5]$ の外で $0$ とおく（右辺は $\tilde\theta_T$ によらない）。
+
+\begin{lem}[区切りごとのノルム]\label{B:lem:loc}
+\tP\ $k\ge0$、$l\ge1$ を整数、$\alpha\in\R$ とする。$T$ についての和はすべて整数 $T\ge T_0$ にわたる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 定数 $C\ge1$ があって、$u\in x^\alpha\Hb^k$ について
+\[
+C^{-1}\|u\|^2_{\alpha,k}\le\|\psi_0u\|^2_{H^k(M_0)}+\sum_Te^{2\alpha T}\|(\chi_Tu)^{\sharp T}\|^2_{H^k(\Nc)}\le C\|u\|^2_{\alpha,k}.
+\]
+右の不等式は、$\psi_0$、$\chi_T$ を $\tilde\psi_0$、$\tilde\chi_T$ に替えても成り立つ。
+\item 超関数 $u\in\mathcal D'(X^\circ;E)$ が、$\psi_0u\in H^k(M_0)$、$(\chi_Tu)^{\sharp T}\in H^k(\Nc)$ をみたし、(a) の中辺が有限なら、$u\in x^\alpha\Hb^k$。
+\item 定数 $C$ があって、$\ell\in x^\alpha\Hb^{-l}$ について $\tilde\psi_0\ell\in H^{-l}(M_0)$、$(\tilde\chi_T\ell)^{\sharp T}\in H^{-l}(\Nc)$ で
+\[
+\|\tilde\psi_0\ell\|^2_{H^{-l}(M_0)}+\sum_Te^{2\alpha T}\|(\tilde\chi_T\ell)^{\sharp T}\|^2_{H^{-l}(\Nc)}\le C\|\ell\|^2_{\alpha,-l}.
+\]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) \emph{右の不等式。}$v:=x^{-\alpha}u\in\Hb^k$ とおく。Leibniz の公式と $\sup|\nabla^a\chi_T|\le C$（$T$ によらない）から $|\nabla^i(\chi_Tv)|^2\le C\sum_{a\le i}|\nabla^av|^2\mathbf 1_{[T,T+2]}(t)$ で、$\sum_T\mathbf 1_{[T,T+2]}\le3$ なので $\sum_T\|\chi_Tv\|^2_{\Hb^k}\le C\|v\|^2_{\Hb^k}$。\eqref{B:eq:transplant} により $e^{\alpha T}\|(\chi_Tu)^{\sharp T}\|_{H^k(\Nc)}=e^{\alpha T}\|\chi_Tu\|_{\Hb^k}\le C\|\chi_Tu\|_{\alpha,k}=C\|\chi_Tv\|_{\Hb^k}$。内部の項は、$\psi_0x^\alpha$ が $X^\circ$ のコンパクト集合に台をもつ滑らかな関数なので、命題~\ref{B:prop:Hbbasic}(a) から $\|\psi_0u\|_{\Hb^k}=\|(\psi_0x^\alpha)v\|_{\Hb^k}\le C\|v\|_{\Hb^k}$。$\tilde\chi_T$（台は $[T-1,T+3]$、各点で高々 5 個）でも同じ。
+
+\emph{左の不等式。}$u\in\Cinf_c(X^\circ;E)$ なら \eqref{B:eq:pou} は有限和で、\eqref{B:eq:almostorth} と \eqref{B:eq:transplant} から
+\[
+\|u\|_{\alpha,k}^2\le2\|\psi_0u\|_{\alpha,k}^2+2\Bigl\|\sum_Tx^{-\alpha}\chi_Tu\Bigr\|^2_{\Hb^k}\le C\|\psi_0u\|^2_{\Hb^k}+10\sum_TC^2e^{2\alpha T}\|\chi_Tu\|^2_{\Hb^k}
+\]
+（$\psi_0$ の台の上で $x^{-\alpha}$ は $\Cb^k$ ノルムの有界な関数）。一般の $u$ には $\Cinf_c$ の列で近似する。中辺は右の不等式により $\|\cdot\|_{\alpha,k}$ について連続である。
+
+(b) $\chi_Tu$ は台が $X^\circ$ のコンパクト集合に含まれ、$(\chi_Tu)^{\sharp T}\in H^k(\Nc)$ である。$\Cinf(\Nc)$ の列 $w_\nu\to(\chi_Tu)^{\sharp T}$（$H^k(\Nc)$、基礎4 定理 2.14）をとり、$[-2,2]$ の近くで $1$、台が $(-3,3)$ に含まれる $\theta$ を掛けて $(\theta w_\nu)^{\flat T}\in\Cinf_c(X^\circ)$ とすると、これは $\Hb^k$ で Cauchy 列で、$\mathcal D'(X^\circ)$ での極限は $\chi_Tu$。よって $\chi_Tu\in x^\alpha\Hb^k$。$\psi_0u$ も同じ。部分和 $u_M:=\psi_0u+\sum_{T\le M}\chi_Tu$ について、\eqref{B:eq:almostorth}・\eqref{B:eq:transplant} から $\|u_M-u_{M'}\|^2_{\alpha,k}\le C\sum_{M<T\le M'}e^{2\alpha T}\|(\chi_Tu)^{\sharp T}\|^2_{H^k}\to0$。$x^\alpha\Hb^k$ での収束は $\mathcal D'(X^\circ)$ での収束を導き、$u_M$ は $\{t\le M+1\}$ で $u$ に等しいので、極限は $u$ である。
+
+(c) $\varphi\in\Cinf(\Nc)$ について $\tilde\chi_T\varphi^{\flat T}\in\Cinf_c(X^\circ)$ で、$(\tilde\chi_T\ell)^{\sharp T}$ は $\varphi\mapsto(\ell,\tilde\chi_T\varphi^{\flat T})$ である。\eqref{B:eq:transplant}（重み $-\alpha$）により $\|\tilde\chi_T\varphi^{\flat T}\|_{-\alpha,l}\le Ce^{-\alpha T}\|\tilde\chi_T^{\sharp T}\varphi\|_{H^l(\Nc)}\le C'e^{-\alpha T}\|\varphi\|_{H^l(\Nc)}$ なので、$w_T:=(\tilde\chi_T\ell)^{\sharp T}\in H^{-l}(\Nc)$。$H^{-l}$ のノルムの定義と $\Cinf$ の稠密性から、$\varphi_T\in\Cinf(\Nc)$ で $\|\varphi_T\|_{H^l}\le\|w_T\|_{H^{-l}}$、$(w_T,\varphi_T)\ge\frac12\|w_T\|^2_{H^{-l}}$（実数）となるものがとれる。$T_1\ge T_0$ について
+\[
+\Phi:=\sum_{T_0\le T\le T_1}e^{2\alpha T}\tilde\chi_T\varphi_T^{\flat T}\in\Cinf_c(X^\circ),\qquad S:=\sum_{T_0\le T\le T_1}e^{2\alpha T}\|w_T\|^2_{H^{-l}}
+\]
+とおくと $(\ell,\Phi)=\sum e^{2\alpha T}(w_T,\varphi_T)\ge\frac12S$。一方 \eqref{B:eq:almostorth} と上の評価から
+\[
+\|\Phi\|^2_{-\alpha,l}\le5\sum e^{4\alpha T}\|\tilde\chi_T\varphi_T^{\flat T}\|^2_{-\alpha,l}\le5C'^2\sum e^{4\alpha T}e^{-2\alpha T}\|\varphi_T\|^2_{H^l}\le5C'^2S .
+\]
+よって $\frac12S\le\|\ell\|_{\alpha,-l}\|\Phi\|_{-\alpha,l}\le\sqrt5C'\|\ell\|_{\alpha,-l}S^{1/2}$、$S\le20C'^2\|\ell\|^2_{\alpha,-l}$。$T_1\to\infty$ とする。内部の項は 1 項だけで、同じ議論（$\Phi:=\tilde\psi_0\varphi_0$）で抑えられる。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{コンパクトな埋め込み}\label{B:ss:cpt}
+%--------------------------------------------------
+\begin{prop}[コンパクトな埋め込み]\label{B:prop:cpt}
+\tP\ $\alpha'>\alpha$、$k'>k\ge0$ なら、包含 $x^{\alpha'}\Hb^{k'}\hookrightarrow x^\alpha\Hb^k$ はコンパクトである。
+\end{prop}
+\begin{proof}
+$(u_\nu)$ を $x^{\alpha'}\Hb^{k'}$ の有界列、$\|u_\nu\|_{\alpha',k'}\le1$ とする。$R\ge T_0$ について $\theta_R:=1-\psi(t-R)$（$t\le R$ で $1$、$t\ge R+1$ で $0$）とおく。
+
+\emph{第 1 段：遠くの部分は小さい。}$f_R:=x^{\alpha'-\alpha}(1-\theta_R)=e^{-(\alpha'-\alpha)t}\psi(t-R)$ は、$t\ge R$ に台をもち、$\|f_R\|_{\Cb^k}\le C_ke^{-(\alpha'-\alpha)R}$（$C_k$ は $R$ によらない。$e^{-(\alpha'-\alpha)t}$ の各階の導関数は $t\ge R$ で $Ce^{-(\alpha'-\alpha)R}$ 以下）。命題~\ref{B:prop:Hbbasic}(a) により
+\[
+\|(1-\theta_R)u_\nu\|_{\alpha,k}=\|f_R\,x^{-\alpha'}u_\nu\|_{\Hb^k}\le C\,e^{-(\alpha'-\alpha)R}\|u_\nu\|_{\alpha',k'}\le Ce^{-(\alpha'-\alpha)R}.
+\]
+
+\emph{第 2 段：近くの部分は Rellich。}$\theta_Ru_\nu$ の台は $X_{R+1}$ に含まれ、そこで $x^{\pm\alpha}$、$x^{\pm\alpha'}$ は $\Cb^{k'}$ ノルムの有界な関数なので、$\theta_Ru_\nu$ は二重 $M_{R+2}$ の上で $H^{k'}$ の有界列である。基礎4 定理 2.14(4)（Rellich）により、$H^k(M_{R+2})$ で収束する部分列があり、それは $x^\alpha\Hb^k$ でも収束する（台が $X_{R+1}$ に含まれる切断について、両者のノルムは同値）。
+
+\emph{第 3 段：対角線論法。}$R=T_0,T_0+1,\dots$ について順に部分列をとり、対角線の部分列 $(u_{\nu_i})$ をとると、すべての $R$ で $\theta_Ru_{\nu_i}$ は $x^\alpha\Hb^k$ で収束する。$\varepsilon>0$ に対し $2Ce^{-(\alpha'-\alpha)R}<\varepsilon$ となる $R$ をとれば、
+\[
+\|u_{\nu_i}-u_{\nu_j}\|_{\alpha,k}\le\|\theta_R(u_{\nu_i}-u_{\nu_j})\|_{\alpha,k}+2Ce^{-(\alpha'-\alpha)R}
+\]
+は $i,j$ が大きければ $\varepsilon$ より小さい。よって $(u_{\nu_i})$ は $x^\alpha\Hb^k$ の Cauchy 列である。
+\end{proof}
+
+第 1 段は重みが真に下がることを、第 2 段は階数が真に下がることを使っている。どちらかが等号なら包含はコンパクトでない（問~\ref{pr:B_noncpt}）。閉多様体の Rellich の定理との違いは、端の上で関数が「遠くへ逃げる」ことで、重みの差 $e^{-(\alpha'-\alpha)t}$ がそれを止める。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{つまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{重みの向き。}$\|u\|_{\alpha,k}=\|x^{-\alpha}u\|_{\Hb^k}$ なので、$\alpha$ が大きいほど $x^\alpha\Hb^k$ は\emph{小さい}（境界で速く減衰する）。$t$ で書けば $e^{\alpha t}u\in\Hb^k$ で、$\alpha>0$ は指数的な減衰、$\alpha<0$ は指数的な増大の許容である。Mellin 変換の直線は $\Im\lambda=-\alpha$ で、$\alpha$ が大きいほど直線は\emph{下}にある。
+\item \emph{b Sobolev とふつうの Sobolev。}$\Hb^k$ は $x\partial_x$ と $\partial_y$ で微分した量を測度 $\frac{\dd x}x\dd y$ で測る。$X$ の上のふつうの $H^k$（$\partial_x$ と測度 $\dd x\dd y$）とは包含関係がなく、たとえば $\chi x^{\varepsilon}$（$0<\varepsilon\le\frac12$）は $\Hb^k$ に入るが $H^1$ に入らない（問~\ref{pr:B_Hb}）。
+\item \emph{Mellin のノルムの重さ。}\eqref{B:eq:Mnorm} では $\Re\lambda$ が $Y$ の周波数 $\sqrt{\nu_j}$ と同じ重さで数えられる。$\Im\lambda$ は重みで固定されているので、$\|\cdot\|_{k,\Re\lambda}$ に $\Im\lambda$ は入らない。$|\lambda|^2$ と $1+(\Re\lambda)^2$ は直線の上で同値である。
+\item \emph{負の階数の扱い。}$x^\alpha\Hb^{-l}$ は $x^{-\alpha}\Hb^l$ の双対で、重みの符号が入れ替わる。対 $(x^\alpha\Lb)\times(x^{-\alpha}\Lb)\to\C$ が基本で、余核の同定（定理~\ref{B:thm:fred}）でもこの対を使う。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{問題}
+%--------------------------------------------------
+\begin{probl}{基本}{B_gamma}
+$u(x):=e^{-x}$（$x>0$）とする。
+(a) $u\in x^\alpha L^2(\frac{\dd x}x)$ となる $\alpha$ の範囲を求め、$\Im\lambda>0$ で $\Mel u(\lambda)=\Gamma(-i\lambda)$ を示せ。
+(b) $\Mel u$ は $\C$ に有理型に延び、極は $\lambda=-in$（$n=0,1,2,\dots$）で、留数は $\frac{i(-1)^n}{n!}$ であることを示せ。反転公式の積分路を $\Im\lambda=-\alpha$（$\alpha<0$）から下へ動かして留数を拾うと、$e^{-x}$ の Taylor 展開の各項が現れることを（収束の議論は省いてよい）確かめよ。
+(c) 命題~\ref{B:prop:planch}(a) を使って、$a>0$ について $\displaystyle\int_\R|\Gamma(a+i\xi)|^2\dd\xi=2\pi\,2^{-2a}\,\Gamma(2a)$ を示せ。$a=\frac12$ のとき $|\Gamma(\frac12+i\xi)|^2=\frac\pi{\cosh\pi\xi}$ と比べよ。
+\end{probl}
+
+\begin{probl}{★標準}{B_noncpt}
+命題~\ref{B:prop:cpt} の仮定のどちらも落とせないことを確かめる。$E$ は自明な直線束、$\theta\in\Cinf_c((-1,1))$ を $0$ でない関数とする。
+(a) $k\ge0$、$\alpha'>\alpha$ とする。$\phi_j$ を $\Delta_Y$ の正規直交固有関数（固有値 $\nu_j$）として $u_j:=(1+\nu_j)^{-k/2}\theta(t-4)\phi_j$ とおくと、$(u_j)$ は $x^{\alpha'}\Hb^k$ で有界だが、$x^\alpha\Hb^k$ で収束する部分列をもたないことを示せ。
+(b) $k'>k\ge0$、$\alpha\in\R$ とする。$u_\nu:=e^{-\alpha t}\theta(t-4\nu)$（$\nu=1,2,\dots$）は $x^\alpha\Hb^{k'}$ で有界だが、$x^\alpha\Hb^k$ で収束する部分列をもたないことを示せ。
+(c) (a)・(b) で、命題~\ref{B:prop:cpt} の証明のどの段が成り立たなくなっているか説明せよ。
+\end{probl}
+
+\begin{probl}{標準}{B_Hb}
+$E$ は自明な直線束、$\chi\in\Cinf([0,1))$ を $x\le\frac14$ で $1$、$x\ge\frac12$ で $0$ となる関数とする。
+(a) $\sigma\in\R$、$0<\varepsilon\le\frac12$ について、$\chi x^{\varepsilon+i\sigma}$ はすべての $k$ で $\Hb^k$ に入るが、$X$ の上のふつうの Sobolev 空間 $H^1(X)$（滑らかな計量 $g_0$ と測度 $\vol_{g_0}$ による）には入らないことを示せ。
+(b) $\chi\log x$ はすべての $\varepsilon>0$、$k$ で $x^{-\varepsilon}\Hb^k$ に入るが、$\Lb$ に入らないことを示せ。
+(c) $u\in x^\alpha\Hb^k$ なら、すべての $\varepsilon>0$ で $(\log x)\chi u\in x^{\alpha-\varepsilon}\Hb^k$ であることを示せ。§5 で現れる $x^{i\lambda}(\log x)^lv$ の形の項は、この意味で重みを「ほんの少し」失う。% REF C:sec5
+\end{probl}
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Fredholm 性}\label{B:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item b 楕円型作用素の指標族 $I(P,\lambda)$ は、$|\Re\lambda|$ が大きいところで、$|\Re\lambda|$ を $Y$ の周波数と同じ重さに数えたノルムで一様に可逆である（Agmon の方法。命題~\ref{B:prop:agmon}）。解析的 Fredholm 理論と合わせて、$\specb(P)$ は離散で、各水平帯に有限個しかなく、$I(P,\lambda)^{-1}$ は有限階の Laurent 主要部をもつ有理型関数である（定理~\ref{B:thm:specb}）。
+\item 重み $\alpha$ が許されるなら、模型作用素 $I(P)$ は $x^\alpha\Hb^{k+m}(\Zc)\to x^\alpha\Hb^k(\Zc)$ の同型で、逆は直線 $\Im\lambda=-\alpha$ の上の掛け算 $I(P,\lambda)^{-1}$ である（命題~\ref{B:prop:model}）。
+\item b 楕円正則性：$Pu\in x^\alpha\Hb^k$、$u\in x^\alpha\Hb^{-N}$ なら $u\in x^\alpha\Hb^{k+m}$。重みは改善しない（命題~\ref{B:prop:reg}）。
+\item $P:x^\alpha\Hb^{k+m}\to x^\alpha\Hb^k$ が Fredholm であることと、$\alpha$ が許される重みであることは同値である。余核は $x^{-\alpha}$ の重みでの $P^*$ の核で、指数は $k$ によらず、許される重みの各区間で一定である（定理~\ref{B:thm:fred}、系~\ref{B:cor:const}）。
+\end{enumerate}
+\end{goalbox}
+
+この節では $P\in\Diffb^m(X;E,F)$ を b 楕円型、$m\ge1$ とする。$E$、$F$ には §\ref{B:ss:Hb} の直積型のデータを固定し、襟の上で $P=\sum_jP_j(x)(x\partial_x)^j$（補題~\ref{A:lem:Pj}）、$I(P,\lambda)=\sum_jP_j(0)(i\lambda)^j$、$I(P)=\sum_jP_j(0)(x\partial_x)^j$ と書く（命題~\ref{A:prop:IP}）。$\|\cdot\|_{s,\xi}$ は $E_Y$、$F_Y$ それぞれの Bochner Laplacian の固有展開による \eqref{B:eq:snorm} のノルムである。
+
+形式的随伴 $P^*\in\Diffb^m(X;F,E)$（$\vol_g$ と計量による。命題~\ref{A:prop:indfam}(f)）も b 楕円型である。実際、内部ではふつうの楕円型作用素の随伴なので楕円型。境界の点 $y$ では、$Y$ の上の作用素 $\sum_\beta a_\beta\partial_y^\beta$ の形式的随伴の主シンボルが $(\sum_{|\beta|=r}a_\beta(i\eta)^\beta)^*$ であることと命題~\ref{A:prop:indfam}(e)(f) から、実数 $\xi$ について $I(P^*,\xi)=I(P,\xi)^*$ の $(\xi,\eta)$ についての最高次の部分は $\sigb(P)(y;\xi\frac{\dd x}x+\eta)^*$ で、これは $(\xi,\eta)\ne0$ で可逆である。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{パラメータつきの楕円評価と b スペクトル}\label{B:ss:param}
+%--------------------------------------------------
+\begin{lem}[指標族の有界性]\label{B:lem:paramnorm}
+\tP\ $D(\lambda)=\sum_{j=0}^rD_j(i\lambda)^j$（$D_j$ は $Y$ の上の階数 $r-j$ 以下の微分作用素）、整数 $s\ge0$、$K>0$ とする。定数 $C$ があって、$|\Im\lambda|\le K$、$\xi=\Re\lambda$、$v\in H^{s+r}(Y)$ について $\|D(\lambda)v\|_{s,\xi}\le C\|v\|_{s+r,\xi}$。
+\end{lem}
+\begin{proof}
+補題~\ref{B:lem:Yspec} と基礎4 定理 2.14(6) により、$\|D_jv\|_{(s')}\le C\|v\|_{(s'+r-j)}$（$0\le s'\le s$）。$|\lambda|^2\le\xi^2+K^2\le C(1+\xi^2)$ と \eqref{B:eq:binom} から
+\[
+\|(i\lambda)^jD_jv\|^2_{s,\xi}\le C(1+\xi^2)^j\sum_{a\le s}\binom sa\xi^{2a}\|v\|^2_{(s-a+r-j)} .
+\]
+各固有値 $\nu$ で $(1+\xi^2)^j\xi^{2a}(1+\nu)^{s-a+r-j}\le(1+\xi^2+\nu)^{s+r}$ なので、右辺は $C'\|v\|^2_{s+r,\xi}$ 以下である。
+\end{proof}
+
+次の評価が §\ref{B:sec4} の要である。$|\Re\lambda|$ が大きいとき、$I(P,\lambda)$ は「$\Re\lambda$ を一つの余接方向とみなした楕円型作用素」のようにふるまう。これを実際に、$Y$ に円周を一つ足した閉多様体の上の楕円型作用素に置き換えて示すのが Agmon の方法である。
+
+\begin{prop}[パラメータつきの楕円評価]\label{B:prop:agmon}
+\tP\ 整数 $s\ge0$ と $K>0$ について、定数 $C$、$R$ があって、$|\Im\lambda|\le K$、$\xi=\Re\lambda$、$v\in H^{s+m}(Y;E_Y)$ なら
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item $\|v\|_{s+m,\xi}\le C\bigl(\|I(P,\lambda)v\|_{s,\xi}+\|v\|_{0,\xi}\bigr)$、
+\item $|\xi|\ge R$ なら $\|v\|_{s+m,\xi}\le C\|I(P,\lambda)v\|_{s,\xi}$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\emph{第 1 段：円周を足した作用素。}$N':=(\R/2\pi\Z)_\theta\times Y$ に直積の計量と束 $\pr^*E_Y$、$\pr^*F_Y$ を入れる。$\eta\in\R$ について
+\[
+Q_\eta:=\sum_jP_j(0)(\partial_\theta+\eta)^j\in\Diff^m(N';\pr^*E_Y,\pr^*F_Y)
+\]
+とおく。$Q_\eta$ の主シンボルは $\eta$ によらず、$(\theta,y;\tau,\zeta)$ で $\sum_{j+|\beta|=m}a_{j\beta}(0,y)(i\tau)^j(i\zeta)^\beta$（$P_j(0)=\sum_\beta a_{j\beta}(0,y)\partial_y^\beta$）、すなわち命題~\ref{A:prop:indfam}(e) により $\sigb(P)(y;\tau\frac{\dd x}x+\zeta)$ である。$P$ は b 楕円型なので $Q_\eta$ は楕円型である。
+
+\emph{第 2 段：$\eta$ について一様な楕円評価。}基礎4 定理 4.14 により $\|w\|_{s+m}\le C(\|Q_0w\|_s+\|w\|_s)$（$H^\cdot$ は $N'$ の Sobolev ノルム）。$Q_\eta-Q_0=\sum_jP_j(0)\bigl((\partial_\theta+\eta)^j-\partial_\theta^j\bigr)$ は階数 $m-1$ 以下で係数は $\eta$ の多項式なので、$|\eta|\le K$ で $\|(Q_\eta-Q_0)w\|_s\le C_K\|w\|_{s+m-1}$（基礎4 定理 2.14(6)）。補間の不等式（基礎4 付録の補題 A.9）で $\|w\|_{s+m-1}$ と $\|w\|_s$ を $\varepsilon\|w\|_{s+m}+C_\varepsilon\|w\|_0$ で抑えて吸収すると、$|\eta|\le K$ について一様に
+\begin{equation}\label{B:eq:Qeta}
+\|w\|_{s+m}\le C\bigl(\|Q_\eta w\|_s+\|w\|_0\bigr)\qquad(w\in H^{s+m}(N')) .
+\end{equation}
+
+\emph{第 3 段：$N'$ のノルムと $\|\cdot\|_{s,\xi}$。}$N'$ の上で、$\theta$ 方向の Fourier 級数と $Y$ の固有展開による係数 $w_{n,j}:=\frac1{2\pi}\int e^{-in\theta}(w(\theta),\phi_j)\dd\theta$ を使うと、命題~\ref{B:prop:Hbcyl}(a)(b) の証明（Fourier 変換を Fourier 級数に、Plancherel を Parseval に替える）と同じく
+\[
+\|w\|^2_{H^\sigma(N')}\ \text{は}\ \sum_{n\in\Z}\sum_j(1+n^2+\nu_j)^\sigma|w_{n,j}|^2\ \text{と同値}\qquad(\sigma\ge0\text{ は整数})
+\]
+である。$\varphi\in\Cinf_c((-\pi,\pi))$ を $0$ でない関数として固定し、$\xi\in\R$、$v\in H^{\sigma}(Y)$ について $w:=e^{i\xi\theta}\varphi(\theta)v$（$(-\pi,\pi)$ の外で $0$ とおけば $N'$ の上で定まる）を考える。$\hat\varphi(\zeta):=\frac1{2\pi}\int_{-\pi}^\pi e^{-i\zeta\theta}\varphi(\theta)\dd\theta$ とおくと $w_{n,j}=\hat\varphi(n-\xi)v_j$ なので
+\[
+\|w\|^2_{H^\sigma(N')}\ \text{は}\ \sum_j|v_j|^2\,G_\sigma(\xi,\nu_j),\qquad G_\sigma(\xi,\nu):=\sum_n(1+n^2+\nu)^\sigma|\hat\varphi(n-\xi)|^2
+\]
+と同値である。Peetre の不等式 $1+a^2+\nu\le2(1+b^2+\nu)(1+(a-b)^2)$（$a^2\le2b^2+2(a-b)^2$ から）を $(a,b)=(n,\xi)$ と $(\xi,n)$ に使うと
+\[
+2^{-\sigma}g_\sigma(\xi)\,(1+\xi^2+\nu)^\sigma\le G_\sigma(\xi,\nu)\le2^\sigma h_\sigma(\xi)\,(1+\xi^2+\nu)^\sigma,
+\]
+ここで $g_\sigma(\xi):=\sum_n(1+(n-\xi)^2)^{-\sigma}|\hat\varphi(n-\xi)|^2$、$h_\sigma(\xi):=\sum_n(1+(n-\xi)^2)^\sigma|\hat\varphi(n-\xi)|^2$。部分積分により $|\hat\varphi(\zeta)|\le C_N(1+|\zeta|)^{-N}$ なので、$g_\sigma$、$h_\sigma$ は一様収束する級数で、周期 $1$ の連続関数である。$\hat\varphi(n-\xi)$ は周期関数 $e^{i\xi\theta}\varphi$ の Fourier 係数なので、Parseval により $\sum_n|\hat\varphi(n-\xi)|^2=\frac1{2\pi}\int|\varphi|^2>0$、よって各 $\xi$ で $g_\sigma(\xi)>0$。周期性とコンパクト性から $g_\sigma$ は正の最小値をもつ。以上から、$\sigma\le s+m$ について定数 $c_1$ があって
+\begin{equation}\label{B:eq:Nprime}
+c_1^{-1}\|v\|_{\sigma,\xi}\le\|e^{i\xi\theta}\varphi v\|_{H^\sigma(N')}\le c_1\|v\|_{\sigma,\xi}\qquad(\xi\in\R).
+\end{equation}
+上からの評価は $\varphi$ をその導関数 $\varphi^{(k)}$ に替えても成り立つ（下からの評価は使わない）。
+
+\emph{第 4 段：$Q_\eta$ を $w$ に施す。}$\lambda=\xi-i\eta$（$|\eta|\le K$）とおくと $i\lambda=i\xi+\eta$ で、$(\partial_\theta+\eta)(e^{i\xi\theta}f)=e^{i\xi\theta}(\partial_\theta+i\lambda)f$。二項展開 $(\partial_\theta+i\lambda)^j(\varphi v)=\sum_k\binom jk(i\lambda)^{j-k}\varphi^{(k)}v$ から
+\[
+Q_\eta(e^{i\xi\theta}\varphi v)=e^{i\xi\theta}\sum_{k=0}^m\varphi^{(k)}B_k(\lambda)v,\qquad B_k(\lambda):=\sum_j\binom jk(i\lambda)^{j-k}P_j(0) .
+\]
+$B_0(\lambda)=I(P,\lambda)$ で、$B_k(\lambda)$ は補題~\ref{B:lem:paramnorm} の形（$r=m-k$）である。\eqref{B:eq:Qeta}、\eqref{B:eq:Nprime}、補題~\ref{B:lem:paramnorm} から
+\[
+\|v\|_{s+m,\xi}\le C\Bigl(\|I(P,\lambda)v\|_{s,\xi}+\sum_{k\ge1}\|B_k(\lambda)v\|_{s,\xi}+\|v\|_{0,\xi}\Bigr)\le C'\bigl(\|I(P,\lambda)v\|_{s,\xi}+\|v\|_{s+m-1,\xi}+\|v\|_{0,\xi}\bigr).
+\]
+
+\emph{第 5 段：吸収。}各固有値ごとの不等式 $(1+\xi^2+\nu)^{s+m-1}\le(1+\xi^2)^{-1}(1+\xi^2+\nu)^{s+m}$ から $\|v\|_{s+m-1,\xi}\le(1+\xi^2)^{-1/2}\|v\|_{s+m,\xi}$、同様に $\|v\|_{0,\xi}\le(1+\xi^2)^{-(s+m)/2}\|v\|_{s+m,\xi}$。$(1+R^2)^{1/2}\ge4C'$ となる $R$ をとれば、$|\xi|\ge R$ でこの二項を左辺に吸収でき、(ii) が出る。$|\xi|<R$ では、$A\ge1$ について $A^{s+m-1}\le\varepsilon A^{s+m}+\varepsilon^{-(s+m-1)}$（$A\ge1/\varepsilon$ か否かで分ける）を各固有値で使って $\|v\|^2_{s+m-1,\xi}\le\varepsilon\|v\|^2_{s+m,\xi}+C_\varepsilon\|v\|^2_{0,\xi}$ とし、吸収して (i) を得る。
+\end{proof}
+
+\begin{thm}[b スペクトルの離散性と $I(P,\lambda)^{-1}$ の有理型性]\label{B:thm:specb}
+\tP\ $P$ を b 楕円型、$m\ge1$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 整数 $s\ge0$ と $K>0$ について $C$、$R$ があって、$|\Im\lambda|\le K$、$|\Re\lambda|\ge R$ なら $I(P,\lambda):H^m(Y;E_Y)\to L^2(Y;F_Y)$ は同型で、$f\in H^s$ について $\|I(P,\lambda)^{-1}f\|_{s+m,\Re\lambda}\le C\|f\|_{s,\Re\lambda}$。とくに $\specb(P)\ne\C$。
+\item $\lambda\mapsto I(P,\lambda)^{-1}$ は $\C$ の上で $\mathcal B(L^2(Y;F_Y),H^m(Y;E_Y))$ に値をもつ有理型関数である。すなわち、各 $\lambda_0\in\C$ の近くで
+\[
+I(P,\lambda)^{-1}=\sum_{k=1}^{N}\frac{A_k}{(\lambda-\lambda_0)^k}+H(\lambda)\qquad(0<|\lambda-\lambda_0|<r)
+\]
+と書け、$H$ は正則、$A_k$ は有限階数で値域は $\Cinf(Y;E_Y)$ に含まれる（$\lambda_0\notin\specb(P)$ なら $N=0$）。各 $s\ge0$ について、$\specb(P)$ の外で $I(P,\lambda)^{-1}$ は $\mathcal B(H^s,H^{s+m})$ の作用素でもあり、そのノルムは $\specb(P)$ から離れたコンパクト集合の上で有界である。
+\item $\specb(P)$ は $\C$ の離散集合で、各水平帯 $\{|\Im\lambda|\le K\}$ には有限個しかない。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $R$ を命題~\ref{B:prop:agmon}(ii) が $P$ と $P^*$ の両方について（$s=0$ と与えられた $s$ で）成り立つようにとる。$s=0$ の評価から $I(P,\lambda)$ は単射。$I(P,\lambda)$ は $Y$ の上の楕円型作用素（命題~\ref{A:prop:indfam}(d)）なので $H^m\to L^2$ の Fredholm 作用素で（基礎4 定理 5.13）、値域は閉、$L^2$ での直交補空間は $\Ker I(P,\lambda)^*$ である（基礎4 定理 4.15 により、$L^2$ の中の弱い意味の核は滑らか）。命題~\ref{A:prop:indfam}(f) により $I(P,\lambda)^*=I(P^*,\bar\lambda)$ で、$\bar\lambda$ も $|\Im\bar\lambda|\le K$、$|\Re\bar\lambda|\ge R$ をみたすので、これも単射。よって $I(P,\lambda)$ は全射でもある。$f\in H^s$ なら基礎4 定理 4.15 により $v:=I(P,\lambda)^{-1}f\in H^{s+m}$ で、(ii) から評価が出る。
+
+(b) \emph{第 1 段：有限階の摂動。}$\lambda_0\in\C$ を固定し、$A_0:=I(P,\lambda_0)$ とおく。(a) により $\specb(P)\ne\C$ なので、命題~\ref{A:prop:specb}(d) により $A_0:H^m\to L^2$ は指数 $0$ の Fredholm 作用素である。$d:=\dim\Ker A_0=\dim\Ker A_0^*$ とし、$\Ker A_0$ の基底 $e_1,\dots,e_d$、$\Ker A_0^*=(\operatorname{Ran}A_0)^\perp$ の基底 $f_1,\dots,f_d$（どちらも滑らか）をとって
+\[
+Fv:=\sum_{i=1}^d(v,e_i)f_i
+\]
+とおく。$A_0+F$ は単射である（$A_0v=-Fv\in\operatorname{Ran}A_0\cap\operatorname{span}\{f_i\}=0$ から $v\in\Ker A_0$、$(v,e_i)=0$）。$F$ は有限階数なので $A_0+F$ も指数 $0$ の Fredholm 作用素で（基礎4 定理 5.8(b)）、全射でもある。$\lambda\mapsto I(P,\lambda)+F$ は $\mathcal B(H^m,L^2)$ に値をもつ多項式なので、$\lambda_0$ の近くの円板 $D$ で可逆で、逆 $G(\lambda):=(I(P,\lambda)+F)^{-1}$ は $D$ で正則（逆をとる写像は Neumann 級数で正則）。
+
+\emph{第 2 段：行列式への帰着。}$D$ の上で $K(\lambda):=FG(\lambda)$ とおくと、$(1-K(\lambda))(I(P,\lambda)+F)=I(P,\lambda)$、すなわち $I(P,\lambda)=(1-K(\lambda))(I(P,\lambda)+F)$。$K(\lambda)$ は値域が $V:=\operatorname{span}\{f_i\}$ に含まれる有限階数の作用素で、$V$ の上では行列 $[(G(\lambda)f_l,e_i)]_{il}$ で表される。$M(\lambda):=1_d-[(G(\lambda)f_l,e_i)]_{il}$ とおくと、$M$ は $D$ で正則な $d\times d$ 行列値関数で、$K_V:=K|_V$ について次が成り立つ。$\det M(\lambda)\ne0$ なら、$(1-K)^{-1}=1+(1-K_V)^{-1}K$。実際 $K$ の値域は $V$ に含まれ、$V$ の上で $1-K=1-K_V$ なので
+\begin{gather*}
+(1-K)\bigl(1+(1-K_V)^{-1}K\bigr)=1-K+K=1,\\
+\bigl(1+(1-K_V)^{-1}K\bigr)(1-K)=1-K+(1-K_V)^{-1}(1-K_V)K=1
+\end{gather*}
+（$K(1-K)=(1-K_V)K$ を使った）。$\det M(\lambda)=0$ なら $1-K$ は $V$ の上で単射でない。よって、$D$ の上で
+\begin{equation}\label{B:eq:Iinv}
+\lambda\notin\specb(P)\iff\det M(\lambda)\ne0,\qquad I(P,\lambda)^{-1}=G(\lambda)+G(\lambda)\sum_{i,l}[M(\lambda)^{-1}]_{li}\bigl(G(\lambda)\,\cdot\,,e_i\bigr)f_l .
+\end{equation}
+
+\emph{第 3 段：$\det M\not\equiv0$。}$W$ を、その近くで $\specb(P)$ が離散になる点 $\lambda_0$ 全体とする。$W$ は開集合。$\lambda_0\notin W$ なら、第 2 段の円板 $D$ の上で $\det M\equiv0$（そうでなければ零点は離散で $\lambda_0\in W$）なので $D\subset\specb(P)$、よって $D$ の各点は $W$ に入らない。したがって $\C\setminus W$ も開集合。(a) により $\specb(P)$ に入らない点があり、その近くはすべて可逆（可逆な作用素の全体は開）なので $W\ne\emptyset$。$\C$ は連結なので $W=\C$ である。したがって各 $\lambda_0$ の円板で $\det M\not\equiv0$ で、$M(\lambda)^{-1}=\operatorname{adj}M(\lambda)/\det M(\lambda)$ は $\lambda_0$ で高々有限位の極をもつ。
+
+\emph{第 4 段：Laurent 展開。}\eqref{B:eq:Iinv} の右辺の第 2 項は、正則な作用素値関数と有限位の極をもつスカラー関数の積の有限和なので、$\lambda_0$ のまわりの Laurent 展開の主要部の係数 $A_k$ は $G^{(a)}(\lambda_0)f_l\otimes\overline{(G^{(b)}(\lambda_0)\,\cdot\,,e_i)}$ の形の作用素の有限一次結合で、有限階数である。値域が滑らかなことは次のように示す。$I(P,\lambda)=\sum_aI_a(\lambda-\lambda_0)^a$（多項式）と $I(P,\lambda)^{-1}=\sum_{k\ge-N}R_k(\lambda-\lambda_0)^k$（$R_{-k}=A_k$）の積が $1$ なので、負冪の係数を比べて $I_0R_{-N}=0$、$I_0R_{-N+1}+I_1R_{-N}=0$、…。最初の式から $R_{-N}$ の値域は $\Ker I(P,\lambda_0)\subset\Cinf$。$k$ について帰納的に、$I(P,\lambda_0)R_{-k}f=-\sum_{a\ge1}I_aR_{-k-a}f$ の右辺が滑らかなので、基礎4 定理 4.15 により $R_{-k}f$ も滑らかである。
+
+最後の主張：$\lambda\notin\specb(P)$、$f\in H^s$ なら $I(P,\lambda)^{-1}f\in H^{s+m}$（基礎4 定理 4.15）で、命題~\ref{B:prop:agmon}(i) により
+\[
+\|I(P,\lambda)^{-1}f\|_{s+m,\Re\lambda}\le C\bigl(\|f\|_{s,\Re\lambda}+\|I(P,\lambda)^{-1}\|_{\mathcal B(L^2)}\|f\|_{0,\Re\lambda}\bigr) .
+\]
+$\specb(P)$ から離れたコンパクト集合の上では、$\|I(P,\lambda)^{-1}\|_{\mathcal B(L^2,H^m)}$ は連続関数なので有界、$\|\cdot\|_{s,\Re\lambda}$ は $\|\cdot\|_{(s)}$ と一様に同値である。
+
+(c) (b) の第 3 段により $\specb(P)$ は離散。(a) により帯 $\{|\Im\lambda|\le K\}$ の中の $\specb(P)$ は有界集合 $\{|\Re\lambda|<R\}$ に含まれ、離散かつ閉（可逆な点の全体は開）なので有限集合である。
+\end{proof}
+
+これで命題~\ref{A:prop:specb}(d) の仮定 $\specb(P)\ne\C$ が確かめられた。b 楕円型作用素について、指標根は $I(P,\lambda)$ が $0$ でない核をもつ $\lambda$ で、それは離散で各水平帯に有限個である。とくに、許されない重み $-\Im\specb(P)$ は $\R$ の離散集合で、許される重みは有限個または可算個の開区間の和集合である。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{模型作用素の逆}\label{B:ss:model}
+%--------------------------------------------------
+$I(P)=\sum_jP_j(0)(x\partial_x)^j$ は円柱 $\Zc=(0,\infty)_x\times Y$ の上の作用素として意味をもち、拡大 $x\mapsto cx$ と可換である。
+
+\begin{prop}[模型作用素の逆]\label{B:prop:model}
+\tP\ $\alpha$ を $P$ について許される重み、$k\ge0$ を整数とする。$I(P):x^\alpha\Hb^{k+m}(\Zc;E_Y)\to x^\alpha\Hb^k(\Zc;F_Y)$ は同型で、逆は
+\[
+\Mel\bigl(I(P)^{-1}f\bigr)(\lambda)=I(P,\lambda)^{-1}\,\Mel f(\lambda)\qquad(\Im\lambda=-\alpha)
+\]
+で与えられる。$\|I(P)^{-1}f\|_{\alpha,k+m}\le C\|f\|_{\alpha,k}$。
+\end{prop}
+\begin{proof}
+\emph{第 1 段：直線の上の一様な評価。}直線 $L_\alpha:=\{\Im\lambda=-\alpha\}$ の上に $\specb(P)$ の点はない。定理~\ref{B:thm:specb}(a)（$K=|\alpha|$）により、$|\Re\lambda|\ge R$ で $\|I(P,\lambda)^{-1}g\|_{k+m,\Re\lambda}\le C\|g\|_{k,\Re\lambda}$。線分 $\{\lambda\in L_\alpha:|\Re\lambda|\le R\}$ はコンパクトで $\specb(P)$ から離れているので、定理~\ref{B:thm:specb}(b) の最後の主張から同じ形の評価が成り立つ。よって $C$ があって、すべての $\lambda\in L_\alpha$ で $\|I(P,\lambda)^{-1}g\|_{k+m,\Re\lambda}\le C\|g\|_{k,\Re\lambda}$。
+
+\emph{第 2 段：全射。}$f\in x^\alpha\Hb^k(\Zc)$ について $F(\lambda):=I(P,\lambda)^{-1}\Mel f(\lambda)$（$\lambda\in L_\alpha$）とおく。$\lambda\mapsto I(P,\lambda)^{-1}$ は $L_\alpha$ の上で連続なので $F$ は可測で、第 1 段と \eqref{B:eq:Mnorm} から
+\[
+\frac1{2\pi}\int_{L_\alpha}\|F(\lambda)\|^2_{k+m,\Re\lambda}|\dd\lambda|\le\frac{C^2}{2\pi}\int_{L_\alpha}\|\Mel f(\lambda)\|^2_{k,\Re\lambda}|\dd\lambda|\le C'\|f\|^2_{\alpha,k}.
+\]
+命題~\ref{B:prop:planch}(a) により $\Mel_\alpha u=F$ となる $u\in x^\alpha\Lb(\Zc)$ があり、命題~\ref{B:prop:Hbcyl}(b) の逆の主張により $u\in x^\alpha\Hb^{k+m}(\Zc)$、$\|u\|_{\alpha,k+m}\le C''\|f\|_{\alpha,k}$。命題~\ref{B:prop:Hbcyl}(c) により $\Mel(I(P)u)=I(P,\lambda)F=\Mel f$、よって $I(P)u=f$。
+
+\emph{第 3 段：単射。}$I(P)u=0$ なら $L_\alpha$ の上でほとんどいたるところ $I(P,\lambda)\Mel u(\lambda)=0$、$I(P,\lambda)$ は単射なので $\Mel u=0$、$u=0$。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+\fill[gray!12] (-4.2,-1.25) rectangle (4.2,1.25);
+\draw[-{Stealth[length=2mm]}] (-4.4,0) -- (4.6,0) node[right]{$\Re\lambda$};
+\draw[-{Stealth[length=2mm]}] (0,-2.7) -- (0,2.4) node[above]{$\Im\lambda$};
+\draw[very thick,blue!70!black] (-4.2,-0.9) -- (4.2,-0.9) node[right]{\small$\Im\lambda=-\alpha$};
+\foreach \p in {(0.6,1.7),(-1.3,0.8),(0.2,0.25),(1.2,-0.35),(-0.7,-0.6),(3.0,-2.0),(-2.2,-2.4),(3.6,1.9)}{\fill[red!70!black] \p circle (2.2pt);}
+\draw[dashed] (-1.6,-1.25) rectangle (1.6,1.25);
+\node[anchor=south west] at (1.6,1.25) {\small$|\Re\lambda|<R$};
+\end{tikzpicture}
+\caption{$\specb(P)$（赤い点）は離散で、各水平帯 $|\Im\lambda|\le K$（灰色）の中では $|\Re\lambda|<R$ の部分（点線）に有限個ある（定理~\ref{B:thm:specb}）。重み $\alpha$ が許されるのは、直線 $\Im\lambda=-\alpha$（青）が赤い点を通らないときで、そのとき模型 $I(P)$ の逆は直線の上の掛け算 $I(P,\lambda)^{-1}$ である（命題~\ref{B:prop:model}）。}
+\label{B:fig:line}
+\end{figure}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{b 楕円正則性}\label{B:ss:reg}
+%--------------------------------------------------
+閉多様体 $M$ の上で、ベクトル束の間の微分作用素 $R$ は $Rw=\sum_{i\le r}\langle c_i,\nabla^iw\rangle$（$c_i$ は滑らかなテンソル、$\langle\,,\rangle$ は縮約）と書ける。$|R|_l:=\sum_i\|c_i\|_{C^l}$、$\|c\|_{C^l}:=\sum_{a\le l}\sup|\nabla^ac|$ とおく。
+
+\begin{lem}[係数の大きさによる評価]\label{B:lem:mult}
+\tP\ $M$ を閉 Riemann 多様体、$\sigma$ を整数（負でもよい）とする。定数 $C$（$M$、$\sigma$、$r$ による）があって、
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 滑らかな $\Hom$ 値の切断 $c$ について $\|cw\|_{H^\sigma}\le C\|c\|_{C^{|\sigma|}}\|w\|_{H^\sigma}$、
+\item 階数 $r$ 以下の微分作用素 $R$ について $\|Rw\|_{H^\sigma}\le C|R|_{|\sigma|}\|w\|_{H^{\sigma+r}}$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\sigma\ge0$ では、基礎4 定理 2.14(2) の $\|w\|^2_{H^\sigma}\approx\sum_{i\le\sigma}\|\nabla^iw\|^2$ と Leibniz の公式から。$\sigma<0$ では、基礎4 定理 2.14(5) により $\|cw\|_{H^\sigma}=\sup_\varphi|(cw,\varphi)|/\|\varphi\|_{H^{-\sigma}}$ で、$(cw,\varphi)=(w,c^*\varphi)$、$\|c^*\varphi\|_{H^{-\sigma}}\le C\|c\|_{C^{-\sigma}}\|\varphi\|_{H^{-\sigma}}$。
+(b) (a) と、$\nabla^i:H^{\sigma+i}\to H^\sigma$ の有界性（基礎4 定理 2.14(6)）から。
+\end{proof}
+
+\paragraph{内部。}$\zeta,\zeta'$ を $X^\circ$ のコンパクト集合に台をもつ切り落とし関数とする。$\zeta'$ が $\zeta$ の台の近くで $1$ であることを $\zeta\prec\zeta'$ と書く（$\Nc$ の上でも同じ記号を使う）。
+
+\begin{lem}[内部の局所正則性]\label{B:lem:int}
+\tP\ $\zeta\prec\zeta'$、$\sigma$ を整数とする。定数 $C$ があって、超関数 $w\in\mathcal D'(X^\circ;E)$ が $\zeta'w\in H^{\sigma+m-1}$、$\zeta'Pw\in H^\sigma$ をみたせば、$\zeta w\in H^{\sigma+m}$ で
+\[
+\|\zeta w\|_{H^{\sigma+m}}\le C\bigl(\|\zeta'Pw\|_{H^\sigma}+\|\zeta'w\|_{H^{\sigma+m-1}}\bigr).
+\]
+ここで $H^\cdot$ は、$\zeta'$ の台を含む二重 $M_{R'}$ の上の Sobolev ノルムである。
+\end{lem}
+\begin{proof}
+$\zeta\prec\zeta_1\prec\zeta'$ となる $\zeta_1$ をとる。$\rho\in\Cinf_c(X^\circ)$ を $\zeta'$ の台の近くで $1$、台が $X_{R'}$ の内部に含まれるものとし、$M_{R'}$ の上で
+\[
+Q:=\rho P^*P+(1-\rho)(1+\Delta_E)^m
+\]
+とおく（$\Delta_E=\nabla^*\nabla$）。$P$ は内部で楕円型なので $\sigma_P(\zeta)^*\sigma_P(\zeta)$ は正定値で、$Q$ の主シンボル $\rho\sigma_P^*\sigma_P+(1-\rho)|\zeta|^{2m}$ も正定値、$Q$ は $2m$ 階の楕円型作用素である。$\rho=1$ が $\zeta$ の台の近くで成り立ち、$[Q,\zeta]$ の係数の台は $\zeta_1=1$ となる集合に含まれるので
+\[
+Q(\zeta w)=\zeta P^*(\zeta'Pw)+[Q,\zeta](\zeta_1w)
+\]
+（微分作用素の局所性）。補題~\ref{B:lem:mult} により右辺は $H^{\sigma-m}$ に入り、ノルムは $C(\|\zeta'Pw\|_\sigma+\|\zeta'w\|_{\sigma+m-1})$ 以下（$\zeta_1w=\zeta_1\zeta'w$）。$\zeta w=\zeta\zeta'w\in H^{\sigma+m-1}$ なので、基礎4 定理 4.15 により $\zeta w\in H^{\sigma+m}$、定理 4.14 により $\|\zeta w\|_{\sigma+m}\le C(\|Q\zeta w\|_{\sigma-m}+\|\zeta w\|_{\sigma-m})$。
+\end{proof}
+
+\paragraph{境界の近くの区切り。}$P_\alpha:=x^{-\alpha}Px^\alpha$ は $\Diffb^m$ の元で（補題~\ref{A:lem:Diffb}(c)）、最高階の部分は $P$ と同じなので b 楕円型である。補題~\ref{A:lem:Pj}・命題~\ref{A:prop:IP}(b) の証明のとおり、襟の上で $P_\alpha=\sum_jP_{\alpha,j}(x)(x\partial_x)^j$、$P_{\alpha,j}(x)-P_{\alpha,j}(0)=x\tilde P_j(x)$（$\tilde P_j(x)\in\Diff^{m-j}(Y)$ は $x\in[0,1)$ について滑らか）と書ける。平行移動 $t=T+1+s$、$x=e^{-T-1-s}$、$x\partial_x=-\partial_s$ により、$\Nc$ の上の作用素
+\[
+\Ib:=\sum_jP_{\alpha,j}(0)(-\partial_s)^j,\qquad R_T:=\rho(s)\,e^{-T-1-s}\sum_j\tilde P_j(e^{-T-1-s})(-\partial_s)^j,\qquad\tilde P^{(T)}:=\Ib+R_T
+\]
+を考える。ここで $\rho\in\Cinf_c((-4,4))$ は $[-\frac72,\frac72]$ で $1$。$T\ge4$ なら $\rho$ の台で $x<e^{-T+3}<\frac12$ なので $R_T$ は意味をもち、$\{|s|<\frac72\}$ に台をもつ $w$ について $\tilde P^{(T)}w=(P_\alpha w^{\flat T})^{\sharp T}$ である。$\Ib$ は $s$ によらず、主シンボルは命題~\ref{A:prop:indfam}(e) により $\sigb(P)(y;-\tau\frac{\dd x}x+\zeta)$ なので楕円型である。$e^{-T-1-s}\tilde P_j(e^{-T-1-s})$ の係数を $s$、$y$ で何回微分しても $e^{-T}$ の定数倍で抑えられるので、各 $l$ で $|R_T|_l\le C_le^{-T}$（$C_l$ は $T$ によらない）。
+
+\begin{lem}[区切りの上の一様な評価]\label{B:lem:unif}
+\tP\ 整数 $\sigma_1\le\sigma_2$ と、$\Nc$ の上の切り落とし関数 $\zeta\prec\zeta'$（台は $\{|s|<\frac72\}$ に含まれる）を固定する。$T_1\ge4$ と $C$ があって、$T\ge T_1$、$\sigma_1\le\sigma\le\sigma_2$ なら次が成り立つ：$w\in\mathcal D'(\Nc)$ が $\zeta'w\in H^{\sigma+m-1}$、$\zeta'\tilde P^{(T)}w\in H^\sigma$ をみたせば $\zeta w\in H^{\sigma+m}$ で
+\[
+\|\zeta w\|_{H^{\sigma+m}(\Nc)}\le C\bigl(\|\zeta'\tilde P^{(T)}w\|_{H^\sigma}+\|\zeta'w\|_{H^{\sigma+m-1}}\bigr).
+\]
+\end{lem}
+\begin{proof}
+\emph{第 1 段：楕円性。}$\Ib$ の主シンボルの逆は単位余球面束（コンパクト）の上で有界で、$R_T$ の主シンボルは $Ce^{-T}$ 以下なので、$T$ が大きければ $\tilde P^{(T)}$ の主シンボルも可逆である。
+
+\emph{第 2 段：大域評価。}基礎4 定理 4.14 により $\|v\|_{\sigma+m}\le C(\|\Ib v\|_\sigma+\|v\|_{\sigma+m-1})$。補題~\ref{B:lem:mult}(b) により $\|R_Tv\|_\sigma\le C|R_T|_{|\sigma|}\|v\|_{\sigma+m}\le C'e^{-T}\|v\|_{\sigma+m}$。$CC'e^{-T}\le\frac12$ なら吸収できて、$\|v\|_{\sigma+m}\le2C(\|\tilde P^{(T)}v\|_\sigma+\|v\|_{\sigma+m-1})$（$v\in H^{\sigma+m}$）。$\sigma$ は有限個なので $T_1$ は一つにとれる。
+
+\emph{第 3 段：局所化。}$\zeta\prec\zeta_1\prec\zeta'$ をとる。$\tilde P^{(T)}(\zeta w)=\zeta\tilde P^{(T)}w+[\tilde P^{(T)},\zeta](\zeta_1w)$ で、$\zeta\tilde P^{(T)}w=\zeta\cdot\zeta'\tilde P^{(T)}w$。交換子は階数 $m-1$ で $|[\tilde P^{(T)},\zeta]|_{|\sigma|}$ は $T$ によらず有界。補題~\ref{B:lem:mult} により右辺は $H^\sigma$ に入り、ノルムは $C(\|\zeta'\tilde P^{(T)}w\|_\sigma+\|\zeta'w\|_{\sigma+m-1})$ 以下。$\zeta w\in H^{\sigma+m-1}$ なので基礎4 定理 4.15 により $\zeta w\in H^{\sigma+m}$ で、第 2 段の評価を $v=\zeta w$ に使えばよい。
+\end{proof}
+
+\begin{prop}[b 楕円正則性]\label{B:prop:reg}
+\tP\ $P\in\Diffb^m(X;E,F)$ を b 楕円型（$m\ge1$）、$\alpha\in\R$、$k\ge0$、$j\le k+m$ を整数とする。$u\in x^\alpha\Hb^j(X;E)$ で $Pu\in x^\alpha\Hb^k(X;F)$ なら $u\in x^\alpha\Hb^{k+m}$ で、$u$ によらない $C$ について
+\[
+\|u\|_{\alpha,k+m}\le C\bigl(\|Pu\|_{\alpha,k}+\|u\|_{\alpha,j}\bigr).
+\]
+とくに $u\in x^\alpha\Hb^{-N}$（ある $N$）で $Pu\in x^\alpha\Hb^\infty:=\bigcap_lx^\alpha\Hb^l$ なら $u\in x^\alpha\Hb^\infty$。
+\end{prop}
+\begin{proof}
+\emph{第 1 段：$\alpha=0$ への帰着。}超関数 $u$ について $x^{-\alpha}u$ を $(x^{-\alpha}u,\varphi):=(u,x^{-\alpha}\varphi)$ で定めると、$x^{-\alpha}$ は $x^\alpha\Hb^l\to\Hb^l$ の等長同型（$l<0$ でも定義から）で、$P_\alpha(x^{-\alpha}u)=x^{-\alpha}Pu$。$P_\alpha$ は b 楕円型なので、$P$ を $P_\alpha$ に、$u$ を $x^{-\alpha}u$ に替えて $\alpha=0$ としてよい。以下、$\tilde P^{(T)}$ は $P_\alpha=P$ から作ったものである。
+
+\emph{第 2 段：区切りの取り方。}$L:=k+m-j\ge0$ とおく。$\Nc$ の上で $\chi^\sharp:=(\chi_T)^{\sharp T}$、$\tilde\chi^\sharp:=(\tilde\chi_T)^{\sharp T}$ は $T$ によらない（台はそれぞれ $[-1,1]$、$[-2,2]$ に含まれ、$\tilde\chi^\sharp$ は $[-\frac32,\frac32]$ で $1$）。台が $(-\frac32,\frac32)$ に含まれる切り落とし関数の列 $\chi^\sharp=\zeta_0\prec\zeta_1\prec\dots\prec\zeta_L$ を固定し、補題~\ref{B:lem:unif} を $(\zeta,\zeta')=(\zeta_{i-1},\zeta_i)$、$\sigma\in[j-m+1,k]$ に使うための $T_1$ をとる。§\ref{B:ss:loc} の $T_0$ を $T_0:=\max(T_1,4)$ ととり直す。内部についても $X^\circ$ の上の列 $\psi_0=\zeta'_0\prec\zeta'_1\prec\dots\prec\zeta'_L\prec\tilde\psi_0$ を固定する（$\psi_0$ は $t\le T_0$ で $1$、$\tilde\psi_0$ は $t\le T_0+2$ で $1$ なので、このような列がとれる）。
+
+\emph{第 3 段：一つの区切り。}$T\ge T_0$、$w:=(\tilde\chi_Tu)^{\sharp T}$、$f_T:=(\tilde\chi_TPu)^{\sharp T}$ とおく。$\tilde\chi_T$ が $1$ である開集合の上で $P(\tilde\chi_Tu)=\tilde\chi_TPu$ なので、$i\le L$ について $\zeta_i\tilde P^{(T)}w=\zeta_if_T$。補題~\ref{B:lem:loc}(a)(c) により $w\in H^j(\Nc)$、$f_T\in H^k(\Nc)$。補題~\ref{B:lem:unif} を $i=L,L-1,\dots,1$ の順に使うと、$\zeta_iw\in H^{j+L-i}$ から $\zeta_{i-1}w\in H^{j+L-i+1}$ が出る（$\sigma=j+L-i-m+1\le k$ なので $\|\zeta_if_T\|_\sigma\le C\|f_T\|_k$）。$\zeta_0w=(\chi_Tu)^{\sharp T}$ なので
+\[
+\|(\chi_Tu)^{\sharp T}\|_{H^{k+m}(\Nc)}\le C\bigl(\|f_T\|_{H^k(\Nc)}+\|w\|_{H^j(\Nc)}\bigr)\qquad(C\text{ は }T\text{ によらない}).
+\]
+内部も補題~\ref{B:lem:int} を同じように $L$ 回使って $\|\psi_0u\|_{H^{k+m}(M_0)}\le C(\|\tilde\psi_0Pu\|_{H^k}+\|\tilde\psi_0u\|_{H^j})$。
+
+\emph{第 4 段：足し合わせ。}第 3 段の評価の 2 乗を足し、補題~\ref{B:lem:loc}(a) の右の不等式（$\tilde\psi_0$、$\tilde\chi_T$ の版。$j\ge0$ のとき）または (c)（$j<0$ のとき）を使うと
+\[
+\|\psi_0u\|^2_{H^{k+m}}+\sum_T\|(\chi_Tu)^{\sharp T}\|^2_{H^{k+m}}\le C\bigl(\|Pu\|^2_{0,k}+\|u\|^2_{0,j}\bigr)<\infty .
+\]
+補題~\ref{B:lem:loc}(b) により $u\in\Hb^{k+m}$、(a) の左の不等式により評価が成り立つ。
+\end{proof}
+
+重みは改善しない。$Pu\in x^{\alpha'}\Hb^k$（$\alpha'>\alpha$）から $u\in x^{\alpha'}\Hb^{k+m}$ は従わない。重みを上げるには、$u$ の $x^{i\lambda}(\log x)^l$ 型の展開の項を取り除く必要があり、それが §5 の主題である。% REF C:sec5
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Fredholm 性}\label{B:ss:fred}
+%--------------------------------------------------
+\begin{thm}[b 楕円型作用素の Fredholm 性]\label{B:thm:fred}
+\tP\ $P\in\Diffb^m(X;E,F)$ を b 楕円型（$m\ge1$）、$\alpha\in\R$、$k\ge0$ を整数とする。
+\[
+P:x^\alpha\Hb^{k+m}(X;E)\to x^\alpha\Hb^k(X;F)
+\]
+が Fredholm であることと、$\alpha$ が $P$ について許される重みであることは同値である。$\alpha$ が許されるとき、次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 核は $x^\alpha\Hb^\infty$ に含まれ、$k$ によらない。これを $\Ker_\alpha P$ と書く。
+\item 値域は $\{f\in x^\alpha\Hb^k:(f,v)=0\ (v\in\Ker_{-\alpha}P^*)\}$ で、余核は $\Ker_{-\alpha}P^*$ と同型である。ここで $-\alpha$ は $P^*$ について許される重み（命題~\ref{A:prop:dualw}）、$(\ ,\ )$ は $\Lb$ の内積である。
+\item 指数 $\ind_\alpha P:=\dim\Ker_\alpha P-\dim\Ker_{-\alpha}P^*$ は $k$ によらない。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{第 1 段：$\alpha=0$ への帰着。}$x^{-\alpha}$ は $x^\alpha\Hb^l\to\Hb^l$ の等長同型で、$P=x^\alpha P_\alpha x^{-\alpha}$。$x^{-i\lambda}P_\alpha x^{i\lambda}=x^{-i(\lambda-i\alpha)}Px^{i(\lambda-i\alpha)}$ なので $I(P_\alpha,\lambda)=I(P,\lambda-i\alpha)$、$\specb(P_\alpha)=\specb(P)+i\alpha$。よって $\alpha$ が $P$ で許されることと $0$ が $P_\alpha$ で許されることは同値。核・余核の記述も $x^{\pm\alpha}$ で移る（$P_\alpha^*=x^{\alpha}P^*x^{-\alpha}$）。以下 $\alpha=0$ とする。
+
+\emph{第 2 段：先験評価。}$0$ が許される重みとする。$R\ge4$ を後で決め、$\psi_\partial:=\psi(t-R)$（$t\ge R+1$ で $1$、台は $t\ge R$）、$\theta_r:=1-\psi(t-r)$ とおく。$u\in\Hb^{k+m}$ について $u_\partial:=\psi_\partial u$ は襟に台をもち、命題~\ref{B:prop:Hbbasic}(d) により $\Zc$ の上の切断とみなせる。命題~\ref{B:prop:model}（重み $0$）により
+\[
+\|u_\partial\|_{0,k+m}\le C_0\|I(P)u_\partial\|_{0,k},\qquad I(P)u_\partial=Pu_\partial-xQu_\partial
+\]
+（命題~\ref{A:prop:IP}(b)）。$\hat\psi:=\psi(t-R+1)$ は $u_\partial$ の台の近くで $1$ なので $xQu_\partial=(x\hat\psi)Qu_\partial$ で、$\|x\hat\psi\|_{\Cb^k}\le Ce^{-R}$（$x=e^{-t}$、$t\ge R-1$）。命題~\ref{B:prop:Hbbasic}(a)(c) から $\|xQu_\partial\|_{0,k}\le C_1e^{-R}\|u_\partial\|_{0,k+m}$。$C_0C_1e^{-R}\le\frac12$ と $R$ を選べば $\|u_\partial\|_{0,k+m}\le2C_0\|Pu_\partial\|_{0,k}$。$Pu_\partial=\psi_\partial Pu+[P,\psi_\partial]\theta_{R+2}u$ で、$[P,\psi_\partial]\in\Diffb^{m-1}$ の係数は有界なので
+\[
+\|\psi_\partial u\|_{0,k+m}\le C\bigl(\|Pu\|_{0,k}+\|\theta_{R+2}u\|_{0,k+m-1}\bigr).
+\]
+内部は補題~\ref{B:lem:int}（$\zeta=\theta_R$、$\zeta'=\theta_{R+2}$、$\sigma=k$）から $\|\theta_Ru\|_{0,k+m}\le C(\|Pu\|_{0,k}+\|\theta_{R+2}u\|_{0,k+m-1})$。$u=\psi_\partial u+\theta_Ru$ なので、$\theta:=\theta_{R+2}$ として
+\begin{equation}\label{B:eq:apriori}
+\|u\|_{0,k+m}\le C\bigl(\|Pu\|_{0,k}+\|\theta u\|_{0,k+m-1}\bigr)\qquad(u\in\Hb^{k+m}).
+\end{equation}
+$u\mapsto\theta u$ は $\Hb^{k+m}\to\Hb^{k+m-1}$ のコンパクト作用素である（命題~\ref{B:prop:cpt} の証明の第 2 段と同じく、二重 $M_{R+5}$ の上の Rellich の定理）。
+
+\emph{第 3 段：核は有限次元、値域は閉。}$\Ker P$ の単位球面の列は、\eqref{B:eq:apriori} により $\|u-u'\|_{0,k+m}\le C\|\theta(u-u')\|_{0,k+m-1}$ をみたし、コンパクト性から収束する部分列をもつ。よって単位球はコンパクトで、$\dim\Ker P<\infty$（基礎4 §5.1 (F4)）。次に $\Hb^{k+m}$ の中の $\Ker P$ の直交補空間 $W$ の上で $\|u\|_{0,k+m}\le C'\|Pu\|_{0,k}$ を示す。そうでなければ $u_\nu\in W$、$\|u_\nu\|=1$、$Pu_\nu\to0$ がとれる。部分列で $\theta u_\nu$ は $\Hb^{k+m-1}$ で収束し、\eqref{B:eq:apriori} により $u_\nu$ は $\Hb^{k+m}$ の Cauchy 列、極限 $u\in W$ は $\|u\|=1$、$Pu=0$ で矛盾。この評価から値域は閉である（$Pu_\nu\to f$、$u_\nu\in W$ なら $u_\nu$ は Cauchy）。
+
+\emph{第 4 段：核の正則性。}$Pu=0$ なら命題~\ref{B:prop:reg} により $u\in\Hb^\infty$。よって核は $k$ によらない。
+
+\emph{第 5 段：余核（$k=0$）。}$f\in\Lb$ が値域 $P(\Hb^m)$ に $\Lb$ で直交するとする。$\varphi\in\Cinf_c$ について $0=(P\varphi,f)$、すなわち超関数として $P^*f=0$。$P^*$ は b 楕円型なので命題~\ref{B:prop:reg}（$j=0$）により $f\in\Hb^\infty$、$f\in\Ker_0P^*$。逆に $v\in\Ker_0P^*$（$\subset\Hb^m$）と $u\in\Hb^m$ について $(Pu,v)=(u,P^*v)=0$（$\Cinf_c$ の $u$ では形式的随伴の定義から、一般には両辺の $u\in\Hb^m$ についての連続性から）。値域は閉なので
+\[
+P(\Hb^m)=\{f\in\Lb:(f,v)=0\ (v\in\Ker_0P^*)\},\qquad\operatorname{Coker}\cong\Ker_0P^* .
+\]
+$0$ は $P^*$ についても許される（命題~\ref{A:prop:dualw}）ので、第 3 段により $\dim\Ker_0P^*<\infty$。
+
+\emph{第 6 段：一般の $k$。}命題~\ref{B:prop:reg} により $P(\Hb^{k+m})=P(\Hb^m)\cap\Hb^k$（$f=Pu\in\Hb^k$、$u\in\Hb^m$ なら $u\in\Hb^{k+m}$）。よって値域は第 5 段の汎関数 $f\mapsto(f,v_i)$（$v_1,\dots,v_q$ は $\Ker_0P^*$ の基底）の共通の核で、閉。これらの汎関数は $\Hb^k$ の上で一次独立である（$\Cinf_c\subset\Hb^k$ の上で $\sum c_i(f,v_i)=0$ なら $\sum\bar c_iv_i=0$）。したがって余核の次元は $q=\dim\Ker_0P^*$ で、(b)(c) が成り立つ。ここまでで、許される重みなら Fredholm であることも示された。
+
+\emph{第 7 段：必要性。}$0$ が許されないとし、$\lambda_0\in\specb(P)$、$\Im\lambda_0=0$ をとる。定理~\ref{B:thm:specb}(a) と命題~\ref{A:prop:specb}(d) により、$0\ne v_0\in\Cinf(Y;E_Y)$ で $I(P,\lambda_0)v_0=0$ となるものがある。$P$ が Fredholm だと仮定する。核への直交射影を $\Pi$ とすると、第 3 段と同じく（値域が閉なので開写像定理（基礎4 §5.1 (F2)）から）$\|u-\Pi u\|_{0,k+m}\le C\|Pu\|_{0,k}$。$\phi\in\Cinf_c((1,2))$ を $0$ でない実数値関数として、$n=4^l$（$l=1,2,\dots$）について
+\[
+u_n:=x^{i\lambda_0}n^{-1/2}\phi(t/n)\,v_0=e^{-i\lambda_0t}\phi_n(t)v_0,\qquad\phi_n(t):=n^{-1/2}\phi(t/n)
+\]
+とおく（襟に台をもつ）。$\|\partial_t^a\phi_n\|_{L^2}=n^{-a}\|\phi^{(a)}\|_{L^2}$ と命題~\ref{B:prop:Hbcyl}(a) から、$(u_n)$ は $\Hb^{k+m}$ で有界で、$\|u_n\|_{0,0}=\|\phi\|\|v_0\|>0$。台 $(n,2n)\times Y$ は互いに交わらないので、$\Cinf_c$ の各元との $\Hb^{k+m}$ 内積は $n$ が大きければ $0$、よって $u_n\to0$（弱収束）で、$\Pi$ は有限階数なので $\Pi u_n\to0$。一方 $x\partial_x(x^{i\lambda_0}g)=x^{i\lambda_0}(i\lambda_0-\partial_t)g$ と命題~\ref{B:prop:agmon} の証明の第 4 段の計算から
+\[
+I(P)u_n=x^{i\lambda_0}\sum_{k'=0}^m(-\partial_t)^{k'}\phi_n\cdot B_{k'}(\lambda_0)v_0,\qquad B_0(\lambda_0)v_0=I(P,\lambda_0)v_0=0
+\]
+で、残りの項は $\partial_t$ を少なくとも 1 回含むので $\|I(P)u_n\|_{0,k}=O(n^{-1})$。$xQu_n=(x\hat\psi_n)Qu_n$（$\hat\psi_n:=\psi(t-n+1)$）から $\|xQu_n\|_{0,k}\le Ce^{-n}$。よって $\|Pu_n\|_{0,k}\to0$ で、$\|u_n\|_{0,0}\le\|u_n\|_{0,k+m}\le\|\Pi u_n\|+C\|Pu_n\|\to0$ となり矛盾する。
+\end{proof}
+
+第 7 段の $u_n$ は、指標根の形式解 $x^{i\lambda_0}v_0$ をゆっくり変化する包絡線で切り取ったもので、「ほとんど解」の列（Weyl 列）である。許されない重みでは値域が閉でない（または核が無限次元）ことの原因は、直線 $\Im\lambda=-\alpha$ の上にある指標根の形式解が、$x^\alpha\Lb$ に「ちょうど入りそこねる」ことにある（補題~\ref{A:lem:xpow}）。
+
+\begin{cor}[重みについての指数の不変性]\label{B:cor:const}
+\tP\ $P$ を b 楕円型とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\alpha'<\alpha$ で、閉区間 $[\alpha',\alpha]$ が $-\Im\specb(P)$ と交わらないなら、$\Ker_\alpha P=\Ker_{\alpha'}P$、$\Ker_{-\alpha}P^*=\Ker_{-\alpha'}P^*$、$\ind_\alpha P=\ind_{\alpha'}P$。
+\item $\alpha$ が許されるなら $\ind_{-\alpha}P^*=-\ind_\alpha P$。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $\gamma\in[\alpha',\alpha]$ について $P_\gamma=x^{-\gamma}Px^\gamma:\Hb^m\to\Lb$ を考える。補題~\ref{A:lem:Diffb}(c) により $P_\gamma=\sum_{l}\gamma^lS_l$（有限和、$S_l\in\Diffb^m$）と書け、命題~\ref{B:prop:Hbbasic}(c) により $\gamma\mapsto P_\gamma$ は作用素ノルムで連続である。各 $P_\gamma$ は Fredholm で（定理~\ref{B:thm:fred}、第 1 段）、指数は $\ind_\gamma P$。基礎4 定理 5.8(c) により指数は $\gamma$ について一定。一方 $x^\alpha\Hb^m\subset x^{\alpha'}\Hb^m$ なので $\Ker_\alpha P\subset\Ker_{\alpha'}P$、同様に $\Ker_{-\alpha'}P^*\subset\Ker_{-\alpha}P^*$。指数が等しいので
+\[
+\dim\Ker_{\alpha'}P-\dim\Ker_\alpha P=\dim\Ker_{-\alpha'}P^*-\dim\Ker_{-\alpha}P^*
+\]
+で、左辺は $0$ 以上、右辺は $0$ 以下。よって両辺 $0$ で、包含は等号である。
+(b) 定理~\ref{B:thm:fred}(c) を $P^*$ と重み $-\alpha$ に使い、$P^{**}=P$ から $\ind_{-\alpha}P^*=\dim\Ker_{-\alpha}P^*-\dim\Ker_\alpha P$。
+\end{proof}
+
+許される重みの区間をまたぐと、一般に指数は変わる。跳びの大きさは、間にある指標根の形式解の空間の次元で、§5 の相対指数定理で計算される。% REF C:thm:relind
+系~\ref{B:cor:const}(a) から、核は「一つの区間の中で重みを動かしても変わらない」。とくに核の元は、区間の上端の重み $\alpha_+$ について $x^{\alpha_+-\varepsilon}\Hb^\infty$（すべての $\varepsilon>0$）に入る。これが §5 の漸近展開の出発点である。% REF C:sec5
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Melrose の b 計算について}\label{B:ss:bcalc}
+%--------------------------------------------------
+\tC\ この小節は、この巻の方法と Melrose の \emph{b 計算}（b-calculus）との関係を述べる概観である。ここで述べることは、この巻のどの証明にも使わない。
+
+\paragraph{b 計算の考え方。}Melrose は、$X$ の上の b 微分作用素を含む擬微分作用素の代数 $\Psi_{\mathrm b}^*(X)$ を、Schwartz 核の言葉で構成した（R.~B.~Melrose, \emph{The Atiyah--Patodi--Singer Index Theorem}, A K Peters, 1993）。核は $X\times X$ の上の超関数だが、境界の角 $Y\times Y$ の近くで、拡大不変な作用素の核 $\kappa(x/x',y,y')$ は対角線と角の交わり $\{x=x'=0,\ y=y'\}$ で特異になる。そこで $X\times X$ を $Y\times Y$ に沿って\emph{爆発}（blow-up）させた多様体（\emph{b 二重空間} $X^2_{\mathrm b}$）を作ると、$x/x'$ が新しい境界面（\emph{前面}）の座標になり、b 微分作用素の核は持ち上げた対角線に沿う余法的（conormal）な超関数になる。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{小さな b 計算} $\Psi^m_{\mathrm b}$：核が持ち上げた対角線に沿って擬微分作用素の型の特異性をもち、側面で無限位に消えるもの。b 楕円型作用素は、この中にパラメトリクスをもつが、誤差は（前面で消えないので）コンパクトでない。
+\item \emph{指標作用素・正規作用素}：核を前面に制限すると、拡大不変な作用素 $I(P)$ の核が得られる。$Q\in\Psi_{\mathrm b}$ がコンパクトであるための本質的な条件は主シンボルと $I(Q)$ がともに消えることで、Fredholm 性は「主シンボルと $I(P,\lambda)$（$\Im\lambda=-\alpha$）の可逆性」として表される。
+\item \emph{完全な b 計算}：$I(P)^{-1}$ を Mellin 変換で作り、その核を前面の近くの「多重斉次」（polyhomogeneous）な関数として捉えると、誤差を側面でも消える（コンパクトな）ものにできる。核の展開の指数は指標根で決まり、§5 の漸近展開はこの言葉では「パラメトリクスの核の側面での展開」である。
+\end{itemize}
+
+\paragraph{この巻との関係。}この巻では、b 二重空間を作らず、(1) 円柱の上の Mellin 変換による模型の逆（命題~\ref{B:prop:model}）、(2) 境界の近くの小さな誤差 $xQ$ の吸収（定理~\ref{B:thm:fred} の第 2 段）、(3) 内部と区切りでの閉多様体の楕円評価（§\ref{B:ss:reg}）、(4) 指標族の解析的 Fredholm 理論（定理~\ref{B:thm:specb}）で、Fredholm 性と正則性を示した。b 計算はこれらを一つの代数の中で統一的に扱い、熱核や $\eta$ 不変量の構成（Melrose の本の後半）にも使える強力な枠組みであるが、この巻の主定理（§6〜§7 の APS 指数定理の b 版）には (1)〜(4) で足りる。% REF D:sec6
+b 計算の正確な定義と定理の番号は、上の Melrose の本の第 4〜5 章を参照のこと（\tQ\ 章の番号は記憶に基づく）。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{つまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{楕円正則性は重みを改善しない。}命題~\ref{B:prop:reg} で上がるのは階数だけである。$Pu\in x^{\alpha'}\Hb^\infty$、$u\in x^\alpha\Lb$（$\alpha<\alpha'$）でも、$u$ は一般に $x^{\alpha'}\Lb$ に入らない。たとえば形式解 $x^{i\lambda}v$（$-\alpha'\le\Im\lambda<-\alpha$）を切り落としたものは、$P$ を施すと $x^\infty$ の速さで消えるが、$u$ 自身は重み $-\Im\lambda$ までしか減衰しない。
+\item \emph{Fredholm 性の条件は直線の上だけ。}重み $\alpha$ での Fredholm 性に関係するのは、直線 $\Im\lambda=-\alpha$ の上の指標根だけで、他の指標根がどれほど多くても関係ない。他の指標根は、重みを動かしたときの指数の跳びに現れる。
+\item \emph{余核の重みは $-\alpha$。}余核は $x^\alpha\Lb$ の中ではなく、対 $(x^\alpha\Lb)\times(x^{-\alpha}\Lb)\to\C$ を通して、$P^*$ の $x^{-\alpha}$ の重みでの核と同定される。$\alpha>0$（減衰を要求）なら、余核は増大を許す空間 $x^{-\alpha}\Lb$ の中の $P^*$ の解である。
+\item \emph{Agmon の方法の要点。}$I(P,\lambda)$ は各 $\lambda$ で $Y$ の上の楕円型作用素だが、その楕円評価の定数は $\lambda$ によって一様でない。$\Re\lambda$ を新しい変数 $\theta$ の周波数とみなし、$S^1\times Y$ の上の一つの楕円型作用素 $Q_\eta$ の評価に帰着させることで、一様性が得られる。$\Im\lambda$ は $Q_\eta$ の低階の項に入るだけなので、有界な範囲で一様である。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{問題}
+%--------------------------------------------------
+\begin{probl}{★標準}{B_agmon}
+$A$ を $Y$ の上の 1 階の形式的に自己随伴な楕円型作用素とし（$\operatorname{spec}A$ は離散な実数の集合）、円柱の模型 $L:=x\partial_x+A$ を考える（例~\ref{A:ex:dirac} の $\sigma^{-1}I(D^+)$）。$I(L,\lambda)=i\lambda+A$ である。
+(a) $\lambda=\xi-i\eta$（$\xi,\eta\in\R$）、$v\in H^1(Y)$ について $\|(i\xi+\eta+A)v\|^2=\xi^2\|v\|^2+\|(\eta+A)v\|^2$ を示し、$\specb(L)=\{i\mu:\mu\in\operatorname{spec}A\}$ を導け。
+(b) $\lambda\notin\specb(L)$ なら $\|I(L,\lambda)^{-1}\|_{\mathcal B(L^2)}=\bigl(\xi^2+\operatorname{dist}(-\eta,\operatorname{spec}A)^2\bigr)^{-1/2}$ を示せ。命題~\ref{B:prop:agmon}(ii)（$s=0$）の形の評価 $\|v\|_{1,\xi}\le C\|I(L,\lambda)v\|_{0,\xi}$ が $|\xi|\ge1$、$|\eta|\le K$ で成り立つことを、(a) の等式と基礎4 定理 4.14 から直接示せ。
+(c) $-\alpha\notin\operatorname{spec}A$ のとき、$I(L)^{-1}:x^\alpha\Lb(\Zc)\to x^\alpha\Lb(\Zc)$ の作用素ノルムが $1/\operatorname{dist}(-\alpha,\operatorname{spec}A)$ に等しいことを示せ。$-\alpha$ が $\operatorname{spec}A$ に近づくとノルムが発散することと、定理~\ref{B:thm:fred} の必要性の主張を比べよ。
+\end{probl}
+
+\begin{probl}{★標準}{B_blap}
+$X$ は連結、$E$ は自明な直線束、$\Delta=\Delta_g$ は完全な b 計量の Laplacian とする（例~\ref{A:ex:blap}）。$Y$ の連結成分の数を $r$、$\Delta_Y$ の最小の正の固有値を $\nu_1$ とする。
+(a) $\Delta:x^\alpha\Hb^{k+2}\to x^\alpha\Hb^k$ が Fredholm である $\alpha$ の範囲を求めよ。
+(b) 重み $0$ で Fredholm でないことを、定理~\ref{B:thm:fred} の第 7 段の列 $u_n=n^{-1/2}\phi(t/n)\mathbf 1_{Y_1}$（$Y_1$ は $Y$ の一つの連結成分、$\mathbf 1_{Y_1}$ はその上で $1$、他で $0$）について $\|u_n\|_{0,0}$ と $\|\Delta u_n\|_{0,0}$ を計算して確かめよ。
+(c) $0<\varepsilon<\sqrt{\nu_1}$ とする。$\Ker_\varepsilon\Delta=0$ と、定数関数が $\Ker_{-\varepsilon}\Delta$ に入ることを示し、$\ind_{-\varepsilon}\Delta=-\ind_\varepsilon\Delta=\dim\Ker_{-\varepsilon}\Delta\ge1$ を導け。（§5 で、跳び $\ind_{-\varepsilon}\Delta-\ind_\varepsilon\Delta$ が $2r$ であることを示す。これから $\dim\Ker_{-\varepsilon}\Delta=r$ が従う。）% REF C:thm:relind
+\end{probl}
+
+\begin{probl}{標準}{B_jordan}
+$Y=S^1=\R/2\pi\Z$（座標 $\theta$）、$E_Y=S^1\times\C^2$、$N:=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ とし、模型 $P:=x\partial_x-i\partial_\theta+N$ を考える。
+(a) $P$ が b 楕円型であることを確かめ、$\specb(P)=\{ik:k\in\Z\}$ を示せ。
+(b) Fourier 係数 $e^{ik\theta}$ の成分の上で $I(P,\lambda)^{-1}=(i\lambda+k)^{-1}-(i\lambda+k)^{-2}N$ を示し、$\lambda_0=ik_0$ での Laurent 展開の主要部を求めよ。極の位数は $2$ で、$(\lambda-\lambda_0)^{-2}$ の係数は階数 $1$ であることを確かめよ（定理~\ref{B:thm:specb}(b) の $A_k$ の例）。
+(c) $I(P)u=0$ をみたす $u=x^{i\lambda_0}e^{ik_0\theta}(a\log x+b)$（$a,b\in\C^2$）をすべて求め、その空間が 2 次元であることを示せ。命題~\ref{B:prop:model} により $P=I(P):x^\alpha\Hb^{k+1}(\Zc)\to x^\alpha\Hb^k(\Zc)$ が同型となる $\alpha$ の範囲を答えよ。
+\end{probl}
