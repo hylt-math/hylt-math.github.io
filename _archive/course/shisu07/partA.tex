@@ -1,0 +1,847 @@
+%==================================================
+% 指数定理 第7巻　担当 A：§1〜§2
+%==================================================
+% 担当 A で加えるマクロ（統合時に pre_shisu07.tex へ集約）
+\providecommand{\Vb}{\mathcal V_{\mathrm b}}
+\providecommand{\bT}{{}^{\mathrm b}T}
+\providecommand{\bTs}{{}^{\mathrm b}T^*}
+\providecommand{\Diffb}{\operatorname{Diff}_{\mathrm b}}
+\providecommand{\Mel}{\mathcal M}
+\providecommand{\specb}{\operatorname{spec}_{\mathrm b}}
+\providecommand{\Lb}{L^2_{\mathrm b}}
+\providecommand{\Hb}{H_{\mathrm b}}
+\providecommand{\sigb}{\sigma_{\mathrm b}}
+\providecommand{\bdd}{{}^{\mathrm b}\dd}
+\providecommand{\tK}{\mbox{\textcolor{red!55!black}{\textbf{【予想】}}}}
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主題と地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 直線 $\R_t$ の上の $\partial_t+a$ は、重み $e^{-\alpha t}$ をつけた $L^2$ の上で、$\alpha\ne a$ なら同型、$\alpha=a$ なら Fredholm でない。半直線 $[0,\infty)_t$ では、$\alpha$ が $a$ を下から上へ越えると指数が $1$ だけ下がる（命題~\ref{A:prop:line}・\ref{A:prop:halfline}）。跳びの $1$ は、増大度がちょうど $a$ の解 $e^{-at}$ の個数である。
+\item $x=e^{-t}$ とおくと $\partial_t=-x\partial_x$ で、重み $e^{-\alpha t}$ は $x^\alpha$ になる。Euler 作用素 $x\partial_x$ は Mellin 変換で $i\lambda$ の掛け算になり、重みつきの空間は $\lambda$ 平面の水平線 $\Im\lambda=-\alpha$ に対応する。作用素が Fredholm かどうかは、この直線の上に「指標根」があるかどうかで決まり、直線が指標根を越えるたびに指数が跳ぶ（§\ref{A:ss:euler}）。
+\item 境界の近くで $x\partial_x$ と境界方向の微分で書ける作用素（b 微分作用素）は、円柱端・円錐特異点・対数極をもつ複素構造などで自然に現れる。この巻の主定理は、その Fredholm 性・解の漸近展開・重みを動かしたときの指数の跳び（相対指数定理）・Dirac 型作用素での b 指数定理である（§\ref{A:ss:main}）。
+\end{enumerate}
+\end{goalbox}
+
+この節では、境界の近くで退化する作用素の Fredholm 性が「重み」と「指標根」の位置関係で決まるという、この巻全体の仕組みを、もっとも簡単な例で確かめる。§\ref{A:sec2} で一般の b 微分作用素と指標族を定義し、§3 以降で主定理を証明する。% REF B:sec3
+この節で使う前の巻の結果は次のとおりである。基礎4 の Fredholm 作用素の定義と値域の閉性（定義 5.1、補題 5.2）、無限遠で可逆な $\frac{\dd}{\dd x}+a(x)$ の指数（命題 5.17）、du Bois-Reymond の補題（付録の補題 A.15）。指数定理3 の Fourier 変換の規約と Plancherel の定理（§2 の規約表、定理 2.9）。指数定理6 の境界作用素のスペクトル（定理 2.10）と半円柱の解（命題 2.20）。
+
+\Needspace*{12\baselineskip}
+\subsection{最も簡単な例：$\partial_t+a$ と重み}\label{A:ss:toy}
+$J$ を $\R$ または $[0,\infty)$ とする。$\AC_{\mathrm{loc}}(J)$ を $J$ の各有界閉区間で絶対連続な関数の空間とし、
+\[
+H^1(J):=\{v\in\AC_{\mathrm{loc}}(J):v,\ v'\in L^2(J)\},\qquad \|v\|_{H^1}^2:=\|v\|^2+\|v'\|^2
+\]
+とおく（$\|\cdot\|$ は $L^2(J)$ のノルム）。$\alpha\in\R$ について、\emph{重みつきの空間}を
+\[
+e^{-\alpha t}L^2(J):=\{u:e^{\alpha t}u\in L^2(J)\},\qquad e^{-\alpha t}H^1(J):=\{u:e^{\alpha t}u\in H^1(J)\}
+\]
+とし、ノルムを $\|e^{\alpha t}u\|$、$\|e^{\alpha t}u\|_{H^1}$ で定める。$\alpha$ が大きいほど、$t\to+\infty$ で速く減衰することを要求する小さい空間になる（$J=\R$ なら、そのかわり $t\to-\infty$ での増大を許す）。$e^{\alpha t}$ を掛ける写像は、定義によりこれらの空間から重みのない空間への等長同型である。
+
+$a\in\R$ について $L_a:=\partial_t+a$ とおく。$u=e^{-\alpha t}v$ なら
+\begin{equation}\label{A:eq:conj}
+e^{\alpha t}L_a(e^{-\alpha t}v)=v'+(a-\alpha)v
+\end{equation}
+なので、$L_a:e^{-\alpha t}H^1(J)\to e^{-\alpha t}L^2(J)$ は、等長同型 $e^{\alpha t}$ を通して $\partial_t+b:H^1(J)\to L^2(J)$（$b:=a-\alpha$）と同値である。とくに $L_a$ は有界で、核・値域・Fredholm 性・指数はすべて $\partial_t+b$ のものと一致する。
+
+\begin{lem}[1 次元の基本評価]\label{A:lem:ode}
+\tP\ $b\in\R$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $v\in H^1(J)$ なら $|v(t)|\to0$（$t\to\pm\infty$、$J$ に入る側）で、
+\[
+\|v'+bv\|^2=\|v'\|^2+b^2\|v\|^2-b\,|v(0)|^2\cdot[J=[0,\infty)]
+\]
+（最後の項は $J=[0,\infty)$ のときだけ現れる）。
+\item $b\ne0$、$g\in L^2(J)$ とする。$b>0$ なら $(G_bg)(t):=\int_{J\cap(-\infty,t]}e^{-b(t-s)}g(s)\,\dd s$、$b<0$ なら $(G_bg)(t):=-\int_t^\infty e^{-b(t-s)}g(s)\,\dd s$ とおく。このとき $G_bg\in H^1(J)$、$(G_bg)'+bG_bg=g$、$\|G_bg\|\le|b|^{-1}\|g\|$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $|v|^2=v\bar v$ は各有界区間で絶対連続で、$(|v|^2)'=2\Re(v'\bar v)$ は Cauchy--Schwarz により可積分である。よって $|v(t)|^2=|v(t_0)|^2+\int_{t_0}^t2\Re(v'\bar v)$ は $t\to\pm\infty$ で極限をもち、$|v|^2$ が可積分なのでその極限は $0$ である。$\|v'+bv\|^2=\|v'\|^2+b^2\|v\|^2+b\int_J2\Re(v'\bar v)$ で、最後の積分は $J=\R$ なら $0$、$J=[0,\infty)$ なら $-|v(0)|^2$ である。
+
+(b) $k(t,s):=e^{-|b||t-s|}$ とおくと、$G_bg(t)=\pm\int_{J}k_\pm(t,s)g(s)\,\dd s$（$k_\pm$ は $k$ に $s\le t$ または $s\ge t$ の特性関数を掛けたもの）で、$\int_\R k(t,s)\,\dd s\le2/|b|$ だが片側だけなら $\int k_\pm(t,s)\,\dd s\le1/|b|$、同様に $\int k_\pm(t,s)\,\dd t\le1/|b|$。Cauchy--Schwarz により
+\[
+|G_bg(t)|^2\le\Bigl(\int k_\pm(t,s)\,\dd s\Bigr)\Bigl(\int k_\pm(t,s)|g(s)|^2\,\dd s\Bigr)\le\frac1{|b|}\int k_\pm(t,s)|g(s)|^2\,\dd s ,
+\]
+これを $t$ で積分して Fubini を使うと $\|G_bg\|^2\le|b|^{-2}\|g\|^2$。とくに積分は各 $t$ で絶対収束する。$b>0$ なら $G_bg(t)=e^{-bt}\int_{J\cap(-\infty,t]}e^{bs}g(s)\,\dd s$ で、積分の部分は $t$ について局所絶対連続（被積分関数は局所可積分）、微分は $e^{bt}g(t)$（a.e.）。積の微分から $(G_bg)'=-bG_bg+g$ a.e.、$b<0$ も同様。$(G_bg)'=g-bG_bg\in L^2$ なので $G_bg\in H^1(J)$。
+\end{proof}
+
+\begin{prop}[直線の上の $\partial_t+a$]\label{A:prop:line}
+\tP\ $J=\R$、$a,\alpha\in\R$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\alpha\ne a$ なら $L_a:e^{-\alpha t}H^1(\R)\to e^{-\alpha t}L^2(\R)$ は同型で、$\|e^{\alpha t}u\|\le|a-\alpha|^{-1}\|e^{\alpha t}L_au\|$。
+\item $\alpha=a$ なら $L_a$ は単射だが値域は閉でなく、Fredholm でない。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\eqref{A:eq:conj} により $\partial_t+b:H^1(\R)\to L^2(\R)$、$b=a-\alpha$ を調べればよい。
+(a) $b\ne0$。補題~\ref{A:lem:ode}(a) により $\|v'+bv\|\ge|b|\|v\|$ で単射、(b) により全射。逆の有界性は $\|v\|\le|b|^{-1}\|v'+bv\|$ と $\|v'\|\le\|v'+bv\|$（(a) の等式）から。
+(b) $b=0$。$v'=0$ なら $v$ は定数で、$L^2(\R)$ に入るので $0$。よって単射。$0$ でない $\psi\in\Cinf_c(\R)$ をとり $v_n(t):=n^{-1/2}\psi(t/n)$ とおくと、$\|v_n\|=\|\psi\|$、$\|v_n'\|=n^{-1}\|\psi'\|\to0$。値域が閉なら、開写像定理により値域への逆は有界で $\|v\|_{H^1}\le C\|v'\|$ となるが、$v_n$ がこれに反する。Fredholm 作用素の値域は閉である（基礎4 補題 5.2(a)）から、$\partial_t$ は Fredholm でない。
+\end{proof}
+
+$v_n$ のように、ノルムが $1$ 程度で作用素の値が $0$ に近づく列を \emph{Weyl 列}という。$v_n$ は台が無限遠へ広がり、どの有界区間の上でも $0$ に近づく。指数定理6 の $L^2$ 解の議論で、円柱端の $\Ker A$ の成分が特別な扱いを要したのも、同じ現象（重み $0$ がちょうど指標根の上にある）による（§\ref{A:ss:euler} の注意~\ref{A:rem:shisu6}）。
+
+重みを両端で変えると指数が現れる。$\phi\in\Cinf(\R)$ を、$t\ge R$ で $\phi'=\alpha_+$、$t\le-R$ で $\phi'=\alpha_-$ となる実数値関数とし、$e^{-\phi}L^2(\R)$、$e^{-\phi}H^1(\R)$ を上と同様に定める。$e^{\phi}L_a(e^{-\phi}v)=v'+(a-\phi'(t))v$ なので、基礎4 命題 5.17 により、$a\ne\alpha_\pm$ のとき $L_a:e^{-\phi}H^1(\R)\to e^{-\phi}L^2(\R)$ は Fredholm で
+\begin{equation}\label{A:eq:twoweight}
+\ind L_a=\tfrac12\bigl(\sgn(a-\alpha_+)-\sgn(a-\alpha_-)\bigr)
+\end{equation}
+である。たとえば $\alpha_+<a<\alpha_-$ なら指数は $1$ で、核は $e^{-at}$ が張る（$e^{\phi}e^{-at}$ は $t\to+\infty$ で $e^{(\alpha_+-a)t}$、$t\to-\infty$ で $e^{(\alpha_--a)t}$ のように減衰する）。
+
+境界のある半直線では、片側の重みだけが効く。
+
+\begin{prop}[半直線の上の $\partial_t+a$：指数の跳び]\label{A:prop:halfline}
+\tP\ $J=[0,\infty)$（$t=0$ に境界条件は課さない）、$a,\alpha\in\R$ とする。$L_a:e^{-\alpha t}H^1([0,\infty))\to e^{-\alpha t}L^2([0,\infty))$ について次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\alpha<a$ なら $L_a$ は全射で、核は $e^{-at}$ が張る $1$ 次元の空間。$\ind L_a=1$。
+\item $\alpha>a$ なら $L_a$ は同型。$\ind L_a=0$。
+\item $\alpha=a$ なら $L_a$ は単射だが値域は閉でなく、Fredholm でない。
+\end{enumerate}
+とくに $\alpha<a<\beta$ なら $\ind_\alpha L_a-\ind_\beta L_a=1$（$\ind_\alpha$ は重み $\alpha$ での指数）。
+\end{prop}
+\begin{proof}
+\eqref{A:eq:conj} により $\partial_t+b:H^1([0,\infty))\to L^2([0,\infty))$、$b=a-\alpha$ を調べる。$v'+bv=0$ の局所絶対連続な解は $v=ce^{-bt}$ である（$(e^{bt}v)'=0$）。
+(a) $b>0$：$e^{-bt}\in H^1$ なので核は $\C e^{-bt}$。全射性は補題~\ref{A:lem:ode}(b)（$G_bg(t)=\int_0^te^{-b(t-s)}g(s)\,\dd s$）。値域が全体なので余核は $0$、指数は $1$。もとの変数で核は $e^{-\alpha t}e^{-bt}=e^{-at}$。
+(b) $b<0$：$ce^{-bt}=ce^{|b|t}$ は $c\ne0$ なら $L^2$ に入らないので単射。全射性は補題~\ref{A:lem:ode}(b)。
+(c) $b=0$：核は定数で $L^2$ に入るのは $0$ だけ。$\psi\in\Cinf_c((1,2))$、$\psi\ne0$ について $v_n(t)=n^{-1/2}\psi(t/n)$ は $[0,\infty)$ の上の Weyl 列で、命題~\ref{A:prop:line}(b) と同じ議論により値域は閉でない。
+\end{proof}
+
+指数の跳び $1$ は、「$t\to\infty$ での増大度 $e^{-at}$」をもつ解がちょうど一つあることから来ている。重み $\alpha$ が $a$ より小さいとき、この解は空間に入って核を増やし、大きいときは入らない。一方、余核は (a)(b) のどちらでも $0$ である。このように、指数の跳びは「重みの直線をまたいだ形式解の個数」で数えられる。これが §5 の相対指数定理の最も簡単な場合である。% REF C:thm:relind
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1cm]
+\draw[-{Stealth[length=2mm]},thick] (-4.2,0) -- (4.4,0) node[right]{$\alpha$};
+\fill[red!70!black] (0,0) circle (2.2pt);
+\node[below=3pt] at (0,0) {$\alpha=a$};
+\node[above,font=\small,align=center] at (0,0.25) {Fredholm でない};
+\draw[blue!60!black,very thick] (-4,0.9) -- (-0.15,0.9);
+\node[above,font=\small,blue!60!black] at (-2.1,0.9) {$\ind=1$（核 $e^{-at}$）};
+\draw[blue!60!black,very thick] (0.15,0.5) -- (4,0.5);
+\node[above,font=\small,blue!60!black] at (2.1,0.5) {$\ind=0$（同型）};
+\draw[-{Stealth[length=2mm]},thick,gray] (-1.3,-0.75) -- (1.3,-0.75);
+\node[below,font=\small,gray] at (0,-0.8) {重みを上げる（減衰を強く要求する）};
+\end{tikzpicture}
+\caption{半直線の上の $\partial_t+a$ の重みつき指数（命題~\ref{A:prop:halfline}）。重み $\alpha$ が形式解 $e^{-at}$ の増大度 $a$ を越えると、その解が空間から外れて指数が $1$ 下がる。}
+\label{A:fig:halfline}
+\end{figure}
+
+\Needspace*{12\baselineskip}
+\subsection{Euler 作用素と Mellin 変換、円柱}\label{A:ss:euler}
+半直線 $[0,\infty)_t$ を、$x:=e^{-t}$ で区間 $(0,1]_x$ に写す。$t\to\infty$ は $x\to0$ に対応し、
+\[
+\partial_t=-x\partial_x,\qquad \dd t=-\frac{\dd x}{x},\qquad e^{-\alpha t}=x^\alpha
+\]
+である。したがって $e^{-\alpha t}L^2([0,\infty),\dd t)=x^\alpha L^2\bigl((0,1],\frac{\dd x}x\bigr)$ で、$L_a=\partial_t+a=-(x\partial_x-a)$、形式解 $e^{-at}=x^a$。$x\to0$ を境界と見ると、$x\partial_x$ は境界で $0$ になる（退化する）ベクトル場で、$t$ で見れば平行移動不変な $-\partial_t$ である。
+
+$x\partial_x$ を \emph{Euler 作用素}という。拡大 $x\mapsto cx$（$c>0$）と可換で、$x^z$（$z\in\C$）は固有値 $z$ の固有関数 $x\partial_xx^z=zx^z$ である。これを対角化するのが Mellin 変換である。
+
+\begin{defn}[Mellin 変換]\label{A:def:Mellin}
+$u\in\Cinf_c((0,\infty))$ について
+\[
+\Mel u(\lambda):=\int_0^\infty x^{-i\lambda}u(x)\,\frac{\dd x}x\qquad(\lambda\in\C)
+\]
+とおく。$x^{-i\lambda}:=e^{-i\lambda\log x}$ である。$u$ の値がベクトル空間（たとえば $\Cinf(Y;E_Y)$）の元のときも同じ式で定める。
+\end{defn}
+
+\begin{lem}[Mellin 変換の基本性質]\label{A:lem:Mellin}
+\tP\ $u\in\Cinf_c((0,\infty))$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Mel u$ は $\C$ 全体で正則（整関数）である。$w(t):=u(e^{-t})$ とおくと $\Mel u(\lambda)=\int_\R e^{i\lambda t}w(t)\,\dd t=\hat w(-\lambda)$（$\hat w(\xi)=\int e^{-it\xi}w(t)\,\dd t$ は指数定理3 の Fourier 変換）。
+\item $\Mel(x\partial_xu)(\lambda)=i\lambda\,\Mel u(\lambda)$、$\Mel(x^\gamma u)(\lambda)=\Mel u(\lambda+i\gamma)$（$\gamma\in\C$）。
+\item $\alpha\in\R$ について
+\[
+\int_0^\infty|x^{-\alpha}u(x)|^2\frac{\dd x}x=\frac1{2\pi}\int_{\Im\lambda=-\alpha}|\Mel u(\lambda)|^2\,|\dd\lambda| .
+\]
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $x=e^{-t}$ で $\frac{\dd x}x=-\dd t$、$x^{-i\lambda}=e^{i\lambda t}$。$w$ はコンパクトな台をもつ滑らかな関数なので、積分は $\lambda$ について微分の下で正則。
+(b) 部分積分（境界項は台がコンパクトなので $0$）で $\int_0^\infty x^{-i\lambda}\partial_xu\,\dd x=-\int_0^\infty\partial_x(x^{-i\lambda})u\,\dd x=i\lambda\int_0^\infty x^{-i\lambda}u\frac{\dd x}x$。後半は $x^{-i\lambda}x^\gamma=x^{-i(\lambda+i\gamma)}$ から。
+(c) (b) により $\Mel(x^{-\alpha}u)(\lambda)=\Mel u(\lambda-i\alpha)$。$v:=x^{-\alpha}u$、$w(t):=v(e^{-t})$ に指数定理3 の Plancherel の定理（定理 2.9：$\int|\hat w|^2\frac{\dd\xi}{2\pi}=\int|w|^2\dd t$）を使うと、$\int_0^\infty|v|^2\frac{\dd x}x=\int_\R|w|^2\dd t=\frac1{2\pi}\int_\R|\hat w(-\lambda)|^2\dd\lambda=\frac1{2\pi}\int_\R|\Mel u(\lambda-i\alpha)|^2\dd\lambda$。
+\end{proof}
+
+(c) は、重みつきの空間 $x^\alpha L^2(\frac{\dd x}x)$ が $\lambda$ 平面の\emph{水平線 $\Im\lambda=-\alpha$} の上の $L^2$ に対応することを述べている（$\Cinf_c$ の外への延長と、$Y$ 方向を込めた形は §3 で扱う % REF B:sec3
+）。(b) により $x\partial_x-a$ はこの直線の上の掛け算 $i\lambda-a$ になる。$i\lambda-a$ の零点 $\lambda=-ia$ を $L_a$ の\emph{指標根}とよぶ。指標根の虚部は $-a$ なので、命題~\ref{A:prop:line}・\ref{A:prop:halfline} の「$\alpha=a$ で Fredholm でない」は「直線 $\Im\lambda=-\alpha$ が指標根を通る」ことにほかならない。形式解 $x^a=x^{i\lambda}$（$\lambda=-ia$）が $x^\alpha L^2$ に入る条件 $a>\alpha$ は、指標根が直線より下にあること（$\Im\lambda=-a<-\alpha$）である（図~\ref{A:fig:mellin}）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[-{Stealth[length=2mm]}] (-3.6,0) -- (3.8,0) node[right]{$\Re\lambda$};
+\draw[-{Stealth[length=2mm]}] (0,-2.6) -- (0,1.9) node[above]{$\Im\lambda$};
+\fill[red!70!black] (0,-1.2) circle (2.2pt) node[right=3pt,font=\small]{指標根 $\lambda=-ia$};
+\draw[blue!60!black,thick] (-3.4,-0.5) -- (3.4,-0.5) node[right,font=\small]{$\Im\lambda=-\alpha$（$\alpha<a$）};
+\draw[orange!80!black,thick,dashed] (-3.4,-1.9) -- (3.4,-1.9) node[right,font=\small]{$\Im\lambda=-\beta$（$\beta>a$）};
+\draw[-{Stealth[length=2mm]},gray,thick] (-2.6,-0.65) -- (-2.6,-1.75);
+\node[left,font=\small,gray,align=right] at (-2.7,-1.2) {重みを上げる};
+\end{tikzpicture}
+\caption{Mellin 変換の $\lambda$ 平面。$x^\alpha L^2(\frac{\dd x}x)$ は直線 $\Im\lambda=-\alpha$ に対応する。重みを $\alpha$ から $\beta$ に上げると直線は下へ動き、指標根を越えるところで指数が跳ぶ。}
+\label{A:fig:mellin}
+\end{figure}
+
+\paragraph{円柱。}次に $Y$ を閉 Riemann 多様体、$A$ を指数定理6 定理 2.10 の設定の境界作用素（$Y$ の上の自己随伴な Dirac 型作用素）とし、$A\phi_j=\lambda_j\phi_j$ を $L^2(Y)$ の正規直交固有基底、$\jp{\lambda}=(1+\lambda^2)^{1/2}$ とする（指数定理6 定理 2.10(a)）。円柱 $Z:=\R_t\times Y$ の上の切断を $f=\sum_jf_j(t)\phi_j$ と展開し、
+\[
+\|f\|_{1,\alpha}^2:=\sum_j\int_\R\Bigl(\bigl|(e^{\alpha t}f_j)'\bigr|^2+\jp{\lambda_j}^2|e^{\alpha t}f_j|^2\Bigr)\dd t,\qquad \|f\|_{0,\alpha}^2:=\sum_j\int_\R|e^{\alpha t}f_j|^2\,\dd t
+\]
+とおく。$\mathcal H^1_\alpha$ を、各 $e^{\alpha t}f_j\in H^1(\R)$ で $\|f\|_{1,\alpha}<\infty$ となる係数列の空間、$\mathcal H^0_\alpha$ を $\|f\|_{0,\alpha}<\infty$ となるものの空間とする。$\mathcal H^0_\alpha=e^{-\alpha t}L^2(Z)$ である（$Y$ 方向の Parseval と Fubini）。$\mathcal H^1_\alpha$ は $e^{-\alpha t}H^1(Z)$ と同値なノルムをもつ（指数定理6 命題 2.11(a)・補題 2.16 と同じ議論。§3 で b Sobolev 空間として扱う % REF B:sec3
+）が、ここではこの定義で十分である。
+
+\begin{prop}[円柱の上の $\partial_t+A$]\label{A:prop:cyl}
+\tP\ $\partial_t+A:\mathcal H^1_\alpha\to\mathcal H^0_\alpha$（成分ごとに $f_j\mapsto f_j'+\lambda_jf_j$）は有界で、
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\alpha\notin\operatorname{spec}A$ なら同型である。$\delta:=\operatorname{dist}(\alpha,\operatorname{spec}A)$ とすると $\|f\|_{1,\alpha}^2\le\bigl(2+\frac{1+2\alpha^2}{\delta^2}\bigr)\|(\partial_t+A)f\|_{0,\alpha}^2$。
+\item $\alpha\in\operatorname{spec}A$ なら単射だが値域は閉でなく、Fredholm でない。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$v_j:=e^{\alpha t}f_j$、$b_j:=\lambda_j-\alpha$ とおくと、\eqref{A:eq:conj} により $e^{\alpha t}(f_j'+\lambda_jf_j)=v_j'+b_jv_j$。$\|v_j'+b_jv_j\|^2\le2\|v_j'\|^2+2(|\lambda_j|+|\alpha|)^2\|v_j\|^2\le2(1+|\alpha|)^2(\|v_j'\|^2+\jp{\lambda_j}^2\|v_j\|^2)$ を $j$ で足して有界性を得る。
+
+(a) $\operatorname{spec}A$ は離散なので $\delta>0$ で、すべての $j$ で $|b_j|\ge\delta$。$g\in\mathcal H^0_\alpha$、$w_j:=e^{\alpha t}g_j$ について、補題~\ref{A:lem:ode}(b) の $v_j:=G_{b_j}w_j$ は $v_j'+b_jv_j=w_j$ のただ一つの $H^1(\R)$ 解で（一意性は補題~\ref{A:lem:ode}(a) から）、(a) の等式により $\|v_j'\|^2+b_j^2\|v_j\|^2=\|w_j\|^2$。$\jp{\lambda_j}^2=1+(b_j+\alpha)^2\le1+2\alpha^2+2b_j^2\le\bigl(2+\frac{1+2\alpha^2}{\delta^2}\bigr)b_j^2$ なので
+\[
+\|v_j'\|^2+\jp{\lambda_j}^2\|v_j\|^2\le\Bigl(2+\frac{1+2\alpha^2}{\delta^2}\Bigr)\bigl(\|v_j'\|^2+b_j^2\|v_j\|^2\bigr)=\Bigl(2+\frac{1+2\alpha^2}{\delta^2}\Bigr)\|w_j\|^2 .
+\]
+$j$ で足すと $f:=\sum_je^{-\alpha t}v_j\phi_j\in\mathcal H^1_\alpha$ が $(\partial_t+A)f=g$ のただ一つの解で、評価が成り立つ。
+
+(b) $\alpha=\lambda_k$ とする。各成分の方程式は補題~\ref{A:lem:ode}(a) により単射（$b_j=0$ の成分は定数で $0$）。命題~\ref{A:prop:line}(b) の Weyl 列 $v_n$ について $f_n:=e^{-\alpha t}v_n\phi_k$ とおくと $\|f_n\|_{1,\alpha}\ge\|\psi\|$、$\|(\partial_t+A)f_n\|_{0,\alpha}=\|v_n'\|\to0$。命題~\ref{A:prop:line}(b) と同じ議論で値域は閉でない。
+\end{proof}
+
+\begin{rem}[指数定理6 の円柱端との関係]\label{A:rem:shisu6}
+指数定理6 では、$X$ に円柱端 $Z_-=(-\infty,0]_u\times Y$ をつけた $\hat X$ の上で $D^+=\sigma(\partial_u+A)$ と書いた（指数定理6 命題 2.3、定義 2.21）。$t:=-u$ とおくと、円柱端は $t\to+\infty$ の側にあり、$\partial_u+A=-(\partial_t-A)$。したがって $\hat X$ の円柱端の上の $D^+$ は、命題~\ref{A:prop:cyl} の $A$ を $-A$ に替えたものと（$-\sigma$ 倍を除いて）同じで、重み $e^{-\alpha t}$ で Fredholm 性が壊れるのは $\alpha\in-\operatorname{spec}A$ のときである。$\Ker A\ne0$ なら重み $0$（ふつうの $L^2$）がちょうどこの場合にあたる。指数定理6 で $L^2$ 解に加えて「拡張 $L^2$ 解」（$t\to\infty$ で $\Ker A$ の元に近づく解）を考えたのはこのためで、この巻では、重みを $0$ から少しずらすことでこの問題を扱う（§6 % REF D:thm:bAPS
+）。変数 $x=e^{-t}$ では、指数定理6 の $L^2$ 解の円柱端での減衰 $e^{-|\lambda|t}$ は $x^{|\lambda|}$ になる。
+\end{rem}
+
+円柱の両端に異なる重みをつけると、\eqref{A:eq:twoweight} と同じく指数が現れる。
+
+\begin{ex}[両端の重みが異なる円柱]\label{A:ex:twoend}
+$\phi\in\Cinf(\R)$ を、$t\ge1$ で $\phi=\alpha_+t$、$t\le-1$ で $\phi=\alpha_-t$ となる実数値関数とし、$\alpha_\pm\notin\operatorname{spec}A$ とする。$e^{-\phi}L^2(Z)$ の中の $(\partial_t+A)f=0$ の解を求める。成分ごとに $f_j=c_je^{-\lambda_jt}$ で、$e^{\phi}f_j$ は $t\to+\infty$ で $e^{(\alpha_+-\lambda_j)t}$、$t\to-\infty$ で $e^{(\alpha_--\lambda_j)t}$ のように振る舞う。よって $c_j\ne0$ が許されるのは $\alpha_+<\lambda_j<\alpha_-$ のときで、
+\[
+\dim\{f\in e^{-\phi}L^2(Z):(\partial_t+A)f=0\}=\#\{j:\alpha_+<\lambda_j<\alpha_-\}
+\]
+（重複度込み。$\alpha_+\ge\alpha_-$ なら $0$）。滑らかさは指数定理6 補題 2.19 と同じ議論でわかる。同様に、形式的随伴 $-\partial_t+A$ の解 $e^{\lambda_jt}\phi_j$ で $e^{\phi}L^2(Z)$ に入るもの（双対の重み）を数えると $\#\{j:\alpha_-<\lambda_j<\alpha_+\}$ になる。
+
+$\alpha_+=\alpha$、$\alpha_-=-\alpha$（$\phi$ は $|t|\ge1$ で $\alpha|t|$）の場合は、$\R\times Y$ を両端に境界 $Y$ をもつコンパクト多様体とみたときの重み $x^\alpha$（$x$ は $|t|\ge1$ で $e^{-|t|}$ に等しい境界定義関数）にあたる。このとき §4・§5 の定理から、作用素は $\pm\alpha\notin\operatorname{spec}A$ なら Fredholm で、指数は核と余核の上の次元の差 $\#\{j:\alpha<\lambda_j<-\alpha\}-\#\{j:-\alpha<\lambda_j<\alpha\}$ に等しい。% REF B:thm:fred C:thm:relind
+とくに両端で減衰する重み $\alpha=\epsilon>0$（$\epsilon$ は $0$ でない固有値の絶対値より小さい）では、指数は $-\dim\Ker A$ になる。これは、指数定理6 問 4 で求めた平坦な円柱の APS 指数 $-h(a)$ と同じ値である。
+\end{ex}
+
+\Needspace*{12\baselineskip}
+\subsection{なぜ b 計算か}\label{A:ss:why}
+§\ref{A:ss:toy}・§\ref{A:ss:euler} の作用素は、$x$ で書くと境界 $x=0$ で係数が退化する。このような作用素は幾何のいろいろな場面に現れ、いずれも境界の近くで $x\partial_x$ と境界方向の微分 $\partial_{y_j}$ の多項式（係数は境界まで滑らか）で書ける。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{円柱端。}計量 $\dd t^2+g_Y$ の円柱端は、$x=e^{-t}$ で $\frac{\dd x^2}{x^2}+g_Y$ となり、Laplacian は $-(x\partial_x)^2+\Delta_Y$、Dirac 型作用素は $\sigma(x\partial_x+A)$ になる（例~\ref{A:ex:bops}）。指数定理6 の $\hat X$ はこの型である。
+\item \emph{円錐特異点。}計量 $\dd r^2+r^2g_Y$ の Laplacian は $-\partial_r^2-\frac{n-1}r\partial_r+r^{-2}\Delta_Y$ で、$r^2$ 倍すると $-(r\partial_r)^2-(n-2)r\partial_r+\Delta_Y$ になる（例~\ref{A:ex:bops}(iv)）。
+\item \emph{対数極をもつ複素構造。}複素多様体の因子 $D=\{z_1=0\}$ に沿って対数的な極をもつ微分形式や接続（$\frac{\dd z_1}{z_1}$、$z_1\partial_{z_1}$）は、$z_1=xe^{i\theta}$ と極座標で書くと $z_1\partial_{z_1}=\frac12(x\partial_x-i\partial_\theta)$ で、b 微分作用素になる（例~\ref{A:ex:bops}(v)、§7）。% REF D:sec7
+\end{itemize}
+境界に接するベクトル場（\emph{b ベクトル場}）全体は Lie 代数をなし、$x\partial_x$、$\partial_{y_j}$ で局所的に生成される（命題~\ref{A:prop:Vb}）。b 微分作用素とは、b ベクトル場の多項式で書ける微分作用素である。Melrose は、この Lie 代数に付随する擬微分作用素の計算（b 計算）を構成し、境界のある多様体の上の解析を閉多様体の場合と並行に扱えるようにした。この巻では b 計算の全体は構成せず（§4 の末で概観する % REF B:sec4
+）、Mellin 変換と円柱の模型の逆の貼り合わせで主定理を証明する。
+
+\paragraph{統合論文の指数予想。}この巻の動機の一つは、統合論文（一般化幾何の論文）の指数予想である。そこでは、複素多様体 $X$ の正規交差因子 $D$ について、対数接束 $T_X(-\log D)$（$D$ に沿って接するベクトル場、局所的に $z_1\partial_{z_1},\partial_{z_2},\dots$）を Lie 亜代数とみて、$U=X\setminus D$ の上の一般化 Dolbeault 型の複体を、留数を重みとする重みつき Sobolev 空間の上の作用素として考える。局所模型では $\nabla z^k=(k-r)z^k\frac{\dd z}z$ となり、論文はこれを「指数的根は $k=r$ で、存在するのは $r\in\Z$ のとき」と述べている。予想は、閉拡大が Fredholm になるのは留数 $r_i$ がすべて整数でないとき、かつそのときに限ること、そのときの指数の値、留数が整数のときの二つの閉拡大の差を境界のコホモロジーで表すこと、などからなる\tK。正確な主張は §7 で紹介し、この巻の結果が何を与え、何が足りないかを整理する。% REF D:sec7
+
+\Needspace*{12\baselineskip}
+\subsection{主定理}\label{A:ss:main}
+$X$ を境界 $Y$ をもつコンパクト多様体、$x$ を境界定義関数（定義~\ref{A:def:bdf}）、$P\in\Diffb^m(X;E,F)$ を b 楕円型の b 微分作用素とする（定義~\ref{A:def:Diffb}・\ref{A:def:belliptic}）。$P$ の指標族 $I(P,\lambda)$ は $Y$ の上の楕円型作用素の多項式の族で（定義~\ref{A:def:indfam}、命題~\ref{A:prop:indfam}）、$I(P,\lambda)$ が可逆でない $\lambda$ の集合を b スペクトル $\specb(P)$、その元を指標根という（定義~\ref{A:def:specb}）。$\alpha\in\R$ が\emph{許される重み}であるとは、直線 $\Im\lambda=-\alpha$ の上に指標根がないことをいう（定義~\ref{A:def:allowed}）。$x^\alpha\Hb^k$ は重みつきの b Sobolev 空間である（§\ref{A:ss:bmetric} で $x^\alpha\Lb$ を定義し、$\Hb^k$ は §3 で定義する % REF B:sec3
+）。この巻で証明する主定理は次のとおりである。
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em,before=\raggedright]
+\item \emph{b スペクトル}（§4）：$\specb(P)$ は離散で、各水平帯 $\{|\Im\lambda|\le C\}$ に有限個しかない。$I(P,\lambda)^{-1}$ は $\lambda$ について有理型で、極の位数は有限である。% REF B:sec4
+\item \emph{Fredholm 性}（§4）：$P:x^\alpha\Hb^{k+m}\to x^\alpha\Hb^k$ が Fredholm であるための必要十分条件は、$\alpha$ が許される重みであることである。核は内部で滑らかで $k$ によらず、指数 $\ind_\alpha P$ は許される重みの各区間の上で $\alpha$ によらない。% REF B:thm:fred B:cor:const
+\item \emph{漸近展開}（§5）：$Pu=f$、$u\in x^\alpha\Hb^\infty$、$f\in x^\beta\Hb^\infty$（$\beta>\alpha$）なら、$u$ は $x^{i\lambda}(\log x)^k a_{\lambda,k}(y)$ の有限和（$\lambda$ は $-\beta<\Im\lambda<-\alpha$ の指標根）と $x^{\beta}\Hb^\infty$ の元の和である。% REF C:thm:asym
+\item \emph{相対指数定理}（§5）：$\alpha<\beta$ がともに許される重みなら
+\[
+\ind_\alpha P-\ind_\beta P=\sum_{\lambda\in\specb(P),\ -\beta<\Im\lambda<-\alpha}\dim\mathcal F(P,\lambda)
+\]
+で、$\mathcal F(P,\lambda)$ は $\lambda$ での形式解（$x^{i\lambda}(\log x)^k$ 型の $I(P)$ の解）の空間である。% REF C:thm:relind
+命題~\ref{A:prop:halfline} はその最も簡単な場合である。
+\item \emph{b 指数定理}（§6）：完全な b 計量（定義~\ref{A:def:bmetric}）の上の Dirac 型作用素 $D^+=\sigma(x\partial_x+A)$ では、指標根は $\{i\mu:\mu\in\operatorname{spec}A\}$（例~\ref{A:ex:dirac}）で、$0<\epsilon<\min\{|\mu|:\mu\in\operatorname{spec}A\setminus\{0\}\}$ について
+\[
+\ind_\epsilon D^+=\ind D^+_{\mathrm{APS}},\qquad \ind_{\pm\epsilon}D^+=\int_X\Ahat(X)\ch(E/S)-\frac{\eta_A(0)\pm h}2\quad(h=\dim\Ker A)
+\]
+である（$\ind D^+_{\mathrm{APS}}$ は指数定理6 定理 1.4 の APS 指数）。% REF D:thm:bAPS
+\item \emph{対数接束と複素 b 幾何}（§7）：滑らかな因子の補集合の上の対数型の作用素を b 作用素として扱い、局所模型の指標根、点つき Riemann 面の上の重みつき $\dbar$ の指数と、その重みを動かしたときの跳びを Riemann--Roch と相対指数定理で確かめる。% REF D:sec7
+\end{enumerate}
+
+\Needspace*{12\baselineskip}
+\subsection{証明の地図}\label{A:ss:map}
+主定理 (I)(II) の証明は、Lockhart--McOwen と Melrose の方法による。境界の近くの $P$ を指標作用素 $I(P)$（$x$ の拡大で不変な模型。定義~\ref{A:def:indop}）で近似し、模型の逆を Mellin 変換で $I(P,\lambda)^{-1}$ から作る（§\ref{A:ss:euler} の直線の上の掛け算の逆）。内部では閉多様体の楕円型理論（基礎4、指数定理3）のパラメトリクスを使い、両者を貼り合わせる。誤差は「コンパクトな作用素」と「$x$ を一つ余計に含む項」からなり、後者は重みつき空間のコンパクト埋め込みでコンパクトになる。(III)(IV) は、Mellin 変換の積分路を指標根を越えて動かすときの留数から出る。(V) は (IV) と指数定理6 の結果から、(VI) は (II)(IV) と Riemann--Roch から従う。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,thick,align=center,font=\small,inner sep=4pt,minimum width=3.6cm,minimum height=1.05cm,fill=white},
+  arr/.style={-{Stealth[length=2.2mm]},thick}]
+\node[box,draw=gray!60!black] (K4) at (0,2.4) {基礎4・指数定理3\\閉多様体の楕円型理論};
+\node[box,draw=gray!60!black] (S6p) at (10,2.4) {指数定理6\\APS 指数・$\hat X$};
+\node[box,draw=blue!60!black] (S2) at (5,2.4) {§2 b 幾何・b 作用素\\指標族・許される重み};
+\node[box,draw=blue!60!black] (S3) at (5,0) {§3 Mellin 変換\\重みつき b Sobolev};
+\node[box,draw=blue!60!black] (S4) at (0,0) {§4 指標族の有理型性\\Fredholm 性};
+\node[box,draw=red!60!black] (S5) at (0,-2.4) {§5 漸近展開\\相対指数定理};
+\node[box,draw=red!60!black] (S6) at (5,-2.4) {§6 Dirac 型と\\b 指数定理};
+\node[box,draw=red!60!black] (S7) at (10,-2.4) {§7 対数接束\\指数予想の舞台};
+\draw[arr] (S2) -- (S3);
+\draw[arr] (S3) -- (S4);
+\draw[arr] (K4) -- (S4);
+\draw[arr] (S2) -- (S4);
+\draw[arr] (S4) -- (S5);
+\draw[arr] (S5) -- (S6);
+\draw[arr] (S6p) -- (S6);
+\draw[arr] (S6) -- (S7);
+\draw[arr] (S5.south) -- (0,-3.5) -| (S7.south);
+\end{tikzpicture}
+\caption{この巻の地図。青は道具と Fredholm 理論（§2〜§4）、赤は指数の計算と応用（§5〜§7）、灰色は前提の巻。矢印は「後の節が前の節の結果を使う」の意味。§1 は全体の動機である。}
+\label{A:fig:map}
+\end{figure}
+% REF B:sec3 B:sec4 C:sec5 D:sec6 D:sec7（図の節番号は統合時に \ref* に直す）
+
+各節の役割を述べる。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item §\ref{A:sec2}：境界定義関数、b ベクトル場と b 接束、b 密度・b 計量（完全な b 計量と円柱端の対応）、b 微分作用素と b 主シンボル、指標作用素と指標族、b スペクトルと許される重みを定義し、例（Dirac 型、b Laplacian、円錐、穴あき円板の $\dbar$）の指標根を求める。Mellin 変換・重み・指標族の符号の規約はここで固定する（表~\ref{A:tab:conv}）。
+\item §3：Mellin 変換の Plancherel・Paley--Wiener 型の定理と、重みつき b Sobolev 空間（円柱の重みつき Sobolev 空間との一致、双対、コンパクト埋め込み）。% REF B:sec3
+\item §4：指標族のパラメータつき楕円評価と有理型性、模型の逆、パラメトリクスの貼り合わせによる Fredholm 性（必要性は Weyl 列）、b 楕円正則性。Melrose の b 計算の概観。% REF B:sec4
+\item §5：漸近展開と相対指数定理。% REF C:sec5
+\item §6・§7：Dirac 型作用素の b 指数定理（指数定理6 との対応）、対数接束と複素 b 幾何、統合論文の指数予想。% REF D:sec6 D:sec7
+\end{itemize}
+
+\subsection*{§\ref*{A:sec1} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item 重み $x^\alpha=e^{-\alpha t}$ は、$\alpha$ が大きいほど境界（$x\to0$、$t\to\infty$）で強い減衰を要求する。重みを上げると空間は小さくなり、核は減り、余核は増える。したがって $\alpha<\beta$ なら $\ind_\alpha\ge\ind_\beta$ で、相対指数定理の右辺は非負である。
+\item Mellin 変換 $\Mel u(\lambda)=\int x^{-i\lambda}u\frac{\dd x}x$ の規約では、$x\partial_x\mapsto i\lambda$、$x^\alpha\Lb\leftrightarrow\{\Im\lambda=-\alpha\}$、形式解 $x^{i\lambda}$ が $x^\alpha\Lb$ に（境界の近くで）入る条件は $-\Im\lambda>\alpha$ である。符号は本ごとに違うので、他書の式を引くときは必ず換算する（表~\ref{A:tab:conv}）。
+\item 指数定理6 の円柱端の座標 $u$ はこの巻の $t=-\log x$ と向きが逆で（$u\to-\infty$ が境界側）、$\partial_u=x\partial_x$ である（注意~\ref{A:rem:shisu6}、表~\ref{A:tab:conv}）。$\partial_t$ と $x\partial_x$ も符号が逆である。
+\item 命題~\ref{A:prop:halfline} の半直線は $t=0$ に「ふつうの境界」をもつが、境界条件は課していない。1 階の常微分作用素では、有界区間の上の解の空間は有限次元なので、指数を決めるのは $t\to\infty$ の側の重みだけである。多次元の半円柱 $[0,\infty)\times Y$ では、境界条件なしでは核が無限次元になり、同じことは成り立たない。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec1} の問題}
+\begin{probl}{基本}{A_mellin}
+$\chi:=\mathbf 1_{(0,1]}$（$(0,1]$ の特性関数）とし、Mellin 変換 $\Mel u(\lambda)=\int_0^\infty x^{-i\lambda}u(x)\frac{\dd x}x$ を、積分が絶対収束する $\lambda$ について考える。$\mu\in\C$、$k=0,1,2,\dots$ とする。
+(a) $\Mel(x^{\mu}\chi)(\lambda)=\dfrac1{\mu-i\lambda}$（$\Im\lambda>-\Re\mu$）を示せ。右辺は $\lambda=-i\mu$ に $1$ 位の極をもつ $\C$ の上の有理型関数に延びる。
+(b) $\Mel\bigl(x^\mu(\log x)^k\chi\bigr)(\lambda)=\dfrac{(-1)^kk!}{(\mu-i\lambda)^{k+1}}$ を示せ。（ヒント：(a) を $\mu$ で $k$ 回微分する）
+(c) $x^\mu(\log x)^k\chi\in x^\alpha L^2\bigl((0,\infty),\frac{\dd x}x\bigr)$ となる $\alpha$ の範囲を求め、それが「極 $\lambda=-i\mu$ が直線 $\Im\lambda=-\alpha$ より下にある」ことと同値であることを確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{A_halfline2}
+$m\ge0$ とし、半直線 $[0,\infty)_t$ の上の $L:=-\partial_t^2+m^2$ を、$t=0$ に境界条件を課さずに $e^{-\alpha t}H^2\to e^{-\alpha t}L^2$ で考える（$H^2([0,\infty)):=\{v\in C^1:v'\in\AC_{\mathrm{loc}},\ v,v',v''\in L^2\}$）。
+(a) $m>0$ とする。$Lu=0$ の解は $e^{-mt}$、$e^{mt}$ の一次結合である。$x=e^{-t}$ で $L=-(x\partial_x)^2+m^2$ と書き、Mellin 変換の意味での「指標根」（$-(i\lambda)^2+m^2=0$ の根）を求めよ。
+(b) $m>0$、$\alpha\ne\pm m$ とする。$L=(-\partial_t+m)(\partial_t+m)$ と分解し、命題~\ref{A:prop:halfline} を二回使って、$L$ が全射であることと $\ind_\alpha L=\#\{\gamma\in\{m,-m\}:\gamma>\alpha\}$ を示せ。すなわち $\alpha<-m$ で $2$、$-m<\alpha<m$ で $1$、$\alpha>m$ で $0$ である。（$-\partial_t+m=-(\partial_t-m)$ に注意。$H^2$ の元の 1 階微分が $H^1$ に入ることは認めてよい）
+(c) $m=0$ のとき、$Lu=0$ の解は $1$、$t$ で、$x$ では $1$、$\log x$ である（$t=-\log x$）。指標根 $\lambda=0$ が 2 重であることと、$\alpha<0$ で指数 $2$、$\alpha>0$ で指数 $0$（跳び $2$）を (b) と同じ方法で示せ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{b 幾何と b 微分作用素}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 境界に接するベクトル場の全体 $\Vb$ は Lie 代数で、境界の近くで $x\partial_x,\partial_{y_1},\dots,\partial_{y_{n-1}}$ を局所枠とする自由加群である。これを切断とするベクトル束が b 接束 $\bT X$ で、境界では錨写像 $\bT X\to TX$ の核が標準的な元 $x\partial_x|_Y$ で張られる（命題~\ref{A:prop:Vb}・\ref{A:prop:bT}）。
+\item 完全な b 計量 $\frac{\dd x^2}{x^2}+g_Y$ は、$t=-\log x$ で円柱端の計量 $\dd t^2+g_Y$ になる。b 密度で測った $L^2$ が $\Lb$、重みつきの $x^\alpha\Lb$ は円柱端の $e^{-\alpha t}L^2$ である（命題~\ref{A:prop:cylend}）。
+\item b 微分作用素 $P\in\Diffb^m$ は b ベクトル場の多項式で、b 主シンボルは $\bTs X$ の上の関数である。指標族 $I(P,\lambda)=(x^{-i\lambda}Px^{i\lambda})|_Y$ は $Y$ の上の楕円型作用素の多項式の族で、積・随伴・境界定義関数の取り替えと整合する（命題~\ref{A:prop:indfam}）。境界の近くで $P=I(P)+xQ$ と書ける（命題~\ref{A:prop:IP}）。
+\item $I(P,\lambda)$ が可逆でない $\lambda$ が指標根で、重み $\alpha$ が許されるとは直線 $\Im\lambda=-\alpha$ の上に指標根がないことである（定義~\ref{A:def:allowed}）。Dirac 型・b Laplacian・円錐・穴あき円板の $\dbar$ で指標根を求める（§\ref{A:ss:specb}）。
+\end{enumerate}
+\end{goalbox}
+
+この節で使う前の巻の結果は次のとおりである。基礎1 の Hadamard の補題（補題 3.2(c)）。基礎4 の微分作用素・主シンボル・形式的随伴・楕円型の定義と性質（定義 3.1・3.3・3.5・3.8、命題 3.4(1)・3.6）、閉多様体の楕円正則性（定理 4.15）、Fredholm 作用素（定義 5.1、補題 5.2、定理 5.8、定理 5.13）。指数定理6 の境界作用素と円柱端（命題 2.3、命題 2.20、定義 2.21）。
+
+\begin{keybox}{この巻の規約（§\ref*{A:sec2} で固定し、全巻で使う）}
+\small
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt,before=\raggedright]
+\item 境界定義関数 $x\ge0$（$Y=\{x=0\}$、$Y$ の上で $\dd x\ne0$）と、$x$ に合った襟 $[0,1)_x\times Y$ を固定する（補題~\ref{A:lem:bdf}）。内部で $t:=-\log x$（襟の上で $t\in(0,\infty)$、境界は $t=\infty$）。$\partial_t=-x\partial_x$。
+\item Mellin 変換 $\Mel u(\lambda)=\int_0^\infty x^{-i\lambda}u\,\frac{\dd x}x$。$\Mel(x\partial_xu)=i\lambda\Mel u$、$\Mel(x^\gamma u)(\lambda)=\Mel u(\lambda+i\gamma)$、$\Mel u(\lambda)=\int_\R e^{i\lambda t}u(e^{-t})\,\dd t$（定義~\ref{A:def:Mellin}、補題~\ref{A:lem:Mellin}）。
+\item 指標族 $I(P,\lambda):=(x^{-i\lambda}Px^{i\lambda})|_Y$。$I(x\partial_x,\lambda)=i\lambda$。指標作用素 $I(P)$ について $I(P)(x^{i\lambda}v)=x^{i\lambda}I(P,\lambda)v$（定義~\ref{A:def:indfam}・\ref{A:def:indop}）。
+\item 重み：$u\in x^\alpha\Lb\iff x^{-\alpha}u\in\Lb$。$x^\alpha\Lb$ は Mellin 変換で直線 $\Im\lambda=-\alpha$ に対応する。$x^{i\lambda}(\log x)^kv$ が境界の近くで $x^\alpha\Lb$ に入る $\iff-\Im\lambda>\alpha$（補題~\ref{A:lem:xpow}）。
+\item 重み $\alpha$ が $P$ について許される $\iff$ $\alpha\notin-\Im\specb(P):=\{-\Im\lambda:\lambda\in\specb(P)\}$（定義~\ref{A:def:allowed}）。
+\item 指数定理6 との対応：$\hat X$ の円柱端の座標 $u$ と $x=e^{u-1}$、$t=1-u$、$\partial_u=x\partial_x$。$D^+=\sigma(\partial_u+A)=\sigma(x\partial_x+A)$、指標根 $i\mu$（$\mu\in\operatorname{spec}A$）（注意~\ref{A:rem:hatX}、例~\ref{A:ex:dirac}、表~\ref{A:tab:corr}）。
+\end{itemize}
+\end{keybox}
+
+\Needspace*{12\baselineskip}
+\subsection{境界定義関数と襟}\label{A:ss:bdf}
+以下 $X$ は境界 $Y=\partial X$ をもつ $n$ 次元のコンパクト多様体（$n\ge1$）で、$Y$ は閉多様体（連結とは限らない）とする。$X^\circ:=X\setminus Y$ を内部とする。関数・ベクトル場・束の切断が「滑らか」とは、境界まで込めて滑らかであることをいう。
+
+\begin{defn}[境界定義関数・襟]\label{A:def:bdf}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item $x\in\Cinf(X)$ が\emph{境界定義関数}であるとは、$x\ge0$、$x^{-1}(0)=Y$、$Y$ の各点で $\dd x\ne0$ となることをいう。
+\item \emph{襟}とは、$Y$ の開近傍 $U$ への微分同相 $\kappa:[0,1)\times Y\to U$ で $\kappa(0,y)=y$ となるものである。境界定義関数 $x$ について $x(\kappa(s,y))=s$ となるとき、襟は\emph{$x$ に合っている}という。以後、襟で $U$ と $[0,1)_x\times Y$ を同一視する。
+\item 境界の点 $p$ の近くの局所座標 $(x,y_1,\dots,y_{n-1})$ で、$x$ が境界定義関数（の制限）であるものを\emph{境界座標}という。$x$ に合った襟と $Y$ の局所座標から境界座標が得られる。
+\end{enumerate}
+\end{defn}
+
+\begin{lem}\label{A:lem:bdf}
+\tP\ \begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 境界定義関数 $x$ と、$x$ に合った襟 $[0,1)_x\times Y$ が存在する。
+\item $x$、$x'$ が境界定義関数なら、$x'=ax$ となる $a\in\Cinf(X)$、$a>0$ がある。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 襟 $\kappa_0:[0,1)\times Y\to U_0$ が存在することは標準的である\tC（Hirsch『Differential Topology』第 4 章 §6\tQ。内向きのベクトル場の流れで作る）。$f\in\Cinf([0,1))$ を、$[0,\frac12]$ で $f(s)=2s$、$f'\ge0$、$[\frac34,1)$ で $f\equiv\frac32$ となるものとする（$s\le\frac12$ で $f\le1$ なので、$f$ を $[\frac12,\frac34]$ で $1$ から $\frac32$ へ単調に滑らかにつなげばよい）。$x$ を $U_0$ の上で $x(\kappa_0(s,y)):=f(s)$、$U_0$ の外で $x:=\frac32$ とおく。$K:=\kappa_0([0,\frac34]\times Y)$ はコンパクトで、$K$ の外の $U_0$ の点では $f=\frac32$ なので、$x$ は $X$ の上で滑らかである。$x\ge0$、$x^{-1}(0)=Y$、$Y$ の上で $\partial_sx=2\ne0$。$\kappa(s,y):=\kappa_0(s/2,y)$ とおくと $x(\kappa(s,y))=f(s/2)=s$（$s<1$）なので、$\kappa$ は $x$ に合った襟である。
+
+(b) $X^\circ$ では $a:=x'/x>0$ は滑らかである。$Y$ の近くでは、境界座標 $(x,y)$ で $x'(0,y)=0$ だから、基礎1 補題 3.2(c) の証明と同じく
+\[
+x'(x,y)=x\int_0^1(\partial_xx')(sx,y)\,\dd s=:x\,a(x,y)
+\]
+で、$a$ は $x=0$ まで滑らかである。$x>0$ で $x'\ge0$ なので $a(0,y)=\partial_xx'(0,y)\ge0$。$Y$ の上で $x'=0$ なので $\partial_{y_j}x'(0,y)=0$ で、$\dd x'\ne0$ から $\partial_xx'(0,y)\ne0$。よって $Y$ の近くでも $a>0$。
+\end{proof}
+
+この巻では、境界定義関数 $x$ とそれに合った襟 $[0,1)_x\times Y$ を一つ固定する。内部では
+\[
+t:=-\log x
+\]
+とおく。襟の内部 $(0,1)_x\times Y$ は $t$ で半円柱 $(0,\infty)_t\times Y$ に写り、境界 $Y$ は $t=\infty$ にあたる。境界定義関数の取り替え $x'=ax$ では $t'=t-\log a$ で、$t$ は境界の近くで有界な関数だけずれる。
+
+\Needspace*{12\baselineskip}
+\subsection{b ベクトル場と b 接束}\label{A:ss:Vb}
+\begin{defn}[b ベクトル場]\label{A:def:Vb}
+$X$ の滑らかなベクトル場 $V$ で、$Y$ の各点 $p$ で $V(p)\in T_pY$（$Y$ に接する）となるものを \emph{b ベクトル場}といい、その全体を $\Vb=\Vb(X)$ と書く。
+\end{defn}
+
+\begin{prop}[b ベクトル場の基本性質]\label{A:prop:Vb}
+\tP\ $x$ を境界定義関数とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 滑らかなベクトル場 $V$ が b ベクトル場であるための必要十分条件は、$Vx\in x\Cinf(X)$（$Vx/x$ が $X$ の上の滑らかな関数に延びる）ことである。
+\item 境界座標 $(x,y)$ の上で、$V\in\Vb$ であることと、$V=a\,x\partial_x+\sum_jb_j\partial_{y_j}$（$a,b_j$ は境界まで滑らか）と書けることは同値で、係数 $a,b_j$ は一意である。
+\item $\Vb$ は $\Cinf(X)$ 加群で、Lie 括弧について閉じている（Lie 部分代数）。
+\item $V\in\Vb$、$\gamma\in\C$ について、内部で $x^{-\gamma}V(x^\gamma f)=Vf+\gamma\frac{Vx}xf$ で、$\frac{Vx}x\in\Cinf(X)$。とくに $V$ は $x^k\Cinf(X)$（$k=0,1,2,\dots$）を保ち、$f=c\log x+g$（$c\in\C$、$g\in\Cinf(X)$）について $Vf=c\frac{Vx}x+Vg\in\Cinf(X)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(b) 境界座標で $V=c\,\partial_x+\sum_jb_j\partial_{y_j}$ と書く。$Y=\{x=0\}$ に接することは $c(0,y)=0$ と同値で、そのとき Hadamard の補題（基礎1 補題 3.2(c) と同じ積分表示を $x$ 変数だけに使う）で $c=x\,a$、$a(x,y)=\int_0^1\partial_xc(sx,y)\,\dd s$ は滑らか。一意性：$x\partial_x,\partial_{y_j}$ は $x>0$ でベクトル場の枠なので、係数は $x>0$ で決まり、連続性で $x=0$ でも決まる。
+(a) 境界座標で $Vx=c$ なので、(b) の証明により $V$ が接することは $c=xa$（$a$ 滑らか）と同値。内部では条件は自明。
+(c) $fV$ が接するのは明らか。$Vx=xv$、$Wx=xw$（$v,w$ 滑らか）なら
+\[
+[V,W]x=V(xw)-W(xv)=(Vx)w+xVw-(Wx)v-xWv=x\bigl(vw+Vw-wv-Wv\bigr)\in x\Cinf(X).
+\]
+(a) により $[V,W]\in\Vb$。
+(d) $V(x^\gamma)=\gamma x^{\gamma-1}Vx=\gamma x^\gamma\frac{Vx}x$ と積の微分から。$\frac{Vx}x$ が滑らかなことは (a)。$V(x^kg)=x^k(Vg+k\frac{Vx}xg)$、$V\log x=\frac{Vx}x$ から残りが従う。
+\end{proof}
+
+\begin{defn}[b 接束]\label{A:def:bT}
+$p\in X$ について $\mathcal I_p:=\{f\in\Cinf(X):f(p)=0\}$ とし、$\bT_pX:=\Vb/\mathcal I_p\Vb$ とおく。$V\in\Vb$ の類を $[V]_p$ と書く。
+\end{defn}
+
+\begin{prop}[b 接束と錨写像]\label{A:prop:bT}
+\tP\ \begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 境界座標 $(x,y)$ の定義域の点 $q$ と、その近くで $1$ に等しい切り落とし関数 $\chi$ について、$[\chi x\partial_x]_q,[\chi\partial_{y_1}]_q,\dots,[\chi\partial_{y_{n-1}}]_q$ は $\bT_qX$ の基底で、$\chi$ によらない（以下 $(x\partial_x)_q$、$(\partial_{y_j})_q$ と書く）。内部の点 $p$ では $[V]_p\mapsto V(p)$ が同型 $\bT_pX\cong T_pX$ を与える。
+\item $\bT X:=\bigsqcup_p\bT_pX$ は、(a) の局所枠で階数 $n$ の滑らかなベクトル束になり、$\Vb$ はその滑らかな切断の空間 $\Cinf(X;\bT X)$ と一致する。
+\item \emph{錨写像} $\mathfrak a:\bT X\to TX$、$[V]_p\mapsto V(p)$ は束の準同型で、内部で同型。$p\in Y$ では像が $T_pY$、核が $(x\partial_x)_p$ で張られる。
+\item $p\in Y$ での $(x\partial_x)_p$ は、境界定義関数と境界座標の取り方によらない。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $V\in\Vb$ を命題~\ref{A:prop:Vb}(b) で $V=a\,x\partial_x+\sum b_j\partial_{y_j}$（座標近傍の上）と書く。$V=\chi^2V+(1-\chi^2)V$ で $(1-\chi^2)V\in\mathcal I_q\Vb$、$\chi^2V=(\chi a)(\chi x\partial_x)+\sum(\chi b_j)(\chi\partial_{y_j})$ なので $[V]_q=a(q)[\chi x\partial_x]_q+\sum b_j(q)[\chi\partial_{y_j}]_q$。よって張る。一次独立性：$W:=c_0\chi x\partial_x+\sum c_j\chi\partial_{y_j}=\sum_kf_kW_k$（$f_k(q)=0$、$W_k\in\Vb$）とする。$W_k$ を (b) の形に書くと、$W$ の $x\partial_x,\partial_{y_j}$ に関する係数は $\sum_kf_ka_k$、$\sum_kf_kb_{kj}$ で、$q$ で $0$。一方 $q$ での係数は $c_0,c_j$（$\chi(q)=1$）。係数の一意性から $c_0=c_j=0$。$\chi$ を替えると差は $\mathcal I_q\Vb$ に入るので類は $\chi$ によらない。内部の点では $\Vb$ は（$p$ の近くでは）すべてのベクトル場で、同じ議論から $\bT_pX\cong T_pX$。
+
+(b) 二つの境界座標 $(x,y)$、$(x',y')$ をとる（$x'=ax$、$a>0$。補題~\ref{A:lem:bdf}(b) の局所版で、証明は同じ）。内部で連鎖律により
+\begin{equation}\label{A:eq:framechange}
+x\partial_x=\Bigl(1+\frac{x\partial_xa}a\Bigr)x'\partial_{x'}+\sum_kx(\partial_xy'_k)\partial_{y'_k},\qquad
+\partial_{y_j}=\frac{\partial_{y_j}a}a\,x'\partial_{x'}+\sum_k\frac{\partial y'_k}{\partial y_j}\partial_{y'_k}
+\end{equation}
+（$x\partial_xx'=x'(1+x\partial_xa/a)$、$\partial_{y_j}x'=x\partial_{y_j}a=x'\partial_{y_j}a/a$ を使った）。係数はすべて境界まで滑らかで、両辺は $\Vb$ の元なので、(a) によりこの式は各点の $\bT_qX$ の枠の変換を与える。変換行列は $x>0$ では $TX$ の枠の変換として可逆、$x=0$ では行列式が $\det(\partial y'/\partial y)(0,y)\ne0$（$y'|_Y$ は $Y$ の座標なので）で可逆。よって局所枠は滑らかな変換関数で貼り合い、$\bT X$ は滑らかなベクトル束になる。切断が滑らかであることは局所枠の係数が滑らかなことで、命題~\ref{A:prop:Vb}(b) によりそれは b ベクトル場であることと同値。
+
+(c) 局所枠で $\mathfrak a$ は $x\partial_x\mapsto x\partial_x$、$\partial_{y_j}\mapsto\partial_{y_j}$ なので滑らか。$x>0$ で同型、$x=0$ では $x\partial_x\mapsto0$ で、像は $\partial_{y_j}$ が張る $T_pY$。
+(d) \eqref{A:eq:framechange} の第 1 式を $x=0$ で見ると $(x\partial_x)_p=(x'\partial_{x'})_p$。
+\end{proof}
+
+$Y$ の上の切断 $p\mapsto(x\partial_x)_p$ を \emph{b 法ベクトル}とよぶ。$x\partial_x$ そのものは境界定義関数による（\eqref{A:eq:framechange}）が、境界での値は標準的である。これに対し $\partial_{y_j}$ は境界でも $\frac{\partial_{y_j}a}a\,x'\partial_{x'}$ だけ変わる。
+
+\begin{defn}[b 余接束・b 微分]\label{A:def:bTs}
+$\bTs X$ を $\bT X$ の双対束とし、$(x\partial_x,\partial_{y_j})$ の双対の局所枠を $\bigl(\frac{\dd x}x,\dd y_j\bigr)$ と書く。$\mathfrak a$ の双対 $\mathfrak a^*:T^*X\to\bTs X$ は $\dd x\mapsto x\frac{\dd x}x$、$\dd y_j\mapsto\dd y_j$ で、内部で同型（内部では $\frac{\dd x}x$ はふつうの 1 形式）。境界の近くで $f=c\log x+g$（$c\in\R$、$g\in\Cinf$ は実数値。内部の点の近くでは $c=0$）と書ける関数を\emph{対数的に滑らか}といい、その \emph{b 微分} ${}^{\mathrm b}\dd f\in\Cinf(X;\bTs X)$ を $\langle\bdd f,V\rangle:=Vf$（$V\in\Vb$）で定める（命題~\ref{A:prop:Vb}(d) により右辺は滑らか）。
+\end{defn}
+境界座標では $\bdd f=(c+x\partial_xg)\frac{\dd x}x+\sum_j\partial_{y_j}g\,\dd y_j$ で、任意の $\zeta=\xi\frac{\dd x}x+\sum\eta_j\dd y_j\in\bTs_qX$ は $f=\xi\log x+\sum_j\eta_j(y_j-y_j(q))$ の $\bdd f(q)$ である（$q$ が内部の点なら $\xi\log x$ は滑らか）。境界定義関数の取り替え $x'=ax$ では
+\begin{equation}\label{A:eq:dxx}
+\frac{\dd x'}{x'}=\frac{\dd x}x+\frac{\dd a}a
+\end{equation}
+（$\bTs X$ の滑らかな切断として。$\bdd\log x'=\bdd\log x+\bdd\log a$）で、境界では $\frac{\dd a}a$ の $\dd y$ 成分だけずれる。$p\in Y$ について $\mathfrak a^*_p$ の核は $\dd x$ が張る余法線で、像は $\dd y_j$ が張る。像を $T^*_pX/N^*_pY=T^*_pY$ と同一視する。
+
+\Needspace*{12\baselineskip}
+\subsection{b 密度・b 計量・円柱端}\label{A:ss:bmetric}
+\begin{defn}[b 密度と重みつき $L^2$]\label{A:def:bdens}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item \emph{b 密度}とは、$X^\circ$ の上の滑らかな正の密度 $\mu_{\mathrm b}$ で、$x\mu_{\mathrm b}$ が $X$ の上の滑らかな正の密度に延びるものをいう。境界座標では $\mu_{\mathrm b}=c(x,y)\bigl|\frac{\dd x}x\dd y\bigr|$（$c>0$ は境界まで滑らか）と書ける。この条件は境界定義関数によらない（補題~\ref{A:lem:bdf}(b)）。
+\item $E$ を Hermite 計量つきのベクトル束とする。$\Lb(X;E):=L^2(X^\circ;E,\mu_{\mathrm b})$、$\alpha\in\R$ について $x^\alpha\Lb(X;E):=\{u:x^{-\alpha}u\in\Lb\}$、$\|u\|_{x^\alpha\Lb}:=\|x^{-\alpha}u\|_{\Lb}$ とおく。
+\end{enumerate}
+\end{defn}
+二つの b 密度の比、二つの Hermite 計量の比は $X$ の上の滑らかな正の関数（行列）で上下から抑えられるので、$x^\alpha\Lb$ は空間としてはこれらの選び方によらず、ノルムは同値である。境界定義関数を $x'=ax$ に替えても $(x')^{-\alpha}=a^{-\alpha}x^{-\alpha}$ で $a^{-\alpha}$ は上下から抑えられるので、$x^\alpha\Lb$ は変わらない。$\mu$ を $X$ の滑らかな正の密度とすると $\int|u|^2\mu_{\mathrm b}=\int|x^{-1/2}u|^2(x\mu_{\mathrm b})$ なので、$\Lb=x^{1/2}L^2(X,\mu)$ である。
+
+\begin{lem}[b 密度の境界への制限]\label{A:lem:muY}
+\tP\ b 密度 $\mu_{\mathrm b}=c(x,y)\bigl|\frac{\dd x}x\dd y\bigr|$ について、$\mu_Y:=c(0,y)|\dd y|$ は境界座標と境界定義関数の取り方によらない $Y$ の上の滑らかな正の密度を定める。
+\end{lem}
+\begin{proof}
+別の境界座標 $(x',y')$ では、\eqref{A:eq:framechange} の双対として、$\bigl(\frac{\dd x'}{x'},\dd y'\bigr)$ を $\bigl(\frac{\dd x}x,\dd y\bigr)$ で表す行列は、$x=0$ で $\frac{\dd x'}{x'}=\frac{\dd x}x+\sum_j\frac{\partial_{y_j}a}a\dd y_j$、$\dd y'_k=\sum_j\frac{\partial y'_k}{\partial y_j}\dd y_j$（$\dd x$ の係数 $\partial_xy'_k$ は $x\cdot\frac{\dd x}x$ の形で $x=0$ で消える）となる。その行列式は $x=0$ で $\det(\partial y'/\partial y)$ なので、$\mu_{\mathrm b}=c'\bigl|\frac{\dd x'}{x'}\dd y'\bigr|$ とすると $c(0,y)=c'(0,y')|\det(\partial y'/\partial y)|$、すなわち $c(0,y)|\dd y|=c'(0,y')|\dd y'|$。
+\end{proof}
+
+\begin{lem}[$x^{i\lambda}$ の重みつき可積分性]\label{A:lem:xpow}
+\tP\ $\chi\in\Cinf_c([0,1))$ を $0$ の近くで $1$ に等しい関数、$v\in\Cinf(Y;E_Y)$、$v\ne0$、$\lambda\in\C$、$k\ge0$ を整数とし、襟の上で $u:=\chi(x)x^{i\lambda}(\log x)^kv(y)$（襟の外で $0$）とおく。ここで $E|_{\text{襟}}\cong\pr^*E_Y$ とする。このとき
+\[
+u\in x^\alpha\Lb(X;E)\iff-\Im\lambda>\alpha .
+\]
+\end{lem}
+\begin{proof}
+$|x^{i\lambda}|=x^{-\Im\lambda}$。b 密度と計量を襟の上の直積 $\frac{\dd x}x\mu_Y$ と比べると（比は上下から抑えられる）、$\|x^{-\alpha}u\|^2_{\Lb}$ は定数倍を除いて $\|v\|^2_{L^2(Y)}\int_0^1\chi(x)^2x^{-2(\Im\lambda+\alpha)}|\log x|^{2k}\frac{\dd x}x$ である。$x=e^{-t}$ でこれは $\int_0^\infty\chi(e^{-t})^2e^{2(\Im\lambda+\alpha)t}t^{2k}\dd t$ で、有限であることと $\Im\lambda+\alpha<0$ は同値である。
+\end{proof}
+
+\begin{defn}[b 計量]\label{A:def:bmetric}
+\emph{b 計量}とは、$\bT X$ の上の滑らかな正定値の計量 $g$ である。$\mathfrak a$ は内部で同型なので、$g$ は $X^\circ$ の Riemann 計量を定める。襟の上で
+\[
+g=\frac{\dd x^2}{x^2}+g_Y\qquad(g_Y\text{ は }Y\text{ の Riemann 計量で }x\text{ によらない})
+\]
+となる b 計量を\emph{完全な b 計量}とよぶ（Melrose の用語では、境界の近くで直積型の exact b-metric にあたる）。
+\end{defn}
+
+\begin{prop}[完全な b 計量と円柱端]\label{A:prop:cylend}
+\tP\ $g$ を完全な b 計量とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $t=-\log x$ は、襟の内部 $((0,1)_x\times Y,g)$ から半円柱 $((0,\infty)_t\times Y,\dd t^2+g_Y)$ への等長写像を与える。$(X^\circ,g)$ は完備な Riemann 多様体である。
+\item $g$ の Riemann 体積 $\vol_g$ は b 密度で、襟の上で $\frac{\dd x}x\vol_{g_Y}=\dd t\,\vol_{g_Y}$、その境界への制限は $\mu_Y=\vol_{g_Y}$。
+\item 襟に台をもつ $u$ について、$u\in x^\alpha\Lb\iff e^{\alpha t}u\in L^2((0,\infty)\times Y,\dd t\,\vol_{g_Y})$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\dd t=-\frac{\dd x}x$ なので $\frac{\dd x^2}{x^2}=\dd t^2$。完備性：$X_T:=\{t\le T\}\cup(X\setminus\text{襟})=\{x\ge e^{-T}\}$ は $X$ の閉集合で $X^\circ$ に含まれるのでコンパクト。$g$ について $|\dd t|=1$ なので、$X_1$ の点と $\{t=T\}$ の点を結ぶ曲線の長さは $T-1$ 以上。よって距離について有界な集合はある $X_T$ に含まれ、Cauchy 列は有界なのでコンパクト集合 $X_T$ の中で収束する部分列をもち、収束する。
+(b) 直積計量の体積は $|\dd t|\vol_{g_Y}=\bigl|\frac{\dd x}x\bigr|\vol_{g_Y}$ で、$x\vol_g$ は滑らかに延びる。$c(0,y)|\dd y|=\vol_{g_Y}$。
+(c) $x^{-\alpha}=e^{\alpha t}$ と (b) から。
+\end{proof}
+
+\begin{rem}[指数定理6 の $\hat X$ との対応]\label{A:rem:hatX}
+指数定理6 の $\hat X=X\cup_YZ_-$（定義 2.21）の上では、$(-\infty,1)_u\times Y$ が座標で、計量は $\dd u^2+g_Y$、$u\to-\infty$ が円柱端である。$x:=e^{u-1}$ とおくと、$(-\infty,1)_u$ は $(0,1)_x$ に写り、$\dd u^2=\frac{\dd x^2}{x^2}$。そこで $\hat X$ に $x=0$ の境界 $Y$ を付け加えたコンパクト多様体 $\bar X$ を考えると、$x$ は（内部で正の値に延ばして）境界定義関数、$\dd u^2+g_Y$ は完全な b 計量で、$t=-\log x=1-u$、$\partial_u=x\partial_x$ である。指数定理6 の $X$ の境界 $\{u=0\}$ は、$\bar X$ の内部の超曲面 $\{x=e^{-1}\}$ になる。$L^2(\hat X)$ は $\Lb(\bar X)$ と一致する（命題~\ref{A:prop:cylend}(b)）。
+\end{rem}
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+ & 指数定理6（$\hat X$、円柱端 $Z_-$） & この巻（$\bar X$、b 多様体） \\
+\midrule
+座標 & $u\in(-\infty,1)$、円柱端は $u\to-\infty$ & $x=e^{u-1}\in(0,1)$、境界は $x=0$；$t=-\log x=1-u$ \\
+ベクトル場 & $\partial_u$（内向き） & $x\partial_x=\partial_u=-\partial_t$ \\
+計量・体積 & $\dd u^2+g_Y$、$\dd u\,\vol_{g_Y}$ & $\frac{\dd x^2}{x^2}+g_Y$、$\frac{\dd x}x\vol_{g_Y}$（b 密度） \\
+Dirac 型作用素 & $D^+=\sigma(\partial_u+A)$、$D^-=(-\partial_u+A)\sigma^{-1}$ & $D^+=\sigma(x\partial_x+A)$、$D^-=(-x\partial_x+A)\sigma^{-1}$ \\
+解の成分 & $(\partial_u+A)f=0$：$e^{-\lambda_ju}\phi_j$ & $x^{-\lambda_j}\phi_j=x^{i\lambda}\phi_j$、$\lambda=i\lambda_j$（指標根） \\
+$Z_-$ で $L^2$ & $\lambda_j<0$ & $-\Im(i\lambda_j)=-\lambda_j>0$（補題~\ref{A:lem:xpow}、$\alpha=0$） \\
+$L^2$、拡張 $L^2$ & $L^2(\hat X)$；$\Ker A$ の成分の極限 & $\Lb$（重み $0$）；重み $0$ は $\Ker A\ne0$ なら許されない \\
+\bottomrule
+\end{tabular}
+\caption{指数定理6 の円柱端とこの巻の b 多様体の対応（注意~\ref{A:rem:hatX}、例~\ref{A:ex:dirac}）。指数定理6 の $\lambda_j$ は $A$ の固有値、この巻の $\lambda$ は Mellin 変換の変数である。}
+\label{A:tab:corr}
+\end{table}
+
+\Needspace*{12\baselineskip}
+\subsection{b 微分作用素と b 主シンボル}\label{A:ss:bdiff}
+$E$、$F$ を $X$ の上のベクトル束とする。微分作用素と階数は基礎4 定義 3.1 の意味で、局所自明化と局所座標で $\sum_{|\alpha|\le m}a_\alpha\partial^\alpha$（係数は行列値の滑らかな関数）と書けるものである。
+
+\begin{defn}[b 微分作用素]\label{A:def:Diffb}
+階数 $m$ 以下の微分作用素 $P:\Cinf(X;E)\to\Cinf(X;F)$ が \emph{b 微分作用素}であるとは、境界の各点の近くで、境界座標 $(x,y)$ と $E$、$F$ の局所自明化について
+\begin{equation}\label{A:eq:Plocal}
+P=\sum_{j+|\beta|\le m}a_{j\beta}(x,y)\,(x\partial_x)^j\partial_y^\beta\qquad(a_{j\beta}\text{ は }x=0\text{ まで滑らかな行列値関数})
+\end{equation}
+と書けることをいう。その全体を $\Diffb^m(X;E,F)$ と書く（$E=F$ なら $\Diffb^m(X;E)$）。
+\end{defn}
+$x\partial_x$ と $\partial_{y_j}$ はたがいに可換なので、\eqref{A:eq:Plocal} の積の順序は問題にならない。内部の点の近くでは条件はない。$x\partial_x=x\cdot\partial_x$ なので、b 微分作用素はふつうの微分作用素でもあるが、境界では最高階の係数が退化する。
+
+\begin{lem}[b 微分作用素の基本性質]\label{A:lem:Diffb}
+\tP\ \begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 条件 \eqref{A:eq:Plocal} は、ある一組の境界座標と局所自明化で成り立てば、他のすべての組でも成り立つ。$P\in\Diffb^m$ であることは、$P$ が局所的に $\sum a\nabla_{V_1}\cdots\nabla_{V_k}$（$k\le m$、$V_l\in\Vb$、$\nabla$ は $E$ の接続、$a\in\Cinf(\Hom(E,F))$）の有限和と書けることと同値である。
+\item $\Diffb^m(X;F,G)\circ\Diffb^{m'}(X;E,F)\subset\Diffb^{m+m'}(X;E,G)$、$\Diffb^0(X;E,F)=\Cinf(X;\Hom(E,F))$。
+\item $P\in\Diffb^m$、$\gamma\in\C$ について、$x^{-\gamma}Px^\gamma\in\Diffb^m$ で、\eqref{A:eq:Plocal} の形の係数は $\gamma$ の多項式である。とくに $P(x^k\Cinf)\subset x^k\Cinf$（$k=0,1,\dots$）、$xP\in\Diffb^m$、$Px=xP'$（$P'\in\Diffb^m$）。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+局所的に考える。$\mathcal D^m$ を \eqref{A:eq:Plocal} の形の作用素の集合とする（ある境界座標と自明化で）。
+
+\emph{第 1 段：$\mathcal D$ は積で閉じている。}$f$ を滑らかな行列値関数とすると $(x\partial_x)f=f(x\partial_x)+(x\partial_xf)$、$\partial_{y_j}f=f\partial_{y_j}+(\partial_{y_j}f)$ で、$x\partial_xf$、$\partial_{y_j}f$ は滑らか。これを繰り返して係数を左に移すと、$\mathcal D^m\circ\mathcal D^{m'}\subset\mathcal D^{m+m'}$（階数についての帰納法）。
+
+\emph{第 2 段：接続による書き換え。}接続 $\nabla$ は自明化で $\nabla_V=V+\omega(V)$（$\omega$ は行列値の滑らかな 1 形式）と書け、$V=a\,x\partial_x+\sum b_j\partial_{y_j}\in\Vb$ なら $\nabla_V=a\,x\partial_x+\sum b_j\partial_{y_j}+\omega(V)\in\mathcal D^1$。よって $\nabla_{V_1}\cdots\nabla_{V_k}\in\mathcal D^k$。逆に $x\partial_x=\nabla_{x\partial_x}-\omega(x\partial_x)$、$\partial_{y_j}=\nabla_{\partial_{y_j}}-\omega(\partial_{y_j})$ を \eqref{A:eq:Plocal} に代入して展開すると、$\mathcal D^m$ の元は $a\nabla_{V_1}\cdots\nabla_{V_k}$（$k\le m$、$V_l\in\{x\partial_x,\partial_{y_j}\}$）の和で書ける。後者の条件は、$\Vb$ が座標によらず定まり（定義~\ref{A:def:Vb}）、接続の取り替えは滑らかな $\Hom$ 値 1 形式の差なので、座標・自明化によらない。これで (a)。
+
+(b) は第 1 段と (a) から。$\Diffb^0$ は $\mathcal D^0$ そのもの。
+(c) 内部で $x^{-\gamma}(x\partial_x)x^\gamma=x\partial_x+\gamma$、$x^{-\gamma}\partial_{y_j}x^\gamma=\partial_{y_j}$ なので、\eqref{A:eq:Plocal} の $P$ について $x^{-\gamma}Px^\gamma=\sum a_{j\beta}(x\partial_x+\gamma)^j\partial_y^\beta$。$(x\partial_x+\gamma)^j$ を二項展開すれば係数は $\gamma$ の多項式。$P(x^kf)=x^k\,(x^{-k}Px^k)f$、$Px=x(x^{-1}Px)$。
+\end{proof}
+
+\begin{prop}[b 主シンボル]\label{A:prop:bsymb}
+\tP\ $P\in\Diffb^m(X;E,F)$、$p\in X$、$\zeta\in\bTs_pX$、$e\in E_p$ とする。$p$ の近くの対数的に滑らかな実数値関数 $f$ で $\bdd f(p)=\zeta$ となるものと、$u\in\Cinf(X;E)$ で $u(p)=e$ となるものをとる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $s\in\R$ について $e^{-isf}P(e^{isf}u)$ は $X$ の上（$p$ の近く）で滑らかで、$p$ での値は $s$ の $m$ 次以下の多項式である。その $s^m$ の係数は $f$、$u$ の取り方によらず $(p,\zeta,e)$ だけで決まり、$e$ について線形である。これを $\sigb(P)(p,\zeta)e$ と書き、$\sigb(P)\in\Cinf(\bTs X;\Hom(E,F))$ を $P$ の \emph{b 主シンボル}という。
+\item 境界座標で $P$ が \eqref{A:eq:Plocal} の形なら
+\[
+\sigb(P)\Bigl(x,y;\xi\frac{\dd x}x+\sum_j\eta_j\dd y_j\Bigr)=\sum_{j+|\beta|=m}a_{j\beta}(x,y)(i\xi)^j(i\eta)^\beta .
+\]
+\item $\sigb(PQ)=\sigb(P)\sigb(Q)$。
+\item すべての $p\in X$、$\xi\in T^*_pX$ について $\sigb(P)(p,\mathfrak a^*\xi)=\sigma_P(p,\xi)$（右辺は基礎4 定義 3.3 の主シンボル）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 補題~\ref{A:lem:Diffb}(a) により $P=\sum a\nabla_{V_1}\cdots\nabla_{V_k}$（$k\le m$）と局所的に書く。$V\in\Vb$ について、命題~\ref{A:prop:Vb}(d) により $Vf$ は滑らかで、$e^{-isf}\nabla_V(e^{isf}w)=\nabla_Vw+is(Vf)w$。よって
+\[
+e^{-isf}Pe^{isf}=\sum a\bigl(\nabla_{V_1}+isV_1f\bigr)\cdots\bigl(\nabla_{V_k}+isV_kf\bigr)
+\]
+は滑らかな係数の作用素で、展開すると $s$ の $m$ 次以下の多項式である。$s^m$ の係数は $k=m$ の項で、すべての因子から $isV_lf$ を選んだもの（微分が $V_lf$ や $u$ にかかる項は $s$ の次数が下がる）なので、$p$ での値は $\sum a(p)\,i^m\prod_l(V_lf)(p)\,u(p)$。$(V_lf)(p)=\langle\bdd f(p),[V_l]_p\rangle=\langle\zeta,[V_l]_p\rangle$ なので、$\zeta$ と $e=u(p)$ だけで決まる。
+(b) $f=\xi\log x+\sum\eta_j(y_j-y_j(p))$ ととると $x\partial_xf=\xi$、$\partial_{y_j}f=\eta_j$。\eqref{A:eq:Plocal} の各項で (a) の計算をすればよい。
+(c) (a) の式は $p$ の近くの各点 $q$ で、$\zeta$ を $\bdd f(q)$ として成り立つ。$e^{-isf}PQe^{isf}=(e^{-isf}Pe^{isf})(e^{-isf}Qe^{isf})$ で、右辺の各因子は $s$ の多項式（係数は作用素）で、最高次の係数は束の準同型 $\sigb(P)(\bdd f)$、$\sigb(Q)(\bdd f)$ の掛け算である。積の $s^{m+m'}$ の係数はその積。
+(d) $\xi=\dd f(p)$ となる滑らかな $f$ をとると $\bdd f(p)=\mathfrak a^*\xi$（$\langle\bdd f,V\rangle=Vf=\langle\dd f,\mathfrak a V\rangle$）。基礎4 命題 3.4(1) により、$e^{-isf}P(e^{isf}u)(p)$ の $s^m$ の係数は $\sigma_P(p,\xi)u(p)$ である。
+\end{proof}
+
+\begin{defn}[b 楕円型]\label{A:def:belliptic}
+$P\in\Diffb^m(X;E,F)$ が \emph{b 楕円型}であるとは、境界を含むすべての $p\in X$ とすべての $0\ne\zeta\in\bTs_pX$ について $\sigb(P)(p,\zeta):E_p\to F_p$ が同型であることをいう。
+\end{defn}
+内部では、命題~\ref{A:prop:bsymb}(d) と $\mathfrak a^*$ の同型性から、b 楕円型はふつうの楕円型と同じである。境界では $\mathfrak a^*\dd x=0$ なので $\sigma_P(p,\dd x)=\sigb(P)(p,0)=0$ で、b 微分作用素は（$m\ge1$ なら）$X$ の上のふつうの意味では楕円型でない。b 楕円型は、退化を $x\partial_x$ に吸収したうえでの楕円性である。
+
+\begin{ex}[b 微分作用素の例]\label{A:ex:bops}
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item \emph{b Laplacian。}$g$ を完全な b 計量とする。関数の上の Laplacian $\Delta_g$ は、襟の上で
+\[
+\Delta_g=-(x\partial_x)^2+\Delta_Y
+\]
+である。実際、$t$ で計量は直積 $\dd t^2+g_Y$ で、$\sqrt{\det g}$ は $t$ によらないので、基礎4 の Laplacian の局所表示 $\Delta f=-\frac1{\sqrt{\det g}}\partial_i(\sqrt{\det g}\,g^{ij}\partial_jf)$ から $\Delta_g=-\partial_t^2+\Delta_Y$、そして $\partial_t^2=(-x\partial_x)^2$。よって $\Delta_g\in\Diffb^2(X)$、$\sigb(\Delta_g)(\xi\frac{\dd x}x+\eta)=\xi^2+|\eta|^2_{g_Y}$ で、b 楕円型。
+\item \emph{Dirac 型作用素。}$g$ を完全な b 計量、$E=E^+\oplus E^-$ を $X^\circ$ の上の Clifford 加群（指数定理1 定義 3.15）で、襟の内部で指数定理6 定義 2.1(iii) の意味で直積型（$\partial_u$ を $x\partial_x$ に読みかえる）とする。$E$ は襟の上で $\pr^*E_Y$ と同一視して $X$ まで延ばす。指数定理6 命題 2.3 の計算は直積の部分で局所的なので、注意~\ref{A:rem:hatX} の $u$（$\partial_u=x\partial_x$）で
+\[
+D^+=\sigma(x\partial_x+A),\qquad D^-=(-x\partial_x+A)\sigma^{-1}
+\]
+となる。$\sigma=c(x\partial_x)$、$A$ は $E^+_Y$ の上の自己随伴な Dirac 型作用素で $x$ によらない。$D^\pm\in\Diffb^1$ で、$A$ の主シンボルは $i\gamma(\eta)$（指数定理6 命題 2.3(d)）なので $\sigb(D^+)(\xi\frac{\dd x}x+\eta)=i\sigma(\xi+\gamma(\eta))$。$\gamma(\eta)^*=-\gamma(\eta)$、$\gamma(\eta)^2=-|\eta|^2$ から $(\xi+\gamma(\eta))^*(\xi+\gamma(\eta))=\xi^2+|\eta|^2$ なので、$D^+$ は b 楕円型。
+\item \emph{$x\partial_x$ を含む作用素。}$Y$ の上の楕円型作用素 $B$（階数 $1$）と滑らかな $c(x,y)$ について、$x\partial_x+B+x\,c$ は b 微分作用素で、$\sigb=i\xi+\sigma_B(\eta)$。$B$ が自己随伴なら b 楕円型である。
+\item \emph{円錐。}$Y$ の計量 $g_Y$ について、$(0,1)_x\times Y$ の上の円錐計量 $\dd x^2+x^2g_Y$ の Laplacian は $\Delta_{\mathrm{cone}}=-\partial_x^2-\frac{n-1}x\partial_x+x^{-2}\Delta_Y$ で（$\sqrt{\det g}=x^{n-1}\sqrt{\det g_Y}$）、$(x\partial_x)^2=x^2\partial_x^2+x\partial_x$ から
+\[
+x^2\Delta_{\mathrm{cone}}=-(x\partial_x)^2-(n-2)\,x\partial_x+\Delta_Y\in\Diffb^2,
+\]
+b 主シンボルは $\xi^2+|\eta|^2_{g_Y}$ で b 楕円型。$\Delta_{\mathrm{cone}}$ 自身は b 微分作用素ではないが、$x^2$ 倍すると b 楕円型になる。$x^2\Delta_{\mathrm{cone}}=x^2\cdot x^{-2}(\ldots)$ は、円錐計量が完全な b 計量 $\frac{\dd x^2}{x^2}+g_Y$ の $x^2$ 倍であることの反映である。
+\item \emph{穴あき円板の $\dbar$。}$z=xe^{i\theta}$（$x=|z|$）と極座標で書くと、$\partial_z=\frac{e^{-i\theta}}2(\partial_x-\frac ix\partial_\theta)$、$\partial_{\bar z}=\frac{e^{i\theta}}2(\partial_x+\frac ix\partial_\theta)$ なので
+\[
+z\partial_z=\tfrac12\bigl(x\partial_x-i\partial_\theta\bigr),\qquad \bar z\partial_{\bar z}=\tfrac12\bigl(x\partial_x+i\partial_\theta\bigr).
+\]
+穴あき円板 $\{0<|z|<1\}$ を、極座標で $(0,1)_x\times S^1_\theta$ とみて $x=0$ に境界 $S^1$ を付け加えた多様体（原点の実の向きつき爆発。§7 % REF D:sec7
+）の上で、これらは b 微分作用素で、$\sigb(\bar z\partial_{\bar z})(\xi\frac{\dd x}x+\eta\,\dd\theta)=\frac i2(\xi+i\eta)$ は $(\xi,\eta)\ne0$ で $0$ でないから b 楕円型。$\frac{\dd z}z=\frac{\dd x}x+i\,\dd\theta$ は $\bTs X\otimes\C$ の滑らかな切断で、$\dbar u=\partial_{\bar z}u\,\dd\bar z=(\bar z\partial_{\bar z}u)\frac{\dd\bar z}{\bar z}$。すなわち対数的な $(0,1)$ 形式の枠 $\frac{\dd\bar z}{\bar z}$ で書くと、$\dbar$ は $\bar z\partial_{\bar z}$ である。
+\end{enumerate}
+\end{ex}
+
+\Needspace*{12\baselineskip}
+\subsection{指標作用素と指標族}\label{A:ss:indicial}
+\begin{lem}[境界への制限]\label{A:lem:restr}
+\tP\ $R\in\Diffb^m(X;E,F)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $u\in\Cinf(X;E)$ について $(Ru)|_Y$ は $u|_Y$ だけで決まり、$R_Y(u|_Y):=(Ru)|_Y$ は $Y$ の上の階数 $m$ 以下の微分作用素 $R_Y:\Cinf(Y;E_Y)\to\Cinf(Y;F_Y)$ を定める（$E_Y:=E|_Y$）。\eqref{A:eq:Plocal} の形なら $R_Y=\sum_{|\beta|\le m}a_{0\beta}(0,y)\partial_y^\beta$。
+\item $(RS)_Y=R_YS_Y$、$(xR)_Y=0$、束の準同型 $a$ について $a_Y=a|_Y$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) \eqref{A:eq:Plocal} の各項で、$j\ge1$ なら $(x\partial_x)^j\partial_y^\beta u=x\cdot\partial_x\bigl((x\partial_x)^{j-1}\partial_y^\beta u\bigr)$ は $x=0$ で消え、$j=0$ なら $(\partial_y^\beta u)|_{x=0}=\partial_y^\beta(u|_{x=0})$。よって $(Ru)|_{x=0}=\sum_\beta a_{0\beta}(0,y)\partial_y^\beta(u|_Y)$。$Y$ の上の任意の滑らかな切断は $X$ の滑らかな切断に延びる（襟で $x$ によらない切断に切り落とし関数を掛ける）。
+(b) $(RSu)|_Y=R_Y((Su)|_Y)=R_YS_Y(u|_Y)$。$(xRu)|_Y=0$。
+\end{proof}
+
+\begin{defn}[指標族]\label{A:def:indfam}
+$P\in\Diffb^m(X;E,F)$、$\lambda\in\C$ について
+\[
+I(P,\lambda):=\bigl(x^{-i\lambda}Px^{i\lambda}\bigr)_Y:\ \Cinf(Y;E_Y)\to\Cinf(Y;F_Y)
+\]
+とおき（補題~\ref{A:lem:Diffb}(c) により $x^{-i\lambda}Px^{i\lambda}\in\Diffb^m$）、$\lambda\mapsto I(P,\lambda)$ を $P$ の\emph{指標族}という。すなわち、$v\in\Cinf(Y;E_Y)$ の滑らかな延長 $\tilde v$ について $I(P,\lambda)v=\bigl(x^{-i\lambda}P(x^{i\lambda}\tilde v)\bigr)|_Y$。
+\end{defn}
+
+\begin{prop}[指標族の性質]\label{A:prop:indfam}
+\tP\ $P\in\Diffb^m(X;E,F)$、$Q\in\Diffb^{m'}(X;G,E)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 境界座標で $P$ が \eqref{A:eq:Plocal} の形なら
+\[
+I(P,\lambda)=\sum_{j+|\beta|\le m}a_{j\beta}(0,y)(i\lambda)^j\partial_y^\beta .
+\]
+とくに $I(P,\lambda)$ は $\lambda$ の $m$ 次以下の多項式で、$\lambda^j$ の係数は $Y$ の上の階数 $m-j$ 以下の微分作用素である。
+\item $I(PQ,\lambda)=I(P,\lambda)I(Q,\lambda)$。束の準同型 $a$ について $I(a,\lambda)=a|_Y$、$R\in\Diffb^m$ について $I(xR,\lambda)=0$。
+\item 境界定義関数を $x'=ax$（$a>0$）に替えたときの指標族 $I'(P,\lambda)$ は、$a_Y:=a|_Y$ として $I'(P,\lambda)=a_Y^{-i\lambda}\,I(P,\lambda)\,a_Y^{i\lambda}$。
+\item 各 $\lambda\in\C$ について、$I(P,\lambda)$ の（$Y$ の上の階数 $m$ の微分作用素としての）主シンボルは、$\eta\in T^*_yY$ を $\mathfrak a^*$ の像と同一視して $\sigma_{I(P,\lambda)}(y,\eta)=\sigb(P)(y,\eta)$。とくに $P$ が b 楕円型なら、すべての $\lambda\in\C$ について $I(P,\lambda)$ は楕円型である。
+\item 実数 $\xi$ と $\eta\in T^*_yY$ について、$I(P,\xi)$ の $(\xi,\eta)$ についての最高次の部分 $\sum_{j+|\beta|=m}a_{j\beta}(0,y)(i\xi)^j(i\eta)^\beta$ は $\sigb(P)(y;\xi\frac{\dd x}x+\eta)$ に等しい。
+\item $X$ に b 密度 $\mu_{\mathrm b}$、$E$、$F$ に Hermite 計量を固定し、$P^*$ をその形式的随伴（基礎4 定義 3.5。内部の $\Cinf_c$ の切断について $(Pu,v)=(u,P^*v)$）とする。このとき $P^*\in\Diffb^m(X;F,E)$ で、$Y$ の上の随伴を $\mu_Y$（補題~\ref{A:lem:muY}）と $E_Y$、$F_Y$ の計量でとって
+\[
+I(P^*,\lambda)=I(P,\bar\lambda)^*\qquad(\lambda\in\C).
+\]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 補題~\ref{A:lem:Diffb}(c) の証明により $x^{-i\lambda}Px^{i\lambda}=\sum a_{j\beta}(x\partial_x+i\lambda)^j\partial_y^\beta=\sum a_{j\beta}\sum_k\binom jk(i\lambda)^{j-k}(x\partial_x)^k\partial_y^\beta$。補題~\ref{A:lem:restr}(a) により制限で残るのは $k=0$ の項で、$a_{j\beta}(0,y)(i\lambda)^j\partial_y^\beta$。
+(b) $x^{-i\lambda}PQx^{i\lambda}=(x^{-i\lambda}Px^{i\lambda})(x^{-i\lambda}Qx^{i\lambda})$ と補題~\ref{A:lem:restr}(b)。$x^{-i\lambda}xRx^{i\lambda}=x(x^{-i\lambda}Rx^{i\lambda})$。
+(c) $(x')^{i\lambda}=a^{i\lambda}x^{i\lambda}$（$a^{i\lambda}:=e^{i\lambda\log a}$ は滑らかで $0$ にならない）なので $(x')^{-i\lambda}P(x')^{i\lambda}=a^{-i\lambda}(x^{-i\lambda}Px^{i\lambda})a^{i\lambda}$。補題~\ref{A:lem:restr}(b) で制限する。
+(d) (a) で $\lambda$ を固定すると、$\partial_y$ について $m$ 次の項は $|\beta|=m$（したがって $j=0$）のもので、その主シンボルは $\sum_{|\beta|=m}a_{0\beta}(0,y)(i\eta)^\beta$。命題~\ref{A:prop:bsymb}(b) で $\xi=0$ とおいたものに等しい。b 楕円型なら $\eta\ne0$ で可逆。
+(e) (a) と命題~\ref{A:prop:bsymb}(b) を比べる。
+(f) 局所的に示せばよい（$Y$ の上の形式的随伴は一意で、局所的に決まる。基礎4 命題 3.6）。境界座標と自明化で $\mu_{\mathrm b}=c\,|\frac{\dd x}x\dd y|$、$E$、$F$ の計量を正定値 Hermite 行列 $H_E$、$H_F$ とする。内部に台をもつ $u$、$v$ について部分積分すると、$|\frac{\dd x}x\dd y|$ と標準内積に関して $(x\partial_x)^\dagger=-x\partial_x$（$\int(x\partial_xu)\bar v\frac{\dd x}x=\int\partial_xu\,\bar v\,\dd x=-\int u\,\overline{x\partial_xv}\frac{\dd x}x$）、$\partial_{y_j}^\dagger=-\partial_{y_j}$ なので、$P^\dagger:=\sum(-1)^{j+|\beta|}\partial_y^\beta(x\partial_x)^ja_{j\beta}^*$（$a^*$ は共役転置）は $\int w^*(Pu)\,|\tfrac{\dd x}x\dd y|=\int(P^\dagger w)^*u\,|\tfrac{\dd x}x\dd y|$ をみたす。$(u,v)_E=\int v^*H_Eu\,c\,|\tfrac{\dd x}x\dd y|$（内積は第 1 成分で線形）と書くと
+\[
+(Pu,v)=\int(cH_Fv)^*Pu\,\Bigl|\frac{\dd x}x\dd y\Bigr|=\int\bigl(P^\dagger(cH_Fv)\bigr)^*u\,\Bigl|\frac{\dd x}x\dd y\Bigr|=\bigl(u,\,c^{-1}H_E^{-1}P^\dagger cH_Fv\bigr)_E
+\]
+である。よって $P^*=c^{-1}H_E^{-1}P^\dagger\,cH_F$ で、補題~\ref{A:lem:Diffb}(b) により $P^*\in\Diffb^m$。(b) と (a) から
+\[
+I(P^*,\lambda)=c_Y^{-1}H_{E,Y}^{-1}\Bigl(\sum(-1)^{j+|\beta|}\partial_y^\beta(i\lambda)^ja_{j\beta}^*(0,y)\Bigr)c_YH_{F,Y}
+\]
+（$c_Y=c(0,\cdot)$ など）。一方 $I(P,\bar\lambda)=\sum a_{j\beta}(0,y)(i\bar\lambda)^j\partial_y^\beta$ の、$|\dd y|$ と標準内積に関する形式的随伴は $\sum(-1)^{|\beta|}\partial_y^\beta\,\overline{(i\bar\lambda)}^ja_{j\beta}^*(0,y)$ で、$\overline{(i\bar\lambda)}^j=(-i\lambda)^j=(-1)^j(i\lambda)^j$。$\mu_Y=c_Y|\dd y|$ と $H_{E,Y}$、$H_{F,Y}$ に関する随伴は、上と同じ計算でこれを $c_Y^{-1}H_{E,Y}^{-1}(\cdot)c_YH_{F,Y}$ で挟んだものなので、両者は一致する。
+\end{proof}
+
+指標族は $x^{i\lambda}$ に $P$ を作用させたときの「主要項」を取り出したものである。これを境界の近くの作用素として実現したものが指標作用素で、そのために襟と束の同一視を使う。
+
+\begin{lem}[襟の上の標準形]\label{A:lem:Pj}
+\tP\ $x$ に合った襟 $[0,1)\times Y$ と、束の同型 $E|_{[0,1)\times Y}\cong\pr^*E_Y$、$F|_{[0,1)\times Y}\cong\pr^*F_Y$ を固定する。$P\in\Diffb^m(X;E,F)$ は襟の上で一意に
+\[
+P=\sum_{j=0}^mP_j(x)\,(x\partial_x)^j,\qquad P_j(x)\in\Diff^{m-j}(Y;E_Y,F_Y)
+\]
+と書ける。$P_j(x)$ は $x\in[0,1)$ について滑らか（$Y$ の局所座標で係数が $(x,y)$ について滑らか）である。
+\end{lem}
+\begin{proof}
+存在：$Y$ の座標近傍 $W_k$ と $E_Y$、$F_Y$ の自明化をとると、$\pr^*$ の自明化は $x$ によらず、$(x,y)$ は境界座標である。そこで \eqref{A:eq:Plocal} の形に書け、$x\partial_x$ と $\partial_y$ は可換なので $P=\sum_j\bigl(\sum_\beta a_{j\beta}\partial_y^\beta\bigr)(x\partial_x)^j$。$W_k$ に従う $Y$ の 1 の分割 $\rho_k(y)$ は $x\partial_x$ と可換なので、$P=\sum_k\rho_kP$ の各項を $W_k$ の上の式で書いて足せばよい。一意性：$v\in\Cinf(Y;E_Y)$ について $P(x^{i\lambda}v)=x^{i\lambda}\sum_jP_j(x)(i\lambda)^jv$ がすべての $\lambda\in\C$ で成り立つので、$\lambda$ の多項式として係数 $P_j(x)v$ が決まる。
+\end{proof}
+
+\begin{defn}[指標作用素]\label{A:def:indop}
+補題~\ref{A:lem:Pj} の状況で、$(0,\infty)_x\times Y$ の上の作用素
+\[
+I(P):=\sum_{j=0}^mP_j(0)\,(x\partial_x)^j
+\]
+を $P$ の\emph{指標作用素}という。$x$ によらない $Y$ の上の作用素 $P_j(0)$ と $x\partial_x$ で書けるので、拡大 $(M_cu)(x,y):=u(cx,y)$（$c>0$）と可換である。
+\end{defn}
+
+\begin{prop}[指標作用素の性質]\label{A:prop:IP}
+\tP\ 補題~\ref{A:lem:Pj} の状況で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $I(P,\lambda)=\sum_jP_j(0)(i\lambda)^j$。$v\in\Cinf(Y;E_Y)$ について $I(P)(x^{i\lambda}v)=x^{i\lambda}I(P,\lambda)v$。とくに $I(P)$ は $I(P,\cdot)$ から決まる。
+\item 襟の上で $P=I(P)+xQ$、$Q\in\Diffb^m([0,1)\times Y;\pr^*E_Y,\pr^*F_Y)$。
+\item $I(PQ)=I(P)I(Q)$。
+\item $u\in\Cinf_c((0,\infty)\times Y;E_Y)$ について $\Mel(I(P)u)(\lambda)=I(P,\lambda)\,\Mel u(\lambda)$（$\Mel$ は $x$ 変数の Mellin 変換で、各 $\lambda$ で $\Cinf(Y)$ の元）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 補題~\ref{A:lem:Pj} の一意性の証明の式で $x=0$ の係数を見る（命題~\ref{A:prop:indfam}(a)）。後半は $x\partial_x(x^{i\lambda}v)=i\lambda x^{i\lambda}v$ から。
+(b) $Y$ の局所座標で $P_j(x)$ の係数 $b(x,y)$ に Hadamard の補題を使うと $b(x,y)-b(0,y)=x\int_0^1\partial_xb(sx,y)\,\dd s$。よって $P_j(x)-P_j(0)=x\tilde P_j(x)$（$\tilde P_j(x)\in\Diff^{m-j}(Y)$、$x$ について滑らか。局所的な式は 1 の分割で貼り合う）で、$Q:=\sum_j\tilde P_j(x)(x\partial_x)^j\in\Diffb^m$。
+(c) 命題~\ref{A:prop:indfam}(b) と (a)：$I(PQ,\lambda)=I(P,\lambda)I(Q,\lambda)$ で、$I(P)I(Q)$ も $x^{i\lambda}v$ に $x^{i\lambda}I(P,\lambda)I(Q,\lambda)v$ を対応させる拡大不変な作用素だから、$\lambda$ の多項式としての係数が一致する。
+(d) 補題~\ref{A:lem:Mellin}(b) により $\Mel((x\partial_x)^ju)=(i\lambda)^j\Mel u$。$P_j(0)$ は $y$ 方向の微分作用素で、$u$ はコンパクトな台をもつ滑らかな関数なので、$x$ についての積分と交換する。
+\end{proof}
+
+$I(P)$ は襟と束の同一視の取り方によるが、以下で使うのは指標族 $I(P,\lambda)$ から決まる量（b スペクトル、許される重み、形式解の次元）であり、それらは命題~\ref{A:prop:indfam}(c) により境界定義関数の取り方によらない（共役で変わるだけ）。(b) は「境界の近くで $P$ は拡大不変な模型 $I(P)$ と、$x$ を一つ余計に含む項の和である」ことを述べている。§4 のパラメトリクスの構成では、$xQ$ が重みを $1$ 上げる（$x^\alpha\Hb^{k+m}\to x^{\alpha+1}\Hb^k$）ことが要になる。% REF B:sec4
+
+\Needspace*{12\baselineskip}
+\subsection{b スペクトルと許される重み}\label{A:ss:specb}
+以下 $P\in\Diffb^m(X;E,F)$ は b 楕円型とする。命題~\ref{A:prop:indfam}(d) により、各 $\lambda$ で $I(P,\lambda)$ は閉多様体 $Y$ の上の楕円型作用素で、$H^m(Y;E_Y)\to L^2(Y;F_Y)$ の Fredholm 作用素である（基礎4 定理 5.13）。
+
+\begin{lem}\label{A:lem:invC}
+\tP\ $B$ を閉多様体 $Y$ の上の階数 $m$ の楕円型作用素とする。$B:H^m(Y;E_Y)\to L^2(Y;F_Y)$ が可逆（有界な逆をもつ全単射）であることと、$B:\Cinf(Y;E_Y)\to\Cinf(Y;F_Y)$ が全単射であることは同値である。このとき形式的随伴 $B^*$ も同じ意味で可逆である。
+\end{lem}
+\begin{proof}
+$H^m\to L^2$ で全単射なら、$\Cinf$ の上で単射。$g\in\Cinf$ について $u:=B^{-1}g\in H^m$ は $Bu$ が滑らかなので滑らか（基礎4 定理 4.15）。よって $\Cinf$ の上で全射。逆に $\Cinf$ の上で全単射とする。$u\in H^m$、$Bu=0$ なら $u$ は滑らか（定理 4.15）なので $u=0$。値域は閉（基礎4 定理 5.13、補題 5.2）で、その直交補空間の元 $g\in L^2$ は $(Bu,g)=0$（$u\in\Cinf$）をみたす弱い解 $B^*g=0$ なので、定理 4.15 により滑らか。$g=Bw$（$w\in\Cinf$）と書けるので $(g,g)=(Bw,g)=0$、$g=0$。よって全射で、有界な逆は開写像定理から。$B^*$：$B^*g=0$（$g\in L^2$）なら $g$ は滑らかで $(g,Bu)=0$（$u\in\Cinf$）、$B$ は $\Cinf$ の上で全射なので $g=0$。$B^*$ の値域の直交補空間は $\Ker B=0$。$B^*$ も楕円型（基礎4 命題 3.6）で値域は閉なので、$B^*$ は全単射。
+\end{proof}
+
+\begin{defn}[b スペクトルと指標根]\label{A:def:specb}
+\[
+\specb(P):=\bigl\{\lambda\in\C:\ I(P,\lambda):H^m(Y;E_Y)\to L^2(Y;F_Y)\text{ が可逆でない}\bigr\}
+\]
+を $P$ の \emph{b スペクトル}、その元を $P$ の\emph{指標根}という（補題~\ref{A:lem:invC} により、$\Cinf(Y)$ の上で全単射でないと言っても同じ）。
+\end{defn}
+
+\begin{prop}[b スペクトルの基本性質]\label{A:prop:specb}
+\tP\ \begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\specb(P)$ は境界定義関数の取り方によらない。
+\item $\specb(P^*)=\overline{\specb(P)}:=\{\bar\lambda:\lambda\in\specb(P)\}$（$P^*$ は命題~\ref{A:prop:indfam}(f) の形式的随伴）。
+\item $\lambda\in\C$、$v\in\Cinf(Y;E_Y)$ について、$I(P)(x^{i\lambda}v)=0\iff I(P,\lambda)v=0$。
+\item $\specb(P)\ne\C$ なら、すべての $\lambda$ で $\ind I(P,\lambda)=0$ で、$\lambda\in\specb(P)\iff\Ker I(P,\lambda)\ne0$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 命題~\ref{A:prop:indfam}(c)：$a_Y^{\pm i\lambda}$ の掛け算は $H^m$、$L^2$ の同型なので、$I'(P,\lambda)$ と $I(P,\lambda)$ は同時に可逆である。
+(b) 命題~\ref{A:prop:indfam}(f) と補題~\ref{A:lem:invC}：$I(P^*,\bar\lambda)=I(P,\lambda)^*$ は、$I(P,\lambda)$ が可逆なら可逆。逆も、$P$ と $P^*$ の役割を替えて（$P^{**}=P$）同じ。
+(c) 命題~\ref{A:prop:IP}(a)。
+(d) $\lambda\mapsto I(P,\lambda)$ は $\lambda$ の多項式で、係数は $H^m\to L^2$ の有界作用素なので、作用素ノルムで連続である。指数の安定性（基礎4 定理 5.8）により $\ind I(P,\lambda)$ は $\lambda\in\C$ について局所定数、$\C$ は連結なので一定。可逆な $\lambda$ があればその値は $0$。指数 $0$ の Fredholm 作用素は、単射なら全射（余核の次元 $=$ 核の次元 $=0$）である。
+\end{proof}
+
+§4 で、$\specb(P)$ が離散で各水平帯に有限個しかないこと（とくに $\specb(P)\ne\C$）を、パラメータつきの楕円評価と解析的 Fredholm 理論で示す。% REF B:sec4
+したがって指標根は、$I(P,\lambda)$ が $0$ でない核をもつ $\lambda$ であり、(c) によりちょうど「$x^{i\lambda}v$ の形の $I(P)$ の解（形式解）がある」$\lambda$ である。
+
+\begin{defn}[許される重み]\label{A:def:allowed}
+$\alpha\in\R$ が $P$ について\emph{許される重み}であるとは、直線 $\Im\lambda=-\alpha$ の上に $P$ の指標根がないこと、すなわち
+\[
+\alpha\notin-\Im\specb(P):=\{-\Im\lambda:\lambda\in\specb(P)\}
+\]
+であることをいう。
+\end{defn}
+
+符号の理由は次のとおりである。補題~\ref{A:lem:xpow} により、指標根 $\lambda$ の形式解 $x^{i\lambda}v$ は、$-\Im\lambda>\alpha$ なら（境界の近くで）$x^\alpha\Lb$ に入り、$-\Im\lambda\le\alpha$ なら入らない。境目 $-\Im\lambda=\alpha$ が許されない重みである。Mellin 変換では（補題~\ref{A:lem:Mellin}(c)）、$x^\alpha\Lb$ は直線 $\Im\lambda=-\alpha$ の上の $L^2$ に対応し、$I(P)$ はその直線の上で $I(P,\lambda)$ の掛け算になる（命題~\ref{A:prop:IP}(d)）。直線の上に指標根がなければ、各点で逆 $I(P,\lambda)^{-1}$ がとれる。これが §4 の模型の逆である。% REF B:sec4
+
+\begin{prop}[双対の重み]\label{A:prop:dualw}
+\tP\ $\alpha$ が $P$ について許される重みであることと、$-\alpha$ が $P^*$ について許される重みであることは同値である。
+\end{prop}
+\begin{proof}
+命題~\ref{A:prop:specb}(b) により、$\lambda\in\specb(P)$ で $\Im\lambda=-\alpha$ となるものがあることと、$\bar\lambda\in\specb(P^*)$ で $\Im\bar\lambda=\alpha=-(-\alpha)$ となるものがあることは同値。
+\end{proof}
+§4 では、$P:x^\alpha\Hb^m\to x^\alpha\Lb$ の余核を、$\Lb$ の対 $x^\alpha\Lb\times x^{-\alpha}\Lb\to\C$ を通して $P^*$ の $x^{-\alpha}\Lb$ の中の核と同定する。命題~\ref{A:prop:dualw} はその重みの対応である。% REF B:sec4
+
+\Needspace*{10\baselineskip}
+\paragraph{例。}主な例の指標根を求める。$\mathcal F$ の次元（形式解の空間の次元）の正確な定義と計算は §5 で行う。% REF C:sec5
+
+\begin{ex}[Dirac 型作用素]\label{A:ex:dirac}
+例~\ref{A:ex:bops}(ii) の $D^+=\sigma(x\partial_x+A)$ では、命題~\ref{A:prop:indfam}(a)(b) により
+\[
+I(D^+,\lambda)=\sigma(i\lambda+A),\qquad I(D^-,\lambda)=(-i\lambda+A)\sigma^{-1}.
+\]
+$\sigma$ は可逆なので、$\lambda\in\specb(D^+)\iff-i\lambda\in\operatorname{spec}A$、すなわち
+\[
+\specb(D^+)=\{i\mu:\mu\in\operatorname{spec}A\},\qquad -\Im\specb(D^+)=-\operatorname{spec}A .
+\]
+指標根はすべて虚軸の上にある。重み $\alpha$ が許されるのは $-\alpha\notin\operatorname{spec}A$ のときで、$\delta:=\min\{|\mu|:\mu\in\operatorname{spec}A\setminus\{0\}\}$ とすると、$0<|\alpha|<\delta$ の重みはすべて許される。重み $0$（ふつうの $\Lb$）が許されるのは $\Ker A=0$ のときだけである。形式解は $A\phi=\mu\phi$ について $x^{i\cdot i\mu}\phi=x^{-\mu}\phi$ で、注意~\ref{A:rem:hatX} の $x=e^{u-1}$ では $e^{-\mu u}$ の定数倍、すなわち指数定理6 命題 2.20 の固有値ごとの解 $e^{-\lambda_ju}\phi_j$ である（表~\ref{A:tab:corr}）。$D^-=(D^+)^*$（$\vol_g$ は b 密度）で、$\specb(D^-)=\{-i\mu\}=\overline{\specb(D^+)}$ は命題~\ref{A:prop:specb}(b) と合う。
+\end{ex}
+
+\begin{ex}[b Laplacian]\label{A:ex:blap}
+例~\ref{A:ex:bops}(i) の $\Delta_g=-(x\partial_x)^2+\Delta_Y$ では $I(\Delta_g,\lambda)=-(i\lambda)^2+\Delta_Y=\lambda^2+\Delta_Y$。$\Delta_Y$ の固有値を $0=\nu_0<\nu_1<\cdots$（$\nu=0$ の固有空間は局所定数関数で、次元は $Y$ の連結成分の数）とすると、$\lambda^2+\nu=0$ から
+\[
+\specb(\Delta_g)=\{\pm i\sqrt{\nu_k}:k\ge0\},\qquad -\Im\specb(\Delta_g)=\{\pm\sqrt{\nu_k}\}.
+\]
+$\lambda=0$ は常に指標根で、重み $0$ は許されない。$0<|\alpha|<\sqrt{\nu_1}$ の重みは許される。$\lambda=0$ では $I(\Delta_g)=-(x\partial_x)^2+\Delta_Y$ の形式解として、局所定数関数 $c$ のほかに $c\log x$ がある（$(x\partial_x)^2\log x=x\partial_x1=0$）。$I(\Delta_g,\lambda)^{-1}$ は定数関数の上で $\lambda^{-2}$ で 2 位の極をもつ。このように指標根では $x^{i\lambda}(\log x)^k$ 型の形式解が現れ、§5 の $\mathcal F(P,\lambda)$ はそれらを数える（ここでは $\dim\mathcal F(\Delta_g,0)=2\dim\Ker\Delta_Y$ になる。§5 で確かめる % REF C:sec5
+）。
+\end{ex}
+
+\begin{ex}[円錐の Laplacian]\label{A:ex:cone}
+例~\ref{A:ex:bops}(iv) の $P:=x^2\Delta_{\mathrm{cone}}=-(x\partial_x)^2-(n-2)x\partial_x+\Delta_Y$ では $I(P,\lambda)=\lambda^2-(n-2)i\lambda+\Delta_Y$。$\Delta_Y$ の固有値 $\nu$ の固有空間の上で $\lambda=i\gamma$ とおくと、$-\gamma^2+(n-2)\gamma+\nu=0$、すなわち
+\[
+\gamma_\pm(\nu)=\frac{(n-2)\pm\sqrt{(n-2)^2+4\nu}}2,\qquad \specb(P)=\{i\gamma_\pm(\nu)\}.
+\]
+形式解は $x^{i\lambda}\phi=x^{-\gamma}\phi$ である。$Y=S^{n-1}$（$n\ge2$）の標準計量では $\nu=k(k+n-2)$（$k=0,1,2,\dots$）で、$\sqrt{(n-2)^2+4k(k+n-2)}=2k+n-2$ から $\gamma_+=k+n-2$、$\gamma_-=-k$。形式解 $x^k\phi_k$ は $k$ 次の調和多項式、$x^{-(k+n-2)}\phi_k$ はその Kelvin 変換である（$n=2$、$k=0$ では $\gamma_\pm=0$ が重なり、形式解は $1$ と $\log x$）。どの重みが「円錐の $L^2$」にあたるかは問~\ref{pr:A_cone} で調べる。
+\end{ex}
+
+\begin{ex}[穴あき円板の $\dbar$ と平坦接続]\label{A:ex:discdbar}
+例~\ref{A:ex:bops}(v) の $P=\bar z\partial_{\bar z}=\frac12(x\partial_x+i\partial_\theta)$ では $I(P,\lambda)=\frac12(i\lambda+i\partial_\theta)$ で、$e^{ik\theta}$（$k\in\Z$）の上で $\frac12(i\lambda-k)$。よって
+\[
+\specb(\bar z\partial_{\bar z})=\{-ik:k\in\Z\},\qquad -\Im\specb=\Z,
+\]
+形式解は $x^{i(-ik)}e^{ik\theta}=x^ke^{ik\theta}=z^k$（$k\in\Z$）、すなわち Laurent 単項式である。$z^k$ が $0$ の近くで $x^\alpha\Lb$ に入るのは $k>\alpha$ のときで、許される重みは $\alpha\notin\Z$。
+
+次に、自明な直線束に平坦な $\U(1)$ 接続 $\nabla=\dd+ia\,\dd\theta$（$a\in\R$。指数定理6 例 1.7 の $L$）を入れる。$\dd\theta=\frac1{2i}\bigl(\frac{\dd z}z-\frac{\dd\bar z}{\bar z}\bigr)$ なので $\nabla$ の $(0,1)$ 部分は $\dbar-\frac a2\frac{\dd\bar z}{\bar z}$ で、枠 $\frac{\dd\bar z}{\bar z}$ について
+\[
+P_a:=\bar z\partial_{\bar z}-\frac a2=\frac12\bigl(x\partial_x+i\partial_\theta-a\bigr)=\frac12\bigl(x\partial_x-A_a\bigr),\qquad A_a:=-i\partial_\theta+a .
+\]
+$A_a$ は指数定理6 例 1.7 の境界作用素そのもので、固有値は $k+a$（$k\in\Z$）。$I(P_a,\lambda)e^{ik\theta}=\frac12(i\lambda-k-a)e^{ik\theta}$ から $\specb(P_a)=\{-i(k+a):k\in\Z\}$、$-\Im\specb(P_a)=a+\Z$、形式解は $x^{k+a}e^{ik\theta}=x^az^k$。とくに重み $0$ が許されるのは $a\notin\Z$ のときである。§7 では、対数的な接続の留数と重みのこの関係を、点つき Riemann 面の上の指数の計算に使う。% REF D:sec7
+\end{ex}
+
+\subsection*{§\ref*{A:sec2} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item b ベクトル場は「境界で $0$ になる」のではなく「境界に接する」ベクトル場である。$\partial_{y_j}$ は b ベクトル場で、境界で消えるのは法線方向の成分だけ（$x\partial_x$）である。b 接束 $\bT X$ は $TX$ と同じ階数をもつ別のベクトル束で、錨写像は境界で同型でない。
+\item b 法ベクトル $(x\partial_x)|_Y$ は境界定義関数によらないが、$\partial_{y_j}$ の境界での類と $\frac{\dd x}x$ の境界での値は境界定義関数によってずれる（\eqref{A:eq:framechange}、\eqref{A:eq:dxx}）。指標族が $a_Y^{i\lambda}$ の共役だけ変わるのはこのためで、指標根と重みの条件は変わらない。
+\item $\Lb$ は「b 密度での $L^2$」で、滑らかな密度での $L^2$ とは $x^{1/2}$ だけずれる：$\Lb=x^{1/2}L^2(X,\mu)$。完全な b 計量の体積は b 密度なので、円柱端の $L^2$ が $\Lb$ である。円錐の $L^2$ はさらに別の重みになる（問~\ref{pr:A_cone}）。
+\item 指標族の定義 $I(P,\lambda)=(x^{-i\lambda}Px^{i\lambda})|_Y$ では $x\partial_x\mapsto i\lambda$、形式解は $x^{i\lambda}$ である。$x^{-i\lambda}$ や $x^{\lambda}$ を使う本では、指標根の位置が $\lambda\mapsto-\lambda$ や $\lambda\mapsto i\lambda$ だけずれる。この巻の重みの条件は $\alpha\notin-\Im\specb(P)$ である。
+\item $I(P,\lambda)$ が楕円型であることは各 $\lambda$ ごとの性質で、$\lambda$ について一様な評価（$|\Re\lambda|$ が大きいとき可逆であること）は b 楕円性のもっと強い帰結である（命題~\ref{A:prop:indfam}(e)、§4）。% REF B:sec4
+\end{itemize}
+
+\subsection*{§\ref*{A:sec2} の問題}
+\begin{probl}{基本}{A_bdf}
+$X=[0,1)_x\times S^1_\theta$（境界は $x=0$）とし、$f\in\Cinf(S^1)$ について $x':=e^{f(\theta)}x$ とおく。境界座標 $(x',\theta')=(x',\theta)$ を使う。
+(a) $x\partial_x=x'\partial_{x'}$、$\partial_\theta\big|_{(x,\theta)}=\partial_\theta\big|_{(x',\theta)}+f'(\theta)\,x'\partial_{x'}$ を示せ。\eqref{A:eq:framechange} と比べよ。
+(b) $\frac{\dd x'}{x'}=\frac{\dd x}x+f'(\theta)\dd\theta$ を確かめ、$t'=-\log x'$ と $t=-\log x$ の関係を書け。
+(c) $P:=x\partial_x+i\partial_\theta$ について、$x$ と $x'$ による指標族 $I(P,\lambda)$、$I'(P,\lambda)$ をそれぞれ (a) の座標で直接計算し、$I'(P,\lambda)=e^{-i\lambda f}I(P,\lambda)e^{i\lambda f}$（命題~\ref{A:prop:indfam}(c)）を確かめよ。$\specb(P)$ が変わらないことも確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{A_cone}
+例~\ref{A:ex:cone} の $P=x^2\Delta_{\mathrm{cone}}$ を、$Y=S^{n-1}$（標準計量、$n\ge2$）の場合に考える。
+(a) 円錐計量 $\dd x^2+x^2g_Y$ の体積は $x^{n-1}\dd x\,\vol_{g_Y}=x^n\cdot\frac{\dd x}x\vol_{g_Y}$ であることから、境界の近くに台をもつ $u$ について $u\in L^2(\text{円錐})\iff u\in x^{-n/2}\Lb$ を示せ。
+(b) 形式解 $x^{k}\phi_k$、$x^{-(k+n-2)}\phi_k$（$\phi_k$ は $S^{n-1}$ の $k$ 次の球面調和関数）のうち、原点の近くで円錐の $L^2$ に入るものをすべて求めよ。（ヒント：補題~\ref{A:lem:xpow}。$n=2$、$k=0$ の $\log x$ も扱うこと）
+(c) 重み $\alpha=-\frac n2$ が $P$ について許される重みであるための必要十分条件は $n\ne2,4$ であることを示せ。$n=2$、$n=4$ で許されなくなる原因の形式解をそれぞれ挙げよ。
+\end{probl}
+
+\begin{probl}{標準}{A_bLap}
+$X=[0,1)_x\times S^1_\theta$ に b 計量 $g=\frac{\dd x^2}{x^2}+(1+x)^2\dd\theta^2$（完全な b 計量ではない）を入れる。
+(a) $g$ の体積が $(1+x)\frac{\dd x}x\dd\theta$ であることと、関数の上の Laplacian が
+\[
+\Delta_g=-\frac1{1+x}\,x\partial_x\bigl((1+x)\,x\partial_x\bigr)-\frac1{(1+x)^2}\partial_\theta^2
+\]
+であることを示せ（$t=-\log x$ で $g=\dd t^2+(1+e^{-t})^2\dd\theta^2$ と書くとよい）。
+(b) $\Delta_g=I(\Delta_g)+xQ$ と書き、$I(\Delta_g)$ と $Q\in\Diffb^2$ を具体的に求めよ。
+(c) $\specb(\Delta_g)$ と $-\Im\specb(\Delta_g)$ を求め、許される重みを答えよ。
+(d) $\Delta_g$ は体積 $(1+x)\frac{\dd x}x\dd\theta$ について形式的に自己随伴である。命題~\ref{A:prop:indfam}(f) の $I(\Delta_g,\lambda)=I(\Delta_g,\bar\lambda)^*$ を直接確かめよ（$\mu_Y$ は何か）。
+\end{probl}
+
+\begin{probl}{標準}{A_dbar}
+例~\ref{A:ex:bops}(v)・例~\ref{A:ex:discdbar} の記号を使う。
+(a) $\partial_z=\frac{e^{-i\theta}}2(\partial_x-\frac ix\partial_\theta)$ を示し、$z\partial_z=\frac12(x\partial_x-i\partial_\theta)$、$\bar z\partial_{\bar z}=\frac12(x\partial_x+i\partial_\theta)$ を導け。
+(b) $\partial_{\bar z}$ そのものは $\Diffb^1$ に入らないことを示せ。$\dbar u=(\bar z\partial_{\bar z}u)\frac{\dd\bar z}{\bar z}$ と、$\frac{\dd\bar z}{\bar z}=\frac{\dd x}x-i\,\dd\theta$ を確かめよ。
+(c) $P_a=\bar z\partial_{\bar z}-\frac a2$ について、指標根、形式解、許される重みを求め、重み $0$ が許される $a$ の条件を答えよ。$a=\frac13$ のとき、$P_a$ の形式解のうち $0$ の近くで $\Lb$（重み $0$）に入るものを、$k$ の範囲で答えよ。
+\end{probl}
