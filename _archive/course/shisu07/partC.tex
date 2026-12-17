@@ -1,0 +1,540 @@
+%==================================================
+% 指数定理 第7巻　担当 C：§5 漸近展開と相対指数定理
+%==================================================
+% 担当 A・B と同じマクロ（\providecommand で重ねる。統合時に pre_shisu07.tex へ集約）
+\providecommand{\Vb}{\mathcal V_{\mathrm b}}
+\providecommand{\Diffb}{\operatorname{Diff}_{\mathrm b}}
+\providecommand{\Mel}{\mathcal M}
+\providecommand{\specb}{\operatorname{spec}_{\mathrm b}}
+\providecommand{\Lb}{L^2_{\mathrm b}}
+\providecommand{\Hb}{H_{\mathrm b}}
+\providecommand{\sigb}{\sigma_{\mathrm b}}
+\providecommand{\Zc}{Z}
+% 担当 C の新しいマクロ
+\providecommand{\cF}{\mathcal F}% 形式解の空間 F(P,λ)
+\providecommand{\Res}{\operatorname{Res}}% 留数
+\providecommand{\pp}{\operatorname{pp}}% Laurent 展開の主要部
+\providecommand{\Hank}{\mathbf H}% Laurent 係数の block Hankel 作用素
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{漸近展開と相対指数定理}\label{C:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 指標根 $\lambda_0$ での\emph{形式解}とは、$x^{i\lambda_0}\sum_k(\log x)^kv_k(y)$ の形の $I(P)$ の解である。形式解の空間 $\cF(P,\lambda_0)$ は、$I(P,\lambda)^{-1}g(\lambda)$（$g$ は正則）の $\lambda_0$ での Laurent 主要部の空間と、留数 $-i\Res_{\lambda_0}\bigl(x^{i\lambda}\,\cdot\,\bigr)$ で同型である。次元は Laurent 係数の Hankel 行列の階数で、極が 1 位なら $\dim\Ker I(P,\lambda_0)$、2 位以上なら $\log x$ を含む解が加わりうる（命題~\ref{C:prop:formal}）。
+\item \emph{漸近展開}（定理~\ref{C:thm:asym}）：$u\in x^\alpha\Hb^j$、$Pu\in x^\beta\Hb^k$ なら、$u$ は $\chi\,x^{i\mu}(\log x)^la(y)$ の有限和と $x^\beta\Hb^{k+m}$ の元の和である。$\beta\le\alpha+1$ なら和は帯 $-\beta<\Im\lambda<-\alpha$ の指標根での形式解そのもので、一般の $\beta$ では、$P=I(P)+xQ$ の $xQ$ が指数を $-i$ ずつずらした項を加える。証明は、Mellin 変換の積分路を指標根を越えて下へ動かし、留数を拾うことである。
+\item \emph{相対指数定理}（定理~\ref{C:thm:relind}）：$\alpha<\beta$ がともに許される重みなら
+\[
+\ind_\alpha P-\ind_\beta P=\sum_{\lambda\in\specb(P),\ -\beta<\Im\lambda<-\alpha}\dim\cF(P,\lambda) .
+\]
+$\beta\le\alpha+1$ のとき $\{u\in x^\alpha\Hb^m:Pu\in x^\beta\Lb\}=x^\beta\Hb^m\oplus\chi\cF$ と分解できることと、コンパクト摂動での指数の不変性から従う。
+\item 例：Dirac 型 $\sigma(x\partial_x+A)$ では $\dim\cF(D^+,i\mu)$ は $A$ の固有値 $\mu$ の重複度で、$\ind_{-\varepsilon}D^+-\ind_\varepsilon D^+=\dim\Ker A$。b Laplacian では $\lambda=0$ に $a+b\log x$ 型の形式解があって $\dim\cF(\Delta,0)=2\dim\Ker\Delta_Y$、$\ind_{-\varepsilon}\Delta=\dim\Ker\Delta_Y$ である（§\ref{C:ss:ex}）。
+\end{enumerate}
+\end{goalbox}
+
+この節では §\ref{A:sec2}〜§\ref{B:sec4} の記号と規約をそのまま使う。$X$ は境界 $Y$ をもつコンパクト多様体、$x$ は境界定義関数、$t=-\log x$、Mellin 変換は $\Mel u(\lambda)=\int_0^\infty x^{-i\lambda}u\frac{\dd x}x$ で、重み $x^\alpha\Lb$ は直線 $\Im\lambda=-\alpha$ に対応し、$x^{i\lambda}(\log x)^kv$ を切り落としたものが $x^\alpha\Lb$ に入るのは $-\Im\lambda>\alpha$ のときである（補題~\ref{A:lem:xpow}）。$P\in\Diffb^m(X;E,F)$（$m\ge1$）は b 楕円型とし、§\ref{B:ss:Hb} の直積型のデータ（襟 $\{x<\frac12\}$ の上の完全な b 計量、$E$、$F$ の直積型の計量と接続、同型 $E|_{[0,1)\times Y}\cong\pr^*E_Y$ など）を固定する。襟の上で
+\[
+P=\sum_{j=0}^mP_j(x)(x\partial_x)^j,\qquad I(P)=\sum_jP_j(0)(x\partial_x)^j,\qquad P=I(P)+xQ
+\]
+と書く（補題~\ref{A:lem:Pj}、命題~\ref{A:prop:IP}(b)。$Q\in\Diffb^m$ は襟の上の作用素）。$I(P,\lambda)$ を簡単に $I(\lambda)$ とも書く。$\mathsf H_E:=L^2(Y;E_Y)$、$\mathsf H_F:=L^2(Y;F_Y)$ とおく。
+
+\paragraph{固定する切り落とし関数。}$\chi\in\Cinf([0,\infty))$ を、$x\le\frac18$ で $1$、$x\ge\frac14$ で $0$ となる関数として、この節を通して固定する。$\chi$ は襟に台をもつ $X$ の上の関数とも、円柱 $\Zc=(0,\infty)_x\times Y$ の上の関数ともみなす。襟の上の切断 $v$ について、$\chi v$ は（襟の外で $0$ とおいて）$X$ の上の切断である。
+
+\paragraph{前の巻と §3・§4 から使うこと。}基礎4 からは、Fredholm 作用素の定義（定義 5.1：核と\emph{代数的な}余核 $H_2/\operatorname{Im}T$ がともに有限次元）、有限次元の場合（例 5.3）、コンパクト摂動での指数の不変性（定理 5.8(b)）、閉多様体の楕円正則性（定理 4.15）を使う。§\ref{B:sec3}・§\ref{B:sec4} からは、Mellin 変換の Plancherel の定理と Paley--Wiener 型の定理（命題~\ref{B:prop:planch}・\ref{B:prop:PW}）、円柱の上の b Sobolev ノルム（命題~\ref{B:prop:Hbcyl}）、指標族の有理型性（定理~\ref{B:thm:specb}）、模型の逆（命題~\ref{B:prop:model}）、b 楕円正則性（命題~\ref{B:prop:reg}）、Fredholm 性と重みについての指数の不変性（定理~\ref{B:thm:fred}、系~\ref{B:cor:const}）を使う。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{形式解の空間}\label{C:ss:formal}
+%--------------------------------------------------
+指標根 $\lambda_0$ で $I(P,\lambda_0)v=0$ なら、$x^{i\lambda_0}v$ は $I(P)$ の解である（命題~\ref{A:prop:specb}(c)）。しかし例~\ref{A:ex:blap} や問~\ref{pr:B_jordan} で見たように、$I(P,\lambda)^{-1}$ が 2 位以上の極をもつところでは、$x^{i\lambda_0}\log x$ を含む解も現れる。まず、$\log x$ の冪を掛けた関数に $I(P)$ がどう作用するかを書いておく。
+
+\begin{lem}[$\log x$ を含む関数への作用]\label{C:lem:Ilog}
+\tP\ $v\in\Cinf(Y;E_Y)$、$\lambda\in\C$、整数 $k\ge0$ について、$(0,\infty)\times Y$ の上で
+\begin{equation}\label{C:eq:Ilog}
+I(P)\bigl(x^{i\lambda}(\log x)^kv\bigr)=x^{i\lambda}\sum_{j=0}^k\binom kj(\log x)^{k-j}(-i)^j\,I^{(j)}(\lambda)v,\qquad I^{(j)}(\lambda):=\partial_\lambda^jI(P,\lambda).
+\end{equation}
+\end{lem}
+\begin{proof}
+$\partial_\lambda x^{i\lambda}=i(\log x)x^{i\lambda}$ なので $x^{i\lambda}(\log x)^k=(-i\partial_\lambda)^kx^{i\lambda}$。命題~\ref{A:prop:IP}(a) の等式 $I(P)(x^{i\lambda}v)=x^{i\lambda}I(P,\lambda)v$ はすべての $\lambda$ で成り立ち、両辺は $(\lambda,x,y)$ について滑らかである。$I(P)$ は $(x,y)$ についての微分作用素で、係数は $\lambda$ によらないので $\partial_\lambda$ と可換である。両辺に $(-i\partial_\lambda)^k$ を施すと、左辺は $I(P)\bigl(x^{i\lambda}(\log x)^kv\bigr)$、右辺は Leibniz の公式により $\sum_j\binom kj\bigl((-i\partial_\lambda)^{k-j}x^{i\lambda}\bigr)(-i)^jI^{(j)}(\lambda)v$ になる。
+\end{proof}
+
+\begin{defn}[形式解の空間]\label{C:def:formal}
+$\lambda_0\in\C$ について
+\[
+\cF(P,\lambda_0):=\Bigl\{\varphi=x^{i\lambda_0}\sum_{k=0}^K(\log x)^kv_k\ :\ K\ge0,\ v_k\in\Cinf(Y;E_Y),\ I(P)\varphi=0\text{ on }(0,\infty)\times Y\Bigr\}
+\]
+とおき、その元を $P$ の $\lambda_0$ での\emph{形式解}という。
+\end{defn}
+\eqref{C:eq:Ilog} で $(\log x)^l$ の係数を比べると（$\log x$ の多項式が恒等的に $0$ なら係数はすべて $0$）、$\varphi\in\cF(P,\lambda_0)$ であることは、各 $l=0,1,\dots,K$ について
+\begin{equation}\label{C:eq:formaleq}
+\sum_{j=0}^{K-l}\binom{l+j}j(-i)^jI^{(j)}(\lambda_0)\,v_{l+j}=0
+\end{equation}
+が成り立つことと同値である。$l=K$ の式は $I(\lambda_0)v_K=0$ なので、$\cF(P,\lambda_0)\ne0$ なら $\lambda_0\in\specb(P)$。逆に $\lambda_0$ が指標根なら $\{x^{i\lambda_0}v:v\in\Ker I(P,\lambda_0)\}\subset\cF(P,\lambda_0)$ で、命題~\ref{A:prop:specb}(d) により左辺は $0$ でない。
+
+形式解を $I(P,\lambda)^{-1}$ の Laurent 展開と結ぶのが、次の「留数をとる写像」である。$\lambda_0$ の近くの有理型関数 $S$ の、$\lambda_0$ での Laurent 展開の主要部を $\pp_{\lambda_0}S$ と書く。主要部とは $R(\lambda)=\sum_{k=1}^Kr_k(\lambda-\lambda_0)^{-k}$ の形の関数のことである。
+
+\begin{defn}[留数の写像]\label{C:def:tau}
+主要部 $R(\lambda)=\sum_{k=1}^Kr_k(\lambda-\lambda_0)^{-k}$（$r_k\in\Cinf(Y;E_Y)$）について
+\[
+\tau_{\lambda_0}[R]:=-i\Res_{\lambda=\lambda_0}\bigl(x^{i\lambda}R(\lambda)\bigr)=-\frac1{2\pi}\oint_{|\lambda-\lambda_0|=\rho}x^{i\lambda}R(\lambda)\,\dd\lambda
+=-x^{i\lambda_0}\sum_{k=1}^K\frac{i^k(\log x)^{k-1}}{(k-1)!}\,r_k
+\]
+とおく（$\rho>0$、積分は反時計回り）。$\lambda_0$ の近くで有理型な $S$ についても $\tau_{\lambda_0}[S]:=\tau_{\lambda_0}[\pp_{\lambda_0}S]$ と書く。
+\end{defn}
+最後の等号は $x^{i\lambda}=x^{i\lambda_0}\sum_{a\ge0}\frac{(i\log x)^a}{a!}(\lambda-\lambda_0)^a$ から出る。符号 $-i$ は、次の補題 (b) で $\Mel(\chi\tau_{\lambda_0}[R])$ の主要部がちょうど $R$ になるように選んである。
+
+\begin{lem}[留数の写像の性質]\label{C:lem:tau}
+\tP\ $\lambda_0\in\C$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\tau_{\lambda_0}$ は、$\Cinf(Y;E_Y)$ 係数の主要部の空間から $\{x^{i\lambda_0}\sum_{k}(\log x)^kv_k:v_k\in\Cinf(Y;E_Y)\}$ への線形同型である。$R$ の位数（$r_K\ne0$ となる $K$）は、$\tau_{\lambda_0}[R]$ の $\log x$ の次数に $1$ を足したものである。
+\item (a) の主要部 $R$ について、$\Im\lambda>\Im\lambda_0$ で
+\[
+\Mel\bigl(\chi\,\tau_{\lambda_0}[R]\bigr)(\lambda)=R(\lambda)+E(\lambda)
+\]
+が成り立つ。ここで $E$ は、$\C$ の上の整関数で、値は有限次元の空間 $\operatorname{span}\{r_k\}$ に入る。各 $K>0$ について、$E$ は帯 $|\Im\lambda|\le K$ で有界で、$\sup_{|\gamma|\le K}\int_\R\|E(\xi-i\gamma)\|^2\dd\xi<\infty$。
+\item $\lambda_0$ の近くの $\Cinf(Y;E_Y)$ 値の有理型関数 $S$ で、Laurent 展開の主要部の係数が $\Cinf(Y;E_Y)$ に入るものについて、$I(P)\tau_{\lambda_0}[S]=\tau_{\lambda_0}[I(P,\cdot)S]$。ここで右辺の $I(P,\lambda)S(\lambda)$ の主要部は、$I(P,\lambda)$ の $\lambda_0$ での Taylor 展開との積で計算する。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 定義の最後の式から $\tau_{\lambda_0}[r(\lambda-\lambda_0)^{-k}]=-\frac{i^k}{(k-1)!}x^{i\lambda_0}(\log x)^{k-1}r$。$k\mapsto k-1$ は主要部の冪と $\log x$ の冪の一対一対応で、係数 $-\frac{i^k}{(k-1)!}$ は $0$ でない。
+
+(b) $R=r(\lambda-\lambda_0)^{-k}$ の場合を示せばよい。$\mathbf 1_{(0,1]}$ を $(0,1]$ の特性関数とする。$x=e^{-t}$ とおくと、$\Im(\lambda-\lambda_0)>0$ で
+\[
+\Mel\bigl(\mathbf 1_{(0,1]}x^{i\lambda_0}(\log x)^{k-1}\bigr)(\lambda)=\int_0^\infty e^{i(\lambda-\lambda_0)t}(-t)^{k-1}\dd t=\frac{(-1)^{k-1}(k-1)!}{(-i(\lambda-\lambda_0))^k}=\frac{(-1)^{k-1}(k-1)!\,i^k}{(\lambda-\lambda_0)^k}
+\]
+（積分は絶対収束する。問~\ref{pr:A_mellin}(b) と同じ計算）。これに $-\frac{i^k}{(k-1)!}r$ を掛けると $-(-1)^{k-1}i^{2k}(\lambda-\lambda_0)^{-k}r=(\lambda-\lambda_0)^{-k}r$。残りは $g:=(\chi-\mathbf 1_{(0,1]})\tau_{\lambda_0}[R]$ の Mellin 変換 $E:=\Mel g$ である。$\chi$ の取り方から $g$ の台は $[\frac18,1]\times Y$ に含まれ、$g$ は有界なので、$E(\lambda)=\int_{1/8}^1x^{-i\lambda}g\frac{\dd x}x$ は整関数で、$\|E(\lambda)\|\le\int_{1/8}^1x^{\Im\lambda}\|g\|\frac{\dd x}x$ から帯で有界。命題~\ref{B:prop:planch}(a) により $\int_\R\|E(\xi-i\gamma)\|^2\dd\xi=2\pi\|x^{-\gamma}g\|^2_{L^2(\frac{\dd x}x;\mathsf H_E)}$ で、これは $|\gamma|\le K$ で一様に有界。
+
+(c) $\tau_{\lambda_0}[S]=-\frac1{2\pi}\oint x^{i\lambda}S(\lambda)\dd\lambda$ で、円周の上では被積分関数は $(\lambda,x,y)$ について滑らかなので、$I(P)$ を積分の中に入れてよい（$S$ を主要部に替えても積分は変わらないので、$S$ は主要部としてよい）。命題~\ref{A:prop:IP}(a) により $I(P)(x^{i\lambda}S(\lambda))=x^{i\lambda}I(P,\lambda)S(\lambda)$ で、$-\frac1{2\pi}\oint x^{i\lambda}I(P,\lambda)S(\lambda)\dd\lambda=\tau_{\lambda_0}[I(P,\cdot)S]$。
+\end{proof}
+
+\begin{prop}[形式解と $I(P,\lambda)^{-1}$ の主要部]\label{C:prop:formal}
+\tP\ $\lambda_0\in\C$ とし、定理~\ref{B:thm:specb}(b) により $\lambda_0$ の近くで
+\[
+I(P,\lambda)^{-1}=\sum_{k=1}^N\frac{A_k}{(\lambda-\lambda_0)^k}+H(\lambda)\qquad(A_N\ne0\text{、または }N=0)
+\]
+と書く（$A_k$ は有限階数で値域は滑らか、$H$ は正則）。$N$ を $\lambda_0$ での $I(P,\cdot)^{-1}$ の\emph{極の位数}という。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\mathcal P(P,\lambda_0):=\{\pp_{\lambda_0}[I(P,\cdot)^{-1}g]:g\text{ は }\mathsf H_F\text{ 値の多項式}\}$ とおくと、$\mathcal P(P,\lambda_0)$ の元の係数は滑らかで、$\tau_{\lambda_0}:\mathcal P(P,\lambda_0)\to\cF(P,\lambda_0)$ は線形同型である。$\lambda_0$ の近くで正則な $\mathsf H_F$ 値の関数 $g$ についても $\pp_{\lambda_0}[I(P,\cdot)^{-1}g]\in\mathcal P(P,\lambda_0)$。
+\item $\dim\cF(P,\lambda_0)$ は、block Hankel 作用素
+\[
+\Hank_{\lambda_0}:\mathsf H_F^N\to\Cinf(Y;E_Y)^N,\qquad(g_0,\dots,g_{N-1})\mapsto\Bigl(\sum_{j=0}^{N-k}A_{k+j}g_j\Bigr)_{k=1,\dots,N}
+\]
+の階数に等しい。とくに有限で、$\cF(P,\lambda_0)\ne0\iff N\ge1\iff\lambda_0\in\specb(P)$。
+\item $\cF(P,\lambda_0)$ の元の $\log x$ の次数は $N-1$ 以下である。$\cF(P,\lambda_0)=\{x^{i\lambda_0}v:v\in\Ker I(P,\lambda_0)\}$ となるのは $N\le1$ のときに限り、そのとき $\dim\cF(P,\lambda_0)=\dim\Ker I(P,\lambda_0)$。
+\item $\dim\cF(P,\lambda_0)$ は、境界定義関数・襟・束の同一視の取り方によらない。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) \emph{第 1 段：係数の滑らかさ。}$g(\lambda)=\sum_{j\ge0}g_j(\lambda-\lambda_0)^j$（$\lambda_0$ の近くで正則、$g_j\in\mathsf H_F$）なら、$I^{-1}g$ の $(\lambda-\lambda_0)^{-k}$（$k\ge1$）の係数は $\sum_{j\ge0}A_{k+j}g_j$（$l>N$ では $A_l:=0$）で、$A_l$ の値域は滑らかなので滑らかである。この係数は $g_0,\dots,g_{N-1}$ だけで決まるので、$g$ をその Taylor 多項式に替えても主要部は変わらない。これで (a) の最後の主張も出る。
+
+\emph{第 2 段：$\tau_{\lambda_0}$ の像は形式解。}$R=\pp_{\lambda_0}[I^{-1}g]$ とすると、$I^{-1}g-R$ は $\lambda_0$ で正則なので、$I(\lambda)R(\lambda)=g(\lambda)-I(\lambda)\bigl(I^{-1}g-R\bigr)(\lambda)$ は $\lambda_0$ で正則（$I(\lambda)$ は $\lambda$ の多項式で係数は $H^m\to L^2$ の有界作用素）。補題~\ref{C:lem:tau}(c) により $I(P)\tau_{\lambda_0}[R]=\tau_{\lambda_0}[IR]=0$。
+
+\emph{第 3 段：単射と全射。}単射は補題~\ref{C:lem:tau}(a) から。$\varphi\in\cF(P,\lambda_0)$ とする。補題~\ref{C:lem:tau}(a) により、係数の滑らかな主要部 $R$ で $\tau_{\lambda_0}[R]=\varphi$ となるものがある。$S:=I(P,\cdot)R$ は $\lambda_0$ の近くで有理型で、補題~\ref{C:lem:tau}(c) により $\tau_{\lambda_0}[S]=I(P)\varphi=0$。$\pp_{\lambda_0}S$ の係数は滑らかなので、補題~\ref{C:lem:tau}(a) の単射性から $\pp_{\lambda_0}S=0$、すなわち $g:=S$ は $\lambda_0$ で正則に延びる。$\lambda_0$ のまわりの小さな穴あき円板では $R=I^{-1}g$ で、$R$ は主要部そのものなので $R=\pp_{\lambda_0}[I^{-1}g]$。第 1 段により $R\in\mathcal P(P,\lambda_0)$。
+
+(b) 第 1 段により、$\mathcal P(P,\lambda_0)$ の元を係数の組 $(r_1,\dots,r_N)$ と同一視すると、$\mathcal P(P,\lambda_0)$ は $\Hank_{\lambda_0}$ の値域である。$A_k$ は有限階数なので値域は有限次元。$N\ge1$ なら $A_Ng_0\ne0$ となる $g_0$ があり、$\Hank_{\lambda_0}(g_0,0,\dots,0)$ の第 $N$ 成分は $A_Ng_0\ne0$。$N=0$ なら $I^{-1}$ は $\lambda_0$ で正則に延び、$I(\lambda)I(\lambda)^{-1}=1$、$I(\lambda)^{-1}I(\lambda)=1$ の極限から $I(\lambda_0)$ は可逆で、$\lambda_0\notin\specb(P)$。逆に $\lambda_0\notin\specb(P)$ なら、可逆な作用素の逆は正則に動くので $N=0$。
+
+(c) $\mathcal P(P,\lambda_0)$ の元の位数は $N$ 以下なので、補題~\ref{C:lem:tau}(a) から前半が出る。$N\le1$ なら形式解は $\log x$ を含まず $\varphi=x^{i\lambda_0}v_0$ で、\eqref{C:eq:formaleq} は $I(\lambda_0)v_0=0$。$N\ge2$ なら、(b) の証明の $g_0$ について $\tau_{\lambda_0}\bigl[\pp_{\lambda_0}(I^{-1}g_0)\bigr]$ は $(\log x)^{N-1}$ の係数 $-\frac{i^N}{(N-1)!}A_Ng_0\ne0$ をもち、$x^{i\lambda_0}\Ker I(\lambda_0)$ に入らない。
+
+(d) 襟・束の同一視を替えても $I(P,\lambda)$ は境界の上の作用素として変わらない（命題~\ref{A:prop:indfam}(a) の係数 $a_{j\beta}(0,y)$ は境界の上の量）ので、(b) により次元も変わらない。境界定義関数を $x'=ax$ に替えると、命題~\ref{A:prop:indfam}(c) により $I'(\lambda)^{-1}=a_Y^{-i\lambda}I(\lambda)^{-1}a_Y^{i\lambda}$。$a_Y^{\pm i\lambda}=e^{\pm i\lambda\log a_Y}$ の掛け算は $\lambda$ について整で可逆である。$R=\pp_{\lambda_0}[I^{-1}g]\in\mathcal P(P,\lambda_0)$ なら、$a_Y^{-i\lambda}R-I'(\lambda)^{-1}(a_Y^{-i\lambda}g)=-a_Y^{-i\lambda}(I^{-1}g-R)$ は $\lambda_0$ で正則なので、$\pp_{\lambda_0}(a_Y^{-i\lambda}R)=\pp_{\lambda_0}[I'^{-1}(a_Y^{-i\lambda}g)]$ で、これは (a) の最後の主張により $\mathcal P'(P,\lambda_0)$ に入る。こうして線形写像 $R\mapsto\pp_{\lambda_0}(a_Y^{-i\lambda}R)$ ができ、$x=a^{-1}x'$ として逆向きの写像 $R'\mapsto\pp_{\lambda_0}(a_Y^{i\lambda}R')$ も同様にできる。$a_Y^{i\lambda}\pp_{\lambda_0}(a_Y^{-i\lambda}R)-R$ は正則なので二つは互いに逆である。よって二つの空間の次元は等しい。
+\end{proof}
+
+$\Hank_{\lambda_0}$ は、$(k,j)$ 成分が $A_{k+j-1}$（$k,j=1,\dots,N$、添字が $N$ を越えれば $0$）の区分行列で、右下が $0$ の三角形をなす。$N=1$ なら $\Hank_{\lambda_0}=A_1$ で $\dim\cF=\rank A_1$。$N=2$ なら
+\[
+\Hank_{\lambda_0}=\begin{pmatrix}A_1&A_2\\A_2&0\end{pmatrix}.
+\]
+$Y$ が点で $I(P,\lambda)$ がスカラーの多項式 $q(\lambda)$ のときは、$\dim\cF(P,\lambda_0)$ は $\lambda_0$ での $q$ の零点の位数に等しい（問~\ref{pr:C_formal}）。一般にも $\dim\cF(P,\lambda_0)$ は「$\lambda_0$ での $I(P,\lambda)$ の零点の重複度」とみなせることが知られている（Gohberg--Sigal の理論\tC）が、この巻では使わない。随伴との関係 $\dim\cF(P^*,\bar\lambda_0)=\dim\cF(P,\lambda_0)$ は問~\ref{pr:C_adj} で示す。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{漸近展開}\label{C:ss:asym}
+%--------------------------------------------------
+展開に現れる項の空間に名前をつける。
+
+\begin{defn}[展開の項の空間]\label{C:def:Ecal}
+$\gamma<\delta$ とし、$G$ は $E$ または $F$ とする。有限個の $\mu\in\C$ と整数 $k\ge0$、$b_{\mu,k}\in\Cinf(Y;G_Y)$ について
+\[
+e=\sum_{\mu}\sum_{k}\chi\,x^{i\mu}(\log x)^kb_{\mu,k},\qquad\gamma<-\Im\mu<\delta
+\]
+の形の切断全体を $\cE(\gamma,\delta;G)$（あるいは $\cE(\gamma,\delta)$）と書く。$b_{\mu,k}\ne0$ となる $\mu$ を $e$ の\emph{指数}という。
+\end{defn}
+
+$X$ の上の切断とみても、$\Zc$ の上の切断とみてもよい。$\cE(\gamma,\delta)$ の元が b Sobolev 空間に入ることを確かめるために、次の簡単な補題を用意する。
+
+\begin{lem}[円柱の上の滑らかな切断]\label{C:lem:smooth}
+\tP\ $\Zc=\R_t\times Y$ の上の滑らかな切断 $g$ が、ある $t_0$ について $t<t_0$ で $0$ で、整数 $k\ge0$ について $\int_\R\|\partial_t^a(\nabla^{E_Y})^bg(t)\|^2_{\mathsf H}\dd t<\infty$（$a+b\le k$）をみたすなら、$g\in\Hb^k(\Zc)$ で、$\|g\|^2_{\Hb^k(\Zc)}$ は命題~\ref{B:prop:Hbcyl}(a) の右辺に等しい。とくに、$c<0$ と整数 $K\ge0$ について、すべての $a,b$ で $\|\partial_t^a(\nabla^{E_Y})^bg(t)\|_{L^\infty(Y)}\le C_{a,b}(1+|t|)^Ke^{ct}$ なら、すべての $k$ で $g\in\Hb^k(\Zc)$。
+\end{lem}
+\begin{proof}
+$\phi\in\Cinf_c(\R)$ を $[-1,1]$ で $1$ となる関数とし、$g_n:=\phi(t/n)g\in\Cinf_c(\Zc)$ とおく。$\partial_t^a(\phi(t/n)g)=\sum_{a'\le a}\binom a{a'}n^{-(a-a')}\phi^{(a-a')}(t/n)\partial_t^{a'}g$ なので、命題~\ref{B:prop:Hbcyl}(a) の式と優収束定理により $(g_n)$ は $\Hb^k(\Zc)$ の Cauchy 列で、$\Lb$ の極限は $g$ である。§\ref{B:ss:Hb} で見たように $\Hb^k$ は $\Lb$ に単射に入るので、$g\in\Hb^k(\Zc)$ で、ノルムの等式も極限で成り立つ。最後の主張は、$e^{2ct}(1+|t|)^{2K}$ が $[t_0,\infty)$ で可積分であることから。
+\end{proof}
+
+$x^{-\gamma}=e^{\gamma t}$ を掛けて補題~\ref{C:lem:smooth} を使うと、次がわかる。
+
+\begin{cor}\label{C:cor:Ecal}
+\tP\ $\gamma<\delta$ なら $\cE(\gamma,\delta)\subset x^\gamma\Hb^\infty(\Zc)$。命題~\ref{B:prop:Hbbasic}(d) により $\cE(\gamma,\delta)\subset x^\gamma\Hb^\infty(X)$ でもある。また、襟の内部 $\{\frac18\le x\le\frac14\}$ に台をもつ滑らかな切断は、すべての $\delta$ について $x^\delta\Hb^\infty$ に入る。
+\end{cor}
+\begin{proof}
+$g:=x^{-\gamma}\chi x^{i\mu}(\log x)^kb=e^{\gamma t}\chi(e^{-t})e^{-i\mu t}(-t)^kb$（$\gamma<-\Im\mu$）は $t<\log4$ で $0$ で、$|e^{\gamma t}e^{-i\mu t}|=e^{(\gamma+\Im\mu)t}$、$c:=\gamma+\Im\mu<0$。$\partial_t$ で微分しても同じ形の項（$\chi(e^{-t})$ の微分はコンパクトな台をもつ）の和で、$(\nabla^{E_Y})^b$ は $b_{\mu,k}$ だけに掛かる。補題~\ref{C:lem:smooth} を使う。後半も同じ。
+\end{proof}
+
+展開の係数の一意性は、次の補題による。
+
+\begin{lem}[展開の項の一次独立性]\label{C:lem:indep}
+\tP\ 相異なる $\mu_1,\dots,\mu_J\in\C$、$b_{jk}\in\mathsf H_E$（$1\le j\le J$、$0\le k\le K$）について、$\Zc$ の上の
+\[
+s:=\sum_{j,k}\chi\,x^{i\mu_j}(\log x)^kb_{jk}
+\]
+が $x^\gamma\Lb(\Zc)$ に入るなら、$-\Im\mu_j\le\gamma$ をみたす $j$ について $b_{jk}=0$（すべての $k$）である。
+\end{lem}
+\begin{proof}
+結論が成り立たないとし、$c:=\min\{-\Im\mu_j:\text{ある }k\text{ で }b_{jk}\ne0\}\le\gamma$ とおく。$J_0:=\{j:-\Im\mu_j=c\}$ のうち $b_{jk}\ne0$ となる $(j,k)$ の $k$ の最大値を $K_0$ とし、$\xi_j:=\Re\mu_j$、$b_j:=b_{jK_0}$（$j\in J_0$）とおく。$j\in J_0$ の $\xi_j$ は相異なる。$t=-\log x\ge\log8$（$\chi=1$）では
+\[
+(-t)^{-K_0}e^{ct}s=\sum_{j\in J_0}e^{-i\xi_jt}b_j+\varepsilon(t),\qquad\|\varepsilon(t)\|\to0\ (t\to\infty)
+\]
+である。実際、$j\in J_0$、$k<K_0$ の項は $t^{k-K_0}$、$-\Im\mu_j>c$ の項は $e^{(c+\Im\mu_j)t}t^{k-K_0}$ の大きさで $0$ に近づく（$b_{jk}=0$ の項はない）。$h(t):=\sum_{j\in J_0}e^{-i\xi_jt}b_j$、$S:=\sum_{j\in J_0}\|b_j\|^2>0$ とおくと
+\[
+\|h(t)\|^2=S+\sum_{j\ne j'}e^{-i(\xi_j-\xi_{j'})t}(b_j,b_{j'}),\qquad\int_T^{T+L}\|h\|^2\dd t\ge LS-C_1,\quad C_1:=\sum_{j\ne j'}\frac{2\|b_j\|\|b_{j'}\|}{|\xi_j-\xi_{j'}|}
+\]
+（$T$ によらない）。$L:=2C_1/S+1$ とすると、右辺は $LS/2$ 以上。$\|h+\varepsilon\|^2\ge\frac12\|h\|^2-\|\varepsilon\|^2$ なので、$T$ が十分大きければ
+\[
+\int_T^{T+L}e^{2ct}\|s(t)\|^2\dd t\ge T^{2K_0}\int_T^{T+L}\Bigl(\frac12\|h\|^2-\|\varepsilon\|^2\Bigr)\dd t\ge T^{2K_0}\Bigl(\frac{LS}4-L\sup_{t\ge T}\|\varepsilon(t)\|^2\Bigr)\ge\frac{LS}8 .
+\]
+$T,T+L,T+2L,\dots$ で足すと $\int e^{2ct}\|s\|^2\dd t=\infty$、すなわち $s\notin x^c\Lb(\Zc)$。一方 $c\le\gamma$ で $s$ の台は $x\le\frac14$ にあるので、$x^{-c}\le x^{-\gamma}$ から $s\in x^c\Lb(\Zc)$ となり、矛盾。
+\end{proof}
+
+とくに、$\cE(\gamma,\delta)$ の元の表示（$\mu$ ごとに $\log x$ の多項式にまとめたもの）は一意で、$\cE(\gamma,\delta)\cap x^\delta\Lb=0$ である。
+
+次に、$P$ と $I(P)$ の差 $xQ$ が展開の項に何をするかを見る。
+
+\begin{lem}[$xQ$ による指数のずれ]\label{C:lem:xQ}
+\tP\ $\gamma<\delta$、$e\in\cE(\gamma,\delta;E)$ とし、$e$ の指数の集合を $M$ とする。$\delta'\in\R$ が $\{-\Im\mu+l:\mu\in M,\ l=1,2,\dots\}$ に入らないなら
+\[
+xQe\in\cE(\gamma+1,\delta';F)+x^{\delta'}\Hb^\infty(\Zc;F_Y),
+\]
+で、右辺の第 1 項の指数は $\{\mu-il:\mu\in M,\ l\ge1\}$ に入る（$\delta'\le\gamma+1$ なら第 1 項は $0$ とする）。
+\end{lem}
+\begin{proof}
+$Q=\sum_jQ_j(x)(x\partial_x)^j$（$Q_j(x)$ は $Y$ の上の微分作用素で、係数は $x\in[0,1)$ について滑らか。命題~\ref{A:prop:IP}(b) の証明）と書ける。$(x\partial_x)^j\bigl(\chi x^{i\mu}(\log x)^kb\bigr)$ は、$\chi x^{i\mu}(\log x)^{k'}b$（$k'\le k$）の定数倍の和と、$\{\frac18\le x\le\frac14\}$ に台をもつ滑らかな切断の和である。後者に $xQ_j(x)$ を掛けたものは系~\ref{C:cor:Ecal} によりすべての重みの $x^{\delta'}\Hb^\infty$ に入る。前者について、整数 $L$ を $-\Im\mu+L+1>\delta'$（$\mu\in M$）となるようにとり、Taylor の公式で
+\[
+Q_j(x)=\sum_{l=0}^{L-1}x^lQ_{j,l}+x^LR_{j,L}(x)
+\]
+と書く（$Q_{j,l}$ は $Y$ の上の微分作用素、$R_{j,L}(x)$ は係数が $x$ について滑らかな微分作用素）。$x\cdot x^lQ_{j,l}\bigl(\chi x^{i\mu}(\log x)^{k'}b\bigr)=\chi x^{i(\mu-i(l+1))}(\log x)^{k'}Q_{j,l}b$ の指数 $\mu-i(l+1)$ は $-\Im(\mu-i(l+1))=-\Im\mu+l+1>\gamma+1$ をみたす。$-\Im\mu+l+1<\delta'$ ならこれは $\cE(\gamma+1,\delta')$ の項、$-\Im\mu+l+1>\delta'$ なら系~\ref{C:cor:Ecal}（$\gamma$ を $\delta'$ として）により $x^{\delta'}\Hb^\infty$ の元である（等号は仮定により起きない）。残り $x^{L+1}\chi x^{i\mu}(\log x)^{k'}R_{j,L}(x)b$ に $x^{-\delta'}$ を掛けたものは、$t$ で何回微分しても $C(1+t)^{k'}e^{(\delta'+\Im\mu-L-1)t}$ で抑えられ、指数は負なので、補題~\ref{C:lem:smooth} により $x^{\delta'}\Hb^\infty$ に入る。
+\end{proof}
+
+この節の中心は、模型 $I(P)$ についての次の補題である。積分路を直線 $\Im\lambda=-\gamma$ から $\Im\lambda=-\delta$ へ下ろし、その間の極で留数を拾う（図~\ref{C:fig:contour}）。
+
+\begin{lem}[模型の上の一段の展開]\label{C:lem:model}
+\tP\ $\gamma<\delta$ とし、$\delta$ は $P$ について許される重みとする。整数 $k\ge0$ について、$u\in x^\gamma\Hb^{k+m}(\Zc;E_Y)$ の台が $\{x\le\frac14\}$ に含まれ、
+\[
+I(P)u=e+f',\qquad e\in\cE(\gamma,\delta;F),\quad f'\in x^\delta\Hb^k(\Zc;F_Y)
+\]
+で、$f'$ の台も $\{x\le\frac14\}$ に含まれるとする。$e$ の指数の集合を $M$ とする。このとき
+\[
+u=e_u+w,\qquad e_u\in\cE(\gamma,\delta;E),\quad w\in x^\delta\Hb^{k+m}(\Zc;E_Y)
+\]
+と書け、$e_u$ の指数は $\specb(P)\cup M$ に入る。さらに、$\lambda_0\in\specb(P)\setminus M$ を指数とする $e_u$ の項をまとめたものは、ある $\varphi\in\cF(P,\lambda_0)$ について $\chi\varphi$ の形である。
+\end{lem}
+\begin{proof}
+\emph{第 0 段：出発の直線をずらす。}$\specb(P)$ は帯 $\{-\delta\le\Im\lambda\le-\gamma+1\}$ の中に有限個しかなく（定理~\ref{B:thm:specb}(c)）、$M$ は有限なので、$\gamma'<\gamma$ を、$[\gamma',\gamma]$ が $-\Im(\specb(P)\cup M)$ と交わらないようにとれる。台が $\{x\le\frac14\}$ にあるので $u\in x^{\gamma'}\Hb^{k+m}(\Zc)$、$e\in\cE(\gamma',\delta)$ で、$\gamma'$ について結論を示せば、$e_u$ の指数 $\lambda$ は $\gamma'<-\Im\lambda<\delta$ と $-\Im\lambda\notin[\gamma',\gamma]$ から $\gamma<-\Im\lambda$ をみたし、$e_u\in\cE(\gamma,\delta)$ となる。よって、はじめから直線 $\Im\lambda=-\gamma$ の上に $\specb(P)\cup M$ の点はないとしてよい。
+
+$\mathcal U_\gamma:=\{\Im\lambda>-\gamma\}$、帯 $S:=\{-\delta<\Im\lambda<-\gamma\}$、$f:=I(P)u=e+f'$ とおき、$\Lambda:=(\specb(P)\cup M)\cap S$（有限集合）とする。
+
+\emph{第 1 段：$\Mel u=I^{-1}\Mel f$ を下へ延ばす。}命題~\ref{B:prop:PW}(a) により、$\Mel u$ は $\mathcal U_\gamma$ で、$\Mel f'$ は $\mathcal U_\delta$ で正則である。補題~\ref{C:lem:tau}(a)(b) により $e=\sum_{\mu\in M}\chi\tau_\mu[R_\mu]$（$R_\mu$ は係数の滑らかな主要部）と書け、$\Mel e=\sum_\mu R_\mu+E_e$（$E_e$ は整関数）なので、$\Mel e$ は $\C$ の上の有理型関数に延び、極は $M$ に含まれる。$\gamma''\le\gamma$ について $u\in x^{\gamma''}\Hb^{k+m}(\Zc)$ なので、命題~\ref{B:prop:Hbcyl}(c) により直線 $\Im\lambda=-\gamma''$ の上のほとんどすべての $\lambda$ で $\Mel f(\lambda)=I(\lambda)\Mel u(\lambda)$。$v\in\Cinf(Y;F_Y)$ について、$(\Mel f(\lambda),v)$ と $(\Mel u(\lambda),I(\lambda)^*v)$ はともに $\mathcal U_\gamma$ で正則（$I(\lambda)^*v=I(P^*,\bar\lambda)v$ は $\bar\lambda$ の多項式で、内積の第 2 成分は共役線形）なので、これらは $\mathcal U_\gamma$ 全体で等しい。すなわち $\Mel u(\lambda)$ は $I(\lambda)\Mel u(\lambda)=\Mel f(\lambda)$ の弱い解である。$\lambda\notin\specb(P)$ なら、$\Mel u(\lambda)-I(\lambda)^{-1}\Mel f(\lambda)$ は $I(\lambda)$ の弱い意味の核の元で、基礎4 定理 4.15 により滑らかなので $0$。よって
+\[
+G(\lambda):=I(\lambda)^{-1}\bigl(\Mel e(\lambda)+\Mel f'(\lambda)\bigr)
+\]
+は $\mathcal U_\delta$ の上の有理型関数で、$\mathcal U_\gamma$ では $\Mel u$ に等しく、$\overline S\cap\mathcal U_\delta$ の中の極は $\Lambda$ に含まれる。
+
+\emph{第 2 段：主要部の係数は滑らか。}$\lambda_0\in\Lambda$ の近くで $\Mel e+\Mel f'=\sum_kr_k(\lambda-\lambda_0)^{-k}+g(\lambda)$（$r_k$ は滑らか、$g$ は正則）と書き、$I^{-1}=\sum_kA_k(\lambda-\lambda_0)^{-k}+H(\lambda)$ とする。$A_k$ の値域は滑らかである。$H$ の Taylor 係数は、$\lambda_0$ のまわりの小さな円周 $C$ について
+\[
+H_l=\frac1{2\pi i}\oint_CI(\lambda)^{-1}(\lambda-\lambda_0)^{-l-1}\dd\lambda
+\]
+（主要部の項は $(\lambda-\lambda_0)^{-k-l-1}$、$k+l+1\ge2$ を積分して $0$）で、定理~\ref{B:thm:specb}(b) により $I(\lambda)^{-1}$ は $C$ の上で一様に $\mathcal B(H^s,H^{s+m})$ に入る（各 $s$）ので、$H_l$ は滑らかな切断を滑らかな切断に移す。$\pp_{\lambda_0}G$ の係数は、$A_k$ の像と $H_lr_{k'}$ の有限和なので滑らかである。
+
+\emph{第 3 段：留数を引く。}
+\[
+e_u:=\sum_{\lambda_0\in\Lambda}\chi\,\tau_{\lambda_0}[G]\in\cE(\gamma,\delta;E),\qquad w:=u-e_u
+\]
+とおく。$e_u$ の指数は $\Lambda$ に入る。系~\ref{C:cor:Ecal} により $w\in x^\gamma\Hb^{k+m}(\Zc)$ で、台は $\{x\le\frac14\}$ にある。補題~\ref{C:lem:tau}(b) により、$\mathcal U_\gamma$ で $\Mel e_u=\sum_{\lambda_0}\pp_{\lambda_0}G+E_u$（$E_u$ は整関数）なので
+\[
+W:=\Mel w=G-\sum_{\lambda_0\in\Lambda}\pp_{\lambda_0}G-E_u
+\]
+は $\mathcal U_\delta$ の上の正則関数に延びる（$G$ の $\overline S\cap\mathcal U_\delta$ の中の極は $\Lambda$ にあり、そこで主要部を引いた）。
+
+\emph{第 4 段：$w\in x^\delta\Lb$。}命題~\ref{B:prop:PW}(b) を $\alpha=\delta$ として $W$ に使うため、$\sup_{\gamma''<\delta}\int_\R\|W(\xi-i\gamma'')\|^2\dd\xi<\infty$ を示す。$\gamma''\le\gamma$ では、命題~\ref{B:prop:PW}(a) と Plancherel から積分は $2\pi\|w\|^2_{x^\gamma\Lb}$ 以下。$\gamma\le\gamma''<\delta$ とする。$\delta$ は許されるので、$\eta>0$ を、帯 $\{|\Im\lambda+\delta|\le\eta\}$ が $\specb(P)\cup M$ と交わらず、$\Lambda$ の点が $\Im\lambda>-\delta+\eta$ をみたすようにとる。$K:=|\gamma|+|\delta|+1$ として定理~\ref{B:thm:specb}(a)（$s=0$）の $R$ をとり、$R$ を大きくして $|\Re\lambda_0|<R-1$（$\lambda_0\in\Lambda\cup M$）としておく。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $|\Re\lambda|\ge R$ では $\|I(\lambda)^{-1}\|_{\mathcal B(L^2)}\le C$ なので $\|W\|\le C(\|\Mel e\|+\|\Mel f'\|)+\sum\|\pp_{\lambda_0}G\|+\|E_u\|$。$\Mel e=\sum R_\mu+E_e$ と $\pp_{\lambda_0}G$ は $|\lambda-\lambda_0|^{-1}$ の冪の有限和で抑えられ、$|\Re\lambda|\ge R$ で二乗可積分（$\gamma''$ について一様）。$E_e$、$E_u$ は補題~\ref{C:lem:tau}(b)、$\Mel f'$ は命題~\ref{B:prop:PW}(a)（$\int\|\Mel f'(\xi-i\gamma'')\|^2\dd\xi\le2\pi\|f'\|^2_{x^\delta\Lb}$）で一様に抑えられる。
+\item 長方形 $\{|\Re\lambda|\le R,\ -\delta+\eta\le\Im\lambda\le-\gamma\}$ はコンパクトで、$W$ はその近くで正則なので有界。
+\item 長方形 $\{|\Re\lambda|\le R,\ -\delta<\Im\lambda<-\delta+\eta\}$ の閉包は $\specb(P)\cup M\cup\Lambda$ から離れたコンパクト集合なので、定理~\ref{B:thm:specb}(b) により $\|I(\lambda)^{-1}\|$ は有界、$\Mel e$、$\pp_{\lambda_0}G$、$E_u$ も有界で、$\Mel f'$ は上と同じく一様に抑えられる。
+\end{itemize}
+よって命題~\ref{B:prop:PW}(b) により、$x>1$ で $0$ となる $\tilde w\in x^\delta\Lb(\Zc)$ で $\Mel\tilde w=W$（$\mathcal U_\delta$ の上）となるものがある。$\gamma''<\gamma$ を一つとると、$w$ と $\tilde w$ はともに $x^{\gamma''}\Lb$ に入り（命題~\ref{B:prop:PW}(a)）、直線 $\Im\lambda=-\gamma''$ の上の Mellin 変換が一致するので、命題~\ref{B:prop:planch}(a) の単射性から $w=\tilde w\in x^\delta\Lb(\Zc)$。
+
+\emph{第 5 段：$w\in x^\delta\Hb^{k+m}$。}$h:=I(P)w$ を計算する。$I(P)e_u=\sum_{\lambda_0}\bigl(\chi I(P)\tau_{\lambda_0}[G]+[I(P),\chi]\tau_{\lambda_0}[G]\bigr)$ で、補題~\ref{C:lem:tau}(c) と第 1 段により $I(P)\tau_{\lambda_0}[G]=\tau_{\lambda_0}[IG]=\tau_{\lambda_0}[\Mel e+\Mel f']=\tau_{\lambda_0}[\Mel e]$（$\Mel f'$ は $\lambda_0$ で正則）。$\Mel e$ の主要部は $\mu\in M$ で $R_\mu$、それ以外の点で $0$ で、$M\subset\Lambda$ なので $\sum_{\lambda_0\in\Lambda}\chi\tau_{\lambda_0}[\Mel e]=\sum_\mu\chi\tau_\mu[R_\mu]=e$。よって
+\[
+h=I(P)u-I(P)e_u=f'-\sum_{\lambda_0\in\Lambda}[I(P),\chi]\,\tau_{\lambda_0}[G]\in x^\delta\Hb^k(\Zc)
+\]
+（$[I(P),\chi]$ の係数は $\{\frac18\le x\le\frac14\}$ に台をもつので、第 2 項は系~\ref{C:cor:Ecal} の後半による）。第 1 段と同じく、$\mathcal U_\gamma$ では $\Mel h=I\,\Mel w$（$w\in x^\gamma\Hb^{k+m}$）で、両辺を $v\in\Cinf$ と組んだものは $\mathcal U_\delta$ で正則なので、一致の定理と第 1 段の議論により $\mathcal U_\delta\setminus\specb(P)$ で $W=I^{-1}\Mel h$。$\gamma''\uparrow\delta$ とすると、命題~\ref{B:prop:PW}(a) により $W(\cdot-i\gamma'')\to\Mel_\delta w$、$\Mel h(\cdot-i\gamma'')\to\Mel_\delta h$ は $L^2(\R;\mathsf H)$ で収束するので、部分列でほとんどいたるところ収束する。直線 $\Im\lambda=-\delta$ の近くでは $I(\lambda)^{-1}$ は作用素ノルムで連続で一様に有界（上の三つの場合分けと同じ）なので、直線の上のほとんどすべての $\lambda$ で $\Mel_\delta w(\lambda)=I(\lambda)^{-1}\Mel_\delta h(\lambda)$。命題~\ref{B:prop:model} の証明の第 1 段（直線の上の一様な評価 $\|I(\lambda)^{-1}g\|_{k+m,\Re\lambda}\le C\|g\|_{k,\Re\lambda}$）と \eqref{B:eq:Mnorm} により
+\[
+\frac1{2\pi}\int_{\Im\lambda=-\delta}\|\Mel_\delta w(\lambda)\|^2_{k+m,\Re\lambda}|\dd\lambda|\le\frac{C^2}{2\pi}\int_{\Im\lambda=-\delta}\|\Mel_\delta h(\lambda)\|^2_{k,\Re\lambda}|\dd\lambda|<\infty .
+\]
+命題~\ref{B:prop:Hbcyl}(b) の後半により $w\in x^\delta\Hb^{k+m}(\Zc)$。
+
+\emph{第 6 段：形式解。}$\lambda_0\in\Lambda\setminus M$ なら $\Mel e+\Mel f'$ は $\lambda_0$ で正則なので、命題~\ref{C:prop:formal}(a) により $\pp_{\lambda_0}G\in\mathcal P(P,\lambda_0)$、$\tau_{\lambda_0}[G]\in\cF(P,\lambda_0)$。$\lambda_0\notin\specb(P)\cup M$ では $G$ は正則で項はない。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+\fill[gray!12] (-4.4,-1.6) rectangle (4.4,1.0);
+\draw[-{Stealth[length=2mm]}] (-4.6,1.9) -- (4.8,1.9) node[right]{\small$\Re\lambda$};
+\draw[very thick,blue!70!black,-{Stealth[length=2.2mm]}] (-4.4,1.0) -- (4.4,1.0);
+\node[blue!70!black,right] at (4.4,1.0) {\small$\Im\lambda=-\gamma$};
+\draw[very thick,red!70!black,-{Stealth[length=2.2mm]}] (-4.4,-1.6) -- (4.4,-1.6);
+\node[red!70!black,right] at (4.4,-1.6) {\small$\Im\lambda=-\delta$};
+\foreach \p in {(-0.8,0.3),(0.9,-0.4),(0.2,-1.0)}{\fill[red!70!black] \p circle (2.4pt); \draw[red!70!black] \p circle (6pt);}
+\fill[orange!80!black] (-2.0,-0.7) circle (2.4pt);\draw[orange!80!black] (-2.0,-0.7) circle (6pt);
+\foreach \p in {(1.7,1.55),(-2.6,-2.2),(2.9,-2.5)}{\fill[red!70!black] \p circle (2.4pt);}
+\draw[-{Stealth[length=2mm]},thick,gray!60!black] (-3.4,0.8) -- (-3.4,-1.4);
+\draw[-{Stealth[length=2mm]},thick,gray!60!black] (3.4,0.8) -- (3.4,-1.4);
+\node[anchor=west,font=\small] at (-1.6,0.7) {$\mathcal U_\gamma$ では $\Mel u$ は正則};
+\node[anchor=west,font=\small] at (-1.2,-2.15) {留数 $\to$ $\chi\tau_{\lambda_0}[G]$};
+\draw[dashed,gray] (0,-2.8) -- (0,2.2) node[above]{\small$\Im\lambda$};
+\end{tikzpicture}
+\caption{補題~\ref{C:lem:model} の積分路の移動。$\Mel u=I(P,\lambda)^{-1}\Mel(I(P)u)$ を直線 $\Im\lambda=-\gamma$（青）から $\Im\lambda=-\delta$（赤）まで下ろす。帯（灰色）の中の指標根（赤い点）と $e$ の指数（橙の点）で留数を拾うと、その分が展開の項 $\chi\tau_{\lambda_0}[G]$ になり、残り $w$ の Mellin 変換は下の直線まで正則に延びて $w\in x^\delta\Hb^{k+m}$ となる。帯の外の指標根は関係しない。}
+\label{C:fig:contour}
+\end{figure}
+
+いよいよ漸近展開の定理を述べる。$\alpha\in\R$ について
+\[
+\Sigma_\alpha(P):=\{\lambda-il:\lambda\in\specb(P),\ -\Im\lambda>\alpha,\ l=0,1,2,\dots\}
+\]
+とおく。$-\Im(\lambda-il)=-\Im\lambda+l$ で、$\specb(P)$ は各水平帯に有限個しかないので、各 $\beta$ について $\{\mu\in\Sigma_\alpha(P):-\Im\mu<\beta\}$ は有限集合である。
+
+\begin{thm}[漸近展開]\label{C:thm:asym}
+\tP\ $P$ を b 楕円型、$\alpha<\beta$、$k\ge0$ と $j\le k+m$ を整数とし、$u\in x^\alpha\Hb^j(X;E)$、$Pu\in x^\beta\Hb^k(X;F)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\beta\le\alpha+1$ で、$\beta$ が許される重みなら、ただ一通りの $\varphi_\lambda\in\cF(P,\lambda)$ によって
+\[
+u=\chi\sum_{\lambda\in\specb(P),\ -\beta<\Im\lambda<-\alpha}\varphi_\lambda+w,\qquad w\in x^\beta\Hb^{k+m}(X;E)
+\]
+と書ける（和は有限）。
+\item $\beta\notin-\Im\Sigma_\alpha(P)$ なら（$\beta-\alpha$ は大きくてよい）
+\[
+u=e+w,\qquad e\in\cE(\alpha,\beta;E),\quad w\in x^\beta\Hb^{k+m}(X;E)
+\]
+と書け、$e$ の指数は $\Sigma_\alpha(P)$ に入り、$e$（とその係数）は $u$ からただ一通りに決まる。さらに、$-\Im\lambda<\alpha+1$ をみたす指数 $\lambda$（これは指標根である）の項をまとめたものは、ある $\varphi_\lambda\in\cF(P,\lambda)$ について $\chi\varphi_\lambda$ の形である。
+\end{enumerate}
+\end{thm}
+$-\Im\Sigma_\alpha(P)\cap(\alpha,\beta]$ は有限集合なので、どの $\beta$ についても、$\beta$ を少し下げれば (b) が使える。とくに $Pu\in x^\beta\Hb^\infty$ なら、$u$ は $\Sigma_\alpha(P)$ の点を指数とする項の有限和と、すべての $\varepsilon>0$ について $x^{\beta-\varepsilon}\Hb^\infty$ の元の和である。
+
+\begin{proof}
+\emph{一意性。}二通りの表示の差 $e_1-e_2$ は $x^\beta\Lb$ に入り、指数はすべて $-\Im\mu<\beta$ をみたすので、補題~\ref{C:lem:indep} により $e_1=e_2$。(a) の $\varphi_\lambda$ の一意性も同じ（$\chi\varphi_\lambda$ の表示から $\varphi_\lambda$ の係数が読める）。
+
+\emph{第 1 段：境界の近くへの帰着。}命題~\ref{B:prop:reg} により $u\in x^\alpha\Hb^{k+m}(X)$（$Pu\in x^\alpha\Hb^k$ だから）。$(1-\chi)u$ の台は $\{x\ge\frac18\}$ にあり、そこでは重み $x^{\alpha-\beta}$ とその微分は有界なので、命題~\ref{B:prop:Hbbasic}(a) により $(1-\chi)u\in x^\beta\Hb^{k+m}$。よって $\tilde u:=\chi u$ について示せばよい。命題~\ref{B:prop:Hbbasic}(d) により $\tilde u\in x^\alpha\Hb^{k+m}(\Zc)$ とみなす。襟の上で
+\[
+I(P)\tilde u=P\tilde u-xQ\tilde u=\chi Pu+[P,\chi]u-xQ\tilde u .
+\]
+$\chi Pu\in x^\beta\Hb^k$。$[P,\chi]$ は係数が $\{\frac18\le x\le\frac14\}$ に台をもつ $m-1$ 階の作用素で、$u$ はそこで $H^{k+m}$ なので、$[P,\chi]u$ はすべての重みの $x^\delta\Hb^{k}$ に入る。$Q$ に襟の上の切り落とし関数を掛けて $\Diffb^m(X)$ の元とみると、命題~\ref{B:prop:Hbbasic}(c) により、台が $\{x\le\frac14\}$ にある $v\in x^\gamma\Hb^{k+m}$ について $xQv\in x^{\gamma+1}\Hb^k$（$\|xQv\|_{\gamma+1,k}=\|Qv\|_{\gamma,k}$）。
+
+\emph{第 2 段：重みの列。}$\alpha=\gamma_0<\gamma_1<\dots<\gamma_N=\beta$ を、$\gamma_{n+1}-\gamma_n\le1$、$\gamma_n\notin-\Im\Sigma_\alpha(P)$（$n\ge1$）となるようにとる。$\beta<\alpha+1$ なら $N=1$。$\beta\ge\alpha+1$ なら、$\gamma_1<\alpha+1$ を、$[\gamma_1,\alpha+1]$ が $-\Im\Sigma_\alpha(P)$ と交わらないようにとっておく（有限集合なので可能）。$-\Im\specb(P)\cap(\alpha,\infty)\subset-\Im\Sigma_\alpha(P)$ なので、$\gamma_n$（$n\ge1$）はすべて許される重みである。
+
+\emph{第 3 段：帰納法。}$n=0,1,\dots,N$ について
+\[
+\tilde u=e_n+w_n,\qquad e_n\in\cE(\alpha,\gamma_n;E)\text{（指数は }\Sigma_\alpha(P)\text{ に入る）},\quad w_n\in x^{\gamma_n}\Hb^{k+m}(\Zc)
+\]
+（$w_n$ の台は $\{x\le\frac14\}$）と書けることを示す。$n=0$ は $e_0=0$、$w_0=\tilde u$。$n$ で成り立つとする。第 1 段の式から
+\[
+I(P)w_n=\chi Pu+[P,\chi]u-xQw_n-xQe_n-I(P)e_n .
+\]
+右辺の最初の三項は $x^{\gamma_{n+1}}\Hb^k$ に入る（第 1 段、$\gamma_n+1\ge\gamma_{n+1}$）。補題~\ref{C:lem:xQ}（$\delta'=\gamma_{n+1}$）により $xQe_n$ は、指数が $\Sigma_\alpha(P)$ に入る $\cE(\alpha+1,\gamma_{n+1})$ の元と $x^{\gamma_{n+1}}\Hb^\infty$ の元の和である（$\Sigma_\alpha(P)$ の点を $-il$ ずらしても $\Sigma_\alpha(P)$ に入る）。\eqref{C:eq:Ilog} により $I(P)\bigl(\chi x^{i\mu}(\log x)^lb\bigr)=\chi x^{i\mu}\sum_{l'\le l}(\log x)^{l'}b_{l'}+[I(P),\chi](\cdots)$ で、交換子の項は系~\ref{C:cor:Ecal} の後半で $x^{\gamma_{n+1}}\Hb^\infty$ に入るから、$I(P)e_n$ も指数が $\Sigma_\alpha(P)$ に入る $\cE(\alpha,\gamma_n)$ の元と $x^{\gamma_{n+1}}\Hb^\infty$ の元の和である。よって
+\[
+I(P)w_n=e'+f',\qquad e'\in\cE(\alpha,\gamma_{n+1};F),\quad f'\in x^{\gamma_{n+1}}\Hb^k(\Zc)
+\]
+で、$e'$ の指数は $\Sigma_\alpha(P)$ に入り、台はすべて $\{x\le\frac14\}$ にある。$e'$ を、指数 $\mu$ が $-\Im\mu\le\gamma_n$ をみたす部分 $e'_-$ と残り $e'_+\in\cE(\gamma_n,\gamma_{n+1})$ に分けると、$e'_-=I(P)w_n-f'-e'_+\in x^{\gamma_n}\Lb$（系~\ref{C:cor:Ecal}）なので、補題~\ref{C:lem:indep} により $e'_-=0$。補題~\ref{C:lem:model}（$\gamma=\gamma_n$、$\delta=\gamma_{n+1}$、$u=w_n$、$e=e'_+$）により $w_n=e''+w_{n+1}$、$e''\in\cE(\gamma_n,\gamma_{n+1})$ の指数は $\specb(P)\cup\Sigma_\alpha(P)$ の点で $-\Im>\gamma_n\ge\alpha$ をみたすもの、すなわち $\Sigma_\alpha(P)$ の点、$w_{n+1}\in x^{\gamma_{n+1}}\Hb^{k+m}(\Zc)$。$e_{n+1}:=e_n+e''$ とすればよい。
+
+\emph{第 4 段：形式解の項。}$n=0$ の段では $e_0=0$ なので $e'=0$、$M=\emptyset$ で、補題~\ref{C:lem:model} により $e''=e_1$ の各指数 $\lambda\in\specb(P)$ の項は $\chi\varphi_\lambda$（$\varphi_\lambda\in\cF(P,\lambda)$）の形である。$n\ge1$ の段で加わる項の指数は $-\Im>\gamma_n\ge\gamma_1$ をみたし、第 2 段の $\gamma_1$ の取り方から $-\Im\ge\alpha+1$ である（$\beta<\alpha+1$ なら $N=1$ でこの段はない）。よって $-\Im\lambda<\alpha+1$ の項は $e_1$ の項で、形式解である。(b) が示された。
+
+(a) は (b) の特別な場合である：$\beta\le\alpha+1$ で $\beta$ が許されるなら、$\Sigma_\alpha(P)$ の $l\ge1$ の点は $-\Im>\alpha+1\ge\beta$ をみたすので、$\beta\notin-\Im\Sigma_\alpha(P)$ で、$e$ の指数はすべて $-\Im<\beta\le\alpha+1$ をみたす指標根であり、(b) の後半によりすべて形式解の項である。
+\end{proof}
+
+\begin{ex}[指数のずれ]\label{C:ex:shift}
+$Y$ を点、$E=F=\C$、$a\in\R$ とし、$P:=x\partial_x-a+x$ を考える。$I(P,\lambda)=i\lambda-a$、$\specb(P)=\{-ia\}$、$\cF(P,-ia)=\C x^a$。$Pu=0$ の解 $u=x^ae^{-x}=\sum_{l\ge0}\frac{(-1)^l}{l!}x^{a+l}$ は、$\alpha<a$ なら $x^\alpha\Lb$ に入る（$X=[0,1]$ の $x=0$ の端だけを考える）。$x^{a+l}=x^{i(-ia-il)}$ の指数 $-ia-il$ はちょうど $\Sigma_\alpha(P)$ の点で、$l\ge1$ の項は指標根ではない。$xQ=x$ が、形式解 $x^a$ から $x^{a+1},x^{a+2},\dots$ を順に生み出している（問~\ref{pr:B_gamma}(b) で見た $e^{-x}$ の Taylor 展開）。定理~\ref{C:thm:asym}(a) が $\beta\le\alpha+1$ に限るのはこのためで、さらにずれた指数が別の指標根と重なると、指標根の項でも形式解でなくなり、$\log x$ が加わることがある（問~\ref{pr:C_frob}）。
+\end{ex}
+
+\begin{rem}[核の元の展開]\label{C:rem:kerexp}
+$\alpha$ が許される重みで $u\in\Ker_\alpha P$ なら、$Pu=0$ はすべての重みの $x^\beta\Hb^\infty$ に入るので、定理~\ref{C:thm:asym}(b) はすべての $\beta\notin-\Im\Sigma_\alpha(P)$ について使える。とくに、$-\Im\lambda>\alpha$ をみたす指標根の $-\Im\lambda$ の最小値を $\alpha_1$ とすると、$u=\chi\sum_{-\Im\lambda=\alpha_1}\varphi_\lambda+(x^{\beta}\Hb^\infty\text{ の元})$（$\alpha_1<\beta<\min(\alpha+1,\alpha_2)$、$\alpha_2$ は次の値）で、$u$ の「主要項」は $-\Im\lambda=\alpha_1$ の形式解である。系~\ref{B:cor:const}(a) の $\Ker_\alpha P=\Ker_{\alpha'}P$（$\alpha<\alpha'<\alpha_1$）は、この展開の言い換えでもある。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{相対指数定理}\label{C:ss:relind}
+%--------------------------------------------------
+重みを上げる（減衰を強く要求する）と、核は小さくなり余核は大きくなる。指数の変わり方は、二つの重みの直線の間にある指標根での形式解の空間の次元で、ちょうど測られる。
+
+\begin{thm}[相対指数定理]\label{C:thm:relind}
+\tP\ $P$ を b 楕円型、$\alpha<\beta$ をともに $P$ について許される重みとすると
+\[
+\ind_\alpha P-\ind_\beta P=\sum_{\lambda\in\specb(P),\ -\beta<\Im\lambda<-\alpha}\dim\cF(P,\lambda) .
+\]
+右辺は有限和で、各項は命題~\ref{C:prop:formal}(b) により有限である。
+\end{thm}
+符号の確認：$\alpha<\beta$ なら $x^\beta\Hb^m\subset x^\alpha\Hb^m$ なので、重み $\alpha$ の方が空間が大きく、核は大きい。半直線の例（命題~\ref{A:prop:halfline}）では $\specb=\{-ia\}$、$\dim\cF=1$ で、$\alpha<a<\beta$ のとき $\ind_\alpha-\ind_\beta=1$ であった。
+
+\begin{proof}
+\emph{第 1 段：$\beta\le\alpha+1$ への帰着。}$-\Im\specb(P)\cap[\alpha,\beta]$ は有限なので、許される重みの列 $\alpha=\alpha_0<\alpha_1<\dots<\alpha_n=\beta$ を $\alpha_{i+1}-\alpha_i\le1$ となるようにとれる。各 $(\alpha_i,\alpha_{i+1})$ について定理が成り立てば、足し合わせて（直線 $\Im\lambda=-\alpha_i$ の上には指標根がない）一般の場合が出る。以下 $\beta\le\alpha+1$ とする。
+
+\emph{第 2 段：定義域の分解。}$\Lambda:=\specb(P)\cap\{-\beta<\Im\lambda<-\alpha\}$、$\cF_{(\alpha,\beta)}:=\bigoplus_{\lambda\in\Lambda}\cF(P,\lambda)$、$d:=\dim\cF_{(\alpha,\beta)}$ とし、$\iota(\varphi):=\chi\sum_\lambda\varphi_\lambda$（$\varphi=(\varphi_\lambda)\in\cF_{(\alpha,\beta)}$）とおく。
+\[
+\mathcal D:=\{u\in x^\alpha\Hb^m(X;E):Pu\in x^\beta\Lb(X;F)\}
+\]
+について、$\mathcal D=x^\beta\Hb^m\oplus\iota(\cF_{(\alpha,\beta)})$（直和）で、$\iota$ は単射であることを示す。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\supset$：$x^\beta\Hb^m\subset\mathcal D$ は明らか。$\varphi_\lambda\in\cF(P,\lambda)$ について、系~\ref{C:cor:Ecal} により $\chi\varphi_\lambda\in x^{\alpha'}\Hb^\infty$（$\alpha'<-\Im\lambda$）で、とくに $x^\alpha\Hb^m$ に入る。襟の上で
+\[
+P(\chi\varphi_\lambda)=\chi I(P)\varphi_\lambda+[I(P),\chi]\varphi_\lambda+xQ(\chi\varphi_\lambda)=[I(P),\chi]\varphi_\lambda+xQ(\chi\varphi_\lambda) .
+\]
+第 1 項は $\{\frac18\le x\le\frac14\}$ に台をもつ滑らかな切断で、すべての重みの $\Lb$ に入る。$c:=\min_{\lambda\in\Lambda}(-\Im\lambda)>\alpha\ge\beta-1$ なので、$\alpha'$ を $\beta-1\le\alpha'<c$ ととると、$\chi\varphi_\lambda\in x^{\alpha'}\Hb^m$ で、定理~\ref{C:thm:asym} の証明の第 1 段で見たように $xQ(\chi\varphi_\lambda)\in x^{\alpha'+1}\Lb\subset x^\beta\Lb$。
+\item $\subset$：$u\in\mathcal D$ なら、定理~\ref{C:thm:asym}(a)（$j=m$、$k=0$）により $u=\iota(\varphi)+w$、$w\in x^\beta\Hb^m$。
+\item 直和と単射：$\iota(\varphi)\in x^\beta\Hb^m$ なら $\iota(\varphi)\in x^\beta\Lb$ で、$\iota(\varphi)$ の指数はすべて $-\Im\lambda<\beta$ をみたすので、補題~\ref{C:lem:indep} により係数はすべて $0$、$\varphi=0$。
+\end{itemize}
+
+\emph{第 3 段：$\mathcal D$ の上の $P$ は Fredholm。}$\mathcal D$ に、直和 $x^\beta\Hb^m\oplus\cF_{(\alpha,\beta)}$ の Hilbert 空間の構造を入れる（$\cF_{(\alpha,\beta)}$ には任意の内積を入れる）。$P_{\mathcal D}:\mathcal D\to x^\beta\Lb$、$P_{\mathcal D}(w+\iota\varphi):=Pw+P\iota\varphi$ は、
+\[
+T_1(w+\iota\varphi):=Pw,\qquad T_2(w+\iota\varphi):=P\iota(\varphi)
+\]
+の和である。$T_1$ は $P_\beta:=P|_{x^\beta\Hb^m}:x^\beta\Hb^m\to x^\beta\Lb$ と射影 $\mathcal D\to x^\beta\Hb^m$ の合成なので有界で、$\Ker T_1=\Ker P_\beta\oplus\iota(\cF_{(\alpha,\beta)})$、$\operatorname{Im}T_1=\operatorname{Im}P_\beta$。定理~\ref{B:thm:fred} により $P_\beta$ は Fredholm なので、$T_1$ も Fredholm で $\ind T_1=\ind_\beta P+d$（基礎4 定義 5.1）。$T_2$ は有限次元の空間 $\cF_{(\alpha,\beta)}$ を経由する有界作用素なので、有限階数でコンパクト。基礎4 定理 5.8(b) により $P_{\mathcal D}$ は Fredholm で $\ind P_{\mathcal D}=\ind_\beta P+d$。
+
+\emph{第 4 段：$\ind P_{\mathcal D}=\ind_\alpha P$。}$P_\alpha:x^\alpha\Hb^m\to x^\alpha\Lb$ とする。$\Ker P_{\mathcal D}=\{u\in x^\alpha\Hb^m:Pu=0\}=\Ker_\alpha P$。包含 $x^\beta\Lb\subset x^\alpha\Lb$ から線形写像
+\[
+J:\ x^\beta\Lb/\operatorname{Im}P_{\mathcal D}\to x^\alpha\Lb/\operatorname{Im}P_\alpha
+\]
+ができる。$J$ は単射である：$f\in x^\beta\Lb$ が $f=Pu$、$u\in x^\alpha\Hb^m$ と書けるなら、$\mathcal D$ の定義から $u\in\mathcal D$ で $f\in\operatorname{Im}P_{\mathcal D}$。$J$ は全射である：$V:=\operatorname{Im}P_\alpha$ は閉で（基礎4 補題 5.2）、商 $x^\alpha\Lb/V$ は有限次元の Hausdorff 空間なので、その部分空間はすべて閉である。$\Cinf_c(X^\circ;F)\subset x^\beta\Lb$ は $x^\alpha\Lb$ で稠密なので、商写像による $x^\beta\Lb$ の像は稠密な部分空間で、閉だから全体に等しい。よって $\dim\Coker P_{\mathcal D}=\dim\Coker P_\alpha$ で、$\ind P_{\mathcal D}=\ind_\alpha P$（定理~\ref{B:thm:fred}(b)(c) により、$\ind_\alpha P$ は $k=0$ の $P_\alpha$ の指数）。第 3 段と合わせて $\ind_\alpha P-\ind_\beta P=d$。
+\end{proof}
+
+第 2 段の分解から、跳び $d$ が核と余核にどう分かれるかもわかる。
+
+\begin{cor}[跳びの分かれ方]\label{C:cor:split}
+\tP\ $\alpha<\beta\le\alpha+1$ をともに許される重みとし、定理~\ref{C:thm:relind} の証明の記号を使う。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $u\in\Ker_\alpha P$ に定理~\ref{C:thm:asym}(a) の $(\varphi_\lambda)\in\cF_{(\alpha,\beta)}$ を対応させる線形写像を $\mathsf E:\Ker_\alpha P\to\cF_{(\alpha,\beta)}$ とすると、$\Ker\mathsf E=\Ker_\beta P$ で
+\[
+\dim\Ker_\alpha P-\dim\Ker_\beta P=\rank\mathsf E,\qquad\dim\Ker_{-\beta}P^*-\dim\Ker_{-\alpha}P^*=d-\rank\mathsf E .
+\]
+\item $E=F$ で、$P$ が（固定した b 密度と計量について）形式的に自己随伴、すなわち $P^*=P$ とする。$0<\varepsilon\le\frac12$ で、帯 $\{|\Im\lambda|<\varepsilon\}$ の指標根はすべて実数であり、$\pm\varepsilon$ が許されるとする。$\alpha=-\varepsilon$、$\beta=\varepsilon$ について $d=\sum_{\lambda\in\specb(P)\cap\R}\dim\cF(P,\lambda)$ は偶数で
+\[
+\ind_{-\varepsilon}P=-\ind_\varepsilon P=\frac d2,\qquad\rank\mathsf E=\frac d2 .
+\]
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $u\in\Ker_\alpha P$ で $\mathsf E(u)=0$ なら $u=w\in x^\beta\Hb^m$ で $u\in\Ker_\beta P$（定理~\ref{B:thm:fred}(a) により核は重み $\beta$ で $\Hb^\infty$）。逆に $u\in\Ker_\beta P$ なら $u=0+u$ が展開で、一意性から $\mathsf E(u)=0$。よって $\dim\Ker_\alpha P-\dim\Ker_\beta P=\rank\mathsf E$。定理~\ref{C:thm:relind} と $\ind_\gamma P=\dim\Ker_\gamma P-\dim\Ker_{-\gamma}P^*$（定理~\ref{B:thm:fred}(c)）から第 2 式が出る。
+
+(b) 系~\ref{B:cor:const}(b) と $P^*=P$ により $\ind_{-\varepsilon}P=\ind_{-\varepsilon}P^*=-\ind_\varepsilon P$。定理~\ref{C:thm:relind} により $\ind_{-\varepsilon}P-\ind_\varepsilon P=d$ なので $\ind_{-\varepsilon}P=d/2$、とくに $d$ は偶数。(a) で $P^*=P$、$-\beta=-\varepsilon$、$-\alpha=\varepsilon$ とすると、$\dim\Ker_{-\varepsilon}P-\dim\Ker_\varepsilon P=d-\rank\mathsf E$ で、左辺は (a) の第 1 式により $\rank\mathsf E$ なので $\rank\mathsf E=d/2$。
+\end{proof}
+
+(b) は、形式的に自己随伴な作用素では「実の指標根での形式解のちょうど半分が、本当の解（重み $-\varepsilon$ の核の元）の主要項として実現される」ことを言っている。指数定理6 では、符号数作用素の拡張 $L^2$ 解の極限値の空間が $\Ker A$ の半分の次元をもつこと（指数定理6 命題 7.9）を、ド・ラーム・コホモロジーを使って示した。(b) はこの種の「半分」の、指数の計算だけによる一般形である。
+
+\paragraph{境界対について。}\tC\ 相対指数定理は、Green の公式から作る境界対（形式解の空間の上の非退化な双線形形式）を使って、$\Ker_\alpha P/\Ker_\beta P$ と余核の側を直接比べることでも証明できる（§\ref{B:ss:bcalc} で挙げた Melrose の本）。この巻では、上の定義域 $\mathcal D$ の分解とコンパクト摂動で済ませた。この証明では、余核について新しいことを調べる必要がない。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{例}\label{C:ss:ex}
+%--------------------------------------------------
+\begin{ex}[Dirac 型作用素]\label{C:ex:dirac}
+例~\ref{A:ex:dirac} の $D^+=\sigma(x\partial_x+A)$（襟の上）では $I(D^+,\lambda)^{-1}=(i\lambda+A)^{-1}\sigma^{-1}$。$A$ の固有値 $\mu$ の固有空間を $V_\mu$、その上への直交射影を $\Pi_\mu$ とすると、$V_\mu$ の上で $(i\lambda+\mu)^{-1}=\frac{-i}{\lambda-i\mu}$ なので、$\lambda_0=i\mu$ での Laurent 展開は
+\[
+I(D^+,\lambda)^{-1}=\frac{-i\,\Pi_\mu\sigma^{-1}}{\lambda-i\mu}+(\text{正則}),
+\]
+極は 1 位で $A_1=-i\Pi_\mu\sigma^{-1}$、$\rank A_1=\dim V_\mu$。命題~\ref{C:prop:formal}(c) により
+\[
+\cF(D^+,i\mu)=\{x^{-\mu}\phi:\phi\in V_\mu\},\qquad\dim\cF(D^+,i\mu)=\dim V_\mu .
+\]
+$-\Im(i\mu)=-\mu$ なので、相対指数定理は
+\[
+\ind_\alpha D^+-\ind_\beta D^+=\sum_{\mu\in\operatorname{spec}A,\ \alpha<-\mu<\beta}\dim V_\mu\qquad(\alpha<\beta\text{ は許される})
+\]
+となる。とくに $0<\varepsilon<\min\{|\mu|:\mu\in\operatorname{spec}A\setminus\{0\}\}$ なら
+\[
+\ind_{-\varepsilon}D^+-\ind_\varepsilon D^+=h,\qquad h:=\dim\Ker A .
+\]
+系~\ref{C:cor:split}(a) の写像 $\mathsf E$ は、$u\in\Ker_{-\varepsilon}D^+$ の展開 $u=\chi\phi_0+w$（$\phi_0\in\Ker A$、$w\in x^\varepsilon\Hb^\infty$）の「境界での値」$\phi_0$ を取り出す写像で、$\Ker_{-\varepsilon}D^+$ は指数定理6 の拡張 $L^2$ 解の空間、$\Ker_\varepsilon D^+$ は $L^2$ 解の空間、$\phi_0$ は極限値にあたる（注意~\ref{A:rem:shisu6}、指数定理6 定義 2.21）。$P=D^+$、$P^*=D^-$ として系~\ref{C:cor:split}(a) を読むと、$\rank\mathsf E$ は $D^+$ の極限値の空間の次元 $h_\infty(D^+)$、$\dim\Ker_{-\varepsilon}D^--\dim\Ker_\varepsilon D^-$ は $D^-$ のそれ $h_\infty(D^-)$ で、第 2 式は $h_\infty(D^+)+h_\infty(D^-)=h$ となる。これは指数定理6 定理 3.18(d) の b 版である。§6 では、$\ind_{\pm\varepsilon}D^+$ を熱核で計算して APS 指数定理の b 版を得る。この跳び $h$ は、その公式の $\pm h/2$ の差として現れる。% REF D:thm:bAPS
+\end{ex}
+
+\begin{ex}[b Laplacian]\label{C:ex:blap}
+例~\ref{A:ex:blap} の $\Delta=-(x\partial_x)^2+\Delta_Y$（襟の上）では $I(\Delta,\lambda)=\lambda^2+\Delta_Y$。$\Delta_Y$ の固有値 $\nu$ の固有空間 $V_\nu$ の上で $I^{-1}=(\lambda^2+\nu)^{-1}$。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\nu>0$：$\lambda=\pm i\sqrt\nu$ で 1 位の極、留数 $\pm\frac{1}{2i\sqrt\nu}\Pi_\nu$。$\cF(\Delta,\pm i\sqrt\nu)=\{x^{\mp\sqrt\nu}\phi:\phi\in V_\nu\}$、次元 $\dim V_\nu$。
+\item $\nu=0$：$\lambda=0$ で $I^{-1}=\lambda^{-2}\Pi_0+(\text{正則})$、$A_2=\Pi_0$、$A_1=0$（$V_0$ の外では $\lambda=0$ で正則）。$\Hank_0=\begin{pmatrix}0&\Pi_0\\\Pi_0&0\end{pmatrix}$ の階数は $2\dim V_0=2r$（$r$ は $Y$ の連結成分の数）。
+\end{itemize}
+$\lambda=0$ の形式解を \eqref{C:eq:formaleq} で直接求めてみる。$I(0)=\Delta_Y$、$I'(0)=0$、$I''(0)=2$、$I^{(j)}=0$（$j\ge3$）なので、$\varphi=\sum_{k\le K}(\log x)^kv_k$ の方程式は
+\[
+\Delta_Yv_K=0,\qquad\Delta_Yv_{K-1}=0,\qquad\Delta_Yv_l-(l+2)(l+1)v_{l+2}=0\quad(l\le K-2).
+\]
+$K\ge2$ なら $l=K-2$ の式で $K(K-1)v_K=\Delta_Yv_{K-2}$ は $\Ker\Delta_Y$ と $\operatorname{Im}\Delta_Y$ の両方に入るので（$\Delta_Y$ は自己随伴で両者は直交）$v_K=0$。よって $K\le1$ で
+\[
+\cF(\Delta,0)=\{a+b\log x:a,b\in\Ker\Delta_Y\},\qquad\dim\cF(\Delta,0)=2r,
+\]
+例~\ref{A:ex:blap} の予告どおりである。$0<\varepsilon<\sqrt{\nu_1}$ なら、帯 $|\Im\lambda|<\varepsilon$ の指標根は $0$ だけで、$\Delta^*=\Delta$ なので系~\ref{C:cor:split}(b) により
+\[
+\ind_{-\varepsilon}\Delta=-\ind_\varepsilon\Delta=r .
+\]
+問~\ref{pr:B_blap}(c) の $\Ker_\varepsilon\Delta=0$ と合わせると $\dim\Ker_{-\varepsilon}\Delta=r$ である。$X$ が連結なら、このうち定数関数以外の元は展開に $\log x$ の項をもつ（問~\ref{pr:C_blap}）。すべての重みでの指数は問~\ref{pr:C_blap} で求める。
+\end{ex}
+
+\begin{ex}[Jordan ブロック]\label{C:ex:jordan}
+問~\ref{pr:B_jordan} の $P=x\partial_x-i\partial_\theta+N$ では、$\lambda_0=ik_0$ で、Fourier 成分 $e^{ik_0\theta}$ への射影を $\Pi$ として $A_2=N\Pi$、$A_1=-i\Pi$。$\Hank_{\lambda_0}=\begin{pmatrix}-i\Pi&N\Pi\\N\Pi&0\end{pmatrix}$ の階数は $2$ で（問~\ref{pr:C_formal}）、問~\ref{pr:B_jordan}(c) の 2 次元の形式解の空間と一致する。極の位数は $2$ だが、$\dim\Ker I(P,\lambda_0)=1$ で、$\log x$ を含む形式解が一つ加わる。相対指数定理により、重みが整数 $-k_0$ をまたぐごとに指数は $2$ ずつ変わる。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{つまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{形式解は $I(P)$ の解で、$P$ の解ではない。}$\chi\varphi$（$\varphi\in\cF(P,\lambda)$）を $P$ に施すと、$xQ(\chi\varphi)$ が残り、これは $\chi\varphi$ より $x$ 一つ分速く消えるだけである。だから重みの差が $1$ を越えると、$xQ$ が生む「ずれた指数」の項が展開に加わる（例~\ref{C:ex:shift}、問~\ref{pr:C_frob}）。定理~\ref{C:thm:asym}(a) の $\beta\le\alpha+1$ はこのための条件である。
+\item \emph{極の位数・$\log$ の次数・次元は別物。}$\log x$ の次数は（極の位数）$-1$ 以下だが、$\dim\cF$ は極の位数と $\rank A_N$ の積とは限らない。正しい数は Hankel 行列 $\Hank_{\lambda_0}$ の階数である（例~\ref{C:ex:blap} では $2r$、例~\ref{C:ex:jordan} では $2$）。
+\item \emph{向きと符号。}重み $\alpha$ は直線 $\Im\lambda=-\alpha$ に対応し、重みを上げると直線は\emph{下へ}動く。$\ind_\alpha-\ind_\beta$（$\alpha<\beta$）で数えるのは、上の直線 $\Im\lambda=-\alpha$ と下の直線 $\Im\lambda=-\beta$ の間の指標根で、跳びはいつも $0$ 以上である。
+\item \emph{留数の符号。}$\tau_{\lambda_0}=-i\Res_{\lambda_0}(x^{i\lambda}\,\cdot\,)$ の $-i$ は、反転公式 $u=\frac1{2\pi}\int x^{i\lambda}\Mel u\,\dd\Re\lambda$ で積分路を下げると留数が時計回りに $-2\pi i$ 倍で拾われ、$\frac{-2\pi i}{2\pi}=-i$ となることから来ている（問~\ref{pr:B_gamma}(b) と同じ）。
+\item \emph{定義域 $\mathcal D$。}相対指数定理の証明の $\mathcal D$ は、$u$ には重み $\alpha$ しか要求せず、$Pu$ に重み $\beta$ を要求する。$P$ の像の側の重みを上げると、$u$ の側は形式解の分だけ広がる、というのが証明の要点である。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{問題}
+%--------------------------------------------------
+\begin{probl}{基本}{C_formal}
+(a) $Y$ を点、$E=F=\C$ とし、$I(P,\lambda)=q(\lambda)$ がスカラーの多項式で、$\lambda_0$ が $q$ の $N$ 位の零点であるとする。\eqref{C:eq:formaleq} を使って $\cF(P,\lambda_0)=\{x^{i\lambda_0}p(\log x):p\text{ は }N-1\text{ 次以下の多項式}\}$ を示せ。また $1/q$ の $\lambda_0$ での Laurent 係数 $A_1,\dots,A_N$（$A_N\ne0$）について Hankel 行列 $\Hank_{\lambda_0}$ の階数が $N$ であることを確かめ、命題~\ref{C:prop:formal}(b) と比べよ。
+(b) 一般の $P$ について、$x^{i\lambda_0}(v_1\log x+v_0)\in\cF(P,\lambda_0)$ であることは、$I(\lambda_0)v_1=0$ かつ $I(\lambda_0)v_0=i\,I'(\lambda_0)v_1$ と同値であることを示せ。$0$ でないすべての $v\in\Ker I(\lambda_0)$ について $I'(\lambda_0)v\notin\operatorname{Im}I(\lambda_0)$ なら、$\cF(P,\lambda_0)$ の元は $\log x$ を含まないことを導け。
+(c) 問~\ref{pr:B_jordan} の $P=x\partial_x-i\partial_\theta+N$、$\lambda_0=ik_0$ について、$A_1=-i\Pi$、$A_2=N\Pi$（$\Pi$ は Fourier 成分 $e^{ik_0\theta}$ への射影）として $\Hank_{\lambda_0}$ の階数が $2$ であることを示し、(b) の条件で $\log x$ を含む形式解があることを確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{C_twoend}
+$A$ を閉多様体 $Y$ の上の 1 階の形式的に自己随伴な楕円型作用素とし、固有値を重複度込みで $\{\lambda_j\}$、$h:=\dim\Ker A$ とする。両側無限の円柱 $\R_t\times Y$ を、境界定義関数 $x$（$|t|\ge1$ で $x=e^{-|t|}$、$x(-t)=x(t)$）によって、境界が $Y$ の二つの複製であるコンパクトな b 多様体 $X$ とみなし、$P:=\partial_t+A$ を考える（例~\ref{A:ex:twoend}）。
+(a) $P\in\Diffb^1$ は b 楕円型であることを示し、$t\to+\infty$ の端では $P=-(x\partial_x-A)$、$t\to-\infty$ の端では $P=x\partial_x+A$ であることを確かめよ。各端での指標族、$\specb(P)$、各指標根での $\dim\cF(P,\lambda)$ を求めよ。
+(b) $\alpha<\beta$ が許される重みなら $\ind_\alpha P-\ind_\beta P=\#\{j:\alpha<\lambda_j<\beta\}+\#\{j:\alpha<-\lambda_j<\beta\}$ であることを示せ。
+(c) 反転 $(\mathsf Ru)(t,y):=u(-t,y)$ と系~\ref{B:cor:const}(b) を使って $\ind_{-\alpha}P=-\ind_\alpha P$ を示し、例~\ref{A:ex:twoend} で予告した $\ind_\alpha P=\#\{j:\alpha<\lambda_j<-\alpha\}-\#\{j:-\alpha<\lambda_j<\alpha\}$ を導け。とくに $0<\varepsilon<\min\{|\lambda_j|:\lambda_j\ne0\}$ なら $\ind_\varepsilon P=-h$。
+\end{probl}
+
+\begin{probl}{★標準}{C_blap}
+$X$ は連結、$\Delta$ は完全な b 計量の Laplacian（例~\ref{C:ex:blap}）とし、$Y$ の連結成分を $Y_1,\dots,Y_r$、$\Delta_Y$ の正の固有値を $0<\nu_1<\nu_2<\cdots$、その重複度を $m(\nu)$ とする。
+(a) 許される重み $\alpha>0$ について $N(\alpha):=\sum_{0<\sqrt\nu<\alpha}m(\nu)$ とおく。$\ind_\alpha\Delta=-r-N(\alpha)$、$\ind_{-\alpha}\Delta=r+N(\alpha)$ を示せ。$Y=S^1$（長さ $2\pi$）なら $\ind_\alpha\Delta$ はすべての許される $\alpha$ で奇数であることを確かめよ。
+(b) $0<\varepsilon<\sqrt{\nu_1}$、$u\in\Ker_{-\varepsilon}\Delta$ とし、定理~\ref{C:thm:asym}(a) により $u=\chi(a+b\log x)+w$（$a,b$ は局所定数、$a_j$、$b_j$ を $Y_j$ の上の値、$w\in x^\varepsilon\Hb^\infty$）と書く。$t\le0$ で $0$、$t\ge1$ で $1$ となる $\theta\in\Cinf(\R)$ について $\psi_T:=1-\theta(t-T)$（襟の外で $1$）とおき、$(\Delta u,\psi_T)=(u,\Delta\psi_T)$ で $T\to\infty$ として $\sum_jb_j\vol(Y_j)=0$ を示せ。
+(c) (b) の記号で $b=0$ なら $u$ は定数であることを、$(\Delta u,\psi_Tu)=0$ から示せ。$r=1$ なら $\Ker_{-\varepsilon}\Delta$ は定数関数の空間であること、$r\ge2$ なら定数でない $u\in\Ker_{-\varepsilon}\Delta$ は $b\ne0$ をみたすことを導け。
+\end{probl}
+
+\begin{probl}{標準}{C_frob}
+$Y$ を点、$E=F=\C$ とし、$P:=(x\partial_x)(x\partial_x-1)+x$ を $x$ の小さいところで考える。
+(a) $P$ が b 楕円型であることを確かめ、$\specb(P)=\{0,-i\}$、$\cF(P,0)=\C$、$\cF(P,-i)=\C x$ を示せ。
+(b) $Pu=0$ の解を $u=1+\sum_{n\ge1}x^n(a_n+b_n\log x)$ の形で探す。係数の漸化式
+\[
+n(n-1)a_n+(2n-1)b_n+a_{n-1}=0,\qquad n(n-1)b_n+b_{n-1}=0\qquad(a_0=1,\ b_0=0)
+\]
+を導き、$b_1=-1$、$b_2=\frac12$ と、$a_1=0$ とおいたときの $a_2=-\frac34$ を求めよ。
+(c) (b) の $u$ は $\lambda=-i$ に $x\log x$ の項をもつ。これが $\cF(P,-i)$ に入らないことを確かめ、定理~\ref{C:thm:asym}(b) の $\Sigma_\alpha(P)$（$\alpha<0$ を $0$ に近くとる）の言葉で、なぜ $1$ 位の極しかない指標根 $-i$ に $\log x$ が現れるのかを説明せよ。定理~\ref{C:thm:asym}(a) を $\beta>\alpha+1$ で使えないことの例になっていることを確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{C_adj}
+$P$ を b 楕円型、$P^*$ をその形式的随伴とし、$\lambda_0\in\C$ での $I(P,\lambda)^{-1}$ の Laurent 係数を $A_1,\dots,A_N$ とする。
+(a) $\bar\lambda_0$ での $I(P^*,\lambda)^{-1}$ の Laurent 展開の主要部は $\sum_kA_k^*(\lambda-\bar\lambda_0)^{-k}$ であることを示せ（命題~\ref{A:prop:indfam}(f)）。
+(b) $\Hank_{\bar\lambda_0}(P^*)$ は $\Hank_{\lambda_0}(P)$ の随伴であることを示し、$\dim\cF(P^*,\bar\lambda_0)=\dim\cF(P,\lambda_0)$ を導け。
+(c) 定理~\ref{C:thm:relind} を $P$ と $P^*$ に使い、系~\ref{B:cor:const}(b) と比べると、$\sum_{-\beta<\Im\lambda<-\alpha}\dim\cF(P,\lambda)=\sum_{-\beta<\Im\lambda<-\alpha}\dim\cF(P^*,\bar\lambda)$ が得られることを確かめよ（(b) の和の形）。問~\ref{pr:B_jordan} の $P$ について、$\Zc$ の測度 $\frac{\dd x}x\dd\theta$ で $P^*=-x\partial_x-i\partial_\theta+N^{\mathsf T}$ を確かめ、$\cF(P^*,-ik_0)$ を具体的に求めて 2 次元であることを確かめよ。
+\end{probl}
