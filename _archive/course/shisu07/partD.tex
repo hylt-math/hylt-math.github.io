@@ -1,0 +1,687 @@
+%==================================================
+% 指数定理 第7巻　§6〜§7（担当 D）
+%==================================================
+% 担当 D で加えるマクロ（統合時に pre_shisu07.tex へ集約）
+\providecommand{\Vb}{\mathcal V_{\mathrm b}}
+\providecommand{\bT}{{}^{\mathrm b}T}
+\providecommand{\bTs}{{}^{\mathrm b}T^*}
+\providecommand{\Diffb}{\operatorname{Diff}_{\mathrm b}}
+\providecommand{\Mel}{\mathcal M}
+\providecommand{\specb}{\operatorname{spec}_{\mathrm b}}
+\providecommand{\Lb}{L^2_{\mathrm b}}
+\providecommand{\Hb}{H_{\mathrm b}}
+\providecommand{\sigb}{\sigma_{\mathrm b}}
+\providecommand{\bdd}{{}^{\mathrm b}\dd}
+\providecommand{\tK}{\mbox{\textcolor{red!55!black}{\textbf{【予想】}}}}
+\providecommand{\cF}{\mathcal F}% 形式解の空間（担当 C と同じ）
+\providecommand{\sfl}{\operatorname{sf}}% スペクトル流（指数定理6 と同じ記号）
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Dirac 型作用素と b 指数定理}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 完全な b 計量の上で直積型の Clifford 加群をもつコンパクトな b 多様体 $X$ は、$X_0:=\{x\ge e^{-1}\}$ に指数定理6 の円柱端をつけた $\hat X_0$ と同じものである（命題~\ref{D:prop:hatX}）。この同一視で、重み $\epsilon$ の核は $L^2$ 解の空間、重み $-\epsilon$ の核は拡張 $L^2$ 解の空間になる（命題~\ref{D:prop:ker}）。
+\item \emph{APS 指数定理の b 版}（定理~\ref{D:thm:bAPS}）：$0<\epsilon<\delta$ なら $\ind_\epsilon D^+=\ind D^+_{\mathrm{APS}}$、$\ind_{-\epsilon}D^+=\ind D^+_{P>0}$、差は $h=\dim\Ker A$。系として $\ind_{\pm\epsilon}D^+=\int_X\Ahat(X)\ch(E/S)-\frac{\eta_A(0)\pm h}2$（系~\ref{D:cor:bAPS}）。
+\item 重みを大きく動かすと、指数は $-\alpha$ が $A$ の固有値を横切るたびに固有空間の次元だけ跳ぶ。跳びの総数は $A+r$ のスペクトル流で、指数定理6 の円柱の指数（定理 7.1）と同じ数え方である（定理~\ref{D:thm:large}、命題~\ref{D:prop:sf}）。
+\item Melrose は b 跡と b 熱核で同じ定理を直接証明した。その概観を述べるが、この巻のどの証明にも使わない（§\ref{D:ss:btrace}）。
+\end{enumerate}
+\end{goalbox}
+
+前の巻から使う番号は次のとおり。\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 指数定理6：定義 1.3（$\eta_A$、$\xi_A$）、定理 1.4（APS 指数定理）、定義 2.1（直積型）、命題 2.3、命題 2.20、定義 2.21（$\hat X$、$L^2$ 解、拡張 $L^2$ 解、$h_{L^2}$、$h_\infty$）、定理 3.18、定義 6.7、定理 6.9、例 1.7、例 6.10、定理 7.1。
+\item 指数定理1：定義 3.15（Clifford 加群）。基礎4：定理 5.8。
+\end{itemize}
+この巻の §2〜§5 からは、例~\ref{A:ex:bops}(ii)・例~\ref{A:ex:dirac}（Dirac 型作用素の b 版と指標根）、注意~\ref{A:rem:hatX}・表~\ref{A:tab:corr}（指数定理6 との対応）、補題~\ref{A:lem:xpow}、b 楕円正則性（命題~\ref{B:prop:reg}）、Fredholm 性（定理~\ref{B:thm:fred}、系~\ref{B:cor:const}）、漸近展開（定理~\ref{C:thm:asym}(a)）、相対指数定理（定理~\ref{C:thm:relind}、系~\ref{C:cor:split}、例~\ref{C:ex:dirac}）を使う。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{完全な b 計量の Dirac 型作用素と円柱端}\label{D:ss:dirac}
+%--------------------------------------------------
+\paragraph{設定。}この節を通して次の状況を考える。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $X$ は $n$ 次元（$n$ は偶数）の向きづけられたコンパクトな b 多様体で、境界 $Y=\partial X$（連結とは限らない）と境界定義関数 $x$、襟 $[0,1)_x\times Y$ をもつ。
+\item $g$ は襟全体 $[0,1)\times Y$ で $\frac{\dd x^2}{x^2}+g_Y$ となる完全な b 計量（定義~\ref{A:def:bmetric}）。
+\item $E=E^+\oplus E^-$ は $X^\circ$ の上の Clifford 加群（指数定理1 定義 3.15）で、Clifford 接続と Hermite 計量をもち、襟の内部 $(0,1)\times Y$ で指数定理6 定義 2.1 の意味で直積型である（$\partial_u$ を $x\partial_x$ に読みかえる。例~\ref{A:ex:bops}(ii)）。
+\end{itemize}
+例~\ref{A:ex:bops}(ii) により、Dirac 型作用素は襟の上で
+\[
+D^+=\sigma(x\partial_x+A),\qquad D^-=(-x\partial_x+A)\sigma^{-1}
+\]
+と書け、$D^\pm$ は b 楕円型、$D^-$ は $D^+$ の形式的随伴である（$\vol_g$ は b 密度。例~\ref{A:ex:dirac}）。$A$ は $E^+_Y$ の上の自己随伴な Dirac 型作用素、$\sigma=c(x\partial_x)$ はユニタリな束の同型で、ともに $x$ によらない。$h:=\dim\Ker A$、$\delta:=\min\{|\mu|:\mu\in\operatorname{spec}A\setminus\{0\}\}>0$ とおく。例~\ref{A:ex:dirac} により $-\Im\specb(D^+)=-\operatorname{spec}A$ なので、$0<|\alpha|<\delta$ の重みはすべて $D^+$ について許され、重み $0$ が許されるのは $h=0$ のときだけである。
+
+B の §\ref{B:ss:Hb} では襟 $\{x<\frac12\}$ の上の直積型のデータを固定した。上の設定はその条件をみたす（計量と接続が $[0,1)\times Y$ 全体で直積型なので、$\{x<\frac12\}$ でもそうである）。したがって §\ref{B:sec4}・§\ref{C:sec5} の結果はすべてこの $D^\pm$ に使える。
+
+\paragraph{円柱端への読みかえ。}注意~\ref{A:rem:hatX} の座標 $u:=1+\log x$ を使う。$u$ は襟 $(0,1)_x$ を $(-\infty,1)_u$ に写し、$x=e^{u-1}$、$\partial_u=x\partial_x$、$\frac{\dd x^2}{x^2}=\dd u^2$ である。
+
+\begin{prop}[$X^\circ$ は $\hat X_0$ である]\label{D:prop:hatX}
+\tP\ $X_0:=\{p\in X:x(p)\ge e^{-1}\}$ とおく（襟の外では $x$ を正の値に延ばしてあるとする）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $X_0$ は境界 $Y_0:=\{x=e^{-1}\}\cong Y$ をもつコンパクトな Riemann 多様体で、$\{e^{-1}\le x<1\}=[0,1)_u\times Y$ が指数定理6 の意味での直積型の襟、境界作用素は上の $A$ である。
+\item 指数定理6 定義 2.21 の $\hat X_0=X_0\cup_{Y_0}Z_-$（$Z_-=(-\infty,0]_u\times Y$）は、$u=1+\log x$ によって $X^\circ$ と等長に同一視され、この同一視で $\hat E$、$\hat D^\pm$ は $E$、$D^\pm$ に一致する。
+\item $L^2(\hat X_0;\hat E)=\Lb(X;E)$（ノルムも一致する）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $x$ は滑らかで、$x=e^{-1}$ は $x$ の正則値（襟の上で $\dd x\ne0$）なので、$X_0$ は境界 $Y_0$ をもつコンパクトな多様体である（$X_0$ は $X$ の閉集合で、$X^\circ$ に含まれる）。$\{e^{-1}\le x<1\}$ の上で $u=1+\log x\in[0,1)$ は内向きの座標で、計量は $\dd u^2+g_Y$、Clifford 加群と接続は直積型（設定の仮定を $\partial_u=x\partial_x$ で読みかえたもの）。指数定理6 命題 2.3 によりそこで $D^+=\sigma(\partial_u+A)$ で、境界作用素は $A$ である。
+
+(b) $\{0<x<e^{-1}\}=(-\infty,0)_u\times Y$ で、計量は $\dd u^2+g_Y$、束と作用素は $\partial_u+A$ の形で $u$ によらない係数をもつ。$\hat X_0$ の $Z_-$ の上の計量・束・作用素は、指数定理6 定義 2.21 により $X_0$ の襟のものを $u\le0$ に延ばしたものなので、両者は一致する。
+
+(c) 命題~\ref{A:prop:cylend}(b) により $\vol_g$ は b 密度で、$\Lb$ はこの体積での $L^2$ である。$\hat X_0$ の $L^2$ も同じ計量の体積での $L^2$ なので一致する。
+\end{proof}
+
+指数定理6 の APS 指数定理（定理 1.4）を $X_0$ に使うには、被積分形式を $X$ の言葉で書いておく必要がある。
+
+\begin{lem}[襟の上で被積分形式は消える]\label{D:lem:integrand}
+\tP\ 襟の内部 $(0,1)\times Y$ の上で $[\Ahat(X)\ch(E/S)]_{(n)}=0$。とくに $\int_{X_0}[\Ahat(X)\ch(E/S)]_{(n)}$ は $x\ge e^{-1}$ の代わりに $x\ge c$（$0<c<1$）としても変わらず、
+\[
+\int_{X_0}\bigl[\Ahat(X)\ch(E/S)\bigr]_{(n)}=\int_{X^\circ}\bigl[\Ahat(X)\ch(E/S)\bigr]_{(n)}
+\]
+（右辺の被積分形式は台がコンパクトである）。以下これを $\int_X\Ahat(X)\ch(E/S)$ と略記する。
+\end{lem}
+\begin{proof}
+襟の内部 $(0,1)_u'\times Y$（$u'$ は $u$ でも $t$ でもよい）で計量は直積 $\dd u^2+g_Y$ である。$Y$ の局所的な正規直交枠 $(e_1,\dots,e_{n-1})$ を引き戻し、$e_0:=\partial_u$ を加えた枠で、Levi-Civita 接続の接続形式は $\omega_{0j}=0$、$\omega_{jk}=\pr^*\omega^Y_{jk}$（$1\le j,k\le n-1$）である。実際、$\nabla_{\partial_u}\partial_u=0$、$\nabla_{\partial_u}e_j=\nabla_{e_j}\partial_u=0$（$[\partial_u,e_j]=0$ と、計量の係数が $u$ によらないことから Koszul の公式で）、$\nabla_{e_j}e_k=\pr^*(\nabla^Y_{e_j}e_k)$。よって曲率形式は $\Omega_{0j}=0$、$\Omega_{jk}=\pr^*\Omega^Y_{jk}$ で、$Y$ の上の形式の引き戻しである。同様に、直積型の Clifford 接続（指数定理6 定義 2.1）は $\pr^*E_Y$ の引き戻しの枠で接続形式が $\pr^*$ の形なので、捩れの曲率 $F^{E/S}$ も $Y$ の上の形式の引き戻しである。$\Ahat(X)$ と $\ch(E/S)$ はこれらの曲率形式の多項式なので、その積は $\pr^*\beta$（$\beta$ は $Y$ の上の微分形式）の形をしている。$Y$ は $n-1$ 次元なので $\beta$ の $n$ 次の部分は $0$、したがって $[\Ahat(X)\ch(E/S)]_{(n)}=\pr^*[\beta]_{(n)}=0$。後半は、$X^\circ\setminus X_0$ と $\{c\le x<e^{-1}\}$ が襟の内部に含まれることから従う。
+\end{proof}
+
+\begin{prop}[重み $\pm\epsilon$ の核と $L^2$ 解・拡張 $L^2$ 解]\label{D:prop:ker}
+\tP\ $0<\epsilon<\delta$ とし、命題~\ref{D:prop:hatX}(b) の同一視で $X^\circ$ の上の切断と $\hat X_0$ の上の切断を同じものとみる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Ker_\epsilon D^\pm=\{\hat D^\pm\text{ の }L^2\text{ 解}\}$。
+\item $\Ker_{-\epsilon}D^+=\{\hat D^+\text{ の拡張 }L^2\text{ 解}\}$、$\Ker_{-\epsilon}D^-=\{\hat D^-\text{ の拡張 }L^2\text{ 解}\}$。
+\item $u\in\Ker_{-\epsilon}D^+$ を定理~\ref{C:thm:asym}(a)（$\alpha=-\epsilon$、$\beta=\epsilon$）で $u=\chi\phi_0+w$（$\phi_0\in\Ker A$、$w\in x^\epsilon\Hb^\infty$）と書くと、$\phi_0$ は拡張 $L^2$ 解 $u$ の極限値 $u_\infty$ である。$D^-$ でも同様で、$v\in\Ker_{-\epsilon}D^-$ の展開 $v=\chi\sigma\psi_0+w'$（$\psi_0\in\Ker A$）の $\sigma\psi_0$ が極限値である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$\Ker_\gamma D^\pm$ の元は $x^\gamma\Hb^\infty$ に入り（定理~\ref{B:thm:fred}(a)）、$\Hb^\infty$ の元は $X^\circ$ で滑らかである（内部では $\Hb^k$ はふつうの $H^k_{\mathrm{loc}}$ で、Sobolev の埋め込み）。
+
+(a) $D^+$ について示す。$u\in\Ker_\epsilon D^+$ なら、$u$ は滑らかで $\hat D^+u=0$、襟の上で $x\le1$ なので $|x^{\epsilon}|\le1$ から $x^\epsilon\Lb\subset\Lb$、したがって $u\in\Lb=L^2(\hat X_0)$（命題~\ref{D:prop:hatX}(c)）。逆に $f$ を $L^2$ 解とすると、$f\in\Lb=\Hb^0$、$D^+f=0$ なので、b 楕円正則性（命題~\ref{B:prop:reg}、$\alpha=0$、$j=0$）により $f\in\Hb^\infty$。漸近展開（定理~\ref{C:thm:asym}(a)、$\alpha=0$、$\beta=\epsilon\le1$、$\epsilon$ は許される）により
+\[
+f=\chi\sum_{\lambda\in\specb(D^+),\ -\epsilon<\Im\lambda<0}\varphi_\lambda+w,\qquad w\in x^\epsilon\Hb^\infty .
+\]
+$\specb(D^+)=\{i\mu:\mu\in\operatorname{spec}A\}$ で、$-\epsilon<\mu<0$ となる固有値 $\mu$ はない（$\epsilon<\delta$）ので和は空、$f=w\in x^\epsilon\Hb^\infty$。よって $f\in\Ker_\epsilon D^+$。$D^-$ でも、$\specb(D^-)=\{-i\mu\}$（例~\ref{A:ex:dirac}）で帯 $-\epsilon<\Im\lambda<0$ に指標根がないので同じである。
+
+(b)(c) $D^+$ について示す。$u\in\Ker_{-\epsilon}D^+$ に定理~\ref{C:thm:asym}(a)（$\alpha=-\epsilon$、$\beta=\epsilon\le\alpha+1$）を使うと、帯 $-\epsilon<\Im\lambda<\epsilon$ の指標根は $\lambda=0$（$\mu=0$）だけで、$\cF(D^+,0)=\{x^{0}\phi:\phi\in\Ker A\}$（例~\ref{C:ex:dirac}）なので、$u=\chi\phi_0+w$、$\phi_0\in\Ker A$、$w\in x^\epsilon\Hb^\infty\subset\Lb$ と書ける。$Z_-=\{x\le e^{-1}\}$ の上で、$u-\phi_0=w+(\chi-1)\phi_0$ であり、$(\chi-1)\phi_0$ は $\{\frac18\le x\le e^{-1}\}$ に台をもつ有界な切断なので $L^2$。よって $u-\phi_0\in L^2(Z_-)$ で、$u$ は極限値 $\phi_0$ の拡張 $L^2$ 解である（$\phi_0$ は $u$ によらない切断とみる。指数定理6 定義 2.21(ii)）。
+
+逆に $f$ を拡張 $L^2$ 解、$f_\infty\in\Ker A$ を極限値とする。$f_\infty$ を襟の上の $x$ によらない切断とみると、補題~\ref{A:lem:xpow}（$\lambda=0$、$k=0$、$0>-\epsilon$）により $\chi f_\infty\in x^{-\epsilon}\Lb$。$Z_-$ の上で $f-f_\infty\in L^2$ なので、$f-\chi f_\infty$ は $\Lb\subset x^{-\epsilon}\Lb$ に入る（$Z_-$ の外は $X_0$ でコンパクト、$\{\frac18\le x\le e^{-1}\}$ の上の $(1-\chi)f_\infty$ も有界）。よって $f\in x^{-\epsilon}\Lb=x^{-\epsilon}\Hb^0$、$D^+f=0$ で、命題~\ref{B:prop:reg} により $f\in x^{-\epsilon}\Hb^\infty$、すなわち $f\in\Ker_{-\epsilon}D^+$。
+
+(c) の残り：上の $u=\chi\phi_0+w$ で $u-\phi_0\in L^2(Z_-)$ なので、$\phi_0$ は極限値の条件をみたす。極限値はただ一つである（$\phi,\phi'\in\Ker A$ について $u-\phi$、$u-\phi'$ がともに $L^2(Z_-)$ なら、$u$ によらない $\phi-\phi'$ が $L^2((-\infty,0]\times Y)$ に入るので $\phi=\phi'$）。
+
+$D^-$ では $I(D^-,0)=A\sigma^{-1}$ の核は $\sigma\Ker A$、$\cF(D^-,0)=\sigma\Ker A$ で（例~\ref{C:ex:dirac} と同じ計算）、展開は $v=\chi\sigma\psi_0+w'$。$\sigma$ はユニタリで $x$ によらないので、上と同じ議論で $v$ は $g_\infty=\sigma\psi_0$ を極限値とする $\hat D^-$ の拡張 $L^2$ 解であり（指数定理6 定義 2.21(ii) の $g=\sigma h$、$h-\psi_0\in L^2(Z_-)$）、逆も成り立つ。
+\end{proof}
+
+\begin{rem}[極限値の写像は系~\ref{C:cor:split} の $\mathsf E$ である]\label{D:rem:E}
+命題~\ref{D:prop:ker}(c) は、系~\ref{C:cor:split}(a) の写像 $\mathsf E:\Ker_{-\epsilon}D^+\to\cF(D^+,0)\cong\Ker A$ が、指数定理6 の「極限値を取り出す写像」$f\mapsto f_\infty$ にほかならないことを言っている。したがって $\rank\mathsf E=h_\infty(\hat D^+)$、$\Ker\mathsf E=\Ker_\epsilon D^+=\{L^2\text{ 解}\}$ で、指数定理6 の注意（定義 2.21 の後）「極限値が $0$ の拡張 $L^2$ 解は $L^2$ 解である」は系~\ref{C:cor:split}(a) の $\Ker\mathsf E=\Ker_\beta P$ の特別な場合である。とくに
+\begin{equation}\label{D:eq:extdim}
+\dim\{\hat D^\pm\text{ の拡張 }L^2\text{ 解}\}=h_{L^2}(\hat D^\pm)+h_\infty(\hat D^\pm).
+\end{equation}
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{重み $\pm\epsilon$ の指数と APS 指数}\label{D:ss:bAPS}
+%--------------------------------------------------
+\begin{thm}[APS 指数定理の b 版]\label{D:thm:bAPS}
+\tP\ 上の設定で $0<\epsilon<\delta$ とし、$D^+_{\mathrm{APS}}$、$D^+_{P>0}$ を $X_0$ の上の APS 境界条件と、それを $\Ker A$ の分だけ緩めた境界条件 $P_{>0}(f|_{Y_0})=0$ の作用素とする（指数定理6 定理 3.18）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\ind_\epsilon D^+=\ind D^+_{\mathrm{APS}}=h_{L^2}(\hat D^+)-h_{L^2}(\hat D^-)-h_\infty(\hat D^-)$。
+\item $\ind_{-\epsilon}D^+=\ind D^+_{P>0}=h_{L^2}(\hat D^+)+h_\infty(\hat D^+)-h_{L^2}(\hat D^-)$。
+\item $\ind_{-\epsilon}D^+-\ind_\epsilon D^+=h$。
+\end{enumerate}
+左辺の指数は $\epsilon\in(0,\delta)$ によらない。
+\end{thm}
+\begin{proof}
+$\epsilon\in(0,\delta)$ によらないことは系~\ref{B:cor:const}(a) による（$[\epsilon',\epsilon]\subset(0,\delta)$ は $-\Im\specb(D^+)=-\operatorname{spec}A$ と交わらない）。
+
+(a) 定理~\ref{B:thm:fred}(c) と $(D^+)^*=D^-$ により $\ind_\epsilon D^+=\dim\Ker_\epsilon D^+-\dim\Ker_{-\epsilon}D^-$。命題~\ref{D:prop:ker}(a)(b) と \eqref{D:eq:extdim} により、これは $h_{L^2}(\hat D^+)-\bigl(h_{L^2}(\hat D^-)+h_\infty(\hat D^-)\bigr)$ で、指数定理6 定理 3.18(b) により $\ind D^+_{\mathrm{APS}}$ に等しい。
+
+(b) 同様に $\ind_{-\epsilon}D^+=\dim\Ker_{-\epsilon}D^+-\dim\Ker_\epsilon D^-=\bigl(h_{L^2}(\hat D^+)+h_\infty(\hat D^+)\bigr)-h_{L^2}(\hat D^-)$ で、指数定理6 定理 3.18(c) により $\ind D^+_{P>0}$ に等しい。
+
+(c) (b) から (a) を引くと $h_\infty(\hat D^+)+h_\infty(\hat D^-)$ で、指数定理6 定理 3.18(d) によりこれは $h$ である。
+\end{proof}
+
+(c) には独立なもう一つの証明がある。例~\ref{C:ex:dirac} は、相対指数定理（定理~\ref{C:thm:relind}）を $\alpha=-\epsilon$、$\beta=\epsilon$ で使い、帯の中の指標根 $\lambda=0$ での形式解の空間の次元 $\dim\cF(D^+,0)=h$ を数えて、同じ $\ind_{-\epsilon}D^+-\ind_\epsilon D^+=h$ を得た。指数定理6 では (c) を Green の公式（定理 3.18(d) の証明）で示し、この巻では Mellin 変換の積分路を指標根を越えて動かすことで示した。二つの証明が同じ数を与えることは、命題~\ref{D:prop:ker} の同一視が正しいことの確認にもなっている。さらに、例~\ref{C:ex:dirac} で見たように、系~\ref{C:cor:split}(a) の第 2 式は $h_\infty(\hat D^+)+h_\infty(\hat D^-)=h$ そのものである（注意~\ref{D:rem:E}）。
+
+\begin{cor}[重み $\pm\epsilon$ の指数公式]\label{D:cor:bAPS}
+\tP\ 上の設定で $0<\epsilon<\delta$ なら
+\[
+\ind_{\epsilon}D^+=\int_X\Ahat(X)\ch(E/S)-\frac{\eta_A(0)+h}2,\qquad
+\ind_{-\epsilon}D^+=\int_X\Ahat(X)\ch(E/S)-\frac{\eta_A(0)-h}2 .
+\]
+まとめて $\ind_{\pm\epsilon}D^+=\int_X\Ahat(X)\ch(E/S)-\frac{\eta_A(0)\pm h}2$ と書ける。$\ind_\epsilon D^+=\int_X\Ahat\ch(E/S)-\xi_A$（$\xi_A$ は指数定理6 定義 1.3）である。$h=0$ なら重み $0$ は許され、$\Lb$ の上の指数は $\ind_0D^+=\int_X\Ahat(X)\ch(E/S)-\frac{\eta_A(0)}2$。$h>0$ なら $D^+:\Hb^1\to\Lb$ は Fredholm でない。
+\end{cor}
+\begin{proof}
+定理~\ref{D:thm:bAPS}(a) と指数定理6 定理 1.4(b)（$X_0$ に使う）、補題~\ref{D:lem:integrand} から $\ind_\epsilon D^+=\int_X\Ahat\ch(E/S)-\frac{h+\eta_A(0)}2$。定理~\ref{D:thm:bAPS}(c) から $\ind_{-\epsilon}D^+=\ind_\epsilon D^++h=\int_X\Ahat\ch(E/S)-\frac{\eta_A(0)+h}2+h$ で、$-\frac{h}2+h=\frac h2$ なので第 2 式。$h=0$ なら $\delta=\min\{|\mu|:\mu\in\operatorname{spec}A\}$ で、$(-\delta,\delta)$ の重みはすべて許され、系~\ref{B:cor:const}(a) により $\ind_0D^+=\ind_\epsilon D^+$。$h>0$ なら $0\in-\operatorname{spec}A$ で重み $0$ は許されず、定理~\ref{B:thm:fred} により Fredholm でない。
+\end{proof}
+
+\paragraph{符号の確かめ。}系~\ref{D:cor:bAPS} の $\pm$ は次のように覚えるとよい。重みを上げると関数空間は小さくなり（$x^{\epsilon}\Lb\subset x^{-\epsilon}\Lb$）、核は小さく、余核（随伴の、低い重みでの核）は大きくなる。したがって指数は重みについて単調に減少し（つまずきやすい点 (3) も参照）、$\ind_\epsilon\le\ind_{-\epsilon}$。系の二つの式の差 $\frac{\eta_A(0)+h}2-\frac{\eta_A(0)-h}2=h\ge0$ はこれと合う。また、$\ind_\epsilon$ は「境界で消える解だけを数え、余核の側には $D^-$ の拡張解（極限値つき）を全部入れる」ので APS 条件（$\Ker A$ の成分を境界で消す、厳しい方の条件）にあたり、$\ind_{-\epsilon}$ は緩い方の条件 $P_{>0}$ にあたる。
+
+\begin{ex}[$\Ker A=0$ の場合と $\Ker A\ne0$ の場合]\label{D:ex:hzero}
+(i) $h=0$ のときは、系~\ref{D:cor:bAPS} は「完備な $\hat X_0$ の上の $L^2$ 指数が APS 指数に等しく、$\int\Ahat\ch-\frac{\eta}2$ である」ことを言い、重みは要らない。指数定理6 の定理 3.18 で $h_\infty=0$ とした場合である。
+
+(ii) $h>0$ のときは、$L^2$ の上の $\hat D^+$ は Fredholm でない（値域が閉でない）。指数定理6 はこの困難を、核として $L^2$ 解を、余核として $\hat D^-$ の拡張 $L^2$ 解を数えることで回避した（定理 3.18(b)）。この巻では、関数空間そのものを $x^{\pm\epsilon}\Lb$ に替えることで Fredholm 作用素を得て、その指数として同じ数を得た。拡張 $L^2$ 解を「重み $-\epsilon$ の解」として、$L^2$ 解と同じ枠組みで扱えることが b 計算の利点である。
+\end{ex}
+
+\begin{ex}[円周を境界にもつ場合の数値]\label{D:ex:S1}
+境界が $Y=S^1$（長さ $2\pi$）で、境界作用素が指数定理6 例 1.7 の $A_a=-i\frac{\dd}{\dd\theta}+a$（$a\in\R$）であるとする（たとえば、例 1.7 の Dolbeault 型の作用素で、片方の端だけを完全な b 計量の端に替えたもの）。$\operatorname{spec}A_a=\{k+a:k\in\Z\}$、$h=h(a)$（$a\in\Z$ なら $1$、それ以外で $0$）、$\xi_{A_a}=\frac12-\{a\}$（指数定理6 例 1.7）。$\delta=\min\{|k+a|:k+a\ne0\}$ について、系~\ref{D:cor:bAPS} は
+\[
+\ind_\epsilon D^+=\int_X\Ahat\ch(E/S)-\tfrac12+\{a\},\qquad\ind_{-\epsilon}D^+=\ind_\epsilon D^++h(a)
+\]
+を与える。左辺は整数なので、$\int_X\Ahat\ch(E/S)\equiv\frac12-\{a\}\pmod\Z$（指数定理6 系 1.5 の b 版）。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{重みを大きく動かしたときの指数}\label{D:ss:large}
+%--------------------------------------------------
+重み $\alpha$ を $(-\delta,\delta)$ の外へ動かすと、$-\alpha$ が $A$ の固有値を横切るたびに指数が跳ぶ。相対指数定理（例~\ref{C:ex:dirac} の形）と定理~\ref{D:thm:bAPS} を合わせると、すべての許される重みでの指数が決まる。以下、固有値は重複度込みで数え、$\operatorname{spec}A$ の部分集合 $S$ について $\#S$ は $\sum_{\mu\in S}\dim V_\mu$（$V_\mu$ は固有空間）を表す。
+
+\begin{thm}[すべての許される重みでの指数]\label{D:thm:large}
+\tP\ 上の設定で、$\alpha\notin-\operatorname{spec}A$ とする。
+\[
+\ind_\alpha D^+=\int_X\Ahat(X)\ch(E/S)-\xi_A+N_+(\alpha)-N_-(\alpha),
+\]
+ここで
+\[
+N_+(\alpha):=\#\{\mu\in\operatorname{spec}A:0\le\mu<-\alpha\},\qquad N_-(\alpha):=\#\{\mu\in\operatorname{spec}A:-\alpha<\mu<0\}
+\]
+（$\alpha>0$ なら $N_+(\alpha)=0$、$\alpha<0$ なら $N_-(\alpha)=0$）。とくに $\ind_\alpha D^+$ は $\alpha$ について単調に減少する階段関数で、$\alpha_0\in-\operatorname{spec}A$ で $\dim V_{-\alpha_0}$ だけ下がる（図~\ref{D:fig:stair}）。
+\end{thm}
+\begin{proof}
+$\alpha=0$ が許されるのは $h=0$ のときで、そのとき $N_\pm(0)=0$ で式は系~\ref{D:cor:bAPS} そのものである。$\alpha\ne0$ とし、$0<\epsilon<\min(\delta,|\alpha|)$ をとる（$\ind_\epsilon D^+$ は $\epsilon\in(0,\delta)$ によらない。定理~\ref{D:thm:bAPS}）。$\alpha>0$ なら $\epsilon<\alpha$ はともに許されるので、例~\ref{C:ex:dirac} の式により
+\[
+\ind_\epsilon D^+-\ind_\alpha D^+=\#\{\mu:\epsilon<-\mu<\alpha\}=\#\{\mu:-\alpha<\mu<-\epsilon\}=N_-(\alpha)
+\]
+（$(-\epsilon,0)$ に固有値はない）。$\alpha<0$ なら、$\alpha<\epsilon$ について
+\[
+\ind_\alpha D^+-\ind_\epsilon D^+=\#\{\mu:\alpha<-\mu<\epsilon\}=\#\{\mu:-\epsilon<\mu<-\alpha\}=N_+(\alpha)
+\]
+（$(-\epsilon,0)$ に固有値はなく、$0\le\mu<-\alpha$ と同じ）。いずれの場合も系~\ref{D:cor:bAPS} の $\ind_\epsilon D^+=\int\Ahat\ch(E/S)-\xi_A$ を代入する。単調性と跳びの大きさは、$N_+$、$N_-$ の定義から読みとれる。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.8cm,y=0.8cm]
+% Mellin 平面
+\draw[-{Stealth}] (-2.4,0) -- (2.4,0) node[right]{\small $\Re\lambda$};
+\draw[-{Stealth}] (0,-2.6) -- (0,2.6) node[above]{\small $\Im\lambda$};
+\foreach \m in {-1.8,-0.9,0,0.7,1.6} \fill[red!70!black] (0,\m) circle (2.2pt);
+\draw[blue!60!black,dashed] (2.2,-0.3) -- (-2.2,-0.3) node[left]{\small $\Im\lambda=-\epsilon$};
+\draw[blue!60!black,dashed] (2.2,0.3) -- (-2.2,0.3) node[left]{\small $\Im\lambda=\epsilon$};
+\node[red!70!black] at (0.45,1.6) {\small $i\mu$};
+\node at (0,-3.1) {\small 指標根 $i\mu$（$\mu\in\operatorname{spec}A$）};
+\begin{scope}[shift={(8.2,0)}]
+\draw[-{Stealth}] (-2.6,-1.2) -- (2.8,-1.2) node[right]{\small $\alpha$};
+\draw[-{Stealth}] (0,-1.6) -- (0,2.4) node[above]{\small $\ind_\alpha D^+$};
+% 跳びは α=-μ ： 1.8, 0.9, 0, -0.7, -1.6
+\draw[thick] (-2.5,2.0) -- (-1.6,2.0);
+\draw[thick] (-1.6,1.5) -- (-0.7,1.5);
+\draw[thick] (-0.7,1.0) -- (0,1.0);
+\draw[thick] (0,0.3) -- (0.9,0.3);
+\draw[thick] (0.9,-0.2) -- (1.8,-0.2);
+\draw[thick] (1.8,-0.7) -- (2.6,-0.7);
+\foreach \a/\h/\l in {-1.6/2.0/1.5,-0.7/1.5/1.0,0/1.0/0.3,0.9/0.3/-0.2,1.8/-0.2/-0.7} \draw[densely dotted] (\a,\h) -- (\a,\l);
+\node[below] at (0,-1.2) {\small $0$};
+\node[right] at (0.05,1.25) {\small $h$};
+\node at (0,-2.1) {\small 跳びは $\alpha=-\mu$ で $\dim V_\mu$};
+\end{scope}
+\end{tikzpicture}
+\caption{Dirac 型作用素の指標根と、重み $\alpha$ についての指数の階段（定理~\ref{D:thm:large}）。重み $\alpha$ は直線 $\Im\lambda=-\alpha$ に対応し、$\alpha$ を上げると直線は下へ動く。直線が指標根 $i\mu$ を横切るたびに、指数は固有空間の次元 $\dim V_\mu$ だけ下がる。$\alpha=0$ での跳びが $h=\dim\Ker A$ である。}
+\label{D:fig:stair}
+\end{figure}
+
+重み $\alpha$ での指数は、$x^{\alpha}$ との共役で「境界作用素をずらした」作用素の重み $0$ の指数と見ることもできる。
+
+\begin{prop}[重みの移動と境界作用素のずれ]\label{D:prop:shift}
+\tP\ $\alpha\in\R$ について $D^+_{(\alpha)}:=x^{-\alpha}D^+x^\alpha$ とおく（襟の外では $x$ の延長を使う）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $D^+_{(\alpha)}$ は b 楕円型で、襟の上で $D^+_{(\alpha)}=\sigma\bigl(x\partial_x+(A+\alpha)\bigr)$。
+\item $\alpha$ が $D^+$ について許されることと、$0$ が $D^+_{(\alpha)}$ について許されること（$\Ker(A+\alpha)=0$）は同値で、そのとき $\ind_\alpha D^+=\ind_0D^+_{(\alpha)}$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $x\partial_x(x^\alpha f)=x^\alpha(x\partial_x+\alpha)f$ から。内部では $x^{-\alpha}D^+x^\alpha=D^++x^{-\alpha}[D^+,x^\alpha]=D^++\alpha\,c(\dd\log x)$ で、$x^{-\alpha}[D^+,x^\alpha]$ は束の準同型なので主シンボルは変わらない。
+
+(b) $x^\alpha:\Hb^{k}\to x^\alpha\Hb^k$ は同型（§\ref{B:ss:Hb}）で、$D^+=x^\alpha D^+_{(\alpha)}x^{-\alpha}$。よって $D^+:x^\alpha\Hb^1\to x^\alpha\Lb$ と $D^+_{(\alpha)}:\Hb^1\to\Lb$ は同型で結ばれ、Fredholm 性と指数が一致する。許されることの同値は (a) と例~\ref{A:ex:dirac} の計算（$A$ を $A+\alpha$ に替える）から。
+\end{proof}
+
+$A+\alpha$ は $A$ と同じ主シンボルをもつ自己随伴な楕円型作用素だが、$D^+_{(\alpha)}$ は $\alpha\ne0$ では $X$ の上の（直積型の Clifford 接続から作った）Dirac 型作用素ではない。実際、全体の $D=D^+\oplus D^-$ で見ると $x^{-\alpha}Dx^\alpha=D+\alpha\,c(\dd\log x)$ で、その形式的随伴は $x^{\alpha}Dx^{-\alpha}=D-\alpha\,c(\dd\log x)$（$c(\cdot)$ は歪随伴）なので、$\alpha\ne0$ では形式的に自己随伴でない。Hermite 計量と Clifford 接続から作った Dirac 作用素は形式的に自己随伴なので、$x^{-\alpha}Dx^\alpha$ はそのようなものではない。したがって $D^+_{(\alpha)}$ に系~\ref{D:cor:bAPS} をそのまま使って「$\ind_\alpha D^+=\int\Ahat\ch-\xi_{A+\alpha}$」とすることはできず、実際この式は一般に成り立たない（問~\ref{pr:D_sf}(c) の円周の例では $-\alpha$ だけずれる。円周では $A_{a+\alpha}$ 自身は接続を替えた Dirac 型作用素だが、そのように接続を替えると $\int\Ahat\ch$ の側が変わり、その変化がずれ $-\alpha$ を打ち消す）。正しい式は定理~\ref{D:thm:large} であり、それはスペクトル流で書ける。
+
+\begin{prop}[重みの移動とスペクトル流]\label{D:prop:sf}
+\tP\ $p<q$ をともに許される重みとし、$A+r$（$r\in[p,q]$）の固有値 $\mu+r$ が負から非負へ $0$ を横切る回数（重複度込み。指数定理6 定義 6.7 と同じ規約で、$0$ は非負に数え、$r=q$ でちょうど $0$ に着くものは数え、$r=p$ で $0$ から出発するものは数えない）を $\sfl(A+r)_{r\in[p,q]}$ と書く。このとき
+\[
+\sfl(A+r)_{r\in[p,q]}=\#\{\mu\in\operatorname{spec}A:p<-\mu\le q\}=\ind_pD^+-\ind_qD^+ .
+\]
+\end{prop}
+\begin{proof}
+固有値 $\mu+r$ は $r$ について単調増加で、$r=-\mu$ でちょうど $0$ になり、$r<-\mu$ で負、$r\ge-\mu$ で非負である。したがって $[p,q]$ の間に負から非負へ横切るのは $p<-\mu\le q$ のときで、規約による端点の扱いもこの不等式で表される。逆向きの横断はない。$p$、$q$ は許されるので $-\mu\ne p,q$ で、右側の等号は例~\ref{C:ex:dirac} の式 $\ind_pD^+-\ind_qD^+=\#\{\mu:p<-\mu<q\}$ と同じである。
+\end{proof}
+
+\begin{rem}[指数定理6 の円柱の指数との照合]\label{D:rem:cyl}
+指数定理6 の定理 7.1 は、円柱 $[0,1]\times Y$ の上で境界作用素を $A_{r_0}$ から $A_{r_1}$ へ動かした Dirac 作用素について
+\[
+\ind D^+_{\rho,\mathrm{APS}}=\sfl(A_r)_{r_0\to r_1}-h(A_{r_1})
+\]
+を示した。命題~\ref{D:prop:sf} はその b 版の類似である。重み $\epsilon$（APS 条件にあたる）から重み $q>\epsilon$ へ上げると、指数は $\sfl(A+r)_{r\in[\epsilon,q]}$ だけ下がる。符号の対応は次のとおり。定理 7.1 では、境界作用素を $A$ から $A+q$ へ動かすことは「$X_0$ に、境界作用素を $A$ から $A+q$ へ変える円柱を（境界側に）つなぐ」ことにあたり、その円柱の向きでは境界作用素の符号が逆になる（指数定理6 注意 2.6）。一方、命題~\ref{D:prop:shift} の $D^+_{(q)}$ の境界作用素は $A+q$ そのものである。この巻の照合としては、両者の厳密な貼り合わせの公式を経由せず、円周の場合に両辺を具体的に計算して一致を確かめる（問~\ref{pr:D_sf}、および §\ref{D:ss:RS} の点つき Riemann 面）。円周の族 $A_a$ では、指数定理6 例 6.10 の $\sfl(A_a)_{a\in[a_0,a_1]}=\lfloor a_1\rfloor-\lfloor a_0\rfloor$ が、命題~\ref{D:prop:sf} の $\#\{k\in\Z:p<-(k+a)\le q\}=\lfloor a+q\rfloor-\lfloor a+p\rfloor$（$a_0=a+p$、$a_1=a+q$）と同じ数え方であることがわかる。
+\end{rem}
+
+\begin{rem}[全体の作用素 $D=D^+\oplus D^-$]\label{D:rem:total}
+$D:=\begin{pmatrix}0&D^-\\D^+&0\end{pmatrix}$ は $E$ の上の形式的に自己随伴な b 楕円型作用素で、実の指標根は $\lambda=0$ だけ、$\dim\cF(D,0)=2h$ である。系~\ref{C:cor:split}(b) により $\ind_{-\epsilon}D=h$。一方 $\ind_{-\epsilon}D=\ind_{-\epsilon}D^++\ind_{-\epsilon}D^-$ で、系~\ref{B:cor:const}(b) により $\ind_{-\epsilon}D^-=-\ind_\epsilon D^+$ なので、これは定理~\ref{D:thm:bAPS}(c) と同じことである（問~\ref{pr:D_total}）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{b 跡と Melrose の b 指数定理の概観}\label{D:ss:btrace}
+%--------------------------------------------------
+\tC\ この小節は Melrose の方法の概観である。ここで述べることは、この巻のどの証明にも使わない。定理~\ref{D:thm:bAPS} と系~\ref{D:cor:bAPS} は、指数定理6 の結果（熱核による APS 指数定理）と §\ref{B:sec4}・§\ref{C:sec5} の b 楕円理論から導いた。Melrose は逆に、b 計算の中で熱核を作り、APS 指数定理を b 多様体の上で直接証明した（R.~B.~Melrose, \emph{The Atiyah--Patodi--Singer Index Theorem}, A K Peters, 1993。以下「Melrose の本」）。
+
+\paragraph{b 積分。}$X^\circ$ の上の密度 $\mu$ が、襟の上で $\mu=a(x,y)\frac{\dd x}x\,\mu_Y$（$a$ は $x=0$ まで滑らか）と書けるとき、$\int_X\mu$ は一般に発散する（$\int_0\frac{\dd x}x=\infty$）。\emph{b 積分}を
+\[
+{}^{\mathrm b}\!\!\int_X\mu:=\lim_{c\to0}\Bigl(\int_{x\ge c}\mu+\log c\int_Ya(0,y)\,\mu_Y\Bigr)
+\]
+で定める。$\int_{x\ge c}\mu=-\log c\int_Ya(0,\cdot)\mu_Y+O(1)$ なので極限は存在し、発散する項を差し引いた「有限部分」である。b 積分は境界定義関数の選び方に依存する：$x'=bx$（$b>0$ は定数）に替えると、$\int_Ya(0,\cdot)\mu_Y$ に $\log b$ を掛けたものだけずれる（$\{x'\ge c\}=\{x\ge c/b\}$ から）。
+
+\paragraph{b 跡。}滑らかな核 $K_Q$（$X\times X$ の b 二重空間の上で多重斉次）をもつ b 擬微分作用素 $Q\in\Psi_{\mathrm b}^{-\infty}$ について、ふつうの跡 $\int_X\tr K_Q(p,p)$ は、対角線の上の核が境界まで $x$ によらない値をもちうるので、一般に発散する。そこで \emph{b 跡}を
+\[
+{}^{\mathrm b}\!\Tr Q:={}^{\mathrm b}\!\!\int_X\tr K_Q|_{\mathrm{diag}}
+\]
+で定める。b 跡は跡の性質 $\Tr[Q_1,Q_2]=0$ を失い、代わりに\emph{跡の欠陥公式}
+\[
+{}^{\mathrm b}\!\Tr[Q_1,Q_2]=\frac{i}{2\pi}\int_{\R}\Tr_Y\Bigl(\partial_\lambda I(Q_1,\lambda)\,I(Q_2,\lambda)\Bigr)\dd\lambda
+\]
+が成り立つ（定数 $\frac{i}{2\pi}$ と符号は Mellin 変換の規約による\tQ）。右辺は指標族だけで決まり、境界の上の量である。
+
+\paragraph{b 指数定理。}$D$ を上の設定の Dirac 型作用素とし、$e^{-tD^2}$ の核を b 計算の中で作る。$D^2=I(D^2)+xQ$ で、$e^{-tD^2}$ は小さな $t$ で内部の熱核と同じ局所展開をもち、b 跡の超跡 ${}^{\mathrm b}\!\str e^{-tD^2}$ は $t\to0$ で $\int_X\Ahat\ch(E/S)$ に近づく（襟の上で被積分形式は消える。補題~\ref{D:lem:integrand}）。一方 $\frac{\dd}{\dd t}{}^{\mathrm b}\!\str e^{-tD^2}=-\frac12{}^{\mathrm b}\!\str[D,De^{-tD^2}]$ は、跡の欠陥公式によって境界の量になり、これを $t$ について積分したものが $-\frac12\eta_A(0)$ を与える。$t\to\infty$ の極限は、$\Lb$ の上の $D$ の核への射影の b 超跡で、$\Ker A$ がある場合はそこにも $\pm\frac h2$ の補正が現れる。こうして
+\[
+\ind_{\epsilon}D^+=\int_X\Ahat(X)\ch(E/S)-\frac{\eta_A(0)+h}2
+\]
+が b 多様体の上で直接得られる（Melrose の本の第 8〜9 章\tQ。章の番号は記憶に基づく）。
+
+\paragraph{この巻との関係。}この巻の方法では、熱核と $\eta$ 不変量は指数定理6 で円柱端（$\hat X_0$）の上ですでに扱われていて、b 理論は「指数定理6 の $L^2$ 解・拡張 $L^2$ 解を、重みつき空間の上の Fredholm 作用素の核として捉え直す」ことに使った。Melrose の方法は、b 跡の欠陥公式が $\eta$ 不変量を自然に生むことを示し、境界条件を一切使わずに APS 指数定理を証明するところに特色がある。また、$\epsilon$ を $0$ に近づけたときの $\ind_{\pm\epsilon}$ の違いが「$t\to\infty$ の極限の補正 $\pm\frac h2$」に現れることは、例~\ref{C:ex:dirac} の跳び $h$ を熱核の側から見たものである。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec6} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{重み $\pm\epsilon$ と境界条件の対応。}$\ind_\epsilon$ が APS 指数（厳しい境界条件）で、$\ind_{-\epsilon}$ が緩い境界条件 $P_{>0}$ の指数である。重み $\epsilon$ の核は「境界で $x^\epsilon$ 以上の速さで消える解」＝ $L^2$ 解で、$\Ker A$ の成分（極限値）は許されない。重み $-\epsilon$ では極限値が許される（命題~\ref{D:prop:ker}）。
+\item \emph{余核は随伴の、反対の重みでの核。}$\ind_\epsilon D^+$ の余核は $\Ker_{-\epsilon}D^-$、すなわち $\hat D^-$ の\emph{拡張} $L^2$ 解の空間である。$\ind_\epsilon$ が「$L^2$ 解と $L^2$ 解の差」でないのはこのためで、指数定理6 定理 3.18(b) の $-h_\infty(\hat D^-)$ がその分である。
+\item \emph{指数は重みについて減少する。}重みを上げると定義域が小さくなるので、核は小さく、余核は大きくなる。$\ind_\alpha D^+$ は $\alpha$ について単調減少で、$\ind_{-\epsilon}-\ind_\epsilon=h\ge0$（定理~\ref{D:thm:large}）。$\pm$ の符号に迷ったらここに戻る。
+\item \emph{被積分形式の積分範囲。}$\int_X\Ahat\ch(E/S)$ は $X^\circ$ の上の積分だが、襟の上で被積分形式が $0$ なので実質的にはコンパクト集合の上の積分である（補題~\ref{D:lem:integrand}）。直積型でない b 計量では襟の上に寄与が残り、それが b 積分の境界定義関数への依存として現れる（§\ref{D:ss:btrace}）。
+\item \emph{重みをずらした作用素は Dirac 型でない。}$x^{-\alpha}D^+x^\alpha$ の境界作用素は $A+\alpha$ だが、この作用素は $X$ の上の Dirac 型作用素ではないので、APS 指数定理を使って $\int\Ahat\ch-\xi_{A+\alpha}$ とすることはできない。正しい答えは相対指数定理によるスペクトル流の補正である（定理~\ref{D:thm:large}、問~\ref{pr:D_sf}(c)）。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec6} の問題}
+%--------------------------------------------------
+\begin{probl}{基本}{D_total}
+上の設定で $0<\epsilon<\delta$ とし、$D:=\begin{pmatrix}0&D^-\\D^+&0\end{pmatrix}$ を $E=E^+\oplus E^-$ の上の作用素とみる（注意~\ref{D:rem:total}）。
+(a) 襟の上の $D$ の指標族 $I(D,\lambda)$ を書き、$\specb(D)=\{\pm i\mu:\mu\in\operatorname{spec}A\}$、実の指標根は $\lambda=0$ だけで、$\dim\cF(D,0)=2h$ であることを示せ（例~\ref{C:ex:dirac} の計算を使ってよい）。
+(b) 系~\ref{C:cor:split}(b) を使って $\ind_{-\epsilon}D=-\ind_\epsilon D=h$ を示せ。
+(c) $\ind_{\pm\epsilon}D=\ind_{\pm\epsilon}D^++\ind_{\pm\epsilon}D^-$ と系~\ref{B:cor:const}(b) を使って、(b) が定理~\ref{D:thm:bAPS}(c) と同値であることを確かめよ。さらに系~\ref{D:cor:bAPS} から $\ind_{\pm\epsilon}D^-=-\int_X\Ahat(X)\ch(E/S)+\frac{\eta_A(0)\mp h}2$ を導け。
+\end{probl}
+
+\begin{probl}{★標準}{D_sf}
+例~\ref{D:ex:S1} の状況（境界 $S^1$、境界作用素 $A_a=-i\frac{\dd}{\dd\theta}+a$、$a\in\R$）で、$I:=\int_X\Ahat(X)\ch(E/S)$ とおく。
+(a) 定理~\ref{D:thm:large} を使って、許される重み $\alpha$（$a+\alpha\notin\Z$）について、$\alpha>0$ では $N_-(\alpha)=\lfloor a+\alpha\rfloor-\lfloor a\rfloor$、$\alpha<0$ では $N_+(\alpha)=\lfloor a\rfloor-\lfloor a+\alpha\rfloor$ を示し、どちらの場合も
+\[
+\ind_\alpha D^+=I-\tfrac12+a-\lfloor a+\alpha\rfloor
+\]
+となることを確かめよ（$\xi_{A_a}=\frac12-\{a\}$。$a\in\Z$ の場合も含めること）。
+(b) 許される $p<q$ について $\ind_pD^+-\ind_qD^+$ を (a) から計算し、指数定理6 例 6.10 の $\sfl(A_b)_{b\in[a+p,a+q]}$ と一致することを確かめよ（命題~\ref{D:prop:sf}）。
+(c) (a) を $\ind_\alpha D^+=I-\xi_{A_{a+\alpha}}-\alpha$ と書き直せ。これを指数定理6 定理 6.9（$\xi_{A_q}-\xi_{A_p}=\sfl+\int\dot\xi$）と比べ、「境界作用素を $A_a$ から $A_{a+\alpha}$ に替えた APS 公式」$I-\xi_{A_{a+\alpha}}$ からのずれ $-\alpha$ が、族 $A_{a+r}$ の $\int_0^\alpha\dot\xi_r\,\dd r$ に等しいことを説明せよ。
+\end{probl}
+%==================================================
+\Needspace*{16\baselineskip}
+\section{対数接束と複素 b 幾何、指数予想の舞台}\label{D:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 複素多様体 $X$ の滑らかな因子 $D$ について、対数接束 $T_X(-\log D)$ は局所的に $z_1\partial_{z_1},\partial_{z_2},\dots,\partial_{z_n}$ を枠とする正則ベクトル束である。$D$ に沿った実の向きつき爆発 $[X;D]$ は、$D$ の法円周束を境界にもつ多様体で、$v\mapsto2\Re v$ が $T_X(-\log D)$ の実ベクトル束と b 接束 $\bT[X;D]$ の同型を与える（命題~\ref{D:prop:logb}）。
+\item 局所模型：穴あき円板の自明な直線束に $\nabla1=-r\frac{\dd z}z$ を入れると、$\nabla$ は Hermite 計量 $|z|^{-2r}$ の平坦な Chern 接続で、$\dbar$ の自然な $L^2$ は重み $r$ である。重み $r$ が許されることと $r\notin\Z$ は同値で、障害となる形式解は平坦切断 $z^r$ そのものである（命題~\ref{D:prop:local}）。これが統合論文の「指数的根は $k=r$」の b 計算での意味である。
+\item 点つきコンパクト Riemann 面の上で、重み $\alpha_i\notin\Z$ の $\dbar_V$ の指数は $\deg V+1-g-\sum_i\lceil\alpha_i\rceil$（定理~\ref{D:thm:RS}）。核と余核を Laurent 展開と Serre 双対性で求め、Riemann--Roch を使う。重みを動かしたときの跳びは相対指数定理と、重み $\epsilon$ の値は §6 の b 版 APS 公式と一致する。
+\item 統合論文の指数予想（予想 94）を原文に沿って紹介し、この巻の結果が与えるもの（滑らかな因子の局所模型での (I1) の型の判定、跳びの計算）と、足りないもの（角、複素 Lie 亜代数、作用素 $\mathcal D_L$ そのもの、次数つきの版）を整理する（§\ref{D:ss:conj}）。
+\end{enumerate}
+\end{goalbox}
+
+前の巻から使う番号は次のとおり。\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 基礎3：定義 6.12（因子と $\cO(D)$）、命題 6.14、命題 6.16、系 6.17。基礎4：補題 6.9、定理 6.10(c)（Serre 双対性）。
+\item 指数定理1：命題 3.27、定理 4.8（Hirzebruch--Riemann--Roch と、その後の「曲線」の段落）。指数定理6：例 1.7、例 6.10。
+\item 統合論文（一般化幾何の研究ノート）：§10.4 の予想 94、定理 22・25、系 26、定理 34・92、補題 12（番号は v1 のもの）。
+\end{itemize}
+1 変数の複素関数論（Laurent 展開、留数定理）は既知とする（基礎3 と同じ前提）。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{対数接束と実の向きつき爆発}\label{D:ss:log}
+%--------------------------------------------------
+$X$ を $n$ 次元の複素多様体、$D\subset X$ を滑らかな超曲面（滑らかな因子）とする。$D$ の各点のまわりに、$D=\{z_1=0\}$ となる正則座標 $(z_1,\dots,z_n)$（\emph{適合座標}）がとれる。$D$ の定義イデアル層を $\mathcal I_D$（$D$ の上で $0$ になる正則関数の芽の層）と書く。
+
+\begin{defn}[対数接束]\label{D:def:logT}
+$X$ の開集合 $U$ の上の正則ベクトル場 $v$ で、$v(\mathcal I_D)\subset\mathcal I_D$（$D$ の上で $0$ になる正則関数 $f$ について $v(f)$ も $D$ の上で $0$）をみたすものの層を $T_X(-\log D)$ と書き、\emph{対数接層}という。その双対を $\Omega^1_X(\log D)$ と書く。
+\end{defn}
+
+\begin{lem}[局所枠]\label{D:lem:logframe}
+\tP\ 適合座標 $(z_1,\dots,z_n)$ の定義域 $W$（多重円板とする）の上で、$T_X(-\log D)|_W$ は
+\[
+z_1\partial_{z_1},\ \partial_{z_2},\ \dots,\ \partial_{z_n}
+\]
+を基底とする自由 $\cO_W$ 加群である。とくに $T_X(-\log D)$ は階数 $n$ の正則ベクトル束（の切断の層）で、$X\setminus D$ の上では $T_X$ に一致する。$\Omega^1_X(\log D)|_W$ の双対基底は $\frac{\dd z_1}{z_1},\dd z_2,\dots,\dd z_n$ である。さらに、二つの対数ベクトル場の括弧積は対数ベクトル場である。
+\end{lem}
+\begin{proof}
+$\mathcal I_D|_W$ は $z_1$ で生成される：$D$ の上で $0$ になる正則関数 $f$ は、$f(z)=\int_0^1\frac{\dd}{\dd s}f(sz_1,z')\dd s=z_1\int_0^1(\partial_{z_1}f)(sz_1,z')\dd s$ と書け、積分は正則関数である（$z'=(z_2,\dots,z_n)$）。したがって、$v=\sum_jv_j\partial_{z_j}$ について、$v(fz_1)=v(f)z_1+fv(z_1)$ から、$v(\mathcal I_D)\subset\mathcal I_D$ は $v(z_1)=v_1\in\mathcal I_D$、すなわち $v_1=z_1w$（$w$ は正則）と同値である。このとき $v=w\,z_1\partial_{z_1}+\sum_{j\ge2}v_j\partial_{z_j}$ と書け、係数は一意である。逆にこの形のベクトル場は条件をみたす。双対基底は $\frac{\dd z_1}{z_1}(z_1\partial_{z_1})=1$ などから。括弧積：$v(\mathcal I_D)\subset\mathcal I_D$、$v'(\mathcal I_D)\subset\mathcal I_D$ なら $[v,v'](f)=v(v'(f))-v'(v(f))\in\mathcal I_D$。
+\end{proof}
+
+$D$ が単純正規交差因子（局所的に $\{z_1\cdots z_k=0\}$）なら、同じ議論で\[z_1\partial_{z_1},\ \dots,\ z_k\partial_{z_k},\ \partial_{z_{k+1}},\ \dots,\ \partial_{z_n}\]が局所枠になる（$k=2$ の場合は問~\ref{pr:D_log}(c)）。$T_X(-\log D)$ は錨写像 $T_X(-\log D)\to T_X$（包含）と括弧積で正則な Lie 亜代数になる。統合論文はこれを $A=T_X(-\log D)$ と書き、Gualtieri--Li による積分可能性を引用している（§\ref{D:ss:conj}）。
+
+\paragraph{実の向きつき爆発。}$D$ の近くを極座標で書くことで、$X\setminus D$ に $D$ の法方向の円周の束を境界として付け加える。
+
+\begin{prop}[実の向きつき爆発]\label{D:prop:blowup}
+\tP\ 適合座標 $(z_1,z')$ の定義域 $W$ について、$W$ の近くの「極座標」
+\[
+\Phi_W:[0,\varepsilon_W)_r\times S^1_\theta\times W'\to W,\qquad(r,\theta,z')\mapsto(re^{i\theta},z')
+\]
+を考える（$W=\{|z_1|<\varepsilon_W\}\times W'$）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 別の適合座標 $(w_1,w')$ の定義域 $\tilde W$ について、$\Phi_W^{-1}(W\cap\tilde W)$ と $\Phi_{\tilde W}^{-1}(W\cap\tilde W)$ の $r>0$ の部分の間の座標変換 $\Phi_{\tilde W}^{-1}\circ\Phi_W$ は、$r=0$ まで込めて滑らかな微分同相に延び、$\{r=0\}$ を $\{\rho=0\}$ に写す（$\rho$、$\varphi$ は $\tilde W$ の極座標）。
+\item したがって、$X\setminus D$ にこれらの座標の $\{r=0\}$ の部分を貼り合わせたもの $[X;D]$ は、境界 $\partial[X;D]$ をもつ（実 $2n$ 次元の）多様体で、自然な写像 $\beta:[X;D]\to X$（\emph{つぶし写像}）は $X\setminus D$ の上で恒等写像、$\partial[X;D]$ を $D$ に写す円周束である。$\partial[X;D]$ は $D$ の法束 $N_D$ の単位円周束 $(N_D\setminus0)/\R_{>0}$ と同一視される。
+\item $\cO(D)$ に Hermite 計量 $h$ を入れ、$s_D$ を標準切断（基礎3 定義 6.12）とすると、$x:=|s_D|_h\circ\beta$ は $[X;D]$ の境界定義関数で、各 $\Phi_W$ の上で $x=r\,c$（$c$ は正の滑らかな関数）である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $D=\{z_1=0\}=\{w_1=0\}$ なので、補題~\ref{D:lem:logframe} の証明の割り算により $w_1=z_1u$（$u$ は $W\cap\tilde W$ の上の正則関数）、同様に $z_1=w_1u'$ で、$uu'=1$、とくに $u$ は $0$ にならない。$W\cap\tilde W$ の各点の近くで $\arg u$ の滑らかな分枝をとると、$z_1=re^{i\theta}$ について
+\[
+\rho=|w_1|=r\,|u(re^{i\theta},z')|,\qquad\varphi=\theta+\arg u(re^{i\theta},z'),\qquad w'=w'(re^{i\theta},z')
+\]
+で、右辺は $(r,\theta,z')$ の滑らかな関数として $r\le0$ を含む近傍まで延びる（$re^{i\theta}$ は $(r,\theta)$ の滑らかな関数で、$u$、$w'$ は正則）。逆写像も同じ形なので、$r\ge0$ の上で滑らかな微分同相で、$r=0\iff\rho=0$。
+(b) (a) の座標変換は $r=0$ で $\varphi=\theta+\arg u(0,z')$、$w'=w'(0,z')$ となる。$w_1=z_1u$ の $z_1$ についての微分は $D$ の上で $u(0,z')$ で、これは法束 $N_D$ の座標の変換 $[\partial_{z_1}]$ と $[\partial_{w_1}]$ の比である。したがって、$\{r=0\}$ の点 $(\theta,z')$ を、$z'$ の上の法ベクトル $e^{i\theta}\frac{\partial}{\partial z_1}$ の $\R_{>0}$ 倍の類に対応させる写像は座標によらず、$\partial[X;D]\cong(N_D\setminus0)/\R_{>0}$ を与える。ほかの主張は定義から明らか。
+(c) $\cO(D)$ の局所枠 $e_W$ で $s_D=z_1e_W$（基礎3 定義 6.12 の $s_D=e_if_i$）なので、$|s_D|_h=|z_1|\,|e_W|_h=r\,c$、$c:=|e_W|_h\circ\Phi_W>0$。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[gray!12] (0,0) circle (1.3);
+\draw (0,0) circle (1.3);
+\fill (0,0) circle (1.6pt) node[below right]{\small $0\in D$};
+\node at (0,-1.7) {\small $\{|z_1|<1\}$（$z'$ を固定）};
+\draw[-{Stealth}] (4.3,0) -- (2.2,0) node[midway,above]{\small $\beta$};
+\begin{scope}[shift={(6.8,0)}]
+\fill[gray!12] (0,0) circle (1.3);
+\fill[white] (0,0) circle (0.45);
+\draw (0,0) circle (1.3);
+\draw[very thick,blue!60!black] (0,0) circle (0.45);
+\draw[-{Stealth}] (0.45,0) -- (0.9,0) node[right]{\small $r$};
+\node[blue!60!black] at (0,-0.75) {\small $r=0$};
+\node at (0,-1.7) {\small $[0,1)_r\times S^1_\theta$};
+\end{scope}
+\end{tikzpicture}
+\caption{実の向きつき爆発。原点 $z_1=0$ を、そこに入ってくる方向の円周 $\{r=0\}\times S^1_\theta$ に置き換える（図では内側の円周を太線で示した。内側の円周は 1 点につぶれるのではなく、境界になる）。}
+\label{D:fig:blowup}
+\end{figure}
+
+$n=1$ で $X$ が円板、$D$ が原点なら、$[X;D]$ は例~\ref{A:ex:bops}(v) の、穴あき円板に境界 $S^1$ を付け加えた b 多様体そのものである。
+
+\begin{prop}[対数接束と b 接束]\label{D:prop:logb}
+\tP\ $T_X(-\log D)_\R$ を $T_X(-\log D)$ を実ベクトル束とみたものとする。$X\setminus D$ の上の正則ベクトル場 $v$ に実ベクトル場 $2\Re v=v+\bar v$ を対応させる写像は、ベクトル束の同型
+\[
+\beta^*T_X(-\log D)_\R\xrightarrow{\ \cong\ }\bT[X;D]
+\]
+に延びる。適合座標と極座標 $z_1=re^{i\theta}$、$z_j=x_j+iy_j$（$j\ge2$）で、
+\[
+2\Re(z_1\partial_{z_1})=r\partial_r,\quad2\Re(iz_1\partial_{z_1})=\partial_\theta,\quad2\Re\partial_{z_j}=\partial_{x_j},\quad2\Re(i\partial_{z_j})=\partial_{y_j}\quad(j\ge2),
+\]
+双対の側では $\frac{\dd z_1}{z_1}=\frac{\dd r}r+i\,\dd\theta$ は $\bTs[X;D]\otimes\C$ の滑らかな切断である。正則な対数ベクトル場 $v,w$ について $[2\Re v,2\Re w]=2\Re[v,w]$。
+\end{prop}
+\begin{proof}
+例~\ref{A:ex:bops}(v) の計算（$z\partial_z=\frac12(x\partial_x-i\partial_\theta)$、$x=|z|$）を $z=z_1$、$x=r$ に使うと、$z_1\partial_{z_1}=\frac12(r\partial_r-i\partial_\theta)$、$\bar z_1\partial_{\bar z_1}=\frac12(r\partial_r+i\partial_\theta)$ なので $2\Re(z_1\partial_{z_1})=z_1\partial_{z_1}+\bar z_1\partial_{\bar z_1}=r\partial_r$、$2\Re(iz_1\partial_{z_1})=i(z_1\partial_{z_1}-\bar z_1\partial_{\bar z_1})=i(-i\partial_\theta)=\partial_\theta$。$\partial_{z_j}=\frac12(\partial_{x_j}-i\partial_{y_j})$ から残りの二つ。ここで極座標 $(r,\theta,z')$ での $\partial_{x_j}$ は $r,\theta$ を止めた微分で、$z_1$ を止めた微分と同じである。
+
+$\{r\partial_r,\partial_\theta,\partial_{x_j},\partial_{y_j}\}$ は $\Phi_W$ の上の $\bT[X;D]$ の局所枠である（境界定義関数 $r$ についての枠 $r\partial_r,\partial_{y}$。§\ref{A:sec2}）。$T_X(-\log D)_\R$ の実の局所枠 $\{z_1\partial_{z_1},iz_1\partial_{z_1},\partial_{z_j},i\partial_{z_j}\}$（補題~\ref{D:lem:logframe}）がこれに写るので、$2\Re$ は各 $\Phi_W$ の上でベクトル束の同型である。写像 $2\Re$ 自体は座標によらない（$X\setminus D$ の上で定義され、$r>0$ で一致するものの連続な延長は一意）ので、大域的な同型を与える。
+
+$\frac{\dd z_1}{z_1}=\dd\log z_1=\dd(\log r+i\theta)=\frac{\dd r}r+i\,\dd\theta$。括弧積：$v,w$ が正則なら $[v,\bar w]=0$（$\bar w$ の係数は反正則で $v$ は $\partial_{z_j}$ の方向にしか微分しない、など）なので、$[v+\bar v,w+\bar w]=[v,w]+\overline{[v,w]}$。
+\end{proof}
+
+この命題により、$T_X(-\log D)$ の言葉で書かれた作用素（たとえば対数的な $(0,1)$ 形式の枠 $\frac{\dd\bar z_1}{\bar z_1}$ で書いた $\dbar$）は、$[X;D]$ の上の b 微分作用素になる。$D$ が単純正規交差因子なら、$[X;D]$ は角をもつ多様体になり（問~\ref{pr:D_log}(c)）、この巻の b 理論（境界が滑らかな場合）はそのままでは使えない。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{局所模型：留数をもつ対数接続}\label{D:ss:local}
+%--------------------------------------------------
+統合論文の指数予想の局所模型を、§2〜§5 の言葉で調べる。$\Delta^*:=\{0<|z|<1\}$、$x:=|z|$、$z=xe^{i\theta}$ とし、$[\Delta;0]\supset[0,1)_x\times S^1_\theta$ を b 多様体とみる。自明な正則直線束 $\cO\cdot1$ と $r\in\R$ について、正則な接続
+\begin{equation}\label{D:eq:locconn}
+\nabla1:=-r\,\frac{\dd z}z\otimes1,\qquad\text{すなわち}\qquad\nabla z^k=(k-r)\,z^k\,\frac{\dd z}z\quad(k\in\Z)
+\end{equation}
+を考える。これは統合論文 §10.4 の局所模型の式「$\nabla z^k=(k-r)z^k\,dz/z$」そのものである。統合論文 §2 では対数接続を $\nabla e=\theta e$、$\theta=\sum_ir_i\,\dd\log z_i$ と書き、$r_i$ を留数とよんでいる。この規約では $\nabla z^k=(k+r)z^k\frac{\dd z}z$ となり、\eqref{D:eq:locconn} とは $r$ の符号が逆である\tQ。以下では §10.4 の式 \eqref{D:eq:locconn} を定義として使う。整数性の条件 $r\in\Z$ は $r$ の符号によらないので、予想 (I1) の読み方には影響しない。
+
+\begin{prop}[局所模型の重みと指標根]\label{D:prop:local}
+\tP\ \eqref{D:eq:locconn} の $\nabla$ について次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\nabla$ は Hermite 計量 $h(1,1):=|z|^{-2r}$ の Chern 接続で、平坦である。$\nabla$ の平坦切断は（局所的に）$z^r\cdot1$ の定数倍で、$|z^r\cdot1|_h=1$。平坦切断が $\Delta^*$ 全体で一価なのは $r\in\Z$ のときに限る。
+\item ユニタリな枠 $e:=x^r\cdot1$（$|e|_h=1$）で $\nabla e=-ir\,\dd\theta\otimes e$。すなわち $\nabla$ は、指数定理6 例 1.7・例~\ref{A:ex:discdbar} の接続 $\dd+ia\,\dd\theta$ で $a=-r$ としたものである。
+\item 枠 $1$ と対数的な $(0,1)$ 形式の枠 $\frac{\dd\bar z}{\bar z}$ で、$\nabla$ の $(0,1)$ 部分は $P:=\bar z\partial_{\bar z}$ で、枠 $e$ と $\frac{\dd\bar z}{\bar z}\otimes e$ では $P_{-r}=\bar z\partial_{\bar z}+\frac r2=x^{-r}Px^r$（例~\ref{A:ex:discdbar} の $P_a$）である。
+\item b 密度 $\frac{\dd x}x\dd\theta$ と計量 $h$ についての $L^2$ は、枠 $1$ で書くと重み $r$ の空間 $x^r\Lb$ である：$f\cdot1\in L^2(h)\iff f\in x^r\Lb$。
+\item $P:x^r\Hb^1\to x^r\Lb$（$0$ の近くで）について、重み $r$ が許されることと $r\notin\Z$ は同値である。$r\in\Z$ のとき、重み $r$ の直線の上にある指標根 $\lambda=-ir$ の形式解は $z^r$ で、これは (a) の平坦切断である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\nabla$ は正則な接続（$\nabla^{0,1}=\dbar$）で、正則な枠 $1$ についての接続形式は $-r\frac{\dd z}z=\partial\log|z|^{-2r}$（$\partial\log|z|^2=\frac{\dd z}z$）。正則な枠について接続形式が $\partial\log h(1,1)$ である計量を保つ接続は Chern 接続である（基礎2 定理 6.2）。曲率は $\dd(-r\frac{\dd z}z)=0$。平坦切断 $f\cdot1$ は $\dd f=rf\frac{\dd z}z$、すなわち局所的に $f=cz^r$（$z^r:=e^{r\log z}$）。$|z^r|^2|z|^{-2r}=1$。$\Delta^*$ を一周すると $z^r$ は $e^{2\pi ir}$ 倍になるので、一価なのは $r\in\Z$ のとき。
+
+(b) $\nabla e=\dd(x^r)\otimes1+x^r\nabla1=r x^r\bigl(\frac{\dd x}x-\frac{\dd z}z\bigr)\otimes1=-ir\,\dd\theta\otimes e$（$\frac{\dd z}z=\frac{\dd x}x+i\,\dd\theta$）。
+
+(c) $\nabla^{0,1}(f\cdot1)=\partial_{\bar z}f\,\dd\bar z\otimes1=(\bar z\partial_{\bar z}f)\frac{\dd\bar z}{\bar z}\otimes1$。枠 $e$ では $f\cdot1=(x^{-r}f)e$ なので、$\tilde f:=x^{-r}f$ について $\nabla^{0,1}(\tilde fe)=x^{-r}(\bar z\partial_{\bar z}(x^r\tilde f))\frac{\dd\bar z}{\bar z}\otimes e$。$\bar z\partial_{\bar z}x^r=\frac r2x^r$（$x^2=z\bar z$）なので、これは $(\bar z\partial_{\bar z}+\frac r2)\tilde f$。例~\ref{A:ex:discdbar} の $P_a=\bar z\partial_{\bar z}-\frac a2$ で $a=-r$ としたものである。
+
+(d) $|f\cdot1|_h^2=|f|^2x^{-2r}=|x^{-r}f|^2$。
+
+(e) 例~\ref{A:ex:discdbar} により $-\Im\specb(\bar z\partial_{\bar z})=\Z$ なので、重み $r$ が許されることは $r\notin\Z$ と同値。$r\in\Z$ のとき $-\Im\lambda=r$ の指標根は $\lambda=-ir$ で、形式解は $x^{i\lambda}e^{ir\theta}=x^re^{ir\theta}=z^r$。
+\end{proof}
+
+\paragraph{統合論文の「指数的根」との対応。}命題~\ref{D:prop:local} は、統合論文 §10.4 の「局所モデルでは $\nabla z^k=(k-r)z^k\,dz/z$ なので、指数的根は $k=r$ で、存在するのは $r\in\Z$ のとき」を次のように読むことを示している。$\dbar$ の指標根の形式解は Laurent 単項式 $z^k$（$k\in\Z$）で、$z^k$ が自然な $L^2$（重み $r$）に入るかどうかの境目が $k=r$ である（$z^k\in x^r\Lb\iff k>r$。補題~\ref{A:lem:xpow}）。$r\notin\Z$ ならどの $z^k$ もちょうど境目にはなく、重み $r$ は許される。$r\in\Z$ なら $z^r$ がちょうど境目にあって、Fredholm 性が壊れる。そして境目の $z^r$ は、$\nabla z^r=0$ をみたす平坦切断である。これは §6 の Dirac 型作用素で「$\Ker A\ne0$ なら重み $0$ が許されない」こと（例~\ref{A:ex:dirac}）の、平坦直線束での姿である：(b) の枠では境界作用素は $A_{-r}=-i\partial_\theta-r$ で、$\Ker A_{-r}\ne0\iff r\in\Z$。
+
+\begin{rem}[de Rham 型の作用素]\label{D:rem:GB}
+統合論文の作用素 $\mathcal D_L$ は $\dbar$ だけでなく、外積代数の全体に作用する。$\dbar$ の代わりに、平坦な $\nabla$ による捩れ de Rham 作用素 $\dd_\nabla+\dd_\nabla^*$（Gauss--Bonnet 型）を完全な b 計量 $\frac{\dd x^2}{x^2}+\dd\theta^2$ の上で考えると、それは §6 の意味の Dirac 型作用素で、境界作用素の固有値は $\pm(k-r)$（$k\in\Z$）、$\eta=0$、$h=2$（$r\in\Z$ のとき）または $0$ である。したがって重み $0$（ユニタリな枠）が許されることは、ここでも $r\notin\Z$ と同値で、重み $\pm\epsilon$ の指数の差 $h$ は $\dim H^0(S^1;L)+\dim H^1(S^1;L)$ に等しい（問~\ref{pr:D_GB}）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{点つき Riemann 面の重みつき $\dbar$}\label{D:ss:RS}
+%--------------------------------------------------
+局所模型を大域化する。コンパクト Riemann 面から有限個の点を除いたものの上で、各点ごとに異なる重みをもつ $\dbar$ の指数を求める。
+
+\paragraph{成分ごとの重み。}§\ref{B:sec4}・§\ref{C:sec5} では一つの重み $x^\alpha$ を考えた。境界が連結成分 $Y_1,\dots,Y_N$ に分かれるとき、成分ごとに異なる重みを使いたい。$\alpha=(\alpha_1,\dots,\alpha_N)\in\R^N$ について、$X^\circ$ の上の正の滑らかな関数 $\rho_\alpha$ で、$Y_i$ の襟の上で $x^{\alpha_i}$ に等しいものを固定し、$x^\alpha\Hb^k:=\rho_\alpha\Hb^k$ とおく（$\rho_\alpha$ の選び方を替えても、比は境界の近くで $1$、内部のコンパクト集合で正の滑らかな関数なので、掛け算は $\Hb^k$ の同型であり、空間は変わらない）。
+
+\begin{lem}[成分ごとの重み]\label{D:lem:multiw}
+\tP\ $P\in\Diffb^m(X;E,F)$ を b 楕円型とし、$Y_i$ の上の指標根の集合を $\specb(P)_i$ と書く。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $P_\alpha:=\rho_\alpha^{-1}P\rho_\alpha$ は b 楕円型で、$Y_i$ の上で $I(P_\alpha,\lambda)=I(P,\lambda-i\alpha_i)$。
+\item $P:x^\alpha\Hb^{k+m}\to x^\alpha\Hb^k$ が Fredholm であることと、すべての $i$ で $\alpha_i\notin-\Im\specb(P)_i$ であることは同値である。そのとき核 $\Ker_\alpha P$ は $x^\alpha\Hb^\infty$ に含まれ、余核は $\Ker_{-\alpha}P^*:=\{v\in x^{-\alpha}\Hb^m:P^*v=0\}$ と同型で、指数 $\ind_\alpha P=\dim\Ker_\alpha P-\dim\Ker_{-\alpha}P^*$ は $k$ によらない。
+\item $u\in x^\alpha\Lb$、$Pu\in x^\alpha\Hb^\infty$ なら $u\in x^\alpha\Hb^\infty$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $Y_i$ の襟の上で $P_\alpha=x^{-\alpha_i}Px^{\alpha_i}$ で、$x\partial_x\circ x^{\alpha_i}=x^{\alpha_i}(x\partial_x+\alpha_i)$ から $P_\alpha$ は $P$ の係数の $x\partial_x$ を $x\partial_x+\alpha_i$ に替えたもの。$I(P_\alpha,\lambda)$ は $(i\lambda)$ を $(i\lambda+\alpha_i)=i(\lambda-i\alpha_i)$ に替えたものである（命題~\ref{A:prop:indfam}(a)）。主シンボルは変わらない（内部では $\rho_\alpha^{-1}[P,\rho_\alpha]$ が低階の項）。
+(b) $\rho_\alpha:\Hb^k\to x^\alpha\Hb^k$ は定義により等長同型で、$P=\rho_\alpha P_\alpha\rho_\alpha^{-1}$。$P_\alpha$ に定理~\ref{B:thm:fred} を重み $0$ で使う。(a) により $\specb(P_\alpha)=\bigcup_i\bigl(\specb(P)_i+i\alpha_i\bigr)$ で、$0$ が $P_\alpha$ について許されることは、すべての $i$ で $\alpha_i\notin-\Im\specb(P)_i$ と同値である。$P_\alpha^*=\rho_\alpha P^*\rho_\alpha^{-1}$（$\rho_\alpha$ は実数値）なので、$v\in\Ker_0P_\alpha^*$ と $\rho_\alpha^{-1}v\in\Ker_{-\alpha}P^*$（$\rho_{-\alpha}=\rho_\alpha^{-1}$ ととれる）は対応する。
+(c) $P_\alpha$ と $\rho_\alpha^{-1}u\in\Lb$ に命題~\ref{B:prop:reg}（$\alpha=0$、$j=0$）を使う。
+\end{proof}
+
+\paragraph{設定。}次の状況を考える。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\Sigma$ は種数 $g$ の連結なコンパクト Riemann 面、$p_1,\dots,p_N\in\Sigma$（$N\ge1$）は相異なる点、$z_i$ は $p_i$ を中心とする正則座標で、$\{|z_i|\le1\}$ はたがいに交わらない閉円板を定める。
+\item $V$ は $\Sigma$ の上の正則直線束、$d:=\deg V:=\int_\Sigma c_1(V)$。$e_i$ は $\{|z_i|<1\}$ の上の $V$ の正則な枠で、$V$ の Hermite 計量 $h_V$ は $\{|z_i|<1\}$ の上で $h_V(e_i,e_i)=1$ をみたす（1 の分割で作れる）。
+\item $X:=[\Sigma;\{p_1,\dots,p_N\}]$ は各 $p_i$ での実の向きつき爆発（命題~\ref{D:prop:blowup}、$n=1$）で、境界は $Y_i\cong S^1$、境界定義関数は $Y_i$ の近くで $x=|z_i|$。$g_X$ は $X^\circ=\Sigma\setminus\{p_i\}$ の上の Riemann 計量で、複素構造と共形（局所的に $\lambda|\dd z|^2$）、$\{|z_i|<1\}$ の上で $\frac{|\dd z_i|^2}{|z_i|^2}=\frac{\dd x^2}{x^2}+\dd\theta^2$ に等しい（共形な計量の凸結合は共形なので、1 の分割で作れる）。
+\item $\bigwedge^{0,1}_{\mathrm b}$ は、$X^\circ$ の上で $\Lambda^{0,1}$、$Y_i$ の近くで $\frac{\dd\bar z_i}{\bar z_i}=\frac{\dd x}x-i\,\dd\theta$ を枠とする $X$ の上の複素直線束で、$F:=V\otimes\bigwedge^{0,1}_{\mathrm b}$。$F$ の計量は $g_X$ と $h_V$ から作る（枠 $\frac{\dd\bar z_i}{\bar z_i}\otimes e_i$ の長さは $\sqrt2$ で一定）。
+\end{itemize}
+$\dbar_V:\Cinf(X;V)\to\Cinf(X;F)$ は $Y_i$ の近くで
+\[
+\dbar_V(fe_i)=(\bar z_i\partial_{\bar z_i}f)\,\frac{\dd\bar z_i}{\bar z_i}\otimes e_i
+\]
+と書け、例~\ref{A:ex:bops}(v) により b 楕円型の b 微分作用素である。$V$、$F$ の接続を $Y_i$ の近くで枠 $e_i$、$\frac{\dd\bar z_i}{\bar z_i}\otimes e_i$ について自明なもの（$h_V$ の Chern 接続は、$h_V(e_i,e_i)=1$ なのでそこで自明）にとると、§\ref{B:ss:Hb} の直積型のデータの条件をみたす。例~\ref{A:ex:discdbar} により各 $Y_i$ で
+\[
+-\Im\specb(\dbar_V)_i=\Z,\qquad\cF(\dbar_V,-ik)_i=\C\,z_i^ke_i\quad(k\in\Z).
+\]
+$L^2$ 内積は $g_X$ の体積（$\{|z_i|<1\}$ では b 密度 $\frac{\dd x}x\dd\theta$）と $h_V$、$F$ の計量で定め、$\dbar_V^*$ をその形式的随伴とする。
+
+次の補題は、基礎4 補題 6.9 の $\dbar_E^*=-\bar\star_{E^*}\dbar_{E^*}\bar\star_E$ を、ここで必要な形で（境界のない開集合の上で）書き直したものである。
+
+\begin{lem}[$\dbar_V^*$ の核と $K\otimes V^*$ の正則切断]\label{D:lem:adj}
+\tP\ 共役線形な束の同型 $J:V\otimes\Lambda^{0,1}\to K_\Sigma\otimes V^*$ を $J(\varphi\otimes s):=\bar\varphi\otimes h_V(\cdot,s)$ で定める（$\bar\varphi\in\Lambda^{1,0}=K_\Sigma$）。$X^\circ$ の開集合 $U$ の上の滑らかな切断 $w$ について、$\dbar_V^*w=0$ と、$J(w)$ が $U$ の上の正則切断であることは同値である。$Y_i$ の近くで $w=\psi\frac{\dd\bar z_i}{\bar z_i}\otimes e_i$ と書くと $J(w)=\bar\psi\,\frac{\dd z_i}{z_i}\otimes e_i^*$（$e_i^*$ は双対枠）。
+\end{lem}
+\begin{proof}
+局所的な正則座標 $z=x_1+ix_2$、$g_X=\lambda|\dd z|^2$、$V$ の正則な枠 $e$、$H:=h_V(e,e)$ とする。$|\dd\bar z|^2_{g_X}=\frac2\lambda$、体積は $\lambda\,\dd x_1\dd x_2$ なので、台がコンパクトな $u=fe$ と $w=\psi\,\dd\bar z\otimes e$ について
+\[
+(\dbar_Vu,w)=\int\partial_{\bar z}f\,\bar\psi H\,\tfrac2\lambda\,\lambda\,\dd x_1\dd x_2=-2\int f\,\partial_{\bar z}(\bar\psi H)\,\dd x_1\dd x_2 .
+\]
+一方 $\dbar_V^*w=qe$ と書くと $(u,\dbar_V^*w)=\int f\bar qH\lambda\,\dd x_1\dd x_2$。すべての $f$ について等しいので $\bar q=-\frac2{\lambda H}\partial_{\bar z}(\bar\psi H)$、したがって $\dbar_V^*w=0\iff\partial_{\bar z}(\bar\psi H)=0$。$h_V(\cdot,e)=He^*$ なので $J(w)=\bar\psi H\,\dd z\otimes e^*$ で、これが正則であることは $\bar\psi H$ が正則であることと同値。$Y_i$ の近くでは $H=1$、$\frac{\dd\bar z}{\bar z}=\frac1{\bar z}\dd\bar z$ から $J(\psi\frac{\dd\bar z}{\bar z}\otimes e_i)=\frac{\bar\psi}z\dd z\otimes e_i^*$。（$\star\dd z=-i\,\dd z$ なので、基礎4 補題 6.9 の $\bar\star(\varphi\otimes s)=\star\bar\varphi\otimes h(\cdot,s)$ とは $\bar\star=-iJ$ の関係にある。）
+\end{proof}
+
+因子 $D=\sum_in_ip_i$ について、$V\otimes\cO(D)$ の正則切断は、$V$ の有理型切断で $p_i$ での位数が $-n_i$ 以上、ほかで正則なものと同一視される：基礎3 定義 6.12 の標準切断 $s_D$（$\cO(D)$ の有理型切断で $\operatorname{div}(s_D)=D$）について、$t\mapsto t\otimes s_D^{-1}$ がその対応を与える（局所枠で書けば、$s_D^{-1}$ は $p_i$ で位数 $-n_i$ の関数を掛けることである）。この対応で、$V\otimes\cO(-\sum_im_ip_i)$ の正則切断とは、$\Sigma\setminus\{p_i\}$ の上の $V$ の正則切断で、各 $p_i$ で有理型かつ位数が $m_i$ 以上（$m_i<0$ なら位数 $-m_i$ 以下の極を許す）のものである。
+
+\begin{thm}[点つき Riemann 面の重みつき $\dbar$ の指数]\label{D:thm:RS}
+\tP\ 上の設定で $\alpha=(\alpha_1,\dots,\alpha_N)\in\R^N$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\dbar_V:x^\alpha\Hb^1(X;V)\to x^\alpha\Lb(X;F)$ が Fredholm であることと、すべての $i$ で $\alpha_i\notin\Z$ であることは同値である。
+\item すべての $\alpha_i\notin\Z$ のとき、$m_i:=\lceil\alpha_i\rceil$、$W:=V\otimes\cO(-\sum_im_ip_i)$ とおくと
+\[
+\Ker_\alpha\dbar_V\cong H^0(\Sigma;W),\qquad\Ker_{-\alpha}\dbar_V^*\xrightarrow[\ J\ ]{\ \cong\ }H^0(\Sigma;K_\Sigma\otimes W^*)\quad(\text{共役線形}),
+\]
+\[
+\ind_\alpha\dbar_V=\deg V+1-g-\sum_{i=1}^N\lceil\alpha_i\rceil .
+\]
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) 補題~\ref{D:lem:multiw}(b) と $-\Im\specb(\dbar_V)_i=\Z$ から。
+
+(b) \emph{核。}$u\in\Ker_\alpha\dbar_V$ は $x^\alpha\Hb^\infty$ に入り（補題~\ref{D:lem:multiw}(b)）、$X^\circ$ で滑らかで $\dbar_Vu=0$、すなわち $\Sigma\setminus\{p_i\}$ の上の $V$ の正則切断である。$\{0<|z_i|<1\}$ で $u=fe_i$、$f=\sum_{k\in\Z}c_kz_i^k$（Laurent 展開）と書く。$|e_i|=1$、体積は $\frac{\dd x}x\dd\theta$ なので、$\{e^{ik\theta}\}$ の直交性（各円周の上の Parseval の等式）と単調収束定理により
+\[
+\int_{|z_i|<\frac12}|x^{-\alpha_i}f|^2\frac{\dd x}x\dd\theta=2\pi\sum_k|c_k|^2\int_0^{1/2}x^{2k-2\alpha_i-1}\dd x .
+\]
+左辺は有限（$u\in x^\alpha\Lb$）なので、$c_k\ne0$ なら $2k-2\alpha_i>0$、すなわち $k>\alpha_i$、$\alpha_i\notin\Z$ なので $k\ge m_i$。よって $u$ は各 $p_i$ で有理型で位数が $m_i$ 以上、すなわち $u\in H^0(\Sigma;W)$（上の同一視）。逆に $u\in H^0(\Sigma;W)$ を $X^\circ$ の上の切断とみると、$\{|z_i|<1\}$ で $u=z_i^{m_i}\phi(z_i)e_i$（$\phi$ は正則）、$m_i-\alpha_i>0$ なので上の計算で $u\in x^\alpha\Lb$、$\dbar_Vu=0$。補題~\ref{D:lem:multiw}(c) により $u\in x^\alpha\Hb^\infty$、したがって $u\in\Ker_\alpha\dbar_V$。
+
+\emph{余核。}$w\in\Ker_{-\alpha}\dbar_V^*$ は $x^{-\alpha}\Hb^\infty$ に入り、$X^\circ$ で滑らかである（補題~\ref{D:lem:multiw}(b) を $\dbar_V^*$ と重み $-\alpha$ に使う。$-\alpha$ は $\dbar_V^*$ について許される。命題~\ref{A:prop:dualw}）。補題~\ref{D:lem:adj} により $J(w)$ は $\Sigma\setminus\{p_i\}$ の上の $K_\Sigma\otimes V^*$ の正則切断で、$p_i$ の近くで $w=\psi\frac{\dd\bar z_i}{\bar z_i}\otimes e_i$、$J(w)=F_i\frac{\dd z_i}{z_i}\otimes e_i^*$、$F_i:=\bar\psi$ は正則、$F_i=\sum_kb_kz_i^k$ と書ける。枠 $\frac{\dd\bar z_i}{\bar z_i}\otimes e_i$ の長さは一定なので、$w\in x^{-\alpha}\Lb$ は $\psi$、したがって $F_i$ が $x^{-\alpha_i}\Lb$ に入ることと同値で、核のときと同じ計算で $b_k\ne0\Rightarrow k>-\alpha_i\Rightarrow k\ge1-m_i$（$-\alpha_i\notin\Z$ で $\lfloor-\alpha_i\rfloor=-m_i$）。よって $J(w)=\sum_{k\ge1-m_i}b_kz_i^{k-1}\dd z_i\otimes e_i^*$ は $p_i$ で位数 $-m_i$ 以上で、$K_\Sigma\otimes V^*\otimes\cO(\sum_im_ip_i)=K_\Sigma\otimes W^*$ の正則切断である。逆も同様（補題~\ref{D:lem:adj} の逆向きと、補題~\ref{D:lem:multiw}(c) を $\dbar_V^*$ に使う）。$J$ は共役線形な単射なので、$\dim_\C\Ker_{-\alpha}\dbar_V^*=h^0(K_\Sigma\otimes W^*)$。
+
+\emph{指数。}Serre 双対性（基礎4 定理 6.10(c)、$n=1$、$q=1$）により $h^0(K_\Sigma\otimes W^*)=h^1(W)$。よって $\ind_\alpha\dbar_V=h^0(W)-h^1(W)=\chi(\Sigma,W)$ で、Riemann--Roch（指数定理1 定理 4.8 の後の「曲線」の段落）により $\chi(\Sigma,W)=\deg W+1-g$。$c_1$ の加法性と基礎3 命題 6.16 により $\deg W=\deg V-\deg\bigl(\sum_im_ip_i\bigr)=d-\sum_im_i$。
+\end{proof}
+
+\begin{ex}[$\CP^1$ から 1 点を除いたもの]\label{D:ex:CP1}
+$\Sigma=\CP^1$、$N=1$、$p_1=\infty$、$z_1=w=1/z$、$V=\cO(d)$ とし、$\C$ の上の枠 $e_0$ と $\infty$ の近くの枠 $e_1$ を $e_0=w^de_1$ でとる（$z^ke_0$、$0\le k\le d$ が大域切断）。$\alpha\notin\Z$、$m=\lceil\alpha\rceil$ とする。$\Ker_\alpha\dbar_V$ の元は $\C$ の上の正則切断 $f(z)e_0$（$f$ は整関数）で、$\infty$ の近くで $f(1/w)w^de_1$ の位数が $m$ 以上のもの、すなわち $f$ は $d-m$ 次以下の多項式である。よって $\dim\Ker_\alpha=\max(0,d-m+1)$。余核は $h^0(\CP^1;K\otimes W^*)=h^0(\cO(m-d-2))=\max(0,m-d-1)$（$K_{\CP^1}=\cO(-2)$、$W=\cO(d-m)$）。差は $d+1-m$ で、定理~\ref{D:thm:RS} と合う。
+
+§6 の側では、$\infty$ の近くの境界作用素は $A=i\partial_\theta$（$\operatorname{spec}A=\Z$、$h=1$、$\eta_A(0)=0$）で、後の注意~\ref{D:rem:RSbAPS} の計算（$g=0$、$N=1$）から $\ind_\epsilon=d$。定理~\ref{D:thm:large} により、$\alpha>0$ では $N_-(\alpha)=\#\{\mu\in\Z:-\alpha<\mu<0\}=\lfloor\alpha\rfloor=m-1$、$\alpha<0$ では $N_+(\alpha)=\#\{\mu\in\Z:0\le\mu<-\alpha\}=\lceil-\alpha\rceil=1-m$ で、どちらも $\ind_\alpha=d+1-m$ を与える。$\alpha$ を下げて整数 $k$ を横切るとき（$m$ が $k+1$ から $k$ に変わる）、$k\le d$ なら核が増え（多項式の次数の上限が $d-k$ に上がる）、$k\ge d+1$ なら余核が減る。
+\end{ex}
+
+\paragraph{相対指数定理との照合。}定理~\ref{D:thm:RS} の式は、一つの $\alpha_i$ を整数 $k$ の上から下へ（$k+\epsilon'$ から $k-\epsilon'$ へ）動かすと指数が $1$ 上がることを言う。その $1$ は、$Y_i$ の上の指標根 $-ik$ の形式解の空間 $\cF(\dbar_V,-ik)_i=\C z_i^ke_i$ の次元である。定理~\ref{C:thm:relind} は一つの重みについての定理なので、成分ごとの比較の代わりに、すべての成分を同時に動かして照合する。$c=(c_1,\dots,c_N)$ を固定し、$Q:=\rho_c^{-1}\dbar_V\rho_c$ とおくと、補題~\ref{D:lem:multiw}(a) により $Q$ の $Y_i$ の上の指標根の $-\Im$ は $\Z-c_i$、各形式解の空間は 1 次元で、$Q$ の重み $s$（一つの重み）は $\dbar_V$ の重み $(c_i+s)_i$ にあたる。許される $s_0<s_1$ について定理~\ref{C:thm:relind} は
+\[
+\ind_{s_0}Q-\ind_{s_1}Q=\sum_{i=1}^N\#\bigl(\Z\cap(c_i+s_0,\,c_i+s_1)\bigr)=\sum_{i=1}^N\bigl(\lceil c_i+s_1\rceil-\lceil c_i+s_0\rceil\bigr)
+\]
+を与え、これは定理~\ref{D:thm:RS} の式の差と一致する。系~\ref{C:cor:split}(a) の言葉では、跳びの $1$ が核の減少（$\rank\mathsf E$）として現れるか余核の増加として現れるかは、$h^0(W)$ と $h^1(W)$ のどちらが変わるかで決まる（問~\ref{pr:D_RS}(c)）。
+
+$\sqrt2\,\dbar_V$ は Clifford 加群 $\Lambda^{0,\bullet}\otimes V$ の Dirac 型作用素 $D^+$ である（指数定理1 命題 3.27）。各 $Y_i$ の近くで、ユニタリな $\sigma:=\frac1{\sqrt2}\frac{\dd\bar z_i}{\bar z_i}\otimes(\cdot)$ を使うと $\sqrt2\,\bar z\partial_{\bar z}=\frac1{\sqrt2}(x\partial_x+i\partial_\theta)$ から
+\[
+\sqrt2\,\dbar_V=\sigma\bigl(x\partial_x+A\bigr),\qquad A:=i\partial_\theta,\qquad\operatorname{spec}A=\Z,\ \ h=1,\ \ \eta_A(0)=0
+\]
+（$\eta_A=-\eta_{A_0}$、$A_0=-i\partial_\theta$ は指数定理6 例 1.7 で $a=0$ としたもので $\eta=0$）。したがって §6 の結果も使え、二つの計算を比べることができる。
+
+\begin{rem}[§6 の b 版 APS 公式との照合]\label{D:rem:RSbAPS}
+$0<\epsilon<1$ で $\alpha=(\epsilon,\dots,\epsilon)$ とすると、定理~\ref{D:thm:RS} は $\ind_\epsilon\dbar_V=d+1-g-N$ を与える。系~\ref{D:cor:bAPS}（境界成分ごとに $\frac{\eta+h}2=\frac12$）は
+\[
+\ind_\epsilon\dbar_V=\int_X\Ahat(X)\ch(E/S)-\frac N2=\int_X\Bigl(c_1(V,h_V)+\tfrac12c_1(TX^\circ,g_X)\Bigr)-\frac N2
+\]
+を与える（$\Ahat(X)\ch(E/S)=\Td(X)\ch(V)$ は指数定理1 定理 4.8 の証明の計算で、Kähler 計量の上の局所的な等式）。$h_V$ は $p_i$ の近くで平坦なので $\int_{X^\circ}c_1(V,h_V)=d$。両者が一致することは $\frac1{2\pi}\int_{X^\circ}K\,\dd A=2-2g-N$ と同値で、これは $g_X$ が $\{|z_i|<1\}$ で平坦な円柱であることから、境界つきの Gauss--Bonnet の定理（境界の円周は測地線）として正しい\tC（[dC] 4-5 節\tQ）。こうして、Riemann--Roch と §6 の b 版 APS 公式は、境界つきの Gauss--Bonnet の定理を通じて整合している。
+\end{rem}
+
+\begin{cor}[平坦な対数計量の場合]\label{D:cor:flatlog}
+\tP\ $V$ の Hermite 計量 $h$ が $\Sigma\setminus\{p_i\}$ の上で平坦（Chern 接続の曲率が $0$）で、$p_i$ の近くで $h(e_i,e_i)=|z_i|^{-2r_i}$（$r_i\in\R$）とする。すなわち Chern 接続は $p_i$ の近くで \eqref{D:eq:locconn} の形 $\nabla e_i=-r_i\frac{\dd z_i}{z_i}\otimes e_i$ である。$g_X$ と $h$ についての $L^2$ の上の $\dbar_V$（定義域は $\Hb^1$ 型）は、上の設定の重み $\alpha=(r_1,\dots,r_N)$ の作用素で、Fredholm であることとすべての $r_i\notin\Z$ は同値、そのとき
+\[
+\ind\dbar_V=\deg V+1-g-\sum_i\lceil r_i\rceil=1-g-N+\sum_i\{r_i\}\qquad(\{r\}:=r-\lfloor r\rfloor).
+\]
+第 2 の等号には $\deg V=\sum_ir_i$（問~\ref{pr:D_deg}(a)）を使う。
+\end{cor}
+\begin{proof}
+上の設定の計量 $h_V$（$p_i$ の近くで $h_V(e_i,e_i)=1$）と $h$ の比 $h/h_V$ は $X^\circ$ の上の正の滑らかな関数で、$p_i$ の近くで $x^{-2r_i}$ なので、$h$ についての $L^2$ は $h_V$ についての $x^{\alpha}\Lb$、$\alpha=(r_i)$ である（命題~\ref{D:prop:local}(d) と同じ）。定理~\ref{D:thm:RS} から第 1 の等号が出て、$r_i\notin\Z$ なら $\lceil r_i\rceil=\lfloor r_i\rfloor+1=r_i-\{r_i\}+1$ なので、$\deg V=\sum_ir_i$ を代入して第 2 の等号を得る。
+\end{proof}
+
+この系は統合論文の (I1) の、$n=1$ での類似である。ただし $n=1$ では対数シンプレクティック構造はなく（$\sigma$ は偶数次元でしか非退化にならない）、作用素も $\mathcal D_L$ ではなく $\dbar$ なので、予想そのものの場合ではない。指数の値が留数の小数部分 $\{r_i\}$ によることも、(I2)（指数は位相的）とは性格が違う。de Rham 型の作用素（注意~\ref{D:rem:GB}）では、すべての $r_i\notin\Z$ のとき重み $0$ の指数は $\chi(\Sigma\setminus\{p_i\})=2-2g-N$ になり、留数によらない（問~\ref{pr:D_GB}(c)）。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{統合論文の指数予想}\label{D:ss:conj}
+%--------------------------------------------------
+\paragraph{予想の設定。}統合論文（一般化複素幾何の研究ノート。参考文献の [統合]）の §10.4 は、次の状況を考える。$X$ は $n$ 次元のコンパクト複素多様体、$\sigma$ は正則 Poisson 構造で、単純正規交差因子 $D=\bigcup_iD_i$ に沿って対数シンプレクティック、$U:=X\setminus D$、$L$ は（一般化正則な）直線束で、$D$ に沿った平坦な対数接続をもち、その $D_i$ に沿った留数 $r_i$ は定数である。$D_{(n)}$ は $D$ の余次元 $n$ の層（$n$ 個の成分が交わる点）を表す。$A:=T_X(-\log D)$ を Lie 亜代数とみて、$U$ の上の複体
+\[
+\mathcal D_L=\bigl(\textstyle\bigwedge^\bullet T\otimes L,\ \dbar+[\sigma,\cdot\,]\bigr)
+\]
+を、$A$ から決まる重みつき Sobolev 空間（重みは留数 $r$）の上の閉作用素と考える。論文は、$A$ の意味での主シンボルが可逆であること（論文の補題 12 と局所計算）から、Fredholm 性が壊れるのは境界での指数的根による、と述べ、局所模型で「$\nabla z^k=(k-r)z^k\,dz/z$ なので、指数的根は $k=r$ で、存在するのは $r\in\Z$ のとき」と書いている。
+
+\makeatletter\@ifundefined{conj}{\newtheorem{conj}[defn]{予想}}{}\makeatother
+\begin{conj}[統合論文の予想 94（指数予想）]\label{D:conj:index}
+\tK\ $X,\sigma,D,L$ を上のとおり（対数シンプレクティック、SNC）とする。
+\begin{enumerate}[label=(I\arabic*),leftmargin=2.6em,before=\raggedright]
+\item $\mathcal D_L$ の、重み $r$ の Sobolev 空間上の閉拡大は、すべての $r_i\notin\Z$ のとき、またそのときに限り Fredholm である。
+\item Fredholm のとき、指数（交代和）は $\chi(U)+(-1)^n\#D_{(n)}=(-1)^n\chi(X)$ に等しい（$\int c_n(T(-\log D))$ に角の寄与 $\#D_{(n)}$ を加えたもの）。
+\item $r_i\in\Z$ のとき、$j_!$ 型と $Rj_*$ 型の 2 つの閉拡大の核・余核の差は $H^*(\partial U;L)$ の部分商で与えられ（APS 型の壁越え三角形）、$\chi(\partial U)=0$ なので指数は変わらない（論文の系 26「壁越えの恒等式」と整合）。
+\item 次数つきの精密化：$P_{\mathbb H}(t)$ は論文の定理 92（RR 型の Poincar\'e 多項式）の形（$\chi(X)t^n$ と、指数的根の核が決める跳びの項）で与えられる。
+\end{enumerate}
+\end{conj}
+ここで $P_{\mathbb H}(t)=\sum_k\dim\mathbb H^k\,t^k$ は一般化 Dolbeault コホモロジー（$\mathcal D_L$ のコホモロジー）の Poincar\'e 多項式である。論文自身が「以下は\emph{すべて予想であり、証明されていない}」と明記している。論文によれば、(I2) の右辺の値 $\chi(X)$ が一般化 Dolbeault コホモロジーの交代和に等しいことは、指数定理を経由しない方法で論文の定理 22（Euler 標数の定理）・定理 25（対数版の Euler 標数）として示されていて、(I4) の右辺の形は $n=2$ では定理 34、一般次元では定理 92（条件 (GEN$_Q$) の下）として示されている。予想の内容は、これらの値が\emph{Fredholm 作用素の指数として}得られること、すなわち指数定理による統一である。
+
+\paragraph{この巻が与えるもの。}この巻の結果と予想の関係を、主張ごとに整理する。
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{(I1) の型の判定。}b 楕円型作用素の Fredholm 性は、重みが許されること（指標根の虚部を避けること）と同値である（定理~\ref{B:thm:fred}、成分ごとの重みは補題~\ref{D:lem:multiw}）。滑らかな因子の局所模型では、$\dbar$（命題~\ref{D:prop:local}）でも de Rham 型の $\dd_\nabla+\dd_\nabla^*$（注意~\ref{D:rem:GB}）でも、自然な重みが許されることは $r\notin\Z$ と同値で、障害の形式解は平坦切断である。$n=1$ の大域的な場合には、定理~\ref{D:thm:RS} と系~\ref{D:cor:flatlog} が (I1) の型の「$\Leftrightarrow$」を完全に与える。
+\item \emph{(I3) の型の跳び。}重みが指標根を横切るときの指数の跳びは、形式解の空間の次元の和である（定理~\ref{C:thm:relind}）。局所模型の de Rham 型作用素では、重み $\pm\epsilon$ の指数の差は $h=\dim H^0(S^1;L)+\dim H^1(S^1;L)$ で（問~\ref{pr:D_GB}）、境界の円周の局所系のコホモロジーが現れる。
+\item \emph{指数の値の計算法。}直積型の Dirac 型作用素では、重み $\pm\epsilon$ の指数は $\int\Ahat\ch-\frac{\eta\pm h}2$（系~\ref{D:cor:bAPS}）で、点つき Riemann 面の $\dbar$ では Riemann--Roch と一致する（注意~\ref{D:rem:RSbAPS}）。
+\end{enumerate}
+
+\paragraph{この巻に足りないもの。}予想に取り組むには、少なくとも次のものが足りない。論文自身が「証明すべきこと」(1)〜(5) として挙げているものと重なる。
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{角と高い余次元の層。}単純正規交差因子の実の向きつき爆発は角をもつ多様体である（問~\ref{pr:D_log}(c)）。この巻の b 理論は境界が滑らかな場合だけを扱い、角の上の指標族（複数の境界面の Mellin 変換）や、(I2) の角の寄与 $\#D_{(n)}$ を扱う手段をもたない。
+\item \emph{複素 Lie 亜代数。}論文の複体は複素 Lie 亜代数 $T^{0,1}\ltimes A^{1,0}$ に付随し、実構造（$J$）をもたない。命題~\ref{D:prop:logb} は $T_X(-\log D)$ そのものを実の b 接束と結ぶが、$\mathcal D_L$ がどの実の b 多様体の上のどの b 楕円型作用素（あるいは楕円型複体）として実現されるかは、この巻では示していない。
+\item \emph{作用素 $\mathcal D_L$ と閉拡大。}予想は複体の「閉拡大」の Fredholm 性と、$j_!$ 型・$Rj_*$ 型の 2 つの閉拡大を問題にしている。この巻は一つの b 楕円型作用素の重みつき空間の上の Fredholm 性を扱い、Hilbert 複体の閉拡大の理論（最小・最大の拡大と重みの関係）は扱っていない。とくに、重み $r\pm\epsilon$ の空間がそれぞれどちらの閉拡大にあたるかは、この巻では確かめていない。
+\item \emph{交代和の指数と巻き上げた作用素の指数。}(I3) の「指数は変わらない」は複体の交代和についての主張である。一方、複体を巻き上げた一つの作用素（$\dd_\nabla+\dd_\nabla^*$ のような）の重み $\pm\epsilon$ の指数は、$r\in\Z$ のとき $h\ne0$ だけ異なる（問~\ref{pr:D_GB}）。この二つの量の関係（複体の各次数の重みの選び方）を明らかにすることは、(I3) を指数の言葉で証明するために必要だが、この巻ではしていない。
+\item \emph{次数つきの版。}(I4) の次数つきの精密化は、スペクトル流の次数つき版を必要とし、論文によれば文献も見つかっていない。この巻の結果は次数を区別しない。
+\end{enumerate}
+したがって、この巻の結果から予想のどの部分も（$n\ge2$ では）証明されたことにはならない。この巻が与えるのは、滑らかな境界の b 楕円理論という道具と、局所模型および $n=1$ の類似での (I1)・(I3) の型の現象の確認である。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec7} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{実の向きつき爆発は 1 点につぶさない。}$[X;D]$ では $D$ の各点が法方向の円周に置き換わり、それが境界になる。複素の爆発（$D$ を $\mathbb P(N_D)$ に置き換える）とは別物である。b 計算に必要なのは、境界定義関数 $r=|z_1|$ と角度 $\theta$ が滑らかな座標になることである。
+\item \emph{留数の符号の規約。}統合論文 §10.4 の局所模型 $\nabla z^k=(k-r)z^k\frac{\dd z}z$ と §2 の $\nabla e=r\,\dd\log z\,e$ では $r$ の符号が逆である（§\ref{D:ss:local}）。整数性の条件はどちらでも同じだが、$\deg V=\sum_ir_i$（問~\ref{pr:D_deg}）のような式では符号が効く。
+\item \emph{重みは枠によって違って見える。}平坦な計量 $|z|^{-2r}$ の $L^2$ は、正則な枠 $1$ では重み $r$、ユニタリな枠 $x^r\cdot1$ では重み $0$ である（命題~\ref{D:prop:local}）。指標根も枠によって $r$ だけずれ、許されるかどうかの判定は変わらない。
+\item \emph{余核の重みは反対向き。}重み $\alpha$ の $\dbar_V$ の余核は $\Ker_{-\alpha}\dbar_V^*$ で、$J$ で $K\otimes W^*$ の正則切断に写すと、位数の条件は $-m_i$ 以上になる（定理~\ref{D:thm:RS}）。$\lfloor-\alpha\rfloor=-\lceil\alpha\rceil$ の取り違えに注意する。
+\item \emph{類似と証明の区別。}点つき Riemann 面の結果は $n=1$ の、$\dbar$ についての類似で、統合論文の予想の場合ではない。予想の各項目は（論文自身が述べるとおり）未証明で、この巻はその道具の一部を与えるにとどまる。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec7} の問題}
+%--------------------------------------------------
+\begin{probl}{基本}{D_log}
+(a) $D=\{z_1=0\}=\{w_1=0\}$ となる二つの適合座標について $w_1=z_1u$（$u$ は $0$ にならない正則関数）とする。$w_1\partial_{w_1},\partial_{w_2},\dots$ を $z_1\partial_{z_1},\partial_{z_2},\dots$ の正則関数係数の一次結合で書き、変換行列が正則で可逆であることを示せ（補題~\ref{D:lem:logframe} の枠が正則ベクトル束を定めること）。
+(b) $\frac{\dd w_1}{w_1}=\frac{\dd z_1}{z_1}+\dd\log u$ を示し、対数 1 形式 $\omega=f\frac{\dd z_1}{z_1}+\sum_{j\ge2}g_j\dd z_j$ の留数 $\operatorname{Res}_D\omega:=f|_D$ が座標によらないことを示せ。
+(c) $X=\C^2$、$D=\{z_1z_2=0\}$ とする。$z_1\partial_{z_1}$、$z_2\partial_{z_2}$ が $T_X(-\log D)$ の局所枠であることを示せ。極座標 $z_j=r_je^{i\theta_j}$ で $2\Re(z_j\partial_{z_j})=r_j\partial_{r_j}$、$2\Re(iz_j\partial_{z_j})=\partial_{\theta_j}$ を確かめ、$[0,\infty)^2_{r}\times T^2_\theta$ が角をもつ多様体で、これらの実ベクトル場は二つの境界面 $\{r_1=0\}$、$\{r_2=0\}$ の両方に接することを確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{D_GB}
+完全な b 計量 $\frac{\dd x^2}{x^2}+\dd\theta^2$ をもつ $[0,1)_x\times S^1_\theta$ の上で、自明な直線束に平坦なユニタリ接続 $\nabla=\dd+ia\,\dd\theta$（$a=-r$。命題~\ref{D:prop:local}(b)）を入れ、$s:=\log x$（$\partial_s=x\partial_x$）、向き $\dd s\wedge\dd\theta$ とする。
+(a) $(f,g)\in\Omega^0\oplus\Omega^2$（$g$ は $g\,\dd s\wedge\dd\theta$ の係数）について、$\dd_\nabla f+\dd_\nabla^*(g\,\dd s\wedge\dd\theta)=p\,\dd s+q\,\dd\theta$ とすると $\begin{pmatrix}p\\q\end{pmatrix}=\begin{pmatrix}\partial_s&D_\theta\\D_\theta&-\partial_s\end{pmatrix}\begin{pmatrix}f\\g\end{pmatrix}$（$D_\theta:=\partial_\theta+ia$）であることを示せ（$\dd_\nabla^*=-\star\dd_\nabla\star$ を使ってよい）。これを $\sigma(x\partial_x+A)$、$\sigma=\operatorname{diag}(1,-1)$ と書き、$A=\begin{pmatrix}0&D_\theta\\-D_\theta&0\end{pmatrix}$ が自己随伴で、固有値が $\pm(k+a)$（$k\in\Z$）であることを示せ。
+(b) $\eta_A(0)=0$、$h=\dim\Ker A$ は $a\in\Z$ なら $2$、それ以外で $0$ であることを示し、重み $0$ が許されることと $r\notin\Z$ が同値であることを導け。$S^1$ の上の階数 1 の局所系 $L$（モノドロミー $e^{-2\pi ia}$）について $\dim H^0(S^1;L)+\dim H^1(S^1;L)$ は $a\in\Z$ なら $2$、それ以外で $0$ であること（\tC。[Ha] 3.H 節\tQ。$H^0$ はモノドロミーの不変元、$H^1$ は余不変元）と比べよ。
+(c) $\Sigma$ を種数 $g$ のコンパクト Riemann 面、$p_1,\dots,p_N$ を点とし、$X^\circ=\Sigma\setminus\{p_i\}$ に $p_i$ の近くで $\frac{|\dd z_i|^2}{|z_i|^2}$ となる計量と、$p_i$ の近くで $\dd+ia_i\,\dd\theta$ となる平坦なユニタリ接続をもつ直線束 $L$ を与える。$\Ahat(X)\ch(E/S)$ は $\dd_\nabla+\dd_\nabla^*$ について Euler 形式 $\frac K{2\pi}\dd A$ であること（指数定理1 の Gauss--Bonnet--Chern の計算。$L$ は平坦）と、境界つきの Gauss--Bonnet の定理 $\frac1{2\pi}\int K\,\dd A=2-2g-N$（\tC。[dC] 4-5 節\tQ）を認めて、系~\ref{D:cor:bAPS} から $\ind_{\pm\epsilon}(\dd_\nabla+\dd_\nabla^*)^{\mathrm{ev}}=2-2g-N\mp\#\{i:a_i\in\Z\}$ を導け。とくにすべての $a_i\notin\Z$ なら、重み $0$ の指数は $\chi(X^\circ)$ に等しい。
+\end{probl}
+
+\begin{probl}{★標準}{D_RS}
+$\Sigma=\CP^1$、$p_1=0$、$p_2=\infty$、$z_1=z$、$z_2=w=1/z$ とし、$V=\cO(d)$（$d\in\Z$）の枠を $\C$ の上で $e_1$、$\CP^1\setminus\{0\}$ の上で $e_2$、$e_1=w^de_2$ とする（$k\le d$ の $z^ke_1$ が大域切断になる規約）。$\alpha=(\alpha_1,\alpha_2)$、$\alpha_i\notin\Z$、$m_i=\lceil\alpha_i\rceil$ とする。
+(a) $\C^*$ の上の正則切断 $fe_1$、$f=\sum_kc_kz^k$ について、$fe_1\in\Ker_\alpha\dbar_V$ であることと「$c_k\ne0\Rightarrow m_1\le k\le d-m_2$」が同値であることを、定理~\ref{D:thm:RS} の証明の計算を $0$ と $\infty$ の両方で行って直接示せ。$\dim\Ker_\alpha\dbar_V=\max(0,d-m_1-m_2+1)$ を導け。
+(b) 補題~\ref{D:lem:adj} を使って余核を同様に Laurent 展開で直接求め、$\dim\Ker_{-\alpha}\dbar_V^*=\max(0,m_1+m_2-d-1)$ を示せ。(a) と合わせて $\ind_\alpha\dbar_V=d+1-m_1-m_2$ を確かめよ（定理~\ref{D:thm:RS}、$g=0$）。
+(c) $d=0$、$\alpha_2=\frac12$ に固定し、$\alpha_1$ を $\frac12$ から $-\frac32$ まで下げるとき、整数 $0$、$-1$ を横切るたびに、指数の跳び $1$ が核の増加と余核の減少のどちらとして現れるかを (a)(b) から決めよ。系~\ref{C:cor:split}(a) の $\rank\mathsf E$ と対応させよ。
+\end{probl}
+
+\begin{probl}{標準}{D_deg}
+系~\ref{D:cor:flatlog} の状況（$V$ の計量 $h$ は $\Sigma\setminus\{p_i\}$ で平坦、$p_i$ の近くで $h(e_i,e_i)=|z_i|^{-2r_i}$）とする。
+(a) $V$ の $0$ でない有理型切断 $s$ をとる（$V\otimes\cO(kp_1)$ に Riemann--Roch を使い、$k$ を大きくとって正則切断を作れ）。$\vartheta:=\partial\log h(s,s)$ は、$s$ の零点・極と $p_i$ を除いて正則な 1 形式であることを示し、$s$ の位数 $n_q$ の点 $q\notin\{p_i\}$ での留数が $n_q$、$p_i$ での留数が $n_i-r_i$（$n_i$ は $p_i$ での $s$ の位数）であることを示せ。留数定理から $\deg V=\sum_ir_i$ を導け（基礎3 命題 6.14・6.16 を使ってよい）。
+(b) すべての $r_i\notin\Z$ なら、$\sum_i\{r_i\}$ は $1$ 以上 $N-1$ 以下の整数であることを示せ。とくに $N=1$ なら $r_1\in\Z$ である。
+(c) $\CP^1$、$N=2$、$V=\cO$、$h(1,1)=|z|^{-2r}$（$r\notin\Z$）について、$\infty$ での留数が $-r$ であることを確かめ、系~\ref{D:cor:flatlog} の指数が $0$ になることを、問~\ref{pr:D_RS} の (a)(b) で $d=0$、$\alpha=(r,-r)$ とした結果と比べよ。
+\end{probl}
