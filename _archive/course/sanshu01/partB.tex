@@ -1,0 +1,729 @@
+%==================================================
+% 三種の神器 第1巻　担当 B：§3〜§4
+%==================================================
+% 担当 B で使うマクロ（統合時に pre_sanshu01.tex へ集める）
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{因子・直線束・留数}\label{B:sec3}
+%==================================================
+§\ref{A:sec2} では Riemann 面とその上の正則写像・有理型関数を扱った。この節では、有理型関数の零点と極を位数こみで記録する\emph{因子}と、「この点ではこの位数まで極を許す」という条件で定まる有理型関数の層 $\cO(D)$ を導入する。$\cO(D)$ は直線束の切断の層であり（命題~\ref{B:prop:ODline}）、その大域切断の空間 $L(D)$ の次元 $\ell(D)$ を数えることが Riemann--Roch の定理（§\ref{C:sec5}）の主題である。道具として、留数とその和が $0$ になること（留数定理~\ref{B:thm:residue}）、摩天楼層の完全列（補題~\ref{B:lem:sky}）、主要部の層と $H^1(X,\cO(D))$ の関係（補題~\ref{B:lem:MLexact}）を用意する。
+
+\medskip\noindent\textbf{この節で使う前の巻の番号.}
+基礎1 の 1 の分割（定理 2.29）と Stokes の定理（定理 4.22）。
+基礎2 の Riemann 面（例 3.9）、コンパクト連結な複素多様体上の正則関数は定数（定理 3.13）、冪級数展開（系 2.5）、$K_{\CP^1}\cong\cO(-2)$（例 5.7）、因子と $\cO(D)$（定義 5.22）、$\CP^1$ 上の因子（命題 5.24）、$H^0(\CP^1,\cO(k))$（定理 5.18）、$\dbar_E$（命題 5.13）。
+基礎3 の摩天楼層（例 2.6）、茎と完全性（補題 2.9、命題 2.14）、{\Cech} 余鎖（定義 3.1）、{\Cech} コホモロジー（定義 3.8）、長完全列と連結準同型の作り方（定理 4.1 と (14)）、細層（定義 4.5）と細層の非輪状性（定理 4.7）、$H^q(\CP^1,\cO(k))$（定理 3.15）、Mittag-Leffler 問題（§1 の (b)、§6.5 の $\mathrm{ob}(\pi)$、命題 6.18）、Cartier 因子と $\cO(D)$（定義 6.12）、命題 6.14・6.16、系 6.17。
+1 変数の複素関数論（Laurent 展開、一致の定理）は既知とする。
+
+以下、$X$ は Riemann 面（連結な 1 次元複素多様体）とし、コンパクト性が必要なところではそう断る。$p$ を中心とする局所座標とは、$p$ の近傍で定義された正則座標 $z$ で $z(p)=0$ となるものをいう。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{位数と因子}\label{B:ss:div}
+%--------------------------------------------------
+開集合 $U\subset X$ 上の\emph{有理型関数}とは、$U$ の離散な閉集合 $P$ の外で正則で、各 $p\in P$ を中心とする局所座標 $z$ で書いた Laurent 展開が負の冪の項を有限個しかもたない関数であった（§\ref{A:sec2}）。$U$ 上の有理型関数全体を $\cM(U)$ と書く。有理型 1 形式も同様に、局所的に $f\,\dd z$（$f$ は有理型関数）と書けるものである。
+
+$f$ が $p$ の近くで有理型で恒等的に $0$ でないとき、$p$ を中心とする局所座標 $z$ で $f=\sum_{k\ge m}a_kz^k$、$a_m\ne0$ と書いて、$\ord_pf:=m$ とおく（§\ref{A:sec2} の定義~\ref{A:def:ord}。% REF A:def:ord（表にないラベル）
+念のため要点を繰り返す）。$f\equiv0$ なら $\ord_p0:=+\infty$ とする。$\ord_pf$ は座標によらない。実際、別の座標 $w$ について $z=w\,v(w)$、$v(0)\ne0$（$v$ は正則）なので、$f=z^mg(z)$（$g(0)\ne0$）は $f=w^m\,v(w)^m\,g(wv(w))$ となり、$v^m\,g(wv)$ は $w=0$ で $0$ でない正則関数である。同様に、有理型 1 形式 $\omega=f\,\dd z$ について $\ord_p\omega:=\ord_pf$ とおくと、$\dd z=(z'(w))\,\dd w$ で $z'(0)=v(0)\ne0$ なので、これも座標によらない。定義から
+\begin{gather*}
+\ord_p(fg)=\ord_pf+\ord_pg,\qquad \ord_p(f\omega)=\ord_pf+\ord_p\omega,\\
+\ord_p(f+g)\ge\min(\ord_pf,\ord_pg).
+\end{gather*}
+$\ord_pf>0$ のとき $p$ は $f$ の位数 $\ord_pf$ の零点、$\ord_pf<0$ のとき位数 $-\ord_pf$ の極である。
+
+\begin{defn}[因子]\label{B:def:div}
+写像 ${D:X\to\Z}$ で、$\supp D:=\{p:D(p)\ne0\}$ が $X$ の離散な閉集合であるものを $X$ の\emph{因子}という。$n_p:=D(p)$ として $D=\sum_pn_p\,p$ と書く。因子全体は加法で Abel 群 $\Div(X)$ をなす。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item すべての $p$ で $D(p)\ge D'(p)$ のとき $D\ge D'$ と書く。$D\ge0$ の因子を\emph{有効因子}という。
+\item $X$ がコンパクトなら $\supp D$ は有限集合で、$\deg D:=\sum_pn_p\in\Z$ を $D$ の\emph{次数}という。$\deg$ は準同型 ${\Div(X)\to\Z}$ である。
+\item $X$ 上の有理型関数 $f\not\equiv0$ に対し、$(f):=\sum_p\ord_p(f)\,p$ を $f$ の\emph{因子}という。この形の因子を\emph{主因子}という。$(f)_0:=\sum_{\ord_pf>0}\ord_p(f)\,p$、$(f)_\infty:=\sum_{\ord_pf<0}(-\ord_pf)\,p$ をそれぞれ零点因子・極因子とよび、$(f)=(f)_0-(f)_\infty$。
+\item $X$ 上の有理型 1 形式 $\omega\not\equiv0$ の因子 $(\omega):=\sum_p\ord_p(\omega)\,p$ を\emph{標準因子}という。
+\item $D-D'$ が主因子のとき $D$ と $D'$ は\emph{線形同値}であるといい、$D\sim D'$ と書く。
+\end{enumerate}
+\end{defn}
+
+$(f)$ が因子であること、すなわち $\{p:\ord_pf\ne0\}$ が離散な閉集合であることは、極の集合が離散な閉集合であることと、零点の集合が（一致の定理により、$X$ が連結で $f\not\equiv0$ だから）離散な閉集合であることから従う。$\ord$ の性質から
+\[
+(fg)=(f)+(g),\qquad (1/f)=-(f),\qquad (h\omega)=(h)+(\omega)
+\]
+なので、主因子全体は $\Div(X)$ の部分群で、$\sim$ は同値関係である。$\omega,\omega'$ が $0$ でない有理型 1 形式なら、$h:=\omega'/\omega$ は有理型関数で $(\omega')=(h)+(\omega)$。よって標準因子はすべて互いに線形同値である（有理型 1 形式の存在は §\ref{C:sec6} で示す）。
+
+\begin{ex}[$\CP^1$ と複素トーラス]\label{B:ex:div}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item $\CP^1=\C\cup\{\infty\}$ の座標を $z$、$\infty$ の近くの座標を $w=1/z$ とする。$d$ 次の多項式 $P(z)=c\prod_{j}(z-a_j)^{m_j}$（$c\ne0$、$a_j$ は相異なり $\sum_jm_j=d$）は、$\infty$ の近くで $P(1/w)=w^{-d}(c+O(w))$ なので
+\[
+(P)=\sum_jm_j\,a_j-d\,\infty,\qquad \deg(P)=0 .
+\]
+有理関数 $P/Q$ についても $(P/Q)=(P)-(Q)$ の次数は $0$ である。逆に、$\deg D=0$ の因子 $D=\sum_jm_ja_j+m_\infty\infty$（$a_j\in\C$）は $f:=\prod_j(z-a_j)^{m_j}$ の因子 $\sum_jm_ja_j-(\sum_jm_j)\infty=D$ に等しい。よって $\CP^1$ では次数 $0$ の因子はすべて主因子で、$D\sim D'\iff\deg D=\deg D'$。
+\item $\dd z=-w^{-2}\dd w$ なので $(\dd z)=-2\,\infty$、$\deg(\dd z)=-2$。基礎2 例 5.7 の $K_{\CP^1}\cong\cO(-2)$ と合っている（命題~\ref{B:prop:ODline} の後の注意）。
+\item 複素トーラス $X=\C/\Lambda$（例~\ref{A:ex:torus}）では、$\C$ の座標 $z$ の差は定数なので $\dd z$ は $X$ 上の正則 1 形式で、どこでも $0$ でない。よって $(\dd z)=0$ は標準因子である。
+\end{enumerate}
+\end{ex}
+
+\begin{rem}[Cartier 因子との関係]\label{B:rem:cartier}
+基礎3 定義 6.12 の因子（Cartier 因子）は、被覆 $\{U_i\}$ と $f_i\in\cM^*(U_i)$ の組で $U_{ij}$ 上 $f_i/f_j\in\cO^*(U_{ij})$ となるもの（$f_i$ を $\cO^*(U_i)$ の元倍だけ取り替えても同じもの）であった。Riemann 面では、これは定義~\ref{B:def:div} の因子と同じものである。実際、Cartier 因子に対し $D(p):=\ord_pf_i$（$p\in U_i$）とおくと、$f_i/f_j$ は零点も極ももたないので $\ord_pf_i=\ord_pf_j$ で、$D(p)$ は $i$ によらない。$\{p\in U_i:\ord_pf_i\ne0\}$ は $U_i$ の離散な閉集合なので $\supp D$ は離散な閉集合である。逆に定義~\ref{B:def:div} の因子 $D$ に対し、各 $p\in\supp D$ に $p$ を中心とする座標円板 $U_p$（$z_p$ を座標）を $U_p\cap\supp D=\{p\}$ となるようにとり、$f_p:=z_p^{D(p)}$、$U_*:=X\setminus\supp D$ 上で $f_*:=1$ とおくと、$\{U_*\}\cup\{U_p\}$ は $X$ の開被覆で（$\supp D$ は閉集合）、$f_p/f_*=z_p^{D(p)}$ は $U_p\setminus\{p\}$ 上で零点も極ももたず、$f_p/f_q$（$p\ne q$）は $U_p\cap U_q$ 上でどちらも零点も極ももたない。これが $D$ に対応する Cartier 因子である（$\ord_pf_p=D(p)$）。二つの対応は互いに逆で、和は積に対応する。この $f_i$ を $D$ の\emph{局所定義関数}とよぶ。基礎2 定義 5.22 の「滑らかな超曲面」は、Riemann 面では点である。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{層 $\cO(D)$ と直線束}\label{B:ss:OD}
+%--------------------------------------------------
+\begin{defn}[層 $\cO(D)$]\label{B:def:OD}
+$D$ を $X$ の因子とする。開集合 $U\subset X$ に対し
+\[
+\cO(D)(U):=\{f\in\cM(U):\text{すべての }p\in U\text{ で }\ord_pf\ge-D(p)\}
+\]
+とおく（$\ord_p0=+\infty$ なので $0\in\cO(D)(U)$）。$\cO(D)$ は通常の制限で $\cO$ 加群の層になる。同様に
+\[
+\Omega(D)(U):=\{\omega:U\text{ 上の有理型 1 形式で、すべての }p\in U\text{ で }\ord_p\omega\ge-D(p)\}
+\]
+とおく。$L(D):=H^0(X,\cO(D))=\cO(D)(X)$、$\ell(D):=\dim_\C L(D)$ と書く（有限であることは命題~\ref{B:prop:ellbound} で示す）。
+\end{defn}
+
+条件「$\ord_pf\ge-D(p)$」は、$D(p)=n>0$ なら「$p$ で高々 $n$ 位の極を許す」、$D(p)=-n<0$ なら「$p$ で少なくとも $n$ 位の零点をもつ」という意味である。$X$ が連結なら、$f\ne0$ について $f\in L(D)\iff(f)+D\ge0$。$\cO(0)=\cO$、$\Omega(0)=\Omega$（正則 1 形式の層）であり、$D\le D'$ なら $\cO(D)\subset\cO(D')$。$\cO$ 加群の層であることは、$h\in\cO(U)$、$f\in\cO(D)(U)$ なら $\ord_p(hf)=\ord_ph+\ord_pf\ge-D(p)$ から。層であること（貼り合わせ）は、条件が各点の条件であることから明らかである。
+
+$D\sim D'$、$D=D'+(h)$ なら、$f\mapsto fh$ は $\cO$ 加群の層の同型 ${\cO(D)\to\cO(D')}$ を与える。実際 $\ord_p(fh)=\ord_pf+\ord_ph\ge-D(p)+\ord_ph=-D'(p)$ で、逆写像は $f\mapsto f/h$ である。とくに $L(D)\cong L(D')$、$\ell(D)=\ell(D')$。
+
+\begin{ex}[$\CP^1$ 上の $L(D)$]\label{B:ex:Lcp1}
+$\CP^1$ で $n\ge0$ とする。$L(n\infty)$ は $\C$ 上で正則で、$\infty$ で高々 $n$ 位の極をもつ関数の空間である。$f\in L(n\infty)$ は整関数なので $f=\sum_{k\ge0}a_kz^k$（基礎2 系 2.5）と書け、$w^nf(1/w)$ は $w=0$ の近くで有界だから、$|z|\ge R_0$ で $|f(z)|\le M|z|^n$ となる $R_0,M$ がある。Cauchy の評価から $|a_k|\le MR^{n-k}$（$R\ge R_0$）で、$R\to\infty$ として $k>n$ なら $a_k=0$。よって
+\[
+L(n\infty)=\{\text{次数 }n\text{ 以下の多項式}\},\qquad \ell(n\infty)=n+1 .
+\]
+例~\ref{B:ex:div}(1) により $\deg D=n$ の因子はすべて $n\infty$ と線形同値なので、上の $L(D)\cong L(D')$ から $\ell(D)=\deg D+1$（$\deg D\ge0$）。$\deg D<0$ なら $\ell(D)=0$（命題~\ref{B:prop:ellbound}）。これは基礎2 定理 5.18（$H^0(\CP^1,\cO(k))$ は $k$ 次斉次多項式の空間）と、基礎2 命題 5.24 の $\cO(D)\cong\cO(\deg D)$ に合っている。
+\end{ex}
+
+\begin{prop}[$\cO(D)$ は直線束の切断の層]\label{B:prop:ODline}
+\tP\ $D$ を $X$ の因子とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 各 $p\in X$ について、$p$ を中心とする座標円板 $U$ で $U\cap\supp D\subset\{p\}$ となるものをとり、その座標を $z$、$n:=D(p)$ とすると、$U$ に含まれる各開集合 $V$ で $\cO(D)(V)=z^{-n}\cO(V)$ である。とくに $\cO(D)$ は階数 1 の局所自由な $\cO$ 加群の層である。
+\item 注意~\ref{B:rem:cartier} の局所定義関数 $f_i$ から、基礎2 定義 5.22・基礎3 定義 6.12 のとおり貼り合わせ関数 $g_{ij}:=f_i/f_j$ で直線束 $\cO(D)$ を作り、その有理型切断を $s_D:=e_if_i$（$e_i$ は $U_i$ 上の枠）とする。このとき $f\mapsto fs_D$ は、層 $\cO(D)$ から直線束 $\cO(D)$ の正則切断の層への $\cO$ 加群の層の同型である。同様に $\omega\mapsto\omega\otimes s_D$ は $\Omega(D)$ から $K_X\otimes\cO(D)$ の正則切断の層への同型である。
+\item $\cO(D)\cong\cO(D')$（$\cO$ 加群の層として）$\iff D\sim D'$。また、積 $(f,f')\mapsto ff'$ は同型 $\cO(D)\otimes_\cO\cO(D')\cong\cO(D+D')$ を引き起こす。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $V\subset U$ と $f\in\cM(V)$ について、$V\setminus\{p\}$ の点 $q$ では $D(q)=0$ なので、条件は $f$ が $q$ で正則であること、$p\in V$ なら $p$ での条件は $\ord_pf\ge-n$、すなわち $\ord_p(z^nf)\ge0$ である。よって $f\in\cO(D)(V)\iff z^nf\in\cO(V)$。$h\mapsto z^{-n}h$ は $\cO|_U\to\cO(D)|_U$ の同型である。
+
+(b) $U_i$ 上で $fs_D=e_i\,(ff_i)$ であり、$(f_i)=D|_{U_i}$ なので、$\ord_q(ff_i)=\ord_qf+D(q)$（$q\in U_i$）。よって $fs_D$ が正則切断であること（$ff_i$ が正則であること）と $f\in\cO(D)$ は同値である。$f\mapsto fs_D$ は $\cO$ 線形で、単射（$s_D\ne0$）。全射性：正則切断 $s$ は $U_i$ 上 $s=e_is_i$（$s_i$ 正則）と書け、$f:=s_i/f_i$ は $U_{ij}$ 上 $s_i/f_i=(g_{ij}s_j)/(g_{ij}f_j)=s_j/f_j$（$e_j=e_ig_{ij}$ から $s_i=g_{ij}s_j$）なので大域的な有理型関数に貼り合わさり、$fs_D=s$。$\Omega(D)$ も同じで、$U_i$ 上の $\omega\otimes s_D=(f_i\omega)\otimes e_i$ の正則性が $\ord_q\omega\ge-D(q)$ と同値なことを使う。
+
+(c) $D\sim D'$ なら上で見たとおり $\cO(D)\cong\cO(D')$。逆に $\cO$ 加群の層の同型 ${\varphi:\cO(D)\to\cO(D')}$ があるとする。(a) の座標円板 $U$ で、$t:=z^{-D(p)}$ は $\cO(D)(U)$ の生成元である（$\cO(D)(V)=\cO(V)t|_V$）。$\varphi(t)=:u\in\cO(D')(U)$ も $\cO(D')(U)$ の生成元である（$\varphi$ が同型なので、$\varphi$ による $\cO(V)t$ の像 $\cO(V)u$ が $\cO(D')(V)$ 全体）。$U$ 上の有理型関数 $h_U:=u/t$ を考えると、$\cO(D)(V)$ の $0$ でない任意の元 $f=at$（$a\in\cO(V)$）について $\varphi(f)/f=au/(at)=h_U$。二つの円板 $U,U'$ の共通部分の連結成分の上では $h_U$ と $h_{U'}$ は同じ $f$ について $\varphi(f)/f$ なので一致し、$h_U$ は $X$ 上の有理型関数 $h$ に貼り合わさる。生成元の因子は $(t)=-D|_U$、$(u)=-D'|_U$（(a) で $D'$ についても同じ形の円板をとる。円板は $D$ と $D'$ の両方について条件をみたすように小さくとる）なので、$(h)=(u)-(t)=D-D'$。よって $D\sim D'$。後半：$U$ 上 $\cO(D)\otimes\cO(D')$ は $t\otimes t'$ で生成され、その像 $tt'=z^{-D(p)-D'(p)}$ は $\cO(D+D')(U)$ の生成元なので、局所的に同型、したがって層の同型である。
+\end{proof}
+
+(b) により、層 $\cO(D)$ と直線束 $\cO(D)$ を同一視し、記号は $\cO(D)$ に統一する。直線束の側で (c) にあたるのは基礎3 命題 6.14（$\cO(D)\cong\cO(D')\iff D-D'$ は主因子）であり、正則直線束の同型と正則切断の層の（$\cO$ 加群としての）同型は同じことである（同型 $\varphi$ は局所的に正則な単元 $\varphi(e_i)/e_i$ 倍なので、束の同型を定める）。$\Omega=\Omega(0)$ は標準束 $K_X$ の正則切断の層で、$0$ でない有理型 1 形式 $\omega_0$ があれば、$K:=(\omega_0)$ について $f\mapsto f\omega_0$ が同型 $\cO(K+D)\cong\Omega(D)$ を与える（$\ord_q(f\omega_0)=\ord_qf+K(q)$）。例~\ref{B:ex:div}(2) では $K=-2\infty$ で、$K_{\CP^1}\cong\cO(-2\infty)\cong\cO(-2)$（基礎2 命題 5.24）となり基礎2 例 5.7 と合う。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{留数と留数定理}\label{B:ss:res}
+%--------------------------------------------------
+\begin{defn}[留数]\label{B:def:res}
+$\omega$ を $p$ の近傍で有理型な 1 形式、$z$ を $p$ を中心とする局所座標とし、$\omega=\bigl(\sum_ka_kz^k\bigr)\dd z$ と Laurent 展開する。$\Res_p\omega:=a_{-1}$ を $\omega$ の $p$ での\emph{留数}という。
+\end{defn}
+
+\begin{lem}[留数は座標によらない]\label{B:lem:resinv}
+\tP\ $\omega$ は $p$ の近傍 $W$ で $p$ 以外では正則とする。$p$ を中心とする局所座標 $z$ が $W$ 上で定義され、$\{|z|\le r\}\subset W$ なら
+\[
+\Res_p\omega=\frac1{2\pi i}\oint_{|z|=r}\omega
+\]
+（反時計回り）。とくに $\Res_p\omega$ は座標 $z$ のとり方によらない。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：一つの座標での計算。}Laurent 級数 $\sum_ka_kz^k$ は円 $|z|=r$ の上で一様に収束するので項別に積分でき、$\oint_{|z|=r}z^k\dd z=\int_0^{2\pi}r^ke^{ik\theta}\,ire^{i\theta}\dd\theta$ は $k=-1$ のとき $2\pi i$、それ以外で $0$。よって右辺は $a_{-1}$ に等しい。
+
+\emph{第 2 段：二つの座標の比較。}$w$ を $W$ 上で定義された $p$ を中心とする別の局所座標とする（$W$ を小さくとり直してよい）。$r>0$ を $\{|z|\le r\}\subset W$ にとる。$w$ は $p$ の近傍の同相写像で $w(p)=0$ なので、$s>0$ を十分小さくとると、コンパクト集合 $\{|w|\le s\}$ は開集合 $\{|z|<r\}$ に含まれる。$A:=\{|z|\le r\}\setminus\{|w|<s\}$ は、境界が二つの交わらない円 $\{|z|=r\}$ と $\{|w|=s\}$ からなるコンパクトな境界つき 2 次元多様体である。$X$ には複素構造の向きを入れ、正則座標はこの向きを保つ（正則写像の Jacobi 行列式は $|w'(z)|^2>0$）。基礎1 定理 4.22 の境界の向き（外向き法線を先頭）では、外側の円 $\{|z|=r\}$ は $z$ について反時計回り、内側の円 $\{|w|=s\}$ は $w$ について時計回りの向きをもつ。$\omega=f\,\dd z$ は $A$ の上で正則なので
+\[
+\dd\omega=\frac{\partial f}{\partial\bar z}\,\dd\bar z\wedge\dd z=0 .
+\]
+Stokes の定理より $0=\int_A\dd\omega=\oint_{|z|=r}\omega-\oint_{|w|=s}\omega$（どちらも反時計回り）。第 1 段を $z$ と $w$ の両方に使えば、$z$ で計算した留数と $w$ で計算した留数が等しい。
+\end{proof}
+
+次の性質はよく使う。$p$ を中心とする座標 $z$ で考える。
+\begin{enumerate}[label=(R\arabic*),leftmargin=2.6em,before=\raggedright]
+\item $h$ が $p$ の近くで有理型なら $\Res_p(\dd h)=0$（$\dd(z^k)=kz^{k-1}\dd z$ には $z^{-1}\dd z$ の項がない）。
+\item $f\not\equiv0$ が $p$ の近くで有理型なら $\Res_p(\dd f/f)=\ord_pf$。実際 $m:=\ord_pf$、$f=z^mg$（$g$ は正則で $g(0)\ne0$）と書くと $\dd f/f=m\,\dd z/z+\dd g/g$ で、$\dd g/g$ は $p$ の近くで正則。
+\item より一般に、$h$ が $p$ の近くで正則なら $\Res_p(h\,\dd f/f)=h(p)\ord_pf$。
+\end{enumerate}
+
+\begin{thm}[留数定理]\label{B:thm:residue}
+\tP\ $X$ をコンパクトな Riemann 面、$\omega$ を $X$ 上の有理型 1 形式とする。$\omega$ の極は有限個で、
+\[
+\sum_{p\in X}\Res_p\omega=0 .
+\]
+\end{thm}
+\begin{proof}
+極の集合は離散な閉集合で、$X$ はコンパクトなので有限集合 $\{p_1,\dots,p_m\}$ である（$m=0$ なら主張は自明）。各 $p_k$ を中心とする局所座標 $z_k$ と $r>0$ を、閉円板 $\Delta_k:=\{|z_k|\le r\}$ が互いに交わらないようにとる（$X$ は Hausdorff）。$X':=X\setminus\bigcup_k\{|z_k|<r\}$ は $X$ の閉集合なのでコンパクトで、境界が円 $\{|z_k|=r\}$（$k=1,\dots,m$）からなる境界つき 2 次元多様体である。補題~\ref{B:lem:resinv} の証明と同じく、$X'$ の境界の向きは各円について $z_k$ の時計回りである。$\omega$ は $X'$ の上で正則なので $\dd\omega=0$。Stokes の定理（基礎1 定理 4.22）と補題~\ref{B:lem:resinv} から
+\[
+0=\int_{X'}\dd\omega=\int_{\partial X'}\omega=-\sum_{k=1}^m\oint_{|z_k|=r}\omega=-2\pi i\sum_{k=1}^m\Res_{p_k}\omega .
+\]
+極でない点では留数は $0$ なので主張を得る。
+\end{proof}
+
+\begin{ex}[$\CP^1$ での確認]\label{B:ex:rescp1}
+(1) $\omega=\dd z/z$ は $0$ で留数 $1$、$\infty$ では $w=1/z$ で $\omega=-\dd w/w$ なので留数 $-1$。和は $0$。（基礎3 注意 3.16(3) の $[\dd z/z]$ は $H^1(\CP^1,\Omega)\cong\C$ の生成元であった。留数はこの類を数に変える写像の原型で、§\ref{C:sec5} の Serre 双対で一般化される。）
+
+(2) $\omega=\dd z/(z^2+1)$ の極は $z=\pm i$ で、留数は $\frac1{2i}$ と $-\frac1{2i}$。$\infty$ では $z^2+1=(1+w^2)/w^2$ なので $\omega=-\dd w/(1+w^2)$ は正則。和は $0$ である。これは $\int_{-\infty}^\infty\frac{\dd x}{x^2+1}=\pi$ を上半平面の留数 $\frac1{2i}$ から出す計算と同じ構造をもつ。
+\end{ex}
+
+複素トーラス $X=\C/\Lambda$ では、有理型関数 $f$ に定理を $\omega=f\,\dd z$ として使うと「$f$ の留数の和は $0$」となり、基礎3 命題 6.18 の必要性の部分（基本平行四辺形の周の積分が打ち消し合うこと）の別証明になる。とくに、ただ一つの 1 位の極しかもたない楕円関数は存在しない（基礎3 問 2）。
+
+\begin{cor}[主因子の次数は $0$]\label{B:cor:degprin}
+\tP\ $X$ をコンパクトな Riemann 面とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $X$ 上の有理型関数 $f\not\equiv0$ について $\deg(f)=0$：$f$ は重複度をこめて零点と極を同じ個数だけもつ。
+\item $D\sim D'$ なら $\deg D=\deg D'$。したがって $\deg$ は準同型 ${\Div(X)/{\sim}\to\Z}$ を引き起こす。
+\item 正則直線束 $L$ が $0$ でない有理型切断 $s$ をもてば、$\deg(s)=\int_Xc_1(L)$（$(s)$ は $s$ の零点と極の因子）。とくに $\deg D=\int_Xc_1(\cO(D))$。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $f$ が定数なら $(f)=0$。そうでなければ $\dd f/f$ は $X$ 上の有理型 1 形式で、(R2) と留数定理から $\deg(f)=\sum_p\ord_pf=\sum_p\Res_p(\dd f/f)=0$。(b) は (a) と $\deg$ の加法性から。(c) $s$ を $U_i$ 上 $s=e_is_i$ と書くと $(s)|_{U_i}=(s_i)$ で、$s_i$ は $(s)$ の局所定義関数になり、命題~\ref{B:prop:ODline}(b) の構成で $L\cong\cO((s))$（貼り合わせ関数がどちらも $s_i/s_j$）。基礎3 命題 6.16 により $\int_Xc_1(\cO(D))=\deg D$。
+\end{proof}
+
+(a) には他に二つの証明がある。一つは基礎3 命題 6.16 で、$\int_Xc_1$ が主因子では $0$ であることから出す（$c_1$ による証明）。もう一つは $f$ を正則写像 ${f:X\to\CP^1}$ とみる（命題~\ref{A:prop:merommap}）証明で、$f$ の零点 $p$ での分岐指数は $\ord_pf$、極 $p$ での分岐指数は $-\ord_pf$ なので、定理~\ref{A:thm:degree} により $\deg(f)_0=\sum_{p\in f^{-1}(0)}e_p=\deg f=\sum_{p\in f^{-1}(\infty)}e_p=\deg(f)_\infty$。（c）から、正則直線束 $L$ の次数を $\deg L:=\int_Xc_1(L)$ と定めると、有理型切断をもつ直線束では $\deg L=\deg(s)$ である。基礎3 系 6.17 はこの $s$ が正則な場合で、零点の個数が $\deg L\ge0$ に等しい。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{摩天楼層の完全列と $\ell(D)$ の評価}\label{B:ss:sky}
+%--------------------------------------------------
+点 $p\in X$ の摩天楼層 $\Cp$ は、$p\in U$ なら $\Cp(U)=\C$、そうでなければ $\Cp(U)=0$ とおいた層である（基礎3 例 2.6）。$h\in\cO(U)$ を $h\cdot c:=h(p)c$ で作用させて $\cO$ 加群の層とみる。
+
+\begin{lem}[摩天楼層の完全列]\label{B:lem:sky}
+\tP\ $D$ を $X$ の因子、$p\in X$、$n:=D(p)$、$z$ を $p$ を中心とする局所座標とする。$p\in U$ のとき $f\in\cO(D+p)(U)$ の $p$ での Laurent 展開 $f=\sum_{k\ge-n-1}a_kz^k$ の係数 $a_{-n-1}$ を $\varepsilon(f)$ とおく（$p\notin U$ なら $\varepsilon=0$）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $0\to\cO(D)\to\cO(D+p)\xrightarrow{\varepsilon}\Cp\to0$ は $\cO$ 加群の層の完全列である。
+\item $H^q(X,\Cp)=0$（$q\ge1$）、$H^0(X,\Cp)=\C$。したがって長完全列は
+\[
+0\to L(D)\to L(D+p)\xrightarrow{\varepsilon}\C\xrightarrow{\ \partial\ }H^1(X,\cO(D))\to H^1(X,\cO(D+p))\to0
+\]
+と、同型 $H^q(X,\cO(D))\cong H^q(X,\cO(D+p))$（$q\ge2$）になる。とくに $\ell(D+p)\le\ell(D)+1$。
+\item $D\le D'$ なら、包含 ${\cO(D)\to\cO(D')}$ が引き起こす ${H^1(X,\cO(D))\to H^1(X,\cO(D'))}$ は全射である。
+\item $X$ がコンパクトで、$H^0$、$H^1$ がすべて有限次元のとき（定理~\ref{B:thm:finite}）、$\chi(\cO(D)):=h^0(\cO(D))-h^1(\cO(D))$ について $\chi(\cO(D+p))=\chi(\cO(D))+1$、したがって $D\le D'$ なら $\chi(\cO(D'))=\chi(\cO(D))+\deg(D'-D)$。また $h^1(\cO(D'))\le h^1(\cO(D))$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\varepsilon$ が $\cO$ 線形であること：$h\in\cO(U)$ について $hf$ の $z^{-n-1}$ の係数は、$f$ の最低次が $z^{-n-1}$ 以上なので $h(p)a_{-n-1}$。完全性は茎で確かめる（基礎3 命題 2.14）。$q\ne p$ では $p$ を含まない近傍があるので $(\Cp)_q=0$、また $D(q)=(D+p)(q)$ なので $\cO(D)_q=\cO(D+p)_q$。$q=p$ では、芽 $f\in\cO(D+p)_p$ について $\varepsilon(f)=0\iff\ord_pf\ge-n\iff f\in\cO(D)_p$、また $\varepsilon(z^{-n-1})=1$ なので $\varepsilon$ は全射。
+
+(b) $\Cp$ は細層である（基礎3 定義 4.5）。実際、局所有限な開被覆 $\{U_i\}$ に対し、$p\in U_{i_*}$ となる番号 $i_*$ を一つ選び、$\eta_{i_*}:=\id$、$i\ne i_*$ では $\eta_i:=0$ とおく。閉集合 $S_{i_*}:=\{p\}\subset U_{i_*}$ の外では $\Cp$ の茎が $0$ なので条件 1 がみたされ、$\sum_i\eta_i=\id$。基礎3 定理 4.7 により $H^q(X,\Cp)=0$（$q\ge1$）。$H^0(X,\Cp)=\Cp(X)=\C$。残りは基礎3 定理 4.1 の長完全列である。$L(D)$ が ${\varepsilon:L(D+p)\to\C}$ の核なので $\ell(D+p)\le\ell(D)+1$。
+
+(c) $D'-D=p_1+\dots+p_m$（重複を許す）と書き、$D_k:=D+p_1+\dots+p_k$ とおく。(b) から各 $H^1(X,\cO(D_{k-1}))\to H^1(X,\cO(D_k))$ は全射で、包含の合成は包含なので、合成 $H^1(X,\cO(D))\to H^1(X,\cO(D'))$ も全射である。
+
+(d) 有限次元の空間の完全列 $0\to V_1\to\dots\to V_5\to0$ では次元の交代和が $0$ である（各写像の核と像の次元を足し引きする）。(b) の列に使うと $\ell(D)-\ell(D+p)+1-h^1(\cO(D))+h^1(\cO(D+p))=0$、すなわち $\chi(\cO(D+p))=\chi(\cO(D))+1$。後半は (c) と同じく $D_k$ を順にたどる。$h^1$ の不等式は (c) の全射性から。
+\end{proof}
+
+$\varepsilon$ は座標 $z$ のとり方に依存する（$z$ を $cz$ に替えると定数倍される）が、その核 $\cO(D)$ は依存しない。(d) の公式で $D=0$ とすれば、$\chi(\cO(D))=\deg D+\chi(\cO)$ となる。$\chi(\cO)=1-g$（$g$ は定義~\ref{B:def:genus} の種数）を代入したものが Riemann--Roch の定理~\ref{C:thm:RR} である（証明は §\ref{C:sec5}）。
+
+\begin{prop}[$\ell(D)$ の評価]\label{B:prop:ellbound}
+\tP\ $X$ をコンパクトな Riemann 面、$D$ を因子とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\deg D<0$ なら $\ell(D)=0$。
+\item $\deg D\ge0$ なら $\ell(D)\le\deg D+1$。とくに $L(D)$ はつねに有限次元である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $0\ne f\in L(D)$ なら $(f)+D\ge0$ なので $0\le\deg((f)+D)=\deg(f)+\deg D=\deg D$（系~\ref{B:cor:degprin}(a)）。
+(b) $d:=\deg D$、$p\in X$ を一点とし、$D_0:=D-(d+1)p$ とおく。$\deg D_0=-1$ なので (a) から $\ell(D_0)=0$。$D=D_0+(d+1)p$ なので、補題~\ref{B:lem:sky}(b) の $\ell(D'+p)\le\ell(D')+1$ を $d+1$ 回使って $\ell(D)\le d+1$。
+\end{proof}
+
+\begin{ex}[等号が成り立つ場合と成り立たない場合]\label{B:ex:ellbound}
+(1) $\CP^1$ では $\deg D\ge0$ なら $\ell(D)=\deg D+1$（例~\ref{B:ex:Lcp1}）。\par
+(2) 複素トーラス $X=\C/\Lambda$ と点 $p$（$0$ の像とする）。$L(p)$ の元は $p$ に高々 1 位の極しかもたないので、留数定理より $p$ での留数は $0$、すなわち正則で、定数である（基礎2 定理 3.13）。よって $\ell(p)=1<2$。一方、基礎3 命題 6.18 により主要部 $z^{-2}$ をもつ楕円関数（Weierstrass の $\wp$ 関数）があるので、$1,\wp\in L(2p)$ で $\ell(2p)\ge2$。補題~\ref{B:lem:sky}(b) から $\ell(2p)\le\ell(p)+1=2$、よって $\ell(2p)=2$。\par
+等号 $\ell(D)=\deg D+1$（$\deg D\ge1$）が成り立つのは $X\cong\CP^1$ のときに限る（§\ref{D:sec7} の定理~\ref{D:thm:genus0}）。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{主要部の層と Mittag-Leffler 問題}\label{B:ss:ML}
+%--------------------------------------------------
+基礎3 §1 の (b) と §6.5 では、Riemann 面上の主要部の指定 $\{\pi_p\}$ から $H^1(X,\cO)$ の元 $\mathrm{ob}(\pi)$ を作り、それが「指定した主要部をもつ有理型関数が存在するための障害」であることを見た。ここではそれを、極の許し方 $D$ をつけて、層の短完全列
+\begin{equation}\label{B:eq:MLseq}
+0\to\cO(D)\to\cM\to\cM/\cO(D)\to0
+\end{equation}
+の長完全列として述べ直す。$\cM/\cO(D)$ は商層（前層の商の層化。基礎3 §2）で、\eqref{B:eq:MLseq} は定義により完全である。
+
+\begin{defn}[主要部の空間]\label{B:def:ML}
+$X$ をコンパクトな Riemann 面、$D$ を因子とする。$\ML(D):=H^0(X,\cM/\cO(D))$ を \emph{$D$ に関する主要部の空間}という。$f\in\cM(X)$ の像を $f$ の \emph{$D$ 主要部}という。$\ML:=\ML(0)$ と書く。
+\end{defn}
+
+\begin{lem}[主要部の具体形]\label{B:lem:MLdesc}
+\tP\ $X$ をコンパクトな Riemann 面とし、各点 $p$ を中心とする局所座標 $z_p$ を一つずつ選ぶ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 茎 $(\cM/\cO(D))_p=\cM_p/\cO(D)_p$ の元は、ただ一つの有限和 $\pi_p=\sum_{k<-D(p)}a_kz_p^k$（「$p$ での $D$ 主要部」）で代表される。
+\item $\pi\in\ML(D)$ の茎 $\pi_p$ が $0$ でない点は有限個で、$\pi\mapsto(\pi_p)_p$ は同型 $\ML(D)\cong\bigoplus_{p\in X}\cM_p/\cO(D)_p$ を与える。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 芽 $f\in\cM_p$ の Laurent 展開 $\sum_{k\ge m}a_kz^k$ を $k<-D(p)$ と $k\ge-D(p)$ の部分に分ければ、後者は $\cO(D)_p$ の元で、前者は有限和である。有限和 $\sum_{k<-D(p)}a_kz^k$ が $\cO(D)_p$ に入るのはすべての係数が $0$ のときに限る。
+
+(b) $\pi$ の茎が $0$ でない点の集合 $S$ は閉集合である（茎が $0$ なら近傍で切断が $0$。基礎3 補題 2.9 の証明と同じ）。各点 $p$ の近くで $\pi$ はある $f\in\cM(U)$ の像で、$U$ を $p$ 以外に $f$ の極も $\supp D$ の点もない座標円板にとれば、$q\in U\setminus\{p\}$ で $f_q\in\cO_q=\cO(D)_q$ なので $\pi_q=0$。よって $S$ は離散で、$X$ はコンパクトなので有限。茎で $0$ になる切断は $0$（基礎3 補題 2.9）なので、$\pi\mapsto(\pi_p)_p$ は単射。全射性：有限個の点 $p_1,\dots,p_m$ と (a) の有限和 $\pi_{p_k}$ が与えられたとする。互いに交わらない座標円板 $U_k\ni p_k$ を $U_k\cap\supp D\subset\{p_k\}$ となるようにとり、$U_*:=X\setminus\{p_1,\dots,p_m\}$ とする。$U_k$ 上の有理型関数 $\pi_{p_k}$（$z_{p_k}^{-1}$ の多項式）の像と、$U_*$ 上の $0$ は、重なり $U_k\setminus\{p_k\}$ では（そこで $\pi_{p_k}$ は正則で $D$ は $0$ なので）どちらも $0$ の切断であり、層の貼り合わせで $\ML(D)$ の元になる。その茎はちょうど $\pi_{p_k}$ である。
+\end{proof}
+
+以後この同型で $\pi\in\ML(D)$ を有限個の主要部の組 $(\pi_p)_p$ と同一視する。$D\le D'$ なら $\cM/\cO(D)\to\cM/\cO(D')$ が引き起こす ${\ML(D)\to\ML(D')}$ は、各主要部の $z_p^{-D'(p)}$ 以上の項を捨てる写像である。$f\in\cM(X)$ の $D$ 主要部は、$\ord_pf<-D(p)$ となる各点 $p$ での Laurent 展開の $k<-D(p)$ の部分の組である。
+
+\begin{lem}[Mittag-Leffler 問題の完全列]\label{B:lem:MLexact}
+\tP\ $X$ をコンパクトな Riemann 面、$D$ を因子とする。次の列は完全である。
+\[
+0\to L(D)\to\cM(X)\to\ML(D)\xrightarrow{\ \partial\ }H^1(X,\cO(D))\to H^1(X,\cM).
+\]
+連結準同型 $\partial$ は次で計算される。$\pi=(\pi_p)_{p\in P}$（$P$ は有限集合）について、互いに交わらない座標円板 $U_p\ni p$ を $U_p\cap(P\cup\supp D)=\{p\}$ となるようにとり、$U_*:=X\setminus P$ とする。被覆 $\cU_\pi:=\{U_*\}\cup\{U_p\}_{p\in P}$ の上の {\Cech} コサイクル
+\begin{equation}\label{B:eq:dpi}
+c_{p*}:=-\pi_p\in\cO(D)(U_p\setminus\{p\}),\qquad(\text{ほかの成分は }0\text{ または交代性で決まる})
+\end{equation}
+の類が $\partial\pi$ である。とくに、主要部 $\pi$ をもつ（$D$ 主要部が $\pi$ に等しい）有理型関数 $f\in\cM(X)$ が存在する $\iff\partial\pi=0$。$D=0$ のとき $\partial\pi$ は基礎3 §6.5 の $\mathrm{ob}(\pi)$ である。
+\end{lem}
+\begin{proof}
+\eqref{B:eq:MLseq} に基礎3 定理 4.1 を使い、$H^0(X,\cO(D))=L(D)$、$H^0(X,\cM)=\cM(X)$ とすれば完全列を得る。$\partial$ の計算は基礎3 の (14) のとおり「持ち上げ、$\delta$ をとり、引き戻す」。$\pi|_{U_*}=0$ は $f_*:=0$ に、$\pi|_{U_p}$ は $U_p$ 上の有理型関数 $f_p:=\pi_p$ に持ち上がる（補題~\ref{B:lem:MLdesc}(b) の証明）。$U_p\cap U_q=\emptyset$（$p\ne q$）なので、$\delta f$ の $0$ でない成分は $(\delta f)_{p*}=f_*-f_p=-\pi_p$（$U_p\cap U_*=U_p\setminus\{p\}$ 上）とその符号を変えたものだけで、これは $\cO(D)$ の切断である。よって $\partial\pi=[c]$。最後の主張は完全性の $\ML(D)$ の項から。$D=0$ では \eqref{B:eq:dpi} は基礎3 §1 の (b) のコサイクル $c_{p*}=f_*-f_p=-\pi_p$ そのものである。
+\end{proof}
+
+$\partial$ が全射であること、すなわち $H^1(X,\cO(D))$ のすべての元が主要部から来ることは、有限性定理を使って §\ref{B:ss:MLH1} の命題~\ref{B:prop:ML} で示す。そこから
+\[
+H^1(X,\cO(D))\cong\ML(D)/\{f\in\cM(X)\text{ の }D\text{ 主要部}\}
+\]
+が従い、これが §\ref{C:sec5} の Serre 双対の出発点になる。
+
+\begin{ex}[$\CP^1$：部分分数分解]\label{B:ex:MLcp1}
+$X=\CP^1$、$D=0$ とする。$\pi=(\pi_p)_{p\in P}$ が与えられたとき、$\infty\notin P$ なら $f:=\sum_{p\in P}\pi_p$（各 $\pi_p$ は $(z-p)^{-1}$ の多項式で定数項なし）は $p\in P$ で主要部 $\pi_p$ をもち、ほかでは正則（$\infty$ でも正則で値 $0$）である。$\infty\in P$ なら $\pi_\infty$（$w=1/z$ の負冪、すなわち $z$ の定数項のない多項式）も足せばよい。よって $\partial=0$ で、命題~\ref{B:prop:ML} と合わせて $H^1(\CP^1,\cO)=0$（基礎3 定理 3.15 の $k=0$）を再び得る。$D\ne0$ の場合は問~\ref{pr:B_MLcp1} で扱う。
+\end{ex}
+
+\begin{rem}[留数の対（§\ref{C:sec5} への予告）]\label{B:rem:respair}
+$\omega\in H^0(X,\Omega(-D))$（$(\omega)\ge D$ をみたす有理型 1 形式）と $\pi\in\ML(D)$ に対し
+\[
+\langle\pi,\omega\rangle:=\sum_p\Res_p(\pi_p\,\omega)
+\]
+とおく。$\pi_p$ を $\cO(D)_p$ の元だけ取り替えても、$g\in\cO(D)_p$ なら $\ord_p(g\omega)\ge-D(p)+D(p)=0$ で $g\omega$ は正則なので、留数は変わらない。$f\in\cM(X)$ の $D$ 主要部 $\pi$ については、$\pi_p$ と $f$ の差が $\cO(D)_p$ に入るので $\langle\pi,\omega\rangle=\sum_p\Res_p(f\omega)=0$（留数定理）。よって $\langle\ ,\ \rangle$ は $H^1(X,\cO(D))\times H^0(X,\Omega(-D))\to\C$ を引き起こす（命題~\ref{B:prop:ML}）。これが非退化であることが Serre 双対（定理~\ref{C:thm:serre}）である。基礎3 命題 6.18 は複素トーラスで $D=0$、$\omega=\dd z$ の場合にあたる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{8\baselineskip}
+\begin{keybox}{§\ref*{B:sec3} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 因子 $D=\sum n_pp$ は点に整数を割り当てたもの。Riemann 面では Cartier 因子と同じで、層 $\cO(D)$（$\ord_pf\ge-D(p)$）は直線束 $\cO(D)$ の切断の層である。$\cO(D)\cong\cO(D')\iff D\sim D'$（命題~\ref{B:prop:ODline}）。
+\item 留数は座標によらず（補題~\ref{B:lem:resinv}）、コンパクトな $X$ では留数の和は $0$（定理~\ref{B:thm:residue}）。$\dd f/f$ に使うと $\deg(f)=0$（系~\ref{B:cor:degprin}）。
+\item $0\to\cO(D)\to\cO(D+p)\to\Cp\to0$ の長完全列で、$\ell(D+p)\le\ell(D)+1$、$H^1$ は全射、有限次元なら $\chi(\cO(D+p))=\chi(\cO(D))+1$（補題~\ref{B:lem:sky}）。$\deg D<0\Rightarrow\ell(D)=0$、$\ell(D)\le\deg D+1$（命題~\ref{B:prop:ellbound}）。
+\item 主要部の空間 $\ML(D)=H^0(X,\cM/\cO(D))$ は有限個の Laurent 主要部の組で、$\partial:\ML(D)\to H^1(X,\cO(D))$ の核がちょうど大域的な有理型関数の主要部である（補題~\ref{B:lem:MLexact}）。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{B:sec3} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{符号。}$\cO(D)$ の条件は $\ord_pf\ge-D(p)$、すなわち $(f)+D\ge0$ である。$D$ が\emph{正}の点では極が許され、\emph{負}の点では零点が要求される。$\cO(D)\subset\cO(D')$ は $D\le D'$ のときで、$D$ を大きくすると空間は大きくなる。
+\item \emph{$\ell(D)$ は $D$ の線形同値類で決まるが、$D$ そのものでは決まらない。}$\cO(D)\cong\cO(D')$ の同型は $h$ 倍（$D=D'+(h)$）で、恒等写像ではない。また、$\deg D\ge0$ でも $\ell(D)=0$ のことがある（複素トーラスの $p-q$、問~\ref{pr:B_torus}(c)）。
+\item \emph{留数は 1 形式の量。}関数 $f$ の「$p$ での留数」は座標を決めないと意味をもたない（$z$ を $2z$ に替えると $\Res_p(f\,\dd z)$ は変わらないが、$f$ の Laurent 係数 $a_{-1}$ の読み方は変わる）。座標によらないのは $\Res_p\omega$ である（補題~\ref{B:lem:resinv}）。$\CP^1$ の $\infty$ では $\dd z=-\dd w/w^2$ の因子を忘れないこと。
+\item \emph{$\varepsilon$ の取り方。}補題~\ref{B:lem:sky} の $\varepsilon(f)$ は「$z^{-D(p)-1}$ の係数」で、$p$ が $D$ に現れない点なら $z^{-1}$ の係数、$D(p)=-1$ なら $f(p)$（値）である。
+\item \emph{主要部の空間は大きい。}$\ML(D)$ は無限次元（点も位数も自由に選べる）だが、$\partial$ の像 $H^1(X,\cO(D))$ は有限次元になる（§\ref{B:sec4}）。有限次元性の中身は「大域的な有理型関数がたくさんある」ことである。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{B:sec3} の問題}
+%--------------------------------------------------
+\begin{probl}{★基本}{B_cp1}
+$\CP^1$ の座標を $z$、$\infty$ の近くの座標を $w=1/z$ とする。
+(a) $f=(z^2-1)/z^3$ の因子 $(f)$ を求め、$\deg(f)=0$ を確かめよ。
+(b) $\omega=\dfrac{\dd z}{z(z^2-1)}$ の各点での留数と因子 $(\omega)$ を求め、留数の和が $0$、$\deg(\omega)=-2$ であることを確かめよ。
+(c) $D=0+1-\infty$（点 $0$、$1$ に係数 $1$、$\infty$ に係数 $-1$）について $L(D)$ の基底を求め、$\ell(D)=\deg D+1$ を確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{B_torus}
+$X=\C/\Lambda$ を複素トーラス、$p,q\in X$ とする。
+(a) $\ell(p)=1$ を示せ。
+(b) 基礎3 命題 6.18 を使って $\ell(3p)=3$ を示し、$L(3p)$ の基底を Weierstrass の $\wp$ 関数（$p$ を $0$ の像として、$0$ での主要部が $z^{-2}$ で定数項が $0$ の楕円関数）を使って書け。
+(c) $p\ne q$ なら $p-q$ は主因子でないこと、すなわち $\ell(p-q)=0$ を示せ。（したがって $p\mapsto[p-q]$ は $X$ から $\Div(X)/{\sim}$ への単射である。§\ref{D:sec7} の Abel--Jacobi 写像の最初の形。）
+\end{probl}
+
+\begin{probl}{★標準}{B_sky}
+$X=\CP^1$ で、$\cO(k\infty)$（$k\in\Z$）を考える。
+(a) 補題~\ref{B:lem:sky} の列 $0\to\cO(-2\infty)\to\cO(-\infty)\xrightarrow{\varepsilon}\C_\infty\to0$ で、$1\in\C=H^0(\C_\infty)$ の連結準同型による像を、被覆 $U_0=\C$、$U_1=\CP^1\setminus\{0\}$ の上の {\Cech} コサイクルとして書け。
+(b) 基礎3 定理 3.15（$H^1(\CP^1,\cO)=0$）と例~\ref{B:ex:Lcp1}・命題~\ref{B:prop:ellbound} を使い、補題~\ref{B:lem:sky}(d) から、すべての $k$ について $h^0(\cO(k\infty))-h^1(\cO(k\infty))=k+1$ と $h^1(\cO(k\infty))=\max(0,-k-1)$ を導け。（$H^1$ の有限次元性は $\cO(k\infty)\cong\cO(k)$ と基礎3 定理 3.15 から分かっているとしてよい。）
+(c) (a) のコサイクルを、$\cO(-2\infty)\cong\cO(-2)$ を通して基礎3 定理 3.15 の基底と比べよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{有限性定理}\label{B:sec4}
+%==================================================
+この節の目標は、コンパクトな Riemann 面上の正則ベクトル束 $E$ について $H^0(X,E)$ と $H^1(X,E)$ が有限次元であること（定理~\ref{B:thm:finite}）を、楕円型作用素の理論を使わずに、1 変数の複素関数論と Hilbert 空間の初歩だけで示すことである。これで種数 $g:=\dim H^1(X,\cO)$ が定義でき（定義~\ref{B:def:genus}）、§\ref{B:sec3} の $\chi$ の公式（補題~\ref{B:lem:sky}(d)）が意味をもつ。最後に、有限性を使って $H^1(X,\cO(D))$ が主要部で表されること（命題~\ref{B:prop:ML}）を示す。証明の方法は Forster『Lectures on Riemann Surfaces』§14 にならう。
+
+\medskip\noindent\textbf{この節で使う前の巻の番号.}
+基礎1 の 1 の分割（定理 2.29）とファイバー計量の存在（定理 7.19）。
+基礎2 の冪級数展開と Cauchy の評価（系 2.5）、Weierstrass の定理（系 2.6）、コンパクト連結な複素多様体上の正則関数は定数（定理 3.13）、1 変数の $\dbar$-Poincaré 補題（定理 4.10）、$\dbar_E$ の局所表示（命題 5.13）。
+基礎3 の {\Cech} コホモロジー（定義 3.1・3.8）、長完全列（定理 4.1）、Dolbeault の定理（定理 5.10）、系 5.11、次数 1 の Dolbeault 同型の具体形（命題 5.12）、$H^q(\CP^1,\cO(k))$（定理 3.15）、複素トーラスの $H^{0,1}$（命題 5.15 と問 19）、命題 6.18。
+Hilbert 空間の初歩（直交射影、閉部分空間）と、Lebesgue 積分の単調収束定理・Fatou の補題・Fubini の定理。
+
+以下この節では、$X$ はコンパクトな Riemann 面、$E\to X$ は階数 $r$ の正則ベクトル束、$\cO(E)$ はその正則切断の層で、$H^q(X,E):=H^q(X,\cO(E))$、$h^q(E):=\dim H^q(X,E)$ と書く。$H^q$ は基礎3 のとおり {\Cech} コホモロジーである。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{主定理と方針}\label{B:ss:finplan}
+%--------------------------------------------------
+\begin{thm}[有限性定理]\label{B:thm:finite}
+\tP\ $X$ をコンパクトな Riemann 面、$E$ を $X$ 上の正則ベクトル束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $H^0(X,E)$ は有限次元である。
+\item $H^1(X,E)$ は有限次元である。
+\item $H^q(X,E)=0$（$q\ge2$）。
+\end{enumerate}
+とくに、因子 $D$ について $H^q(X,\cO(D))$、$H^q(X,\Omega(D))$ はすべて有限次元で、$q\ge2$ では $0$ である。
+\end{thm}
+
+(c) はすぐ分かる。基礎3 系 5.11（$n=1$、$p=0$）により、1 次元の複素多様体では $H^q(X,\cO(E))=0$（$q>1$）である（Dolbeault の定理で $(0,q)$ 形式が $q\ge2$ では $0$ になるため）。最後の主張は命題~\ref{B:prop:ODline}(b) により $\cO(D)$、$\Omega(D)$ が正則直線束 $\cO(D)$、$K_X\otimes\cO(D)$ の切断の層であることから従う。残りは (a)・(b) である。
+
+\begin{rem}[基礎4 との関係]\label{B:rem:kiso4}
+基礎4 系 6.8 は、任意のコンパクト複素多様体上の正則ベクトル束について $H^q(X,\Omega^p(E))$ の有限次元性を、$\dbar_E$ の Laplacian の楕円理論（Hodge 理論）と Dolbeault の定理から示している。この巻は基礎4 を前提にしないので、1 次元に限って別の証明を与える。二つの証明の共通の核は「コンパクト性」で、基礎4 では Rellich の定理（Sobolev 空間の埋め込みのコンパクト性）、ここでは正則関数の小さい集合への制限が「有限余次元の部分空間の上で縮小的」になること（補題~\ref{B:lem:schwarz}。Montel の定理の定量版）として現れる。
+\end{rem}
+
+\emph{証明の方針。}$H^1$ の元は、有限個の座標円板からなる被覆 $\cU^{(1)}$ の上の {\Cech} コサイクルで代表できる（Dolbeault の定理）。正則なコサイクルの空間は無限次元だが、2 乗可積分なものに限ると Hilbert 空間 $\check Z^1_{L^2}(\cU^{(1)})$ になる。次の二つを示す。
+\begin{enumerate}[label=(\Roman*),leftmargin=2.4em,before=\raggedright]
+\item （拡張）一回り大きい被覆 $\cU^{(2)}$ を用意すると、どの $\xi\in\check Z^1_{L^2}(\cU^{(1)})$ も、$\cU^{(2)}$ の上のコサイクル $\zeta$ の制限とコバウンダリの和 $\xi=\zeta|_{\cU^{(1)}}+\delta\eta$ に、ノルムの評価つきで書ける（補題~\ref{B:lem:key}。$\dbar$ 方程式を解く）。
+\item （縮小）$\cU^{(2)}$ の上のコサイクルを $\cU^{(1)}$ に制限すると、有限余次元の部分空間の上ではノルムが $\frac1{2C}$ 倍以下になる（補題~\ref{B:lem:schwarz}。Taylor 係数を消す）。
+\end{enumerate}
+(I) と (II) を交互に使うと、誤差が毎回半分になり、$\xi$ は有限次元の空間 $S$ の元とコバウンダリの和になる。よって $H^1$ は $S$ の像で、有限次元である。図~\ref{B:fig:cover} は被覆の取り方である。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+\def\dd{1.8}
+\begin{scope}\clip (0,0) circle (2); \fill[orange!20] (\dd,0) circle (2); \end{scope}
+\begin{scope}\clip (0,0) circle (1); \fill[orange!75] (\dd,0) circle (1); \end{scope}
+\draw[blue!70!black,thick] (0,0) circle (1);
+\draw[blue!70!black,thick,dashed] (0,0) circle (2);
+\draw[red!70!black,thick] (\dd,0) circle (1);
+\draw[red!70!black,thick,dashed] (\dd,0) circle (2);
+\fill (0,0) circle (1.4pt); \fill (\dd,0) circle (1.4pt);
+\node[blue!70!black] at (-0.35,1.3) {\small$U_i^{(1)}$};
+\node[blue!70!black] at (-2.0,1.65) {\small$U_i^{(2)}$};
+\node[red!70!black] at (\dd+0.35,1.3) {\small$U_j^{(1)}$};
+\node[red!70!black] at (\dd+2.0,1.65) {\small$U_j^{(2)}$};
+\draw[->,orange!60!black] (0.9,-2.6) node[below]{\small$U_{ij}^{(1)}$} -- (0.9,-0.15);
+\draw[->,orange!50!black] (2.6,-2.6) node[below]{\small$U_{ij}^{(2)}$} -- (1.3,-1.0);
+\node[align=left,anchor=west] at (4.9,0) {\small 実線：$U^{(1)}=\{|z|<1\}$（$X$ を覆う）\\[1pt]\small 破線：$U^{(2)}=\{|z|<2\}$\\[1pt]\small 濃い部分：$\xi_{ij}$ が住む $U^{(1)}_{ij}$\\[1pt]\small 薄い部分：$\zeta_{ij}$ が住む $U^{(2)}_{ij}$};
+\end{tikzpicture}
+\caption{被覆 $\cU^{(t)}=\{U_i^{(t)}\}$（$U_i^{(t)}=\{|z_i|<t\}$）の 2 枚の座標円板の部分。$U_i^{(1)}\Subset U_i^{(2)}\Subset U_i^{(3)}$（$U_i^{(3)}$ は図では省略）で、$\cU^{(1)}$ がすでに $X$ を覆う。$\dbar$ 方程式は $U_i^{(3)}$ の中で解き（補題~\ref{B:lem:dbar}）、$U_i^{(2)}$ の上での評価を得る。}\label{B:fig:cover}
+\end{figure}
+
+記号 $V'\Subset V$ は、$V'$ の閉包 $\overline{V'}$ がコンパクトで $V$ に含まれることを表す。$X$ はコンパクトなので $X\Subset X$ である。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{2 乗可積分な正則切断}\label{B:ss:L2}
+%--------------------------------------------------
+\emph{面積形式と計量。}$X$ の有限個の座標近傍 $(W_k,z_k)$ で $X$ を覆い、それに従属する 1 の分割 $\{\rho_k\}$（基礎1 定理 2.29）をとって
+\[
+\mu:=\sum_k\rho_k\,\tfrac i2\,\dd z_k\wedge\dd\bar z_k
+\]
+とおく。任意の座標 $z$ で $\frac i2\dd z_k\wedge\dd\bar z_k=|\dd z_k/\dd z|^2\,\frac i2\dd z\wedge\dd\bar z$ で、$\frac i2\dd z\wedge\dd\bar z=\dd x\wedge\dd y$ なので、$\mu=m\,\dd x\wedge\dd y$、$m:=\sum_k\rho_k|\dd z_k/\dd z|^2>0$（各点である $\rho_k>0$ で、$\dd z_k/\dd z\ne0$）。よって $\mu$ は正の面積形式で、$\mu(X)<\infty$。$E$ にはファイバー計量（Hermite 計量）$h$ を一つ固定する（基礎1 定理 7.19）。開集合 $V\subset X$ 上の $E$ の可測な切断 $s$ について
+\[
+\|s\|_V^2:=\int_V|s|_h^2\,\mu ,\qquad \LO(V,E):=\{s\in\cO(E)(V):\|s\|_V<\infty\}
+\]
+とおく。$\LO(V,E)$ は内積 $(s,t)_V:=\int_Vh(s,t)\,\mu$ をもつ複素ベクトル空間である。$V'\subset V$ なら制限は $\|s|_{V'}\|_{V'}\le\|s\|_V$ をみたす。
+
+\emph{局所的な比較。}正則座標 $z:W\to\C$ と $E|_W$ の正則な枠 $e_1,\dots,e_r$ があるとき、$W$ 上の切断を $s=\sum_as_ae_a$ と書き、$|s|_{(z)}^2:=\sum_a|s_a|^2$、$\dd A:=\dd x\,\dd y$（$z=x+iy$ の Lebesgue 測度）とおく。
+
+\begin{lem}[局所的な比較]\label{B:lem:comp}
+\tP\ $K\subset W$ をコンパクト集合とすると、定数 $C_K\ge1$ があって、$K$ の各点で
+\[
+C_K^{-1}\,|s|_{(z)}^2\,\dd A\le|s|_h^2\,\mu\le C_K\,|s|_{(z)}^2\,\dd A
+\]
+（測度の密度として）。したがって可測な $V\subset K$ について $C_K^{-1}\int_{z(V)}|s|^2_{(z)}\dd A\le\|s\|_V^2\le C_K\int_{z(V)}|s|^2_{(z)}\dd A$。
+\end{lem}
+\begin{proof}
+$|s|_h^2=\sum_{a,b}H_{ab}\,s_a\bar s_b$、$H_{ab}:=h(e_a,e_b)$ で、$H$ は $W$ 上で連続な正定値 Hermite 行列値関数、$\mu=m\,\dd A$ で $m>0$ は連続。$K$ の上で $H$ の最小固有値と最大固有値、$m$ の最小値と最大値は正の有限な値で上下から押さえられる（連続関数のコンパクト集合上の最大・最小）。$\lambda_{\min}|s|^2_{(z)}\le|s|^2_h\le\lambda_{\max}|s|^2_{(z)}$ と合わせればよい。
+\end{proof}
+
+\begin{lem}[平均値の評価と完備性]\label{B:lem:L2}
+\tP\ 
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $f$ が $\C$ の円板 $\{|z-c|<\rho\}$ で正則なら $|f(c)|^2\le\dfrac1{\pi\rho^2}\displaystyle\int_{|z-c|<\rho}|f|^2\dd A$。
+\item $V\subset X$ を開集合、$W$ を座標近傍（座標 $z$、$E|_W$ の正則な枠 $e_a$）、$c\in\C$、$\rho>0$ とし、$K':=z^{-1}(\{|z-c|\le2\rho\})$ がコンパクトで $W\cap V$ に含まれるとする。$K:=z^{-1}(\{|z-c|\le\rho\})$ とおくと、$s\in\LO(V,E)$ について $\sup_K|s|_{(z)}^2\le\dfrac{C_{K'}}{\pi\rho^2}\|s\|_V^2$。
+\item $\LO(V,E)$ は Hilbert 空間で、$\LO(V,E)$ で収束する列は $V$ の各コンパクト集合の上で一様に収束する（枠で書いた成分ごとに）。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $0<t<\rho$ について Cauchy の積分公式から $f(c)=\frac1{2\pi}\int_0^{2\pi}f(c+te^{i\theta})\dd\theta$。両辺に $t$ を掛けて $0$ から $\rho'<\rho$ まで積分すると $\frac{\rho'^2}2f(c)=\frac1{2\pi}\int_{|z-c|<\rho'}f\,\dd A$。Cauchy--Schwarz により $|f(c)|^2\le\frac1{\pi^2\rho'^4}\cdot\pi\rho'^2\int_{|z-c|<\rho'}|f|^2\dd A$。$\rho'\to\rho$ とすればよい（単調収束）。
+
+(b) $x\in K$ と成分 $s_a$ に (a) を中心 $z(x)$、半径 $\rho$ で使う（円板 $\{|z-z(x)|<\rho\}$ の逆像は $K'$ に含まれる）。$\sum_a$ をとって補題~\ref{B:lem:comp} を $K'$ で使えば $|s(x)|^2_{(z)}\le\frac1{\pi\rho^2}\int_{z(K')}|s|^2_{(z)}\dd A\le\frac{C_{K'}}{\pi\rho^2}\|s\|_V^2$。
+
+(c) $V$ の各点は、(b) の仮定をみたすコンパクト近傍 $K$（座標円板の小さい閉円板）をもち、$V$ の各コンパクト集合はそのような $K$ の有限個で覆える。よって (b) から、$\LO(V,E)$ のノルムでの収束はコンパクト集合上の一様収束を導く。完備性：$(s_n)$ を Cauchy 列とすると、(b) により成分はコンパクト集合上で一様に Cauchy なので、ある連続な切断 $s$ に局所一様に収束し、基礎2 系 2.6 により $s$ は正則。Fatou の補題から、各 $n$ について $\|s-s_n\|_V^2\le\liminf_{m\to\infty}\|s_m-s_n\|_V^2$ で、右辺は $n\to\infty$ で $0$ に近づく。とくに $\|s\|_V<\infty$ で $s\in\LO(V,E)$、$s_n\to s$。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Schwarz の補題型の評価}\label{B:ss:schwarz}
+%--------------------------------------------------
+まず 1 枚の円板で計算する。$D(R):=\{z\in\C:|z|<R\}$ と書く。
+
+\begin{lem}[円板の上の $L^2$ ノルム]\label{B:lem:discnorm}
+\tP\ $f=\sum_{k\ge0}c_kz^k$ が $D(R)$ で正則なら、$0<t\le R$ について
+\[
+\int_{D(t)}|f|^2\dd A=\sum_{k\ge0}\frac{\pi t^{2k+2}}{k+1}|c_k|^2\quad(\le\infty).
+\]
+とくに $c_0=\dots=c_{m-1}=0$ なら $\displaystyle\int_{D(t)}|f|^2\dd A\le\Bigl(\frac tR\Bigr)^{2m}\int_{D(R)}|f|^2\dd A$。また $t<R$ なら $c_j=\dfrac{j+1}{\pi t^{2j+2}}\displaystyle\int_{D(t)}f\,\bar z^j\dd A$。
+\end{lem}
+\begin{proof}
+$0<\tau<R$ では冪級数は円 $|z|=\tau$ の上で一様収束する（基礎2 系 2.5）ので、$\int_0^{2\pi}e^{ik\theta}e^{-il\theta}\dd\theta=2\pi\delta_{kl}$ から $\int_0^{2\pi}|f(\tau e^{i\theta})|^2\dd\theta=2\pi\sum_k|c_k|^2\tau^{2k}$。極座標で $\tau\,\dd\tau$ を掛けて $0$ から $t$（$<R$）まで積分すると（項はすべて非負なので和と積分を交換してよい）公式を得る。$t=R$ は $t\uparrow R$ の単調収束から。$c_0=\dots=c_{m-1}=0$ なら、$k\ge m$ について $t^{2k+2}=(t/R)^{2k+2}R^{2k+2}\le(t/R)^{2m}R^{2k+2}$ なので不等式が従う。最後の式は同じ一様収束により $\int_{D(t)}z^k\bar z^j\dd A=\delta_{kj}\frac{\pi t^{2j+2}}{j+1}$ を項別に使う。
+\end{proof}
+
+\begin{lem}[Schwarz の補題型の評価]\label{B:lem:schwarz}
+\tP\ $V'\Subset V\subset X$ を開集合とする。任意の $\varepsilon>0$ に対し、$\LO(V,E)$ の有限余次元の閉部分空間 $A$ で
+\[
+\|s\|_{V'}\le\varepsilon\|s\|_V\qquad(s\in A)
+\]
+となるものがある。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：円板による被覆。}$\overline{V'}$ の各点 $x$ について、$x$ の座標近傍 $W_x$（座標 $z_x$、$z_x(x)=0$）と $E|_{W_x}$ の正則な枠をとり、$R_x>0$ を閉円板 $\{|z_x|\le R_x\}$ が $W_x\cap V$ に含まれるようにとる。開集合 $\{|z_x|<R_x/2\}$ は $\overline{V'}$ を覆うので、有限個 $x_1,\dots,x_N$ で覆える。$B_k:=\{|z_{x_k}|<R_k/2\}$、$B_k^+:=\{|z_{x_k}|<R_k\}$（$R_k:=R_{x_k}$）、$K_k:=\{|z_{x_k}|\le R_k\}$ とし、$C:=\max_kC_{K_k}$（補題~\ref{B:lem:comp}）とおく。
+
+\emph{第 2 段：部分空間 $A$。}$s\in\LO(V,E)$ の $B_k^+$ 上の成分を $s_{k,a}=\sum_jc^{(k,a)}_j(s)\,z_{x_k}^j$ と展開する。補題~\ref{B:lem:discnorm} の最後の式（$t=R_k/2$）と Cauchy--Schwarz、補題~\ref{B:lem:comp} から
+\[
+|c^{(k,a)}_j(s)|\le\frac{j+1}{\pi t^{2j+2}}\Bigl(\frac{\pi t^{2j+2}}{j+1}\Bigr)^{\frac12}\Bigl(\int_{D(t)}|s_{k,a}|^2\dd A\Bigr)^{\frac12}\le\Bigl(\frac{(j+1)C}{\pi t^{2j+2}}\Bigr)^{\frac12}\|s\|_V
+\]
+なので、$c^{(k,a)}_j$ は $\LO(V,E)$ 上の連続な線形汎関数である。$m\ge1$ について
+\[
+A_m:=\{s\in\LO(V,E):c^{(k,a)}_j(s)=0\ (1\le k\le N,\ 1\le a\le r,\ 0\le j<m)\}
+\]
+は $Nrm$ 個の連続な汎関数の核の共通部分なので、余次元 $Nrm$ 以下の閉部分空間である。
+
+\emph{第 3 段：評価。}$s\in A_m$ なら、補題~\ref{B:lem:comp}・\ref{B:lem:discnorm}（$t/R=\frac12$）から
+\[
+\begin{aligned}
+\|s\|_{V'}^2&\le\sum_{k=1}^N\|s\|_{B_k}^2\le C\sum_{k,a}\int_{D(R_k/2)}|s_{k,a}|^2\dd A\le C\,4^{-m}\sum_{k,a}\int_{D(R_k)}|s_{k,a}|^2\dd A\\
+&\le C^24^{-m}\sum_k\|s\|_{B_k^+}^2\le NC^24^{-m}\|s\|_V^2 .
+\end{aligned}
+\]
+$NC^24^{-m}\le\varepsilon^2$ となる $m$ をとり $A:=A_m$ とすればよい。
+\end{proof}
+
+これはコンパクト性の定量版である。$V'\Subset V$ という仮定は落とせない（問~\ref{pr:B_L2}(c)）。この補題からまず (a) が出る。
+
+\begin{proof}[定理~\ref{B:thm:finite}(a) の証明]
+$X$ はコンパクトなので正則切断は有界で、$H^0(X,E)=\LO(X,E)$（集合として）。補題~\ref{B:lem:schwarz} を $V'=V=X$、$\varepsilon=\frac12$ に使い、閉部分空間 $A$（余次元 $c<\infty$）をとる。$s\in A$ なら $\|s\|_X\le\frac12\|s\|_X$ なので $s=0$。よって $A=0$ で、$\{0\}$ の余次元が $c$ だから $\dim H^0(X,E)=c<\infty$。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{$\dbar$ 方程式を評価つきで解く}\label{B:ss:dbar}
+%--------------------------------------------------
+\begin{lem}[$L^2$ 評価つきの $\dbar$-Poincaré 補題]\label{B:lem:dbar}
+\tP\ $R>0$、$g\in\Cinf_c(\C)$ の台が $D(R)$ に含まれるとし、
+\[
+u(z):=\frac1{2\pi i}\int_\C\frac{g(\zeta)}{\zeta-z}\,\dd\zeta\wedge\dd\bar\zeta
+\]
+とおく。このとき $u\in\Cinf(\C)$、$\partial_{\bar z}u=g$ で、
+\[
+\int_{D(R)}|u|^2\dd A\le16R^2\int_{D(R)}|g|^2\dd A .
+\]
+\end{lem}
+\begin{proof}
+前半は基礎2 定理 4.10。$\dd\zeta\wedge\dd\bar\zeta=-2i\,\dd A(\zeta)$ なので $u(z)=-\frac1\pi\int\frac{g(\zeta)}{\zeta-z}\dd A(\zeta)$。$z,\zeta\in D(R)$ なら $|\zeta-z|<2R$ なので、$z\in D(R)$ について
+\[
+\int_{D(R)}\frac{\dd A(\zeta)}{|\zeta-z|}\le\int_{|v|<2R}\frac{\dd A(v)}{|v|}=\int_0^{2\pi}\!\!\int_0^{2R}\frac{\tau\,\dd\tau\,\dd\theta}{\tau}=4\pi R .
+\]
+Cauchy--Schwarz（$|g|/|\zeta-z|=|\zeta-z|^{-1/2}\cdot|g||\zeta-z|^{-1/2}$）から
+\[
+|u(z)|^2\le\frac1{\pi^2}\int_{D(R)}\frac{\dd A(\zeta)}{|\zeta-z|}\int_{D(R)}\frac{|g(\zeta)|^2}{|\zeta-z|}\dd A(\zeta)\le\frac{4R}{\pi}\int_{D(R)}\frac{|g(\zeta)|^2}{|\zeta-z|}\dd A(\zeta).
+\]
+$z$ について $D(R)$ で積分し、Fubini（被積分関数は非負）と同じ評価 $\int_{D(R)}\frac{\dd A(z)}{|\zeta-z|}\le4\pi R$ を使うと $\int_{D(R)}|u|^2\dd A\le\frac{4R}\pi\cdot4\pi R\int|g|^2\dd A=16R^2\int|g|^2\dd A$。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{被覆と拡張の補題}\label{B:ss:key}
+%--------------------------------------------------
+\emph{被覆の取り方。}各点 $x\in X$ に、座標近傍 $W$（座標 $z$）で $E|_W$ が正則な枠をもつものがとれる。$z$ を $z-z(x)$ の定数倍に替えて、$z(x)=0$、$z(W)\supset\overline{D(4)}$ としてよい。$\{|z|<1\}$ は $x$ の近傍なので、コンパクト性から有限個 $i=1,\dots,n$ で次をみたすものがある：座標近傍 $W_i$、座標 $z_i$、$E|_{W_i}$ の正則な枠 $e^{(i)}_1,\dots,e^{(i)}_r$ で、$z_i(W_i)\supset\overline{D(4)}$、そして
+\[
+U_i^{(t)}:=z_i^{-1}(D(t))\ (0<t\le4)\quad\text{について}\quad X=\bigcup_iU_i^{(1)} .
+\]
+$\cU^{(t)}:=\{U_i^{(t)}\}_{i=1}^n$ は $X$ の有限開被覆で、$s<t$ なら $\overline{U_i^{(s)}}=z_i^{-1}(\overline{D(s)})$ はコンパクトで $U_i^{(t)}$ に含まれる：$U_i^{(s)}\Subset U_i^{(t)}$、$U_{ij}^{(s)}\Subset U_{ij}^{(t)}$（$U_{ij}:=U_i\cap U_j$）。$K_i:=z_i^{-1}(\overline{D(3)})$ とおき、$C_0:=\max_iC_{K_i}$（補題~\ref{B:lem:comp}、座標 $z_i$ と枠 $e^{(i)}$ で）とする。
+
+\emph{$L^2$ の {\Cech} 余鎖。}$t\in\{1,2\}$ について、交代的な {\Cech} 余鎖（基礎3 定義 3.1）のうち 2 乗可積分なものを
+\[
+\check C^0_{L^2}(\cU^{(t)}):=\prod_i\LO(U_i^{(t)},E),\qquad \check C^1_{L^2}(\cU^{(t)}):=\Bigl\{\xi\in\prod_{i,j}\LO(U^{(t)}_{ij},E):\xi_{ji}=-\xi_{ij}\Bigr\}
+\]
+とし、ノルムを $\|\eta\|^2:=\sum_i\|\eta_i\|^2_{U_i^{(t)}}$、$\|\xi\|^2:=\sum_{i,j}\|\xi_{ij}\|^2_{U^{(t)}_{ij}}$ とする（空な重なりの成分は $0$）。コサイクル条件 $\xi_{ij}+\xi_{jk}=\xi_{ik}$（$U^{(t)}_{ijk}$ 上）をみたすもの全体を $\check Z^1_{L^2}(\cU^{(t)})$ とする。補題~\ref{B:lem:L2}(c) により、これらは Hilbert 空間で、$\check Z^1_{L^2}$ は閉部分空間である（$L^2$ 収束は局所一様収束を導くので、各点の等式は極限でも保たれる）。制限 ${\check Z^1_{L^2}(\cU^{(2)})\to\check Z^1_{L^2}(\cU^{(1)})}$ はノルムを増やさず、$(\delta\eta)_{ij}:=\eta_j-\eta_i$ で定まる ${\delta:\check C^0_{L^2}(\cU^{(1)})\to\check Z^1_{L^2}(\cU^{(1)})}$ は $\|\delta\eta\|^2\le\sum_{i,j}2(\|\eta_i\|^2+\|\eta_j\|^2)=4n\|\eta\|^2$ をみたし連続である。
+
+\begin{lem}[拡張の補題]\label{B:lem:key}
+\tP\ 定数 $C$ があって、任意の $\xi\in\check Z^1_{L^2}(\cU^{(1)})$ に対し、$\zeta\in\check Z^1_{L^2}(\cU^{(2)})$ と $\eta\in\check C^0_{L^2}(\cU^{(1)})$ で
+\[
+\xi=\zeta|_{\cU^{(1)}}+\delta\eta,\qquad\|\zeta\|\le C\|\xi\|,\qquad\|\eta\|\le C\|\xi\|
+\]
+となるものがある。
+\end{lem}
+\begin{proof}
+$\cU^{(1)}$ に従属する 1 の分割 $\{\psi_k\}_{k=1}^n$（$\supp\psi_k\subset U_k^{(1)}$、$0\le\psi_k\le1$）を固定し、$M:=\max_{i,k}\sup_{K_i}|\partial\psi_k/\partial\bar z_i|$ とおく（$K_i$ はコンパクトで $\psi_k$ は滑らか）。以下の定数はすべて $\xi$ によらない。
+
+\emph{第 1 段：$\xi$ を滑らかに分ける。}$U_i^{(1)}$ 上の $E$ の滑らかな切断
+\[
+g_i:=\sum_k\psi_k\,\xi_{ki}
+\]
+を考える。$\psi_k\xi_{ki}$ は $U_{ki}^{(1)}$ 上で定義され、$U_i^{(1)}\setminus\supp\psi_k$ では $0$ とおく（二つの開集合 $U^{(1)}_{ki}$ と $U^{(1)}_i\setminus\supp\psi_k$ は $U_i^{(1)}$ を覆い、重なりでは $0$ なので、滑らかな切断に貼り合わさる）。$U_{ij}^{(1)}$ 上でコサイクル条件 $\xi_{kj}-\xi_{ki}=\xi_{ij}$ と $\sum_k\psi_k=1$ から
+\[
+g_j-g_i=\sum_k\psi_k(\xi_{kj}-\xi_{ki})=\xi_{ij}.
+\]
+（基礎3 補題 3.13・命題 5.12(b) と同じ操作。）$0\le\psi_k\le1$ と Cauchy--Schwarz から $\|g_i\|_{U_i^{(1)}}^2\le\bigl(\sum_k\|\xi_{ki}\|\bigr)^2\le n\sum_k\|\xi_{ki}\|^2$、よって $\|g\|^2\le n\|\xi\|^2$。
+
+\emph{第 2 段：大域的な $(0,1)$ 形式。}$\xi_{ij}$ は正則なので $\dbar_E(g_j-g_i)=\dbar_E\xi_{ij}=0$。よって $U_i^{(1)}$ 上の $\dbar_Eg_i$ は $X$ 上の滑らかな $E$ 値 $(0,1)$ 形式 $\alpha$ に貼り合わさる。$\xi_{kl}$ が正則なことと $\dbar_E$ の Leibniz 則（基礎2 命題 5.13）から、$U_l^{(1)}$ 上
+\[
+\alpha=\dbar_Eg_l=\sum_k\dbar\psi_k\otimes\xi_{kl}
+\]
+（$\supp\psi_k$ の外では項は $0$、$\supp\psi_k$ の上では $\xi_{kl}$ が定義されている）。座標 $z_i$ と枠 $e^{(i)}$ で $\alpha=\sum_a\alpha^{(i)}_a\,\dd\bar z_i\otimes e^{(i)}_a$ と書く。$x\in K_i\cap U_l^{(1)}$ では $\alpha^{(i)}_a(x)=\sum_k\frac{\partial\psi_k}{\partial\bar z_i}(x)\,(\xi_{kl})^{(i)}_a(x)$ なので、Cauchy--Schwarz から $|\alpha(x)|^2_{(z_i)}\le nM^2\sum_k|\xi_{kl}(x)|^2_{(z_i)}$（和は $x\in\supp\psi_k$ の $k$ についてで、そのとき $x\in U^{(1)}_{kl}$）。$K_i\subset\bigcup_lU_l^{(1)}$ と補題~\ref{B:lem:comp} から
+\[
+\int_{D(3)}|\alpha^{(i)}|^2\dd A\le\sum_l\int_{z_i(K_i\cap U_l^{(1)})}nM^2\sum_k|\xi_{kl}|^2_{(z_i)}\dd A\le nM^2C_0\sum_{k,l}\|\xi_{kl}\|^2_{U^{(1)}_{kl}}=nM^2C_0\|\xi\|^2 .
+\]
+（$|\alpha^{(i)}|^2:=\sum_a|\alpha^{(i)}_a\circ z_i^{-1}|^2$。）
+
+\emph{第 3 段：各円板で $\dbar$ 方程式を解く。}$\chi\in\Cinf_c(D(3))$ を $\overline{D(5/2)}$ の近傍で $1$、$0\le\chi\le1$ となる関数とする（基礎2 系 4.11 の $\chi$）。各 $i$、$a$ について $\chi\cdot(\alpha^{(i)}_a\circ z_i^{-1})$（$D(3)$ の外では $0$）に補題~\ref{B:lem:dbar}（$R=3$）を使って解 $u^{(i)}_a\in\Cinf(\C)$ を得る。$D(5/2)$ の上で $\partial_{\bar z}u^{(i)}_a=\alpha^{(i)}_a\circ z_i^{-1}$ で、$\int_{D(3)}|u^{(i)}|^2\dd A\le144\int_{D(3)}|\alpha^{(i)}|^2\dd A$。$U_i^{(5/2)}$ 上の滑らかな切断 $u_i:=\sum_a(u^{(i)}_a\circ z_i)\,e^{(i)}_a$ は、基礎2 命題 5.13（正則な枠では $\dbar_E$ は成分の $\dbar$）により
+\[
+\dbar_Eu_i=\alpha\qquad(U_i^{(5/2)}\text{ 上})
+\]
+をみたし、補題~\ref{B:lem:comp} から $\|u_i\|^2_{U_i^{(2)}}\le C_0\int_{D(2)}|u^{(i)}|^2\dd A\le144\,nM^2C_0^2\|\xi\|^2$。
+
+\emph{第 4 段：$\zeta$ と $\eta$。}$U^{(2)}_{ij}$ 上 $\zeta_{ij}:=u_j-u_i$、$U_i^{(1)}$ 上 $\eta_i:=g_i-u_i$ とおく。$\dbar_E\zeta_{ij}=\alpha-\alpha=0$、$\dbar_E\eta_i=\alpha-\alpha=0$ なので両方とも正則で、$\zeta$ は明らかに交代的なコサイクルである。$U_{ij}^{(1)}$ 上
+\[
+\zeta_{ij}+(\delta\eta)_{ij}=(u_j-u_i)+(g_j-u_j)-(g_i-u_i)=g_j-g_i=\xi_{ij}.
+\]
+ノルムは $\|\zeta\|^2\le\sum_{i,j}2(\|u_i\|^2_{U_i^{(2)}}+\|u_j\|^2_{U_j^{(2)}})\le4n\sum_i\|u_i\|^2_{U_i^{(2)}}\le576\,n^3M^2C_0^2\|\xi\|^2$、$\|\eta\|\le\|g\|+(\sum_i\|u_i\|^2_{U_i^{(1)}})^{1/2}\le(\sqrt n+12nMC_0)\|\xi\|$。$C:=\max\bigl(24n^{3/2}MC_0,\ \sqrt n+12nMC_0\bigr)$ とすればよい。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{有限性定理の証明}\label{B:ss:finproof}
+%--------------------------------------------------
+\begin{proof}[定理~\ref{B:thm:finite}(b) の証明]
+\emph{第 1 段：有限次元の空間 $S$。}$C$ を補題~\ref{B:lem:key} の定数とする。$U_{ij}^{(1)}\ne\emptyset$ となる各組 $i<j$ について、補題~\ref{B:lem:schwarz} を $V'=U^{(1)}_{ij}\Subset V=U^{(2)}_{ij}$、$\varepsilon=\frac1{2C}$ に使って有限余次元の閉部分空間 $A_{ij}\subset\LO(U^{(2)}_{ij},E)$ をとる。
+\[
+A:=\{\zeta\in\check Z^1_{L^2}(\cU^{(2)}):\text{すべての }i<j\text{ で }\zeta_{ij}\in A_{ij}\}
+\]
+は、連続写像 ${\zeta\mapsto(\zeta_{ij}\bmod A_{ij})_{i<j}}$（行き先は有限次元）の核なので、$\check Z^1_{L^2}(\cU^{(2)})$ の有限余次元の閉部分空間であり、交代性から $\zeta\in A$ なら
+\[
+\|\zeta|_{\cU^{(1)}}\|^2=2\sum_{i<j}\|\zeta_{ij}\|^2_{U^{(1)}_{ij}}\le\frac1{4C^2}\,2\sum_{i<j}\|\zeta_{ij}\|^2_{U^{(2)}_{ij}}=\frac1{4C^2}\|\zeta\|^2 .
+\]
+$S$ を $A$ の $\check Z^1_{L^2}(\cU^{(2)})$ の中での直交補空間とする。$\dim S=\operatorname{codim}A<\infty$ で、$\check Z^1_{L^2}(\cU^{(2)})=S\oplus A$（直交分解）。
+
+\emph{第 2 段：反復。}任意の $\xi\in\check Z^1_{L^2}(\cU^{(1)})$ について、$\sigma\in S$ と $\eta\in\check C^0_{L^2}(\cU^{(1)})$ で $\xi=\sigma|_{\cU^{(1)}}+\delta\eta$ となるものがあることを示す。$\xi_0:=\xi$ とし、$\xi_k$ が決まったら、補題~\ref{B:lem:key} で $\xi_k=\zeta_k|_{\cU^{(1)}}+\delta\eta_k$（$\|\zeta_k\|,\|\eta_k\|\le C\|\xi_k\|$）と書き、$\zeta_k=\sigma_k+a_k$（$\sigma_k\in S$、$a_k\in A$）と直交分解して、$\xi_{k+1}:=a_k|_{\cU^{(1)}}\in\check Z^1_{L^2}(\cU^{(1)})$ とおく。すると
+\[
+\xi_k=\sigma_k|_{\cU^{(1)}}+\xi_{k+1}+\delta\eta_k,\qquad\|\xi_{k+1}\|\le\frac1{2C}\|a_k\|\le\frac1{2C}\|\zeta_k\|\le\frac12\|\xi_k\| .
+\]
+よって $\|\xi_k\|\le2^{-k}\|\xi\|$、$\|\sigma_k\|\le\|\zeta_k\|\le C2^{-k}\|\xi\|$、$\|\eta_k\|\le C2^{-k}\|\xi\|$。$k=0,\dots,m$ について足すと
+\[
+\xi=\Bigl(\sum_{k=0}^m\sigma_k\Bigr)\Big|_{\cU^{(1)}}+\delta\Bigl(\sum_{k=0}^m\eta_k\Bigr)+\xi_{m+1}.
+\]
+$\sum_k\sigma_k$ と $\sum_k\eta_k$ はノルムの和が収束するので、Hilbert 空間 $S$（有限次元なので閉）と $\check C^0_{L^2}(\cU^{(1)})$ の中で収束する。その和を $\sigma$、$\eta$ とし、制限と $\delta$ の連続性と $\xi_{m+1}\to0$ を使って $m\to\infty$ とすれば $\xi=\sigma|_{\cU^{(1)}}+\delta\eta$。
+
+\emph{第 3 段：$H^1(X,E)$ は $S$ の像。}線形写像 ${\Phi:S\to H^1(X,E)}$ を、$\sigma$ を $\check Z^1(\cU^{(1)},\cO(E))$ の元 $\sigma|_{\cU^{(1)}}$ の類の、極限 $H^1(X,E)=\varinjlim\check H^1(\cU,\cO(E))$（基礎3 定義 3.8）での像として定める。$\Phi$ が全射であることを示す。$c\in H^1(X,E)$ とする。Dolbeault の定理（基礎3 定理 5.10）により、$c$ は $E$ 値の $(0,1)$ 形式 $\alpha$ の類に対応する（1 次元では $(0,2)$ 形式は $0$ なので、どの $\alpha$ も $\dbar_E$ 閉）。補題~\ref{B:lem:key} の第 3 段と同じく、各 $i$ について $U_i^{(5/2)}$ 上で $\dbar_Eu_i=\alpha$ をみたす滑らかな $u_i$ で $\|u_i\|_{U_i^{(2)}}<\infty$ となるものがとれる。基礎3 命題 5.12(a) を被覆 $\cU^{(1)}$ に使うと、$c_{ij}:=u_j-u_i$ は $\check Z^1(\cU^{(1)},\cO(E))$ の元で、その類が $c$ である。$\|c_{ij}\|_{U^{(1)}_{ij}}\le\|u_i\|_{U_i^{(2)}}+\|u_j\|_{U_j^{(2)}}<\infty$ なので $c\in\check Z^1_{L^2}(\cU^{(1)})$。第 2 段により $c=\sigma|_{\cU^{(1)}}+\delta\eta$ で、$\eta_i$ は $U_i^{(1)}$ 上の正則切断だから、$c$ と $\sigma|_{\cU^{(1)}}$ は $\check H^1(\cU^{(1)},\cO(E))$ で同じ類である。よって $\Phi(\sigma)=c$。以上から $h^1(E)\le\dim S<\infty$。
+\end{proof}
+
+証明では $\check H^1(\cU^{(1)},\cO(E))\to H^1(X,E)$ が同型であること（Leray の定理、基礎3 定理 3.11・命題 3.12）は使っていない。必要だったのは、Dolbeault の定理を通して $H^1$ のすべての元が被覆 $\cU^{(1)}$ の上の 2 乗可積分なコサイクルで代表されることだけである。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{種数}\label{B:ss:genus}
+%--------------------------------------------------
+\begin{defn}[種数]\label{B:def:genus}
+コンパクトな Riemann 面 $X$ について、$g=g(X):=\dim H^1(X,\cO)$ を $X$ の\emph{種数}（解析的種数）という。定理~\ref{B:thm:finite} により有限である。
+\end{defn}
+
+Dolbeault の定理により $g=\dim H^{0,1}_{\dbar}(X)$ でもある。§\ref{C:sec6} の定理~\ref{C:thm:hodge1} で、$g$ が位相的な種数（$b_1=2g$）や正則 1 形式の空間の次元 $h^0(K_X)$ と一致することを示す（系~\ref{C:cor:degK}）。
+
+\begin{ex}[最初の例]\label{B:ex:genus}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item $g(\CP^1)=0$：基礎3 定理 3.15（$k=0$）で $H^1(\CP^1,\cO)=0$。例~\ref{B:ex:MLcp1} の部分分数分解（と命題~\ref{B:prop:ML}）でも分かる。
+\item 複素トーラス $X=\C/\Lambda$ では $g=1$：基礎3 命題 5.15 で $[\dd\bar z]\ne0$、すなわち $\dim H^{0,1}_{\dbar}(X)\ge1$、基礎3 問 19（$n=1$、Fourier 級数による。解答は基礎3 巻末）で $H^{0,1}_{\dbar}(X)=\C[\dd\bar z]$。Dolbeault の定理で $H^1(X,\cO)\cong\C$。
+\end{enumerate}
+補題~\ref{B:lem:sky}(d) と合わせると、$\CP^1$ では $\chi(\cO(D))=\deg D+1$（例~\ref{B:ex:Lcp1}・問~\ref{pr:B_sky}）、複素トーラスでは $\chi(\cO(D))=\deg D$。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{主要部による $H^1$ の表示}\label{B:ss:MLH1}
+%--------------------------------------------------
+有限性定理の最初の応用として、§\ref{B:ss:ML} の連結準同型 ${\partial:\ML(D)\to H^1(X,\cO(D))}$ が全射であることを示す。鍵は「定数でない有理型関数がある」ことで、それ自体が有限性から出る。
+
+\begin{lem}[Riemann の不等式（1 点の場合）]\label{B:lem:nonconst}
+\tP\ $X$ をコンパクトな Riemann 面、$p\in X$、$n\ge0$ とすると $\ell(np)\ge n+1-g$。とくに $p$ 以外で正則で、$p$ に高々 $g+1$ 位の極をもつ定数でない有理型関数がある。
+\end{lem}
+\begin{proof}
+補題~\ref{B:lem:sky}(d) を $D=0$、$D'=np$ に使うと（有限次元性は定理~\ref{B:thm:finite}）、$\ell(np)-h^1(\cO(np))=\chi(\cO(np))=\chi(\cO)+n=\ell(0)-g+n$。$\ell(0)=1$（基礎2 定理 3.13）と $h^1(\cO(np))\ge0$ から $\ell(np)\ge n+1-g$。$n=g+1$ なら $\ell\ge2$ で、定数でない元がある。
+\end{proof}
+
+これは §\ref{A:sec1} の命題~\ref{A:prop:riemineq}（有効因子の場合の Riemann の不等式）・§\ref{A:sec2} の系~\ref{A:cor:nonconst} と同じ内容を、摩天楼層の完全列から直接示したものである。% REF A:prop:riemineq, A:cor:nonconst（表にないラベル）
+$D$ が一般の因子のときの等式 $\chi(\cO(D))=\deg D+1-g$ が Riemann--Roch の定理~\ref{C:thm:RR} である。
+
+\begin{prop}[$H^1$ は主要部で表される]\label{B:prop:ML}
+\tP\ $X$ をコンパクトな Riemann 面、$D$ を因子とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 任意の $\xi\in H^1(X,\cO(D))$ に対し有効因子 $E$ があって、$\xi$ の $H^1(X,\cO(D+E))$ での像は $0$ である。
+\item 連結準同型 ${\partial:\ML(D)\to H^1(X,\cO(D))}$（補題~\ref{B:lem:MLexact}）は全射である。したがって完全列
+\[
+0\to L(D)\to\cM(X)\to\ML(D)\xrightarrow{\ \partial\ }H^1(X,\cO(D))\to0
+\]
+があり、$\partial$ は同型
+\[
+H^1(X,\cO(D))\cong\ML(D)\big/\{f\in\cM(X)\text{ の }D\text{ 主要部}\}
+\]
+を引き起こす。$\partial$ は \eqref{B:eq:dpi} で計算される。さらに、(a) の $E$ について $\xi$ は $\supp E$ にだけ主要部をもつ $\pi\in\ML(D)$ の像 $\partial\pi$ である。
+\item $H^1(X,\cO(D))\to H^1(X,\cM)$ は $0$ 写像である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 補題~\ref{B:lem:nonconst} の定数でない有理型関数 $\varphi$ をとり、$P:=(\varphi)_\infty$ とする（$\varphi$ は定数でないので極をもち（基礎2 定理 3.13）、$P$ は $0$ でない有効因子）。$N:=h^1(\cO(D))$ とおく。$0\le j\le N$ について、$\ord_q\varphi\ge-P(q)$ から $\varphi^j\cO(D)\subset\cO(D+jP)\subset\cO(D+NP)$ なので、$\varphi^j$ 倍は $\cO$ 加群の層の射 ${m_j:\cO(D)\to\cO(D+NP)}$ を定め、線形写像 ${m_{j*}:H^1(X,\cO(D))\to H^1(X,\cO(D+NP))}$ を引き起こす（{\Cech} 余鎖の成分ごとに $\varphi^j$ を掛ける）。補題~\ref{B:lem:sky}(d) により $h^1(\cO(D+NP))\le N$ なので、$N+1$ 個のベクトル $m_{0*}\xi,\dots,m_{N*}\xi$ は一次従属で、$(c_0,\dots,c_N)\ne0$ があって $\sum_jc_jm_{j*}\xi=0$。$Q:=\sum_jc_j\varphi^j$ とおくと、$Q$ 倍の射 ${m_Q=\sum_jc_jm_j}$ について $m_{Q*}\xi=0$。$Q\not\equiv0$ である：$\varphi$ は定数でないので無限個の値をとり（$X$ は連結、一致の定理）、$0$ でない多項式 $\sum c_jT^j$ の根は有限個だから。$Q\in L(NP)$ なので $E:=NP+(Q)\ge0$ は有効因子である。$f\mapsto f/Q$ は層の同型 ${\cO(D+NP)\to\cO(D+E)}$ を与え（$\ord_q(f/Q)\ge-D(q)-NP(q)-\ord_qQ=-(D+E)(q)$、逆は $Q$ 倍）、合成 $\cO(D)\xrightarrow{m_Q}\cO(D+NP)\xrightarrow{1/Q}\cO(D+E)$ は $f\mapsto f$、すなわち包含 $\iota$ である。よって $\iota_*\xi=(1/Q)_*m_{Q*}\xi=0$。
+
+(b) (a) の $E$ について、短完全列 $0\to\cO(D)\to\cO(D+E)\to\cO(D+E)/\cO(D)\to0$ の長完全列から、$\iota_*\xi=0$ なら $\xi=\partial'\pi$ となる $\pi\in H^0(X,\cO(D+E)/\cO(D))$ がある。$\cO(D+E)\to\cM/\cO(D)$ の核は $\cO(D)$ なので $\cO(D+E)/\cO(D)$ は $\cM/\cO(D)$ の部分層で、二つの短完全列の射
+\[
+\begin{tikzcd}[row sep=small]
+0\arrow[r]&\cO(D)\arrow[r]\arrow[d,equal]&\cO(D+E)\arrow[r]\arrow[d,hook]&\cO(D+E)/\cO(D)\arrow[r]\arrow[d,hook]&0\\
+0\arrow[r]&\cO(D)\arrow[r]&\cM\arrow[r]&\cM/\cO(D)\arrow[r]&0
+\end{tikzcd}
+\]
+がある。連結準同型の自然性（基礎3 定理 4.1）により $\partial\pi=\partial'\pi=\xi$（$\pi$ を $\ML(D)$ の元とみる）。$\pi$ の茎は $\supp E$ の外では $0$ である。よって $\partial$ は全射で、補題~\ref{B:lem:MLexact} と合わせて完全列を得る。
+
+(c) 補題~\ref{B:lem:MLexact} の列は $H^1(X,\cO(D))$ で完全なので、$H^1(X,\cO(D))\to H^1(X,\cM)$ の核は $\partial$ の像、すなわち全体である。
+\end{proof}
+
+(a) の証明は、有理型関数 $\varphi$ の多項式で $H^1$ の元を「割り切る」という代数的な議論で、有限次元性（$N+1$ 個のベクトルは一次従属）がそのまま効いている。$Q$ と $E$ は $\xi$ に依存するが、次数は $\deg E=N\deg P$ で押さえられる（$\deg(Q)=0$）。Serre 双対（§\ref{C:sec5}）を使うと、もっと精密に「$\deg E'>2g-2-\deg D$ をみたす任意の有効因子 $E'$ で $H^1(X,\cO(D+E'))=0$」となる（§\ref{C:sec5}）。
+
+\begin{ex}[複素トーラス]\label{B:ex:MLtorus}
+$X=\C/\Lambda$、$D=0$ とする。基礎3 命題 6.18 によれば、主要部 $\pi$ が有理型関数の主要部であるのは留数の和 $R(\pi):=\sum_p\Res_p(\pi_p\,\dd z)$ が $0$ のときに限る。すなわち $\Ker\partial=\Ker R$ で、命題~\ref{B:prop:ML}(b) と合わせると、$R$ は同型
+\[
+H^1(X,\cO)\cong\ML/\Ker R\xrightarrow[\cong]{\ R\ }\C
+\]
+を引き起こす（$p$ での主要部 $z^{-1}$ だけの $\pi$ について $R(\pi)=1$ なので $R$ は全射）。これは $g=1$（例~\ref{B:ex:genus}(2)）と合っており、$\dd z$ との留数の対（注意~\ref{B:rem:respair}）が $H^1(X,\cO)$ の双対を与えていることを示す。§\ref{C:sec5} の Serre 双対はこれを一般化する。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{8\baselineskip}
+\begin{keybox}{§\ref*{B:sec4} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item コンパクトな Riemann 面上の正則ベクトル束 $E$ について $h^0(E),h^1(E)<\infty$、$H^q(X,E)=0$（$q\ge2$）（定理~\ref{B:thm:finite}）。種数 $g:=h^1(\cO)$（定義~\ref{B:def:genus}）。$g(\CP^1)=0$、$g(\C/\Lambda)=1$。
+\item 証明の二つの柱：$L^2$ の正則切断を小さい集合に制限すると、Taylor 係数を有限個消した部分空間の上で縮小的（補題~\ref{B:lem:schwarz}）。$\dbar$ 方程式を $L^2$ 評価つきで解いてコサイクルを一回り大きい被覆へ延ばす（補題~\ref{B:lem:key}）。二つを交互に使う反復で $H^1$ は有限次元の $S$ の像になる。
+\item $H^0$ の有限次元性は $V'=V=X$ の場合の補題~\ref{B:lem:schwarz} から直ちに出る。
+\item 有限性から定数でない有理型関数が存在し（補題~\ref{B:lem:nonconst}）、その多項式で割る議論で $\partial:\ML(D)\to H^1(X,\cO(D))$ は全射、$H^1(X,\cO(D))\cong\ML(D)/\cM(X)$ の像（命題~\ref{B:prop:ML}）。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{B:sec4} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{なぜ $L^2$ か。}正則関数の空間 $\cO(U)$（局所一様収束の位相）はノルム空間ではなく、直交補空間も使えない。$L^2$ ノルムに限ると Hilbert 空間になり（補題~\ref{B:lem:L2}）、しかも平均値の評価で局所一様収束も得られる。代わりに「コサイクルが $L^2$ に入るか」を気にする必要があり、そのために被覆を $U^{(1)}\Subset U^{(2)}\Subset U^{(3)}$ と三重にとった。
+\item \emph{縮小の向き。}補題~\ref{B:lem:schwarz} は大きい $V$ のノルムで小さい $V'$ のノルムを押さえる。逆向き（$V'$ で $V$ を押さえる）は成り立たない。反復では「小さい被覆の上の誤差 $\xi_k$」を「大きい被覆の上の $\zeta_k$」に延ばし（補題~\ref{B:lem:key}）、それを小さい被覆に戻すと縮む、という往復を使う。
+\item \emph{有限余次元の部分空間の上でしか縮まない。}$\|s\|_{V'}\le\varepsilon\|s\|_V$ が $\LO(V,E)$ 全体で成り立つことはない（定数関数）。縮まない方向は Taylor 係数の有限個で、それが $S$ になる。$\dim S$ は $h^1$ の上界にすぎず、一般には $h^1$ よりずっと大きい。
+\item \emph{$\partial$ の全射性は自明でない。}補題~\ref{B:lem:MLexact} の完全列だけでは $\partial$ の全射性は出ない（$H^1(X,\cM)$ の項がある）。全射性には有限次元性と定数でない有理型関数の存在を使った（命題~\ref{B:prop:ML}）。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{B:sec4} の問題}
+%--------------------------------------------------
+\begin{probl}{標準}{B_L2}
+$0<t<R$ とし、$\LO(D(R))$ を $D(R)$ 上の正則関数で $\int_{D(R)}|f|^2\dd A<\infty$ となるものの空間とする。
+(a) $\phi_k:=\sqrt{(k+1)/\pi}\,R^{-k-1}z^k$（$k\ge0$）は $\LO(D(R))$ の正規直交系で、$\LO(D(R))$ の任意の元は $\sum_kb_k\phi_k$（$\sum|b_k|^2<\infty$）と書けることを示せ。
+(b) $A_m:=\{f:c_0=\dots=c_{m-1}=0\}$（$f=\sum c_kz^k$）の上では $\|f\|_{D(t)}\le(t/R)^{m+1}\|f\|_{D(R)}$ であることを示せ（補題~\ref{B:lem:discnorm} の評価の改良）。さらに、余次元 $m$ の任意の部分空間 $A$ について、$0\ne f\in A$ で $\|f\|_{D(t)}\ge(t/R)^{m+1}\|f\|_{D(R)}$ となるものがあることを示せ。したがって余次元 $m$ の部分空間の中で $A_m$ が最良である。
+(c) $V'=V=D(R)$ のとき（$V'\Subset V$ でない）、補題~\ref{B:lem:schwarz} の結論が $\varepsilon<1$ で成り立たないことを示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_MLcp1}
+$X=\CP^1$、$D=-2\infty$ とする（$z$ は $\C$ の座標、$w=1/z$）。
+(a) $\ML(D)$ の元 $\pi$ は、有限個の点 $q\in\C$ での主要部 $\pi_q=\sum_{m\ge1}a_{q,m}(z-q)^{-m}$ と、$\infty$ での $\pi_\infty=\sum_{k\le1}b_kw^k$（有限和）の組であることを確かめよ。
+(b) $R(\pi):=\sum_{q\in\C}\Res_q(\pi_q\,\dd z)+\Res_\infty(\pi_\infty\,\dd z)=\sum_qa_{q,1}-b_1$ を示し、有理関数 $f$ の $D$ 主要部 $\pi$ については $R(\pi)=0$ であることを確かめよ。
+(c) 逆に $R(\pi)=0$ なら $\pi$ はある有理関数の $D$ 主要部であることを示せ。（ヒント：$\sum_q\pi_q$ の $\infty$ での展開の $w$ の係数を計算する。）これと命題~\ref{B:prop:ML} から $H^1(\CP^1,\cO(-2\infty))\cong\C$ を導き、基礎3 定理 3.15（$k=-2$）と比べよ。
+\end{probl}
