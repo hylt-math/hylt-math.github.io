@@ -1,0 +1,751 @@
+%==================================================
+% 三種の神器 第3巻　§6〜§7（担当 D）：曲面の Riemann--Roch、Grothendieck--Riemann--Roch の入口と統合論文
+%==================================================
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{曲面の Riemann--Roch}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 曲面 $X$ の上の直線束の交叉数 $L\cdot M=\int_Xc_1(L)c_1(M)$ は、$M=\cO(C)$（$C$ は滑らかな曲線）なら $L|_C$ の次数である（補題~\ref{D:lem:restrict}）。添加公式 $2g(C)-2=C\cdot(C+K)$（定理~\ref{D:thm:adjsurf}）は、基礎2 の $K_C=(K_X\otimes\cO(C))|_C$ をこの言葉で書いたもの。
+\item 射影的な曲面の上の任意の直線束 $L$ について $\chi(L)=\chi(\cO_X)+\frac12L\cdot(L-K)$（定理~\ref{D:thm:RRsurf}）。証明は「滑らかな曲線 $C$ で $L$ をひねる」と曲線の Riemann--Roch で両辺の差が変わらないことを見て、$L$ を滑らかな曲線の差 $\cO(C_1-C_2)$ の形にすること。
+\item $\int_X\ch(L)\Td(X)=\frac{K^2+e}{12}+\frac12L\cdot(L-K)$。したがって曲面の HRR は Noether の公式 $\chi(\cO_X)=\frac{K^2+e}{12}$ と同値（系~\ref{D:cor:noether}）。Hodge 指数定理と合わせると、これは符号数の公式 $\sigma=\frac13\int p_1$ とも同値。
+\item 爆発で $K^2$ は $1$ 減り、$e$ は $1$ 増え、$\chi(\cO)$ は変わらない（命題~\ref{D:prop:blowupchi}）。$\CP^2$、$\CP^1\times\CP^1$、完全交叉曲面（K3、3 次曲面）、それらの爆発、アーベル曲面で Noether の公式が成り立ち、これらの上では HRR をこの巻だけで証明したことになる（例~\ref{D:ex:surfaces}、系~\ref{D:cor:HRRsurf}）。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}\leavevmode\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 基礎1：定理 5.5（ホモトピー不変性）、定理 5.10（Mayer--Vietoris）、例 5.13（$S^n$ のコホモロジー）、定理 5.28（Künneth の公式）、定理 7.21（完全列は滑らかに分裂する）。
+\item 基礎2：系 2.12（Hartogs の現象）、命題 5.8（$K_{\CP^n}=\cO(-n-1)$）、命題 5.11（超曲面の法束と添加公式 $K_Y\cong(K_X\otimes L)|_Y$）、例 5.12（射影超曲面の $K$）、定理 5.18（$H^0(\CP^n,\cO(k))$）、定義 5.22・例 5.23（因子と $\cO(D)$、$\cO(H)\cong\cO(1)$）。
+\item 基礎3：命題 2.19（Dolbeault 複体）、定理 4.1（長完全列）、定義 4.5・例 4.6(2)・定理 4.7・定理 4.10（細層と非輪状分解）、定理 5.10（Dolbeault の定理）、系 6.5、命題 6.16。
+\item 基礎4：系 6.8（有限性）、定理 6.10（Serre 双対）。
+\item 三種の神器1：定義 4.9（種数）、系 5.13（$\deg K=2g-2$）、定義 5.22・系 5.23（直線束の次数、$\deg L=\int c_1(L)$、$\chi(L)=\deg L+1-g$）、命題 6.10（平面曲線の種数）。
+\item 三種の神器2：系 4.4（Hodge 数の対称性と Betti 数）、系 5.10（曲面の Hodge 指数定理）、命題 6.1（正の直線束の性質）、系 6.9（Kodaira の消滅定理）、定理 6.20・例 6.21（Lefschetz の超平面定理）、補題 7.2（埋め込みの判定）、命題 7.8・例 7.9（爆発の基本性質、$E\cdot E=-1$）、補題 7.12（爆発の上の正の直線束）、定理 7.14（Kodaira の埋め込み定理）、定理 7.20（複素トーラスと Riemann の条件）。
+\end{itemize}
+この巻の §\ref{A:sec2}〜§\ref{C:sec5} からは、Chern 類の公理（定理~\ref{A:thm:axioms}）、$c_1(\cO(D))=\mathrm{PD}[D]$（定理~\ref{B:thm:zero}）、Todd 類（定義~\ref{B:def:td}）、完全交叉の Chern 類（命題~\ref{B:prop:adj}）、$\int c_n=\chi_{\mathrm{top}}$（定理~\ref{B:thm:gbc}）、$\chi$ の加法性と Serre 双対（命題~\ref{C:prop:chiadd}）、Bertini の定理（定理~\ref{C:thm:bertini}）、完全交叉の HRR（定理~\ref{C:thm:ci}）を使う。正確に使う形は、その場所で書き写す。
+
+\paragraph{この節の約束。}\emph{曲面}は 2 次元のコンパクト連結複素多様体 $X$ である。$X$ の中の\emph{曲線}とは、1 次元のコンパクトな閉複素部分多様体 $C\subset X$（滑らか。連結とは限らない）のことで、連結成分を $C_1,\dots,C_m$ と書く。$C$ の\emph{種数}を
+\[
+g(C):=1-\chi(C,\cO_C)=\sum_{j=1}^m g(C_j)-m+1
+\]
+で定める（$C$ が連結なら三種の神器1 定義 4.9 の種数）。$\cO(C)$ は基礎2 定義 5.22 の直線束、$s_C$ はその標準切断（局所定義関数 $h_\alpha$ を成分とし、零点はちょうど $C$）。$X$ が\emph{射影的}とは、ある埋め込み ${X\to\CP^N}$ があること。$K=K_X$ は標準束、$e=e(X)=\sum_k(-1)^kb_k(X)$ は位相的 Euler 標数で、定理~\ref{B:thm:gbc} により $e=\int_Xc_2(X)$（$c_i(X):=c_i(T^{1,0}X)$）。直線束はテンソル積を和の記号で書くことがある（$L+M:=L\otimes M$、$-L:=L^{*}$、$mL:=L^{\otimes m}$）。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{交叉数}\label{D:ss:intersection}
+%--------------------------------------------------
+\begin{defn}[交叉数]\label{D:def:int}
+曲面 $X$ 上の正則直線束 $L,M$ について
+\[
+L\cdot M:=\int_Xc_1(L)\wedge c_1(M),\qquad L^2:=L\cdot L
+\]
+とおく。曲線 $C,C'$ については $C\cdot L:=\cO(C)\cdot L$、$C\cdot C':=\cO(C)\cdot\cO(C')$ と書く。$c_1(L\otimes M)=c_1(L)+c_1(M)$（定理~\ref{A:thm:axioms}）と 2 次の形式の可換性から、$L\cdot M$ は対称な双線形形式で、同型類だけで決まる。
+\end{defn}
+
+\begin{lem}[制限の次数]\label{D:lem:restrict}
+\tP\ $C\subset X$ を曲線、$L$ を正則直線束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $C\cdot L=\deg(L|_C):=\sum_j\deg(L|_{C_j})$（右辺は三種の神器1 定義 5.22 の次数）。
+\item $C'$ をもう一つの曲線で、$C$ と共通の連結成分をもたないとする。このとき $C\cdot C'=\sum_{p\in C\cap C'}\ord_p(s_{C'}|_C)\ge0$。とくに $C$ と $C'$ が各交点で横断的に交われば（$T_pC+T_pC'=T_pX$）、$C\cdot C'=\#(C\cap C')$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 定理~\ref{B:thm:zero} により $c_1(\cO(C))$ は $C$ の Poincaré 双対で、任意の閉 2 形式 $\alpha$ について $\int_Xc_1(\cO(C))\wedge\alpha=\int_C\alpha$。$L$ に Hermite 計量 $h$ を入れ、$\alpha=c_1(L,h)$（Chern 接続の第 1 Chern 形式）とする。$L|_C$ の局所正則枠は $L$ の局所正則枠の制限で、$h|_C$ の Chern 接続の曲率は $L$ のものの引き戻しなので、$\alpha|_C=c_1(L|_C,h|_C)$。よって $C\cdot L=\sum_j\int_{C_j}c_1(L|_{C_j})=\sum_j\deg(L|_{C_j})$（三種の神器1 系 5.23(b)）。
+
+(b) (a) を $L=\cO(C')$ に使う。$s_{C'}|_{C_j}$ は $\cO(C')|_{C_j}$ の正則切断で、$C_j\not\subset C'$ なので恒等的に $0$ ではない。その次数は零点の位数の和である（三種の神器1 定義 5.22）。$p\in C\cap C'$ で、$C'$ の局所定義関数 $h'$ は $\dd h'_p\ne0$、$\Ker\dd h'_p=T_pC'$ をみたす。横断的なら $T_pC\not\subset T_pC'$ なので $\dd(h'|_C)_p\ne0$、すなわち位数は $1$。
+\end{proof}
+
+\begin{ex}[$\CP^2$ と $\CP^1\times\CP^1$]\label{D:ex:int}
+(1) $\CP^2$ で $h:=c_1(\cO(1))$、$\int_{\CP^2}h^2=1$ なので $\cO(a)\cdot\cO(b)=ab$。$H$ を直線とすると $\cO(H)\cong\cO(1)$（基礎2 例 5.23）で $H^2=1$：2 本の直線は 1 点で横断的に交わる。$K_{\CP^2}=\cO(-3)$（基礎2 命題 5.8）で $K^2=9$。
+
+(2) $X=\CP^1\times\CP^1$、$h_i:=\pr_i^*h$、$\cO(a,b):=\pr_1^*\cO(a)\otimes\pr_2^*\cO(b)$ とおく。$c_1(\cO(a,b))=ah_1+bh_2$、$h_i^2=\pr_i^*(h^2)=0$、Fubini により $\int h_1h_2=1$ なので
+\[
+\cO(a,b)\cdot\cO(a',b')=ab'+a'b .
+\]
+$T^{1,0}X=\pr_1^*T\CP^1\oplus\pr_2^*T\CP^1$ なので $K_X=\pr_1^*K_{\CP^1}\otimes\pr_2^*K_{\CP^1}=\cO(-2,-2)$、$K^2=8$。ファイバー $F_1=\{pt\}\times\CP^1$ は $\cO(1,0)$ の切断の零点集合で、$F_1^2=0$、$F_1\cdot F_2=1$。
+\end{ex}
+
+\begin{rem}[Hodge 指数定理との関係]\label{D:rem:hodgeindex}
+$c_1(L)$ は実 $(1,1)$ 形式で代表されるので、交叉数は三種の神器2 系 5.10 の交叉形式 $I$ を $H^{1,1}_\R$ に制限したものの値である。$H$ を正の直線束とすると $\omega:=c_1(H,h)$ は Kähler 形式（三種の神器2 命題 6.1(a)）で、系 5.10 から「$L\cdot H=0$ なら $L^2\le0$、等号は $c_1(L)=0$ のとき」。$L$ を $L-\frac{L\cdot H}{H^2}H$（実係数の類として）に替えれば、\emph{Hodge の指数不等式} $(L\cdot H)^2\ge L^2\,H^2$ が出る。たとえば $\CP^1\times\CP^1$ で $H=\cO(1,1)$、$L=\cO(a,b)$ とすると $(a+b)^2\ge4ab$。§\ref{D:ss:noether} では、同じ系 5.10 の符号数の式を Noether の公式と結びつける。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{曲線の添加公式}\label{D:ss:adj}
+%--------------------------------------------------
+\begin{thm}[曲面の上の曲線の添加公式]\label{D:thm:adjsurf}
+\tP\ 曲面 $X$ の中の曲線 $C$ について
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $K_C\cong(K_X\otimes\cO(C))|_C$。
+\item $2g(C)-2=C\cdot(C+K)=C^2+C\cdot K$。すなわち $\chi(C,\cO_C)=-\frac12(C^2+C\cdot K)$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $s_C$ の局所成分は $C$ の局所定義関数 $h_\alpha$ で、$C$ の上で $\dd h_\alpha\ne0$。よって $s_C$ は基礎2 命題 5.11 の意味で横断的で、$\{s_C=0\}=C$ の法束は $\cO(C)|_C$、添加公式 $K_C\cong(K_X\otimes\cO(C))|_C$ が成り立つ。
+
+(b) 連結成分ごとに $\deg K_{C_j}=2g(C_j)-2$（三種の神器1 系 5.13）。$C$ は $C_j$ の交わらない和なので $H^q(C,\cO_C)=\bigoplus_jH^q(C_j,\cO_{C_j})$、$\chi(\cO_C)=\sum_j(1-g(C_j))$。よって
+\[
+\deg K_C=\sum_j(2g(C_j)-2)=-2\chi(\cO_C)=2g(C)-2 .
+\]
+一方 (a) と補題~\ref{D:lem:restrict}(a) から $\deg K_C=C\cdot(K_X\otimes\cO(C))=C\cdot K+C^2$。
+\end{proof}
+
+\begin{ex}[添加公式の確認]\label{D:ex:adj}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item $\CP^2$ の滑らかな $d$ 次曲線 $C$：$\cO(C)\cong\cO(d)$（基礎2 例 5.23）、$K=\cO(-3)$ なので $2g-2=d^2-3d$、$g=\frac{(d-1)(d-2)}2$。三種の神器1 命題 6.10 と一致する。
+\item $\CP^1\times\CP^1$ で $\cO(a,b)$ の横断的な切断の零点集合 $C$：$C^2=2ab$、$C\cdot K=-2a-2b$ なので $g(C)=(a-1)(b-1)$。$(1,1)$ 型（たとえば対角線）は $g=0$、$(2,2)$ 型は $g=1$。$(1,0)$ 型 $F_1$ は $g=0$。
+\item 例外曲線：$X$ の 1 点の爆発 $\tilde X$ の例外曲線 $E\cong\CP^1$ は $g(E)=0$、$E^2=-1$（三種の神器2 例 7.9 と補題~\ref{D:lem:restrict}(a)）。添加公式から $E\cdot K_{\tilde X}=-1$。これは三種の神器2 例 7.9 の $K_{\tilde X}|_E=\cO(-1)$ と一致する。
+\item $K_X$ が自明な曲面（K3 曲面、トーラス）では $C^2=2g(C)-2$。とくに $\CP^1$ と同型な曲線は $C^2=-2$ をもつ。
+\end{enumerate}
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{曲面の Riemann--Roch の定理}\label{D:ss:RR}
+%--------------------------------------------------
+証明の部品を二つ用意する。一つ目は、曲線の上のコホモロジーを $X$ の層のコホモロジーとして扱うこと、二つ目は、曲線でひねる短完全列である。
+
+\begin{lem}[曲線の上の層の押し出し]\label{D:lem:pushC}
+\tP\ $X$ を複素多様体、$i:C\hookrightarrow X$ を閉複素部分多様体、$F$ を $C$ 上の正則ベクトル束とし、$X$ 上の層 $i_*\cO_C(F)$ を $U\mapsto\cO_C(F)(U\cap C)$ で定める。このとき任意の $q$ について $H^q(X,i_*\cO_C(F))\cong H^q(C,\cO_C(F))$。
+\end{lem}
+\begin{proof}
+$C$ 上の Dolbeault 分解 $0\to\cO_C(F)\to\cA^{0,0}_C(F)\xrightarrow{\dbar}\cA^{0,1}_C(F)\xrightarrow{\dbar}\cdots$（基礎3 命題 2.19 をベクトル束係数で）に $i_*$ を施す。$C$ は閉なので、$x\in C$ での $i_*\mathcal G$ の茎は $\mathcal G_x$（$x$ の $X$ での近傍と $C$ の交わりは、$x$ の $C$ での近傍の基本系をなす）、$x\notin C$ での茎は $0$（$C$ と交わらない近傍がある）。よって茎の完全性は保たれ、$0\to i_*\cO_C(F)\to i_*\cA^{0,\bullet}_C(F)$ は完全である。各 $i_*\cA^{0,q}_C(F)$ は $X$ 上の $C^\infty$ 関数の層 $\cA^0_X$ の加群（$f\cdot s:=(f|_C)s$）なので、基礎3 例 4.6(2) と同じく 1 の分割で細層で、定理 4.7 により非輪状。大域切断は $\cA^{0,q}(C,F)$ だから、基礎3 定理 4.10 と Dolbeault の定理（基礎3 定理 5.10）により $H^q(X,i_*\cO_C(F))\cong H^{0,q}_{\dbar}(C,F)\cong H^q(C,\cO_C(F))$。
+\end{proof}
+
+\begin{lem}[曲線でひねる完全列]\label{D:lem:seq}
+\tP\ 曲面 $X$ の中の曲線 $C$ と正則直線束 $L$ について、層の短完全列
+\[
+0\longrightarrow\cO\bigl(L\otimes\cO(-C)\bigr)\xrightarrow{\ \cdot s_C\ }\cO(L)\xrightarrow{\ \text{制限}\ }i_*\cO_C(L|_C)\longrightarrow0
+\]
+があり、すべての項のコホモロジーは有限次元で
+\[
+\chi(X,L)-\chi\bigl(X,L\otimes\cO(-C)\bigr)=\chi(C,L|_C)=C\cdot L-\tfrac12(C^2+C\cdot K).
+\]
+\end{lem}
+\begin{proof}
+$C$ から離れた点では $s_C$ は $0$ にならず、第 1 の写像は同型、第 3 項の茎は $0$。$p\in C$ の近くでは、局所枠で $s_C$ は $C$ の局所定義関数 $w$ で、$w$ を一つの座標とする座標 $(z,w)$ がとれる（$\dd w\ne0$、基礎2 命題 3.7）。$L$ の局所枠で切断を関数とみると、$w$ 倍は単射。$C=\{w=0\}$ で消える正則関数 $f$ は $f(z,w)=w\int_0^1\partial_wf(z,tw)\,\dd t$ と書けるので $w$ で割り切れ、第 2 項での完全性が出る。$C$ 上の正則関数 $f(z)$ は $(z,w)\mapsto f(z)$ と延びるので制限は茎で全射。
+
+有限性：$X$、$C$ はコンパクトなので、第 1・2 項は基礎4 系 6.8、第 3 項は補題~\ref{D:lem:pushC} と三種の神器1 系 5.23(d) による。よって $\chi$ の加法性（命題~\ref{C:prop:chiadd}。基礎3 定理 4.1 の長完全列の交代和）と補題~\ref{D:lem:pushC} から $\chi(L)-\chi(L(-C))=\chi(C,L|_C)$。連結成分ごとに三種の神器1 系 5.23(d) を使うと
+\[
+\chi(C,L|_C)=\sum_j\bigl(\deg(L|_{C_j})+1-g(C_j)\bigr)=\deg(L|_C)+\chi(\cO_C)=C\cdot L-\tfrac12(C^2+C\cdot K)
+\]
+（補題~\ref{D:lem:restrict}(a)、定理~\ref{D:thm:adjsurf}(b)）。
+\end{proof}
+
+\begin{lem}[非常に豊富な束は滑らかな曲線の束]\label{D:lem:va}
+\tP\ 曲面 $X$ 上の正則直線束 $M$ が三種の神器2 補題 7.2 の (i)(ii) をみたす（したがって ${\varphi_M:X\to\CP^N}$ は埋め込み）とする。このとき $M\cong\cO(C)$ となる曲線 $C$ がある。より詳しく、$C=\{s=0\}$ で $s\in H^0(X,M)$ は $C$ の上で横断的である。
+\end{lem}
+\begin{proof}
+基底 $s_0,\dots,s_N$ をとり、$\varphi:=\varphi_M=[f_0:\dots:f_N]$（$s_j=f_je$）とする。$V_i:=\{s_i\ne0\}=\varphi^{-1}(\{w_i\ne0\})$ で $s_i$ は $M$ の枠、$s_j=(f_j/f_i)s_i=\varphi^*(w_j/w_i)\,s_i$。$\CP^N$ の $\cO(1)$ の $\{w_i\ne0\}$ での枠を $e_i$（1 次式 $w_i$ に対応する切断。$w_j\leftrightarrow(w_j/w_i)e_i$、基礎2 定理 5.18）とすると、$\varphi^*e_i\mapsto s_i$ は貼り合わせ関数が一致するので同型 $\varphi^*\cO(1)\cong M$ を与え、1 次式 $\Lambda=\sum\lambda_jw_j$ は切断 $s_\Lambda:=\sum\lambda_js_j$ に対応する。
+
+定理~\ref{C:thm:bertini} により、超平面 $\{\Lambda=0\}$ を一般にとれば、$\varphi(X)$ との交わりは横断的である。$\varphi$ は像の上への双正則写像なので、$s_\Lambda$ を $V_i$ で関数 $\varphi^*(\Lambda/w_i)$ と書くと、零点集合 $C$ の上で微分が $0$ にならない。よって $C$ は曲線（陰関数定理、基礎2 命題 3.7）で、$s_\Lambda$ の局所成分が $C$ の局所定義関数になるから、基礎2 定義 5.22 の貼り合わせ関数は $M$ のものと一致し、$\cO(C)\cong M$（$s_C\leftrightarrow s_\Lambda$）。
+\end{proof}
+
+\begin{thm}[曲面の Riemann--Roch]\label{D:thm:RRsurf}
+\tP\ $X$ を射影的な曲面とする。任意の正則直線束 $L$ について
+\[
+\chi(X,L)=\chi(X,\cO_X)+\frac12\,L\cdot(L-K) .
+\]
+とくに $\chi(L)$ は $c_1(L)$ だけで決まる。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：差の関数。}$\delta(L):=\chi(L)-\chi(\cO_X)-\frac12L\cdot(L-K)$ とおく。曲線 $C$ について、補題~\ref{D:lem:seq} により $\chi(L)-\chi(L-C)=C\cdot L-\frac12(C^2+C\cdot K)$。一方
+\[
+\tfrac12L\cdot(L-K)-\tfrac12(L-C)\cdot(L-C-K)=\tfrac12\bigl(2C\cdot L-C^2-C\cdot K\bigr)
+\]
+で、両者は一致する。よって任意の $L$ と曲線 $C$ について $\delta(L)=\delta(L-C)$、言い換えれば $\delta(M+C)=\delta(M)$（$M:=L-C$）。
+
+\emph{第 2 段：$L$ を曲線の和と差で書く。}$X\subset\CP^N$ を埋め込みとし、$H:=\cO(1)|_X$ とおく。$H$ は正（三種の神器2 命題 6.1(b)(f)）で、命題 6.1(d) により $A:=L\otimes H^{a}$ が正となる $a\ge0$ がある。Kodaira の埋め込み定理（三種の神器2 定理 7.14）を $A$ と $H$ に使うと、$m$ を十分大きくとれば $A^m$、$A^{m+1}$、$H^m$、$H^{m+1}$ はいずれも補題 7.2 の (i)(ii) をみたす（定理 7.14 は $m\ge m_0$ のすべての $m$ について述べている）。補題~\ref{D:lem:va} により、これらは曲線 $C_1,C_2,C_3,C_4$ によって $\cO(C_1),\dots,\cO(C_4)$ と書ける。よって
+\[
+L=A-aH=(A^{m+1}-A^m)-a(H^{m+1}-H^m)\cong\cO(C_1)-\cO(C_2)-a\,\cO(C_3)+a\,\cO(C_4).
+\]
+
+\emph{第 3 段：結論。}第 1 段を、$\cO_X$ から出発して曲線 $C_1$、$C_4$（$a$ 回）を足し、$C_2$、$C_3$（$a$ 回）を引くたびに使えば $\delta(L)=\delta(\cO_X)=\chi(\cO)-\chi(\cO)-0=0$。
+\end{proof}
+
+\begin{rem}[射影的でない場合と、一般次元の簡約定理]\label{D:rem:RRgeneral}
+射影的という仮定は第 2 段（Bertini と埋め込み）でだけ使った。コンパクト Kähler 曲面一般では、同じ式が HRR（指数定理1 定理 4.8）と系~\ref{D:cor:noether}(a) から出る。第 1 段の「滑らかな因子でひねると両辺の差が変わらない」は、§\ref{C:sec5} の簡約定理（定理~\ref{C:thm:reduction}）の $n=2$ の場合と同じ仕組みで、$n=2$ では滑らかな因子（曲線）の上の HRR が三種の神器1 の Riemann--Roch そのものなので、帰納法が 1 段で閉じる。
+\end{rem}
+
+\begin{cor}[Riemann--Roch の不等式、消滅と Hilbert 多項式]\label{D:cor:hilb}
+\tP\ $X$ を射影的な曲面とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 任意の $L$ について $h^0(L)+h^0(K-L)\ge\chi(\cO_X)+\frac12L\cdot(L-K)$。
+\item $L$ が正なら $h^0(K+L)=\chi(\cO_X)+\frac12L\cdot(L+K)$。
+\item $L$ が正なら $L^2>0$ で、$m\gg0$ について
+\[
+h^0(X,L^m)=\frac{L^2}{2}m^2-\frac{L\cdot K}{2}m+\chi(\cO_X).
+\]
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $\chi(L)=h^0-h^1+h^2\le h^0(L)+h^2(L)$ で、Serre 双対（基礎4 定理 6.10、命題~\ref{C:prop:chiadd}）により $h^2(L)=h^0(K-L)$。
+(b) Kodaira の消滅定理（三種の神器2 系 6.9）で $q>0$ の $H^q(K+L)$ は $0$。定理~\ref{D:thm:RRsurf} を $K+L$ に使う。
+(c) $\omega:=c_1(L,h)>0$ なら $\omega^2$ は体積形式で $L^2=\int\omega^2>0$。三種の神器2 命題 6.1(d) により $m\ge m_1$ で $L^m\otimes K^{-1}$ は正なので、(b) を $L^m\otimes K^{-1}$ に使うと $H^q(L^m)=0$（$q>0$）で $h^0(L^m)=\chi(L^m)=\chi(\cO)+\frac12mL\cdot(mL-K)$。
+\end{proof}
+(c) は三種の神器2 の埋め込み $\varphi_{L^m}$ の行き先 $\CP^{N_m}$ の次元 $N_m=h^0(L^m)-1$ が $\frac{L^2}2m^2$ の速さで増えることを言っている（三種の神器2 の巻末の表で予告した Hilbert 多項式）。一般次元でも $\chi(L^m)=\int e^{mc_1(L)}\Td(X)=\frac{L^n}{n!}m^n+\cdots$ だが、それは HRR（指数定理1 定理 4.8）による。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{HRR と Noether の公式}\label{D:ss:noether}
+%--------------------------------------------------
+\begin{cor}[曲面の HRR と Noether の公式]\label{D:cor:noether}
+\tP\ $X$ を曲面とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 任意の正則直線束 $L$ について
+\[
+\int_X\ch(L)\Td(X)=\frac{K^2+e}{12}+\frac12L\cdot(L-K).
+\]
+\item $X$ が射影的なら、次の三つは同値。(i) すべての正則直線束 $L$ で HRR $\chi(L)=\int_X\ch(L)\Td(X)$ が成り立つ。(ii) $L=\cO_X$ で HRR が成り立つ（$\chi(\cO_X)=\int_X\Td(X)$）。(iii) \emph{Noether の公式}
+\[
+\chi(\cO_X)=\frac{K^2+e}{12}.
+\]
+\item $X$ がコンパクト Kähler なら、符号数（三種の神器2 系 5.10）について $\sigma(X)+e(X)=4\chi(\cO_X)$ が常に成り立つ。したがって (iii) は $\sigma(X)=\frac13(K^2-2e)=\frac13\int_Xp_1(X)$ と同値である。
+\item （一般の場合）コンパクト Kähler 曲面では (i)〜(iii) がすべて成り立つ。これは指数定理1 定理 4.8（熱核による HRR）と定理 4.3 による。この巻で層の側から証明したのは、例~\ref{D:ex:surfaces} と系~\ref{D:cor:HRRsurf} の曲面についてである。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(a) $T^{1,0}X$ の Chern 根を $x_1,x_2$ とする（分解原理、定理~\ref{A:thm:splitting}）。定義~\ref{B:def:td} の $\frac x{1-e^{-x}}=1+\frac x2+\frac{x^2}{12}+\cdots$ から
+\begin{align*}
+\Td(X)&=\Bigl(1+\frac{x_1}2+\frac{x_1^2}{12}\Bigr)\Bigl(1+\frac{x_2}2+\frac{x_2^2}{12}\Bigr)+\cdots
+=1+\frac{c_1}2+\frac{(x_1+x_2)^2-2x_1x_2}{12}+\frac{x_1x_2}4+\cdots\\
+&=1+\frac{c_1}2+\frac{c_1^2+c_2}{12}+\cdots
+\end{align*}
+（$c_i=c_i(X)$）。$\ch(L)=1+\ell+\frac{\ell^2}2+\cdots$（$\ell=c_1(L)$）。命題~\ref{A:prop:dual} により $c_1(K_X)=c_1(\det T^{*1,0}X)=c_1(T^{*1,0}X)=-c_1(X)$。積の 4 次の部分は
+\[
+\frac{c_1^2+c_2}{12}+\frac{\ell\,c_1}2+\frac{\ell^2}2=\frac{c_1(K)^2+c_2}{12}+\frac12\ell\,(\ell-c_1(K)),
+\]
+これを積分して $\int c_2=e$（定理~\ref{B:thm:gbc}）を使う。
+(b) (i)$\Rightarrow$(ii) は明らか。(ii)$\iff$(iii) は (a) で $L=\cO$ とした式。(iii)$\Rightarrow$(i)：定理~\ref{D:thm:RRsurf} の右辺の $\chi(\cO)$ に (iii) を代入すると (a) の右辺になる。
+
+(c) Hodge 分解（三種の神器2 系 4.4(b)）で $b_1=2h^{1,0}$、$b_2=2h^{2,0}+h^{1,1}$、Poincaré 双対または系 4.4(a) で $b_3=b_1$、$b_0=b_4=1$。よって $e=2-4h^{1,0}+2h^{2,0}+h^{1,1}$。系 5.10 の $\sigma=2+2h^{2,0}-h^{1,1}$ と足して
+\[
+\sigma+e=4\bigl(1-h^{1,0}+h^{2,0}\bigr)=4\bigl(1-h^{0,1}+h^{0,2}\bigr)=4\chi(\cO_X)
+\]
+（$h^{p,q}=h^{q,p}$ と Dolbeault の定理 $h^{0,q}=\dim H^q(X,\cO)$）。命題~\ref{B:prop:pont} により $p_1(X)=c_1^2-2c_2$ なので $\frac13\int p_1=\frac13(K^2-2e)$。$\sigma=\frac13(K^2-2e)$ は $4\chi-e=\frac13(K^2-2e)$、すなわち $12\chi=K^2+e$ と同値。
+(d) 指数定理1 定理 4.8 は (i) そのもので、$\int c_2=e$ は同定理 4.3 である。
+\end{proof}
+
+\begin{rem}[符号数定理と、整数性の制約]\label{D:rem:signature}
+(c) の $\sigma=\frac13\int p_1$ は Hirzebruch の符号数定理（指数定理1 定理 4.6）の 4 次元の場合である。Kähler 曲面ではそれが Noether の公式（したがって HRR）と同値になるのは、Hodge 理論が $\sigma$ と $\chi(\cO)$ を同じ Hodge 数で書くからである。整数性からも情報が出る。(c) の $\sigma+e=4\chi(\cO)$ は Noether の公式なしに成り立つので、たとえば $\CP^2\#\CP^2$（交叉形式が $\mathrm{diag}(1,1)$ で $b_1=0$、$b_2=2$：位相の事実として認める\tC）は $\sigma+e=2+4=6\notin4\Z$ となり、その向きと両立するコンパクト Kähler 曲面の構造をもたない。また Noether の公式から、コンパクト Kähler 曲面では $K^2+e\equiv0\pmod{12}$。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{爆発}\label{D:ss:blowup}
+%--------------------------------------------------
+三種の神器2 §7 の 1 点の爆発 ${\pi:\tilde X=\Bl_pX\to X}$ を $n=2$ で使う。$E=\pi^{-1}(p)\cong\CP^1$ は例外曲線、$s_E$ は $\cO(E)$ の標準切断である。
+
+\begin{prop}[爆発での $K^2$、$e$、$\chi(\cO)$]\label{D:prop:blowupchi}
+\tP\ $X$ を曲面、$p\in X$、${\pi:\tilde X=\Bl_pX\to X}$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $X$ 上の直線束 $L,M$ について $\pi^*L\cdot\pi^*M=L\cdot M$、$\pi^*L\cdot E=0$、$E^2=-1$。$K_{\tilde X}=\pi^*K_X+E$ で $K_{\tilde X}^2=K_X^2-1$。
+\item $e(\tilde X)=e(X)+1$。
+\item $\pi^*:H^0(X,\Om^q)\to H^0(\tilde X,\Om^q)$ は同型（$q=0,1,2$）。
+\item $X$ が射影的なら $\tilde X$ も射影的で、$\chi(\cO_{\tilde X})=\chi(\cO_X)$。
+\item したがって $K^2+e$ は爆発で変わらず、射影的な $X$ について「$X$ で Noether の公式（したがって直線束の HRR）が成り立つ」と「$\tilde X$ で成り立つ」は同値である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\pi$ は $\tilde X\setminus E$ から $X\setminus\{p\}$ への向きを保つ双正則写像で、$E$、$\{p\}$ は測度 $0$ なので、$X$ 上の 4 形式 $\beta$ について $\int_{\tilde X}\pi^*\beta=\int_X\beta$。$c_1(\pi^*L)=\pi^*c_1(L)$（定理~\ref{A:thm:axioms} の自然性）から $\pi^*L\cdot\pi^*M=L\cdot M$。三種の神器2 命題 7.8(d) により $\pi^*L|_E$ は自明なので、補題~\ref{D:lem:restrict}(a) で $\pi^*L\cdot E=\deg(\pi^*L|_E)=0$。命題 7.8(a) の $\cO(E)|_E\cong\cO_{\CP^1}(-1)$ と基礎3 系 6.5 から $E^2=-1$。命題 7.8(b)（$n=2$）で $K_{\tilde X}\cong\pi^*K_X\otimes\cO(E)$ なので $K_{\tilde X}^2=K_X^2+2\pi^*K_X\cdot E+E^2=K_X^2-1$。
+
+(b) $p$ を中心とする座標球 $B$ をとり、$U:=X\setminus\{p\}\cong\tilde X\setminus E$、$\tilde B:=\pi^{-1}(B)$ とおく。$(z,[\ell])\mapsto(tz,[\ell])$（$0\le t\le1$）は $\tilde B$ を $E$ に変形収縮させ、$B$ は 1 点に、$B\setminus\{p\}$ は $S^3$ に変形収縮する。ホモトピー不変性（基礎1 定理 5.5）と例 5.13 から $e(\tilde B)=e(\CP^1)=2$、$e(B)=1$、$e(B\setminus\{p\})=e(S^3)=0$。$X=U\cup B$ の Mayer--Vietoris 列（基礎1 定理 5.10）では $H^k(U)$ が有限次元の空間 $H^k(X)$ と $H^k(B)\oplus H^k(U\cap B)$ の間にあるので有限次元で、有限次元の空間の完全列の交代和は $0$ だから
+\[
+e(X)=e(U)+e(B)-e(U\cap B)=e(U)+1 .
+\]
+同様に $\tilde X=U\cup\tilde B$（$U\cap\tilde B\cong B\setminus\{p\}$）から $e(\tilde X)=e(U)+2$。
+
+(c) 正則形式の引き戻しは正則で、$\pi$ は稠密な開集合 $\tilde X\setminus E$ の上で双正則なので $\pi^*$ は単射。全射：$\eta\in H^0(\tilde X,\Om^q)$ を $\tilde X\setminus E=X\setminus\{p\}$ の上の形式とみると、$p$ のまわりの座標での係数は穴あき球の上の正則関数で、Hartogs の現象（基礎2 系 2.12。三種の神器2 命題 7.8(c) の第 2 段と同じ使い方）により $p$ まで延びる。延ばした形式 $\eta_0$ について $\pi^*\eta_0=\eta$ は $E$ の外で成り立つので、連続性から全体で成り立つ。
+
+(d) $X$ 上の正の直線束 $H$ をとると、三種の神器2 補題 7.12 により $m\gg0$ で $\pi^*H^m\otimes\cO(-E)$ は正。よって $\tilde X$ は Kähler（命題 6.1(a)）かつ射影的（定理 7.14）。コンパクト Kähler 多様体では Dolbeault の定理と三種の神器2 系 4.4(a) から $\dim H^q(\cO)=h^{0,q}=h^{q,0}=\dim H^0(\Om^q)$ なので、$\chi(\cO)=\sum_q(-1)^q\dim H^0(\Om^q)$。(c) によりこれは $X$ と $\tilde X$ で等しい。
+
+(e) (a)(b) から $K_{\tilde X}^2+e(\tilde X)=K_X^2+e(X)$。(d) と系~\ref{D:cor:noether}(b)。
+\end{proof}
+
+\begin{rem}[HRR の両辺で見た爆発]\label{D:rem:blowupHRR}
+三種の神器2 の巻末の表で予告した「$\chi(\cO)$ が爆発で変わらないことの HRR による確認」は、(e) の両辺の対応である。右辺 $\int\Td=\frac{c_1^2+c_2}{12}$ の不変性は、$c_1^2=K^2$ が $1$ 減り $c_2=e$ が $1$ 増えるという特性数の計算 (a)(b) だけで分かる。左辺 $\chi(\cO)$ の不変性 (d) は、正則形式の延長（Hartogs）と Hodge の対称性という全く別の理由による。両者が合うことは、HRR（Noether の公式）が爆発と両立することの確かめになっている。
+\end{rem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+% X~
+\draw[thick] (0,0) .. controls (0.3,1.6) and (2.6,2.0) .. (4.2,1.6) .. controls (4.8,0.6) and (4.2,-0.9) .. (2.4,-1.1) .. controls (0.8,-1.2) and (-0.2,-0.8) .. (0,0);
+\draw[very thick,red!70!black] (1.4,-0.6) .. controls (1.8,0.2) and (2.2,0.6) .. (2.9,1.1);
+\node[red!70!black] at (3.15,1.3) {$E\cong\CP^1$};
+\node at (0.6,1.35) {$\tilde X$};
+\node[font=\small] at (2.1,-1.55) {$E^2=-1,\ K_{\tilde X}=\pi^*K_X+E$};
+% arrow
+\draw[->,thick] (4.9,0.3) -- node[above]{$\pi$} (6.1,0.3);
+% X
+\draw[thick] (6.6,0) .. controls (6.9,1.6) and (9.2,2.0) .. (10.8,1.6) .. controls (11.4,0.6) and (10.8,-0.9) .. (9.0,-1.1) .. controls (7.4,-1.2) and (6.4,-0.8) .. (6.6,0);
+\fill[red!70!black] (8.6,0.3) circle (2.2pt);
+\node[red!70!black] at (8.9,0.55) {$p$};
+\node at (7.2,1.35) {$X$};
+\node[font=\small] at (8.7,-1.55) {$e(\tilde X)=e(X)+1,\ \chi(\cO)$ は不変};
+\end{tikzpicture}
+\caption{曲面の 1 点の爆発：点 $p$ を方向の全体 $E\cong\CP^1$ で置き換える。$K^2$ は $1$ 減り、$e$ は $1$ 増え、$K^2+e$ と $\chi(\cO)$ は変わらない（命題~\ref{D:prop:blowupchi}）。}
+\label{D:fig:blowup}
+\end{figure}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{例：Noether の公式の確かめ}\label{D:ss:examples}
+%--------------------------------------------------
+$\CP^1\times\CP^1$ を $\CP^3$ の 2 次曲面として扱えるようにしておく（三種の神器2 では認めて使った）。
+
+\begin{lem}[2 次曲面と Segre 写像]\label{D:lem:segre}
+\tP\ $Q\subset\CP^3$ を滑らかな 2 次曲面とする。$Q$ は $\CP^1\times\CP^1$ と双正則で、この同型で $\cO(1)|_Q$ は $\cO(1,1)$ に対応する。
+\end{lem}
+\begin{proof}
+$Q=\{q=0\}$、$q(z)=z^{\mathsf T}Sz$（$S$ は複素対称行列）とする。$Sz=0$ となる $z\ne0$ があれば $q(z)=0$、$\nabla q(z)=2Sz=0$ で $[z]$ は $Q$ の特異点になるから、$S$ は正則。複素対称な正則行列はすべて $P^{\mathsf T}SP=I$ と書ける（対称双線形形式の直交基底を正規化する）ので、座標の 1 次変換で $q=w_0w_3-w_1w_2$ としてよい（この形も非退化だから）。Segre 写像
+\[
+\sigma([a_0:a_1],[b_0:b_1]):=[a_0b_0:a_0b_1:a_1b_0:a_1b_1]
+\]
+は正則で、像は $Q_0:=\{w_0w_3=w_1w_2\}$ に入る。$w\in Q_0$ について、$(w_0,w_2)\ne0$ なら $[a]:=[w_0:w_2]$、そうでなければ $[a]:=[w_1:w_3]$、また $(w_0,w_1)\ne0$ なら $[b]:=[w_0:w_1]$、そうでなければ $[b]:=[w_2:w_3]$ とおくと、$w_0w_3=w_1w_2$ からこれらは重なりで一致し、$\sigma([a],[b])=w$ を与える正則な逆写像になる。よって $\sigma$ は双正則 ${\CP^1\times\CP^1\to Q_0}$。$\sigma^*\cO(-1)$ の $([a],[b])$ でのファイバーは $\C(a\otimes b)\subset\C^2\otimes\C^2=\C^4$ で、これは $\pr_1^*\cO(-1)\otimes\pr_2^*\cO(-1)$ なので、$\sigma^*\cO(1)\cong\cO(1,1)$。
+\end{proof}
+
+\begin{ex}[Noether の公式の確かめ]\label{D:ex:surfaces}
+次の表の曲面で $\chi(\cO)=\frac{K^2+e}{12}$ が成り立つ。$\chi(\cO)$ の欄は層の側で計算した値、$K^2$、$e$ の欄は特性類または位相から計算した値である（数値は check\_D.py で検算）。
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.3cm}ccc>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+曲面 & $K^2$ & $e$ & $\chi(\cO)$ & 根拠\\\midrule
+$\CP^2$ & $9$ & $3$ & $1$ & 例~\ref{D:ex:int}、$b=(1,0,1,0,1)$、定理~\ref{C:thm:cpncoh}\\
+$\CP^1\times\CP^1$ & $8$ & $4$ & $1$ & 例~\ref{D:ex:int}、Künneth、(2)\\
+$\CP^3$ の $d$ 次曲面 & $d(d-4)^2$ & $d(d^2-4d+6)$ & $1+\binom{d-1}3$ & 基礎2 例 5.12、命題~\ref{B:prop:adj}、定理~\ref{C:thm:ci}\\
+\quad 3 次曲面 & $3$ & $9$ & $1$ & 同上、(3)\\
+\quad 4 次曲面（K3） & $0$ & $24$ & $2$ & 同上、(3)\\
+$\CP^2$ の $k$ 点の爆発 & $9-k$ & $3+k$ & $1$ & 命題~\ref{D:prop:blowupchi}\\
+アーベル曲面 & $0$ & $0$ & $0$ & (4)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item $\CP^2$：$H^q(\CP^2,\cO)=0$（$q>0$。定理~\ref{C:thm:cpncoh}）で $\chi(\cO)=1$。$e=3$ は Betti 数から（$c(T\CP^2)=(1+h)^3$ の $c_2=3h^2$ とも一致、命題~\ref{B:prop:cpn}）。
+\item $\CP^1\times\CP^1$：Künneth（基礎1 定理 5.28）で $b=(1,0,2,0,1)$、$e=4$。$b_1=0$ から $h^{1,0}=0$。$b_2=2=2h^{2,0}+h^{1,1}$ と $h^{1,1}\ge1$（三種の神器2 系 4.4(d)）から $h^{2,0}=0$。よって $\chi(\cO)=1-h^{0,1}+h^{0,2}=1$。補題~\ref{D:lem:segre} により 2 次曲面でもあるので、次の (3) の $d=2$（$K^2=2\cdot(-2)^2=8$、$e=2\cdot2=4$、$\chi(\cO)=1$）とも一致する。
+\item $\CP^3$ の滑らかな $d$ 次曲面 $X$：$K_X=\cO(d-4)|_X$（基礎2 例 5.12）、$\int_Xh^2=d$（定理~\ref{B:thm:zero}）から $K^2=d(d-4)^2$。命題~\ref{B:prop:adj} で $c(X)=(1+h)^4/(1+dh)$、$c_2=(d^2-4d+6)h^2$、$e=d(d^2-4d+6)$。定理~\ref{C:thm:ci}（$k=0$）と定理~\ref{C:thm:cpncoh} の Koszul の計算で $\chi(\cO_X)=\chi(\CP^3,\cO)-\chi(\CP^3,\cO(-d))=1-\binom{3-d}3=1+\binom{d-1}3$（$\binom t3:=t(t-1)(t-2)/6$ は $t$ の多項式の意味）。$\frac{K^2+e}{12}=\frac{d(d^2-6d+11)}6=1+\binom{d-1}3$ は $d$ の多項式として恒等式である。
+\quad 3 次曲面と K3 では Hodge 数からも直接確かめられる。Lefschetz の超平面定理（三種の神器2 例 6.21）で $b_1=0$、よって $h^{0,1}=h^{1,0}=0$。$h^{0,2}=h^{2,0}=h^0(K_X)$ で、K3 では $K_X$ が自明なので $1$、3 次曲面では $K_X=\cO(-1)|_X$ の負の束で Kodaira の消滅（三種の神器2 系 6.9）により $0$。したがって $\chi(\cO)=2$、$1$。さらに $b_2=e-2$ から $h^{1,1}=b_2-2h^{2,0}$ は K3 で $22-2=20$、3 次曲面で $7$。
+\item アーベル曲面（射影的な 2 次元複素トーラス $X=\C^2/\Lambda$）：$\dd z^1\wedge\dd z^2$ が $K_X$ の大域枠なので $K_X$ は自明。$X$ は $T^4$ と微分同相で $b=(1,4,6,4,1)$、$e=0$（基礎1 定理 5.28）。$h^{1,0}=b_1/2=2$、$h^{2,0}=h^0(K)=1$ で $\chi(\cO)=1-2+1=0$。
+\end{enumerate}
+\end{ex}
+
+\begin{cor}[この巻で HRR が証明された曲面]\label{D:cor:HRRsurf}
+\tP\ $X$ が $\CP^2$、$\CP^1\times\CP^1$、射影空間の中の滑らかな完全交叉曲面、アーベル曲面、またはそれらから有限回の 1 点の爆発で得られる曲面なら、$X$ 上のすべての正則直線束 $L$ について $\chi(X,L)=\int_X\ch(L)\Td(X)$。
+\end{cor}
+\begin{proof}
+系~\ref{D:cor:noether}(b) により $\chi(\cO_X)=\int\Td(X)$ を示せばよい。完全交叉曲面では定理~\ref{C:thm:ci}（$k=0$）がちょうどこの式である。$\CP^2$、$\CP^1\times\CP^1$、アーベル曲面は例~\ref{D:ex:surfaces} の表と系~\ref{D:cor:noether}(a)（$L=\cO$）。爆発は命題~\ref{D:prop:blowupchi}(e) で帰納法。
+\end{proof}
+
+\begin{ex}[K3 曲面と 5 次曲面での応用]\label{D:ex:applications}
+(1) $X$ を K3 曲面（$\CP^3$ の滑らかな 4 次曲面）とする。$K$ が自明で $\chi(\cO)=2$ なので $\chi(L)=2+\frac12L^2$。とくに $L^2=2\chi(L)-4$ は\emph{偶数}で、$X$ の上の交叉形式（$\mathrm{Pic}$ の上）は偶である。$L$ が正なら Kodaira の消滅で $H^q(L)=H^q(K+L)=0$（$q>0$）なので $h^0(L)=2+\frac12L^2$。$L=\cO(1)|_X$ では $L^2=4$、$h^0=4$：$H^0(\CP^3,\cO(1))$ の 4 次元の 1 次式の制限がすべてを尽くす。
+
+(2) $X$ を $\CP^3$ の滑らかな 5 次曲面とする。$K=\cO(1)|_X$ は正、$K^2=5$、$\chi(\cO)=5$。$m\ge2$ で $mK=K+(m-1)K$、$(m-1)K$ は正なので、系~\ref{D:cor:hilb}(b) から多重種数は
+\[
+P_m:=h^0(X,mK)=\chi(\cO)+\frac12(m-1)K\cdot mK=5+\frac{5m(m-1)}2\qquad(m\ge2).
+\]
+$P_2=10$、$P_3=20$。これは $h^0(\CP^3,\cO(m))-h^0(\CP^3,\cO(m-5))=\binom{m+3}3-\binom{m-2}3$ と一致する（check\_D.py）。
+
+(3) アーベル曲面 $X=\C^2/\Lambda$ と、三種の神器2 定理 7.20 の正の直線束 $L_H$（$E=\Im H$ は $\Lambda$ 上で整数値）を考える。$\Lambda$ の基底 $\lambda_1,\dots,\lambda_4$ に関する実座標を $x^j$（$v=\sum x^j\lambda_j$）、$E_{jk}:=E(\lambda_j,\lambda_k)\in\Z$ とする。定理 7.20 の $c_1(L_H,h_H)=\frac i2\sum H_{j\bar k}\dd z^j\wedge\dd\bar z^k$ を $u,v$ に代入すると $\frac i2\bigl(H(u,v)-H(v,u)\bigr)=-E(u,v)$ なので、$c_1(L_H)=-\sum_{j<k}E_{jk}\dd x^j\wedge\dd x^k$（定数係数の形式）。外積を展開して
+\[
+\frac12c_1(L_H)^2=(E_{12}E_{34}-E_{13}E_{24}+E_{14}E_{23})\,\dd x^1\wedge\cdots\wedge\dd x^4=\mathrm{Pf}(E)\,\dd x^1\wedge\cdots\wedge\dd x^4 ,
+\]
+$\int_X\dd x^1\wedge\cdots\wedge\dd x^4=\pm1$（基本領域は単位立方体。符号は基底の向きによる）。$L_H$ は正なので左辺の積分は正で、$\frac12L_H^2=|\mathrm{Pf}(E)|=\sqrt{\det E}$。K3 の場合と同じく $K$ が自明で Kodaira の消滅が使えるから、定理~\ref{D:thm:RRsurf} と例~\ref{D:ex:surfaces}(4) より
+\[
+h^0(X,L_H)=\chi(L_H)=\chi(\cO)+\tfrac12L_H^2=\sqrt{\det\bigl(E(\lambda_j,\lambda_k)\bigr)} .
+\]
+これは三種の神器2 の巻末の表で予告した「$\chi(L_H)^2=\det E$」の $n=2$ の場合である。一般の $n$ では $T^{1,0}X$ が自明で $\Td(X)=1$ だから、HRR（指数定理1 定理 4.8）から $\chi(L_H)=\int\frac{c_1(L_H)^n}{n!}=|\mathrm{Pf}(E)|$。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{D:sec6} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $L\cdot M=\int c_1(L)c_1(M)$。$C\cdot L=\deg(L|_C)$（$c_1(\cO(C))=\mathrm{PD}[C]$）。共通成分がなければ $C\cdot C'=$ 交点の位数の和 $\ge0$。$C^2$ は負にもなる（例外曲線で $-1$）。
+\item 添加公式 $K_C=(K+C)|_C$、$2g(C)-2=C\cdot(C+K)$。$g(C):=1-\chi(\cO_C)$ は連結でない曲線にも使える。
+\item 射影的な曲面で $\chi(L)=\chi(\cO)+\frac12L\cdot(L-K)$。$0\to L-C\to L\to L|_C\to0$ と曲線の RR で「$C$ でひねっても両辺の差は不変」、Kodaira の埋め込みと Bertini で $L\cong\cO(\sum n_iC_i)$。
+\item $\int\ch(L)\Td(X)=\frac{K^2+e}{12}+\frac12L\cdot(L-K)$ なので、HRR $\iff$ Noether $\chi(\cO)=\frac{K^2+e}{12}$ $\iff$（Kähler で）$\sigma=\frac13\int p_1$。$\sigma+e=4\chi(\cO)$ は Hodge 理論だけで出る。
+\item 爆発：$K^2\mapsto K^2-1$、$e\mapsto e+1$、$\chi(\cO)$ 不変（$h^{q,0}$ の不変性は Hartogs、$h^{0,q}=h^{q,0}$）。$\CP^2$、$\CP^1\times\CP^1$、完全交叉、アーベル曲面とその爆発で HRR がこの巻だけで証明された。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec6} のつまずきやすい点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{連結でない曲線の種数。}$C=C_1\sqcup C_2$ なら $\chi(\cO_C)=(1-g_1)+(1-g_2)$ で、$g(C)=g_1+g_2-1$。添加公式・補題~\ref{D:lem:seq} は $\chi(\cO_C)$ の形で書けば成分の数を気にせずに使える。Bertini で得た曲線は連結だが（定理~\ref{C:thm:bertini}）、証明ではそれを使っていない。
+\item \emph{$K$ の符号。}$c_1(K_X)=-c_1(X)$ なので $K^2=c_1^2$、$L\cdot K=-\int c_1(L)c_1(X)$。Todd 類の $\frac{c_1}2$ の項は $-\frac K2$ になり、$\ch(L)$ との積から $\frac12L\cdot(L-K)$ が出る。$L+K$ と書き違えると $L$ と $K-L$ の Serre 双対の対称性（$L\mapsto K-L$ で右辺が不変）が壊れるので、それで検算できる。
+\item \emph{定理~\ref{D:thm:RRsurf} は $\chi(\cO)$ を決めない。}曲面の RR は $\chi(L)-\chi(\cO)$ を与えるだけで、$\chi(\cO)$ の値（Noether の公式）は別の入力である。この巻では完全交叉（定理~\ref{C:thm:ci}）、Hodge 数の直接計算、爆発での不変性からそれを得た。
+\item \emph{$L$ そのものは曲線の束とは限らない。}$L$ は切断をもたないこともあるので、$L=\cO(C_1-C_2)$ と書くには十分正の束 $A^{m+1}$、$A^m$ の差をとる。定理 7.14 が「$m\ge m_0$ のすべての $m$」を言っていることが要る（冪 $A^m$ だけでは $A$ 自身は得られない）。
+\item \emph{爆発の交叉数。}$\pi^*L\cdot E=0$（$\pi^*L|_E$ は自明）、$E^2=-1$、$K_{\tilde X}=\pi^*K_X+E$（係数は $n-1=1$）。$K_{\tilde X}\cdot E=-1$ は添加公式（$E\cong\CP^1$）でも確かめられる。
+\end{enumerate}
+
+\subsection*{§\ref*{D:sec6} の問題}
+
+\begin{probl}{★基本}{D_adj}
+(a) $X\subset\CP^3$ を滑らかな $d$ 次曲面、$C=X\cap P$ を平面 $P$ との横断的な交わり（滑らかな曲線）とする。$\cO_X(C)\cong\cO(1)|_X$ を使って、添加公式（定理~\ref{D:thm:adjsurf}）から $g(C)$ を求め、平面 $d$ 次曲線の種数と一致することを確かめよ。
+(b) $X$ を K3 曲面、$C\subset X$ を連結な曲線とする。$C^2=2g(C)-2\ge-2$ を示し、さらに $h^0(X,\cO(C))\ge g(C)+1$ を示せ。
+\hint{(b) 系~\ref{D:cor:hilb}(a) を $L=\cO(C)$ に使い、$H^0(\cO(-C))=0$ を $s\,s_C\in H^0(\cO_X)$ から示す。}
+\end{probl}
+
+\begin{probl}{標準}{D_ci}
+$\CP^4$ の滑らかな完全交叉曲面 $X=\{F_1=F_2=0\}$（$\deg F_i=d_i$）を考える。
+(a) 命題~\ref{B:prop:adj} と定理~\ref{C:thm:ci} を使って、$(d_1,d_2)=(2,2)$ と $(2,3)$ の場合の $K^2$、$e$、$\chi(\cO_X)$ を求め、Noether の公式を確かめよ。
+(b) $(2,3)$ の場合、$K_X$ は自明で、$h^0(X,\cO(1)|_X)=5$ であることを示せ。
+(c) $(2,2)$ の場合、$K_X=\cO(-1)|_X$ で、$h^0(X,K_X^{-1})=5$ であることを示せ。
+\hint{$K_X=\cO(\sum d_i-5)|_X$、$\int_Xh^2=d_1d_2$。(b)(c) は Kodaira の消滅と定理~\ref{D:thm:RRsurf}。}
+\end{probl}
+
+\begin{probl}{標準}{D_blowup}
+$\CP^2$ の相異なる $k$ 点 $p_1,\dots,p_k$ を順に爆発した曲面を $X_k$、合成 ${X_k\to\CP^2}$ を $\pi$、例外曲線を $E_1,\dots,E_k$、$H:=\pi^*\cO(1)$ とする。
+(a) $H^2=1$、$H\cdot E_i=0$、$E_i\cdot E_j=-\delta_{ij}$、$K_{X_k}=-3H+\sum_iE_i$ を示し、$K^2=9-k$、$e=3+k$、$\chi(\cO)=1$ を確かめよ。
+(b) $p_1,p_2$ を通る直線 $\ell$ の固有変換 $\tilde\ell$（$\ell\setminus\{p_1,p_2\}$ の閉包）について $\cO(\tilde\ell)\cong H-E_1-E_2$ を認める。$\tilde\ell^2$、$\tilde\ell\cdot K$ を計算し、添加公式と $\tilde\ell\cong\CP^1$ が整合することを確かめよ。
+(c) $k\le8$ のとき $\chi(-K_{X_k})=10-k$ を示せ。
+\end{probl}
+
+\begin{probl}{標準}{D_abelian}
+$X=\C^2/\Lambda$ をアーベル曲面、$L_H$ を例~\ref{D:ex:applications}(3) の正の直線束とする。
+(a) ある基底で $E=\Im H$ の行列が $\begin{pmatrix}0&-D\\D&0\end{pmatrix}$、$D=\mathrm{diag}(d_1,d_2)$（$d_i\ge1$ は整数）のとき、$h^0(X,L_H)=d_1d_2$ を示せ。
+(b) $h^0(X,L_H^m)=m^2d_1d_2$（$m\ge1$）を示し、系~\ref{D:cor:hilb}(c) の Hilbert 多項式と比べよ。
+(c) 三種の神器2 問 20(c) の格子（$n=2$） $\Lambda=\bigoplus\Z e_j\oplus\bigoplus\Z\tau e_j$ と $H(z,w)=z^{\mathsf T}Y^{-1}\bar w$ について $h^0(L_H)$ を求めよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Grothendieck--Riemann--Roch の入口と統合論文}\label{D:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item HRR は「多様体から 1 点への写像」についての公式で、Grothendieck--Riemann--Roch（GRR）はそれを写像 ${f:X\to Y}$ に相対化する：$\ch(f_!F)\Td(Y)=f_*\bigl(\ch(F)\Td(X)\bigr)$（定理~\ref{D:thm:GRR}(a)。主張だけ）。
+\item 射影束 ${\pi:\PP(E)\to X}$ と $\cO(k)$ については、GRR の両辺を完全に計算できる：$\pi_*\bigl(e^{k\zeta}\Td(T_\pi)\bigr)=\ch(\Sym^kE^*)$（定理~\ref{D:thm:GRR}(c)）。押し出し $\pi_*$ は Leray--Hirsch の基底の $\zeta^{r-1}$ の係数で、計算は Lagrange の補間公式と完全斉次対称式に帰着する。
+\item 曲線の上の線織面 $\PP(E)$ では、この式と三種の神器1 のベクトル束の Riemann--Roch の組合せが、§\ref{D:sec6} の曲面の Riemann--Roch とちょうど一致する（命題~\ref{D:prop:ruled}）。
+\item $\chi_y$ 種数 $\sum_p\chi(\Om^p)y^p$ は HRR で $\int\prod(1+ye^{-x_i})\frac{x_i}{1-e^{-x_i}}$ になる。$y=0$ が Todd 種数、$y=-1$ が Euler 数（Gauss--Bonnet と同値）、曲面で $y=1$ が符号数。Lefschetz の超平面定理と合わせて、超曲面の Hodge 数が決まる（命題~\ref{D:prop:chiy}）。
+\item 統合論文の Euler 標数の定理（定理 22、25）は、「$\sum_p(-1)^p\ch(\Lambda^pF)$ は最高次の Chern 類から始まる」という $y=-1$ の計算で、HRR の $\ch(E)$ の高次の項が消える現象である。論文はそこから、一般化幾何の Riemann--Roch を指数定理として定式化する予想（予想 94、\tK）へ進む。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}\leavevmode\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 基礎1：定理 5.5、定理 5.28（Künneth）、定理 7.19（Hermite 計量の存在）、定理 7.21（完全列の分裂）。
+\item 基礎2：例 6.8・定義 6.9（Fubini--Study 形式と $\cO(1)$ の標準計量）、命題 5.10（Euler 列）、定理 5.18（$\cO(k)$ の切断は $k$ 次斉次多項式）。
+\item 基礎3：定理 5.10（Dolbeault の定理）、定理 7.15（超コホモロジーの Euler 標数）。基礎4：定理 6.10（Serre 双対）。
+\item 三種の神器1：定理 5.27（ベクトル束の Riemann--Roch：$\chi(C,F)=\deg F+\rk F\,(1-g)$）、定理 6.2（$b_1=2g$）。
+\item 三種の神器2：例 4.10（$\CP^n$ の Hodge 数）、系 4.4（Hodge 数の対称性）、命題 6.1、系 6.3（曲線上の正の直線束）、系 6.9、例 6.21（Lefschetz の超平面定理）、定理 7.14。
+\item 指数定理1：定理 4.3（Gauss--Bonnet--Chern）、定理 4.6（符号数定理）、定理 4.8（HRR、Kähler の場合）。一般の場合の引用にだけ使う。
+\end{itemize}
+この巻からは、Leray--Hirsch（定理~\ref{A:thm:LH}）、Grothendieck の Chern 類（定義~\ref{A:def:chern}）、Chern 類の公理と分解原理（定理~\ref{A:thm:axioms}・\ref{A:thm:splitting}）、命題~\ref{A:prop:dual}、$\ch$ と $\Td$（定義~\ref{B:def:ch}・\ref{B:def:td}、命題~\ref{B:prop:chring}）、命題~\ref{B:prop:adj}、定理~\ref{B:thm:zero}・\ref{B:thm:gbc}、命題~\ref{C:prop:chiadd}、定理~\ref{C:thm:cpncoh}・\ref{C:thm:HRRstate}・\ref{C:prop:HRRcpn}、§\ref{D:sec6} を使う。
+
+\paragraph{この節の約束。}$X$ は $n$ 次元のコンパクト連結複素多様体、$E$ は階数 $r$ の正則ベクトル束、${\pi:\PP(E)\to X}$ は $E$ の直線の族、$\cO(-1)\subset\pi^*E$ はタウトロジー直線束、$\zeta:=c_1(\cO_{\PP(E)}(1))$（§\ref{A:sec2} の規約）。分解原理で $E$ の Chern 根を $x_1,\dots,x_r$ と書き、$Q(x):=\frac x{1-e^{-x}}$（$\Td=\prod Q(x_i)$）とおく。コホモロジーは実（または有理数・複素）係数の de Rham コホモロジーで、$H^{>2\dim}=0$ なので冪級数を代入した式はいつも有限和である。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{射影束の押し出し}\label{D:ss:pushforward}
+%--------------------------------------------------
+$\pi^*E\otimes\cO(1)=\Hom(\cO(-1),\pi^*E)$ は包含写像という 0 にならない切断をもつ。したがって滑らかに $\pi^*E\otimes\cO(1)\cong\underline{\C}\oplus Q'$（$Q'$ は階数 $r-1$。基礎1 定理 7.21）で、Whitney の公式（定理~\ref{A:thm:axioms}）から $c_r(\pi^*E\otimes\cO(1))=c_r(Q')=0$。$\pi^*E\otimes\cO(1)$ の Chern 根は $x_i+\zeta$（命題~\ref{A:prop:dual}）なので
+\begin{equation}\label{D:eq:groth}
+P(\zeta):=\prod_{i=1}^r(\zeta+x_i)=\sum_{k=0}^rc_k(E)\,\zeta^{r-k}=0\qquad\text{in }H^*(\PP(E)).
+\end{equation}
+これは定義~\ref{A:def:chern} の Grothendieck の関係式そのものである。Leray--Hirsch（定理~\ref{A:thm:LH}）と合わせると、環として $H^*(\PP(E))\cong H^*(X)[\zeta]/(P(\zeta))$。
+
+\begin{defn}[押し出し]\label{D:def:pistar}
+$\alpha\in H^*(\PP(E))$ を $\alpha=\sum_{j=0}^{r-1}\pi^*a_j\,\zeta^j$（$a_j\in H^*(X)$、定理~\ref{A:thm:LH} により一意）と書き、$\pi_*\alpha:=a_{r-1}$ とおく。$\pi_*$ は次数を $2(r-1)$ 下げる。
+\end{defn}
+
+\begin{lem}[押し出しの性質]\label{D:lem:pistar}
+\tP\ (a)（射影公式）$\pi_*(\pi^*b\cdot\alpha)=b\cdot\pi_*\alpha$。
+
+(b) $\int_{\PP(E)}\alpha=\int_X\pi_*\alpha$（$\PP(E)$ には複素構造の向きを入れる）。
+
+(c) $\pi_*(\zeta^{r-1+j})=s_j(E)$、ここで $\sum_js_j(E)=c(E)^{-1}$（Segre 類）。とくに $\pi_*(\zeta^{j})=0$（$j<r-1$）、$\pi_*(\zeta^{r-1})=1$。
+
+(d)（Lagrange の公式）$R:=\Q[t_1,\dots,t_r]$、$F(T)\in R[T]$ とし、$F$ を $\prod_i(T+t_i)$ で割った余りの $T^{r-1}$ の係数を $\rho(F)\in R$ とする。このとき $R$ の分数体で
+\[
+\rho(F)=\sum_{i=1}^r\frac{F(-t_i)}{\prod_{j\ne i}(t_j-t_i)} ,
+\]
+そして $\pi_*\bigl(F(\zeta)\bigr)=\rho(F)|_{t=x}$（$F$ の係数を $t_i\mapsto x_i$ で $H^*(X)$ の元とみる）。
+\end{lem}
+\begin{proof}
+(a) $\pi^*b\cdot\sum\pi^*a_j\zeta^j=\sum\pi^*(ba_j)\zeta^j$。
+
+(b) $\alpha=\sum\pi^*a_j\zeta^j$ の最高次の部分だけが積分に効く。$j<r-1$ なら $\pi^*a_j\zeta^j$ が次数 $2(n+r-1)$ をもつには $\deg a_j>2n$ が必要で $a_j=0$。よって $\int_{\PP(E)}\pi^*b\,\zeta^{r-1}=\int_Xb$（$b\in H^{2n}(X)$）を示せばよい。$H^{2n}(X)\cong\R$ なので、$b$ を $E$ の自明化近傍 $U$ に台をもつ形式で代表してよい。$E$ に Hermite 計量を入れ、$\cO(-1)\subset\pi^*E$ の誘導計量の双対で $\cO(1)$ に計量を入れて、$\zeta$ をその第 1 Chern 形式 $\theta$ で代表する。Chern 接続は複素部分多様体への制限と可換なので、ファイバー $\PP(E_x)$ への $\theta$ の制限は、$E_x$ の正規直交基底で $\PP(E_x)=\CP^{r-1}$ とみたときの標準計量の $\cO(1)$ の Chern 形式、すなわち $\omega_{\mathrm{FS}}$ である（基礎2 例 6.8・定義 6.9）。$U$ の上のユニタリ枠で $\pi^{-1}(U)$ を $U\times\CP^{r-1}$ と（滑らかに）同一視すると、$\pi^*b$ は底の方向の最高次の形式なので、$\pi^*b\wedge\theta^{r-1}$ には $\theta$ のファイバー方向の成分だけが効き、Fubini と $\int_{\CP^{r-1}}\omega_{\mathrm{FS}}^{r-1}=1$ から $\int\pi^*b\wedge\zeta^{r-1}=\int_Ub(x)\int_{\PP(E_x)}\omega_{\mathrm{FS}}^{r-1}=\int_Ub$。向きは底の向きとファイバーの複素向きの積で、複素構造の向きと一致する。
+
+(c) $s_j:=\pi_*(\zeta^{r-1+j})$ とおく（$j<0$ では定義から $0$、$s_0=1$）。\eqref{D:eq:groth} に $\zeta^{j-1}$（$j\ge1$）を掛けて $\pi_*$ をとると、(a) から $\sum_{k=0}^{r}c_k(E)s_{j-k}=0$。これは $c(E)\cdot\sum_js_j=1$ の次数 $2j$ の部分である。
+
+(d) 余り $\rho_F(T)$ は次数 $<r$ で、$\rho_F(-t_i)=F(-t_i)$。分数体の上で $-t_1,\dots,-t_r$ は相異なるので、Lagrange の補間公式 $\rho_F(T)=\sum_iF(-t_i)\prod_{j\ne i}\frac{T+t_j}{t_j-t_i}$ の $T^{r-1}$ の係数をとればよい。後半：$H^*(\PP(E))\cong H^*(X)[\zeta]/(P(\zeta))$ で $\zeta^{r-1}$ の係数をとるのが $\pi_*$ で、割り算は係数環の準同型 $t_i\mapsto x_i$ と可換である（分解原理で $x_i$ が実在する空間に引き戻して考える。$\pi_*$ は引き戻しと可換：定理~\ref{A:thm:LH} の基底は引き戻しで保たれる）。
+\end{proof}
+
+\begin{ex}[1 点の上の射影束]\label{D:ex:pistarpt}
+$X=$ 点、$E=\C^r$ なら $\PP(E)=\CP^{r-1}$、$\zeta=h$、\eqref{D:eq:groth} は $h^r=0$、$\pi_*=\int_{\CP^{r-1}}$ で、(c) は $\int h^{r-1}=1$。$r=1$ では $\PP(L)=X$、$\cO(-1)=L$、$\zeta=-c_1(L)$ で、$\pi_*$ は恒等写像。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{GRR の主張と、射影束での確かめ}\label{D:ss:GRR}
+%--------------------------------------------------
+\begin{lem}[相対接束]\label{D:lem:relT}
+\tP\ $T_\pi:=\Ker(\dd\pi:T^{1,0}\PP(E)\to\pi^*T^{1,0}X)$ は階数 $r-1$ の正則部分束で、正則ベクトル束の完全列
+\[
+0\to T_\pi\to T^{1,0}\PP(E)\to\pi^*T^{1,0}X\to0,\qquad 0\to\underline{\C}\to\pi^*E\otimes\cO(1)\to T_\pi\to0
+\]
+がある。したがって $\Td(\PP(E))=\pi^*\Td(X)\cdot\prod_{i=1}^rQ(\zeta+x_i)$。
+\end{lem}
+\begin{proof}
+局所自明化 $\pi^{-1}(U)\cong U\times\CP^{r-1}$ で $\pi$ は射影なので、$\dd\pi$ は全射で $T_\pi=\pr_2^*T\CP^{r-1}$。第 2 の列の写像を、$\ell\in\PP(E_x)$、$v\in E_x$、$\lambda\in\ell^*=\cO(1)_\ell$ に対し
+\[
+\tau(v\otimes\lambda):=\frac{\dd}{\dd t}\Big|_{t=0}\bigl[u+t\lambda(u)v\bigr]\in T_\ell\PP(E_x)\qquad(u\in\ell\setminus0)
+\]
+で定める（$u$ を $cu$ に替えても曲線は変わらない）。$\underline{\C}\to\pi^*E\otimes\cO(1)$ は $1\mapsto(\ell\hookrightarrow E_x)$。局所自明化では、これはファイバー $\CP^{r-1}$ の Euler 列（基礎2 命題 5.10）を $\pr_2$ で引き戻したものに一致する。$\tau$ は自明化によらずに定義されているので、局所的な完全列が貼り合わさって大域的な正則完全列になる。完全列は滑らかに分裂するので（基礎1 定理 7.21）、Whitney の公式と $\Td$ の乗法性（定義~\ref{B:def:td}）から $\Td(\PP(E))=\pi^*\Td(X)\Td(T_\pi)$、$\Td(T_\pi)=\Td(\pi^*E\otimes\cO(1))/\Td(\underline\C)=\prod Q(\zeta+x_i)$。
+\end{proof}
+
+GRR の主張には、層の順像と、その Chern 指標が要る。この巻ではそれらの一般論を展開しないので、主張は\tC\ とし、確かめられる部分を\tP\ で分けて述べる。
+
+\begin{thm}[Grothendieck--Riemann--Roch]\label{D:thm:GRR}
+(a)\ \tC\ ${f:X\to Y}$ を射影的な複素多様体の間の正則写像、$F$ を $X$ 上の正則ベクトル束とする。高次順像 $R^qf_*\cO(F)$ は $Y$ 上の連接層で、$f_!F:=\sum_q(-1)^q[R^qf_*\cO(F)]$ の Chern 指標（局所自由分解で定める）について、$H^*(Y;\Q)$ で
+\[
+\ch(f_!F)\,\Td(Y)=f_*\bigl(\ch(F)\,\Td(X)\bigr).
+\]
+ここで $f_*$ は Poincaré 双対で定まる押し出し（Gysin 写像）。（Grothendieck、Borel--Serre。Fulton『Intersection Theory』第 15 章、Hirzebruch『Topological Methods』の Borel--Serre の付録\tQ。）
+
+(b)\ \tP\ $Y=$ 点なら (a) は HRR $\chi(X,F)=\int_X\ch(F)\Td(X)$（定理~\ref{C:thm:HRRstate}）である。
+
+(c)\ \tP\ 射影束 ${\pi:\PP(E)\to X}$ と $k\ge0$ について、$H^*(X)$ で
+\[
+\pi_*\Bigl(e^{k\zeta}\prod_{i=1}^rQ(\zeta+x_i)\Bigr)=\ch(\Sym^kE^*),
+\]
+同値に $\ch(\Sym^kE^*)\Td(X)=\pi_*\bigl(\ch(\cO(k))\Td(\PP(E))\bigr)$。
+また $-r<k<0$ なら左辺は $0$。
+
+(d) $\pi$ の各ファイバー $\PP(E_x)\cong\CP^{r-1}$ の上で $H^0(\cO(k))=\Sym^kE_x^*$（$k$ 次斉次多項式、基礎2 定理 5.18）、$H^q(\cO(k))=0$（$q>0$、$k>-r$。定理~\ref{C:thm:cpncoh}）。これから $\pi_*\cO(k)=\Sym^kE^*$、$R^q\pi_*\cO(k)=0$（$q>0$）となること（Grauert の底変換定理\tC）を認めれば、(c) は (a) の $f=\pi$、$F=\cO(k)$（$k>-r$）の場合そのものである。
+\end{thm}
+\begin{proof}[(b)(c) の証明]
+(b) 1 点への写像では $R^qf_*\cO(F)=H^q(X,F)$、$\ch$ は次元、$\Td(\mathrm{pt})=1$、$f_*=\int_X$。
+
+(c) \emph{第 1 段：同値性。}補題~\ref{D:lem:relT} と射影公式（補題~\ref{D:lem:pistar}(a)）で $\pi_*(e^{k\zeta}\Td(\PP(E)))=\Td(X)\,\pi_*(e^{k\zeta}\prod Q(\zeta+x_i))$。
+
+\emph{第 2 段：分解原理への帰着。}分解原理（定理~\ref{A:thm:splitting}）の旗束 ${\phi:\mathrm{Fl}(E)\to X}$ では $\phi^*$ は単射で、$\phi^*E$ は直線束 $L_i$（$c_1(L_i)=x_i$）を商とするフィルトレーションをもつ。$\Sym^k\phi^*E^*$ は $L_1^{-a_1}\otimes\cdots\otimes L_r^{-a_r}$（$|a|=k$）を商とするフィルトレーションをもつので、$\ch$ の加法性・乗法性（命題~\ref{B:prop:chring}）から
+\[
+\ch(\Sym^kE^*)=h_k\bigl(e^{-x_1},\dots,e^{-x_r}\bigr),\qquad h_k(y):=\sum_{|a|=k}y_1^{a_1}\cdots y_r^{a_r}
+\]
+（完全斉次対称式）。$\pi_*$ は引き戻しと可換なので、$\mathrm{Fl}(E)$ の上で示せばよい。
+
+\emph{第 3 段：Lagrange の公式。}$F(T,t):=e^{kT}\prod_iQ(T+t_i)$ は $(T,t)=0$ の近くで収束する冪級数で、$F=\sum_mF_m$（$F_m$ は $(T,t)$ の $m$ 次斉次多項式）。$\rho$ は次数をちょうど $r-1$ 下げるので、補題~\ref{D:lem:pistar}(d) から $\pi_*F(\zeta)=\sum_m\rho(F_m)|_{t=x}$（有限和）。そこで冪級数として $\sum_m\rho(F_m)=h_k(e^{-t})$ を示せばよい。$|t|$ が小さく $t_i$ が相異なるとき、各 $m$ について Lagrange の公式を使い、$m$ について和をとると（$F(T,t)=\sum_mF_m$ は $|T|,|t|$ が小さいところで絶対収束する）
+\[
+\sum_m\rho(F_m)(t)=\sum_i\frac{F(-t_i,t)}{\prod_{j\ne i}(t_j-t_i)}=\sum_i\frac{e^{-kt_i}\prod_{j\ne i}Q(t_j-t_i)}{\prod_{j\ne i}(t_j-t_i)}=\sum_i\frac{e^{-kt_i}}{\prod_{j\ne i}\bigl(1-e^{t_i-t_j}\bigr)}
+\]
+（$Q(0)=1$、$Q(u)/u=1/(1-e^{-u})$）。$y_i:=e^{-t_i}$ とおくと $1-e^{t_i-t_j}=(y_i-y_j)/y_i$ なので、右辺は $\sum_iy_i^{k+r-1}/\prod_{j\ne i}(y_i-y_j)$ である。
+
+\emph{第 4 段：完全斉次対称式。}部分分数分解 $\prod_i\frac1{1-y_iz}=\sum_i\frac{A_i}{1-y_iz}$ の係数は $A_i=\prod_{j\ne i}\frac1{1-y_j/y_i}=\frac{y_i^{r-1}}{\prod_{j\ne i}(y_i-y_j)}$。$z^k$ の係数を比べると
+\[
+h_k(y)=\sum_i\frac{y_i^{k+r-1}}{\prod_{j\ne i}(y_i-y_j)}\qquad(k\ge0).
+\]
+よって第 3 段の右辺は $h_k(e^{-t})$。左辺の $\sum_m\rho(F_m)$ は $|t|$ の小さいところで絶対収束する冪級数で（$\rho(F_m)$ の係数は $F_m$ の係数で抑えられる）、相異なる $t_i$ の稠密な集合で $h_k(e^{-t})$ と一致するから、冪級数として一致する（一致の定理）。$-r<k<0$ では $0\le k+r-1\le r-2$ で、$\sum_iy_i^{m}/\prod_{j\ne i}(y_i-y_j)$（$m\le r-2$）は、$y^m$ を $r$ 点で補間する次数 $\le r-1$ の多項式（それは $y^m$ 自身）の $y^{r-1}$ の係数なので $0$。
+\end{proof}
+
+\begin{ex}[$X$ が 1 点の場合と $\CP^n$ の HRR]\label{D:ex:GRRpt}
+$X=$ 点、$E=\C^{n+1}$ なら (c) は $\int_{\CP^n}e^{kh}Q(h)^{n+1}=h_k(1,\dots,1)=\binom{n+k}{n}$ で、これは命題~\ref{C:prop:HRRcpn} の HRR そのもの（右辺は $\dim\Sym^k(\C^{n+1})^*$）。(c) はそれを底 $X$ の上の族に拡げたもので、「ファイバーごとの HRR を Chern 指標の等式として束ねたもの」と読める。$r=1$ では $\PP(L)=X$、$\zeta=-c_1(L)$ で、(c) は $e^{-kc_1(L)}=\ch(L^{-k})$ という自明な等式になる。
+\end{ex}
+
+\begin{rem}[HRR を $\PP(E)$ に持ち上げる]\label{D:rem:liftHRR}
+(c) を $\Td(X)$ 倍して $X$ 上で積分すると、補題~\ref{D:lem:pistar}(b) から
+\[
+\int_X\ch(\Sym^kE^*)\Td(X)=\int_{\PP(E)}\ch(\cO(k))\Td(\PP(E))\qquad(k>-r)
+\]
+（$-r<k<0$ では両辺 $0$）。したがって Leray のスペクトル系列による $\chi(\PP(E),\cO(k))=\chi(X,\Sym^kE^*)$\tC\ を認めれば、「$X$ 上の $\Sym^kE^*$ の HRR」から「$\PP(E)$ 上の $\cO(k)$ の HRR」が出る。次の小節では、$X$ が曲線の場合にこの順序を逆にたどり、Leray を使わずに両者を照合する。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{曲線の上の線織面での照合}\label{D:ss:ruled}
+%--------------------------------------------------
+\begin{lem}[射影束の上の正の直線束]\label{D:lem:ruledpos}
+\tP\ $X$ 上に正の直線束 $A$ があれば、$m\gg0$ で $\cO_{\PP(E)}(1)\otimes\pi^*A^m$ は正である。とくに $\PP(E)$ は Kähler かつ射影的。
+\end{lem}
+\begin{proof}
+$E$ に Hermite 計量を入れ（基礎1 定理 7.19）、$\cO(-1)\subset\pi^*E$ の誘導計量の双対で $\cO(1)$ に計量を入れて $\theta:=c_1(\cO(1))$ の Chern 形式とする。補題~\ref{D:lem:pistar}(b) の証明のとおり、各ファイバー $\PP(E_x)$ への $\theta$ の制限は Fubini--Study 形式で正。$\omega_A:=c_1(A,h_A)>0$。$\PP(E)$ に Hermite 計量を一つ固定し、接ベクトルを $v=a+b$（$a\in T_\pi$、$b\perp T_\pi$）と分ける。コンパクト性から定数 $c,c',C>0$ があって $\theta(a,Ja)\ge c|a|^2$、$\omega_A(\dd\pi b,J\dd\pi b)\ge c'|b|^2$（$\dd\pi$ は $T_\pi^\perp$ の上で単射）、$\theta$ の残りの項は $\le C(|a||b|+|b|^2)$ で抑えられる。よって
+\[
+(\theta+m\pi^*\omega_A)(v,Jv)\ge c|a|^2-C|a||b|+(mc'-C)|b|^2,
+\]
+これは $(mc'-C)c>C^2/4$ なら $v\ne0$ で正。三種の神器2 命題 6.1(a) と定理 7.14。
+\end{proof}
+
+\begin{prop}[線織面の Riemann--Roch と GRR]\label{D:prop:ruled}
+\tP\ $C$ を種数 $g$ のコンパクト連結 Riemann 面、$E$ を $C$ 上の階数 2 の正則ベクトル束、$d:=\deg E$、$S:=\PP(E)$、$f:=\pi^*[\mathrm{pt}]\in H^2(S)$（ファイバーの類）とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $H^2(S)=\R\zeta\oplus\R f$、$\int\zeta^2=-d$、$\int\zeta f=1$、$\int f^2=0$。Betti 数は $(1,2g,2,2g,1)$、$e(S)=4(1-g)$。
+\item $c_1(K_S)=-2\zeta+(2g-2-d)f$、$K_S^2=8(1-g)$、$\int c_2(S)=4(1-g)=e(S)$。
+\item $S$ は射影的で、$h^{1,0}(S)=g$、$h^{2,0}(S)=0$、$\chi(\cO_S)=1-g$。Noether の公式が成り立つ。
+\item $k\ge0$、$M$ を $C$ 上の次数 $l$ の直線束とすると
+\[
+\chi\bigl(S,\cO(k)\otimes\pi^*M\bigr)=(k+1)(1-g+l)-\frac{d\,k(k+1)}2=\chi\bigl(C,\Sym^kE^*\otimes M\bigr).
+\]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Leray--Hirsch で $H^*(S)=H^*(C)\oplus H^*(C)\zeta$、よって $b_k(S)=b_k(C)+b_{k-2}(C)$ と三種の神器1 定理 6.2（$b_1(C)=2g$）。\eqref{D:eq:groth} は $\zeta^2+\pi^*c_1(E)\zeta=0$（$c_2(E)\in H^4(C)=0$）。$\int_Cc_1(E)=\deg\det E=d$（命題~\ref{A:prop:dual}、三種の神器1 系 5.23(b)）なので $\pi^*c_1(E)=d\,f$。補題~\ref{D:lem:pistar}(b) から $\int\pi^*b\,\zeta=\int_Cb$ で、$\int\zeta f=1$、$\int\zeta^2=-\int\pi^*c_1(E)\zeta=-d$、$f^2=\pi^*([\mathrm{pt}]^2)=0$。
+
+(b) 補題~\ref{D:lem:relT} から $c(S)=\pi^*c(C)\cdot c(\pi^*E\otimes\cO(1))$ で、$c_1(\pi^*E\otimes\cO(1))=2\zeta+d f$、$c_2(\pi^*E\otimes\cO(1))=\prod(\zeta+x_i)=0$。$c_1(C)=(2-2g)f$（三種の神器1 系 5.13）。よって $c_1(S)=2\zeta+(d+2-2g)f$、$c_2(S)=(2-2g)f\cdot(2\zeta+df)$。(a) の積で $K_S^2=c_1(S)^2=-4d+4(d+2-2g)=8(1-g)$、$\int c_2(S)=2(2-2g)$。
+
+(c) $C$ 上の次数正の直線束は正（三種の神器2 系 6.3）なので、補題~\ref{D:lem:ruledpos} により $S$ は Kähler かつ射影的。$b_1=2g$ から $h^{1,0}=g$。$b_2=2=2h^{2,0}+h^{1,1}$ と $h^{1,1}\ge1$ から $h^{2,0}=0$。$\chi(\cO_S)=1-h^{0,1}+h^{0,2}=1-g$。$\frac{K^2+e}{12}=\frac{8(1-g)+4(1-g)}{12}=1-g$。
+
+(d) $c_1(\cO(k)\otimes\pi^*M)=k\zeta+lf=:L$。(a)(b) から $L^2=-dk^2+2kl$、$L\cdot K_S=k(d+2g-2)-2l$。定理~\ref{D:thm:RRsurf} と (c) より
+\[
+\chi(S,L)=(1-g)+\tfrac12\bigl(-dk^2+2kl-k(d+2g-2)+2l\bigr)=(k+1)(1-g+l)-\tfrac{dk(k+1)}2 .
+\]
+一方 $\Sym^kE^*\otimes M$ は階数 $k+1$ で、定理~\ref{D:thm:GRR} の証明の第 2 段と同じく $c_1(\Sym^kE^*)=-\sum_{a_1+a_2=k}(a_1x_1+a_2x_2)=-\frac{k(k+1)}2c_1(E)$、次数 $-\frac{dk(k+1)}2+(k+1)l$。三種の神器1 定理 5.27 から $\chi(C,\Sym^kE^*\otimes M)$ は同じ値になる。
+\end{proof}
+
+(d) の等式は、二つの独立に証明した Riemann--Roch（$S$ 上の曲面の RR と、$C$ 上のベクトル束の RR）が、GRR の予言 $\chi(S,F)=\chi(C,\pi_!F)$ を通じて整合していることを示す。特性類の側では、定理~\ref{D:thm:GRR}(c) を $\Td(C)\,\ch(M)$ 倍して積分した式（注意~\ref{D:rem:liftHRR}）が両辺の HRR の右辺を結び、層の側では Leray の $\chi(S,F)=\chi(C,\pi_*F)$ が左辺を結ぶ。この小節ではその層の側を、Leray を使わずに数値で確かめたことになる。
+
+\begin{ex}[Hirzebruch 曲面]\label{D:ex:hirzebruch}
+$a\ge0$、$C=\CP^1$、$E=\cO\oplus\cO(-a)$（$d=-a$）とし、$F_a:=\PP(E)$ とおく。$\Sym^kE^*=\bigoplus_{j=0}^k\cO(ja)$ なので、命題~\ref{D:prop:ruled}(d) は
+\[
+\chi\bigl(F_a,\cO(k)\otimes\pi^*\cO(l)\bigr)=\sum_{j=0}^k(ja+l+1)=(k+1)(l+1)+\frac{a\,k(k+1)}2 .
+\]
+$F_0=\CP^1\times\CP^1$ で、$\chi(\cO(k,l))=(k+1)(l+1)$（例~\ref{D:ex:surfaces}）と一致する。$F_1$ は $\Bl_p\CP^2$（§\ref{A:sec2} の例）で、$\zeta$ は $\CP^2$ の超平面類の引き戻し $H$、$f=H-E$（$p$ を通る直線の固有変換）。この同一視のもとでの $\chi(\cO(kH+l(H-E)))$ は、問~\ref{pr:D_ruled} で $\Bl_p\CP^2$ の側から確かめる。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{$\chi_y$ 種数と Hodge 数}\label{D:ss:chiy}
+%--------------------------------------------------
+\begin{defn}[$\chi_y$ 種数]\label{D:def:chiy}
+コンパクト複素多様体 $X$ について $\chi^p(X):=\chi(X,\Om^p)$、$\chi_y(X):=\sum_{p=0}^n\chi^p(X)\,y^p$ とおく。$X$ がコンパクト Kähler なら、Dolbeault の定理で $\chi^p=\sum_q(-1)^qh^{p,q}$。
+\end{defn}
+
+\begin{prop}[$\chi_y$ 種数]\label{D:prop:chiy}
+$X$ を $n$ 次元のコンパクト Kähler 多様体、$x_1,\dots,x_n$ を $T^{1,0}X$ の Chern 根とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item（一般の場合。指数定理1 定理 4.8 による）
+\[
+\chi_y(X)=\int_X\prod_{i=1}^n\bigl(1+y\,e^{-x_i}\bigr)\frac{x_i}{1-e^{-x_i}} .
+\]
+\item \tP\ $y=-1$：$\chi_{-1}(X)=e(X)$ で、(a) の右辺の $y=-1$ は $\int_Xc_n(X)$。したがって (a) の $y=-1$ の場合は Gauss--Bonnet--Chern（定理~\ref{B:thm:gbc}）と同値。
+\item \tP\ $\chi^p=(-1)^n\chi^{n-p}$、すなわち $\chi_y=(-y)^n\chi_{1/y}$。$\chi_0=\chi(\cO_X)$ で、(a) の $y=0$ は Todd 種数の式 $\chi(\cO)=\int\Td(X)$。
+\item \tP\ $n=2$ なら $\chi_y=\chi(\cO)(1+y^2)+(2\chi(\cO)-e)\,y$、$\chi_1=\sigma(X)$。(a) の右辺は $\frac{K^2+e}{12}(1+y^2)+\frac{K^2-5e}6\,y$ で、(a) は Noether の公式と同値。とくに系~\ref{D:cor:HRRsurf} の曲面では (a) はこの巻で証明されている。
+\item （超曲面）$X\subset\CP^{n+1}$ を滑らかな $d$ 次超曲面、$Q_y(u):=(1+ye^{-u})\frac u{1-e^{-u}}$ とすると、(a) は
+\[
+\chi_y(X)=d\cdot\bigl[h^n\bigr]\,\frac{Q_y(h)^{n+2}}{(1+y)\,Q_y(dh)}
+\]
+（$[h^n]$ は $h$ の冪級数の $h^n$ の係数）になり、$p+q\ne n$ では $h^{p,q}(X)=\delta_{pq}$（\tP）、中央の Hodge 数は
+\[
+h^{p,n-p}=(-1)^{n-p}\bigl(\chi^p-(-1)^p\bigr)\ (2p\ne n),\qquad h^{p,p}=(-1)^p\chi^p\ (2p=n).
+\]
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 指数定理1 定理 4.8 を $V=\Om^p=\Lambda^pT^{*1,0}X$ に使う。$T^{*1,0}X$ の Chern 根は $-x_i$（命題~\ref{A:prop:dual}）、分解原理と命題~\ref{B:prop:chring} から $\ch(\Lambda^pT^*)=e_p(e^{-x_1},\dots,e^{-x_n})$（基本対称式）で、$\sum_py^pe_p(e^{-x})=\prod_i(1+ye^{-x_i})$。$\Td(X)=\prod Q(x_i)$ を掛けて $y$ の冪で和をとる。
+
+(b) Dolbeault の定理と三種の神器2 系 4.4(b) から $\chi_{-1}=\sum_{p,q}(-1)^{p+q}h^{p,q}=\sum_k(-1)^kb_k=e(X)$。右辺：$(1-e^{-x})\frac x{1-e^{-x}}=x$ なので被積分形式は $\prod x_i=c_n(X)$。
+
+(c) Serre 双対（命題~\ref{C:prop:chiadd}：$\chi(F)=(-1)^n\chi(F^*\otimes K)$）と、外積のペアリング $\Lambda^pT^*\otimes\Lambda^{n-p}T^*\to K$ が完全であることから $(\Om^p)^*\otimes K\cong\Om^{n-p}$。$y=0$ は定義どおり。
+
+(d) (b)(c) から $\chi^0=\chi^2=\chi(\cO)$、$2\chi(\cO)-\chi^1=e$。$\chi_1=2\chi(\cO)+\chi^1=4\chi(\cO)-e=\sigma$（系~\ref{D:cor:noether}(c) の証明）。右辺の 4 次の部分は、系~\ref{D:cor:noether}(a) と同じ展開で $\frac{c_1^2+c_2}{12}(1+y^2)+\frac{c_1^2-5c_2}{6}y$（check\_D.py）。$y^0$ の係数の一致が Noether の公式で、$y^1$ の係数の一致 $2\chi(\cO)-e=\frac{K^2-5e}6$ もそれと同値。
+
+(e) $0\to T^{1,0}X\to T^{1,0}\CP^{n+1}|_X\to\cO(d)|_X\to0$（基礎2 命題 5.11）と Euler 列 $0\to\underline\C\to\cO(1)^{\oplus(n+2)}\to T\CP^{n+1}\to0$（基礎2 命題 5.10）を滑らかに分裂させ、乗法的な類 $\prod Q_y(x_i)$ に Whitney の公式を使うと、$X$ の被積分形式は $Q_y(h)^{n+2}/(Q_y(0)Q_y(dh))$、$Q_y(0)=1+y$。$\int_X\alpha|_X=\int_{\CP^{n+1}}d\,h\,\alpha$（定理~\ref{B:thm:zero}）と $\int_{\CP^{n+1}}h^{n+1}=1$ から係数の式になる。Hodge 数：三種の神器2 例 6.21 と系 4.4 により $k\ne n$ では $b_k(X)=1$（$k$ 偶数）、$0$（$k$ 奇数）。$b_{2m}=\sum_{p+q=2m}h^{p,q}=1$ と $h^{m,m}\ge1$（系 4.4(d)）から $p+q\ne n$ で $h^{p,q}=\delta_{pq}$。$\chi^p=\sum_q(-1)^qh^{p,q}$ のうち $q\ne n-p$ の項は $q=p$（$2p\ne n$ のとき）の $(-1)^p$ だけ。
+\end{proof}
+
+\begin{ex}[超曲面の Hodge 数]\label{D:ex:hodgehyp}
+(e) の式を計算すると（check\_D.py）、
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+$X$ & $\chi_y(X)$ & 中央の Hodge 数\\\midrule
+$\CP^3$ の 3 次曲面 & $1-7y+y^2$ & $h^{2,0}=0$、$h^{1,1}=7$\\
+$\CP^3$ の 4 次曲面（K3） & $2-20y+2y^2$ & $h^{2,0}=1$、$h^{1,1}=20$\\
+$\CP^3$ の 5 次曲面 & $5-45y+5y^2$ & $h^{2,0}=4$、$h^{1,1}=45$\\
+$\CP^4$ の 3 次超曲面 & $1+4y-4y^2-y^3$ & $h^{3,0}=0$、$h^{2,1}=5$\\
+$\CP^4$ の 4 次超曲面 & $1+29y-29y^2-y^3$ & $h^{3,0}=0$、$h^{2,1}=30$\\
+$\CP^4$ の 5 次超曲面 & $100y-100y^2$ & $h^{3,0}=1$、$h^{2,1}=101$\\
+\bottomrule
+\end{tabular}
+\end{center}
+曲面の行は (d) と系~\ref{D:cor:HRRsurf} によりこの巻で証明されている（K3 と 3 次曲面の $h^{1,1}$ は例~\ref{D:ex:surfaces}(3) で直接も求めた）。3 次元の行は指数定理1 定理 4.8 に頼る。たとえば 5 次超曲面では $\chi^1=-h^{1,1}+h^{1,2}=100$、$h^{1,1}=1$ から $h^{2,1}=101$。$\CP^n$ では (e) で $d=1$ とすると $\chi_y(\CP^n)=\sum_{p=0}^n(-y)^p$ で、$h^{p,q}=\delta_{pq}$（三種の神器2 例 4.10）と一致する（問~\ref{pr:D_chiy}）。
+\end{ex}
+
+\begin{rem}[$y=1$ と符号数、指数定理1 との関係]\label{D:rem:chiysig}
+$n$ が偶数なら $\chi_1(X)=\sum_{p,q}(-1)^ph^{p,q}$ は符号数 $\sigma(X)$ に等しい（$n=2$ は三種の神器2 系 5.10。一般には Hodge 指数定理\tC）。(a) の右辺の $y=1$ の被積分形式は $\prod\frac{x_i(1+e^{-x_i})}{1-e^{-x_i}}=\prod\frac{x_i}{\tanh(x_i/2)}$ で、その最高次（$2n$ 次）の部分は、$x_i\mapsto x_i/2$ の置き換えが $2n$ 次の部分を $2^{-n}$ 倍することから、$L$ 類 $\prod\frac{x_i}{\tanh x_i}$（命題~\ref{B:prop:pont}）の最高次の部分に等しい（$n=2$ で $\frac13(c_1^2-2c_2)=\frac13p_1$）。したがって $\chi_y$ 種数は、$y=-1,0,1$ で Gauss--Bonnet、HRR（Todd 種数）、符号数定理（指数定理1 定理 4.3・4.8・4.6）をつなぐ。指数定理1 ではこれらを一つの熱核の公式から導いた。この巻では、曲面でそれらが Noether の公式一つに集約されることを見た（系~\ref{D:cor:noether}(c)、命題~\ref{D:prop:chiy}(d)）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{統合論文への橋渡し}\label{D:ss:bridge}
+%--------------------------------------------------
+命題~\ref{D:prop:chiy}(b) の計算は、ねじった形でも成り立つ。
+
+\begin{prop}[交代和の Euler 標数は $\ch(E)$ の高次の項を見ない]\label{D:prop:altchi}
+(a)\ \tP\ 階数 $n$ の複素ベクトル束 $F$ の Chern 根を $f_1,\dots,f_n$ とすると $\sum_p(-1)^p\ch(\Lambda^pF)=\prod_i(1-e^{f_i})$。とくに
+\begin{gather*}
+\sum_p(-1)^p\ch(\Lambda^pT^{*1,0}X)\,\Td(X)=c_n(X),\\
+\sum_b(-1)^b\ch(\Lambda^bT^{1,0}X)\,\Td(X)=(-1)^ne^{c_1(X)}c_n(X).
+\end{gather*}
+(b)（指数定理1 定理 4.8 による）$X$ を $n$ 次元のコンパクト Kähler 多様体、$E$ を正則ベクトル束とすると
+\[
+\sum_p(-1)^p\chi(X,\Om^p\otimes E)=\rk(E)\,e(X),\qquad \sum_b(-1)^b\chi(X,\Lambda^bT^{1,0}X\otimes E)=(-1)^n\rk(E)\,e(X).
+\]
+\end{prop}
+\begin{proof}
+(a) 分解原理と命題~\ref{B:prop:chring} から $\ch(\Lambda^pF)=e_p(e^{f_1},\dots,e^{f_n})$、$\sum_p(-1)^pe_p(e^{f})=\prod(1-e^{f_i})$。$F=T^*$（$f_i=-x_i$）では $(1-e^{-x})Q(x)=x$。$F=T$ では $(1-e^{x})Q(x)=-e^{x}x$ で、積は $(-1)^ne^{c_1}c_n$。
+(b) HRR で左辺は $\int\ch(E)\cdot$((a) の形式)。(a) の形式は $2n$ 次から始まるので、$\ch(E)$ は次数 0 の部分 $\rk E$ だけが効き、$\int c_n=e$（定理~\ref{B:thm:gbc}）。
+\end{proof}
+
+\paragraph{統合論文 §4。}統合論文（巻末の [統合]）§4.1 の定理 22（Euler 標数の定理、論文では\tP）は次の主張である（文言どおり）：
+\begin{quote}\small
+$X$ をコンパクト複素多様体（$\dim_\C X=n$）、$\sigma$ を任意の正則 Poisson 構造、$E$ を平坦 $A$-接続をもつ階数 $\rk E$ の正則ベクトル束とする。複体 $K^\bullet=(\wedge^\bullet T\otimes E,\ d_E)$（微分は $\C$-線形）の超コホモロジー $\mathbb H^k(E)$ は有限次元で
+\[
+\sum_k(-1)^k\dim\mathbb H^k(E)=\sum_b(-1)^b\chi(X,\wedge^bT\otimes E)=(-1)^n\,\rk(E)\,\chi(X).
+\]
+\end{quote}
+論文の証明の (i) は、切り捨ての三角形による $\chi$ の加法性で、基礎3 定理 7.15（超コホモロジーの Euler 標数）と同じ論法である。(ii) は「HRR より $\chi(X,\wedge^bT\otimes E)=\int\ch(E)\ch(\wedge^bT)\Td(T)$」から命題~\ref{D:prop:altchi}(a) の第 2 式を経て Gauss--Bonnet に至る計算で、上の命題 (b) の第 2 式そのものである。ただし論文は $X$ を Kähler と仮定していないので、そこで使う HRR はコンパクト複素多様体一般のもの（指数定理1 定理 4.8 の後の注意、\tC）である。論文の注意 23 はこの現象を「左辺は $c_1(E)$ に依存しない」とまとめ、「古典の $\chi(X,E)=\int\ch(E)\Td(X)$ は $b=0$ の『列』$H^\bullet(X,E)$ の Euler 標数にあたり、全複体のものではない」と述べる。この節の言葉では、$\Td(X)$ に掛かる $\sum_b(-1)^b\ch(\Lambda^bT)$ が $2n$ 次から始まるので、$\ch(E)$ の高次の項（$c_1(E)$ など）が積分に届かない、ということである。
+
+§4.2 の定理 25（対数版の Euler 標数、論文では\tP）は、SNC 因子 $D\subset X$、$U=X\setminus D$、平坦な対数接続をもつ直線束 $L$ について
+\[
+\sum_k(-1)^k\dim\mathbb H^k\bigl(X;\mathrm{DR}_{\log}(L)\bigr)=\int_Xc_n\bigl(T_X(-\log D)\bigr)=\chi(U)=\sum_T(-1)^{|T|}\chi(D_T)
+\]
+を主張し、その証明の (2) は「階数 $n$ の束 $F=\Om^1(\log D)$ について $\sum_p(-1)^p\ch(\wedge^pF)=c_n(F^\vee)\Td(F^\vee)^{-1}$ は次数 $n$ から始まる」という、命題~\ref{D:prop:altchi}(a) の $F$ を $\Om^1(\log D)$ に替えた計算である（$F^\vee$ の Chern 根を $y_i=-f_i$ とすると $\prod(1-e^{-y_i})=\prod y_i/Q(y_i)$）。
+
+\paragraph{統合論文 §10。}§10.2 の表は、$L=L_0^m$ として $m$ を動かしたときの次元の振る舞いを (A) 正則型、(B) 対数シンプレクティック、(C) 全 Euler 標数 に分け、(C) は「$m$ に依らない」とする。古典の側では、系~\ref{D:cor:hilb}(c) のとおり $\chi(L^m)$ は $m$ の 2 次式（一般に $n$ 次式で最高次の係数 $\frac{L^n}{n!}$）で、$m$ の情報は $\ch(L^m)=e^{mc_1(L)}$ の高次の項が運ぶ。論文の言い方では「Riemann--Roch の素朴な形『$\chi(E)=\int\ch(E)\Td$ が $c_1(E)$ の多項式』は一般化幾何では退化し（$c_1$ を見ない）、情報は次数つきの次元にある」。§10.1 の定理 92（RR 型の Poincaré 多項式、論文では\tP）は、簡約定理（論文の定理 59）の仮定に $U$ がアフィン、$n$ が偶数を加えて、$P_{\mathbb H}(t)=\chi(X)\,t^n+\sum_{k=0}^{n-1}h^k(U;L_U)\bigl(t^k-(-1)^kt^n\bigr)$ を与える。
+
+§10.4 は「Hirzebruch--Riemann--Roch は Atiyah--Singer の指数定理の特別な場合であり、一般化幾何での Riemann--Roch は『一般化 Dolbeault 複体の指数定理』として定式化されるべきである」と述べ、予想 94（指数予想、\tK）を立てる。その (I2) は「Fredholm のとき、指数（交代和）は $\chi(U)+(-1)^n\#D_{(n)}=(-1)^n\chi(X)$ に等しい」である。この巻との関係を整理すると次のようになる。
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,before=\raggedright]
+\item この巻が層の側から証明した HRR（$\CP^n$、完全交叉、曲線、曲面）は、どれも短完全列・Koszul 分解・超平面切断といった\emph{代数的な帰納法}で、一般の場合には届かない（巻頭の「この巻で証明する範囲」）。一般の場合を一度に与えるのは指数定理（指数定理1 定理 4.8）であり、論文が一般化幾何の Riemann--Roch を指数定理として定式化しようとするのは、この区別に沿っている。
+\item 論文の定理 22・25 の証明は、古典の HRR と Gauss--Bonnet を\emph{使う}側にあり、上の命題~\ref{D:prop:altchi} の範囲で読める。予想 94 は、それを複素 Lie 亜代数の複体の Fredholm 理論として述べ直すもので、この巻と指数定理1 の範囲を越える（論文でも未証明）。
+\item GRR（定理~\ref{D:thm:GRR}）は、HRR を族に相対化したもので、指数定理の側では族の指数定理（指数定理5）に対応する。論文では GRR は使われていない。
+\end{itemize}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{D:sec7} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $H^*(\PP(E))=H^*(X)[\zeta]/(\prod(\zeta+x_i))$。押し出し $\pi_*$ は $\zeta^{r-1}$ の係数で、$\int_{\PP(E)}=\int_X\pi_*$、$\pi_*\zeta^{r-1+j}=s_j(E)$。Chern 根で書けば Lagrange の補間 $\pi_*F(\zeta)=\sum_iF(-x_i)/\prod_{j\ne i}(x_j-x_i)$。
+\item $T_\pi$ は $0\to\underline\C\to\pi^*E\otimes\cO(1)\to T_\pi\to0$ に入り、$\Td(\PP(E))=\pi^*\Td(X)\prod Q(\zeta+x_i)$。
+\item GRR：$\ch(f_!F)\Td(Y)=f_*(\ch(F)\Td(X))$（\tC）。$Y=$ 点で HRR。$\PP(E)\to X$、$\cO(k)$ では $\pi_*(e^{k\zeta}\prod Q(\zeta+x_i))=h_k(e^{-x})=\ch(\Sym^kE^*)$ を完全に示した。
+\item 曲線上の線織面では、曲面の RR とベクトル束の RR が GRR の予言どおりに一致する：$\chi(S,\cO(k)\otimes\pi^*M)=\chi(C,\Sym^kE^*\otimes M)$。
+\item $\chi_y=\int\prod(1+ye^{-x_i})Q(x_i)$：$y=-1$ で $e$（Gauss--Bonnet）、$y=0$ で Todd 種数、曲面の $y=1$ で $\sigma$。曲面では全部が Noether の公式に集約される。超曲面の Hodge 数は $\chi_y$ と Lefschetz で決まる。
+\item $\sum_p(-1)^p\ch(\Lambda^pF)\Td$ が最高次から始まることが、統合論文の Euler 標数の定理（$c_1(E)$ を見ない）の仕組みである。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec7} のつまずきやすい点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{$\Sym^kE^*$ か $\Sym^kE$ か。}$\PP(E)$ は $E$ の\emph{直線}の族で、$\cO(1)$ の切断はファイバーの上の 1 次式、すなわち $E_x^*$ の元。だから $\pi_*\cO(k)=\Sym^kE^*$ で、$\ch$ には $e^{-x_i}$ が現れる。$\PP(E)$ を超平面の族（Grothendieck の流儀）で定義する本では $E$ と $E^*$ が入れ替わる。
+\item \emph{関係式の符号。}$\prod(\zeta+x_i)=0$ は「$\pi^*E\otimes\cO(1)$ が 0 にならない切断をもつ」から出る。$\zeta-x_i$ と書くと $r=1$（$\zeta=-c_1(L)$）で矛盾するので、それで確かめられる。
+\item \emph{$\pi_*$ と積分の向き。}$\pi_*$ は $\zeta^{r-1}$ の係数で、$\pi_*1=0$（$r\ge2$）。$\int_{\PP(E)}\pi^*b=0$ であって $\int_Xb$ ではない。
+\item \emph{Lagrange の公式は形式的な等式。}$x_i$ は冪零なコホモロジー類で「相異なる値」ではない。証明では普遍的な多項式環（とその冪級数）で等式を示してから $t_i\mapsto x_i$ を代入した。
+\item \emph{(a) と (c) の区別。}定理~\ref{D:thm:GRR} で証明したのは (b)(c)（特性類の等式）で、(a) の一般の主張と、(d) の順像 $R^q\pi_*$ の計算・Leray は文献に頼る。命題~\ref{D:prop:ruled} は、曲線の上ではそれらを使わずに数値の一致を確かめたものである。
+\item \emph{$\chi_y$ の被積分形式の定数項。}$\prod(1+ye^{-x_i})Q(x_i)$ の定数項は $(1+y)^n$ で $1$ ではない。超曲面の計算で Euler 列の自明束 $\underline\C$ の因子 $Q_y(0)=1+y$ を割り忘れると、答えに余分な $1+y$ が掛かる。
+\end{enumerate}
+
+\subsection*{§\ref*{D:sec7} の問題}
+
+\begin{probl}{標準}{D_ruled}
+$F_1=\PP(\cO\oplus\cO(-1))\to\CP^1$ を $\tilde X=\Bl_p\CP^2$ と同一視し、$\zeta=H$（$\CP^2$ の直線の類の引き戻し）、$f=H-E$ とする（例~\ref{D:ex:hirzebruch}）。
+(a) $H^2=1$、$H\cdot E=0$、$E^2=-1$ から $\zeta^2=1$、$\zeta f=1$、$f^2=0$ を確かめ、命題~\ref{D:prop:ruled}(a) の $d=-1$ と一致することを示せ。
+(b) $K_{\tilde X}=-3H+E$ が命題~\ref{D:prop:ruled}(b) の $-2\zeta+(2g-2-d)f$ と一致することを示せ。
+(c) $k,l\ge0$ について、曲面の RR で $\chi\bigl(\tilde X,\cO(kH+l(H-E))\bigr)$ を計算し、$\sum_{j=0}^k(j+l+1)$ に等しく、さらに $\binom{k+l+2}2-\binom{l+1}2$ に等しいことを示せ。後者の意味（$k+l$ 次の平面曲線で $p$ で $l$ 位以上消えるものの次元）を三種の神器2 命題 7.8(c) と結びつけて説明せよ（$H^q=0$、$q>0$ は認めてよい）。
+\end{probl}
+
+\begin{probl}{★標準}{D_chiy}
+(a) 命題~\ref{D:prop:chiy}(e) で $d=1$（$X=\CP^n$。$\CP^{n+1}$ の超平面）とおくと、$\chi_y(\CP^n)=[h^n]\,Q_y(h)^{n+1}/(1+y)$ であることを確かめ、置き換え $w=1-e^{-h}$ による留数計算で $\chi_y(\CP^n)=\sum_{p=0}^n(-y)^p$ を示せ。三種の神器2 例 4.10 の Hodge 数と比べよ。
+(b) $X\subset\CP^3$ を滑らかな $d$ 次曲面とする。命題~\ref{D:prop:chiy}(d) と例~\ref{D:ex:surfaces}(3) から $h^{2,0}=\binom{d-1}3$、$h^{1,1}=e-2\chi(\cO)$ を示し、$d=5,6$ の値を求めよ。
+\hint{(a) $[h^n]G(h)=\Res_{h=0}G(h)h^{-n-1}\dd h$、$\dd h=\dd w/(1-w)$、$\sum_{j=0}^{n+1}\binom{n+1}j(1+y)^{n+1-j}(-y)^j=1$。}
+\end{probl}

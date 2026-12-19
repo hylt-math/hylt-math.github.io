@@ -1,0 +1,721 @@
+%==================================================
+% 三種の神器 第3巻　担当 B：§3 特性類の計算
+%==================================================
+% 担当 B で使うマクロ（統合時に pre_sanshu03.tex へ集める）
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{特性類の計算}\label{B:sec3}
+%==================================================
+§\ref{A:sec2} では、射影束 $\PP(E)$ の関係式で Chern 類を定め（定義~\ref{A:def:chern}）、公理と一意性（定理~\ref{A:thm:axioms}）、分解原理（定理~\ref{A:thm:splitting}）、Chern--Weil の類との一致（定理~\ref{A:thm:cw}）を示した。この節では、それを使って Hirzebruch--Riemann--Roch（HRR）の右辺 $\int_X\ch(E)\Td(X)$ を\emph{計算できる}ようにする。具体的には次の 5 つである。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item Chern 根 $x_1,\dots,x_r$ の対称な冪級数から類を作る一般的な方法（§\ref{B:ss:mult}）。Chern 指標 $\ch$（定義~\ref{B:def:ch}）は $K$ 群からの環準同型（命題~\ref{B:prop:chring}）、Todd 類 $\Td$ は冪級数 $x/(1-e^{-x})$ の乗法的な列（定義~\ref{B:def:td}）。
+\item 横断的な切断の零点集合 $Z$ の Poincaré 双対が最高次の Chern 類 $c_r(E)$ であること（定理~\ref{B:thm:zero}）。これは基礎1 §5.5 の末尾で予告した「$c_k$ の幾何的意味」である。§\ref{C:sec5} の完全交叉と §\ref{D:sec6} の曲面は、すべてこの定理で積分を計算する。
+\item $\CP^n$ の特性類（命題~\ref{B:prop:cpn}）と、Todd 類の特徴づけ「$\int_{\CP^n}\Td=1$ がすべての $n$ で成り立つ冪級数は $x/(1-e^{-x})$ だけ」（命題~\ref{B:prop:toddchar}）。
+\item 実ベクトル束の Pontryagin 類、$\Lcl$ 類、$\Ahat$ 類（命題~\ref{B:prop:pont}）。
+\item 完全交叉の Chern 類（添加公式、命題~\ref{B:prop:adj}）と、$\int_Xc_n(TX)=\chitop(X)$（定理~\ref{B:thm:gbc}）。
+\end{enumerate}
+指数定理1 §2 は同じ類を曲率の形式（Chern--Weil）として導入し、各点の形式として扱った。ここでは類をコホモロジーの元として分解原理で扱い、形式は (ii) の証明で局所的な代表元を作るときにだけ使う。指数定理1 は前提にしないが、一般の Gauss--Bonnet--Chern（定理~\ref{B:thm:gbc}）だけは指数定理1 定理 4.3 を番号で引く。
+
+\paragraph{この節で使う前の巻の番号。}基礎1 の逆関数定理（定理 1.14）、Poincaré 双対（定理 5.24。コンパクトな場合は基礎4 定理 6.5 で証明済み）と部分多様体の双対（§5.5 の末尾）、Künneth（定理 5.28）、$\CP^n$ の Betti 数（例 5.31）、完全列の分裂（定理 7.21）、曲率（定義 8.12）、Chern 形式（定義 10.1）、Chern--Weil（定理 10.2）、直線束の切断の零点の指数（命題 10.9）、Whitney 積公式（命題 10.12）。%
+基礎2 の正則な陰関数定理（命題 3.7）、$K_{\CP^n}\cong\cO(-n-1)$（命題 5.8）、Euler 列（命題 5.10）、超曲面の法束と添加公式（命題 5.11、例 5.12）、Levi-Civita＝Chern（定理 7.14）。%
+基礎3 の整数係数の $c_1$（定理 6.2）、因子の次数（命題 6.16）。%
+三種の神器1 の $\cO(D)$（定義 3.4）、$\cO(K)\cong\Omega$（補題 5.5）、$\deg K=2g-2$（系 5.13）、$b_1=2g$ と $\chi(X)=2-2g$（定理 6.2(c)(d)）、平面曲線の種数（命題 6.10）。%
+三種の神器2 の $\CP^n$ の Hodge 数（例 4.10）、Lefschetz の超平面定理（定理 6.20、例 6.21）。%
+指数定理1 の Gauss--Bonnet--Chern（定理 4.3）と $e(V_\R)=c_m(V)$（命題 2.13(c)）。一般の場合の引用だけに使う。%
+この巻の §\ref{A:sec2}：定義~\ref{A:def:chern}、定理~\ref{A:thm:axioms}、定理~\ref{A:thm:splitting}、定理~\ref{A:thm:cw}、命題~\ref{A:prop:dual}。
+
+\paragraph{記号。}$X$ は（ほかに断らなければコンパクトとは限らない）滑らかな多様体、$H^\bullet(X)$ は実係数の de Rham コホモロジー、$H^{\mathrm{ev}}(X)=\bigoplus_kH^{2k}(X)$ とする。$E$ は階数 $r$ の複素ベクトル束で、$c_k(E)\in H^{2k}(X)$ は §\ref{A:sec2} の Chern 類である。定理~\ref{A:thm:cw} によりこれは基礎1 定義 10.1 の Chern--Weil の類と一致するので、\emph{Chern 類は滑らかな複素ベクトル束としての同型類だけで決まり}、短完全列 ${0\to E'\to E\to E''\to0}$（正則でも滑らかでもよい）は基礎1 定理 7.21 により滑らかに分裂して $c(E)=c(E')c(E'')$ となる（Whitney 和公式、定理~\ref{A:thm:axioms}）。複素多様体 $X$ について $TX$ は正則接束 $T^{1,0}X$ を表し、$c_k(X):=c_k(T^{1,0}X)$ と書く。$\dim_\R X=m$ なら $H^k(X)=0$（$k>m$）なので、次数が上がる冪級数を $H^{\mathrm{ev}}(X)$ の元に代入しても有限和である。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{対称式と乗法的な列}\label{B:ss:mult}
+%--------------------------------------------------
+分解原理（定理~\ref{A:thm:splitting}）は、Chern 類の計算を「直線束の直和」の場合に帰着させる。そこで現れる $c_1$ たちの対称式を、もとの束の Chern 類で書き直すのが次の補題である。指数定理1 補題 2.2 と同じ内容だが、一意性 (b) も使うので証明を付けておく。
+
+\begin{lem}[対称式の基本定理]\label{B:lem:sym}
+\tP\ $e_k=e_k(x_1,\dots,x_r)=\sum_{i_1<\dots<i_k}x_{i_1}\cdots x_{i_k}$（$e_0=1$）を基本対称式とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 変数の置換で不変な実係数の $k$ 次斉次多項式 $P(x_1,\dots,x_r)$ は、多項式 $Q(e_1,\dots,e_r)$ の形に書ける。$Q$ は $e_j$ に重み $j$ を与えたとき重み $k$ の斉次式にとれる。
+\item $e_1,\dots,e_r$ は代数的に独立である。したがって (a) の $Q$ はただ $1$ つである。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+単項式 $x^\alpha=x_1^{\alpha_1}\cdots x_r^{\alpha_r}$ に辞書式順序を入れる。$e^\beta:=e_1^{\beta_1}\cdots e_r^{\beta_r}$ の最高の単項式は、各 $e_j$ の最高の単項式 $x_1\cdots x_j$ の積
+\[
+x_1^{\beta_1+\dots+\beta_r}x_2^{\beta_2+\dots+\beta_r}\cdots x_r^{\beta_r}
+\]
+で、係数は $1$ である。
+
+(a) $P\ne0$ の最高の単項式を $a\,x^\alpha$ とする。$P$ は置換で不変なので $\alpha_1\ge\alpha_2\ge\dots\ge\alpha_r$（そうでなければ指数を並べ替えた、より高い単項式が $P$ に現れる）。$\beta_j:=\alpha_j-\alpha_{j+1}$（$\alpha_{r+1}:=0$）とおくと $e^\beta$ の最高の単項式は $x^\alpha$ なので、$P-a\,e^\beta$ は対称な $k$ 次斉次式で、最高の単項式が真に低い。$k$ 次の単項式は有限個なので、これを繰り返すと有限回で $0$ になり、$P$ は $e^\beta$（重み $\sum j\beta_j=\sum\alpha_j=k$）の $1$ 次結合になる。
+
+(b) 上の対応 ${\beta\mapsto(\beta_1+\dots+\beta_r,\ \beta_2+\dots+\beta_r,\ \dots,\ \beta_r)}$ は単射である。$\sum_\beta q_\beta e^\beta=0$ で $q_\beta$ が全部は $0$ でないとすると、$q_\beta\ne0$ となる $\beta$ のうち最高の単項式が辞書式で最大のものを $\beta^0$ とする。その単項式は他の $e^\beta$（$q_\beta\ne0$）には最高の単項式として現れず、他の $e^\beta$ の単項式はすべてそれぞれの最高の単項式以下なので、この単項式の係数は $q_{\beta^0}\ne0$ となって矛盾する。
+\end{proof}
+
+\begin{defn}[Chern 根で書かれた類]\label{B:def:rootclass}
+$P=\sum_{k\ge0}P_k$ を、$x_1,\dots,x_r$ の対称な実係数の冪級数（$P_k$ はその $k$ 次斉次部分）とする。補題~\ref{B:lem:sym} により $P_k=Q_k(e_1,\dots,e_r)$ と書き、階数 $r$ の複素ベクトル束 $E$ に対して
+\[
+P(E):=\sum_{k\ge0}Q_k\bigl(c_1(E),\dots,c_r(E)\bigr)\in H^{\mathrm{ev}}(X)
+\]
+とおく（第 $k$ 項は $H^{2k}(X)$ に入るので有限和）。このとき形式的に $P(E)=P(x_1,\dots,x_r)$ と書き、$x_1,\dots,x_r$ を $E$ の \emph{Chern 根}という。とくに $c(E)=\prod_i(1+x_i)$、$c_k(E)=e_k(x)$ である。
+\end{defn}
+
+$x_i$ そのものは $X$ 上の類ではない。意味をもつのは対称式だけで、次の補題がその計算規則である。
+
+\begin{lem}[Chern 根による計算]\label{B:lem:roots}
+\tP\ $P$ を定義~\ref{B:def:rootclass} の冪級数、$E$ を $X$ 上の階数 $r$ の複素ベクトル束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 滑らかな写像 ${f:Y\to X}$ について $f^*E$ が滑らかに直線束の直和 $L_1\oplus\dots\oplus L_r$ に同型なら、$x_i:=c_1(L_i)\in H^2(Y)$ として $f^*P(E)=\sum_kP_k(x_1,\dots,x_r)$。
+\item 自然性：${g:Y\to X}$ について $g^*P(E)=P(g^*E)$。
+\item $E=E'\oplus E''$（階数 $r'$、$r''$）、または短完全列 ${0\to E'\to E\to E''\to0}$ があるとする。冪級数として $P(x_1,\dots,x_r)=P'(x_1,\dots,x_{r'})\,P''(x_{r'+1},\dots,x_r)$ なら $P(E)=P'(E')P''(E'')$。和 $P=P'+P''$ でも同様に $P(E)=P'(E')+P''(E'')$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) Whitney 和公式（定理~\ref{A:thm:axioms}）により $f^*c(E)=c(f^*E)=\prod_i(1+x_i)$、すなわち $f^*c_k(E)=e_k(x)$。よって $f^*Q_k(c(E))=Q_k(e(x))=P_k(x)$。
+
+(b) Chern 類の自然性（定理~\ref{A:thm:axioms}）$g^*c_k(E)=c_k(g^*E)$ と、$g^*$ が環準同型であることから。
+
+(c) 短完全列の場合も $E\cong E'\oplus E''$（滑らかに）で、Chern 類は滑らかな同型類だけで決まるので直和の場合を示せばよい。分解原理（定理~\ref{A:thm:splitting}）を $E'$ に使って ${f_1:Y_1\to X}$ を、$f_1^*E''$ に使って ${f_2:Y_2\to Y_1}$ をとり、$f:=f_1\circ f_2$ とする。$f^*=f_2^*f_1^*$ は単射の合成なので単射である。$f_1^*E'$ は直線束を商とするフィルトレーションをもち、基礎1 定理 7.21 を繰り返すと滑らかに直線束の直和に同型になる。$f_2^*f_1^*E'$ も直線束の直和で、$f_2^*(f_1^*E'')$ も同様である。$x_1,\dots,x_{r'}$、$x_{r'+1},\dots,x_r$ をそれぞれの $c_1$ とすると、$f^*E$ は $r$ 個の直線束の直和なので (a) から
+\begin{align*}
+f^*P(E)&=P(x_1,\dots,x_r)=P'(x_1,\dots,x_{r'})\,P''(x_{r'+1},\dots,x_r)\\
+&=f^*P'(E')\cdot f^*P''(E'')=f^*\bigl(P'(E')P''(E'')\bigr).
+\end{align*}
+$f^*$ は単射なので $P(E)=P'(E')P''(E'')$。和も同じである。
+\end{proof}
+
+\begin{rem}\label{B:rem:welldef}
+(a) と分解原理から、$P(E)$ は $Q_k$ のとり方によらないこともわかる（一意性（補題~\ref{B:lem:sym}(b)）を使わなくてよい）。以下の計算はすべて「$f^*E=\bigoplus L_i$ と仮定して $x_i=c_1(L_i)$ で計算し、結果が対称式になったら $c_k$ に戻す」という手順で行う。これを\emph{分解原理による計算}と呼ぶ。
+\end{rem}
+
+\begin{defn}[Chern 指標]\label{B:def:ch}
+$\ch(E):=\sum_{i=1}^re^{x_i}=r+\sum_{k\ge1}\frac1{k!}\sum_ix_i^k$。$\ch_k(E)\in H^{2k}(X)$ をその $2k$ 次の部分とする。Newton の式（冪和 $\sum_ix_i^k$ を $e_j$ で書く式）から
+\begin{equation}\label{B:eq:chexp}
+\ch(E)=r+c_1+\tfrac12(c_1^2-2c_2)+\tfrac16(c_1^3-3c_1c_2+3c_3)+\tfrac1{24}(c_1^4-4c_1^2c_2+4c_1c_3+2c_2^2-4c_4)+\cdots .
+\end{equation}
+\end{defn}
+
+3 次までは基礎1 式 (33) と同じ式である。基礎1 では $\ch(E,\nabla)=\tr\exp(\frac i{2\pi}F)$ を形式として定義し、その冪和 $\tr(\frac i{2\pi}F)^k$ を同じ Newton の式で $c_k(E,\nabla)$ に書き直した。定理~\ref{A:thm:cw} により $c_k$ が一致するので、定義~\ref{B:def:ch} の $\ch(E)$ は基礎1 の $\ch(E)$ の類と一致する。
+
+\begin{prop}[Chern 指標は環準同型]\label{B:prop:chring}
+\tP\ $E$、$F$ を $X$ 上の複素ベクトル束、$L$ を直線束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\ch(E\oplus F)=\ch(E)+\ch(F)$。短完全列 ${0\to E'\to E\to E''\to0}$ があれば $\ch(E)=\ch(E')+\ch(E'')$。
+\item $\ch(E\otimes F)=\ch(E)\ch(F)$。
+\item $\ch(L)=e^{c_1(L)}$、$\ch_k(E^*)=(-1)^k\ch_k(E)$、$\ch_0(E)=\rk E$、$\ch_1(E)=c_1(E)$。
+\item 不定元 $y$ について $\sum_{p=0}^ry^p\ch(\Lambda^pE)=\prod_{i=1}^r(1+y\,e^{x_i})$。とくに $\ch(\det E)=e^{c_1(E)}$。
+\item $X$ を複素多様体とする。$X$ 上の正則ベクトル束の同型類で生成される自由 Abel 群を、正則ベクトル束の短完全列 ${0\to E'\to E\to E''\to0}$ ごとの関係 $[E]=[E']+[E'']$ で割ったものを $K(X)$ とし、積を $[E][F]:=[E\otimes F]$ で定める。これは $[\cO]$ を単位元とする可換環で、$\ch$ は環準同型 ${\ch:K(X)\to H^{\mathrm{ev}}(X)}$ を引き起こす。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) 補題~\ref{B:lem:roots}(c) を $P=\sum_{i\le r}e^{x_i}=\sum_{i\le r'}e^{x_i}+\sum_{r'<i\le r}e^{x_i}$ に使う。
+
+(b) 補題~\ref{B:lem:roots}(c) の証明と同じく ${f:Y\to X}$ を、$f^*$ が単射で $f^*E\cong\bigoplus_iL_i$、$f^*F\cong\bigoplus_jM_j$（滑らかに）となるようにとる。$f^*(E\otimes F)\cong\bigoplus_{i,j}L_i\otimes M_j$ で、$c_1(L_i\otimes M_j)=x_i+y_j$（$y_j=c_1(M_j)$、命題~\ref{A:prop:dual}）。補題~\ref{B:lem:roots}(a) から
+\[
+f^*\ch(E\otimes F)=\sum_{i,j}e^{x_i+y_j}=\Bigl(\sum_ie^{x_i}\Bigr)\Bigl(\sum_je^{y_j}\Bigr)=f^*\bigl(\ch(E)\ch(F)\bigr),
+\]
+$f^*$ の単射性から (b)。
+
+(c) $r=1$ では $x_1=c_1(L)$。$f^*E^*\cong\bigoplus L_i^*$ で $c_1(L_i^*)=-x_i$（命題~\ref{A:prop:dual}）なので $f^*\ch(E^*)=\sum_ie^{-x_i}$ で、その $2k$ 次の部分は $(-1)^k\frac1{k!}\sum_ix_i^k$。残りは定義から。
+
+(d) $f^*E\cong\bigoplus_iL_i$ なら $\Lambda^p(f^*E)\cong\bigoplus_{|I|=p}\bigotimes_{i\in I}L_i$（$I\subset\{1,\dots,r\}$）で、$c_1(\bigotimes_{i\in I}L_i)=\sum_{i\in I}x_i$。よって
+\[
+\sum_py^pf^*\ch(\Lambda^pE)=\sum_py^p\sum_{|I|=p}e^{\sum_{i\in I}x_i}=\prod_{i=1}^r(1+y\,e^{x_i}).
+\]
+$p=r$ の係数が $\ch(\det E)=e^{x_1+\dots+x_r}=e^{c_1(E)}$。
+
+(e) 短完全列に $F$ をテンソルしたものは短完全列なので、積は関係と両立し well-defined である。結合法則・可換性・分配法則は束の同型 $(E\otimes F)\otimes G\cong E\otimes(F\otimes G)$ などから、単位元は $E\otimes\cO\cong E$ から。$\ch$ は (a) により関係を保ち、(b) により積を保ち、$\ch(\cO)=1$。
+\end{proof}
+
+\begin{rem}[有理係数]\label{B:rem:rational}
+$c_k(E)$ は $H^{2k}(X;\Z)$ の元の像として定まる（$c_1$ は基礎3 定理 6.2、一般には\tC。§\ref{A:sec2} の整係数の注意を参照）。$\ch_k$ は $c_j$ の有理係数の多項式なので、$\ch$ の値は $H^{\mathrm{ev}}(X;\Q)$ の像に入り、${\ch:K(X)\to H^{\mathrm{ev}}(X;\Q)}$ と書くこともある。ただし $\ch_k$ 自身は一般に整数類ではない（たとえば $\ch_2(L)=\frac12c_1(L)^2$）。$\Q$ 上では $\ch$ は $K(X)\otimes\Q$ から $H^{\mathrm{ev}}(X;\Q)$ への同型になる（Atiyah--Hirzebruch\tC）が、この巻では使わない。正則束の $K(X)$ は §\ref{C:sec4} で $\chi$ の加法性（命題~\ref{C:prop:chiadd}）とともに使い、§\ref{D:sec7} の Grothendieck--Riemann--Roch では $K$ 群の間の写像が主役になる。
+\end{rem}
+
+\begin{defn}[乗法的な列と Todd 類]\label{B:def:td}
+(1) $Q(x)=1+b_1x+b_2x^2+\cdots$ を実係数の冪級数とする。複素ベクトル束 $E$ に対して
+\[
+K_Q(E):=\prod_{i=1}^rQ(x_i)\in H^{\mathrm{ev}}(X)
+\]
+（定義~\ref{B:def:rootclass}）とおき、$Q$ に属する\emph{乗法的な列}という。その $2k$ 次の部分を $K_{Q,k}(E)$ と書く。
+
+(2) $Q(x)=\dfrac x{1-e^{-x}}$ のとき $K_Q$ を \emph{Todd 類}といい $\Td(E)$ と書く：$\Td(E)=\prod_i\dfrac{x_i}{1-e^{-x_i}}$。複素多様体 $X$ について $\Td(X):=\Td(T^{1,0}X)$。展開は
+\begin{gather}
+\frac x{1-e^{-x}}=1+\frac x2+\frac{x^2}{12}-\frac{x^4}{720}+\cdots,\label{B:eq:tdser}\\
+\Td(E)=1+\frac{c_1}2+\frac{c_1^2+c_2}{12}+\frac{c_1c_2}{24}+\frac{-c_1^4+4c_1^2c_2+3c_2^2+c_1c_3-c_4}{720}+\cdots .\label{B:eq:tdexp}
+\end{gather}
+\end{defn}
+
+\eqref{B:eq:tdser} は $x/(1-e^{-x})=x/(x-\frac{x^2}2+\frac{x^3}6-\frac{x^4}{24}+\frac{x^5}{120}-\cdots)$ を割り算すれば出る（$x^3$ の係数は $0$。実際 $\frac x{1-e^{-x}}-\frac x2=\frac x2\coth\frac x2$ は偶関数）。\eqref{B:eq:tdexp} は $\prod_i(1+\frac{x_i}2+\frac{x_i^2}{12}-\frac{x_i^4}{720})$ の各次数の部分を補題~\ref{B:lem:sym} で $c_k$ に書き直したもので、$2$ 次までは問~\ref{pr:B_tdexp} で確かめる（4 次までを check\_B.py の [1] で検算した）。
+
+\begin{prop}[乗法的な列の性質]\label{B:prop:mult}
+\tP\ $Q$ を定義~\ref{B:def:td} の冪級数とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $K_Q(E\oplus F)=K_Q(E)K_Q(F)$。短完全列 ${0\to E'\to E\to E''\to0}$ なら $K_Q(E)=K_Q(E')K_Q(E'')$。自明束 $\underline\C^k$ では $K_Q=1$、直線束では $K_Q(L)=Q(c_1(L))$。
+\item （Hirzebruch）$k\ge0$ ごとに、重み $k$ の多項式 $K_k(c_1,\dots,c_k)$（$c_j$ の重みは $j$）がただ $1$ つあって、すべての $r$ と $E$ について $K_{Q,k}(E)=K_k(c_1(E),\dots,c_k(E))$（$j>r$ では $c_j=0$）。列 $(K_k)$ は、$c=1+c_1+c_2+\cdots$、$c'=1+c'_1+\cdots$ を不定元とする形式的な恒等式 $K(cc')=K(c)K(c')$（$K=\sum_kK_k$）をみたす。逆に、この恒等式をみたす重み $k$ の多項式の列 $(K_k)$（$K_0=1$）は、$Q(x):=\sum_kK_k(x,0,0,\dots)$ に属する乗法的な列である。
+\item $\Td(L)=\dfrac{c_1(L)}{1-e^{-c_1(L)}}$、$\Td(E)=e^{c_1(E)}\,\Td(E^*)$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) 補題~\ref{B:lem:roots}(c) を $\prod_{i\le r}Q(x_i)=\prod_{i\le r'}Q(x_i)\prod_{i>r'}Q(x_i)$ に使う。自明束は $c=1$（自然性で $1$ 点からの引き戻し）なので Chern 根を $0$ にとれて $\prod Q(0)=1$。直線束は定義から。
+
+(b) $r\ge k$ とする。$\prod_{i=1}^rQ(x_i)$ の $k$ 次の部分は対称なので、補題~\ref{B:lem:sym} により重み $k$ のただ $1$ つの多項式 $K_k^{(r)}(e_1,\dots,e_r)$ で書ける。重み $k$ の多項式は $j>k$ の $e_j$（重み $j>k$）を含まないので、$K_k^{(r)}$ は $e_1,\dots,e_k$ だけの多項式である。$x_r=0$ を代入すると $Q(0)=1$ から左辺は $\prod_{i<r}Q(x_i)$ の $k$ 次の部分、右辺は $K_k^{(r)}(e_1(x'),\dots,e_k(x'))$（$x'=(x_1,\dots,x_{r-1})$、$r-1\ge k$）になるので、一意性から $K_k^{(r)}=K_k^{(r-1)}$。よって $K_k:=K_k^{(r)}$（$r\ge k$）は $r$ によらない。$r<k$ のときは $x_{r+1}=\dots=x_k=0$ を代入すれば、$K_k(e_1,\dots,e_r,0,\dots,0)$ が $\prod_{i\le r}Q(x_i)$ の $k$ 次の部分になる。定義~\ref{B:def:rootclass} から $K_{Q,k}(E)=K_k(c(E))$。恒等式 $K(cc')=K(c)K(c')$ は、$c=\prod_i(1+x_i)$、$c'=\prod_j(1+y_j)$ と書けば $\prod_iQ(x_i)\prod_jQ(y_j)=\prod Q$（全部の変数）にほかならず、十分多くの変数では $e_j(x)$、$e_j(y)$ が代数的に独立（補題~\ref{B:lem:sym}(b)）なので、$c_j,c'_j$ の多項式の恒等式として成り立つ。逆に $(K_k)$ が恒等式をみたせば、$c=(1+x_1)\cdot\prod_{i\ge2}(1+x_i)$ と分けて繰り返し使うと（多項式の恒等式なので代入してよい）$K(c)=\prod_iK(1+x_i)=\prod_iQ(x_i)$。よって $r\ge k$ で $K_k(e_1,\dots,e_k)$ は $\prod_iQ(x_i)$ の $k$ 次の部分に等しく、前半の一意性から $(K_k)$ は $Q$ に属する乗法的な列の多項式と一致する。
+
+(c) 第 $1$ 式は (a)。第 $2$ 式：$\dfrac x{1-e^{-x}}=e^x\dfrac{-x}{1-e^{x}}=e^x\,Q(-x)$。$E^*$ の Chern 根は $-x_i$（命題~\ref{B:prop:chring}(c) の証明）なので、$\prod_iQ(x_i)=e^{\sum x_i}\prod_iQ(-x_i)$ から $\Td(E)=e^{c_1(E)}\Td(E^*)$。
+\end{proof}
+
+(c) の第 $2$ 式は、§\ref{C:sec4} で Serre 双対 $\chi(E)=(-1)^n\chi(E^*\otimes K_X)$ と HRR の右辺が同じ対称性をもつことを確かめるときに使う（命題~\ref{C:prop:chiadd}）。
+
+\begin{ex}[乗法的な列の例]\label{B:ex:multseq}
+(1) $Q(x)=1+x$ なら $K_Q=c$（全 Chern 類）。(2) $Q(x)=x/(1-e^{-x})$ が Todd 類。(3) $Q(x)=e^x$ なら $K_Q(E)=e^{c_1(E)}=\ch(\det E)$。(4) $\ch$ は乗法的な列ではない（和で分かれる）。$\ch$ と $\Td$ の積の積分 $\int_X\ch(E)\Td(X)$ が HRR の右辺である（定理~\ref{C:thm:HRRstate}）。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{切断の零点集合と Poincaré 双対}\label{B:ss:zero}
+%--------------------------------------------------
+基礎1 §5.5 の末尾で予告したとおり、向きづけられた閉部分多様体 $S\subset M$（$\dim S=k$、$\dim M=m$）には、すべての閉形式 $\alpha\in\Om^k(M)$ について
+\[
+\int_S\iota^*\alpha=\int_M\alpha\wedge\eta_S
+\]
+をみたす閉形式 $\eta_S\in\Om^{m-k}(M)$ がある。$M$ がコンパクトなら Poincaré 双対（基礎1 定理 5.24）によりその類はただ $1$ つに決まる。これを $\PD[S]\in H^{m-k}(M)$ と書き、$S$ の \emph{Poincaré 双対}という。この小節の目標は、ベクトル束の横断的な切断の零点集合 $Z$ について $\PD[Z]=c_r(E)$ を示すことである（定理~\ref{B:thm:zero}）。証明では、$c_r(E)$ を $Z$ のすぐ近くに台をもつ閉形式（局所の Thom 形式）で代表し、それを $Z$ の法方向に縮めていく。
+
+\begin{defn}[横断的な切断]\label{B:def:transv}
+$X$ を $m$ 次元の向きづけられた多様体、$E$ を階数 $r$ の複素ベクトル束、$s$ を $E$ の滑らかな切断、$Z:=s^{-1}(0)$ とする。$z\in Z$ で、局所枠 $e_1,\dots,e_r$ により $s=\sum_js^je_j$ と書いて
+\[
+\dd s_z:T_zX\to E_z,\qquad \dd s_z(\xi):=\sum_j(\dd s^j)_z(\xi)\,e_j(z)
+\]
+とおく。別の枠 $e'_k=\sum_jg^j{}_ke_j$ では $s^j=\sum_kg^j{}_ks'^k$、$\dd s^j=\sum_kg^j{}_k\dd s'^k+\sum_k\dd g^j{}_k\,s'^k$ で、$z$ では $s'(z)=0$ なので $\dd s_z$ は枠によらない（基礎2 命題 5.11 の証明と同じ）。すべての $z\in Z$ で $\dd s_z$ が（実線形写像として）全射のとき、$s$ は\emph{横断的}であるという。
+
+$E$ が正則ベクトル束で $s$ が正則切断なら、正則枠で $s^j$ は正則なので $\dd s^j(\xi)=\partial s^j(\xi^{1,0})$（$\xi^{1,0}=\frac12(\xi-iJ\xi)$）であり、${\xi\mapsto\xi^{1,0}}$ は実線形な同型 $T_zX\cong T^{1,0}_zX$ である。よって $s$ が横断的であることは、$\C$ 線形写像 ${\partial s_z:T^{1,0}_zX\to E_z}$ が全射であることと同値である。
+\end{defn}
+
+\begin{lem}[零点集合の局所形]\label{B:lem:zeroset}
+\tP\ 定義~\ref{B:def:transv} の設定で $s$ は横断的とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $Z$ は余次元 $2r$ の閉部分多様体で、$T_zZ=\Ker\dd s_z$。したがって $\dd s_z$ は同型 $N_zZ:=T_zX/T_zZ\cong E_z$ を引き起こす。
+\item $T_zX=T_zZ\oplus N'$（$N'$ は補空間）として、「$T_zZ$ の基底のあとに、$\dd s_z|_{N'}$ で $E_z$ の複素構造の向きの正の基底に写る $N'$ の基底を並べたものが $T_zX$ の正の基底になる」ように $T_zZ$ を向きづける。これは $N'$ のとり方によらず、$Z$ の向きを定める。
+\item 各 $z\in Z$ の近傍 $V$、$V$ 上の局所枠 $e_1,\dots,e_r$、$V$ の座標 $(w,v)=(w^1,\dots,w^{m-2r},v^1,\dots,v^r)$（$w^a$ は実、$v^j$ は複素の座標）で、$V$ が $W\times B_3$（$W\subset\R^{m-2r}$ は開集合、$B_\delta=\{v\in\C^r:|v|<\delta\}$）と同一視され、
+\[
+s=\sum_{j=1}^rv^je_j\quad(V\ \text{上}),\qquad Z\cap V=W\times\{0\}
+\]
+となり、$(w,v)$ は $X$ の正の座標、$w$ は $Z\cap V$ の正の座標であるものがとれる（$v^j=x^j+iy^j$ の実座標は $x^1,y^1,\dots,x^r,y^r$ の順に並べる）。
+\item $E$、$s$ が正則なら、$Z$ は余次元 $r$ の複素部分多様体で、(b) の向きは $Z$ の複素構造の向きと一致する。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+$z\in Z$ の近くで局所枠をとり $s=\sum_js^je_j$ と書く。$\dd s_z$ が全射なので、$2r$ 個の実関数 $\Re s^j$、$\Im s^j$ の微分は $z$ で $1$ 次独立である。$z$ のまわりの座標関数から $m-2r$ 個を選んで（必要なら $1$ 次結合をとって）$w^1,\dots,w^{m-2r}$ とし、$(w,\Re s,\Im s)$ の微分が $z$ で $1$ 次独立になるようにする。逆関数定理（基礎1 定理 1.14）により $(w,s^1,\dots,s^r)$ は $z$ の近傍の座標で、その上で $Z=\{s^1=\dots=s^r=0\}$。
+
+(a) 上の座標で $Z$ は座標部分空間なので部分多様体で、$T_zZ$ は $\partial/\partial w^a$ で張られ、$\dd s_z=\sum_j\dd s^j\,e_j$ の核に等しい（$\dd s_z(\partial_{x^j})=e_j$、$\dd s_z(\partial_{y^j})=ie_j$ なので核の次元は $m-2r$）。
+
+(b) 補空間 $N''$ を取り替えると、$N''$ の元は $n+\varphi(n)$（$n\in N'$、${\varphi:N'\to T_zZ}$ は線形）と書け、$\dd s_z(n+\varphi(n))=\dd s_z(n)$。$N'$ の基底 $n_k$ に対し $N''$ の基底 $n_k+\varphi(n_k)$ は $E_z$ の同じ基底に写り、$(t_a,n_k+\varphi(n_k))$ は $(t_a,n_k)$ から対角成分 $1$ の三角行列で移るので向きは同じである。上の座標では $N'=\langle\partial_{x^j},\partial_{y^j}\rangle$ がとれ、$\dd s_z$ はそれを $E_z$ の複素構造の向きの正の基底 $(e_1,ie_1,\dots,e_r,ie_r)$ に写す。よって「$(w,s)$ が $X$ の正の座標であることと、$w$ が $Z$ の正の座標であることは同値」となり、(b) の向きは $Z\cap V$ 上で連続、すなわち $Z$ の向きである。
+
+(c) 上の座標で、$w$ が $Z$ の負の座標なら $w^1$ を $-w^1$ に替える。すると (b) により $(w,s)$ は $X$ の正の座標になる。座標の像が $W'\times B_{\delta}$ を含むように小さくとり、$v^j:=3s^j/\delta$、$e'_j:=(\delta/3)e_j$ とおけば $s=\sum_jv^je'_j$ で、$V:=W'\times B_3$（$v$ の座標で）とすればよい。複素座標の正の向きは定数倍で変わらない。
+
+(d) 正則枠と正則座標で $s^j$ は正則関数で、$\partial s_z$ が全射なので、正則な陰関数定理（基礎2 命題 3.7）により $z$ の近くに正則座標 $(w^1,\dots,w^{n-r},s^1,\dots,s^r)$（$w^a$ は複素）がとれ、$Z=\{s=0\}$ は複素部分多様体。$X$ の複素構造の向きは、各複素座標の実部・虚部の組を並べた向きで、組の並べ替えは偶数次の置換なので、$(w,s)$ の順に並べたものが正である。よって (b) の規則で $w$ の複素構造の向きが正になり、(b) の向きと複素構造の向きは一致する。
+\end{proof}
+
+次の補題は、ある切断を殺す接続では最高次の Chern 形式が消えることをいう。
+
+\begin{lem}\label{B:lem:detzero}
+\tP\ 開集合 $U$ 上の複素ベクトル束 $E$（階数 $r$）の接続 $\nabla$ と、$U$ 上どこでも $0$ でない切断 $\sigma$ が $\nabla\sigma=0$ をみたすとする。このとき $U$ 上で（形式として）$c_r(E,\nabla)=0$。
+\end{lem}
+
+\begin{proof}
+曲率は $F=\dd_\nabla\circ\nabla$（基礎1 定義 8.12）なので $F\sigma=\dd_\nabla(\nabla\sigma)=0$。局所枠で $F=(F^j{}_k)$（$2$ 形式を成分とする行列）、$\sigma=\sum_k\sigma^ke_k$ と書くと $\sum_kF^j{}_k\sigma^k=0$。偶数次の形式は互いに可換で、可換環の元を成分とする行列について余因子行列の恒等式 $\adj(F)\,F=\det(F)\,I$ が成り立つ（成分の多項式の恒等式）。よって各 $k$ で $\det(F)\,\sigma^k=\sum_l\adj(F)^k{}_l\sum_jF^l{}_j\sigma^j=0$。$\sigma(x)\ne0$ なので、ある $k$ で $\sigma^k$ は $x$ の近くで $0$ にならない関数で、そこで $\det F=0$。$c_r(E,\nabla)$ は $\det(I+\frac i{2\pi}F)$ の最高次の部分 $(\frac i{2\pi})^r\det F$ なので $0$ である。
+\end{proof}
+
+次が局所の計算である。$\C^r$ の自明束 $\underline\C^r$（標準の枠 $e_1,\dots,e_r$）と、その切断 $\sigma(v)=\sum_jv^je_j$（「$v$ 自身」）を考える。$t:=|v|^2=\sum_jv^j\bar v^j$ とし、${f:[0,\infty)\to[0,1]}$ を滑らかな関数で $t$ の小さいところで $f=0$、$t\ge1$ で $f=1$ となるものとする。
+
+\begin{lem}[模型の計算]\label{B:lem:model}
+\tP\ $B_0:=-\dfrac{\dd v\;v^*}{|v|^2}$、すなわち $(B_0)^j{}_k=-\dfrac{\bar v^k\,\dd v^j}{t}$（$v\ne0$）とし、$\nabla^f:=\dd+f(t)B_0$ とおく（$f(t)$ は原点の近くで $0$ なので $\nabla^f$ は $\C^r$ 全体の接続）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\nabla^f\sigma=(1-f(t))\,\dd v$。とくに $t\ge1$ で $\nabla^f\sigma=0$。
+\item $\dd V:=\dd x^1\wedge\dd y^1\wedge\dots\wedge\dd x^r\wedge\dd y^r$（$\C^r$ の複素構造の向きの体積形式）として
+\[
+c_r(\underline\C^r,\nabla^f)=\frac{r!}{\pi^r}\,\frac{f(t)^{r-1}f'(t)}{t^{r-1}}\,\dd V .
+\]
+とくに $c_r(\nabla^f)$ は $\{t\le1\}$ に台をもつ。
+\item $\displaystyle\int_{\C^r}c_r(\underline\C^r,\nabla^f)=1$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) $\nabla^f\sigma=\dd v+fB_0v=\dd v-f\,\dd v\,\frac{v^*v}{t}=(1-f)\,\dd v$。
+
+(b) $\varphi_k:=-f\bar v^k/t$ とおくと、接続の行列は $A^j{}_k=\dd v^j\,\varphi_k$（関数 $\varphi_k$ は $1$ 形式 $\dd v^j$ と可換）である。$\partial t:=\sum_k\bar v^k\dd v^k$、$\bar\partial t:=\sum_kv^k\dd\bar v^k$、$\dd t=\partial t+\bar\partial t$ と書くと
+\[
+\dd A^j{}_k=-\dd v^j\wedge\dd\varphi_k,\qquad
+(A\wedge A)^j{}_k=\sum_l\dd v^j\varphi_l\wedge\dd v^l\varphi_k=\dd v^j\wedge\Bigl(-\frac f t\,\partial t\Bigr)\varphi_k .
+\]
+よって曲率 $F=\dd A+A\wedge A$ は $F^j{}_k=\dd v^j\wedge\beta_k$、
+\[
+\beta_k:=-\dd\varphi_k+\frac{f^2}{t^2}\bar v^k\,\partial t
+=\frac{f'}t\bar v^k\,\dd t+\frac ft\,\dd\bar v^k-\frac f{t^2}\bar v^k\,\dd t+\frac{f^2}{t^2}\bar v^k\,\partial t
+\]
+の形である（$f=f(t)$、$f'=f'(t)$）。$2$ 形式は互いに可換なので、置換 $\pi$ について
+\begin{align*}
+\prod_{j=1}^r\bigl(\dd v^j\wedge\beta_{\pi(j)}\bigr)&=(-1)^{\frac{r(r-1)}2}\,\dd v^1\wedge\dots\wedge\dd v^r\wedge\beta_{\pi(1)}\wedge\dots\wedge\beta_{\pi(r)}\\
+&=(-1)^{\frac{r(r-1)}2}\sgn(\pi)\,\dd v^1\wedge\dots\wedge\dd v^r\wedge\beta_1\wedge\dots\wedge\beta_r
+\end{align*}
+（$\beta_{\pi(j)}$ を左の $\dd v^{j+1},\dots,\dd v^r$ を越えて右へ運ぶと $\sum_j(r-j)=\frac{r(r-1)}2$ 回の入れ替え、$1$ 形式 $\beta$ の並べ替えで $\sgn\pi$）。よって
+\[
+\det F=\sum_\pi\sgn(\pi)\prod_j\dd v^j\wedge\beta_{\pi(j)}=(-1)^{\frac{r(r-1)}2}\,r!\;\dd v^1\wedge\dots\wedge\dd v^r\wedge\beta_1\wedge\dots\wedge\beta_r .
+\]
+$\dd v^1\wedge\dots\wedge\dd v^r$ を掛けると $\beta_k$ の $\dd v$ の成分は消えるので、$\partial t\equiv0$、$\dd t\equiv\bar\partial t$ として
+\[
+\beta_k\equiv\frac ft\,\dd\bar v^k+g\,\bar v^k\,\bar\partial t,\qquad g:=\frac{f'}t-\frac f{t^2}.
+\]
+$\beta_1\wedge\dots\wedge\beta_r$ を展開すると、$\bar v^k\bar\partial t$ を $2$ つ以上含む項は $\bar\partial t\wedge\bar\partial t=0$ で消え、$k$ 番目だけが $\bar v^k\bar\partial t$ の項では $\bar\partial t=\sum_lv^l\dd\bar v^l$ のうち $l=k$ だけが残るので
+\[
+\beta_1\wedge\dots\wedge\beta_r\equiv\Bigl(\frac ft\Bigr)^r\dd\bar v^1\wedge\dots\wedge\dd\bar v^r+\Bigl(\frac ft\Bigr)^{r-1}g\sum_k\bar v^kv^k\,\dd\bar v^1\wedge\dots\wedge\dd\bar v^r
+=\frac{f^{r-1}f'}{t^{r-1}}\,\dd\bar v^1\wedge\dots\wedge\dd\bar v^r
+\]
+（$\sum_k\bar v^kv^k=t$）。さらに $\dd v^1\wedge\dots\wedge\dd v^r\wedge\dd\bar v^1\wedge\dots\wedge\dd\bar v^r=(-1)^{\frac{r(r-1)}2}\prod_j(\dd v^j\wedge\dd\bar v^j)$、$\dd v^j\wedge\dd\bar v^j=-2i\,\dd x^j\wedge\dd y^j$ なので
+\[
+\det F=r!\,\frac{f^{r-1}f'}{t^{r-1}}\,(-2i)^r\,\dd V,\qquad
+c_r(\nabla^f)=\Bigl(\frac i{2\pi}\Bigr)^r\det F=\frac{r!}{\pi^r}\,\frac{f^{r-1}f'}{t^{r-1}}\,\dd V .
+\]
+$f'$ は $t\ge1$ と原点の近くで $0$ である。
+
+(c) 極座標で、$S^{2r-1}$ の面積 $2\pi^r/(r-1)!$ と $\rho^{2r-1}\dd\rho=\frac12t^{r-1}\dd t$（$t=\rho^2$）から、$t$ だけの関数 $\psi$ について $\int_{\C^r}\psi(t)\,\dd V=\frac{\pi^r}{(r-1)!}\int_0^\infty\psi(t)\,t^{r-1}\dd t$。よって
+\[
+\int_{\C^r}c_r(\nabla^f)=\frac{r!}{\pi^r}\cdot\frac{\pi^r}{(r-1)!}\int_0^1f^{r-1}f'\,\dd t=r\Bigl[\frac{f^r}r\Bigr]_0^1=1 .
+\]
+（(b) の式は check\_B.py の [6] で $r=1,2,3$ について記号計算で確かめた。）
+\end{proof}
+
+$r=1$ では $c_1(\nabla^f)=\frac1\pi f'(t)\,\dd x\wedge\dd y\ge0$ で、これは基礎1 命題 10.9（直線束の切断の零点の指数の和）の、指数 $+1$ の零点のまわりの局所版である。
+
+\begin{thm}[零点集合の Poincaré 双対]\label{B:thm:zero}
+\tP\ $X$ をコンパクトな向きづけられた $m$ 次元多様体（境界なし）、$E$ を階数 $r$ の複素ベクトル束、$s$ を横断的な切断とし、$Z=s^{-1}(0)$ を補題~\ref{B:lem:zeroset}(b) で向きづける。$c_r(E)$ を基礎1 定義 10.1 の類（$E$ が正則なら定理~\ref{A:thm:cw} により §\ref{A:sec2} の類）とすると、すべての閉形式 $\alpha\in\Om^{m-2r}(X)$ について
+\[
+\int_Z\iota^*\alpha=\int_Xc_r(E)\wedge\alpha ,
+\]
+すなわち $c_r(E)=\PD[Z]$（$Z=\emptyset$ なら $c_r(E)=0$）。とくに、正則ベクトル束 $E$ の正則切断 $s$ で $\partial s$ が $Z$ に沿って全射なものについて、$Z$ は余次元 $r$ の複素部分多様体で、複素構造の向きで $c_r(E)=\PD[Z]$。
+\end{thm}
+
+\begin{proof}
+\emph{第 1 段：$Z$ の近くに台をもつ代表元。}$E$ に Hermite 計量 $h$ と接続 $\nabla$ をとる。$X\setminus Z$ 上で $B\in\Om^1(X\setminus Z;\End E)$ を
+\[
+B(\varphi):=-\frac{h(\varphi,s)}{|s|_h^2}\,\nabla s
+\]
+で定めると、$\nabla^1:=\nabla+B$ は $\nabla^1s=\nabla s-\frac{h(s,s)}{|s|^2_h}\nabla s=0$ をみたす。滑らかな関数 ${\rho:\R\to[0,1]}$ を $t\le\frac14$ で $1$、$t\ge1$ で $0$ となるようにとり、$\varepsilon>0$ について $g_\varepsilon:=1-\rho(|s|_h^2/\varepsilon^2)$ とおく。$g_\varepsilon$ は $\{|s|_h<\varepsilon/2\}$（$Z$ の近傍）で $0$ なので、$g_\varepsilon B$ は $0$ で延ばして $X$ 全体の滑らかな $\End E$ 値 $1$ 形式になり、$\nabla^\varepsilon:=\nabla+g_\varepsilon B$ は $X$ の接続である。$\Phi_\varepsilon:=c_r(E,\nabla^\varepsilon)$ とおく。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\Phi_\varepsilon$ は閉で、その類は $c_r(E)$（基礎1 定理 10.2(iii)。接続によらない）。よって閉形式 $\alpha$ について $\int_X\Phi_\varepsilon\wedge\alpha$ は $\varepsilon$ によらず $\int_Xc_r(E)\wedge\alpha$ に等しい（差は完全形式 $\dd(T\wedge\alpha)$ の積分で、Stokes により $0$）。
+\item $\{|s|_h>\varepsilon\}$ では $\nabla^\varepsilon=\nabla^1$、$\nabla^1s=0$、$s\ne0$ なので、補題~\ref{B:lem:detzero} により $\Phi_\varepsilon=0$。すなわち $\supp\Phi_\varepsilon\subset\{|s|_h\le\varepsilon\}$。
+\end{itemize}
+
+\emph{第 2 段：1 の分割で局所化する。}$Z$ はコンパクトなので、補題~\ref{B:lem:zeroset}(c) の近傍 $V_1,\dots,V_N$ で覆える。$V_0:=X\setminus Z$ とし、$\{V_i\}_{i=0}^N$ に従属する 1 の分割 $\{\chi_i\}$ をとる。$\supp\chi_0$ はコンパクトで $Z$ と交わらないので、そこで $|s|_h$ は正の最小値をもち、$\varepsilon$ が小さければ $\Phi_\varepsilon\wedge\chi_0\alpha=0$。したがって、各 $i\ge1$ について
+\begin{equation}\label{B:eq:zerolimit}
+\lim_{\varepsilon\to0}\int_X\Phi_\varepsilon\wedge\chi_i\alpha=\int_Z\iota^*(\chi_i\alpha)
+\end{equation}
+を示せば、$Z$ 上で $\sum_{i\ge1}\chi_i=1$ なので
+\[
+\int_Xc_r(E)\wedge\alpha=\lim_{\varepsilon\to0}\sum_{i\ge1}\int_X\Phi_\varepsilon\wedge\chi_i\alpha=\sum_{i\ge1}\int_Z\iota^*(\chi_i\alpha)=\int_Z\iota^*\alpha
+\]
+となって定理が従う。
+
+\emph{第 3 段：法方向に拡大する。}$i$ を固定し、$\chi=\chi_i$、$V=V_i\cong W\times B_3$ とする。補題~\ref{B:lem:zeroset}(c) の枠で $\nabla=\dd+A$、$h(\varphi,\psi)=\psi^*H\varphi$（$H=H(w,v)$ は正定値 Hermite 行列値関数）と書くと、$\nabla s=\dd v+Av$、$|s|_h^2=v^*Hv$ で
+\[
+B=-\frac{(\dd v+Av)\,v^*H}{v^*Hv} .
+\]
+$\supp\chi$ の $W$ への射影を含むコンパクト集合 $K\subset W$ をとり、$\lambda>0$ を $K\times\overline{B_2}$ 上で $H\ge\lambda I$ となるようにとって $R:=1/\sqrt\lambda$ とおく。$\supp\chi\cap\{|v|\ge2\}$ はコンパクトで $Z$ と交わらないので、そこで $|s|_h$ は正の最小値をもつ。そこで $\varepsilon_0\le\min(1,1/R)$ を、$0<\varepsilon\le\varepsilon_0$ ならそこで $|s|_h>\varepsilon$ となるようにとる。すると $\supp(\Phi_\varepsilon\wedge\chi\alpha)\subset\{|s|_h\le\varepsilon\}\cap(K\times\overline{B_2})\subset K\times\overline{B_{\varepsilon R}}$（$v^*Hv\ge\lambda|v|^2$）。拡大写像
+\[
+S_\varepsilon:K\times B_{2R}\to V,\qquad S_\varepsilon(w,u)=(w,\varepsilon u)
+\]
+（$\varepsilon>0$ では向きを保つ微分同相写像の制限）で引き戻すと、${\dd v\mapsto\varepsilon\,\dd u}$、${v\mapsto\varepsilon u}$ で $\varepsilon$ が約分され、
+\begin{gather*}
+S_\varepsilon^*(g_\varepsilon B)=\tilde g_\varepsilon\tilde B_\varepsilon,\qquad
+\tilde B_\varepsilon:=-\frac{(\dd u+(S_\varepsilon^*A)u)\,u^*H_\varepsilon}{u^*H_\varepsilon u},\\
+\tilde g_\varepsilon:=1-\rho(u^*H_\varepsilon u),\qquad H_\varepsilon(w,u):=H(w,\varepsilon u).
+\end{gather*}
+ここで $A=\sum_aA_a\,\dd w^a+\sum_j(A_j\,\dd v^j+A_{\bar j}\,\dd\bar v^j)$ と書くと
+\[
+S_\varepsilon^*A=\sum_aA_a(w,\varepsilon u)\,\dd w^a+\varepsilon\sum_j\bigl(A_j(w,\varepsilon u)\,\dd u^j+A_{\bar j}(w,\varepsilon u)\,\dd\bar u^j\bigr)
+\]
+で、右辺は $\varepsilon=0$ を含めて $(\varepsilon,w,u)\in[0,\varepsilon_0]\times K\times B_{2R}$ について滑らかである。$\tilde g_\varepsilon\tilde B_\varepsilon$ も、$u^*H_\varepsilon u<\frac14$ では $\tilde g_\varepsilon=0$ なので同様に滑らかである。そこで $\varepsilon\in[0,\varepsilon_0]$ について $\tilde A_\varepsilon:=S_\varepsilon^*A+\tilde g_\varepsilon\tilde B_\varepsilon$、$\tilde\Phi_\varepsilon:=\det\bigl(\frac i{2\pi}(\dd\tilde A_\varepsilon+\tilde A_\varepsilon\wedge\tilde A_\varepsilon)\bigr)$ とおくと、$\varepsilon>0$ では $\tilde\Phi_\varepsilon=S_\varepsilon^*\Phi_\varepsilon$（引き戻しは $\dd$ と $\wedge$ と可換）で、係数は $(\varepsilon,w,u)$ について連続である。台は $\{u^*H_\varepsilon u\le1\}\subset K\times\overline{B_R}$ に入る。よって
+\[
+\int_X\Phi_\varepsilon\wedge\chi\alpha=\int_{K\times B_{2R}}\tilde\Phi_\varepsilon\wedge S_\varepsilon^*(\chi\alpha)\ \xrightarrow[\varepsilon\to0]{}\ \int_{K\times B_{2R}}\tilde\Phi_0\wedge S_0^*(\chi\alpha)
+\]
+（コンパクト集合上の連続な被積分関数の極限）。$S_0(w,u)=(w,0)$ なので $S_0^*(\chi\alpha)=p^*\gamma$、$\gamma:=\iota^*(\chi\alpha)$（$p(w,u)=w$、$\gamma$ は $W$ の最高次の形式）。$p^*\gamma$ はすでに $\dd w$ について最高次なので、$\tilde\Phi_0$ のうち $\dd u,\dd\bar u$ だけからなる成分しか寄与せず、Fubini により
+\[
+\int_{K\times B_{2R}}\tilde\Phi_0\wedge p^*\gamma=\int_K\gamma(w)\int_{B_{2R}}j_w^*\tilde\Phi_0,\qquad j_w(u):=(w,u)
+\]
+（$(w,u)$ は正の座標、$\tilde\Phi_0$ は偶数次なので符号は出ない）。
+
+\emph{第 4 段：各ファイバーの積分は 1。}$w$ を固定する。$j_w^*(S_0^*A)=0$（$\dd w$ だけを含む）なので、$j_w^*\tilde\Phi_0$ は $\C^r$ の自明束の接続 $\dd+\tilde g_0\tilde B_0$、
+\[
+\tilde B_0=-\frac{\dd u\;u^*H_0}{u^*H_0u},\qquad\tilde g_0=1-\rho(u^*H_0u),\qquad H_0:=H(w,0)\ (\text{定数行列})
+\]
+の $c_r$ 形式である。$H_0=P^*P$（$P\in\GL(r,\C)$）と書き、$u':=Pu$、枠を $e'=eP^{-1}$ に替える（成分は $\varphi'=P\varphi$）。定数の枠の取り替えで接続の行列は $P(\cdot)P^{-1}$ に変わり、
+\[
+P\tilde B_0P^{-1}=-\frac{\dd u'\,(Pu)^*}{|u'|^2}=-\frac{\dd u'\,u'^*}{|u'|^2},\qquad\tilde g_0=1-\rho(|u'|^2)=:f(|u'|^2) .
+\]
+$f$ は補題~\ref{B:lem:model} の条件をみたし、$c_r$ 形式は枠によらない。${u\mapsto u'}$ は $\C$ 線形なので向きを保つ。よって補題~\ref{B:lem:model}(c) から $\int_{B_{2R}}j_w^*\tilde\Phi_0=\int_{\C^r}c_r(\nabla^f)=1$（台は $B_R$ に入る）。したがって極限は $\int_K\gamma=\int_{Z\cap V}\iota^*(\chi\alpha)$（$w$ は $Z$ の正の座標）で、\eqref{B:eq:zerolimit} が示された。
+
+最後の主張は補題~\ref{B:lem:zeroset}(d) から。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+\draw[thick] (-0.2,-1.6) rectangle (8.2,1.9);
+\node at (0.15,1.55) {$X$};
+\fill[orange!18] plot[smooth] coordinates {(0.4,-0.55) (2,0.05) (4,-0.35) (6,0.35) (7.6,0.05)} -- plot[smooth] coordinates {(7.6,0.85) (6,1.15) (4,0.45) (2,0.85) (0.4,0.25)} -- cycle;
+\draw[very thick,blue!60!black] plot[smooth] coordinates {(0.4,-0.15) (2,0.45) (4,0.05) (6,0.75) (7.6,0.45)};
+\node[blue!60!black] at (0.75,-0.55) {$Z$};
+\draw[red!70!black,thick] (2.9,-0.45) -- (3.25,0.95);
+\fill[red!70!black] (3.07,0.25) circle (1.6pt);
+\node[red!70!black,align=left,font=\small] at (3.6,-1.15) {法方向の円板：$\int\Phi_\varepsilon=1$};
+\node[orange!60!black,font=\small] at (6.3,1.55) {$\{|s|_h\le\varepsilon\}\supset\supp\Phi_\varepsilon$};
+\end{tikzpicture}
+\caption{定理~\ref{B:thm:zero} の証明。$c_r(E)$ の代表元 $\Phi_\varepsilon$ は $Z$ の $\varepsilon$ 近傍（橙）に台をもち、法方向の円板（赤）の上の積分が $1$ になる（局所の Thom 形式）。${\varepsilon\to0}$ で ${\int_X\Phi_\varepsilon\wedge\alpha\to\int_Z\alpha}$。}
+\label{B:fig:zero}
+\end{figure}
+
+\begin{rem}[証明の構造]\label{B:rem:thom}
+(1) $\Phi_\varepsilon$ は「$Z$ の近傍に台をもち、法方向の各円板での積分が $1$ の閉形式」で、これを\emph{局所の Thom 形式}と呼ぶ。法束の全空間の上の Thom 形式と Thom 同型（Bott--Tu 第I章 §6\tQ）を使えば、管状近傍の存在を仮定して同じ結論が出る。ここでは管状近傍を使わず、$s$ 自身を法方向の座標に使い（補題~\ref{B:lem:zeroset}(c)）、拡大 $S_\varepsilon$ の極限で済ませた。
+
+(2) $s$ が横断的でも正則でなければ、$Z$ の向きは補題~\ref{B:lem:zeroset}(b) で\emph{誘導される}ものであり、たとえば $m=2r$（$Z$ が有限集合）では各点 $z$ の符号は ${\dd s_z:T_zX\to E_z}$ が向きを保つか否かで $\pm1$ になる。このとき定理は $\int_Xc_r(E)=\sum_{z\in Z}\pm1$ で、$r=1$、$m=2$ が基礎1 命題 10.9 である。正則な切断では符号はすべて $+1$（補題~\ref{B:lem:zeroset}(d)）。
+\end{rem}
+
+\begin{cor}[因子と直和の場合]\label{B:cor:divisor}
+\tP\ $X$ をコンパクト複素多様体とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $L$ を正則直線束、$s\in H^0(X,L)$ を $0$ でない切断で、$D=\{s=0\}$ が滑らかな超曲面、$s$ が $D$ に沿って $1$ 位で消える（局所的に $s=fe$、$D$ 上で $\dd f\ne0$）とする。このとき $c_1(L)=\PD[D]$。とくに滑らかな超曲面 $D$ について $c_1(\cO(D))=\PD[D]$（$\cO(D)$ の標準的な切断 $s_D$ に使う）。
+\item $X$ がコンパクト Riemann 面、$D=\sum_pn_pp$ が因子なら $\int_Xc_1(\cO(D))=\deg D$。これは基礎3 命題 6.16 の別証明である。
+\item 正則ベクトル束 $E_1,\dots,E_k$（階数 $r_1,\dots,r_k$）の正則切断 $s_i$ をまとめた $s=(s_1,\dots,s_k)$ が $E_1\oplus\dots\oplus E_k$ の横断的な切断なら、$Z=\bigcap_i\{s_i=0\}$ について $\PD[Z]=c_{r_1}(E_1)\cdots c_{r_k}(E_k)$。
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+(a) 定理~\ref{B:thm:zero} で $r=1$。$1$ 位で消えることは横断性（定義~\ref{B:def:transv}）にほかならない。$\cO(D)$ の切断 $s_D$ は局所定義関数 $f_\alpha$ の族で（基礎3 §6、三種の神器1 定義 3.4）、$D$ が滑らかなら $f_\alpha$ を $D$ 上で $\dd f_\alpha\ne0$ となるようにとれる。
+
+(b) $p$ を $1$ 点とすると、$\cO(p)$ の切断 $s_p$ は $p$ でだけ $1$ 位で消えるので、(a) と $\int_{\{p\}}1=1$（複素構造の向きで点は正）から $\int_Xc_1(\cO(p))=1$。$\cO(D)\cong\bigotimes_p\cO(p)^{\otimes n_p}$ と $c_1$ の加法性（命題~\ref{A:prop:dual}）から $\int_Xc_1(\cO(D))=\sum_pn_p$。
+
+(c) 定理~\ref{B:thm:zero} と Whitney 和公式 $c_{r_1+\dots+r_k}(E_1\oplus\dots\oplus E_k)=\prod_ic_{r_i}(E_i)$（最高次の部分）。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{射影空間の特性類と Todd 類の特徴づけ}\label{B:ss:cpn}
+%--------------------------------------------------
+$\CP^n$ では $h:=c_1(\cO(1))\in H^2(\CP^n)$ とおく。$\cO(k)$ は $k\ge0$ で $\cO(1)^{\otimes k}$、$k<0$ でその双対なので $c_1(\cO(k))=kh$（命題~\ref{A:prop:dual}）。斉次座標 $z_0,\dots,z_n$ は $\cO(1)$ の正則切断で（基礎2 §5.5）、$z_i\ne0$ となる開集合 $U_i$ 上では $z_i$ が $\cO(1)$ の枠、$z_j=(z_j/z_i)\,z_i$ で、成分 $z_j/z_i$ は $U_i$ の非斉次座標である。
+
+\begin{prop}[$\CP^n$ の特性類]\label{B:prop:cpn}
+\tP
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $0\le k\le n$ について、線形部分空間 $\Lambda_k:=\{z_{n-k+1}=\dots=z_n=0\}\cong\CP^{n-k}$ の Poincaré 双対は $h^k$。とくに $\int_{\CP^n}h^n=1$ で、$H^\bullet(\CP^n)=\R[h]/(h^{n+1})$（$H^{2k}(\CP^n)=\R h^k$、$0\le k\le n$）。
+\item $c(T\CP^n)=(1+h)^{n+1}$、すなわち $c_k(\CP^n)=\binom{n+1}kh^k$。$c_1(\CP^n)=(n+1)h$、$\int_{\CP^n}c_n(\CP^n)=n+1$。
+\item $\ch(\cO(k))=e^{kh}$、$\ch(T\CP^n)=(n+1)e^h-1$。
+\item $\Td(\CP^n)=\Bigl(\dfrac h{1-e^{-h}}\Bigr)^{n+1}$ で、$\displaystyle\int_{\CP^n}\Td(\CP^n)=1$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) $s:=(z_{n-k+1},\dots,z_n)$ は $\cO(1)^{\oplus k}$ の正則切断で、零点集合は $\Lambda_k$。$\Lambda_k$ の点では $z_i\ne0$ となる $i\le n-k$ があり、$U_i$ 上の枠 $z_i$ で $s$ の成分は非斉次座標 $z_j/z_i$（$j>n-k$）なので、$\partial s$ は全射、すなわち $s$ は横断的である。系~\ref{B:cor:divisor}(c) と $c_1(\cO(1))=h$ から $\PD[\Lambda_k]=h^k$。$k=n$ では $\Lambda_n=\{[1:0:\dots:0]\}$ は $1$ 点（向きは正）なので $\int_{\CP^n}h^n=\int_{\Lambda_n}1=1$。基礎1 例 5.31（三種の神器2 例 4.10(1)）により $b_{2k}(\CP^n)=1$（$0\le k\le n$）、奇数次は $0$ で、$\int h^k\wedge h^{n-k}=1$ から $h^k\ne0$。よって $H^{2k}=\R h^k$。$h^{n+1}\in H^{2n+2}=0$。
+
+(b) Euler 列 ${0\to\cO\to\cO(1)^{\oplus(n+1)}\to T\CP^n\to0}$（基礎2 命題 5.10）と Whitney 和公式から $c(T\CP^n)=c(\cO(1))^{n+1}/c(\cO)=(1+h)^{n+1}$。$\int c_n=(n+1)\int h^n=n+1$。（$c_1=(n+1)h$ は $K_{\CP^n}\cong\cO(-n-1)$（基礎2 命題 5.8）と $c_1(T)=c_1(\det T)=-c_1(K)$ に整合する。）
+
+(c) 命題~\ref{B:prop:chring}(a)(c) と Euler 列から $\ch(T\CP^n)=(n+1)\ch(\cO(1))-\ch(\cO)=(n+1)e^h-1$。
+
+(d) 命題~\ref{B:prop:mult}(a) と Euler 列から $\Td(\cO(1))^{n+1}=\Td(\cO)\Td(T\CP^n)$、すなわち $\Td(\CP^n)=Q(h)^{n+1}$（$Q(x)=x/(1-e^{-x})$）。(a) により $\int_{\CP^n}Q(h)^{n+1}$ は $Q(x)^{n+1}$ の $x^n$ の係数で、これは下の補題~\ref{B:lem:res} により
+\[
+\Res_{x=0}\frac{\dd x}{(1-e^{-x})^{n+1}}=\Res_{u=0}\frac{\dd u}{(1-u)\,u^{n+1}}=\bigl[u^n\bigr]\frac1{1-u}=1
+\]
+（$u=1-e^{-x}=x-\frac{x^2}2+\cdots$、$\dd x=\dd u/(1-u)$）。
+\end{proof}
+
+ここで使った形式的な留数の変数変換を確かめておく。有限個の負冪をもつ Laurent 級数 $\varphi(x)$ について、$\Res_x\varphi(x)\,\dd x$ を $x^{-1}$ の係数とする。$[x^n]\psi(x)$ は冪級数 $\psi$ の $x^n$ の係数を表す。§\ref{C:sec4} の $\chi(\CP^n,\cO(k))$ の計算（命題~\ref{C:prop:HRRcpn}）も同じ計算である。
+
+\begin{lem}[形式的な留数の変数変換]\label{B:lem:res}
+\tP\ $x(u)=a_1u+a_2u^2+\cdots$（$a_1\ne0$）を冪級数とすると、有限個の負冪をもつ Laurent 級数 $\varphi$ について
+\[
+\Res_x\varphi(x)\,\dd x=\Res_u\varphi(x(u))\,x'(u)\,\dd u .
+\]
+\end{lem}
+
+\begin{proof}
+両辺は $\varphi$ について線形である（$x(u)^{-1}=a_1^{-1}u^{-1}(1+\cdots)^{-1}$ も有限個の負冪の Laurent 級数）。$\varphi=x^k$（$k\ne-1$）なら $x(u)^kx'(u)=\frac{\dd}{\dd u}\frac{x(u)^{k+1}}{k+1}$ は Laurent 級数の微分なので $u^{-1}$ の項がなく、両辺とも $0$。$\varphi=x^{-1}$ なら $x(u)=a_1u\,(1+\eta(u))$（$\eta$ は定数項のない冪級数）として
+\[
+\frac{x'(u)}{x(u)}=\frac1u+\frac{\dd}{\dd u}\log\bigl(1+\eta(u)\bigr)
+\]
+（$\log(1+\eta)=\eta-\eta^2/2+\cdots$ は冪級数）なので両辺とも $1$。$\varphi$ の冪級数の部分 $\varphi_+$ については $\varphi_+(x(u))x'(u)$ が冪級数なので両辺とも $0$ である。
+\end{proof}
+
+\begin{prop}[Todd 類の特徴づけ]\label{B:prop:toddchar}
+\tP\ $Q(x)=1+b_1x+b_2x^2+\cdots$ を実係数の冪級数とする。次は同値である。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item すべての $n\ge1$ で $\displaystyle\int_{\CP^n}K_Q(T\CP^n)=1$。
+\item すべての $n\ge1$ で $[x^n]\,Q(x)^{n+1}=1$。
+\item $Q(x)=\dfrac x{1-e^{-x}}$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(i)$\iff$(ii)：命題~\ref{B:prop:cpn}(d) の証明と同じく $K_Q(T\CP^n)=Q(h)^{n+1}$ で、その積分は $[x^n]Q(x)^{n+1}$。
+
+(iii)$\Rightarrow$(ii)：命題~\ref{B:prop:cpn}(d) の計算。
+
+(ii)$\Rightarrow$(iii)：$(1+b_1x+\dots+b_nx^n+\cdots)^{n+1}$ の $x^n$ の係数のうち $b_n$ を含む項は、$n+1$ 個の因子の $1$ つから $b_nx^n$、残りから $1$ を選ぶものだけなので
+\[
+[x^n]\,Q(x)^{n+1}=(n+1)\,b_n+P_n(b_1,\dots,b_{n-1})
+\]
+（$P_n$ は多項式）。よって条件 (ii) は $b_1,b_2,\dots$ を順に一意に決める。$x/(1-e^{-x})$ は (ii) をみたすので、$Q$ はそれに等しい。
+\end{proof}
+
+\begin{rem}[なぜ Todd 類か]\label{B:rem:whytodd}
+§\ref{C:sec4} で示すように $\chi(\CP^n,\cO)=1$（定理~\ref{C:thm:cpncoh}）である。HRR が $\cO_X$ について「$\chi(X,\cO_X)=\int_XK_Q(TX)$」の形で成り立つような乗法的な列 $K_Q$ があるとすれば、$\CP^n$ を代入して (i) が要るので、命題~\ref{B:prop:toddchar} により $Q$ は Todd の冪級数しかない。これが Hirzebruch が Todd 類にたどり着いた筋道で、§\ref{A:sec1} の「$\CP^1$ で $1+h/2$」はその $n=1$ の場合（$b_1=\frac12$）である。同じ論法で、$\int_{\CP^{2k}}\Lcl=1$（符号数 $1$）から $\Lcl$ 類の冪級数が決まる（問~\ref{pr:B_hirz}）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{実ベクトル束：Pontryagin 類、$\Lcl$ 類、$\Ahat$ 類}\label{B:ss:pont}
+%--------------------------------------------------
+基礎1 §10.7 で予告した Pontryagin 類を、複素化の Chern 類として定める。実ベクトル束 $V$ の複素化を $V_\C:=V\otimes_\R\C$ と書く。
+
+\begin{defn}[Pontryagin 類、$\Lcl$ 類、$\Ahat$ 類]\label{B:def:pont}
+(1) 実ベクトル束 $V$ について $p_j(V):=(-1)^jc_{2j}(V_\C)\in H^{4j}(X)$、$p(V):=1+p_1(V)+p_2(V)+\cdots$。
+
+(2) $f(x)=g(x^2)$ を $f(0)=1$ の偶関数の冪級数とする。$g$ に属する乗法的な列の多項式（命題~\ref{B:prop:mult}(b)）を $G_d(e_1,\dots,e_d)$ と書き、すなわち $\prod_{j}g(t_j)=\sum_dG_d(e_1(t),\dots,e_d(t))$ として
+\[
+K_f(V):=\sum_{d\ge0}G_d\bigl(p_1(V),\dots,p_d(V)\bigr)\in\bigoplus_dH^{4d}(X)
+\]
+とおく。形式的に $p(V)=\prod_j(1+y_j^2)$ と書けば $K_f(V)=\prod_jf(y_j)$ で、$y_j$ を \emph{Pontryagin 根}という。$f(x)=x/\tanh x$ のとき $\Lcl(V)$、$f(x)=\frac{x/2}{\sinh(x/2)}$ のとき $\Ahat(V)$ と書き、多様体 $M$ では $\Lcl(M):=\Lcl(TM)$、$\Ahat(M):=\Ahat(TM)$ とする。
+\end{defn}
+
+\begin{prop}[Pontryagin 類の性質]\label{B:prop:pont}
+\tP\ $V$、$W$ を実ベクトル束、$E$ を階数 $r$ の複素ベクトル束（Chern 根 $x_i$）、$E_\R$ をその実ベクトル束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $c_{2j+1}(V_\C)=0$。したがって $c(V_\C)=\sum_j(-1)^jp_j(V)$。
+\item $p(V\oplus W)=p(V)p(W)$、$K_f(V\oplus W)=K_f(V)K_f(W)$。自明束では $p=1$、$K_f=1$。
+\item $(E_\R)_\C\cong E\oplus\bar E\cong E\oplus E^*$。したがって $p(E_\R)=\prod_i(1+x_i^2)$（とくに $p_1(E_\R)=c_1^2-2c_2$）、$K_f(E_\R)=\prod_if(x_i)$、そして $\Td(E)=e^{c_1(E)/2}\Ahat(E_\R)$。
+\item $\Lcl=1+\frac13p_1+\frac1{45}(7p_2-p_1^2)+\cdots$、$\Ahat=1-\frac1{24}p_1+\frac1{5760}(-4p_2+7p_1^2)+\cdots$。
+\item $\CP^n$ では $p(\CP^n)=(1+h^2)^{n+1}$、$\Lcl(\CP^n)=\bigl(\frac h{\tanh h}\bigr)^{n+1}$、$\Ahat(\CP^n)=\bigl(\frac{h/2}{\sinh(h/2)}\bigr)^{n+1}$。$\int_{\CP^{2k}}\Lcl(\CP^{2k})=1$、$\int_{\CP^2}\Ahat(\CP^2)=-\frac18$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) $\kappa(v\otimes z):=v\otimes\bar z$ は $V_\C$ の共役線形な同型なので、$V_\C\cong\overline{V_\C}$（複素ベクトル束として）。一般に Hermite 計量 $h$ をもつ複素ベクトル束 $F$ で、${\varphi\mapsto h(\cdot,\varphi)}$ は $\bar F$ から $F^*$ への $\C$ 線形な同型である。よって命題~\ref{A:prop:dual} から $c_k(V_\C)=c_k(V_\C^*)=(-1)^kc_k(V_\C)$、$k$ 奇数なら $c_k(V_\C)=0$。
+
+(b) $(V\oplus W)_\C=V_\C\oplus W_\C$ と Whitney 和公式、(a) から $\sum_j(-1)^jp_j(V\oplus W)=\bigl(\sum_a(-1)^ap_a(V)\bigr)\bigl(\sum_b(-1)^bp_b(W)\bigr)$。$4j$ 次の部分を比べて $p(V\oplus W)=p(V)p(W)$。$K_f$ は、$(G_d)$ が乗法的な列で恒等式 $G(pp')=G(p)G(p')$ をみたす（命題~\ref{B:prop:mult}(b)）ことから。自明束の複素化は自明。
+
+(c) $E_\R\otimes\C$ 上で $J\otimes1$ は固有値 $\pm i$ をもち、${v\mapsto\frac12(v\otimes1-Jv\otimes i)}$、${v\mapsto\frac12(v\otimes1+Jv\otimes i)}$ はそれぞれ $E$、$\bar E$ から $\pm i$ 固有空間への $\C$ 線形な同型である（たとえば ${Jv\mapsto\frac12(Jv\otimes1+v\otimes i)=i\cdot\frac12(v\otimes1-Jv\otimes i)}$）。よって $(E_\R)_\C\cong E\oplus\bar E\cong E\oplus E^*$（(a) の証明）。分解原理による計算で、Chern 根は $x_i$ と $-x_i$ なので
+\[
+c\bigl((E_\R)_\C\bigr)=\prod_i(1+x_i)(1-x_i)=\prod_i(1-x_i^2),\qquad c_{2j}=(-1)^je_j(x_1^2,\dots,x_r^2),
+\]
+すなわち $p_j(E_\R)=e_j(x_1^2,\dots,x_r^2)$、$p_1=\sum x_i^2=c_1^2-2c_2$。$K_f(E_\R)=\sum_dG_d(e(x^2))=\prod_ig(x_i^2)=\prod_if(x_i)$（分解原理の写像で引き戻して比べる）。最後に $\frac x{1-e^{-x}}=e^{x/2}\frac{x}{e^{x/2}-e^{-x/2}}=e^{x/2}\frac{x/2}{\sinh(x/2)}$ を $i$ について掛けると $\Td(E)=e^{c_1(E)/2}\Ahat(E_\R)$。
+
+(d) $\frac x{\tanh x}=1+\frac{x^2}3-\frac{x^4}{45}+\cdots$、$\frac{x/2}{\sinh(x/2)}=1-\frac{x^2}{24}+\frac{7x^4}{5760}+\cdots$ から $g(t)=1+\frac t3-\frac{t^2}{45}+\cdots$ などで、$\prod_jg(t_j)$ の $2$ 次の部分は $\frac19e_2-\frac1{45}(e_1^2-2e_2)=\frac1{45}(7e_2-e_1^2)$。$\Ahat$ も同様に $\frac1{576}e_2+\frac7{5760}(e_1^2-2e_2)$（check\_B.py の [2]）。
+
+(e) Euler 列は滑らかに分裂するので $T\CP^n\oplus\underline\C\cong\cO(1)^{\oplus(n+1)}$（滑らかに）。実ベクトル束として $T\CP^n$（実の接束）は $(T^{1,0}\CP^n)_\R$ と同型（${\xi\mapsto\xi^{1,0}}$）なので、(b)(c) から $p(\CP^n)=(1+h^2)^{n+1}$、$K_f(\CP^n)=f(h)^{n+1}$。$\int_{\CP^{2k}}\Lcl$ は補題~\ref{B:lem:res}（$u=\tanh h$、$\dd h=\dd u/(1-u^2)$）により
+\[
+\Res_{h=0}\frac{\dd h}{(\tanh h)^{2k+1}}=\Res_{u=0}\frac{\dd u}{u^{2k+1}(1-u^2)}=\bigl[u^{2k}\bigr]\frac1{1-u^2}=1 .
+\]
+$\CP^2$ では $p_1=3h^2$ なので $\int\Ahat=-\frac3{24}=-\frac18$。
+\end{proof}
+
+\begin{rem}[Euler 類と指数定理1 との対照]\label{B:rem:euler}
+(1) 向きづけられた階数 $2m$ の実ベクトル束 $V$ の Euler 類 $e(V)\in H^{2m}(X)$ は、計量接続の曲率の Pfaffian で定まり（指数定理1 定義 2.12）、$e(V)^2=p_m(V)$、複素ベクトル束では $e(E_\R)=c_r(E)$（指数定理1 命題 2.13(a)(c)）。この巻では Euler 類は $c_r$ の形でしか使わず、定理~\ref{B:thm:zero} がその幾何的な意味（横断的な切断の零点集合の双対）を与える。一般の向きづけられた実ベクトル束でも同じことが成り立つ（Bott--Tu 第II章 §12\tQ）。
+
+(2) 指数定理1 §2 では $\Lcl$、$\Ahat$ を計量接続の曲率の冪級数（各点の形式）として定め、同じ値（指数定理1 命題 2.14）を得た。指数定理1 §4.4 の符号数定理により $\int_M\Lcl(M)$ は $4k$ 次元多様体の符号数で、$\int_{\CP^{2k}}\Lcl=1$ はその確認である。$\int_{\CP^2}\Ahat=-\frac18$ が整数でないことは $\CP^2$ にスピン構造がないことを示す（指数定理1 §4）。この巻の主定理では $\Lcl$、$\Ahat$ は使わない（$\chi_y$ 種数との関係は §\ref{D:sec7} を参照）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{完全交叉と添加公式}\label{B:ss:adj}
+%--------------------------------------------------
+\begin{defn}[滑らかな完全交叉]\label{B:def:ci}
+$1\le c\le N$、$d_1,\dots,d_c\ge1$ とし、$F_i$ を $z_0,\dots,z_N$ の $d_i$ 次斉次多項式、$s_i\in H^0(\CP^N,\cO(d_i))$ を対応する切断とする（基礎2 §5.5）。$X:=\{F_1=\dots=F_c=0\}\subset\CP^N$ について、$s=(s_1,\dots,s_c)$ が $E:=\cO(d_1)\oplus\dots\oplus\cO(d_c)$ の横断的な切断であるとき（定義~\ref{B:def:transv}。$U_j$ 上の正則関数 $f_i=F_i/z_j^{d_i}$ の微分 $\partial f_1,\dots,\partial f_c$ が $X$ の各点で $1$ 次独立）、$X$ を多重次数 $(d_1,\dots,d_c)$ の\emph{滑らかな完全交叉}という。$n:=N-c$ とする。$c=1$ が滑らかな超曲面（基礎2 例 5.12）である。
+\end{defn}
+
+以下、$\iota:X\hookrightarrow\CP^N$ とし、$\iota^*h$ も $h$ と書く。$H^\bullet(\CP^N)$ で $1+d_ih$ は可逆なので、$(1+h)^{N+1}/\prod_i(1+d_ih)$ は $H^\bullet(\CP^N)$ の元として意味をもつ。
+
+\begin{prop}[完全交叉の Chern 類]\label{B:prop:adj}
+\tP\ $X\subset\CP^N$ を多重次数 $(d_1,\dots,d_c)$ の滑らかな完全交叉とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $X$ は $n$ 次元のコンパクト複素部分多様体で、法束は $N_X\cong\bigoplus_i\cO_X(d_i)$（正則な同型）。添加公式 $K_X\cong\cO_X\bigl(\sum_id_i-N-1\bigr)$ が成り立つ。
+\item すべての閉形式 $\alpha\in\Om^{2n}(\CP^N)$ について $\int_X\iota^*\alpha=\bigl(\prod_id_i\bigr)\int_{\CP^N}h^c\wedge\alpha$。とくに $\deg X:=\int_Xh^n=\prod_id_i$ で、$X\ne\emptyset$。
+\item $c(X)=\iota^*\Bigl[\dfrac{(1+h)^{N+1}}{\prod_i(1+d_ih)}\Bigr]$、$\Td(X)=\iota^*\Bigl[\Bigl(\dfrac h{1-e^{-h}}\Bigr)^{N+1}\prod_i\dfrac{1-e^{-d_ih}}{d_ih}\Bigr]$。とくに $c_1(X)=(N+1-\sum_id_i)h$。
+\item $c_k(X)=\gamma_kh^k$（$\gamma_k\in\Z$ は $(1+x)^{N+1}/\prod_i(1+d_ix)$ の $x^k$ の係数）と書くと、重み $n$ の多項式 $P$ について $\int_XP(c_1(X),\dots,c_n(X))=\bigl(\prod_id_i\bigr)P(\gamma_1,\dots,\gamma_n)$。とくに
+\[
+\int_Xc_n(X)=\Bigl(\prod_id_i\Bigr)\,[x^n]\,\frac{(1+x)^{N+1}}{\prod_i(1+d_ix)} .
+\]
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) 補題~\ref{B:lem:zeroset}(a)(d) により $X$ は余次元 $c$ の複素部分多様体で、閉なのでコンパクト。$x\in X$ で ${\partial s_x:T^{1,0}_x\CP^N\to E_x}$ は全射で核は $T^{1,0}_xX$ なので、同型 ${N_X=T\CP^N|_X/TX\to E|_X}$ を引き起こす。これは枠によらず（定義~\ref{B:def:transv}）、局所的には正則関数 $f_i$ の微分の行列なので正則である（$c=1$ では基礎2 命題 5.11 そのもの）。よって正則ベクトル束の短完全列
+\[
+0\to TX\to T\CP^N|_X\to E|_X\to0
+\]
+がある。行列式をとると、短完全列 ${0\to A\to B\to C\to0}$ について $\det B\cong\det A\otimes\det C$（${a_1\wedge\dots\wedge a_p\otimes\bar b_1\wedge\dots\wedge\bar b_q\mapsto a_1\wedge\dots\wedge a_p\wedge b_1\wedge\dots\wedge b_q}$、$b_j$ は $\bar b_j\in C$ の持ち上げで、とり方によらない）なので、$\det(T\CP^N)|_X\cong\det TX\otimes\bigotimes_i\cO_X(d_i)$。$K=(\det T)^{-1}$ と $K_{\CP^N}\cong\cO(-N-1)$（基礎2 命題 5.8）から
+\[
+K_X\cong K_{\CP^N}|_X\otimes\det E|_X\cong\cO_X\Bigl(-N-1+\sum_id_i\Bigr).
+\]
+
+(b) 系~\ref{B:cor:divisor}(c) により $\PD[X]=\prod_ic_1(\cO(d_i))=\bigl(\prod_id_i\bigr)h^c$。$\alpha=h^n$ の代表元をとると $\int_Xh^n=\prod d_i\int_{\CP^N}h^N=\prod d_i\ne0$（命題~\ref{B:prop:cpn}(a)）なので $X\ne\emptyset$。
+
+(c) (a) の短完全列と Whitney 和公式（定理~\ref{A:thm:axioms}）、自然性から $\iota^*c(T\CP^N)=c(X)\,\iota^*\prod_i(1+d_ih)$。命題~\ref{B:prop:cpn}(b) を代入し、可逆元 $\iota^*\prod_i(1+d_ih)$ で割る。$\Td$ は命題~\ref{B:prop:mult}(a) と $\Td(\cO(d))=\frac{dh}{1-e^{-dh}}$ から同様。$c_1$ は $1$ 次の部分。
+
+(d) (c) から $P(c(X))=\iota^*\bigl(P(\gamma_1,\dots,\gamma_n)h^n\bigr)$（重み $n$ なので $h$ の冪はちょうど $h^n$）。(b) を $\alpha=h^n$ に使う。
+\end{proof}
+
+\begin{ex}[曲線・曲面・3 次元の完全交叉]\label{B:ex:ci}
+命題~\ref{B:prop:adj}(d) で計算した値を表~\ref{B:tab:ci} にまとめる（check\_B.py の [5]）。$\int\Td(X)$ は曲線で $\frac12c_1$、曲面で $\frac1{12}(c_1^2+c_2)$、3 次元で $\frac1{24}c_1c_2$ の積分（\eqref{B:eq:tdexp}）である。曲面では $K^2:=\int_Xc_1(X)^2$、$e:=\int_Xc_2(X)$ と書く。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item \emph{平面曲線}（$N=2$、$c=1$、次数 $d$）：$c(X)=(1+h)^3/(1+dh)$ の $1$ 次は $(3-d)h$ なので $\int_Xc_1=d(3-d)$、$K_X\cong\cO_X(d-3)$。三種の神器1 命題 6.10 の $g=\frac{(d-1)(d-2)}2$ について $d(3-d)=2-2g$。
+\item \emph{$\CP^3$ の $d$ 次曲面}：$(1+h)^4/(1+dh)=1+(4-d)h+(d^2-4d+6)h^2+\cdots$ から
+\[
+c_1=(4-d)h,\quad c_2=(d^2-4d+6)h^2,\quad K^2=d(4-d)^2,\quad e=d(d^2-4d+6) .
+\]
+$d=4$（\emph{K3 曲面}）では $K_X\cong\cO_X$、$c_1=0$、$e=6\cdot4=24$。$d=3$（\emph{3 次曲面}）では $K_X\cong\cO_X(-1)$、$K^2=3$、$e=3\cdot3=9$。
+\item \emph{K3 曲面の他の完全交叉}：$(2,3)\subset\CP^4$、$(2,2,2)\subset\CP^5$ でも $\sum d_i=N+1$ なので $c_1=0$、$e=24$（問~\ref{pr:B_ci}）。
+\item \emph{5 次 3 次元多様体}（$N=4$、$d=5$）：$(1+h)^5/(1+5h)=1+10h^2-40h^3+\cdots$ で $c_1=0$、$\int c_2h=50$、$\int c_3=-200$。
+\end{enumerate}
+\end{ex}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccccc}
+\toprule
+$X$ & $n$ & $c_1(X)$ & $\int c_n$ & $K^2$ & $\int\Td(X)$ & $b_n$（系~\ref{B:cor:midbetti}）\\
+\midrule
+$\CP^2$ の $d$ 次曲線 & 1 & $(3-d)h$ & $d(3-d)$ & --- & $\frac{d(3-d)}2$ & $(d-1)(d-2)$\\
+$\CP^3$ の平面（$\cong\CP^2$）& 2 & $3h$ & 3 & 9 & 1 & 1\\
+$\CP^3$ の 2 次曲面（$\cong\CP^1\times\CP^1$）& 2 & $2h$ & 4 & 8 & 1 & 2\\
+$\CP^3$ の 3 次曲面 & 2 & $h$ & 9 & 3 & 1 & 7\\
+$\CP^3$ の 4 次曲面（K3）& 2 & $0$ & 24 & 0 & 2 & 22\\
+$\CP^3$ の 5 次曲面 & 2 & $-h$ & 55 & 5 & 5 & 53\\
+$(2,2)\subset\CP^4$ & 2 & $h$ & 8 & 4 & 1 & 6\\
+$(2,3)\subset\CP^4$、$(2,2,2)\subset\CP^5$ & 2 & $0$ & 24 & 0 & 2 & 22\\
+$\CP^4$ の 5 次超曲面 & 3 & $0$ & $-200$ & --- & 0 & 204\\
+\bottomrule
+\end{tabular}
+\caption{滑らかな完全交叉の特性数（命題~\ref{B:prop:adj}(d)）。$\int c_n=\chitop$（定理~\ref{B:thm:gbc}）。$\int\Td(X)$ は §\ref{C:sec5}・§\ref{D:sec6} で $\chi(X,\cO_X)$ と一致することを見る。最後の列は系~\ref{B:cor:midbetti}（$(2,2)$ などは途中の交わりも滑らかにとったもの）。}
+\label{B:tab:ci}
+\end{table}
+
+$\CP^3$ の平面・2 次曲面がそれぞれ $\CP^2$、$\CP^1\times\CP^1$ と同型であることは使わないが、表の値は $c(\CP^2)=(1+h)^3$、$c(\CP^1\times\CP^1)=(1+2a)(1+2b)$（$a,b$ は各因子の $h$ の引き戻し、$\int ab=1$）から直接求めた値（$K^2=9,8$、$e=3,4$）と一致する。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Gauss--Bonnet--Chern}\label{B:ss:gbc}
+%--------------------------------------------------
+最後に、最高次の Chern 数が位相的 Euler 標数 $\chitop(X)=\sum_k(-1)^kb_k(X)$ であることを述べる。一般の場合は指数定理1 の熱核による証明を引き、この巻で確かめられる場合は直接確かめる。
+
+\begin{thm}[Gauss--Bonnet--Chern]\label{B:thm:gbc}
+\tP（指数定理1 定理 4.3 による）$X$ を $n$ 次元のコンパクト Kähler 多様体とすると
+\[
+\int_Xc_n(X)=\chitop(X).
+\]
+\end{thm}
+
+\begin{proof}
+Kähler 計量 $g$ をとる。$g$ の Levi-Civita 接続は $T^{1,0}X$ を保ち、その上で Chern 接続 $\nabla^{\mathrm{Ch}}$ に一致する（基礎2 定理 7.14）。実の接束 $TX$ を ${\xi\mapsto\xi^{1,0}}$ で $(T^{1,0}X)_\R$ と同一視すると、$\nabla^{\mathrm{Ch}}$ は $TX$ の計量接続として Levi-Civita 接続そのものなので、指数定理1 命題 2.13(c) により形式として $e(TX,\nabla^{\mathrm{LC}})=c_n(T^{1,0}X,\nabla^{\mathrm{Ch}})$（向きは複素構造の向き）。指数定理1 定理 4.3（Gauss--Bonnet--Chern）$\chitop(X)=\int_Xe(TX)$ と、$c_n$ の類が接続によらないこと（基礎1 定理 10.2）、定理~\ref{A:thm:cw} から主張が従う。
+\end{proof}
+
+\begin{rem}[一般のコンパクト複素多様体]\label{B:rem:gbcgen}
+Kähler でないコンパクト複素多様体でも、Hermite 計量の Chern 接続は $TX$ の計量接続で、Euler 形式の類が計量接続によらないこと\tC（Milnor--Stasheff 付録 C\tQ。指数定理1 命題 2.6 の後の注意）を使えば同じ等式が成り立つ。この巻で使う多様体（射影的な多様体）はすべて Kähler である。
+\end{rem}
+
+この巻で独立に確かめられる場合を挙げる。
+
+\begin{prop}[Gauss--Bonnet--Chern の直接の確認]\label{B:prop:gbccheck}
+\tP\ 次の $X$ では $\int_Xc_n(X)=\chitop(X)$ を、指数定理1 を使わずに確かめられる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $X=\CP^n$：両辺とも $n+1$。
+\item $X$ が種数 $g$ のコンパクト Riemann 面：両辺とも $2-2g$。
+\item 両方で成り立つ $X$、$Y$ の積 $X\times Y$。
+\item 横断的な零点だけをもつ正則ベクトル場 $\xi$ をもつ $X$ については、$\int_Xc_n(X)$ は $\xi$ の零点の個数に等しい。（これが $\chitop$ に等しいことは Poincaré--Hopf の定理\tC である。）
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) 命題~\ref{B:prop:cpn}(a)(b)。
+
+(b) 三種の神器1 の標準因子 $K=(\omega_0)$（$\omega_0$ は $0$ でない有理型 $1$ 形式）について $\cO(K)\cong\Omega=K_X$（三種の神器1 補題 5.5）、$\deg K=2g-2$（同 系 5.13）。系~\ref{B:cor:divisor}(b) から $\int c_1(K_X)=2g-2$、よって $\int c_1(X)=\int c_1(\det T)=-\int c_1(K_X)=2-2g$。一方 $\chitop(X)=2-2g$（三種の神器1 定理 6.2(d)）。
+
+(c) $T(X\times Y)\cong\mathrm{pr}_1^*TX\oplus\mathrm{pr}_2^*TY$ なので $c(X\times Y)=\mathrm{pr}_1^*c(X)\,\mathrm{pr}_2^*c(Y)$。次数 $2(n+m)$（$m=\dim Y$）の部分は $\mathrm{pr}_1^*c_n(X)\,\mathrm{pr}_2^*c_m(Y)$ だけで（$c_k(X)=0$、$k>n$）、Fubini により $\int_{X\times Y}c_{n+m}=\int_Xc_n\int_Yc_m$。Künneth（基礎1 定理 5.28）から $b_k(X\times Y)=\sum_{i+j=k}b_ib_j$、よって $\chitop(X\times Y)=\chitop(X)\chitop(Y)$。
+
+(d) 定理~\ref{B:thm:zero} を $E=T^{1,0}X$、$s=\xi$ に使う。$\xi$ は正則なので各零点は正の向き（補題~\ref{B:lem:zeroset}(d)）。
+\end{proof}
+
+$\CP^n$ には横断的な零点をちょうど $n+1$ 個もつ正則ベクトル場があり、(d) からも $\int c_n=n+1$ が出る（問~\ref{pr:B_vf}）。完全交叉では、Lefschetz の超平面定理と組み合わせると Gauss--Bonnet--Chern は中央の Betti 数を決める。
+
+\begin{cor}[完全交叉の Betti 数]\label{B:cor:midbetti}
+\tP\ $X\subset\CP^N$ を多重次数 $(d_1,\dots,d_c)$ の滑らかな完全交叉（$n=N-c\ge1$）とし、各 $j\le c$ で $X_j:=\{F_1=\dots=F_j=0\}$ も滑らかな完全交叉であるとする（$c=1$ なら条件はない）。このとき $b_k(X)=b_k(\CP^n)$（$k\ne n$）で、$\chitop(X)=\int_Xc_n(X)=:e$ について
+\[
+b_n(X)=\begin{cases}e-n&(n\ \text{偶数})\\ n+1-e&(n\ \text{奇数}).\end{cases}
+\]
+たとえば K3 曲面で $b_2=22$、3 次曲面で $b_2=7$、5 次 3 次元多様体で $b_3=204$、平面 $d$ 次曲線で $b_1=(d-1)(d-2)=2g$（表~\ref{B:tab:ci}）。
+\end{cor}
+
+\begin{proof}
+$X_0:=\CP^N$ とする。$x\in X_j$ で $(\partial s_1,\dots,\partial s_j)$ は全射なので、$\partial s_j$ は $T^{1,0}_xX_{j-1}=\Ker(\partial s_1,\dots,\partial s_{j-1})$ の上で $0$ でない（$0$ なら $\partial s_j=\lambda\circ(\partial s_1,\dots,\partial s_{j-1})$ と書け、像が $j-1$ 次元以下になる）。よって $X_j$ は、正の直線束 $\cO(d_j)|_{X_{j-1}}$（$\cO(d_j)$ の Fubini--Study 計量の制限で正）の横断的な切断の零点集合で、三種の神器2 定理 6.20 により ${H^k(X_{j-1})\to H^k(X_j)}$ は $k<\dim X_j=N-j$ で同型。合成して ${H^k(\CP^N)\to H^k(X)}$ は $k<n$ で同型、$b_k(X)=b_k(\CP^N)=b_k(\CP^n)$（$k<n$）。Poincaré 双対（基礎1 定理 5.24）$b_k=b_{2n-k}$ から $k>n$ でも同じ。$\sum_{k\ne n}(-1)^kb_k(\CP^n)$ は $[0,2n]$ の $n$ 以外の偶数の個数で、$n$ が偶数なら $n$、奇数なら $n+1$。$\chitop(X)=e$（定理~\ref{B:thm:gbc}。$X$ は Fubini--Study 計量の制限で Kähler）から $b_n$ が決まる。
+\end{proof}
+
+三種の神器2 例 6.21 で「$b_2$ は Euler 数から決まる」と述べたのはこの計算である。平面曲線の場合は、$b_1=2g$（三種の神器1 定理 6.2(c)）と $g=\frac{(d-1)(d-2)}2$（同 命題 6.10）を使えば $e=2-2g$ が直接確かめられ、命題~\ref{B:prop:gbccheck}(b) の具体例になっている。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{B:sec3} の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item Chern 根 $x_i$ の対称な冪級数 $P$ から類 $P(E)$ が定まり、計算は「分解原理で直線束の直和とみなし、$x_i=c_1(L_i)$ で計算して $c_k=e_k(x)$ に戻す」（補題~\ref{B:lem:roots}）。$\ch=\sum e^{x_i}$ は $K(X)$ からの環準同型（命題~\ref{B:prop:chring}）、$\Td=\prod\frac{x_i}{1-e^{-x_i}}=1+\frac{c_1}2+\frac{c_1^2+c_2}{12}+\frac{c_1c_2}{24}+\cdots$ は乗法的（命題~\ref{B:prop:mult}）。
+\item 横断的な切断 $s$ の零点集合 $Z$ について $c_r(E)=\PD[Z]$（定理~\ref{B:thm:zero}）。$Z$ の近くに台をもつ代表元（局所の Thom 形式）を接続 $\nabla+g_\varepsilon B$（$s$ を殺す接続との貼り合わせ）で作り、法方向に拡大すると模型 $\C^r$ の計算（積分 $1$）に帰着する。とくに $c_1(\cO(D))=\PD[D]$。
+\item $\CP^n$：$\int h^n=1$、$c=(1+h)^{n+1}$、$\Td=(\frac h{1-e^{-h}})^{n+1}$、$\int\Td=1$（留数）。逆に $\int_{\CP^n}K_Q=1$（全 $n$）となる冪級数は Todd のものだけ（命題~\ref{B:prop:toddchar}）。
+\item $p_j(V)=(-1)^jc_{2j}(V_\C)$、複素束では $p(E_\R)=\prod(1+x_i^2)$、$\Td(E)=e^{c_1/2}\Ahat(E_\R)$、$\int_{\CP^{2k}}\Lcl=1$、$\int_{\CP^2}\Ahat=-\frac18$（命題~\ref{B:prop:pont}）。
+\item 完全交叉：$c(X)=(1+h)^{N+1}/\prod(1+d_ih)$、$K_X=\cO_X(\sum d_i-N-1)$、$\int_X(\cdot)=\prod d_i\int_{\CP^N}h^c(\cdot)$（命題~\ref{B:prop:adj}）。$\int c_n=\chitop$（定理~\ref{B:thm:gbc}）：K3 で $24$、3 次曲面で $9$。Lefschetz と合わせて中央の Betti 数が決まる（系~\ref{B:cor:midbetti}）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec3} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{Chern 根は $X$ 上の類ではない。}$x_i$ は分解原理の写像 $f:\Fl(E)\to X$ の先でだけ意味をもつ。$\prod Q(x_i)$ のような対称式だけが $X$ の類で、計算の途中で $x_i$ を個別に扱ってよいのは $f^*$ が単射だからである。
+\item \emph{$\ch$ は加法的、$\Td$ は乗法的。}$\ch(E\oplus F)=\ch E+\ch F$、$\Td(E\oplus F)=\Td E\,\Td F$。HRR の右辺 $\ch(E)\Td(X)$ で、$E$ の側は加法的（短完全列で $\chi$ と同じく和）、$X$ の側は乗法的（$\CP^n$ の Euler 列や完全交叉の法束で積・商）に使う。
+\item \emph{零点集合の向き。}定理~\ref{B:thm:zero} は「$Z$ に誘導された向き」についての等式で、滑らかな切断では零点が負の向きをもつことがある（たとえば $\int_{S^2}c_1(TS^2)=2$ を、指数 $+1$ の零点 $2$ 個でも、$+1$ が $3$ 個と $-1$ が $1$ 個でも実現できる）。正則な切断ではすべて正（補題~\ref{B:lem:zeroset}(d)）。
+\item \emph{横断性は $1$ 位で消えること。}Riemann 面上で $1$ 点 $p$ で $2$ 位で消える切断（局所的に $z^2$）は横断的でない。たとえば $\cO(2p)$ の標準的な切断の零点集合は $1$ 点だが $\int c_1(\cO(2p))=2$。重複度は因子の次数（系~\ref{B:cor:divisor}(b)）で数える。
+\item \emph{$p_j$ の符号と奇数番目。}$p_j=(-1)^jc_{2j}(V_\C)$ の符号は、複素束で $p(E_\R)=\prod(1+x_i^2)$ となるように選んだもの。$c_{\mathrm{odd}}(V_\C)$ は実係数で $0$ だが、整数係数では位数 $2$ のねじれとして残りうる（この巻では扱わない）。
+\item \emph{$\int c_n=\chitop$ の「一般の場合」。}この巻で層の側から独立に確かめたのは $\CP^n$、曲線、積、正則ベクトル場をもつ場合で、一般の Kähler 多様体では指数定理1 定理 4.3 を引いている（定理~\ref{B:thm:gbc}）。完全交叉の $b_n$ の計算（系~\ref{B:cor:midbetti}）は後者に依存する。
+\end{itemize}
+
+\subsection*{§\ref*{B:sec3} の問題}
+\begin{probl}{★基本}{B_tdexp}
+$E$ を階数 $r$ の複素ベクトル束（$c_k=c_k(E)$）、$L$ を直線束、$l=c_1(L)$ とする。
+(a) $\frac x{1-e^{-x}}$ を $x^2$ まで展開し、$\Td(E)=1+\frac{c_1}2+\frac{c_1^2+c_2}{12}+\cdots$ を導け。
+(b) Newton の式から $\ch_2(E)=\frac12(c_1^2-2c_2)$、$\ch_3(E)=\frac16(c_1^3-3c_1c_2+3c_3)$ を導け。
+(c) $c_1(E\otimes L)=c_1+rl$、$c_2(E\otimes L)=c_2+(r-1)c_1l+\binom r2l^2$、$\ch_2(E\otimes L)=\ch_2(E)+c_1l+\frac r2l^2$ を示せ。
+(d) 命題~\ref{B:prop:mult}(c) の $\Td(E)=e^{c_1(E)}\Td(E^*)$ を $2$ 次の部分まで (a) の式で確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{B_vf}
+相異なる複素数 $\lambda_0,\dots,\lambda_n$ をとる。Euler 列（基礎2 命題 5.10）の写像 $\varpi:\cO(1)^{\oplus(n+1)}\to T\CP^n$ で、$\cO(1)^{\oplus(n+1)}$ の正則切断 $(\lambda_0z_0,\dots,\lambda_nz_n)$ を写したものを $\xi$ とする。
+(a) $U_i=\{z_i\ne0\}$ の非斉次座標 $u_j=z_j/z_i$（$j\ne i$）で $\xi=\sum_{j\ne i}(\lambda_j-\lambda_i)\,u_j\,\partial/\partial u_j$ となることを示せ。\hint{$\varpi(\varphi)=\dd\pi(\sum_j\varphi_j(z)\partial/\partial z_j)$ と $\dd u_j=\dd z_j/z_i-z_j\dd z_i/z_i^2$}
+(b) $\xi$ の零点は $n+1$ 個の座標点 $[0:\dots:1:\dots:0]$ だけで、どれも横断的であることを示し、命題~\ref{B:prop:gbccheck}(d) から $\int_{\CP^n}c_n(\CP^n)=n+1$ を導け（命題~\ref{B:prop:cpn}(b) と比べよ）。
+(c) $\CP^1\times\CP^1$ で同様のベクトル場を作り、$\int c_2=4$ を確かめよ。また $c(\CP^1\times\CP^1)=(1+2a)(1+2b)$（$a,b$ は各因子の $h$ の引き戻し）から $\int c_2=4$、$\int c_1^2=8$ を確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{B_ci}
+(a) $\CP^4$ の多重次数 $(2,3)$ と $\CP^5$ の $(2,2,2)$ の滑らかな完全交叉 $X$ について、$c_1(X)=0$、$\int_Xc_2=24$、$\int_X\Td(X)=2$ を示せ。
+(b) $\CP^4$ の滑らかな 5 次超曲面 $X$ について $c(X)=1+10h^2-40h^3$、$\int_Xc_3=-200$、$\int_X\Td(X)=0$ を示し、系~\ref{B:cor:midbetti} から $b_3(X)=204$ を求めよ。
+(c) $\CP^4$ の多重次数 $(2,2)$ の滑らかな完全交叉曲面 $X$ について $K_X$、$K^2$、$e$、$\int\Td(X)$ を求めよ。
+\end{probl}
+
+\begin{probl}{標準}{B_pont}
+$X$ をコンパクト複素曲面とし、$K^2=\int c_1(X)^2$、$e=\int c_2(X)$ とおく。
+(a) $\int_X\Lcl(X)=\frac13(K^2-2e)$、$\int_X\Ahat(X)=-\frac1{24}(K^2-2e)$ を示せ。$\CP^2$、$\CP^1\times\CP^1$、3 次曲面、K3 曲面で値を求めよ。
+(b) $\Td(X)=e^{c_1/2}\Ahat(X)$ の $4$ 次の部分を比べて $\int\Td(X)=\frac1{12}(K^2+e)$ を確かめよ。
+(c) $X$ が $\CP^3$ の $d$ 次曲面なら $\int\Lcl(X)=-\frac13d(d^2-4)$ を示せ。
+\end{probl}
+
+\begin{probl}{発展}{B_hirz}
+$f(x)=1+q_1x^2+q_2x^4+\cdots$ を偶関数の冪級数とする。
+(a) すべての $k\ge1$ で $\int_{\CP^{2k}}K_f(T\CP^{2k})=1$（定義~\ref{B:def:pont}）なら $f(x)=x/\tanh x$ であることを示せ。\hint{$[x^{2k}]f(x)^{2k+1}=(2k+1)q_k+(q_1,\dots,q_{k-1}\ \text{の多項式})$ と命題~\ref{B:prop:pont}(e)}
+(b) $k=1,2$ の条件から $q_1$、$q_2$ を直接求め、$\frac13$、$-\frac1{45}$ と一致することを確かめよ。
+(c) 乗法的な列 $K_Q$（定義~\ref{B:def:td}）について、コンパクト複素多様体 $X$、$Y$ で $\int_{X\times Y}K_Q(X\times Y)=\int_XK_Q(X)\int_YK_Q(Y)$ を示せ。$\int_{\CP^1\times\CP^1}\Td=1$ を (c) と命題~\ref{B:prop:cpn}(d) から求め、表~\ref{B:tab:ci} の 2 次曲面の値と比べよ。
+\end{probl}
