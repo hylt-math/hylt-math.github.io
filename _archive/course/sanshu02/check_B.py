@@ -15,7 +15,9 @@ k 形式の内積は Gram 行列式（基礎1 §6.2）。L = omega ^、Lambda = 
    平坦でない非 Kahler の Hermite 計量では 0 にならないことも確かめる。
 4. Nakano の恒等式：C^n（n = 1, 2）の標準計量、自明直線束に h = e^{-psi} を入れて、
    Delta_dbar_E - Delta_{nabla^{1,0}} = [iF, Lambda]（F = dbar d log h = d dbar psi）を
-   具体的な形式に対して確かめる。n = 2 では平坦でない Kahler 計量でも確かめる。
+   具体的な形式に対して確かめる。n = 2 では平坦でない Kahler 計量の一般の点でも、E 係数の Kahler 恒等式
+   （B:thm:BKN(a) の前半）を 1 点のジェットで確かめる（[4']。(c) は (a)(b) から代数的に出る）。
+6. 問題の数値（[P3] §3、[P4] §4）。
 5. Hodge 数の勘定（CP^n、トーラス、曲線、CP^1 x CP^1）と問題の数値。
 """
 import itertools, random
@@ -215,37 +217,59 @@ def metric_setup(S, gmat):
     return G, mu
 
 
-def check_general_point(n, gfun, label, expect_zero, pt):
+def check_general_point(n, gfun, label, expect_zero, pt, trials=2):
+    """1 点 p での ([Lambda, dbar] + i d^*) v を、補題 B:lem:adjform の公式で計算する。
+    p での値と 1 階微分（d/dzb_k）だけが要るので、各量を「p での値 + t * (d/dzb_k の値)」の
+    1 次式（t^2 は捨てる）として厳密な有理数（複素）で計算する（重い simplify を避けるため）。"""
     S = Setup(n)
     gmat = gfun(S)
-    G, mu = metric_setup(S, gmat)
     sub = {}
     for k in range(n):
         sub[S.x[k]] = pt[2 * k]
         sub[S.y[k]] = pt[2 * k + 1]
-    ev = lambda M: M.applyfunc(lambda e: sp.nsimplify(sp.simplify(e.subs(sub))))
-    Gp = ev(G); Gpi = Gp.inv(); mup = sp.simplify(mu.subs(sub))
-    dG = [ev(G.applyfunc(lambda e: S.dzb(e, k))) for k in range(n)]
-    dmu = [sp.simplify(S.dzb(mu, k).subs(sub)) for k in range(n)]
-    # L(z) = i sum g_{jk}(z) E_j Eb_k
-    Lz = sum((I * gmat[j, k] * S.E[j] * S.Eb[k] for j in range(n) for k in range(n)), sp.zeros(S.N, S.N))
-    Lp = ev(Lz)
-    dLH = [ev(Lz.H.applyfunc(lambda e: S.dzb(e, k))) for k in range(n)]
-    Lamp = Gpi * Lp.H * Gp
-    # d_{kb} Lambda = d(G^{-1}) L^H G + G^{-1} d(L^H) G + G^{-1} L^H dG
-    dLam = [-Gpi * dG[k] * Gpi * Lp.H * Gp + Gpi * dLH[k] * Gp + Gpi * Lp.H * dG[k] for k in range(n)]
+    t = sp.Symbol("t")
+    val = lambda e: sp.nsimplify(sp.expand(e.subs(sub)))
+    trunc = lambda e: sp.expand(e).coeff(t, 0) + t * sp.expand(e).coeff(t, 1)
+    g0 = gmat.applyfunc(val)
     ok_all = True
-    for _ in range(2):
-        v = S.random_form(deg=2)
-        vp = ev(v)
-        dvb = [ev(S.vdzb(v, k)) for k in range(n)]
-        # [Lambda, dbar] v (p)
-        lhs = Lamp * sum((S.Eb[k] * dvb[k] for k in range(n)), sp.zeros(S.N, 1)) \
-            - sum((S.Eb[k] * (dLam[k] * vp + Lamp * dvb[k]) for k in range(n)), sp.zeros(S.N, 1))
-        # d^* v (p) = -sum G^{-1} E_k^H G d_{kb} v - mu^{-1} G^{-1} sum d_{kb}(mu E_k^H G) v
-        dstar = -sum((Gpi * S.E[k].H * Gp * dvb[k] for k in range(n)), sp.zeros(S.N, 1)) \
-            - sum((Gpi * (dmu[k] * S.E[k].H * Gp + mup * S.E[k].H * dG[k]) * vp / mup for k in range(n)), sp.zeros(S.N, 1))
-        res = (lhs + I * dstar).applyfunc(sp.simplify)
+    rng = random.Random(7)
+    vs = [S.random_form(deg=2, rng=rng) for _ in range(trials)]
+    res_all = []
+    for v in vs:
+        vp = v.applyfunc(val)
+        dvb = [S.vdzb(v, k).applyfunc(val) for k in range(n)]
+        lhs = sp.zeros(S.N, 1)
+        dstar = sp.zeros(S.N, 1)
+        for k in range(n):
+            # g の p での 1 次ジェット（d/dzb_k 方向）：g0 + t * dg
+            dg = gmat.applyfunc(lambda e: val(S.dzb(e, k)))
+            gt = g0 + t * dg
+            g0i = g0.inv()
+            git = g0i - t * g0i * dg * g0i                 # (g0 + t dg)^{-1} mod t^2
+            Q = [[0] * (2 * n) for _ in range(2 * n)]
+            for j in range(n):
+                for l in range(n):
+                    Q[j][l] = git[l, j]          # <dz^j, dz^l> = g^{l bar j}（g^{-1} の成分）
+                    # <dzb^j, dzb^l> = g^{j bar l}。どちらも g^{-1} の成分の関数なので、d/dzb_k は git の t の係数
+            for j in range(n):
+                for l in range(n):
+                    Q[n + j][n + l] = git[j, l]
+            G = gram_from_1forms(Q, S.B).applyfunc(trunc)
+            G0 = G.applyfunc(lambda e: e.coeff(t, 0)); dG = G.applyfunc(lambda e: e.coeff(t, 1))
+            mut = trunc(2 ** n * gt.det())
+            mu0 = mut.coeff(t, 0); dmu = mut.coeff(t, 1)
+            # L = i sum g_{jm} E_j Eb_m、L^H = -i sum conj(g_{jm}) Eb_m^T E_j^T で conj(g_{jm}) = g_{mj}（関数として）
+            LHt = sum((-I * gt[m, j] * S.Eb[m].T * S.E[j].T for j in range(n) for m in range(n)), sp.zeros(S.N, S.N))
+            LH0 = LHt.applyfunc(lambda e: sp.expand(e).coeff(t, 0)); dLH = LHt.applyfunc(lambda e: sp.expand(e).coeff(t, 1))
+            G0i = G0.inv()
+            Lam0 = G0i * LH0 * G0
+            dLam = -G0i * dG * G0i * LH0 * G0 + G0i * dLH * G0 + G0i * LH0 * dG
+            if k == 0:
+                lhs += Lam0 * sum((S.Eb[m] * dvb[m] for m in range(n)), sp.zeros(S.N, 1))
+            lhs += -S.Eb[k] * (dLam * vp + Lam0 * dvb[k])
+            dstar += -G0i * S.E[k].T * G0 * dvb[k] - G0i * (dmu * S.E[k].T * G0 + mu0 * S.E[k].T * dG) * vp / mu0
+        res = (lhs + I * dstar).applyfunc(lambda e: sp.nsimplify(sp.expand(e)))
+        res_all.append(res)
         z = all(e == 0 for e in res)
         ok_all &= (z == expect_zero)
     print(f"[3] n={n} {label}: ([Lam,dbar] + i d^*) v = 0 at a general point is {expect_zero}:", ok_all)
@@ -327,6 +351,86 @@ def check_nakano(n, psi_fun, gfun=None, trials=1):
     return ok
 
 
+def check_E_kahler_point(n, gfun, psi_fun, pt, trials=2):
+    """定理 B:thm:BKN(a) の前半を、平坦でない Kahler 計量と h = e^{-psi} の直線束について 1 点で確かめる。
+    正規座標も正規化された枠も使わず、補題 B:lem:adjform の一般の公式で随伴を計算する。
+    1 点での値は計量・重みの 1 階微分までで決まるので、各量を p での値と d/dz_k、d/dzb_k の値で持つ。"""
+    S = Setup(n)
+    gmat = gfun(S)
+    psi = psi_fun(S)
+    sub = {}
+    for k in range(n):
+        sub[S.x[k]] = pt[2 * k]
+        sub[S.y[k]] = pt[2 * k + 1]
+    val = lambda e: sp.nsimplify(sp.expand(e.subs(sub)))
+    def gram_of(gi):
+        """1 形式の内積は g^{-1} の成分（<dz^j,dz^l> = g^{l bar j}、<dzb^j,dzb^l> = g^{j bar l}）。"""
+        Q = [[0] * (2 * n) for _ in range(2 * n)]
+        for j in range(n):
+            for l in range(n):
+                Q[j][l] = gi[l, j]
+                Q[n + j][n + l] = gi[j, l]
+        return gram_from_1forms(Q, S.B)
+    t = sp.Symbol("t")
+    trunc = lambda e: (lambda ee: (ee.coeff(t, 0), ee.coeff(t, 1)))(sp.expand(e))
+    g0 = gmat.applyfunc(val)
+    w0 = sp.exp(-val(psi))
+    def jet(direction):
+        """direction = ('z', k) または ('zb', k)。G、mu*w、Lambda、L^H の (値, 微分) を返す。"""
+        D = S.dz if direction[0] == 'z' else S.dzb
+        k = direction[1]
+        dg = gmat.applyfunc(lambda e: val(D(e, k)))
+        gt = g0 + t * dg
+        g0i = g0.inv()
+        G = gram_of(g0i - t * g0i * dg * g0i)
+        G0 = G.applyfunc(lambda e: sp.expand(e).coeff(t, 0)); dG = G.applyfunc(lambda e: sp.expand(e).coeff(t, 1))
+        mu0, dmu = trunc(2 ** n * gt.det())
+        dpsi = val(D(psi, k))
+        # mu * w の微分：(mu w)' = (mu' - mu psi') w
+        mw0 = mu0 * w0; dmw = (dmu - mu0 * dpsi) * w0
+        LHt = sum((-I * gt[m, j] * S.Eb[m].T * S.E[j].T for j in range(n) for m in range(n)), sp.zeros(S.N, S.N))
+        LH0 = LHt.applyfunc(lambda e: sp.expand(e).coeff(t, 0)); dLH = LHt.applyfunc(lambda e: sp.expand(e).coeff(t, 1))
+        G0i = G0.inv()
+        Lam0 = G0i * LH0 * G0
+        dLam = -G0i * dG * G0i * LH0 * G0 + G0i * dLH * G0 + G0i * LH0 * dG
+        return dict(G0=G0, G0i=G0i, dG=dG, mw0=mw0, dmw=dmw, dpsi=dpsi, Lam0=Lam0, dLam=dLam)
+    Jz = [jet(('z', k)) for k in range(n)]
+    Jzb = [jet(('zb', k)) for k in range(n)]
+    G0, G0i, Lam0 = Jz[0]['G0'], Jz[0]['G0i'], Jz[0]['Lam0']
+    A = [-val(S.dz(psi, k)) for k in range(n)]           # A = d log h = -d psi（(1,0) 型）
+    Abar = [sp.conjugate(a_) for a_ in A]
+    ok = True
+    rng = random.Random(11)
+    for _ in range(trials):
+        v = S.random_form(deg=2, rng=rng)
+        vp = v.applyfunc(val)
+        dv = [S.vdz(v, k).applyfunc(val) for k in range(n)]
+        dvb = [S.vdzb(v, k).applyfunc(val) for k in range(n)]
+        # [Lambda, D''] v、D'' = sum Eb_k d_kb
+        LDpp = sum((Lam0 * S.Eb[k] * dvb[k] - S.Eb[k] * (Jzb[k]['dLam'] * vp + Lam0 * dvb[k]) for k in range(n)), sp.zeros(S.N, 1))
+        # D'^* v：M_k = E_k、R = sum A_k E_k。重み w は G0^{-1} (.) G0 で打ち消し合い、微分の項にだけ残る
+        Dps = sp.zeros(S.N, 1)
+        for k in range(n):
+            J = Jzb[k]
+            Dps += -G0i * S.E[k].T * G0 * dvb[k]
+            Dps += -G0i * (J['dmw'] * S.E[k].T * G0 + J['mw0'] * S.E[k].T * J['dG']) * vp / J['mw0']
+            Dps += Abar[k] * G0i * S.E[k].T * G0 * vp
+        P = (LDpp + I * Dps).applyfunc(lambda e: sp.nsimplify(sp.expand(e)))
+        ok &= all(e == 0 for e in P)
+        # [Lambda, D'] v、D' = sum E_k (d_k + A_k)
+        LDp = sum((Lam0 * S.E[k] * (dv[k] + A[k] * vp) - S.E[k] * (Jz[k]['dLam'] * vp + Lam0 * dv[k] + A[k] * Lam0 * vp)
+                   for k in range(n)), sp.zeros(S.N, 1))
+        Dpps = sp.zeros(S.N, 1)
+        for k in range(n):
+            J = Jz[k]
+            Dpps += -G0i * S.Eb[k].T * G0 * dv[k]
+            Dpps += -G0i * (J['dmw'] * S.Eb[k].T * G0 + J['mw0'] * S.Eb[k].T * J['dG']) * vp / J['mw0']
+        Q = (LDp - I * Dpps).applyfunc(lambda e: sp.nsimplify(sp.expand(e)))
+        ok &= all(e == 0 for e in Q)
+    print(f"[4'] n={n}: E-Kahler identities [Lam,D'']=-i D'^*, [Lam,D']=i D''^* at a general point (non-flat Kahler, h=e^-psi):", ok)
+    return ok
+
+
 # ---------------------------------------------------------------- 5. Hodge 数
 def hodge_checks():
     from math import comb
@@ -361,7 +465,7 @@ def hodge_checks():
 # ---------------------------------------------------------------- 問題の数値
 def problem_checks():
     ok = True
-    # 問 B_cone：n = 1、基底 1, dz, dzb, dz^dzb
+    # ---- 問 B_cone：n = 1、基底 1, dz, dzb, dz^dzb
     S = Setup(1)
     G = S.flat_gram(); Gi = G.inv()
     L0 = I / 2 * S.E[0] * S.Eb[0]
@@ -371,42 +475,110 @@ def problem_checks():
     om = sp.zeros(4, 1); om[S.idx[(0, 1)]] = I / 2
     ok &= (Lam0 * om)[S.idx[()]] == 1                # Lambda(omega) = 1 = n
     ok &= (L0 * Lam0 - Lam0 * L0) == sp.diag(-1, 0, 0, 1)
-    # f dz（f = z zb^2 + x）で [Lambda, dbar] = -i d^* を手で
     x, y = S.x[0], S.y[0]
     z = x + I * y; zb = x - I * y
-    f = sp.expand(z * zb ** 2)
-    # dbar(f dz) = f_zb dzb^dz = -f_zb dz^dzb；Lambda(-f_zb dz^dzb) = 2i f_zb
-    fzb = S.dzb(f, 0)
-    lhs = sp.expand(2 * I * fzb)                     # [Lambda,dbar](f dz) = Lambda dbar(f dz)（Lambda(f dz)=0）
-    dstar = sp.expand(-2 * fzb)                      # d^*(f dz) = -2 d_zb f
-    ok &= sp.simplify(lhs + I * dstar) == 0
-    # 問 B_nak1：n = 1、h = e^{-psi}、u = f dzb：(Delta''-Delta')u = [iF,Lambda]u = -2 psi_{z zb} f dzb
-    # 解答の式：[iF, Lambda](f dzb) = -iF Lambda... を数値で確かめる
+    f = sp.expand(z * zb ** 2 + x * y ** 3)
+    dz1 = lambda v: S.E[0] * S.vdz(v, 0)
+    dzb1 = lambda v: S.Eb[0] * S.vdzb(v, 0)
+    dstar = lambda v: -2 * S.io[0] * S.vdzb(v, 0)     # (B:eq:flatadj)
+    for slot, expect in (((0,), 2 * I * S.dzb(f, 0)), ((1,), 0)):
+        u = sp.zeros(4, 1); u[S.idx[slot]] = f
+        comm = Lam0 * dzb1(u) - dzb1(Lam0 * u)
+        ok &= is_zero(comm + I * dstar(u))
+        ok &= sp.simplify(comm[S.idx[()]] - expect) == 0
+    # ---- 問 B_nak1：n = 1、h = e^{-psi}、iF = c omega、c = 2 psi_{z zb}
     psi = sp.expand(x ** 2 + 3 * y ** 2 + x ** 3)
     pzz = sp.simplify(S.dz(S.dzb(psi, 0), 0))
-    F = pzz * S.E[0] * S.Eb[0]
-    v = sp.zeros(4, 1); v[S.idx[(1,)]] = f
-    r = (I * F * Lam0 - Lam0 * I * F) * v
-    ok &= sp.simplify(r[S.idx[(1,)]] + 2 * pzz * f) == 0
-    w = sp.zeros(4, 1); w[S.idx[(0,)]] = f
-    r2 = (I * F * Lam0 - Lam0 * I * F) * w
-    ok &= sp.simplify(r2[S.idx[(0,)]] - 2 * pzz * f) == 0
-    w11 = sp.zeros(4, 1); w11[S.idx[(0, 1)]] = f
-    r3 = (I * F * Lam0 - Lam0 * I * F) * w11
-    ok &= sp.simplify(r3[S.idx[(0, 1)]] - 2 * pzz * f) == 0
-    w0 = sp.zeros(4, 1); w0[S.idx[()]] = f
-    r4 = (I * F * Lam0 - Lam0 * I * F) * w0
-    ok &= sp.simplify(r4[S.idx[()]] + 2 * pzz * f) == 0
-    # 問 B_dc：d d^c = 2i d dbar（d^c = i(dbar - d)）を n = 2 の多項式で
+    F = pzz * S.E[0] * S.Eb[0]                         # F = d dbar psi
+    c = 2 * pzz
+    comm = I * F * Lam0 - Lam0 * I * F
+    for slot, factor in (((), -c), ((0,), 0), ((1,), 0), ((0, 1), c)):
+        u = sp.zeros(4, 1); u[S.idx[slot]] = f
+        r = comm * u
+        ok &= sp.simplify(r[S.idx[slot]] - factor * f) == 0 and all(sp.simplify(r[i]) == 0 for i in range(4) if i != S.idx[slot])
+    # ---- 問 B_dc：n = 2、標準計量
     S2 = Setup(2)
+    G2 = S2.flat_gram(); G2i = G2.inv()
+    Ed = [dagger(M, G2, G2i) for M in S2.E]; Ebd = [dagger(M, G2, G2i) for M in S2.Eb]
+    L2 = sum((I / 2 * S2.E[j] * S2.Eb[j] for j in range(2)), sp.zeros(S2.N, S2.N))
+    Lam2 = dagger(L2, G2, G2i)
     d1 = lambda v: sum((S2.E[k] * S2.vdz(v, k) for k in range(2)), sp.zeros(S2.N, 1))
     d2 = lambda v: sum((S2.Eb[k] * S2.vdzb(v, k) for k in range(2)), sp.zeros(S2.N, 1))
-    v = S2.random_form(deg=3)
+    d1s = lambda v: -sum((Ed[k] * S2.vdzb(v, k) for k in range(2)), sp.zeros(S2.N, 1))
+    d2s = lambda v: -sum((Ebd[k] * S2.vdz(v, k) for k in range(2)), sp.zeros(S2.N, 1))
     dc = lambda w: I * (d2(w) - d1(w))
+    dcs = lambda w: -I * d2s(w) + I * d1s(w)             # (dc)^* = -i dbar^* + i d^*
     dd = lambda w: d1(w) + d2(w)
+    dds = lambda w: d1s(w) + d2s(w)
+    v = S2.random_form(deg=3)
     ok &= is_zero(dd(dc(v)) - 2 * I * d1(d2(v)))
     ok &= is_zero(dd(dc(v)) + dc(dd(v)))
-    print("[P] problem computations (B_cone, B_nak1, B_dc):", ok)
+    ok &= is_zero(dc(dc(v)))
+    ok &= is_zero(dc(dcs(v)) + dcs(dc(v)) - dd(dds(v)) - dds(dd(v)))   # Delta_{dc} = Delta_d
+    ok &= is_zero(L2 * dds(v) - dds(L2 * v) - dc(v))                    # [L, d^*] = dc
+    ok &= is_zero(Lam2 * dd(v) - dd(Lam2 * v) + dcs(v))                 # [Lambda, d] = -(dc)^*
+    g = sp.zeros(S2.N, 1); g[S2.idx[()]] = sp.expand(S2.z[0] ** 2 * sp.conjugate(S2.z[1]) * S2.x[1] + S2.y[0] ** 3)
+    lapd = dd(dds(g)) + dds(dd(g))
+    ok &= is_zero(lapd + Lam2 * dd(dc(g)))                               # Delta_d f = -Lambda d dc f
+    ok &= is_zero(lapd + 2 * I * Lam2 * d1(d2(g)))
+    lap0 = g.applyfunc(lambda e: -sum(sp.diff(e, S2.x[k], 2) + sp.diff(e, S2.y[k], 2) for k in range(2)))
+    ok &= is_zero(lapd - lap0)
+    # Lambda(dz^j ^ dzb^k) = -2i delta_jk
+    for j in range(2):
+        for k in range(2):
+            w = sp.zeros(S2.N, 1); w[S2.idx[(j, 2 + k)]] = 1
+            ok &= (Lam2 * w)[S2.idx[()]] == (-2 * I if j == k else 0)
+    print("[P3] section-3 problems (B_cone, B_nak1, B_dc):", ok)
+    return ok
+
+
+def problem_checks_4():
+    ok = True
+    # ---- 問 B_torus：実 2 形式の (2,0) 成分
+    a, b, c, d, e, f = sp.symbols("a b c d e f", real=True)
+    S = Setup(2)
+    # dx^j = (dz^j + dzb^j)/2、dy^j = (dz^j - dzb^j)/(2i) を 1 形式のベクトル（dz1, dz2, dzb1, dzb2 の係数）で
+    dx = [sp.Matrix([1 if t == j else 0 for t in range(4)]) / 2 + sp.Matrix([1 if t == 2 + j else 0 for t in range(4)]) / 2 for j in range(2)]
+    dy = [(sp.Matrix([1 if t == j else 0 for t in range(4)]) - sp.Matrix([1 if t == 2 + j else 0 for t in range(4)])) / (2 * I) for j in range(2)]
+    def wedge(u, w):
+        out = sp.zeros(S.N, 1)
+        for p_ in range(4):
+            for q_ in range(4):
+                if p_ == q_:
+                    continue
+                A = (p_, q_)
+                sign = 1 if p_ < q_ else -1
+                out[S.idx[tuple(sorted(A))]] += sign * u[p_] * w[q_]
+        return out
+    alpha = (a * wedge(dx[0], dx[1]) + b * wedge(dy[0], dy[1]) + c * wedge(dx[0], dy[1])
+             + d * wedge(dy[0], dx[1]) + e * wedge(dx[0], dy[0]) + f * wedge(dx[1], dy[1]))
+    ok &= sp.simplify(alpha[S.idx[(0, 1)]] - (a - b - I * c - I * d) / 4) == 0
+    ok &= sp.simplify(alpha[S.idx[(2, 3)]] - sp.conjugate((a - b - I * c - I * d) / 4)) == 0
+    # omega_0 = dx1^dy1 + dx2^dy2 = (i/2) sum dz^dzb
+    om = wedge(dx[0], dy[0]) + wedge(dx[1], dy[1])
+    ok &= sp.simplify(om[S.idx[(0, 2)]] - I / 2) == 0 and sp.simplify(om[S.idx[(1, 3)]] - I / 2) == 0
+    # (1,1) の整数類の格子：a=b、c=-d、e、f の 4 つ → 階数 4 = h^{1,1}
+    from math import comb
+    ok &= comb(2, 1) * comb(2, 1) == 4
+    # ---- 問 B_ddbar(c)：半正定値 (b_jk) について Lambda(i b_jk dz^j ^ dzb^k) = 2 tr b（標準計量）
+    G2 = S.flat_gram(); G2i = G2.inv()
+    L2 = sum((I / 2 * S.E[j] * S.Eb[j] for j in range(2)), sp.zeros(S.N, S.N))
+    Lam2 = dagger(L2, G2, G2i)
+    rng = random.Random(3)
+    for _ in range(3):
+        M = sp.Matrix(2, 2, lambda r, s_: rng.randint(-3, 3) + I * rng.randint(-3, 3))
+        B = M * M.H                                      # 半正定値 Hermite
+        beta = sp.zeros(S.N, 1)
+        for j in range(2):
+            for k in range(2):
+                beta[S.idx[(j, 2 + k)]] = I * B[j, k]
+        val = (Lam2 * beta)[S.idx[()]]
+        ok &= sp.simplify(val - 2 * B.trace()) == 0 and B.trace() >= 0
+    # ---- 例 B:ex:hodgepn(4)：曲面の Euler 標数
+    for (q, pg, h11, chi) in ((2, 1, 4, 0), (0, 0, 1, 3)):
+        b = [1, 2 * q, 2 * pg + h11, 2 * q, 1]
+        ok &= sum((-1) ** k * b[k] for k in range(5)) == chi == 2 - 4 * q + 2 * pg + h11
+    print("[P4] section-4 problems (B_torus, B_ddbar, surface chi):", ok)
     return ok
 
 
@@ -424,6 +596,8 @@ if __name__ == "__main__":
     res.append(check_nakano(1, psi1, trials=2))
     psi2 = lambda S: S.x[0] ** 2 + 2 * S.y[1] ** 2 + S.x[0] * S.x[1] + S.y[0] ** 2 * S.x[1]
     res.append(check_nakano(2, psi2))
+    res.append(check_E_kahler_point(2, kahler_metric, psi2, pt))
     res.append(hodge_checks())
     res.append(problem_checks())
+    res.append(problem_checks_4())
     print("ALL OK" if all(res) else "SOME CHECK FAILED")

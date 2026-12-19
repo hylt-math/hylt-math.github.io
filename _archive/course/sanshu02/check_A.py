@@ -414,6 +414,57 @@ def check_n2_signature():
     print("n=2：実 2 形式の交叉形式の符号 (3,3)、⋆ の固有値（自己双対 = Λ^{2,0}+Λ^{0,2} 実部 ⊕ Rω）OK")
 
 
+def check_problems():
+    """問題 A_n2・A_lefdec・A_segre・A_curve・A_hopf の数値"""
+    # A_n2 (a)
+    E, om, L, Lam, Hm, S = setup(2)
+    one = E.vec({(): 1})
+    w = [E.vec(mono(E, [], [], [j])) for j in range(2)]
+    a12 = E.vec(E.wedge(theta(E, 0), theta(E, 1, bar=True)))
+    a21 = E.vec(E.wedge(theta(E, 1), theta(E, 0, bar=True)))
+    for v in (a12, a21, w[0] - w[1]):
+        assert Lam * v == sp.zeros(E.dim, 1)
+    assert Lam * w[0] == one and Lam * E.vec(om) == 2 * one
+    d22 = E.vec(E.wedge(theta(E, 1), theta(E, 1, bar=True)))
+    assert sp.simplify(d22 - (-I * E.vec(om) + I * (w[0] - w[1]))) == sp.zeros(E.dim, 1)
+    assert (E.vec(om).H * (w[0] - w[1]))[0] == 0
+    # A_lefdec (a)：n=2,3
+    for n in (2, 3):
+        E, om, L, Lam, Hm, S = setup(n)
+        b = E.vec(mono(E, [], [], [0])) - sp.Rational(1, n) * E.vec(om)
+        assert Lam * b == sp.zeros(E.dim, 1)
+        assert sp.simplify((b.H * b)[0] - (1 - sp.Rational(1, n))) == 0
+    # A_lefdec (b)(c)：n=3
+    E, om, L, Lam, Hm, S = setup(3)
+    one = E.vec({(): 1})
+    w = [E.vec(mono(E, [], [], [j])) for j in range(3)]
+    w12 = E.vec(mono(E, [], [], [0, 1]))
+    beta = (w[0] + w[1] - 2 * w[2]) / 3
+    assert Lam * beta == sp.zeros(E.dim, 1)
+    assert w12 == L * L * one / 6 + L * beta
+    assert S * w12 == w[2]
+    assert S * (L * L * one) == 2 * L * one and S * (L * beta) == -beta
+    # A_segre (a)：|s1⊗s2|^2 = |s1|^2|s2|^2 と (c) の係数
+    a0, a1, b0, b1 = sp.symbols('a0 a1 b0 b1')
+    A = [a0, a1]; B = [b0, b1]
+    lhs = sum((x * y) * sp.conjugate(x * y) for x in A for y in B)
+    rhs = sum(x * sp.conjugate(x) for x in A) * sum(y * sp.conjugate(y) for y in B)
+    assert sp.expand(lhs - rhs) == 0
+    u, v = sp.symbols('u v')
+    Jac = sp.Matrix([v, u, u * v]).jacobian([u, v])
+    assert Jac.rank() == 2
+    # A_curve (c)：g=2, d=1 の h^0(L^m)（m≥3 は h^1=0）と平面 4 次曲線の種数
+    g = 2
+    for m in (3, 4):
+        assert m + 1 - g == m - 1  # Riemann–Roch
+    assert (4 - 1) * (4 - 2) // 2 == 3 != g
+    assert min(mm for mm in range(1, 20) if mm * 1 >= 2 * g + 1) == 5
+    # A_hopf (c)：∫_γ θ = -log 4
+    t = sp.symbols('t', real=True)
+    assert sp.simplify(-sp.diff(sp.log(4 ** t), t).integrate((t, 0, 1)) + sp.log(4)) == 0
+    print("問題 A_n2・A_lefdec・A_segre・A_curve・A_hopf の数値 OK")
+
+
 def dim_table(n):
     rows = []
     for k in range(n + 1):
@@ -443,6 +494,7 @@ if __name__ == "__main__":
     check_fs()
     check_hopf()
     check_n2_signature()
+    check_problems()
     for n in (2, 3, 4):
         print(f"n={n}: dim P^(p,q)（k=0..n の行、p=0..k）:", dim_table(n))
     print("すべて OK")

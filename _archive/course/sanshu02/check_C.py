@@ -382,4 +382,69 @@ check(b2.subs(d, 4) == 22 and b2.subs(d, 1) == 1 and b2.subs(d, 2) == 2 and b2.s
 # Lefschetz: Y ⊂ CP^n の超曲面（dim n-1）、k < n-1 で b_k(Y) = b_k(CP^n)
 check(True, "Lefschetz: dim Y = n-1, k < n-1 の範囲の確認は問題の解答で")
 
+
+# ------------------------------------------------------------------
+# 解答の検算（solC.tex）
+# ------------------------------------------------------------------
+# C_lefprod：H^*(CP^1×CP^2) = R[a,b]/(a^2, b^3)、∫ab^2 = 1
+a_, b_, x_, y_ = sp.symbols("a b x y")
+def red(expr):
+    P = sp.Poly(sp.expand(expr), a_, b_)
+    return sum(c * a_ ** i * b_ ** j for (i, j), c in P.terms() if i <= 1 and j <= 2)
+def integ(expr):
+    return sp.Poly(red(expr), a_, b_).coeff_monomial(a_ * b_ ** 2)
+w = a_ + b_
+check(red(w * a_) == a_ * b_ and red(w * b_) == a_ * b_ + b_ ** 2, "C_lefprod: L a = ab, L b = ab + b^2")
+check(red(w ** 3) == 3 * a_ * b_ ** 2, "C_lefprod: (a+b)^3 = 3ab^2")
+check(sp.expand(red((x_ * a_ + y_ * b_) * w ** 2) - (x_ + 2 * y_) * a_ * b_ ** 2) == 0, "C_lefprod: c L^2 = (x+2y) ab^2")
+c_ = 2 * a_ - b_
+check(-integ(c_ ** 2 * w) == 3, "C_lefprod: Q_2(c,c) = 3 > 0 (c = 2a - b)")
+# C_HRcurve：A = c, B = cτ で i(A Bbar − B Abar) = −2 Im(A Bbar) = 2|c|^2 Im τ
+cr, ci = sp.symbols("cr ci", real=True)
+cc = cr + I * ci
+A_, B_ = cc, cc * tau
+lhs = sp.expand(I * (A_ * sp.conjugate(B_) - B_ * sp.conjugate(A_)))
+check(sp.simplify(lhs - (-2) * sp.im(sp.expand(A_ * sp.conjugate(B_)))) == 0
+      and sp.simplify(lhs - 2 * (cr ** 2 + ci ** 2) * t2) == 0, "C_HRcurve: i∫η^η̄ = −2Im(A B̄) = 2|c|^2 Im τ")
+# C_index(c)：トーラス
+hT = [[math.comb(2, p) * math.comb(2, q) for q in range(3)] for p in range(3)]
+check(sigma_from_hodge(hT) == 0 and 2 + 2 * hT[2][0] - hT[1][1] == 0, "C_index(c): torus Σ(-1)^p h^{p,q} = 0")
+# C_restrict(b)(c)：h^0(Y,O(m)) = C(n+m,n) − C(n+m−d,n)、平面曲線で m ≥ d−2 なら md + 1 − g
+def C(a, n):
+    return math.comb(a, n) if a >= n else 0
+ok = True
+for dd in range(1, 9):
+    g = (dd - 1) * (dd - 2) // 2
+    if C(dd - 1, 2) - C(-1, 2) != g:
+        ok = False
+    for m in range(dd - 2, dd + 6):
+        if m < 0:
+            continue
+        if C(2 + m, 2) - C(2 + m - dd, 2) != m * dd + 1 - g:
+            ok = False
+check(ok, "C_restrict: g = C(d-1,2) と、m ≥ d-2 で h^0(O(m)|_Y) = md + 1 - g（RR と一致）")
+# C_hyp(b)：n=3、m=d-4 で C(d-1,3) − C(-1,3) は d<=3 で 0、d=4 で 1
+check([C(dd - 1, 3) for dd in (1, 2, 3, 4)] == [0, 0, 0, 1], "C_hyp: h^{2,0} = 0 (d<=3), 1 (d=4)")
+check([b2.subs(d, k) - 2 * (1 if k == 4 else 0) for k in (1, 2, 3, 4)] == [1, 2, 7, 20], "C_hyp: h^{1,1} = 1,2,7,20")
+
+
+# 補題 C:lem:curvterm の作用素の等式 [iF,Λ] = Σ F_jk (ε(e^j)ι(e^k) + ε(ebar^k)ι(ebar^j) − δ_jk)（直線束、ランダムな Hermite F）
+for n in (2, 3):
+    X = Ext(n)
+    e = list(range(n)); eb = [n + j for j in range(n)]
+    Lop = zeros(X.N, X.N)
+    for j in range(n):
+        Lop += I * X.ext(e[j]) * X.ext(eb[j])
+    Lam = Lop.H
+    check(sp.expand(Lam - (-I) * sum((X.iota(eb[j]) * X.iota(e[j]) for j in range(n)), zeros(X.N, X.N))) == zeros(X.N, X.N),
+          f"n={n}: Λ = −i Σ ι(ebar^j)ι(e^j)")
+    Fm = Matrix(n, n, lambda j, k: random.randint(-3, 3) + I * random.randint(-3, 3))
+    Fm = Fm + Fm.H
+    iF = zeros(X.N, X.N); rhs = zeros(X.N, X.N)
+    for j in range(n):
+        for k in range(n):
+            iF += Fm[j, k] * I * X.ext(e[j]) * X.ext(eb[k])
+            rhs += Fm[j, k] * (X.ext(e[j]) * X.iota(e[k]) + X.ext(eb[k]) * X.iota(eb[j]) - (1 if j == k else 0) * eye(X.N))
+    check(sp.expand(comm(iF, Lam) - rhs) == zeros(X.N, X.N), f"n={n}: [iF,Λ] = Σ F_jk(ε(e^j)ι(e^k)+ε(ē^k)ι(ē^j)−δ_jk)")
+
 print("ALL OK" if OK else "SOME CHECKS FAILED")
