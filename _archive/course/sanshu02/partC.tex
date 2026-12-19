@@ -1,0 +1,374 @@
+%==================================================
+% 三種の神器 第2巻　担当 C：§5 強 Lefschetz と Hodge--Riemann、§6 消滅定理
+%==================================================
+% この担当で加えるマクロ（統合で pre_sanshu02.tex へ集約）
+\providecommand{\sX}{\mathsf X}
+\providecommand{\sY}{\mathsf Y}
+\providecommand{\sH}{\mathsf H}
+\providecommand{\Lt}{\iota}% 内積（外積の随伴）
+\providecommand{\Hharm}{\cH}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{強 Lefschetz と Hodge--Riemann}\label{C:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 調和形式の空間 $\cH^\bullet(X)$ には $\Lef$・$\Lam$・$H$ が作用し（$\Delta_\dd$ が $\Lef$・$\Lam$ と可換：系~\ref{B:cor:lap}）、$\mathfrak{sl}_2$ の有限次元表現になる。表現論（定理~\ref{A:thm:sl2rep}）を当てはめると、\emph{強 Lefschetz の定理}（定理~\ref{C:thm:hardlef}）：$\Lef^k:H^{n-k}(X,\R)\to H^{n+k}(X,\R)$ は同型、と原始コホモロジーによる Lefschetz 分解が出る。
+\item 原始的な類を調和形式で代表し、各点の Hodge--Riemann（命題~\ref{A:prop:HRpt}）を積分すると、コホモロジーの \emph{Hodge--Riemann の双線形関係}（定理~\ref{C:thm:HR}）が出る。
+\item 曲面では $H^2(X,\R)$ の交叉形式の符号が $(2h^{2,0}+1,\,h^{1,1}-1)$ と Hodge 数で決まる（\emph{Hodge 指数定理}、系~\ref{C:cor:index}）。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}基礎2 からは、Kähler 形式（定義 7.1）、$\vol=\omega^n/n!$（命題 1.17）、$[\omega^k]\ne0$（命題 7.4）、Hopf 曲面（例 7.5）を使う。基礎4 からは、楕円複体の Hodge の定理（定理 6.2）とその de Rham 版（系 6.4：調和 $k$ 形式の空間 $\cH^k(X)$ は有限次元で $\cH^k(X)\to H^k(X,\C)$ は同型、調和 $\iff$ $\dd\alpha=0$ かつ $\dd^*\alpha=0$）、平坦トーラスの調和形式（例 6.13・6.14）を使う。基礎1 からは Künneth の公式（§5.6）を例で使う。
+
+\paragraph{§\ref{A:sec2}〜§\ref{B:sec4} から使うこと。}$X$ は $n$ 次元のコンパクト Kähler 多様体、$\omega$ はその Kähler 形式とする。次の形で使う。
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{各点の線形代数}（§\ref{A:sec2}）：各点で $[\Lef,\Lam]=H$、$[H,\Lef]=2\Lef$、$[H,\Lam]=-2\Lam$（命題~\ref{A:prop:sl2}）。$\mathfrak{sl}_2$ の有限次元表現は既約表現 $V(m)$ の直和で、$V(m)$ は $\sY v_0=0$、$\sH v_0=-mv_0$ となる $v_0\ne0$ について $v_i:=\sX^iv_0$（$0\le i\le m$）を基底にもち $\sX^{m+1}v_0=0$（定理~\ref{A:thm:sl2rep}）。原始的な $(p,q)$ 形式 $\alpha$（$k=p+q\le n$、$\Lam\alpha=0$）について $i^{p-q}(-1)^{k(k-1)/2}\alpha\wedge\bar\alpha\wedge\omega^{n-k}=(n-k)!\,|\alpha|^2\vol$（命題~\ref{A:prop:HRpt}）。
+\item \emph{Laplacian}（系~\ref{B:cor:lap}）：$\Delta_\dd=2\Delta_{\dbar}=2\Delta_\partial$ で、$\Delta_\dd$ は $\Lef$、$\Lam$、型への射影 $\Pi^{p,q}$ と可換。
+\item \emph{Hodge 分解}（定理~\ref{B:thm:hodgedec}、系~\ref{B:cor:hsym}）：$H^{p,q}(X)\subset H^{p+q}(X,\C)$ を「$\dd$ 閉な $(p,q)$ 形式で代表される類」の空間とすると $H^k(X,\C)=\bigoplus_{p+q=k}H^{p,q}(X)$、$\overline{H^{p,q}}=H^{q,p}$。調和 $k$ 形式の $(p,q)$ 成分は調和で、$H^{p,q}(X)$ の類はただ 1 つの調和 $(p,q)$ 形式で代表される。$[\alpha]\mapsto[\alpha]_{\dbar}$ は同型 $H^{p,q}(X)\cong\Hdol^{p,q}(X)$ を与え、$h^{p,q}=h^{q,p}=h^{n-p,n-q}$、$b_k=\sum_{p+q=k}h^{p,q}$。
+\end{itemize}
+
+\paragraph{記号。}$\cH^k(X)$ は $\Delta_\dd$ 調和な複素 $k$ 形式の空間、$\cH^\bullet(X)=\bigoplus_k\cH^k(X)$。コホモロジーへの $\Lef$ は $\Lef[\alpha]:=[\omega\wedge\alpha]$（$\dd\omega=0$ なので $\omega\wedge\dd\beta=\dd(\omega\wedge\beta)$ で well-defined）。抽象的な $\mathfrak{sl}_2$ の作用素は、多様体 $X$ と区別するため $\sX,\sY,\sH$ と書く。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{表現論から使う形}\label{C:ss:sl2}
+%--------------------------------------------------
+定理~\ref{A:thm:sl2rep} から、この節で使う事実を一つの補題にまとめておく。
+
+\begin{lem}[$\mathfrak{sl}_2$ の有限次元表現の重み空間]\label{C:lem:sl2}
+\tP\ $V$ を有限次元の複素ベクトル空間、$\sX,\sY,\sH\in\End V$ を $[\sX,\sY]=\sH$、$[\sH,\sX]=2\sX$、$[\sH,\sY]=-2\sY$ をみたす作用素とし、$V_j:=\Ker(\sH-j)$ とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $V=\bigoplus_{j\in\Z}V_j$ で、$\sX V_j\subset V_{j+2}$、$\sY V_j\subset V_{j-2}$。
+\item $\sY v=0$、$\sH v=-mv$ なら、$i\ge1$ について $\sY\sX^iv=i(m-i+1)\,\sX^{i-1}v$。
+\item $m\ge0$ について $\sX^m:V_{-m}\to V_m$ は同型。とくに $\sX:V_j\to V_{j+2}$ は $j<0$ で単射。
+\item $\Ker\sY\cap V_j=0$（$j>0$）。$m\ge0$ について $P_{-m}:=\Ker\sY\cap V_{-m}$ は $\Ker\sX^{m+1}\cap V_{-m}$ に等しい。
+\item $m\ge0$ について $V_{-m}=\bigoplus_{r\ge0}\sX^rP_{-m-2r}$（直和）で、$\sX^r$ は $P_{-m-2r}$ の上で単射。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(b) $\sH\sX=\sX\sH+2\sX$ から $\sH\sX^{i-1}v=(2i-2-m)\sX^{i-1}v$。$i$ についての帰納法で、$i=1$ は $\sY\sX v=\sX\sY v-\sH v=mv$。$i\ge2$ なら $\sY\sX=\sX\sY-\sH$ と帰納法の仮定から
+\[
+\sY\sX^iv=\sX\,\sY\sX^{i-1}v-\sH\sX^{i-1}v=\bigl[(i-1)(m-i+2)-(2i-2-m)\bigr]\sX^{i-1}v=i(m-i+1)\,\sX^{i-1}v .
+\]
+(a)(c)(d)(e) 定理~\ref{A:thm:sl2rep} により $V=\bigoplus_\alpha W_\alpha$、$W_\alpha\cong V(m_\alpha)$ と分解し、$W_\alpha$ の基底を $v^\alpha_i=\sX^iv^\alpha_0$（$0\le i\le m_\alpha$、$\sH v^\alpha_i=(2i-m_\alpha)v^\alpha_i$）とする。$\sH$ は対角化され固有値は整数なので (a) が成り立つ。(b) により $\sY v^\alpha_i=i(m_\alpha-i+1)v^\alpha_{i-1}$ で、$1\le i\le m_\alpha$ では係数は $0$ でない。よって $\Ker(\sY|_{W_\alpha})=\C v^\alpha_0$（重み $-m_\alpha\le0$）で、$\sY$ は各 $W_\alpha$ を保つから $\Ker\sY=\bigoplus_\alpha\C v^\alpha_0$。これで (d) の前半が出る。
+
+$W_\alpha$ の重み $-m$ の空間は、$m\le m_\alpha$ かつ $m\equiv m_\alpha\pmod 2$ のときに限り $0$ でなく、$v^\alpha_i$（$i=(m_\alpha-m)/2$）で張られる。$\sX^mv^\alpha_i=v^\alpha_{i+m}$ で $i+m=(m_\alpha+m)/2\le m_\alpha$ だから、$\sX^m$ は $W_\alpha$ の重み $-m$ の空間から重み $m$ の空間（$v^\alpha_{i+m}$ で張られる）への同型で、和をとって (c) の前半を得る。$m\ge1$ なら $\sX^m=\sX^{m-1}\circ\sX$ が $V_{-m}$ 上で単射なので $\sX$ も単射。
+(d) の後半：$v^\alpha_i\in V_{-m}$（$i=(m_\alpha-m)/2$）について $\sX^{m+1}v^\alpha_i=v^\alpha_{i+m+1}$ が $0$ になるのは $i+m+1>m_\alpha$、すなわち $m_\alpha<m+2$、$m_\alpha=m$、$i=0$ のときに限る。よって $\Ker\sX^{m+1}\cap V_{-m}$ は $m_\alpha=m$ となる $v^\alpha_0$ で張られ、$P_{-m}$ に一致する。
+(e) $V_{-m}$ の基底 $v^\alpha_i=\sX^iv^\alpha_0$（$i=(m_\alpha-m)/2$、$v^\alpha_0\in P_{-m-2i}$）から $V_{-m}=\sum_r\sX^rP_{-m-2r}$。$\sX^rP_{-m-2r}$ は $m_\alpha=m+2r$ の成分 $W_\alpha$ に入るので、異なる $r$ の項は異なる成分にあって和は直和。$\sX^rv^\alpha_0=v^\alpha_r\ne0$（$r\le m_\alpha$）なので $\sX^r$ は $P_{-m-2r}$ 上で単射。
+\end{proof}
+
+\begin{rem}[各点への適用]\label{C:rem:sl2pt}
+命題~\ref{A:prop:sl2} により、各点 $x$ の $V=\Lambda^\bullet T^*_xX\otimes\C$ に $\sX=\Lef$、$\sY=\Lam$、$\sH=H$ が作用し、$\Lambda^k$ は重み $k-n$ の空間である。補題~\ref{C:lem:sl2}(d) を $m=n-k$ に使うと、$k\le n$ で
+\begin{equation}\label{C:eq:primker}
+\Prim^k=\Ker\Lam\cap\Lambda^k=\Ker\Lef^{\,n-k+1}\cap\Lambda^k ,
+\end{equation}
+(c) は $\Lef^k:\Lambda^{n-k}\to\Lambda^{n+k}$ が同型であること、(e) は各点の Lefschetz 分解 $\Lambda^k=\bigoplus_r\Lef^r\Prim^{k-2r}$（定理~\ref{A:thm:lefdec}）である。\eqref{C:eq:primker} は「原始的」を $\Lam$ を使わず $\Lef$ だけで言い換えるもので、コホモロジーに移すときに効く（$\Lam$ は閉形式を閉形式に写すとは限らないが、$\Lef$ は写す）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{調和形式への作用と強 Lefschetz の定理}\label{C:ss:hardlef}
+%--------------------------------------------------
+\begin{lem}[調和形式は $\mathfrak{sl}_2$ の表現]\label{C:lem:harmsl2}
+\tP\ $X$ をコンパクト Kähler 多様体とする。$\Lef$、$\Lam$、$H$、$\Pi^{p,q}$ は $\cH^\bullet(X)$ をそれ自身に写し、$\cH^\bullet(X)$ は $\sX=\Lef$、$\sY=\Lam$、$\sH=H$ による $\mathfrak{sl}_2$ の有限次元表現である。$\cH^{n+j}(X)$ が重み $j$ の空間である。また $\alpha\in\cH^k(X)$ なら $\Lef\alpha$ は $\Lef[\alpha]$ の調和代表である。
+\end{lem}
+
+\begin{proof}
+$\alpha\in\cH^k(X)$ なら系~\ref{B:cor:lap} により $\Delta_\dd\Lef\alpha=\Lef\Delta_\dd\alpha=0$、同様に $\Delta_\dd\Lam\alpha=0$、$\Delta_\dd\Pi^{p,q}\alpha=0$。$H$ は $k$ 次の部分に $k-n$ をかけるだけなので $\cH^k$ を保つ。交換関係は各点で成り立つ（命題~\ref{A:prop:sl2}）から $\cH^\bullet(X)$ の上でも成り立つ。有限次元性は基礎4 系 6.4。調和形式は閉なので $\Lef\alpha=\omega\wedge\alpha$ は閉で、そのコホモロジー類は定義により $\Lef[\alpha]$。
+\end{proof}
+
+コホモロジーの\emph{原始的な部分}を、$\Lam$ を使わずに定義する（注意~\ref{C:rem:sl2pt} の \eqref{C:eq:primker} の形）。$0\le m\le n$ について
+\begin{equation}\label{C:eq:primcoh}
+\Prim^m(X):=\Ker\bigl(\Lef^{\,n-m+1}:H^m(X,\R)\to H^{2n-m+2}(X,\R)\bigr),\qquad \Prim^{p,q}(X):=\Prim^{p+q}(X)_\C\cap H^{p,q}(X)
+\end{equation}
+とおく（$\Prim^m(X)_\C:=\Prim^m(X)\otimes\C$ は $H^m(X,\C)$ での同じ核）。
+
+\begin{thm}[強 Lefschetz の定理]\label{C:thm:hardlef}
+\tP\ $X$ を $n$ 次元のコンパクト Kähler 多様体、$\omega$ を Kähler 形式とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $0\le k\le n$ について $\Lef^k:H^{n-k}(X,\R)\to H^{n+k}(X,\R)$ は同型。
+\item （Lefschetz 分解）$0\le m\le n$ について $H^m(X,\R)=\bigoplus_{r\ge0}\Lef^r\Prim^{m-2r}(X)$ で、$\Lef^r$ は $\Prim^{m-2r}(X)$ の上で単射。$m>n$ なら $H^m(X,\R)=\Lef^{m-n}H^{2n-m}(X,\R)=\bigoplus_{r\ge m-n}\Lef^r\Prim^{m-2r}(X)$。
+\item $\Prim^m(X)_\C$ の類の調和代表 $\alpha$ は各点で原始的（$\Lam\alpha=0$）。逆に原始的な調和 $m$ 形式（$m\le n$）は $\Prim^m(X)_\C$ の類を代表する。
+\item （Hodge 分解との両立）$\Prim^m(X)_\C=\bigoplus_{p+q=m}\Prim^{p,q}(X)$、$\overline{\Prim^{p,q}}=\Prim^{q,p}$ で、$\Prim^{p,q}(X)$ の類は原始的な調和 $(p,q)$ 形式でただ 1 通りに代表される。$p+q\le n$ なら $H^{p,q}(X)=\bigoplus_{r\ge0}\Lef^r\Prim^{p-r,q-r}(X)$。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{第 1 段：調和形式で示す。}$V:=\cH^\bullet(X)$ に補題~\ref{C:lem:harmsl2} の表現を考える。重み $j$ の空間は $V_j=\cH^{n+j}(X)$ である。補題~\ref{C:lem:sl2}(c) から $\Lef^k:\cH^{n-k}\to\cH^{n+k}$ は同型。補題~\ref{C:lem:sl2}(d)(e) を $m\mapsto n-m$ として使うと、$m\le n$ で
+\begin{equation}\label{C:eq:harmdec}
+\cH^m(X)=\bigoplus_{r\ge0}\Lef^r\cH^{m-2r}_{\Prim}(X),\qquad \cH^{j}_{\Prim}(X):=\Ker\Lam\cap\cH^j(X)=\Ker\Lef^{\,n-j+1}\cap\cH^j(X)
+\end{equation}
+で、$\Lef^r$ は $\cH^{m-2r}_{\Prim}$ 上で単射。
+
+\emph{第 2 段：コホモロジーへ移す。}基礎4 系 6.4 の同型 $h:\cH^k(X)\to H^k(X,\C)$、$\alpha\mapsto[\alpha]$ は、補題~\ref{C:lem:harmsl2} により $\Lef$ と可換（$h\circ\Lef=\Lef\circ h$）である。よって第 1 段から $\Lef^k:H^{n-k}(X,\C)\to H^{n+k}(X,\C)$ は同型。$\Lef$ は実の作用素なので、実部分空間 $H^{n\pm k}(X,\R)$ の間の写像として単射で、両辺の実次元は等しい（$\dim_\R H^j(X,\R)=\dim_\C H^j(X,\C)$）から同型。これが (a)。
+
+(c)：$c\in\Prim^m(X)_\C$ の調和代表を $\alpha$ とする。$\Lef^{n-m+1}\alpha$ は調和で、$\Lef^{n-m+1}c=0$ を代表するので完全形式でもある。調和かつ完全な形式は $0$（$\cH^\bullet\to H^\bullet$ の単射性）なので $\Lef^{n-m+1}\alpha=0$、\eqref{C:eq:primker} から $\Lam\alpha=0$。逆に $\alpha$ が原始的な調和形式なら $\Lef^{n-m+1}\alpha=0$ で $[\alpha]\in\Prim^m(X)_\C$。すなわち $h(\cH^m_{\Prim})=\Prim^m(X)_\C$。
+
+(b)：\eqref{C:eq:harmdec} を $h$ で写すと、$m\le n$ で $H^m(X,\C)=\bigoplus_r\Lef^r\Prim^{m-2r}(X)_\C$（$\Lef^r$ は単射）。和をとる写像 ${\bigoplus_r\Prim^{m-2r}(X)\to H^m(X,\R)}$、$(c_r)\mapsto\sum_r\Lef^rc_r$ は実線形で、その複素化が同型なので、それ自身同型である。$m>n$ なら (a) を $k=m-n$ に使って $H^m=\Lef^{m-n}H^{2n-m}$ とし、$2n-m\le n$ に今の分解を使う。
+
+(d)：$\Lef$ は各点で型を $(1,1)$ ずらすので $\Pi^{p+1,q+1}\Lef=\Lef\Pi^{p,q}$、随伴をとって $\Pi^{p-1,q-1}\Lam=\Lam\Pi^{p,q}$。$\alpha\in\cH^m_{\Prim}$ なら各 $\Pi^{p,q}\alpha$ は調和（補題~\ref{C:lem:harmsl2}）で $\Lam\Pi^{p,q}\alpha=\Pi^{p-1,q-1}\Lam\alpha=0$、すなわち原始的な調和 $(p,q)$ 形式。よって $\cH^m_{\Prim}=\bigoplus_{p+q=m}\Pi^{p,q}\cH^m_{\Prim}$ で、$h$ で写すと、$H^{p,q}(X)$ が調和 $(p,q)$ 形式の類の空間であること（定理~\ref{B:thm:hodgedec}）から $h(\Pi^{p,q}\cH^m_{\Prim})=\Prim^m(X)_\C\cap H^{p,q}(X)=\Prim^{p,q}(X)$（$\supset$ は、$\Prim^{p,q}$ の類の調和代表が (c) で原始的、型が $(p,q)$ だから）。調和形式の複素共役は調和で $\Lam$ は実の作用素なので $\overline{\Prim^{p,q}}=\Prim^{q,p}$。最後の分解は、$\alpha\in\cH^{p,q}$ を \eqref{C:eq:harmdec} で $\alpha=\sum_r\Lef^r\alpha_r$ と分け、$\Pi^{p,q}$ をかけて $\alpha=\sum_r\Lef^r\Pi^{p-r,q-r}\alpha_r$（分解の一意性から各 $\alpha_r$ は $(p-r,q-r)$ 型）とすればよい。
+\end{proof}
+
+\begin{cor}[Betti 数・Hodge 数の単調性]\label{C:cor:betti}
+\tP\ $X$ を $n$ 次元のコンパクト Kähler 多様体とする。$2\le m\le n$ なら $b_{m-2}\le b_m$ で $\dim\Prim^m(X)=b_m-b_{m-2}$。$p,q\ge1$、$p+q\le n$ なら $h^{p-1,q-1}\le h^{p,q}$ で $\dim\Prim^{p,q}(X)=h^{p,q}-h^{p-1,q-1}$。
+\end{cor}
+
+\begin{proof}
+定理~\ref{C:thm:hardlef}(b) で $r\ge1$ の項をまとめると $\bigoplus_{r\ge1}\Lef^r\Prim^{m-2r}=\Lef\bigl(\bigoplus_{r\ge0}\Lef^r\Prim^{m-2-2r}\bigr)=\Lef H^{m-2}$ なので $H^m=\Prim^m\oplus\Lef H^{m-2}$、そして $\Lef$ は $H^{m-2}$ 上で単射（補題~\ref{C:lem:sl2}(c)：重み $m-2-n<0$）。Hodge 数も (d) から同様。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=0.9cm,>=Stealth]
+\foreach \k in {0,...,4}{\node[font=\small] at (\k,-0.9) {$H^{\k}$};}
+\node[font=\small] at (-0.9,-0.9) {次数};
+\node[font=\small] at (-0.9,0) {$\Prim^0$};
+\node[font=\small] at (-0.9,1) {$\Prim^1$};
+\node[font=\small] at (-0.9,2) {$\Prim^2$};
+\foreach \k in {0,2,4}{\fill (\k,0) circle (2pt);}
+\draw[->,shorten <=3pt,shorten >=3pt] (0,0) -- node[above,font=\scriptsize]{$\Lef$} (2,0);
+\draw[->,shorten <=3pt,shorten >=3pt] (2,0) -- node[above,font=\scriptsize]{$\Lef$} (4,0);
+\foreach \k in {1,3}{\fill (\k,1) circle (2pt);}
+\draw[->,shorten <=3pt,shorten >=3pt] (1,1) -- node[above,font=\scriptsize]{$\Lef$} (3,1);
+\fill (2,2) circle (2pt);
+\node[font=\scriptsize,right] at (2.1,2) {$\Lef\Prim^2=0$};
+\node[font=\scriptsize,align=left,right] at (4.3,1) {重み（$H$ の固有値）\\$=$次数$-n$：$-2,\dots,2$};
+\end{tikzpicture}
+\caption{$n=2$（曲面）の Lefschetz 分解。各行が $\mathfrak{sl}_2$ の既約表現の重みの列で、行の左端が原始的な部分（重み $-m$）。$H^2=\Prim^2\oplus\Lef\Prim^0$、$H^3=\Lef\Prim^1$、$H^4=\Lef^2\Prim^0$。}
+\label{C:fig:lefstrings}
+\end{figure}
+
+\begin{ex}[$\CP^n$ とトーラス]\label{C:ex:hardlef}
+(1) $X=\CP^n$、$\omega=\omega_{\mathrm{FS}}$。$b_{2k}=1$（$0\le k\le n$）、奇数次は $0$（例~\ref{B:ex:hodgepn}）なので、系~\ref{C:cor:betti} から $\Prim^0=\R$、$\Prim^m=0$（$m\ge1$）で、$H^{2k}(\CP^n,\R)=\R[\omega^k]$。$[\omega^k]\ne0$（基礎2 命題 7.4）はこの分解の一部である。
+(2) $X=\C^n/\Lambda$（平坦計量）。調和形式は定数係数の形式（基礎4 例 6.14）なので、$\cH^\bullet(X)=\Lambda^\bullet(\R^{2n})^*\otimes\C$ で、定理~\ref{C:thm:hardlef} は各点の主張（注意~\ref{C:rem:sl2pt}）そのものになる。$\dim\Prim^m=\binom{2n}{m}-\binom{2n}{m-2}$。
+(3) $\CP^1\times\CP^1$ で $a:=[\pr_1^*\omega_{\mathrm{FS}}]$ とおくと $a^2=0$（$\CP^1$ 上の $4$ 形式は $0$）なので、$a$ による $\Lef_a^2:H^0\to H^4$ は $0$ で同型でない。$a$ は半正の形式で代表されるが Kähler 類ではない。強 Lefschetz は \emph{Kähler 類}についての定理である。
+\end{ex}
+
+\begin{rem}[Kähler でない場合]\label{C:rem:nonkahler}
+系~\ref{C:cor:betti} と Hodge 分解は、コンパクト複素多様体が Kähler 計量をもたないことの判定に使える。Hopf 曲面は $b_1=1$（基礎2 例 7.5）で Hodge 分解から既に除かれる。Kodaira--Thurston 多様体（Heisenberg 群の格子による商と $S^1$ の積）はコンパクト複素曲面で $b_1=3$ をもち Kähler でない。これはシンプレクティック形式をもつが、どのシンプレクティック形式についても強 Lefschetz の同型 $H^1\to H^3$ が成り立たない\tC（Thurston, Proc.\ AMS 55 (1976)\tQ；Huybrechts『Complex Geometry』§3.3 の演習\tQ）。強 Lefschetz の証明で Kähler 条件が効いたのは、$\Delta_\dd$ と $\Lef$ の可換性（系~\ref{B:cor:lap}、その元は Kähler 恒等式）だけである。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{Hodge--Riemann の双線形関係}\label{C:ss:HR}
+%--------------------------------------------------
+$0\le m\le n$ について、$H^m(X,\C)$ 上の双線形形式を
+\begin{equation}\label{C:eq:Qm}
+Q_m(\alpha,\beta):=(-1)^{m(m-1)/2}\int_X\alpha\wedge\beta\wedge\omega^{n-m}
+\end{equation}
+で定める（Stokes の定理と $\dd\omega=0$ により代表元によらない）。$\beta\wedge\alpha=(-1)^{m^2}\alpha\wedge\beta=(-1)^m\alpha\wedge\beta$ なので $Q_m(\beta,\alpha)=(-1)^mQ_m(\alpha,\beta)$ で、$Q_m$ は実の類に実数値をとる。
+
+\begin{thm}[Hodge--Riemann の双線形関係]\label{C:thm:HR}
+\tP\ $X$ を $n$ 次元のコンパクト Kähler 多様体、$0\le m\le n$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $p+q=p'+q'=m$ で $(p',q')\ne(q,p)$ なら $Q_m(H^{p,q},H^{p',q'})=0$。
+\item $0\ne\alpha\in\Prim^{p,q}(X)$（$p+q=m$）なら $i^{p-q}Q_m(\alpha,\bar\alpha)>0$。すなわち $\Prim^{p,q}(X)$ 上の Hermite 形式 $(\alpha,\beta)\mapsto i^{p-q}Q_m(\alpha,\bar\beta)$ は正定値。
+\item Lefschetz 分解 $H^m=\bigoplus_r\Lef^r\Prim^{m-2r}$ は $Q_m$ について直交する。$\alpha=\Lef^r\alpha_0$（$\alpha_0\in\Prim^{p-r,q-r}(X)$）なら
+\begin{equation}\label{C:eq:HRsign}
+i^{p-q}Q_m(\alpha,\bar\alpha)=(-1)^r\,i^{p-q}Q_{m-2r}(\alpha_0,\bar\alpha_0) ,
+\end{equation}
+したがって $(\alpha,\beta)\mapsto i^{p-q}Q_m(\alpha,\bar\beta)$ は $H^{p,q}(X)$ 上の非退化な Hermite 形式で、直交分解 $H^{p,q}=\bigoplus_r\Lef^r\Prim^{p-r,q-r}$ の第 $r$ 成分の上で符号 $(-1)^r$ の定値である。とくに $Q_m$ は $H^m(X,\R)$ 上で非退化。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+(a) $\alpha\in H^{p,q}$、$\beta\in H^{p',q'}$ を $(p,q)$ 形式・$(p',q')$ 形式で代表すると、$\alpha\wedge\beta\wedge\omega^{n-m}$ は $(p+p'+n-m,\,q+q'+n-m)$ 型。$2n$ 形式で $0$ でありうるのは $(n,n)$ 型だけなので $p+p'=m=p+q$、すなわち $p'=q$（$q'=p$）。
+
+(b) 定理~\ref{C:thm:hardlef}(d) により $\alpha$ は原始的な調和 $(p,q)$ 形式 $\alpha$ で代表され、$\bar\alpha$ は $\bar\alpha$ の類を代表する。命題~\ref{A:prop:HRpt} を各点で使って積分すると
+\[
+i^{p-q}Q_m(\alpha,\bar\alpha)=\int_Xi^{p-q}(-1)^{m(m-1)/2}\alpha\wedge\bar\alpha\wedge\omega^{n-m}=(n-m)!\int_X|\alpha|^2\vol=(n-m)!\,\|\alpha\|^2>0 .
+\]
+（$\alpha\ne0$ な類の調和代表は $0$ でない。）
+
+(c) \emph{直交性。}$r<s$、$\alpha_0\in\Prim^{m-2r}$、$\beta_0\in\Prim^{m-2s}$ とすると、$\Lef^r\alpha_0\wedge\Lef^s\beta_0\wedge\omega^{n-m}=\Lef^{\,n-m+r+s}\alpha_0\wedge\beta_0$。$n-m+r+s\ge n-(m-2r)+1$（$s\ge r+1$）で $\Lef^{\,n-(m-2r)+1}\alpha_0=0$（$\Prim^{m-2r}$ の定義 \eqref{C:eq:primcoh}）なので $0$。
+\emph{符号。}$k:=m-2r$ とすると $\Lef^r\alpha_0\wedge\Lef^r\bar\alpha_0\wedge\omega^{n-m}=\alpha_0\wedge\bar\alpha_0\wedge\omega^{n-k}$ で、
+\[
+\tfrac{m(m-1)}2-\tfrac{k(k-1)}2=\tfrac{(m-k)(m+k-1)}2=r(2k+2r-1)\equiv r\pmod 2 .
+\]
+$\Lef^r\alpha_0$ の型は $(p,q)$、$\alpha_0$ の型は $(p-r,q-r)$ で $p-q$ は同じなので \eqref{C:eq:HRsign} を得る。右辺は (b) により $\alpha_0\ne0$ なら符号 $(-1)^r$。
+\emph{非退化。}$\alpha\in H^m(X,\C)$ を $\alpha=\sum_{r,p}\alpha_{r,p}$（$\alpha_{r,p}\in\Lef^r\Prim^{p-r,q-r}$、$q=m-p$）と分け、$\beta:=\sum_{r,p}(-1)^ri^{p-q}\bar\alpha_{r,p}$ とおく。$\bar\alpha_{r,p}\in\Lef^r\Prim^{q-r,p-r}\subset H^{q,p}$ なので、(a) と直交性から $Q_m(\alpha_{r',p'},\bar\alpha_{r,p})\ne0$ でありうるのは $r'=r$、$p'=p$ のときだけで、$Q_m(\alpha,\beta)=\sum_{r,p}(-1)^ri^{p-q}Q_m(\alpha_{r,p},\bar\alpha_{r,p})$。各項は \eqref{C:eq:HRsign} と (b) で $\ge0$、$\alpha_{r,p}\ne0$ なら $>0$。よって $\alpha\ne0$ なら $Q_m(\alpha,\beta)>0$。$Q_m$ は実係数なので $H^m(X,\R)$ 上でも非退化。
+\end{proof}
+
+\begin{rem}[曲線の場合と周期]\label{C:rem:HRcurve}
+$n=1$、$m=1$ では $Q_1(\alpha,\beta)=\int_X\alpha\wedge\beta$、$\Prim^1=H^1$（$\Lef:H^1\to H^3=0$）、$H^{1,0}$ は正則 1 形式の空間（$\Hdol^{1,0}=H^0(X,\Omega)$）で、(b) は $0\ne\eta\in H^0(X,\Omega)$ について $i\int_X\eta\wedge\bar\eta>0$。これは三種の神器1 補題 7.11(a)、定理 6.2 の Hodge 分解での正値性そのもので、正則 1 形式の周期を使って書けば Riemann の双線形関係になる\tC（Griffiths--Harris 第 2 章 §2\tQ。トーラスの場合は問~\ref{pr:C_HRcurve}）。射影多様体で $[\omega]$ が整数類のとき、定理~\ref{C:thm:HR} は「$H^m$ が分極 Hodge 構造をもつ」と言い換えられる\tC（Voisin『Hodge Theory and Complex Algebraic Geometry I』§7.1\tQ）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{曲面の Hodge 指数定理}\label{C:ss:index}
+%--------------------------------------------------
+\begin{cor}[曲面の Hodge 指数定理]\label{C:cor:index}
+\tP\ $X$ を連結なコンパクト Kähler 曲面（$n=2$）とする。交叉形式 $I(\alpha,\beta):=\int_X\alpha\wedge\beta$ は $H^2(X,\R)$ 上の非退化な対称形式で、符号（正・負の固有値の個数）は
+\[
+(b^+,b^-)=(2h^{2,0}+1,\ h^{1,1}-1) .
+\]
+したがって $X$ の符号数 $\sigma(X):=b^+-b^-$ は
+\[
+\sigma(X)=\sum_{p,q=0}^2(-1)^p\,h^{p,q}=2+2h^{2,0}-h^{1,1} .
+\]
+さらに $H^{1,1}_\R:=H^{1,1}(X)\cap H^2(X,\R)$ 上で $I$ の符号は $(1,h^{1,1}-1)$ で、$\alpha\in H^{1,1}_\R$ が $I(\alpha,[\omega])=0$ をみたせば $I(\alpha,\alpha)\le0$、等号は $\alpha=0$ のときに限る。
+\end{cor}
+
+\begin{proof}
+\emph{第 1 段：分解。}$X$ は連結なので $H^0(X,\R)=\R$ で $\Prim^0=\R$。定理~\ref{C:thm:hardlef}(b)(d) から
+\[
+H^2(X,\R)=\Prim^2(X)\oplus\R[\omega],\qquad \Prim^2(X)_\C=\Prim^{2,0}\oplus\Prim^{1,1}\oplus\Prim^{0,2},\qquad H^{1,1}=\Prim^{1,1}\oplus\C[\omega],
+\]
+また $H^{2,0}=\Prim^{2,0}$、$H^{0,2}=\Prim^{0,2}$（$(1,-1)$ 型の部分はない）。よって $\dim_\C\Prim^{1,1}=h^{1,1}-1$。実部分空間
+\[
+W_1:=\{\alpha+\bar\alpha:\alpha\in H^{2,0}\},\qquad W_2:=\Prim^{1,1}\cap H^2(X,\R),\qquad W_3:=\R[\omega]
+\]
+を考える。$\alpha\mapsto\alpha+\bar\alpha$ は $H^{2,0}$ から $W_1$ への実線形な全単射（$\alpha+\bar\alpha=0$ なら型を比べて $\alpha=0$）なので $\dim_\R W_1=2h^{2,0}$。$\overline{\Prim^{1,1}}=\Prim^{1,1}$ なので $W_2$ は $\Prim^{1,1}$ の実形で $\dim_\R W_2=h^{1,1}-1$。$H^2(X,\R)_\C=H^{2,0}\oplus H^{0,2}\oplus\Prim^{1,1}\oplus\C[\omega]$ の実部分をとって $H^2(X,\R)=W_1\oplus W_2\oplus W_3$。
+
+\emph{第 2 段：符号。}$m=n=2$ で $Q_2=-I$。$0\ne\alpha\in H^{2,0}$ では定理~\ref{C:thm:HR}(b) から $i^2Q_2(\alpha,\bar\alpha)=I(\alpha,\bar\alpha)>0$、また $\alpha\wedge\alpha$ は $(4,0)$ 型で $0$ なので
+\[
+I(\alpha+\bar\alpha,\alpha+\bar\alpha)=2I(\alpha,\bar\alpha)>0 .
+\]
+$0\ne\alpha\in W_2$ では $\bar\alpha=\alpha$、$i^0Q_2(\alpha,\alpha)>0$ から $I(\alpha,\alpha)<0$。$I(\omega,\omega)=\int_X\omega^2=2\operatorname{Vol}(X)>0$。直交性：$W_1$ と $W_2\oplus W_3$ は定理~\ref{C:thm:HR}(a)（$(2,0)$ と $(1,1)$ は組にならない）、$W_2$ と $W_3$ は (c) で直交。よって $I$ は $W_1\oplus W_3$ 上で正定値、$W_2$ 上で負定値の直交和で、非退化かつ符号は $(2h^{2,0}+1,h^{1,1}-1)$。
+
+\emph{第 3 段：符号数の式。}系~\ref{B:cor:hsym} から $h^{0,0}=h^{2,2}=1$、$h^{1,0}=h^{0,1}=h^{2,1}=h^{1,2}$、$h^{2,0}=h^{0,2}$ なので
+\[
+\sum_{p,q}(-1)^ph^{p,q}=(1+h^{0,1}+h^{0,2})-(h^{1,0}+h^{1,1}+h^{1,2})+(h^{2,0}+h^{2,1}+1)=2+2h^{2,0}-h^{1,1},
+\]
+これは $b^+-b^-$ に等しい。最後の主張：$H^{1,1}_\R=W_2\oplus W_3$ で、$\alpha=a[\omega]+\alpha_2$（$\alpha_2\in W_2$）と書くと $I(\alpha,[\omega])=2a\operatorname{Vol}(X)$ なので $a=0$、$I(\alpha,\alpha)=I(\alpha_2,\alpha_2)\le0$、等号は $\alpha_2=0$。
+\end{proof}
+
+\begin{ex}[交叉形式の符号の確認]\label{C:ex:index}
+(1) $\CP^2$：$h^{2,0}=0$、$h^{1,1}=1$ で $(1,0)$。実際 $H^2=\R[\omega_{\mathrm{FS}}]$、$\int\omega_{\mathrm{FS}}^2>0$。
+(2) $\CP^1\times\CP^1$：$b_2=2$（Künneth、基礎1 §5.6）。$b_2=2h^{2,0}+h^{1,1}$ と $h^{1,1}\ge1$（$[\omega]\ne0$）から $h^{2,0}=0$、$h^{1,1}=2$ で、予言は $(1,1)$。$a=[\pr_1^*\omega_{\mathrm{FS}}]$、$b=[\pr_2^*\omega_{\mathrm{FS}}]$ について $a^2=b^2=0$、$ab=\int_{\CP^1}\omega_{\mathrm{FS}}\cdot\int_{\CP^1}\omega_{\mathrm{FS}}=1$（Fubini）で、行列 $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ の固有値は $\pm1$。一致する。
+(3) 複素トーラス $X=\C^2/\Lambda$：$h^{2,0}=1$（$\dd z^1\wedge\dd z^2$）、$h^{1,1}=4$（例~\ref{B:ex:hodgepn}）で予言は $(3,3)$。$H^2=\Lambda^2(\R^4)^*$（定数係数）で、$v:=\dd x^1\wedge\dd y^1\wedge\dd x^2\wedge\dd y^2$ とおくと
+\[
+(\dd x^1\dd y^1\pm\dd x^2\dd y^2)^2=\pm2v,\quad (\dd x^1\dd x^2\pm\dd y^1\dd y^2)^2=\mp2v,\quad (\dd x^1\dd y^2\pm\dd y^1\dd x^2)^2=\pm2v
+\]
+（$\wedge$ を省略）。この 6 個は $I$ について直交するので符号は $(3,3)$。
+(4) K3 曲面（$h^{2,0}=1$、$h^{1,1}=20$\tC：Barth--Hulek--Peters--Van de Ven『Compact Complex Surfaces』第 VIII 章\tQ）では $(3,19)$、$\sigma=-16$。1 点の爆発 $\Bl_x\CP^2$（§\ref{D:sec7}）では $H^2$ の基底 $h$、$e$ で $h^2=1$、$e^2=-1$、$he=0$、符号 $(1,1)$ で、$h^{1,1}=2$、$h^{2,0}=0$ と合う。% REF: Bl の交叉数は D の記述に合わせて統合で確認
+\end{ex}
+
+\begin{rem}[一般の偶数次元と Kähler でない曲面]\label{C:rem:index}
+$n$ が偶数なら、定理~\ref{C:thm:HR} を Lefschetz 分解の各成分に使って $\sigma(X)=\sum_{p,q}(-1)^ph^{p,q}$ が示せる\tC（Griffiths--Harris 第 0 章 §7\tQ、Voisin 定理 6.33\tQ）。曲面の分類論では、コンパクト複素曲面が Kähler であることと $b_1$ が偶数であることが同値と知られている\tC（Barth--Hulek--Peters--Van de Ven 第 IV 章\tQ）。系~\ref{C:cor:index} の「$b^+$ は奇数」は、位相だけから Kähler 曲面を除く判定に使える（問~\ref{pr:C_index}(c)）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{C:sec5} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Kähler なら $\Delta_\dd$ は $\Lef$・$\Lam$ と可換で、調和形式の空間 $\cH^\bullet(X)$ が $\mathfrak{sl}_2$ の表現になる。重み $=$ 次数 $-n$。
+\item 表現論の「$\sX^m:V_{-m}\to V_m$ は同型」が強 Lefschetz $\Lef^k:H^{n-k}\cong H^{n+k}$、「$V_{-m}=\bigoplus_r\sX^rP_{-m-2r}$」が Lefschetz 分解 $H^m=\bigoplus_r\Lef^r\Prim^{m-2r}$。原始的 $=\Ker\Lef^{n-m+1}$ と $\Lef$ だけで言えるのでコホモロジーで意味をもつ。
+\item 原始的な類の調和代表は各点で原始的。各点の Hodge--Riemann を積分して $i^{p-q}Q_m(\alpha,\bar\alpha)>0$（$\alpha\in\Prim^{p,q}$）。$\Lef^r\Prim$ の上では符号が $(-1)^r$ 倍。
+\item 曲面：$H^2=W_1\oplus W_2\oplus\R[\omega]$（$W_1$ は $H^{2,0}\oplus H^{0,2}$ の実部分、$W_2$ は原始的な実 $(1,1)$ 類）で、交叉形式は $+,-,+$。符号 $(2h^{2,0}+1,h^{1,1}-1)$、$\sigma=\sum(-1)^ph^{p,q}$。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{$\Lam$ はコホモロジーに降りない。}$\Lam$ は閉形式を閉形式に写すとは限らない。コホモロジーで「原始的」を定義するときは $\Ker\Lef^{n-m+1}$ を使い、各点の同値 \eqref{C:eq:primker} と「調和かつ完全なら $0$」で調和代表が $\Lam\alpha=0$ をみたすことを出す。
+\item \emph{重みの向き。}$H=\sum(k-n)\Pi_k$ なので原始的な $m$ 形式は\emph{最低}重み $-(n-m)$ をもち、$\Lef$ が重みを上げる。$m>n$ の原始的な類はない（補題~\ref{C:lem:sl2}(d)）。
+\item \emph{Hodge--Riemann の符号は $m$ と $r$ の両方による。}$Q_m$ の $(-1)^{m(m-1)/2}$ に加え、$\Lef^r\Prim$ の上では $(-1)^r$ が掛かる。曲面の $H^2$ で $[\omega]$ が正、原始的な $(1,1)$ 類が負になるのはこのためである（$r=1$ と $r=0$）。
+\item \emph{$(2,0)$ 類は実ではない。}$\alpha\in H^{2,0}$ について $I(\alpha,\alpha)=0$ で、正なのは $I(\alpha,\bar\alpha)$。実の類は $\alpha+\bar\alpha$、$i(\alpha-\bar\alpha)$ で、これが $b^+$ に $2h^{2,0}$ を与える。
+\item \emph{Kähler 類であることが要る。}半正の形式の類（例~\ref{C:ex:hardlef}(3)）や Kähler でない多様体（注意~\ref{C:rem:nonkahler}）では強 Lefschetz は成り立たない。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} の問題}
+%--------------------------------------------------
+\begin{probl}{標準}{C_lefprod}
+$X=\CP^1\times\CP^2$ に $\omega=\pr_1^*\omega_1+\pr_2^*\omega_2$（$\omega_j$ は Fubini--Study 形式、$\int_{\CP^1}\omega_1=1$、$\int_{\CP^2}\omega_2^2=1$）を入れる。$a=[\pr_1^*\omega_1]$、$b=[\pr_2^*\omega_2]$ とおく。
+(a) Künneth の公式から $(b_0,\dots,b_6)=(1,0,2,0,2,0,1)$ で、$H^2=\R a\oplus\R b$、$H^4=\R ab\oplus\R b^2$、$a^2=0$、$b^3=0$、$\int_Xab^2=1$ を確かめよ。
+(b) $\Lef:H^2\to H^4$ と $\Lef^3:H^0\to H^6$ が同型であることを直接確かめよ。
+(c) $\Prim^2(X)$ を求め、その生成元 $c$ について $Q_2(c,c)>0$（定理~\ref{C:thm:HR}(b)、$(1,1)$ 型）を確かめよ。
+\end{probl}
+
+\begin{probl}{★基本}{C_index}
+(a) $X$ を連結なコンパクト Kähler 曲面とする。$b^+(X)$ は奇数であることを示せ。$h^{2,0}=0$ なら $b^+=1$ で、$b_2=h^{1,1}$ であることを示せ。
+(b) $4$ 次元多様体 $M=\CP^2\#\CP^2$ は $b_1=0$、$b_2=2$ で交叉形式が $\begin{psmallmatrix}1&0\\0&1\end{psmallmatrix}$ である（位相の事実として認めてよい\tC）。$M$ には Kähler 曲面の構造（複素構造と Kähler 計量）が入らないことを示せ。
+(c) 複素トーラス $X=\C^2/\Lambda$ で $h^{p,q}=\binom2p\binom2q$（例~\ref{B:ex:hodgepn}）を使い、$\sum(-1)^ph^{p,q}=0$ を計算して例~\ref{C:ex:index}(3) と照合せよ。
+\end{probl}
+
+\begin{probl}{標準}{C_HRcurve}
+(a) $X=E_\tau=\C/(\Z+\Z\tau)$（$\Im\tau>0$）上の正則 1 形式 $\eta=c\,\dd z$（$c\ne0$）について、周期 $A=\int_0^1\eta$、$B=\int_0^\tau\eta$ をとる。$z=t_1+t_2\tau$（$t_1,t_2$ は実の座標）と書き、$\eta=A\,\dd t_1+B\,\dd t_2$、$\int_X\dd t_1\wedge\dd t_2=1$ を確かめて、$i\int_X\eta\wedge\bar\eta=-2\Im(A\bar B)$ を示せ。定理~\ref{C:thm:HR}(b) は $\Im(B/A)>0$ と同値であることを確かめよ。
+(b) $X$ を種数 $g$ のコンパクト Riemann 面とする。$H^1(X,\C)$ 上の Hermite 形式 $h(\alpha,\beta):=i\int_X\alpha\wedge\bar\beta$ の符号は $(g,g)$ であることを、定理~\ref{C:thm:HR} から示せ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{消滅定理}\label{C:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Nakano の恒等式 $\Delta_{\dbar_E}=\Delta_{\nabla^{1,0}}+[iF_E,\Lam]$（定理~\ref{B:thm:BKN}）から、調和形式 $u$ について $0=\|\nabla^{1,0}u\|^2+\|(\nabla^{1,0})^*u\|^2+([iF_E,\Lam]u,u)$。曲率項が正なら $u=0$（\emph{Bochner の論法}）。
+\item 曲率項は各点で $iF$ と $\omega$ を同時対角化して計算できる：直線束では $[iF,\Lam]e^J\wedge\bar e^K=(\sum_J\lambda+\sum_K\lambda-\sum_{\mathrm{all}}\lambda)\,e^J\wedge\bar e^K$。$\omega=iF_L$ にとると $p+q-n$ になり、\emph{Kodaira--Akizuki--Nakano の消滅}（定理~\ref{C:thm:KAN}）と \emph{Kodaira の消滅}（系~\ref{C:cor:kodaira}）が出る。
+\item $(n,q)$ 形式では曲率項が Nakano の Hermite 形式 $\theta_E$ で書け、\emph{Nakano の消滅}（定理~\ref{C:thm:nakano}）、さらに $E\otimes K_X^{-1}\otimes L^m$ に使って \emph{Serre 型の消滅}（定理~\ref{C:thm:serrevan}）が出る。
+\item 超曲面 $Y\in|L|$ の層の完全列と KAN から、\emph{Lefschetz の超平面定理}（定理~\ref{C:thm:lefhyp}）：$H^k(X)\to H^k(Y)$ は $k<n-1$ で同型。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}基礎2 からは、Chern 接続（定理 6.2）とその曲率が $(1,1)$ 型で歪 Hermite であること（命題 6.4）、束の構成と曲率（命題 6.5：$F_{E\otimes E'}=F_E\otimes1+1\otimes F_{E'}$、$F_{E^*}=-F_E^T$、$F_{\det E}=\tr F_E$、引き戻し）、直線束の式 $c_1(L,h)=\frac i{2\pi}F_L=-\frac i{2\pi}\partial\dbar\log h$（式 (11)）、正の直線束（定義 6.12）と $\cO(k)$、射影多様体の $\cO(1)$（系 6.15）、負の束の切断（命題 6.16）、$K_{\CP^n}\cong\cO(-n-1)$（命題 5.8）、超曲面の法束（命題 5.11）、$H^0(\CP^n,\cO(k))$（定理 5.18）、Hermite 形式と計量（§1.4、命題 1.7）を使う。基礎3 からは、長完全列（定理 4.1）、細層は非輪状（定理 4.7）、非輪状分解による計算（定理 4.10）、Dolbeault の定理（定理 5.10）、Riemann 面の因子の次数（命題 6.16）と $\int_{\CP^1}c_1(\cO(k))=k$（系 6.5）を使う。基礎4 からは、Dolbeault コホモロジーの Hodge の定理（定理 6.7）、$H^{\dim M}_{\dR}\cong\R$（系 6.6(a)）、Serre 双対（定理 6.10）を使う。三種の神器1 からは、直線束の次数（定義 5.22）と $L\cong\cO(D)$（系 5.23）、$\deg K=2g-2$（系 5.13）、Serre 双対（定理 5.11）を使う。
+
+\paragraph{§\ref{A:sec2}〜§\ref{C:sec5} から使うこと。}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{Nakano の恒等式}（定理~\ref{B:thm:BKN}）：$X$ が Kähler、$(E,h)$ が正則 Hermite 束で Chern 接続が $\nabla=\nabla^{1,0}+\dbar_E$ なら、$\cA^{p,q}(X,E)$ 上で
+\begin{equation}\label{C:eq:BKN}
+\Delta_{\dbar_E}-\Delta_{\nabla^{1,0}}=[iF_E,\Lam],\qquad \Delta_{\dbar_E}=\dbar_E\dbar_E^*+\dbar_E^*\dbar_E,\quad \Delta_{\nabla^{1,0}}=\nabla^{1,0}(\nabla^{1,0})^*+(\nabla^{1,0})^*\nabla^{1,0} .
+\end{equation}
+ここで $iF_E$ は $(\alpha\otimes s)\mapsto i F_E\wedge\alpha\otimes s$（行列成分は $E$ に作用）と作用する（符号の確認は注意~\ref{C:rem:BKNsign}）。
+\item \emph{$\partial\dbar$ 補題}（補題~\ref{B:lem:ddbar}）：コンパクト Kähler 多様体上の $\dd$ 閉な $(p,q)$ 形式が $\dd$ 完全なら $\partial\dbar\gamma$ と書ける。
+\item \emph{Hodge 分解}（定理~\ref{B:thm:hodgedec}）を §\ref{C:sec5} の冒頭と同じ形で、Kähler 多様体の例（例~\ref{A:ex:fs}：Kähler 多様体の複素部分多様体は誘導計量で Kähler）とともに使う。
+\end{itemize}
+
+\paragraph{記号。}実 $(1,1)$ 形式 $\alpha=i\sum\alpha_{j\bar k}\dd z^j\wedge\dd\bar z^k$ と $v=\sum v^j\partial_j\in T^{1,0}_xX$ について $\alpha^\natural(v):=\sum_{j,k}\alpha_{j\bar k}v^j\bar v^k=-i\,\alpha(v,\bar v)$ とおく。$\alpha>0$（基礎2 定義 6.12）$\iff$ $v\ne0$ で $\alpha^\natural(v)>0$。正則写像 $f$ について $(f^*\alpha)^\natural(v)=\alpha^\natural(\dd f\,v)$。直線束 $L$ が正であることは、$iF_L>0$（$=2\pi c_1(L,h)>0$）となる計量 $h$ があることである。$\Lef$（Lefschetz 作用素）と直線束 $L$ は同じ字だが、この節で Lefschetz 作用素はほとんど使わない。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{正の直線束}\label{C:ss:pos}
+%--------------------------------------------------
+\begin{prop}[正の直線束の性質と例]\label{C:prop:posex}
+\tP\ $X$ を複素多様体、$L$、$L_1$、$L_2$、$M$ を正則直線束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $L$ が正で $iF_L>0$ なら、$\omega_L:=iF_L$ は Kähler 形式である。とくに正の直線束をもつ複素多様体は Kähler。
+\item $f:Y\to X$ が正則なはめ込み（とくに複素部分多様体の包含）で $L$ が正なら $f^*L$（とくに $L|_Y$）は正。
+\item $L_1$、$L_2$ が正なら $L_1\otimes L_2$、$L_1^m$（$m\ge1$）は正。$X_1$、$X_2$ 上の正の直線束 $L_1$、$L_2$ について、$X_1\times X_2$ 上の $\pr_1^*L_1\otimes\pr_2^*L_2$ は正。
+\item $X$ がコンパクトで $L$ が正なら、任意の $M$ について $m\gg0$ で $L^m\otimes M$ は正。
+\item $L$ が正で $C\subset X$ がコンパクト連結な複素部分多様体（$\dim C=1$）なら $\deg(L|_C)=\int_Cc_1(L)>0$。
+\item $\CP^n$ 上の $\cO(k)$ が正 $\iff$ $k>0$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) 基礎2 式 (11) により $iF_L=2\pi c_1(L,h)$ は実の閉 $(1,1)$ 形式で、仮定から正。正の実 $(1,1)$ 形式は Hermite 計量の基本形式である（基礎2 §1.4、命題 1.7）から、それは閉な基本形式、すなわち Kähler 形式（基礎2 定義 7.1）。
+(b) 基礎2 命題 6.5 により $f^*h$ の曲率は $f^*F_L$。$0\ne v\in T^{1,0}Y$ なら $\dd f\,v\ne0$ で $(f^*iF_L)^\natural(v)=(iF_L)^\natural(\dd f\,v)>0$（基礎2 系 6.15 の証明と同じ）。
+(c) 基礎2 命題 6.5 により $F_{L_1\otimes L_2}=F_{L_1}+F_{L_2}$（計量 $h_1h_2$）で、正の形式の和は正。$L_1^m$ も同様。積では、$(x_1,x_2)$ で $v=(v_1,v_2)\in T^{1,0}X_1\oplus T^{1,0}X_2$ について $\bigl(\pr_1^*iF_{L_1}+\pr_2^*iF_{L_2}\bigr)^\natural(v)=(iF_{L_1})^\natural(v_1)+(iF_{L_2})^\natural(v_2)$ で、$v\ne0$ なら一方は正、他方は $\ge0$。
+(d) $\omega_L=iF_L$ が定める計量の単位球面束 $S\subset T^{1,0}X$ はコンパクトで、$C:=\max_S|(iF_M)^\natural|<\infty$。$m>C$ なら $v\in S$ で $(iF_{L^m\otimes M})^\natural(v)=m+(iF_M)^\natural(v)>0$（$\omega_L^\natural(v)=|v|^2=1$）。
+(e) (b) により $iF_L|_C$ は $C$ 上の正の $(1,1)$ 形式で、局所座標で $ia\,\dd z\wedge\dd\bar z=2a\,\dd x\wedge\dd y$（$a>0$）と書けるので $C$ の向きについて正の面積形式。よって $\int_Cc_1(L,h)>0$。左辺は $L|_C\cong\cO(D)$（三種の神器1 系 5.23）と基礎3 命題 6.16 により $\deg D=\deg(L|_C)$（三種の神器1 定義 5.22）。
+(f) $k>0$ なら $c_1(\cO(k),h_{\mathrm{FS}})=k\,\omega_{\mathrm{FS}}>0$（基礎2 定義 6.12 の直後）。逆に $\cO(k)$ が正なら、直線 $\ell\cong\CP^1$ への制限 $\cO(k)|_\ell=\cO_{\CP^1}(k)$ について (e) と基礎3 系 6.5 から $k=\int_\ell c_1>0$。
+\end{proof}
+
+正であることは計量の条件だが、コンパクト Kähler 多様体ではコホモロジー類の条件に言い換えられる。
+
+\begin{prop}[Kähler 類を第 1 Chern 類にもつ束は正]\label{C:prop:kahlerclass}
+\tP\ $X$ をコンパクト Kähler 多様体、$L$ を正則直線束、$h$ をその Hermite 計量とする。$H^2(X,\R)$ で $[c_1(L,h)]=[\omega_0]$ となる Kähler 形式 $\omega_0$ があれば、$c_1(L,h')=\omega_0$ となる計量 $h'$ があり、$L$ は正である。
+\end{prop}
+
+\begin{proof}
+$\beta:=\omega_0-c_1(L,h)$ は $\dd$ 完全な実 $(1,1)$ 形式。補題~\ref{B:lem:ddbar} により $\beta=\partial\dbar\gamma$（$\gamma$ は複素関数）。$\beta$ は実で $\overline{\partial\dbar\gamma}=\dbar\partial\bar\gamma=-\partial\dbar\bar\gamma$ なので
+\[
+\beta=\tfrac12(\beta+\bar\beta)=\partial\dbar\tfrac{\gamma-\bar\gamma}2=i\,\partial\dbar\varphi,\qquad\varphi:=\Im\gamma\ (\text{実関数}).
+\]
+$h':=h\,e^{-2\pi\varphi}$ とおくと、基礎2 式 (11) から $c_1(L,h')=-\frac i{2\pi}\partial\dbar(\log h-2\pi\varphi)=c_1(L,h)+i\partial\dbar\varphi=\omega_0>0$。
+\end{proof}
+
+\begin{cor}[曲線上の正の直線束]\label{C:cor:curvepos}
+\tP\ $X$ を連結なコンパクト Riemann 面、$L$ を正則直線束とする。$L$ が正 $\iff$ $\deg L>0$。
+\end{cor}
+
+\begin{proof}
+$\Rightarrow$ は命題~\ref{C:prop:posex}(e) で $C=X$。$\Leftarrow$：$X$ に Hermite 計量 $g$ をとると、その基本形式 $\omega$ は $2$ 形式なので $\dd\omega=0$（実 $3$ 形式は $0$）、すなわち $g$ は Kähler。$\omega_0:=\frac{\deg L}{\int_X\omega}\,\omega$ は Kähler 形式で $\int_X\omega_0=\deg L=\int_Xc_1(L,h)$。基礎4 系 6.6(a) により $c_1(L,h)$ と $\omega_0$ は同じ類なので、命題~\ref{C:prop:kahlerclass} から $L$ は正。
+\end{proof}
+
+これで三種の神器1 注意 7.5 で予告した「曲線では正 $\iff$ 次数が正」が示された。

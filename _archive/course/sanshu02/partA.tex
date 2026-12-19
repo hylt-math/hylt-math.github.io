@@ -1,0 +1,475 @@
+%==================================================
+% 三種の神器 第2巻　担当 A：§1〜§2
+%==================================================
+% 担当 A が使うマクロ（pre_sanshu02.tex にないもの）。統合時に pre_sanshu02.tex へ集める
+\providecommand{\Prim}{\operatorname{P}}
+\providecommand{\Lef}{L}
+\providecommand{\Lam}{\Lambda}
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主題と地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 曲線（三種の神器1）では、Hodge 分解・Serre 双対・消滅・埋め込みが、すべて次数 $\deg L$ と Riemann--Roch の数え上げで片づいた。曲線では「$L$ が正」と「$\deg L>0$」は同値である（命題~\ref{A:prop:curvepos}）。三種の神器1 の結果は、この巻の主定理の $n=1$ の場合である。
+\item 高次元では次数の代わりに曲率の正値性を、数え上げの代わりに消滅定理を使う。そのとき Kähler 条件 $\dd\omega=0$ が、Hodge 理論（$\Delta_\dd=2\Delta_{\dbar}$）と曲率項の計算（Nakano の恒等式）の両方を支える。Hopf 曲面は Kähler でなく、Hodge 分解が成り立たない。
+\item 証明は、各点の線形代数（§\ref{A:sec2}）→ Kähler 恒等式（§\ref{B:sec3}）→ Hodge 分解・強 Lefschetz（§\ref{B:sec4}・§\ref{C:sec5}）と、Nakano の恒等式 → 消滅定理（§\ref{C:sec6}）→ 埋め込み（§\ref{D:sec7}）の 2 本の道で進む（図~\ref{A:fig:map}）。
+\end{enumerate}
+\end{goalbox}
+
+この節では、三種の神器1 で曲線について証明したことを振り返り、それを高次元に持ち上げるときに何が新しく必要になるかを述べる。次にこの巻の主定理を並べ、統合論文の「古典の三種の神器」の表との関係と、証明の地図を示す。%
+この節で使う前の巻の結果は次のとおりである。三種の神器1 の命題 3.13（$\ell(D)$ の評価）、定理 5.11（Serre 双対）、系 5.12・系 5.13（Riemann--Roch の標準形、$\deg K=2g-2$）、定義 5.22・系 5.23（直線束の次数、直線束は $\cO(D)$）、定理 5.27（ベクトル束の Riemann--Roch と Serre 双対）、定理 6.2（1 次の Hodge 分解）、定理 7.3・注意 7.5（射影埋め込み）。基礎2 の注意 1.16（曲線の正の $(1,1)$ 形式）、例 6.6・式 (12)（計量の取り替えと $c_1$）、定義 6.12（正の直線束）、例 7.3・例 7.5（Kähler の例と Hopf 曲面）、命題 7.4、注意 7.12。基礎3 の命題 6.16（$\int c_1(\cO(D))=\deg D$）。基礎1 の命題 6.5・命題 6.8（Hodge 星と $\delta$）。基礎4 の系 6.4（Hodge の定理）。
+
+\Needspace*{12\baselineskip}
+\subsection{曲線で見えていたこと}\label{A:ss:curve}
+$X$ を種数 $g$ のコンパクト Riemann 面、$L$ を正則直線束とする。三種の神器1 で証明したことのうち、この巻の主題に関わるものを表~\ref{A:tab:curve} に並べる。右の列は、この巻でそれがどう一般化されるかである。
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+主題 & 曲線（三種の神器1） & 高次元（この巻） \\
+\midrule
+Hodge 分解 & $H^1_{\dR}(X;\C)=H^0(X,\Om)\oplus\overline{H^0(X,\Om)}$、$b_1=2g$。正則 1 形式は閉で、$i\int\eta\wedge\bar\eta>0$（定理 6.2） & $H^k(X,\C)=\bigoplus_{p+q=k}H^{p,q}$、$\overline{H^{p,q}}=H^{q,p}$（定理~\ref{B:thm:hodgedec}）。Kähler が必要 \\
+Serre 双対 & $H^1(X,L)^*\cong H^0(X,K\otimes L^*)$（定理 5.11・系 5.23、ベクトル束は定理 5.27） & 基礎4 定理 6.10（Hodge 星による。Kähler は不要） \\
+消滅 & $\deg L>2g-2\Rightarrow H^1(X,L)=0$。とくに $\deg L>0\Rightarrow H^1(X,K\otimes L)=0$ & $L$ 正 $\Rightarrow$ $H^q(X,\Om^p\otimes L)=0$（$p+q>n$。定理~\ref{C:thm:KAN}）、$H^q(X,E\otimes L^m)=0$（$m\gg0$。定理~\ref{C:thm:serrevan}） \\
+埋め込み & $\deg L\ge2g+1\Rightarrow\varphi_L$ は埋め込み（定理 7.3） & $L$ 正 $\Rightarrow$ $m\gg0$ で $\varphi_{L^m}$ は埋め込み（定理~\ref{D:thm:embed}） \\
+正値性 & $\deg L>0$ & 曲率 $iF_L$ が正の $(1,1)$ 形式（基礎2 定義 6.12） \\
+\bottomrule
+\end{tabular}
+\caption{曲線で証明したことと、この巻での一般化。中央の列の番号は三種の神器1 のもの。}
+\label{A:tab:curve}
+\end{table}
+
+表の「消滅」の行は次のように出る。系 5.23 により $L\cong\cO(D)$、$\deg D=\deg L$ となる因子 $D$ がある。定理 5.11 により $H^1(X,\cO(D))^*\cong H^0(X,\Om(-D))\cong L(K-D)$ で、$\deg(K-D)=2g-2-\deg L<0$ なら命題 3.13(a) により $L(K-D)=0$。$K\otimes L$ に使えば、$\deg L>0$ のとき $\deg(K\otimes L)>2g-2$ で $H^1(X,K\otimes L)=0$ となる。
+
+曲線では、この巻の消滅定理の仮定「$L$ が正」は、次数の条件と同じものである。これは三種の神器1 注意 7.5 で予告したことで、ここで証明しておく。
+
+\begin{prop}[曲線の正の直線束]\label{A:prop:curvepos}
+\tP\ $X$ をコンパクト Riemann 面、$L$ を正則直線束とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $L$ の任意の Hermite 計量 $h$ について $\int_Xc_1(L,h)=\deg L$。
+\item $L$ が正（基礎2 定義 6.12）$\iff$ $\deg L>0$。さらに $\deg L>0$ なら、$X$ の任意の Hermite 計量の基本形式 $\omega_X$ について、$c_1(L,h)=\frac{\deg L}{\int_X\omega_X}\,\omega_X$ となる $h$ がある。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\emph{第 1 段：計量によらないこと。}$L$ の $2$ つの Hermite 計量は、実関数 $\varphi$ により $h'=e^{-\varphi}h$ と書ける。基礎2 式 (12)（$c_1(L,h)=-\frac i{2\pi}\partial\dbar\log|s|_h^2$、$s$ は局所的な正則枠）から
+\begin{equation}\label{A:eq:c1change}
+c_1(L,e^{-\varphi}h)=c_1(L,h)+\frac i{2\pi}\partial\dbar\varphi
+\end{equation}
+（基礎2 例 6.6 と同じ計算）。$\dbar\dbar\varphi=0$ なので $\partial\dbar\varphi=\dd(\dbar\varphi)$ は完全形式で、Stokes の定理により $\int_X\partial\dbar\varphi=0$。よって $\int_Xc_1(L,h)$ は $h$ によらない。
+
+\emph{第 2 段：(a)。}三種の神器1 系 5.23 により正則同型 $L\cong\cO(D)$、$\deg L=\deg D$ がある。同型で計量を移せば $c_1$ も移るので、第 1 段と基礎3 命題 6.16 により $\int_Xc_1(L,h)=\int_Xc_1(\cO(D))=\deg D=\deg L$。
+
+\emph{第 3 段：(b) の $\Rightarrow$。}$c_1(L,h)$ が正の $(1,1)$ 形式なら、$1$ 次元では複素向きと両立する面積形式なので（基礎2 注意 1.16）、$\deg L=\int_Xc_1(L,h)>0$。
+
+\emph{第 4 段：$\omega_X$ に関する Laplacian。}$X$ の Hermite 計量 $g_X$ をとり（Riemann 計量 $g_0$ から $g_0(\cdot,\cdot)+g_0(J\cdot,J\cdot)$ で作れる）、基本形式を $\omega_X$ とする。$1$ 次元なので $\omega_X$ は $g_X$ の体積形式でもある（基礎2 命題 1.17）。滑らかな実関数 $\varphi$ について
+\begin{equation}\label{A:eq:ddbarLap}
+i\partial\dbar\varphi=-\frac12(\Delta_\dd\varphi)\,\omega_X
+\end{equation}
+を示す。局所座標 $z=x+iy$ で $\omega_X=i\lambda\,\dd z\wedge\dd\bar z=2\lambda\,\dd x\wedge\dd y$（$\lambda=g_{1\bar1}>0$）、$g_X=\mu(\dd x^2+\dd y^2)$（$\mu=2\lambda$）である。正規直交余枠 $\sqrt\mu\,\dd x,\sqrt\mu\,\dd y$ について基礎1 命題 6.5(i) を使うと $\star\dd x=\dd y$、$\star\dd y=-\dd x$、$\star(\dd x\wedge\dd y)=\mu^{-1}$。$2$ 次元の $1$ 形式では $\delta=-\star\dd\star$（基礎1 命題 6.8 で $n=2$、$k=1$）なので
+\[
+\Delta_\dd\varphi=\delta\dd\varphi=-\star\dd(\varphi_x\,\dd y-\varphi_y\,\dd x)=-\mu^{-1}(\varphi_{xx}+\varphi_{yy}).
+\]
+一方 $\partial_z\partial_{\bar z}=\frac14(\partial_x^2+\partial_y^2)$、$\dd z\wedge\dd\bar z=-2i\,\dd x\wedge\dd y$ から $i\partial\dbar\varphi=\frac12(\varphi_{xx}+\varphi_{yy})\dd x\wedge\dd y=-\frac12(\Delta_\dd\varphi)\,\mu\,\dd x\wedge\dd y$。$\mu\,\dd x\wedge\dd y=\omega_X$ なので \eqref{A:eq:ddbarLap} を得る。
+
+\emph{第 5 段：(b) の $\Leftarrow$。}$d:=\deg L>0$、$A:=\int_X\omega_X>0$ とし、$L$ の Hermite 計量 $h$ を $1$ つとる。$c_1(L,h)=f\omega_X$（$f$ は滑らかな実関数）と書き、$u:=d/A-f$ とおく。(a) から $\int_Xu\,\omega_X=d-d=0$、すなわち $u$ は $L^2$ 内積で定数関数と直交する。基礎4 系 6.4（$k=0$ と $k=1$）により
+\[
+\Om^0(X)=\cH^0\oplus\dd^*\Om^1(X),\qquad \Om^1(X)=\cH^1\oplus\dd\Om^0(X)\oplus\dd^*\Om^2(X)
+\]
+（$\cH^k$ は調和形式）。$\cH^0$ は定数関数である（$\Delta_\dd\varphi=0$ なら $\|\dd\varphi\|^2=(\Delta_\dd\varphi,\varphi)=0$ で、$X$ は連結）。$\dd^*$ は $\cH^1$ と $\dd^*\Om^2$ の上で $0$ なので $\dd^*\Om^1=\dd^*\dd\Om^0=\Delta_\dd\Om^0$。よって $u$ は $\Delta_\dd\Om^0$ に入り、$\Delta_\dd$ は実の作用素なので、実部をとって $\Delta_\dd\varphi=-4\pi u$ となる実関数 $\varphi$ がある。\eqref{A:eq:c1change} と \eqref{A:eq:ddbarLap} から
+\[
+c_1(L,e^{-\varphi}h)=f\omega_X+\frac1{2\pi}\cdot\Bigl(-\frac12\Delta_\dd\varphi\Bigr)\omega_X=(f+u)\,\omega_X=\frac dA\,\omega_X>0 .
+\]
+よって $L$ は正である。
+\end{proof}
+
+この命題により、三種の神器1 の結果はこの巻の主定理の $n=1$ の場合として読める。たとえば Kodaira--Akizuki--Nakano の消滅（定理~\ref{C:thm:KAN}）は $n=1$ では「$L$ 正なら $H^1(X,K\otimes L)=0$（$p=q=1$）と $H^0(X,L^{-1})=0$（$p=q=0$）」で、表~\ref{A:tab:curve} の消滅と命題 3.13(a) にほかならない。Kodaira の埋め込み定理の「$m\gg0$」は、曲線では「$m\deg L\ge2g+1$」と具体的に書ける（問\,\ref{pr:A_curve}）。
+
+\Needspace*{12\baselineskip}
+\subsection{高次元で何が難しくなるか}\label{A:ss:hard}
+曲線の証明を高次元にそのまま持ち上げることはできない。難しさは次の $3$ 点にある。
+
+\emph{(1) Hodge 分解には Kähler 条件が要る。}曲線では、正則 $1$ 形式 $\eta$ が閉であること（$\dd\eta=\dbar\eta=0$。$(2,0)$ 形式は $0$）と $i\int\eta\wedge\bar\eta>0$ だけで Hodge 分解が出た（三種の神器1 定理 6.2）。高次元のコンパクト複素多様体では、これらはどちらも一般には成り立たない。Hopf 曲面 $X=(\C^2\setminus\{0\})/\langle z\mapsto2z\rangle$ は $S^1\times S^3$ と微分同相で $b_1(X)=1$（基礎2 例 7.5）。$b_1$ が奇数なので、$H^1(X,\C)=H^{1,0}\oplus\overline{H^{1,0}}$ の形の分解はありえない。基礎4 で見たとおり、Hodge 理論は $\Delta_\dd$ の調和形式で de Rham コホモロジーを、$\Delta_{\dbar}$ の調和形式で Dolbeault コホモロジーを表す（基礎4 系 6.4・定理 6.7）。両者を結びつけるのが $\Delta_\dd=2\Delta_{\dbar}$（系~\ref{B:cor:lap}）で、これは Kähler 計量でしか成り立たない。この等式は計量の $1$ 階微分までを含む恒等式なので、Kähler 正規座標（基礎2 命題 7.11）で $\C^n$ の計算に帰着される（基礎2 注意 7.12）。そのとき各点で現れるのが §\ref{A:sec2} の線形代数（$\Lef$・$\Lam$ と $(p,q)$ 形式の交換関係）である。
+
+\emph{(2) 次数がない。}曲線では $\deg L$ という $1$ つの数が消滅も埋め込みも決めた。高次元では正値性は曲率形式 $iF_L$ の各点の条件で、$H^q$ の消滅は Bochner の方法、すなわち Nakano の恒等式（定理~\ref{B:thm:BKN}）
+\[
+\Delta_{\dbar_E}-\Delta_{\nabla^{1,0}}=[iF_E,\Lam]
+\]
+の右辺が $(p,q)$ 形式の上で正であることから出す（§\ref{C:sec6}）。右辺の正値性は、$iF_L$ と $\omega$ を各点で同時対角化して $\Lam$ と外積の交換関係を計算する、§\ref{A:sec2} と同じ種類の線形代数である。
+
+\emph{(3) 数え上げの代わりに消滅を使う。}曲線では Riemann--Roch で $h^0(L)$ を正確に数え、点と接ベクトルを分ける切断の存在を次元の比較で示した（三種の神器1 定理 7.3）。高次元では $h^0$ を数えることはできない（それは三種の神器3 の Hirzebruch--Riemann--Roch の主題で、しかも $h^q$（$q>0$）の消滅がなければ $h^0$ はわからない）。代わりに、点 $x$ で爆発した多様体 $\Bl_xX$ の上の $H^1$ の消滅から、制限写像 $H^0(X,L^m)\to L^m_x\otimes\cO/\mathfrak m_x^2$ の全射性を導く（§\ref{D:sec7}）。
+
+(1) の Kähler 条件は (2) にも効く。Nakano の恒等式の証明（§\ref{B:sec3}）は、$E$ 係数の Kähler 恒等式を正規座標と正規化した枠で示すので、$\dd\omega=0$ を使う。消滅定理はさらに調和形式でコホモロジー類を代表することを使うので、(2) は (1) の上に乗っている。一方、Riemann 面はつねに Kähler である（$\dd\omega_X$ は $3$ 形式で $0$。基礎2 例 7.3）。曲線で Kähler 条件が見えなかったのはこのためである。
+
+Hopf 曲面は Kähler でないが、まったく無構造というわけでもない。$\C^2\setminus\{0\}$ の上の $\omega_H:=\omega_0/|z|^2$ は $z\mapsto2z$ で不変で $X$ に降り、$\dd\omega_H=\theta\wedge\omega_H$（$\theta=-\dd\log|z|^2$）をみたす。$\theta$ は閉だが完全でない（問\,\ref{pr:A_hopf}）。この「局所的には Kähler 計量の定数倍」という構造（局所共形 Kähler）では、各点の線形代数（§\ref{A:sec2}）は同じでも、$1$ 階微分の項 $\theta$ が Kähler 恒等式に誤差項を生み、Hodge 分解は壊れる。
+
+\Needspace*{12\baselineskip}
+\subsection{主定理}\label{A:ss:main}
+$X$ を $n$ 次元のコンパクト複素多様体とする。この巻で証明する主定理は次のとおりである（主張の正確な形は各定理を見よ）。
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em,before=\raggedright]
+\item \emph{Kähler 恒等式}（§\ref{B:sec3}、定理~\ref{B:thm:kid}・系~\ref{B:cor:lap}）：Kähler 計量について $[\Lam,\dbar]=-i\partial^*$、$[\Lam,\partial]=i\dbar^*$。したがって $\Delta_\dd=2\Delta_\partial=2\Delta_{\dbar}$ で、$\Delta_\dd$ は $\Lef$・$\Lam$・型の射影と可換。正則 Hermite 束 $(E,h)$ について Nakano の恒等式 $\Delta_{\dbar_E}-\Delta_{\nabla^{1,0}}=[iF_E,\Lam]$（定理~\ref{B:thm:BKN}）。
+\item \emph{Hodge 分解}（§\ref{B:sec4}、定理~\ref{B:thm:hodgedec}・系~\ref{B:cor:hsym}）：$X$ がコンパクト Kähler なら $H^k(X,\C)=\bigoplus_{p+q=k}H^{p,q}(X)$、$\overline{H^{p,q}}=H^{q,p}$、$h^{p,q}=h^{q,p}=h^{n-p,n-q}$。$\partial\dbar$ 補題、Frölicher のスペクトル系列の退化、Lefschetz の $(1,1)$ 定理（定理~\ref{B:thm:lef11}）。基礎4 定理 7.1・7.2 の約束はここで果たす。
+\item \emph{強 Lefschetz と Hodge--Riemann}（§\ref{C:sec5}、定理~\ref{C:thm:hardlef}・\ref{C:thm:HR}）：$\Lef^k:H^{n-k}(X,\R)\to H^{n+k}(X,\R)$ は同型で、原始コホモロジーの上で Hodge--Riemann の双線形関係が成り立つ。系として曲面の交叉形式の符号（系~\ref{C:cor:index}）。
+\item \emph{消滅定理}（§\ref{C:sec6}）：$L$ が正の直線束なら $H^q(X,\Om^p\otimes L)=0$（$p+q>n$）と $H^q(X,\Om^p\otimes L^{-1})=0$（$p+q<n$）（Kodaira--Akizuki--Nakano、定理~\ref{C:thm:KAN}）。とくに $H^q(X,K_X\otimes L)=0$（$q>0$。系~\ref{C:cor:kodaira}）。任意の正則ベクトル束 $E$ について $m\gg0$ で $H^q(X,E\otimes L^m)=0$（$q>0$。Serre 型、定理~\ref{C:thm:serrevan}）。Lefschetz の超平面定理（定理~\ref{C:thm:lefhyp}）。
+\item \emph{Kodaira の埋め込み定理}（§\ref{D:sec7}、定理~\ref{D:thm:embed}）：正の直線束 $L$ をもつコンパクト複素多様体は射影的で、$m\gg0$ で $L^m$ の切断による写像 ${\varphi_{L^m}:X\to\CP^N}$ は埋め込みである。系として、$[\omega]$ が有理類の Kähler 多様体（Hodge 多様体）は射影的（系~\ref{D:cor:hodge}）。
+\item \emph{Riemann の条件}（§\ref{D:sec7}、定理~\ref{D:thm:abelian}）：複素トーラス $\C^n/\Lambda$ が射影的であるための必要十分条件は、正定値 Hermite 形式で虚部が $\Lambda$ の上で整数値をとるものがあること。
+\end{enumerate}
+(I) は (II)〜(IV) の証明の出発点で、(IV) は (V) に、(II) の Lefschetz の $(1,1)$ 定理は (V) の系に使われる。(V) の主張には Kähler の仮定がないが、正の直線束 $L$ があれば $c_1(L,h)>0$ が Kähler 形式になる（基礎2 定義 6.12、閉形式であることは $c_1(L,h)=\frac i{2\pi}F_L$ が閉であることから）ので、(IV) が使える。
+
+\Needspace*{12\baselineskip}
+\subsection{統合論文の三種の神器との関係}\label{A:ss:paper}
+統合論文（2026-11-22）の §2「古典の三種の神器：主張と、仮定が証明のどこで効くか」は、Hirzebruch--Riemann--Roch（HRR）、Serre の消滅定理、Kodaira--Akizuki--Nakano の消滅（KAN）、Kodaira の埋め込み定理を挙げ、仮定が証明のどこで効くかを表にしている。そのうち HRR を除く $3$ つの古典版（Serre の消滅はこの巻ではベクトル束の Serre 型として）を、この巻で証明する。HRR は三種の神器3 の主題である。論文の表の各行と、この巻で対応する箇所は表~\ref{A:tab:paper} のとおりである。
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+古典の定理 & 仮定 & 論文の「なぜ必要か・証明のどこで効くか」 & この巻 \\
+\midrule
+Serre & 射影的、豊富、連接 & $\bigoplus\cO(-N_i)\twoheadrightarrow\mathcal F$ と $\CP^N$ の {\Cech} 計算、下降帰納法 & 連接層の代数的な証明は扱わない。ベクトル束 $E$ について、Nakano の消滅による解析的な証明（定理~\ref{C:thm:serrevan}） \\
+KAN & コンパクト、Kähler、正 & Hodge 理論、Kähler 恒等式 $\Rightarrow$ BKN 恒等式、曲率項 $[i\Theta_E,\Lam]$ の正値性 & §\ref{A:sec2}（各点の線形代数）、§\ref{B:sec3}（定理~\ref{B:thm:kid}・\ref{B:thm:BKN}）、§\ref{C:sec6}（定理~\ref{C:thm:KAN}） \\
+Kodaira 埋め込み & コンパクト、正 & 爆発 $\tilde M$ 上の KAN 消滅から $H^0(L^m)\to L^m\otimes\cO/\mathfrak m_x^2$ の全射性（点と接ベクトルを分離する切断が多い） & §\ref{D:sec7}（定義~\ref{D:def:blowup}、補題~\ref{D:lem:pos}、定理~\ref{D:thm:embed}） \\
+\bottomrule
+\end{tabular}
+\caption{統合論文 §2 の表（HRR の行を除く）と、この巻で対応する箇所。論文の $\Theta_E$ はこの巻の $F_E$。}
+\label{A:tab:paper}
+\end{table}
+
+論文はこの表に続けて、古典の証明では (1) Hodge 理論（楕円型）、(2) Kähler 恒等式 $\Rightarrow$ BKN 恒等式、(3) 曲率の正値性、(4) 大域切断の多さ、の $4$ 点が役割を分担している、とまとめている。この巻では (1) は基礎4 の Hodge の定理と §\ref{B:sec4}、(2) は §\ref{B:sec3}、(3) は §\ref{C:sec6}、(4) は §\ref{D:sec7} にあたる。論文 §9「古典の Kodaira の埋め込み定理：どこで何を使うか」の表は、(V) の仮定を次のように分けている。$X$ のコンパクト性は $H^0(X,L^m)$ が有限次元で射影空間への写像が定義できることと、閉埋め込みであることに（証明の最初と最後）、$L$ の正値性は曲率形式が Kähler 形式になり Kodaira の消滅が使えることに（点 $x$ での爆発 $\tilde X$ で $H^1(\tilde X,\pi^*L^m\otimes\cO(-2E_x))=0$ を示す段）、切断の多さは点と接ベクトルの分離に（消滅から出る全射 $H^0(L^m)\to L^m\otimes\cO/\mathfrak m_x^2$）使われる。§\ref{D:sec7} の証明は、この分け方のとおりに段を区切ってある。論文の一般化（一般化正則切断では点を分離できない、など）への橋渡しは §\ref{D:sec7} の最後で述べる。
+
+\Needspace*{20\baselineskip}
+\subsection{証明の地図}\label{A:ss:map}
+主定理の依存関係を図~\ref{A:fig:map} に示す。左の列が Hodge 理論の本線、右の列が消滅と埋め込みの道で、どちらも §\ref{A:sec2} の各点の線形代数と §\ref{B:sec3} の Kähler 恒等式から出発する。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,text width=#1},
+  box/.default=3.6cm,
+  pre/.style={box=3.6cm,fill=gray!10},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  x=1cm,y=1cm]
+\node[pre] (k4) at (-4.6,0) {基礎4：Hodge の定理\\（系 6.4・定理 6.7）、Serre 双対};
+\node[box,fill=blue!6] (lin) at (0,0) {§\ref{A:sec2} 各点の線形代数\\$\mathfrak{sl}_2$、Lefschetz 分解、\\Weil の公式、各点の H--R};
+\node[pre] (k2) at (4.6,0) {基礎2：Kähler 正規座標\\（命題 7.11）、Chern 接続};
+\node[box,fill=blue!6] (kid) at (0,-2.0) {§\ref{B:sec3} Kähler 恒等式\\$\Delta_\dd=2\Delta_{\dbar}$（定理~\ref{B:thm:kid}）};
+\node[box,fill=blue!6] (bkn) at (4.6,-2.0) {§\ref{B:sec3} Nakano の恒等式\\（定理~\ref{B:thm:BKN}）};
+\node[box] (hd) at (-4.6,-4.0) {§\ref{B:sec4} Hodge 分解、\\$\partial\dbar$ 補題、$(1,1)$ 定理};
+\node[box] (hl) at (0,-4.0) {§\ref{C:sec5} 強 Lefschetz、\\Hodge--Riemann};
+\node[box] (kan) at (4.6,-4.0) {§\ref{C:sec6} KAN・Kodaira・\\Nakano・Serre 型の消滅};
+\node[box] (idx) at (0,-6.0) {曲面の Hodge 指数定理\\（系~\ref{C:cor:index}）};
+\node[box] (emb) at (4.6,-6.0) {§\ref{D:sec7} Kodaira の埋め込み\\（定理~\ref{D:thm:embed}）};
+\node[box] (hod) at (0.0,-8.0) {Hodge 多様体は射影的、\\Riemann の条件};
+\draw[arr] (lin)--(kid);
+\draw[arr] (k2)--(kid);
+\draw[arr] (k2)--(bkn);
+\draw[arr] (kid)--(bkn);
+\draw[arr] (kid)--(hd);
+\draw[arr] (k4)--(hd);
+\draw[arr] (kid)--(hl);
+\draw[arr] (lin.east) to[out=-20,in=60] (kan.north east);
+\draw[arr] (lin.west) to[out=-160,in=150] (hl.west);
+\draw[arr] (bkn)--(kan);
+\draw[arr] (hd)--(hl);
+\draw[arr] (hl)--(idx);
+\draw[arr] (kan)--(emb);
+\draw[arr] (emb)--(hod);
+\draw[arr] (hd.south) to[out=-90,in=180] (hod.west);
+\end{tikzpicture}
+\caption{この巻の証明の地図。灰色は前の巻からの引用、矢印は「証明に使う」。}
+\label{A:fig:map}
+\end{figure}
+
+図の要点を言葉で言うと次のとおりである。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item §\ref{A:sec2} の線形代数は $3$ か所で使う。Kähler 恒等式の $\C^n$ での計算（$\Lam$ と $\dd z^j\wedge$ の交換関係、注意~\ref{A:rem:coordLam}）、強 Lefschetz と Hodge--Riemann（$\mathfrak{sl}_2$ の表現論を調和形式の空間に乗せる。定理~\ref{A:thm:sl2rep}、命題~\ref{A:prop:HRpt}）、消滅定理の曲率項（$[iF,\Lam]$ の固有値）である。
+\item Kähler 条件は §\ref{B:sec3} だけで使う（正規座標で $1$ 階微分を消す）。以後の節は Kähler 恒等式とその系だけを通して Kähler 条件を使う。
+\item Kodaira の埋め込み定理は、Hodge 分解そのものではなく、消滅定理（したがって調和形式によるコホモロジーの表示と Nakano の恒等式）を使う。Hodge 分解と Lefschetz の $(1,1)$ 定理は、有理類の Kähler 形式から正の直線束を作るところ（Hodge 多様体の射影性）で使う。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec1} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item 「$L$ が正」は計量をうまく選べば曲率が正になる、という条件で、与えられた計量の曲率の条件ではない。曲線では $\deg L>0$ と同値だが（命題~\ref{A:prop:curvepos}）、$\deg L>0$ の束にも曲率が正でない計量はいくらでもある。
+\item Serre 双対（基礎4 定理 6.10）には Kähler の仮定は要らない。Hodge 分解と $h^{p,q}=h^{q,p}$ には要る。Hopf 曲面では $b_1=1$ が奇数なので、$H^1(X,\C)$ を $H^{1,0}\oplus\overline{H^{1,0}}$ の形に分けることはできない。
+\item 統合論文の Serre の消滅定理は射影多様体の連接層についての代数的な定理で、この巻の定理~\ref{C:thm:serrevan} はコンパクト複素多様体の上のベクトル束についての解析的な類似である。両者は仮定も証明も違う。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec1} の問題}
+\begin{probl}{★標準}{A_curve}
+$X$ を種数 $g$ のコンパクト Riemann 面、$L$ を $\deg L=d>0$ の正則直線束とする。
+(a) Kodaira--Akizuki--Nakano の消滅（定理~\ref{C:thm:KAN}）の $n=1$ の主張を、$(p,q)$ ごとにすべて書き出せ。そのそれぞれを、命題~\ref{A:prop:curvepos} と三種の神器1 の定理 5.11・命題 3.13 から直接示せ。
+(b) Serre 型の消滅（定理~\ref{C:thm:serrevan}）の $n=1$ の場合を、階数 $r$ の正則ベクトル束 $E$ について示せ。すなわち、$E$ の部分束の列 $0=E_0\subset E_1\subset\dots\subset E_r=E$ で商 $E_k/E_{k-1}$ が直線束 $L_k$ になるもの（三種の神器1 補題 5.26 を繰り返して得られる）をとり、$md>2g-2-\min_k\deg L_k$ なら $H^1(X,E\otimes L^m)=0$ を示せ。
+(c) $L^m$ の切断による写像が埋め込みになる $m$ の範囲を、三種の神器1 定理 7.3 から求めよ。$g=2$、$d=1$ のとき具体的に答えよ。
+\end{probl}
+
+\begin{probl}{発展}{A_hopf}
+$\C^2\setminus\{0\}$ の上で $\omega_0=\frac i2\sum_j\dd z^j\wedge\dd\bar z^j$、$\omega_H:=\omega_0/|z|^2$ とする。
+(a) $\omega_H$ は $z\mapsto2z$ で不変で、Hopf 曲面 $X$ の上の Hermite 計量の基本形式を定めることを示せ。
+(b) $\dd\omega_H=\theta\wedge\omega_H$、$\theta:=-\dd\log|z|^2$ を示し、$\dd\omega_H\ne0$ を確かめよ。
+(c) $\theta$ は $X$ の上の閉 $1$ 形式で、完全でないことを示せ。（ヒント：$t\mapsto2^tz_0$（$0\le t\le1$）の像は $X$ の閉曲線になる。その上の $\theta$ の積分を求めよ）
+(d) $X$ の上に $\omega_H$ と共形な（$e^f\omega_H$、$f$ は $X$ 上の実関数）Kähler 形式がないことを、(b)(c) から示せ。（基礎2 例 7.5 は、共形でないものも含めてどんな Kähler 計量もないことを示している）
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Kähler 多様体の線形代数}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Hermite ベクトル空間の外積代数の上で、$\Lef=\omega\wedge$、その随伴 $\Lam$、$H=\sum_k(k-n)\Pi_k$ は $\mathfrak{sl}_2$ の関係 $[\Lef,\Lam]=H$、$[H,\Lef]=2\Lef$、$[H,\Lam]=-2\Lam$ をみたす（命題~\ref{A:prop:sl2}）。外積代数は $1$ 次元の因子 $n$ 個のテンソル積で、各因子の上の計算に帰着する。
+\item $\mathfrak{sl}_2$ の有限次元の既約表現は $V(m)$（$m\ge0$）だけで、随伴をもつ表現は既約表現の直交直和になる（定理~\ref{A:thm:sl2rep}）。これから各点の Lefschetz 分解 $\Lambda^k=\bigoplus_rL^r\Prim^{k-2r}$ と、$\Lef^{n-k}:\Lambda^k\cong\Lambda^{2n-k}$ が出る（定理~\ref{A:thm:lefdec}）。
+\item Hodge 星は $\star=e^\Lef e^{-\Lam}e^\Lef\circ\Phi$（$\Phi$ は型ごとの定数倍）と書け（定理~\ref{A:thm:weil}）、原始的な形式の上で Weil の公式（命題~\ref{A:prop:starprim}）と各点の Hodge--Riemann の正値性（命題~\ref{A:prop:HRpt}）が従う。符号はすべて $\C^2$・$\C^3$ の具体的な形式で記号計算により確かめてある。
+\item $\C^n$、複素トーラス、Riemann 面、$\CP^n$、射影多様体、積は Kähler で、Kähler 多様体の各点ではこの節の線形代数がそのまま使える（§\ref{A:ss:examples}）。
+\end{enumerate}
+\end{goalbox}
+
+この節の §\ref{A:ss:herm}〜§\ref{A:ss:weil} は、$1$ 点での線形代数である。Kähler 条件 $\dd\omega=0$ は微分を含む条件なので、ここではまだ使わない（任意の Hermite 計量の各点で成り立つ）。§\ref{A:ss:examples} で Kähler 多様体の例を並べ、正規座標を復習する。%
+この節で使う前の巻の結果は次のとおりである。基礎1 の定義 6.4・命題 6.5（Hodge 星）。基礎2 の定義 1.2・命題 1.3（$(p,q)$ 形式）、補題 1.8・命題 1.9・例 1.10（ユニタリ基底と $\C^n$ の標準計量）、命題 1.15・命題 1.17（トレースと体積）、命題 3.2（複素向き）、定義 6.9・系 6.15・問 24（Fubini--Study）、§7 の定義 7.1・命題 7.2・例 7.3・例 7.5・命題 7.11・注意 7.12・例 7.13（Kähler 多様体と正規座標）。
+
+\Needspace*{12\baselineskip}
+\subsection{Hermite ベクトル空間の形式}\label{A:ss:herm}
+$V$ を実 $2n$ 次元のベクトル空間、$J$ を複素構造、$g$ を $J$ と両立する内積とし、$\omega:=g(J\cdot,\cdot)$ とおく（基礎2 命題 1.7・命題 1.9）。基礎2 補題 1.8 のユニタリ基底 $e_1,\dots,e_n$ をとると、$e_1,Je_1,\dots,e_n,Je_n$ は $g$ の正規直交基底で、その双対基底を $\dd x^1,\dd y^1,\dots,\dd x^n,\dd y^n$ と書けば $\omega=\sum_j\dd x^j\wedge\dd y^j$ となる。$\dd z^j:=\dd x^j+i\,\dd y^j$ は $V^*_\C:=V^*\otimes\C$ の $(1,0)$ 形式の基底である。つまり、各点では $V=\C^n$ とその標準計量（基礎2 例 1.10）で考えてよい。以下この節では、とくに断らない限りこの基底を固定し、
+\[
+\omega=\sum_{j=1}^n\omega_j,\qquad \omega_j:=\dd x^j\wedge\dd y^j=\frac i2\,\dd z^j\wedge\dd\bar z^j
+\]
+と書く。向きは $(x^1,y^1,\dots,x^n,y^n)$ の順（基礎2 命題 3.2 の複素向き）で、体積形式は $\vol=\dd x^1\wedge\dd y^1\wedge\dots\wedge\dd x^n\wedge\dd y^n=\omega^n/n!$（基礎2 命題 1.17）である。
+
+$\Lambda^kV^*$ には $g$ から内積が決まり、$\dd x^I$（$\dd x^j,\dd y^j$ のうち $k$ 個の昇順の外積）が正規直交基底になる（基礎1 §6.2）。これを第 $1$ 成分について線形、第 $2$ 成分について共役線形に $\Lambda^kV^*_\C$ に延ばした Hermite 内積を $\langle\ ,\ \rangle$ と書く。$\Lambda^\bullet V^*_\C=\bigoplus_k\Lambda^kV^*_\C$ では異なる次数を直交させる。
+
+$\{1,\dots,n\}$ の部分集合 $A=\{a_1<\dots<a_s\}$ について $\dd z^A:=\dd z^{a_1}\wedge\dots\wedge\dd z^{a_s}$、$\dd\bar z^A$ も同様、$\omega_T:=\bigwedge_{t\in T}\omega_t$（$\omega_t$ は偶数次なので順序によらない。$\omega_\emptyset=1$）とおく。
+
+\begin{lem}[単項式の基底]\label{A:lem:basis}
+\tP\ (a) 互いに交わらない部分集合 $A,B,T\subset\{1,\dots,n\}$ の組を動かすと、$4^n$ 個の形式 $\dd z^A\wedge\dd\bar z^B\wedge\omega_T$ は $\Lambda^\bullet V^*_\C$ の直交基底をなす。その型は $(|A|+|T|,|B|+|T|)$ で、$|\dd z^A\wedge\dd\bar z^B\wedge\omega_T|^2=2^{|A|+|B|}$。とくに $|\dd z^j|^2=2$、$\langle\dd z^j,\dd\bar z^k\rangle=0$、$|\omega_j|=1$、$|\omega|^2=n$。
+
+(b) $\Lambda^kV^*_\C=\bigoplus_{p+q=k}\Lambda^{p,q}$ は直交直和である。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：直交直和の外積代数。}$U=U_1\oplus U_2$ を内積空間の直交直和とし、$\alpha_i,\beta_i\in\Lambda^\bullet U_i^*\otimes\C$ とすると
+\begin{equation}\label{A:eq:tensorinner}
+\langle\alpha_1\wedge\alpha_2,\beta_1\wedge\beta_2\rangle=\langle\alpha_1,\beta_1\rangle\langle\alpha_2,\beta_2\rangle .
+\end{equation}
+両辺とも $\alpha_i$ について線形、$\beta_i$ について共役線形なので、$U_1$・$U_2$ の正規直交基底から作った $e^I$・$f^J$ について確かめればよい。$e^I\wedge f^J$ は $U$ の正規直交基底から作った基底の元の $\pm1$ 倍で、$(I,J)$ が違えば違う元なので、左辺は $\delta_{II'}\delta_{JJ'}$（右辺）に等しい。
+
+\emph{第 2 段：$1$ 次元の因子。}$W_j:=\operatorname{span}_\C(\dd x^j,\dd y^j)$ とおくと $V^*_\C=W_1\oplus\dots\oplus W_n$ は直交直和である。$\dd z^j\wedge\dd\bar z^j=-2i\,\omega_j$ なので $\Lambda^\bullet W_j$ の基底として $1,\dd z^j,\dd\bar z^j,\omega_j$ がとれる。$\langle\dd z^j,\dd z^j\rangle=\langle\dd x^j,\dd x^j\rangle+i\,\bar i\,\langle\dd y^j,\dd y^j\rangle=2$、$\langle\dd z^j,\dd\bar z^j\rangle=1+i\cdot\overline{(-i)}=0$、$|\omega_j|=1$ である。
+
+\emph{第 3 段：(a)。}第 1 段を繰り返し使うと、各因子の基底の元 $\gamma_j\in\{1,\dd z^j,\dd\bar z^j,\omega_j\}$ の積 $\gamma_1\wedge\dots\wedge\gamma_n$ は互いに直交し、ノルムの $2$ 乗は各因子のノルムの $2$ 乗の積である。$0$ でない $4^n=\dim\Lambda^\bullet V^*_\C$ 個の直交する元なので基底である。$\dd z^A\wedge\dd\bar z^B\wedge\omega_T$ は、$j\in A$ で $\gamma_j=\dd z^j$、$j\in B$ で $\dd\bar z^j$、$j\in T$ で $\omega_j$、それ以外で $1$ とした積の $\pm1$ 倍である（奇数次の元の並べ替えの符号）。$|\omega|^2=\sum_j|\omega_j|^2=n$。
+
+(b) $\Lambda^{p,q}$ は $\dd z^I\wedge\dd\bar z^J$（$|I|=p$、$|J|=q$）で張られ（基礎2 命題 1.3）、$\dd z^j\wedge\dd\bar z^j=-2i\omega_j$ により、これは型 $(p,q)$ の単項式 $\dd z^{I\setminus J}\wedge\dd\bar z^{J\setminus I}\wedge\omega_{I\cap J}$ の定数倍である。(a) の基底は型ごとに分かれているので、型の違う単項式は直交する。
+\end{proof}
+
+\paragraph{Hodge 星。}$\star:\Lambda^kV^*_\C\to\Lambda^{2n-k}V^*_\C$ を、実の Hodge 星（基礎1 定義 6.4）の $\C$ 線形な延長とする。実の場合の $\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\vol$ を延ばすと
+\begin{equation}\label{A:eq:stardef}
+\alpha\wedge\star\bar\beta=\langle\alpha,\beta\rangle\vol\qquad(\alpha,\beta\in\Lambda^kV^*_\C)
+\end{equation}
+で、$\star$ は実の作用素（$\overline{\star\beta}=\star\bar\beta$）、等長、$\star\star=(-1)^{k(2n-k)}=(-1)^k$（基礎1 命題 6.5）。基礎4 式 (15) の共役線形な Hodge 星は $\bar\star\beta=\star\bar\beta$ である。
+
+\begin{lem}[単項式の Hodge 星]\label{A:lem:starmono}
+\tP\ 互いに交わらない $A,B,T$ について、$T':=\{1,\dots,n\}\setminus(A\cup B\cup T)$、$k_0:=|A|+|B|$ とおくと
+\[
+\star\bigl(\dd z^A\wedge\dd\bar z^B\wedge\omega_T\bigr)=(-1)^{k_0(k_0-1)/2}\,i^{|B|-|A|}\;\dd z^A\wedge\dd\bar z^B\wedge\omega_{T'} .
+\]
+とくに $\star(\Lambda^{p,q})=\Lambda^{n-q,n-p}$。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：直交直和の Hodge 星。}向きづけられた内積空間の直交直和 $U=U_1\oplus U_2$（$\vol=\vol_1\wedge\vol_2$、$m_1=\dim U_1$）と $\alpha_i\in\Lambda^{k_i}U_i^*$ について
+\begin{equation}\label{A:eq:starprod}
+\star(\alpha_1\wedge\alpha_2)=(-1)^{k_2(m_1-k_1)}\,\star_1\alpha_1\wedge\star_2\alpha_2 .
+\end{equation}
+実際、右辺を $\gamma$ とおき、$\Lambda^{k_1+k_2}U^*$ を張る元 $\beta_1\wedge\beta_2$（$\beta_i\in\Lambda^{j_i}U_i^*$、$j_1+j_2=k_1+k_2$）と比べる。$(j_1,j_2)\ne(k_1,k_2)$ なら $\beta_1\wedge\star_1\alpha_1$ と $\beta_2\wedge\star_2\alpha_2$ の一方は $U_i$ の次元を超える次数をもつので $\beta_1\wedge\beta_2\wedge\gamma=0$、一方 \eqref{A:eq:tensorinner} により $\langle\beta_1\wedge\beta_2,\alpha_1\wedge\alpha_2\rangle=0$。$(j_1,j_2)=(k_1,k_2)$ なら、$\beta_2$ を $\star_1\alpha_1$ の右に移す符号が $(-1)^{k_2(m_1-k_1)}$ なので
+\[
+\beta_1\wedge\beta_2\wedge\gamma=\beta_1\wedge\star_1\alpha_1\wedge\beta_2\wedge\star_2\alpha_2=\langle\beta_1,\alpha_1\rangle\langle\beta_2,\alpha_2\rangle\vol_1\wedge\vol_2=\langle\beta_1\wedge\beta_2,\alpha_1\wedge\alpha_2\rangle\vol .
+\]
+定義（基礎1 定義 6.4）により $\gamma=\star(\alpha_1\wedge\alpha_2)$。
+
+\emph{第 2 段：$1$ 次元の因子。}$W_j$ の正の向きの正規直交余基底 $\dd x^j,\dd y^j$ について基礎1 命題 6.5(i) から $\star1=\omega_j$、$\star\omega_j=1$、$\star\dd x^j=\dd y^j$、$\star\dd y^j=-\dd x^j$。よって
+\[
+\star\dd z^j=\dd y^j-i\,\dd x^j=-i\,\dd z^j,\qquad\star\dd\bar z^j=\dd y^j+i\,\dd x^j=i\,\dd\bar z^j .
+\]
+
+\emph{第 3 段。}$U_1$ がいくつかの $W_j$ の和なら $m_1$ は偶数で、\eqref{A:eq:starprod} の符号は $(-1)^{k_1k_2}$ である。これを繰り返すと、$\gamma_j\in\Lambda^{d_j}W_j$ について
+\[
+\star(\gamma_1\wedge\dots\wedge\gamma_n)=(-1)^{\sum_{i<j}d_id_j}\,\star\gamma_1\wedge\dots\wedge\star\gamma_n .
+\]
+$\gamma_j\in\{1,\dd z^j,\dd\bar z^j,\omega_j\}$ なら $d_id_j$ は $d_i,d_j$ がともに $1$ のときだけ奇数なので、$\sum_{i<j}d_id_j\equiv\binom{k_0}2$（$k_0$ は $1$ 次の因子の個数）。第 2 段により $\star\gamma_j$ は、$\gamma_j=\dd z^j$ なら $-i\,\dd z^j$、$\dd\bar z^j$ なら $i\,\dd\bar z^j$、$1$ と $\omega_j$ は入れ替わる。$\dd z^A\wedge\dd\bar z^B\wedge\omega_T=\varepsilon\,\gamma_1\wedge\dots\wedge\gamma_n$（$\varepsilon=\pm1$ は $1$ 次の元の並べ替えの符号）とすると、$\star\gamma_1\wedge\dots\wedge\star\gamma_n$ では $1$ 次の元の位置は変わらないので、同じ $\varepsilon$ で $\dd z^A\wedge\dd\bar z^B\wedge\omega_{T'}$ に戻る。$(-i)^{|A|}i^{|B|}=i^{|B|-|A|}$ から主張を得る。型は $(|A|+|T|,|B|+|T|)$ から $(|A|+|T'|,|B|+|T'|)$ に変わり、$|T'|=n-k_0-|T|$ なので $(p,q)\mapsto(n-q,n-p)$。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{\texorpdfstring{$\Lef$、$\Lam$、$H$ と $\mathfrak{sl}_2$}{L, Lambda, H and sl2}}\label{A:ss:sl2}
+\begin{defn}[Lefschetz 作用素]\label{A:def:LLam}
+$\Lef:\Lambda^\bullet V^*_\C\to\Lambda^{\bullet+2}V^*_\C$、$\Lef\alpha:=\omega\wedge\alpha$ とし、$\Lam:=\Lef^*$ を $\langle\ ,\ \rangle$ に関する随伴とする。$\Pi_k$ を $\Lambda^kV^*_\C$ への直交射影として $H:=\sum_{k=0}^{2n}(k-n)\Pi_k$ とおく。
+\end{defn}
+$\Lef$ は $\Lambda^{p,q}$ を $\Lambda^{p+1,q+1}$ に写す。$\Lambda^{p,q}$ は互いに直交するので（補題~\ref{A:lem:basis}(b)）、随伴 $\Lam$ は $\Lambda^{p,q}$ を $\Lambda^{p-1,q-1}$ に写す。$\omega$ は実なので $\Lef$ は実の作用素で、$\Lam$ も実である（実の基底 $\dd x^I$ について行列が実）。$H$ は次数 $k$ の部分に $k-n$ を掛ける自己随伴な作用素で、型の射影と可換である。
+
+\begin{prop}[$\mathfrak{sl}_2$ の関係]\label{A:prop:sl2}
+\tP\ $\Lambda^\bullet V^*_\C$ の上で
+\[
+[\Lef,\Lam]=H,\qquad [H,\Lef]=2\Lef,\qquad [H,\Lam]=-2\Lam .
+\]
+\end{prop}
+\begin{proof}
+\emph{第 1 段：$[H,\Lef]$ と $[H,\Lam]$。}$\alpha\in\Lambda^k$ なら $H\Lef\alpha=(k+2-n)\Lef\alpha$、$\Lef H\alpha=(k-n)\Lef\alpha$ なので $[H,\Lef]=2\Lef$。$\Lam$ は $\Lambda^k$ を $\Lambda^{k-2}$ に写すので（$\Lef$ が次数を $2$ 上げ、異なる次数は直交する）、同様に $[H,\Lam]=-2\Lam$。
+
+\emph{第 2 段：因子への分解。}$\Lef_j:=\omega_j\wedge$、$\Lam_j:=\Lef_j^*$ とおくと $\Lef=\sum_j\Lef_j$、$\Lam=\sum_j\Lam_j$。補題~\ref{A:lem:basis} の基底を因子の積 $m=\gamma_1\wedge\dots\wedge\gamma_n$（$\gamma_j\in\{1,\dd z^j,\dd\bar z^j,\omega_j\}$）で書く。$\omega_j$ は偶数次なので $\gamma_1,\dots,\gamma_n$ のどれとも可換で、
+\[
+\Lef_jm=\begin{cases}\gamma_1\wedge\dots\wedge\omega_j\wedge\dots\wedge\gamma_n&(\gamma_j=1),\\0&(\gamma_j\ne1)\end{cases}
+\]
+（$j$ 番目の因子を $1$ から $\omega_j$ に替える）。$|1|=|\omega_j|=1$ なので、$\Lef_j$ は直交基底の元を同じノルムの基底の元に写すか $0$ にする。したがってその随伴 $\Lam_j$ は、$\gamma_j=\omega_j$ の基底の元の $j$ 番目の因子を $1$ に替え、それ以外を $0$ にする（随伴の行列は共役転置で、ノルムが等しい基底の元の間では係数 $1$ がそのまま移る）。
+
+\emph{第 3 段：$[\Lef,\Lam]=H$。}$j\ne l$ なら、$\Lef_j\Lam_lm$ と $\Lam_l\Lef_jm$ はどちらも「$\gamma_j=1$ かつ $\gamma_l=\omega_l$ なら、$\gamma_j$ を $\omega_j$ に、$\gamma_l$ を $1$ に替えたもの、そうでなければ $0$」なので $[\Lef_j,\Lam_l]=0$。$j=l$ では第 2 段から
+\[
+[\Lef_j,\Lam_j]m=\begin{cases}-m&(\gamma_j=1),\\0&(\gamma_j=\dd z^j,\dd\bar z^j),\\m&(\gamma_j=\omega_j),\end{cases}
+\]
+すなわち $[\Lef_j,\Lam_j]m=(\deg\gamma_j-1)m$。よって $[\Lef,\Lam]m=\sum_j(\deg\gamma_j-1)m=(\deg m-n)m=Hm$。
+\end{proof}
+
+検算：check\_A.py で、$n=1,2,3$ の $\Lambda^\bullet\R^{2n}\otimes\C$（$\dim4^n$）の上の行列として $\Lef$、$\Lam=\Lef^*$、$H$ を作り、$3$ つの関係を記号計算で確かめた。
+
+\begin{ex}[$n=1$ と $n=2$]\label{A:ex:sl2small}
+$n=1$ では $\Lef1=\omega$、$\Lam\omega=1$、$\Lef$ と $\Lam$ は $\Lambda^1$ の上で $0$。$[\Lef,\Lam]$ は $\Lambda^0$ の上で $-1$、$\Lambda^1$ の上で $0$、$\Lambda^2$ の上で $1$ で、これは $H=k-1$ である。$n=2$ で $\alpha=\dd z^1\wedge\dd\bar z^2$ は $\gamma_1=\dd z^1$、$\gamma_2=\dd\bar z^2$ の積なので、$\Lef_j\alpha=\Lam_j\alpha=0$（$j=1,2$）、すなわち $\Lef\alpha=\Lam\alpha=0$。一方 $\Lef1=\omega_1+\omega_2$、$\Lef^21=2\,\omega_1\wedge\omega_2=2\vol$、$\Lam\omega=\Lam_1\omega_1+\Lam_2\omega_2=2$ で、$[\Lef,\Lam]1=-\Lam\omega=-2=H1$。
+\end{ex}
+
+$\Lam$ は Hodge 星でも書ける。基礎4 の Kähler 恒等式の文献の多くは $\Lam:=\star^{-1}\Lef\star$ を定義に使うので、両者が一致することを確かめておく。
+
+\begin{lem}\label{A:lem:starL}
+\tP\ $\Lam=\star^{-1}\Lef\star=\star\Lef\star^{-1}$。$\Lambda^k$ の上では $\Lam=(-1)^k\star\Lef\star$。
+\end{lem}
+\begin{proof}
+$\alpha\in\Lambda^{k}$、$\beta\in\Lambda^{k+2}$ とする。$\star$ と $\Lef$ は実の作用素なので $\overline{\star^{-1}\Lef\star\beta}=\star^{-1}\Lef\star\bar\beta$ で、\eqref{A:eq:stardef} から
+\[
+\langle\alpha,\star^{-1}\Lef\star\beta\rangle\vol=\alpha\wedge\star\star^{-1}\Lef\star\bar\beta=\alpha\wedge\omega\wedge\star\bar\beta=(\omega\wedge\alpha)\wedge\star\bar\beta=\langle\Lef\alpha,\beta\rangle\vol .
+\]
+よって $\star^{-1}\Lef\star=\Lef^*=\Lam$。$\Lambda^k$ の上で $\star$ は $\Lambda^{2n-k}$ に写し、$\Lef$ の後の次数は $2n-k+2$、そこでの $\star^{-1}=(-1)^{2n-k+2}\star=(-1)^k\star$ なので $\Lam=(-1)^k\star\Lef\star$。$\star\Lef\star^{-1}$ も、$\Lambda^k$ の上の $\star^{-1}=(-1)^k\star$ から $(-1)^k\star\Lef\star$ に等しい。
+\end{proof}
+
+Kähler 恒等式の計算（§\ref{B:sec3}）では、$\Lam$ を内部積で書いた形を使う。$v\in V_\C$ による内部積を $\iota_v$ とし、$\partial_j:=\frac12(\partial_{x^j}-i\partial_{y^j})$、$\partial_{\bar j}:=\frac12(\partial_{x^j}+i\partial_{y^j})$（基礎2 §1.2。$\dd z^j(\partial_k)=\delta^j{}_k$、$\dd z^j(\partial_{\bar k})=0$）とする。
+
+\begin{rem}[$\Lam$ の座標表示]\label{A:rem:coordLam}
+\tP\ 標準計量 $\omega=\frac i2\sum_j\dd z^j\wedge\dd\bar z^j$ について次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $(\dd z^j\wedge)^*=2\,\iota_{\partial_j}$、$(\dd\bar z^j\wedge)^*=2\,\iota_{\partial_{\bar j}}$。
+\item $\Lam=-2i\sum_j\iota_{\partial_{\bar j}}\iota_{\partial_j}$。
+\item $[\Lam,\dd\bar z^j\wedge]=2i\,\iota_{\partial_j}$、$[\Lam,\dd z^j\wedge]=-2i\,\iota_{\partial_{\bar j}}$。
+\item 実 $(1,1)$ 形式 $\beta=i\sum_{j,k}\beta_{j\bar k}\dd z^j\wedge\dd\bar z^k$ について $\Lam\beta=2\sum_j\beta_{j\bar j}=\tr_\omega\beta$（基礎2 命題 1.15 のトレース。標準計量では $g^{\bar kj}=2\delta^{\bar kj}$）。一般の Hermite 計量でも $\Lam\beta=\tr_\omega\beta$ で、$\beta\wedge\omega^{n-1}/(n-1)!=(\Lam\beta)\,\omega^n/n!$。
+\end{enumerate}
+\emph{証明。}(a) 実の単位余ベクトル $e$ について $(e\wedge)^*=\iota_{e^\sharp}$（正規直交基底 $\dd x^I$ の上で両辺を比べればよい。基礎1 §6）。共役線形性から $(\dd z^j\wedge)^*=(\dd x^j\wedge)^*+\bar i\,(\dd y^j\wedge)^*=\iota_{\partial_{x^j}}-i\,\iota_{\partial_{y^j}}=2\iota_{\partial_j}$。$\dd\bar z^j$ も同様。
+(b) $\Lef=\frac i2\sum_j\dd z^j\wedge\dd\bar z^j\wedge$ の随伴は、積の随伴の順序が逆になることと (a) から $-\frac i2\sum_j(2\iota_{\partial_{\bar j}})(2\iota_{\partial_j})$。
+(c) $\iota_v(\gamma\wedge u)=\gamma(v)u-\gamma\wedge\iota_vu$（$\gamma$ は $1$ 形式）と $\dd\bar z^j(\partial_k)=0$、$\dd\bar z^j(\partial_{\bar k})=\delta^j{}_k$ から
+\[
+\Lam(\dd\bar z^j\wedge u)=-2i\sum_k\iota_{\partial_{\bar k}}\bigl(-\dd\bar z^j\wedge\iota_{\partial_k}u\bigr)=-2i\sum_k\bigl(-\delta^j{}_k\,\iota_{\partial_k}u+\dd\bar z^j\wedge\iota_{\partial_{\bar k}}\iota_{\partial_k}u\bigr)=2i\,\iota_{\partial_j}u+\dd\bar z^j\wedge\Lam u .
+\]
+$\dd z^j$ についても同じ計算で $\Lam(\dd z^j\wedge u)=-2i\,\iota_{\partial_{\bar j}}u+\dd z^j\wedge\Lam u$。
+(d) (b) から $\Lam(\dd z^j\wedge\dd\bar z^k)=-2i\sum_l\iota_{\partial_{\bar l}}(\delta^j{}_l\,\dd\bar z^k)=-2i\,\delta_{jk}$ なので $\Lam\beta=i\sum_j\beta_{j\bar j}(-2i)=2\sum_j\beta_{j\bar j}$。一般の Hermite 計量では、点ごとに $\C$ 線形な座標変換で標準計量にしてから計算すればよく、$\Lam\beta$ も $\tr_\omega\beta=g^{\bar kj}\beta_{j\bar k}$ も座標によらないので一致する。最後の式は基礎2 命題 1.15(2) の $n\beta\wedge\omega^{n-1}=(\tr_\omega\beta)\omega^n$ を $n!$ で割ったもの。\qed
+\end{rem}
+(c) の係数 $2i$ は、$|\dd z^j|^2=2$ の正規化から来る。$|\dd z^j|=1$ と正規化する本（$\omega=i\sum\dd z^j\wedge\dd\bar z^j$）では係数が変わるが、Kähler 恒等式 $[\Lam,\dbar]=-i\partial^*$ の形は変わらない（§\ref{B:sec3}）。check\_A.py で (a)〜(d) を $n=1,2,3$ で確かめた。
+
+\Needspace*{12\baselineskip}
+\subsection{\texorpdfstring{$\mathfrak{sl}_2$ の有限次元表現}{Finite-dimensional representations of sl2}}\label{A:ss:rep}
+命題~\ref{A:prop:sl2} は、$\Lambda^\bullet V^*_\C$ が Lie 環 $\mathfrak{sl}_2(\C)$ の表現であることを言っている。$\mathfrak{sl}_2(\C)$ の標準基底 $X=\begin{pmatrix}0&1\\0&0\end{pmatrix}$、$Y=\begin{pmatrix}0&0\\1&0\end{pmatrix}$、$H=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ は $[X,Y]=H$、$[H,X]=2X$、$[H,Y]=-2Y$ をみたし、$\Lef$ が $X$、$\Lam$ が $Y$ にあたる。この節で必要なのは表現論のごく一部なので、Lie 環の一般論は使わずに、作用素の言葉で述べて証明する。
+
+\begin{defn}[$\mathfrak{sl}_2$ の表現]\label{A:def:sl2rep}
+複素ベクトル空間 $V$ とその上の線形作用素 $X,Y,H$ の組で $[X,Y]=H$、$[H,X]=2X$、$[H,Y]=-2Y$ をみたすものを $\mathfrak{sl}_2$ の表現という。$X,Y,H$ で保たれる部分空間を部分表現、$0$ と $V$ 以外に部分表現をもたない $V\ne0$ を既約という。$V$ が Hermite 内積をもち $X^*=Y$、$H^*=H$ となるとき、\emph{随伴をもつ表現}とよぶ。$H$ の固有値 $\lambda$ の固有空間 $V_\lambda$ をウェイト $\lambda$ の空間、$\Ker Y$ の元を原始的な元とよび、$\Prim_\lambda:=\Ker Y\cap V_\lambda$ とおく。
+\end{defn}
+
+$\Lambda^\bullet V^*_\C$ に $X=\Lef$、$Y=\Lam$、$H$ を作用させたものは随伴をもつ表現で（$\Lam=\Lef^*$、$H$ は実の固有値の直交射影の和で自己随伴）、ウェイト $\lambda$ の空間は $\Lambda^{n+\lambda}V^*_\C$、原始的な元は $\Ker\Lam$ の元である。§\ref{C:sec5} では、コンパクト Kähler 多様体の調和形式の空間に同じ構造が入る。
+
+\paragraph{既約表現 $V(m)$。}$m\ge0$ を整数とし、基底 $v_0,\dots,v_m$ をもつ $m+1$ 次元の空間 $V(m)$ に
+\begin{equation}\label{A:eq:Vm}
+Hv_r=(2r-m)v_r,\qquad Xv_r=v_{r+1}\ (v_{m+1}:=0),\qquad Yv_r=r(m-r+1)\,v_{r-1}\ (v_{-1}:=0)
+\end{equation}
+で作用を定める。$v_0$ はウェイト $-m$ の原始的な元で、$v_r=X^rv_0$ である。
+
+\begin{thm}[$\mathfrak{sl}_2$ の有限次元表現]\label{A:thm:sl2rep}
+\tP
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $V(m)$ は $\mathfrak{sl}_2$ の $m+1$ 次元の既約表現である。有限次元の既約表現は、ちょうど $1$ つの $m$ について $V(m)$ と同型である。
+\item 有限次元の随伴をもつ表現は、既約な部分表現の直交直和である。
+\end{enumerate}
+以下 $V$ を有限次元の随伴をもつ表現とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,resume,before=\raggedright]
+\item $H$ は対角化可能で固有値は整数、$V=\bigoplus_\lambda V_\lambda$ は直交直和。$\lambda>0$ なら $\Prim_\lambda=0$。
+\item $m\ge0$、$u\in\Prim_{-m}$ とする。$YX^ru=r(m-r+1)X^{r-1}u$（$r\ge1$）、$X^{m+1}u=0$ で、$u\ne0$ なら $X^ru\ne0$（$0\le r\le m$）。さらに $|X^ru|^2=\frac{r!\,m!}{(m-r)!}|u|^2$。
+\item $j\ge0$ について $X^j:V_{-j}\to V_j$ は同型である。
+\item 各ウェイト $\lambda$ について直交直和分解
+\[
+V_\lambda=\bigoplus_{r\ge\max(0,\lambda)}X^r\Prim_{\lambda-2r}
+\]
+が成り立ち、$m\ge0$ について $\Prim_{-m}=\Ker X^{m+1}\cap V_{-m}$。
+\item $w:=e^Xe^{-Y}e^X$（$X,Y$ は冪零なので有限和）は、$u\in\Prim_{-m}$、$0\le r\le m$ について
+\[
+w\,X^ru=(-1)^r\frac{r!}{(m-r)!}\,X^{m-r}u
+\]
+をみたす。とくに $w$ は $V_\lambda$ を $V_{-\lambda}$ に同型に写す。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{第 1 段：$V(m)$ は既約表現。}\eqref{A:eq:Vm} で $[H,X]v_r=(2r+2-m)v_{r+1}-(2r-m)v_{r+1}=2v_{r+1}$、$[H,Y]=-2Y$ も同様。
+\[
+[X,Y]v_r=r(m-r+1)v_r-(r+1)(m-r)v_r=(2r-m)v_r=Hv_r
+\]
+（$r=m$ では $Xv_m=0$ で第 2 項は $0$、係数 $(r+1)(m-r)$ も $0$ なので同じ式）。$W\ne0$ を部分表現とする。$H$ の固有値 $2r-m$ は相異なるので、$W$ は $H$ の固有ベクトル、すなわちある $v_r$ を含む（$W$ の $0$ でない元を固有ベクトルの和に書き、$\prod_{s\ne r}(H-(2s-m))$ を掛ければ $1$ つの成分が取り出せる）。$1\le s\le m$ で $s(m-s+1)\ne0$ なので $Y$ を $r$ 回掛けて $v_0\in W$、$X$ を掛けて全部の $v_s\in W$。よって $W=V(m)$。
+
+\emph{第 2 段：(a) の分類。}$W$ を有限次元の既約表現とする。$\C$ 上なので $H$ は固有ベクトル $v$（固有値 $\lambda$）をもつ。$HYv=YHv-2Yv=(\lambda-2)Yv$ なので $Y^jv$ は $0$ でなければ固有値 $\lambda-2j$ の固有ベクトルで、固有値が相異なる $0$ でない固有ベクトルは一次独立だから、有限次元よりある $j$ で $Y^{j+1}v=0\ne Y^jv$。$u:=Y^jv$、$\mu:=\lambda-2j$ とおくと $Hu=\mu u$、$Yu=0$。$u_r:=X^ru$ とおくと、同様に $Hu_r=(\mu+2r)u_r$。$Yu_r=c_ru_{r-1}$、$c_r:=-r(\mu+r-1)$ を $r$ についての帰納法で示す：$r=0$ は $Yu=0$。$Yu_{r+1}=YXu_r=XYu_r-Hu_r=(c_r-\mu-2r)u_r$ で、$c_r-\mu-2r=-(r+1)(\mu+r)=c_{r+1}$。$0$ でない $u_r$ は一次独立なので、$u_{m+1}=0\ne u_m$ となる $m\ge0$ がある。$0=Yu_{m+1}=c_{m+1}u_m$ から $(m+1)(\mu+m)=0$、すなわち $\mu=-m$。$u_0,\dots,u_m$ の張る空間は $X,Y,H$ で保たれる $0$ でない部分表現なので $W$ 全体で、$c_r=r(m-r+1)$ だから $u_r\mapsto v_r$ が同型 $W\cong V(m)$ を与える。$\dim V(m)=m+1$ なので $m$ は一意。
+
+\emph{第 3 段：(b)。}$\dim V$ についての帰納法。$V\ne0$ の $0$ でない部分表現で次元が最小のもの $W$ は既約である。$W^\perp$ は部分表現である：$v\in W^\perp$、$w\in W$ なら $\langle Xv,w\rangle=\langle v,Yw\rangle=0$ で、$Y$、$H$ も同様。$W^\perp$ にも内積が制限され $X^*=Y$、$H^*=H$ なので、帰納法の仮定を使えばよい。
+
+\emph{第 4 段：(c)〜(g) の帰着。}(a)(b) により $V=\bigoplus_iV^{(i)}$ と直交分解し、同型 $V^{(i)}\cong V(m_i)$ による基底を $v^{(i)}_0,\dots,v^{(i)}_{m_i}$ とする。$V^{(i)}$ の中で $\Ker Y=\C v^{(i)}_0$（$1\le r\le m_i$ で $r(m_i-r+1)\ne0$）。$X,Y,H$ は各 $V^{(i)}$ を保つので、$u\in\Ker Y$ を成分に分ければ各成分も $\Ker Y$ に入る。とくに
+\begin{equation}\label{A:eq:primcomp}
+\Prim_{-m}=\operatorname{span}\{v^{(i)}_0:m_i=m\}\qquad(m\ge0),\qquad \Prim_\lambda=0\quad(\lambda>0).
+\end{equation}
+(c) $H$ は基底 $v^{(i)}_r$ で対角化され、固有値 $2r-m_i$ は整数。$H$ が自己随伴なので固有空間は直交する。
+
+(d) \eqref{A:eq:primcomp} により $u=\sum_{m_i=m}a_iv^{(i)}_0$。\eqref{A:eq:Vm} から $X^ru=\sum a_iv^{(i)}_r$、$YX^ru=r(m-r+1)X^{r-1}u$、$X^{m+1}u=0$ で、$v^{(i)}_r$ は一次独立なので $u\ne0$、$r\le m$ なら $X^ru\ne0$。ノルムは $|X^ru|^2=\langle X^ru,XX^{r-1}u\rangle=\langle YX^ru,X^{r-1}u\rangle=r(m-r+1)|X^{r-1}u|^2$ を繰り返して $\prod_{s=1}^rs(m-s+1)=\frac{r!\,m!}{(m-r)!}$ 倍。
+
+(e) $V(m)$ のウェイト $-j$ の空間は、$m\ge j$ かつ $m\equiv j\pmod2$ のときだけ $0$ でなく、$v_r$（$r=\frac{m-j}2$）で張られる。$X^jv_r=v_{r+j}$ で $r+j=\frac{m+j}2\le m$ なので $0$ でなく、ウェイト $j$ の空間を張る。各 $V^{(i)}$ で同型なので $V$ でも同型。
+
+(f) $V^{(i)}$ のウェイト $\lambda$ の元 $v^{(i)}_r$（$2r-m_i=\lambda$）は $X^rv^{(i)}_0$、$v^{(i)}_0\in\Prim_{\lambda-2r}$ で、$0\le r\le m_i=2r-\lambda$ から $r\ge\max(0,\lambda)$。よって $V_\lambda=\sum_{r\ge\max(0,\lambda)}X^r\Prim_{\lambda-2r}$。$X^r\Prim_{\lambda-2r}$ は $m_i=2r-\lambda$ の $V^{(i)}$ の和に含まれ、$r$ が違えば違う $V^{(i)}$ たちに入るので、和は直交直和である。後半：$V_{-m}$ の元の $V^{(i)}$ 成分は $v^{(i)}_r$（$r=\frac{m_i-m}2$）の倍数で、$X^{m+1}v^{(i)}_r=v^{(i)}_{r+m+1}$ は $r+m+1\le m_i$、すなわち $m_i\ge m+2$ のとき $0$ でない。よって $\Ker X^{m+1}\cap V_{-m}$ は $m_i=m$ の成分、すなわち $\Prim_{-m}$ である。
+
+(g) $\mathfrak{sl}_2$ の表現の同型は $X,Y$ と可換なので $e^X$、$e^{-Y}$、したがって $w$ とも可換である。(d) の証明のとおり $u$ は $v^{(i)}_0$ の一次結合なので、$V(m)$ で $wv_r=(-1)^r\frac{r!}{(m-r)!}v_{m-r}$ を示せばよい。そのため $V(m)$ を $x,y$ の $m$ 次斉次多項式の空間 $\cP_m$ に
+\[
+X=x\partial_y,\qquad Y=y\partial_x,\qquad H=x\partial_x-y\partial_y,\qquad v_r\mapsto\frac{m!}{(m-r)!}x^ry^{m-r}
+\]
+で実現する。実際 $H(x^ry^{m-r})=(2r-m)x^ry^{m-r}$、$X\frac{m!}{(m-r)!}x^ry^{m-r}=\frac{m!}{(m-r-1)!}x^{r+1}y^{m-r-1}$、$Y\frac{m!}{(m-r)!}x^ry^{m-r}=\frac{m!\,r}{(m-r)!}x^{r-1}y^{m-r+1}=r(m-r+1)\frac{m!}{(m-r+1)!}x^{r-1}y^{m-r+1}$ で \eqref{A:eq:Vm} と一致する。$x$ と $\partial_y$ は可換なので $X^k=x^k\partial_y^k$、Taylor の公式（多項式なので有限和）により $(e^{tX}f)(x,y)=\sum_k\frac{(tx)^k}{k!}\partial_y^kf=f(x,y+tx)$、同様に $(e^{tY}f)(x,y)=f(x+ty,y)$。よって
+\[
+f\ \xmapsto{e^X}\ f(x,y+x)\ \xmapsto{e^{-Y}}\ f(x-y,(y+x)-y)=f(x-y,x)\ \xmapsto{e^X}\ f\bigl(x-(y+x),x\bigr)=f(-y,x),
+\]
+すなわち $(wf)(x,y)=f(-y,x)$。$f=\frac{m!}{(m-r)!}x^ry^{m-r}$ なら $wf=(-1)^r\frac{m!}{(m-r)!}x^{m-r}y^r=(-1)^r\frac{r!}{(m-r)!}\cdot\frac{m!}{r!}x^{m-r}y^r$ で、最後の因子は $v_{m-r}$ の像である。$w$ は可逆（指数の積）で、ウェイト $2r-m$ の $v_r$ をウェイト $m-2r$ の $v_{m-r}$ の $0$ でない倍に写すので、$V_\lambda$ を $V_{-\lambda}$ に同型に写す。
+\end{proof}
+
+随伴をもたない表現でも (b) は成り立つ（Weyl の完全可約性定理）\tC。この巻で使う表現（各点の外積代数と、§\ref{C:sec5} の調和形式の空間）はどれも随伴をもつので、(b) の形で十分である。
+\src{Humphreys『Introduction to Lie Algebras and Representation Theory』§6・§7\tQ。}
+
+check\_A.py では、$m\le7$ の $\cP_m$ で \eqref{A:eq:Vm}、$(wf)(x,y)=f(-y,x)$、(g) の係数を確かめた。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=0.62cm,
+  dot/.style={circle,fill=blue!60!black,inner sep=1.4pt},
+  arr/.style={-{Stealth[length=1.6mm]},blue!50!black}]
+\foreach \k in {0,...,6} {\node[font=\footnotesize] at (\k,-0.9) {$\Lambda^{\k}$};
+  \pgfmathtruncatemacro{\w}{\k-3}\node[font=\scriptsize,gray] at (\k,-1.6) {$H=\w$};}
+\draw[gray!60] (-0.5,-0.4)--(6.5,-0.4);
+% P^0 : string 0,2,4,6
+\foreach \k in {0,2,4,6} \node[dot] (a\k) at (\k,0.4) {};
+\draw[arr] (a0)--(a2); \draw[arr] (a2)--(a4); \draw[arr] (a4)--(a6);
+\node[font=\scriptsize,anchor=east] at (-0.15,0.4) {$\Prim^0$ ($1$)};
+% P^1 : 1,3,5
+\foreach \k in {1,3,5} \node[dot] (b\k) at (\k,1.5) {};
+\draw[arr] (b1)--(b3); \draw[arr] (b3)--(b5);
+\node[font=\scriptsize,anchor=east] at (0.85,1.5) {$\Prim^1$ ($6$)};
+% P^2 : 2,4
+\foreach \k in {2,4} \node[dot] (c\k) at (\k,2.6) {};
+\draw[arr] (c2)--(c4);
+\node[font=\scriptsize,anchor=east] at (1.85,2.6) {$\Prim^2$ ($14$)};
+% P^3 : 3
+\node[dot] at (3,3.7) {};
+\node[font=\scriptsize,anchor=east] at (2.85,3.7) {$\Prim^3$ ($14$)};
+\node[font=\scriptsize,blue!50!black] at (5.6,3.4) {右向きの矢印は $\Lef$};
+\end{tikzpicture}
+\caption{$n=3$ の各点の Lefschetz 分解。各段は $\Prim^k$ の元 $\alpha$ から始まる列 $\alpha,\Lef\alpha,\dots,\Lef^{3-k}\alpha$（$V(3-k)$ の基底、ウェイト $k-3,\dots,3-k$）で、括弧は $\dim\Prim^k$。各列の点の数を縦に足すと $\dim\Lambda^k=\binom6k$ になる：$1,6,15,20,15,6,1$。}
+\label{A:fig:lef}
+\end{figure}

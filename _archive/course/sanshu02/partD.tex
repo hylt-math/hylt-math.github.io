@@ -1,0 +1,227 @@
+%==================================================
+% 三種の神器 第2巻　§7（担当 D）：爆発と Kodaira の埋め込み定理
+%==================================================
+\providecommand{\Bl}{\mathrm{Bl}}
+\providecommand{\tK}{\mbox{\textcolor{red!55!black}{\textbf{【予想】}}}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{爆発と Kodaira の埋め込み定理}\label{D:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 直線束 $L$ の切断が点を分け、接ベクトルを分けるなら、写像 ${\varphi_L:X\to\CP^N}$ は埋め込みである（補題~\ref{D:lem:crit}）。分けることは「切断の制限写像が全射」という言葉で言える。
+\item 点 $x$ の爆発 ${\pi:\Bl_xX\to X}$ は、$x$ を $x$ を通る方向の全体 $E\cong\CP^{n-1}$ で置き換える操作である。$K_{\Bl_xX}=\pi^*K_X\otimes\cO((n-1)E)$、$\cO(E)|_E=\cO(-1)$、$x$ で $k$ 位消える切断 $=$ $\pi^*L\otimes\cO(-kE)$ の切断（命題~\ref{D:prop:blowup}）。
+\item 「$x,y$ で値を指定できる」「$x$ で 1 階の Taylor 係数を指定できる」は、爆発の上の $H^1(\pi^*L^m\otimes\cO(-E_x-E_y))=0$、$H^1(\pi^*L^m\otimes\cO(-2E_x))=0$ から出る。これを爆発の上の Kodaira の消滅定理（系~\ref{C:cor:kodaira}）で示す。そのための正の計量は、$\log|z-x|^2$ を切り落とした重みで作る（補題~\ref{D:lem:pos}）。切り落としの半径を点によらず固定するのが、$m$ を一様にとる鍵である。
+\item 結論：正の直線束をもつコンパクト複素多様体は射影的（定理~\ref{D:thm:embed}）。有理 Kähler 類をもつ Kähler 多様体（Hodge 多様体）と、すべての曲線は射影的（系~\ref{D:cor:hodge}）。複素トーラス $\C^n/\Lambda$ が射影的であることは Riemann の条件と同値（定理~\ref{D:thm:abelian}）。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}\leavevmode\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 基礎1：定理 5.5（de Rham コホモロジーのホモトピー不変性）、定理 5.16（$\int:H^n_{\dR}(N)\cong\R$）、§8.4 の終わり（可縮な底の上の束は自明）、定理 7.19（ファイバー計量の存在）。
+\item 基礎2：命題 1.13（正の $(1,1)$ 形式）、命題 2.3（正則な逆関数定理）、系 2.5（冪級数展開）、系 2.12（Hartogs の現象）、例 3.5（$\CP^n$ の座標）、例 3.6（複素トーラス）、定理 3.13（コンパクト上の正則関数は定数）、例 5.6・定理 5.18（$\cO(k)$ とその切断）、命題 5.21（テータ関数）、定義 5.22（$\cO(D)$）、例 6.1、式 (11)・(12)、命題 6.5（Chern 接続と構成）、例 6.6、例 6.8、定義 6.9（$\omega_{\mathrm{FS}}$）、定義 6.12、系 6.15、例 7.3、例 7.5。
+\item 基礎3：定理 4.1（長完全列）、定理 6.2（$c_1$ の de Rham 類）、命題 6.16（曲線の次数と $\int c_1$）。
+\item 三種の神器1：定義 5.22（直線束の次数）、系 5.12（Riemann--Roch）、系 5.13（$\deg K=2g-2$）、定理 7.3・注意 7.5（曲線の射影埋め込み）。
+\end{itemize}
+この巻の §\ref{B:sec4}・§\ref{C:sec6} からは、$\dd\dbar$ 補題（補題~\ref{B:lem:ddbar}）、Lefschetz の $(1,1)$ 定理（定理~\ref{B:thm:lef11}）、Kodaira の消滅定理（系~\ref{C:cor:kodaira}）を使う。正確に使う形は、その場所で書き写す。
+
+\paragraph{この節の約束。}$X$ は $n$ 次元のコンパクト連結複素多様体（$n\ge1$）。正則直線束 $L$ の $m$ 乗 $L^{\otimes m}$ を $L^m$ と書く。正則直線束 $L$ の Hermite 計量 $h$ の第 1 Chern 形式は基礎2 の式 (11)・(12) の
+\begin{equation}\label{D:eq:c1}
+c_1(L,h)=\frac{i}{2\pi}F=-\frac{i}{2\pi}\dd\dbar\log h(e,e)\quad(e\ \text{は局所正則枠}),\qquad
+c_1(L,h)=-\frac{i}{2\pi}\dd\dbar\log|s|_h^2\quad(s\ne0\ \text{の点で})
+\end{equation}
+で、$L$ が\emph{正}とは $c_1(L,h)>0$ となる $h$ があること（基礎2 定義 6.12）。実 $(1,1)$ 形式の不等式 $\alpha\ge\beta$ は「$\alpha-\beta$ が半正（すべての $v$ で $(\alpha-\beta)(v,Jv)\ge0$）」の意味、$\alpha>0$ は正（基礎2 命題 1.13）。重み $h'=h\,e^{-\phi}$（$\phi$ は実関数）に取り替えると、\eqref{D:eq:c1} から
+\begin{equation}\label{D:eq:weight}
+c_1(L,he^{-\phi})=c_1(L,h)+\frac{i}{2\pi}\dd\dbar\phi
+\end{equation}
+（基礎2 例 6.6）。$X$ が\emph{射影的}とは、ある $N$ について ${X\to\CP^N}$ という埋め込み（正則な単射はめ込みで、像の上への同相）があること。このとき像は $\CP^N$ の閉複素部分多様体である（補題~\ref{D:lem:crit}(d)）。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{線形系の写像と、点・接ベクトルの分離}\label{D:ss:linsys}
+%--------------------------------------------------
+\paragraph{例から。}$X=\CP^n$、$L=\cO(1)$ とする。$H^0(\CP^n,\cO(1))$ は 1 次式 $a_0z_0+\dots+a_nz_n$ の空間（基礎2 定理 5.18）で、基底 $z_0,\dots,z_n$ による写像 $[z]\mapsto[z_0:\dots:z_n]$ は恒等写像である。2 点 $[a]\ne[b]$ に対し、$[a]$ で $0$、$[b]$ で $0$ でない 1 次式はいつもある（$a,b$ は一次独立なので）。$[a]$ で消える 1 次式の $[a]$ での微分は、$[a]$ の座標近傍で任意の 1 次の項をとれる。この二つの性質（点を分ける、接ベクトルを分ける）が、一般の $L$ で写像が埋め込みになる条件である。
+
+\begin{defn}[線形系の写像、消える次数]\label{D:def:phi}
+$L$ を $X$ 上の正則直線束、$V:=H^0(X,L)$（有限次元：基礎4 系 6.8）、$N+1:=\dim V\ge1$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 切断 $s$ が点 $x$ で \emph{$k$ 位以上消える}とは、$x$ の近くの局所正則枠 $e$ と、$x$ を中心とする正則座標 $z$ で $s=fe$ と書いたとき、$f$ の $k$ 階未満の偏微分 $\partial^\beta f(x)$（$|\beta|<k$）がすべて $0$ であること。枠を $e'=ge$（$g$ は 0 にならない正則関数）に替えると $f'=f/g$ で、Leibniz 則からこの条件は枠にも座標にもよらない。$V(-kx):=\{s\in V:\ s\ \text{は}\ x\ \text{で}\ k\ \text{位以上消える}\}$ とおく（$V(-0x)=V$）。
+\item $V(-x)\ne V$ のとき、すなわち $x$ で消えない切断があるとき、$x$ は\emph{基点ではない}という。基点がないとき、$x\in X$ に $V$ の超平面 $V(-x)$ を対応させる写像を ${\varphi_L:X\to\mathbb P(V^*)}$ と書く。基底 $s_0,\dots,s_N$ と局所枠 $e$（$s_j=f_je$）をとれば
+\[
+\varphi_L(x)=[f_0(x):\dots:f_N(x)]\in\CP^N
+\]
+で、枠の取り替えは各 $f_j$ を同じ関数で割るだけなので右辺は枠によらず、$\varphi_L$ は正則である（三種の神器1 定義 7.1 と同じ）。基底を替えると $\varphi_L$ は $\mathrm{PGL}(N+1,\C)$ の元との合成だけ変わる。
+\item $s\in V(-x)$ について、$s=fe$ のとき $\dd s(x):=e(x)\otimes\dd f(x)\in L_x\otimes T^{*1,0}_xX$ とおく（$f$ は正則なので $\dd f(x)=\partial f(x)$）。$f(x)=0$ なので $f=gf'$ から $\dd f(x)=g(x)\dd f'(x)$ となり、これは枠によらない。
+\end{enumerate}
+\end{defn}
+
+\begin{lem}[埋め込みの判定]\label{D:lem:crit}
+\tP\ $V=H^0(X,L)$ について次を仮定する。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item（点を分ける）相異なる任意の 2 点 $x,y$ で、制限写像 ${V\to L_x\oplus L_y}$、$s\mapsto(s(x),s(y))$ は全射。
+\item（接ベクトルを分ける）任意の点 $x$ で、${\dd(\cdot)(x):V(-x)\to L_x\otimes T^{*1,0}_xX}$ は全射。
+\end{enumerate}
+このとき次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $L$ は基点をもたず（$n\ge1$ なので $X$ は 2 点以上を含む）、$\varphi_L$ は単射。
+\item $\dim V/V(-2x)=n+1$（「$x$ での 1 次の Taylor 展開を自由に指定できる」）で、$\varphi_L$ は $x$ ではめ込み（$\dd\varphi_L$ が単射）。
+\item $\varphi_L$ は埋め込みで、像 $\varphi_L(X)$ は $\CP^N$ の $n$ 次元の閉複素部分多様体、${\varphi_L:X\to\varphi_L(X)}$ は双正則。
+\item 一般に、コンパクト複素多様体からの正則な単射はめ込み ${f:X\to\CP^N}$ は埋め込みで、(c) の結論が成り立つ。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) (i) で $(s(x),s(y))=(1\cdot e(x),0)$ となる $s$ がある（$e(x)\ne0$ は $L_x$ の元）ので $x$ は基点でない。$\varphi_L(x)=\varphi_L(y)$ なら超平面 $V(-x)$ と $V(-y)$ が一致するが、上の $s$ は $V(-y)$ に入り $V(-x)$ に入らない。よって $x\ne y$ なら $\varphi_L(x)\ne\varphi_L(y)$。
+
+(b) $x$ を中心とする座標 $z$ と枠 $e$ をとる。$s=fe\mapsto(f(x),\partial_1f(x),\dots,\partial_nf(x))$ は ${V\to\C^{n+1}}$ の線形写像で、核は $V(-2x)$。(a) から $f_0(x)=1$ となる $s_0$ があり、(ii) から $f_j(x)=0$、$\partial_kf_j(x)=\delta_{jk}$ となる $s_j\in V(-x)$（$j=1,\dots,n$）がある。これらの像は $\C^{n+1}$ の基底をなすので、写像は全射で $\dim V/V(-2x)=n+1$。さらに $s_0,\dots,s_n$ は一次独立なので、$V(-2x)$ の基底 $s_{n+1},\dots,s_N$ を付け加えて $V$ の基底にできる。この基底で $\varphi_L$ を書くと、$x$ の近くで $f_0\ne0$ なので $\CP^N$ のアフィン座標 $w_j=f_j/f_0$ が使え、
+\[
+\dd w_j(x)=\frac{\dd f_j(x)f_0(x)-f_j(x)\dd f_0(x)}{f_0(x)^2}=\dd z^j\quad(1\le j\le n).
+\]
+よって $(w_1,\dots,w_n)\circ\varphi_L$ の微分は $x$ で可逆、とくに $\dd\varphi_L(x)$ は単射。基底の取り替えは $\CP^N$ の双正則写像との合成なので、はめ込みであることは基底によらない。
+
+(d) $X$ はコンパクト、$\CP^N$ は Hausdorff なので、連続な単射 $f$ は閉写像で、$X\to f(X)$ は同相、$f(X)$ は閉集合。点 $x$ の像 $f(x)$ の座標近傍で $f=(f^1,\dots,f^N)$ と書くと、$\dd f(x)$ は単射なので、座標の番号を並べ替えて $\bigl(\partial_kf^j(x)\bigr)_{j,k\le n}$ が可逆としてよい。正則な逆関数定理（基礎2 命題 2.3）により、$x$ の近傍 $U$ 上で $F:=(f^1,\dots,f^n)$ は双正則で、$f(U)=\{(w',w''):w'\in F(U),\ w''=G(w')\}$、$G:=(f^{n+1},\dots,f^N)\circ F^{-1}$ は正則関数のグラフ、すなわち $n$ 次元の複素部分多様体である。$X\to f(X)$ が同相なので $f(U)=f(X)\cap W$ となる開集合 $W$ があり、$f(X)$ は $f(x)$ の近くで $f(U)$ に一致する。よって $f(X)$ は閉複素部分多様体で、${f:X\to f(X)}$ は正則な全単射で局所的に双正則、すなわち双正則。
+
+(c) (a)(b)(d) から。
+\end{proof}
+
+\begin{ex}[$\CP^n$ 上の $\cO(k)$]\label{D:ex:veronese}
+$k\ge1$ なら $\cO(k)$ は (i)(ii) をみたし、$\varphi_{\cO(k)}$ は $k$ 次 Veronese 埋め込み ${\CP^n\to\CP^{\binom{n+k}{n}-1}}$ である（問~\ref{pr:D_veronese}）。したがって $\cO(1)$ と同様、$\cO(k)$ では「十分大きい冪」は要らない。他方、$\cO(k)$（$k\le0$）は切断が定数以下で（基礎2 定理 5.18）、点を分けない。正の直線束 $L$ についても一般には $L$ 自身では足りず（三種の神器1 問 21：種数 1 の曲線上の次数 2 の束は非常に豊富でない）、冪 $L^m$ を考える。
+\end{ex}
+
+\begin{rem}[曲線の場合との対応]\label{D:rem:curve}
+三種の神器1 定理 7.3 は、種数 $g$ の曲線上で $\deg L\ge2g+1$ なら $L$ が非常に豊富であることを、Riemann--Roch の次元の数え上げで示した。そこでの条件「$\ell(D-p-q)=\ell(D)-2$（$p=q$ も許す）」は、(i)（$p\ne q$）と (ii)（$p=q$）をまとめたものである。高次元では次元の公式がないので、(i)(ii) の全射性を、ある $H^1$ が消えることから示す。曲線ではその $H^1$ は $H^1(X,L\otimes\cO(-p-q))$ で、$\deg>2g-2$ なら Serre 双対で消える（三種の神器1 注意 7.5）。高次元では点 $p$ は余次元 $n$ なので「$p$ で消える切断」は直線束の切断として書けない。これを直線束に直すのが次の爆発である。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{1 点の爆発}\label{D:ss:blowup}
+%--------------------------------------------------
+\paragraph{例から：$\C^2$ の原点の爆発。}$\C^2$ の原点を通る直線は $\ell_a=\{z_2=az_1\}$（$a\in\C$）と $\ell_\infty=\{z_1=0\}$ で、どの 2 本も原点だけで交わる。各点 $z\ne0$ に、それを通る直線 $[z]=[z_1:z_2]\in\CP^1$ を対応させ、原点ではすべての直線を並べておく：
+\[
+\Bl_0\C^2:=\{(z,[\ell])\in\C^2\times\CP^1:\ z\in\ell\}=\{z_1\ell_2=z_2\ell_1\}.
+\]
+${\pi(z,[\ell])=z}$ は $z\ne0$ の上では 1 対 1（$[\ell]=[z]$ と決まる）で、$\pi^{-1}(0)=\{0\}\times\CP^1$。直線 $\ell_a$ の $0$ 以外の部分の逆像の閉包は $\{(t,at),[1:a]\}$ で、$\pi^{-1}(0)$ と点 $[1:a]$ で交わる。つまり、原点で交わっていた直線たちが、傾き $a$ ごとに別々の点を通るように引き離される（図~\ref{D:fig:blowup}）。座標 $(u_1,u_2)\mapsto(z,[\ell])=((u_1,u_1u_2),[1:u_2])$ で $\{\ell_1\ne0\}$ の部分は $\C^2$ と同じで、$\pi(u)=(u_1,u_1u_2)$、$\pi^{-1}(0)=\{u_1=0\}$ は滑らかな曲線である。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth]
+% 左：爆発
+\begin{scope}
+\draw[very thick,red!70!black] (0,-1.7) -- (0,1.7) node[above] {\small $E\cong\CP^1$};
+\foreach \y/\c in {-1.2/blue!60!black,-0.4/green!45!black,0.4/orange!80!black,1.2/violet!70!black}{
+  \draw[thick,\c] (-2.2,\y-0.25) .. controls (-0.8,\y-0.05) .. (0,\y) .. controls (0.8,\y+0.05) .. (2.2,\y+0.25);
+  \fill[\c] (0,\y) circle (1.6pt);
+}
+\node at (0,-2.3) {\small $\Bl_0\C^2$};
+\node[right] at (2.25,1.45) {\small $\tilde\ell_a$};
+\end{scope}
+\draw[->,thick] (2.9,0) -- node[above] {\small $\pi$} (4.2,0);
+% 右：C^2
+\begin{scope}[xshift=6.6cm]
+\foreach \a/\c in {-0.6/blue!60!black,-0.2/green!45!black,0.2/orange!80!black,0.6/violet!70!black}{
+  \draw[thick,\c] (-2.0,-2.0*\a*2) -- (2.0,2.0*\a*2);
+}
+\fill (0,0) circle (2pt) node[below right] {\small $0$};
+\node at (0,-2.3) {\small $\C^2$};
+\node[right] at (2.05,1.6) {\small $\ell_a$};
+\end{scope}
+\end{tikzpicture}
+\caption{$\C^2$ の原点の爆発（実の図）。原点を通る直線 $\ell_a$ は、爆発では例外曲線 $E=\pi^{-1}(0)\cong\CP^1$ の点 $[1:a]$ を通る別々の曲線 $\tilde\ell_a$ になる。$E$ は「原点での方向の全体」である。}\label{D:fig:blowup}
+\end{figure}
+
+\begin{defn}[1 点の爆発]\label{D:def:blowup}
+(a)（局所模型）$B\subset\C^n$ を原点を含む開集合とし、
+\[
+\tilde B:=\{(z,[\ell])\in B\times\CP^{n-1}:\ z_j\ell_k=z_k\ell_j\ (1\le j,k\le n)\}
+\]
+（$z$ が直線 $\ell$ の上にある）、${\pi:\tilde B\to B}$ を $\pi(z,[\ell])=z$ とする。$\CP^{n-1}$ の同次座標を $[\ell_1:\dots:\ell_n]$ と書く。$W_i:=\tilde B\cap\{\ell_i\ne0\}$ の上の座標 $u=(u_1,\dots,u_n)$ を
+\[
+u_i=z_i,\qquad u_k=\ell_k/\ell_i\ (k\ne i);\qquad\text{逆に}\quad z=u_i\,\tilde u,\quad [\ell]=[\tilde u],\quad \tilde u:=(u_1,\dots,\underset{i}{1},\dots,u_n)
+\]
+で定める。$E:=\pi^{-1}(0)=\{0\}\times\CP^{n-1}$ を\emph{例外因子}という。
+
+(b)（大域）$X$ の点 $x$ と、$x$ を中心とする座標 ${\phi:U\to\C^n}$（$\phi(x)=0$）、$\phi(U)$ に含まれる原点中心の開球 $B$ をとる。$U_B:=\phi^{-1}(B)$ とし、$X\setminus\{x\}$ と $\tilde B$ を、$\tilde B\setminus E\ni q$ と $\phi^{-1}(\pi(q))\in U_B\setminus\{x\}$ を同一視して貼り合わせたものを $\Bl_xX$ と書き、$X$ の $x$ での\emph{爆発}という。${\pi:\Bl_xX\to X}$ を $X\setminus\{x\}$ の上では恒等写像、$\tilde B$ の上では $\phi^{-1}\circ\pi$ と定める。$E=\pi^{-1}(x)$ を例外因子という。
+
+(c)（有限個の点）相異なる点 $x_1,\dots,x_r$ では、互いに交わらない座標球 $U_{B_1},\dots,U_{B_r}$ をとって同じことを同時に行い、$\Bl_{x_1,\dots,x_r}X$、$E=E_1+\dots+E_r$（$E_j=\pi^{-1}(x_j)$、互いに交わらない）と書く。
+\end{defn}
+
+\begin{lem}[爆発は複素多様体]\label{D:lem:blowupmfd}
+\tP\ (a) $\tilde B$ は $B\times\CP^{n-1}$ の $n$ 次元の閉複素部分多様体で、$W_i$ 上の $u$ はその座標、$\pi$ は正則で、$W_i$ では $\pi(u)=u_i\tilde u$。$E$ は滑らかな超曲面で $E\cap W_i=\{u_i=0\}$。${\pi:\tilde B\setminus E\to B\setminus\{0\}}$ は双正則で、逆写像は $z\mapsto(z,[z])$。
+
+(b) $\Bl_xX$ はコンパクトな $n$ 次元複素多様体で、${\pi:\Bl_xX\to X}$ は全射な正則写像、${\Bl_xX\setminus E\to X\setminus\{x\}}$ は双正則である。$n=1$ では $\pi$ は双正則（$\CP^0$ は 1 点）で、$E$ は 1 点 $x$ である。
+
+(c) 爆発は座標のとり方によらない：別の座標 $\phi'$、球 $B'$ で作ったものを $\Bl'_xX$ とすると、$X\setminus\{x\}$ の上で恒等写像となる双正則写像 ${\Bl_xX\to\Bl'_xX}$ がある。それは $E$ の上で $[\ell]\mapsto[A\ell]$（$A$ は $\phi'\circ\phi^{-1}$ の原点での Jacobi 行列）で、$E$ は $T^{1,0}_xX$ の直線全体 $\mathbb P(T^{1,0}_xX)$ と自然に同一視される。
+\end{lem}
+\begin{proof}
+(a) $B\times\{\ell_i\ne0\}$ では $\CP^{n-1}$ のアフィン座標 $\tilde u_k=\ell_k/\ell_i$（$k\ne i$）を使うと、定義式は $z_k=z_i\tilde u_k$（$k\ne i$）と同値（他の式 $z_j\ell_k=z_k\ell_j$ は $\ell_i$ で割れば $z_j\tilde u_k=z_k\tilde u_j$ で、$z_j=z_i\tilde u_j$、$z_k=z_i\tilde u_k$ から従う）。これは $(z_i,\tilde u)\in\C\times\C^{n-1}$ の正則写像 $z_k=z_i\tilde u_k$ のグラフなので、$\tilde B\cap(B\times\{\ell_i\ne0\})$ は $n$ 次元の閉複素部分多様体で、$(z_i,\tilde u)=u$ が座標。$\{\ell_i\ne0\}$（$i=1,\dots,n$）は $\CP^{n-1}$ を覆う。$\pi(u)=u_i\tilde u$ は多項式。$E\cap W_i=\{u_i\tilde u=0\}=\{u_i=0\}$（$\tilde u$ の第 $i$ 成分は 1）。$z\ne0$ なら $z\in\ell$ は $[\ell]=[z]$ と同値なので $\pi$ は $\tilde B\setminus E$ 上で単射で、逆 $z\mapsto(z,[z])$ は正則（$z_i\ne0$ で $[z]$ のアフィン座標は $z_k/z_i$）。
+
+(b) 貼り合わせは双正則写像 ${\phi^{-1}\circ\pi:\tilde B\setminus E\to U_B\setminus\{x\}}$ によるので、二つの座標近傍系は正則に両立し、$\pi$ は正則である。\emph{Hausdorff 性。}$X\setminus\{x\}$ の 2 点、$\tilde B$ の 2 点はそれぞれの中で分けられる。$q\in E$ と $p\in X\setminus U_B$ を分ければよい。$B$ の半径を $\rho$ とし、$K:=\phi^{-1}(\{|z|\le\rho/2\})$ は $X$ のコンパクト集合（閉球の連続像）なので閉集合。$q$ の近傍 $\pi^{-1}(\{|z|<\rho/2\})\subset\tilde B$ と $p$ の近傍 $X\setminus K$ は交わらない。第 2 可算性は二つの開集合の和であることから。\emph{コンパクト性。}$\Bl_xX=(X\setminus\phi^{-1}(\{|z|<\rho/2\}))\cup\pi^{-1}(\{|z|\le\rho/2\})$ で、前者は $X$ の閉集合（コンパクト）と同相、後者は $\{|z|\le\rho/2\}\times\CP^{n-1}$ の閉集合でコンパクト。
+
+(c) $F:=\phi'\circ\phi^{-1}$ は原点の近傍で双正則で $F(0)=0$。各成分について $F_k(z)=\int_0^1\frac{\dd}{\dd t}F_k(tz)\,\dd t=\sum_jz_j\int_0^1\partial_jF_k(tz)\,\dd t$ なので、$F(z)=A(z)z$、$A(z)$ は正則な行列値関数で $A(0)=\dd F(0)$（可逆）。原点の近傍で $A(z)$ は可逆なので、
+\[
+\tilde F(z,[\ell]):=(F(z),[A(z)\ell])
+\]
+は $\tilde B$ の $E$ の近傍で定義された正則写像で、$z=\lambda\ell$ なら $F(z)=\lambda A(z)\ell\in A(z)\ell$ だから値は $\tilde B'$ に入る。$E$ の外では $\tilde F=\pi'^{-1}\circ F\circ\pi$。逆向きにも同様に $F^{-1}(w)=A'(w)w$ から $\tilde F'$ を作ると、$\tilde F'\circ\tilde F$ は $E$ の外で恒等写像、$E$ は内点をもたないので連続性から至るところ恒等写像。よって $\tilde F$ は双正則で、$X\setminus\{x\}$ の上の恒等写像と貼り合わさる。$E$ の上では $[\ell]\mapsto[A(0)\ell]=[\dd F(0)\ell]$ で、これは座標の取り替えによる $T^{1,0}_xX$ の基底の取り替えそのものである。
+\end{proof}
+以後、点 $x$ を中心とする座標 $z$ をとったら、$E\cong\CP^{n-1}$ の点 $[\ell]$ を $T^{1,0}_xX$ の直線 $\C\sum_j\ell_j\partial_j$ と見る。
+
+\begin{ex}[$\CP^2$ の 1 点の爆発]\label{D:ex:blp2}
+$p=[1:0:0]\in\CP^2$ を中心とする座標 $(z_1/z_0,z_2/z_0)$ で作ると、$\Bl_p\CP^2=\{([z],[\ell])\in\CP^2\times\CP^1:z_1\ell_2=z_2\ell_1\}$（$z_0\ne0$ の部分が定義~\ref{D:def:blowup} の $\tilde B$ で、$z_0=0$ の部分は $\CP^2\setminus\{p\}$ のまま）。第 2 射影 ${\Bl_p\CP^2\to\CP^1}$ は「$p$ を通る直線」を対応させる写像で、そのファイバーは $p$ を通る直線（の固有変換）$\cong\CP^1$ である（問~\ref{pr:D_blp2}）。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{例外因子の直線束、標準束、切断}\label{D:ss:blowupprop}
+%--------------------------------------------------
+$\tilde X:=\Bl_xX$、${\pi:\tilde X\to X}$ とし、$x$ を中心とする座標 $z$ と定義~\ref{D:def:blowup} の座標 $W_i$、$u$ を使う。$E$ は滑らかな超曲面なので、基礎2 定義 5.22 により直線束 $\cO(E)$ と、$E$ でちょうど 1 位で消える正則切断 $s_E$ がある：局所定義関数として $W_i$ では $u_i$、$\tilde X\setminus E$ では $1$ をとり、枠 $e_\alpha$ を $e_\beta=e_\alpha g_{\alpha\beta}$、$g_{\alpha\beta}=f_\alpha/f_\beta$ で貼り合わせ、$s_E=e_\alpha f_\alpha$（$W_i$ で $s_E=e_iu_i$）。$\cO(kE):=\cO(E)^k$、$\cO(-kE)$ はその双対。
+
+\begin{prop}[爆発の基本性質]\label{D:prop:blowup}
+\tP\ (a) $\pi^{-1}(U_B)=\tilde B$ の上で $\cO(E)\cong\mathrm{pr}_2^*\cO_{\CP^{n-1}}(-1)$ で、$s_E$ はトートロジー切断 $(z,[\ell])\mapsto z\in\ell$ に対応する。とくに $\cO(E)|_E\cong\cO_{\CP^{n-1}}(-1)$、$\cO(-E)|_E\cong\cO_{\CP^{n-1}}(1)$。
+
+(b) $K_{\tilde X}\cong\pi^*K_X\otimes\cO((n-1)E)$。より詳しく、$\pi^*(\dd z^1\wedge\dots\wedge\dd z^n)=u_i^{n-1}\,\dd u_1\wedge\dots\wedge\dd u_n$（$W_i$ の上）。
+
+(c) $L$ を $X$ 上の正則直線束、$k\ge0$ とする。引き戻し $s\mapsto\pi^*s$ は同型
+\[
+H^0(X,L)(-kx)\ \xrightarrow{\ \cong\ }\ H^0(\tilde X,\pi^*L\otimes\cO(-kE))
+\]
+を与える。ここで左辺は $x$ で $k$ 位以上消える切断の空間（定義~\ref{D:def:phi}(a)）、右辺の元は $\sigma\mapsto\sigma\,s_E^{k}$ により「$E$ に沿って $k$ 位以上消える $\pi^*L$ の切断」と同一視する。$k=0$ では $H^0(X,L)\cong H^0(\tilde X,\pi^*L)$。
+
+(d) $\pi^*L|_E=E\times L_x$ は自明で、$H^0(E,\pi^*L|_E)=L_x$（定数）。また $H^0(E,(\pi^*L\otimes\cO(-E))|_E)\cong L_x\otimes H^0(\CP^{n-1},\cO(1))\cong L_x\otimes T^{*1,0}_xX$ で、$s\in H^0(X,L)(-x)$ に対し、(c) の $\pi^*s\in H^0(\tilde X,\pi^*L\otimes\cO(-E))$ の $E$ への制限は $\dd s(x)$（定義~\ref{D:def:phi}(c)）に対応する。
+
+有限個の点の爆発でも、各 $E_j$ について同じことが成り立つ（$E_j$ の近くだけの主張なので）。
+\end{prop}
+\begin{proof}
+(a) $W_i\cap W_j$ では $f_i/f_j=u^{(i)}_i/u^{(j)}_j=z_i/z_j=\ell_i/\ell_j$（$W_i$ の座標を $u^{(i)}$ と書いた。$u^{(i)}_i=z_i$）。一方 $\CP^{n-1}$ の $\cO(-1)$ は、例 5.6（基礎2）の枠 $e^{(-1)}_i=\ell/\ell_i$ で $e^{(-1)}_j=e^{(-1)}_i\cdot\ell_i/\ell_j$、すなわち貼り合わせ関数 $\ell_i/\ell_j$ をもつ（基礎2 では添字 $0,\dots,n$ だが、ここでは $1,\dots,n$）。$W_i$ たちは $\tilde B$ を覆うので、$e_i\mapsto\mathrm{pr}_2^*e^{(-1)}_i$ は $\tilde B$ の上の同型 $\cO(E)\cong\mathrm{pr}_2^*\cO(-1)$ を与える。$s_E=e_iu_i=e_iz_i$ に対応するのは $z_i\,\ell/\ell_i=z$（$z\in\ell$ で第 $i$ 成分が $z_i$）で、トートロジー切断。$E$ に制限すれば $\cO(E)|_E\cong\cO(-1)$、双対をとって $\cO(-E)|_E\cong\cO(1)$。
+
+(b) $W_i$ で $z_i=u_i$、$z_k=u_iu_k$（$k\ne i$）なので $\dd z^k=u_i\dd u_k+u_k\dd u_i$。$\dd z^1\wedge\dots\wedge\dd z^n$ で $\dd z^i=\dd u_i$ を含む積では、他の因子の $u_k\dd u_i$ の項は $\dd u_i\wedge\dd u_i=0$ で消えるので、$\pi^*(\dd z^1\wedge\dots\wedge\dd z^n)=u_i^{n-1}\dd u_1\wedge\dots\wedge\dd u_n$（順序はそのまま）。したがって、正則な束写像 ${\pi^*:\pi^*K_X\to K_{\tilde X}}$、すなわち $K_{\tilde X}\otimes\pi^*K_X^{-1}$ の正則切断 $J$ は、$W_i$ でちょうど $u_i^{n-1}\times$（0 にならない関数）で、$E$ の外では 0 にならない（$\pi$ は局所双正則）。よって $J/s_E^{n-1}$ は $K_{\tilde X}\otimes\pi^*K_X^{-1}\otimes\cO(-(n-1)E)$ の 0 にならない正則切断で、この束は自明。
+
+(c) \emph{第 1 段：Taylor 展開。}$x$ の近くの枠 $e$ で $s=fe$ とし、$f$ を原点の多重円板 $P$ で冪級数 $f=\sum_\beta c_\beta z^\beta$ に展開する（基礎2 系 2.5）。$|\beta|=d$ の項の和を $P_d(z)$（$d$ 次斉次多項式）と書く。$s\in H^0(X,L)(-kx)$ は $P_d=0$（$d<k$）と同値。このとき、$|\beta|\ge k$ の各単項式 $z^\beta$ を、$\alpha\le\beta$、$|\alpha|=k$ となる $\alpha$ を一つ選んで $z^\alpha z^{\beta-\alpha}$ と分けて集めると、$f=\sum_{|\alpha|=k}z^\alpha g_\alpha(z)$（$g_\alpha$ は $P$ で絶対収束する冪級数、すなわち正則）。$W_i$ では $z^\alpha=u_i^k\tilde u^\alpha$ なので
+\[
+\pi^*f=u_i^k\,h_i,\qquad h_i:=\sum_{|\alpha|=k}\tilde u^\alpha g_\alpha(u_i\tilde u)\ \ \text{（正則）}.
+\]
+よって $\pi^*s$ は $E$ に沿って $k$ 位以上消え、$\sigma:=\pi^*s/s_E^k$ は $\pi^*L\otimes\cO(-kE)$ の正則切断（$W_i$ で $\pi^*e\otimes e_i^{*k}$ の係数が $h_i$）。$\pi$ は全射なので $s\mapsto\pi^*s$ は単射。
+
+\emph{第 2 段：全射性（Hartogs）。}$\sigma\in H^0(\tilde X,\pi^*L\otimes\cO(-kE))$ をとると $\sigma s_E^k\in H^0(\tilde X,\pi^*L)$。$\tilde X\setminus E=X\setminus\{x\}$ の上でこれは $L$ の切断 $s_0$ である。$n\ge2$ なら、$x$ の近くで $s_0=f_0e$ と書くと $f_0$ は穴あき球の上の正則関数で、Hartogs の現象（基礎2 系 2.12）により $x$ まで正則に延びる。こうして $s\in H^0(X,L)$ を得て、$\pi^*s=\sigma s_E^k$ は $E$ の外で成り立つので連続性から $\tilde X$ 全体で成り立つ。$n=1$ では $\pi=\mathrm{id}$ なので $s:=\sigma s_E^k$ でよい。
+
+\emph{第 3 段：$s$ は $x$ で $k$ 位以上消える。}$\pi^*f=u_i^kh_i$ とする。$\tilde u$（第 $i$ 成分 1）を固定すると、$t\mapsto(u_i,\tilde u)=(t,\tilde u)$ は $\pi$ で $t\tilde u$ に写るので $f(t\tilde u)=t^kh_i(t,\tilde u)$。一方 $f(t\tilde u)=\sum_dt^dP_d(\tilde u)$。$t$ の冪を比べて $P_d(\tilde u)=0$（$d<k$）。$P_d$ は斉次多項式で、$\{\tilde u_i=1\}$ で 0 なので斉次性から $\{\tilde u_i\ne0\}$ で 0、連続性から恒等的に 0。よって $s\in H^0(X,L)(-kx)$。
+
+(d) $\pi^*L$ の $q\in E$ でのファイバーは $L_{\pi(q)}=L_x$ なので $\pi^*L|_E=E\times L_x$。$E\cong\CP^{n-1}$ はコンパクト連結なので、その正則切断は定数（基礎2 定理 3.13）。(a) より $(\pi^*L\otimes\cO(-E))|_E\cong L_x\otimes\cO(1)$ で、切断は $L_x\otimes\{$1 次式$\}$（基礎2 定理 5.18。$n=1$ では $\CP^0$ の上の自明束で、1 次元）。具体的に、(a) の同型で $\cO(-E)|_E$ の枠 $e_i^*$ は $\cO(1)$ の枠 $e^{(1)}_i$ に対応し、1 次式 $\Phi(\ell)$ に対応する切断の $e_i^{(1)}$ 成分は $\Phi(\ell)/\ell_i$ である（基礎2 定理 5.18 の同型）。$s=fe$、$f(0)=0$ のとき (c) の第 1 段で $k=1$ とすると $g_j(0)=\partial_jf(0)$ で、$E\cap W_i$（$u_i=0$、$\tilde u=\ell/\ell_i$）では
+\[
+h_i|_E=\sum_j\tilde u_j\,\partial_jf(0)=\frac{1}{\ell_i}\sum_j\ell_j\,\partial_jf(0).
+\]
+よって $\pi^*s|_E$ は $e(x)\otimes\Phi$、$\Phi(\ell)=\sum_j\ell_j\partial_jf(0)=\dd f(0)(\textstyle\sum_j\ell_j\partial_j)$ に対応する。$1$ 次式 $\Phi$ と $T^{1,0}_xX$ の 1 次形式を $\Phi\leftrightarrow\sum_j\Phi(e_j)\dd z^j$ で同一視すれば、これは $\dd s(x)$ である（補題~\ref{D:lem:blowupmfd}(c) により座標によらない）。
+\end{proof}
+
+\begin{ex}[$n=2$：自己交点数 $-1$]\label{D:ex:selfint}
+$n=2$ なら $E\cong\CP^1$ で、$\deg\cO(E)|_E=-1$（基礎3 命題 6.16 の意味で）。これを「$E\cdot E=-1$」と書く。また (b) は $K_{\tilde X}=\pi^*K_X\otimes\cO(E)$ で、$K_{\tilde X}|_E=\cO(-1)$（$\pi^*K_X|_E$ は自明）。$\Bl_p\CP^2$ では $K=\pi^*\cO(-3)\otimes\cO(E)$（基礎2 命題 5.8）。
+\end{ex}
+
+\paragraph{制限の完全列。}$\tilde X$ 上の正則直線束 $N$ について、層の列
+\begin{equation}\label{D:eq:restr}
+0\longrightarrow\cO(N\otimes\cO(-E))\xrightarrow{\ \cdot s_E\ }\cO(N)\xrightarrow{\ |_E\ }\iota_*\cO_E(N|_E)\longrightarrow0
+\end{equation}
+は完全である（$\iota:E\to\tilde X$ は包含、右端は開集合 $W$ に $H^0(W\cap E,N|_E)$ を対応させる層）。実際、局所的に $E=\{u_i=0\}$ で、(i) $s_E$ を掛けるのは単射（$s_E$ は稠密な集合で 0 でない）、(ii) 制限して 0 になる正則関数 $f$ は $f=u_i\int_0^1(\partial_{u_i}f)(\dots,tu_i,\dots)\,\dd t$ と $u_i$ で割り切れる（中央での完全性）、(iii) $E\cap W$ 上の正則関数は $u_i$ によらない関数として近傍に延びる（局所的な全射性）。$H^0(\tilde X,\iota_*\cO_E(N|_E))=H^0(E,N|_E)$ なので、長完全列（基礎3 定理 4.1）から
+\begin{equation}\label{D:eq:restrsurj}
+H^1(\tilde X,N\otimes\cO(-E))=0\ \Longrightarrow\ H^0(\tilde X,N)\to H^0(E,N|_E)\ \text{は全射}.
+\end{equation}
+$E=E_1+\dots+E_r$（互いに交わらない）でも同じで、右端は $\bigoplus_jH^0(E_j,N|_{E_j})$ になる。
