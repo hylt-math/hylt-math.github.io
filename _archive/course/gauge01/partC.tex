@@ -1,0 +1,786 @@
+%==================================================
+% ゲージ理論 第1巻　担当 C：§5 Sobolev 空間と Coulomb ゲージ、§6 Uhlenbeck のゲージ固定と ε 正則性
+%==================================================
+% この担当で加えるマクロ（統合で pre_gauge01.tex へ集約）
+\providecommand{\nrm}[1]{\lVert #1\rVert}% ノルム
+\providecommand{\dplus}{\dd^{+}}% d^+ = (1+\star)d/2
+\providecommand{\mean}{\operatorname{m}}% 球の上の平均 m(f)=|B|^{-1}\int_B f
+\providecommand{\Bb}{\overline{B}}% 閉単位球
+\providecommand{\cX}{\mathcal X}
+\providecommand{\cY}{\mathcal Y}
+\providecommand{\cS}{\mathcal S}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Sobolev 空間と Coulomb ゲージ}\label{C:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 4 次元の解析は Sobolev 空間 $L^p_k$ で行う。中心にあるのは\emph{臨界}の埋め込み $L^2_1\subset L^4$ で、これは拡大 $x\mapsto\lambda x$ で不変なノルムの不等式である。同じく拡大で不変なのが、接続の $\nrm{A}_{L^4}$、$\nrm{\nabla A}_{L^2}$ と曲率の $\nrm{F_A}_{L^2}$ である（命題~\ref{C:prop:confnorm}）。
+\item そのため「曲率の $L^2$ ノルムが小さい」は球の大きさによらない条件で、これが §\ref{C:sec6} の定理の仮定になる。代償として $L^2_1\subset L^4$ はコンパクトでなく、$L^2_2$ の関数は有界とは限らない。
+\item $L^2_2$ のゲージ変換は 4 次元で群をなし、$L^2_1$ の接続に作用する（命題~\ref{C:prop:gaugegp}）。値がコンパクト群 $G$ にあって有界なことが効く。
+\item Coulomb ゲージ $\dd^*A=0$（球では境界で $A(\nu)=0$ も課す）はゲージ軌道への $L^2$ 直交な切片の条件で、その線形化は関数の Neumann 問題である。境界条件つきの 1 形式について、Gaffney の不等式 $\nrm{A}_{L^2_1}\le 2(\nrm{\dd A}+\nrm{\dd^*A})$ を、単位球面の第 2 基本形式の符号を使って完全に証明する（補題~\ref{C:lem:gaffney}）。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}基礎1 からは、形式の内積（§6.2）、Hodge 星の性質（命題 6.5）と $\R^4$ の表（例 6.7）、Cartan の公式（定理 4.14）、$\delta$ の定義（命題 6.8）と $\R^n$ での式 $\delta=-\sum_j\iota_{\partial_j}\partial_j$（例 6.9 の式 (15)）、$\R^4$ の自己双対分解と式 (17) $\alpha\wedge\alpha=(|\alpha^+|^2-|\alpha^-|^2)\vol$（§6.6）、Stokes の定理（定理 4.22）、ゲージ変換則と曲率の変換（命題 8.4、定理 8.13(c)）、ゲージ群（定義 9.12）、行列 Lie 群の約束（§9.1）を使う。基礎4 からは、トーラスの Sobolev 空間 $H^s$ と整数 $k$ での式 (5)（定義 2.3）、Sobolev の埋め込み（定理 2.8）、Rellich の補題（定理 2.11）、閉多様体上の Sobolev 空間（定理 2.14(2)(3)(4)）、閉多様体の Gaffney の不等式（例 4.10）を使う。この巻の約束どおり、基礎1 の $\delta$ を $\dd^*$ と書く。
+
+\paragraph{§\ref{A:sec2}・§\ref{B:sec3} から使うこと。}ゲージ群とその作用（定義~\ref{A:def:gaugegroup}：$u\cdot A=u^{-1}\dd u+u^{-1}Au$、$F_{u\cdot A}=u^{-1}F_Au$）、4 次元の共形不変性（命題~\ref{B:prop:conf}）。例と問題で標準 instanton（定義~\ref{B:def:bpst}）を使う。
+
+\paragraph{記号。}$B_r:=\{x\in\R^4:|x|<r\}$、$B:=B_1$、$\Bb$ はその閉包、$\nu$ は $\partial B$ の外向き単位法ベクトルで、$\partial B$ の上では Euler ベクトル場 $E:=\sum_ix_i\partial_i$ に等しい。$G\subset\U(n)$ は閉部分群（主に $\SU(2)$）、$\g\subset\mathfrak u(n)$ はその Lie 環で、内積は規約どおり $\langle a,b\rangle=-\tr(ab)$。$\mathfrak u(n)$ の上でこれは $\tr(ab^*)$ に等しいので、$M_n(\C)$ の Frobenius ノルム $|X|=\tr(XX^*)^{1/2}$ をそのまま使い、$|XY|\le|X||Y|$、$|[X,Y]|\le2|X||Y|$、ユニタリ行列 $u$ について $|uX|=|Xu|=|X|$ を断りなく使う。$\g$ 値の 1 形式 $a=\sum_ia_i\,\dd x_i$ について $|a|^2=\sum_i|a_i|^2$、$|\nabla a|^2=\sum_{i,j}|\partial_ia_j|^2$、2 形式は $|\dd x_i\wedge\dd x_j|=1$（基礎1 §6.2）。$\g$ 値の 1 形式 $a,b$ の $a\wedge b=\sum_{i<j}(a_ib_j-a_jb_i)\dd x_i\wedge\dd x_j$ について
+\begin{equation}\label{C:eq:wedge}
+|a\wedge b|\le\sqrt2\,|a||b| ,
+\end{equation}
+（$|a_ib_j-a_jb_i|^2\le2|a_i|^2|b_j|^2+2|a_j|^2|b_i|^2$ を $i<j$ について足す）。$B$ の上の関数 $f$ の平均を $\mean(f):=|B|^{-1}\int_Bf$ と書く（$|B|=\pi^2/2$）。$C^\infty(\Bb)$ は、$B$ の上で滑らかで、すべての偏導関数が $\Bb$ まで連続に延びる関数の全体（境界まで滑らかな関数）とする。$\Bb$ を含む開集合の上で滑らかな関数の制限はこれに入る。$C^k(\Bb)$ も同様で、$\nrm{f}_{C^k(\Bb)}:=\max_{j\le k}\sup_B|\nabla^jf|$。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{Sobolev 空間 $L^p_k$}\label{C:ss:sobolev}
+%--------------------------------------------------
+\begin{defn}[Sobolev 空間]\label{C:def:sobolev}
+$1\le p<\infty$、$k\ge0$ を整数、$V$ を有限次元の内積空間とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Omega\subset\R^4$ を有界な開集合で境界が滑らか（この巻では球 $B_r$ だけを使う）とし、$f\in C^\infty(\overline\Omega;V)$ について
+\[
+\nrm{f}_{L^p_k(\Omega)}:=\Bigl(\sum_{j=0}^k\nrm{\nabla^jf}_{L^p(\Omega)}^p\Bigr)^{1/p},\qquad |\nabla^jf|^2:=\sum_{i_1,\dots,i_j}|\partial_{i_1}\cdots\partial_{i_j}f|^2
+\]
+とおき、この完備化を $L^p_k(\Omega;V)$ と書く。$\R^4$ のコンパクト台の滑らかな関数 $C^\infty_c(\R^4;V)$ の同じノルムでの完備化も考える。
+\item $X$ を閉 Riemann 多様体、$E\to X$ を計量と計量接続 $\nabla$ をもつベクトル束とし、$\Gamma(E)$ に同じ式（$\nabla^j$ は Levi-Civita 接続と $\nabla$ で作る）のノルムを入れて完備化したものを $L^p_k(X;E)$ と書く。
+\end{enumerate}
+$L^p_0=L^p$ である。微分形式や $\g$ 値の形式のときは成分ごとに考える。$L^2_k$ はノルム $\nrm{f}_{L^2_k}^2=\sum_{j\le k}\nrm{\nabla^jf}^2_{L^2}$ から内積が入り、Hilbert 空間である。
+\end{defn}
+
+完備化の元は $L^p$ の元で、$k$ 階までの弱導関数が $L^p$ に入るものと同一視できる（Meyers--Serrin の定理と、滑らかな境界をもつ領域で $C^\infty(\overline\Omega)$ が稠密であること）\tC（Evans『Partial Differential Equations』第5章、Adams--Fournier『Sobolev Spaces』第3章\tQ）。この巻でこの同一視が要るのは、弱導関数の積の公式を使う命題~\ref{C:prop:gaugegp} だけで、§\ref{C:sec6} の議論はすべて滑らかな関数の評価とその完備化で済む。
+
+\begin{rem}[基礎4 の $H^s$ との関係]\label{C:rem:H}
+記号 $L^p_k$ は DK と同じで、$W^{k,p}$ とも書かれる。$p=2$ では基礎4 の $H^k$ と同じ空間である：トーラスでは基礎4 定義 2.3 の式 (5) により $\nrm{u}_k^2=(2\pi)^{-n}\sum_{|\beta|\le k}\binom{k}{\beta}\nrm{D^\beta u}^2_{L^2}$ で、二項係数は $1$ 以上 $k!$ 以下だから $\nrm{\cdot}_k$ と $\nrm{\cdot}_{L^2_k}$ は同値なノルム、閉多様体では基礎4 定理 2.14(2) がそのまま $H^k(M;E)=L^2_k(M;E)$（ノルムは同値）を言っている。すなわち $L^2_k=H^k$。$p\ne2$ の $L^p_k$ は Fourier 級数では扱いにくく、基礎4 では使わなかった。この巻でも主に使うのは $L^2_k$ と、埋め込み先としての $L^p$（とくに $L^4$）である。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{4 次元の埋め込みと乗法}\label{C:ss:embed}
+%--------------------------------------------------
+次の命題が、この巻の解析で使う関数空間の事実のすべてである。トーラス・閉多様体の $L^2$ 型の主張は基礎4 にあり、$L^p$（$p\ne2$）と境界つきの領域の主張は引用する。境界つきの領域の主張は、延長作用素 ${L^p_k(\Omega)\to L^p_k(\R^4)}$（台を固定した大きな球に入れるもの）で $\R^4$ またはトーラスの主張に帰着して示される。
+
+\begin{prop}[4 次元の Sobolev 空間]\label{C:prop:sob}
+$\Omega$ を $B$、$T^4=\R^4/(2\pi\Z)^4$、または閉 4 次元 Riemann 多様体 $X$（ベクトル束の切断）とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item（臨界の埋め込み）定数 $S$ があって $\nrm{f}_{L^4(\Omega)}\le S\nrm{f}_{L^2_1(\Omega)}$。$\R^4$ では、$S_0$ があって $\nrm{f}_{L^4(\R^4)}\le S_0\nrm{\nabla f}_{L^2(\R^4)}$（$f\in C^\infty_c(\R^4)$）。とくに $1\le p\le4$ について $L^2_1\subset L^p$。\tC
+\item（$L^2_2$ と連続性）$L^2_2\subset L^p$（$p<\infty$）だが $L^2_2\not\subset L^\infty$。$p>4$ なら $L^p_1\subset C^0(\overline\Omega)$。$k>j+2$ なら $L^2_k\subset C^j(\overline\Omega)$ で $\nrm{f}_{C^j}\le C\nrm{f}_{L^2_k}$。$T^4$ と $X$ の最後の主張は基礎4 定理 2.8、定理 2.14(3)（$n=4$ で $s>k+2$）、ほかは\tC。
+\item（Rellich）包含 $L^2_{k+1}\to L^2_k$ はコンパクト。$p<4$ なら $L^2_1\to L^p$ もコンパクト。$T^4$ と $X$ の前半は基礎4 定理 2.11、定理 2.14(4)、ほかは\tC。
+\item（Poincaré--Wirtinger）$P$ があって、$f\in L^2_1(B)$ について $\nrm{f-\mean(f)}_{L^2(B)}\le P\nrm{\nabla f}_{L^2(B)}$。\tC
+\end{enumerate}
+\end{prop}
+
+出典は Evans『Partial Differential Equations』第5章、Gilbarg--Trudinger『Elliptic Partial Differential Equations of Second Order』第7章、Adams--Fournier『Sobolev Spaces』（埋め込みとコンパクトな埋め込みの章）\tQ。(a)～(d) の定数は $V$ の次元によらない：(a) は実数値の関数について示せば、ベクトル値の $f=\sum_af_ae_a$ について $\nrm{f}_{L^4}^2=\nrm{\textstyle\sum_af_a^2}_{L^2}\le\sum_a\nrm{f_a}^2_{L^4}\le S^2\sum_a\nrm{f_a}^2_{L^2_1}=S^2\nrm{f}^2_{L^2_1}$。
+
+\begin{cor}[乗法]\label{C:cor:mult}
+\tP\ $\Omega$ は命題~\ref{C:prop:sob} のとおりとし、$f,g$ を行列値（またはその積が意味をもつ値）の関数とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\nrm{fg}_{L^2}\le\nrm{f}_{L^4}\nrm{g}_{L^4}\le S^2\nrm{f}_{L^2_1}\nrm{g}_{L^2_1}$。
+\item $k\ge3$ なら $L^2_k$ は環で、$\nrm{fg}_{L^2_k}\le C_k\nrm{f}_{L^2_k}\nrm{g}_{L^2_k}$。
+\item $\nrm{fg}_{L^2_2}\le C\bigl(\nrm{f}_{L^\infty}+\nrm{f}_{L^2_2}\bigr)\bigl(\nrm{g}_{L^\infty}+\nrm{g}_{L^2_2}\bigr)$。とくに $L^2_2\cap L^\infty$ は環である。
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+滑らかな $f,g$ について示せば、(a)(b) は完備化に延びる。(c) は、$f\in L^2_2\cap L^\infty$ を $L^\infty$ ノルムを増やさずに滑らかな関数で $L^2_2$ 近似できること（球では拡大 $f(sx)$（$s<1$）と軟化の合成。どちらも値の平均をとる操作なので $\sup|f|$ を増やさない）を使って延ばす。
+
+(a) は Hölder の不等式 $\int|f|^2|g|^2\le(\int|f|^4)^{1/2}(\int|g|^4)^{1/2}$ と命題~\ref{C:prop:sob}(a)。
+
+(b) Leibniz 則で $\nabla^m(fg)=\sum_{j=0}^m\binom mj\nabla^jf\otimes\nabla^{m-j}g$（$m\le k$）。$j=0$ の項は $\nrm{f\nabla^mg}_{L^2}\le\sup|f|\cdot\nrm{g}_{L^2_k}\le C\nrm{f}_{L^2_k}\nrm{g}_{L^2_k}$（$k\ge3>0+2$ なので命題~\ref{C:prop:sob}(b)）。$j=m$ も同様。$1\le j\le m-1$ なら $\nabla^jf\in L^2_{k-j}\subset L^2_1$、$\nabla^{m-j}g\in L^2_{k-m+j}\subset L^2_1$（$j+1\le k$、$m-j+1\le k$）なので (a) から $\nrm{\nabla^jf\otimes\nabla^{m-j}g}_{L^2}\le S^2\nrm{f}_{L^2_k}\nrm{g}_{L^2_k}$。
+
+(c) $\nabla^2(fg)=\nabla^2f\,g+2\nabla f\otimes\nabla g+f\nabla^2g$ の第1項と第3項は $\sup|g|\nrm{\nabla^2f}$、$\sup|f|\nrm{\nabla^2g}$ で、第2項は (a) を $\nabla f,\nabla g\in L^2_1$ に使って $S^2\nrm{f}_{L^2_2}\nrm{g}_{L^2_2}$ で抑えられる。$\nabla(fg)$ と $fg$ も同様。
+\end{proof}
+
+\begin{rem}[臨界の場合に何が失われるか]\label{C:rem:sharp}
+$n$ 次元の Sobolev の埋め込みは $L^2_k\subset L^p$（$\frac1p=\frac12-\frac kn>0$）、$L^2_k\subset C^0$（$k>\frac n2$）である。$n=4$、$k=1$ の $p=4$ は第 1 の型の端点で、$k=2$ は第 2 の型の端点 $k=\frac n2$ にあたり、$L^2_2\not\subset L^\infty$ となる（問~\ref{pr:C_sobolev}(b)：$\log\log(1/|x|)$）。基礎4 の埋め込み（定理 2.8）が $s>k+\frac n2$ を要求したのはこの端点を避けるためである。また $L^2_1\to L^4$ はコンパクトでない（問~\ref{pr:C_sobolev}(a)）：$\R^4$ のコンパクト台の $f$ を $f_\lambda(x):=\lambda^{-1}f(x/\lambda)$ と縮めると $\nrm{f_\lambda}_{L^4}$ と $\nrm{\nabla f_\lambda}_{L^2}$ は変わらず、$f_\lambda$ は $L^2$ で $0$ に収束するが $L^4$ では収束しない。これは §\ref{D:sec7} で見る「泡」（エネルギーが 1 点に集中する接続の列）の解析的な原型である。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{拡大で不変なノルムと臨界次元}\label{C:ss:conf}
+%--------------------------------------------------
+$x_0\in\R^4$、$\lambda>0$ について相似写像 $\psi(y):=x_0+\lambda y$ を考える。$\psi$ は向きを保つ共形写像で、$\psi^*g_{\R^4}=\lambda^2g_{\R^4}$ である。
+
+\begin{prop}[拡大での振る舞い]\label{C:prop:confnorm}
+\tP\ $\Omega\subset\R^4$ を開集合、$\omega$ を $\psi(\Omega)$ の上の滑らかな（$V$ 値の）$k$ 形式とする。$j\ge0$、$1\le p<\infty$ について
+\begin{equation}\label{C:eq:scaling}
+\nrm{\nabla^j(\psi^*\omega)}_{L^p(\Omega)}=\lambda^{k+j-4/p}\,\nrm{\nabla^j\omega}_{L^p(\psi(\Omega))} .
+\end{equation}
+とくに次の量は $\psi$ で不変である：1 形式の $\nrm{a}_{L^4}$ と $\nrm{\nabla a}_{L^2}$、2 形式の $\nrm{F}_{L^2}$、関数の $\nrm{\nabla f}_{L^4}$ と $\nrm{\nabla^2f}_{L^2}$。一方、1 形式の $\nrm{a}_{L^2}$ は $\lambda^{-1}$ 倍になる。さらに、接続 $A$ について $\psi^*A$ は接続で、
+\begin{gather*}
+F_{\psi^*A}=\psi^*F_A,\qquad \psi^*(u\cdot A)=(u\circ\psi)\cdot\psi^*A,\\
+\dd^*(\psi^*a)=\lambda^2\,(\dd^*a)\circ\psi\ \text{（1 形式 $a$）},\qquad \star\psi^*=\psi^*\star\ \text{（2 形式）}.
+\end{gather*}
+したがって $\nrm{F_A}_{L^2}$、ASD 条件 $F_A^+=0$、Coulomb 条件 $\dd^*A=0$ はどれも $\psi$ で保たれ、$x_0=0$ なら $\psi^*$ は条件 $A(E)=0$ も保つ。
+\end{prop}
+
+\begin{proof}
+$\omega=\sum_I\omega_I\,\dd x_I$ なら $\psi^*\omega=\sum_I\lambda^k(\omega_I\circ\psi)\dd y_I$（$\psi^*\dd x_i=\lambda\,\dd y_i$）で、連鎖律から $\partial_y^\alpha(\omega_I\circ\psi)=\lambda^{|\alpha|}(\partial^\alpha\omega_I)\circ\psi$。よって $|\nabla^j(\psi^*\omega)|(y)=\lambda^{k+j}|\nabla^j\omega|(\psi(y))$ で、変数変換 $\dd x=\lambda^4\dd y$ から $\int_\Omega|\nabla^j\psi^*\omega|^p\dd y=\lambda^{(k+j)p-4}\int_{\psi(\Omega)}|\nabla^j\omega|^p\dd x$。不変になるのは $k+j=4/p$ のときで、挙げた 5 つがそれにあたる。
+
+$\psi^*$ は $\dd$ と $\wedge$ と可換なので $F_{\psi^*A}=\dd\psi^*A+\psi^*A\wedge\psi^*A=\psi^*F_A$、ゲージ変換も同様。$\dd^*a=-\sum_i\partial_ia_i$（基礎1 例 6.9）で、$(\psi^*a)_i=\lambda\,a_i\circ\psi$ の $\partial_i$ がさらに $\lambda$ を出す。2 形式では成分が一斉に $\lambda^2$ 倍されるだけなので、標準基底で定数の行列である $\star$（基礎1 例 6.7）と可換。最後に $(\psi^*A)(E)(y)=\sum_iy_i\lambda A_i(\lambda y)=A(E)(\lambda y)$（$x_0=0$）。
+\end{proof}
+
+\begin{rem}[4 次元が臨界次元であること]\label{C:rem:critical}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item $n$ 次元では \eqref{C:eq:scaling} の指数は $k+j-n/p$ で、Yang--Mills 汎関数 $\nrm{F}^2_{L^2}$ の重みは $\lambda^{2(2-n/2)}=\lambda^{4-n}$ になる（問~\ref{pr:C_scaling}）。$n<4$ では小さい球に縮めるとエネルギーが小さくなり、局所的な解析は易しい（劣臨界）。$n>4$ では逆に大きくなる（優臨界）。$n=4$ では、YM と、それを制御する Sobolev ノルム $\nrm{A}_{L^4}$、$\nrm{\nabla A}_{L^2}$ がすべて拡大で不変で、埋め込み $L^2_1\subset L^4$ もちょうど拡大で不変な不等式になる。これが「4 次元はゲージ理論の臨界次元」の意味で、基礎1 §6.6 で見た「$\star$ が 2 形式の上で共形不変」の解析的な裏面である（命題~\ref{B:prop:conf}）。
+\item 臨界性の帰結：§\ref{C:sec6} の定理は「$\nrm{F_A}_{L^2(B)}<\varepsilon$」を仮定する。この条件は球の大きさによらないので、半径 $r$ の球に拡大で移しても同じ $\varepsilon$ が使える。滑らかな接続なら $\nrm{F_A}_{L^2(B_r(x))}\to0$（$r\to0$）なので、十分小さな球の上では条件はいつも成り立つ。しかし接続の\emph{列}では、どれだけ小さな球の上でもエネルギーが $\varepsilon^2$ 以上残ることがある。標準 instanton の族（定義~\ref{B:def:bpst}）で尺度 $\lambda\to0$ とすると、$|F|^2\vol$ は原点の $8\pi^2\delta_0$ に集中する（問~\ref{pr:C_bpst}）。これが §\ref{D:sec7} の泡の現象である。
+\end{enumerate}
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{$L^2_2$ のゲージ群と $L^2_1$ の接続}\label{C:ss:gauge2}
+%--------------------------------------------------
+解析では、滑らかな接続とゲージ変換を Sobolev ノルムで完備化した空間を使う。4 次元で標準的なのは、接続を $L^2_1$、ゲージ変換を $L^2_2$ でとることである。曲率 $F_A=\dd A+A\wedge A$ が $L^2$ に入る（$A\wedge A\in L^2$ は $L^2_1\subset L^4$ による）ので YM が意味をもち、ゲージ変換はちょうど 1 階多く微分できる。$L^2_2$ は $L^\infty$ に入らない（命題~\ref{C:prop:sob}(b)）ので、群をなすことは自明でないが、値がコンパクト群にあって有界なことが効く。
+
+\begin{prop}[$L^2_2$ のゲージ群]\label{C:prop:gaugegp}
+\tP\ $G$ を $\U(n)$、$\SU(n)$、$\SO(n)$ のどれか（とくに $\SU(2)$、$\SO(3)$）とし、$\Omega=B_r$ または $T^4$ とする。
+\[
+\cG_2(\Omega):=\{u\in L^2_2(\Omega;M_n(\C)):\ \text{ほとんどすべての $x$ で }u(x)\in G\},\qquad \cA_1(\Omega):=L^2_1(\Omega;\Lambda^1\otimes\g)
+\]
+とおく（自明束の $L^2_2$ のゲージ変換と $L^2_1$ の接続）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\cG_2$ は各点の積で群をなし、$u^{-1}=u^*$。$\nrm{uv}_{L^2_2}\le C(1+\nrm{u}_{L^2_2})(1+\nrm{v}_{L^2_2})$。
+\item $u\in\cG_2$、$A\in\cA_1$ なら $u\cdot A:=u^{-1}\dd u+u^{-1}Au\in\cA_1$ で、$(uv)\cdot A=v\cdot(u\cdot A)$。
+\item $F_A:=\dd A+A\wedge A\in L^2(\Omega;\Lambda^2\otimes\g)$ で、$F_{u\cdot A}=u^{-1}F_Au$。とくに $|F_{u\cdot A}|=|F_A|$ で、$\nrm{F_A}_{L^2}$ はゲージ不変。
+\item 逆に、$A,\tilde A\in\cA_1$ と、ほとんどいたるところ $G$ に値をとる $u\in L^2_1(\Omega;M_n(\C))$ が $\dd u=u\tilde A-Au$ をみたせば、$u\in\cG_2$ で $\tilde A=u\cdot A$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$u\in\cG_2$ は $|u|=\sqrt n$（ほとんどいたるところ）なので $L^2_2\cap L^\infty$ に入る。以下、弱導関数の積の公式（$f\in L^2_1\cap L^\infty$、$g\in L^2_1$ なら $\partial_i(fg)=\partial_if\,g+f\partial_ig$。$f$ を $L^\infty$ ノルムを増やさずに滑らかな関数で近似して示す）を断りなく使う。
+
+(a) $u^*u=1$ から $u^{-1}=u^*$ で、$\nrm{u^*}_{L^2_2}=\nrm{u}_{L^2_2}$。積は系~\ref{C:cor:mult}(c) により $L^2_2$ に入り、評価もそこから出る。$G$ は積で閉じているので $(uv)(x)\in G$。
+
+(b) $\partial_j(u^*\partial_iu)=\partial_ju^*\,\partial_iu+u^*\partial_j\partial_iu$ で、第 1 項は $\nabla u\in L^2_1$ に系~\ref{C:cor:mult}(a) を使って $L^2$、第 2 項も $L^2$。同様に $\partial_j(u^*A_iu)=\partial_ju^*A_iu+u^*\partial_jA_iu+u^*A_i\partial_ju$ の各項は $L^2$（$\nabla u,A\in L^4$）。値が $\g$ にあること：$u^*u=1$ を微分すると $\partial_iu^*u+u^*\partial_iu=0$ で $u^*\partial_iu$ は歪 Hermite、$u^*A_iu$ も歪 Hermite。$\SU(n)$ では $\det u=1$ を微分して（$\det$ は成分の多項式）$0=\partial_i\det u=\det u\cdot\tr(u^{-1}\partial_iu)$、$\tr(u^*A_iu)=\tr A_i=0$。$\SO(n)$ では実行列であることが保たれる。作用の式は $(uv)^{-1}\dd(uv)=v^{-1}(u^{-1}\dd u)v+v^{-1}\dd v$ から。
+
+(c) $A\wedge A\in L^2$ は系~\ref{C:cor:mult}(a)。変換則は基礎1 定理 8.13(c) の計算（積の公式と $\dd(u^{-1})=-u^{-1}\dd u\,u^{-1}$、2 階の弱導関数の対称性だけを使う）がそのまま成り立つ。$|u^{-1}Fu|=|F|$ はユニタリ不変性。
+
+(d) 各点で $|\dd u|\le|u\tilde A|+|Au|=|\tilde A|+|A|$ なので $\nabla u\in L^4$。$\partial_j\partial_iu=\partial_ju\,\tilde A_i+u\partial_j\tilde A_i-\partial_jA_i\,u-A_i\partial_ju$ の各項は $L^2$（$\nabla u,A,\tilde A\in L^4$、$|u|=\sqrt n$）。よって $u\in L^2_2$。$\tilde A=u^{-1}\dd u+u^{-1}Au$ は $u^{-1}=u^*$ を左から掛ければよい。
+\end{proof}
+
+\begin{rem}[連続でないゲージ変換]\label{C:rem:discont}
+$L^2_2\not\subset C^0$ なので、$\cG_2$ には連続でない元がある。問~\ref{pr:C_sobolev}(c) で、原点で連続でない $u=\exp(\tau\log\log(1/|x|))\in\cG_2$ を作る。したがって「$u\cdot A$ と $A$ がともに滑らかなら $u$ も滑らか」は自明でなく、(d) の形の正則性の議論が要る（(d) を $\tilde A,A$ が滑らかな場合にくり返し使えば $u$ は滑らかになる：$\nabla u\in L^4$ から始めて、$\dd u=u\tilde A-Au$ の右辺の滑らかさを 1 段ずつ上げる）。第2巻では、ゲージ群を $L^2_{k+1}$（$k\ge2$）で完備化して Hilbert Lie 群とし、$\cB=\cA/\cG$ の多様体の構造を調べる。$L^2_{k+1}\subset C^0$（$k+1\ge3$）がそこで効く。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{Coulomb ゲージ条件と Neumann 問題}\label{C:ss:coulomb}
+%--------------------------------------------------
+\begin{lem}[球の上の Green の公式]\label{C:lem:green}
+\tP\ $\xi\in C^1(\Bb;\g)$、$a\in C^1(\Bb;\Lambda^1\otimes\g)$ について
+\[
+\int_B\langle\dd\xi,a\rangle=\int_B\langle\xi,\dd^*a\rangle+\int_{\partial B}\langle\xi,a(\nu)\rangle\,\dd\sigma .
+\]
+\end{lem}
+
+\begin{proof}
+$\dd^*a=-\sum_i\partial_ia_i$（基礎1 例 6.9）なので $\sum_i\partial_i\langle\xi,a_i\rangle=\langle\dd\xi,a\rangle-\langle\xi,\dd^*a\rangle$。左辺は $\R^4$ のベクトル場 $V=(\langle\xi,a_i\rangle)_i$ の発散で、発散定理（基礎1 定理 4.22 を 3 形式 $\iota_V\vol$ に使う。$C^1$ の場合は滑らかな近似から）により $\int_B\operatorname{div}V=\int_{\partial B}\langle V,\nu\rangle\dd\sigma=\int_{\partial B}\langle\xi,a(\nu)\rangle\dd\sigma$。
+\end{proof}
+
+接続 $A$ について $\dd_A\xi:=\dd\xi+[A,\xi]$（$\xi$ は $\g$ 値の関数）、$\dd_A^*a:=-\sum_i(\partial_ia_i+[A_i,a_i])$ とおく。$A=0$ なら $\dd^*$ である。
+
+\begin{prop}[ゲージ軌道の接空間と Coulomb 切片]\label{C:prop:slice}
+\tP\ $A\in C^\infty(\Bb;\Lambda^1\otimes\g)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\xi\in C^\infty(\Bb;\g)$ について $\dfrac{\dd}{\dd s}\Big|_{s=0}e^{s\xi}\cdot A=\dd_A\xi$。すなわち $\dd_A$ はゲージ群の無限小作用で、その像がゲージ軌道の接空間である。
+\item $a\in C^1(\Bb;\Lambda^1\otimes\g)$ について、すべての $\xi\in C^\infty(\Bb;\g)$ で $\int_B\langle\dd_A\xi,a\rangle=0$ となるための必要十分条件は、$B$ で $\dd_A^*a=0$ かつ $\partial B$ で $a(\nu)=0$ となることである。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) $e^{-s\xi}\dd e^{s\xi}=s\,\dd\xi+O(s^2)$、$e^{-s\xi}Ae^{s\xi}=A+s[A,\xi]+O(s^2)$。
+
+(b) $\langle[A_i,\xi],a_i\rangle=-\tr(A_i\xi a_i-\xi A_ia_i)=-\tr(\xi(a_iA_i-A_ia_i))=-\langle\xi,[A_i,a_i]\rangle$（トレースの巡回性）と補題~\ref{C:lem:green} から
+\begin{equation}\label{C:eq:greenA}
+\int_B\langle\dd_A\xi,a\rangle=\int_B\langle\xi,\dd_A^*a\rangle+\int_{\partial B}\langle\xi,a(\nu)\rangle\,\dd\sigma .
+\end{equation}
+条件が成り立てば右辺は $0$。逆に左辺がつねに $0$ なら、まず $B$ の中にコンパクト台をもつ $\xi$ をとって $\dd_A^*a=0$、次に $\partial B$ 上の任意の滑らかな関数は $\Bb$ の上の滑らかな関数に延びるので $a(\nu)=0$。
+\end{proof}
+
+$A_0$ を固定すると、命題~\ref{C:prop:slice}(b) により、$A_0$ を通るゲージ軌道に $L^2$ で直交する方向は $\{a:\dd_{A_0}^*a=0,\ a(\nu)=0\}$ である。そこで
+\[
+\{A_0+a:\ \dd_{A_0}^*a=0\ (B\text{ で}),\ a(\nu)=0\ (\partial B\text{ で})\}
+\]
+を $A_0$ での \emph{Coulomb 切片}という。$A_0=0$（球の上の自明な接続）では、条件は
+\begin{equation}\label{C:eq:coulomb}
+\dd^*A=0\quad(B\text{ で}),\qquad A(\nu)=0\quad(\partial B\text{ で})
+\end{equation}
+で、これを \emph{Coulomb ゲージ条件}（境界条件つき）という。$A$ を Coulomb ゲージに移すことは、$u\cdot A$ が \eqref{C:eq:coulomb} をみたす $u$ を求める非線形の問題であり、$A=0$ の近くでの線形化は $u=e^{\xi}$ として $\dd^*\dd\xi=\Delta\xi$（$\Delta=-\sum\partial_i^2$）、境界条件は $\partial_\nu\xi=0$ になる：関数の Neumann 問題である。
+
+\begin{prop}[球の上の Neumann 問題]\label{C:prop:neumann}
+$k\ge3$ とし、$V$ を有限次元の内積空間とする。$f\in L^2_k(B;V)$ が $\int_Bf=0$ をみたせば、$\xi\in L^2_{k+2}(B;V)$ で
+\[
+\Delta\xi=f\ \ (B\text{ で}),\qquad \partial_\nu\xi=0\ \ (\partial B\text{ で}),\qquad \mean(\xi)=0
+\]
+となるものがただ 1 つあり、$\nrm{\xi}_{L^2_{k+2}}\le N_k\nrm{f}_{L^2_k}$（$N_k$ は $k$ だけによる）。ここで $L^2_{k+2}\subset C^2(\Bb)$（命題~\ref{C:prop:sob}(b)）なので、方程式と境界条件は古典的な意味である。存在と評価は\tC（Wehrheim『Uhlenbeck Compactness』第 I 部の Neumann 問題の章、Taylor『Partial Differential Equations I』第5章、Gilbarg--Trudinger の斜微分境界条件の節\tQ）、一意性は\tP。$\Bb$ の上の滑らかな Riemann 計量 $g$ についても、$\Delta$ を $\Delta_g=\dd^*_g\dd$、条件 $\int_Bf=0$ を $\int_Bf\,\vol_g=0$、$\partial_\nu$ を $g$ の単位法ベクトルの方向の微分に替えて、存在と評価（定数は $g$ による）が成り立つ\tC。
+\end{prop}
+
+\begin{proof}[一意性の証明]
+$\xi\in L^2_{k+2}\subset C^2(\Bb)$ が $\Delta\xi=0$、$\partial_\nu\xi=0$、$\mean(\xi)=0$ をみたすとする。補題~\ref{C:lem:green}（$a=\dd\xi$、成分ごと）から $\nrm{\dd\xi}^2=\int\langle\xi,\Delta\xi\rangle+\int_{\partial B}\langle\xi,\partial_\nu\xi\rangle=0$。よって $\xi$ は定数で、平均が $0$ なので $\xi=0$。
+\end{proof}
+
+\begin{cor}[Neumann 問題の正則性]\label{C:cor:neumannreg}
+\tP\ $m\ge5$、$u\in L^2_m(B;V)$ が $\partial B$ で $\partial_\nu u=0$、$\Delta u\in L^2_{m-1}$ をみたせば、$u\in L^2_{m+1}$ で $\nrm{u}_{L^2_{m+1}}\le N_{m-1}\nrm{\Delta u}_{L^2_{m-1}}+|B|^{1/2}|\mean(u)|$。
+\end{cor}
+
+\begin{proof}
+$u\in C^2(\Bb)$ なので発散定理から $\int_B\Delta u=-\int_{\partial B}\partial_\nu u=0$。命題~\ref{C:prop:neumann}（$k=m-1\ge4$）で $\Delta\xi=\Delta u$、$\partial_\nu\xi=0$、$\mean(\xi)=0$ となる $\xi\in L^2_{m+1}$ をとると、$w:=u-\mean(u)-\xi\in L^2_m\subset C^2(\Bb)$ は $\Delta w=0$、$\partial_\nu w=0$、$\mean(w)=0$ をみたすので、一意性の証明と同じく $w=0$。
+\end{proof}
+
+1 形式についても、Coulomb 条件と境界条件 $a(\nu)=0$ のもとで、$\dd a$ と $\dd^*a$ がすべての導関数を制御する。$k=0$ の場合が次の小節の Gaffney の不等式で、これは完全に証明する。高い階の評価は引用する。
+
+\begin{prop}[境界条件つきの 1 形式の評価]\label{C:prop:absest}
+$k\ge1$ について定数 $C^{\mathrm a}_k$ があって、$a\in C^\infty(\Bb;\Lambda^1\otimes V)$ が $\partial B$ で $a(\nu)=0$ をみたせば
+\[
+\nrm{a}_{L^2_{k+1}(B)}\le C^{\mathrm a}_k\bigl(\nrm{\dd a}_{L^2_k(B)}+\nrm{\dd^*a}_{L^2_k(B)}+\nrm{a}_{L^2(B)}\bigr).
+\]
+\tC（Wehrheim『Uhlenbeck Compactness』第 I 部（1 形式の Neumann 型境界値問題の正則性）、G.~Schwarz『Hodge Decomposition---A Method for Solving Boundary Value Problems』(Lecture Notes in Math.~1607) 第2章\tQ）。定数は $V$ の次元によらない（成分ごとの評価）。同じ評価は $\Bb$ の上の任意の滑らかな Riemann 計量 $g$ について、$\dd^*$ を $\dd^*_g$、$\nu$ を $g$ の外向き単位法ベクトルに替えて成り立つ（定数は $g$ による）。
+\end{prop}
+
+境界条件 $a(\nu)=0$ は、$\dd+\dd^*$ の「絶対境界条件」の半分で、Neumann 条件の 1 形式版にあたる。この巻で命題~\ref{C:prop:absest} を使うのは、§\ref{C:sec6} の連続法の「閉であること」で、滑らかなゲージ変換の列のすべての $L^2_k$ ノルムを一様に抑える段だけである。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{Gaffney の不等式}\label{C:ss:gaffney}
+%--------------------------------------------------
+\begin{lem}[単位球の上の Gaffney の不等式]\label{C:lem:gaffney}
+\tP\ $a\in C^2(\Bb;\Lambda^1\otimes V)$ が $\partial B$ で $a(\nu)=0$ をみたすとする。$L^2$ ノルムは $B$ の上でとる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item（恒等式）$\displaystyle\nrm{\nabla a}^2+\int_{\partial B}|a|^2\dd\sigma=\nrm{\dd a}^2+\nrm{\dd^*a}^2$。とくに $\nrm{\nabla a}^2\le\nrm{\dd a}^2+\nrm{\dd^*a}^2$。
+\item（Poincaré 型）$\nrm{a}\le\dfrac{1+\sqrt3}2\bigl(\nrm{\dd a}+\nrm{\dd^*a}\bigr)$。
+\item $\nrm{a}_{L^2_1}\le C_G\bigl(\nrm{\dd a}+\nrm{\dd^*a}\bigr)$、$C_G:=(2+\sqrt3/2)^{1/2}<2$。
+\end{enumerate}
+また、$a\in C^2_c(\R^4;\Lambda^1\otimes V)$（コンパクト台）なら、境界条件なしで $\nrm{\nabla a}^2=\nrm{\dd a}^2+\nrm{\dd^*a}^2$（$L^2(\R^4)$）。
+\end{lem}
+
+\begin{proof}
+$V$ の正規直交基底で成分に分ければ、$V=\R$ のときに示せばよい（すべての項が成分ごとの和）。
+
+\emph{第 1 段：各点の恒等式。}$V_i:=\sum_j(a_j\partial_ja_i-a_i\partial_ja_j)$ とおくと
+\begin{equation}\label{C:eq:bochner}
+|\nabla a|^2-|\dd a|^2-|\dd^*a|^2=\sum_i\partial_iV_i .
+\end{equation}
+実際、$|\dd a|^2=\sum_{i<j}(\partial_ia_j-\partial_ja_i)^2=\sum_{i,j}(\partial_ia_j)^2-\sum_{i,j}\partial_ia_j\,\partial_ja_i$、$|\dd^*a|^2=\sum_{i,j}\partial_ia_i\,\partial_ja_j$ なので左辺は $\sum_{i,j}(\partial_ia_j\,\partial_ja_i-\partial_ia_i\,\partial_ja_j)$。一方 $\sum_i\partial_iV_i=\sum_{i,j}(\partial_ia_j\,\partial_ja_i+a_j\partial_i\partial_ja_i-\partial_ia_i\,\partial_ja_j-a_i\partial_i\partial_ja_j)$ で、2 階の項は $i\leftrightarrow j$ の入れ替えで打ち消し合う。
+
+コンパクト台の $a$ なら \eqref{C:eq:bochner} を $\R^4$ で積分して最後の主張を得る。
+
+\emph{第 2 段：境界項。}$f:=a(E)=\sum_ix_ia_i$ とおく。$\partial_j f=a_j+\sum_ix_i\partial_ja_i$ だから
+\[
+\langle V,x\rangle=\sum_{i,j}x_ia_j\partial_ja_i-\sum_{i,j}x_ia_i\partial_ja_j=\sum_ja_j\partial_jf-|a|^2+f\,\dd^*a .
+\]
+$\partial B$ の上では $f=a(\nu)=0$。さらに $a^\sharp:=\sum_ja_j\partial_j$ は $\langle a^\sharp,\nu\rangle=f=0$ なので $\partial B$ に接し、$\partial B$ の上で $0$ になる関数 $f$ の接方向の微分 $a^\sharp f=\sum_ja_j\partial_jf$ は $0$。よって $\partial B$ の上で $\langle V,\nu\rangle=-|a|^2$。\eqref{C:eq:bochner} を $B$ で積分し発散定理を使うと
+\[
+\nrm{\nabla a}^2-\nrm{\dd a}^2-\nrm{\dd^*a}^2=\int_{\partial B}\langle V,\nu\rangle\dd\sigma=-\int_{\partial B}|a|^2\dd\sigma ,
+\]
+これが (a) である。
+
+\emph{第 3 段：Poincaré 型の評価。}$E$ に沿う Lie 微分の公式 $\Lie_Ea=\dd(\iota_Ea)+\iota_E\dd a$（Cartan の公式、基礎1 定理 4.14）を成分で書くと、$(\iota_E\dd a)_i=\sum_jx_j(\partial_ja_i-\partial_ia_j)$ と $\partial_if=a_i+\sum_jx_j\partial_ia_j$ から
+\begin{equation}\label{C:eq:euler}
+\nabla_Ea+a=\dd f+\iota_E\dd a,\qquad \nabla_Ea:=\sum_jx_j\partial_ja .
+\end{equation}
+これと $a$ の内積を $B$ で積分する。$\langle\nabla_Ea,a\rangle=\frac12E(|a|^2)=\frac12\operatorname{div}(|a|^2E)-2|a|^2$（$\operatorname{div}E=4$）なので左辺は $\frac12\int_{\partial B}|a|^2-2\nrm a^2+\nrm a^2$。右辺の第 1 項は補題~\ref{C:lem:green} と $a(\nu)=0$ により $\int_Bf\,\dd^*a$。したがって
+\[
+\nrm{a}^2=\frac12\int_{\partial B}|a|^2\dd\sigma-\int_Bf\,\dd^*a-\int_B\langle\iota_E\dd a,a\rangle .
+\]
+$B$ の上では $|f|\le|x||a|\le|a|$、$|\iota_E\dd a|\le|x||\dd a|\le|\dd a|$（単位ベクトル $e$ について $|\iota_e\omega|\le|\omega|$：回転して $e=e_1$ とすれば $|\iota_{e_1}\omega|^2=\sum_j\omega_{1j}^2\le\sum_{i<j}\omega_{ij}^2$）。(a) から $\int_{\partial B}|a|^2\le\nrm{\dd a}^2+\nrm{\dd^*a}^2\le X^2$、$X:=\nrm{\dd a}+\nrm{\dd^*a}$ とおくと
+\[
+\nrm{a}^2\le\tfrac12X^2+\nrm{a}\,X .
+\]
+2 次不等式 $t^2-Xt-\frac12X^2\le0$ を解いて $\nrm a\le\frac{1+\sqrt3}2X$。
+
+(c) $\nrm{a}_{L^2_1}^2=\nrm a^2+\nrm{\nabla a}^2\le\bigl((\tfrac{1+\sqrt3}2)^2+1\bigr)X^2=(2+\tfrac{\sqrt3}2)X^2$。
+\end{proof}
+
+\begin{rem}[境界項の符号と凸性]\label{C:rem:gaffney}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item 閉 Riemann 多様体では Bochner--Weitzenböck の公式から $\nrm{\nabla a}^2+\int\operatorname{Ric}(a,a)=\nrm{\dd a}^2+\nrm{\dd^*a}^2$ で、Gaffney の不等式（基礎4 例 4.10）はここから出る。平坦な球では曲率の項はないが、代わりに境界項が現れる。滑らかな境界をもつ一般の領域で $a(\nu)=0$ なら、第 2 段と同じ計算で境界項は $-\int_{\partial\Omega}\mathrm{I\!I}(a,a)\,\dd\sigma$（$\mathrm{I\!I}$ は外向き法線に関する第 2 基本形式）になる。単位球面では $\mathrm{I\!I}$ は計量そのもので、項は $-\int|a|^2$。凸領域なら $\mathrm{I\!I}\ge0$ で $\nrm{\nabla a}^2\le\nrm{\dd a}^2+\nrm{\dd^*a}^2$ が成り立ち、凸でなければ一般には成り立たない。半径 $R$ の球では項は $-R^{-1}\int_{\partial B_R}|a|^2$（問~\ref{pr:C_gaffney}(c)）。
+\item 境界条件を外すと (a)(b)(c) はどれも崩れる：定数係数の $a=\dd x_1$ は $\dd a=0$、$\dd^*a=0$ で $a\ne0$、$a=\dd(x_1^2-x_2^2)$ は $\dd a=0$、$\dd^*a=0$ で $\nabla a\ne0$（問~\ref{pr:C_gaffney}(b)）。(b) は、$a(\nu)=0$ をみたす閉かつ余閉な 1 形式が $0$ しかないこと（境界条件つきの調和 1 形式の空間 $H^1_{\mathrm{abs}}(B)=0$。$B$ が可縮であることの反映）を定量的に言っている。
+\end{enumerate}
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{C:sec5} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $L^p_k$ は $k$ 階までの導関数の $L^p$ ノルムで完備化した空間で、$L^2_k=H^k$（基礎4）。4 次元で $L^2_1\subset L^4$（臨界、コンパクトでない）、$L^2_2\subset L^p$（$p<\infty$、$L^\infty$ でない）、$L^2_k\subset C^j$（$k>j+2$）、$L^2_k$ は $k\ge3$ で環、$L^2_2\cap L^\infty$ も環。
+\item 相似写像の引き戻しで $\nrm{\nabla^j\psi^*\omega}_{L^p}=\lambda^{k+j-4/p}\nrm{\nabla^j\omega}_{L^p}$。$\nrm{A}_{L^4}$、$\nrm{\nabla A}_{L^2}$、$\nrm{F}_{L^2}$ は不変。「曲率の $L^2$ ノルムが小さい」は尺度によらない条件。
+\item 接続は $L^2_1$、ゲージ変換は $L^2_2$ でとると、$G$ がコンパクトで値が有界なことから $\cG_2$ は群で、$\cA_1$ に作用し、$\nrm{F_A}_{L^2}$ はゲージ不変。
+\item 球のゲージ軌道に直交する方向は $\dd_A^*a=0$、$a(\nu)=0$（Green の公式）。Coulomb ゲージ $\dd^*A=0$、$A(\nu)=0$ の線形化は Neumann 問題 $\Delta\xi=f$、$\partial_\nu\xi=0$。
+\item Gaffney：$a(\nu)=0$ なら $\nrm{\nabla a}^2+\int_{\partial B}|a|^2=\nrm{\dd a}^2+\nrm{\dd^*a}^2$、$\nrm{a}\le\frac{1+\sqrt3}2(\nrm{\dd a}+\nrm{\dd^*a})$、$\nrm{a}_{L^2_1}\le2(\nrm{\dd a}+\nrm{\dd^*a})$。境界項の符号は単位球面の第 2 基本形式（凸性）による。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{$L^2_2$ は連続関数の空間ではない。}基礎4 の埋め込みは $s>k+\frac n2$ を要求し、$n=4$ で連続性に必要なのは $L^2_3$ である。$L^2_2$ のゲージ変換が群をなすのは、値が $G$ にあって\emph{有界}だからで、一般の $L^2_2$ の関数の積は $L^2_2$ に入らない。
+\item \emph{「不変なノルム」と「ノルム全体」。}$L^2_1$ ノルムのうち $\nrm{\nabla A}_{L^2}$ は拡大で不変だが、$\nrm{A}_{L^2}$ は $\lambda^{-1}$ 倍になる。拡大の議論では、不変な部分と、Poincaré 型の不等式（補題~\ref{C:lem:gaffney}(b)）で不変な部分に抑えられる部分を区別する。
+\item \emph{境界条件を忘れない。}$\dd^*A=0$ だけではゲージは決まらず（$\Delta\xi=0$ の解の分だけ自由が残る）、Gaffney の不等式も成り立たない。球では $A(\nu)=0$ が「$L^2$ で直交する切片」の条件の半分で、Neumann 条件 $\partial_\nu\xi=0$ に対応する。
+\item \emph{$\dd^*$ の符号。}この巻の $\dd^*$ は基礎1 の $\delta$ で、$\R^4$ の 1 形式では $\dd^*a=-\sum_i\partial_ia_i$。$\Delta=\dd^*\dd=-\sum\partial_i^2$ は正の作用素である。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} の問題}
+%--------------------------------------------------
+\begin{probl}{★基本}{C_scaling}
+$\R^n$ の相似写像 $\psi(y)=x_0+\lambda y$（$\lambda>0$）を考える。
+(a) $V$ 値の $k$ 形式 $\omega$ について $\nrm{\nabla^j(\psi^*\omega)}_{L^p(\Omega)}=\lambda^{k+j-n/p}\nrm{\nabla^j\omega}_{L^p(\psi(\Omega))}$ を示せ。
+(b) 接続 $A$ について $\nrm{F_{\psi^*A}}^2_{L^2(\Omega)}=\lambda^{4-n}\nrm{F_A}^2_{L^2(\psi(\Omega))}$ を示し、Yang--Mills 汎関数が相似写像で不変なのは $n=4$ のときに限ることを確かめよ。
+(c) $n=4$ とする。ある $p\in[1,\infty)$ と $C$ について、すべての $f\in C^\infty_c(\R^4)$ で $\nrm{f}_{L^p}\le C\nrm{\nabla f}_{L^2}$ が成り立つなら $p=4$ であることを、$f(x/\lambda)$ を代入して示せ。
+(d) 接続 $A$ を半径 $r$ の球 $B_r(x_0)$ の上で考え、$\psi(y)=x_0+ry$ で単位球に引き戻す。$\sup_{B_{1/2}}|F_{\psi^*A}|=r^2\sup_{B_{r/2}(x_0)}|F_A|$ と $\nrm{F_{\psi^*A}}_{L^2(B)}=\nrm{F_A}_{L^2(B_r(x_0))}$ を示し、「単位球で $\sup_{B_{1/2}}|F|\le C\nrm{F}_{L^2(B)}$」から「$\sup_{B_{r/2}}|F|\le Cr^{-2}\nrm{F}_{L^2(B_r)}$」が出ることを説明せよ。
+\end{probl}
+
+\begin{probl}{標準}{C_sobolev}
+(a) $0\ne f\in C^\infty_c(B)$ を固定し、$0<\lambda\le1$ について $f_\lambda(x):=\lambda^{-1}f(x/\lambda)$ とおく。$\nrm{f_\lambda}_{L^4}$、$\nrm{\nabla f_\lambda}_{L^2}$、$\nrm{f_\lambda}_{L^2}$ を $f$ のノルムで表し、$(f_\lambda)$ は $L^2_1(B)$ で有界だが、$\lambda\to0$ とするどの部分列も $L^4(B)$ で収束しないことを示せ。
+(b) $f(x):=\log\log(1/|x|)$ を $B_{1/e}\setminus\{0\}$ で考える。$f$ は有界でないが、$\nabla f\in L^4(B_{1/e})$、$\nabla^2f\in L^2(B_{1/e})$ であることを示せ\hint{動径関数 $f(r)$ について $|\nabla f|=|f'|$、$|\nabla^2f|^2=f''^2+3(f'/r)^2$。$f'=-1/(r\log(1/r))$。原点を除いた各点の導関数が原点を含めた弱導関数でもあることは、原点の近くで $0$ になるカットオフ $\chi_\epsilon$ を掛けて $\epsilon\to0$ とすればよい}。
+(c) $\tau:=\mathrm{diag}(i,-i)\in\su(2)$ とし、$u(x):=\exp(f(x)\tau)=\cos f\cdot1+\sin f\cdot\tau$ とおく。$u\in\cG_2(B_{1/e})$ だが、$u$ は原点で連続に延びないことを示せ。
+\end{probl}
+
+\begin{probl}{標準}{C_gaffney}
+(a) $B$ の上の $a=x_1\dd x_2-x_2\dd x_1$ について、$a(\nu)=0$ を確かめ、$\nrm{\nabla a}^2$、$\int_{\partial B}|a|^2\dd\sigma$、$\nrm{\dd a}^2$、$\nrm{\dd^*a}^2$ を計算して補題~\ref{C:lem:gaffney}(a) を確かめよ（$|B|=\pi^2/2$、$\int_Bx_1^2=\pi^2/12$、$\int_{\partial B}x_1^2\dd\sigma=\pi^2/2$ を使ってよい）。
+(b) 境界条件 $a(\nu)=0$ を外すと、補題~\ref{C:lem:gaffney} の (a) の不等式の部分と (b) がどちらも成り立たないことを、$a=\dd(x_1^2-x_2^2)$ と $a=\dd x_1$ で示せ。
+(c) $B_R$ の上の $a\in C^2(\overline{B_R})$ が $\partial B_R$ で $a(\nu)=0$ をみたすとき、$\psi(y)=Ry$ の引き戻しと命題~\ref{C:prop:confnorm} を使って
+\[
+\nrm{\nabla a}^2_{L^2(B_R)}+\frac1R\int_{\partial B_R}|a|^2\dd\sigma=\nrm{\dd a}^2_{L^2(B_R)}+\nrm{\dd^*a}^2_{L^2(B_R)}
+\]
+を示せ。$1/R$ は半径 $R$ の球面の第 2 基本形式である。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Uhlenbeck のゲージ固定と $\varepsilon$ 正則性}\label{C:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item（Uhlenbeck のゲージ固定、定理~\ref{C:thm:uhlenbeck}）球の上の接続で曲率の $L^2$ ノルムが小さいものは、Coulomb ゲージ $\dd^*\tilde A=0$、$\tilde A(\nu)=0$ に移せて、そのゲージで $\nrm{\tilde A}_{L^2_1}\le4\nrm{F_A}_{L^2}$。曲率という\emph{ゲージ不変}な量が、ゲージをうまく選べば接続そのものを制御する。
+\item 証明は連続法：動径ゲージをとってから拡大の族 $A_t(x)=tA(tx)$ で自明な接続と結ぶ。「開」は Banach 空間の陰関数定理（線形化は Neumann 問題とコンパクトな摂動）、「閉」は Gaffney の不等式と $\nrm{\tilde A\wedge\tilde A}_{L^2}\le\sqrt2S^2\nrm{\tilde A}^2_{L^2_1}$ による a priori 評価で、評価がしきい値の\emph{内側}に収まること（隙間）が鍵になる。
+\item（$\varepsilon$ 正則性、定理~\ref{C:thm:epsreg}）ASD 接続で $\nrm{F_A}_{L^2(B)}<\varepsilon$ なら、Coulomb ゲージで ASD 方程式は楕円系 $\dd^*\tilde A=0$、$\dd^+\tilde A=-(\tilde A\wedge\tilde A)^+$ になり、内部評価 $\nrm{\nabla a}^2=\nrm{\dd^*a}^2+2\nrm{\dd^+a}^2$（コンパクト台）とカットオフで、すべての導関数が $\nrm{F_A}_{L^2}$ で抑えられる。拡大すると $\sup_{B_{r/2}}|F_A|\le Cr^{-2}\nrm{F_A}_{L^2(B_r)}$。
+\item 閉多様体の小さい測地球でも、正規座標と拡大で同じ定理が成り立つ（定理~\ref{C:thm:curved}、系~\ref{C:cor:manifold}）。これが §\ref{D:sec7} のコンパクト性の局所的な入力である。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}基礎1 からは、常微分方程式の解の存在・一意性・滑らかな依存（定理 1.16）、陰関数定理（定理 1.15。Banach 空間版は引用）、平行移動（定理 8.10）、行列 Lie 群（§9.1）、Stokes の定理（定理 4.22）、$\R^4$ の Hodge 星（例 6.7）と式 (17)（§6.6）を使う。基礎4 からは、定数係数の楕円評価（補題 4.1、定理 4.2）と Fredholm の択一定理（系 5.9）を使う。§\ref{C:sec5} の結果はすべて使う。
+
+\paragraph{§\ref{B:sec3}・§\ref{B:sec4} から使うこと。}ASD 条件 $F_A^+=0$ とそのゲージ不変性・共形不変性（命題~\ref{B:prop:conf}）。問題で標準 instanton（定義~\ref{B:def:bpst}）を使う。
+
+\paragraph{記号と定数。}§\ref{C:sec5} の記号を使う。$G\subset\U(n)$ は閉部分群。命題~\ref{C:prop:sob}(a)(d) の定数 $S$、$S_0$、$P$、命題~\ref{C:prop:absest} の定数 $C^{\mathrm a}_1$、$C^{\mathrm a}_2$ を使って
+\begin{equation}\label{C:eq:delta}
+\delta:=\frac1{8S^2(1+C^{\mathrm a}_1+C^{\mathrm a}_2+P)},\qquad \varepsilon_U:=\frac\delta8,\qquad C_U:=4
+\end{equation}
+とおく。これらは $n$ にも $G$ にもよらない。$\delta$ は次の 4 つの条件をみたす（$\sqrt{1+P^2}\le1+P$ から）：
+\begin{equation}\label{C:eq:deltacond}
+2\sqrt2\,S^2\delta\le\tfrac12,\qquad 2\sqrt2\,C^{\mathrm a}_1S^2\delta\le\tfrac12,\qquad 2\sqrt2\,C^{\mathrm a}_2S^2\delta\le\tfrac12,\qquad 2S^2\sqrt{1+P^2}\,\delta\le\tfrac14 .
+\end{equation}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{動径ゲージと拡大の族}\label{C:ss:radial}
+%--------------------------------------------------
+\begin{lem}[動径ゲージ]\label{C:lem:radial}
+\tP\ $A$ を、$\Bb$ を含む開集合 $U$ の上の $\g$ 値 1 形式（自明な $G$ 束の接続）とする。$\rho>1$ を $B_\rho\subset U$ ととると、滑らかな $g:B_\rho\to G$ で、$B_\rho$ の上で $(g\cdot A)(E)=0$（すなわち $\sum_ix_i(g\cdot A)_i=0$）となるものがある。
+\end{lem}
+
+\begin{proof}
+$\Bb$ はコンパクトなので $\rho$ はとれる。$x\in B_\rho$ について、$[0,1]$ の上の線形常微分方程式
+\[
+h_x'(s)=-\Bigl(\sum_ix_iA_i(sx)\Bigr)h_x(s),\qquad h_x(0)=1
+\]
+を考える（$sx\in B_\rho$）。$(s,x,h)$ についての自励系 $(\dot s,\dot x,\dot h)=(1,0,-X(s,x)h)$（$X(s,x)=\sum_ix_iA_i(sx)$）に基礎1 定理 1.16 を使うと、解は $(s,x)$ について滑らかで、線形なので $|h|'\le|X||h|$ から有界にとどまり、脱出補題（同定理 (4)）により $s\in[0,1]$ 全体で存在する。$X\in\g$ なので $h_x(s)\in G$（$G=\U(n)$ なら $(h^*h)'=h^*(X^*+X)h=0$。一般の閉部分群 $G$ では、$G$ は $\U(n)$ の部分多様体で\tC（閉部分群定理）、$h\mapsto Xh$ は $G$ に接するので、$G$ の中の解が一意性により $h_x$ に一致する）。
+
+$g(x):=h_x(1)$ とおく。$t\in[0,1]$ について $s\mapsto h_x(ts)$ は $h_{tx}$ と同じ方程式（$\frac{\dd}{\dd s}h_x(ts)=-t\sum_ix_iA_i(tsx)h_x(ts)$）と同じ初期値をみたすので $h_{tx}(s)=h_x(ts)$、とくに $g(tx)=h_x(t)$。よって
+\[
+E(g)(x)=\frac{\dd}{\dd t}\Big|_{t=1}g(tx)=h_x'(1)=-A(E)(x)\,g(x),
+\]
+$(g\cdot A)(E)=g^{-1}E(g)+g^{-1}A(E)g=0$。
+\end{proof}
+
+$g$ は原点から出る線分に沿う平行移動（基礎1 定理 8.10）で作った枠で、$g\cdot A$ を\emph{動径ゲージ}の接続という。曲率の $L^2$ ノルムはゲージ不変なので、以下 $A$ ははじめから動径ゲージ $A(E)=0$（$B_\rho$ の上）にあるとしてよい。
+
+\begin{lem}[拡大の族]\label{C:lem:family}
+\tP\ $A$ は $B_\rho$（$\rho>1$）の上で滑らかで $A(E)=0$ とする。$t\in J:=(-1,\rho)$、$|x|<\rho/\max(1,|t|)$ について
+\[
+A_t(x):=\sum_it\,A_i(tx)\,\dd x_i\qquad(\text{すなわち }A_t=\varphi_t^*A,\ \varphi_t(x)=tx)
+\]
+とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $(t,x)\mapsto A_t(x)$ は $J\times\Bb$ の近傍で滑らかで、$A_0=0$、$A_1=A$。とくに $t\mapsto A_t$ は $J$ から各 $C^m(\Bb)$ への $C^1$ 写像。
+\item $A_t(E)=0$。とくに $\partial B$ の上で $A_t(\nu)=0$。
+\item $0<t\le1$ なら $F_{A_t}=\varphi_t^*F_A$ で、$\nrm{F_{A_t}}_{L^2(B)}=\nrm{F_A}_{L^2(B_t)}\le\nrm{F_A}_{L^2(B)}$。
+\item $0\le t\le1$ なら $\nrm{A_t}_{C^k(\Bb)}\le\nrm{A}_{C^k(\Bb)}$（すべての $k$）。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) は定義から。(b)(c) は命題~\ref{C:prop:confnorm}（$x_0=0$、$\lambda=t$）。(d) $\partial^\alpha(tA_i(tx))=t^{1+|\alpha|}(\partial^\alpha A_i)(tx)$ で、$0\le t\le1$、$tx\in\Bb$。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{主定理と a priori 評価}\label{C:ss:uhlstate}
+%--------------------------------------------------
+\begin{thm}[Uhlenbeck のゲージ固定]\label{C:thm:uhlenbeck}
+\tP\ $G\subset\U(n)$ を閉部分群とし、$\varepsilon_U$、$C_U=4$ を \eqref{C:eq:delta} のとおりとする。$A$ を $\Bb$ を含む開集合の上の滑らかな $\g$ 値 1 形式（自明な $G$ 束の接続）で
+\[
+\nrm{F_A}_{L^2(B)}<\varepsilon_U
+\]
+をみたすものとする。このとき $u\in C^\infty(\Bb;G)$ で、$\tilde A:=u\cdot A=u^{-1}\dd u+u^{-1}Au$ が
+\[
+\text{(i)}\ \dd^*\tilde A=0\ \ (B\text{ で}),\qquad \text{(ii)}\ \tilde A(\nu)=0\ \ (\partial B\text{ で}),\qquad \text{(iii)}\ \nrm{\tilde A}_{L^2_1(B)}\le C_U\nrm{F_A}_{L^2(B)}
+\]
+をみたすものがある。$\varepsilon_U$ と $C_U$ は $n$ にも $G$ にもよらない。
+\end{thm}
+
+証明の方針。動径ゲージにある $A$ の拡大の族 $A_t$（補題~\ref{C:lem:family}）について、
+\begin{equation}\label{C:eq:Sset}
+\cS:=\Bigl\{t\in[0,1]:\ \begin{array}{l}\text{ある }u\in C^\infty(\Bb;G)\text{ について }\partial_\nu u=0\ (\partial B\text{ で}),\\ \dd^*(u\cdot A_t)=0\ (B\text{ で}),\quad \nrm{u\cdot A_t}_{L^2_1(B)}\le\delta\end{array}\Bigr\}
+\end{equation}
+とおき、$\cS$ が $0$ を含み、$[0,1]$ の中で開かつ閉であることを示す。$A_t(\nu)=0$ なので、$\partial_\nu u=0$ は $(u\cdot A_t)(\nu)=u^{-1}\partial_\nu u+u^{-1}A_t(\nu)u=0$ と同値である。
+
+\begin{prop}[a priori 評価]\label{C:prop:apriori}
+\tP\ $\tilde A\in C^\infty(\Bb;\Lambda^1\otimes\g)$ が $\dd^*\tilde A=0$、$\partial B$ で $\tilde A(\nu)=0$、$\nrm{\tilde A}_{L^2_1(B)}\le\delta$ をみたすとする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\nrm{\tilde A}_{L^2_1(B)}\le4\nrm{F_{\tilde A}}_{L^2(B)}$。
+\item さらに $\tilde A=u\cdot A'$（$A'\in C^\infty(\Bb;\Lambda^1\otimes\g)$、$u\in C^\infty(\Bb;G)$）で、$\nrm{A'}_{C^k(\Bb)}\le M_k$（$k\ge0$）とする。このとき各 $k\ge1$ について、$k$、$n$、$M_0,\dots,M_k$ だけによる定数 $K_k$、$U_k$ があって $\nrm{\tilde A}_{L^2_k(B)}\le K_k$、$\nrm{u}_{L^2_k(B)}\le U_k$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+ノルムはすべて $B$ の上でとる。
+
+(a) 補題~\ref{C:lem:gaffney}(c)（$C_G<2$）と $\dd^*\tilde A=0$、$\dd\tilde A=F_{\tilde A}-\tilde A\wedge\tilde A$、\eqref{C:eq:wedge}、命題~\ref{C:prop:sob}(a) から
+\[
+\nrm{\tilde A}_{L^2_1}\le2\nrm{\dd\tilde A}\le2\nrm{F_{\tilde A}}+2\sqrt2\,\nrm{\tilde A}^2_{L^4}\le2\nrm{F_{\tilde A}}+2\sqrt2S^2\delta\,\nrm{\tilde A}_{L^2_1}\le2\nrm{F_{\tilde A}}+\tfrac12\nrm{\tilde A}_{L^2_1}
+\]
+（最後は \eqref{C:eq:deltacond}）。右辺の最後の項を左辺に移せばよい。
+
+(b) \emph{第 1 段：各点の評価。}$F':=F_{A'}$ とおくと、$|\nabla^jF'|\le\Phi_j$（$\Phi_j$ は $M_0,\dots,M_{j+1}$ だけによる）。$\tilde A=u^*\dd u+u^*A'u$ から $\dd u=u\tilde A-A'u$ で、ユニタリ不変性から
+\begin{gather}
+|\nabla u|\le|\tilde A|+M_0,\qquad |\nabla^2u|\le(|\tilde A|+M_0)^2+|\nabla\tilde A|+M_1,\label{C:eq:du}\\
+|F_{\tilde A}|=|F'|,\qquad |\nabla F_{\tilde A}|\le|\nabla F'|+2|F'||\nabla u|,\notag\\
+|\nabla^2F_{\tilde A}|\le|\nabla^2F'|+4|\nabla F'||\nabla u|+2|F'|(|\nabla^2u|+|\nabla u|^2).\label{C:eq:dF}
+\end{gather}
+（$F_{\tilde A}=u^*F'u$ に Leibniz 則を使い、$|\partial u^*|=|\partial u|$。2 階では、2 つの微分を 3 つの因子に配る 9 通りの項を数える。）
+
+\emph{第 2 段：$L^2_2$。}\eqref{C:eq:du}\eqref{C:eq:dF} と $\nrm{\tilde A}\le\delta$ から $\nrm{\nabla u}\le\delta+M_0|B|^{1/2}$、$\nrm{F_{\tilde A}}_{L^2_1}\le Q_1$（$Q_1$ は $M_0,M_1,M_2$ による）。命題~\ref{C:prop:absest}（$k=1$）と $\dd^*\tilde A=0$ から
+\[
+\nrm{\tilde A}_{L^2_2}\le C^{\mathrm a}_1\bigl(\nrm{F_{\tilde A}}_{L^2_1}+\nrm{\tilde A\wedge\tilde A}_{L^2_1}+\nrm{\tilde A}\bigr).
+\]
+$|\nabla(\tilde A\wedge\tilde A)|\le2\sqrt2|\tilde A||\nabla\tilde A|$ と系~\ref{C:cor:mult}(a) から $\nrm{\tilde A\wedge\tilde A}_{L^2_1}\le\sqrt2S^2\delta^2+2\sqrt2S^2\delta\nrm{\tilde A}_{L^2_2}$（$\nrm{\nabla\tilde A}_{L^4}\le S\nrm{\tilde A}_{L^2_2}$）。\eqref{C:eq:deltacond} で最後の項を吸収して $\nrm{\tilde A}_{L^2_2}\le2C^{\mathrm a}_1(Q_1+\sqrt2S^2\delta^2+\delta)=:K_2$。\eqref{C:eq:du} から $\nrm{\nabla^2u}\le2\nrm{\tilde A}_{L^4}^2+2M_0^2|B|^{1/2}+\delta+M_1|B|^{1/2}$ で、$\nrm{u}=(n|B|)^{1/2}$ と合わせて $\nrm{u}_{L^2_2}\le U_2$。$\nrm{\nabla u}_{L^4}\le S\delta+M_0|B|^{1/4}$ も成り立つ。
+
+\emph{第 3 段：$L^2_3$。}\eqref{C:eq:dF} の 2 階の式と第 2 段から $\nrm{F_{\tilde A}}_{L^2_2}\le Q_2$（$\nrm{|\nabla u|^2}=\nrm{\nabla u}^2_{L^4}$）。命題~\ref{C:prop:absest}（$k=2$）と $|\nabla^2(\tilde A\wedge\tilde A)|\le2\sqrt2(|\tilde A||\nabla^2\tilde A|+|\nabla\tilde A|^2)$ から
+\[
+\nrm{\tilde A}_{L^2_3}\le C^{\mathrm a}_2\bigl(Q_2+\sqrt2S^2\delta^2+2\sqrt2S^2\delta K_2+2\sqrt2S^2\delta\nrm{\tilde A}_{L^2_3}+2\sqrt2S^2K_2^2+\delta\bigr),
+\]
+吸収して $\nrm{\tilde A}_{L^2_3}\le K_3$。$\dd u=u\tilde A-A'u$ に系~\ref{C:cor:mult}(c)（$\nrm{u}_{L^\infty}=\sqrt n$、$\nrm{\tilde A}_{L^\infty}\le C\nrm{\tilde A}_{L^2_3}$）を使って $\nrm{u}_{L^2_3}\le\nrm u+\nrm{\dd u}_{L^2_2}\le U_3$。
+
+\emph{第 4 段：$k\ge3$ の帰納法。}$\nrm{\tilde A}_{L^2_k}\le K_k$、$\nrm{u}_{L^2_k}\le U_k$ とする。系~\ref{C:cor:mult}(b) から $\nrm{F_{\tilde A}}_{L^2_k}=\nrm{u^*F'u}_{L^2_k}\le C_k'U_k^2\Phi'_k$（$\Phi'_k$ は $\nrm{F'}_{C^k}$ の上界）、$\nrm{\tilde A\wedge\tilde A}_{L^2_k}\le C_k'K_k^2$。命題~\ref{C:prop:absest} から $\nrm{\tilde A}_{L^2_{k+1}}\le K_{k+1}$、$\dd u=u\tilde A-A'u$ と系~\ref{C:cor:mult}(b) から $\nrm{u}_{L^2_{k+1}}\le U_{k+1}$。
+\end{proof}
+
+この評価で大事なのは (a) の形である：$\nrm{\tilde A}_{L^2_1}\le\delta$ と仮定すると、結論は $\nrm{\tilde A}_{L^2_1}\le4\nrm{F}$ で、$\nrm{F}<\varepsilon_U=\delta/8$ なら $\delta/2$ 未満になる。仮定のしきい値と結論の間に\emph{隙間}があるので、連続法の「閉」と「開」がかみ合う。(b) の定数は大きくてよい（「閉」でコンパクト性を得るためだけに使う）。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{連続法}\label{C:ss:cont}
+%--------------------------------------------------
+\begin{lem}[正則性]\label{C:lem:reg}
+\tP\ $A'\in C^\infty(\Bb;\Lambda^1\otimes\g)$ が $\partial B$ で $A'(\nu)=0$ をみたすとし、ほとんどいたるところ $G$ に値をとる $u\in L^2_5(B;M_n(\C))$ が $\partial B$ で $\partial_\nu u=0$、$B$ で $\dd^*(u\cdot A')=0$ をみたすとする。このとき $u\in C^\infty(\Bb;G)$。
+\end{lem}
+
+\begin{proof}
+$L^2_5\subset C^2(\Bb)$ なので $u$ は $C^2$ で、いたるところ $G$ に値をとる。$\tilde A:=u\cdot A'=u^*\dd u+u^*A'u$ とおくと $\dd u=u\tilde A-A'u$ で、これに $\dd^*$ を作用させると（$\dd^*a=-\sum\partial_ia_i$）
+\begin{equation}\label{C:eq:Deltau}
+\Delta u=-\sum_i\partial_iu\,\tilde A_i+u\,\dd^*\tilde A-(\dd^*A')u+\sum_iA'_i\partial_iu=-\sum_i\partial_iu\,\tilde A_i-(\dd^*A')u+\sum_iA'_i\partial_iu .
+\end{equation}
+$m\ge5$ について $u\in L^2_m$ とすると、系~\ref{C:cor:mult}(b)（$m-1\ge3$）から $\tilde A\in L^2_{m-1}$ で、\eqref{C:eq:Deltau} の右辺は $L^2_{m-1}$ に入る。系~\ref{C:cor:neumannreg} から $u\in L^2_{m+1}$。帰納法で $u$ はすべての $L^2_m$ に入り、命題~\ref{C:prop:sob}(b) から $C^\infty(\Bb)$。
+\end{proof}
+
+\begin{lem}[$\cS$ は開]\label{C:lem:open}
+\tP\ 定理~\ref{C:thm:uhlenbeck} の仮定のもとで $A$ は動径ゲージにあるとし、$\cS$ を \eqref{C:eq:Sset} で定める。$t_0\in\cS$ なら、$\tau>0$ があって $[0,1]\cap(t_0-\tau,t_0+\tau)\subset\cS$。
+\end{lem}
+
+\begin{proof}
+\emph{第 0 段：しきい値の内側。}$t\in\cS$ で $u$ が \eqref{C:eq:Sset} の条件をみたせば、$\tilde A:=u\cdot A_t$ は命題~\ref{C:prop:apriori} の仮定をみたすので、補題~\ref{C:lem:family}(c) と合わせて
+\begin{equation}\label{C:eq:gap}
+\nrm{\tilde A}_{L^2_1}\le4\nrm{F_{A_t}}_{L^2(B)}\le4\nrm{F_A}_{L^2(B)}<4\varepsilon_U=\delta/2 .
+\end{equation}
+
+\emph{第 1 段：設定。}$t_0\in\cS$ の条件をみたす $u_0$ をとり、$B_t:=u_0\cdot A_t$（$t\in J$）、$\tilde A:=B_{t_0}$ とおく。$(t,x)\mapsto B_t(x)$ は $J\times\Bb$ の上で境界まで滑らかなので、$t\mapsto B_t$ は $J$ から $C^5(\Bb)\subset L^2_5$ への $C^1$ 写像で、$\partial B$ の上で $B_t(\nu)=u_0^{-1}\partial_\nu u_0+u_0^{-1}A_t(\nu)u_0=0$。Hilbert 空間
+\[
+\cX:=\{\xi\in L^2_5(B;\g):\ \partial B\text{ で }\partial_\nu\xi=0\},\qquad \cY:=L^2_3(B;\g)
+\]
+を考える（$L^2_5\subset C^2(\Bb)$ なので $\cX$ は閉部分空間）。$\Phi:J\times\cX\to\cY$ を
+\[
+\Phi(t,\xi):=\dd^*(e^{\xi}\cdot B_t)+\mean(\xi),\qquad e^\xi\cdot B_t=e^{-\xi}\dd e^{\xi}+e^{-\xi}B_te^{\xi}
+\]
+で定める（$\mean(\xi)$ は定数関数とみる）。$L^2_5$ は環（系~\ref{C:cor:mult}(b)）なので $\xi\mapsto e^{\pm\xi}=\sum_m(\pm\xi)^m/m!$ は $\cX\to L^2_5$ の滑らかな写像（絶対収束する冪級数）、$e^\xi\cdot B_t\in L^2_4$、$\dd^*:L^2_4\to L^2_3$ は有界線形なので、$\Phi$ は $C^1$ で、$\Phi(t_0,0)=\dd^*\tilde A=0$。
+
+\emph{第 2 段：$\Phi=0$ の意味。}$\Phi(t,\xi)=0$ なら $\mean(\xi)=0$ かつ $\dd^*(e^\xi\cdot B_t)=0$ である。実際 $a:=e^\xi\cdot B_t\in L^2_4\subset C^1(\Bb)$ の法成分は $\partial B$ の上で
+\[
+a(\nu)=e^{-\xi}\partial_\nu e^{\xi}+e^{-\xi}B_t(\nu)e^{\xi}=0\qquad\Bigl(\partial_\nu e^{\xi}=\int_0^1e^{s\xi}(\partial_\nu\xi)e^{(1-s)\xi}\dd s=0\Bigr)
+\]
+なので、補題~\ref{C:lem:green}（$\xi$ を定数 $1$ として）から $\int_B\dd^*a=0$。$\Phi=0$ を $B$ で積分すると $|B|\mean(\xi)=0$。
+
+\emph{第 3 段：線形化は同型。}$\xi\mapsto e^\xi\cdot\tilde A$ の $0$ での微分は $\eta\mapsto\dd_{\tilde A}\eta=\dd\eta+[\tilde A,\eta]$（命題~\ref{C:prop:slice}(a) と同じ計算）なので、$L:=D_\xi\Phi(t_0,0)$ は
+\[
+L\eta=\dd^*\dd_{\tilde A}\eta+\mean(\eta)=L_0\eta+K\eta,\qquad L_0\eta:=\Delta\eta+\mean(\eta),\quad K\eta:=\dd^*[\tilde A,\eta]=-\sum_i[\tilde A_i,\partial_i\eta]
+\]
+（最後の等号は $\dd^*\tilde A=0$ から）。
+
+$L_0:\cX\to\cY$ は有界な逆をもつ：$f\in\cY$、$c:=\mean(f)$ について命題~\ref{C:prop:neumann}（$k=3$）で $\Delta\xi=f-c$、$\partial_\nu\xi=0$、$\mean(\xi)=0$ の解 $\xi$ をとれば、$\eta:=\xi+c\in\cX$ が $L_0\eta=f$ をみたし、$\nrm{\eta}_{L^2_5}\le N_3\nrm{f-c}_{L^2_3}+|c||B|^{1/2}\le C\nrm{f}_{L^2_3}$。$L_0\eta=0$ なら、$\int_B\Delta\eta=-\int_{\partial B}\partial_\nu\eta=0$ から $\mean(\eta)=0$、$\Delta\eta=0$ で、命題~\ref{C:prop:neumann} の一意性から $\eta=0$。
+
+$K:\cX\to\cY$ はコンパクト：$\tilde A$ は境界まで滑らかなので $K$ は $L^2_5\to L^2_4$ の有界作用素で、$L^2_4\to L^2_3$ はコンパクト（命題~\ref{C:prop:sob}(c)）。よって $L_0^{-1}L=1+L_0^{-1}K$ は Hilbert 空間 $\cX$ の上の「恒等写像＋コンパクト」で、Fredholm の択一定理（基礎4 系 5.9）により、単射なら全単射である。
+
+$L$ が単射であることを示す。$L\eta=0$ とし、$a:=\dd_{\tilde A}\eta\in L^2_4\subset C^1(\Bb)$ とおくと、$\partial B$ で $a(\nu)=\partial_\nu\eta+[\tilde A(\nu),\eta]=0$。第 2 段と同じく $\int_B\dd^*a=0$ なので、$L\eta=0$ を積分して $\mean(\eta)=0$、$\dd^*a=0$。補題~\ref{C:lem:green} を $\xi=\eta$ に使って
+\[
+0=\int_B\langle\eta,\dd^*a\rangle=\int_B\langle\dd\eta,a\rangle=\nrm{\dd\eta}^2+\int_B\langle\dd\eta,[\tilde A,\eta]\rangle .
+\]
+各点で $|\langle\dd\eta,[\tilde A,\eta]\rangle|\le\sum_i|\partial_i\eta|\,2|\tilde A_i||\eta|\le2|\dd\eta||\tilde A||\eta|$ なので、Hölder、命題~\ref{C:prop:sob}(a)(d)（$\mean(\eta)=0$）と \eqref{C:eq:gap} から
+\[
+\nrm{\dd\eta}^2\le2\nrm{\dd\eta}\nrm{\tilde A}_{L^4}\nrm{\eta}_{L^4}\le2S^2\nrm{\tilde A}_{L^2_1}\sqrt{1+P^2}\,\nrm{\dd\eta}^2\le2S^2\sqrt{1+P^2}\,\delta\,\nrm{\dd\eta}^2\le\tfrac14\nrm{\dd\eta}^2
+\]
+（最後は \eqref{C:eq:deltacond}）。よって $\dd\eta=0$、$\eta$ は定数で平均 $0$、$\eta=0$。こうして $L$ は全単射で、有界な逆をもつ（開写像定理）。
+
+\emph{第 4 段：陰関数定理。}Banach 空間の陰関数定理\tC（基礎1 定理 1.15 と同じ主張で、証明（基礎1 付録 A.2 の縮小写像）もそのまま通る。Lang『Real and Functional Analysis』の逆写像定理の章\tQ）により、$\tau>0$ と $C^1$ 写像 $t\mapsto\xi(t)\in\cX$（$|t-t_0|<\tau$）で $\xi(t_0)=0$、$\Phi(t,\xi(t))=0$ となるものがある。$u_t:=u_0e^{\xi(t)}$ とおくと、$u_t\in L^2_5$ は $G$ に値をとり（$\xi(t)(x)\in\g$）、$\partial_\nu u_t=(\partial_\nu u_0)e^{\xi}+u_0\partial_\nu e^{\xi}=0$、第 2 段から $\dd^*(u_t\cdot A_t)=\dd^*(e^{\xi(t)}\cdot B_t)=0$。補題~\ref{C:lem:reg}（$A'=A_t$）から $u_t\in C^\infty(\Bb;G)$。最後に $t\mapsto u_t\cdot A_t=e^{\xi(t)}\cdot B_t\in L^2_4$ は連続で、$t=t_0$ で $\nrm{\cdot}_{L^2_1}<\delta/2$（\eqref{C:eq:gap}）なので、$\tau$ を小さくとり直せば $\nrm{u_t\cdot A_t}_{L^2_1}\le\delta$。よって $t\in\cS$。
+\end{proof}
+
+\begin{proof}[定理~\ref{C:thm:uhlenbeck} の証明]
+\emph{第 0 段。}補題~\ref{C:lem:radial} の $g$ で $A$ を $g\cdot A$ に替える。$\nrm{F_{g\cdot A}}=\nrm{F_A}$（命題~\ref{C:prop:gaugegp}(c)）で、最後に得る $u$ を $gu$ に替えれば $(gu)\cdot A=u\cdot(g\cdot A)$ なので、$A$ は動径ゲージにあるとしてよい。$\cS$ を \eqref{C:eq:Sset} で定める。
+
+\emph{第 1 段：$0\in\cS$。}$A_0=0$ なので $u=1$ が条件をみたす。
+
+\emph{第 2 段：開。}補題~\ref{C:lem:open}。
+
+\emph{第 3 段：閉。}$t_j\in\cS$、$t_j\to t_*$ とし、$u_j$ を条件をみたすものとする。$\tilde A_j:=u_j\cdot A_{t_j}$ は命題~\ref{C:prop:apriori} の仮定をみたし、補題~\ref{C:lem:family}(d) から $M_k:=\nrm{A}_{C^k(\Bb)}$ は $j$ によらない上界なので、すべての $k$ で $\nrm{u_j}_{L^2_k}\le U_k$（$j$ によらない）。Rellich（命題~\ref{C:prop:sob}(c)）で $L^2_{k+1}$ の有界列は $L^2_k$ で収束する部分列をもつので、$k=1,2,\dots$ について順に部分列をとり、対角線論法で、すべての $k$ について $L^2_k$ で収束する部分列（同じ記号）を得る。命題~\ref{C:prop:sob}(b) によりこれはすべての $C^m(\Bb)$ で収束し、極限 $u$ は $C^\infty(\Bb)$ に入り、$G$ は閉なので $u(x)\in G$。$\partial_\nu u=\lim\partial_\nu u_j=0$。補題~\ref{C:lem:family}(a) から $A_{t_j}\to A_{t_*}$（$C^m$）なので $u_j\cdot A_{t_j}\to u\cdot A_{t_*}$（$C^1(\Bb)$）で、$\dd^*(u\cdot A_{t_*})=0$、$\nrm{u\cdot A_{t_*}}_{L^2_1}=\lim\nrm{u_j\cdot A_{t_j}}_{L^2_1}\le\delta$。よって $t_*\in\cS$。
+
+\emph{第 4 段。}$[0,1]$ は連結なので $\cS=[0,1]$、とくに $1\in\cS$。条件をみたす $u$ について $\tilde A:=u\cdot A$ は (i)(ii) をみたし、\eqref{C:eq:gap} から $\nrm{\tilde A}_{L^2_1}\le4\nrm{F_A}_{L^2(B)}$。
+\end{proof}
+
+\begin{rem}[定理について]\label{C:rem:uhlenbeck}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item 定理の要は、ゲージ不変な量 $\nrm{F_A}_{L^2}$ が、ゲージを選べば接続の $L^2_1$ ノルムを\emph{線形に}抑えることである。$\nrm{F_A}$ が小さくなければこれは成り立たない：標準 instanton の尺度 $\lambda\to0$ の族では、$B$ の上の Coulomb ゲージ（実は族そのもの）で $\nrm{\nabla A}^2_{L^2(B)}\to\infty$ だが $\nrm{F}_{L^2(B)}^2\to8\pi^2$（問~\ref{pr:C_bpst}）。このとき $\nrm{F}_{L^2(B)}$ は $\varepsilon_U$ より大きく、定理の仮定は成り立たない。
+\item Uhlenbeck の原論文（K.~Uhlenbeck, Connections with $L^p$ bounds on curvature, Comm.\ Math.\ Phys.\ 83 (1982)）は一般次元 $n$ で、$\nrm{F_A}_{L^{n/2}}$ が小さければ $\nrm{\tilde A}_{L^p_1}\le C\nrm{F_A}_{L^p}$（$n/2\le p<n$）となる Coulomb ゲージを、$L^p_1$ の接続について構成している\tC。$n=4$、$p=2$ がこの定理で、$L^{n/2}$ が臨界のノルムである（注意~\ref{C:rem:critical}）。連続法の議論は DK 第2章 §2.3 に従った\tQ。Wehrheim『Uhlenbeck Compactness』は $L^p$ 版を境界つき多様体の上で詳しく証明している。
+\item この巻では接続が滑らかな場合に限った。$L^2_1$ の接続についても同じ結論が成り立つ（滑らかな接続で近似し、$L^2_2$ のゲージ変換の弱極限をとる）が、極限のゲージ変換の正則性に別の議論が要る\tC（Wehrheim『Uhlenbeck Compactness』、DK 第2章 §2.3\tQ）。
+\end{enumerate}
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{$\varepsilon$ 正則性}\label{C:ss:epsreg}
+%--------------------------------------------------
+Coulomb ゲージ $\dd^*\tilde A=0$ では、ASD 方程式 $F^+_{\tilde A}=\dd^+\tilde A+(\tilde A\wedge\tilde A)^+=0$ は
+\begin{equation}\label{C:eq:asdcoulomb}
+\dd^*\tilde A=0,\qquad \dd^+\tilde A=-(\tilde A\wedge\tilde A)^+\qquad(\dd^+a:=(\dd a)^+)
+\end{equation}
+となる。左辺の $\dd^*\oplus\dd^+:\Omega^1\to\Omega^0\oplus\Omega^+$ は $\R^4$ の定数係数の 1 階の作用素で、未知関数の数（4）と方程式の数（$1+3$）が等しい。次の補題はこれが楕円型であることの、定数まで込めた形である。
+
+\begin{lem}[$\dd^*\oplus\dd^+$ の評価]\label{C:lem:dplus}
+\tP\ $a\in C^\infty_c(\R^4;\Lambda^1\otimes V)$ と $k\ge0$ について
+\[
+\nrm{\nabla^{k+1}a}^2_{L^2}=\nrm{\nabla^k\dd^*a}^2_{L^2}+2\nrm{\nabla^k\dd^+a}^2_{L^2},\qquad\text{とくに}\qquad \nrm{\nabla^{k+1}a}\le\nrm{\nabla^k\dd^*a}+\sqrt2\,\nrm{\nabla^k\dd^+a}.
+\]
+\end{lem}
+
+\begin{proof}
+$b\in C^\infty_c$ について、補題~\ref{C:lem:gaffney} の最後の主張から $\nrm{\nabla b}^2=\nrm{\dd b}^2+\nrm{\dd^*b}^2$。一方、基礎1 §6.6 の式 (17) を成分ごとに使うと $(|(\dd b)^+|^2-|(\dd b)^-|^2)\vol=\sum_c\dd b_c\wedge\dd b_c=\dd\bigl(\sum_cb_c\wedge\dd b_c\bigr)$（$b=\sum_cb_ce_c$ は $V$ の正規直交基底での成分）で、コンパクト台なので Stokes の定理から積分は $0$：$\nrm{\dd^+b}=\nrm{\dd^-b}$。$\Lambda^+\perp\Lambda^-$ から $\nrm{\dd b}^2=2\nrm{\dd^+b}^2$。よって $\nrm{\nabla b}^2=\nrm{\dd^*b}^2+2\nrm{\dd^+b}^2$。$\dd$、$\dd^*$、$\dd^+$ は $\partial_i$ と可換なので、$b=\partial_{i_1}\cdots\partial_{i_k}a$ に使い、すべての $(i_1,\dots,i_k)$ について足せばよい。後半は $\sqrt{x^2+2y^2}\le x+\sqrt2y$。
+\end{proof}
+
+\begin{rem}[基礎4 の楕円評価との関係]\label{C:rem:dplus}
+$a$ の台が $(-\pi,\pi)^4$ に入れば、$a$ を $T^4$ の上の関数とみて基礎4 定理 4.2(1) を使うこともできる。$P=\dd^*\oplus\dd^+$ の主シンボルは
+\[
+|\sigma(\xi)v|^2=(\xi\cdot v)^2+|(\xi\wedge v)^+|^2=\tfrac12\bigl(|\xi|^2|v|^2+(\xi\cdot v)^2\bigr)\ge\tfrac12|\xi|^2|v|^2
+\]
+をみたす（$\xi\wedge v$ は分解可能なので $(\xi\wedge v)\wedge(\xi\wedge v)=0$、式 (17) から $|(\xi\wedge v)^+|^2=\frac12|\xi\wedge v|^2=\frac12(|\xi|^2|v|^2-(\xi\cdot v)^2)$）。よって基礎4 補題 4.1 の定数は $c=2^{-1/2}$ で、定理 4.2(1) は $\nrm{u}^2_{s+1}\le2(\nrm{Pu}^2_s+\nrm{u}^2_s)$ を与える。補題~\ref{C:lem:dplus} はその $\R^4$ での精密な形（低階の項がない）で、証明は Fourier 係数の代わりに部分積分で行った。
+\end{rem}
+
+\begin{thm}[$\varepsilon$ 正則性]\label{C:thm:epsreg}
+\tP\ $\varepsilon_R:=\min\{\varepsilon_U,\ 1/(32SS_0),\ 1\}$ とおく。各 $l\ge1$ について定数 $C_l$、各 $l\ge0$ について定数 $C'_l$（$l$ と $n$ だけによる）があって、次が成り立つ。$A$ を $\Bb$ を含む開集合の上の滑らかな接続（自明な $G$ 束、$G\subset\U(n)$ は閉部分群）で、$B$ の上で反自己双対（$F_A^+=0$）かつ
+\[
+\nrm{F_A}_{L^2(B)}<\varepsilon_R
+\]
+とする。定理~\ref{C:thm:uhlenbeck} の $\tilde A=u\cdot A$ について
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\nrm{\tilde A}_{L^2_l(B_{1/2})}\le C_l\nrm{F_A}_{L^2(B)}$（$l\ge1$）、
+\item $\displaystyle\sup_{B_{1/2}}|\nabla_A^lF_A|\le C'_l\nrm{F_A}_{L^2(B)}$（$l\ge0$）。
+\end{enumerate}
+ここで $\nabla_A$ は $\g$ 値の形式の共変微分（成分ごとの $\partial_i$ に $[A_i,\cdot\,]$ を加えたもの）で、$|\nabla_A^lF_A|$ はゲージ不変である。
+\end{thm}
+
+\begin{proof}
+$\varphi:=\nrm{F_A}_{L^2(B)}<\varepsilon_R\le1$ とおく。$\tilde A\in C^\infty(\Bb)$ は $\dd^*\tilde A=0$、$\nrm{\tilde A}_{L^2_1(B)}\le4\varphi$ をみたし、$F_{\tilde A}=u^{-1}F_Au$ で $\star$ は形式の部分にだけ働くので $F^+_{\tilde A}=0$、すなわち \eqref{C:eq:asdcoulomb} が成り立つ。
+
+\emph{第 0 段：小さい球の Sobolev 定数。}$\frac12\le r\le1$、$f\in L^2_1(B_r)$ について $f_r(y):=f(ry)$ とおくと、命題~\ref{C:prop:sob}(a) から
+\[
+\nrm{f}_{L^4(B_r)}=r\nrm{f_r}_{L^4(B)}\le rS\bigl(r^{-4}\nrm{f}^2_{L^2(B_r)}+r^{-2}\nrm{\nabla f}^2_{L^2(B_r)}\bigr)^{1/2}\le\frac Sr\nrm{f}_{L^2_1(B_r)}\le2S\nrm{f}_{L^2_1(B_r)} .
+\]
+
+\emph{第 1 段：帰納法の設定。}$r_k:=\frac12+2^{-k-1}$（$k\ge0$）とおく（$r_0=1$、$r_k\downarrow\frac12$）。次の主張 $(P_k)$ を $k\ge1$ について示す：
+\[
+(P_k)\qquad \nrm{\tilde A}_{L^2_k(B_{r_{k-1}})}\le C_k\varphi .
+\]
+$(P_1)$ は $C_1=4$ で成り立つ。$(P_k)$ を仮定する（$k\ge1$）。$\chi\in C^\infty_c(B_{r_{k-1}})$ を $0\le\chi\le1$、$B_{r_k}$ の上で $\chi=1$ となるように固定し、$a:=\chi\tilde A\in C^\infty_c(\R^4)$ とおく。以下 $c$ は $k$、$\chi$、$n$ だけによる定数で、行ごとに変わってよい。
+
+\emph{第 2 段：方程式。}\eqref{C:eq:asdcoulomb} から
+\[
+\dd^*a=-\sum_i\partial_i\chi\,\tilde A_i,\qquad \dd^+a=(\dd\chi\wedge\tilde A)^++\chi\,\dd^+\tilde A=(\dd\chi\wedge\tilde A)^+-\chi(\tilde A\wedge\tilde A)^+ .
+\]
+補題~\ref{C:lem:dplus} と $|\omega^+|\le|\omega|$（$^+$ は定数係数の射影なので $\nabla$ と可換）から
+\begin{gather*}
+\nrm{\nabla^{k+1}a}\le T_1+\sqrt2T_2+\sqrt2T_3,\\
+T_1:=\nrm{\nabla^k(\textstyle\sum_i\partial_i\chi\,\tilde A_i)},\quad T_2:=\nrm{\nabla^k(\dd\chi\wedge\tilde A)},\quad T_3:=\nrm{\nabla^k(\chi\,\tilde A\wedge\tilde A)} .
+\end{gather*}
+Leibniz 則と $(P_k)$ から $T_1+\sqrt2T_2\le c\nrm{\tilde A}_{L^2_k(B_{r_{k-1}})}\le cC_k\varphi$。
+
+\emph{第 3 段：非線形項。}Leibniz 則で $\nabla^k(\chi\tilde A\wedge\tilde A)$ を、$\nabla^p\chi\otimes(\nabla^q\tilde A\wedge\nabla^s\tilde A)$（$p+q+s=k$）の形の項の和に展開する。
+
+(I) $p=0$、$(q,s)=(k,0),(0,k)$ の 2 項：各点で $|\chi\nabla^k\tilde A\wedge\tilde A|\le\sqrt2|\chi\nabla^k\tilde A||\tilde A|$ で、$\chi\nabla^k\tilde A=\nabla^ka-\sum_{p\ge1}\binom kp\nabla^p\chi\otimes\nabla^{k-p}\tilde A$。よって、Hölder、命題~\ref{C:prop:sob}(a)（$\R^4$ の形と $B$ の形）、第 0 段と $(P_k)$ から
+\begin{align*}
+\nrm{\chi\nabla^k\tilde A\wedge\tilde A}&\le\sqrt2\Bigl(\nrm{\nabla^ka}_{L^4(\R^4)}+c\sum_{j\le k-1}\nrm{\nabla^j\tilde A}_{L^4(B_{r_{k-1}})}\Bigr)\nrm{\tilde A}_{L^4(B)}\\
+&\le\sqrt2\bigl(S_0\nrm{\nabla^{k+1}a}+cC_k\varphi\bigr)\,4S\varphi .
+\end{align*}
+（$\nabla^j\tilde A\in L^2_1(B_{r_{k-1}})$ は $j+1\le k$ から。）
+
+(II) 残りの項は $q,s\le k-1$ で、各点で $c|\nabla^q\tilde A||\nabla^s\tilde A|$（$B_{r_{k-1}}$ の上）で抑えられるので、$L^2$ ノルムは $c\nrm{\nabla^q\tilde A}_{L^4(B_{r_{k-1}})}\nrm{\nabla^s\tilde A}_{L^4(B_{r_{k-1}})}\le c(2S)^2C_k^2\varphi^2\le cC_k^2\varphi$（$\varphi\le1$）。
+
+(I)(II) から $\sqrt2T_3\le16SS_0\varphi\nrm{\nabla^{k+1}a}+c(C_k+C_k^2)\varphi$。
+
+\emph{第 4 段：吸収。}$\varphi<1/(32SS_0)$ なので $16SS_0\varphi\le\frac12$ で、第 2 段・第 3 段と合わせて
+\[
+\nrm{\nabla^{k+1}a}\le\tfrac12\nrm{\nabla^{k+1}a}+c(C_k+C_k^2)\varphi,\qquad \nrm{\nabla^{k+1}a}\le c(C_k+C_k^2)\varphi
+\]
+（左辺は有限：$a$ は滑らかでコンパクト台）。$B_{r_k}$ の上で $a=\tilde A$ なので $\nrm{\nabla^{k+1}\tilde A}_{L^2(B_{r_k})}\le c(C_k+C_k^2)\varphi$、$(P_k)$ と合わせて $(P_{k+1})$ が成り立つ。吸収の条件 $16SS_0\varphi\le\frac12$ が $k$ によらないことに注意する。
+
+\emph{第 5 段：結論。}(a) は $B_{1/2}\subset B_{r_{l-1}}$ から。(b)：命題~\ref{C:prop:sob}(b) を $B_{1/2}$ で使うと（第 0 段と同じ拡大で定数は $B$ のものから決まる）$\nrm{\tilde A}_{C^{l+1}(\overline{B_{1/2}})}\le c\nrm{\tilde A}_{L^2_{l+4}(B_{1/2})}\le cC_{l+4}\varphi\le c'$。$\nabla_{\tilde A}^lF_{\tilde A}$ は $F_{\tilde A}=\dd\tilde A+\tilde A\wedge\tilde A$ に $\nabla+[\tilde A,\cdot\,]$ を $l$ 回作用させたもので、$\nabla^j\tilde A$（$0\le j\le l+1$）の積（因子は $1$ 個以上 $l+2$ 個以下）の和だから、各点で $|\nabla^l_{\tilde A}F_{\tilde A}|\le c\sum_{m=1}^{l+2}\nrm{\tilde A}^m_{C^{l+1}}\le c(1+c')^{l+1}\nrm{\tilde A}_{C^{l+1}}\le C'_l\varphi$。最後に $\nabla_{u\cdot A}(u^{-1}\omega u)=u^{-1}(\nabla_A\omega)u$ からゲージ不変性 $|\nabla^l_AF_A|=|\nabla^l_{\tilde A}F_{\tilde A}|$。
+\end{proof}
+
+\begin{cor}[曲率の各点評価]\label{C:cor:curvbound}
+\tP\ $x_0\in\R^4$、$r>0$ とし、$A$ を $\overline{B_r(x_0)}$ を含む開集合の上の滑らかな ASD 接続で $\nrm{F_A}_{L^2(B_r(x_0))}<\varepsilon_R$（すなわち $\int_{B_r(x_0)}|F_A|^2<\varepsilon_R^2$）をみたすものとする。このとき
+\[
+\sup_{B_{r/2}(x_0)}|\nabla_A^lF_A|\le C'_l\,r^{-2-l}\,\nrm{F_A}_{L^2(B_r(x_0))}\qquad(l\ge0),
+\]
+とくに
+\[
+\sup_{B_{r/2}(x_0)}|F_A|\le\frac{C'_0}{r^2}\Bigl(\int_{B_r(x_0)}|F_A|^2\Bigr)^{1/2}.
+\]
+\end{cor}
+
+\begin{proof}
+$\psi(y)=x_0+ry$ とし $A':=\psi^*A$ とおく。命題~\ref{C:prop:confnorm} から $A'$ は ASD で $\nrm{F_{A'}}_{L^2(B)}=\nrm{F_A}_{L^2(B_r(x_0))}$。$F_{A'}=\psi^*F_A$ の成分は $r^2F_{ij}(\psi(y))$、$\nabla_{A'}$ は 1 回ごとに $r$ を出すので $|\nabla_{A'}^lF_{A'}|(y)=r^{2+l}|\nabla_A^lF_A|(\psi(y))$。定理~\ref{C:thm:epsreg}(b) を $A'$ に使えばよい。
+\end{proof}
+
+\begin{rem}[Yang--Mills 接続と別証明]\label{C:rem:YMeps}
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item Yang--Mills 接続（$\dd_A^*F_A=0$）でも同じ $\varepsilon$ 正則性が成り立つ\tC（K.~Uhlenbeck, Removable singularities in Yang--Mills fields, Comm.\ Math.\ Phys.\ 83 (1982)）。Coulomb ゲージで方程式は $\dd^*\tilde A=0$、$\dd^*\dd\tilde A+(\tilde A$ の 2 次・3 次の項$)=0$ の 2 階の楕円系になり、同じブートストラップが通る。ASD の場合は 1 階の系 \eqref{C:eq:asdcoulomb} で済むので、この巻ではそれだけを証明した。
+\item 別の方法として、Weitzenböck の公式から $|F_A|$ が劣調和に近い微分不等式 $\Delta|F|\le c|F|^2$（平坦な計量で、ASD または Yang--Mills のとき）をみたすことを使い、平均値の不等式（Moser の反復）で $\sup_{B_{1/2}}|F|\le C\nrm{F}_{L^2(B)}$ を出す方法がある（DK 第2章・第4章、FU\tQ）。こちらはゲージを固定しないが、楕円型方程式の別の道具を要する。
+\end{enumerate}
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{曲がった計量・$S^4$・閉多様体}\label{C:ss:curved}
+%--------------------------------------------------
+§\ref{D:sec7} では、閉 4 次元 Riemann 多様体 $X$ の上の接続の列を、小さい測地球の上で調べる。正規座標で測地球を単位球に拡大すると、計量は平坦な計量に近くなる。そこで、平坦に近い計量について定理~\ref{C:thm:uhlenbeck}・\ref{C:thm:epsreg} を述べ直す。
+
+\begin{defn}[平坦に近い計量の族]\label{C:def:nearflat}
+$\eta\in(0,\frac18]$ と正数の列 $\Gamma=(\Gamma_k)_{k\ge0}$ について、$\mathfrak M(\eta,\Gamma)$ を、$\Bb$ を含む開集合の上の滑らかな Riemann 計量 $g=(g_{ij})$ で次をみたすものの全体とする。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item $\sum_jg_{ij}(x)x_j=x_i$（$x\in\Bb$。正規座標での Gauss の補題の形）、
+\item $\nrm{g-\delta}_{C^3(\Bb)}\le\eta$（$\delta$ は Euclid 計量）、
+\item すべての $k$ で $\nrm{g}_{C^k(\Bb)}\le\Gamma_k$。
+\end{enumerate}
+\end{defn}
+
+(i) から、$\partial B$ の上で $g(E,E)=\sum g_{ij}x_ix_j=|x|^2=1$、$\partial B$ に接する $X$ について $g(E,X)=\sum_jx_jX^j=0$。すなわち $g$ に関する外向き単位法ベクトルも $\nu=E$ で、境界条件 $a(\nu)=0$ は計量によらない。
+
+\begin{thm}[平坦に近い計量での定理]\label{C:thm:curved}
+\tP\ 普遍定数 $\eta_0\in(0,\frac18]$、$\varepsilon'_U$、$C'_U$、$\varepsilon'_R>0$ と、各 $l$ について $l$、$n$、$\Gamma$ だけによる定数 $C''_l$ があって、$g\in\mathfrak M(\eta_0,\Gamma)$ について次が成り立つ。ノルム $\nrm{F}_{L^2_g}$、$|\cdot|_g$ は $g$ で、$L^2_1$ ノルムは Euclid 計量でとる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Bb$ の近傍で滑らかな接続 $A$ が $\nrm{F_A}_{L^2_g(B)}<\varepsilon'_U$ をみたせば、$u\in C^\infty(\Bb;G)$ で $\tilde A=u\cdot A$ が $\dd^*_g\tilde A=0$、$\tilde A(\nu)=0$、$\nrm{\tilde A}_{L^2_1(B)}\le C'_U\nrm{F_A}_{L^2_g(B)}$ をみたすものがある。
+\item さらに $A$ が $g$ について ASD で $\nrm{F_A}_{L^2_g(B)}<\varepsilon'_R$ なら、$\sup_{B_{1/2}}|\nabla^l_AF_A|_g\le C''_l\nrm{F_A}_{L^2_g(B)}$（$\nabla_A$ は $g$ の Levi-Civita 接続と $A$ で作る）。とくに $\sup_{B_{1/2}}|F_A|_g\le C''_0\nrm{F_A}_{L^2_g(B)}$。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+定理~\ref{C:thm:uhlenbeck}・\ref{C:thm:epsreg} の証明を、次の変更でたどる。$c_0$ は普遍定数で、$\eta\le\eta_0$ が小さいことを何度か要求する。
+
+\emph{(1) ノルムの比較。}$\nrm{g-\delta}_{C^0}\le\eta$ から、形式の各点のノルムと体積について $(1-c_0\eta)|\omega|\le|\omega|_g\le(1+c_0\eta)|\omega|$、$|\sqrt{\det g}-1|\le c_0\eta$。$\eta_0$ を小さくとれば、$L^2_g$ と $L^2$ のノルムの比は $\frac12$ と $2$ の間にある。$\star_g$ についても $|\star_g\omega-\star\omega|\le c_0\eta|\omega|$。
+
+\emph{(2) $\dd^*_g$ と Green の公式。}$\dd^*_ga=-(\det g)^{-1/2}\sum_{i,j}\partial_i\bigl((\det g)^{1/2}g^{ij}a_j\bigr)=-\sum_{i,j}g^{ij}\partial_ia_j-\sum_jb^ja_j$（$b^j$ は $g$ の 1 階微分の式）。$\nrm{g-\delta}_{C^3}\le\eta$ から、$k\le2$ について $\nrm{(\dd^*_g-\dd^*)a}_{L^2_k}\le c_0\eta\nrm{a}_{L^2_{k+1}}$。一般の $k$ では最高階の項の係数 $g^{ij}-\delta^{ij}$ だけが $\eta$ で小さく、$\nrm{\nabla^k(\dd^*_g-\dd^*)a}\le c_0\eta\nrm{\nabla^{k+1}a}+c(\Gamma)\nrm{a}_{L^2_k}$。Green の公式は $\int\langle\dd\xi,a\rangle_g\vol_g=\int\langle\xi,\dd^*_ga\rangle\vol_g+\int_{\partial B}\langle\xi,a(\nu)\rangle\dd\sigma_g$（$\nu=E$）。
+
+\emph{(3) Gaffney と境界評価。}$a(\nu)=0$ なら補題~\ref{C:lem:gaffney}(c) と (2) から $\nrm{a}_{L^2_1}\le2(\nrm{\dd a}+\nrm{\dd^*_ga}+c_0\eta\nrm{a}_{L^2_1})$、$4c_0\eta\le1$ なら $\nrm{a}_{L^2_1}\le4(\nrm{\dd a}+\nrm{\dd^*_ga})$。同じく命題~\ref{C:prop:absest}（$k=1,2$）は、$c_0\eta C^{\mathrm a}_k\le\frac12$ なら定数 $2C^{\mathrm a}_k$ で $\dd^*_g$ について成り立つ。$k\ge3$ では命題~\ref{C:prop:absest} の計量 $g$ の版（定数は $g$ による）を使う。
+
+\emph{(4) Uhlenbeck の定理。}動径ゲージ（補題~\ref{C:lem:radial}）は計量によらない。拡大の族では、$\varphi_t^*$ による引き戻しと 2 形式の $L^2$ ノルムの共形不変性から $\nrm{F_{A_t}}_{L^2_g(B)}=\nrm{F_A}_{L^2_{g(\cdot/t)}(B_t)}\le2\nrm{F_A}_{L^2_g(B)}$（$g(\cdot/t)$ と $g$ はどちらも $\delta$ に近い）。a priori 評価 (a) は (1)(3) から $\nrm{\tilde A}_{L^2_1}\le16\nrm{F_{\tilde A}}_{L^2_g}$（$\delta$ を普遍定数倍だけ小さくとり直す）、したがって $\nrm{\tilde A_t}_{L^2_1}\le32\nrm{F_A}_{L^2_g}$ で、$C'_U:=32$、$\varepsilon'_U:=\delta'/64$（$\delta'$ はとり直した $\delta$）とすれば隙間 \eqref{C:eq:gap} が保たれる。(b) の高い評価は (3) による。「開」では $\Phi(t,\xi):=\dd^*_g(e^\xi\cdot B_t)+\mean(\xi)$、$L_0:=\Delta_g+\mean$（$\Delta_g=\dd^*_g\dd$）とし、$L_0$ の可逆性は命題~\ref{C:prop:neumann} の計量 $g$ の版から（$f\in\cY$ に $c:=\int f\vol_g/\int_B\vol_g$ をとり、$\Delta_g\xi=f-c$、$\partial_\nu\xi=0$ の解に定数 $c-\mean(\xi)$ を足す）、単射性は $\int\cdot\,\vol_g$ で積分して $\mean(\eta)=0$ を出せば同じ議論。正則性（補題~\ref{C:lem:reg}）では \eqref{C:eq:Deltau} が $\Delta_gu=-\sum g^{ij}\partial_iu\,\tilde A_j-(\dd^*_gA')u+\sum g^{ij}A'_j\partial_iu$ になり、計量 $g$ の Neumann 問題の正則性を使う。
+
+\emph{(5) $\varepsilon$ 正則性。}$g$ について ASD なら $\dd^*_g\tilde A=0$、$\dd^{+_g}\tilde A=-(\tilde A\wedge\tilde A)^{+_g}$（$\dd^{+_g}a=\frac12(1+\star_g)\dd a$）。補題~\ref{C:lem:dplus} と (1)(2) から、コンパクト台の $a$ について
+\[
+\nrm{\nabla^{k+1}a}\le\nrm{\nabla^k\dd^*_ga}+\sqrt2\nrm{\nabla^k\dd^{+_g}a}+3c_0\eta\nrm{\nabla^{k+1}a}+c(\Gamma)\nrm{a}_{L^2_k}
+\]
+（$\star_g-\star$ と $g^{ij}-\delta^{ij}$ の最高階の項だけが $\nabla^{k+1}a$ を含み、その係数は $\eta$ で小さい）。$3c_0\eta\le\frac14$ なら右辺の第 3 項は $k$ によらず吸収でき、残りは定理~\ref{C:thm:epsreg} の証明と同じ（定数は $\Gamma$ による。$\varepsilon'_R$ は $\varepsilon_R$ の普遍定数倍）。$|\cdot|_g$ と $|\cdot|$、$\nabla$ と Levi-Civita 接続の差（Christoffel 記号、$\Gamma$ で抑えられる）は最後の各点評価で定数に吸収される。
+\end{proof}
+
+\begin{cor}[閉多様体の小さい測地球]\label{C:cor:manifold}
+\tP\ $(X,g)$ を向きづけられた閉 4 次元 Riemann 多様体、$P\to X$ を主 $G$ 束とする。$r_X>0$ と、$X$ だけによる列 $\Gamma(X)$ があって、$x\in X$、$0<r\le r_X$ について次が成り立つ。$T_xX$ の正規直交基底で $T_xX=\R^4$ とし、$\Psi_{x,r}(y):=\exp_x(ry)$（$y\in\Bb$。測地球 $B_r(x)$ の上への微分同相）とおくと、$g_{x,r}:=r^{-2}\Psi_{x,r}^*g\in\mathfrak M(\eta_0,\Gamma(X))$。したがって
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $P$ の接続 $A$ が $\nrm{F_A}_{L^2(B_r(x))}<\varepsilon'_U$ をみたせば、$P|_{B_r(x)}$ の自明化で、$\Psi_{x,r}$ で引き戻した接続形式 $\tilde A$ が $\dd^*_{g_{x,r}}\tilde A=0$、$\tilde A(\nu)=0$、$\nrm{\tilde A}_{L^2_1(B)}\le C'_U\nrm{F_A}_{L^2(B_r(x))}$ をみたすものがある。
+\item さらに $A$ が ASD で $\nrm{F_A}_{L^2(B_r(x))}<\varepsilon'_R$ なら、$\displaystyle\sup_{B_{r/2}(x)}|\nabla^l_AF_A|\le C''_l\,r^{-2-l}\nrm{F_A}_{L^2(B_r(x))}$（$C''_l$ は $l$、$n$、$X$ による）。
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+正規座標 $y\mapsto\exp_x(y)$ での計量の成分 $g_{ij}(x;y)$ は $(x,y)$（$|y|\le2r_1$、$r_1$ は単射半径より小さい）について滑らかで、$g_{ij}(x;0)=\delta_{ij}$、$\partial_kg_{ij}(x;0)=0$、Gauss の補題 $\sum_jg_{ij}(x;y)y_j=y_i$ をみたす\tC（Riemann 幾何の初歩。正規座標と Gauss の補題）。$X$ はコンパクトなので、これらの導関数は $x$ について一様に抑えられる。$(g_{x,r})_{ij}(y)=g_{ij}(x;ry)$ で $\partial^\alpha_y(g_{x,r})_{ij}=r^{|\alpha|}(\partial^\alpha g_{ij})(x;ry)$ だから、Taylor の定理より $\nrm{g_{x,r}-\delta}_{C^3(\Bb)}\le Cr^2$、$\nrm{g_{x,r}}_{C^k(\Bb)}\le\Gamma_k(X)$（$r\le r_1$）。$Cr_X^2\le\eta_0$ ととればよい。$B_r(x)$ は可縮なので $P|_{B_r(x)}$ は自明。曲率の $L^2$ ノルムと ASD 条件は計量の定数倍（$r^{-2}$）で変わらない（2 形式の共形不変性）ので、定理~\ref{C:thm:curved} を $g_{x,r}$ と引き戻した接続に使う。(b) の $r^{-2-l}$ は系~\ref{C:cor:curvbound} と同じく $|\cdot|_{g_{x,r}}=r^{2+l}|\cdot|_g$ から。
+\end{proof}
+
+\begin{rem}[$S^4$ と共形平坦な場合]\label{C:rem:S4}
+丸い $S^4$ の測地球 $B$ は、中心の対蹠点からの立体射影で $\R^4$ の原点を中心とする球に共形に写る。曲率の $L^2$ ノルムと ASD 条件は共形不変なので、$S^4$ の測地球の上では定理~\ref{C:thm:uhlenbeck}・\ref{C:thm:epsreg} を平坦な計量のまま使える（Coulomb 条件は平坦な計量の $\dd^*$ で、$\dd^*$ は 1 形式の上で共形不変でないことに注意）。$\sup|F|$ は共形因子の分だけ変わり、半径が一定以下の測地球では因子は一様に抑えられる。立体射影で $\R^4$ の標準 instanton の族を $S^4$ に移すと、§\ref{D:sec7} の例（尺度 $\lambda\to0$ で 1 点に泡が立つ）になる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{C:sec6} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 動径ゲージ $A(E)=0$（線分に沿う平行移動）をとると、拡大の族 $A_t=\varphi_t^*A$ はすべて動径ゲージで、$A_0=0$、$\nrm{F_{A_t}}_{L^2(B)}\le\nrm{F_A}_{L^2(B)}$。境界条件 $\tilde A(\nu)=0$ はゲージ変換の Neumann 条件 $\partial_\nu u=0$ になる。
+\item a priori 評価：$\dd^*\tilde A=0$、$\tilde A(\nu)=0$、$\nrm{\tilde A}_{L^2_1}\le\delta$ なら Gaffney と $\nrm{\tilde A\wedge\tilde A}\le\sqrt2S^2\nrm{\tilde A}^2_{L^2_1}$ で $\nrm{\tilde A}_{L^2_1}\le4\nrm{F}$。$\nrm F<\delta/8$ なら結論は $\delta/2$ 未満で、しきい値との間に隙間がある。
+\item 開：$\Phi(t,\xi)=\dd^*(e^\xi\cdot B_t)+\mean(\xi)$ の線形化 $\Delta+\mean+K$（$K$ はコンパクト）は指数 $0$、単射性は小ささと Poincaré--Wirtinger から。閉：境界評価で全 $L^2_k$ ノルムを一様に抑え、Rellich と対角線論法。
+\item $\varepsilon$ 正則性：Coulomb ゲージで ASD は $\dd^*\tilde A=0$、$\dd^+\tilde A=-(\tilde A\wedge\tilde A)^+$。コンパクト台では $\nrm{\nabla a}^2=\nrm{\dd^*a}^2+2\nrm{\dd^+a}^2$（$\dd^*\oplus\dd^+$ の楕円性）。カットオフで最高階の非線形項を $16SS_0\nrm F\le\frac12$ で吸収し、すべての階で $\nrm{\tilde A}_{L^2_l(B_{1/2})}\le C_l\nrm F$、$\sup_{B_{1/2}}|\nabla_A^lF_A|\le C'_l\nrm F$。拡大して $\sup_{B_{r/2}}|F|\le C r^{-2}\nrm{F}_{L^2(B_r)}$。
+\item 閉多様体の測地球では、正規座標と拡大で計量が $\mathfrak M(\eta_0,\Gamma)$ に入り、同じ結論が普遍的な $\varepsilon$ で成り立つ。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec6} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{連続法で何を連続に動かすか。}動かすのは接続 $A_t$ で、ゲージ変換 $u_t$ は各 $t$ で存在を示すだけである（$t$ について連続に選べることは使わない）。「閉」で要るのはゲージ変換の列の収束部分列で、そのために高い Sobolev ノルムの一様評価が要る。
+\item \emph{隙間。}仮定 $\nrm{\tilde A}_{L^2_1}\le\delta$ と結論 $\nrm{\tilde A}_{L^2_1}<\delta/2$ の差がなければ、「開」の議論で $\delta$ を少し超えてしまう可能性を排除できない。$\nrm{F}$ が小さいという仮定は、この隙間を作るために使われる。
+\item \emph{平均の項。}$\Delta$ は Neumann 条件のもとで定数を核にもち、$\int\Delta\eta=0$ という余核の条件がある。$\Phi$ に $\mean(\xi)$ を足すと両方が同時に処理され、$\Phi=0$ から $\mean(\xi)=0$ と Coulomb 条件の両方が出る（第 2 段）。
+\item \emph{$\varepsilon$ 正則性のゲージ。}評価 (a) は Coulomb ゲージでの主張で、(b) はゲージ不変な主張である。ASD 方程式 $F^+=0$ そのものは楕円型でない（ゲージ変換で解がいくらでも動く）。Coulomb 条件を加えてはじめて楕円系になる。
+\item \emph{臨界性と吸収。}$\nabla^k\tilde A\cdot\tilde A$ の項は、$\nabla^k\tilde A\in L^4$ を使う時点で 1 階上のノルムを含み、通常の帰納法では閉じない。これを小さい係数 $\nrm{\tilde A}_{L^4}\le4S\nrm F$ で左辺に吸収するのが、4 次元の臨界性の典型的な処理である。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec6} の問題}
+%--------------------------------------------------
+\begin{probl}{★標準}{C_bpst}
+$\lambda>0$ について、$\R^4=\HH$ の上の $\su(2)=\mathrm{Im}\,\HH$ 値 1 形式
+\[
+A^{(\lambda)}:=\mathrm{Im}\Bigl(\frac{\bar x\,\dd x}{\lambda^2+|x|^2}\Bigr),\qquad F_{A^{(\lambda)}}=\frac{\lambda^2\,\dd\bar x\wedge\dd x}{(\lambda^2+|x|^2)^2}
+\]
+を考える（定義~\ref{B:def:bpst} の族で中心 $0$、尺度 $\lambda$ のもの。$|F_{A^{(\lambda)}}|^2=48\lambda^4/(\lambda^2+|x|^2)^4$ は認めてよい）。
+(a) $A^{(\lambda)}(E)=0$ と $\dd^*A^{(\lambda)}=0$ を示せ。したがって $A^{(\lambda)}$ は動径ゲージかつ、単位球 $B$ の上で Coulomb ゲージ（$\dd^*A=0$、$A(\nu)=0$）にある\hint{$\mathrm{Im}(\bar x\,\dd x)$ の各成分は $x_1\dd x_2-x_2\dd x_1+\cdots$ の形の、回転の生成元に双対な 1 形式}。
+(b) $\displaystyle\int_B|F_{A^{(\lambda)}}|^2=8\pi^2\frac{1+3\lambda^2}{(1+\lambda^2)^3}$ を示せ。$\lambda\to0$ と $\lambda\to\infty$ での極限を求め、$\lambda\to0$ でエネルギーが原点に集中することを説明せよ。
+(c) $|A^{(\lambda)}|^2=6|x|^2/(\lambda^2+|x|^2)^2$、$|\nabla A^{(\lambda)}|^2=24(\lambda^4+\lambda^2|x|^2+|x|^4)/(\lambda^2+|x|^2)^4$ を認めて、$\lambda\to\infty$ で $\lambda^4\nrm{A^{(\lambda)}}^2_{L^2_1(B)}\to14\pi^2$、$\lambda^4\nrm{F}^2_{L^2(B)}\to24\pi^2$ を示し、定理~\ref{C:thm:uhlenbeck} の評価 $\nrm{\tilde A}_{L^2_1}\le4\nrm{F}$ と比べよ。
+(d) $\lambda\to0$ で $\nrm{\nabla A^{(\lambda)}}^2_{L^2(B)}\ge3\pi^2\log(1/\lambda)\to\infty$（$\lambda<1$）を示せ。(b) と合わせると、この Coulomb ゲージでは比 $\nrm{A^{(\lambda)}}_{L^2_1(B)}/\nrm{F}_{L^2(B)}$ が有界でない。これが定理~\ref{C:thm:uhlenbeck} と矛盾しないのはなぜか、仮定 $\nrm{F_A}_{L^2(B)}<\varepsilon_U$ と (b) を比べて説明せよ。
+\end{probl}
+
+\begin{probl}{標準}{C_gap}
+(a) $A$ を $\R^4$ の上の滑らかな ASD 接続（自明な $\SU(2)$ 束）で $\nrm{F_A}_{L^2(\R^4)}<\varepsilon_R$ をみたすものとする。系~\ref{C:cor:curvbound} を半径 $r\to\infty$ の球に使って $F_A\equiv0$ を示せ。とくに、平坦でない ASD 接続のエネルギーは $\varepsilon_R^2$ 以上であり、標準 instanton から $\varepsilon_R^2\le8\pi^2$ が従う。
+(b) 問~\ref{pr:C_bpst} の $A^{(\lambda)}$ について $\sup|F|=|F|(0)=4\sqrt3/\lambda^2$ を示せ。$r=s\lambda$（$s>0$）とおくと $\nrm{F}_{L^2(B_r)}$ は $s$ だけで決まり、$s\to0$ で $0$ に近づくことを示せ。$s$ を系~\ref{C:cor:curvbound} の仮定が成り立つほど小さく固定すると、系の両辺 $\sup_{B_{r/2}}|F|$ と $C'_0r^{-2}\nrm{F}_{L^2(B_r)}$ はどちらも $\lambda^{-2}$ に比例すること（評価の $r^{-2}$ は改良できないこと）を確かめ、さらに $C'_0\ge\sqrt2/\pi$ を導け。
+(c) (a) の結論は Yang--Mills 接続でも成り立つ（注意~\ref{C:rem:YMeps}(1)）が、ASD でない一般の接続では成り立たない。$\R^4$ の上の自明束の、曲率の $L^2$ ノルムがいくらでも小さく、しかし $0$ でない接続の例を挙げよ。
+\end{probl}

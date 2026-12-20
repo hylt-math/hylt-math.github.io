@@ -1,0 +1,768 @@
+%==================================================
+% ゲージ理論 第1巻　担当 B：§3 Yang--Mills 汎関数と反自己双対方程式、§4 instanton の例
+%==================================================
+% 担当 B で使うマクロ（統合時に pre_gauge01.tex へ集める）
+\providecommand{\qe}{\mathsf e}% 四元数の実基底 e_1=1, e_2=i, e_3=j, e_4=k
+\providecommand{\qu}{\mathsf u}% 純虚な単位 u_1=i, u_2=j, u_3=k
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Yang--Mills 汎関数と反自己双対方程式}\label{B:sec3}
+%==================================================
+§\ref{A:sec2} で主束 $P$ の接続の空間 $\cA_P$ とゲージ群 $\cG$ を用意し、instanton 数 $k=c_2(P)$ が整数であることを確かめた（定理~\ref{A:thm:cw}）。この節では、$\cA_P$ の上の汎関数
+\[
+\YM(A)=\int_X|F_A|^2\,\dd\vol
+\]
+を調べ、4 次元ではその下限が位相不変量 $8\pi^2|k|$ で与えられ、下限に達するのが反自己双対（ASD）接続であることを示す。これは基礎1 §6.6 の末尾「ゲージ理論への伏線」で予告した 3 つのこと、すなわち (i) $F=\pm\star F$ なら Yang--Mills 方程式が自動的に成り立つ、(ii) $\int|F|^2$ は $\tr(F\wedge F)$ の積分で下から押さえられ、等号は（反）自己双対のとき、(iii) 方程式 $F^+=0$ は共形不変、の完全な証明である。後半では、可約な ASD 接続が調和形式と結びつくこと（§\ref{B:ss:red}）と、Kähler 曲面上で ASD 方程式が正則構造と Hermite--Einstein 条件に分かれること（§\ref{B:ss:kahler}。基礎2 §6 末の Donaldson--Uhlenbeck--Yau の予告）を述べる。
+
+\paragraph{この節で使う前の巻の番号。}基礎1 の Hodge 星（定義 6.4、命題 6.5、$\R^4$ の表 例 6.7）、共形変換での $\star$ の変化（式 (14)）、$d$ の随伴 $\delta$（命題 6.8、例 6.9）、調和形式（定義 6.10、命題 6.11）、Hodge の定理（定理 6.13。証明は基礎4 系 6.4）、$\Lambda^\pm$ の基底と式 (17)（§6.6）、交叉形式の符号（問 59）、Stokes の定理（定理 4.22、系 4.24）、$\CP^2$ の Betti 数（例 5.31）、貼り合わせ定理（定理 7.8）、共変外微分（式 (26)、(29)）、曲率（定義 8.12、定理 8.13）、$d_\nabla$ の積則とトレース（補題 8.16）、Bianchi 恒等式（定理 8.17）、計量接続（命題 8.19）、主束の接続の変換則（命題 9.6）とゲージ変換（§9.5）、Chern 形式（定義 10.1）、Chern--Weil（定理 10.2）、Whitney 和（命題 10.12）、$c_2=\frac1{8\pi^2}\tr(F\wedge F)$（例 10.13）、電磁気学との対応（§10.8）。%
+基礎2 の $\Lambda^{p,q}$（定義 1.2、命題 1.3、例 1.4、例 1.5）、$(g,J,\omega)$（定義 1.6、命題 1.7）、ユニタリ基底（補題 1.8）、トレース $\mathrm{tr}_\omega$（命題 1.15）、$\dbar$ 作用素と正則構造（定義 5.14、定理 5.15）、Chern 接続（定理 6.2、命題 6.4）。%
+基礎4 の $d^*=\delta$ がコンパクトな台の形式でも随伴であること（例 3.7）。%
+この巻の §\ref{A:sec2}：内積と $d_A$（§\ref{A:ss:review}）、定義~\ref{A:def:gaugegroup}、命題~\ref{A:prop:stab}、注意~\ref{A:rem:reduction}、補題~\ref{A:lem:trFF}、定理~\ref{A:thm:cw}。
+
+\paragraph{記号。}$X$ は向きづけられた 4 次元 Riemann 多様体（§\ref{B:ss:inner}・§\ref{B:ss:YM} では次元 $n$ でよい）、$P\to X$ は主 $\SU(2)$ 束（一般の結果は $\U(n)$ 束でも同じ）、$E=P\times_{\SU(2)}\C^2$ は同伴する Hermite ベクトル束、$\ad P\subset\End E$ はトレース $0$ の歪 Hermite な自己準同型の束である。接続 $A\in\cA_P$ は $E$ のユニタリ接続 $\nabla_A$ と同じもので（基礎1 定理 9.11）、$P$ の局所切断（$E$ のユニタリ枠）では $\nabla_A=\dd+A$、$A$ は $\su(2)$ 値の 1 形式、曲率は $F_A=\dd A+A\wedge A\in\Om^2(\ad P)$ である。ゲージ変換 $g\in\cG$ は局所的に ${g:U\to\SU(2)}$ で、$A\mapsto g^{-1}Ag+g^{-1}\dd g$、$F_A\mapsto g^{-1}F_Ag$（定義~\ref{A:def:gaugegroup}、基礎1 §9.5）。$\su(2)$ の内積は $\langle a,b\rangle=-\tr(ab)$（正定値。$-\tr(a^2)=\tr(a^*a)$）。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{$\ad P$ 値形式の内積と $d_A^*$}\label{B:ss:inner}
+%--------------------------------------------------
+基礎1 §6.2 の形式の内積を $\ad P$ 値に延ばす（§\ref{A:ss:review} の式 \eqref{A:eq:normtr} の内積と同じもの）。$\alpha,\beta\in\Om^k(\ad P)$ は局所的には $\su(2)$ 値の $k$ 形式で、$\alpha\wedge\star\beta$ は行列の積と形式の外積を同時にとった $\End E$ 値の $n$ 形式、$\tr(\alpha\wedge\star\beta)$ はそのトレースで、枠によらない $n$ 形式である。
+
+\begin{defn}[$\ad P$ 値形式の内積]\label{B:def:inner}
+$\alpha,\beta\in\Om^k(\ad P)$ の各点の内積 $\langle\alpha,\beta\rangle$ を
+\[
+\langle\alpha,\beta\rangle\,\vol=-\tr(\alpha\wedge\star\beta)
+\]
+で定め、$|\alpha|^2=\langle\alpha,\alpha\rangle$、$(\alpha,\beta)=\int_X\langle\alpha,\beta\rangle\vol$、$\|\alpha\|^2=(\alpha,\alpha)$ とおく（積分は収束するとき）。
+\end{defn}
+
+\begin{lem}\label{B:lem:inner}
+\tP\ $\alpha,\beta\in\Om^k(\ad P)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 正の向きの正規直交余枠 $(e^1,\dots,e^n)$ とユニタリ枠で $\alpha=\sum_I\alpha_Ie^I$、$\beta=\sum_I\beta_Ie^I$（$\alpha_I,\beta_I$ は $\su(2)$ 値の関数、$I$ は増加的な多重添字）と書くと $\langle\alpha,\beta\rangle=\sum_I\langle\alpha_I,\beta_I\rangle$。とくに $\langle\ ,\ \rangle$ は対称で正定値。
+\item ゲージ不変：${g:U\to\SU(2)}$ について $\langle g^{-1}\alpha g,g^{-1}\beta g\rangle=\langle\alpha,\beta\rangle$。
+\item $\langle\star\alpha,\star\beta\rangle=\langle\alpha,\beta\rangle$。
+\item $n=4$、$k=2$ なら $\tr(\alpha\wedge\beta)=-\langle\alpha,\star\beta\rangle\vol$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) 値（行列）は 0 形式なので形式の部分と可換で、$\alpha\wedge\star\beta=\sum_{I,J}\alpha_I\beta_J\,e^I\wedge\star e^J$。基礎1 定義 6.4 と命題 6.5(i) により $e^I\wedge\star e^J=\delta_{IJ}\vol$ なので $-\tr(\alpha\wedge\star\beta)=\sum_I(-\tr(\alpha_I\beta_I))\vol$。$-\tr(ab)$ は $\su(2)$ 上の対称な正定値形式である。
+
+(b) $\tr$ は共役で不変：$\tr(g^{-1}\alpha g\wedge\star g^{-1}\beta g)=\tr(g^{-1}(\alpha\wedge\star\beta)g)=\tr(\alpha\wedge\star\beta)$。
+
+(c) (a) の表示と、各点で $\star$ が $\Lambda^kT^*X$ の等長写像であること（基礎1 命題 6.5(iv)）から。
+
+(d) $n=4$ の 2 形式では $\star\star=1$（命題 6.5(iii)）なので $\tr(\alpha\wedge\beta)=\tr(\alpha\wedge\star(\star\beta))=-\langle\alpha,\star\beta\rangle\vol$。
+\end{proof}
+
+$\ad P$ 値形式の共変外微分 $d_A$ は、$\End E$ の誘導接続によるもの（基礎1 式 (29)）で、枠では
+\begin{equation}\label{B:eq:dA}
+d_A\varphi=\dd\varphi+A\wedge\varphi-(-1)^k\varphi\wedge A\qquad(\varphi\in\Om^k(\ad P)).
+\end{equation}
+とくに $a\in\Om^1(\ad P)$ では $d_Aa=\dd a+A\wedge a+a\wedge A$。基礎1 補題 8.16 により $d_A(\varphi\wedge\psi)=d_A\varphi\wedge\psi+(-1)^k\varphi\wedge d_A\psi$、$\dd\tr\varphi=\tr d_A\varphi$ が成り立ち、Bianchi 恒等式（定理 8.17）は $d_AF_A=0$ である。接続を $A+a$（$a\in\Om^1(\ad P)$）に変えると
+\begin{equation}\label{B:eq:Fvar}
+F_{A+a}=F_A+d_Aa+a\wedge a
+\end{equation}
+（$\dd(A+a)+(A+a)\wedge(A+a)$ を展開して $\dd a+A\wedge a+a\wedge A=d_Aa$）。ゲージ変換 $g$ については $d_{g\cdot A}(g^{-1}\varphi g)=g^{-1}(d_A\varphi)g$（\eqref{B:eq:dA} を直接展開する。$\dd(g^{-1})=-g^{-1}\dd g\,g^{-1}$ から出る項が $g^{-1}\dd g$ の項と打ち消し合う）。
+
+\begin{lem}[$d_A$ の形式的随伴]\label{B:lem:dAstar}
+\tP\ $X$ を向きづけられた $n$ 次元 Riemann 多様体とし、$\Om^k(\ad P)$ 上で
+\[
+d_A^*:=(-1)^{n(k+1)+1}\star d_A\star=(-1)^k\star^{-1}d_A\star\ :\ \Om^k(\ad P)\to\Om^{k-1}(\ad P)
+\]
+とおく。$\alpha\in\Om^{k-1}(\ad P)$、$\beta\in\Om^k(\ad P)$ の一方がコンパクトな台をもてば $(d_A\alpha,\beta)=(\alpha,d_A^*\beta)$。とくに $n=4$ では\emph{すべての次数で} $d_A^*=-\star d_A\star$ である。
+\end{lem}
+
+\begin{proof}
+積則と $\dd\tr=\tr d_A$（基礎1 補題 8.16）から
+\[
+\dd\tr(\alpha\wedge\star\beta)=\tr(d_A\alpha\wedge\star\beta)+(-1)^{k-1}\tr(\alpha\wedge d_A\star\beta).
+\]
+台はコンパクトなので、左辺の積分は Stokes の定理（基礎1 定理 4.22、$\partial X=\emptyset$）で $0$。$\gamma:=\star^{-1}d_A\star\beta\in\Om^{k-1}(\ad P)$ とおくと $d_A\star\beta=\star\gamma$ なので、定義~\ref{B:def:inner} により右辺の積分は $-(d_A\alpha,\beta)-(-1)^{k-1}(\alpha,\gamma)$。よって $(d_A\alpha,\beta)=(-1)^k(\alpha,\gamma)$。$\star^{-1}$ を $\star$ で書き直す部分は基礎1 命題 6.8 の証明と同じで、指数は $n(k+1)+1$（mod 2）になる。$n=4$ なら $4(k+1)+1$ は奇数である。
+\end{proof}
+
+$A=0$（自明束の自明接続）では $d_A^*$ は基礎1 の $\delta$ そのもので、たとえば $\R^4$ の 1 形式では $d^*(\sum_if_i\dd x_i)=-\sum_i\partial_if_i$（基礎1 例 6.9）。符号は「$d$ の随伴」から決まったもので、他書の $\pm\star d\star$ とは符号が違うことがある。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Yang--Mills 汎関数と第 1 変分}\label{B:ss:YM}
+%--------------------------------------------------
+\begin{defn}[Yang--Mills 汎関数]\label{B:def:YM}
+接続 $A\in\cA_P$ について
+\[
+\YM(A):=\int_X|F_A|^2\,\dd\vol=\|F_A\|^2\in[0,\infty]
+\]
+を Yang--Mills 汎関数という（$\frac12$ は付けない）。$\YM(A)<\infty$ のとき $A$ は\emph{有限エネルギー}であるという。
+\end{defn}
+
+\begin{prop}[第 1 変分と Yang--Mills 方程式]\label{B:prop:EL}
+\tP\ $X$ を向きづけられた Riemann 多様体（次元は任意）とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\YM$ はゲージ不変：$g\in\cG$ について $\YM(g\cdot A)=\YM(A)$。
+\item $\YM(A)<\infty$、$a\in\Om^1(\ad P)$ がコンパクトな台をもつとき、$\YM(A+ta)$ は $t$ の 4 次以下の多項式で
+\[
+\frac{\dd}{\dd t}\Big|_{t=0}\YM(A+ta)=2(d_Aa,F_A)=2(a,d_A^*F_A).
+\]
+\item $A$ がすべてのコンパクトな台の $a$ について (b) の微分を $0$ にすることと、\emph{Yang--Mills 方程式}
+\[
+d_A^*F_A=0\qquad\bigl(\text{同値な形 }d_A\star F_A=0\bigr)
+\]
+は同値である。これをみたす接続を Yang--Mills 接続という。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) $F_{g\cdot A}=g^{-1}F_Ag$ と補題~\ref{B:lem:inner}(b)。
+
+(b) \eqref{B:eq:Fvar} から $F_{A+ta}=F_A+t\,d_Aa+t^2a\wedge a$。$a$ の台 $K$ の外では被積分関数は変わらず、$K$ の上では各項が有界なので
+\[
+\YM(A+ta)-\YM(A)=2t(F_A,d_Aa)_K+t^2\bigl(\|d_Aa\|_K^2+2(F_A,a\wedge a)_K\bigr)+2t^3(d_Aa,a\wedge a)_K+t^4\|a\wedge a\|_K^2
+\]
+（添字 $K$ は $K$ 上の積分）。$t=0$ での微分は $2(d_Aa,F_A)$ で、補題~\ref{B:lem:dAstar} により $2(a,d_A^*F_A)$。
+
+(c) $d_A^*F_A=0$ なら微分は $0$。逆に、コンパクトな台の $\chi\ge0$ をとり $a=\chi\,d_A^*F_A$ とすると $0=(a,d_A^*F_A)=\int\chi|d_A^*F_A|^2$。$\chi$ は任意なので $d_A^*F_A=0$。$d_A^*=\pm\star d_A\star$ で $\star$ は同型なので、$d_A\star F_A=0$ と同値。
+\end{proof}
+
+Bianchi 恒等式 $d_AF_A=0$ と合わせると、Yang--Mills 接続は
+\[
+d_AF_A=0,\qquad d_A\star F_A=0
+\]
+をみたす。$\U(1)$ の場合（$A=-ia$、$a$ は実 1 形式、$F_A=-i\,\dd a$）、これは真空の Maxwell 方程式 $\dd F=0$、$\dd\star F=0$ である（基礎1 §10.8）。$\SU(2)$ では $d_A\star F=\dd\star F+A\wedge\star F-\star F\wedge A$ が $A$ について非線形で、ここに非可換性が現れる。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{4 次元の $\Lambda^\pm$ と共形不変性}\label{B:ss:conf}
+%--------------------------------------------------
+ここから $X$ は 4 次元とする。基礎1 §6.6 のとおり、$\Lambda^2$ 上で $\star^2=1$ なので $\Lambda^2=\Lambda^+\oplus\Lambda^-$（$\star=\pm1$ の固有空間、各 3 次元）。$\R^4$（または正の向きの正規直交余枠）での基底を表~\ref{B:tab:lambda} に固定する。$\dd x_{ab}:=\dd x_a\wedge\dd x_b$ と略記する。
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{cll}
+\toprule
+ & $\Lambda^+$（$\star=+1$） & $\Lambda^-$（$\star=-1$）\\
+\midrule
+$m=1$ & $\omega_1^+=\dd x_{12}+\dd x_{34}$ & $\omega_1^-=\dd x_{12}-\dd x_{34}$\\
+$m=2$ & $\omega_2^+=\dd x_{13}-\dd x_{24}$ & $\omega_2^-=\dd x_{13}+\dd x_{24}$\\
+$m=3$ & $\omega_3^+=\dd x_{14}+\dd x_{23}$ & $\omega_3^-=\dd x_{14}-\dd x_{23}$\\
+\bottomrule
+\end{tabular}
+\caption{$\Lambda^\pm$ の基底（基礎1 §6.6 と同じ）。$|\omega_m^\pm|^2=2$、$\omega_m^\pm\wedge\omega_l^\pm=\pm2\delta_{ml}\vol$、$\omega_m^+\wedge\omega_l^-=0$、$\langle\omega_m^+,\omega_l^-\rangle=0$。}
+\label{B:tab:lambda}
+\end{table}
+
+表の性質は基礎1 例 6.7 の $\star$ の表と $\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\vol$ からすぐ出る（問~\ref{pr:B_asd}(a)）。$\ad P$ 値でも同様に
+\[
+\Om^2(\ad P)=\Om^+(\ad P)\oplus\Om^-(\ad P),\qquad F=F^++F^-,\quad F^\pm=\tfrac12(F\pm\star F),
+\]
+で、この分解は直交する：$\langle F^+,F^-\rangle=\langle\star F^+,\star F^-\rangle=-\langle F^+,F^-\rangle$（補題~\ref{B:lem:inner}(c)）。
+
+\begin{defn}[反自己双対接続・instanton]\label{B:def:asd}
+$F_A^+=0$（すなわち $\star F_A=-F_A$）をみたす接続を\emph{反自己双対}（anti-self-dual、ASD）接続、$F_A^-=0$ をみたすものを\emph{自己双対}（SD）接続という。この巻では ASD 接続を \emph{instanton} と呼ぶ。
+\end{defn}
+
+$\R^4$ で $F=\sum_{a<b}F_{ab}\dd x_{ab}$ と書くと、$\langle F,\omega_m^+\rangle$ は $F_{12}+F_{34}$、$F_{13}-F_{24}$、$F_{14}+F_{23}$ なので
+\begin{equation}\label{B:eq:asdcomp}
+F^+=0\iff F_{12}+F_{34}=0,\quad F_{13}-F_{24}=0,\quad F_{14}+F_{23}=0 .
+\end{equation}
+$\su(2)$ 値なのでこれは 9 本の実の方程式で、未知関数は $A=\sum A_a\dd x_a$ の 12 個、ゲージの自由度が 3 個ある。向きを逆にすると $\star$ は $-\star$ に変わり（基礎1 §6 のつまずきやすい点 3）、SD と ASD が入れ替わる。
+
+\begin{prop}[共形不変性]\label{B:prop:conf}
+\tP\ $X$ を向きづけられた 4 次元多様体とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 計量を $\tilde g=e^{2u}g$（$u\in\Cinf(X)$）に変えても $\Lambda^2$ 上の $\star$ は変わらない。したがって $\Lambda^\pm$ と ASD 方程式 $F_A^+=0$ は共形類（と向き）だけで決まる。
+\item $F\in\Om^2(\ad P)$ について $|F|^2_{\tilde g}\,\dd\vol_{\tilde g}=|F|^2_g\,\dd\vol_g$。とくに $\YM$ は共形不変である。
+\item $\phi:(X,g)\to(Y,h)$ を向きを保つ微分同相で $\phi^*h=e^{2u}g$ となるもの（共形微分同相）とする。$Y$ 上の接続 $A$ について、$\phi^*A$ が ASD であることと $A$ が ASD であることは同値で、$\YM_g(\phi^*A)=\YM_h(A)$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) 基礎1 式 (14) で $n=4$、$k=2$ とすると $\tilde\star=e^{0\cdot u}\star=\star$。
+
+(b) $|F|^2\vol=-\tr(F\wedge\star F)$（定義~\ref{B:def:inner}）の右辺は計量に $\star$ を通してしか依存せず、(a) により $\Lambda^2$ 上の $\star$ は変わらない。
+
+(c) $\phi$ は $(X,\phi^*h)$ から $(Y,h)$ への向きを保つ等長写像なので、引き戻しは $\star$ と可換：$\phi^*(\star_h\beta)=\star_{\phi^*h}\phi^*\beta$（$\star$ の定義 $\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\vol$ は等長写像で保たれる）。2 形式では (a) により $\star_{\phi^*h}=\star_g$。また $F_{\phi^*A}=\phi^*F_A$（$\dd$、$\wedge$ は引き戻しと可換）。よって $\star_gF_{\phi^*A}=\phi^*(\star_hF_A)$ で、ASD 性は同値。$\YM$ は $\int_X\phi^*(-\tr(F_A\wedge\star_hF_A))=\int_Y-\tr(F_A\wedge\star_hF_A)$（向きを保つ微分同相での積分の変数変換）。
+\end{proof}
+
+$\R^4$ の平行移動 $x\mapsto x+a$ と拡大 $x\mapsto\lambda x$（$\lambda>0$）は向きを保つ共形微分同相なので、ASD 接続を ASD 接続に写し、$\YM$ を保つ。拡大で $\YM$ が変わらないことは 4 次元に特有で、$n$ 次元では $|F|^2\dd\vol$ は $\lambda^{4-n}$ 倍になる。§\ref{C:sec5}・§\ref{C:sec6} で見るように、これが「曲率の $L^2$ ノルムが小さい」という仮定が尺度によらず意味をもつ理由である。
+
+次の補題は $S^4$ 上の instanton を $\R^4$ の言葉で扱うための準備である。
+
+\begin{lem}[立体射影]\label{B:lem:stereo}
+\tP\ $S^4\subset\R^5$ を単位球面、${\sigma:\R^4\to S^4\setminus\{N\}}$、$\sigma(x)=\bigl(2x,\ |x|^2-1\bigr)/(1+|x|^2)$（$N=(0,1)$）とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\sigma^*g_{S^4}=\dfrac{4}{(1+|x|^2)^2}\sum_a\dd x_a^2$。
+\item $\R^4=\HH$ と同一視し（§\ref{B:ss:quat}）、$x\ne0$ について $y:=x^{-1}=\bar x/|x|^2$ とおく。$y$ は $S^4\setminus\{\sigma(0)\}$ の座標に延び（$N$ で $y=0$）、この座標でも計量は $4(1+|y|^2)^{-2}\sum_a\dd y_a^2$。座標変換 $x\mapsto y$ は向きを保つ。
+\end{enumerate}
+以下 $S^4=\R^4\cup\{\infty\}$（$\infty=N$）の向きは $x$ 座標の $\dd x_1\wedge\dots\wedge\dd x_4$ で定める。$x$、$y$ の 2 枚の座標はこの向きで正で、どちらでも計量は Euclid 計量と共形である。
+\end{lem}
+
+\begin{proof}
+(a) $\rho=1+|x|^2$ とおくと $\sigma_a=2x_a/\rho$、$\sigma_5=1-2/\rho$、$\dd\rho=2\sum x_a\dd x_a$。
+\[
+\sum_{a\le4}\dd\sigma_a^2=\frac{4\sum\dd x_a^2}{\rho^2}-\frac{8(\sum x_a\dd x_a)\dd\rho}{\rho^3}+\frac{4|x|^2\dd\rho^2}{\rho^4}
+=\frac{4\sum\dd x_a^2}{\rho^2}-\frac{4\dd\rho^2}{\rho^3}+\frac{4|x|^2\dd\rho^2}{\rho^4},
+\]
+$\dd\sigma_5^2=4\dd\rho^2/\rho^4$。$\dd\rho^2$ の係数は $-4/\rho^3+4(|x|^2+1)/\rho^4=0$。
+
+(b) $\sigma'(u):=(2u,\ 1-|u|^2)/(1+|u|^2)$ は南極 $(0,-1)$ からの立体射影の逆で、(a) と同じ計算で $\sigma'^*g_{S^4}=4(1+|u|^2)^{-2}\sum\dd u_a^2$。$x\ne0$ で $\bar y=x/|x|^2$ なので
+\[
+\sigma'(\bar y)=\Bigl(\frac{2x}{|x|^2},\ 1-\frac1{|x|^2}\Bigr)\Big/\Bigl(1+\frac1{|x|^2}\Bigr)=\sigma(x).
+\]
+よって $y\mapsto\sigma'(\bar y)$ が $S^4\setminus\{\sigma(0)\}$ の座標で、$\bar y$ の成分の符号を変えても $\sum\dd y_a^2$ は同じなので計量の式を得る。向き：$x\mapsto\bar x$ は 3 つの座標の符号を変えるので行列式 $-1$、反転 $x\mapsto x/|x|^2$ の微分は $|x|^{-2}(I-2xx^T/|x|^2)$ で、$I-2xx^T/|x|^2$ は鏡映なので行列式は負。合成 $x\mapsto\bar x/|x|^2$ の行列式は正である。
+\end{proof}
+
+命題~\ref{B:prop:conf}(c) と補題~\ref{B:lem:stereo} から、$S^4$ の開集合上の接続が（丸い計量について）ASD であることは、$x$ 座標・$y$ 座標で書いた接続が Euclid 計量について ASD であることと同値で、$\YM$ も Euclid 計量で計算してよい。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{エネルギー等式と下限}\label{B:ss:energy}
+%--------------------------------------------------
+§\ref{A:sec2} の補題~\ref{A:lem:trFF} % REF: A の表外ラベル
+により、向きづけられた 4 次元 Riemann 多様体上の $F\in\Om^2(\ad P)$ について各点で
+\begin{equation}\label{B:eq:trFF}
+|F|^2=|F^+|^2+|F^-|^2,\qquad \tr(F\wedge F)=\bigl(|F^-|^2-|F^+|^2\bigr)\vol .
+\end{equation}
+補題~\ref{B:lem:inner}(d) からも直接出る：$\tr(F\wedge F)=-\langle F,\star F\rangle\vol=-\langle F^++F^-,F^+-F^-\rangle\vol$。これは基礎1 式 (17) $\alpha\wedge\alpha=(|\alpha^+|^2-|\alpha^-|^2)\vol$ の $\ad P$ 値版で、内積に $-\tr$ が入るため符号が逆になる。
+
+\begin{thm}[エネルギー等式と下限]\label{B:thm:energy}
+\tP\ $X$ を向きづけられた閉 4 次元 Riemann 多様体、$P\to X$ を主 $\SU(2)$ 束、$k=c_2(P)=\frac1{8\pi^2}\int_X\tr(F_A\wedge F_A)$（定理~\ref{A:thm:cw} により整数で $A$ によらない）とする。すべての $A\in\cA_P$ について
+\[
+\YM(A)=8\pi^2k+2\int_X|F_A^+|^2=-8\pi^2k+2\int_X|F_A^-|^2 .
+\]
+したがって $\YM(A)\ge8\pi^2|k|$ で、
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $k>0$ のとき、等号 $\YM(A)=8\pi^2k$ は $A$ が ASD のときに限る。
+\item $k<0$ のとき、等号は $A$ が SD のときに限る。
+\item $k=0$ のとき、等号 $\YM(A)=0$ は $A$ が平坦のときに限る。
+\end{enumerate}
+とくに ASD 接続は $k\ge0$ の束にしか存在せず、$k=0$ の ASD 接続は平坦である。
+\end{thm}
+
+\begin{proof}
+\eqref{B:eq:trFF} を積分すると $8\pi^2k=\int|F^-|^2-\int|F^+|^2$、$\YM(A)=\int|F^+|^2+\int|F^-|^2$。辺々足し引きして 2 つの等式を得る。$\YM-8\pi^2k=2\int|F^+|^2\ge0$、$\YM+8\pi^2k=2\int|F^-|^2\ge0$ から $\YM\ge8\pi^2|k|$。(a) $k>0$ で $\YM=8\pi^2k$ なら $\int|F^+|^2=0$、$|F^+|^2$ は連続で非負なので $F^+=0$。逆に ASD なら $\YM=8\pi^2k$。(b) も同じ。(c) $\YM=0\iff F=0$。最後の主張：ASD なら $8\pi^2k=\int|F^-|^2=\YM(A)\ge0$ で、$k=0$ なら $F=0$。
+\end{proof}
+
+\begin{cor}[ASD 接続は Yang--Mills の最小点]\label{B:cor:asdYM}
+\tP
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 向きづけられた 4 次元 Riemann 多様体（コンパクトでなくてよい）上の ASD 接続・SD 接続は Yang--Mills 方程式をみたす。
+\item $X$ が閉で $k=c_2(P)\ge0$ のとき、$P$ 上の ASD 接続は $\YM$ の $\cA_P$ 上の絶対最小（値 $8\pi^2k$）を与える。$k>0$ で ASD 接続が存在すれば、絶対最小を与える接続はちょうど ASD 接続である。
+\end{enumerate}
+\end{cor}
+
+\begin{proof}
+(a) $\star F_A=\mp F_A$ なら $d_A\star F_A=\mp d_AF_A=0$（Bianchi、基礎1 定理 8.17）。(b) 定理~\ref{B:thm:energy}。
+\end{proof}
+
+\begin{rem}[最小でない Yang--Mills 接続]\label{B:rem:nonmin}
+逆は成り立たない。$S^4$ 上の $\SU(2)$ 束には、SD でも ASD でもない（したがって $\YM$ の最小ではない）Yang--Mills 接続が存在する（Sibner--Sibner--Uhlenbeck 1989\tC）。この巻とシリーズの以後の巻で扱うのは ASD 接続だけで、方程式が 1 階になること（$F^+_A=0$）が解析を大きく易しくする。
+\end{rem}
+
+\begin{rem}[非コンパクトな場合]\label{B:rem:noncompact}
+$\R^4$ 上の有限エネルギーの ASD 接続では、$\frac1{8\pi^2}\int_{\R^4}\tr(F\wedge F)=\frac1{8\pi^2}\YM(A)$ は積分として定まるが、それが整数であることは明らかではない。§\ref{B:sec4} の例では接続が $S^4$ に延びることを直接示して整数性を得る。一般の場合は、除去可能特異点定理（定理~\ref{D:thm:removable}）を共形写像で無限遠点に移して使うと $S^4$ に延び、整数になる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{可約な ASD 接続と調和形式}\label{B:ss:red}
+%--------------------------------------------------
+$X$ を向きづけられた閉 4 次元 Riemann 多様体とする。命題~\ref{A:prop:stab} により、$\SU(2)$ 接続 $A$ が可約（安定化部分群 $\Gamma_A$ が $\pm1$ より大きい）なら、$A$ は $\U(1)$ か $\SU(2)$ 全体に簡約される。後者はホロノミーが中心 $\{\pm1\}$ に入る場合で、このとき接続は平坦である（小さなループのホロノミーが $1$ なので、基礎1 命題 8.15 により $F_A=0$）。前者では（注意~\ref{A:rem:reduction}） % REF: A の表外ラベル
+$E\cong L\oplus L^{-1}$（$L$ は Hermite 直線束、$L^{-1}=L^*$）と分解し、$L$ のユニタリ接続 $\alpha$ によって $A=\alpha\oplus(-\alpha)$、ユニタリ枠で $A=\mathrm{diag}(\alpha,-\alpha)$（$\alpha$ は純虚数値の 1 形式）と書ける（$L^*$ の誘導接続は $-\alpha$、基礎1 §8.8 の表）。曲率は $F_A=\mathrm{diag}(F_\alpha,-F_\alpha)$、$F_\alpha=\dd\alpha$ である。実 2 形式
+\[
+\omega_\alpha:=\frac i{2\pi}F_\alpha
+\]
+は閉で、$c_1(L)$ を代表する（基礎1 定義 10.1、定理 10.2）。
+
+\begin{prop}[可約な ASD 接続]\label{B:prop:red}
+\tP\ 上の状況で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $|F_A|^2=8\pi^2|\omega_\alpha|^2$、$k=c_2(L\oplus L^{-1})=-\int_Xc_1(L)^2$。
+\item $A$ が ASD $\iff$ $\star\omega_\alpha=-\omega_\alpha$。このとき $\omega_\alpha$ は調和形式で、$c_1(L)$ の調和代表元（基礎1 定理 6.13）に一致する。
+\item 逆に、Hermite 直線束 $L$ について、$c_1(L)$ の調和代表元 $h_L$ が反自己双対（$h_L\in\cH^-$）なら、$L\oplus L^{-1}$ にはこの分解を保つ ASD 接続があり、$k=\int_X|h_L|^2\vol$。$c_1(L)\ne0$ なら $k>0$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) $F_\alpha=-2\pi i\,\omega_\alpha$ なので $-\tr(F_A\wedge\star F_A)=-2F_\alpha\wedge\star F_\alpha=8\pi^2\omega_\alpha\wedge\star\omega_\alpha=8\pi^2|\omega_\alpha|^2\vol$。Whitney 和（基礎1 命題 10.12）と $c_1(L^{-1})=-c_1(L)$ から $c(L\oplus L^{-1})=(1+c_1(L))(1-c_1(L))=1-c_1(L)^2$。
+
+(b) $\star F_A=-F_A\iff\star F_\alpha=-F_\alpha\iff\star\omega_\alpha=-\omega_\alpha$。このとき $\dd\omega_\alpha=0$ と $\delta\omega_\alpha=-\star\dd\star\omega_\alpha=\star\dd\omega_\alpha=0$ から $\omega_\alpha$ は閉かつ余閉で、調和（基礎1 命題 6.11(iii)）。各類の調和代表元はただ 1 つ（定理 6.13(iii)）。
+
+(c) $L$ のユニタリ接続 $\alpha_0$ をとる（基礎1 命題 8.19(b)）。$\omega_0:=\frac i{2\pi}F_{\alpha_0}$ と $h_L$ は同じ類なので $\omega_0=h_L+\dd\eta$（$\eta$ は実 1 形式）。$\alpha:=\alpha_0+2\pi i\eta$ は純虚数値の 1 形式を足したものなのでユニタリ接続で、$F_\alpha=F_{\alpha_0}+2\pi i\,\dd\eta$、$\omega_\alpha=\omega_0-\dd\eta=h_L$。よって (b) により $A=\alpha\oplus(-\alpha)$ は ASD。$k=-\int h_L\wedge h_L=\int|h_L|^2\vol$（$h_L\in\Lambda^-$ では $h_L\wedge h_L=-|h_L|^2\vol$）。
+\end{proof}
+
+\begin{rem}[$b_+$ の役割（第 2 巻への予告）]\label{B:rem:bplus}
+$\cH^2=\cH^+\oplus\cH^-$、$b_\pm=\dim\cH^\pm$ は交叉形式の符号（基礎1 問 59）で、計量によらない。一方、部分空間 $\cH^+\subset\cH^2\cong H^2(X;\R)$ は計量に依存する。$h'\in\cH^+$ について $\int h\wedge h'=\int h\wedge\star h'=(h,h')$ なので、類 $e$ の調和代表元が ASD であることは「$e$ が $\cH^+$ のすべての元と交叉形式で直交する」ことと同値である。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $b_+=0$（交叉形式が負定値）なら、すべての類が $\cH^-$ にあり、$c_1(L)\ne0$ ごとに可約な ASD 接続が存在する（$k=-c_1(L)^2$）。Donaldson の対角化定理の証明では、これらの可約接続がモジュライ空間の特異点として決定的な役割をもつ（第 2 巻）。
+\item $b_+\ge1$ なら、0 でない整数類 $e$ が $\cH^+$ と直交するのは計量についての余次元 $b_+$ の条件で、一般の計量では（$k>0$ の）可約な ASD 接続は現れない（Freed--Uhlenbeck の generic metric の定理\tC。第 2 巻）。
+\end{itemize}
+たとえば $\CP^2$ では $b_+=1$、$b_-=0$ なので、どの計量でも $\cH^-=0$ で、$k>0$ の可約な ASD 接続はない（問~\ref{pr:B_cp2}）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Kähler 曲面上の ASD 方程式}\label{B:ss:kahler}
+%--------------------------------------------------
+$(X,J,g)$ を複素 2 次元の Hermite 多様体（$g$ は $J$ と両立する計量）、$\omega=g(J\cdot,\cdot)$ を基本 2 形式とし（基礎2 定義 1.6）、$X$ の向きは複素構造の向きとする。$\Lambda^2\otimes\C=\Lambda^{2,0}\oplus\Lambda^{1,1}\oplus\Lambda^{0,2}$（基礎2 命題 1.3）。$\langle\ ,\ \rangle$ を $\Lambda^2$ の内積の複素双線形な延長とし、2 形式（または $\End E$ 値 2 形式）$\beta$ について
+\[
+\Lambda_\omega\beta:=\langle\beta,\omega\rangle,\qquad\text{同値な形}\quad\beta\wedge\omega=(\Lambda_\omega\beta)\vol
+\]
+とおく（$\omega\in\Lambda^+$ なので $\beta\wedge\omega=\beta\wedge\star\omega=\langle\beta,\omega\rangle\vol$。$\End E$ 値では値の部分はそのまま）。実 $(1,1)$ 形式では $\Lambda_\omega\beta$ は基礎2 命題 1.15 の $\mathrm{tr}_\omega\beta$ に等しい（$n=2$ の $2\beta\wedge\omega=(\mathrm{tr}_\omega\beta)\omega^2$ と $\omega^2=2\vol$ から）。$\Lambda^{1,1}_0:=\{\beta\in\Lambda^{1,1}:\Lambda_\omega\beta=0\}$ とおく。
+
+\begin{lem}[$\Lambda^\pm$ の型分解]\label{B:lem:lambda}
+\tP\ 各点で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\omega\in\Lambda^+$、$|\omega|^2=2$、$\omega\wedge\omega=2\vol$。
+\item $\Lambda^+\otimes\C=\Lambda^{2,0}\oplus\Lambda^{0,2}\oplus\C\omega$、$\Lambda^-\otimes\C=\Lambda^{1,1}_0$。
+\item 複素 2 形式 $\beta$ について $\beta^+=\beta^{2,0}+\beta^{0,2}+\frac12(\Lambda_\omega\beta)\,\omega$、$\beta^-=\beta^{1,1}-\frac12(\Lambda_\omega\beta)\,\omega$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+基礎2 補題 1.8 のユニタリ基底により、$g$ の正規直交基底 $e_1,Je_1,e_2,Je_2$ で、双対基底 $\varepsilon^1,\dots,\varepsilon^4$ について $\omega=\varepsilon^{12}+\varepsilon^{34}$ となるものがとれる。この基底は複素構造の向きで正（基礎2 例 1.4 の式 (5)）なので、$\R^4$ の標準基底として表~\ref{B:tab:lambda} が使える。$\dd z_1:=\varepsilon^1+i\varepsilon^2$、$\dd z_2:=\varepsilon^3+i\varepsilon^4$ は $\Lambda^{1,0}$ の基底である（$\varepsilon^1\circ J=-\varepsilon^2$、$\varepsilon^2\circ J=\varepsilon^1$ から $\dd z_1\circ J=i\,\dd z_1$）。展開すると
+\begin{gather*}
+\omega=\omega_1^+,\qquad \dd z_1\wedge\dd z_2=\omega_2^++i\,\omega_3^+,\qquad \dd\bar z_1\wedge\dd\bar z_2=\omega_2^+-i\,\omega_3^+,\\
+\dd z_1\wedge\dd\bar z_2=\omega_2^--i\,\omega_3^-,\qquad \dd z_2\wedge\dd\bar z_1=-\omega_2^--i\,\omega_3^-,\qquad \dd z_1\wedge\dd\bar z_1-\dd z_2\wedge\dd\bar z_2=-2i\,\omega_1^-.
+\end{gather*}
+(a) は表~\ref{B:tab:lambda}。(b) 1 行目から $\Lambda^{2,0}\oplus\Lambda^{0,2}\oplus\C\omega=\Lambda^+\otimes\C$。2 行目の 3 つは $\Lambda^{1,1}$ の元で、$\Lambda^-\otimes\C$ を張り、$\Lambda^+\perp\Lambda^-$ から $\omega$ と直交するので $\Lambda^{1,1}_0$ に入る。$\Lambda_\omega$ は $\Lambda^{1,1}$（4 次元）上で $0$ でない（$\Lambda_\omega\omega=2$）ので $\dim\Lambda^{1,1}_0=3$、よって $\Lambda^-\otimes\C=\Lambda^{1,1}_0$。(c) $\beta^{2,0}$、$\beta^{0,2}$ は $\Lambda^+$ に入り $\omega$ と直交するので $\Lambda_\omega\beta=\Lambda_\omega\beta^{1,1}$。$\beta^{1,1}=\frac12(\Lambda_\omega\beta)\omega+\bigl(\beta^{1,1}-\frac12(\Lambda_\omega\beta)\omega\bigr)$ で、第 2 項は $\Lambda^{1,1}_0=\Lambda^-\otimes\C$ に入る。
+\end{proof}
+
+\begin{prop}[Kähler 曲面上の ASD 接続]\label{B:prop:kahler}
+\tP\ $(X,J,g)$ を上のとおりとし、$E\to X$ を Hermite ベクトル束、$A$ をそのユニタリ接続、$F=F_A$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $F^+=0\iff F^{0,2}=0$ かつ $\Lambda_\omega F=0$。
+\item $F^{0,2}=0$ なら、$\dbar_A:=\nabla_A^{0,1}$ は $E$ の正則構造を定め、$\nabla_A$ はこの正則構造と Hermite 計量の Chern 接続である。
+\item したがって、$E$ 上の ASD ユニタリ接続とは、「$E$ の正則構造で、その Chern 接続の曲率が $\Lambda_\omega F=0$ をみたすもの」と同じものである。$X$ がコンパクト Kähler（$\dd\omega=0$）なら、このとき $\deg E:=\int_Xc_1(E)\wedge\omega=0$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) 補題~\ref{B:lem:lambda}(c) を $\End E$ 値で使うと $F^+=F^{2,0}+F^{0,2}+\frac12(\Lambda_\omega F)\omega$ で、3 つの成分は直和の別々の成分なので $F^+=0\iff F^{2,0}=F^{0,2}=0$ かつ $\Lambda_\omega F=0$。ユニタリ枠では $F^*=-F$（基礎1 命題 8.19(a)。$*$ は行列の共役転置と形式の複素共役）で、複素共役は $(0,2)$ 型を $(2,0)$ 型に写すので $(F^{0,2})^*=-F^{2,0}$。よって $F^{0,2}=0\iff F^{2,0}=0$。
+
+(b) $\dbar_A:=\pi^{0,1}\circ\nabla_A$ は $\dbar_A(fs)=\dbar f\otimes s+f\dbar_As$ をみたす $\dbar$ 作用素（基礎2 定義 5.14）で、局所枠で $\dbar_A(e\sigma)=e(\dbar\sigma+A^{0,1}\sigma)$、$\dbar_A^2=\dbar A^{0,1}+A^{0,1}\wedge A^{0,1}=(\dd A+A\wedge A)^{0,2}=F^{0,2}$（$(\dd A)^{0,2}=\dbar A^{0,1}$）。$F^{0,2}=0$ なら可積分で、基礎2 定理 5.15 により $\dbar_E=\dbar_A$ となる正則構造がただ 1 つある。$\nabla_A$ は計量と整合し $\nabla_A^{0,1}=\dbar_E$ なので、Chern 接続の一意性（基礎2 定理 6.2）により Chern 接続である。
+
+(c) (a)(b) と、逆に正則構造と計量の Chern 接続は $F^{0,2}=0$ をみたす（基礎2 命題 6.4：曲率は $(1,1)$ 型）ことから。次数：$\tr F$ も $\Lambda_\omega\tr F=0$ をみたすので $\int c_1(E)\wedge\omega=\frac i{2\pi}\int\tr F\wedge\omega=\frac i{2\pi}\int(\Lambda_\omega\tr F)\vol=0$。左辺が $c_1(E)$ と $[\omega]$ だけで決まるのは $\dd\omega=0$ のとき（Stokes）である。
+\end{proof}
+
+$\Lambda_\omega F$ は $\End E$ の切断で、$i\Lambda_\omega F=\lambda\cdot1_E$（$\lambda$ は定数）をみたす計量を \emph{Hermite--Einstein 計量}という（基礎2 §6.5 末の予告。$\Lambda_\omega$ の正規化は本によって定数倍違うが、「定数倍の恒等写像」という条件は正規化によらない）。トレースをとって積分すると $\lambda=2\pi\deg E/(\rk E\cdot\mathrm{Vol}(X))$ で、次数 $0$ の束では Hermite--Einstein 条件は $\Lambda_\omega F=0$ である。$\SU(2)$ 束では $\tr F=0$ なので $\deg E=0$ で、命題~\ref{B:prop:kahler} は「ASD $\iff$ 正則構造 $+$ Hermite--Einstein」となる。どの正則構造が Hermite--Einstein 計量をもつかに答えるのが次の定理で、この巻では証明しない。
+
+\begin{thm}[Donaldson--Uhlenbeck--Yau]\label{B:thm:duy}
+\tC\ $(X,\omega)$ をコンパクト Kähler 多様体、$E$ を正則ベクトル束とする。$E$ が Hermite--Einstein 計量をもつことと、$E$ が多重安定（同じ傾き $\deg/\rk$ の安定な束の直和）であることは同値である。
+\end{thm}
+\src{S. K. Donaldson, Proc. London Math. Soc. 50 (1985)（射影的な曲面）、K. Uhlenbeck--S.-T. Yau, Comm. Pure Appl. Math. 39 (1986)（一般）。基礎2 の参考文献と同じ。Kähler 曲面の場合の解説は DK 第 6 章。}
+
+命題~\ref{B:prop:kahler} と合わせると、コンパクト Kähler 曲面上で、$c_2=k$ の $\SU(2)$ 束の ASD 接続のゲージ同値類は、$c_2=k$ で行列式が自明な多重安定な正則な階数 2 の束の同型類と 1 対 1 に対応する（Kobayashi--Hitchin 対応\tC、DK 第 6 章）。これによって ASD 接続のモジュライ空間が代数幾何の言葉で調べられるようになり、代数曲面の Donaldson 不変量の計算はこの道を通る。第 2 巻で Kähler 曲面の例として扱う。
+
+\begin{rem}[次元簡約]\label{B:rem:dimred}
+$\R^4=\R^3\times\R$ の $x_4$ 方向に不変な接続 $A=A'+\Phi\,\dd x_4$（$A'$ は $\R^3$ 上の接続、$\Phi$ は $\su(2)$ 値の関数、\emph{Higgs 場}）では $F_A=F_{A'}+d_{A'}\Phi\wedge\dd x_4$ で、\eqref{B:eq:asdcomp} は
+\[
+F_{A'}=-\star_3\,d_{A'}\Phi
+\]
+（$\star_3$ は $\R^3$ の Hodge 星）と同値になる。これを Bogomolny 方程式といい、その解を\emph{モノポール}という（問~\ref{pr:B_kahler}(c) で確かめる）。同様に $\R^2\times\R^2$ の後ろの因子の回転で不変な ASD 接続は、$\R^2$ 上の渦（vortex）の方程式に帰着する。いずれも 4 次元のエネルギーは無限大になるので、単位長さ（単位面積）あたりのエネルギーを考える（Jaffe--Taubes『Vortices and Monopoles』1980\tC）。この巻ではこれ以上扱わない。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{B:sec3} の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $\ad P$ 値形式の内積は $\langle\alpha,\beta\rangle\vol=-\tr(\alpha\wedge\star\beta)$。$d_A$ の形式的随伴は $d_A^*=(-1)^{n(k+1)+1}\star d_A\star$ で、4 次元では $d_A^*=-\star d_A\star$（補題~\ref{B:lem:dAstar}）。
+\item $\YM(A)=\int|F_A|^2$ の臨界点は $d_A^*F_A=0$（命題~\ref{B:prop:EL}）。Bianchi と合わせて $d_AF=0$、$d_A\star F=0$（非可換の Maxwell 方程式）。
+\item 4 次元では $\Lambda^2$ 上の $\star$ と $|F|^2\dd\vol$ が共形不変で（命題~\ref{B:prop:conf}）、$S^4$ は立体射影で $\R^4$ と共形（補題~\ref{B:lem:stereo}）。
+\item $\tr(F\wedge F)=(|F^-|^2-|F^+|^2)\vol$ から $\YM(A)=8\pi^2k+2\|F^+\|^2$、$\YM\ge8\pi^2|k|$、等号は ASD（$k>0$）・SD（$k<0$）（定理~\ref{B:thm:energy}）。ASD $\Rightarrow$ Yang--Mills（系~\ref{B:cor:asdYM}）。
+\item 可約な ASD 接続 $\alpha\oplus(-\alpha)$ は $c_1(L)$ の ASD な調和代表元と対応し、$k=-c_1(L)^2$（命題~\ref{B:prop:red}）。$b_+$ が可約接続の有無を支配する。
+\item Kähler 曲面では $\Lambda^+\otimes\C=\Lambda^{2,0}\oplus\Lambda^{0,2}\oplus\C\omega$ により、ASD $\iff$ $F^{0,2}=0$ かつ $\Lambda_\omega F=0$（命題~\ref{B:prop:kahler}）。正則構造 $+$ Hermite--Einstein。存在は DUY（定理~\ref{B:thm:duy}\tC）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec3} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{内積の符号。}$\su(2)$ の元は歪 Hermite なので $\tr(a^2)\le0$。内積は $-\tr(ab)$ で、$|F|^2\vol=-\tr(F\wedge\star F)$。そのため実形式の式 $\alpha\wedge\alpha=(|\alpha^+|^2-|\alpha^-|^2)\vol$（基礎1 式 (17)）と $\tr(F\wedge F)=(|F^-|^2-|F^+|^2)\vol$ では符号が逆になる。$k=c_2>0$ に対応するのが ASD なのはこの符号のためである。
+\item \emph{$d_A^*$ の符号。}一般次元では $d_A^*=(-1)^{n(k+1)+1}\star d_A\star$。4 次元では次数によらず $-\star d_A\star$ だが、3 次元（Chern--Simons 理論、第 4 巻）では $(-1)^k\star d_A\star$ と次数で変わる。
+\item \emph{共形不変なのは中次元だけ。}$\star$ が共形不変なのは $n=2k$ の $k$ 形式だけで、4 次元の 1 形式では $\tilde\star=e^{2u}\star$。$\YM$ は共形不変だが、ゲージ固定の条件 $d^*A=0$ は共形不変ではない（§\ref{C:sec5}）。
+\item \emph{ASD と SD のどちらを instanton と呼ぶか。}向きを逆にすると入れ替わるので本質的な違いはないが、文献によって規約が違う（規約の表を参照）。この巻では ASD を instanton とし、$k\ge0$ となる。
+\item \emph{$\Lambda_\omega$ の正規化。}$\Lambda_\omega\omega=2$（$\omega\wedge\omega=2\vol$）。Hermite--Einstein の定数 $\lambda$ の値は正規化に依存するが、次数 $0$ で $\lambda=0$ となることは依存しない。
+\end{itemize}
+
+\subsection*{§\ref*{B:sec3} の問題}
+\begin{probl}{★基本}{B_asd}
+(a) 基礎1 例 6.7 の表から、表~\ref{B:tab:lambda} の $\omega_m^\pm$ が $\star\omega_m^\pm=\pm\omega_m^\pm$、$\omega_m^\pm\wedge\omega_l^\pm=\pm2\delta_{ml}\vol$、$\omega_m^+\wedge\omega_l^-=0$ をみたすことを確かめよ。
+(b) $\R^4$ 上の $\su(2)$ 値 2 形式 $F=\sum_{a<b}F_{ab}\dd x_{ab}$ について $|F|^2=\sum_{a<b}|F_{ab}|^2$、$|F^+|^2=\frac12\sum_m|\langle F,\omega_m^+\rangle|^2$ を示し、\eqref{B:eq:asdcomp} を導け。
+(c) $\bar X$ を $X$ の向きを逆にしたものとする。$\bar X$ 上で計算した $c_2$、$\Lambda^\pm$、ASD 接続が、$X$ 上の $-c_2$、$\Lambda^\mp$、SD 接続になることを示せ。$X$ 上で $k<0$ の束の $\YM$ の最小を与えるのはどんな接続か。
+\end{probl}
+
+\begin{probl}{標準}{B_cp2}
+(a) $\CP^2$ の任意の計量について $\cH^-=0$ であることを示せ。\hint{$b_2(\CP^2)=1$（基礎1 例 5.31）と、Fubini--Study 形式の自乗の積分が正であること}
+(b) $\CP^2$ 上の $\SU(2)$ 束には、どの計量についても $k>0$ の可約な ASD 接続がないことを示せ。
+(c) $\overline{\CP^2}$（向きを逆にした $\CP^2$）では、任意の計量と任意の整数 $m\ne0$ について、$L^m\oplus L^{-m}$（$L$ は $c_1(L)$ が生成元の直線束）に可約な ASD 接続があり、$k=m^2$ となることを示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_kahler}
+$\C^2$ に $z_1=x_1+ix_2$、$z_2=x_3+ix_4$ と標準計量を入れる。
+(a) $\omega=\frac i2(\dd z_1\wedge\dd\bar z_1+\dd z_2\wedge\dd\bar z_2)=\omega_1^+$、$\dd z_1\wedge\dd z_2=\omega_2^++i\omega_3^+$ を確かめよ。
+(b) $F=\sum F_{j\bar l}\,\dd z_j\wedge\dd\bar z_l+F_{12}\,\dd z_1\wedge\dd z_2+F_{\bar1\bar2}\,\dd\bar z_1\wedge\dd\bar z_2$ と書くとき、$F^+=0$ が $F_{\bar1\bar2}=0$、$F_{12}=0$、$F_{1\bar1}+F_{2\bar2}=0$ と同値であることを示せ。
+(c) 注意~\ref{B:rem:dimred} の Bogomolny 方程式を、\eqref{B:eq:asdcomp} から導け。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{instanton の例}\label{B:sec4}
+%==================================================
+この節では、定理~\ref{B:thm:energy} の最小値を実際に達成する ASD 接続を具体的に作る。$\R^4$ を四元数 $\HH$ と同一視すると $\SU(2)=\Sp(1)$ は単位四元数の群になり、標準 instanton は 1 行の式
+\[
+A=\Im\frac{\bar x\,\dd x}{1+|x|^2},\qquad F_A=\frac{\dd\bar x\wedge\dd x}{(1+|x|^2)^2}
+\]
+で書ける。§\ref{B:ss:bpst} でこれが ASD で $\YM=8\pi^2$、$S^4$ の $k=1$ の束に延びることを示し、平行移動と拡大で 5 径数の族を得る。§\ref{B:ss:thooft} では調和関数から $k$ 個の instanton を作る 't Hooft の仮設、§\ref{B:ss:adhm} では線形代数のデータから instanton を作る ADHM 構成を述べ、どちらも ASD で $S^4$ に延びて $c_2=k$ となることを証明する。ADHM 構成ですべての instanton が得られることは引用にとどめる。
+
+\paragraph{この節で使う前の巻の番号。}基礎1 の $S^3\subset\HH$（例 7.25）、射影接続（例 8.7）、部分束（定義 7.16）、貼り合わせ定理（定理 7.8）、主束の接続の変換則（命題 9.6）、Whitney 和（命題 10.12）、Stokes の定理（定理 4.22）。§\ref{B:sec3} のすべて。この巻の §\ref{A:sec2}：補題~\ref{A:lem:quat}、定義~\ref{A:def:cs}、定理~\ref{A:thm:degree}、定理~\ref{A:thm:clutch}。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{四元数値の形式}\label{B:ss:quat}
+%--------------------------------------------------
+四元数の記号は §\ref{A:ss:quat} に従う。$x=x_1+x_2i+x_3j+x_4k$ で $\R^4=\HH$ と同一視し、実基底を $\qe_1=1$、$\qe_2=i$、$\qe_3=j$、$\qe_4=k$、純虚な単位を $\qu_1=i$、$\qu_2=j$、$\qu_3=k$ と書く。$\overline{xy}=\bar y\bar x$、$x^{-1}=\bar x/|x|^2$、$\Re(xy)=\Re(yx)$、$\Re(\bar xy)=\sum_ax_ay_a$（Euclid 内積）。$\Sp(1)=\{|q|=1\}=S^3$ の Lie 代数は $\Im\HH$ である。補題~\ref{A:lem:quat} の % REF: A の表外ラベル（integ_notes_A で他担当の使用可）
+\[
+\rho(q)=\begin{pmatrix}a&-\bar b\\ b&\bar a\end{pmatrix}\qquad(q=a+jb,\ a=x_1+ix_2,\ b=x_3-ix_4)
+\]
+は群の同型 $\Sp(1)\cong\SU(2)$、Lie 代数の同型 $\Im\HH\cong\su(2)$ を与え、$\tr\rho(q)=2\Re q$、$\rho(\bar q)=\rho(q)^*$、$a,b\in\Im\HH$ について $\langle\rho(a),\rho(b)\rangle=-\tr(\rho(a)\rho(b))=2\Re(a\bar b)$（とくに $|\qu_m|^2=2$）である。$\rho(q)$ は、$\HH=\C\oplus j\C$ を右からの $\C$（$=\R\oplus\R i$）の積で複素 2 次元とみたとき、$q$ の左からの積（右からの積と可換なので $\C$ 線形）を基底 $1$、$j$ で表した行列である：$z\in\C$ について $zj=j\bar z$ なので $q\cdot1=a+jb$、$q\cdot j=aj+jbj=j\bar a-\bar b$。この見方では、右 $\HH$ 加群 $\HH^n$ は複素ベクトル空間 $\C^{2n}$ で、右 $\HH$ 線形写像（行列の左からの積）は $\C$ 線形、$\Sp(n)$ はユニタリ群の部分群である（§\ref{B:ss:adhm} で使う）。
+
+以下、$\Im\HH$ 値の形式を $\rho$ で $\su(2)$ 値の形式とみる。$\HH$ 値の形式の外積は係数を四元数として掛け（順序を保つ）、$\rho$ は外積を保つ：$\rho(\alpha\wedge\beta)=\rho(\alpha)\wedge\rho(\beta)$。したがって開集合 $U\subset\R^4$ 上の $\Im\HH$ 値 1 形式 $A$ は自明束 $U\times\HH$（$=U\times\C^2$）の $\SU(2)$ 接続で、曲率 $F_A=\dd A+A\wedge A$ は四元数の積で計算でき、ゲージ変換は ${g:U\to\Sp(1)}$ による $A\mapsto\bar gAg+\bar g\,\dd g$ である（$g^{-1}=\bar g$）。$\Im\HH$ 値 2 形式 $F=\sum_m\qu_mF_m$（$F_m$ は実 2 形式）について
+\[
+|F|^2=2\sum_m|F_m|^2,\qquad \tr(F\wedge F)=2\Re(F\wedge F).
+\]
+
+$\dd x=\dd x_1+i\,\dd x_2+j\,\dd x_3+k\,\dd x_4$、$\dd\bar x=\dd x_1-i\,\dd x_2-j\,\dd x_3-k\,\dd x_4$ とおく。
+
+\begin{lem}\label{B:lem:dxdx}
+\tP\ 表~\ref{B:tab:lambda} の基底について
+\[
+\dd\bar x\wedge\dd x=2\bigl(i\,\omega_1^-+j\,\omega_2^-+k\,\omega_3^-\bigr),\qquad
+\dd x\wedge\dd\bar x=-2\bigl(i\,\omega_1^++j\,\omega_2^++k\,\omega_3^+\bigr).
+\]
+とくに $\dd\bar x\wedge\dd x$ は $\Im\HH$ 値の ASD 形式、$\dd x\wedge\dd\bar x$ は SD 形式で、$|\dd\bar x\wedge\dd x|^2=48$。
+\end{lem}
+
+\begin{proof}
+$\dd\bar x\wedge\dd x=\sum_{a,b}\bar\qe_a\qe_b\,\dd x_a\wedge\dd x_b$ の $\dd x_{ab}$（$a<b$）の係数は $\bar\qe_a\qe_b-\bar\qe_b\qe_a$ で、
+\begin{gather*}
+(12):\ i+i=2i,\qquad (34):\ -jk+kj=-2i,\qquad (13):\ j+j=2j,\\
+(24):\ -ik+ki=2j,\qquad (14):\ k+k=2k,\qquad (23):\ -ij+ji=-2k.
+\end{gather*}
+まとめると $2i(\dd x_{12}-\dd x_{34})+2j(\dd x_{13}+\dd x_{24})+2k(\dd x_{14}-\dd x_{23})$。$\dd x\wedge\dd\bar x$ の係数は $\qe_a\bar\qe_b-\qe_b\bar\qe_a$ で、同様に計算すると $(12)$ と $(34)$ が $-2i$、$(13)$ が $-2j$ で $(24)$ が $2j$、$(14)$ と $(23)$ が $-2k$。ノルムは $2\cdot3\cdot|2\omega_m^-|^2=2\cdot3\cdot8=48$。
+\end{proof}
+
+$x=z_1+z_2j$（$z_1=x_1+ix_2$、$z_2=x_3+ix_4$）と書くと $x$ への左からの $i$ の積は $(z_1,z_2)\mapsto(iz_1,iz_2)$ で、$\dd x_1\wedge\dots\wedge\dd x_4$ は $\C^2$ の複素向きである。§\ref{B:ss:kahler} の $\omega=\omega_1^+$ はこの複素構造の Kähler 形式で、たしかに自己双対である。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{標準 instanton}\label{B:ss:bpst}
+%--------------------------------------------------
+\begin{defn}[標準 instanton と 5 径数族]\label{B:def:bpst}
+$\R^4=\HH$ 上の自明な $\Sp(1)$ 束の接続
+\[
+A:=\Im\frac{\bar x\,\dd x}{1+|x|^2}
+\]
+を\emph{標準 instanton}（BPST instanton）という。$a\in\HH$、$\lambda>0$ について
+\[
+A_{a,\lambda}:=\Im\frac{(\bar x-\bar a)\,\dd x}{\lambda^2+|x-a|^2}=\psi_{a,\lambda}^*A,\qquad \psi_{a,\lambda}(x)=\frac{x-a}\lambda
+\]
+とおく（$A=A_{0,1}$）。$a$ を\emph{中心}、$\lambda$ を\emph{尺度}という。
+\end{defn}
+
+$\psi_{a,\lambda}^*\dd x=\dd x/\lambda$ なので 2 つの式は一致する。$\Re(\bar x\,\dd x)=\sum x_a\dd x_a=\frac12\dd|x|^2$ なので $\Im(\bar x\dd x)=\bar x\dd x-\frac12\dd|x|^2$ で、成分は
+\begin{align*}
+\Im(\bar x\,\dd x)={}&i(x_1\dd x_2-x_2\dd x_1+x_4\dd x_3-x_3\dd x_4)+j(x_1\dd x_3-x_3\dd x_1+x_2\dd x_4-x_4\dd x_2)\\
+&+k(x_1\dd x_4-x_4\dd x_1+x_3\dd x_2-x_2\dd x_3).
+\end{align*}
+
+\begin{lem}[標準 instanton の曲率]\label{B:lem:bpstcurv}
+\tP\ $F_{A_{a,\lambda}}=\dfrac{\lambda^2\,\dd\bar x\wedge\dd x}{(\lambda^2+|x-a|^2)^2}$。とくに $A_{a,\lambda}$ は ASD で、$|F_{A_{a,\lambda}}|^2=\dfrac{48\lambda^4}{(\lambda^2+|x-a|^2)^4}$、$\YM(A_{a,\lambda})=\displaystyle\int_{\R^4}|F_{A_{a,\lambda}}|^2=8\pi^2$。
+\end{lem}
+
+\begin{proof}
+$F_{\psi^*A}=\psi^*F_A$ で $\psi_{a,\lambda}^*(\dd\bar x\wedge\dd x)=\lambda^{-2}\dd\bar x\wedge\dd x$ なので $a=0$、$\lambda=1$ の場合を示せばよい。$f:=(1+|x|^2)^{-1}$、$B:=f\,\bar x\,\dd x$（$\HH$ 値）、$\theta:=\Re B=\frac12f\,\dd|x|^2$ とおくと $A=B-\theta$。$\theta$ は実数値の閉 1 形式（$\theta=\frac12\dd\log(1+|x|^2)$）で、実数は四元数と可換なので $B\wedge\theta+\theta\wedge B=0$、$\theta\wedge\theta=0$。よって
+\[
+F_A=\dd B-\dd\theta+B\wedge B-B\wedge\theta-\theta\wedge B+\theta\wedge\theta=\dd B+B\wedge B .
+\]
+$\dd f=-f^2\dd|x|^2=-f^2(\dd\bar x\,x+\bar x\,\dd x)$ なので
+\[
+\dd B=\dd f\wedge\bar x\,\dd x+f\,\dd\bar x\wedge\dd x
+=-f^2\,\dd\bar x\,x\wedge\bar x\,\dd x-f^2\,\bar x\,\dd x\wedge\bar x\,\dd x+f\,\dd\bar x\wedge\dd x .
+\]
+$x\bar x=|x|^2$ は実数なので第 1 項は $-f^2|x|^2\dd\bar x\wedge\dd x$、第 2 項は $-B\wedge B$ と打ち消す。よって $F_A=(f-f^2|x|^2)\dd\bar x\wedge\dd x=f^2\,\dd\bar x\wedge\dd x$（$f-f^2|x|^2=f\cdot f$）。補題~\ref{B:lem:dxdx} から ASD で $|F_A|^2=48f^4$。極座標（$S^3$ の体積 $2\pi^2$）で
+\[
+\int_{\R^4}\frac{48}{(1+|x|^2)^4}=2\pi^2\int_0^\infty\frac{48r^3}{(1+r^2)^4}\dd r=48\pi^2\int_0^\infty\frac{u\,\dd u}{(1+u)^4}=48\pi^2\Bigl(\frac12-\frac13\Bigr)=8\pi^2
+\]
+（$u=r^2$、$\int_0^\infty u(1+u)^{-4}\dd u=\int_0^\infty((1+u)^{-3}-(1+u)^{-4})\dd u$）。
+\end{proof}
+
+次に、無限遠での振る舞いを調べる。$g(x):=x/|x|$（$x\ne0$）とおくと
+\begin{equation}\label{B:eq:puregauge}
+g^{-1}\dd g=\frac{\bar x}{|x|}\Bigl(\frac{\dd x}{|x|}+x\,\dd\frac1{|x|}\Bigr)=\frac{\bar x\,\dd x}{|x|^2}-\frac{\dd|x|}{|x|}=\frac{\Im(\bar x\,\dd x)}{|x|^2}
+\end{equation}
+（$\Re(\bar x\dd x)=|x|\dd|x|$）。したがって $|x|\to\infty$ で $A=\Im(\bar x\dd x)/(1+|x|^2)$ は $g^{-1}\dd g$ に近づく。すなわち標準 instanton は無限遠で「純粋なゲージ」になり、そのゲージ変換 $g$ の $S^3$ への制限が恒等写像 $S^3\to\Sp(1)$ である。これが $S^4$ の自明でない束への延長を与える。
+
+\begin{thm}[標準 instanton]\label{B:thm:bpst}
+\tP\ $S^4=\R^4\cup\{\infty\}$ を補題~\ref{B:lem:stereo} の 2 枚の座標 $x$（$U_0=S^4\setminus\{\infty\}$）、$y=x^{-1}$（$U_\infty=S^4\setminus\{0\}$）で覆い、丸い計量と $x$ 座標の向きを入れる。$U_0$、$U_\infty$ 上の自明な $\Sp(1)$ 束を、$U_0\cap U_\infty$ 上で局所切断の関係
+\[
+s_\infty=s_0\cdot h,\qquad h(x)=\frac{\bar x}{|x|}\quad(\text{基礎1 の規約 }e_\beta=e_\alpha g_{\alpha\beta}\text{ で }g_{0\infty}=h)
+\]
+で貼り合わせた主 $\SU(2)$ 束を $P_1$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item すべての $a\in\HH$、$\lambda>0$ について、$s_0$ で $A_{a,\lambda}$ と表される $U_0$ 上の接続は、$P_1$ の滑らかな ASD 接続 $\hat A_{a,\lambda}$ に延びる。$s_\infty$ での接続形式は、$y$ 座標で
+\[
+\Im\frac{(c\,\bar y-a)\,\dd y}{\lambda^2|y|^2+|1-ya|^2}\qquad(c=\lambda^2+|a|^2)
+\]
+である。とくに $a=0$、$\lambda=1$ では $\Im(\bar y\,\dd y)/(1+|y|^2)$ で、$x$ 座標での $A$ と同じ形になる。
+\item $c_2(P_1)=1$、$\YM(\hat A_{a,\lambda})=8\pi^2$。$s_0=s_\infty u$、$u=h^{-1}=x/|x|$ なので、$P_1$ は定理~\ref{A:thm:clutch} の $P_u$（貼り合わせ写像 $u|_{S^3}=\id_{S^3}$、写像度 $1$）である。
+\item $(a,\lambda)\ne(a',\lambda')$ なら $\hat A_{a,\lambda}$ と $\hat A_{a',\lambda'}$ はゲージ同値でない。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+(a) $s_\infty$ での接続形式は基礎1 命題 9.6 により $A_\infty=h^{-1}A_{a,\lambda}h+h^{-1}\dd h$。$h^{-1}=x/|x|$ で、\eqref{B:eq:puregauge} と同様に $h^{-1}\dd h=-\dd(h^{-1})\,h=-\Im(\dd x\,\bar x)/|x|^2$。共役 $q\mapsto h^{-1}qh$ は実部を保つので $h^{-1}(\Im q)h=\Im(h^{-1}qh)$。$D:=\lambda^2+|x-a|^2$ とおくと
+\[
+A_\infty=\frac{\Im\bigl(x(\bar x-\bar a)\,\dd x\,\bar x\bigr)}{|x|^2D}-\frac{\Im(\dd x\,\bar x)}{|x|^2}
+=\frac{\Im\bigl((|x|^2-x\bar a-D)\,\dd x\,\bar x\bigr)}{|x|^2D}.
+\]
+$D=|x|^2-2\Re(x\bar a)+|a|^2+\lambda^2$ と $2\Re q-q=\bar q$ から $|x|^2-x\bar a-D=a\bar x-c$。次に $y=x^{-1}$ を代入する。$\bar x=\bar y^{-1}=y/|y|^2$、$\dd x=\dd(y^{-1})=-y^{-1}\dd y\,y^{-1}$（$\dd(yy^{-1})=0$ から）なので
+\[
+\dd x\,\bar x=-\frac{y^{-1}\dd y}{|y|^2}=-\frac{\bar y\,\dd y}{|y|^4},\qquad
+(a\bar x-c)\,\dd x\,\bar x=\Bigl(\frac{ay}{|y|^2}-c\Bigr)\Bigl(-\frac{\bar y\,\dd y}{|y|^4}\Bigr)=\frac{(c\bar y-a)\,\dd y}{|y|^4},
+\]
+$|x|^2D=|y|^{-2}\bigl(\lambda^2+|y^{-1}(1-ya)|^2\bigr)=(\lambda^2|y|^2+|1-ya|^2)/|y|^4$。これで主張の式を得る。分母は $y=0$ で $1$、$y\ne0$ で $\lambda^2|y|^2>0$ 以上なので、$A_\infty$ は $U_\infty$ 全体で滑らかである。ASD 性は $U_0$ では補題~\ref{B:lem:bpstcurv}、$\infty$ の近くでは、$U_\infty\setminus\{\infty\}$ で ASD な滑らかな接続の曲率の $F^+$ が連続で $0$ になることから。丸い計量についての ASD は補題~\ref{B:lem:stereo} と命題~\ref{B:prop:conf}(c) による。
+
+(b) 定理~\ref{B:thm:energy}（$S^4$ は閉）と $\YM$ の共形不変性により $8\pi^2c_2(P_1)=\YM(\hat A_{a,\lambda})=\int_{\R^4}|F_{A_{a,\lambda}}|^2=8\pi^2$（1 点は測度 $0$）。一方、定理~\ref{A:thm:clutch}(a) の規約 $s_0=s_\infty g$ で $g=u$ なので $c_2(P_1)=\deg(u|_{S^3})=1$ で、2 つの計算は一致する。
+
+(c) $|F|^2$ はゲージ不変（補題~\ref{B:lem:inner}(b)）で、$|F_{A_{a,\lambda}}|^2=48\lambda^4/(\lambda^2+|x-a|^2)^4$ は $x=a$ でだけ最大値 $48/\lambda^4$ をとる。よって $|F|^2$ から $(a,\lambda)$ が読みとれる。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[xscale=1.6,yscale=1.1]
+\draw[->] (0,0) -- (4.3,0) node[right] {\small $r=|x-a|$};
+\draw[->] (0,0) -- (0,3.95) node[above] {\small $2\pi^2r^3|F|^2/8\pi^2$};
+\foreach \l/\c in {1/blue!60!black,0.5/red!60!black,0.25/green!45!black}{
+  % 12 λ^4 r^3/(λ^2+r^2)^4 = (12/λ)·(s/(1+s^2))^3/(1+s^2)、s=r/λ（TikZ の数値範囲に収めるため）
+  \draw[thick,\c,domain=0.001:4,samples=160,smooth] plot (\x,{12/\l*((\x/\l)/(1+(\x/\l)^2))^3/(1+(\x/\l)^2)});
+}
+\node[blue!60!black] at (2.0,0.9) {\small $\lambda=1$};
+\node[red!60!black] at (1.15,1.75) {\small $\lambda=\tfrac12$};
+\node[green!45!black] at (0.8,3.2) {\small $\lambda=\tfrac14$};
+\foreach \t in {1,2,3,4} \draw (\t,0) -- (\t,-0.06) node[below] {\scriptsize \t};
+\end{tikzpicture}
+\caption{標準 instanton のエネルギーの動径方向の分布（$8\pi^2$ で割ったもの。曲線の下の面積はどれも $1$）。尺度 $\lambda\to0$ でエネルギーは中心 $a$ に集中し、$|F|^2\dd\vol\to8\pi^2\delta_a$（問~\ref{pr:B_scale}）。これが §\ref{D:sec7} の「泡」の模型である。}
+\label{B:fig:scale}
+\end{figure}
+
+\begin{rem}[共形群の作用と $\cM_1(S^4)$]\label{B:rem:conformal}
+$S^4$ の向きを保つ共形変換の群は $\SO(5,1)$ の単位成分で、命題~\ref{B:prop:conf}(c) により ASD 接続の集合に（引き戻しで）作用する。平行移動・拡大はその一部で、5 径数族 $\{\hat A_{a,\lambda}\}$ は標準 instanton の軌道である。丸い計量の等長変換群 $\SO(5)$ は標準 instanton を（ゲージ変換を除いて）固定するので、この族は $\SO(5,1)/\SO(5)$、すなわち 5 次元の双曲空間（開球 $B^5$）と同一視される\tC（Atiyah『Geometry of Yang--Mills Fields』1979）。さらに $S^4$ 上の $k=1$ の ASD 接続はすべてこの族のどれかとゲージ同値で、$\cM_1(S^4)\cong B^5$ となる（ADHM 構成から従う。定理~\ref{B:thm:adhm} の後の注意~\ref{B:rem:adhmall}）。$\lambda\to0$ で境界 $S^4$ の点 $a$ に近づき、$\lambda\to\infty$ で $\infty$ に近づく。この境界が Uhlenbeck のコンパクト化（例~\ref{D:ex:s4}）で付け加わる理想 instanton である。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{'t Hooft の仮設}\label{B:ss:thooft}
+%--------------------------------------------------
+$\R^4$ 上の関数 $\varphi$ に対し $\nabla\varphi:=\sum_a\qe_a\partial_a\varphi$（四元数値の勾配）、$\square:=\sum_a\partial_a^2$（基礎1 の Laplacian $\Delta$ は $-\square$）とおく。$\dd\varphi=\Re(\overline{\nabla\varphi}\,\dd x)$ である（$\Re(\bar\qe_a\qe_b)=\delta_{ab}$）。
+
+\begin{lem}['t Hooft の仮設]\label{B:lem:thooftasd}
+\tP\ $U\subset\R^4$ を開集合、$\varphi\in\Cinf(U)$ を正の関数とし、
+\[
+A_\varphi:=\frac12\Im\Bigl(\dd x\,\overline{\nabla\log\varphi}\Bigr)
+\]
+とおく。このとき $\langle F_{A_\varphi},\omega_m^+\rangle=\dfrac{\square\varphi}{2\varphi}\,\qu_m$（$m=1,2,3$）。とくに $A_\varphi$ が ASD であることと $\varphi$ が調和（$\square\varphi=0$）であることは同値である。
+\end{lem}
+
+\begin{proof}
+$\ell:=\log\varphi$、$\ell_b:=\partial_b\ell$、$\ell_{ab}:=\partial_a\partial_b\ell$ と書く。$\dd x\,\overline{\nabla\ell}=\sum_{a,b}\qe_a\bar\qe_b\ell_b\,\dd x_a$ なので $A_\varphi=\sum_aA_a\dd x_a$、
+\[
+A_a=\frac12\sum_b\sigma_{ab}\ell_b,\qquad \sigma_{ab}:=\Im(\qe_a\bar\qe_b).
+\]
+表~\ref{B:tab:lambda} の $\omega_m^+=\frac12\sum_{a,b}\eta^m_{ab}\dd x_a\wedge\dd x_b$ で反対称な実行列 $\eta^m$ を定めると（$\eta^1_{12}=\eta^1_{34}=1$、$\eta^2_{13}=-\eta^2_{24}=1$、$\eta^3_{14}=\eta^3_{23}=1$、ほかは反対称性で決まるか $0$）、$\sigma_{ab}$ の表（$\sigma_{12}=\sigma_{34}=-i$、$\sigma_{13}=-\sigma_{24}=-j$、$\sigma_{14}=\sigma_{23}=-k$、$\sigma_{ba}=-\sigma_{ab}$）から
+\[
+\sigma_{ab}=-\sum_m\qu_m\eta^m_{ab},
+\]
+また直接の行列計算で
+\begin{equation}\label{B:eq:eta}
+(\eta^m)^2=-1,\qquad \eta^1\eta^2=-\eta^3,\quad \eta^2\eta^3=-\eta^1,\quad \eta^3\eta^1=-\eta^2
+\end{equation}
+（異なる $m,n$ で $\eta^m\eta^n=-\eta^n\eta^m$）。$F=\frac12\sum_{a,b}F_{ab}\dd x_a\wedge\dd x_b$、$F_{ab}=\partial_aA_b-\partial_bA_a+A_aA_b-A_bA_a$（基礎1 定理 8.13(d)）で、$\langle F,\omega_m^+\rangle=\frac12\sum_{a,b}\eta^m_{ab}F_{ab}$。
+
+\emph{第 1 段：微分の項。}$\partial_aA_b-\partial_bA_a=\frac12\sum_c(\sigma_{bc}\ell_{ac}-\sigma_{ac}\ell_{bc})$。$\eta^m$ の反対称性で $a,b$ を入れ替えると 2 つの項は等しく、
+\[
+\frac12\sum_{a,b}\eta^m_{ab}(\partial_aA_b-\partial_bA_a)=\frac12\sum_{a,b,c}\eta^m_{ab}\sigma_{bc}\ell_{ac}=-\frac12\sum_n\qu_n\sum_{a,c}(\eta^m\eta^n)_{ac}\ell_{ac}.
+\]
+$\ell_{ac}$ は対称なので、\eqref{B:eq:eta} の $\eta^m\eta^n=-\delta_{mn}-\sum_p\epsilon_{mnp}\eta^p$ のうち反対称な $\eta^p$ の部分は消え、$=\frac12\qu_m\sum_a\ell_{aa}=\frac12\qu_m\square\ell$。
+
+\emph{第 2 段：2 次の項。}$\ell_c\ell_d$ が対称なので $c,d$ を入れ替えて $A_aA_b-A_bA_a=\frac14\sum_{c,d}[\sigma_{ac},\sigma_{bd}]\ell_c\ell_d$。$[\sigma_{ac},\sigma_{bd}]=\sum_{n,p}[\qu_n,\qu_p]\eta^n_{ac}\eta^p_{bd}$ なので
+\[
+\frac12\sum_{a,b}\eta^m_{ab}(A_aA_b-A_bA_a)=\frac18\sum_{n,p}[\qu_n,\qu_p]\,\ell^T(\eta^n)^T\eta^m\eta^p\ell=-\frac18\sum_{n,p}[\qu_n,\qu_p]\,\ell^T\eta^n\eta^m\eta^p\ell
+\]
+（$\ell=(\ell_1,\dots,\ell_4)^T$）。$n=p$ なら括弧が $0$。$n=m$ または $p=m$ なら \eqref{B:eq:eta} により $\eta^n\eta^m\eta^p=-\eta^p$ または $-\eta^n$ で反対称なので $\ell^T(\cdot)\ell=0$。残るのは $\{n,p\}$ が $m$ 以外の 2 つのときで、\eqref{B:eq:eta} から $\eta^n\eta^m=-\epsilon_{nmp}\eta^p$、したがって $\eta^n\eta^m\eta^p=\epsilon_{nmp}$（単位行列の倍）、また $[\qu_n,\qu_p]=2\epsilon_{npm}\qu_m$。どちらの順序でも $\epsilon_{npm}\epsilon_{nmp}=-1$ なので、各順序の寄与は $-\frac18\cdot2\cdot(-1)\,\qu_m|\nabla\ell|^2=\frac14\qu_m|\nabla\ell|^2$、2 つ足して $\frac12\qu_m|\nabla\ell|^2$（$\ell^T\ell=|\nabla\ell|^2$）。
+
+\emph{第 3 段。}合わせて $\langle F,\omega_m^+\rangle=\frac12\qu_m(\square\ell+|\nabla\ell|^2)$。$\ell=\log\varphi$ では $\square\ell=\square\varphi/\varphi-|\nabla\varphi|^2/\varphi^2$、$|\nabla\ell|^2=|\nabla\varphi|^2/\varphi^2$ なので主張を得る。
+\end{proof}
+
+\begin{prop}['t Hooft の $k$ instanton]\label{B:prop:thooft}
+\tP\ $k\ge1$、相異なる $a_1,\dots,a_k\in\HH$ と $\lambda_1,\dots,\lambda_k>0$ をとり
+\[
+\varphi=1+\sum_{i=1}^k\frac{\lambda_i^2}{|x-a_i|^2}
+\]
+とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\varphi$ は $\R^4\setminus\{a_i\}$ で調和で、$A_\varphi$ はそこで ASD である。
+\item $k=1$ では、$g=(x-a_1)/|x-a_1|$ について $A_\varphi=gA_{a_1,\lambda_1}g^{-1}+g\,\dd(g^{-1})$。すなわち $A_\varphi$ は標準 instanton を特異なゲージ変換で写したものである。
+\item $S^4$ 上の主 $\SU(2)$ 束 $P_k$ とその滑らかな ASD 接続 $\hat A$ で、$S^4\setminus\{a_1,\dots,a_k\}$（$\infty$ を含む）上の局所切断で $\hat A$ が $A_\varphi$ と表されるものがある。
+\item $\int_{\R^4}|F_{A_\varphi}|^2=8\pi^2k$。したがって $c_2(P_k)=k$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+(a) $\R^4\setminus\{0\}$ で $r^{-2}$ は調和：$\square f(r)=f''+3f'/r=6r^{-4}-6r^{-4}=0$。あとは補題~\ref{B:lem:thooftasd}。
+
+(b) $u:=x-a_1$、$\lambda=\lambda_1$ とおく。$\nabla|u|^2=2u$ から $\nabla\log\varphi=\nabla\log(|u|^2+\lambda^2)-\nabla\log|u|^2=-2\lambda^2u/(|u|^2(|u|^2+\lambda^2))$。よって $A_\varphi=-\lambda^2\Im(\dd x\,\bar u)/(|u|^2(\lambda^2+|u|^2))$。一方、\eqref{B:eq:puregauge}（$x$ を $u$ に替えたもの）から
+\[
+gA_{a_1,\lambda}g^{-1}+g\,\dd(g^{-1})=g\bigl(A_{a_1,\lambda}-g^{-1}\dd g\bigr)g^{-1}=g\,\Im(\bar u\,\dd x)g^{-1}\Bigl(\frac1{\lambda^2+|u|^2}-\frac1{|u|^2}\Bigr),
+\]
+$g\,\Im(\bar u\,\dd x)g^{-1}=\Im(u\bar u\,\dd x\,\bar u)/|u|^2=\Im(\dd x\,\bar u)$ なので一致する。
+
+(c) \emph{第 1 段：一般的な補題。}$\tau$ を $0\in\R^4$ の近くの滑らかな実数値関数、$\psi=1+|y|^2\tau>0$ とし、$A_\psi:=\frac12\Im(\dd y\,\overline{\nabla\log\psi})$、$g=y/|y|$ とおく。$\overline{\nabla\psi}=2\bar y\tau+|y|^2\overline{\nabla\tau}$（$\nabla|y|^2=2y$）なので $y\ne0$ で
+\begin{equation}\label{B:eq:removal}
+g^{-1}A_\psi g=\frac{\Im\bigl(\bar y\,\dd y\,\overline{\nabla\psi}\,y\bigr)}{2|y|^2\psi}=\frac{\Im\bigl(2\tau\,\bar y\,\dd y+\bar y\,\dd y\,\overline{\nabla\tau}\,y\bigr)}{2\psi}
+\end{equation}
+（$\bar y\,\dd y\,\bar y\,y=|y|^2\bar y\,\dd y$）。右辺は $y=0$ でも滑らかである。
+
+\emph{第 2 段：$a_i$ の近く。}$y=x-a_i$ とおくと $\varphi=\lambda_i^2|y|^{-2}\psi_i$、$\psi_i=1+|y|^2\tau_i$、$\tau_i=\lambda_i^{-2}\bigl(1+\sum_{j\ne i}\lambda_j^2|y+a_i-a_j|^{-2}\bigr)$ で、$\tau_i$ は $y=0$ の近くで滑らか。$\log\varphi=\log\psi_i-\log|y|^2+\text{定数}$ と $\overline{\nabla\log|y|^2}=2\bar y/|y|^2$ から
+\[
+A_\varphi=A_{\psi_i}-\frac{\Im(\dd y\,\bar y)}{|y|^2}=A_{\psi_i}+g\,\dd(g^{-1})
+\]
+（(b) の計算と同じく $g\,\dd(g^{-1})=-\dd g\,g^{-1}=-\Im(\dd y\,\bar y)/|y|^2$）。$g$ によるゲージ変換は
+\[
+g^{-1}A_\varphi g+g^{-1}\dd g=g^{-1}A_{\psi_i}g+\dd(g^{-1})\,g+g^{-1}\dd g=g^{-1}A_{\psi_i}g
+\]
+で、\eqref{B:eq:removal} により $a_i$ の近くで滑らかに延びる。
+
+\emph{第 3 段：無限遠。}$y=x^{-1}$、$\psi_\infty(y):=\varphi(y^{-1})=1+|y|^2\tau_\infty$、$\tau_\infty=\sum_i\lambda_i^2|1-ya_i|^{-2}$（$|y^{-1}-a_i|=|1-ya_i|/|y|$）は $y=0$ の近くで滑らか。$\dd\psi_\infty=\dd\varphi$ を $\Re(\overline{\nabla_y\psi_\infty}\,\dd y)=\Re(\overline{\nabla_x\varphi}\,\dd x)=-\Re(y^{-1}\overline{\nabla_x\varphi}\,y^{-1}\dd y)$ と書くと（$\dd x=-y^{-1}\dd y\,y^{-1}$、$\Re(pq)=\Re(qp)$）、$\overline{\nabla_x\varphi}=-y\,\overline{\nabla_y\psi_\infty}\,y$。よって
+\[
+A_\varphi=\frac{\Im(\dd x\,\overline{\nabla_x\varphi})}{2\varphi}=\frac{\Im\bigl(y^{-1}\dd y\,\overline{\nabla_y\psi_\infty}\,y\bigr)}{2\psi_\infty}=g^{-1}A_{\psi_\infty}g\qquad(g=y/|y|)
+\]
+で、\eqref{B:eq:removal} により、$A_\varphi$ は $y$ 座標でゲージ変換なしに $\infty$ まで滑らかに延びる。
+
+\emph{第 4 段：束。}$U_*:=S^4\setminus\{a_1,\dots,a_k\}$ 上の自明な束（切断 $s_*$、接続形式 $A_\varphi$。第 3 段により $\infty$ でも滑らか）と、互いに交わらない小さな球 $B_i\ni a_i$ 上の自明な束（切断 $s_i$）を、$B_i\setminus\{a_i\}$ 上で $s_i=s_*\cdot g_i$（$g_i=(x-a_i)/|x-a_i|$）で貼り合わせる（基礎1 定理 7.8）。$s_i$ での接続形式は第 2 段の $g_i^{-1}A_{\psi_i}g_i$ で、$B_i$ 全体で滑らか。こうして $P_k$ と滑らかな接続 $\hat A$ を得る。$\hat A$ は $U_*\setminus\{\infty\}$ で ASD、残りの $k+1$ 点でも曲率の連続性から ASD で、補題~\ref{B:lem:stereo} と命題~\ref{B:prop:conf}(c) により丸い計量について ASD である。
+
+(d) $\Omega_{\varepsilon,R}:=\{|x|<R,\ |x-a_i|>\varepsilon\ (\forall i)\}$ とおく。$A_\varphi$ は ASD なので \eqref{B:eq:trFF} により $|F|^2\vol=\tr(F\wedge F)=\dd\CS(A_\varphi)$（定義~\ref{A:def:cs}）。Stokes により
+\[
+\int_{\Omega_{\varepsilon,R}}|F_{A_\varphi}|^2=\int_{S_R}\CS(A_\varphi)-\sum_i\int_{S_\varepsilon(a_i)}\CS(A_\varphi)
+\]
+（球面には球の境界としての向きを入れる）。\emph{無限遠：}$\nabla\log\varphi=O(|x|^{-3})$、2 階微分は $O(|x|^{-4})$ なので $|A_\varphi|=O(R^{-3})$、$|\dd A_\varphi|=O(R^{-4})$、$|\CS(A_\varphi)|=O(R^{-7})$ で、$\int_{S_R}=O(R^{-4})\to0$。\emph{$a_i$ の近く：}第 2 段のとおり $A_\varphi=b+\alpha$、$b:=A_{\psi_i}$、$\alpha:=g\,\dd(g^{-1})$ と書く。$\nabla\psi_i(0)=0$ なので $|b|=O(|y|)$、$|\dd b|=O(1)$、また $|\alpha|=O(|y|^{-1})$、$\dd\alpha=-\alpha\wedge\alpha$（$\alpha=-\dd g\,g^{-1}$ から）。$\CS(b+\alpha)-\CS(\alpha)$ の各項は $b$ か $\dd b$ を少なくとも 1 つ含み、大きさは $O(|y|^{-1})$ 以下（たとえば $\tr(b\wedge\dd\alpha)$、$\tr(\alpha\wedge\dd b)$、$\tr(b\wedge\alpha\wedge\alpha)$）。$S_\varepsilon$ の体積は $2\pi^2\varepsilon^3$ なので、これらの積分は $O(\varepsilon^2)\to0$。また $\CS(\alpha)=\tr(\alpha\wedge\dd\alpha+\frac23\alpha^3)=-\frac13\tr(\alpha^3)$。$h:=g^{-1}=\bar y/|y|$ とおくと $\alpha=h^{-1}\dd h$ で、$h$ は拡大 $y\mapsto ty$ で不変なので
+\[
+-\int_{S_\varepsilon(a_i)}\CS(A_\varphi)\ \longrightarrow\ \frac13\int_{S^3}\tr\bigl((h^{-1}\dd h)^3\bigr)=:\kappa\qquad(\varepsilon\to0).
+\]
+$\kappa$ は $i$、$a_i$、$\lambda_i$ によらない定数である。$\varepsilon\to0$、$R\to\infty$ として（単調収束）$\int_{\R^4}|F_{A_\varphi}|^2=k\kappa$。$k=1$ では (b) と $|F|^2$ のゲージ不変性から左辺は $\YM(A_{a_1,\lambda_1})=8\pi^2$（補題~\ref{B:lem:bpstcurv}）なので $\kappa=8\pi^2$。よって一般の $k$ で $8\pi^2k$。$c_2(P_k)=k$ は定理~\ref{B:thm:energy} と (c) から。
+\end{proof}
+
+\begin{rem}\label{B:rem:kappa}
+証明では $\kappa=8\pi^2$ を $k=1$ の場合と比べて決めたが、直接計算もできる。$S^3$ 上で $h^{-1}\dd h=y\,\dd\bar y$ で、$\tr((h^{-1}\dd h)^3)$ は左移動 $y\mapsto qy$（$q\in\Sp(1)$）で不変なので体積形式の定数倍。$y=1$ では $h^{-1}\dd h=-(\text{恒等写像 }T_1S^3=\Im\HH\to\Im\HH)$ で、$(i,j,k)$ での値は $-\tr\rho\bigl(\sum_{\sigma\in S_3}\sgn(\sigma)\,\qu_{\sigma(1)}\qu_{\sigma(2)}\qu_{\sigma(3)}\bigr)=-\tr\rho(-6)=12$。$(i,j,k)$ は $1\in S^3$ で正の向きの正規直交基底なので $\int_{S^3}\tr((h^{-1}\dd h)^3)=12\cdot2\pi^2=24\pi^2$、$\kappa=8\pi^2$。これは定理~\ref{A:thm:degree} の積分を写像 $h|_{S^3}:y\mapsto\bar y$（写像度 $-1$）について計算したものである。
+\end{rem}
+
+$k$ 個の中心 $a_i$ と尺度 $\lambda_i$ で $5k$ 個の径数がある。一方、第 2 巻で指数定理から示すように $\cM_k(S^4)$ は $8k-3$ 次元の多様体で、$k\ge2$ では $5k<8k-3$ なので、't Hooft の解はすべての instanton を尽くさない。すべての instanton を与えるのが次の ADHM 構成で、't Hooft の解はその特別な場合である（問~\ref{pr:B_adhm}(c)）。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{ADHM 構成}\label{B:ss:adhm}
+%--------------------------------------------------
+$\HH^{n}$ を縦ベクトルの空間とし、スカラー（$\HH$）は右から掛ける。行列は左から作用し、右 $\HH$ 線形である。$v^*$ は共役転置、$\langle v,w\rangle=v^*w\in\HH$。$\Re(v^*w)$ は $\HH^n=\R^{4n}$ の Euclid 内積である。$x\in\HH$ と行列 $N$ について $N\bar x$ は各成分に右から $\bar x$ を掛けたもので、$(N\bar x)^*=xN^*$。
+
+\begin{defn}[ADHM データ]\label{B:def:adhm}
+$k\ge1$ とする。$(k+1)\times k$ の四元数行列の組 $(M,N)$ が \emph{ADHM データ}であるとは、$\Delta(x):=M-N\bar x$ が次をみたすことをいう。
+\begin{enumerate}[label=(A\arabic*),leftmargin=2.6em,before=\raggedright]
+\item すべての $x\in\HH$ で $\Delta(x)^*\Delta(x)$ は実行列（$M_k(\R)$ の元）。
+\item すべての $x\in\HH$ で $\Delta(x):\HH^k\to\HH^{k+1}$ は単射（同値：$\Delta^*\Delta$ が正定値）。
+\item $N^*N$ は正定値な実行列。
+\end{enumerate}
+このとき $f(x):=(\Delta(x)^*\Delta(x))^{-1}\in M_k(\R)$、$E_x:=\Ker\Delta(x)^*\subset\HH^{k+1}$ とおく。
+\end{defn}
+
+$\Delta^*\Delta(x)$ は $x$ について 2 次式で、$x$ を $tx$ に替えて $t\to\infty$ とすると (A1) から $N^*N$ は実である。(A3) で加わるのは $N$ の単射性である。
+
+$\Re(u^*\Delta^*v)=\Re((\Delta u)^*v)$ なので、$E_x$ は $\Ran\Delta(x)$ の（$\R^{4k+4}$ の内積での）直交補空間で、右 $\HH$ 部分加群。$\Ran\Delta(x)$ の実次元は $4k$ なので $E_x$ の実次元は $4$、すなわち四元数 1 次元である。$E_x$ への直交射影は
+\begin{equation}\label{B:eq:proj}
+\Pi(x)=1-\Delta f\Delta^*
+\end{equation}
+（$\Delta f\Delta^*$ は自己随伴な冪等で $\Ran\Delta$ 上で恒等写像、$E_x$ 上で $0$）。
+
+\begin{thm}[ADHM 構成]\label{B:thm:adhm}
+\tP\ $(M,N)$ を ADHM データとする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $E=\{(x,v):\Delta(x)^*v=0\}$ は自明束 $\R^4\times\HH^{k+1}$ の四元数 1 次元の部分束で、射影接続 $\nabla=\Pi\circ\dd$（基礎1 例 8.7）は $\Sp(1)=\SU(2)$ 接続である。$E$ の局所的な単位切断 $v$（$v^*v=1$）で接続形式は $A=v^*\dd v$（$\Im\HH$ 値）で、
+\[
+F_A=v^*N f\,\dd\bar x\wedge\dd x\,N^*v .
+\]
+とくに $A$ は $\R^4$ 上の ASD 接続である。
+\item $E$ と $\nabla$ は $S^4=\R^4\cup\{\infty\}$ 上の主 $\SU(2)$ 束とその滑らかな ASD 接続（丸い計量）に延び、$c_2=k$、$\YM=8\pi^2k$。
+\item $k=1$、$M=\begin{pmatrix}\lambda\\-\bar a\end{pmatrix}$、$N=\begin{pmatrix}0\\-1\end{pmatrix}$（$\lambda>0$、$a\in\HH$）は ADHM データで、得られる接続は $A_{a,\lambda}$ である。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+(a) $f$ は $x$ について滑らかなので $\Pi$ も滑らかで、$E$ はその像として部分束である（各点の近くの単位切断は次のように作れる）。$x_0$ で単位ベクトル $v_0\in E_{x_0}$ をとり、$w(x):=\Pi(x)v_0$ は $x_0$ の近くで $0$ でなく、$v:=w|w|^{-1}$ が単位切断。$E_x$ の元は $vq$（$q\in\HH$）と書けて、$\nabla(vq)=\Pi(\dd v)q+v\,\dd q$、$\Pi(\dd v)=v\,v^*\dd v$ なので $\nabla v=vA$、$A=v^*\dd v$。$v^*v=1$ を微分して $A+\bar A=0$ なので $A$ は純虚。別の単位切断 $v'=vg$（${g:U\to\Sp(1)}$）では $A'=\bar gAg+\bar g\,\dd g$ で、§\ref{B:ss:quat} の規約の $\Sp(1)$ 接続である。曲率は $\dd v^*\,v=-v^*\dd v$ を使って
+\[
+F_A=\dd v^*\wedge\dd v+v^*\dd v\wedge v^*\dd v=\dd v^*\wedge(1-vv^*)\dd v=(\dd v^*\Delta)f\wedge(\Delta^*\dd v)
+\]
+（$1-vv^*=1-\Pi=\Delta f\Delta^*$）。$\Delta^*v=0$ を微分すると $\dd\Delta^*=-\dd x\,N^*$ から $\Delta^*\dd v=\dd x\,N^*v$、同様に $v^*\Delta=0$ から $\dd v^*\Delta=v^*N\dd\bar x$。$f$ は実行列なので 1 形式 $\dd\bar x$ と可換で、$F_A=v^*Nf\,\dd\bar x\wedge\dd x\,N^*v$。成分で書くと $F_A=\sum_{i,j}\bar p_if_{ij}\,\dd\bar x\wedge\dd x\,p_j$（$p=N^*v$）で、補題~\ref{B:lem:dxdx} により各項は $\bar p_i\qu_mp_j\,\omega_m^-$ の和、したがって $\star F_A=-F_A$。
+
+(b) $y=x^{-1}$（$x\ne0$）では $\bar x=\bar y^{-1}$ なので
+\[
+\Delta'(y):=\Delta(y^{-1})\,\bar y=M\bar y-N=M'-N'\bar y,\qquad M':=-N,\ N':=-M
+\]
+（右からのスカラー $\bar y$ の積）。$y\ne0$ では $\Delta'^*=y\Delta^*$ なので $\Ker\Delta'(y)^*=E_{y^{-1}}$、また $\Delta'^*\Delta'=y\Delta^*\Delta\bar y=|y|^2\Delta^*\Delta$ は実で正定値。$y=0$ では $\Delta'(0)^*\Delta'(0)=N^*N$ が (A3) により実で正定値。よって $(M',N')$ は $y\in\HH$ 全体で (A1)(A2) をみたし、(a) の議論が $y$ 座標でそのまま使える：$E':=\{(y,v):\Delta'(y)^*v=0\}$ は $y$ 座標の全体で部分束で、射影接続は ASD。$y\ne0$ では $E'$ は $E$ と同じ部分空間で、射影 $\Pi$ と自明接続 $\dd$ も同じなので射影接続も一致する。こうして $E$ は $S^4\times\HH^{k+1}$ の部分束 $\hat E$ に延び、$\hat\nabla=\Pi\circ\dd$ は滑らかで、補題~\ref{B:lem:stereo} と命題~\ref{B:prop:conf}(c) により丸い計量について ASD である。
+
+$c_2$ を計算する。$\hat E^\perp$ を直交補束とすると $\hat E\oplus\hat E^\perp=S^4\times\HH^{k+1}$ は（複素ベクトル束として）自明なので、Whitney 和（基礎1 命題 10.12）と $H^2(S^4)=0$ から $(1+c_2(\hat E))(1+c_2(\hat E^\perp))=1$、すなわち $c_2(\hat E)=-c_2(\hat E^\perp)$。$\hat E^\perp$ は $U_0$ 上で $\Ran\Delta(x)$、$U_\infty$ 上で $\Ran\Delta'(y)$ で、枠 $\Delta(x)\mathbf e_j$、$\Delta'(y)\mathbf e_j=\Delta(x)\mathbf e_j\cdot\bar y$（$\mathbf e_j$ は $\HH^k$ の標準基底）をもつ。重なりでの枠の変換は $\bar y$ の右からの積で、$(M,N)$ にも $k$ にもよらない。したがって、$U_0\times\HH$ と $U_\infty\times\HH$ を $s_\infty=s_0\bar y$ で貼り合わせた四元数直線束を $L$ とすると $\hat E^\perp\cong L^{\oplus k}$（基礎1 定理 7.8）、$c_2(\hat E^\perp)=k\,c_2(L)$、$c_2(\hat E)=-k\,c_2(L)$。(c) のデータ（$k=1$、$a=0$、$\lambda=1$）では $\hat E$ の接続は $\R^4$ 上で $A_{0,1}$ なので、定理~\ref{B:thm:energy} と補題~\ref{B:lem:bpstcurv} から $c_2(\hat E)=\frac1{8\pi^2}\int|F|^2=1$、よって $c_2(L)=-1$。一般のデータで $c_2(\hat E)=k$、$\YM=8\pi^2k$。
+
+(c) $\Delta(x)=\begin{pmatrix}\lambda\\ \bar x-\bar a\end{pmatrix}$、$\Delta^*\Delta=\lambda^2+|x-a|^2$ は実で正、$N^*N=1$。$\Delta^*=(\lambda,\ x-a)$ なので $w=\begin{pmatrix}-(x-a)\\ \lambda\end{pmatrix}$ が $E_x$ を張る。$v=w|w|^{-1}$ では $v^*\dd v=|w|^{-2}w^*\dd w+(\text{実数})$ で、$A$ は純虚なので $A=\Im(w^*\dd w)/|w|^2=\Im((\bar x-\bar a)\dd x)/(\lambda^2+|x-a|^2)=A_{a,\lambda}$。
+\end{proof}
+
+\begin{rem}[ADHM 構成の完全性]\label{B:rem:adhmall}
+$Q\in\Sp(k+1)$、$R\in\GL(k,\R)$ について $(QMR^{-1},QNR^{-1})$ も ADHM データで、同じ接続をゲージ変換を除いて与える（問~\ref{pr:B_adhm}(b)）。逆に、Atiyah--Drinfeld--Hitchin--Manin（1978）は、$S^4$ 上の $c_2=k$ の ASD $\SU(2)$ 接続が\emph{すべて}ADHM データから得られ、データはこの作用を除いて一意であることを示した\tC（DK 第 3 章、Atiyah『Geometry of Yang--Mills Fields』）。その結果 $\cM_k(S^4)$ は $8k-3$ 次元の多様体で、$\cM_1(S^4)\cong B^5$（定理~\ref{B:thm:bpst} の族 $(a,\lambda)\in\HH\times(0,\infty)$）となる。証明には $S^4$ の twistor 空間 $\CP^3$ 上の正則ベクトル束と monad の理論、または DK の「Fourier 変換」を使う。次元 $8k-3$ は第 2 巻で変形複体の指数から求める。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{B:sec4} の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $\HH=\C\oplus j\C$ への左からの積 $\rho$ で $\Sp(1)\cong\SU(2)$、$\Im\HH\cong\su(2)$、$-\tr(\rho(a)\rho(b))=2\Re(a\bar b)$（補題~\ref{A:lem:quat}）。$\dd\bar x\wedge\dd x$ は ASD、$\dd x\wedge\dd\bar x$ は SD（補題~\ref{B:lem:dxdx}）。
+\item 標準 instanton $A_{a,\lambda}=\Im\frac{(\bar x-\bar a)\dd x}{\lambda^2+|x-a|^2}$、$F=\frac{\lambda^2\dd\bar x\wedge\dd x}{(\lambda^2+|x-a|^2)^2}$、$\YM=8\pi^2$。無限遠で $g^{-1}\dd g$（$g=x/|x|$）に近づき、$h=\bar x/|x|$ で貼った $S^4$ の束 $P_1$（$c_2=1$）に延びる（定理~\ref{B:thm:bpst}）。$\lambda\to0$ でエネルギーが集中する。
+\item 't Hooft：正の $\varphi$ について $A_\varphi=\frac12\Im(\dd x\,\overline{\nabla\log\varphi})$ は $\langle F,\omega_m^+\rangle=\frac{\square\varphi}{2\varphi}\qu_m$、ASD $\iff$ $\varphi$ 調和（補題~\ref{B:lem:thooftasd}）。$\varphi=1+\sum\lambda_i^2|x-a_i|^{-2}$ で $c_2=k$（命題~\ref{B:prop:thooft}）。エネルギーは各極での Chern--Simons の寄与 $8\pi^2$ の和。
+\item ADHM：$\Delta=M-N\bar x$、$E=\Ker\Delta^*$ の射影接続は $F=v^*Nf\,\dd\bar x\wedge\dd x\,N^*v$ で ASD。$y=x^{-1}$ で $(M,N)\mapsto(-N,-M)$ となって $S^4$ に延び、$\hat E^\perp\cong L^{\oplus k}$ から $c_2=k$（定理~\ref{B:thm:adhm}）。すべての instanton がこう得られることは\tC。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec4} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{$x$ と $\bar x$ の取り違え。}$\Im(\bar x\dd x)/(1+|x|^2)$ は ASD、$\Im(x\dd\bar x)/(1+|x|^2)$ は SD（反 instanton、問~\ref{pr:B_quat}）。ADHM でも $\Delta=M-N\bar x$ と $\bar x$ を使うことで ASD になる。文献によって $x$ と $\bar x$、ASD と SD、四元数の左右の規約が違うので、式を写すときは曲率を計算し直すこと。
+\item \emph{四元数値の形式の積の順序。}$\dd\bar x\wedge\dd x$ と $\dd x\wedge\dd\bar x$ は別物で、$\alpha\wedge\beta=-\beta\wedge\alpha$ も四元数の積の順序を変えると成り立たない。$\bar g\,\Im(q)\,g=\Im(\bar gqg)$（$|g|=1$）のように共役で実部が保たれることはよく使う。
+\item \emph{無限遠での延長は「ゲージ変換してから」。}$A_{a,\lambda}$ は $s_0$ のままでは $y=0$ で滑らかでない（$A\to g^{-1}\dd g\ne0$）。$h=\bar x/|x|$ で $s_\infty$ に移ってはじめて滑らかになる。't Hooft の $A_\varphi$ は逆に無限遠ではそのまま滑らかで、極 $a_i$ でゲージ変換が要る。
+\item \emph{$c_2$ の符号と $S^4$ の向き。}$S^4$ の向きは $x$ 座標で決めた。$y=x^{-1}$ は向きを保つが、$y=x/|x|^2$（共役なしの反転）は向きを逆にするので、それを座標にすると ASD と SD が入れ替わり $c_2$ の符号が変わる。
+\item \emph{径数の数と次元。}'t Hooft の $5k$ 径数は $k\ge2$ でモジュライ空間の次元 $8k-3$ より少ない。ADHM データの径数から作用する群の次元を引いて $8k-3$ を出すには、(A1) の条件の独立な個数を正しく数える必要があり、素朴に数えると合わない。
+\end{itemize}
+
+\subsection*{§\ref*{B:sec4} の問題}
+\begin{probl}{★基本}{B_scale}
+$A_{a,\lambda}$ を標準 instanton の族とする。
+(a) $\displaystyle\int_{|x-a|<r}|F_{A_{a,\lambda}}|^2=8\pi^2(1-3t^2+2t^3)$、$t=\lambda^2/(\lambda^2+r^2)$ を示せ。
+(b) $\lambda\to0$ のとき、$|F_{A_{a,\lambda}}|^2\dd\vol\to8\pi^2\delta_a$（コンパクトな台の連続関数に対する積分の意味で）を示せ。
+(c) $\lambda\to0$ のとき、$A_{a,\lambda}$ は $\R^4\setminus\{a\}$ のコンパクト集合上で $C^\infty$ 収束し、極限は平坦接続 $g^{-1}\dd g$（$g=(x-a)/|x-a|$）であることを示せ。この極限は $\R^4$ 全体の滑らかな接続に（ゲージ変換で）延びるか。
+\end{probl}
+
+\begin{probl}{標準}{B_quat}
+(a) 標準 instanton $A=\sum_aA_a\dd x_a$ の成分 $A_a$（$\Im\HH$ 値）を書き、原点で $F_A=\dd A$ となることを使って、\eqref{B:eq:asdcomp} の 3 本の式を原点で直接確かめよ。
+(b) $A^-:=\Im(x\,\dd\bar x)/(1+|x|^2)$ の曲率が $\dd x\wedge\dd\bar x/(1+|x|^2)^2$ であり、SD で $\YM=8\pi^2$ であることを示せ。
+(c) 共役 $\kappa(x)=\bar x$ が向きを逆にすることを確かめ、$\kappa^*A=A^-$ を示せ。(b) の SD 性を命題~\ref{B:prop:conf} と問~\ref{pr:B_asd}(c) から説明せよ。
+\end{probl}
+
+\begin{probl}{発展}{B_adhm}
+(a) $k=1$、$N=\begin{pmatrix}0\\-1\end{pmatrix}$、$M=\begin{pmatrix}p\\q\end{pmatrix}$（$p,q\in\HH$）とする。$(M,N)$ が ADHM データであることと $p\ne0$ は同値であることを示し、得られる接続が定数のゲージ変換 $u=\bar p/|p|$ を除いて $A_{a,\lambda}$（$a=-\bar q$、$\lambda=|p|$）であることを示せ。\hint{$w=\begin{pmatrix}-\bar p^{-1}(x+\bar q)\bar p\\ \bar p\end{pmatrix}$}
+(b) $Q\in\Sp(k+1)$、$R\in\GL(k,\R)$ について、$(QMR^{-1},QNR^{-1})$ も ADHM データで、得られる接続はもとの接続とゲージ同値であることを示せ。
+(c) $M=\begin{pmatrix}\lambda_1&\cdots&\lambda_k\\-\bar a_1&&\\&\ddots&\\&&-\bar a_k\end{pmatrix}$、$N=\begin{pmatrix}0&\cdots&0\\-1&&\\&\ddots&\\&&-1\end{pmatrix}$（$\lambda_i>0$、$a_i$ は相異なる）が ADHM データで、$w=\bigl(1,\ -\lambda_1(x-a_1)^{-1},\ \dots,\ -\lambda_k(x-a_k)^{-1}\bigr)^T$ が $E_x$ を張り、得られる接続が 't Hooft の $A_\varphi$（$\varphi=1+\sum\lambda_i^2|x-a_i|^{-2}$）に一致することを示せ。
+\end{probl}
