@@ -1,0 +1,662 @@
+%==================================================
+% ゲージ理論 第1巻　担当 A：§1〜§2
+%==================================================
+% 担当 A は pre_gauge01.tex にないマクロを使わない
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主題と地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Maxwell 方程式（基礎1 §10.8）は、$\U(1)$ 束の接続のエネルギー $\int|F|^2$ の臨界点の方程式である。構造群を $\SU(2)$ に替えると曲率 $F_A=\dd A+A\wedge A$ が非線形になり、Yang--Mills 方程式 $\dd_A^*F_A=0$ を得る。4 次元では汎関数が共形不変で、これが解析の「臨界性」の源になる。
+\item 4 次元では $F=F^++F^-$ と分け、$\tr(F\wedge F)=(|F^-|^2-|F^+|^2)\vol$ から $\YM(A)=8\pi^2k+2\int|F^+|^2\ge8\pi^2k$（$k=c_2(P)\in\Z$）。等号は反自己双対（ASD）接続 $F^+_A=0$ で成り立ち、ASD 接続は Yang--Mills 方程式を自動的にみたす。標準 instanton はその最初の例で、$k=1$、エネルギー $8\pi^2$、尺度 $\lambda\to0$ で 1 点に集中する。
+\item この巻の主定理は、instanton 数の整数性（§\ref{A:sec2}）、エネルギー下限（§\ref{B:sec3}）、instanton の構成（§\ref{B:sec4}）、Uhlenbeck のゲージ固定と $\varepsilon$ 正則性（§\ref{C:sec6}）、除去可能特異点とコンパクト性（§\ref{D:sec7}）である。その依存関係を図~\ref{A:fig:map} に示す。
+\end{enumerate}
+\end{goalbox}
+
+この節では、電磁気学から Yang--Mills 理論への一般化をたどり、4 次元の自己双対分解からエネルギーの下限と ASD 方程式がどう出てくるかを見る。次に標準 instanton の式を眺め、この巻の主定理を並べて、証明の地図と第 2 巻以降への流れを示す。この節の計算のうち、エネルギー下限の正確な証明は §\ref{B:sec3}、標準 instanton の計算は §\ref{B:sec4} で行う。%
+この節で使う前の巻の結果は次のとおりである。基礎1 の §6.6（式 (17)、$\Lambda^\pm$ の基底、共形不変性）、例 6.7、命題 6.8（$\delta$ の符号）、定理 8.17（Bianchi）、例 10.13（$c_2=\frac1{8\pi^2}\tr(F\wedge F)$）、§10.7（Chern--Simons の予告）、§10.8（電磁気学）、問題で使う定理 6.13・問 59。基礎4 の注意 3.20・§7.4（変形複体の予告）。
+
+\Needspace*{12\baselineskip}
+\subsection{Maxwell 方程式から Yang--Mills へ}\label{A:ss:maxwell}
+基礎1 §10.8 では、$\R^3$ 上の自明な直線束の接続 $\nabla=\dd-ia$（$a$ は実 1 形式、$A=-ia$）の曲率 $F=-i\,\dd a$ が磁場を与え、Bianchi の恒等式 $\dd F=0$ が $\operatorname{div}B=0$ になること、時空 $\R^4$ では Maxwell 方程式の半分が $\dd F=0$、残り半分が $\dd\star F=\star j$ であることを見た。ここでは計量を Euclid 型（正定値）にとった $\R^4$、あるいは向きづけられた 4 次元 Riemann 多様体 $X$ で考える。真空（$j=0$）の Maxwell 方程式
+\begin{equation}\label{A:eq:maxwell}
+\dd F=0,\qquad \dd\star F=0
+\end{equation}
+は、エネルギー $\int_X|F|^2\,\dd\vol=\int_X|\dd a|^2\,\dd\vol$ の臨界点の方程式である。実際、コンパクト台の実 1 形式 $b$ について
+\[
+\frac{\dd}{\dd t}\Big|_{t=0}\int_X|\dd(a+tb)|^2\,\dd\vol=2\int_X\langle\dd a,\dd b\rangle\,\dd\vol=2\int_X\langle\delta\dd a,b\rangle\,\dd\vol
+\]
+で（$\delta$ は $\dd$ の随伴、基礎1 命題 6.8）、これがすべての $b$ で $0$ であることは $\delta\dd a=0$、すなわち $\dd\star\dd a=0$ と同値である（4 次元では $\delta=-\star\dd\star$）。ゲージ変換 $a\mapsto a+\dd\varphi$（基礎1 §10.8）で $F$ は変わらない。
+
+\emph{非可換化。}構造群 $\U(1)$ を $\SU(2)$ に替える。主 $\SU(2)$ 束 $P\to X$ の接続は、局所切断の上で $\su(2)$ 値 1 形式 $A$ で表され、曲率は
+\[
+F_A=\dd A+A\wedge A\in\Om^2(X;\ad P)
+\]
+である（基礎1 命題 9.6・命題 9.8(c)）。ゲージ変換 $g$ で $A\mapsto g^{-1}Ag+g^{-1}\dd g$、$F_A\mapsto g^{-1}F_Ag$ と変わり、$\U(1)$ のときと違って曲率そのものはゲージ不変でない。しかし $\su(2)$ の内積 $\langle a,b\rangle=-\tr(ab)$ は $\Ad$ 不変なので、点ごとのノルム $|F_A|$ はゲージ不変であり、\emph{Yang--Mills 汎関数}
+\[
+\YM(A)=\int_X|F_A|^2\,\dd\vol
+\]
+が定まる。その臨界点の方程式（第 1 変分、命題~\ref{B:prop:EL}）は
+\begin{equation}\label{A:eq:YM}
+\dd_AF_A=0\ (\text{Bianchi}),\qquad \dd_A^*F_A=0\ (\text{Yang--Mills 方程式}),\qquad \dd_A^*=-\star \dd_A\star
+\end{equation}
+で、\eqref{A:eq:maxwell} の $\dd$ を共変外微分 $\dd_A$ に替えたものである（基礎1 定理 8.17）。$\dd_A\phi=\dd\phi+A\wedge\phi-(-1)^k\phi\wedge A$ が $A$ を含むので、\eqref{A:eq:YM} は $A$ について非線形になる。物理の言葉では「ゲージ場が自分自身と相互作用する」。
+
+\emph{なぜ 4 次元か。}$\R^n$ の拡大 $x\mapsto\lambda x$ で接続を引き戻すと、$A_\lambda(x)=\lambda A(\lambda x)$（1 形式としての引き戻し）、$F_{A_\lambda}(x)=\lambda^2F_A(\lambda x)$（2 形式の成分）で、
+\[
+\int_{\R^n}|F_{A_\lambda}|^2\dd x=\lambda^4\int|F_A(\lambda x)|^2\dd x=\lambda^{4-n}\int_{\R^n}|F_A|^2\dd x .
+\]
+$n=4$ でだけ $\YM$ は拡大で不変になる。より一般に、4 次元では 2 形式に対する $\star$ が共形不変（基礎1 式 (14)）なので $\YM$ は共形不変である（命題~\ref{B:prop:conf}）。この不変性のために、エネルギーが有限のまま曲率が 1 点に集中する現象（泡）が起こりうる。これを制御するのが §\ref{C:sec5}--§\ref{D:sec7} の解析で、そこで使う $L^2_1\subset L^4$ も拡大で不変な、4 次元で「臨界的」な埋め込みである（命題~\ref{C:prop:confnorm}）。
+
+\Needspace*{12\baselineskip}
+\subsection{エネルギーの下限と反自己双対方程式}\label{A:ss:energy}
+4 次元の向きづけられた Riemann 多様体では、2 形式の上の $\star$ は $\star\star=1$ をみたし、$\Lambda^2=\Lambda^+\oplus\Lambda^-$（$\Lambda^\pm=\{\star\alpha=\pm\alpha\}$）と分かれる（基礎1 §6.6）。$\R^4$ の標準の基底では
+\[
+\Lambda^+:\ \dd x_{12}+\dd x_{34},\ \dd x_{13}-\dd x_{24},\ \dd x_{14}+\dd x_{23};\qquad
+\Lambda^-:\ \dd x_{12}-\dd x_{34},\ \dd x_{13}+\dd x_{24},\ \dd x_{14}-\dd x_{23}
+\]
+である。実 2 形式 $\alpha$ について基礎1 の式 (17) は $\alpha\wedge\alpha=(|\alpha^+|^2-|\alpha^-|^2)\vol$ を与え、$\su(2)$ 値の 2 形式 $F$ について、内積 $\langle a,b\rangle=-\tr(ab)$ の符号のために
+\begin{equation}\label{A:eq:trFF}
+\tr(F\wedge F)=\bigl(|F^-|^2-|F^+|^2\bigr)\vol
+\end{equation}
+となる（補題~\ref{A:lem:trFF}）。$X$ が閉じていれば、instanton 数 $k=c_2(P)=\frac1{8\pi^2}\int_X\tr(F_A\wedge F_A)$（基礎1 例 10.13）は接続によらない整数で（定理~\ref{A:thm:cw}）、\eqref{A:eq:trFF} を積分すると
+\[
+\begin{aligned}
+8\pi^2k&=\int_X|F_A^-|^2-\int_X|F_A^+|^2,\\
+\YM(A)&=\int_X|F_A^+|^2+\int_X|F_A^-|^2=8\pi^2k+2\int_X|F_A^+|^2=-8\pi^2k+2\int_X|F_A^-|^2 .
+\end{aligned}
+\]
+したがって
+\begin{equation}\label{A:eq:bound}
+\YM(A)\ge8\pi^2|k|
+\end{equation}
+で、等号は $k\ge0$ なら $F_A^+=0$、$k\le0$ なら $F_A^-=0$ のときに限る（定理~\ref{B:thm:energy}）。$F_A^+=0$ をみたす接続を\emph{反自己双対}（ASD）\emph{接続}といい、この巻では \emph{instanton} と呼ぶ（規約表~\ref{A:tab:conv}）。ASD 接続は Yang--Mills 方程式を自動的にみたす：$\star F_A=-F_A$ なので $\dd_A^*F_A=-\star \dd_A\star F_A=\star \dd_AF_A=0$（Bianchi）。ASD 方程式は Yang--Mills 方程式（$A$ の 2 階の方程式）を 1 階に下げたもので、しかも位相（$k$）で決まる絶対最小を与える（系~\ref{B:cor:asdYM}）。基礎1 §6.6 の「ゲージ理論への伏線」(i)(ii)(iii) で予告したことがこれである。
+
+方程式の数を数えておく。$F_A^+=0$ は各点で $\dim\Lambda^+\cdot\dim\su(2)=3\cdot3=9$ 個の方程式で、未知数 $A$ は $4\cdot3=12$ 個の関数だが、ゲージ変換（3 個の関数）の分だけ自由度が減る。$12-3=9$ なので、ゲージを固定すれば方程式と未知数の数がつりあう。このつりあいが「ゲージを法として楕円型」であることの数え方で、変形複体（基礎4 注意 3.20・§7.4）の楕円性として第 2 巻で使う。
+
+\Needspace*{12\baselineskip}
+\subsection{標準 instanton}\label{A:ss:bpst}
+四元数 $x=x_1+x_2i+x_3j+x_4k\in\HH=\R^4$ を使うと、$\su(2)\cong\Im\HH$（§\ref{A:ss:quat}）で、$\R^4$ 上の自明な $\SU(2)$ 束の接続
+\begin{equation}\label{A:eq:bpst}
+A=\Im\frac{\bar x\,\dd x}{1+|x|^2},\qquad F_A=\frac{\dd\bar x\wedge\dd x}{(1+|x|^2)^2}
+\end{equation}
+が標準 instanton である（定義~\ref{B:def:bpst}、定理~\ref{B:thm:bpst}）。$\dd\bar x\wedge\dd x$ の 6 つの成分は $\Lambda^-$ の基底に $\Im\HH$ の基底を掛けたもので、$F_A$ は反自己双対、$|F_A|^2=48/(1+|x|^2)^4$ で
+\[
+\int_{\R^4}|F_A|^2\dd x=\int_0^\infty\frac{48}{(1+r^2)^4}\,2\pi^2r^3\,\dd r=8\pi^2
+\]
+（$2\pi^2=\vol(S^3)$、定理~\ref{A:thm:degree} の証明）。平行移動と拡大で引き戻した
+\[
+A_{a,\lambda}=\Im\frac{(\bar x-\bar a)\,\dd x}{\lambda^2+|x-a|^2},\qquad |F_{A_{a,\lambda}}|^2=\frac{48\lambda^4}{(\lambda^2+|x-a|^2)^4}\qquad(a\in\R^4,\ \lambda>0)
+\]
+も ASD で、エネルギーは $\YM$ の拡大不変性によりどれも $8\pi^2$ である。${\lambda\to0}$ とすると $|F_{A_{a,\lambda}}|^2\dd x$ は点 $a$ に集中し、測度として $8\pi^2\delta_a$ に収束する。接続の列は $\R^4\setminus\{a\}$ では平坦な接続に収束するが、エネルギー $8\pi^2$ は $a$ に「泡」として残る。§\ref{D:sec7} のコンパクト性定理は、ASD 接続の列に一般に起こるのがこの現象だけであることを示す。
+
+$|x|\to\infty$ でのふるまいも見ておく。$u=x/|x|\in S^3=\SU(2)$ とおくと $\Im(\bar x\,\dd x)/|x|^2=u^{-1}\dd u$ で（問~\ref{pr:A_quat}）、
+\[
+A-u^{-1}\dd u=-\frac{\Im(\bar x\,\dd x)}{|x|^2(1+|x|^2)}=O(|x|^{-3})
+\]
+となる。つまり無限遠の近くで $A$ は純粋なゲージ $u^{-1}\dd u$ に近く、$u^{-1}$ でゲージ変換すると $\infty$ の上まで滑らかに延びる接続になる（定理~\ref{B:thm:bpst}）。こうして $A$ は $S^4=\R^4\cup\{\infty\}$ 上の $\SU(2)$ 束で、赤道 $S^3$ に沿った貼り合わせ写像が $u|_{S^3}=\id_{S^3}$（写像度 $1$）のものの上の接続とみなせる。§\ref{A:sec2} の定理~\ref{A:thm:clutch} によりこの束の $c_2$ は貼り合わせ写像の写像度 $1$ に等しく、$\int|F|^2=8\pi^2=8\pi^2k$ と整合する。
+
+\Needspace*{12\baselineskip}
+\subsection{主定理}\label{A:ss:main}
+$X$ を向きづけられた閉 4 次元 Riemann 多様体、$P\to X$ を主 $\SU(2)$ 束、$k=c_2(P)$ とする。この巻で証明する主定理は次のとおりである（主張の正確な形は各定理を見よ）。
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em,before=\raggedright]
+\item \emph{ゲージ群と instanton 数}（§\ref{A:sec2}）：接続の安定化部分群はホロノミー群の中心化群で、既約な接続の上で $\cG/\{\pm1\}$ は自由に作用する（命題~\ref{A:prop:stab}・\ref{A:prop:free}）。$k$ は接続によらない整数で（定理~\ref{A:thm:cw}）、$\frac1{24\pi^2}\int_{S^3}\tr((g^{-1}\dd g)^3)=-\deg g$（定理~\ref{A:thm:degree}）、$S^4$ 上の束は $c_2=$ 貼り合わせ写像の写像度で分類される（定理~\ref{A:thm:clutch}）。
+\item \emph{エネルギー下限}（§\ref{B:sec3}）：$\YM(A)=8\pi^2k+2\int|F_A^+|^2$、$\YM\ge8\pi^2|k|$、等号 $\iff$ ASD（$k\ge0$）または SD（定理~\ref{B:thm:energy}）。ASD 接続は $\YM$ の絶対最小（系~\ref{B:cor:asdYM}）。
+\item \emph{instanton の構成}（§\ref{B:sec4}）：標準 instanton の 5 径数族は ASD で、$S^4$ 上の $k=1$ の束に延びる（定理~\ref{B:thm:bpst}）。't Hooft の仮設（命題~\ref{B:prop:thooft}）と ADHM 構成（定理~\ref{B:thm:adhm}）。
+\item \emph{ゲージ固定と $\varepsilon$ 正則性}（§\ref{C:sec6}）：$\|F_A\|_{L^2(B^4)}<\varepsilon$ なら Coulomb ゲージ $\dd^*\tilde A=0$ で $\|\tilde A\|_{L^2_1}\le C\|F_A\|_{L^2}$（定理~\ref{C:thm:uhlenbeck}）。ASD 接続ではさらにすべての階数の内部評価が成り立つ（定理~\ref{C:thm:epsreg}）。
+\item \emph{除去可能特異点とコンパクト性}（§\ref{D:sec7}）：$B^4\setminus\{0\}$ 上の有限エネルギーの ASD 接続は、原点の近くでゲージ変換すると原点を越えて滑らかに延びる（定理~\ref{D:thm:removable}）。$k$ の ASD 接続の列は、部分列とゲージ変換をとると、高々 $k$ 個の点の外で $C^\infty$ 収束し、失われるエネルギーは $8\pi^2$ の正の整数倍として点に集中する（定理~\ref{D:thm:compact}・\ref{D:thm:quant}）。
+\end{enumerate}
+(I) は位相の、(II)(III) は代数と計算の、(IV)(V) は解析の主張である。(V) の量子化は、泡として取り出した ASD 接続が (V) の前半で $S^4$ に延び、その $c_2$ が (I) により整数になることから出る。
+
+\Needspace*{20\baselineskip}
+\subsection{証明の地図}\label{A:ss:map}
+主定理の依存関係を図~\ref{A:fig:map} に示す。左の列が幾何（主束、エネルギー、instanton の構成）、右の列が解析（Sobolev 空間、ゲージ固定、コンパクト性）で、§\ref{D:sec7} で合流する。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,text width=#1},
+  box/.default=4.5cm,
+  pre/.style={box=4.5cm,fill=gray!10},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  darr/.style={-{Stealth[length=2mm]},thick,dashed},
+  x=1cm,y=1cm]
+\node[pre,text width=5.2cm] (k1) at (-4.3,0) {基礎1：$\Lambda^\pm$（§6.6）、\\主束・接続・曲率（§8--§9）、\\Chern--Weil（§10）、写像度（§5.4）};
+\node[pre] (k4) at (4.3,0) {基礎4：Sobolev 空間、\\定数係数の楕円評価};
+\node[box,fill=blue!6] (A2) at (-4.3,-2.3) {§\ref{A:sec2} 主束・ゲージ群、\\Chern--Simons、写像度の公式、\\\mbox{$k\in\Z$}、$S^4$ 上の分類};
+\node[box,fill=blue!6] (B3) at (-4.3,-4.6) {§\ref{B:sec3} 第 1 変分、共形不変性、\\\mbox{$\YM\ge8\pi^2|k|$}、ASD};
+\node[box,fill=blue!6] (B4) at (-4.3,-6.9) {§\ref{B:sec4} 標準 instanton、\\'t Hooft、ADHM};
+\node[box,fill=green!6] (C5) at (4.3,-2.3) {§\ref{C:sec5} $L^p_k$、\mbox{$L^2_1\subset L^4$}、\\共形不変なノルム、\\Coulomb ゲージ、Gaffney};
+\node[box,fill=green!6] (C6) at (4.3,-4.6) {§\ref{C:sec6} Uhlenbeck のゲージ固定、\\$\varepsilon$ 正則性};
+\node[box,fill=green!6] (D7) at (4.3,-6.9) {§\ref{D:sec7} 除去可能特異点、\\コンパクト性、量子化、\\$\overline{\cM}_k$};
+\node[pre,text width=6.2cm] (V2) at (0,-9.2) {第 2 巻：変形複体、次元公式、\\横断性、Donaldson の定理};
+\draw[arr] (k1)--(A2);
+\draw[arr] (A2)--(B3);
+\draw[arr] (B3)--(B4);
+\draw[arr] (A2.west) to[out=200,in=160] (B4.west);
+\draw[arr] (k4)--(C5);
+\draw[arr] (C5)--(C6);
+\draw[arr] (C6)--(D7);
+\draw[arr] (B3.east) to[out=0,in=180] (C6.west);
+\draw[arr] (B4.east)--(D7.west);
+\draw[arr,rounded corners=6pt] (A2.east) -- (0,-2.3) -- (0,1.35) -- (7.0,1.35) -- (7.0,-6.9) -- (D7.east);
+\draw[darr] (D7.south) to[out=-90,in=0] (V2.east);
+\draw[darr] (B4.south) to[out=-90,in=180] (V2.west);
+\end{tikzpicture}
+\caption{この巻の証明の地図。灰色は前の巻と次の巻、実線の矢印は「証明に使う」、破線は「第 2 巻で使う」。}
+\label{A:fig:map}
+\end{figure}
+
+図の要点を言葉で言うと次のとおりである。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 位相の入口は §\ref{A:sec2} の写像度の公式（定理~\ref{A:thm:degree}）で、Chern--Simons 形式のゲージ変換（命題~\ref{A:prop:csgauge}）を通して $c_2$ を貼り合わせ写像の写像度に変える。これが $k\in\Z$ と、§\ref{D:sec7} のエネルギーの量子化の根拠である。
+\item §\ref{B:sec3} のエネルギー等式は点ごとの線形代数 \eqref{A:eq:trFF} と $k$ の位相不変性だけから出る。§\ref{B:sec4} の例は四元数の計算で、§\ref{A:sec2} の貼り合わせの言葉で $S^4$ 上の束と結びつく。
+\item 解析の柱は「曲率の $L^2$ ノルムが小さい球の上では、接続はゲージを除いて曲率で制御される」（定理~\ref{C:thm:uhlenbeck}）という 1 つの原理で、4 次元で $L^2$ ノルムが共形不変であることがその背景にある。§\ref{D:sec7} はこれを被覆の上で貼り合わせ、曲率が集中する有限個の点だけを例外として残す。
+\end{itemize}
+
+\Needspace*{10\baselineskip}
+\subsection{この巻のあと}\label{A:ss:after}
+第 2 巻（Donaldson 理論）では、ASD 接続のモジュライ空間 $\cM_k=\{F_A^+=0\}/\cG$ の局所構造を調べる。$[A]$ のまわりの変形は複体 $0\to\Om^0(\ad P)\xrightarrow{\dd_A}\Om^1(\ad P)\xrightarrow{\dd_A^+}\Om^+(\ad P)\to0$ で記述され（基礎4 注意 3.20・§7.4）、その指数 $8k-3(1-b_1+b_+)$ が、既約で複体の 2 次のコホモロジーが $0$ となる点での $\cM_k$ の次元になる。可約な接続（§\ref{A:sec2} の $\Gamma_A\cong\U(1)$）は自己双対調和形式の空間 $\mathcal H^+$ と関係し、$k>0$、$b_+>0$ なら計量を一般にとると避けられる。この巻の §\ref{D:sec7} のコンパクト性と合わせ、Taubes の存在定理（貼り合わせ）を経て、Donaldson の対角化定理「負定値の交叉形式をもつ単連結な閉 4 次元多様体の交叉形式は対角化できる」の証明に進む。第 3 巻（Seiberg--Witten 理論）では $\U(1)$ の接続とスピノルの方程式を扱い、コンパクト性が Weitzenböck の公式から一挙に出ることを見る。第 4 巻（Morse 理論から Floer 理論へ）では、閉 3 次元多様体上の Chern--Simons 汎関数（§\ref{A:sec2} の命題~\ref{A:prop:csgauge} で $\Z$ を法として定まる）を Morse 関数とみなし、その勾配流が円柱 $\R\times Y$ の上の ASD 方程式であることから instanton Floer ホモロジーを構成する。
+
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{A:sec1} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Maxwell 方程式は $\U(1)$ 接続のエネルギー $\int|F|^2$ の臨界点の方程式。$\SU(2)$ に替えると $F_A=\dd A+A\wedge A$、$\YM(A)=\int|F_A|^2$（$|F|^2$ は $-\tr$ の内積でゲージ不変）、臨界点は $\dd_A^*F_A=0$。4 次元で $\YM$ は共形不変。
+\item $\tr(F\wedge F)=(|F^-|^2-|F^+|^2)\vol$ から $\YM(A)=8\pi^2k+2\int|F_A^+|^2\ge8\pi^2|k|$。ASD 接続（$F^+_A=0$）は Yang--Mills 方程式をみたし、エネルギーの絶対最小を与える。
+\item 標準 instanton $A=\Im(\bar x\,\dd x/(1+|x|^2))$ は $k=1$、$\int|F|^2=8\pi^2$。無限遠で $u^{-1}\dd u$（$u=x/|x|$）に近く、$S^4$ 上の写像度 $1$ の貼り合わせの束に延びる。尺度 $\lambda\to0$ でエネルギーが 1 点に集中する（泡）。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{A:sec1} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item $\tr(F\wedge F)$ と $|F|^2$ の符号。$\su(2)$ の元は歪 Hermite なので $\tr(a^2)\le0$ で、正定値の内積は $-\tr(ab)$ である。このため実形式の $\alpha\wedge\alpha=(|\alpha^+|^2-|\alpha^-|^2)\vol$ とは $\pm$ が入れ替わり、$\tr(F\wedge F)=(|F^-|^2-|F^+|^2)\vol$ となる。ASD 接続で $k\ge0$ になるのはこのためである。
+\item 「instanton」の意味は本によって違う。この巻（と DK）では ASD 接続、FU と Donaldson の最初の論文では（逆の向きで）自己双対接続である\tQ。向きを逆にすれば $\star$ の符号が変わるので、数学の内容は同じだが、$k$ の符号や交叉形式の正定値・負定値が入れ替わる。
+\item Yang--Mills 方程式の解がすべて ASD または SD というわけではない（$S^4$ 上にも ASD でも SD でもない解がある。Sibner--Sibner--Uhlenbeck\tQ）。この巻で扱うのは ASD の場合で、1 階の方程式であることと、エネルギーが位相で決まることを繰り返し使う。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec1} の問題}
+\begin{probl}{★基本}{A_quat}
+四元数 $q=x_1+x_2i+x_3j+x_4k$ に $\rho(q)=\begin{pmatrix}a&-\bar b\\ b&\bar a\end{pmatrix}$（$a=x_1+ix_2$、$b=x_3-ix_4$）を対応させる。
+(a) $\rho(i)$、$\rho(j)$、$\rho(k)$ を書き、$\rho(i)\rho(j)=\rho(k)$ を確かめよ。$\rho$ が実多元環の単射準同型 ${\HH\to M_2(\C)}$ で、$\rho(\bar q)=\rho(q)^*$、$\det\rho(q)=|q|^2$、$\tr\rho(q)=2\Re q$ をみたすことを示し、$\rho(S^3)=\SU(2)$、$\rho(\Im\HH)=\su(2)$ を結論せよ。
+(b) $a,b\in\Im\HH$ について $-\tr(\rho(a)\rho(b))=2\Re(a\bar b)$ を示せ。とくに $|i|^2=2$（この巻の内積で）である。
+(c) $x\ne0$ で $u=x/|x|$ とおく。$\Re(\bar x\,\dd x)=\frac12\dd|x|^2$、$\Im(\bar x\,\dd x)=|x|^2\,\bar u\,\dd u$ を示し、$\bar u\,\dd u=u^{-1}\dd u$ が $\Im\HH$ に値をとることを確かめよ。
+(d) 標準 instanton \eqref{A:eq:bpst} について、$A-u^{-1}\dd u=-\Im(\bar x\,\dd x)/(|x|^2(1+|x|^2))$ を示せ。また $F_A$ の $\dd x_1\wedge\dd x_2$ の係数が $2i/(1+|x|^2)^2$ であることを確かめ、6 つの係数の $|\cdot|^2$ がどれも $8/(1+|x|^2)^4$ であることから $|F_A|^2=48/(1+|x|^2)^4$ を導け。
+\end{probl}
+
+\begin{probl}{標準}{A_abelian}
+$X$ を向きづけられた閉 4 次元 Riemann 多様体、$L\to X$ を Hermite 直線束、$\nabla=\dd+A$ をユニタリ接続とする。曲率は $F=-if$（$f$ は実の閉 2 形式）と書け、$c_1(L,\nabla)=\frac i{2\pi}F=\frac f{2\pi}$ である（基礎1 命題 8.19）。$\mathfrak u(1)=i\R$ の内積を $\langle a,b\rangle=-ab$ とする。
+(a) $|F|^2=|f|^2$ を示し、$\int_X|F|^2\,\dd\vol\ge4\pi^2\bigl|\int_Xc_1(L,\nabla)^2\bigr|$、等号は $f$ が自己双対または反自己双対のときに限ることを示せ。
+(b) $f^+=0$ なら $f$ は調和形式（閉かつ余閉）であることを示せ。
+(c) ${X=\CP^2}$（Fubini--Study 計量、複素向き）では、$H^2(X)$ が $\int\alpha\wedge\alpha>0$ となる 1 つの類で張られることを認める。反自己双対な $\U(1)$ 接続はすべて平坦であることを示せ。\hint{基礎1 問 59 と、調和形式の類は調和形式で一意に代表されること（基礎1 定理 6.13）。}
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主束・接続・ゲージ群・instanton 数}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 主束 $P$ の接続全体 $\cA_P$ は $\Om^1(\ad P)$ 上のアフィン空間で、ゲージ群 $\cG=\Gamma(\Ad P)$ が $u\cdot A=u^{-1}Au+u^{-1}\dd u$ で右から作用する（定義~\ref{A:def:gaugegroup}）。無限小作用は $\dd_A\xi$。安定化部分群 $\Gamma_A$ は平行な $\Ad P$ の切断の群で、ホロノミー群の中心化群に同型（命題~\ref{A:prop:stab}）。$\SU(2)$ では $\Gamma_A\in\{\{\pm1\},\U(1),\SU(2)\}$ で、既約（$\Gamma_A=\{\pm1\}$）な接続の上で $\cG/\{\pm1\}$ が、すべての接続の上で基点つきゲージ群 $\cG_0$ が自由に作用する（命題~\ref{A:prop:free}）。
+\item Chern--Simons 形式 $\CS(A)=\tr(A\wedge\dd A+\frac23A^3)$ は $\dd\CS(A)=\tr(F_A\wedge F_A)$ をみたし、ゲージ変換で $-\frac13\tr((g^{-1}\dd g)^3)$ と完全形式の分だけ変わる（命題~\ref{A:prop:csgauge}）。$S^3=\SU(2)$ の左不変な体積形式（全体積 $2\pi^2$）と比べて $\frac1{24\pi^2}\int_{S^3}\tr((g^{-1}\dd g)^3)=-\deg g$（定理~\ref{A:thm:degree}）。
+\item これらから $c_2=\frac1{8\pi^2}\int\tr(F\wedge F)$ は貼り合わせ写像の写像度に等しく、整数である（定理~\ref{A:thm:cw}）。$S^4$ 上の $\SU(2)$ 束は $c_2\in\Z$ で分類され、すべての整数が現れる（定理~\ref{A:thm:clutch}）。$\SO(3)$・$\U(2)$ 束では $-\frac14p_1(\ad P)$ が対応する量になる。
+\end{enumerate}
+\end{goalbox}
+
+この節では、基礎1 §9 の主束の言葉を整え、ゲージ理論の基本的な空間 $\cA$、$\cG$、$\cB=\cA/\cG$ を導入する。後半では instanton 数の整数性を、基礎1 §10.7 で予告だけした Chern--Simons 形式と写像度の公式から証明する。%
+この節で使う前の巻の結果は次のとおりである。基礎1 の例 3.26（$\SU(2)\cong S^3$）、定理 4.14（Cartan の公式）、定理 4.22（Stokes）、定理 5.5（ホモトピー不変性）、定理 5.16・定義 5.17・定理 5.18（写像度）、§6.6 の式 (17)、定理 8.10（平行移動）、定義 8.12、定理 8.13、補題 8.16、定理 8.17（Bianchi）、§8.8 の誘導接続の表、命題 8.19、命題 8.26（平坦接続のホロノミー）、定義 9.1・式 (32)・命題 9.2・§9.3・例 9.4(3)・定義 9.5・命題 9.6・命題 9.8・定理 9.11・定義 9.12（主束、同伴束、接続、ゲージ群）、定義 10.1・定理 10.2・命題 10.12・例 10.13（Chern--Weil）、定理 10.6、§10.7、問 86。基礎1 定理 2.29（1 の分割）と §8.4 の末尾の「ホモトピー不変性」の証明（常微分方程式の解のパラメータへの滑らかな依存）も使う。
+
+\Needspace*{12\baselineskip}
+\subsection{主束と接続の復習}\label{A:ss:review}
+この節を通して、$G$ は $\U(N)$ の閉部分群（主に $\SU(2)$、ほかに $\U(2)$ と $\SO(3)\subset\U(3)$）、$\g\subset\mathfrak u(N)$ はその Lie 環とする（基礎1 §9.1）。$\g$ の内積を
+\[
+\langle a,b\rangle:=-\tr(ab)\qquad(a,b\in\g)
+\]
+とおく。$a^*=-a$ なので $-\tr(a^2)=\tr(a^*a)=\sum_{p,q}|a_{pq}|^2\ge0$ で正定値、$\tr(gag^{-1}gbg^{-1})=\tr(ab)$ なので $\Ad$ 不変である。
+
+$X$ を連結な多様体、${\pi:P\to X}$ を主 $G$ 束（基礎1 定義 9.1）とし、局所切断 $s_\alpha$ と貼り合わせ $s_\beta=s_\alpha g_{\alpha\beta}$（基礎1 式 (32)）を固定する。同伴束（基礎1 §9.3）のうち、次の 3 つを使う。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $E=P\times_G\C^N$（$G$ は行列として作用）。Hermite 計量をもつ複素ベクトル束で、局所枠 $\varepsilon_\alpha=[s_\alpha,\cdot\,]$ は $\varepsilon_\beta=\varepsilon_\alpha g_{\alpha\beta}$ をみたす。
+\item 随伴束 $\ad P=P\times_{\Ad}\g$（$[pg,a]=[p,gag^{-1}]$）。切断は $\g$ 値関数 $\xi_\alpha$ で $\xi_\beta=g_{\alpha\beta}^{-1}\xi_\alpha g_{\alpha\beta}$ をみたすもの、すなわち枠 $\varepsilon_\alpha$ での行列が $\g$ に入る $E$ の自己準同型である（基礎1 例 9.4(3)）。各ファイバーは交換子で Lie 環になり、$\langle\ ,\ \rangle$ は $\Ad$ 不変性により $\ad P$ のファイバー計量を定める。
+\item $\Ad P=P\times_{\mathrm{conj}}G$（$[pg,a]=[p,gag^{-1}]$）。切断は $G$ 値関数 $u_\alpha$ で $u_\beta=g_{\alpha\beta}^{-1}u_\alpha g_{\alpha\beta}$ をみたすもの、すなわち枠 $\varepsilon_\alpha$ での行列が $G$ に入る $E$ の自己同型である。
+\end{itemize}
+$P$ の接続（基礎1 定義 9.5）は、局所的な $\g$ 値 1 形式 $A_\alpha=s_\alpha^*\omega$ の族で
+\begin{equation}\label{A:eq:transf}
+A_\beta=g_{\alpha\beta}^{-1}A_\alpha g_{\alpha\beta}+g_{\alpha\beta}^{-1}\dd g_{\alpha\beta}
+\end{equation}
+をみたすものと 1 対 1 に対応し（基礎1 命題 9.6）、さらに枠 $\varepsilon_\alpha$ での接続行列が $A_\alpha$ である $E$ の接続 $\nabla_A=\dd+A_\alpha$ と 1 対 1 に対応する（基礎1 定理 9.11）。以下この 3 つを区別せず $A$ と書く。曲率 $F_\alpha=\dd A_\alpha+A_\alpha\wedge A_\alpha$ は $F_\beta=g_{\alpha\beta}^{-1}F_\alpha g_{\alpha\beta}$ をみたし（基礎1 定理 8.13(c)・命題 9.8）、$F_A\in\Om^2(X;\ad P)$ を定める。
+
+$\ad P$ 値の形式 $\phi\in\Om^k(\ad P):=\Om^k(X;\ad P)$ には、$\End E$ の誘導接続（基礎1 §8.8 の表、$T\mapsto[A,T]$）による共変外微分
+\begin{equation}\label{A:eq:dA}
+\dd_A\phi=\dd\phi+A\wedge\phi-(-1)^k\phi\wedge A=:\dd\phi+[A\wedge\phi]
+\end{equation}
+がある（基礎1 式 (29)）。$[A\wedge\phi]$ の係数は $\g$ の交換子なので、$\dd_A$ は $\Om^k(\ad P)$ を $\Om^{k+1}(\ad P)$ に写す。積の公式 $\dd_A(\phi\wedge\psi)=\dd_A\phi\wedge\psi+(-1)^k\phi\wedge \dd_A\psi$ と $\dd\tr\phi=\tr \dd_A\phi$（基礎1 補題 8.16）、Bianchi の恒等式 $\dd_AF_A=0$（基礎1 定理 8.17）が成り立つ。$X$ が Riemann 多様体なら、$\Lambda^kT^*X$ の計量と $\ad P$ の計量から $\Lambda^kT^*X\otimes\ad P$ の計量が定まる。正規直交余枠 $(e^i)$ で $\phi=\sum_I\phi_Ie^I$（$\phi_I$ は $\g$ 値）と書けば $|\phi|^2=\sum_I\langle\phi_I,\phi_I\rangle$ で、$e^I\wedge\star e^J=\delta^{IJ}\vol$ から
+\begin{equation}\label{A:eq:normtr}
+-\tr(\phi\wedge\star\phi)=|\phi|^2\vol .
+\end{equation}
+
+\Needspace*{12\baselineskip}
+\subsection{四元数と $\SU(2)$}\label{A:ss:quat}
+四元数 $q=x_1+x_2i+x_3j+x_4k\in\HH$ の共役は $\bar q=x_1-x_2i-x_3j-x_4k$、$|q|^2=q\bar q$、$\Re q=x_1=\frac12(q+\bar q)$ で、$\overline{pq}=\bar q\bar p$、$|pq|=|p||q|$ である。$\Im\HH=\{\Re q=0\}$ を $\R^3$ と同一視し、$a\cdot b$、$a\times b$ を $\R^3$ の内積と外積とする。
+\begin{lem}[$\HH$ と $\SU(2)$]\label{A:lem:quat}
+\tP\ $\rho(q)=\begin{pmatrix}a&-\bar b\\ b&\bar a\end{pmatrix}$（$a=x_1+ix_2$、$b=x_3-ix_4$）とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\rho$ は実多元環の単射準同型 ${\HH\to M_2(\C)}$ で、$\rho(\bar q)=\rho(q)^*$、$\det\rho(q)=|q|^2$、$\tr\rho(q)=2\Re q$。とくに $\rho$ は Lie 群の同型 $\Sp(1):=\{|q|=1\}=S^3\cong\SU(2)$ と Lie 環の同型 $\Im\HH\cong\su(2)$ を与える。
+\item $a,b\in\Im\HH$ について $ab=-a\cdot b+a\times b$、$[a,b]=2\,a\times b$、$\langle\rho(a),\rho(b)\rangle=-\tr(\rho(a)\rho(b))=2\Re(a\bar b)=2\,a\cdot b$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\rho(i)=\begin{pmatrix}i&0\\0&-i\end{pmatrix}$、$\rho(j)=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$、$\rho(k)=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}$ で、行列の積を計算すると $\rho(i)^2=\rho(j)^2=\rho(k)^2=-I$、$\rho(i)\rho(j)=\rho(k)=-\rho(j)\rho(i)$、$\rho(j)\rho(k)=\rho(i)$、$\rho(k)\rho(i)=\rho(j)$。これは $\HH$ の積の規則そのものなので、双線形性から $\rho(pq)=\rho(p)\rho(q)$。$\rho(1)=I$ で、$\rho(i),\rho(j),\rho(k)$ は歪 Hermite なので $\rho(\bar q)=\rho(q)^*$。$\det\rho(q)=|a|^2+|b|^2=|q|^2$、$\tr\rho(q)=a+\bar a=2x_1$。単射性は $\rho(q)$ の成分から $x_1,\dots,x_4$ が読めることから。$|q|=1$ なら $\rho(q)^*\rho(q)=\rho(\bar qq)=I$、$\det=1$ で、基礎1 例 3.26 の形から $\rho(S^3)=\SU(2)$。$\rho(\Im\HH)$ は歪 Hermite かつトレース $0$ の行列全体 $\su(2)$（どちらも実 3 次元）。
+
+(b) $i^2=-1$、$ij=k=-ji$ などから、基底について $ab=-a\cdot b+a\times b$ を確かめれば双線形性でよい。$a\times b=-b\times a$ から $[a,b]=2a\times b$。$\bar b=-b$ なので $2\Re(a\bar b)=-2\Re(ab)=2a\cdot b$、一方 $-\tr(\rho(a)\rho(b))=-\tr\rho(ab)=-2\Re(ab)$。
+\end{proof}
+
+とくに $i,j,k$ は $\langle\ ,\ \rangle$ について直交し、$|i|^2=|j|^2=|k|^2=2$ である（四元数の長さの 2 倍）。
+
+\begin{lem}[$\SU(2)$ の中心化群]\label{A:lem:cent}
+\tP\ $v\in\Im\HH$、$|v|=1$ について $T_v:=\{\cos s+v\sin s:s\in\R\}$ とおく。$v^2=-1$ なので $T_v$ は $\C$ の単位円と同型な閉部分群（$\rho(T_i)$ は対角行列 $\operatorname{diag}(e^{is},e^{-is})$ の群）で、$v\ne\pm w$ なら $T_v\cap T_w=\{\pm1\}$。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $q\in S^3\setminus\{\pm1\}$ を $q=\cos t+v\sin t$（$0<t<\pi$、$|v|=1$）と書くと、$q$ の中心化群 $C(q)=\{p\in S^3:pq=qp\}$ は $T_v$ に等しい。
+\item 部分群 $H\subset S^3$ の中心化群 $C(H)$ は次のいずれか。$H\subset\{\pm1\}$ なら $C(H)=S^3$。$H\not\subset\{\pm1\}$ で、ある $v$ について $H\subset T_v$ なら $C(H)=T_v$。それ以外なら $C(H)=\{\pm1\}$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$T_v$ の部分は、$\R+\R v$ が $v^2=-1$ により $\C$ と同型な可換体であることから。$T_v\cap T_w$ の元 $\cos s+v\sin s=\cos s'+w\sin s'$ は、実部から $\cos s=\cos s'$、虚部から $v\sin s=w\sin s'$。$v,w$ は 1 次独立なので $\sin s=\sin s'=0$、すなわち元は $\pm1$。
+
+(a) $\sin t\ne0$ なので、$p$ が $q$ と可換であることは $v$ と可換であることと同値。$p=p_0+p'$（$p'\in\Im\HH$）と書くと、補題~\ref{A:lem:quat}(b) から $pv-vp=[p',v]=2p'\times v$。これが $0$ であることは $p'\in\R v$ と同値で、$|p|=1$ と合わせて $p\in T_v$。
+
+(b) $H\subset\{\pm1\}$ なら明らか。$H$ が $\pm1$ でない元 $q\in T_v$ を含めば (a) から $C(H)\subset C(q)=T_v$。$H\subset T_v$ なら $T_v$ が可換なので $T_v\subset C(H)$、よって $C(H)=T_v$。$H\not\subset T_v$ なら、$h\in H\setminus T_v$ をとると $h\ne\pm1$ で、$h=\cos t'+w\sin t'$ と書くと $w\ne\pm v$（さもなくば $h\in T_v$）。$C(H)\subset T_v\cap T_w=\{\pm1\}$ で、$\pm1$ は中心なので $C(H)=\{\pm1\}$。
+\end{proof}
+
+\Needspace*{12\baselineskip}
+\subsection{接続の空間とゲージ群}\label{A:ss:gauge}
+\begin{prop}[接続の空間はアフィン空間]\label{A:prop:affine}
+\tP\ 主 $G$ 束 $P$ の接続全体を $\cA_P$ と書く。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\cA_P\ne\emptyset$。
+\item $A,A'\in\cA_P$ なら $A-A'\in\Om^1(\ad P)$。$A\in\cA_P$、$a\in\Om^1(\ad P)$ なら $A+a\in\cA_P$。すなわち $\cA_P$ は $\Om^1(\ad P)$ 上のアフィン空間である。
+\item $F_{A+a}=F_A+\dd_Aa+a\wedge a$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\{U_\alpha\}$ に従属する $1$ の分割 $\{\rho_\alpha\}$ をとる（基礎1 定理 2.29）。各 $\beta$ について $U_\beta$ 上の $\g$ 値 1 形式
+\[
+A_\beta:=\sum_\alpha\rho_\alpha\,g_{\alpha\beta}^{-1}\dd g_{\alpha\beta}
+\]
+を考える（各項は $\supp\rho_\alpha\cap U_\beta$ の外で $0$ と延ばす）。これは「$s_\alpha$ で $A_\alpha=0$ となる平坦な接続」を \eqref{A:eq:transf} で $s_\beta$ に移したものの凸結合である。$g_{\alpha\gamma}=g_{\alpha\beta}g_{\beta\gamma}$ から
+\[
+g_{\alpha\gamma}^{-1}\dd g_{\alpha\gamma}=g_{\beta\gamma}^{-1}\bigl(g_{\alpha\beta}^{-1}\dd g_{\alpha\beta}\bigr)g_{\beta\gamma}+g_{\beta\gamma}^{-1}\dd g_{\beta\gamma}
+\]
+で、$\rho_\alpha$ を掛けて $\alpha$ について和をとると（$\sum_\alpha\rho_\alpha=1$）、$A_\gamma=g_{\beta\gamma}^{-1}A_\beta g_{\beta\gamma}+g_{\beta\gamma}^{-1}\dd g_{\beta\gamma}$。基礎1 命題 9.6 によりこれは接続を定める。
+
+(b) \eqref{A:eq:transf} の差をとると $A_\beta-A'_\beta=g_{\alpha\beta}^{-1}(A_\alpha-A'_\alpha)g_{\alpha\beta}$ で、これは $\ad P$ の切断の変換則である。逆も同じ式から。
+
+(c) $F_{A+a}=\dd A+\dd a+(A+a)\wedge(A+a)=F_A+(\dd a+A\wedge a+a\wedge A)+a\wedge a$ で、括弧は \eqref{A:eq:dA}（$k=1$）の $\dd_Aa$。
+\end{proof}
+
+\begin{defn}[ゲージ群]\label{A:def:gaugegroup}
+主 $G$ 束 $P$ の\emph{ゲージ群}を $\cG=\cG_P:=\Gamma(\Ad P)$（点ごとの積で群）とする。基礎1 定義 9.12 により、$u\in\cG$ は $P$ の自己同型 $\Psi_u(p)=p\,\varphi_u(p)$（${\varphi_u:P\to G}$、$\varphi_u(pg)=g^{-1}\varphi_u(p)g$）と同じもので、局所切断 $s_\alpha$ では $u_\alpha=\varphi_u\circ s_\alpha:U_\alpha\to G$ と表され、$u_\beta=g_{\alpha\beta}^{-1}u_\alpha g_{\alpha\beta}$ をみたす。$E$ の自己同型としては枠 $\varepsilon_\alpha$ での行列が $u_\alpha$ のものである。$u\in\cG$ の接続 $A\in\cA_P$ への作用を
+\begin{equation}\label{A:eq:gaugeaction}
+(u\cdot A)_\alpha:=u_\alpha^{-1}A_\alpha u_\alpha+u_\alpha^{-1}\dd u_\alpha
+\end{equation}
+で定める（基礎1 §9.5 により $u\cdot A=\Psi_u^*\omega$）。商空間 $\cB=\cB_P:=\cA_P/\cG$ を接続のゲージ同値類の空間といい、$\cA_P$ の $C^\infty$ 位相から商位相を入れる。$X$ が向きづけられた閉 4 次元 Riemann 多様体で $G=\SU(2)$ のとき、ASD 接続の同値類の空間 $\cM_k:=\{[A]\in\cB_P:F_A^+=0\}$（$k=c_2(P)$）を\emph{モジュライ空間}という。
+\end{defn}
+
+\begin{lem}[ゲージ作用の性質]\label{A:lem:gaugeprops}
+\tP\ $u,v\in\cG$、$A\in\cA_P$、$a\in\Om^1(\ad P)$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $u\cdot A$ は接続で、$E$ の接続として $\nabla_{u\cdot A}=u^{-1}\circ\nabla_A\circ u$。
+\item $(uv)\cdot A=v\cdot(u\cdot A)$（右作用）。$G$ の中心に値をとる定数の切断（$G=\SU(2)$ なら $\pm1$）は自明に作用する。
+\item $F_{u\cdot A}=u^{-1}F_Au$。したがって $|F_{u\cdot A}|=|F_A|$、$\YM(u\cdot A)=\YM(A)$、$F^\pm_{u\cdot A}=u^{-1}F^\pm_Au$ で、$\cM_k$ は well-defined。
+\item $u\cdot(A+a)=u\cdot A+u^{-1}au$、$\dd_{u\cdot A}(u^{-1}\phi u)=u^{-1}(\dd_A\phi)u$（$\phi\in\Om^k(\ad P)$）。
+\item （無限小作用）$\xi\in\Om^0(\ad P)$ について $\frac{\dd}{\dd t}\big|_{t=0}\exp(t\xi)\cdot A=\dd_A\xi=\dd\xi+[A,\xi]$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 枠 $\varepsilon_\alpha$ で $s=\varepsilon_\alpha\sigma$ とすると
+\[
+u^{-1}\nabla_A(us)=\varepsilon_\alpha\,u_\alpha^{-1}\bigl(\dd(u_\alpha\sigma)+A_\alpha u_\alpha\sigma\bigr)=\varepsilon_\alpha\bigl(\dd\sigma+(u_\alpha^{-1}\dd u_\alpha+u_\alpha^{-1}A_\alpha u_\alpha)\sigma\bigr)
+\]
+なので、$u^{-1}\circ\nabla_A\circ u$ は接続行列 \eqref{A:eq:gaugeaction} をもつ $E$ の接続である。とくに \eqref{A:eq:gaugeaction} は変換則 \eqref{A:eq:transf} をみたす（どちらも同じ接続の枠ごとの行列）。$u_\alpha^{-1}\dd u_\alpha$ は $G$ 値関数の Maurer--Cartan 形式で $\g$ に値をとり、$u_\alpha^{-1}A_\alpha u_\alpha\in\g$ なので、$u\cdot A\in\cA_P$。
+
+(b) $(uv)^{-1}A(uv)+(uv)^{-1}\dd(uv)=v^{-1}\bigl(u^{-1}Au+u^{-1}\dd u\bigr)v+v^{-1}\dd v$。中心の定数 $c$ では $c^{-1}Ac=A$、$\dd c=0$。
+
+(c) (a) と $F=\nabla\circ\nabla$（基礎1 定義 8.12）から $F_{u\cdot A}=u^{-1}F_Au$。$\langle\ ,\ \rangle$ は $\Ad$ 不変で、$\star$ は形式の部分にだけ作用するので後半が従う。
+
+(d) 前半は \eqref{A:eq:gaugeaction} から直接。後半は、(a) により $\dd_{u\cdot A}$ が $u^{-1}\circ \dd_A\circ u$ から誘導される $\End E$ の共変外微分であることから。
+
+(e) $\exp(t\xi)=1+t\xi+O(t^2)$ を \eqref{A:eq:gaugeaction} に代入すると $A+t(\dd\xi+A\xi-\xi A)+O(t^2)$。
+\end{proof}
+
+右作用であることは、$u\cdot A$ が $\Psi_u^*\omega$（引き戻し）であることの反映である。左作用 $A\mapsto uAu^{-1}-\dd u\,u^{-1}=(u^{-1})\cdot A$ で書く本もある。(e) により、ゲージ群の軌道の $A$ での接空間は $\dd_A(\Om^0(\ad P))\subset\Om^1(\ad P)$ で、これに直交する条件 $\dd_A^*a=0$（Coulomb ゲージ）が §\ref{C:sec5} の主題になる。$\cB$ は可約な接続（次の小節）のところで多様体にならず、既約な部分 $\cB^*$ に Sobolev 空間を使って Banach 多様体の構造を入れるのは第 2 巻で行う。
+
+\Needspace*{12\baselineskip}
+\subsection{安定化部分群とホロノミー}\label{A:ss:stab}
+$A\in\cA_P$ の\emph{安定化部分群}を $\Gamma_A:=\{u\in\cG:u\cdot A=A\}$ とする。$G$ の中心 $Z(G)$ の定数は $\Gamma_A$ に入る（補題~\ref{A:lem:gaugeprops}(b)）。$\Gamma_A=Z(G)$（$\SU(2)$ なら $\{\pm1\}$）のとき $A$ は\emph{既約}、そうでないとき\emph{可約}という。
+
+基点 $x_0\in X$ と $p_0\in P_{x_0}$ を固定する。$x_0$ を始点・終点とする区分的に滑らかな閉曲線 $\gamma$ の、$p_0$ から始まる水平持ち上げ $\tilde\gamma$（基礎1 §9.4）の終点は $P_{x_0}$ の点なので、ただ 1 つの $h_\gamma\in G$ で $\tilde\gamma(1)=p_0h_\gamma$ と書ける。$\Hol_{p_0}(A):=\{h_\gamma\}$ を\emph{ホロノミー群}という。
+
+\begin{lem}[ホロノミー]\label{A:lem:hol}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 局所切断 $s$（$A=s^*\omega$）の上で、曲線 $\gamma$ の水平持ち上げは $\tilde\gamma(t)=s(\gamma(t))a(t)$ で、${a:[0,1]\to G}$ は $\dot a=-A(\dot\gamma)a$ をみたす。
+\item $h_{\gamma_1*\gamma_2}=h_{\gamma_2}h_{\gamma_1}$、$h_{\bar\gamma}=h_\gamma^{-1}$ で（$\gamma_1*\gamma_2$ は先に $\gamma_1$ をたどる）、$\Hol_{p_0}(A)$ は $G$ の部分群である。
+\item $\Hol_{p_0g}(A)=g^{-1}\Hol_{p_0}(A)g$。$p_1$ が $p_0$ から始まる水平な曲線の終点なら $\Hol_{p_1}(A)=\Hol_{p_0}(A)$。とくに $X$ が連結なら、基点を替えたホロノミー群はすべて共役である。
+\item $E$ の枠 $e=[p_0,\cdot\,]$ について、閉曲線 $\gamma$ に沿う $E$ の平行移動（基礎1 定理 8.10）は $P_\gamma e=e\,h_\gamma$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 基礎1 命題 9.6 の証明の微分の式から $\omega\bigl(\frac{\dd}{\dd t}(s(\gamma(t))a(t))\bigr)=\Ad(a^{-1})A(\dot\gamma)+a^{-1}\dot a=a^{-1}\bigl(A(\dot\gamma)a+\dot a\bigr)$ で、これが $0$ であることが水平性である。
+
+(b) 基礎1 定義 9.5 の条件 (2) から $H_{pg}=(R_g)_*H_p$ なので、$R_g$ は水平な曲線を水平な曲線に写す。$\gamma_1*\gamma_2$ の持ち上げは $\tilde\gamma_1$（終点 $p_0h_{\gamma_1}$）に $\tilde\gamma_2h_{\gamma_1}$ をつないだもので、終点は $p_0h_{\gamma_2}h_{\gamma_1}$。逆向きの曲線は持ち上げを逆にたどればよい。定値曲線で $h=e$。
+
+(c) $p_0g$ からの持ち上げは $\tilde\gamma g$ で、終点は $p_0h_\gamma g=(p_0g)(g^{-1}h_\gamma g)$。後半：$p_1$ に至る水平な曲線の $X$ への射影を $c$ とする。$x_1=\pi(p_1)$ の閉曲線 $\gamma$ について、$c*\gamma*\bar c$ を $p_0$ から持ち上げると、$c$ の持ち上げで $p_1$、$\gamma$ の持ち上げで $p_1h$（$h=h_\gamma$ を $p_1$ で測ったもの）、$\bar c$ の持ち上げ（$p_1$ からの持ち上げに $R_h$ を施したもの）で $p_0h$ に着く。よって $\Hol_{p_1}\subset\Hol_{p_0}$。逆も同様。
+
+(d) $v\in\C^N$ について $t\mapsto[\tilde\gamma(t),v]$ は $\gamma$ に沿う $E$ の切断で、枠 $\varepsilon=[s,\cdot\,]$ での係数 $\sigma(t)=a(t)v$ は (a) から $\dot\sigma=-A(\dot\gamma)\sigma$ をみたすので平行である（基礎1 式 (24)）。よって $P_\gamma[p_0,v]=[p_0h_\gamma,v]=[p_0,h_\gamma v]$。
+\end{proof}
+
+\begin{prop}[安定化部分群とホロノミー]\label{A:prop:stab}
+\tP\ $X$ を連結、$A\in\cA_P$、$p_0\in P_{x_0}$ とする。$u\in\cG$ を局所的に $G$ 値関数 $u_\alpha$ で表し、$\dd_Au:=\dd u+Au-uA$（$\End E$ の誘導接続による共変微分。基礎1 §8.8）とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $u\in\Gamma_A\iff \dd_Au=0$（$u$ は $\Ad P$ の平行な切断）。
+\item 評価 ${\mathrm{ev}_{p_0}:\Gamma_A\to G}$、$u\mapsto\varphi_u(p_0)$ は単射な準同型で、その像はホロノミー群の中心化群 $C_G(\Hol_{p_0}(A))$ に等しい。
+\item $G=\SU(2)$ とする。$\Gamma_A$ は $\{\pm1\}$、$\U(1)$、$\SU(2)$ のいずれかと同型である。$\Gamma_A\cong\SU(2)\iff\Hol_{p_0}(A)\subset\{\pm1\}$ で、このとき $F_A=0$。$\Gamma_A\cong\U(1)\iff\Hol_{p_0}(A)$ が $\pm1$ でない元を含み、ある円 $T_v$（補題~\ref{A:lem:cent}）に含まれる。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) \eqref{A:eq:gaugeaction} から $u\cdot A=A\iff u^{-1}Au+u^{-1}\dd u=A\iff\dd u+Au-uA=0$。
+
+(b) $\varphi_{uv}=\varphi_u\varphi_v$ なので準同型。鍵は次の主張である：\emph{$\dd_Au=0$ と、$\varphi_u$ が $P$ の任意の水平な曲線に沿って定数であることは同値。}実際、水平な曲線 $s(\gamma(t))a(t)$（補題~\ref{A:lem:hol}(a)）に沿って $\varphi_u(s(\gamma)a)=a^{-1}u_\alpha(\gamma)a$ で、$\dot a=-A(\dot\gamma)a$ を使うと
+\[
+\frac{\dd}{\dd t}\bigl(a^{-1}u_\alpha a\bigr)=a^{-1}A(\dot\gamma)u_\alpha a+a^{-1}\dd u_\alpha(\dot\gamma)a-a^{-1}u_\alpha A(\dot\gamma)a=a^{-1}(\dd_Au)(\dot\gamma)\,a .
+\]
+任意の $v\in T_xX$ は曲線の速度で、その持ち上げは $P_x$ の任意の点から始められるので、主張が従う。
+
+\emph{単射。}$p\in P$ をとり、$x_0$ から $\pi(p)$ への曲線の $p_0$ からの持ち上げの終点を $p'$、$p=p'g$ とする。$u\in\Gamma_A$ なら $\varphi_u(p)=g^{-1}\varphi_u(p')g=g^{-1}\varphi_u(p_0)g$ で、$\varphi_u$ は $\varphi_u(p_0)$ で決まる。\emph{像は中心化群に入る。}$h=h_\gamma\in\Hol_{p_0}(A)$ について $\varphi_u(p_0)=\varphi_u(p_0h)=h^{-1}\varphi_u(p_0)h$。
+
+\emph{像は中心化群全体。}$c\in C_G(\Hol_{p_0}(A))$ とする。$p\in P$ を上のように $p=p'g$（$p'$ は $p_0$ から始まる水平な曲線の終点）と書き、$\varphi(p):=g^{-1}cg$ とおく。別の表し方 $p=p''g'$（$p''$ は曲線 $c_2$ の $p_0$ からの持ち上げの終点、$p'$ は $c_1$ のもの）では、$p''$ と $p'$ が同じファイバーにあって $p''=p'h$ と書ける。閉曲線 $c_2*\bar c_1$ を $p_0$ から持ち上げると、$c_2$ で $p'h$ に着き、$\bar c_1$ の持ち上げ（$p'$ からの持ち上げに $R_h$ を施したもの）で $p_0h$ に着くので、$h\in\Hol_{p_0}(A)$。$g=hg'$ なので $g^{-1}cg=g'^{-1}h^{-1}chg'=g'^{-1}cg'$ で、$\varphi$ は well-defined。$\varphi(pg)=g^{-1}\varphi(p)g$ は定義から明らか。また $p$ と $q$ が水平な曲線で結ばれていれば $\varphi(p)=\varphi(q)$：$p=p'g$ のとき、$R_{g^{-1}}$ で写した曲線は $p'$ と $qg^{-1}$ を結ぶ水平な曲線なので、$qg^{-1}$ も $p_0$ からの水平な曲線の終点で、$\varphi(q)=g^{-1}cg=\varphi(p)$。滑らかさ：$x_1\in X$ の座標球 $W$ をとり、$p_1\in P_{x_1}$ を固定して、$y\in W$ について $x_1$ と $y$ を結ぶ線分の $p_1$ からの持ち上げの終点を $\sigma(y)$ とする。$\sigma(y)=s(y)a_y(1)$ で、$a_y$ は $(y,t)$ について滑らかな係数をもつ線形常微分方程式の解なので、$\sigma$ は $W$ 上の滑らかな切断である（基礎1 §8.4 末の証明と同じ）。$\varphi(\sigma(y))=\varphi(p_1)$ なので $\varphi(s(y))=a_y(1)\varphi(p_1)a_y(1)^{-1}$ は $y$ について滑らか。よって $\varphi$ は $\Ad P$ の滑らかな切断 $u$ を定め、水平な曲線に沿って定数なので主張と (a) から $u\in\Gamma_A$、$\varphi_u(p_0)=c$。
+
+(c) (b) と補題~\ref{A:lem:cent}(b) から最初の主張と 2 つの同値が従う（$\rho$ で $\SU(2)=S^3$）。$\Hol_{p_0}(A)\subset\{\pm1\}$ のとき、補題~\ref{A:lem:hol}(c) によりどの基点 $p$ でも $\Hol_p(A)\subset\{\pm1\}$ で、(b) を基点 $p$ で使うと、$\{\varphi_u(p):u\in\Gamma_A\}=\SU(2)$。補題~\ref{A:lem:gaugeprops}(c) から $F_A=F_{u\cdot A}=u^{-1}F_Au$ なので、枠 $p$ で見た $F_A(x)$（$x=\pi(p)$）の係数はすべての $\SU(2)$ の元と可換、したがって $\su(2)$ のすべての元と可換で、補題~\ref{A:lem:quat}(b)（$[a,b]=2a\times b$）から $0$ である。
+\end{proof}
+
+\begin{rem}[$\U(1)$ への簡約]\label{A:rem:reduction}
+$\Gamma_A\cong\U(1)$ のとき、$\varphi_u(p_0)=\cos s+v\sin s$（$s\notin\pi\Z$）となる $u\in\Gamma_A$ をとる。$u$ は $E$ の平行な自己同型なので固有値 $e^{\pm is}$ は定数で、固有空間の束 $L_\pm\subset E$ は $\nabla_A(us)=u\nabla_As$ により平行な部分束になり、$u$ がユニタリなので直交する。$\Lambda^2E\cong\underline\C$（$\det$ が $1$）から $L_-\cong L_+^*$ で、$E=L\oplus L^*$、$A=a\oplus(-a)$（$a$ は $L=L_+$ のユニタリ接続）と分かれる。曲率も $F_A=\operatorname{diag}(F_a,-F_a)$ である。可約な ASD 接続では $F_a$ が反自己双対な調和形式になり、$c_1(L)$ が交叉形式の負の部分に入ることを §\ref{B:sec3} で見る。逆に、平行な分解 $E=L\oplus L^*$ をもつ接続は $\operatorname{diag}(\lambda,\bar\lambda)$（$|\lambda|=1$）を安定化部分群に含むので可約である。$\Gamma_A$ の Lie 環は ${\Ker(\dd_A:\Om^0(\ad P)\to\Om^1(\ad P))}$ で（同じ議論を $\ad P$ で行う）、これが基礎4 §7.4 の $H^0$ である。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{自由な作用と基点つきゲージ群}\label{A:ss:free}
+\begin{prop}[自由な作用]\label{A:prop:free}
+\tP\ $G=\SU(2)$、$X$ を連結、$x_0\in X$、$p_0\in P_{x_0}$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\Gamma_{u\cdot A}=u^{-1}\Gamma_Au$。したがって既約な接続の集合 $\cA^*_P$ は $\cG$ で保たれ、$\cG/\{\pm1\}$ は $\cA^*_P$ に自由に（固定点なしに）作用する。
+\item 基点つきゲージ群 $\cG_0:=\{u\in\cG:u(x_0)=1\}$（$1$ は $\Ad P_{x_0}$ の単位元）は $\cG$ の正規部分群で、$\cA_P$ 全体に自由に作用する。
+\item 評価 ${\mathrm{ev}:\cG\to G}$、$u\mapsto\varphi_u(p_0)$ は全射準同型で核は $\cG_0$、したがって $\cG/\cG_0\cong G$。$G$ は $\tilde\cB_P:=\cA_P/\cG_0$ に $[A]_0\cdot\mathrm{ev}(u):=[u\cdot A]_0$ で作用し、$\tilde\cB_P/G=\cB_P$、$[A]_0$ の安定化部分群は $\mathrm{ev}(\Gamma_A)\cong\Gamma_A$。とくに $\SO(3)=\SU(2)/\{\pm1\}$ は $\tilde\cB^*_P:=\cA^*_P/\cG_0$ に自由に作用する。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $v\in\Gamma_A$ のとき、補題~\ref{A:lem:gaugeprops}(b) から $(u^{-1}vu)\cdot(u\cdot A)=(uu^{-1}vu)\cdot A=(vu)\cdot A=u\cdot(v\cdot A)=u\cdot A$。逆も同様（$u$ を $u^{-1}$ に替える）。既約性 $\Gamma_A=\{\pm1\}$ は共役で保たれる。$u\cdot A=A$ なら $u\in\Gamma_A=\{\pm1\}$ なので、$\cG/\{\pm1\}$ の作用は自由。
+
+(b) $\cG_0=\Ker\mathrm{ev}$ なので正規部分群。$u\in\cG_0\cap\Gamma_A$ なら $\mathrm{ev}_{p_0}(u)=1$ で、命題~\ref{A:prop:stab}(b) の単射性から $u=1$。
+
+(c) 全射：$c\in\SU(2)$ は $c=\cos t+v\sin t=\exp(tv)$ と書ける（補題~\ref{A:lem:cent}）。$x_0$ の近傍で $s(x_0)=p_0$ となる局所切断 $s$ と、その近傍に台をもち $\chi(x_0)=1$ となる関数 $\chi$ をとり、近傍の上では $\varphi_u(s(x)):=\exp(\chi(x)tv)$、外では $1$ とすると、$u\in\cG$ で $\mathrm{ev}(u)=c$。作用の \mbox{well-defined} 性：$\mathrm{ev}(u)=\mathrm{ev}(u')$ なら $w=u^{-1}u'\in\cG_0$ で $u'\cdot A=w\cdot(u\cdot A)$、また $v\in\cG_0$ について $u\cdot(v\cdot A)=(vu)\cdot A=(u^{-1}vu)\cdot(u\cdot A)$ で $u^{-1}vu\in\cG_0$。安定化部分群：$[u\cdot A]_0=[A]_0$ は $u\cdot A=w\cdot A$（$w\in\cG_0$）と同値で、両辺に $w^{-1}$ を作用させると $(uw^{-1})\cdot A=A$、すなわち $uw^{-1}\in\Gamma_A$、$\mathrm{ev}(u)=\mathrm{ev}(uw^{-1})\in\mathrm{ev}(\Gamma_A)$。逆も明らか。$\mathrm{ev}$ は $\Gamma_A$ の上で単射（命題~\ref{A:prop:stab}(b)）。既約なら $\mathrm{ev}(\Gamma_A)=\{\pm1\}$ で、これは $\SU(2)$ の作用の核なので $\SO(3)$ の作用は自由。
+\end{proof}
+
+$\tilde\cB_P$ の点は「接続と $x_0$ でのファイバーの枠（$p_0$ の選び方）の組」のゲージ同値類と考えてよく、\emph{枠つき接続}（framed connection）の空間という。$\tilde\cB^*_P\to\cB^*_P$ は（形式的には）主 $\SO(3)$ 束で、Donaldson 不変量の $\mu$ 写像はこの束の特性類から作られる（第 2 巻）。
+
+\Needspace*{12\baselineskip}
+\subsection{$\SU(2)$・$\SO(3)$・$\U(2)$ 束の特性形式}\label{A:ss:char}
+以下、$X$ は向きづけられた 4 次元 Riemann 多様体とする。
+\begin{lem}[$\tr(F\wedge F)$ の分解]\label{A:lem:trFF}
+\tP\ $F\in\Om^2(\ad P)$ について
+\[
+\tr(F\wedge F)=(|F^-|^2-|F^+|^2)\vol,\qquad \tr(F^+\wedge F^-)=0,\qquad -\tr(F\wedge\star F)=|F|^2\vol .
+\]
+\end{lem}
+\begin{proof}
+局所的に $\g$ の正規直交基底 $T_1,\dots,T_m$（$\tr(T_aT_b)=-\delta_{ab}$）で $F=\sum_aF^aT_a$（$F^a$ は実 2 形式）と書くと、$F^\pm=\sum_a(F^a)^\pm T_a$、$|F^\pm|^2=\sum_a|(F^a)^\pm|^2$。偶数次の形式は可換なので
+\[
+\tr(F\wedge F)=\sum_{a,b}F^a\wedge F^b\tr(T_aT_b)=-\sum_aF^a\wedge F^a=-\sum_a\bigl(|(F^a)^+|^2-|(F^a)^-|^2\bigr)\vol
+\]
+（基礎1 §6.6 の式 (17)）。同じ式の $(F^a)^+\wedge(F^b)^-=0$（$\Lambda^+\perp\Lambda^-$、基礎1 §6.6）から第 2 式、\eqref{A:eq:normtr} が第 3 式である。
+\end{proof}
+
+\begin{lem}[特性形式]\label{A:lem:charforms}
+\tP\ $A$ を接続、$F=F_A$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $G=\SU(2)$、$E=P\times_G\C^2$ なら $c(E,\nabla_A)=1+c_2(E,\nabla_A)$、$c_2(E,\nabla_A)=\frac1{8\pi^2}\tr(F\wedge F)$。
+\item $G=\SU(2)$ なら、$\ad P$（$\SO(3)$ 束）の複素化について $c_2(\ad P\otimes\C)=4c_2(E)$（形式として）、したがって $p_1(\ad P):=-c_2(\ad P\otimes\C)=-4c_2(E)$。
+\item $G=\U(2)$、$F_0:=F-\frac12(\tr F)I$（$\su(E)$ 値）なら
+\[
+\frac1{8\pi^2}\tr(F_0\wedge F_0)=c_2(E,\nabla_A)-\frac14c_1(E,\nabla_A)^2=-\frac14p_1(\su(E)),
+\]
+ここで $\su(E)$ はトレース $0$ の歪 Hermite 自己準同型の $\SO(3)$ 束（誘導接続つき）。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) は基礎1 例 10.13：$2\times2$ 行列（成分は偶数次の形式で可換）について $\det(I+Y)=1+\tr Y+\det Y$ と Cayley--Hamilton の $\tr(Y^2)=(\tr Y)^2-2\det Y$ から、$\tr F=0$ のとき $c_1=0$、$c_2=\bigl(\frac i{2\pi}\bigr)^2\det F=-\frac1{4\pi^2}\cdot\bigl(-\frac12\tr(F\wedge F)\bigr)$。
+
+(b) $\ad P\otimes\C$ の誘導接続の曲率は $\ad F=[F,\cdot\,]$（基礎1 §8.8 の表）で、トレース $0$。階数 $3$ で $\tr Y=0$ なら $\det(I+Y)$ の 2 次の部分は $\frac12((\tr Y)^2-\tr Y^2)=-\frac12\tr Y^2$ なので、$c_2(\ad P\otimes\C)=\frac1{8\pi^2}\tr(\ad F\wedge\ad F)$。$a,b\in\Im\HH$ について、補題~\ref{A:lem:quat}(b) から $\ad_a\ad_b(c)=4a\times(b\times c)=4\bigl((a\cdot c)b-(a\cdot b)c\bigr)$ で、$\R^3$ 上のトレースは $4(a\cdot b-3a\cdot b)=-8a\cdot b$。一方 $\tr(\rho(a)\rho(b))=2\Re(ab)=-2a\cdot b$。よって $\tr(\ad X\ad Y)=4\tr(XY)$（$X,Y\in\su(2)$）で、双線形性により $\tr(\ad F\wedge\ad F)=4\tr(F\wedge F)$。(a) と合わせて結論を得る。Pontryagin 類の定義 $p_1(V)=-c_2(V\otimes\C)$ は基礎1 §10.7 による。
+
+(c) $c_1=\frac i{2\pi}\tr F$、$c_2=-\frac1{4\pi^2}\det F=-\frac1{8\pi^2}\bigl((\tr F)^2-\tr F^2\bigr)$、$\tr F_0^2=\tr F^2-\frac12(\tr F)^2$ なので
+\[
+c_2-\frac14c_1^2=\frac1{8\pi^2}\bigl(\tr F^2-(\tr F)^2\bigr)+\frac1{16\pi^2}(\tr F)^2=\frac1{8\pi^2}\tr F_0^2 .
+\]
+$\su(E)$ の誘導接続の曲率は $\ad F=\ad F_0$（スカラーの部分は交換子に効かない）で、ユニタリ枠では $F_0$ は $\su(2)$ 値なので、(b) の計算から $p_1(\su(E))=-\frac4{8\pi^2}\tr F_0^2$。
+\end{proof}
+
+$\SO(3)$ 束 $V$（向きと計量をもつ階数 $3$ の実ベクトル束）の接続の曲率 $F_V$ は $\so(3)$ 値で、${\ad:\su(2)\to\so(3)}$ は Lie 環の同型である（補題~\ref{A:lem:charforms}(b) の計算）。$\so(3)$ には $\ad$ で移した内積 $\langle X,Y\rangle=-\frac14\tr(XY)$ を入れる。$p_1(V)=-c_2(V\otimes\C)=-\frac1{8\pi^2}\tr(F_V\wedge F_V)$ である。$\SO(3)$ 束にはもう 1 つ、Stiefel--Whitney 類 $w_2(V)\in H^2(X;\Z/2)$ があり、$w_2(V)=0$ であることが $V$ が $\SU(2)$ 束の $\ad$ として持ち上がるための条件である\tC（DK 第 2 章\tQ）。この巻では $w_2$ は名前だけ使う。
+
+\Needspace*{12\baselineskip}
+\subsection{Chern--Simons 形式}\label{A:ss:cs}
+\begin{defn}[Chern--Simons 形式]\label{A:def:cs}
+多様体 $Y$ 上の $\g$ 値（行列値）1 形式 $A$ について
+\[
+\CS(A):=\tr\Bigl(A\wedge\dd A+\frac23A\wedge A\wedge A\Bigr)\in\Om^3(Y)
+\]
+を \emph{Chern--Simons 形式}という。主束が $Y$ の上で切断 $s$ により自明化されていれば、接続形式 $A=s^*\omega$ に適用する。
+\end{defn}
+
+\begin{lem}\label{A:lem:cs}
+\tP\ (a) $\CS(A)=\tr\bigl(A\wedge F_A-\frac13A\wedge A\wedge A\bigr)$（$F_A=\dd A+A\wedge A$）。(b) $\dd\CS(A)=\tr(F_A\wedge F_A)$。(c) $\CS(A)$ は、基礎1 定理 10.2 の超越形式 $T_2$ の $\nabla_0=\dd$、$\nabla_1=\dd+A$ の場合に等しい。
+\end{lem}
+\begin{proof}
+形式を成分とする行列 $\alpha,\beta$（次数 $|\alpha|,|\beta|$）について $\tr(\alpha\wedge\beta)=(-1)^{|\alpha||\beta|}\tr(\beta\wedge\alpha)$（成分の積の符号）を使う。(a) は $A\wedge\dd A=A\wedge F_A-A\wedge A\wedge A$ から。(b) $\dd\tr(A\wedge\dd A)=\tr(\dd A\wedge\dd A)$。$\dd\tr(A^3)=\tr(\dd A\,A^2-A\,\dd A\,A+A^2\dd A)$ で、$\tr(A\wedge(\dd A\wedge A))=(-1)^{1\cdot3}\tr(\dd A\wedge A\wedge A)$、$\tr(A^2\wedge\dd A)=\tr(\dd A\wedge A^2)$ なので $\dd\tr(A^3)=3\tr(\dd A\wedge A^2)$。一方 $\tr(F_A^2)=\tr(\dd A^2)+2\tr(\dd A\wedge A^2)+\tr(A^4)$ で、$\tr(A\wedge A^3)=(-1)^{3}\tr(A^3\wedge A)$ から $\tr(A^4)=0$。比べて (b)。(c) $F_t=t\,\dd A+t^2A\wedge A$ で $T_2=2\int_0^1\tr(A\wedge F_t)\dd t=\tr(A\wedge\dd A)+\frac23\tr(A^3)$（基礎1 §10.7、問 86）。
+\end{proof}
+
+\begin{prop}[Chern--Simons 形式のゲージ変換]\label{A:prop:csgauge}
+\tP\ ${g:Y\to G}$ を滑らかな写像、$\theta:=g^{-1}\dd g$、$g\cdot A:=g^{-1}Ag+g^{-1}\dd g$ とする。
+\begin{equation}\label{A:eq:csgauge}
+\CS(g\cdot A)=\CS(A)-\frac13\tr(\theta\wedge\theta\wedge\theta)+\dd\tr\bigl(A\wedge\dd g\,g^{-1}\bigr).
+\end{equation}
+とくに $\dd\theta=-\theta\wedge\theta$、$\CS(\theta)=-\frac13\tr(\theta^3)$、$\dd\tr(\theta^3)=0$。
+\end{prop}
+\begin{proof}
+$\eta:=\dd g\,g^{-1}$ とおくと $g\cdot A=g^{-1}(A+\eta)g$、$F_{g\cdot A}=g^{-1}F_Ag$。トレースは共役で不変なので、補題~\ref{A:lem:cs}(a) から
+\[
+\CS(g\cdot A)=\tr\bigl((A+\eta)\wedge F_A\bigr)-\frac13\tr\bigl((A+\eta)^3\bigr).
+\]
+$\tr((A+\eta)^3)=\tr A^3+3\tr(A^2\eta)+3\tr(A\eta^2)+\tr\eta^3$（1 形式の行列の積の巡回：$\tr(\alpha\wedge\beta\wedge\gamma)=\tr(\gamma\wedge\alpha\wedge\beta)$）、$\tr(\eta\wedge F_A)=\tr(\eta\wedge\dd A)+\tr(\eta\wedge A^2)$、$\tr(\eta\wedge A^2)=\tr(A^2\wedge\eta)$、$\tr\eta^3=\tr(g\theta^3g^{-1})=\tr\theta^3$ から
+\[
+\CS(g\cdot A)-\CS(A)=\tr(\eta\wedge\dd A)-\tr(A\wedge\eta^2)-\frac13\tr\theta^3 .
+\]
+$\dd\eta=-\dd g\wedge\dd(g^{-1})=\dd g\,g^{-1}\wedge\dd g\,g^{-1}=\eta\wedge\eta$ なので $\dd\tr(A\wedge\eta)=\tr(\dd A\wedge\eta)-\tr(A\wedge\eta^2)$、$\tr(\dd A\wedge\eta)=\tr(\eta\wedge\dd A)$ で \eqref{A:eq:csgauge} を得る。$\dd\theta=\dd(g^{-1})\wedge\dd g=-g^{-1}\dd g\,g^{-1}\wedge\dd g=-\theta\wedge\theta$。$A=0$ とおけば $\CS(\theta)=-\frac13\tr\theta^3$ で、$F_\theta=\dd\theta+\theta\wedge\theta=0$ と補題~\ref{A:lem:cs}(b) から $-\frac13\dd\tr\theta^3=\dd\CS(\theta)=0$。
+\end{proof}
+
+\begin{lem}[積の公式]\label{A:lem:prod}
+\tP\ ${g,h:Y\to G}$ について
+\[
+\tr\bigl(((gh)^{-1}\dd(gh))^3\bigr)=\tr\bigl((g^{-1}\dd g)^3\bigr)+\tr\bigl((h^{-1}\dd h)^3\bigr)-3\,\dd\tr\bigl(g^{-1}\dd g\wedge\dd h\,h^{-1}\bigr).
+\]
+また $\tr\bigl((g\,\dd(g^{-1}))^3\bigr)=-\tr\bigl((g^{-1}\dd g)^3\bigr)$。
+\end{lem}
+\begin{proof}
+$a:=g^{-1}\dd g$、$b:=\dd h\,h^{-1}$ とおくと $(gh)^{-1}\dd(gh)=h^{-1}(a+b)h$ で、$\tr(((gh)^{-1}\dd(gh))^3)=\tr((a+b)^3)=\tr a^3+\tr b^3+3\tr(a^2b)+3\tr(ab^2)$。$\tr b^3=\tr((h^{-1}\dd h)^3)$。$\dd a=-a^2$、$\dd b=b^2$（命題~\ref{A:prop:csgauge} の証明）から $\dd\tr(a\wedge b)=\tr(\dd a\wedge b)-\tr(a\wedge\dd b)=-\tr(a^2b)-\tr(ab^2)$。後半は $g\,\dd(g^{-1})=-\dd g\,g^{-1}=-g\,a\,g^{-1}$ から。
+\end{proof}
+
+\begin{rem}[3 次元多様体上の Chern--Simons 汎関数]\label{A:rem:csfunctional}
+$Y$ を向きづけられた閉 3 次元多様体とする。$Y$ 上の主 $\SU(2)$ 束は自明である\tC（障害理論。$\pi_i(\SU(2))=0$（$i\le2$）による。DK 第 2 章\tQ）。自明化 $s$ を 1 つ固定して $\csn(A):=\frac1{8\pi^2}\int_Y\CS(s^*\omega)$ とおくと、自明化を $sg$ に替えたときの変化は \eqref{A:eq:csgauge} と次の定理~\ref{A:thm:degree} により $-\frac1{24\pi^2}\int_Y\tr(\theta^3)=\deg g\in\Z$。したがって $\csn$ は $\cB_Y\to\R/\Z$ を定める。基礎1 §10.7 で予告したこの事実が、第 4 巻の instanton Floer ホモロジーの出発点である。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{写像度の公式}\label{A:ss:degree}
+$\R^4=\HH$ に向き $\dd x_1\wedge\dd x_2\wedge\dd x_3\wedge\dd x_4$ を入れ、単位球面 $S^3=\partial B^4$ を外向き法線を先頭にする向き（基礎1 §4.7）で向きづける。補題~\ref{A:lem:quat} の $\rho$ で $\SU(2)$ を $S^3$ と同一視し、写像 ${g:Y\to\SU(2)}$ の写像度（基礎1 定義 5.17）を $\rho^{-1}\circ g$ の写像度で定める。
+
+\begin{thm}[写像度の公式]\label{A:thm:degree}
+\tP\ $Y$ を向きづけられた閉 3 次元多様体、${g:Y\to\SU(2)}$ を滑らかな写像とすると
+\[
+\frac1{24\pi^2}\int_Y\tr\bigl((g^{-1}\dd g)^3\bigr)=-\deg g .
+\]
+とくに左辺は整数で、$g$ のホモトピー類だけで決まる。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：左不変な体積形式。}$\R^4$ の位置ベクトル場を $x$、$\vol_4=\dd x_1\wedge\dots\wedge\dd x_4$ とし、$\omega_3:=\iota_x\vol_4|_{S^3}$ とおく。$q\in S^3$ と $T_qS^3$ の正の基底 $(v_1,v_2,v_3)$ について $\omega_3(v_1,v_2,v_3)=\vol_4(q,v_1,v_2,v_3)>0$（$q$ は外向き法線）なので、$\omega_3$ は $S^3$ の正の体積形式である。$h\in S^3$ の左からの積 $L_h(q)=hq$ は $\R^4$ の線形写像で、$|hq|=|q|$ から直交変換、$\det L_h$ は $h$ について連続で $\pm1$ に値をとり $h=1$ で $1$ なので、連結な $S^3$ の上で $\det L_h=1$。$L_h(x)=hx$ は位置ベクトル場を保つので、$(L_h^*\iota_x\vol_4)_q(v_1,v_2,v_3)=\vol_4(hq,hv_1,hv_2,hv_3)=\det L_h\cdot\vol_4(q,v_1,v_2,v_3)$ となり、$L_h^*\omega_3=\omega_3$。
+
+\emph{第 2 段：$\int_{S^3}\omega_3=2\pi^2$。}Cartan の公式（基礎1 定理 4.14）と $\,\dd\vol_4=0$ から $\dd(\iota_x\vol_4)=\mathcal L_x\vol_4=4\vol_4$（$x=\sum x_i\partial_i$ の発散が $4$）。Stokes の定理（基礎1 定理 4.22）から $\int_{S^3}\omega_3=4\vol(B^4)$。$\R^4=\C^2$（$z_1=x_1+ix_2$、$z_2=x_3+ix_4$）と見て Fubini の定理を使うと、$|z_1|=r$ を固定したときの $z_2$ の断面は半径 $\sqrt{1-r^2}$ の円板なので
+\[
+\vol(B^4)=\int_{|z_1|\le1}\pi(1-|z_1|^2)\,\dd x_1\,\dd x_2=\pi\int_0^1(1-r^2)\,2\pi r\,\dd r=\frac{\pi^2}2,
+\]
+よって $\int_{S^3}\omega_3=2\pi^2$。
+
+\emph{第 3 段：Maurer--Cartan 形式。}$S^3$ 上の $\su(2)$ 値 1 形式 $\theta:=\rho(q)^{-1}\dd\rho(q)$（$\rho$ を包含写像とみたときの $g^{-1}\dd g$）と 3 形式 $\Omega:=\tr(\theta\wedge\theta\wedge\theta)$ を考える。$L_h^*\theta=\rho(hq)^{-1}\dd\rho(hq)=\rho(q)^{-1}\rho(h)^{-1}\rho(h)\dd\rho(q)=\theta$ なので $\Omega$ も左不変。3 次元の Lie 群の上の左不変な 3 形式は単位元での値で決まるので、$\Omega=c\,\omega_3$ で、定数 $c$ は単位元 $1$ で $T_1S^3=\Im\HH$ の基底 $(i,j,k)$ を代入して求まる。$(1,i,j,k)$ は $\R^4$ の標準基底なので $\omega_3(i,j,k)=1$ で、$(i,j,k)$ は $T_1S^3$ の正の基底。$\theta_1(v)=\rho(v)$ と、基礎1 の外積の規約（行列式の規約）から
+\[
+\Omega_1(i,j,k)=\sum_{\sigma\in S_3}\operatorname{sgn}\sigma\,\tr\bigl(\rho(\qu_{\sigma(1)})\rho(\qu_{\sigma(2)})\rho(\qu_{\sigma(3)})\bigr)\qquad(\qu_1,\qu_2,\qu_3)=(i,j,k).
+\]
+$ijk=jki=kij=-1$、$ikj=jik=kji=1$ なので $\sum_\sigma\operatorname{sgn}\sigma\,\qu_{\sigma(1)}\qu_{\sigma(2)}\qu_{\sigma(3)}=-6$ で、$\Omega_1(i,j,k)=\tr\rho(-6)=-12$。よって $\Omega=-12\,\omega_3$。
+
+\emph{第 4 段：結論。}$g^*\theta=g^{-1}\dd g$（行列値の形式の引き戻し）なので $\tr((g^{-1}\dd g)^3)=g^*\Omega=-12\,g^*\omega_3$（$\rho^{-1}\circ g$ による引き戻し）。写像度の定義（基礎1 定義 5.17）と第 2 段から
+\[
+\int_Y\tr\bigl((g^{-1}\dd g)^3\bigr)=-12\deg g\int_{S^3}\omega_3=-24\pi^2\deg g .
+\]
+$\deg g$ は整数（基礎1 定理 5.18）で、ホモトピー不変である（基礎1 定義 5.17 の後の注意、定理 5.5）。
+\end{proof}
+
+\begin{rem}[符号と体積]\label{A:rem:degsign}
+(1) 恒等写像 $g=\id_{S^3}$ では左辺は $-1$ である。左辺の符号は、$\SU(2)$ と $S^3$ の同一視の向き（たとえば $g$ に $\rho^{-1}(g^{-1})=\overline{\rho^{-1}(g)}$ を対応させると向きが逆になる。一方 $\bar\rho$ は $\rho$ と $j$ による共役の合成で、向きを変えない）と $S^3$ の向きに依存する。基礎1 §10.7 では「$\frac1{24\pi^2}\int_{S^3}\tr(g^{-1}\dd g)^3$ が $g$ の写像度で整数」と\tC で述べたが、この巻の規約での正確な形は $-\deg g$ である。(2) $\omega_3$ は $S^3\subset\R^4$ の誘導計量の Riemann 体積形式（$\SU(2)$ の両側不変な Haar 測度）で、$\vol(S^3)=2\pi^2$。(3) 補題~\ref{A:lem:prod} を積分すると $\deg(gh)=\deg g+\deg h$（点ごとの積）、$\deg(g^{-1})=-\deg g$ が出る。これは $\pi_3(\SU(2))\cong\Z$ の群構造が点ごとの積で書けることの微分形式による証明である。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{instanton 数の整数性と $S^4$ 上の束の分類}\label{A:ss:clutch}
+\begin{lem}[球の上の束は自明]\label{A:lem:balltriv}
+\tP\ 開集合 $U\subset X$ が、原点について星状な $\R^n$ の開集合と微分同相なら、$U$ 上の主 $G$ 束は自明である。
+\end{lem}
+\begin{proof}
+命題~\ref{A:prop:affine}(a) により接続 $A$ がある。微分同相 ${\psi:U\to V}$ で $y_0:=\psi^{-1}(0)$、$p_0\in P_{y_0}$ とし、$y\in U$ について曲線 $\gamma_y(t)=\psi^{-1}(t\psi(y))$（$0\le t\le1$）の $p_0$ からの水平持ち上げの終点を $s(y)$ とする。$\gamma_y$ を有限個の自明化の上に分けると、各部分で持ち上げは $(y,t)$ について滑らかな係数をもつ線形常微分方程式 $\dot a=-A(\dot\gamma_y)a$ の解（補題~\ref{A:lem:hol}(a)）なので、$s$ は $y$ について滑らかである（基礎1 §8.4 末の証明と同じ）。$s$ は大域切断なので $P|_U$ は自明（基礎1 命題 9.2）。
+\end{proof}
+
+\begin{lem}[貼り合わせ写像と $c_2$]\label{A:lem:clutchcomp}
+\tP\ $X$ を向きづけられた閉 4 次元多様体、$P$ を主 $\SU(2)$ 束、$A$ を接続とする。向きを保つ埋め込み ${\phi:\{|x|<2\}\to X}$ について $B:=\phi(\overline{B^4})$、$S:=\phi(S^3)=\partial B$ とおく。$\phi(\{|x|<2\})$ 上の切断 $s_{\mathrm{in}}$ と $X\setminus\phi(\{|x|\le\frac12\})$ 上の切断 $s_{\mathrm{out}}$ が重なりで $s_{\mathrm{in}}=s_{\mathrm{out}}\,g$ をみたすとき
+\[
+\frac1{8\pi^2}\int_X\tr(F_A\wedge F_A)=\deg\bigl(g\circ\phi|_{S^3}\bigr)\in\Z .
+\]
+\end{lem}
+\begin{proof}
+$A_{\mathrm{in}}=s_{\mathrm{in}}^*\omega$、$A_{\mathrm{out}}=s_{\mathrm{out}}^*\omega$ とおくと $A_{\mathrm{in}}=g\cdot A_{\mathrm{out}}$（基礎1 命題 9.6）。$\tr(F_A\wedge F_A)$ は大域的な 4 形式で、$\phi(\{|x|<2\})$ では $\dd\CS(A_{\mathrm{in}})$、$X\setminus\phi(\{|x|\le\frac12\})$ では $\dd\CS(A_{\mathrm{out}})$ に等しい（補題~\ref{A:lem:cs}(b)。$F_{\mathrm{in}}=g^{-1}F_{\mathrm{out}}g$ でトレースは同じ）。$B$ と $X\setminus B^\circ$ は境界 $S$ をもつ多様体で、$S$ の各点で $B$ の外向き法線は $X\setminus B^\circ$ の内向きなので、$\partial(X\setminus B^\circ)=-\partial B$（向きを込めて）。Stokes の定理を両方に使うと
+\[
+\int_X\tr(F_A\wedge F_A)=\int_S\CS(A_{\mathrm{in}})-\int_S\CS(A_{\mathrm{out}})=-\frac13\int_S\tr\bigl((g^{-1}\dd g)^3\bigr)
+\]
+（命題~\ref{A:prop:csgauge}。完全形式の項は閉多様体 $S$ の上で積分が $0$）。$\phi$ は向きを保つので ${\phi|_{S^3}:S^3\to S}$ は向きを保つ微分同相で、定理~\ref{A:thm:degree} から右辺は $-\frac13\cdot(-24\pi^2)\deg(g\circ\phi|_{S^3})=8\pi^2\deg(g\circ\phi|_{S^3})$。
+\end{proof}
+
+\begin{thm}[instanton 数]\label{A:thm:cw}
+\tP\ $X$ を向きづけられた閉 4 次元 Riemann 多様体とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 主 $\SU(2)$ 束 $P$ について $k=c_2(P):=\frac1{8\pi^2}\int_X\tr(F_A\wedge F_A)$ は接続 $A$ によらない整数で、$8\pi^2k=\int_X|F_A^-|^2-\int_X|F_A^+|^2$。
+\item 主 $\U(2)$ 束について $\kappa:=\frac1{8\pi^2}\int_X\tr(F_0\wedge F_0)=\int_X\bigl(c_2(E)-\frac14c_1(E)^2\bigr)=-\frac14\int_Xp_1(\su(E))$ は接続によらず、$\frac14\Z$ に属する。
+\item $\SO(3)$ 束 $V$ について $\kappa(V):=-\frac14\int_Xp_1(V)\in\frac14\Z$。$V=\ad P$（$P$ は主 $\SU(2)$ 束）なら $\kappa(V)=c_2(P)$。
+\end{enumerate}
+(a) の整数性の証明は「$X$ から 1 点を除くと $P$ は自明」という引用（下の証明の\tC）を使い、(b)(c) の $\frac14\Z$ は Chern 類・Pontryagin 類が整数係数の類であることの引用による。
+\end{thm}
+\begin{proof}
+(a) 接続によらないことは基礎1 定理 10.2(ii)（$\tr F_1^2-\tr F_0^2=\dd T_2$）と Stokes の定理から、最後の等式は補題~\ref{A:lem:trFF} から。整数性：連結成分ごとに考えてよいので $X$ は連結とする。$x_0\in X$ について $P|_{X\setminus\{x_0\}}$ は自明である\tC（$X\setminus\{x_0\}$ は 3 次元の CW 複体とホモトピー同値で、$\pi_0,\pi_1,\pi_2(\SU(2))=0$ なので障害理論により切断がある。DK 第 2 章\tQ）。$\phi(0)=x_0$ となる向きを保つ座標 ${\phi:\{|x|<2\}\to X}$ をとると、補題~\ref{A:lem:balltriv} で $\phi(\{|x|<2\})$ 上の切断 $s_{\mathrm{in}}$ があり、$s_{\mathrm{out}}$ を $X\setminus\{x_0\}$ 上の切断とすれば、補題~\ref{A:lem:clutchcomp} から $k$ は写像度で整数である。
+
+(b) 補題~\ref{A:lem:charforms}(c) と基礎1 定理 10.2。$\int c_2(E)$ と $\int c_1(E)^2$ が整数であることは、Chern 類が整数係数の類の像であることによる\tC（基礎1 §10.3 の末の「一般の閉多様体での整数性」、Milnor--Stasheff『Characteristic Classes』§14・§15）。
+
+(c) $p_1(V)$ が整数係数の類の像であることは (b) と同じ文献による\tC。$V=\ad P$ では補題~\ref{A:lem:charforms}(b) から $-\frac14p_1(\ad P)=c_2(E)$。
+\end{proof}
+
+次に $S^4=\R^4\cup\{\infty\}$ を、$\R^4$ の座標で向きづける。$S^4\setminus\{0\}$ の座標 $y=x^{-1}=\bar x/|x|^2$（${y(\infty)=0}$）は向きを保つ（$x=1$ での微分は $-\id$ で行列式 $1$、$\R^4\setminus\{0\}$ は連結）。$\R^4$ も $S^4\setminus\{0\}$ も $\R^4$ と微分同相なので、補題~\ref{A:lem:balltriv} により任意の主 $\SU(2)$ 束 $P\to S^4$ は切断 $s_0$（$\R^4$ 上）と $s_\infty$（$S^4\setminus\{0\}$ 上）をもち、
+\begin{equation}\label{A:eq:clutch}
+s_0=s_\infty\,g\qquad(\text{$\R^4\setminus\{0\}$ 上}),\qquad {g:\R^4\setminus\{0\}\to\SU(2)}
+\end{equation}
+と書ける。逆に滑らかな ${g:\R^4\setminus\{0\}\to\SU(2)}$ から
+\[
+P_g:=\bigl(\R^4\times G\ \sqcup\ (S^4\setminus\{0\})\times G\bigr)\big/\bigl((x,a)_0\sim(x,g(x)a)_\infty,\ x\in\R^4\setminus\{0\}\bigr)
+\]
+を作ると、$G$ の第 2 成分への右からの積で主 $G$ 束になり（2 つの開集合の被覆ではコサイクル条件は自明で、基礎1 §9.2 の貼り合わせによる構成）、$s_0(x)=[(x,e)_0]$、$s_\infty(x)=[(x,e)_\infty]$ は \eqref{A:eq:clutch} をみたす。
+
+\begin{lem}[貼り合わせによる同型]\label{A:lem:clutchiso}
+\tP\ (a) $P$ が \eqref{A:eq:clutch} をみたせば $P\cong P_g$。(b) 滑らかな ${h_0:\R^4\to G}$、${h_\infty:S^4\setminus\{0\}\to G}$ で $g'h_0=h_\infty g$（$\R^4\setminus\{0\}$ 上）となるものがあれば ${P_g\cong P_{g'}}$。(c) $g|_{S^3}$ と $g'|_{S^3}$ が滑らかにホモトピックなら $P_g\cong P_{g'}$。
+\end{lem}
+\begin{proof}
+(a) $[(x,a)_0]\mapsto s_0(x)a$、$[(x,a)_\infty]\mapsto s_\infty(x)a$ は、$(x,a)_0\sim(x,ga)_\infty$ の両方を $s_0a=s_\infty ga$ に写すので well-defined で、$G$ 同変な全単射、局所的には自明化の間の写像なので微分同相。
+
+(b) $(x,a)_0\mapsto(x,h_0(x)a)_0$、$(x,a)_\infty\mapsto(x,h_\infty(x)a)_\infty$ とすると、$(x,ga)_\infty$ の像 $(x,h_\infty ga)_\infty=(x,g'h_0a)_\infty$ は $P_{g'}$ で $(x,h_0a)_0$ と同値なので well-defined。逆写像は $h_0^{-1},h_\infty^{-1}$ で同様。
+
+(c) 滑らかな ${\beta:\R\to[0,1]}$ で $t\le0$ で $0$、$t\ge1$ で $1$ となるものを固定する。まず、$\R^4\setminus\{0\}$ 上で $g$ と $\hat g(x):=g(x/|x|)$ は滑らかなホモトピー $(x,t)\mapsto g(|x|^{-\beta(t)}x)$ で結ばれ、これは $t\le0$ と $t\ge1$ で $t$ によらない。$g|_{S^3}$ と $g'|_{S^3}$ の滑らかなホモトピー $H_1$ から $(x,t)\mapsto H_1(x/|x|,\beta(t))$ で $\hat g$ と $\hat g'$ が結ばれる。これらをつなぐと（端で定数なのでつないでも滑らか）、$t\le0$ で $g$、$t\ge1$ で $g'$ となる滑らかな ${H:(\R^4\setminus\{0\})\times\R\to G}$ を得る。${\tau:(0,\infty)\to[0,1]}$ を $r\le1$ で $1$、$r\ge2$ で $0$ となる滑らかな関数とし、$m(x):=H(x,\tau(|x|))$ とおくと、$|x|\le1$ で $m=g'$、$|x|\ge2$ で $m=g$。$h_\infty:=mg^{-1}$ は $|x|\ge2$ で $1$ なので $\infty$ で $1$ として $S^4\setminus\{0\}$ に延び、$h_0:=g'^{-1}m$ は $|x|\le1$ で $1$ なので $0$ で $1$ として $\R^4$ に延びる。$g'h_0=m=h_\infty g$ なので (b) から $P_g\cong P_{g'}$。
+\end{proof}
+
+\begin{thm}[$S^4$ 上の $\SU(2)$ 束の分類]\label{A:thm:clutch}
+\tP\
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $S^4$ 上の主 $\SU(2)$ 束 $P$ と \eqref{A:eq:clutch} の $g$ について、$c_2(P)=\deg(g|_{S^3})$（$S^3=\partial B^4$ の向き）。
+\item $P\cong P'\iff c_2(P)=c_2(P')$。
+\item $k\in\Z$ と $u(x)=x/|x|$（$\rho$ で $\SU(2)$ 値とみる）について $u^k$（点ごとの冪、$u^{-1}=\bar u$）とおくと $c_2(P_{u^k})=k$。したがって $c_2$ は $S^4$ 上の主 $\SU(2)$ 束の同型類と $\Z$ の全単射を与える。
+\item 一般の向きづけられた閉連結 4 次元多様体 $X$ でも、主 $\SU(2)$ 束の同型類は $c_2\in\Z$ と 1 対 1 に対応する\tC（障害理論。DK 第 2 章\tQ）。
+\end{enumerate}
+(b) の $\Leftarrow$ は Hopf の写像度定理の引用を使い、(d) は引用である。
+\end{thm}
+\begin{proof}
+(a) 補題~\ref{A:lem:clutchcomp} を $\phi=$ 包含、$s_{\mathrm{in}}=s_0$、$s_{\mathrm{out}}=s_\infty$ に適用する（$s_\infty$ は $S^4\setminus\{0\}\supset S^4\setminus\{|x|\le\frac12\}$ 上の切断）。
+
+(b) $\Rightarrow$：束の同型で接続を移せば Chern 形式は一致する（基礎1 §10.2 の同型不変性）。$\Leftarrow$：補題~\ref{A:lem:clutchiso}(a) により $P\cong P_g$、$P'\cong P_{g'}$。(a) から $\deg(g|_{S^3})=\deg(g'|_{S^3})$ で、Hopf の写像度定理「$S^3$ からの滑らかな写像 ${S^3\to S^3}$ は、写像度が等しければ滑らかにホモトピック」\tC（Milnor『Topology from the Differentiable Viewpoint』§7\tQ）により $g|_{S^3}\simeq g'|_{S^3}$。補題~\ref{A:lem:clutchiso}(c) から $P_g\cong P_{g'}$。
+
+(c) $u|_{S^3}$ は $\rho$ を通して $\id_{S^3}$ で、写像度 $1$。注意~\ref{A:rem:degsign}(3)（補題~\ref{A:lem:prod} を $S^3$ で積分し、定理~\ref{A:thm:degree} を使う）から $\deg(u^k|_{S^3})=k$（$k\ge0$ は帰納法、$k<0$ は $\deg(g^{-1})=-\deg g$）。(a) から $c_2(P_{u^k})=k$。(b) と合わせて全単射。
+\end{proof}
+
+\begin{rem}[基礎1 との関係と標準 instanton]\label{A:rem:kiso1}
+(1) 基礎1 定理 10.6 は $S^2$ 上の直線束で、枠を $e_0=g\,e_1$ と貼り合わせると $\int c_1=-\wind(g)$ となることを示した。定理~\ref{A:thm:clutch}(a) はその 1 つ上の次元の類似で、Stokes の定理で赤道の積分に帰着する証明の形も同じである（$S^2$ では $c_1=\frac i{2\pi}\dd\theta$ と $\theta_0-\theta_1=g^{-1}\dd g$、$S^4$ では $c_2=\frac1{8\pi^2}\dd\CS$ と命題~\ref{A:prop:csgauge}）。基礎1 §7.7 で述べた「$S^n$ 上の束は $\pi_{n-1}$ の元で分類される」の $n=4$、$G=\SU(2)$ の場合を、ここで微分形式で証明したことになる。(2) 標準 instanton（§\ref{A:ss:bpst}）は、$\R^4$ の切断 $s_0$ での接続形式が $A$ で、無限遠で $A\approx u^{-1}\dd u$ である。$s_\infty:=s_0u^{-1}$（すなわち $g=u$）での接続形式は、$A=u\cdot A_\infty$ を解いた $A_\infty=uAu^{-1}+u\,\dd(u^{-1})=u(A-u^{-1}\dd u)u^{-1}$ で、これが $\infty$ まで滑らかに延びる（定理~\ref{B:thm:bpst}）。したがってこれは $P_u$（$c_2=1$）の上の接続で、$\frac1{8\pi^2}\int|F|^2=1$ と整合する。
+\end{rem}
+
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{A:sec2} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\cA_P$ は $\Om^1(\ad P)$ 上のアフィン空間、$F_{A+a}=F_A+\dd_Aa+a\wedge a$。$\cG=\Gamma(\Ad P)$ は $u\cdot A=u^{-1}Au+u^{-1}\dd u$ で右から作用し、$F_{u\cdot A}=u^{-1}F_Au$、無限小作用は $\dd_A\xi$。
+\item $\Gamma_A$ は平行な $\Ad P$ の切断の群で $\cong C_G(\Hol_{p_0}(A))$。$\SU(2)$ では $\{\pm1\}$（既約）、$\U(1)$（$E=L\oplus L^*$ に簡約）、$\SU(2)$（平坦で $\Hol\subset\{\pm1\}$）。$\cG/\{\pm1\}$ は $\cA^*$ に、$\cG_0$ は $\cA$ に自由に作用し、$\cG/\cG_0\cong\SU(2)$。
+\item $\tr(F\wedge F)=(|F^-|^2-|F^+|^2)\vol$、$c_2=\frac1{8\pi^2}\tr(F\wedge F)$、$p_1(\ad P)=-4c_2$、$\U(2)$ では $\frac1{8\pi^2}\tr F_0^2=c_2-\frac14c_1^2$。
+\item $\dd\CS(A)=\tr(F_A\wedge F_A)$、$\CS(g\cdot A)=\CS(A)-\frac13\tr\theta^3+\dd\tr(A\wedge\dd g\,g^{-1})$。$\tr\theta^3=-12\,\omega_3$、$\vol(S^3)=2\pi^2$ から $\frac1{24\pi^2}\int\tr(g^{-1}\dd g)^3=-\deg g$。
+\item $s_0=s_\infty g$ なら $c_2=\deg(g|_{S^3})$。$S^4$ 上の $\SU(2)$ 束は $c_2\in\Z$ で分類され、$P_{u^k}$ が $c_2=k$。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{A:sec2} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item ゲージ作用は右作用 $(uv)\cdot A=v\cdot(u\cdot A)$ である。左作用で書く本と比べるときは $u\leftrightarrow u^{-1}$ を入れ替える。どちらでも $F_{u\cdot A}$ は共役で変わり、$|F|$ と $\tr(F\wedge F)$ は不変。
+\item 中心 $\{\pm1\}$ はすべての接続を動かさないので、「既約」は $\Gamma_A=\{\pm1\}$ のことで、$\Gamma_A=\{1\}$ ではない。自由に作用するのは $\cG$ ではなく $\cG/\{\pm1\}$ である。$\SO(3)$ 束では中心がないので既約は $\Gamma_A=\{1\}$。
+\item 写像度の公式の符号。$\frac1{24\pi^2}\int\tr(g^{-1}\dd g)^3=-\deg g$ で、$c_2=+\deg g$ になるのは \eqref{A:eq:clutch} の向き $s_0=s_\infty g$ で貼り合わせたときである（$s_\infty=s_0g$ と書けば符号が逆になる）。迷ったら標準 instanton（$g=u$、$k=1$）で確かめる。
+\item 「$P$ が $X\setminus\{x_0\}$ で自明」は位相の事実（引用）で、接続や曲率とは無関係である。$c_2$ の整数性の証明で使うのはこの事実と写像度の公式だけで、曲率の具体形は要らない。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec2} の問題}
+\begin{probl}{標準}{A_stab}
+$X$ を連結な多様体とする。
+(a) 自明な主 $\SU(2)$ 束 $X\times\SU(2)$ の自明な接続 $A=0$ について、$\Gamma_A$ は定数写像の群で $\SU(2)$ と同型であることを示せ。
+(b) $L\to X$ を Hermite 直線束、$a$ をそのユニタリ接続（局所的に $i\alpha$、$\alpha$ は実 1 形式）とし、$E=L\oplus L^*$ の $\SU(2)$ 接続 $A=a\oplus(-a)$（ユニタリ枠で $\operatorname{diag}(i\alpha,-i\alpha)$）を考える。$u\in\Gamma_A$ を $E$ の自己準同型として $\begin{pmatrix}u_{11}&u_{12}\\u_{21}&u_{22}\end{pmatrix}$ と書くとき、$\dd_Au=0$ を成分で書け。$u_{12}$ が $L\otimes L$（$L^*\to L$ の準同型の束）の平行な切断であることを示し、$F_a$ がある点で $0$ でなければ $u_{12}=u_{21}=0$、したがって $\Gamma_A=\{\operatorname{diag}(\lambda,\bar\lambda):|\lambda|=1\}\cong\U(1)$ であることを示せ。\hint{平行な切断 $\sigma$ について $F\sigma=0$（基礎1 定理 8.13(d)）。$|u_{12}|$ は定数。}
+(c) $X$ が単連結で $A$ が平坦な $\SU(2)$ 接続なら、$P$ は自明で、$A$ は自明な接続とゲージ同値であり、$\Gamma_A\cong\SU(2)$ であることを示せ。\hint{基礎1 命題 8.26 と注意 8.27。}
+\end{probl}
+
+\begin{probl}{★標準}{A_degree}
+$\SU(2)=S^3\subset\HH$ と同一視し、${g:S^3\to S^3}$ の写像度を考える。
+(a) 補題~\ref{A:lem:prod} の後半と定理~\ref{A:thm:degree} を使って、$\deg(\bar g)=-\deg g$（$\bar g(x)=\overline{g(x)}=g(x)^{-1}$）を示せ。とくに $q\mapsto\bar q$ の写像度は $-1$ である。
+(b) $q\mapsto q^2$ の写像度が $2$ であることを、(i) 注意~\ref{A:rem:degsign}(3) から、(ii) 正則値 $i$ の逆像 $\pm w$（$w=(1+i)/\sqrt2$）での符号を数えて（基礎1 定理 5.18）、の 2 通りで示せ。\hint{(ii) $T_wS^3=w\,\Im\HH$ で、$v=wy$（$y\in\Im\HH$）に対し $\dd(q^2)_w(v)=w^2(y+w^{-1}yw)$。左からの積は向きを保つので、${y\mapsto y+w^{-1}yw}$ の行列式の符号を見ればよい。}
+(c) 定数 $c\in S^3$ について $q\mapsto cq$ と $q\mapsto qc$ の写像度を求めよ。
+(d) $S^4$ 上の束 $P_{u^k}$（定理~\ref{A:thm:clutch}(c)）について、$\R^4$ の切断 $s_0$ での接続形式が $|x|\ge1$ で $u^{-k}\dd(u^k)$ に等しい接続を 1 つ作り、その曲率の積分から $c_2(P_{u^k})=k$ を直接確かめよ。\hint{$\R^4$ 上の滑らかな $\SU(2)$ 値関数は一般に $u^k$ と一致しないので、$\chi(|x|)u^{-k}\dd(u^k)$（$\chi$ は $r\le\frac12$ で $0$、$r\ge1$ で $1$）を使う。$\int_{\R^4}\tr(F\wedge F)$ を $|x|=1$ の上の $\CS$ の積分に変える。}
+\end{probl}
+
+\begin{probl}{発展}{A_u2}
+$X$ を向きづけられた閉 4 次元 Riemann 多様体とする。
+(a) 主 $\U(2)$ 束（Hermite ベクトル束 $E$）のユニタリ接続について、$F=F_0+\frac12(\tr F)I$ と分けると $|F|^2=|F_0|^2+\frac12|\tr F|^2$（$|\tr F|^2$ は $\mathfrak u(1)=i\R$ の内積 $-ab$ で）を示し、$\int_X|F_0|^2\ge8\pi^2|\kappa|$（$\kappa$ は定理~\ref{A:thm:cw}(b)）を示せ。
+(b) $X=\CP^2$、$h=c_1(\cO(1))=[\omega_{\mathrm{FS}}]$、$\int_{\CP^2}h^2=1$ とする（基礎2 定義 6.9・問 24）。$E=\cO(1)\oplus\cO$ について $\kappa$ と $p_1(\su(E))$ を求めよ。$\SO(3)$ 束の「instanton 数」は整数とは限らない。
+(c) $E=\cO(1)\oplus\cO(-1)$ は $\SU(2)$ 構造をもつ（$\det E$ が自明）。$c_2(E)$ を求め、$E$ に ASD 接続が存在しないことを示せ。\hint{定理~\ref{B:thm:energy}、または $k<0$ と \eqref{A:eq:bound}。}
+\end{probl}
