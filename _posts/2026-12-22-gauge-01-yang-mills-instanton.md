@@ -7,7 +7,7 @@ series_order: 1
 series_label: "ゲージ理論 1"
 status: textbook
 tags: [教材, ゲージ理論, Yang-Mills, instanton, 反自己双対接続, Chern-Simons, Uhlenbeckのコンパクト性]
-abstract: "主束の接続の空間とゲージ群、安定化部分群と可約性、instanton 数と Chern–Simons 形式、写像度の公式 $$\\frac1{24\\pi^2}\\int_{S^3}\\mathrm{tr}((g^{-1}dg)^3)=-\\deg g$$ と $$S^4$$ 上の束の分類を証明する。Yang–Mills 汎関数のエネルギー下限 $$\\mathrm{YM}(A)\\ge8\\pi^2|k|$$ と反自己双対（ASD）方程式、Kähler 曲面での言い換え、標準（BPST）instanton・'t Hooft の仮設・ADHM 構成を計算する。後半は 4 次元の Sobolev 空間、球の上の Gaffney の不等式、Uhlenbeck のゲージ固定定理（連続法）、ε 正則性、ASD 接続の除去可能特異点、Uhlenbeck のコンパクト性とエネルギーの量子化、理想 instanton によるコンパクト化までを完全に証明する。問題21問（★必須8問）と全問の解答つき。"
+abstract: "主束の接続の空間とゲージ群、安定化部分群と可約性、instanton 数と Chern–Simons 形式、写像度の公式 $$\\frac1{24\\pi^2}\\int_{S^3}\\mathrm{tr}((g^{-1}dg)^3)=-\\deg g$$ と $$S^4$$ 上の束の分類を証明する。Yang–Mills 汎関数のエネルギー下限 $$\\mathrm{YM}(A)\\ge8\\pi^2\\lvert k\\rvert$$ と反自己双対（ASD）方程式、Kähler 曲面での言い換え、標準（BPST）instanton・'t Hooft の仮設・ADHM 構成を計算する。後半は 4 次元の Sobolev 空間、球の上の Gaffney の不等式、Uhlenbeck のゲージ固定定理（連続法）、ε 正則性、ASD 接続の除去可能特異点、Uhlenbeck のコンパクト性とエネルギーの量子化、理想 instanton によるコンパクト化までを完全に証明する。問題21問（★必須8問）と全問の解答つき。"
 pdf: /assets/pdf/gauge-01-v1-ja.pdf
 pdf_version: "v1"
 ---
