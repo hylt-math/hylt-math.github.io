@@ -1,0 +1,564 @@
+%==================================================
+% ゲージ理論 第2巻　§7（担当 D）：Donaldson の定理と多項式不変量
+%==================================================
+% 担当 D で加えるマクロ（統合で pre_gauge02.tex に集める。integ_notes_D.md に一覧）
+\providecommand{\Sym}{\operatorname{Sym}}
+\providecommand{\Gr}{\operatorname{Gr}}
+\providecommand{\tors}{\operatorname{tors}}
+\providecommand{\cC}{\mathcal C}
+\providecommand{\bbP}{\mathbb P}
+\providecommand{\IM}{\mathrm{I}\cM}% 理想 instanton の空間（ゲージ1 と同じ）
+\providecommand{\CPb}{\overline{\CP}{}^2}% 向きを逆にした CP^2
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Donaldson の定理と多項式不変量}\label{D:sec7}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 負定値な格子で $e^2=-1$ となる元の組 $\pm e$ の数 $m$ は階数 $n$ 以下で、等号は $-I_n$ のときに限る（補題~\ref{D:lem:lattice}）。
+\item コンパクトな向きづけられた 5 次元多様体の境界の符号数は $0$ である。指数定理1 の符号数定理と Chern--Weil 理論、Stokes の定理だけから証明できる（命題~\ref{D:prop:bordsig}）。
+\item 単連結で交叉形式が負定値な $X$ では、一般の計量の $\cM_1$ から錐の近傍と端を取り除くと、$X$ と $m$ 個の $\pm\CP^2$ の間の向きづけられたコボルディズム $W$ になる。符号数を比べて $n\le m$、格子の補題で $Q_X\cong-I_n$（Donaldson の対角化定理、定理~\ref{D:thm:diag}）。
+\item 普遍束の $p_1$ を曲面の類で切ると $\mu$ 写像 ${\mu:H_2(X)\to H^2(\cB^*)}$ が得られる（定義~\ref{D:def:mu}）。$b_+\ge3$ が奇数なら、$\cM_k$ を $\mu(\Sigma_i)$ の双対 $V_{\Sigma_i}$ で切った点の符号つき個数が、計量によらない多項式不変量になる（定義~\ref{D:def:invariant}、定理~\ref{D:thm:wd}）。計量の 1 径数族が可約接続を避けることは完全に証明する（命題~\ref{D:prop:pathred}）。
+\item 不変量は $b_+>0$ の二つの多様体の連結和で消え、代数曲面では消えない（定理~\ref{D:thm:vanish}）。その結果、$K3\#\CPb$ と $3\CP^2\#20\CPb$ は同相だが微分同相でない（系~\ref{D:cor:exotic}）。
+\end{enumerate}
+\end{goalbox}
+
+\Needspace*{8\baselineskip}
+\paragraph{この節で使う前の巻の番号。}\leavevmode\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item ゲージ1：命題 2.3(c)（$F_{A+a}$）、定義 2.4（ゲージ変換 $\Psi_u$）、補題 2.5（ゲージ作用の性質）、命題 2.9（基点つきゲージ群と枠つき接続、§2.5）、補題 2.11(b)（$p_1(\ad P)=-4c_2(E)$）、定理 2.23(d)（$\SU(2)$ 束の $c_2$ による分類\tC）、命題 3.13 と注意 3.14（可約な ASD 接続と $b_+$）、表 3（$\Lambda^\pm$ の基底）、定理 3.17 とその後の段落（DUY と Kobayashi--Hitchin 対応\tC）、注意 7.10（勾配流）、定理 7.16、定義 7.20 とその後の収束の特徴づけ、定理 7.21、例 7.23（$S^4$、$k=1$）。
+\item 基礎1：定理 1.15（陰関数定理）、定理 A.5（等次元の Sard の定理）、§4.7、定理~4.22、系~4.24（境界の向き、Stokes の定理）、定理 10.2 と §10.2 の自然性（Chern--Weil）、命題 8.26（平坦接続とホロノミー）、問 59（$\cH^\pm$ と交叉形式の符号）。
+\item 基礎4：系 6.4（Hodge の定理）、定理 6.5（Poincaré 双対）。
+\item 指数定理1：§2.4（Pontryagin 形式）、定理 4.6（Hirzebruch の符号数定理）、例 4.7（$\CP^2$、$K3$ の符号数）、定理 4.14（Rokhlin の定理\tC）。
+\end{itemize}
+この巻の §\ref{A:sec1}〜§\ref{C:sec6} からは、スライス定理（定理~\ref{A:thm:slice}）、次元公式（定理~\ref{B:thm:index}）、可約接続の分類（命題~\ref{B:prop:reducible}）、可約点の正則性と錐（命題~\ref{B:prop:redreg}、定理~\ref{B:thm:cone}）、一般の計量の定理（定理~\ref{B:thm:generic}）、層の次元（命題~\ref{B:prop:strata}）、向きづけ（定理~\ref{C:thm:orient}、命題~\ref{C:prop:detorient}）、端の記述（定理~\ref{C:thm:collar}）を使う。使う形は §\ref{D:ss:m1} でまとめて書き写す。
+
+\paragraph{この節の約束。}$X$ は向きづけられた連結な閉 4 次元滑らかな多様体、$Q_X$ はその交叉形式（§\ref{A:sec1}）で、$e\in H^2(X;\Z)$ について $e^2:=Q_X(e,e)$ と書く。$b_\pm$ は $H^2(X;\R)$ 上の交叉形式の正・負の固有空間の次元、$\sigma(X):=b_+-b_-$ は符号数、$n:=b_2(X)$。計量 $g$ を決めると、$H^2(X;\R)$ は自己双対・反自己双対な調和 2 形式の空間 $\cH^\pm_g$ の直和に分かれ（基礎4 系 6.4、基礎1 問 59、ゲージ1 注意 3.14）、$Q_X$ は $\cH^+_g$ で正定値、$\cH^-_g$ で負定値、両者は $Q_X$ について直交する。$P\to X$ は主 $\SU(2)$ 束で $k:=c_2(P)$、$d(k):=8k-3(1-b_1+b_+)$（規約の表）。自明な接続を $\theta$ と書く。Sobolev 完備化の指数 $l\ge2$ を固定し、$\cA_l$、$\cG_{l+1}$、$\cB_l$、$\cB^*_l$ は規約の表のとおりとする。$\CPb$ は $\CP^2$ の向きを逆にしたもの、$-M$ は向きづけられた多様体 $M$ の向きを逆にしたものである。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{格子の補題}\label{D:ss:lattice}
+%--------------------------------------------------
+この小節では、階数 $n$ の自由加群 $L\cong\Z^n$ と、その上の対称な双線形形式 ${L\times L\to\Z}$（$x\cdot y$ と書き、$x^2:=x\cdot x$）の組を\emph{格子}という。$x\ne0$ なら $x^2<0$ となるとき\emph{負定値}、$x^2$ がいつも偶数のとき\emph{偶}、そうでないとき\emph{奇}という。$-I_n$ は $\Z^n$ に $x\cdot y=-\sum_ix_iy_i$ を入れた格子である（$\langle-1\rangle^{\oplus n}$ とも書く）。格子の同型は形式を保つ加群の同型で、偶・奇は同型で保たれる。$-I_n$ は $(1,0,\dots,0)^2=-1$ なので奇である。
+
+$X$ が単連結なら $H_1(X;\Z)=0$ なので普遍係数定理（\tC）により $H^2(X;\Z)$ はねじれをもたない。このとき $\Lambda_X:=(H^2(X;\Z),Q_X)$ は格子で、Poincaré 双対によりユニモジュラー（§\ref{A:sec1}）である。ただし以下の補題はユニモジュラー性を使わない。
+
+\begin{defn}
+格子 $L$ について、$e^2=-1$ となる元 $e\in L$ の組 $\{e,-e\}$ の個数を $m(L)$ と書く（負定値なら有限であることを次の補題で示す）。
+\end{defn}
+
+\begin{lem}[格子の補題]\label{D:lem:lattice}
+\tP\ $L$ を階数 $n$ の負定値な格子とする。このとき $m(L)\le n$ で、$m(L)=n$ となるのは $L\cong-I_n$ のときに限る。逆に $m(-I_n)=n$ である。
+\end{lem}
+\begin{proof}
+$\langle x,y\rangle:=-x\cdot y$ は $L\otimes\R\cong\R^n$ の内積である。$e,e'\in L$ が $e^2=e'^2=-1$ をみたし $e'\ne\pm e$ なら、$e,e'$ は線形独立（$e'=te$ なら $t^2=1$）なので Cauchy--Schwarz の不等式は等号にならず、$|e\cdot e'|=|\langle e,e'\rangle|<\langle e,e\rangle^{1/2}\langle e',e'\rangle^{1/2}=1$。$e\cdot e'$ は整数なので $e\cdot e'=0$。したがって、$e^2=-1$ の元の組から代表 $e_1,\dots,e_m$ を選ぶと（有限個とは限らないとして、任意の有限個を選ぶと）、それらは $\langle\ ,\ \rangle$ について正規直交で、とくに $\R^n$ の中で線形独立だから $m\le n$。よって組の数は有限で $m(L)\le n$。
+
+$m(L)=n$ とし、$e_1,\dots,e_n$ を上のようにとる。$x\in L$ について $x':=x+\sum_i(x\cdot e_i)e_i\in L$ とおくと、$e_j^2=-1$、$e_i\cdot e_j=0$（$i\ne j$）から $x'\cdot e_j=x\cdot e_j-x\cdot e_j=0$。$e_1,\dots,e_n$ は $L\otimes\R$ の基底なので $x'$ は $L\otimes\R$ 全体と直交し、内積が非退化だから $x'=0$。すなわち $x=-\sum_i(x\cdot e_i)e_i$ は $e_i$ の整数係数の和で、$e_1,\dots,e_n$ は $L$ の基底になる。この基底で形式は $e_i\cdot e_j=-\delta_{ij}$ なので $L\cong-I_n$。
+
+逆に $-I_n$ で $x^2=-\sum x_i^2=-1$ となるのは、ちょうど一つの $x_i$ が $\pm1$ で他が $0$ のときなので、組は $n$ 個。同型な格子の $m$ は等しいので、$L\cong-I_n$ なら $m(L)=n$。
+\end{proof}
+
+\begin{ex}[$E_8$]\label{D:ex:e8}
+$E_8$ 格子（§\ref{A:sec1}）は階数 8 の正定値で偶なユニモジュラー格子である。たとえば $\R^8$ の中の
+\[
+E_8=\Bigl\{x\in\Z^8\cup\bigl(\Z+\tfrac12\bigr)^8 : \textstyle\sum_ix_i\in2\Z\Bigr\}
+\]
+に標準内積を入れたものがその模型で、ノルム $2$ の元（根）は $240$ 個、ノルム $1$ の元はない（計算機で数え上げても確かめた）。$-E_8$ は負定値で偶なので $e^2=-1$ の元はなく ${m(-E_8)=0<8}$。補題により $-E_8\not\cong-I_8$。このことは偶・奇の違いからも分かるが、たとえば $\langle-1\rangle\oplus(-E_8)$ は奇でありながら $m=1<9$ なので $-I_9$ と同型でない（問~\ref{pr:D_lattice}）。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{符号数とコボルディズム}\label{D:ss:bord}
+%--------------------------------------------------
+連結とは限らない向きづけられた閉 4 次元多様体 $M$ についても、$H^2(M;\R)$ 上の交叉形式 $Q_M([\alpha],[\beta])=\int_M\alpha\wedge\beta$（非退化。基礎4 定理 6.5）の符号数 $\sigma(M):=b_+-b_-$ を考える。定義から次がすぐ分かる。
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt,before=\raggedright]
+\item $\sigma(M_1\sqcup M_2)=\sigma(M_1)+\sigma(M_2)$（$H^2$ は直和で、交叉形式は直交和）。
+\item $\sigma(-M)=-\sigma(M)$（向きを逆にすると $\int_M$ の符号が変わり、$Q_{-M}=-Q_M$）。
+\item $\sigma(\CP^2)=1$（指数定理1 例 4.7）、$\sigma(\CPb)=-1$。交叉形式が負定値で階数 $n$ なら $\sigma=-n$。
+\end{itemize}
+
+\begin{prop}[境界の符号数]\label{D:prop:bordsig}
+\tP\ $W$ をコンパクトな向きづけられた 5 次元の境界つき多様体とし、$\partial W$ に誘導向き（基礎1 §4.7）を入れる。このとき $\sigma(\partial W)=0$。
+\end{prop}
+\begin{proof}
+実ベクトル束 $E$ とその接続 $\nabla$（計量接続でなくてよい）について、Pontryagin 形式を $p_1(E,\nabla):=-\frac1{8\pi^2}\tr(F_\nabla\wedge F_\nabla)$ とおく。計量接続では、これは指数定理1 §2.4 の ${p(E,\nabla)=\det(I+\frac1{2\pi}\Omega)}$ の 4 次の部分である（$\tr\Omega=0$ なので $\det(I+B)$ の $B$ の 2 次の部分は ${-\frac12\tr(B\wedge B)}$）。基礎1 定理 10.2 を複素化 $E\otimes\C$ に使うと、$p_1(E,\nabla)$ は閉形式で、二つの接続 $\nabla_0$、$\nabla_1$ について $p_1(E,\nabla_1)-p_1(E,\nabla_0)=\dd T$ となる大域的な 3 形式 $T$ がある。また引き戻しについて自然である（基礎1 §10.2）。
+
+指数定理1 定理 4.6 により、向きづけられた閉 4 次元多様体 $M$（連結でなくてよい。成分ごとに足す）について $\sigma(M)=\frac13\int_Mp_1(TM,\nabla^{\mathrm{LC}})$（$\dim M=4$ では $L(M)=\frac13p_1$）。
+
+$W$ に Riemann 計量をとり、$\nu$ を $\partial W$ に沿う外向きの単位法ベクトル場とすると、${TW|_{\partial W}=T\partial W\oplus\R\nu}$（直交直和）。この束の接続 $\nabla':=\nabla^{\mathrm{LC},\partial W}\oplus\dd$（第 2 成分は $\nu$ を平行とする自明な接続）の曲率は $F^{\partial W}\oplus0$ なので、形式として
+\[
+p_1(TW|_{\partial W},\nabla')=p_1(T\partial W,\nabla^{\mathrm{LC},\partial W}).
+\]
+一方 $\nabla^W$ を $TW$ の接続とし、包含 ${\iota:\partial W\to W}$ による引き戻し $\iota^*\nabla^W$ を $TW|_{\partial W}=\iota^*TW$ の接続とみると、自然性から $p_1(TW|_{\partial W},\iota^*\nabla^W)=\iota^*p_1(TW,\nabla^W)$。同じ束の二つの接続なので、上の二つの形式の差は $\partial W$ 上の完全形式 $\dd T$ である。よって
+\[
+3\sigma(\partial W)=\int_{\partial W}p_1(T\partial W,\nabla^{\mathrm{LC},\partial W})=\int_{\partial W}\iota^*p_1(TW,\nabla^W)-\int_{\partial W}\dd T=\int_W\dd\,p_1(TW,\nabla^W)-0=0 .
+\]
+3 つ目の等号は Stokes の定理（基礎1 定理 4.22。$W$ はコンパクト）と閉多様体 $\partial W$ の上の完全形式の積分が $0$ であること（基礎1 系 4.24）、最後は $p_1(TW,\nabla^W)$ が閉形式であること。
+\end{proof}
+
+\begin{rem}[コボルディズム不変性]\label{D:rem:thom}
+閉多様体 $M_0$、$M_1$ について $\partial W=M_1\sqcup(-M_0)$ となる $W$ があるとき、$W$ を $M_0$ から $M_1$ への\emph{向きづけられたコボルディズム}という。命題~\ref{D:prop:bordsig} と上の性質から $\sigma(M_1)=\sigma(M_0)$。一般次元の符号数のコボルディズム不変性は Thom による（\tC：Thom 1954。Poincaré--Lefschetz 双対で $H^{2l}(W)\to H^{2l}(\partial W)$ の像が交叉形式の最大の等方部分空間になることからも出る）。ここでは指数定理1 で符号数定理をすでに証明しているので、4 次元ではそれを使う方が短い。たとえば $\CP^2$ はどんなコンパクトな向きづけられた 5 次元多様体の境界にもならない（$\sigma=1$）が、$\CP^2\sqcup\CPb=\partial(\CP^2\times[0,1])$ である（問~\ref{pr:D_sig}）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{$\cM_1$ の構造：使う形のまとめ}\label{D:ss:m1}
+%--------------------------------------------------
+この小節と次の小節では、$X$ は単連結（とくに $b_1=0$）で、交叉形式が負定値（$b_+=0$）とし、$n:=b_2(X)$、$m:=m(\Lambda_X)$ とおく。$c_2(P)=1$ の主 $\SU(2)$ 束 $P$ は同型を除いてただ一つ（ゲージ1 定理 2.23(d)\tC）で、$d(1)=8-3=5$ である。
+
+\paragraph{§\ref*{A:sec2}〜§\ref*{C:sec6} から使う形。}次の形でだけ使う。
+\begin{itemize}[leftmargin=2.2em,itemsep=2pt,topsep=2pt,before=\raggedright]
+\item[(M0)] （定理~\ref{A:thm:slice}）$\cB_l$ は Hausdorff で、$\cA_l$ から $\cB_l$ への射影 $\pi$ は連続かつ開写像（開集合 $U$ について $\pi^{-1}(\pi(U))=\bigcup_{u\in\cG_{l+1}}u\cdot U$ は開）。
+\item[(M1)] （定理~\ref{B:thm:generic}、定理~\ref{B:thm:index}）一般の計量で、$\cM_1^*$（既約な部分）は $\cB^*_l$ の部分多様体である 5 次元の滑らかな多様体で、その位相は $\cB_l$ の部分空間の位相である。
+\item[(M2)] （命題~\ref{B:prop:reducible}）$\cM_1$ の可約点は $\{\pm e : e\in H^2(X;\Z),\ e^2=-1\}$ と 1 対 1 に対応する（$b_+=0$ なので $\cH^+_g=0$ で、すべての調和 2 形式は ASD）。したがって可約点はちょうど $m$ 個で、それを $[A_1],\dots,[A_m]$ と書く。
+\item[(M3)] （命題~\ref{B:prop:redreg}、定理~\ref{B:thm:cone}）一般の計量で、各 $i$ について $\varepsilon_i>0$ と同相写像
+\[
+\Phi_i:\ B(\varepsilon_i)/\U(1)\ \longrightarrow\ N_i\subset\cM_1,\qquad\Phi_i(0)=[A_i]
+\]
+がある。ここで $B(\varepsilon)$ は $\C^3$ の原点中心の半径 $\varepsilon$ の開球、$\U(1)$ はスカラー倍（重さ 1）で作用し、$N_i$ は $[A_i]$ の開近傍。さらに $\Phi_i$ を $(B(\varepsilon_i)\setminus0)/\U(1)$ に制限したものは $N_i\setminus\{[A_i]\}\subset\cM^*_1$ への微分同相である。$0<\varepsilon\le\varepsilon_i$ について $N_i(\varepsilon):=\Phi_i(B(\varepsilon)/\U(1))$ とおくと、これらは $[A_i]$ の基本近傍系をなす。
+\item[(M4)] （命題~\ref{B:prop:strata}、ゲージ1 定理 7.21）$\cM_0=\{\theta\}$（単連結なので平坦接続は自明。基礎1 命題 8.26）で、$\IM_1=\cM_1\sqcup(\{\theta\}\times X)$。$\cM_1$ の点列は、Uhlenbeck の位相（ゲージ1 定義 7.20）で $\IM_1$ の点に収束する部分列をもつ。
+\item[(M5)] （定理~\ref{C:thm:collar}）一般の計量で、$\lambda_0>0$ と写像 ${\tau:X\times(0,\lambda_0)\to\cM_1}$ があり、
+ (T1) $\tau$ は $\cM_1^*$ の開集合の上への微分同相、
+ (T2) $\bar\tau(x,0):=(\theta,x)$ で延ばした ${\bar\tau:X\times[0,\lambda_0)\to\overline{\cM}_1}$ は、$\{\theta\}\times X$ の $\overline{\cM}_1$（Uhlenbeck の位相）での開近傍の上への同相写像。
+\item[(M6)] （定理~\ref{C:thm:orient}。(M1) により $\cM^*_1$ の点はすべて正則）$\cM^*_1$ は向きづけ可能。向きを一つ固定する。
+\end{itemize}
+(M1)〜(M5) は、それぞれ計量の空間の第 2 類集合の上で成り立つ。有限個の第 2 類集合の共通部分は第 2 類で、Baire の定理（\tC）により空でない。したがって (M1)〜(M5) をすべてみたす計量がある（滑らかな計量でとれることは注意~\ref{D:rem:smoothg}）。以下この計量 $g$ を固定する。
+
+\begin{rem}[滑らかな計量]\label{D:rem:smoothg}
+「一般の計量」は $C^r$ 計量の空間の第 2 類集合として述べた（規約の表）が、ゲージ1 のコンパクト性（定理 7.16・7.21）は滑らかな計量で証明した。(M1)〜(M5) の性質をもつ計量の集合と滑らかな計量の集合の共通部分が、滑らかな計量の空間の $C^\infty$ 位相で第 2 類であることは、$r$ を動かした標準的な議論で示される（\tC：DK 第 4 章 §4.3\tQ、FU）。以下ではそのような滑らかな計量をとる。
+\end{rem}
+
+\begin{lem}[位相についての補足]\label{D:lem:top}
+\tP\ (a) $\cB_l$ は第 2 可算な Hausdorff 空間である。とくに第 1 可算で、閉包は点列の極限で特徴づけられる。
+
+(b) ASD 接続の列で $[A_n]\to[A]$（$\cB_l$ の位相）なら、エネルギー測度は弱収束する：$X$ 上の連続関数 $f$ について $\int_Xf|F_{A_n}|^2\,\dd\mathrm{vol}\to\int_Xf|F_A|^2\,\dd\mathrm{vol}$。
+
+(c) $\cM_1$ の点列 $p_n$ が Uhlenbeck の位相で $p\in\cM_1$ に収束すれば、$\cB_l$ の位相でも $p_n\to p$。
+\end{lem}
+\begin{proof}
+(a) Hausdorff 性は (M0)。$\cA_l=A_0+L^2_l(\Lambda^1\otimes\ad P)$ は可分な Hilbert 空間の平行移動なので第 2 可算である。可算な基底 $\{U_j\}$ をとると、$\pi$ は開写像なので $\{\pi(U_j)\}$ は $\cB_l$ の基底になる（$[A]\in V$ 開なら $A\in U_j\subset\pi^{-1}(V)$ となる $j$ があり、$[A]\in\pi(U_j)\subset V$）。
+
+(b) (a) により $\pi(\{A':\|A'-A\|_{L^2_l}<1/j\})$（$j\ge1$）は $[A]$ の基本近傍系なので、ゲージ変換 $u_n$ で $A'_n:=u_n\cdot A_n$ が $L^2_l$ で $A$ に収束するものがある。$a_n:=A'_n-A$ とおくと ${F_{A'_n}=F_A+\dd_Aa_n+a_n\wedge a_n}$（ゲージ1 命題 2.3(c)）。$l\ge2$ なので $\dd_Aa_n\to0$（$L^2$）、Sobolev の埋め込み $L^2_1\subset L^4$ により $a_n\wedge a_n\to0$（$L^2$）。よって $F_{A'_n}\to F_A$（$L^2$）で、${\bigl||F_{A'_n}|^2-|F_A|^2\bigr|\le|F_{A'_n}-F_A|\,(|F_{A'_n}|+|F_A|)}$ と Cauchy--Schwarz から $|F_{A'_n}|^2\to|F_A|^2$（$L^1$）。$|F_{u\cdot A}|=|F_A|$（ゲージ1 補題 2.5(c)）なので主張が出る。
+
+(c) $p=([A],\emptyset)$ で台が空なので、収束の特徴づけ（ゲージ1 定義 7.20 の後）の (ii) を $K=X$ に使える：束の同型 ${\rho_n:P\to P}$（すなわちゲージ変換）で $\rho_n^*A_n\to A$ が $X$ 上 $C^\infty$ で成り立つものがある。とくに $L^2_l$ で収束する。
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+% collar region (removed part: lambda < lambda_1)
+\fill[gray!18] (-4.2,-1.4) rectangle (-3.4,1.4);
+\draw[thick] (-4.2,-1.4) -- (-4.2,1.4);
+\node[left,font=\scriptsize] at (-4.25,0) {$\{\theta\}\times X$};
+\draw[dashed] (-3.4,-1.4) -- (-3.4,1.4);
+\node[font=\scriptsize] at (-3.8,-1.75) {$\lambda<\lambda_1$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (-4.2,1.5) -- (-2.6,1.5) node[midway,above=4pt,font=\scriptsize] {$\tau(X\times(0,\lambda_0))$};
+% main body
+\draw[thick] (-4.2,1.4) .. controls (-1,1.9) and (2.5,1.9) .. (4.3,0.9);
+\draw[thick] (-4.2,-1.4) .. controls (-1,-1.9) and (2.5,-1.9) .. (4.3,-0.9);
+\draw[thick] (4.3,0.9) .. controls (4.8,0.5) and (4.8,-0.5) .. (4.3,-0.9);
+% cones
+\foreach \x/\y/\i in {1.0/0.7/1,2.6/-0.5/2,3.6/0.6/m}{
+  \draw[densely dotted] (\x,\y) circle (0.42);
+  \fill[gray!18] (\x,\y) circle (0.24);
+  \draw[thick,red!60!black] (\x,\y) circle (0.24);
+  \fill[red!70!black] (\x,\y) circle (1.4pt);
+  \node[font=\scriptsize] at (\x+0.05,\y-0.62) {$[A_{\i}]$};
+}
+\node[font=\scriptsize] at (3.0,0.3) {$\cdots$};
+\node[font=\small] at (-1.2,0.1) {$W$};
+\node[font=\scriptsize,align=left] at (0.4,-1.05) {$\cM_1^*$（5 次元）};
+\draw[thick,blue!60!black] (-3.4,-1.4) -- (-3.4,1.4);
+\node[font=\scriptsize,blue!60!black] at (-2.95,-1.15) {$\cong X$};
+\node[font=\scriptsize,red!60!black,anchor=west,inner sep=1pt] (cpl) at (1.45,1.3) {$\cong\pm\CP^2$};
+\draw[->,red!60!black] (cpl.south west) -- ($(1.0,0.7)+(45:0.27)$);
+\end{tikzpicture}
+\caption{一般の計量での $\cM_1$（$X$ 単連結、$b_+=0$）。左端は Uhlenbeck のコンパクト化の境界 $\{\theta\}\times X$ の首輪 $\tau(X\times(0,\lambda_0))$、点 $[A_i]$ は可約点（$\CP^2$ 上の錐）。首輪の $\lambda<\lambda_1$ の部分と各錐点の小さい近傍（灰色）を取り除いたものが $W$ で、その境界は $X$ と $m$ 個の $\CP^2$（太線）。点線の円は (M3) の近傍 $N_i$。}\label{D:fig:w}
+\end{figure}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{対角化定理の証明}\label{D:ss:diag}
+%--------------------------------------------------
+\begin{thm}[Donaldson の対角化定理]\label{D:thm:diag}
+\tP\ $X$ を単連結な向きづけられた閉 4 次元滑らかな多様体とし、交叉形式 $Q_X$ が負定値であるとする。このとき $(H^2(X;\Z),Q_X)\cong-I_n$、すなわち $H^2(X;\Z)$ の基底 $e_1,\dots,e_n$ で $e_i\cdot e_j=-\delta_{ij}$ となるものがある（定理~\ref{A:thm:donaldson}）。
+\end{thm}
+\begin{proof}
+$n=0$ なら主張は空なので $n\ge1$ とする。補題~\ref{D:lem:lattice} により $m\le n$ だから、$n\le m$ を示せば $m=n$ となり、再び補題~\ref{D:lem:lattice} により $\Lambda_X\cong-I_n$ である。§\ref{D:ss:m1} の (M0)〜(M6) をみたす計量を固定する。
+
+\emph{第 1 段：首輪の閉じた部分。}$\lambda_1:=\lambda_0/2$ とし、$C:=\tau(X\times(0,\lambda_1])$ とおく。$C$ が $\cM_1$（$\cB_l$ の部分空間）の閉集合であることを示す。補題~\ref{D:lem:top}(a) により点列で考えてよい。$p_n=\tau(x_n,\lambda_n)\in C$ が $p\in\cM_1$ に収束するとする。部分列をとって $x_n\to x$、$\lambda_n\to\lambda\in[0,\lambda_1]$ としてよい。$\lambda>0$ なら $\tau$ の連続性から $p_n\to\tau(x,\lambda)$ で、$\cB_l$ は Hausdorff なので $p=\tau(x,\lambda)\in C$。$\lambda=0$ とすると、(T2) により $p_n=\bar\tau(x_n,\lambda_n)\to\bar\tau(x,0)=(\theta,x)$（Uhlenbeck の位相）なので、エネルギー測度は $8\pi^2\delta_x$ に弱収束する（ゲージ1 定義 7.20 の収束の特徴づけ (i)、$\mu(\theta,x)=8\pi^2\delta_x$）。一方、補題~\ref{D:lem:top}(b) により測度は $|F_A|^2\,\dd\mathrm{vol}$（$p=[A]$）に弱収束する。$x$ の近くに台をもつ連続関数 $0\le f\le1$、$f(x)=1$ をとると $\int f|F_A|^2\,\dd\mathrm{vol}=8\pi^2$ だが、左辺は台を小さくすれば $0$ に近づく。これは矛盾なので $\lambda=0$ は起きない。
+
+\emph{第 2 段：取り除く集合。}(T1) により $C\subset\cM^*_1$ なので $[A_i]\notin C$。$\cM_1\setminus C$ は $[A_i]$ の開近傍で、$\cM_1$ は Hausdorff なので、$\varepsilon_i$ を小さくとり直して（(M3) の $N_i(\varepsilon)$ が基本近傍系であることから）、$N_1,\dots,N_m$ は互いに交わらず、どれも $C$ と交わらないとしてよい。
+\[
+U_0:=\tau\bigl(X\times(0,\lambda_1)\bigr),\qquad U_i:=N_i(\varepsilon_i/2)=\Phi_i\bigl(B(\varepsilon_i/2)/\U(1)\bigr)\quad(1\le i\le m),
+\]
+\[
+W:=\cM_1\setminus(U_0\cup U_1\cup\dots\cup U_m)
+\]
+とおく。$U_0$ は (T1) により、$U_i$ は (M3) により $\cM_1$ の開集合なので、$W$ は $\cM_1$ の閉集合である。$W$ は可約点を含まない（$[A_i]\in U_i$）ので $W\subset\cM_1^*$。
+
+\emph{第 3 段：$W$ は境界つき多様体。}$U_i$ の閉包は $\Phi_i(\overline{B(\varepsilon_i/2)}/\U(1))$（コンパクト集合の像で閉）で $N_i$ に含まれる。$W$ の点 $p$ を三つに分ける。
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt,topsep=2pt,before=\raggedright]
+\item $p\in\tau(X\times\{\lambda_1\})$ のとき。$p\in C$ なので $p\notin N_i$。$V:=\tau(X\times(0,\lambda_0))\setminus\bigcup_i\overline{U_i}$ は $p$ の開近傍で、$V\cap W=V\setminus U_0=\tau\bigl((X\times[\lambda_1,\lambda_0))\cap\tau^{-1}(V)\bigr)$。$\tau$ は微分同相なので、$p$ のまわりで $W$ は $X\times[\lambda_1,\lambda_0)$ と同じ形の境界つき多様体である。
+\item $p\in\Phi_i(S(\varepsilon_i/2)/\U(1))$（$S(\varepsilon)$ は半径 $\varepsilon$ の球面）のとき。$N_i$ は $U_0\subset C$ とも $U_j$（$j\ne i$）とも交わらないので $N_i\cap W=N_i\setminus U_i=\Phi_i\bigl(\{\varepsilon_i/2\le|v|<\varepsilon_i\}/\U(1)\bigr)$。$\U(1)$ は $\C^3\setminus0$ に自由に作用し、$v\mapsto(|v|,[v])$ は微分同相 $(\C^3\setminus0)/\U(1)\cong(0,\infty)\times\CP^2$ を与える（$\CP^2=S^5/\U(1)$）。(M3) により $\Phi_i$ は原点の外で微分同相なので、$N_i\cap W$ は $[\varepsilon_i/2,\varepsilon_i)\times\CP^2$ と微分同相な境界つき多様体である。
+\item それ以外のとき。$p\notin C$（$C\setminus U_0=\tau(X\times\{\lambda_1\})$ は上で扱った）、$p\notin\overline{U_i}$（$\overline{U_i}\setminus U_i$ は上で扱った）、$p\ne[A_i]$。$O:=\cM_1^*\setminus\bigl(C\cup\bigcup_i\overline{U_i}\bigr)$ は $p$ を含む $\cM^*_1$ の開集合（$C$ は第 1 段で閉）で、$O\subset W$。よって $p$ は $W$ の内点で、そのまわりで $W$ は 5 次元の多様体である。
+\end{itemize}
+したがって $W$ は滑らかな 5 次元の境界つき多様体で、
+\[
+\partial W=\tau(X\times\{\lambda_1\})\ \sqcup\ \bigsqcup_{i=1}^m\Phi_i\bigl(S(\varepsilon_i/2)/\U(1)\bigr).
+\]
+$W\subset\cM_1^*$ なので (M6) の向きが $W$ の向きを与える。
+
+\emph{第 4 段：$W$ はコンパクト。}まず点列コンパクトであることを示す。$p_n\in W$ とする。(M4) により、部分列が Uhlenbeck の位相で $q\in\IM_1=\cM_1\sqcup(\{\theta\}\times X)$ に収束する。$q=(\theta,x)$ とすると、(T2) により $\bar\tau(X\times[0,\lambda_0))$ は $q$ の開近傍なので、大きい $n$ で ${p_n\in\bar\tau(X\times[0,\lambda_0))\cap\cM_1=\tau(X\times(0,\lambda_0))}$ となり、$\bar\tau^{-1}(p_n)=(x_n,\lambda_n)\to\bar\tau^{-1}(q)=(x,0)$。すると大きい $n$ で $\lambda_n<\lambda_1$、すなわち $p_n\in U_0$ となって $p_n\in W$ に反する。よって $q\in\cM_1$ で、補題~\ref{D:lem:top}(c) により $\cB_l$ の位相でも $p_n\to q$。$W$ は閉集合なので $q\in W$。
+
+$W$ は第 2 可算（補題~\ref{D:lem:top}(a)）な Hausdorff 空間で、局所コンパクト（境界つき多様体）なので正則空間である。Urysohn の距離づけ定理（\tC）により距離づけ可能で、距離空間では点列コンパクトとコンパクトは同値。よって $W$ はコンパクトである。
+
+\emph{第 5 段：境界の成分。}$x\mapsto\tau(x,\lambda_1)$ は $X$ から $\tau(X\times\{\lambda_1\})$ への微分同相、$[v]\mapsto\Phi_i([\varepsilon_iv/2])$ は $\CP^2=S^5/\U(1)$ から $\Phi_i(S(\varepsilon_i/2)/\U(1))$ への微分同相である。$X$ と $\CP^2$ は連結なので、$\partial W$ の誘導向きはそれぞれの成分で元の向き（$X$ の向き、$\CP^2$ の複素構造の向き）と一致するか逆になる。符号 $\epsilon_0,\epsilon_1,\dots,\epsilon_m\in\{\pm1\}$ を使って、向きづけられた多様体として
+\[
+\partial W\cong\epsilon_0X\ \sqcup\ \epsilon_1\CP^2\ \sqcup\ \cdots\ \sqcup\ \epsilon_m\CP^2
+\]
+と書ける（$-1\cdot M:=-M$）。
+
+\emph{第 6 段：符号数の比較。}命題~\ref{D:prop:bordsig} と §\ref{D:ss:bord} の性質から
+\[
+0=\sigma(\partial W)=\epsilon_0\sigma(X)+\sum_{i=1}^m\epsilon_i\sigma(\CP^2)=-\epsilon_0n+\sum_{i=1}^m\epsilon_i .
+\]
+よって $n=\bigl|\sum_i\epsilon_i\bigr|\le m$。最初に述べたとおり、これで $m=n$ と $\Lambda_X\cong-I_n$ が出る。
+\end{proof}
+
+\begin{rem}[証明に何が使われたか]\label{D:rem:diaguse}
+(1) 解析の結果は (M1)〜(M6) に集約されている。とくに、可約点が $\CP^2$ 上の錐であること（$H^2_A=0$ と $\Gamma_A/\{\pm1\}=\U(1)$ の重さ 1 の作用）が $\CP^2$ という符号数 $\pm1$ の境界を生み、端の記述（Taubes の構成）が $X$ 自身を境界に出す。この二つがなければ符号数の比較は何も言わない。
+
+(2) 符号 $\epsilon_i$ は決めなくてよかった。実際には $n=m$ と $0=-\epsilon_0n+\sum\epsilon_i$ から、すべての $\epsilon_i$ は $\epsilon_0$ に等しい（問~\ref{pr:D_signs}）。錐の近傍での向きを直接比べる議論は DK 第 8 章（\tQ）にある。
+
+(3) $W$ は $X$ から $\pm\CP^2$ たちへのコボルディズムなので、$X$ は「$m$ 個の $\CP^2$ の非交和と同じ符号数をもつ」。$X=n\CPb$（$\CPb$ の $n$ 個の連結和）のように、定理の結論の形をした例は実際にある。
+
+(4) $S^4$（$n=0$）では可約点はなく、$W$ は $\cM_1\cong B^5$（ゲージ1 例 7.23）から境界の近くの首輪を除いたコンパクト集合で、$\partial W\cong\pm S^4$。$\sigma(S^4)=0$ なので命題~\ref{D:prop:bordsig} と整合する（問~\ref{pr:D_signs}(d)）。
+\end{rem}
+
+\begin{rem}[単連結でない場合]\label{D:rem:pi1}
+証明で単連結性を使ったのは次の三か所である。(i) $H^2(X;\Z)$ がねじれをもたないこと：ねじれがあると、可約点は $e^2=-1$ となる $e\in H^2(X;\Z)$ の組で、その数は $m(\Lambda_X)$ の $|\tors H^2(X;\Z)|$ 倍になり、第 6 段の不等式からは結論が出ない。(ii) $\cM_0=\{\theta\}$：$\pi_1(X)$ の $\SU(2)$ 表現ごとに平坦接続があり（基礎1 命題 8.26）、それぞれが Uhlenbeck のコンパクト化の別の端を与える。(iii) 向きづけ可能性（定理~\ref{C:thm:orient}）。$b_1=0$ でも $\pi_1\ne1$ ならこれらに手当てが要る。Donaldson はその後、向きづけ可能性を一般の $X$ で示し（Donaldson 1987）、議論を修正して、$\pi_1$ についての仮定なしに「滑らかな閉 4 次元多様体の交叉形式が負定値なら $-I_n$ と同型」を証明した（\tC：Donaldson 1987、DK 第 8 章\tQ）。
+\end{rem}
+
+\begin{cor}[滑らかな構造をもたない位相多様体]\label{D:cor:nonsmooth}
+\tP（定理~\ref{D:thm:diag} から。(b) の位相多様体の存在は\tC）(a) 単連結な向きづけられた閉 4 次元滑らかな多様体の交叉形式が定値なら、$\pm I_n$ と同型である。とくに $E_8$、$-E_8$、$E_8\oplus E_8$ を交叉形式にもつ単連結な閉滑らかな 4 次元多様体はない。
+
+(b) Freedman の定理（\tC：Freedman 1982）により、任意のユニモジュラー格子を交叉形式にもつ単連結な閉位相 4 次元多様体がある。したがって $E_8$ や $E_8\oplus E_8$ を交叉形式にもつ単連結な閉位相多様体は、滑らかな構造をもたない。
+\end{cor}
+\begin{proof}
+(a) 正定値なら向きを逆にすると $Q_{-X}=-Q_X$ は負定値で、定理~\ref{D:thm:diag} により $-I_n$、したがって $Q_X\cong I_n$。$\pm E_8$、$E_8\oplus E_8$ は偶（例~\ref{D:ex:e8}）で、$\pm I_n$ は奇なので同型でない。(b) は (a) と Freedman の定理から。
+\end{proof}
+
+\begin{rem}[Rokhlin の定理との比較]\label{D:rem:rokhlin}
+単連結な閉 4 次元多様体の交叉形式が偶であることは、第 2 Stiefel--Whitney 類が消えること（スピン）と同値である（Wu の公式\tC）。Rokhlin の定理（指数定理1 定理 4.14\tC）により、滑らかなスピン 4 次元多様体の符号数は 16 で割れるので、$E_8$（$\sigma=8$）は滑らかには実現しない。しかし $E_8\oplus E_8$（$\sigma=16$）は Rokhlin の定理と矛盾しない。これを排除するのは Donaldson の定理が初めてである。
+\end{rem}
+
+\begin{rem}[エキゾチックな $\R^4$]\label{D:rem:exotic}
+Freedman の位相的な理論（とくに位相的な h 同境定理と、Casson ハンドルが標準的な開ハンドルと同相であること）と Donaldson の定理を組み合わせると、$\R^4$ と同相だが微分同相でない滑らかな多様体（エキゾチックな $\R^4$）が存在することが分かる（\tC：Kirby・Freedman の議論、Gompf 1983。Taubes 1987 は非可算個あることを示した）。要点は、位相的には成り立つ分解が滑らかにも成り立つと仮定すると、Donaldson の定理に反する滑らかな閉多様体（たとえば交叉形式が $(-E_8)\oplus(-E_8)$ のもの）が組み立てられてしまうことである。詳しくは Gompf--Stipsicz の本（\tC）。
+\end{rem}
+
+\begin{rem}[その後の制限定理]\label{D:rem:bc}
+Donaldson はその後、偶な交叉形式（スピン）で $b_+$ が小さい場合（$b_+\le2$）に、交叉形式に $E_8$ の和因子が現れないことを示した（いわゆる定理 B・C。Donaldson 1986・1987\tQ、DK 第 8 章\tQ）。一般のスピンな閉 4 次元多様体について、$b_2\ge\frac{11}8|\sigma|$ と予想されている（$11/8$ 予想\tK）。Furuta は Seiberg--Witten 方程式を使って $b_2\ge\frac{10}8|\sigma|+2$（$\sigma\ne0$）を証明した（\tC：Furuta 2001）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{普遍束と $\mu$ 写像}\label{D:ss:mu}
+%--------------------------------------------------
+ここからは $X$ を向きづけられた連結な閉 4 次元多様体、$P$ を $c_2(P)=k$ の主 $\SU(2)$ 束とし、Riemann 計量を固定する（$b_\pm$ についての仮定はまだ置かない）。ゲージ変換 $u\in\cG_{l+1}$ は束の自己同型 $\Psi_u(p)=p\,\varphi_u(p)$ と同じもので（ゲージ1 定義 2.4。$l+1\ge3$ なので $\varphi_u$ は連続）、$\Psi_{uv}=\Psi_u\circ\Psi_v$、$u\cdot A=\Psi_u^*A$ である（ゲージ1 補題 2.5）。
+
+$\cG_{l+1}$ は $\cA^*_l\times P$ に右から
+\[
+(A,p)\cdot u:=\bigl(u\cdot A,\ \Psi_u^{-1}(p)\bigr)
+\]
+で作用する（$\Psi_{uv}=\Psi_u\Psi_v$ から $((A,p)\cdot u)\cdot v=(A,p)\cdot(uv)$）。この作用は $P$ への $\SU(2)$ の右作用と可換である。中心の元 $-1\in\cG$ は $(A,p)\mapsto(A,p\cdot(-1))$ と作用する。
+
+\begin{defn}[普遍束と $\mu$ 写像]\label{D:def:mu}
+(1) $\bbP:=(\cA^*_l\times P)/\cG_{l+1}$ とし、$[A,p]\mapsto([A],\pi_P(p))$ で ${\bbP\to\cB^*_l\times X}$ とみる。$\SU(2)$ は $[A,p]\cdot h:=[A,ph]$ で $\bbP$ に作用し、$\pm1$ は自明に作用する（上の中心の作用）。補題~\ref{D:lem:univ} により、これは $\SO(3)=\SU(2)/\{\pm1\}$ を構造群とする主束（\emph{普遍束}）である。
+
+(2) $\Sigma\in H_2(X;\Z)$ について
+\[
+\mu(\Sigma):=-\tfrac14\,p_1(\bbP)/\Sigma\ \in H^2(\cB^*_l;\Q),\qquad\nu:=-\tfrac14\,p_1(\bbP)/[\mathrm{pt}]\ \in H^4(\cB^*_l;\Q)
+\]
+とおく。ここで $p_1(\bbP)\in H^4(\cB^*_l\times X;\Z)$ は主 $\SO(3)$ 束の第 1 Pontryagin 類（随伴する実階数 3 のベクトル束の $p_1$）、$/$ はスラント積（$\cB^*_l$ の有理ホモロジー類 $y$ について ${\langle c/\Sigma,y\rangle=\langle c,y\times\Sigma\rangle}$）、$[\mathrm{pt}]\in H_0(X;\Z)$ は点の類である。${\mu:H_2(X;\Z)\to H^2(\cB^*_l;\Q)}$ を $\mu$ 写像という。
+\end{defn}
+
+\begin{lem}[普遍束の局所自明性と制限]\label{D:lem:univ}
+\tP\ (a) $A\in\cA^*_l$ と定理~\ref{A:thm:slice} のスライス ${T=T_{A,\varepsilon}}$（$\Gamma_A=\{\pm1\}$）について、$\overline P:=P/\{\pm1\}=P\times_{\SU(2)}\SO(3)$ とおくと、$(B,p)\mapsto[B,p]$ は $\SO(3)$ 同変な同相写像 ${T\times\overline P\to\bbP|_{\pi(T)\times X}}$ を誘導する。とくに $\bbP$ は $\cB^*_l\times X$ 上の（位相的な）主 $\SO(3)$ 束である。
+
+(b) $\{[A]\}\times X$ への制限は $\overline P$ と同型で、$p_1(\bbP)|_{\{[A]\}\times X}=p_1(\ad P)=-4c_2(P)=-4k$。したがって $\mu$ の正規化 $-\frac14$ は「$\{[A]\}\times X$ 上で $-\frac14p_1$ が $c_2(P)$ になる」ように選んである。
+
+(c) 点 $x_0\in X$ と $p_0\in P_{x_0}$ を固定する。$\cB^*_l\times\{x_0\}$ への制限は、枠つき接続の空間 $\tilde\cB^*_l:=\cA^*_l/\cG^0_{l+1}$（ゲージ1 命題 2.9 の Sobolev 版。命題~\ref{A:prop:framed}）の主 $\SO(3)$ 束 ${\tilde\cB^*_l\to\cB^*_l}$ と同型である。したがって $\nu=-\frac14p_1(\tilde\cB^*_l\to\cB^*_l)$。
+\end{lem}
+\begin{proof}
+(a) $\SO(3)$ の作用が自由であること：$[A,p]\cdot h=[A,p]$ なら $(A,ph)=(u\cdot A,\Psi_u^{-1}(p))$ となる $u$ があり、$u\in\Gamma_A=\{\pm1\}$、$ph=p\cdot(\pm1)$ から $h=\pm1$。写像 $T\times P\to\bbP$ は $(B,p)$ と $(B,p\cdot(-1))=(B,p)\cdot(-1)$ を同じ点に写すので $T\times\overline P$ から誘導される。全射：$\pi(T)$ の点は $\pi(B)$（$B\in T$）と書け、$[u\cdot B,p']=[B,\Psi_u(p')]$。単射：$[B,p]=[B',p']$（$B,B'\in T$）なら $B'=u\cdot B$ となる $u$ があり、スライス定理（$T/\Gamma_A\to\cB_l$ が単射、$\Gamma_A=\{\pm1\}$ は $T$ に自明に作用）から $B'=B$、$u\in\Gamma_B=\{\pm1\}$、$p'=p\cdot(\pm1)$。連続性は作用の連続性、逆写像の連続性はスライス定理の同相性から出る。
+
+(b) (a) を $B=A$ に制限すると $\bbP|_{\{[A]\}\times X}\cong\overline P$。$\overline P$ に随伴する実階数 3 のベクトル束は $\ad P$（$\SO(3)=\Ad(\SU(2))$）で、ゲージ1 補題 2.11(b) により $p_1(\ad P)=-4c_2(E)$。
+
+(c) $A\mapsto[A,p_0]$ を考える。$u\in\cG^0_{l+1}$ なら $\varphi_u(p_0)=1$ なので $\Psi_u^{-1}(p_0)=p_0$、よって $[u\cdot A,p_0]=[(A,p_0)\cdot u]=[A,p_0]$ で、写像は ${\tilde\cB^*_l\to\bbP|_{\cB^*_l\times\{x_0\}}}$ を誘導する。一般の $u$ では $[u\cdot A,p_0]=[A,\Psi_u(p_0)]=[A,p_0\,\mathrm{ev}(u)]=[A,p_0]\cdot\mathrm{ev}(u)$（$\mathrm{ev}(u)=\varphi_u(p_0)$）なので、ゲージ1 命題 2.9(c) の $\SO(3)$ の作用 $[A]_0\cdot\mathrm{ev}(u)=[u\cdot A]_0$ と整合する。両辺とも $\cB^*_l$ 上の自由な $\SO(3)$ 作用をもつ空間で、ファイバーごとに全単射（ファイバーは $P_{x_0}/\{\pm1\}$ と $\SU(2)/\{\pm1\}$）なので、主束の同型である。
+\end{proof}
+
+\begin{rem}[形式での見方と文献]\label{D:rem:muform}
+滑らかな有限次元の族 ${f:Y\to\cB^*_l}$（$Y$ は閉多様体）では、引き戻した束 $(f\times\id)^*\bbP\to Y\times X$ に接続を入れて Pontryagin 形式を $\Sigma$ の上で積分すると $f^*\mu(\Sigma)$ の de Rham 代表が得られる（ファイバー積分）。DK は同じ正規化 $\mu(\Sigma)=-\frac14p_1(\bbP)/\Sigma$ を使い、$\mu(\Sigma)$ が整数係数の類に持ち上がることも示している（\tC：DK 第 5 章 §5.1\tQ）。ゲージ1 §2.5 で予告した「$\mu$ 写像は $\widetilde\cB^*\to\cB^*$ の特性類から作られる」は、補題~\ref{D:lem:univ}(c) の点の類 $\nu$ のことで、曲面の類 $\mu(\Sigma)$ は $X$ 方向にも広がった普遍束 $\bbP$ を使う。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Donaldson の多項式不変量}\label{D:ss:inv}
+%--------------------------------------------------
+\paragraph{次元の数え方。}$b_1=0$ とする。期待次元 $d(k)=8k-3(1+b_+)$ が偶数になるのは $b_+$ が奇数のときで、そのとき $d:=d(k)/2$ とおく。$\cM_k$ を $d$ 個の「余次元 2 の部分集合」$V_{\Sigma_1},\dots,V_{\Sigma_d}$（$\mu(\Sigma_i)$ の双対）で切ると、期待される次元は $0$ で、点の符号つき個数が数えられる。そのためには次の三つが要る。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt,topsep=2pt,before=\raggedright]
+\item 可約接続が現れないこと。$b_+\ge1$ なら一般の計量で現れない（定理~\ref{B:thm:generic}）が、計量によらないことを示すには、計量の 1 径数族でも現れないことが要る。これは $b_+\ge2$ で成り立つ（命題~\ref{D:prop:pathred}）。$b_+$ は奇数なので、結局 $b_+\ge3$ を仮定する。
+\item 向き。$\cM^*_k$ の向きは行列式直線束の向きとホモロジーの向き（$b_1=0$ では $\cH^+$ の向き）の選択で決まる（定理~\ref{C:thm:orient}、命題~\ref{C:prop:detorient}。一般の $X$ でも向きづけ可能であることは\tC：Donaldson 1987）。
+\item 切った空間がコンパクトであること。Uhlenbeck のコンパクト化の層 $\cM_{k-l}\times\Sym^lX$ は次元 $d(k)-4l$（命題~\ref{B:prop:strata}）で、$V_\Sigma$ がこれらの層まで延びて同じ余次元で切るなら、切った後の次元は $-4l<0$ になり、極限の点は現れないはずである。これを正確にするのが $V_\Sigma$ の構成の要点である（下の (V1)〜(V3)）。
+\end{enumerate}
+
+\paragraph{$V_\Sigma$ の構成（要点\tC）。}$\Sigma\subset X$ を向きづけられた閉曲面、$\nu(\Sigma)$ をその管状近傍とする。
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt,topsep=2pt,before=\raggedright]
+\item[(V1)] 制限 ${r_\Sigma:\cM^*_k\to\cB^*_{\nu(\Sigma)}}$（$\nu(\Sigma)$ 上の接続の同値類）。既約な ASD 接続の開集合への制限は既約である（一意接続性\tC）。
+\item[(V2)] $\cB^*_{\nu(\Sigma)}$ の上に、$\Sigma$ のスピン構造で作った Dirac 作用素（$\dbar$ 作用素）を $A|_\Sigma$ でねじった族の行列式直線束 $\cL_\Sigma$ がある（§\ref{C:sec5} の行列式直線束の構成、定義~\ref{C:def:det}）。族の指数定理により $c_1(\cL_\Sigma)$ は $\mu(\Sigma)$ の制限と一致する（符号の規約を含めて\tC：DK 第 5 章 §5.2\tQ）。
+\item[(V3)] 一般の切断 $s_\Sigma$ の零点集合 $Z_\Sigma$ をとり、$V_\Sigma:=r_\Sigma^{-1}(Z_\Sigma)$ とおく。$\Sigma_1,\dots,\Sigma_d$ を一般の位置（横断的で三重点がない）にとり、切断を一般にとれば、$V_{\Sigma_i}$ は $\cM^*_k$ に横断的な余次元 2 の部分多様体で、$\cM_k\cap V_{\Sigma_1}\cap\dots\cap V_{\Sigma_d}$ は有限集合になる。$k$ が十分大きい（\emph{安定範囲}。条件の正確な形は DK §9.2\tQ）なら、この集合の点列が Uhlenbeck のコンパクト化の下の層に逃げないことが、(iii) の次元の数え方を精密にして示される（\tC：DK 第 9 章 §9.2\tQ、Donaldson 1990）。
+\end{itemize}
+
+\begin{defn}[Donaldson の多項式不変量]\label{D:def:invariant}
+$X$ を単連結（より一般に $b_1=0$）な向きづけられた閉 4 次元多様体で $b_+\ge3$ は奇数とし、ホモロジーの向きを固定する。$k$ を安定範囲にとり、$d:=d(k)/2$ とおく。一般の計量と、(V1)〜(V3) の一般の選択について
+\[
+q_{k,X}(\Sigma_1,\dots,\Sigma_d):=\#\bigl(\cM_k\cap V_{\Sigma_1}\cap\cdots\cap V_{\Sigma_d}\bigr)\in\Z
+\]
+（各点を $\cM^*_k$ の向きと $V_{\Sigma_i}$ の法束の複素構造の向きで決まる符号 $\pm1$ で数える）とおく。これを $H_2(X;\Z)$ に多重線形に延ばした対称な多重線形形式、または $q_{k,X}(\Sigma):=q_{k,X}(\Sigma,\dots,\Sigma)$ で決まる $H_2(X;\Z)$ 上の $d$ 次の多項式を、\emph{Donaldson の多項式不変量}という。
+\end{defn}
+
+$\overline{\cM}_k$ が基本類をもつ閉多様体であるかのように書けば
+\[
+q_{k,X}(\Sigma_1,\dots,\Sigma_d)=\langle\mu(\Sigma_1)\smile\cdots\smile\mu(\Sigma_d),[\cM_k]\rangle
+\]
+である。(V1)〜(V3) は、この形式的な式を、コンパクトでない $\cM_k$ の上で意味のある数にするための手続きである。
+
+\begin{thm}[well-definedness]\label{D:thm:wd}
+\tC（ただし (c) の可約接続の部分は命題~\ref{D:prop:pathred} で\tP）定義~\ref{D:def:invariant} の状況で次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,before=\raggedright]
+\item $q_{k,X}(\Sigma_1,\dots,\Sigma_d)$ は有限の整数で、$\Sigma_i$ のホモロジー類だけによる。対称で多重線形である。
+\item 計量、切断、代表の曲面の選び方によらない。
+\item （その証明の可約接続の部分）$b_+\ge2$ なら、二つの一般の計量を結ぶ一般の道 $g_t$（$t\in[0,1]$）に沿って、$c_2=k>0$ の可約な $g_t$-ASD 接続は現れない。
+\item 向きを保つ微分同相 ${f:X'\to X}$ について $q_{k,X'}(\Sigma'_1,\dots)=\pm q_{k,X}(f_*\Sigma'_1,\dots)$。符号は $f$ がホモロジーの向きを保つとき $+$。したがって、ホモロジーの向きの選択による符号を除いて、$q_{k,X}$ は向きづけられた滑らかな多様体の不変量である。
+\end{enumerate}
+\end{thm}
+\begin{proof}[証明の要点]
+(b) が中心である。計量 $g_0$、$g_1$ を一般の道 $g_t$ で結び、径数つきモジュライ空間 $\widehat\cM_k:=\bigcup_t\cM_k(g_t)\times\{t\}$ を考える。径数つきの Sard--Smale の定理（\tC）により、道が一般なら $\widehat\cM^*_k$ は次元 $d(k)+1$ の境界つき多様体で、境界は $\cM_k(g_0)\sqcup\cM_k(g_1)$ である。$V_{\Sigma_i}$ で切ると 1 次元の向きづけられた多様体 $\widehat Z$ が得られる。(c) により $\widehat Z$ は可約点に近づかず、安定範囲では次元の数え方（(iii)）により下の層に逃げない（\tC：DK 第 9 章）ので、$\widehat Z$ はコンパクトである。向きは道に沿って連続に選べる（行列式直線束が径数つきの族でも自明であること、\tC）。コンパクトな向きづけられた 1 次元の境界つき多様体の境界の点の符号つき個数は $0$ なので（成分は円か閉区間）、$g_0$ と $g_1$ での個数は等しい。曲面と切断を取り替える場合も、$V_\Sigma$ のコボルディズムで同様に示す。(a) の多重線形性は、$\Sigma+\Sigma'$ を $\Sigma$ と $\Sigma'$ の非交和で代表できることから。(d) は構成の自然性から（$f$ は計量、束、モジュライ空間、$V_\Sigma$ をすべて移す。向きは定理~\ref{C:thm:orient} の構成がホモロジーの向きの選択だけによることから）。詳しくは DK 第 9 章（\tQ）、Donaldson 1990。
+\end{proof}
+
+計量の道が可約接続を避けることを証明する。まず点ごとの線形代数と変分の公式を用意する。$\Lambda^2$ の元 $\omega$ を、計量 $g$ で ${\hat\omega:T_xX\to T_xX}$、$g(\hat\omega u,v)=\omega(u,v)$ という歪対称な自己準同型とみる。正の向きの正規直交基底では $\hat\omega$ の行列は $-(\omega(e_i,e_j))_{ij}$ で、内積は $\langle\alpha,\beta\rangle=-\frac12\tr(\hat\alpha\hat\beta)$ である。
+
+\begin{lem}[計量の変分と $\Lambda^\pm$]\label{D:lem:conf}
+\tP\ 一点 $x$ で考える。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,before=\raggedright]
+\item $\kappa\in\Lambda^+_x$、$\eta\in\Lambda^-_x$ なら $\hat\kappa\hat\eta=\hat\eta\hat\kappa$、$\hat\kappa^2=-\frac12|\kappa|^2I$、$\hat\eta^2=-\frac12|\eta|^2I$。とくに $M:=\hat\kappa\hat\eta$ は対称である。
+\item 対称な ${M:T_xX\to T_xX}$ について、計量の族 $g_s:=g(e^{sM}\cdot,e^{sM}\cdot)$（$\dot g=2g(M\cdot,\cdot)$）の Hodge 星を $\star_s$ とし $\dot\star:=\frac{\dd}{\dd s}\big|_{s=0}\star_s$ とおく。$\omega$ に $\mathfrak D_M\omega:=\omega(M\cdot,\cdot)+\omega(\cdot,M\cdot)$ を対応させると $\dot\star=\mathfrak D_M\star-\star\mathfrak D_M$ で、$\dot\star$ は $\Lambda^+$ と $\Lambda^-$ を入れ替える。
+\item $M=\hat\kappa\hat\eta$（(a)）なら $\langle\dot\star\kappa,\eta\rangle=-2|\kappa|^2|\eta|^2$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) ゲージ1 表 3 の基底 $\omega^\pm_m$ の行列を書き下すと、$\hat\omega^+_m$ と $\hat\omega^-_l$ は可換で
+\[
+\hat\omega^\pm_m\hat\omega^\pm_l+\hat\omega^\pm_l\hat\omega^\pm_m=-2\delta_{ml}I
+\]
+である（四元数の左からの積と右からの積の関係。6 個の $4\times4$ 行列の積の計算で、計算機でも確かめた）。$\kappa=\sum_ma_m\omega^+_m$ なら $\hat\kappa^2=-\sum_ma_m^2I=-\frac12|\kappa|^2I$（$|\omega^+_m|^2=2$）。$\Lambda^-$ も同じ。$M^{\mathsf T}=\hat\eta^{\mathsf T}\hat\kappa^{\mathsf T}=\hat\eta\hat\kappa=M$。
+
+(b) $\varphi_s:=e^{sM}$ は向きを保ち、$(T_xX,g_s)$ から $(T_xX,g)$ への等長写像なので、Hodge 星の自然性から $\star_s=\varphi_s^*\circ\star\circ(\varphi_s^*)^{-1}$。$\frac{\dd}{\dd s}\big|_0\varphi_s^*\omega=\mathfrak D_M\omega$ なので $\dot\star=\mathfrak D_M\star-\star\mathfrak D_M$。$\star_s^2=1$ を微分すると $\dot\star\star+\star\dot\star=0$ で、$\dot\star$ は $\star$ と反可換、したがって $\star$ の $\pm1$ 固有空間を入れ替える。
+
+(c) 行列では $\mathfrak D_M\omega$ は $\hat\omega\mapsto M\hat\omega+\hat\omega M$ に対応する（$M$ は対称）。$\kappa\in\Lambda^+$ なら
+\[
+\dot\star\kappa=\mathfrak D_M\kappa-\star\mathfrak D_M\kappa=2\pi^-(\mathfrak D_M\kappa)
+\]
+なので $\langle\dot\star\kappa,\eta\rangle=2\langle\mathfrak D_M\kappa,\eta\rangle$。(a) により
+\[
+M\hat\kappa+\hat\kappa M=\hat\kappa\hat\eta\hat\kappa+\hat\kappa^2\hat\eta=2\hat\kappa^2\hat\eta=-|\kappa|^2\hat\eta
+\]
+なので、$\langle\mathfrak D_M\kappa,\eta\rangle=-|\kappa|^2|\eta|^2$。（計算機の数値微分でも確かめた。）
+\end{proof}
+
+計量 $g$ の空間を $\cC$（$C^r$ 計量、$r$ は大きく固定）とする。$H^2(X;\R)$ の中の $Q_X$ について正定値な $b_+$ 次元部分空間の全体を $\Gr^+$ と書く（Grassmann 多様体の開集合で、次元 $b_+b_-$）。$g\mapsto\cH^+_g\in\Gr^+$ を\emph{周期写像}という。次の事実を引用する。
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt,topsep=2pt,before=\raggedright]
+\item[(P1)] 周期写像は滑らか（$C^\infty$）で、$\cH^\pm_g$ の元の調和代表は $g$ に滑らかに依存する（楕円型作用素の族の摂動論。\tC：DK 第 4 章 §4.3\tQ）。
+\item[(P2)] 一意接続性：連結な $X$ 上の調和形式が空でない開集合の上で $0$ なら、$X$ 全体で $0$（\tC：Aronszajn 1957）。
+\end{itemize}
+
+\begin{lem}[周期の変分]\label{D:lem:periodvar}
+\tP（(P1) を認めて）$e\in H^2(X;\R)$ とし、$g_0$ で $e\in\cH^-_{g_0}$（$e$ の調和代表 $\eta$ が ASD）とする。$\cH^\pm_0:=\cH^\pm_{g_0}$ とおく。$g$ が $g_0$ に近いとき $\cH^+_g$ はある線形写像 ${\mathsf A_g:\cH^+_0\to\cH^-_0}$ のグラフで、$\mathsf A_{g_0}=0$。$e\perp\cH^+_g$ は
+\[
+G_e(g)\in(\cH^+_0)^*,\qquad G_e(g)(\mathsf k):=Q_X(e,\mathsf A_g\mathsf k)
+\]
+が $0$ であることと同値である。$g_s$ を $g_0$ を通る滑らかな族、$\dot\star$ をその Hodge 星の微分とすると、$\mathsf k\in\cH^+_0$ の調和代表を $\kappa$ として
+\[
+\frac{\dd}{\dd s}\Big|_{s=0}G_e(g_s)(\mathsf k)=-\frac12\int_X\langle\dot\star\kappa,\eta\rangle\,\dd\mathrm{vol}_{g_0}.
+\]
+\end{lem}
+\begin{proof}
+$Q_X$ は $\cH^+_0$ で正定値、$\cH^-_0$ で負定値なので、$\cH^+_0$ に近い正定値な $b_+$ 次元部分空間は $\cH^-_0$ への射影の核と交わらず、$\cH^+_0$ 上のグラフになる。$e\in\cH^-_0$ は $\cH^+_0$ と直交するので、${Q_X(e,\mathsf k+\mathsf A_g\mathsf k)=Q_X(e,\mathsf A_g\mathsf k)}$ で、同値性が出る。
+
+(P1) により、$\mathsf k+\mathsf A_{g_s}\mathsf k$ の $g_s$ についての自己双対な調和代表 $\kappa(s)$ は $s$ に滑らかに依存し、$\kappa(0)=\kappa$。$\dd\kappa(s)=0$、$\star_s\kappa(s)=\kappa(s)$ を微分すると、$\dot\kappa:=\frac{\dd}{\dd s}|_0\kappa(s)$ は閉形式でそのコホモロジー類は $\dot{\mathsf A}\mathsf k$、かつ $(1-\star)\dot\kappa=\dot\star\kappa$。$\star\eta=-\eta$ と $\alpha\wedge\beta=\langle\alpha,\star\beta\rangle\,\dd\mathrm{vol}$ から
+\begin{align*}
+Q_X(e,\dot{\mathsf A}\mathsf k)&=\int\eta\wedge\dot\kappa=\int\langle\dot\kappa,\star\eta\rangle\,\dd\mathrm{vol}=-(\dot\kappa,\eta)_{L^2},\\
+(\dot\star\kappa,\eta)_{L^2}&=((1-\star)\dot\kappa,\eta)_{L^2}=(\dot\kappa,\eta)_{L^2}-(\dot\kappa,\star\eta)_{L^2}=2(\dot\kappa,\eta)_{L^2}
+\end{align*}
+（$\star$ は $\Lambda^2$ の上で対称）。二つを合わせて主張を得る。
+\end{proof}
+
+\begin{prop}[計量の道は可約接続を避ける]\label{D:prop:pathred}
+\tP（(P1)(P2) を認めて）$b_+\ge2$、$k>0$ とし、$g_0,g_1\in\cC$ は $c_2=k$ の可約な ASD 接続をもたないとする。$g_0$ と $g_1$ を結ぶ滑らかな道 ${\gamma:[0,1]\to\cC}$ を任意にとる。このとき有限個の滑らかな対称 2 テンソル場 $\dot g_1,\dots,\dot g_N$ と、$\beta\in C^\infty_c((0,1))$ と $\delta>0$ があって、ほとんどすべての $s\in\R^N$、$|s|<\delta$ について、端点を止めた道
+\[
+\Gamma_s(t):=\gamma(t)+\beta(t)\sum_{j=1}^Ns_j\dot g_j\qquad(t\in[0,1])
+\]
+のどの計量 $\Gamma_s(t)$ も、$c_2=k$ の可約な ASD 接続をもたない。とくに定理~\ref{D:thm:wd}(c) が成り立つ。
+\end{prop}
+\begin{proof}
+\emph{第 1 段：言い換え。}ゲージ1 命題 3.13・注意 3.14（命題~\ref{B:prop:reducible}）により、$g$ が $c_2=k$ の可約な ASD 接続をもつのは、$e\in H^2(X;\Z)$ で $e^2=-k$、$e\in\cH^-_g$（調和代表が ASD）となるものがあるときである（実係数の像だけが関係するので、$e$ を $H^2(X;\R)$ の格子 $\overline H$（${H^2(X;\Z)\to H^2(X;\R)}$ の像）の元とみる）。このとき $\cC_e:=\{g:e\in\cH^-_g\}$ とおくと、示すべきことは「$\Gamma_s$ が $e^2=-k$ のどの $e\in\overline H$ の $\cC_e$ とも交わらない」である。(P1) により $\cC_e$ は $\cC$ の閉集合である。
+
+\emph{第 2 段：関係する類は有限個。}$g\in\cC$ について
+\[
+\|v\|_g^2:=Q_X(v^+,v^+)-Q_X(v^-,v^-)\qquad(v=v^++v^-,\ v^\pm\in\cH^\pm_g)
+\]
+は $H^2(X;\R)$ のノルムで（調和代表の $L^2$ ノルムの 2 乗）、(P1) により $g$ に連続に依存する。$\gamma([0,1])$ はコンパクトなので、$\cC$ の中の $\gamma([0,1])$ の近傍 $\cN$ と定数 $c\ge1$ で、$g\in\cN$ なら $c^{-1}\|v\|_{g_0}\le\|v\|_g\le c\|v\|_{g_0}$ となるものがある。$g\in\cC_e\cap\cN$ なら $\|e\|_g^2=-Q_X(e,e)=k$ なので $\|e\|_{g_0}\le c\sqrt k$。この球の中の格子点は有限個なので、$\cC_e\cap\cN\ne\emptyset$ となる $e$（$e^2=-k$）は有限集合 $E$ に入る。以下、道はすべて $\cN$ の中にとる。
+
+\emph{第 3 段：一つの $e$ の横断性。}$e\in E$、$g'\in\cC_e$ とする。$\eta$ を $e$ の $g'$-調和代表（ASD、${e^2=-k\ne0}$ なので $\eta\ne0$）とし、$\cH^+_{g'}$ の基底 $\mathsf k_1,\dots,\mathsf k_{b_+}$ の調和代表を $\kappa_1,\dots,\kappa_{b_+}$ とする。補題~\ref{D:lem:periodvar}（$g_0$ を $g'$ として）の $G_e$ の微分 ${\dd G_e:\{\text{対称 2 テンソル}\}\to(\cH^+_{g'})^*}$ が全射であることを示す。全射でなければ、$0$ でない $\mathsf k\in\cH^+_{g'}$（調和代表 $\kappa\ne0$）で、すべての $\dot g$ について $\int\langle\dot\star\kappa,\eta\rangle\,\dd\mathrm{vol}=0$ となるものがある。補題~\ref{D:lem:conf} により各点で $M:=\hat\kappa\hat\eta$（$g'$ で作る）をとり、$\dot g:=2g'(M\cdot,\cdot)$ とすると、$\langle\dot\star\kappa,\eta\rangle=-2|\kappa|^2|\eta|^2$ が各点で成り立つ。$\dot\star$ は各点で $\dot g$ の値に線形に依存するので、積分 $\int\langle\dot\star\kappa,\eta\rangle$ は $\dot g$ について $C^0$ ノルムで連続である。したがって、$\dot g$ を（$\cC$ の接ベクトルになる）滑らかな対称 2 テンソル場で $C^0$ ノルムについて近似したものも積分を $0$ にするから、
+\[
+0=\int_X\langle\dot\star\kappa,\eta\rangle\,\dd\mathrm{vol}=-2\int_X|\kappa|^2|\eta|^2\,\dd\mathrm{vol}.
+\]
+したがって $X$ 上で $|\kappa||\eta|=0$。(P2) により $\eta$ はどの空でない開集合の上でも恒等的に $0$ ではないので、$\{\eta\ne0\}$ は空でない開集合で、その上で $\kappa=0$。再び (P2) により $\kappa=0$ となり矛盾。よって $\dd G_e$ は全射で、$\dot g$ の有限個 $\dot g^{(e,g')}_1,\dots,\dot g^{(e,g')}_{b_+}$ で $\dd G_e$ の像が $(\cH^+_{g'})^*$ 全体になるものがとれる。
+
+\emph{第 4 段：有限次元の族。}各 $e\in E$ について $T_e:=\{t:\gamma(t)\in\cC_e\}$ はコンパクトで、端点を含まない（$g_0$、$g_1$ の仮定）。$t'\in T_e$ ごとに第 3 段の $\dot g^{(e,\gamma(t'))}_j$ をとる。$G_e$ は $\gamma(t')$ の近くで滑らかなので（(P1)）、「$\dd G_e$ をこれらの方向に制限したものが全射」は $(t',\text{計量})$ の近くで保たれる。$T_e$ のコンパクト性から有限個の $t'$ で足り、すべての $e\in E$ についての $\dot g$ を集めて $\dot g_1,\dots,\dot g_N$ とする。$\bigcup_eT_e$ の開近傍 $O$（閉包が $(0,1)$ に含まれる）と、$O$ の上で $1$ となる $\beta\in C^\infty_c((0,1))$、$0\le\beta\le1$ をとる。コンパクト集合 $[0,1]\setminus O$ の $t$ では $\gamma(t)$ は閉集合 $\bigcup_{e\in E}\cC_e$ の外にあるので、コンパクト性により $\delta$ を小さくとれば、$t\notin O$、$|s|<\delta$ で $\Gamma_s(t)$ も $\bigcup_{e\in E}\cC_e$ に入らない。$\delta$ を小さくとって $\Gamma_s(t)\in\cN$（正定値性も）も保つ。第 2 段により、$\cN$ の計量は $e\notin E$ の $\cC_e$ には入らない。
+
+\emph{第 5 段：Sard の定理。}$e\in E$ について $Z_e:=\{(t,s):|s|<\delta,\ \Gamma_s(t)\in\cC_e\}$ とおく。第 4 段により $Z_e$ の点では $t\in O$、したがって $\beta(t)=1$ で、局所的に $Z_e$ は ${(t,s)\mapsto G_e(\Gamma_s(t))\in\R^{b_+}}$ の零点集合で、その $s$ 方向の微分は全射である（$\delta$ を小さくとり直せば、コンパクト性により $Z_e$ のすべての点でそうなる。$s_n\to0$ で全射でない点の列があれば、その集積点 $(t^*,0)$ は $\gamma(t^*)\in\cC_e$ をみたし、第 4 段に反する）。陰関数定理（基礎1 定理 1.15）により $Z_e$ は $\R\times\R^N$ の中の次元 $1+N-b_+$ の部分多様体である。$b_+\ge2$ なので $\dim Z_e\le N-1$。射影 ${p:Z_e\to\R^N}$、$(t,s)\mapsto s$ の像は測度 $0$ である：${Z_e\times\R^{N-\dim Z_e}\to\R^N}$、$(z,y)\mapsto p(z)$ は等次元の滑らかな写像で、すべての点が臨界点（微分の階数 $\le\dim Z_e<N$）なので、基礎1 定理 A.5 により像は測度 $0$。$E$ は有限集合なので、$\bigcup_{e\in E}p(Z_e)$ は測度 $0$ で、その外の $s$ について $\Gamma_s$ はどの $\cC_e$（$e^2=-k$）とも交わらない。
+\end{proof}
+
+\begin{rem}[$b_+=1$ と壁]\label{D:rem:wall}
+$b_+=1$ では $\cH^+_g$ は直線で、$e^2=-k$ の $e$ ごとに $\cC_e$（壁）は余次元 1 になる。壁の両側の計量は可約接続を通らずには結べず（問~\ref{pr:D_period}）、不変量は計量の属する部屋（chamber）に依存し、壁を越えるときの変化の公式（壁越え公式）が研究された（Kotschick、Kotschick--Morgan、Göttsche\tQ）。$b_+=1$ の代数曲面である Dolgachev 曲面がエキゾチックな $\CP^2\#9\CPb$ を与えることは、Donaldson がこの範囲で示した（\tC：Donaldson 1987 Irrationality\tQ）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{連結和での消滅と代数曲面での非消滅}\label{D:ss:vanish}
+%--------------------------------------------------
+\begin{thm}[消滅と非消滅]\label{D:thm:vanish}
+\tC\ (a)（連結和）$X=X_1\#X_2$ が定義~\ref{D:def:invariant} の仮定をみたし、$b_+(X_1)>0$、$b_+(X_2)>0$ なら、安定範囲のすべての $k$ について $q_{k,X}=0$。
+
+(b)（代数曲面）$X$ が単連結な複素射影曲面で $b_+\ge3$ なら、$k$ が十分大きいとき $q_{k,X}\ne0$。より詳しく、複素構造から決まるホモロジーの向きで、超平面の類 $H$ について $q_{k,X}(H,\dots,H)$ は正である。
+
+出典：Donaldson 1990、DK 第 9 章（(a)）・第 10 章（(b)）\tQ、Friedman--Morgan の本。
+\end{thm}
+
+\begin{proof}[要点]
+(a) 首を長くする。$X_1$ と $X_2$ を長さ $T$ の首 $[-T,T]\times S^3$ でつないだ計量 $g_T$ をとり、$T\to\infty$ とすると、$\cM_k(g_T)$ の点は、$X_1$、$X_2$ のそれぞれの ASD 接続の組（と泡）に近づく。$S^3$ は単連結なので、首の上の極限の平坦接続は自明で、逆に二つの ASD 接続 $A_1$、$A_2$ から、首の上で枠を合わせる\emph{貼り合わせの径数} $\SO(3)$（の安定化部分群による商）の分だけの族が作られる。次元は
+\[
+d_X(k_1+k_2)=d_{X_1}(k_1)+d_{X_2}(k_2)+3\qquad(b_1=0)
+\]
+と足し合わされ、$+3$ が貼り合わせの径数の次元である。$\Sigma_i$ を $X_1$ か $X_2$ の中にとり（多重線形性）、$d$ 個の $V_{\Sigma_i}$ で切ると、両側が既約なら $\SO(3)$ の径数が自由に動く 3 次元の族が残り、0 次元の切った空間には寄与できない（片側ごとの切った次元は $0$ 以上で、和が $-3$ にならなければならない）。片側の接続が自明（$k_i=0$）なら、安定化部分群 $\SU(2)$ による障害空間 $\cH^+(X_i)\otimes\su(2)$ が次元 $3b_+(X_i)\ge3$ をもち、やはり 0 次元の切った空間には現れない。ここで $b_+(X_i)>0$ が効く（$b_+(X_i)=0$ の側では可約接続を避けられない）。したがって $T$ が大きいと切った空間は空で、$q=0$。
+
+(b) Kähler 計量では、ASD 接続のモジュライ空間は、$c_1=0$、$c_2=k$ の階数 2 の安定な正則ベクトル束のモジュライ空間と同一視される（Kobayashi--Hitchin 対応、ゲージ1 定理 3.17 とその後の段落\tC）。$k$ が大きいと、これは空でなく、期待される複素次元 $d(k)/2=4k-3\chi(\cO_X)$（$\chi(\cO_X)=1+p_g=(1+b_+)/2$）をもち、一般の点で滑らかである（Donaldson、Zuo、Gieseker--Li、O'Grady\tQ）。行列式直線束による向きは、複素構造の向きと（ホモロジーの向きを複素構造から選べば）一致する。$\Sigma$ を $|H|$ の滑らかな曲線 $C$ にとると、$V_C$ は「$C$ への制限がある意味で不安定になる束」の複素超曲面（因子）として選べ、その類 $\mu(C)$ はコンパクト化の上で豊富な直線束の第 1 Chern 類と比べられる。複素部分多様体の横断的な交点はすべて $+1$ と数えられ、豊富な因子は正次元の射影多様体と必ず交わるので、$q_{k,X}(H,\dots,H)=\deg>0$。
+\end{proof}
+
+\begin{cor}[同相だが微分同相でない組]\label{D:cor:exotic}
+\tP（定理~\ref{D:thm:vanish}、定理~\ref{D:thm:wd}(d)、Freedman と Serre の定理\tC から）$X:=K3\#\CPb$ と $Y:=3\CP^2\#20\CPb$ は同相だが、微分同相でない。
+\end{cor}
+\begin{proof}
+\emph{同相であること。}どちらも単連結である（van Kampen の定理\tC により、単連結な多様体の連結和は単連結）。交叉形式は連結和で直交和になる（\tC）。$Q_{K3}$ は偶で $b_+=3$、$b_-=19$（指数定理1 例 4.7）なので、$Q_X=Q_{K3}\oplus\langle-1\rangle$ は奇・不定値で階数 23、符号数 $-17$。$Q_Y=\langle1\rangle^{3}\oplus\langle-1\rangle^{20}$ も奇・不定値で階数 23、符号数 $-17$。奇で不定値なユニモジュラー形式は階数と符号数で決まる（Serre\tC）ので $Q_X\cong Q_Y$。Freedman の分類（\tC）によれば、単連結な閉位相 4 次元多様体は交叉形式と Kirby--Siebenmann 不変量で決まり、滑らかな多様体では後者は $0$ なので、$X$ と $Y$ は同相。
+
+\emph{微分同相でないこと。}$X$ は $K3$ 曲面の 1 点での爆発（ブローアップ）で、単連結な複素射影曲面、$b_+=2p_g+1=3$。定理~\ref{D:thm:vanish}(b) により十分大きい $k$ で $q_{k,X}\ne0$。一方 $Y=(\CP^2\#10\CPb)\#(2\CP^2\#10\CPb)$ で、二つの因子の $b_+$ は $1$ と $2$。定理~\ref{D:thm:vanish}(a) によりすべての $k$ で $q_{k,Y}=0$。微分同相 ${f:Y\to X}$ があったとすると、符号数は向きを逆にすると符号が変わり $\sigma(X)=\sigma(Y)=-17\ne0$ なので $f$ は向きを保ち、定理~\ref{D:thm:wd}(d) により $q_{k,Y}=\pm q_{k,X}\circ f_*$。左辺は $0$、右辺は $0$ でないので矛盾。
+\end{proof}
+
+\begin{rem}[$K3$ と $3\CP^2\#19\CPb$]\label{D:rem:k3}
+$K3$ と $3\CP^2\#19\CPb$ は $b_\pm$ が同じだが、交叉形式の型（偶と奇）が違うので同相ではない。偶な形式 $Q_{K3}\cong3H\oplus2(-E_8)$（$H$ は双曲平面）について、Freedman の定理により $K3$ は位相的には $3(S^2\times S^2)$ と交叉形式 $2(-E_8)$ の位相多様体の連結和と同相だが、定理~\ref{D:thm:vanish} により $K3$ は $b_+>0$ の二つの滑らかな多様体の連結和にはならない（$q_{k,K3}\ne0$）。$K3\#\CPb$ のように 1 点で爆発すると形式が奇になり、$3\CP^2\#20\CPb$ と比べられる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{その後の発展}\label{D:ss:after}
+%--------------------------------------------------
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,before=\raggedright]
+\item \textbf{単純型と構造定理。}点の類 $\nu$ も使った不変量 $q_{k,X}(\Sigma^{d-2j}\nu^j)$ をまとめた母関数 $\mathbf D_X$ を考える。$\mathbf D_X(\nu^2\cdot z)=4\mathbf D_X(z)$ をみたすとき $X$ は\emph{単純型}という。Kronheimer--Mrowka は、単純型の $X$ について、有限個の類 $K_1,\dots,K_s\in H^2(X;\Z)$（基本類）と有理数 $a_i$ があって $\mathbf D_X=\exp(Q_X/2)\sum_ia_ie^{K_i}$ と書けることを示した（構造定理\tC：Kronheimer--Mrowka 1995）。「$b_1=0$、$b_+\ge3$ 奇数の単連結な $X$ はすべて単純型か」という問いが単純型予想である\tK。
+\item \textbf{Witten の予想。}1994 年に Witten は、物理の議論から、基本類 $K_i$ が Seiberg--Witten 方程式の解のある類（Seiberg--Witten 基本類）と一致し、係数 $a_i$ が Seiberg--Witten 不変量で決まると予想した（Witten の予想\tK。多くの場合に確かめられている）。Seiberg--Witten 不変量は、$\U(1)$ のゲージ群と Dirac 作用素を使い、モジュライ空間が初めからコンパクトなので、Donaldson 不変量よりはるかに扱いやすい。
+\item \textbf{応用。}Donaldson 不変量により、複素曲面の微分同相の分類（たとえば Dolgachev 曲面）、Thom 予想（$\CP^2$ の中の曲面の種数の下限）への道筋などが開かれた。Thom 予想そのものは Seiberg--Witten 理論で Kronheimer--Mrowka が証明した（第 3 巻）。
+\end{itemize}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{第 3 巻への予告}\label{D:ss:preview}
+%--------------------------------------------------
+第 3 巻では Seiberg--Witten 理論を扱う。この巻で作った枠組み（配置空間、スライス、変形複体、指数定理による次元、横断性、向き、コンパクト性）は、そのまま、より簡単な形で使われる。
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt,before=\raggedright]
+\item \textbf{方程式。}$X$ の $\Spinc$ 構造（スピノル束 $S^\pm$、行列式直線束 $L$）を選び、$L$ の $\U(1)$ 接続 $A$ と正のスピノル $\phi\in\Gamma(S^+)$ の組について、$D_A^+\phi=0$、$F_A^+=\sigma(\phi)$（$\phi\otimes\phi^*$ のトレース 0 の部分）を考える。ゲージ群は $\Map(X,\U(1))$ で、可約解は $\phi=0$ の解、すなわち $F_A^+=0$ の $\U(1)$ 接続である（この巻の可約接続の議論が $\U(1)$ 版として現れる）。
+\item \textbf{次元。}変形複体の指数は $\frac14\bigl(c_1(L)^2-(2\chi+3\sigma)\bigr)$（指数定理1 の予告と同じ計算。§\ref{B:sec3} と同様に指数定理1 の主定理から導く）。
+\item \textbf{コンパクト性。}Weitzenböck の公式と最大値原理から $|\phi|^2\le\max(0,-s)$（$s$ はスカラー曲率）が出て、モジュライ空間は初めからコンパクトである。曲率の自己双対部分も $F_A^+=\sigma(\phi)$ により各点で押さえられ、ゲージ群が可換なので泡は立たない。この巻の §\ref{C:sec6} とゲージ1 §7 の重い解析がほとんど要らなくなる。
+\item \textbf{不変量と応用。}$b_+\ge2$ なら Seiberg--Witten 不変量が計量によらず定まり（命題~\ref{D:prop:pathred} と同じ周期写像の議論で、可約解の壁は余次元 $b_+$）、Kähler 曲面では消えず、正のスカラー曲率をもつ計量があると消える。応用として、対角化定理の別証明、Thom 予想（Kronheimer--Mrowka）、シンプレクティック多様体の不変量（Taubes）、Furuta の $10/8$ 定理（注意~\ref{D:rem:bc}）を扱う予定である。
+\item \textbf{Witten の予想との関係。}Donaldson 不変量と Seiberg--Witten 不変量を結ぶ Witten の予想（§\ref{D:ss:after}）を述べ、単純型の場合の構造定理との対応を見る。第 4 巻の Floer 理論は、この巻の Chern--Simons 汎関数と円柱の上の ASD 方程式（ゲージ1 注意 7.10）を出発点とする。
+\end{itemize}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{D:sec7} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 負定値な格子では、$e^2=-1$ の元は互いに直交する（Cauchy--Schwarz と整数性）。その組の数 $m$ は階数 $n$ 以下で、$m=n$ なら $L\cong-I_n$（補題~\ref{D:lem:lattice}）。
+\item コンパクトな向きづけられた 5 次元多様体の境界の符号数は $0$。$\sigma=\frac13\int p_1$ と、$p_1$ の Chern--Weil 形式の閉性・接続によらないこと、Stokes の定理から（命題~\ref{D:prop:bordsig}）。
+\item 対角化定理：一般の計量の $\cM_1$ は 5 次元で、可約点（$e^2=-1$ の組、$m$ 個）は $\CP^2$ 上の錐、端は $X\times(0,\lambda_0)$。錐の近傍と端を切り取った $W$ は $\partial W=\pm X\sqcup\bigsqcup_{i=1}^m\pm\CP^2$ のコンパクトな向きづけられた多様体で、$0=\sigma(\partial W)$ から $n\le m$。格子の補題で $Q_X\cong-I_n$（定理~\ref{D:thm:diag}）。
+\item $\mu(\Sigma)=-\frac14p_1(\bbP)/\Sigma$。$b_1=0$、$b_+\ge3$ 奇数で $d(k)=2d$ のとき、$q_{k,X}(\Sigma_1,\dots,\Sigma_d)=\#(\cM_k\cap V_{\Sigma_1}\cap\dots\cap V_{\Sigma_d})$。可約接続の壁は余次元 $b_+$ なので、$b_+\ge2$ で計量の道が避けられる（命題~\ref{D:prop:pathred}）。
+\item 連結和（両側 $b_+>0$）で $q=0$、代数曲面で $q\ne0$。$K3\#\CPb$ と $3\CP^2\#20\CPb$ は同相だが微分同相でない（系~\ref{D:cor:exotic}）。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec7} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{符号数の比較は不等式しか与えない。}境界の $\CP^2$ の向き $\epsilon_i$ を決めなくても $n=|\sum\epsilon_i|\le m$ が出る。等号と対角化は格子の補題の仕事で、解析が与えるのは「$X$ の符号数 $-n$ を $m$ 個の $\pm1$ で打ち消さなければならない」という制約だけである。逆に格子の補題だけでは $m\le n$ しか出ない。
+\item \emph{$X$ が境界に現れるのは端の記述のおかげ。}Uhlenbeck のコンパクト化は「点列が収束する」ことしか言わない。$\overline{\cM}_1$ の境界 $\{\theta\}\times X$ の近くが首輪 $X\times[0,\lambda_0)$ になっていること（Taubes の構成と端の記述、(T2)）がなければ、切り取った $W$ の境界に $X$ が出ることは分からない。
+\item \emph{一般の計量が二重に使われる。}既約な部分が 5 次元の多様体であること（$H^2_A=0$）と、可約点で $H^2_A=0$（錐の形）の両方に一般性が要る。$b_+=0$ なので可約接続そのものは計量を変えても消えない（$\cH^+=0$ でどの類も ASD）。$b_+\ge1$ では逆に、一般の計量で可約接続が消える。
+\item \emph{$b_+$ の偶奇と不変量。}$b_1=0$ なら $d(k)=8k-3(1+b_+)$ は $b_+$ が奇数のときだけ偶数になる。$b_+=1$ は奇数だが、計量の道が壁（余次元 1）を横切るので不変量は部屋に依存する。そのため $b_+\ge3$ を仮定する。
+\item \emph{$\mu$ の正規化 $-\frac14$。}$p_1(\ad P)=-4c_2(P)$（ゲージ1 補題 2.11(b)）なので、$\{[A]\}\times X$ で $-\frac14p_1(\bbP)$ は $c_2=k$ になる。$\mu(\Sigma)$ は有理係数で定義したが、整数係数の類に持ち上がる（DK\tQ）。
+\item \emph{同相と微分同相。}$K3$ と $3\CP^2\#19\CPb$ はそもそも同相でない（偶と奇）。Donaldson 不変量で区別される同相な組の典型は、$K3\#\CPb$ と $3\CP^2\#20\CPb$ のように、交叉形式が奇で一致する組である。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec7} の問題}
+%--------------------------------------------------
+
+\begin{probl}{★基本}{D_lattice}
+(a) 格子 $-I_n$ について、$e^2=-1$ となる元をすべて求め、$m(-I_n)=n$ を確かめよ。
+(b) 偶な格子の元の $x^2$ がつねに偶数であることを使って、$m(-E_8)=0$ を示し、補題~\ref{D:lem:lattice} から $-E_8\not\cong-I_8$ を結論せよ。
+(c) $L=\langle-1\rangle\oplus(-E_8)$ は奇な負定値ユニモジュラー格子である。$m(L)=1$ を示し、$L\not\cong-I_9$ を結論せよ。偶・奇だけでは区別できないことに注意せよ。
+(d) $-I_n$ で $e^2=-2$ となる元の組 $\pm e$ の数が $n(n-1)$ であることを示せ（$X=n\CPb$ の $c_2=2$ の可約接続の数。定理~\ref{D:thm:diag} の証明の $k=1$ との違いを考えよ）。
+\hint{(b) $E_8$ の元 $v$ について $(-E_8)$ での $v^2=-|v|^2$ は偶数。(c) $e=(a,v)$ と書くと $e^2=-a^2-|v|^2$。}
+\end{probl}
+
+\begin{probl}{★標準}{D_signs}
+定理~\ref{D:thm:diag} の証明の記号を使う。
+(a) $\partial W\cong\epsilon_0X\sqcup\epsilon_1\CP^2\sqcup\dots\sqcup\epsilon_m\CP^2$ と結論 $m=n$ から、すべての $i$ で $\epsilon_i=\epsilon_0$ となることを示せ。
+(b) $X=n\CPb$（$n\ge1$）について $m$ を求め、可約点の数が $n$ であることを確かめよ。$\cM_1$ の可約点と $H^2(X;\Z)$ のどの元が対応するか述べよ。
+(c) 仮に、交叉形式が $-E_8$ の単連結な閉滑らかな 4 次元多様体 $X$ があったとして、証明のどの段で矛盾が生じるかを具体的に述べよ（$\partial W$ と $\sigma$ を書け）。
+(d) $X=S^4$（$n=0$）のとき、$W$ と $\partial W$ を、ゲージ1 例 7.23 の $\overline{\cM}_1\cong\overline B{}^5$ を使って記述し、命題~\ref{D:prop:bordsig} と整合することを確かめよ。
+\hint{(a) $0=-\epsilon_0n+\sum_{i=1}^n\epsilon_i$ で、和の各項は $\pm1$。}
+\end{probl}
+
+\begin{probl}{標準}{D_sig}
+(a) $M=M_1\sqcup M_2$ について $\sigma(M)=\sigma(M_1)+\sigma(M_2)$、また $\sigma(-M)=-\sigma(M)$ を、交叉形式の定義から示せ。
+(b) $W=M\times[0,1]$（$M$ は向きづけられた閉 4 次元多様体）の境界は、誘導向きで $(-M)\sqcup M$（または $M\sqcup(-M)$）であることを基礎1 §4.7 の規約で確かめ、命題~\ref{D:prop:bordsig} と整合することを確かめよ。
+(c) $\CP^2$ と $K3$ は、どちらもコンパクトな向きづけられた 5 次元多様体の境界にならないことを示せ。$S^4$ と $S^2\times S^2$ はどうか。
+(d) 命題~\ref{D:prop:bordsig} の証明で、$\nabla^W$ を Levi-Civita 接続ではなく任意の接続にとってよいのはなぜか。また $TW|_{\partial W}$ の接続 $\nabla'$ の曲率が $F^{\partial W}\oplus0$ になることを確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{D_dims}
+$b_1=0$ とし、$d(k)=8k-3(1+b_+)$ とする（$d(k)$ が偶数 $\iff$ $b_+$ が奇数、は問~\ref{pr:B_index}(b) を参照）。
+(a) $X=K3\#\CPb$ と $Y=3\CP^2\#20\CPb$ の交叉形式の階数・符号数・型（偶・奇）を求め、一致することを確かめよ。$Y=(\CP^2\#10\CPb)\#(2\CP^2\#10\CPb)$ の二つの因子の $b_+$ を求めよ。また $K3$ と $3\CP^2\#19\CPb$ は同相でないことを示せ。
+(b) $X=X_1\#X_2$ について $d_X(k_1+k_2)=d_{X_1}(k_1)+d_{X_2}(k_2)+3$ を示せ。定理~\ref{D:thm:vanish}(a) の要点で、$+3$ は何の次元と解釈されたか。
+(c) $X$ が $b_1=0$ の複素曲面なら $b_+=2p_g+1$（$p_g$ は幾何種数。\tC）である。$\chi(\cO_X)=1+p_g$ を使って $d(k)/2=4k-3\chi(\cO_X)$ を示し、$K3$（$p_g=1$）では不変量の次数が $d=4k-6$ になることを確かめよ。
+(d) 層 $\cM_{k-l}\times\Sym^lX$ の次元 $d(k)-4l$（命題~\ref{B:prop:strata}）を使い、$d$ 個の $V_{\Sigma_i}$ がこの層を余次元 $2$ ずつ切るとすると、切った次元が $-4l$ になることを確かめよ。
+\end{probl}
+
+\begin{probl}{発展}{D_period}
+(a) 命題~\ref{D:prop:pathred} の証明の第 2 段のノルム $\|v\|_g$ について、$\|v\|_g^2$ が $v$ の調和代表の $L^2$ ノルムの 2 乗に等しいことを示せ。$e\in\cH^-_g$、$e^2=-k$ なら $\|e\|_g^2=k$ であることを確かめよ。
+(b) $\Gr^+$ の次元が $b_+b_-$ であること、$e^2<0$ の $e$ について $\{W\in\Gr^+:W\perp e\}$ が次元 $b_+(b_--1)$ の部分多様体（余次元 $b_+$）であることを示せ。
+(c) $b_+=1$ の例 $X=\CP^2\#\CPb$（$H^2(X;\Z)=\Z h\oplus\Z f$、$h^2=1$、$f^2=-1$、$h\cdot f=0$）を考える。$|t|<1$ について $\omega_t:=(h+tf)/\sqrt{1-t^2}$ は $\omega_t^2=1$ をみたす。周期点が $\R\omega_t$ である計量（存在は認めてよい）では、$e=f$（$k=1$）について $Q_X(e,\omega_t)$ の符号が $t=0$ で変わることを確かめ、$t<0$ と $t>0$ の計量を結ぶどんな道も、$c_2=1$ の可約な ASD 接続をもつ計量を通ることを示せ。
+\hint{(c) $\cH^+_g=\R\omega$ なら、$e\in\cH^-_g$ は $Q_X(e,\omega)=0$ と同値。道に沿って $\cH^+_g$ は連続に動き、$\omega$ を $\omega^2=1$ かつ $h$ との交叉が正となるように選べば連続。}
+\end{probl}

@@ -1,0 +1,830 @@
+%==================================================
+% ゲージ理論 第2巻　担当 C：§5 向きづけ、§6 Taubes の構成と端
+%==================================================
+% この担当で加えるマクロ（統合で pre_gauge02.tex へ集約）
+\providecommand{\nrm}[1]{\lVert #1\rVert}% ノルム
+\providecommand{\Fr}{\mathrm{Fr}}% 向きづけられた正規直交枠の束
+\providecommand{\cL}{\mathcal L}% 行列式直線束
+\providecommand{\Ad}{\operatorname{Ad}}
+\providecommand{\Ind}{\operatorname{Ind}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{向きづけ}\label{C:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item モジュライ空間 $\cM^*_k$ の向きは、Fredholm 作用素 $D_A=\dd_A^*\oplus\dd_A^+$ の族の\emph{行列式直線束} $\det D\to\cB^*_l$ の向きとして与える。正則な点では $\Coker D_A=0$ で、$\det D_A=\Lambda^{\mathrm{top}}\Ker D_A=\Lambda^{\mathrm{top}}T_{[A]}\cM_k$ である（命題~\ref{C:prop:detorient}）。
+\item 核と余核の次元は跳ぶが、$\det T=\det\Ker T\otimes(\det\Coker T)^*$ は連続な直線束になる。これを「安定化」（余核を有限次元の空間で埋める）で示す（命題~\ref{C:prop:detbundle}）。並べ方の規約を正しく選ばないと、遷移に次元の跳びによる符号が入る。
+\item $\cA_l$ は可縮なので $\det D\to\cA_l$ には向きがある。問題はゲージ群がその向きを保つかで、これは連続な準同型 ${\varepsilon:\cG_{l+1}\to\{\pm1\}}$ で測られる。
+\item $X$ が単連結なら $\varepsilon\equiv1$（定理~\ref{C:thm:orient}）。証明は $\SU(2)\subset\SU(3)$ で安定化する：$\SU(3)$ のゲージ群は連結で、増えた部分 $E$ は複素線形なので標準的な向きをもつ。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}基礎4 からは、Fredholm 作用素と指数（定義 5.1。余核は商空間 $H_2/\Ran T$）、値域が閉であること（補題 5.2）、指数の安定性（定理 5.8(a)(b)）、楕円型作用素の Fredholm 性と $\Coker P\cong\Ker P^*$（定理 5.13）を使う。ゲージ1 からは、ゲージ作用の性質（補題 2.5(b)(d)）、安定化部分群とホロノミー（命題 2.7）、自由な作用（命題 2.9）、Sobolev 空間の埋め込み・Rellich（命題 5.3）と乗法（系 5.4）を使う。指数定理1 からは、係数のない $\dd^*+\dd^+$ の核と余核の記述と、実階数 $r$ の束でねじった指数の式（命題 7.14 とその証明）を使う。
+
+\paragraph{§\ref{A:sec2}〜§\ref{B:sec4} から使うこと。}$\cG_{l+1}$ が $\cA_l$ に滑らかに作用する Hilbert Lie 群であること（命題~\ref{A:prop:hilbertlie}）、スライス定理（定理~\ref{A:thm:slice}）、変形複体の楕円性と、$D_A$ の核と余核がそれぞれ $H^1_A$ と $H^0_A\oplus H^2_A$ に同型であること（命題~\ref{A:prop:elliptic}）、Kuranishi の局所模型（定理~\ref{A:thm:kuranishi}）、正則な点の定義（定義~\ref{A:def:regular}）、次元公式（定理~\ref{B:thm:index}）。
+
+\paragraph{記号。}この節の Hilbert 空間はすべて実である。$B(H_1,H_2)$ は有界作用素の空間で作用素ノルムを入れる。位相空間 $Y$ の上の\emph{連続な族} ${T:Y\to B(H_1,H_2)}$ は作用素ノルムで連続な写像のことで、各 $T_y$ が Fredholm のとき Fredholm 作用素の連続な族という。直線は 1 次元の実ベクトル空間のことで、直線 $L$ の双対を $L^*$、$\ell\in L\setminus0$ について $\ell^*\in L^*$ を $\ell^*(\ell)=1$ で定める。直線どうしのテンソル積は順序を入れ替えても符号をつけずに同一視し（$a\otimes b\leftrightarrow b\otimes a$）、$L\otimes L^*=\R$ とする。直線 $L$ の向きは $L\setminus0$ の連結成分の一方のことである。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{有限次元の行列式直線}\label{C:ss:detfin}
+%--------------------------------------------------
+$n$ 次元の実ベクトル空間 $V$ について $\det V:=\Lambda^nV$（$\det0:=\R$）とおく。順序つきの基底 $v=(v_1,\dots,v_n)$ について $[v]:=v_1\wedge\cdots\wedge v_n\in\det V\setminus0$ と書く。別の基底 $v'=vM$（$v'_j=\sum_iv_iM_{ij}$）について $[v']=\det(M)[v]$ なので、$V$ の向き（順序つきの基底の同値類）は直線 $\det V$ の向きと同じものである。部分空間の基底とその他のベクトルを並べたもの $(u,x)$ も同じ記号 $[u,x]$ で書く。
+
+\begin{lem}[短完全列]\label{C:lem:ses}
+\tP\ ${0\to U\xrightarrow{j}V\xrightarrow{\pi}Q\to0}$ を有限次元の空間の完全列とする。$U$ の基底 $u$、$Q$ の基底 $q$ と、その持ち上げ $\tilde q$（$\pi(\tilde q_i)=q_i$）について、$[j(u),\tilde q]\in\det V$ は持ち上げのとり方によらず、$[u]\otimes[q]\mapsto[j(u),\tilde q]$ は同型 ${\det U\otimes\det Q\cong\det V}$ を与える（「部分空間を先に並べる」同型）。$[\tilde q,j(u)]=(-1)^{\dim U\dim Q}[j(u),\tilde q]$ である。
+\end{lem}
+
+\begin{proof}
+持ち上げを $\tilde q_i+j(u'_i)$ に替えても、$j(u)$ と外積をとると $j(u'_i)$ の項は消える。基底を $u M$、$qM'$ に替えると両辺は $\det M\det M'$ 倍になる。最後の式は $\dim U\cdot\dim Q$ 回の互換である。
+\end{proof}
+
+\begin{lem}[4 項の完全列]\label{C:lem:four}
+\tP\ ${0\to N\xrightarrow{j}K\xrightarrow{p}W\xrightarrow{q}C\to0}$ を有限次元の空間の完全列とし、$I:=p(K)=\Ker q$ とおく。$N$ の基底 $n$、$I$ の基底 $i$、その $K$ への持ち上げ $\tilde k$（$p(\tilde k_a)=i_a$）、$C$ の基底 $c$ と $W$ への持ち上げ $\tilde w$（$q(\tilde w_b)=c_b$）について
+\begin{equation}\label{C:eq:Phi}
+\Phi\bigl([j(n),\tilde k]\otimes[\tilde w,i]^*\bigr):=[n]\otimes[c]^*
+\end{equation}
+とおくと、同型 ${\Phi:\det K\otimes(\det W)^*\to\det N\otimes(\det C)^*}$ が well-defined に決まる。$K$ では部分空間 $j(N)$ を先に、$W$ では商 $C$ の持ち上げを先に並べることに注意する。$\Phi$ は自然である：完全列の同型 $(\alpha_N,\alpha_K,\alpha_W,\alpha_C)$（各四角が可換）について $\Phi'\circ(\Lambda\alpha_K\otimes(\Lambda\alpha_W^{-1})^*)=(\Lambda\alpha_N\otimes(\Lambda\alpha_C^{-1})^*)\circ\Phi$。また $\dim K-\dim W=\dim N-\dim C$。
+\end{lem}
+
+\begin{proof}
+完全列 ${0\to N\to K\to I\to0}$ に補題~\ref{C:lem:ses} を使うと $[j(n),\tilde k]\leftrightarrow[n]\otimes[i]$ で $\det K\cong\det N\otimes\det I$。${0\to I\to W\to C\to0}$ では持ち上げを先にした $[\tilde w,i]\leftrightarrow[c]\otimes[i]$ で $\det W\cong\det C\otimes\det I$（補題~\ref{C:lem:ses} の同型に符号 $(-1)^{\dim I\dim C}$ を掛けたもので、やはり同型）。$\Phi$ はこの二つと $\det I\otimes(\det I)^*=\R$ の合成なので well-defined な同型である。自然性：$\alpha$ たちは基底・持ち上げを基底・持ち上げに写す。次元の式は $\dim K=\dim N+\dim I$、$\dim W=\dim C+\dim I$ から。
+\end{proof}
+
+とくに線形写像 ${T:V\to W}$ の完全列 ${0\to\Ker T\to V\xrightarrow{T}W\to\Coker T\to0}$ から
+\[
+\det V\otimes(\det W)^*\cong\det\Ker T\otimes(\det\Coker T)^*
+\]
+で、$\dim\Ker T-\dim\Coker T=\dim V-\dim W$ である。
+
+\begin{rem}[並べ方の規約]\label{C:rem:order}
+$W$ でも部分空間 $I$ を先に並べる規約にすると、$\Phi$ は $(-1)^{\dim I\dim C}$ 倍だけ変わる。これは一つの完全列については無害だが、次の §\ref{C:ss:detfam} で「安定化」を取り替えるとき、取り替えの遷移写像と $\Phi$ の間に $(-1)^{\dim C\cdot N'}$（$N'$ は加えた次元）の食い違いを生む。$\dim C=\dim\Coker T_y$ は $y$ について跳ぶので、この食い違いは連続な直線束を壊す。\eqref{C:eq:Phi} の規約ではこれが起きないこと（命題~\ref{C:prop:detbundle} の証明）と、もう一つの規約で実際に符号が出ることを、計算機でランダムな行列について確かめた。
+\end{rem}
+
+\begin{lem}[複素の向き]\label{C:lem:cxor}
+\tP\ (a) 複素 $m$ 次元の空間 $V$ の複素基底 $v$ について、実の基底 $v_\R:=(v_1,iv_1,\dots,v_m,iv_m)$ の向きは $v$ によらない（\emph{複素の向き}）。
+(b) 補題~\ref{C:lem:four} の空間がすべて複素で写像が複素線形なら、$\Phi$ は（複素の向き）$\otimes$（複素の向き）$^*$ を同じ形の向きに写す。
+\end{lem}
+
+\begin{proof}
+(a) $v'=vM$（$M\in\GL(m,\C)$）なら $[v'_\R]=\det(M_\R)[v_\R]$ で、$M_\R$ は $M$ の実化。$M$ を複素の上三角行列 $UMU^{-1}$ に相似変形すると（実化は相似を保つ）、実化は対角に $2\times2$ のブロック $\begin{psmallmatrix}a&-b\\b&a\end{psmallmatrix}$（$a+ib$ は固有値）が並ぶ上三角のブロック行列なので、$\det M_\R=\prod(a^2+b^2)=|\det M|^2>0$。
+(b) 補題~\ref{C:lem:four} の基底をすべて複素基底の実化にとり、持ち上げも複素線形にとる（$i_a$ の持ち上げ $\tilde k_a$ について $ii_a$ の持ち上げを $i\tilde k_a$ にする）。複素基底の実化を並べたものは複素基底の実化なので、\eqref{C:eq:Phi} の両辺はどちらも複素の向きの元である。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{Fredholm 作用素の族の行列式直線束}\label{C:ss:detfam}
+%--------------------------------------------------
+$Y$ を位相空間、${T:Y\to B(H_1,H_2)}$ を Fredholm 作用素の連続な族とする。$\dim\Ker T_y$ と $\dim\Coker T_y$ は $y$ について跳ぶが、差 $\ind T_y$ は局所定数である（基礎4 定理 5.8(a)）。跳びを吸収するために、余核を有限次元の空間で埋める。
+
+\begin{defn}[安定化]\label{C:def:stab}
+開集合 $U\subset Y$ の上の $T$ の\emph{安定化}とは、整数 $N\ge0$ と連続な族 ${\iota:U\to B(\R^N,H_2)}$ の組で、すべての $y\in U$ で
+\[
+S_y:=T_y\oplus\iota_y:\ H_1\oplus\R^N\to H_2,\qquad (v,w)\mapsto T_yv+\iota_yw
+\]
+が全射となるものをいう。$K_\iota(y):=\Ker S_y$ とおく。
+\end{defn}
+
+\begin{lem}[核の束]\label{C:lem:kerbundle}
+\tP\ (a) 連続な族 $\iota$ について、$\{y:S_y\text{ は全射}\}$ は開集合である。
+(b) $\iota$ が $U$ の上の安定化なら、$K_\iota:=\bigsqcup_{y\in U}K_\iota(y)\subset U\times(H_1\oplus\R^N)$ は（部分空間の位相で）階数 $\ind T_y+N$ のベクトル束である。
+(c) 各 $y\in U$ で
+\begin{equation}\label{C:eq:fourterm}
+0\to\Ker T_y\xrightarrow{v\mapsto(v,0)}K_\iota(y)\xrightarrow{(v,w)\mapsto w}\R^N\xrightarrow{w\mapsto[\iota_yw]}\Coker T_y\to0
+\end{equation}
+は完全である。
+(d) 各 $y_0\in Y$ の近傍の上に安定化がある：$N:=\dim\Coker T_{y_0}$ とし、定数の $\iota$ を、$\iota(\R^N)$ が $\Ran T_{y_0}$ の補空間になるようにとればよい。
+\end{lem}
+
+\begin{proof}
+(a)(b) $S_{y_0}$ が全射とし、$K_0:=\Ker S_{y_0}$、$P_0$ を $H_1\oplus\R^N$ の $K_0$ への直交射影として
+\[
+L_y:\ H_1\oplus\R^N\to H_2\oplus K_0,\qquad L_y(z):=(S_yz,\ P_0z)
+\]
+とおく。$L_{y_0}$ は全単射である：$S_{y_0}z=0$、$P_0z=0$ なら $z\in K_0\cap K_0^\perp=0$。$(h,k)$ が与えられたら、$S_{y_0}$ は $K_0^\perp$ から $H_2$ への全単射なので $z'\in K_0^\perp$ で $S_{y_0}z'=h$ となるものをとり、$z:=z'+k$ とすればよい。有界な全単射なので逆も有界である（開写像定理）。$y\mapsto L_y$ は作用素ノルムで連続なので、$y_0$ の近傍 $U'$ で $L_y$ は可逆で、$L_y^{-1}$ も $y$ に連続である（Neumann 級数）。すると $S_y(L_y^{-1}(h,0))=h$ から $S_y$ は全射で (a)。また $z\in\Ker S_y\iff L_yz\in0\oplus K_0$ なので、${U'\times K_0\to K_\iota|_{U'}}$、$(y,k)\mapsto(y,L_y^{-1}(0,k))$ は連続な全単射で各ファイバーで線形同型、逆 $(y,z)\mapsto(y,P_0z)$ も連続である。これが局所自明化で、(b) が出る。階数：${S_y=(T_y\oplus0)+(0\oplus\iota_y)}$ で、$T_y\oplus0$ の核は $\Ker T_y\oplus\R^N$、余核は $\Coker T_y$ なので指数は $\ind T_y+N$。有限階数の（コンパクトな）作用素を加えても指数は変わらず（基礎4 定理 5.8(b)）、$S_y$ は全射なので $\dim\Ker S_y=\ind T_y+N$。
+
+(c) $(v,0)\in K_\iota$ は $T_yv=0$ と同値。$(v,w)\in K_\iota$ なら $\iota_yw=-T_yv\in\Ran T_y$ で $[\iota_yw]=0$。逆に $[\iota_yw]=0$ なら $\iota_yw=-T_yv$ となる $v$ があり $(v,w)\in K_\iota$。最後の写像の全射性は $S_y$ の全射性そのもの。
+
+(d) $\Ran T_{y_0}$ は閉で余次元 $N$（基礎4 補題 5.2）なので補空間がとれ、$S_{y_0}$ は全射。(a) により近傍の上で全射である。
+\end{proof}
+
+\begin{defn}[行列式直線]\label{C:def:det}
+Fredholm 作用素 $T$ について
+\[
+\det T:=\det\Ker T\otimes(\det\Coker T)^*
+\]
+とおく。族 $T$ について $\det T:=\bigsqcup_{y\in Y}\det T_y$ とし、$U$ の上の安定化 $\iota$ について
+\[
+\Phi_\iota:\ \det K_\iota\otimes(\det\R^N)^*\longrightarrow\det T|_U
+\]
+を、各点で完全列 \eqref{C:eq:fourterm} に補題~\ref{C:lem:four} の $\Phi$ を使ったものとする。左辺はベクトル束 $K_\iota$（補題~\ref{C:lem:kerbundle}(b)）から作った $U$ の上の直線束である。
+\end{defn}
+
+\begin{prop}[行列式直線束]\label{C:prop:detbundle}
+\tP\ $\iota$、$\iota'$ をそれぞれ $U$、$U'$ の上の安定化とすると、$U\cap U'$ の上で $\Phi_{\iota'}^{-1}\circ\Phi_\iota$ は直線束の連続な同型である。したがって $\det T$ には、すべての $\Phi_\iota$ が直線束の同型（局所自明化）となるような直線束の構造がただ一つある。これを $T$ の\emph{行列式直線束}という。
+\end{prop}
+
+\begin{proof}
+\emph{第 1 段：入れ子の場合。}$\iota'':=\iota\oplus\iota'$（$\R^N\oplus\R^{N'}\ni(w,w')\mapsto\iota w+\iota'w'$）は $U\cap U'$ の上の安定化である（$\Ran S''_y\supset\Ran S_y$）。${e:K_\iota\to K_{\iota''}}$、$(v,w)\mapsto(v,w,0)$ は単射で、$K_{\iota''}\to\R^{N'}$、$(v,w,w')\mapsto w'$ は全射、核は $e(K_\iota)$ である（全射性：$S_y$ が全射なので $T_yv+\iota_yw=-\iota'_yw'$ が解ける）。持ち上げを連続にとるため、$R_y:=S_y^*(S_yS_y^*)^{-1}$ とおく（$S_y$ が全射なので $S_y^*$ は単射で値域が閉、$S_yS_y^*$ は可逆。$R_y$ は $y$ に連続な $S_y$ の右逆）。$\R^{N'}$ の標準基底 $e'$ について
+\[
+x_j(y):=\bigl(-R_y\iota'_ye'_j,\ e'_j\bigr)\in K_{\iota''}(y)
+\]
+は $y$ に連続で、$K_{\iota''}\to\R^{N'}$ による像は $e'_j$。そこで、$\R^N$ の基底 $b$ について
+\[
+\tau\bigl([k]\otimes[b]^*\bigr):=[e(k),x]\otimes[(b,0),(0,e')]^*
+\]
+とおくと（右辺は $b$ を替えると左辺と同じだけ変わるので well-defined）、$\tau$ は直線束の連続な同型 $\det K_\iota\otimes(\det\R^N)^*\to\det K_{\iota''}\otimes(\det\R^{N+N'})^*$ である。$\Phi_{\iota''}\circ\tau=\Phi_\iota$ を示す。各点で、補題~\ref{C:lem:four} の記号を $\iota$ について $n,i,\tilde k,c,\tilde w$ とし、$[k]=[j(n),\tilde k]$、$[b]=[\tilde w,i]$ にとる。$\iota''$ の $I''=p''(K_{\iota''})$ は $(i,0)$ と $p''(x_j)=(w_j,e'_j)$（$w_j:=$ $-R_y\iota'_ye'_j$ の $\R^N$ 成分）を基底にもち（次元は $\dim I+N'$）、その持ち上げとして $(e(\tilde k),x)$ がとれる。$\Coker$ の持ち上げは $(\tilde w,0)$ のままでよい。よって $\Phi_{\iota''}$ の定義 \eqref{C:eq:Phi} の形は
+\[
+[j''(n),e(\tilde k),x]\otimes[(\tilde w,0),(i,0),p''(x)]^*\ \longmapsto\ [n]\otimes[c]^*
+\]
+である。一方 $\tau([k]\otimes[b]^*)=[j''(n),e(\tilde k),x]\otimes[(\tilde w,0),(i,0),(0,e')]^*$ で、$p''(x_j)-(0,e'_j)=(w_j,0)$ は $\R^N\oplus0=\operatorname{span}\{(\tilde w,0),(i,0)\}$ に入るので、二つの $\det\R^{N+N'}$ の元は等しい。よって $\Phi_{\iota''}(\tau([k]\otimes[b]^*))=[n]\otimes[c]^*=\Phi_\iota([k]\otimes[b]^*)$。
+
+\emph{第 2 段：順序の入れ替え。}${\sigma:\R^N\oplus\R^{N'}\to\R^{N'}\oplus\R^N}$ を成分の入れ替えとすると $\iota'\oplus\iota=(\iota\oplus\iota')\circ\sigma^{-1}$ で、$(v,w,w')\mapsto(v,w',w)$ は $K_{\iota\oplus\iota'}\cong K_{\iota'\oplus\iota}$ の連続な同型である。これと $\sigma$ は完全列 \eqref{C:eq:fourterm} の同型で、$\Ker T_y$ と $\Coker T_y$ の上では恒等写像なので、補題~\ref{C:lem:four} の自然性から、誘導される連続な同型 $\sigma_*$ について $\Phi_{\iota'\oplus\iota}\circ\sigma_*=\Phi_{\iota\oplus\iota'}$。
+
+\emph{第 3 段。}第 1 段を $(\iota,\iota')$ と $(\iota',\iota)$ に使い、第 2 段と合わせると $\Phi_{\iota'}^{-1}\Phi_\iota=\tau'^{-1}\circ\sigma_*\circ\tau$ は連続である。局所自明化の族の遷移が連続なので、直線束の構造がただ一つ決まる（補題~\ref{C:lem:kerbundle}(d) により $Y$ は安定化の定義域で覆われる）。
+\end{proof}
+
+\begin{rem}\label{C:rem:surj}
+(1) $U$ の上で $T_y$ がすべて全射なら、$\iota=0$（$N=0$）が安定化で、$\det T|_U$ はベクトル束 $\Ker T$ の最高次外積 $\Lambda^{\mathrm{top}}\Ker T$ である。
+(2) 指数定理5 を読んだ読者へ：補題~\ref{C:lem:kerbundle} は指数定理5 の補題 2.4・定義 2.7（安定化）と同じ考え方で、そこの指数束 $\Ind T=[K_\iota]-[\R^N]$ の「行列式」が $\det T$ である。この巻ではそれを前提にせず、直線束に必要なことだけを示した。
+(3) 符号の規約まで込めて遷移を確かめたのは、向きの議論では「直線束として同型」では足りず、具体的な同一視 $\det T_y=\det\Ker T_y\otimes(\det\Coker T_y)^*$ が連続であることを使うからである（命題~\ref{C:prop:detorient}）。
+\end{rem}
+
+次の三つは、ゲージ群の作用と、束の直和・複素構造の扱いに使う。
+
+\begin{cor}[関手性]\label{C:cor:func}
+\tP\ $T$、$T'$ を $Y$ の上の Fredholm 作用素の連続な族（$T'_y$ は $H'_1$ から $H'_2$ への作用素）、${g_y:H_1\to H'_1}$、${h_y:H_2\to H'_2}$ を同型の連続な族で $h_yT_y=T'_yg_y$ をみたすものとする。$g_y$ は $\Ker T_y\cong\Ker T'_y$、$h_y$ は $\Coker T_y\cong\Coker T'_y$ を誘導するので、各点で同型 ${\det(g_y,h_y):\det T_y\to\det T'_y}$ が決まる。これは直線束の連続な同型である。
+\end{cor}
+
+\begin{proof}
+$\iota$ が $T$ の安定化なら $h\circ\iota$ は $T'$ の安定化で、${g_y\oplus1:K_\iota(y)\to K_{h\iota}(y)}$ はベクトル束の連続な同型である。$(g_y|_{\Ker},\,g_y\oplus1,\,1,\,\bar h_y)$ は完全列 \eqref{C:eq:fourterm} の同型なので、補題~\ref{C:lem:four} の自然性から、局所自明化 $\Phi_\iota$、$\Phi_{h\iota}$ で見ると $\det(g,h)$ は $\Lambda(g\oplus1)\otimes1$ になり、連続である。
+\end{proof}
+
+\begin{lem}[直和]\label{C:lem:detsum}
+\tP\ $T_1$、$T_2$ を $Y$ の上の Fredholm 作用素の連続な族とする。$\Ker T_a$、$\Coker T_a$ の基底 $n_a$、$c_a$ について各点で
+\[
+\psi\bigl([n_1]\otimes[c_1]^*\otimes[n_2]\otimes[c_2]^*\bigr):=(-1)^{\dim\Coker T_1\cdot\ind T_2}\,[n_1,n_2]\otimes[c_1,c_2]^*
+\]
+と定めた ${\psi:\det T_1\otimes\det T_2\to\det(T_1\oplus T_2)}$ は、直線束の連続な同型である。
+\end{lem}
+
+\begin{proof}
+$\iota_a$ を $T_a$ の安定化（$\R^{N_a}$）とすると $\iota:=\iota_1\oplus\iota_2$ は $T_1\oplus T_2$ の安定化で、$K_\iota=K_{\iota_1}\oplus K_{\iota_2}$。局所自明化で
+\[
+[k_1]\otimes[b_1]^*\otimes[k_2]\otimes[b_2]^*\ \longmapsto\ (-1)^{N_1\ind T_2}[k_1,k_2]\otimes[b_1,b_2]^*
+\]
+（並べるだけ）は連続であり（$N_1$ と $\ind T_2$ は局所定数）、これが $\psi$ に一致することを示せばよい。補題~\ref{C:lem:four} の記号で $[k_a]=[j(n_a),\tilde k_a]$、$[b_a]=[\tilde w_a,i_a]$ にとる。直和では $I=I_1\oplus I_2$ で、\eqref{C:eq:Phi} の形は $[n_1,n_2,\tilde k_1,\tilde k_2]\otimes[\tilde w_1,\tilde w_2,i_1,i_2]^*$ である。並べた $[n_1,\tilde k_1,n_2,\tilde k_2]$ から $\tilde k_1$ を $n_2$ の後ろへ移すと符号 $(-1)^{\dim I_1\dim\Ker T_2}$、$[\tilde w_1,i_1,\tilde w_2,i_2]$ から $i_1$ を $\tilde w_2$ の後ろへ移すと $(-1)^{\dim I_1\dim\Coker T_2}$。積は $(-1)^{\dim I_1\ind T_2}$ で、$\dim I_1=N_1-\dim\Coker T_1$ なので、上の写像は $\Phi$ を通すと $(-1)^{N_1\ind T_2}(-1)^{(N_1-\dim\Coker T_1)\ind T_2}=(-1)^{\dim\Coker T_1\cdot\ind T_2}$ 倍の並べた写像、すなわち $\psi$ である。
+\end{proof}
+
+符号 $(-1)^{\dim\Coker T_1\cdot\ind T_2}$ がないと、$\dim\Coker T_1$ の跳びで不連続になる（計算機で確かめた）。$\ind T_2$ が偶数なら符号は消える。
+
+\begin{lem}[複素線形な族]\label{C:lem:cxdet}
+\tP\ $H_1$、$H_2$ が複素 Hilbert 空間で、$T_y$ がすべて複素線形なら、$\Ker T_y$、$\Coker T_y$ の複素の向き（補題~\ref{C:lem:cxor}(a)）から決まる $\det T_y$ の向きは連続である。すなわち $\det T$ は標準的な向きをもつ。複素線形な同型 $g$、$h$ による $\det(g,h)$（系~\ref{C:cor:func}）はこの向きを保つ。
+\end{lem}
+
+\begin{proof}
+補題~\ref{C:lem:kerbundle}(d) の $\iota$ を、複素線形な $\C^N\to H_2$ で値域が $\Ran T_{y_0}$ の複素の補空間になるものにとる。$K_\iota$ は複素ベクトル束で、連続な複素の局所枠の実化が $\det K_\iota\otimes(\det\C^N)^*$ の連続な向きを与える。完全列 \eqref{C:eq:fourterm} は複素線形なので、補題~\ref{C:lem:cxor}(b) により $\Phi_\iota$ はこの向きを $\det T_y$ の複素の向きに写す。最後の主張は、$g$、$h$ が複素基底を複素基底に写すことから。
+\end{proof}
+
+問~\ref{pr:C_detline} で、実数の掛け算の族 $T_t=t$（$t\in\R$）では、$t\ne0$ での可逆性から決まる「標準的な」元が $t=0$ をまたいで向きを反転すること、複素数の掛け算ではそれが起きないことを確かめる。§\ref{C:ss:orient} の議論はこの違いに基づいている。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{ゲージ群の作用と $\cB^*$ への降下}\label{C:ss:descent}
+%--------------------------------------------------
+以下、$X$ を向きづけられた連結な閉 4 次元 Riemann 多様体、$P\to X$ を $c_2(P)=k$ の主 $\SU(2)$ 束とし、規約どおり $l\ge2$ を固定して $\cA_l$、$\cG_{l+1}$、$\cB_l$、$\cB^*_l$ を使う。$A\in\cA_l$ について
+\[
+D_A:=\dd_A^*\oplus\dd_A^+:\ L^2_l(\Lambda^1\otimes\ad P)\to L^2_{l-1}\bigl((\Lambda^0\oplus\Lambda^+)\otimes\ad P\bigr)
+\]
+とおく。$u\in\cG_{l+1}$ について $c_u(\varphi):=u^{-1}\varphi u$（$\ad P$ 値の形式への作用）と書く。
+
+\begin{lem}[$D_A$ の族]\label{C:lem:Dfam}
+\tP\ (a) $D_A$ は Fredholm で、指数は $d(k)$ である（定理~\ref{B:thm:index}。${d(k)=8k-3(1-b_1+b_+)}$）。
+(b) $\cA_l\ni A\mapsto D_A$ は作用素ノルムで連続（アフィン）である。
+(c) $u\in\cG_{l+1}$ について、$c_u$ は $0\le m\le l$ の $L^2_m$ の上の有界な同型で、$u$ について作用素ノルムで連続であり、$D_{u\cdot A}\circ c_u=c_u\circ D_A$。
+\end{lem}
+
+\begin{proof}
+(b) $a\in L^2_l(\Lambda^1\otimes\ad P)$ について $\dd^+_{A+a}b=\dd^+_Ab+[a\wedge b]^+$、$\dd^*_{A+a}b=\dd^*_Ab+(a$ と $b$ の各点の双線形な式$)$ で、$L^2_l\times L^2_l\to L^2_{l-1}$ の積は有界である（$l\ge3$ ならゲージ1 系 5.4(b) で $L^2_l$ が環。$l=2$ なら $fg\in L^2$ と $\nabla(fg)=\nabla f\,g+f\nabla g$ の各項がゲージ1 命題 5.3(a)・系 5.4(a) で $L^2$ に入る）。よって $\nrm{D_{A+a}-D_A}\le C\nrm{a}_{L^2_l}$。
+(a) 滑らかな $A_0$ では $D_{A_0}$ は 1 階の楕円型作用素（命題~\ref{A:prop:elliptic}）で、基礎4 定理 5.13 により Fredholm、指数は定理~\ref{B:thm:index}。$A=A_0+a$ なら、滑らかな $a_n\to a$（$L^2_l$）について $b\mapsto[a_n,b]$ は $L^2_l\to L^2_l$ で有界、包含 $L^2_l\to L^2_{l-1}$ はコンパクト（ゲージ1 命題 5.3(c)）なので $D_{A_0+a_n}-D_{A_0}$ はコンパクトで、(b) の評価からそのノルム極限 $D_A-D_{A_0}$ もコンパクトである。基礎4 定理 5.8(b) により $D_A$ は Fredholm で指数は同じ。
+(c) 有界性と連続性は命題~\ref{A:prop:hilbertlie}（$L^2_{l+1}\subset C^0$ で、$L^2_{l+1}\times L^2_m\to L^2_m$ の積が有界）。滑らかな $u$、$A$ ではゲージ1 補題 2.5(d) から $\dd_{u\cdot A}(c_u\varphi)=c_u(\dd_A\varphi)$ で、$\star$ と $\pi^+$ は形式の部分にだけ働くので $\dd^+_{u\cdot A}c_u=c_u\dd^+_A$。内積 $-\tr(ab)$ は $\Ad$ 不変なので $c_u$ は各点で等長、両辺の随伴をとって $\dd^*_{u\cdot A}c_u=c_u\dd^*_A$。一般の場合は滑らかなもので近似し、(b) と $c_u$ の連続性で極限をとる。
+\end{proof}
+
+$\cL:=\det D\to\cA_l$ を族 $A\mapsto D_A$ の行列式直線束（命題~\ref{C:prop:detbundle}）とする。$u\in\cG_{l+1}$ について、系~\ref{C:cor:func} の同型
+\[
+u_*:=\det(c_u,c_u):\ \cL_A\to\cL_{u\cdot A}
+\]
+を考える。$\cG_{l+1}\times\cA_l$ の上の二つの族 $(u,A)\mapsto D_A$、$D_{u\cdot A}$ に系~\ref{C:cor:func} を使うと、$(u,\ell)\mapsto u_*\ell$ は連続である。ゲージ作用が右作用（$(uv)\cdot A=v\cdot(u\cdot A)$）なのに合わせて $(uv)_*=v_*\circ u_*$ で、中心の元 $\pm1$ は $c_{\pm1}=1$ なので自明に作用する。
+
+\begin{lem}[向きとゲージ群]\label{C:lem:eps}
+\tP\ (a) $\cL\to\cA_l$ は向きづけ可能（したがって自明）である。
+(b) $\cL$ の向き $o$ を一つ選び、$u\in\cG_{l+1}$ について $u_*(o_A)=\varepsilon(u)\,o_{u\cdot A}$（$\varepsilon(u)=\pm1$、等式は正の倍を除いて）で $\varepsilon$ を定める。$\varepsilon(u)$ は $A$ にも $o$ の選び方にもよらず、${\varepsilon:\cG_{l+1}\to\{\pm1\}}$ は連続な準同型である。とくに $\varepsilon$ は $\cG_{l+1}$ の弧状連結成分の上で定数で、$\varepsilon(\pm1)=1$。
+\end{lem}
+
+\begin{proof}
+(a) 向きの全体 $\widetilde{\cA}:=(\cL\setminus0)/\R_{>0}$ は 2 重被覆 $\widetilde{\cA}\to\cA_l$ である（局所自明化で確かめられる）。$\cA_l$ は Hilbert 空間の凸集合なので単連結かつ局所弧状連結で、2 重被覆は自明、すなわち切断（向き）がある。向きづけられた直線束は、各点で向きの正の側の単位元を選ぶ（1 の分割で計量を入れる。$\cA_l$ は距離空間）ことで自明になる。
+(b) $u$ を固定すると、局所自明化で見て $u_*(o_A)$ と $o_{u\cdot A}$ はどちらも $A$ について連続な 0 でない元なので、比の符号は $A$ について局所定数で、$\cA_l$ は連結だから定数。$o$ を $-o$ に替えても比は変わらない。$A$ を固定すると $u\mapsto u_*$ は連続なので、同じ理由で $\varepsilon$ は $u$ について局所定数、すなわち連続。$(uv)_*=v_*u_*$ から準同型。$\pm1$ は自明に作用する。
+\end{proof}
+
+$\cB^*_l$ の上の直線束は次のように作る。$A\in\cA^*_l$（既約）について、スライス $T_{A,\varepsilon}$（定理~\ref{A:thm:slice}）は $\cB^*_l$ の開集合 $V_A$ と同相に写り（$\Gamma_A=\{\pm1\}$ は $T_{A,\varepsilon}$ に自明に作用する）、$\cL|_{T_{A,\varepsilon}}$ を $V_A$ の上の直線束とみる。$T_{A,\varepsilon}$ と $T_{A',\varepsilon'}$ の像が重なるところでは、同じ類の点 $B$、$B'$ が $B'=u\cdot B$ で結ばれ、$u$ は $\pm1$ を除いて一意で、$B$ に連続に依存する（スライス定理の証明の陰関数定理による）。${u_*:\cL_B\to\cL_{B'}}$ は $u$ を $-u$ に替えても変わらず、連続なので、これを遷移写像として直線束
+\[
+\cL_{\cB}:=\det D\longrightarrow\cB^*_l
+\]
+が決まる（ファイバーは $\cL_A$ の $\cG_{l+1}$ 軌道に沿った同一視の類）。
+
+\begin{prop}[降下]\label{C:prop:descent}
+\tP\ $\varepsilon\equiv1$ なら、$\cL\to\cA_l$ の向き $o$ は $\cL_{\cB}\to\cB^*_l$ の向きを定める。とくに $\cL_{\cB}$ は向きづけ可能である。
+\end{prop}
+
+\begin{proof}
+各スライスの上で $o|_{T_{A,\varepsilon}}$ を考える。遷移写像 $u_*$ は $\varepsilon(u)=1$ により $o_B$ を $o_{u\cdot B}$ の正の倍に写すので、これらは $\cL_{\cB}$ の向きとして貼り合う。以下で使うのは向きづけ可能性だけである（$\cB^*_l$ が 1 の分割をもつことを認めれば、(a) と同じく自明でもある）。
+\end{proof}
+
+逆に $\varepsilon(u)=-1$ となる $u$ があれば、$A$ から $u\cdot A$ への $\cA^*_l$ の中の道（$\cA^*_l$ は連結である：可約な接続の集合は無限余次元）を $\cB^*_l$ に落とした閉曲線に沿って向きが反転し、$\cL_{\cB}$ は向きづけ可能でない。したがって $\cL_{\cB}$ の向きづけ可能性は $\varepsilon\equiv1$ と同値で、これを確かめることが問題である。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{向きづけ可能性}\label{C:ss:orient}
+%--------------------------------------------------
+$E\to X$ を $P$ に付随する複素 2 次元のベクトル束とし、$\hat P:=P\times_{\SU(2)}\SU(3)$（$\SU(2)\subset\SU(3)$ は左上のブロック）を $E\oplus\underline\C$ のユニタリ枠の束とみる。$A\in\cA_P$ に、自明な直線束の自明な接続 $\theta$ を加えた $\hat A:=A\oplus\theta$ は $\hat P$ の接続で、$u\in\cG_P$ に $\hat u:=u\oplus1\in\cG_{\hat P}$ を対応させる。
+
+\begin{lem}[$\su(3)$ の分解]\label{C:lem:su3}
+\tP\ $a\in\su(2)$、$v\in\C^2$、$t\in\R$ について
+\[
+M(a,v,t):=\begin{pmatrix}a+it\,1_2&v\\-v^*&-2it\end{pmatrix}
+\]
+とおくと、$(a,v,t)\mapsto M(a,v,t)$ は線形同型 $\su(2)\oplus\C^2\oplus\R\cong\su(3)$ で、3 つの部分は内積 $-\tr(XY)$ について直交し、$\C^2$ の部分の内積は $2\Re\langle v,w\rangle$、$\R$ の部分は $6ts$ である。$u\in\SU(2)$ について
+\[
+(u\oplus1)\,M(a,v,t)\,(u\oplus1)^{-1}=M(uau^{-1},\,uv,\,t).
+\]
+したがって $\ad\hat P\cong\ad P\oplus E\oplus\underline\R$（直交分解。$\underline\R$ は自明な実直線束）で、$\hat A=A\oplus\theta$ の誘導する接続はそれぞれ $\ad P$ の接続、$E$ の接続 $A$、$\underline\R$ の自明な接続である。
+\end{lem}
+
+\begin{proof}
+$M(a,v,t)$ は歪 Hermite でトレースは $\tr a+2it-2it=0$。次元は $3+4+1=8=\dim\su(3)$ で、$M(a,v,t)=0$ なら $v=0$、$t=0$、$a=0$ なので同型。内積と共役の式は行列の積の計算で、計算機の記号計算でも確かめた。最後の主張は、$\ad\hat P$ が $\hat P\times_{\Ad}\su(3)$ で、$\SU(2)$ への簡約 $P\subset\hat P$ の上では $\su(3)$ が上の分解に従って $\ad P$、$P\times_{\SU(2)}\C^2=E$、$\underline\R$ に分かれることと、$\hat A$ の共変微分がブロックごとに働くことから従う。
+\end{proof}
+
+内積が定数倍だけ違っても $\dd^*$ は同じなので、$\hat D_{\hat A}:=\dd^*_{\hat A}\oplus\dd^+_{\hat A}$ は
+\begin{equation}\label{C:eq:Dsplit}
+\hat D_{A\oplus\theta}=D_\theta\oplus D_A\oplus D^E_A
+\end{equation}
+と分かれる。ここで ${D_\theta:=\dd^*\oplus\dd^+:L^2_l(\Lambda^1)\to L^2_{l-1}(\Lambda^0\oplus\Lambda^+)}$ は係数のない（実数値の）作用素で $A$ によらず、$D^E_A:=\dd_A^*\oplus\dd_A^+$ は $E$ に値をもつ形式の上の作用素で\emph{複素線形}である。$\hat u$ の作用 $c_{\hat u}$ は、$\ad P$ の部分では $c_u$、$E$ の部分では $v\mapsto u^{-1}v$（複素線形）、$\underline\R$ の部分では恒等写像である（$c_{\hat u}(M)=\hat u^{-1}M\hat u$ に補題~\ref{C:lem:su3} の式を $u^{-1}$ で使う）。指数は、指数定理1 命題 7.14 の証明の式（実階数 $r$ の束 $V$ でねじると $-r(1-b_1+b_+)-2p_1(V)[X]$）から、$D_\theta$ が $b_1-1-b_+$、$D^E_A$ が $4k-4(1-b_1+b_+)$（$p_1(E_\R)=-2k$。偶数）で、和は $\hat D$ の指数 $12k-8(1-b_1+b_+)$（${p_1(\ad\hat P)=-6k}$）に等しい（問~\ref{pr:C_su3}）。
+
+\begin{thm}[向きづけ可能性]\label{C:thm:orient}
+\tP\ $X$ を向きづけられた単連結な閉 4 次元 Riemann 多様体、$P\to X$ を主 $\SU(2)$ 束とする。このとき $\varepsilon\equiv1$ で、$\det D\to\cB^*_l$ は向きづけ可能である。とくに $\cM^*_k$ の正則な部分は向きづけ可能である（命題~\ref{C:prop:detorient}）。
+
+証明の第 4 段で、次の位相の事実を引用する\tC：$X$ が単連結なら、主 $\SU(3)$ 束 $\hat P$ のゲージ群 $\cG_{\hat P,l+1}$ は弧状連結である（Donaldson, The orientation of Yang--Mills moduli spaces and 4-manifold topology, J.\ Differential Geom.\ 26 (1987)、DK §5.4\tQ）。一般の（単連結とは限らない）$X$ でも $\det D\to\cB^*_l$ は向きづけ可能である\tC（同じ論文、DK §5.4\tQ）。
+\end{thm}
+
+\begin{proof}
+\emph{第 1 段：直線束の分解。}補題~\ref{C:lem:Dfam}・\ref{C:lem:eps} と命題~\ref{A:prop:hilbertlie} は、$\SU(3)$ 束 $\hat P$ と $\hat D$ についても同じ証明で成り立つ（指数だけが変わる）。${j:\cA_P\to\cA_{\hat P}}$、$A\mapsto A\oplus\theta$ は連続なアフィン写像で、$j(u\cdot A)=\hat u\cdot j(A)$ をみたす。$\hat\cL:=\det\hat D\to\cA_{\hat P}$ とおくと、\eqref{C:eq:Dsplit} と補題~\ref{C:lem:detsum}（2 回）により、$\cA_P$ の上の直線束の連続な同型
+\[
+j^*\hat\cL\ \cong\ \det D_\theta\otimes\cL\otimes\det D^E
+\]
+がある（$\det D_\theta$ は 1 本の直線、$\det D^E\to\cA_P$ は族 $A\mapsto D^E_A$ の行列式直線束）。補題~\ref{C:lem:detsum} の $\psi$ は核・余核の基底を並べて符号（次元だけで決まる）を掛けたものなので、ゲージ作用と可換である：この同型のもとで $\hat u_*$ は $1\otimes u_*\otimes u^E_*$ に対応する（$u^E_*:=\det(c^E_u,c^E_u)$、$c^E_u(v)=u^{-1}v$）。
+
+\emph{第 2 段：向きの比較。}$\hat\cL\to\cA_{\hat P}$ の向き $\hat o$（補題~\ref{C:lem:eps}(a)）、直線 $\det D_\theta$ の向き $o_\theta$、$\det D^E$ の標準的な向き $o_E$（補題~\ref{C:lem:cxdet}。$D^E_A$ は複素線形）を選ぶ。$\cL$ の向き $o$ を、$o_\theta\otimes o\otimes o_E$ が第 1 段の同型で $j^*\hat o$ に対応するように定める（各点でただ一つ決まり、連続である）。
+
+\emph{第 3 段：$\varepsilon_P=\varepsilon_{\hat P}\circ(u\mapsto\hat u)$。}$u\in\cG_{P,l+1}$ について、$\hat u_*(\hat o_{j(A)})=\varepsilon_{\hat P}(\hat u)\hat o_{j(u\cdot A)}$。第 1 段の対応で左辺は $o_\theta\otimes u_*(o_A)\otimes u^E_*(o_{E,A})$ で、$c^E_u$ は複素線形な同型なので補題~\ref{C:lem:cxdet} により $u^E_*(o_{E,A})$ は $o_{E,u\cdot A}$ の正の倍である。よって $u_*(o_A)$ は $\varepsilon_{\hat P}(\hat u)o_{u\cdot A}$ の正の倍で、$\varepsilon_P(u)=\varepsilon_{\hat P}(\hat u)$。
+
+\emph{第 4 段。}引用した事実により $\cG_{\hat P,l+1}$ は弧状連結なので、補題~\ref{C:lem:eps}(b) から $\varepsilon_{\hat P}\equiv\varepsilon_{\hat P}(1)=1$。第 3 段から $\varepsilon_P\equiv1$ で、命題~\ref{C:prop:descent} により $\det D\to\cB^*_l$ は向きづけ可能である。
+\end{proof}
+
+\begin{rem}[引用した事実の中身と、$\SU(2)$ のままでは何が起きるか]\label{C:rem:pi0}
+(1) $\cG_{\hat P}$ は $\hat P\times_{\Ad}\SU(3)$ の切断の群である。$\SU(3)$ は $\pi_1=\pi_2=0$、$\pi_3=\Z$、$\pi_4=0$ をもつので、障害理論により、二つの連続な切断がホモトピックであるための障害は $H^3(X;\pi_3)=H^3(X;\Z)$ と $H^4(X;\pi_4)=0$ にある。$X$ が単連結なら Poincaré 双対により $H^3(X;\Z)\cong H_1(X;\Z)=0$ なので、連続な切断はすべて $1$ にホモトピックである。$L^2_{l+1}\subset C^0$（$l+1\ge3$）で、滑らかな切断は $L^2_{l+1}$ で稠密、$1$ の $C^0$ 近傍の切断は $\exp$ で結べ、連続なホモトピーは滑らかなものに近似できるので、$\cG_{\hat P,l+1}$ の弧状連結成分は連続な切断のホモトピー類と一致する。
+(2) $\SU(2)$ のままでは、$\pi_4(\SU(2))=\pi_4(S^3)=\Z/2$ のため $H^4(X;\Z/2)=\Z/2$ に障害が現れうる。たとえば $P$ が自明なら $\pi_0(\cG_P)=[X,S^3]$ で、$X$ が単連結なら、これは交叉形式が偶のとき $\Z/2$、奇のとき $0$ である（胞体分割 $X\simeq\bigvee S^2\cup e^4$ と $\pi_4(S^3)=\Z/2$ から。DK §5.4\tQ）。とくに $X$ が単連結でも $\cG_P$ は連結とは限らない。その非自明な成分の元が向きを反転するかどうかは、$\SU(2)$ の中だけでは判定しにくい。$\SU(3)$ に入れるとこの元は単位元に結ばれ（$\pi_4(\SU(3))=0$）、増えた部分 $E$ は複素線形なので向きに寄与しない。これが安定化の要点である。
+(3) $b_1>0$ では $H^3(X;\Z)\ne0$ となりうるので、$\cG_{\hat P}$ の成分ごとに $\varepsilon$ を計算する必要があり、Donaldson はそれを可約な接続での計算に帰着させた\tC。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{モジュライ空間の向きとホモロジーの向き}\label{C:ss:modor}
+%--------------------------------------------------
+\begin{prop}[正則な点での向き]\label{C:prop:detorient}
+\tP\ (a) $[A]\in\cM^*_k$ が正則（$H^2_A=0$。定義~\ref{A:def:regular}）なら $\Coker D_A=0$ で、正則な既約点の全体 $\cM^{\mathrm{reg}}_k$ は $\cM^*_k$ の開集合で次元 $d(k)$ の滑らかな多様体である。各点で $\det D_A=\Lambda^{\mathrm{top}}\Ker D_A$ と $\Lambda^{\mathrm{top}}T_{[A]}\cM^{\mathrm{reg}}_k$ の間に標準的な同型があり、これは直線束の連続な同型 $\cL_{\cB}|_{\cM^{\mathrm{reg}}_k}\cong\Lambda^{\mathrm{top}}T\cM^{\mathrm{reg}}_k$ を与える。したがって $\cL_{\cB}$ の向きは $\cM^{\mathrm{reg}}_k$ の向きを定める。
+(b)（自明係数の部分）係数のない作用素 $D_\theta=\dd^*\oplus\dd^+$ について、$\Ker D_\theta$ は調和 1 形式の空間 $\cong H^1(X;\R)$、$\Coker D_\theta\cong H^0(X;\R)\oplus\cH^+$（定数と自己双対な調和 2 形式）で、
+\[
+\det D_\theta\cong\det H^1(X;\R)\otimes\bigl(\det(\R\oplus\cH^+)\bigr)^*.
+\]
+$H^1(X;\R)\oplus\cH^+$ の向き（\emph{ホモロジーの向き}）を選ぶと、$H^0=\R\cdot1$ を正の向きにして $\det D_\theta$ の向き $o_\theta$ が決まる。$X$ が単連結なら、$\hat\cL\to\cA_{\hat P}$ の向き $\hat o$（二通り）とホモロジーの向きから、定理~\ref{C:thm:orient} の証明の第 2 段で $\cL$ の $\cG$ 不変な向きが決まり、(a) により $\cM^{\mathrm{reg}}_k$ の向きが決まる。ホモロジーの向きを反転すると、すべての $\cM^{\mathrm{reg}}_k$ の向きが反転する。
+\end{prop}
+
+\begin{proof}
+(a) $A$ は既約なので $H^0_A=0$（命題~\ref{A:prop:elliptic}）、正則なので $H^2_A=0$ で、${H^0_A\oplus H^2_A}$ と同型な $\Coker D_A$ は $0$ である。$D_A$ は全射なので、補題~\ref{C:lem:kerbundle}(a) により近傍の $A'$ でも全射で、注意~\ref{C:rem:surj}(1) により近傍の上で $\cL=\Lambda^{\mathrm{top}}\Ker D$。
+
+$\cM$ の局所構造：スライス $T:=T_{A,\varepsilon}$ の上で写像 ${\Psi(A+a):=F^+_{A+a}}$ を考える。$T$ は Hilbert 空間 $\Ker\dd_A^*$（$L^2_l$）の開集合とみなせ、$\Psi$ の $A'=A+a$ での微分は $\dd^+_{A'}|_{\Ker\dd^*_A}$ である。$A'=A$ では $\dd^+_A\dd_A=[F^+_A,\cdot\,]=0$ より $\Ran\dd^+_A=\dd^+_A(\Ker\dd^*_A)$（Hodge 分解 $L^2_l=\Ran\dd_A\oplus\Ker\dd_A^*$）で、$H^2_A=0$ からこれは全射。全射性は開条件なので、近傍の $A'$ でも $\dd^+_{A'}|_{\Ker\dd^*_A}$ は全射で、Banach 空間の陰関数定理\tC により $\Psi^{-1}(0)$ は $A$ の近くで滑らかな部分多様体、接空間は
+\[
+T_{A'}\Psi^{-1}(0)=\Ker\dd^*_A\cap\Ker\dd^+_{A'} .
+\]
+$T\to\cB^*_l$ は $[A]$ の近傍への同相（定理~\ref{A:thm:slice}）なので、これが $\cM_k$ の $[A]$ の近傍の座標であり（定理~\ref{A:thm:kuranishi} の $\psi\equiv0$ の場合）、次元は $\dim\Ker D_A=\ind D_A=d(k)$。
+
+二つの空間 $V_1(A'):=\Ker\dd^*_A\cap\Ker\dd^+_{A'}$ と $V_2(A'):=\Ker D_{A'}=\Ker\dd^*_{A'}\cap\Ker\dd^+_{A'}$ を比べる（$A'\in\Psi^{-1}(0)$）。$A'$ は既約なので $\Delta_{A'}:=\dd^*_{A'}\dd_{A'}$ は $L^2_{l+1}(\ad P)\to L^2_{l-1}(\ad P)$ の同型である（核は $H^0_{A'}=0$、自己随伴な楕円型作用素）。$b\in V_1(A')$ について
+\[
+\Pi_{A'}b:=b-\dd_{A'}\Delta_{A'}^{-1}\dd^*_{A'}b
+\]
+とおくと $\dd^*_{A'}\Pi_{A'}b=0$、$\dd^+_{A'}\Pi_{A'}b=\dd^+_{A'}b-[F^+_{A'},\Delta_{A'}^{-1}\dd^*_{A'}b]=0$ なので ${\Pi_{A'}:V_1(A')\to V_2(A')}$。$A'=A$ では $V_1=V_2$ で $\Pi_A$ は恒等写像である。$A'$ が $A$ に近ければ $\Pi_{A'}$ は単射である：$\Pi_{A'}b=0$ なら $b=\dd_{A'}\xi$ で $\dd^*_A\dd_{A'}\xi=0$、$\dd^*_A\dd_{A'}$ は同型 $\Delta_A$ に近いので同型で $\xi=0$。両辺の次元は $d(k)$ なので $\Pi_{A'}$ は同型で、$A'$ に連続である（どちらもベクトル束 $V_1=T\Psi^{-1}(0)$、$V_2=\Ker D|_{\Psi^{-1}(0)}$ の連続な束写像）。したがって ${\Lambda\Pi:\Lambda^{\mathrm{top}}T\Psi^{-1}(0)\to\Lambda^{\mathrm{top}}\Ker D}$ は直線束の連続な同型で、$A'=A$ で恒等写像である。スライスの取り替え（ゲージ変換 $u$）は $T\cM$ の座標変換としても $\cL$ の遷移 $u_*$ としても $c_u$ で与えられるので、同型 $\Lambda\Pi$ は $\cM^{\mathrm{reg}}_k$ 全体で貼り合う。
+
+(b) 核と余核の記述は指数定理1 命題 7.14 の証明にある（$\dd^*a=0$、$\dd^+a=0$ なら $\int|\dd^-a|^2-\int|\dd^+a|^2=\int\dd a\wedge\dd a=0$ から $\dd a=0$ で調和。$D_\theta^*(f,\omega)=\dd f+\dd^*\omega=0$ なら $(\dd f,\dd^*\omega)=(\dd\dd f,\omega)=0$ から $\dd f=0$、$\dd^*\omega=0$、$\omega\in\Lambda^+$ なので $\dd\omega=0$）。$\det$ の式は定義そのもの。残りは定理~\ref{C:thm:orient} の証明の第 2 段の定義と (a) から従う。$o_\theta$ を反転すると $o$ が反転する。
+\end{proof}
+
+\begin{rem}[ホモロジーの向きと残る符号]\label{C:rem:homor}
+(1) $\cH^+$ は計量に依存するが、$\cH^+\subset H^2(X;\R)$ は交叉形式が正定値な最大次元の部分空間で、そのような部分空間の全体は可縮（$\mathrm O(b_+,b_-)$ の $\mathrm O(b_+)\times\mathrm O(b_-)$ による商と同一視される）なので、$H^1(X;\R)\oplus\cH^+$ の向きは計量によらない「$H^1\oplus H^+$ の向き」として意味をもつ。$b_1=b_+=0$ なら $\det D_\theta=(\det\R)^*$ で、ホモロジーの向きは選ぶ必要がない。
+(2) 命題~\ref{C:prop:detorient}(b) では $\hat o$ の選び方（二通り）が残る。Donaldson は、$k$ の異なる束の向きを、遠く離れた点に標準 instanton を貼る操作（切除）で比べ、ホモロジーの向きだけから $\SU(2)$ のすべての $\cM^*_k$ の向きを標準的に決めた\tC（DK §7.1、Donaldson 1987\tQ）。§\ref{D:sec7} の対角化定理の証明では符号は要らず、Donaldson 不変量（定義~\ref{D:def:invariant}）は全体の符号がホモロジーの向きで決まる。
+\end{rem}
+
+\begin{rem}[錐の近傍と端での向き]\label{C:rem:conecollar}
+$b_1=b_+=0$、$k=1$ とし、計量は一般とする。
+(1) 可約点 $[A]$ の近傍は $\C^3/\U(1)$（$\CP^2$ 上の錐。定理~\ref{B:thm:cone}）で、錐点を除いた部分 ${(\C^3\setminus0)/\U(1)\cong\CP^2\times(0,\infty)}$ は $\cM^{\mathrm{reg}}_1$ に含まれる。その向きを $\CP^2$ の断面に制限すると、$\CP^2$ の複素の向きの $\pm1$ 倍になる（連結なので符号は一定）。符号は錐ごとに異なりうる。
+(2) 端 $\tau(X\times(0,\lambda_0))$（定理~\ref{C:thm:collar}）は連結なので、そこでの向きは $X$ の向きと $(0,\lambda_0)$ の向きの積の $\pm1$ 倍である。
+(3) §\ref{D:sec7} で $\cM_1$ から錐の近傍と端を取り除いたコンパクトな 5 次元多様体 $W$ を作ると、その境界は $\pm X$ と $m$ 個の $\pm\CP^2$ の和で、符号数の比較 $\sigma(X)=\sum\pm1$ から $|\sigma(X)|\le m$ が従う。符号を決めなくてもこの不等式は得られる（定理~\ref{D:thm:diag}）。符号は実際に決められ、Donaldson の規約では錐の符号は $e$ の選び方に、端の符号はホモロジーの向きの規約によって決まる\tC（DK 第 8 章\tQ）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{C:sec5} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Fredholm 作用素の族 $T$ について $\det T_y=\det\Ker T_y\otimes(\det\Coker T_y)^*$ は連続な直線束になる。局所自明化は安定化 ${\iota:\R^N\to H_2}$（$T\oplus\iota$ が全射）の核の束 $K_\iota$ と完全列 $0\to\Ker T\to K_\iota\to\R^N\to\Coker T\to0$ で与える。$K_\iota$ では部分を先に、$\R^N$ では余核の持ち上げを先に並べると、安定化の取り替えと符号なしで整合する。
+\item 関手性（ゲージ作用が連続に持ち上がる）、直和（符号 $(-1)^{\dim\Coker T_1\cdot\ind T_2}$ つきで連続）、複素線形な族の標準的な向き、の三つが道具である。
+\item $\cA_l$ は可縮なので $\det D\to\cA_l$ には向きがあり、ゲージ群がそれを保つかは連続な準同型 ${\varepsilon:\cG\to\{\pm1\}}$ で測られる。$\varepsilon\equiv1$ なら向きは $\cB^*_l$ に降りる。
+\item $\SU(2)\subset\SU(3)$ で $\hat D=D_\theta\oplus D_A\oplus D^E_A$。$D^E_A$ は複素線形で寄与せず、$\cG_{\hat P}$ は $X$ が単連結なら連結なので $\varepsilon\equiv1$。
+\item 正則な既約点では $\Coker D_A=0$ で $\det D_A=\Lambda^{\mathrm{top}}T\cM$。向きの選択はホモロジーの向き（$H^1\oplus\cH^+$ の向き）と $\hat o$ の選択に帰着する。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{核の向きを直接連続に選ぼうとしない。}核の次元は跳ぶので「核の向き」は族として意味をもたない。意味をもつのは核と余核を組にした $\det T$ で、可逆な点の標準的な元（$\det T=\R$ の $1$）も連続とは限らない（問~\ref{pr:C_detline}）。
+\item \emph{符号の規約は飾りではない。}完全列の行列式の同型は並べ方で符号が変わり、その符号が跳ぶ次元を含むと直線束が壊れる。直和の同型にも $(-1)^{\dim\Coker T_1\cdot\ind T_2}$ が要る。
+\item \emph{向きづけ可能性はゲージ群の問題。}$\cA_l$ の上では自明なので、問題はゲージ群の連結成分ごとの符号 $\varepsilon$ だけである。$\SU(2)$ のゲージ群は単連結な $X$ でも連結とは限らない（$\pi_4(S^3)=\Z/2$。注意~\ref{C:rem:pi0}(2)）。
+\item \emph{$\cB^*$ に降ろすには既約性が要る。}可約点 $A$ では安定化部分群 $\Gamma_A\cong\U(1)$ がファイバー $\cL_A$ に作用し、$\cL$ は $\cB_l$ 全体の直線束にはならない。錐の近傍は $\cM^*$ の外の点（錐点）を含む。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} の問題}
+%--------------------------------------------------
+\begin{probl}{★基本}{C_detline}
+(a) $T:V\to W$ を有限次元の空間の線形写像とする。補題~\ref{C:lem:four} を ${0\to\Ker T\to V\to W\to\Coker T\to0}$ に使って $\dim\Ker T-\dim\Coker T=\dim V-\dim W$ を確かめ、$T=\begin{psmallmatrix}1&0\\0&0\end{psmallmatrix}:\R^2\to\R^2$ について、$V$、$W$ の標準基底 $e$ に対する $\Phi([e]\otimes[e]^*)$ を $\Ker T=\R e_2$、$\Coker T=\R[e_2]$ の基底で求めよ。
+(b) ${T_t:\R\to\R}$、$T_t(x)=tx$（$t\in\R$）を考える。${\iota=1:\R\to\R}$ は $\R$ 全体の上の安定化であることを示し、$K_\iota(t)$ と、$\det T$ の 0 にならない連続な切断 $\sigma(t):=[(1,-t)]\otimes[1]^*$ を求めよ。$t\ne0$ では $\Ker T_t=\Coker T_t=0$ で $\det T_t=\R$ なので標準的な元 $1$ がある。$1=f(t)\sigma(t)$ となる $f(t)$ を求め、この「標準的な向き」が $t=0$ をまたいで連続な向きに関して反転することを示せ。
+(c) ${T_t:\C\to\C}$、$T_t(z)=tz$（$t\in\R$）で同じことを行い（${\iota=1:\C\to\C}$、実の基底は $(1,i)$）、こちらは反転しないことを示せ。(b)(c) の違いを、固有値が $0$ を横切るときの実次元（1 と 2）で説明せよ。
+\end{probl}
+
+\begin{probl}{標準}{C_cxor}
+(a) $M\in\GL(m,\C)$ の実化 $M_\R\in\GL(2m,\R)$ について $\det M_\R=|\det M|^2$ を、$m=1$ と、対角化可能な $M$ について直接確かめよ。
+(b) 複素ベクトル空間 $V$ の複素構造を $-i$ に替えたもの $\bar V$ の複素の向きは、$V$ の複素の向きの $(-1)^m$ 倍であることを示せ（$m=\dim_\C V$）。
+(c) 定理~\ref{C:thm:orient} の証明の第 3 段で、$E$ の部分の作用 $c^E_u(v)=u^{-1}v$ が複素線形であることが効いた。$\C$ の上の共役 $z\mapsto\bar z$ は実線形な同型だが、複素の向きを反転することを示し、もし作用が複素反線形な部分を含めば第 3 段の議論が崩れうることを説明せよ。
+(d) $D^E_A$ の実の指数 $4k-4(1-b_1+b_+)$ が偶数であることは、補題~\ref{C:lem:detsum} の符号にどう効くか。$\hat D=D_\theta\oplus D_A\oplus D^E_A$ の並べ方を変えたとき、直和の同型の符号がどう変わるかを調べよ。
+\end{probl}
+
+\begin{probl}{標準}{C_su3}
+(a) 補題~\ref{C:lem:su3} の $M(a,v,t)$ について、3 つの部分が内積 $-\tr(XY)$ で直交すること、$-\tr(M(0,v,0)M(0,w,0))=2\Re\langle v,w\rangle$、$-\tr(M(0,0,t)M(0,0,s))=6ts$ を示せ。
+(b) ${(u\oplus1)M(a,v,t)(u\oplus1)^{-1}=M(uau^{-1},uv,t)}$ を示せ。
+(c) 実階数 $r$ の束 $V$ でねじった $\dd^*+\dd^+$ の指数 $-r(1-b_1+b_+)-2p_1(V)[X]$（指数定理1 命題 7.14 の証明）を認めて、$p_1(\ad P)=-4k$、$p_1(E_\R)=-2k$、$p_1(\ad\hat P)=-6k$ から、$\ind\hat D=\ind D_\theta+\ind D_A+\ind D^E_A$ を確かめよ。ここで $p_1(E_\R)$ と $p_1(\ad\hat P)$ を Chern 根で計算せよ（$c_1(E)=0$、$c_2(E)=k$）。
+(d) $b_1=b_+=0$ のとき $\det D_\theta=(\det\R)^*$ に標準的な向きがあることを確かめ、命題~\ref{C:prop:detorient}(b) で選ぶ必要が残るのは $\hat o$ だけであることを説明せよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Taubes の構成と端}\label{C:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $b_+=0$ の $X$ の点 $x$ に、$S^4$ の標準 instanton を尺度 $\lambda$ に縮めて貼り付けると、ほとんど ASD な接続 $A'_{x,\lambda}$ ができる。誤差は $\nrm{F^+_{A'}}_{L^2}\le C_0\lambda$（命題~\ref{C:prop:approx}）。特異ゲージで外側を減衰させ、半径 $\sqrt\lambda$ で切る。
+\item $A'+a$ が ASD となる $a$ を $a=Q\eta$、$Q:=\dd_{A'}^{+*}(\dd^+_{A'}\dd^{+*}_{A'})^{-1}$ の形で探すと、方程式は $\eta+q(\eta)=-F^+_{A'}$（$q$ は 2 次）になる。右逆写像 $Q$ の $L^2\to L^4$ の一様評価（命題~\ref{C:prop:uniform}、\tC）があれば、縮小写像の補題（補題~\ref{C:lem:contraction}）で小さい $\lambda$ について解ける（定理~\ref{C:thm:taubes}）。
+\item 一様評価の二つの材料は、$S^4$ の ASD 接続がすべて正則であること（Weitzenböck の公式。系~\ref{C:cor:s4reg}）と、$b_+=0$ なので自明な接続で $H^2=\cH^+\otimes\su(2)=0$ となることである。
+\item 中心と尺度の写像 ${\tau:X\times(0,\lambda_0)\to\cM_1}$ は $\cM^*_1$ の開集合への微分同相で、$\lambda\to0$ で Uhlenbeck のコンパクト化の境界 $\{\theta\}\times X$ に近づく（定理~\ref{C:thm:collar}）。これが §\ref{D:sec7} のコボルディズムの一方の端 $X$ を与える。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}ゲージ1 からは、四元数と $\su(2)$ の同一視（問 1。$\rho$ は $\Im\HH$ を $\su(2)$ に写し、$-\tr(\rho(a)\rho(b))=2\Re(a\bar b)$）、接続の空間のアフィン性と ${F_{A+a}=F_A+\dd_Aa+a\wedge a}$（命題 2.3(c)）、ゲージ作用の性質（補題 2.5(b)(c)）、貼り合わせ写像と $c_2$（補題 2.20）、$\SU(2)$ 束の分類（定理 2.23(c)(d)）、$\Lambda^\pm$ の基底 $\omega^\pm_m$（表 3）、共形不変性（命題 3.7）、エネルギー等式（定理 3.9）、可約な ASD 接続（命題 3.13）、標準 instanton の 5 径数族 $A_{a,\lambda}$ とその曲率（定義 4.2、補題 4.3、定理 4.4、注意 4.11）、相似写像によるノルムの変化（問 12）、特異ゲージ（問 18）、$L^2_1$ の接続の Coulomb ゲージ（注意 6.7(3)）と弱解の正則性（命題 7.4）、コンパクト性と泡（定理 7.16・7.17）、Uhlenbeck の位相（定義 7.20）、Uhlenbeck のコンパクト化（定理 7.21）、$S^4$ の例（例 7.23）を使う。基礎4 からは、楕円型作用素の Fredholm 性（定理 5.13）と Hodge の定理（系 6.4）を、基礎1 からは平坦接続とホロノミー（命題 8.26）と $b_\pm=\dim\cH^\pm$（問 59）を使う。
+
+\paragraph{§\ref{A:sec2}〜§\ref{C:sec5} から使うこと。}変形複体の楕円性と $H^2_A\cong\Ker(\dd^+_A)^*$（命題~\ref{A:prop:elliptic}）、正則な点（定義~\ref{A:def:regular}）、$L^2_l$ の ASD 接続の正則性と $\cM_k$ が $l$ によらないこと（命題~\ref{A:prop:regularity}）、可約な ASD 接続の分類（命題~\ref{B:prop:reducible}）、層の次元（命題~\ref{B:prop:strata}）。
+
+\paragraph{記号。}この節では $X$ を向きづけられた連結な閉 4 次元 Riemann 多様体、計量を $g$ とする。$\R^4=\HH$ を四元数 $z=z_1+z_2i+z_3j+z_4k$ で表し、$\su(2)=\Im\HH$（ゲージ1 問 1。内積 $-\tr$ で $|i|^2=2$）とみる。$\delta$ は $\R^4$ の平坦な計量で、$B_r$ は原点中心の半径 $r$ の開球。$\lambda>0$ について、ゲージ1 定義 4.2 の中心 $0$、尺度 $\lambda$ の標準 instanton を
+\[
+A_\lambda:=A_{0,\lambda}=\Im\frac{\bar z\,\dd z}{\lambda^2+|z|^2},\qquad F_\lambda:=F_{A_\lambda}=\frac{\lambda^2\,\dd\bar z\wedge\dd z}{(\lambda^2+|z|^2)^2},\qquad|F_\lambda|^2=\frac{48\lambda^4}{(\lambda^2+|z|^2)^4}
+\]
+と書く（ゲージ1 補題 4.3。$\delta$ について ASD）。$\mathfrak u(z):=z/|z|$（$z\ne0$）は $\SU(2)=\Sp(1)$ に値をとる。ゲージ作用はゲージ1 の規約どおり右作用 $u\cdot A=u^{-1}Au+u^{-1}\dd u$ で、局所切断が $s_0=s_1u$ で結ばれていれば接続形式は $A_0=u\cdot A_1$ である（ゲージ1 補題 2.20 の証明）。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{標準 instanton の特異ゲージ}\label{C:ss:sing}
+%--------------------------------------------------
+標準 instanton $A_\lambda$ は原点の近くでは滑らかだが、$|z|\to\infty$ で $|A_\lambda|\sim\sqrt6/|z|$ としか減衰しない（無限遠で純粋なゲージ $\mathfrak u^{-1}\dd\mathfrak u$ に近づく。ゲージ1 定理 4.4 の前の計算）。$X$ に貼るには、外側で速く減衰するゲージに移す必要がある。
+
+\begin{lem}[特異ゲージ]\label{C:lem:singgauge}
+\tP\ $\R^4\setminus0$ の上で $A^\sharp_\lambda:=\mathfrak u^{-1}\cdot A_\lambda$ とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\displaystyle A^\sharp_\lambda=-\frac{\lambda^2}{|z|^2(\lambda^2+|z|^2)}\Im(\dd z\,\bar z)$、$\displaystyle|A^\sharp_\lambda|^2=\frac{6\lambda^4}{|z|^2(\lambda^2+|z|^2)^2}\le\frac{6\lambda^4}{|z|^6}$。また $A_\lambda=\mathfrak u\cdot A^\sharp_\lambda$。
+\item $F_{A^\sharp_\lambda}=\mathfrak u F_\lambda\mathfrak u^{-1}$ で、$A^\sharp_\lambda$ も $\delta$ について ASD、$|F_{A^\sharp_\lambda}|=|F_\lambda|$。
+\item 単位四元数 $q$、$p$ について回転 $R(z):=qz\bar p$ を考えると、$R^*A_\lambda=\bar p\cdot A_\lambda=pA_\lambda\bar p$、$R^*A^\sharp_\lambda=\bar q\cdot A^\sharp_\lambda=qA^\sharp_\lambda\bar q$、$\mathfrak u(R(z))=q\,\mathfrak u(z)\,\bar p$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) ゲージ1 問 18(a) により $h:=\mathfrak u^{-1}$ について $h\cdot A_{0,\lambda}=-\lambda^2(\lambda^2+|z|^2)^{-1}\dd\mathfrak u\,\mathfrak u^{-1}$、同じ問の $\mathfrak u^{-1}\dd\mathfrak u=\Im(\bar z\,\dd z)/|z|^2$ から $\dd\mathfrak u\,\mathfrak u^{-1}=\mathfrak u(\mathfrak u^{-1}\dd\mathfrak u)\mathfrak u^{-1}=z\Im(\bar z\,\dd z)\bar z/|z|^4=\Im(\dd z\,\bar z)/|z|^2$（実部は共役で保たれ、$z\bar z\,\dd z\,\bar z=|z|^2\dd z\,\bar z$）。よって式が出る。$\Im(\dd z\,\bar z)=\sum_a\Im(e_a\bar z)\dd z_a$（$e_a$ は $1,i,j,k$）の各成分は $|\Im(e_a\bar z)|_{\HH}\le|z|$ をみたし、$\sum_a|\Im(e_a\bar z)|^2_{\HH}$ は ${4|z|^2-\sum_a(\Re e_a\bar z)^2=3|z|^2}$。$\su(2)$ のノルムは $\HH$ のノルムの $\sqrt2$ 倍なので $|\Im(\dd z\,\bar z)|^2=6|z|^2$ で、$|A^\sharp_\lambda|^2$ の式が出る。$\lambda^2+|z|^2\ge|z|^2$ から不等式。$A_\lambda=\mathfrak u\cdot(\mathfrak u^{-1}\cdot A_\lambda)$ は右作用の性質（ゲージ1 補題 2.5(b)）。
+(b) ゲージ1 補題 2.5(c)（$F_{u\cdot A}=u^{-1}F_Au$、$u=\mathfrak u^{-1}$）と、$\Lambda^\pm$ への分解が $\ad$ の部分と可換であること。
+(c) $R$ は $\R^4$ の向きを保つ等長写像である。$\overline{R(z)}\,\dd R(z)=p\bar z\bar q\,q\,\dd z\,\bar p=p(\bar z\,\dd z)\bar p$、$|R(z)|=|z|$ なので $R^*A_\lambda=p A_\lambda\bar p$。定数 $c$ について $c\cdot A=c^{-1}Ac$ なので、これは $\bar p\cdot A_\lambda$。$\mathfrak u(R(z))=qz\bar p/|z|$ は定義から。最後に、右作用の規約で $u\cdot(v\cdot A)=(vu)\cdot A$ なので
+\[
+R^*A^\sharp_\lambda=(\mathfrak u\circ R)^{-1}\cdot R^*A_\lambda=(p\,\mathfrak u^{-1}\bar q)\cdot(\bar p\cdot A_\lambda)=(\bar p\,p\,\mathfrak u^{-1}\bar q)\cdot A_\lambda=\bar q\cdot(\mathfrak u^{-1}\cdot A_\lambda)=\bar q\cdot A^\sharp_\lambda .
+\]
+ここで $(\mathfrak u\circ R)^{-1}=(q\mathfrak u\bar p)^{-1}=p\,\mathfrak u^{-1}\bar q$ を使った。以上の式は計算機の記号計算でも確かめた。
+\end{proof}
+
+$A_\lambda$ のエネルギー密度は原点のまわりの半径 $\lambda$ 程度の球に集中し、特異ゲージの接続形式は $|z|\gg\lambda$ で $O(\lambda^2|z|^{-3})$ と小さい。そこで、$|z|$ が $\lambda$ よりずっと大きく、しかし $1$ よりずっと小さい半径 $b$ で $A^\sharp_\lambda$ を $0$ に切り落とせば、外側は自明な接続、内側は標準 instanton という接続ができる。誤差は切り落としの環状部 $b\le|z|\le2b$ と計量の歪みから来る。$b=\sqrt\lambda$ が最適なことは問~\ref{pr:C_glue} で見る。
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{近似解}\label{C:ss:approx}
+%--------------------------------------------------
+\paragraph{座標。}$\Fr\to X$ を向きづけられた正規直交枠の束（主 $\SO(4)$ 束）とし、$f=(x;e_1,\dots,e_4)\in\Fr$ について
+\[
+\Psi_f:\ B_{2r_0}\to X,\qquad\Psi_f(z):=\exp_x\Bigl(\sum_az_ae_a\Bigr)
+\]
+とおく（測地的正規座標）。Riemann 幾何の基本的な事実として\tC（指数写像と単射半径。たとえば Gallot--Hulin--Lafontaine『Riemannian Geometry』第 2 章）、$r_0>0$ を小さくとれば、すべての $f$ で $\Psi_f$ は向きを保つ埋め込みで、$(f,z)$ について滑らかであり、${0<r\le2r_0}$ について $\Psi_f(B_r)$ は測地球 $B_g(x,r)$ に一致する。$G_f(z)$ を $\Psi_f$ の座標での $g$ の行列とすると $G_f(0)=\delta$ で、$\Fr\times\overline{B}_{2r_0}$ はコンパクトなので、平均値の定理により定数 $c_X$ があって
+\begin{equation}\label{C:eq:Gdelta}
+\nrm{G_f(z)-\delta}\le c_X|z|\qquad(f\in\Fr,\ |z|\le2r_0)
+\end{equation}
+（作用素ノルム）。$r_0$ をさらに小さくして $2c_Xr_0\le\frac12$ とする。$f\cdot R$（$R\in\SO(4)$、$e'_b=\sum_ae_aR_{ab}$）について $\Psi_{f\cdot R}=\Psi_f\circ R$ である。
+
+\begin{lem}[点ごとの比較]\label{C:lem:linalg}
+\tP\ 絶対定数 $C_*\ge1$ があって、$\nrm{G-\delta}\le\frac12$ をみたす正定値対称行列 $G$ と $\omega\in\Lambda^2(\R^4)^*\otimes\su(2)$ について
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $C_*^{-1}|\omega|_\delta\le|\omega|_G\le C_*|\omega|_\delta$、$C_*^{-1}\le\sqrt{\det G}\le C_*$；
+\item $|\pi^+_G\omega-\pi^+_\delta\omega|_\delta\le C_*\nrm{G-\delta}\,|\omega|_\delta$（$\pi^+_G=\frac12(1+\star_G)$）；
+\item $\bigl||\omega|_G^2\sqrt{\det G}-|\omega|^2_\delta\bigr|\le C_*\nrm{G-\delta}\,|\omega|^2_\delta$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+$K:=\{G:\nrm{G-\delta}\le\frac12\}$ は正定値対称行列からなるコンパクトな凸集合である。$G\mapsto\star_G$（$\Lambda^2$ の上の線形写像。成分は $G^{-1}$ の成分と $\sqrt{\det G}$ の多項式）と、$G\mapsto(\omega\mapsto|\omega|^2_G\sqrt{\det G})$ は $K$ の近傍で滑らかなので、$K$ の上でその微分は有界で、凸性と平均値の定理から (b)(c) が出る（$\su(2)$ の因子は恒等写像とのテンソル積なので同じ定数でよい）。(a) は $K$ のコンパクト性と、$|\omega|_G$、$\det G$ が $K$ の上で正であることから。
+\end{proof}
+
+
+\begin{lem}[外積の評価]\label{C:lem:wedge}
+\tP\ 内積空間 $(\R^4,G)$ の正規直交基底で成分を書く。$\su(2)$ に値をとる 1 次の形式 $a=\sum_ia_i\,\dd x_i$、$b$ について $B(a,b):=a\wedge b+b\wedge a=\sum_{i<j}([a_i,b_j]-[a_j,b_i])\,\dd x_i\wedge\dd x_j$ とおく（$a\wedge a=\frac12B(a,a)$）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $X,Y\in\su(2)$ について $|[X,Y]|\le\sqrt2|X||Y|$。
+\item $|a\wedge a|\le|a|^2$、$|B(a,b)|\le2|a||b|$、$a\wedge a-c\wedge c=\frac12B(a-c,a+c)$、したがって $|a\wedge a-c\wedge c|\le|a-c|\,|a+c|$。
+\item 実数値の 1 次の形式 $\alpha$ について $|\alpha\wedge a|\le|\alpha||a|$。
+\item 計量 $g$ の Levi-Civita 接続と $A$ から作った共変微分 $\nabla_A$ について、$\ad P$ 値の 1 次の形式 $a$ は $|\dd_Aa|\le\sqrt2|\nabla_Aa|$ をみたす。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) $\Im\HH$ では $xy=-\langle x,y\rangle+x\times y$（ベクトル積）なので $[x,y]=2x\times y$、${|x\times y|\le|x||y|}$。$\su(2)$ のノルムは $\HH$ のノルムの $\sqrt2$ 倍（ゲージ1 問 1(b)）なので $|[x,y]|=2\sqrt2|x\times y|_\HH\le2\sqrt2|x|_\HH|y|_\HH=\sqrt2|x||y|$。
+(b) (a) から
+\[
+|[a_i,b_j]-[a_j,b_i]|^2\le2(|a_i||b_j|+|a_j||b_i|)^2\le4(|a_i|^2|b_j|^2+|a_j|^2|b_i|^2)
+\]
+で、$i<j$ について和をとると $|B(a,b)|^2\le4|a|^2|b|^2$。また
+\[
+|a\wedge a|^2=\sum_{i<j}|[a_i,a_j]|^2\le2\sum_{i<j}|a_i|^2|a_j|^2\le\Bigl(\sum_i|a_i|^2\Bigr)^2.
+\]
+$B$ は対称な双線形写像なので $B(a-c,a+c)=B(a,a)-B(c,c)$。
+(c) 成分ごとの Lagrange の恒等式 $|\alpha\wedge a|^2=|\alpha|^2|a|^2-|\sum_i\alpha_ia_i|^2$。
+(d) Levi-Civita 接続は捩れがないので $(\dd_Aa)_{ij}=(\nabla_Aa)_{ij}-(\nabla_Aa)_{ji}$（$(\nabla_Aa)_{ij}$ は $\nabla_{e_i}a$ の $j$ 成分）。$|u-v|^2\le2(|u|^2+|v|^2)$ を $i<j$ について足す。
+\end{proof}
+
+\paragraph{切り落とし関数。}滑らかな ${\beta:\R\to[0,1]}$ を、$t\le1$ で $\beta=1$、$t\ge2$ で $\beta=0$、$|\beta'|\le2$ となるようにとる（傾き $-1$ の折れ線を滑らかにすればよい）。
+
+\begin{defn}[近似解]\label{C:def:approx}
+$f\in\Fr$ を $x$ の上の枠、$0<\lambda\le r_0^2$ とし、$b:=\sqrt\lambda$（$2b\le2r_0$）とおく。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item （束）$U_0:=\Psi_f(B_{2b})$、$U_1:=X\setminus\Psi_f(\overline{B}_{b/2})$ の上の自明な主 $\SU(2)$ 束を、$U_0\cap U_1$ の上で局所切断の関係 $s_0=s_1\cdot(\mathfrak u\circ\Psi_f^{-1})$ で貼り合わせたものを $P_{f,\lambda}$ とする。
+\item （接続）$U_1$ の上では、切断 $s_1$ で
+\[
+A'_1:=\beta(|z|/b)\,A^\sharp_\lambda\quad(z=\Psi_f^{-1}(\cdot)\in B_{2r_0}),\qquad A'_1:=0\quad(X\setminus\Psi_f(B_{2b}))
+\]
+と表される接続、$U_0$ の上では、切断 $s_0$ で $A'_0:=\mathfrak u\cdot A'_1$（$z\ne0$）と表される接続を考える。$|z|\le b$ では $\beta=1$ なので、補題~\ref{C:lem:singgauge}(a) により $A'_0=\mathfrak u\cdot A^\sharp_\lambda=A_\lambda$ で、$A'_0$ は原点を越えて滑らかに延びる。こうして得られる $P_{f,\lambda}$ の滑らかな接続を $A'_{f,\lambda}$ と書き、\emph{近似解}という。
+\end{enumerate}
+\end{defn}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\fill[gray!12] (0,0) circle (2.6);
+\fill[white] (0,0) circle (1.3);
+\fill[red!8] (0,0) circle (1.3);
+\draw[thick] (0,0) circle (1.3);
+\draw[thick,dashed] (0,0) circle (2.6);
+\draw[densely dotted] (0,0) circle (0.65);
+\fill (0,0) circle (1.5pt) node[left,font=\scriptsize] {$x$};
+\draw[<->] (0,0) -- (-30:1.3) node[pos=0.6,below left=-1pt,font=\scriptsize] {$b$};
+\draw[<->] (0,0) -- (-1.84,-1.84) node[midway,above left,font=\scriptsize] {$2b$};
+\node[font=\scriptsize,align=center] at (0,0.62) {$A'=A_\lambda$\\[-2pt]（$\delta$ で ASD）};
+\node[font=\scriptsize,align=center] at (0,1.95) {$A'=\beta A^\sharp_\lambda$};
+\node[font=\scriptsize,anchor=west] at (3.0,1.2) {$|z|\le b$：誤差は計量の歪み $O(|z|)|F_\lambda|$};
+\node[font=\scriptsize,anchor=west] at (3.0,0.45) {$b\le|z|\le2b$：切り落としの誤差 $\dd\beta\wedge A^\sharp$};
+\node[font=\scriptsize,anchor=west] at (3.0,-0.3) {$|z|\ge2b$：$A'=0$（自明な接続）};
+\node[font=\scriptsize,anchor=west] at (3.0,-1.05) {$b=\sqrt\lambda$：首の長さ $\log(b/\lambda)=\log(1/b)$};
+\end{tikzpicture}
+\caption{近似解 $A'_{f,\lambda}$（座標 $z=\Psi_f^{-1}$ で見た図）。点線の円 $|z|=b/2$ と破線の円 $|z|=2b$ の間が束の貼り合わせの重なり $U_0\cap U_1$ である。}\label{C:fig:glue}
+\end{figure}
+
+\begin{lem}[近似解の基本性質]\label{C:lem:frame}
+\tP\ (a) $c_2(P_{f,\lambda})=1$。とくに $P_{f,\lambda}$ は $c_2=1$ の任意の主 $\SU(2)$ 束 $P$ と同型である（ゲージ1 定理 2.23(d)\tC）。
+(b) $A'_{f,\lambda}$ は $X\setminus\Psi_f(B_{2b})$ の上で自明な接続（平坦）である。
+(c) $R\in\SO(4)$ を $R(z)=qz\bar p$ と書くと、束の同型 ${\varphi:P_{f\cdot R,\lambda}\to P_{f,\lambda}}$ で $\varphi^*A'_{f,\lambda}=A'_{f\cdot R,\lambda}$ となるものがある。したがって $(P_{f,\lambda},A'_{f,\lambda})$ の同型類は $(x,\lambda)$ だけで決まる。
+\end{lem}
+
+\begin{proof}
+(a) ゲージ1 補題 2.20 を、埋め込み $\phi(w):=\Psi_f(bw)$（$|w|<2$）、$s_{\mathrm{in}}=s_0$、$s_{\mathrm{out}}=s_1$、$g=\mathfrak u\circ\Psi_f^{-1}$ に使うと、$c_2(P_{f,\lambda})=\deg(\mathfrak u|_{S^3})=1$（ゲージ1 定理 2.23(c) の $k=1$。$\mathfrak u\circ\phi=\mathfrak u$ は $w\mapsto w/|w|$）。
+(b) 定義から。
+(c) $\SO(4)$ のすべての元は単位四元数 $q$、$p$ で $z\mapsto qz\bar p$ と書ける\tC（$\Sp(1)\times\Sp(1)\to\SO(4)$ は 2 重被覆）。$\Psi_{f\cdot R}=\Psi_f\circ R$ なので、$f\cdot R$ の座標 $z$ で見ると、$P_{f,\lambda}$ の切断 $s_0$、$s_1$ での接続形式は、補題~\ref{C:lem:singgauge}(c) と $\beta(|Rz|/b)=\beta(|z|/b)$ から
+\[
+R^*A'_1=\bar q\cdot(\beta A^\sharp_\lambda),\qquad R^*A'_0=\bar p\cdot A_\lambda\ (|z|\le b),\qquad\text{遷移 }\mathfrak u\circ R=q\,\mathfrak u\,\bar p
+\]
+である（$U_0$ の上の接続形式は $A'_0=\mathfrak u\cdot A'_1$ により $U_1$ の上の接続形式と遷移から決まるので、以下では $U_1$ の側と遷移だけを比べればよい）。一方 $P_{f\cdot R,\lambda}$ では接続形式が $\beta A^\sharp_\lambda$、$A_\lambda$、遷移が $\mathfrak u$ である。局所切断を定数 $c_1=\bar q$（$U_1$ の上）、$c_0=\bar p$（$U_0$ の上）で取り替えると、接続形式は $c_i$ のゲージ作用で変わり、遷移は $c_1^{-1}\mathfrak u\,c_0=q\,\mathfrak u\,\bar p$ に変わる（$A_0=\mathfrak u\cdot A_1$ なら $c_0\cdot A_0=(c_1^{-1}\mathfrak u c_0)\cdot(c_1\cdot A_1)$）。これは $P_{f,\lambda}$ の側のデータと一致するので、二つの束と接続は同型である。$\Fr$ のファイバー（$\SO(4)$）は推移的なので、同型類は $(x,\lambda)$ だけで決まる。
+\end{proof}
+
+\begin{prop}[近似解の誤差]\label{C:prop:approx}
+\tP\ $\lambda_1:=\min\{r_0^2,1\}$ とおく。$X$ と $g$ だけによる定数 $C_0$、$C_2$ があって、すべての $f\in\Fr$ と $0<\lambda\le\lambda_1$ について、$A':=A'_{f,\lambda}$、$x:=\pi(f)$ とすると
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\nrm{F^+_{A'}}_{L^2(X,g)}\le C_0\lambda$；
+\item $\displaystyle\int_{B_g(x,\sqrt\lambda)}|F_{A'}|^2_g\,\dd\vol_g\ \ge\ 8\pi^2-C_2\sqrt\lambda$。
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+$b=\sqrt\lambda$ とし、座標 $z=\Psi_f^{-1}$ で計算する。補題~\ref{C:lem:linalg} は \eqref{C:eq:Gdelta} と $2c_Xr_0\le\frac12$ により $B_{2r_0}$ の各点で使える。$F_{A'}$ は $\Psi_f(B_{2b})$ の外では $0$ である（補題~\ref{C:lem:frame}(b)）。
+
+\emph{第 1 段：内側 $|z|\le b$。}切断 $s_0$ で $F_{A'}=F_\lambda$ で、$\pi^+_\delta F_\lambda=0$。補題~\ref{C:lem:linalg}(b) と \eqref{C:eq:Gdelta} から $|\pi^+_GF_{A'}|_\delta\le C_*c_X|z|\,|F_\lambda|$。
+
+\emph{第 2 段：環状部 $b\le|z|\le2b$。}切断 $s_1$ で $A'=\beta A^\sharp$（$\beta=\beta(|z|/b)$、$A^\sharp=A^\sharp_\lambda$）なので
+\begin{equation}\label{C:eq:Fbeta}
+F_{\beta A^\sharp}=\dd\beta\wedge A^\sharp+\beta\,\dd A^\sharp+\beta^2A^\sharp\wedge A^\sharp=\beta F_{A^\sharp}+\dd\beta\wedge A^\sharp+(\beta^2-\beta)A^\sharp\wedge A^\sharp .
+\end{equation}
+第 1 項は $\delta$ について ASD で $|F_{A^\sharp}|=|F_\lambda|$（補題~\ref{C:lem:singgauge}(b)）なので、第 1 段と同じく $|\pi^+_G(\beta F_{A^\sharp})|_\delta\le C_*c_X|z|\,|F_\lambda|$。第 2 項は $|\dd\beta\wedge A^\sharp|\le|\dd\beta|\,|A^\sharp|\le(2/b)|A^\sharp|$（スカラーの 1 形式との外積。Lagrange の恒等式）、第 3 項は $|\beta^2-\beta|\le\frac14$ と補題~\ref{C:lem:wedge}(b)（$|a\wedge a|\le|a|^2$）から $\le\frac14|A^\sharp|^2$。$\pi^+_G$ は $G$ の内積の直交射影なので、補題~\ref{C:lem:linalg}(a) により $|\pi^+_G\omega|_\delta\le C_*^2|\omega|_\delta$。
+
+\emph{第 3 段：積分。}補題~\ref{C:lem:linalg}(a) で $|\cdot|_g$ と $\dd\vol_g$ を平坦なもので置き換えると、$C_*$ だけによる定数 $C_1$ について
+\[
+\nrm{F^+_{A'}}_{L^2(X,g)}\le C_1\Bigl(c_X\nrm{|z|F_\lambda}_{L^2(\R^4)}+\frac2b\nrm{A^\sharp}_{L^2(b\le|z|\le2b)}+\frac14\nrm{|A^\sharp|^2}_{L^2(b\le|z|\le2b)}\Bigr).
+\]
+極座標（$S^3$ の体積 $2\pi^2$）で、$u=r^2$ と置換して計算すると
+\begin{align*}
+\nrm{|z|F_\lambda}^2_{L^2(\R^4)}&=2\pi^2\int_0^\infty\frac{48\lambda^4r^5}{(\lambda^2+r^2)^4}\,\dd r=16\pi^2\lambda^2,\\
+\nrm{A^\sharp}^2_{L^2(b\le|z|\le2b)}&\le2\pi^2\int_b^{2b}\frac{6\lambda^4}{r^3}\,\dd r=\frac{9\pi^2\lambda^4}{2b^2},\\
+\nrm{|A^\sharp|^2}^2_{L^2(b\le|z|\le2b)}&\le2\pi^2\int_b^{2b}\frac{36\lambda^8}{r^9}\,\dd r=\frac{9\cdot255\,\pi^2\lambda^8}{256\,b^8}\le\frac{9\pi^2\lambda^8}{b^8}
+\end{align*}
+（計算機の記号計算でも確かめた）。よって
+\[
+\nrm{F^+_{A'}}_{L^2}\le C_1\Bigl(4\pi c_X\lambda+3\sqrt2\pi\frac{\lambda^2}{b^2}+\frac{3\pi}{4}\frac{\lambda^4}{b^4}\Bigr)=C_1\Bigl((4\pi c_X+3\sqrt2\pi)\lambda+\frac{3\pi}{4}\lambda^2\Bigr),
+\]
+$\lambda\le1$ で (a) が $C_0:=C_1(4\pi c_X+3\sqrt2\pi+3\pi/4)$ について成り立つ。
+
+\emph{第 4 段：(b)。}$B_g(x,b)=\Psi_f(B_b)$ の上で $F_{A'}=F_\lambda$。補題~\ref{C:lem:linalg}(c) と \eqref{C:eq:Gdelta} から
+\[
+\int_{B_g(x,b)}|F_{A'}|^2_g\,\dd\vol_g\ \ge\ (1-C_*c_Xb)\int_{B_b}|F_\lambda|^2\,\dd z=(1-C_*c_X\sqrt\lambda)\cdot8\pi^2\frac{1+3\lambda}{(1+\lambda)^3}
+\]
+（球のエネルギー $8\pi^2b^4(b^2+3\lambda^2)/(b^2+\lambda^2)^3$ はゲージ1 問 17(a)。$b^2=\lambda$ を代入）。$(1-4\lambda^2)(1+\lambda)^3=1+3\lambda-\lambda^2-11\lambda^3-12\lambda^4-4\lambda^5\le1+3\lambda$ なので $(1+3\lambda)/(1+\lambda)^3\ge1-4\lambda^2$ で、右辺 $\ge8\pi^2(1-C_*c_X\sqrt\lambda)(1-4\lambda^2)\ge8\pi^2-C_2\sqrt\lambda$。
+\end{proof}
+
+\begin{rem}[誤差の三つの源と尺度の選び方]\label{C:rem:errors}
+(1) 計量の歪みの寄与 $c_X\nrm{|z|F_\lambda}=4\pi c_X\lambda$ は切り落としの半径 $b$ によらない。正規座標では実は $\nrm{G-\delta}\le c|z|^2$ なので、この項は $O(\lambda^{2}\sqrt{\log(1/\lambda)})$ まで改良できる（問~\ref{pr:C_glue}(b)）が、ここでは使わない。計量が $x$ の近くで共形平坦なら、ASD 方程式の共形不変性（ゲージ1 命題 3.7）によりこの項は消える。
+(2) 切り落としの寄与は $\lambda^2/b^2$ の程度で、$b$ を大きくすると小さくなる。一方 $b$ は $X$ の座標球に収まる必要があり、また一様評価（命題~\ref{C:prop:uniform}）の証明では、首の部分 $\lambda\ll|z|\ll1$ を対数的に長くとる必要がある。円柱の座標 $t=\log|z|$ で見ると、首の内側の長さ $\log(b/\lambda)$ と外側の長さ $\log(1/b)$ が $b=\sqrt\lambda$ でちょうど等しくなる（問~\ref{pr:C_glue}(c)）。
+(3) 誤差 $C_0\lambda$ は $L^2$ ノルムで測る。$L^2$ の 2 形式のノルムは 4 次元で尺度不変（ゲージ1 問 12）なので、$\lambda$ の冪が誤差の大きさを素直に表す。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{線形化、Weitzenböck の公式と一様評価}\label{C:ss:weitz}
+%--------------------------------------------------
+$A'$ の近くの ASD 接続を $A'+a$ の形で探す。ゲージ1 命題 2.3(c) から
+\[
+F^+_{A'+a}=F^+_{A'}+\dd^+_{A'}a+(a\wedge a)^+
+\]
+で、線形化は ${\dd^+_{A'}:\Om^1(\ad P)\to\Om^+(\ad P)}$ である。その形式的随伴は $\dd_{A'}^*$ を $\Om^+$ に制限したもので（$\xi\in\Om^+$ なら $\langle\dd^+a,\xi\rangle=\langle\dd a,\xi\rangle$）、$\dd^{+*}_{A'}$ と書く。$\dd^+_{A'}$ は全射に近いが、核が大きい（ゲージの方向と $\cM$ の接方向）。そこで解を $a=\dd^{+*}_{A'}\xi$ の形に限ると、方程式は $\xi$ についての 2 階の楕円型方程式
+\[
+\dd^+_{A'}\dd^{+*}_{A'}\xi+(\dd^{+*}_{A'}\xi\wedge\dd^{+*}_{A'}\xi)^+=-F^+_{A'}
+\]
+になる。線形部分 $L:=\dd^+_{A'}\dd^{+*}_{A'}$ が可逆なら $Q:=\dd^{+*}_{A'}L^{-1}$ は $\dd^+_{A'}$ の右逆写像（$\dd^+_{A'}Q=1$）である。$L$ の可逆性を調べる道具が Weitzenböck の公式である。
+
+\begin{lem}[係数のない場合]\label{C:lem:2dplus}
+\tP\ (a) 向きづけられた 4 次元 Riemann 多様体の実数値の自己双対な 2 次の形式 $\xi$ について、$\Delta=\dd\dd^*+\dd^*\dd$ とおくと $\Delta\xi=2\,\dd^+\dd^*\xi$。
+(b) 平坦な $\R^4$ では $\Delta$ は成分ごとの $-\sum_i\partial_i^2=\nabla^*\nabla$ なので、$\Om^+$ の上で $2\dd^+\dd^*=\nabla^*\nabla$。
+(c) $X$ を閉多様体、$b_+=0$ とし、自明な束 $X\times\SU(2)$ の自明な接続 $\theta$ を考える。$\xi\in\Om^+(\su(2))$ が $\dd^{+*}_\theta\xi=0$ をみたせば $\xi=0$。とくに $\dd^+_\theta\dd^{+*}_\theta=\frac12\Delta$ は $\Om^+(\su(2))$ の上で単射である。
+\end{lem}
+
+\begin{proof}
+(a) 4 次元では $\dd^*=-\star\dd\star$（2 次と 3 次の形式の上）。$\star\xi=\xi$ なので $\dd^*\xi=-\star\dd\xi$、すなわち $\star\dd\xi=-\dd^*\xi$（3 次の形式で $\star\star=-1$）。すると $\dd^*\dd\xi=-\star\dd(\star\dd\xi)=\star\dd\dd^*\xi$ で、$\Delta\xi=\dd\dd^*\xi+\star(\dd\dd^*\xi)=2(\dd\dd^*\xi)^+$。
+(b) 平坦な座標では $\dd$、$\dd^*$ は定数係数で、$\Delta$ が成分ごとの $-\sum_i\partial_i^2$ になることは直接の計算で確かめられる（計算機の記号計算でも $2\dd^+\dd^*=-\sum_i\partial_i^2$ を確かめた）。Levi-Civita 接続は $\nabla=\dd$（成分ごとの微分）なので $\nabla^*\nabla=-\sum_i\partial_i^2$。
+(c) $\su(2)$ の基底で成分に分ければ (a) が成分ごとに使える。$\dd^*\xi=0$ なら (a) の証明の式 $\star\dd\xi=-\dd^*\xi$ から $\dd\xi=0$ も成り立ち、$\xi$ は自己双対な調和形式で、成分は $\cH^+=0$ に入る（$b_+=\dim\cH^+$。基礎4 系 6.4、基礎1 問 59）。最後の主張は $\langle\dd^+\dd^{+*}\xi,\xi\rangle=\nrm{\dd^{+*}\xi}^2$ から。
+\end{proof}
+
+\begin{prop}[Weitzenböck の公式]\label{C:prop:weitz}
+\tC\ 向きづけられた 4 次元 Riemann 多様体の上の主 $\SU(2)$ 束 $P$ の接続 $A$ と $\xi\in\Om^+(\ad P)$ について
+\begin{equation}\label{C:eq:weitz}
+2\,\dd^+_A\dd^{*}_A\xi=\nabla_A^*\nabla_A\xi+\frac s3\,\xi-2W^+(\xi)+\{F^+_A,\xi\} .
+\end{equation}
+ここで $\nabla_A$ は $A$ と Levi-Civita 接続から作った共変微分、$s$ はスカラー曲率、$W^+$ は Weyl 曲率の自己双対部分（$\Lambda^+$ の跡が $0$ の対称な自己準同型として作用）、$\{F^+_A,\xi\}$ は曲率の項で、正の向きの正規直交余枠から作ったゲージ1 表 3 の基底 $\omega^+_m$ で $F^+_A=\sum_mF_m\omega^+_m$、$\xi=\sum_m\xi_m\omega^+_m$ と書くと
+\[
+\{F^+_A,\xi\}=2\sum_{l,m,n}\epsilon_{lmn}[F_l,\xi_m]\,\omega^+_n,\qquad|\{F^+_A,\xi\}|\le2\sqrt2\,|F^+_A|\,|\xi|
+\]
+である（$\epsilon_{lmn}$ は 3 文字の置換の符号）。出典：Bourguignon--Lawson, Stability and isolation phenomena for Yang--Mills fields, Comm.\ Math.\ Phys.\ 79 (1981)、FU 付録 C\tQ、DK 第 6 章 §6.1\tQ。
+\end{prop}
+
+\begin{rem}[公式のどこを確かめたか]\label{C:rem:weitzcheck}
+係数の規約は文献ごとに違う（$\dd^+\dd^{+*}$ と $2\dd^+\dd^*$、$|\omega^+_m|^2=1$ と $2$ など）ので、次の 3 点を確かめた。(i) 曲率のない場合は補題~\ref{C:lem:2dplus}。(ii) 平坦な $\R^4$ で定数係数の接続 $A=\sum A_i\dd x_i$（$A_i\in\su(2)$ は定数、$F_A=\sum_{i<j}[A_i,A_j]\dd x_{ij}$）について、$2\dd^+_A\dd^*_A-\nabla_A^*\nabla_A$ は 0 階の作用素で、$F^-_A$ によらず、上の $\{F^+_A,\cdot\}$ に一致すること（1 階の項の打ち消しも含めて、計算機で数値的に）。(iii) 曲率の項の係数：定曲率 $K$ の空間（$s=12K$、$W^\pm=0$）では 2 次の形式の Weitzenböck の項は $p(n-p)K=4K=s/3$、Kähler 曲面では Kähler 形式 $\omega$ が平行かつ調和で、$W^+$ の固有値が $(s/6,-s/12,-s/12)$（$\omega$ の上で $s/6$）なので $(s/3-2W^+)\omega=0$ と整合する。
+\end{rem}
+
+\begin{cor}[$S^4$ の ASD 接続は正則]\label{C:cor:s4reg}
+\tP（命題~\ref{C:prop:weitz} を認めて）半径 $1$ の丸い $S^4$ の上の主 $\SU(2)$ 束の ASD 接続 $A$ について、$\xi\in\Om^+(\ad P)$ なら
+\[
+2\nrm{\dd^{*}_A\xi}^2_{L^2}=\nrm{\nabla_A\xi}^2_{L^2}+4\nrm\xi^2_{L^2},\qquad\text{とくに}\quad\langle\dd^+_A\dd^{+*}_A\xi,\xi\rangle\ge2\nrm\xi^2_{L^2}.
+\]
+したがって $H^2_A=0$ で、$A$ は正則である。$\cM_1(S^4)$ は可約点をもたず（$H^2(S^4;\Z)=0$）、次元 $d(1)=5$ の滑らかな多様体である（ゲージ1 例 7.23 の $\cM_1(S^4)\cong\R^4\times(0,\infty)$ と整合する）。
+\end{cor}
+
+\begin{proof}
+丸い $S^4$ は $s=12$、$W=0$（共形平坦）で、$F^+_A=0$。\eqref{C:eq:weitz} と $\xi$ の内積をとって積分すると $2\nrm{\dd^*_A\xi}^2=\nrm{\nabla_A\xi}^2+4\nrm\xi^2$。$\dd^{+*}_A\xi=\dd^*_A\xi$ なので第 2 の式が出る。$H^2_A\cong\Ker\dd^{+*}_A$（命題~\ref{A:prop:elliptic}）は $0$。可約な ASD 接続は $e^2=-k$ をみたす $e\in H^2(S^4;\Z)=0$ を与える（命題~\ref{B:prop:reducible}(a)）ので $k=1$ ではありえない。残りは定理~\ref{A:thm:kuranishi}（$H^2_A=0$、既約）と次元公式（定理~\ref{B:thm:index}、$b_1=b_+=0$）。
+\end{proof}
+
+正則性の議論は $S^4$ で閉じている：$S^4$ の上では Weitzenböck の公式の $s/3>0$ が余核を消す。一方 $X$ の側では、$b_+=0$ が自明な接続の余核を消す（補題~\ref{C:lem:2dplus}(c)）。近似解 $A'_{f,\lambda}$ は、尺度 $\lambda$ で見ると「$S^4$ の標準 instanton」、尺度 $1$ で見ると「$X$ の自明な接続」で、首でつながっている。二つの可逆性を首で貼り合わせると、$\lambda$ によらない評価が得られる。
+
+\begin{prop}[右逆写像の一様評価]\label{C:prop:uniform}
+\tC\ $X$ を $b_+=0$ の向きづけられた閉 4 次元 Riemann 多様体とする。$\lambda_2\in(0,\lambda_1]$ と $C_Q>0$ があって、すべての $f\in\Fr$ と $0<\lambda\le\lambda_2$ について、$A'=A'_{f,\lambda}$ の
+\[
+L_{f,\lambda}:=\dd^+_{A'}\dd^{+*}_{A'}:\ L^2_2(\Lambda^+\otimes\ad P_{f,\lambda})\to L^2(\Lambda^+\otimes\ad P_{f,\lambda})
+\]
+は同型で、${Q_{f,\lambda}:=\dd^{+*}_{A'}L_{f,\lambda}^{-1}:L^2(\Lambda^+\otimes\ad P_{f,\lambda})\to L^2_1(\Lambda^1\otimes\ad P_{f,\lambda})}$ は $\dd^+_{A'}Q_{f,\lambda}=1$ と
+\begin{equation}\label{C:eq:uniform}
+\nrm{Q_{f,\lambda}\eta}_{L^4}+\nrm{\nabla_{A'}Q_{f,\lambda}\eta}_{L^2}\le C_Q\nrm\eta_{L^2}
+\end{equation}
+をみたす。出典：C.\,H.\ Taubes, Self-dual Yang--Mills connections on non-self-dual 4-manifolds, J.\ Differential Geom.\ 17 (1982)、DK 第 7 章 §7.2\tQ、FU 第 8 章\tQ。
+\end{prop}
+
+$L_{f,\lambda}$ が同型であることは $\Ker\dd^{+*}_{A'}=0$ と同値である（$L$ は自己随伴な 2 階の楕円型作用素なので Fredholm で指数 $0$（基礎4 定理 5.13）、$\langle L\xi,\xi\rangle=\nrm{\dd^{+*}_{A'}\xi}^2$）。引用の本体は定数 $C_Q$ が $\lambda$ と $f$ によらないことである。
+
+\begin{rem}[一様評価の証明の筋書き]\label{C:rem:uniformidea}
+(1) \emph{尺度不変なノルム。}1 次の形式の $L^4$ ノルム、その共変微分の $L^2$ ノルム、2 次の形式の $L^2$ ノルムは、どれも $\R^4$ の相似 $z\mapsto\lambda z$ で不変である（ゲージ1 問 12 の指数 $k+j-4/p$ が $1+0-1$、$1+1-2$、$2+0-2$ で $0$）。\eqref{C:eq:uniform} はこの三つだけで書かれているので、泡の部分を尺度 $\lambda$ で拡大して $S^4$ の上で評価してよい。
+(2) \emph{二つの模型。}泡の側では、$S^4$ の標準 instanton について $\langle L\xi,\xi\rangle\ge2\nrm\xi^2$（系~\ref{C:cor:s4reg}）から逆写像の評価が出る。$X$ の側では、自明な接続で $L_\theta=\frac12\Delta$ が単射（補題~\ref{C:lem:2dplus}(c)。ここで $b_+=0$ を使う）なので逆写像がある。
+(3) \emph{首での貼り合わせ。}二つの逆写像を切り落とし関数 $\gamma_1$、$\gamma_2$ で貼り合わせた近似的な逆写像の誤差は、$\dd\gamma_i$ と逆写像の積で、$L^4$ で測った $\nrm{\dd\gamma_i}_{L^4}$ で押さえられる。首の円柱の座標 $t=\log|z|$ で長さ $N$ の区間で $0$ から $1$ へ線形に動く関数（$|z|$ について対数的）をとると、$\nrm{\dd\gamma}_{L^4}^4=2\pi^2/N^3$ で、$N\approx\frac12\log(1/\lambda)\to\infty$ なので誤差は小さくなる（問~\ref{pr:C_glue}(c)）。Neumann 級数で真の逆写像が得られ、評価は一様になる。
+(4) \emph{$b_+=0$ の役割。}$b_+>0$ なら $\cH^+\otimes\su(2)$ が $X$ の側の $L_\theta$ の核になり、貼り合わせた $L_{f,\lambda}$ は $\lambda\to0$ で $0$ に近づく固有値をもつ（その固有空間は $\cH^+\otimes\su(2)$ の $3b_+$ 次元に近い）。このとき $Q$ の一様評価は成り立たず、ASD 方程式は $3b_+$ 次元の空間に値をとる有限次元の「障害写像」の零点の問題に帰着する（DK 第 7 章 §7.2\tQ）。$b_1=0$ なら $\cM_1$ の次元 $d(1)=5-3b_+$ は、端の径数の次元 $5$ から障害の次元 $3b_+$ を引いたものである。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{縮小写像の補題と Taubes の定理}\label{C:ss:taubes}
+%--------------------------------------------------
+\begin{lem}[2 次の方程式の補題]\label{C:lem:contraction}
+\tP\ $E$ を Banach 空間、${q:E\to E}$ を $q(0)=0$ と
+\begin{equation}\label{C:eq:quadlip}
+\nrm{q(x)-q(x')}\le k\bigl(\nrm x+\nrm{x'}\bigr)\nrm{x-x'}\qquad(x,x'\in E)
+\end{equation}
+をみたす写像とする（$k>0$）。$y\in E$、$\nrm y<1/(4k)$ なら次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $x+q(x)=y$ の解 $x$ で $\nrm x<1/(2k)$ をみたすものがただ一つある。
+\item その解は $\nrm x\le2\nrm y$、$\nrm{x-y}\le4k\nrm y^2$ をみたす。
+\item $\rho<1/(4k)$ とし、$\nrm y,\nrm{y'}\le\rho$ の解を $x$、$x'$ とすると $\nrm{x-x'}\le(1-4k\rho)^{-1}\nrm{y-y'}$。
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+$r:=2\nrm y$、$\overline B:=\{x:\nrm x\le r\}$、$T(x):=y-q(x)$ とおく。\eqref{C:eq:quadlip} で $x'=0$ とすると $\nrm{q(x)}\le k\nrm x^2$。$x\in\overline B$ なら $\nrm{T(x)}\le\nrm y+kr^2=\nrm y(1+4k\nrm y)\le2\nrm y=r$ なので $T(\overline B)\subset\overline B$。$x,x'\in\overline B$ なら $\nrm{T(x)-T(x')}\le2kr\nrm{x-x'}=4k\nrm y\,\nrm{x-x'}$ で、$4k\nrm y<1$ なので $T$ は完備な距離空間 $\overline B$ の縮小写像である。Banach の不動点定理により不動点 $x$、すなわち $x+q(x)=y$ の解で $\nrm x\le2\nrm y$ のものがある。$\nrm{x-y}=\nrm{q(x)}\le k\nrm x^2\le4k\nrm y^2$ で (b)。一意性：$\nrm x,\nrm{x'}<1/(2k)$ の解 $x$、$x'$ について $\nrm{x-x'}=\nrm{q(x')-q(x)}\le k(\nrm x+\nrm{x'})\nrm{x-x'}$ で、$k(\nrm x+\nrm{x'})<1$ なので $x=x'$。存在した解は $\nrm x\le2\nrm y<1/(2k)$ をみたすので (a)。(c) $\nrm{x-x'}\le\nrm{y-y'}+k(\nrm x+\nrm{x'})\nrm{x-x'}\le\nrm{y-y'}+4k\rho\nrm{x-x'}$。
+\end{proof}
+
+定数 $1/(4k)$ は改良できない：$E=\R$、$q(x)=kx^2$ では $x+kx^2=y$ は $y<-1/(4k)$ で実数解をもたない（問~\ref{pr:C_contr}(a)）。DK §7.2\tQ の補題も同じ形である。
+
+\begin{thm}[Taubes の存在定理]\label{C:thm:taubes}
+\tP（命題~\ref{C:prop:uniform} と、下の第 4 段で引く正則性（\tC）を認めて）$X$ を $b_+=0$ の向きづけられた閉 4 次元 Riemann 多様体とする（$b_1$ と計量は任意）。定数 $\lambda_0\in(0,\lambda_2]$ と $C>0$ があって、すべての $f\in\Fr$（$x:=\pi(f)$）と $0<\lambda<\lambda_0$ について次が成り立つ。$A':=A'_{f,\lambda}$、$Q:=Q_{f,\lambda}$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $a\in Q(L^2)$ で $\nrm{\dd^+_{A'}a}_{L^2}<1/(2C_Q^2)$ かつ $A'+a$ が ASD となるものがただ一つある。これを $a_{f,\lambda}$ とし、$A_{f,\lambda}:=A'+a_{f,\lambda}$ とおく。$\nrm{a_{f,\lambda}}_{L^4}+\nrm{\nabla_{A'}a_{f,\lambda}}_{L^2}\le C\lambda$。
+\item $A_{f,\lambda}$ は滑らかな ASD 接続にゲージ同値で、正則（$H^2=0$）かつ既約である。
+\item $\displaystyle\int_{B_g(x,\sqrt\lambda)}|F_{A_{f,\lambda}}|^2\,\dd\vol_g\ge8\pi^2-C\sqrt\lambda$（エネルギーの集中）。
+\item （同変性）束の同型 ${\varphi:P_1\to P_2}$ が近似解を写すなら（$\varphi^*A'_2=A'_1$）、$\varphi^*A_2=A_1$。とくに補題~\ref{C:lem:frame}(c) により、$[A_{f,\lambda}]\in\cM_1$ は $(x,\lambda)$ だけで決まる。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+$\lambda_0\le\lambda_2$ を、$C_0\lambda_0<1/(4C_Q^2)$ と、第 6 段の条件をみたすようにとる。
+
+\emph{第 1 段：方程式の書き換え。}$\eta\in L^2(\Lambda^+\otimes\ad P_{f,\lambda})$ について $a=Q\eta\in L^2_1$ とおくと、\eqref{C:eq:uniform} から $a\in L^4$ で $a\wedge a\in L^2$、$\dd^+_{A'}a=\eta$。ゲージ1 命題 2.3(c)（$L^2_1$ の $a$ でも、滑らかなもので近似して成り立つ）から
+\[
+F^+_{A'+Q\eta}=F^+_{A'}+\eta+q(\eta),\qquad q(\eta):=(Q\eta\wedge Q\eta)^+ .
+\]
+よって $A'+Q\eta$ が ASD であることは $\eta+q(\eta)=-F^+_{A'}$ と同値である。$Q$ は単射（$\dd^+_{A'}Q=1$）なので、$a\in Q(L^2)$ と $\eta=\dd^+_{A'}a$ は 1 対 1 に対応する。
+
+\emph{第 2 段：$q$ の評価。}補題~\ref{C:lem:wedge}(b) と $|\pi^+\omega|\le|\omega|$ から各点で $|q(\eta)-q(\eta')|\le|Q(\eta-\eta')|\,|Q(\eta+\eta')|$。Hölder の不等式と \eqref{C:eq:uniform} で
+\[
+\nrm{q(\eta)-q(\eta')}_{L^2}\le\nrm{Q(\eta-\eta')}_{L^4}\nrm{Q(\eta+\eta')}_{L^4}\le C_Q^2\bigl(\nrm\eta_{L^2}+\nrm{\eta'}_{L^2}\bigr)\nrm{\eta-\eta'}_{L^2}.
+\]
+$q(0)=0$ なので、$q$ は $E=L^2$ で \eqref{C:eq:quadlip} を $k=C_Q^2$ でみたす。
+
+\emph{第 3 段：(a)。}$y:=-F^+_{A'}$ は $\nrm y_{L^2}\le C_0\lambda<1/(4C_Q^2)$（命題~\ref{C:prop:approx}(a)）。補題~\ref{C:lem:contraction} により $\eta+q(\eta)=y$ の解 $\eta$ で $\nrm\eta<1/(2C_Q^2)$ のものがただ一つあり、$\nrm\eta\le2C_0\lambda$。第 1 段の対応で (a) の存在と一意性が出て、$a=Q\eta$ は \eqref{C:eq:uniform} から $\nrm a_{L^4}+\nrm{\nabla_{A'}a}_{L^2}\le2C_QC_0\lambda$。
+
+\emph{第 4 段：滑らかさ。}$A=A'+a$ は $L^2_1$ の接続で、ほとんどいたるところ $F^+_A=0$ をみたす。$L^2_1$ の接続の局所的な Coulomb ゲージ（ゲージ1 注意 6.7(3)\tC）と弱解の正則性（ゲージ1 命題 7.4）により、局所的に $L^2_2$ のゲージ変換で滑らかになり、それらを貼り合わせて、$L^2_2$ のゲージ変換 $u$ で $u\cdot A$ が滑らかになる\tC（DK 第 2 章 §2.3・第 4 章 §4.2\tQ、Wehrheim『Uhlenbeck Compactness』）。以下、$A$ の性質はゲージ不変な形で述べる。$c_2=1$ は束 $P_{f,\lambda}$ から（補題~\ref{C:lem:frame}(a)）。
+
+\emph{第 5 段：正則性。}$b\in L^2_1(\Lambda^1\otimes\ad P)$ について $\dd^+_{A'+a}b=\dd^+_{A'}b+B(a,b)^+$（$B$ は補題~\ref{C:lem:wedge}）なので、$\dd^+_AQ=1+E$、$E\eta:=B(a,Q\eta)^+$。補題~\ref{C:lem:wedge}(b)、Hölder、\eqref{C:eq:uniform} から $\nrm{E\eta}_{L^2}\le2\nrm a_{L^4}\nrm{Q\eta}_{L^4}\le2(2C_QC_0\lambda)C_Q\nrm\eta=4C_Q^2C_0\lambda\nrm\eta<\nrm\eta$。よって $1+E$ は $L^2$ で可逆で、${\dd^+_A:L^2_1\to L^2}$ は全射である。$\psi\in\Ker\dd^{+*}_A$（ゲージ変換で滑らかにした接続で考え、$L^2$ に入る）は $\dd^+_A$ の値域全体 $L^2$ と直交するので $\psi=0$。命題~\ref{A:prop:elliptic} から $H^2_A=0$。
+
+\emph{第 6 段：エネルギーの集中と既約性。}$D:=B_g(x,\sqrt\lambda)$ とする。$F_A-F_{A'}=\dd_{A'}a+a\wedge a$ で、補題~\ref{C:lem:wedge}(b)(d) から $\nrm{F_A-F_{A'}}_{L^2}\le\sqrt2\nrm{\nabla_{A'}a}_{L^2}+\nrm a^2_{L^4}\le C_3\lambda$（$\lambda\le1$）。命題~\ref{C:prop:approx}(b) と三角不等式で
+\[
+\nrm{F_A}_{L^2(D)}\ge\sqrt{8\pi^2-C_2\sqrt\lambda}-C_3\lambda,\qquad\text{2 乗して}\quad\int_D|F_A|^2\ge8\pi^2-C\sqrt\lambda
+\]
+（$\lambda$ が小さいとき）。これが (c)。一方、$c_2=1$ の可約な ASD 接続 $B$ は、$e^2=-1$ をみたす $e\in H^2(X;\Z)$ の調和代表 $h_e$（ASD）で $|F_B|^2=8\pi^2|h_e|^2$ と書ける（ゲージ1 命題 3.13(a)(b)、命題~\ref{B:prop:reducible}(a)）。$b_+=0$ なのでそのような $e$ は有限個で（命題~\ref{B:prop:reducible}(d)。$\int|h_e|^2=-e^2=1$ をみたす格子点は有限個）、$M:=\max_e\sup_X\sqrt{8\pi^2}|h_e|<\infty$。測地球の体積は $\vol(D)\le C_5\lambda^2$（補題~\ref{C:lem:linalg}(a)）なので $\int_D|F_B|^2\le M^2C_5\lambda^2$。$\lambda_0$ を $8\pi^2-C\sqrt{\lambda_0}>M^2C_5\lambda_0^2$ となるようにとれば、エネルギー密度はゲージ不変なので $A$ は可約な接続とゲージ同値でない。すなわち既約である。
+
+\emph{第 7 段：(d)。}$\varphi$ は $\dd^\pm$、$\dd^*$、$\nabla$、$L$、$Q$ と可換に $\ad P$ 値の形式を写し（ゲージ1 補題 2.5(c)(d)。各点で等長）、$\varphi^*F^+_{A'_2}=F^+_{A'_1}$。よって $\varphi^*$ は第 1 段の方程式の解を解に、ノルムを保って写す。一意性 (a) から $\varphi^*a_2=a_1$。
+\end{proof}
+
+\begin{rem}[滑らかな依存性]\label{C:rem:smoothdep}
+$f$ と $\lambda$ を動かすと $P_{f,\lambda}$ も動くが、$c_2=1$ の束 $P$ を固定し、$f$ の近くで滑らかに選んだ同型 $P_{f,\lambda}\cong P$ で引き戻すと、$A'_{f,\lambda}$ は $(f,\lambda)$ について滑らかな接続の族、$Q_{f,\lambda}$ は作用素ノルムで滑らかな族になる。方程式 $\eta+q_{f,\lambda}(\eta)+F^+_{A'_{f,\lambda}}=0$ の $\eta$ についての微分は $1+\dd q_\eta$ で、$\nrm{\dd q_\eta}\le2k\nrm\eta<1$ なので可逆である。Banach 空間の陰関数定理\tC により解 $\eta$、したがって $A_{f,\lambda}$ は $(f,\lambda)$ について滑らかに（$L^2_1$ の位相で）動く。正則性（第 4 段）を高い Sobolev ノルムまで込めると $\cB_l$ への写像として滑らかである\tC（DK 第 7 章\tQ）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection{端の記述}\label{C:ss:collar}
+%--------------------------------------------------
+$X$ を単連結（とくに $b_1=0$）で $b_+=0$ とし、$\lambda_0$ を定理~\ref{C:thm:taubes} のものとする。$c_2=1$ の束 $P$ を固定し、$\cM_1$ を $P$ の ASD 接続の同値類の空間（ゲージ1 定義 7.20 の意味で、$c_2=1$ の束と ASD 接続の組の同型類の空間と同じ）とする。定理~\ref{C:thm:taubes}(d) により
+\[
+\tau:\ X\times(0,\lambda_0)\to\cM_1,\qquad\tau(x,\lambda):=[A_{f,\lambda}]\quad(f\text{ は }x\text{ の上の任意の枠})
+\]
+が定まる。これを\emph{中心と尺度の写像}の逆、あるいは\emph{Taubes の写像}という。ゲージ1 定理 7.21 と同じく、$\IM_1=\cM_1\sqcup(\cM_0\times X)$、$\overline{\cM}_1$ は $\cM_1$ の Uhlenbeck の位相での閉包で、$X$ が単連結なら $\cM_0=\{\theta\}$（基礎1 命題 8.26）である。
+
+\begin{thm}[端の記述]\label{C:thm:collar}
+$X$ を単連結な向きづけられた閉 4 次元 Riemann 多様体で $b_+=0$ とする（計量は任意。とくに一般の計量でよい）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item \tP（定理~\ref{C:thm:taubes} の範囲で）$\tau$ は well-defined で、像は既約で正則な点からなる（$\tau(X\times(0,\lambda_0))\subset\cM^*_1$）。$x_n\to x$、$\lambda_n\to0$ なら、$\tau(x_n,\lambda_n)\to(\theta,x)$（Uhlenbeck の位相）。とくに $\overline{\cM}_1=\cM_1\sqcup(\{\theta\}\times X)$。
+\item \tC\ $\lambda_0$ を小さくとり直すと、次が成り立つ。
+\begin{enumerate}[label=(T\arabic*),leftmargin=2.4em]
+\item $\tau$ は $X\times(0,\lambda_0)$ から $\cM^*_1$ の開集合の上への微分同相である。
+\item $\bar\tau(x,0):=(\theta,x)$ で延ばした ${\bar\tau:X\times[0,\lambda_0)\to\overline{\cM}_1}$ は、$\{\theta\}\times X$ の $\overline{\cM}_1$（Uhlenbeck の位相）での開近傍の上への同相写像である。
+\end{enumerate}
+出典：DK 第 7 章 §7.2〜§7.3・第 8 章 §8.2\tQ、FU 第 8〜9 章\tQ、S.\,K.\ Donaldson, An application of gauge theory to four-dimensional topology, J.\ Differential Geom.\ 18 (1983)、Taubes 1982。
+\end{enumerate}
+\end{thm}
+
+\begin{proof}[(a) の証明]
+well-defined なことと像の性質は定理~\ref{C:thm:taubes}(b)(d)。$p_n:=\tau(x_n,\lambda_n)$、$A_n:=A_{f_n,\lambda_n}$（$f_n$ は $x_n$ の上の枠）とする。
+
+\emph{第 1 段：エネルギー測度の収束。}$A_n$ は ASD で $c_2=1$ なので $\int_X|F_{A_n}|^2=8\pi^2$（ゲージ1 定理 3.9）。定理~\ref{C:thm:taubes}(c) から $D_n:=B_g(x_n,\sqrt{\lambda_n})$ の外のエネルギーは $C\sqrt{\lambda_n}\to0$。連続関数 $\chi$ について
+\[
+\Bigl|\int_X\chi|F_{A_n}|^2-8\pi^2\chi(x)\Bigr|=\Bigl|\int_X(\chi-\chi(x))|F_{A_n}|^2\Bigr|\le8\pi^2\sup_{D_n}|\chi-\chi(x)|+2\sup|\chi|\cdot C\sqrt{\lambda_n}\to0
+\]
+（$D_n\subset B_g(x,\dist(x_n,x)+\sqrt{\lambda_n})$ は $x$ に縮む）。すなわち $\mu(p_n)\to8\pi^2\delta_x$。
+
+\emph{第 2 段：極限の決定。}ゲージ1 定理 7.21(a) により、任意の部分列はさらに部分列をとると $q\in\IM_1$ に収束する。収束はエネルギー測度の収束を含む（ゲージ1 定義 7.20 の後の特徴づけ (i)）ので $\mu(q)=8\pi^2\delta_x$。$\mu$ の原子は理想 instanton の点の部分だけなので、$q=([A_\infty],x)$ で $\int|F_{A_\infty}|^2=0$、すなわち $A_\infty$ は平坦で $c_2=0$。$X$ は単連結なので $[A_\infty]=\theta$。極限の一意性（ゲージ1 定理 7.21(b)）から、列全体が $(\theta,x)$ に収束する。
+
+\emph{第 3 段。}$\lambda_n\to0$ で $\tau(x,\lambda_n)\to(\theta,x)$ なので $\{\theta\}\times X\subset\overline{\cM}_1$。逆の包含 $\overline{\cM}_1\subset\IM_1=\cM_1\sqcup(\{\theta\}\times X)$ はゲージ1 定理 7.21 と $\cM_0=\{\theta\}$ から。
+\end{proof}
+
+\paragraph{(b) の証明の要点。}(T1)・(T2) は次の 3 つからなる。
+\begin{enumerate}[label=(\roman*),leftmargin=2em,before=\raggedright]
+\item \emph{滑らかさと局所微分同相。}$\tau$ の滑らかさは注意~\ref{C:rem:smoothdep}。$\tau$ の微分は、$\lambda\to0$ で、$S^4$ の標準 instanton の 5 径数族 $A_{a,\mu}$ の $(a,\mu)$ についての微分（平行移動 4 方向と拡大 1 方向）を尺度 $\lambda$ に縮めたものに近い。これらは $\cM_1(S^4)$ の接空間 $H^1$（5 次元、系~\ref{C:cor:s4reg}）の基底なので、$\tau$ の微分は単射で、$\dim\cM^*_1=d(1)=5$ から局所微分同相になる。
+\item \emph{単射性。}$A_{f,\lambda}$ のエネルギー密度は半径 $\lambda$ 程度の球に集中し（定理~\ref{C:thm:taubes}(c) とその精密化）、集中の中心と尺度から $(x,\lambda)$ を精度よく読み取れる（たとえばエネルギー密度の重心と、エネルギーの半分を含む最小の球の半径）。これと (i) の局所的な単射性を合わせる。
+\item \emph{全射性（(T2) の「開近傍」）。}$\cM_1$ の点列 $[B_n]$ が $(\theta,x)$ に収束したとする。ゲージ1 定理 7.17(b) により、$x_n\to x$、$\lambda_n\to0$ があって $B_n$ を尺度 $\lambda_n$ で拡大した列は $S^4$ の $c_2=1$ の ASD 接続、すなわち標準 instanton $A_{a,\mu}$（ゲージ1 例 7.23(1)、注意 4.11\tC）に収束する。中心と尺度を取り替えて $a=0$、$\mu=1$ としてよい。$X$ の側では $B_n$ は $\theta$ に収束する（ゲージ1 定理 7.16(a)）。首の部分にエネルギーが残らないこと（ゲージ1 注意 7.18 と同じ型の評価）と合わせると、適当なゲージで $B_n-A'_{f_n,\lambda_n}$ が $\dd^+_{A'}$ のスライスの中で \eqref{C:eq:uniform} の意味で小さくなり、定理~\ref{C:thm:taubes}(a) の一意性から $[B_n]=\tau(x_n,\lambda_n)$ となる。この「スライスの中で小さくする」ゲージの選び方と評価が、引用した部分の本体である。
+\end{enumerate}
+
+\begin{rem}[貼り合わせの径数]\label{C:rem:gluingpar}
+一般に二つの ASD 接続 $A_1$（$X$ の上）と $A_2$（$S^4$ の上）を点 $x$ と $\infty$ で貼り合わせるときは、二つのファイバーを同一視する $\SU(2)$（中心 $\pm1$ を除いて $\SO(3)$）の元が「貼り合わせの径数」として現れ、安定化部分群 $\Gamma_{A_1}\times\Gamma_{A_2}$ で割ったものが径数の空間になる。ここでは $A_1=\theta$ で $\Gamma_\theta=\SU(2)$ なので、径数は 1 点に潰れる。補題~\ref{C:lem:frame}(c) で枠の取り替えが定数のゲージ変換 $\bar q$、$\bar p$ で吸収されたのはこのためで、端が $X\times(0,\lambda_0)$（5 次元）になる。$X$ の点 $x$ と尺度 $\lambda$ の 4+1 次元は、$S^4$ の $\cM_1$ の 5 次元（中心 4、尺度 1）と一致する。
+\end{rem}
+
+\begin{rem}[$k\ge2$ と切除]\label{C:rem:general}
+同じ構成は、$c_2=k-l$ の正則な ASD 接続 $A_0$ に $l$ 個の泡を相異なる点で貼り付ける形に一般化され、Uhlenbeck のコンパクト化の層 $\cM_{k-l}\times\Sym^lX$（命題~\ref{B:prop:strata}）の近くでの $\cM_k$ の局所模型を与える（このときは貼り合わせの径数 $\SO(3)^l/\Gamma_{A_0}$ が現れる。DK 第 7 章\tQ）。$b_+>0$ や $A_0$ が正則でない場合は障害写像が現れる（注意~\ref{C:rem:uniformidea}(4)）。また、指数や向きを、離れた二つの領域の寄与の和に分ける「切除」の原理（DK 第 7 章 §7.1\tQ）は、注意~\ref{C:rem:homor}(2) の向きの比較や、連結和での Donaldson 不変量の消滅（定理~\ref{D:thm:vanish}）にも使われる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{C:sec6} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 近似解：正規座標 $\Psi_f$ で、内側 $|z|\le\sqrt\lambda$ に標準 instanton $A_\lambda$、環状部に特異ゲージ $A^\sharp_\lambda$（$|A^\sharp|\le\sqrt6\lambda^2|z|^{-3}$）を切り落としたもの、外側に自明な接続を置く。束は $\mathfrak u=z/|z|$ で貼り合わせて $c_2=1$。誤差は計量の歪み $4\pi c_X\lambda$、切り落とし $3\sqrt2\pi\lambda^2/b^2$、2 次の項 $\frac{3\pi}4\lambda^4/b^4$ で、$b=\sqrt\lambda$ で $\nrm{F^+_{A'}}\le C_0\lambda$。
+\item 方程式 $F^+_{A'+Q\eta}=0$ は $\eta+q(\eta)=-F^+_{A'}$。$Q=\dd^{+*}_{A'}(\dd^+_{A'}\dd^{+*}_{A'})^{-1}$ の一様評価 $\nrm{Q\eta}_{L^4}\le C_Q\nrm\eta_{L^2}$ があれば、$q$ は $k=C_Q^2$ の 2 次の評価をみたし、$\nrm{F^+_{A'}}<1/(4C_Q^2)$ で縮小写像の補題が使える。
+\item 一様評価の材料は、$S^4$ では Weitzenböck の公式 $2\dd^+_A\dd^*_A=\nabla^*_A\nabla_A+s/3-2W^++\{F^+_A,\cdot\}$ の $s/3=4>0$、$X$ では $b_+=0$。ノルムはすべて尺度不変で、首の長さ $\frac12\log(1/\lambda)$ が貼り合わせの誤差を小さくする。
+\item 得られた ASD 接続は正則・既約で、エネルギーは $x$ の半径 $\sqrt\lambda$ の球に集中する。$\tau(x,\lambda)$ は $\lambda\to0$ で $(\theta,x)$ に Uhlenbeck 収束し、端 $X\times(0,\lambda_0)$ の首輪を与える。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec6} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{正則ゲージのまま切り落とさない。}$A_\lambda$ 自身は無限遠で $\mathfrak u^{-1}\dd\mathfrak u$ に近づき、$|A_\lambda|\sim\sqrt6/|z|$ は小さくない。これを $0$ に切り落とすと、環状部の曲率 $\dd\beta\wedge A_\lambda$ は各点で $1/b^2$ の程度、$L^2$ ノルムでは $b$ によらない大きさ（尺度不変）で残り、誤差が小さくならない。特異ゲージに移してはじめて接続形式が $\lambda^2/|z|^3$ で減衰し、その代わり束が非自明になる（貼り合わせ写像 $\mathfrak u$ の写像度 $1$ が $c_2=1$）。
+\item \emph{どのノルムで小さいか。}$\nrm{F^+_{A'}}_{L^2}$ は小さいが、$\sup|F^+_{A'}|$ は小さくない（内側では $|z|\,|F_\lambda|\sim\lambda^{-1}$ の程度）。$L^2\to L^4$ の評価と 4 次元の Sobolev の臨界性が、尺度によらない議論を可能にしている。
+\item \emph{$\dd^+$ の核を気にしない。}$a$ を $\dd^{+*}_{A'}\xi$ の形に限ったので、解は「スライス」の中の一つに決まる。ゲージの方向や $\cM_1$ の接方向（$(x,\lambda)$ の動き）は、近似解 $A'_{f,\lambda}$ の側を動かすことで拾われる。
+\item \emph{$b_+=0$ はどこで効くか。}近似解の誤差評価には $b_+$ は現れない。効くのは一様評価（命題~\ref{C:prop:uniform}）で、$\cH^+\ne0$ なら $X$ の側の $L_\theta$ が核をもち、$Q$ が一様に有界でなくなる。
+\item \emph{(a) と (b) の分担。}定理~\ref{C:thm:collar}(a)（$\tau$ が境界に近づくこと）はこの巻で完全に示したが、§\ref{D:sec7} のコボルディズムに要る「端の近くの点はすべて $\tau$ の像」（(T2)）は引用である。前者だけでは、$\cM_1$ の端に $\tau$ の像以外の点が残る可能性を排除できない。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec6} の問題}
+%--------------------------------------------------
+\begin{probl}{★標準}{C_glue}
+標準 instanton $A_\lambda$ のエネルギー密度 $|F_\lambda|^2=48\lambda^4/(\lambda^2+|z|^2)^4$ と補題~\ref{C:lem:singgauge} を使う。
+(a) $\nrm{|z|F_\lambda}^2_{L^2(\R^4)}=16\pi^2\lambda^2$ と $\int_{b\le|z|\le2b}6\lambda^4|z|^{-6}\,\dd z=9\pi^2\lambda^4/(2b^2)$ を示し、命題~\ref{C:prop:approx} の証明の評価 $\nrm{\dd\beta\wedge A^\sharp_\lambda}_{L^2}\le3\sqrt2\pi\lambda^2/b^2$ を導け。
+(b) 正規座標では $\nrm{G_f(z)-\delta}\le c|z|^2$ である。このとき計量の歪みの寄与は $c\nrm{|z|^2F_\lambda}_{L^2(B_{2b})}$ で押さえられる。$\nrm{|z|^2F_\lambda}^2_{L^2(B_\rho)}\le48\pi^2\lambda^4\log(1+\rho^2/\lambda^2)$ を示し、$b=\sqrt\lambda$ でこの寄与が $O(\lambda^2\sqrt{\log(1/\lambda)})$ であることを確かめよ。
+(c) 円柱の座標 $t=\log|z|$ で、首の内側 $\lambda\le|z|\le b$ と外側 $b\le|z|\le1$ の長さを求め、その小さい方が最大になるのが $b=\sqrt\lambda$ であることを示せ。また $r_1\le|z|\le r_1e^N$ で $\gamma=\log(|z|/r_1)/N$ とおくと $\nrm{\dd\gamma}^4_{L^4}=2\pi^2/N^3$ であること、これに対して $\beta(|z|/b)$ の $\nrm{\dd\beta}_{L^4}$ は $b$ によらず $0$ に近づかないことを示せ。注意~\ref{C:rem:uniformidea}(3) で対数的な切り落としと長い首が要る理由を説明せよ。
+(d) $b=\sqrt\lambda$ のとき、$B_b$ の外の $A_\lambda$ のエネルギーが $32\pi^2\lambda^2$ 以下であることを示せ。\hint{ゲージ1 問 17(a) の $E(r)$。}
+\end{probl}
+
+\begin{probl}{標準}{C_contr}
+(a) $E=\R$、$q(x)=kx^2$（$k>0$）は \eqref{C:eq:quadlip} をみたすことを確かめよ。$x+kx^2=y$ が実数解をもつ条件を求め、$y=-1/(4k)$ で何が起きるかを調べて、補題~\ref{C:lem:contraction} の定数 $1/(4k)$ と一意性の半径 $1/(2k)$ が改良できないことを説明せよ。
+(b) $|y|<1/(4k)$ のとき、$|x|<1/(2k)$ の解を明示し、$|x|\le2|y|$、$|x-y|\le4ky^2$ を直接確かめよ。
+(c) 半径 $r$ の丸い $S^4$（$s=12/r^2$、$W^+=0$）の ASD 接続について $\langle\dd^+_A\dd^{+*}_A\xi,\xi\rangle\ge(2/r^2)\nrm\xi^2$ を示せ。$r\to\infty$ でこの下限が $0$ に近づくことと、命題~\ref{C:prop:uniform} を尺度不変なノルムで述べたことの関係を説明せよ。また系~\ref{C:cor:s4reg} の議論を $c_2=k\ge1$ に使って、$\cM_k(S^4)$ が次元 $8k-3$ の滑らかな多様体であることを示せ（ゲージ1 §4 の予告）。
+(d) $b_1=0$、$b_+>0$ とする。$X\times\SU(2)$ の自明な接続 $\theta$ について $\Ker\dd^{+*}_\theta\cap\Om^+(\su(2))$ の次元を求め、注意~\ref{C:rem:uniformidea}(4) の次元の勘定 $d(1)=5-3b_+$ を $\CP^2$ と $K3$ 曲面について確かめよ。
+\end{probl}
