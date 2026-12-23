@@ -1,0 +1,209 @@
+%==================================================
+% ゲージ理論 第2巻　担当 A：§1〜§2
+%==================================================
+% 担当 A は pre_gauge02.tex にないマクロを使わない
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主題と地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 単連結な閉 4 次元多様体の位相は、交叉形式 $Q_X$（$H^2(X;\Z)$ 上のユニモジュラーな対称双線形形式）でほぼ決まる。位相多様体ではすべてのユニモジュラー形式が現れる（Freedman）。滑らかな多様体ではそうでない：交叉形式が負定値なら $-I$ に対角化できる（Donaldson の対角化定理）。とくに $-E_8\oplus-E_8$ を交叉形式にもつ位相多様体は滑らかにならない。
+\item 証明の道具は ASD 接続のモジュライ空間 $\cM_1$ である。$b_1=b_+=0$ なら、一般の計量で $\cM_1$ は 5 次元で、$e^2=-1$ となる類の組 $\pm e$ ごとに $\CP^2$ 上の錐の形の特異点をもち、端は $X\times(0,\lambda_0)$ である。錐と端を除いたものは $X$ と $\pm\CP^2$ たちの間のコボルディズムで、符号数の比較と格子の議論から対角化が出る。
+\item この巻の主定理は、局所構造（スライス定理と Kuranishi の模型、§\ref{A:sec2}）、次元公式と錐（§\ref{B:sec3}）、横断性（§\ref{B:sec4}）、向き（§\ref{C:sec5}）、Taubes の構成と端（§\ref{C:sec6}）、対角化定理と多項式不変量（§\ref{D:sec7}）で、その依存関係を図~\ref{A:fig:map} に示す。
+\end{enumerate}
+\end{goalbox}
+
+この節では、4 次元多様体の位相を交叉形式で整理し、Donaldson の対角化定理がその中でどこに位置するかを見る。次に、ASD 接続のモジュライ空間を使う証明のアイデアを図で示し、この巻の主定理を並べて、証明の地図と第 3 巻以降への流れを述べる。この節は全体の見取り図で、正確な主張と証明は §\ref{A:sec2} 以降で与える。%
+この節で使う前の巻の結果は次のとおりである。ゲージ1 の命題 3.13・注意 3.14（可約な ASD 接続と $b_+$）、定義 4.2（標準 instanton の 5 径数族）、定理 7.16・定理 7.21（Uhlenbeck のコンパクト化）、例 7.23（$\cM_1(S^4)\cong B^5$）、§7.7（第 2 巻への予告）。基礎1 §6.6 の式 (17) と問 59（$b_\pm=\dim\cH^\pm$）、基礎4 定理 6.5（Poincaré 双対）、基礎2 問 24、指数定理1 定理 4.14（Rokhlin の定理）と命題 7.14。
+
+\Needspace*{12\baselineskip}
+\subsection{交叉形式と 4 次元多様体}\label{A:ss:forms}
+\begin{defn}[交叉形式]\label{A:def:intform}
+$X$ を向きづけられた連結な閉 4 次元多様体とし、$\Lambda_X:=H^2(X;\Z)/\mathrm{tors}$ とおく（有限生成な自由 $\Z$ 加群）。$X$ の\emph{交叉形式}を
+\[
+Q_X:\Lambda_X\times\Lambda_X\to\Z,\qquad Q_X(a,b):=\langle a\cup b,[X]\rangle
+\]
+で定める。$a^2:=Q_X(a,a)$ と書く。$Q_X$ の符号を $(b_+,b_-)$、\emph{符号数}を $\sigma(X):=b_+-b_-$ とする。$Q_X$ が\emph{偶}であるとはすべての $a$ で $a^2$ が偶数であること、そうでないとき\emph{奇}という。$b_+=0$ のとき\emph{負定値}、$b_-=0$ のとき\emph{正定値}という。
+\end{defn}
+
+$X$ が滑らかなら、$\Lambda_X\to H^2(X;\R)=H^2_{\mathrm{dR}}(X)$ の像は格子で、$Q_X(a,b)=\int_X\alpha\wedge\beta$（$\alpha$、$\beta$ は $a$、$b$ の実係数の類の閉形式の代表）である。Riemann 計量をとると、調和 2 形式の空間は $\cH^2=\cH^+\oplus\cH^-$（自己双対・反自己双対の部分）と分かれ、$Q_X$ は $\cH^+$ で正定値、$\cH^-$ で負定値なので、$b_\pm=\dim\cH^\pm$ である（基礎1 問 59）。$b_\pm$ は計量によらないが、部分空間 $\cH^+\subset H^2(X;\R)$ は計量によって動く（ゲージ1 注意 3.14）。
+
+$Q_X$ は\emph{ユニモジュラー}である。すなわち、$\Lambda_X$ の基底で表した行列の行列式は $\pm1$ で、$a\mapsto Q_X(a,\cdot\,)$ が同型 $\Lambda_X\cong\Hom(\Lambda_X,\Z)$ を与える。これは整数係数の Poincaré 双対性から出る\tC（Milnor--Husemoller『Symmetric Bilinear Forms』第 V 章、Hatcher『Algebraic Topology』§3.3）。実係数で非退化であることは基礎4 定理 6.5 にある。
+
+\begin{ex}[交叉形式の例]\label{A:ex:forms}
+$\langle\pm1\rangle$ を階数 1 の形式 $(\pm1)$、$H=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ とする。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item $S^4$：$\Lambda=0$。$\CP^2$（複素向き）：$\Lambda=\Z h$、$h=c_1(\cO(1))$、$h^2=\int_{\CP^2}\omega_{\mathrm{FS}}^2=1$（基礎2 問 24）で $Q=\langle1\rangle$。向きを逆にした $\overline{\CP}{}^2$ では $\langle-1\rangle$。
+\item $S^2\times S^2$：$\Lambda$ は 2 つの因子の類 $a$、$b$ で張られ、$a^2=b^2=0$、$ab=1$ なので $Q=H$（偶、$\sigma=0$）。
+\item 連結和 $X\# Y$ では $Q_{X\# Y}=Q_X\oplus Q_Y$\tC（Milnor--Husemoller 第 V 章）。たとえば $\CP^2\#\overline{\CP}{}^2$ は $\langle1\rangle\oplus\langle-1\rangle$（奇、$\sigma=0$）で、$S^2\times S^2$ と階数も符号数も同じだが、偶奇が違うので同型でない（問~\ref{pr:A_forms}）。$n\overline{\CP}{}^2:=\overline{\CP}{}^2\#\cdots\#\overline{\CP}{}^2$ の交叉形式は $-I_n=n\langle-1\rangle$ である。
+\item $E_8$ は、Dynkin 図形 $E_8$ の Cartan 行列（対角成分 $2$、図形の辺で結ばれた頂点の組で $-1$、ほかは $0$）で与えられる階数 8 の形式で、偶・正定値・ユニモジュラーである（問~\ref{pr:A_forms}）。
+\item K3 曲面（たとえば $\CP^3$ の 4 次曲面）は単連結で、$Q=2(-E_8)\oplus3H$（階数 22、$\sigma=-16$、偶）\tC（DK 第 1 章\tQ）。
+\end{enumerate}
+\end{ex}
+
+ユニモジュラーな形式の基本的な不変量は、階数、符号数、偶奇の 3 つである。不定値の形式はこれで決まる。
+\begin{thm}[Serre の分類]\label{A:thm:serre}
+\tC\ 不定値なユニモジュラー対称双線形形式は、階数・符号数・偶奇で同型類が決まる。奇なら $p\langle1\rangle\oplus q\langle-1\rangle$ と同型で、偶なら $\sigma\equiv0\pmod 8$ で、$\sigma\ge0$ のとき $\frac\sigma8E_8\oplus bH$、$\sigma<0$ のとき $\frac{|\sigma|}8(-E_8)\oplus bH$ と同型である。（Serre『数論講義』第 V 章、Milnor--Husemoller 第 II 章）
+\end{thm}
+定値な形式には分類がない。偶な定値形式の階数は 8 の倍数で（偶なユニモジュラー形式では $\sigma\equiv0\pmod8$\tC）、階数 8 では $E_8$ だけ、階数 16 では $E_8\oplus E_8$ と $D_{16}^+$ の 2 つ、階数 24 では 24 個（Niemeier）あり、階数とともに個数は急速に増える\tC（Serre『数論講義』第 V 章、Milnor--Husemoller 第 II 章）。奇な定値形式にも、$-E_8\oplus\langle-1\rangle$（階数 9）のように $-I_n$ と同型でないものがある（$e^2=-1$ の元が $\pm e$ の 1 組しかない）。
+
+位相の側では次が知られている。
+\begin{thm}[Freedman]\label{A:thm:freedman}
+\tC\ (a) 任意のユニモジュラー対称双線形形式 $Q$ に対し、$Q$ を交叉形式にもつ単連結な閉位相 4 次元多様体がある。(b) $Q$ が偶ならそれは同相を除いて一意で、奇なら同相類はちょうど 2 つ（Kirby--Siebenmann 不変量で区別され、滑らかな構造をもちうるのは高々一方）。(c) とくに、2 つの単連結な閉で滑らかな 4 次元多様体は、交叉形式が同型なら同相である。（Freedman, J.\ Differential Geom.\ 17 (1982)。Freedman--Quinn『Topology of 4-Manifolds』）
+\end{thm}
+ホモトピー型が交叉形式で決まること（Whitehead、Milnor）は古くから知られていた\tC（Milnor--Husemoller 第 V 章）。Freedman の定理は、それが同相類まで決めることを言う。一方、滑らかな多様体への制限としては Rokhlin の定理（指数定理1 定理 4.14\tC）があった：滑らかな閉スピン 4 次元多様体の符号数は 16 で割れる。単連結な $X$ がスピンであることと $Q_X$ が偶であることは同値なので（Wu の公式\tC。Milnor--Stasheff『Characteristic Classes』の Wu の公式の節\tQ）、$E_8$ を交叉形式にもつ Freedman の位相多様体（$\sigma=8$）は滑らかな構造をもたない。しかし $E_8\oplus E_8$（$\sigma=16$）は Rokhlin の定理では排除できない。
+
+\Needspace*{12\baselineskip}
+\subsection{Donaldson の対角化定理}\label{A:ss:thm}
+\begin{thm}[Donaldson の対角化定理]\label{A:thm:donaldson}
+\tP（証明は §\ref{D:sec7} の定理~\ref{D:thm:diag}。張り合わせの一様評価など一部の細部は引用）\ $X$ を単連結な向きづけられた閉で滑らかな 4 次元多様体とする。交叉形式 $Q_X$ が負定値なら、$Q_X$ は $\Z$ 上で $-I_n$（$n=b_2(X)$）と同型である。すなわち、$\Lambda_X$ の基底 $e_1,\dots,e_n$ で $Q_X(e_i,e_j)=-\delta_{ij}$ となるものがある。
+\end{thm}
+向きを逆にすれば $Q_X$ の符号が変わるので、正定値なら $I_n$ に対角化できる。Donaldson の最初の論文（J.\ Differential Geom.\ 18 (1983)）は正定値の形で、自己双対接続を使って述べている\tQ。この巻では ASD 接続を使うので、負定値の形で述べる。
+
+\begin{rem}[Donaldson の定理の意味]\label{A:rem:meaning}
+(1) \emph{滑らかな多様体と位相多様体の違い。}定理~\ref{A:thm:serre}・\ref{A:thm:freedman} と合わせると、単連結な閉で滑らかな 4 次元多様体の交叉形式は、$p\langle1\rangle\oplus q\langle-1\rangle$ か、不定値の偶な形式 $a(\pm E_8)\oplus bH$ に限られる。位相多様体ではすべてのユニモジュラー形式が現れるので、たとえば $-E_8\oplus-E_8$ を交叉形式にもつ Freedman の位相多様体は、Rokhlin の定理には反しないが、滑らかな構造をもたない（系~\ref{D:cor:nonsmooth}）。同じ考え方から、$\R^4$ には標準的なものと同相だが微分同相でない滑らかな構造（エキゾチックな $\R^4$）があることが導かれる\tC（Gompf、Freedman の結果と組み合わせて。§\ref{D:sec7}）。
+(2) \emph{単連結の仮定。}この巻の証明は $X$ の単連結性を、自明でない平坦接続がないこと（$\cM_0=\{\theta\}$）と、モジュライ空間の向きづけ可能性に使う。Donaldson は 1987 年の論文（J.\ Differential Geom.\ 26）で、$\pi_1$ についての仮定なしに同じ結論を証明した\tC（DK 第 8 章\tQ）。
+(3) \emph{その後。}不定値の偶な場合に何が現れるかは「11/8 予想」：滑らかな閉スピン 4 次元多様体で $b_2\ge\frac{11}8|\sigma|$ \tK として残っている。K3 曲面（$b_2=22$、$|\sigma|=16$）で等号が成り立つ。古田は Seiberg--Witten 理論を使って $\sigma\ne0$ のとき $b_2\ge\frac{10}8|\sigma|+2$ を証明した\tC（Furuta, Math.\ Res.\ Lett.\ 8 (2001)）。第 3 巻の Seiberg--Witten 理論は Donaldson の定理の別証明も与える。
+\end{rem}
+
+\Needspace*{12\baselineskip}
+\subsection{証明のアイデア}\label{A:ss:idea}
+定理~\ref{A:thm:donaldson} の証明の流れを述べる（正確な形は §\ref{D:sec7}）。$X$ を単連結で $b_+=0$、$n=b_2(X)$ とし、$c_2(P)=1$ の主 $\SU(2)$ 束 $P$ の ASD 接続のモジュライ空間 $\cM_1$ を考える。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item \emph{次元。}既約な ASD 接続 $A$ で変形複体の 2 次のコホモロジー $H^2_A$ が $0$ なら、$\cM_1$ は $[A]$ の近くで次元 $\ind D_A$ の多様体である（定理~\ref{A:thm:kuranishi}）。次元公式（定理~\ref{B:thm:index}）から $\ind D_A=8-3(1-0+0)=5$。一般の計量ではすべての既約な点で $H^2_A=0$ となる（定理~\ref{B:thm:generic}）。
+\item \emph{可約点。}可約な ASD 接続は、$P$ の簡約 $E=L\oplus L^{-1}$ で $e=c_1(L)$ が $e^2=-1$ をみたすものに対応し、$\pm e$ の組ごとにちょうど 1 点ある（命題~\ref{B:prop:reducible}。$b_+=0$ なので調和代表はいつも ASD）。その数を $m$ とする。可約点の近くで $\cM_1$ は $\C^3/\U(1)$、すなわち $\CP^2$ 上の錐と同相である（定理~\ref{B:thm:cone}）。
+\item \emph{端。}$\cM_1$ はコンパクトでない。ゲージ1 定理 7.21 のコンパクト化 $\overline\cM_1$ では、$X$ が単連結なので $\cM_0=\{\theta\}$（自明な接続）で、$\overline{\cM}_1=\cM_1\sqcup(\{\theta\}\times X)$（命題~\ref{B:prop:strata}）。点 $x\in X$ に尺度 $\lambda$ の標準 instanton を貼り付ける Taubes の構成で、境界 $\{\theta\}\times X$ の近くは首輪 $X\times(0,\lambda_0)$ と微分同相になる（定理~\ref{C:thm:taubes}・\ref{C:thm:collar}）。
+\item \emph{向き。}$X$ が単連結なら $\cM^*_1$ は向きづけ可能である（定理~\ref{C:thm:orient}）。
+\item \emph{コボルディズム。}$\cM_1$ から $m$ 個の錐点の小さな近傍と、首輪の端 $X\times(0,\lambda_1)$ を取り除くと、コンパクトで向きづけられた 5 次元多様体 $W$ が得られ、その境界は $X$ と $m$ 個の $\pm\CP^2$（錐の切り口）の非交和である（図~\ref{A:fig:moduli}）。
+\item \emph{符号数。}向きづけられた閉 4 次元多様体がコンパクトな 5 次元多様体の境界なら、その符号数は $0$ である\tC（Thom）。$\sigma(\pm\CP^2)=\pm1$ なので、$\sigma(X)=\sum_{i=1}^m\varepsilon_i$（$\varepsilon_i\in\{\pm1\}$、全体の符号は $X$ の向きのとり方による）となり、$n=|\sigma(X)|\le m$。
+\item \emph{格子の補題。}負定値なユニモジュラー格子（階数 $n$）で $e^2=-1$ となる元の組 $\pm e$ の数 $m$ は $m\le n$ をみたし、等号は格子が $-I_n$ と同型なときに限る（補題~\ref{D:lem:lattice}）。(6) と合わせて $m=n$、したがって $Q_X\cong-I_n$。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[gray!12] (0,1.62) .. controls (0.8,1.66) and (1.4,1.69) .. (1.9,1.71) -- (1.9,-1.71) .. controls (1.4,-1.69) and (0.8,-1.66) .. (0,-1.62) -- cycle;
+\draw[thick] (0,1.62) .. controls (3,1.85) and (6.2,2.15) .. (9.2,1.15) .. controls (10.2,0.6) and (10.2,-0.6) .. (9.2,-1.15) .. controls (6.2,-2.15) and (3,-1.85) .. (0,-1.62);
+\draw[thick,dashed] (0,0) ellipse (0.42 and 1.62);
+\draw[gray!70!black] (1.9,0) ellipse (0.35 and 1.71);
+\foreach \p/\r in {(4.6,0.75)/0.38,(6.9,-0.55)/0.38,(4.2,-0.85)/0.38,(8.4,0.35)/0.38}{
+  \fill[white] \p circle (\r);
+  \draw[gray!70!black] \p circle (\r);
+  \fill \p circle (1.6pt);
+}
+\node[font=\footnotesize,align=center] at (0,-2.25) {$\{\theta\}\times X$\\（$\lambda\to0$）};
+\node[font=\footnotesize,align=center] at (1.9,2.3) {首輪 $X\times(0,\lambda_1)$\\を除く};
+\node[font=\footnotesize] at (6.0,0.45) {$W$};
+\draw[-{Stealth[length=2mm]}] (7.6,1.95) -- (6.95,-0.18);
+\draw[-{Stealth[length=2mm]}] (7.6,1.95) -- (8.3,0.72);
+\node[font=\footnotesize,align=center,anchor=south] at (7.6,1.95) {可約点：$\pm e$（$e^2=-1$）ごとに 1 点、\\近傍は $\CP^2$ 上の錐（切り口 $\pm\CP^2$）};
+\end{tikzpicture}
+\caption{$\cM_1$ の絵（$X$ は単連結で $b_+=0$、計量は一般）。5 次元の多様体で、可約点（黒点）の近くは $\CP^2$ 上の錐、左端は首輪 $X\times(0,\lambda_0)$ で、$\lambda\to0$ が Uhlenbeck のコンパクト化の境界 $\{\theta\}\times X$ にあたる。錐の近傍（白い円）と首輪の端（灰色）を除いた $W$ は、$X$ と $m$ 個の $\pm\CP^2$ の間のコボルディズムである。}
+\label{A:fig:moduli}
+\end{figure}
+
+この議論の各段に、局所的な解析（(1)(2)：§\ref{A:sec2}--§\ref{B:sec4}）、大域的な解析（(3)：ゲージ1 §7 と §\ref{C:sec6}）、位相（(4)(6)(7)：§\ref{C:sec5}、§\ref{D:sec7}）が現れる。$S^4$（$n=0$）では $m=0$ で、$\cM_1$ は可約点をもたず、$W$ は $S^4$ をただ 1 つの境界とする。実際 $\cM_1(S^4)\cong B^5$ で、境界は $S^4$ である（ゲージ1 例 7.23）。
+
+\Needspace*{12\baselineskip}
+\subsection{主定理}\label{A:ss:main}
+$X$ を向きづけられた連結な閉 4 次元 Riemann 多様体、$P\to X$ を主 $\SU(2)$ 束、$k=c_2(P)$ とする。この巻で証明する主定理は次のとおりである（主張の正確な形は各定理を見よ）。
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em,before=\raggedright]
+\item \emph{局所構造}（§\ref{A:sec2}）：Sobolev 完備化した接続の空間の商 $\cB_l=\cA_l/\cG_{l+1}$ は Hausdorff で、既約な部分 $\cB^*_l$ は Hilbert 多様体、$[A]$ の近くは Coulomb スライス $T_{A,\varepsilon}$ の $\Gamma_A$ による商と同相である（定理~\ref{A:thm:slice}）。ASD 接続 $A$ の近くで $\cM_k$ は $\psi^{-1}(0)/\Gamma_A$（$\psi:H^1_A\supset U\to H^2_A$）と同相で、とくに $A$ が既約で $H^2_A=0$ なら次元 $\ind D_A$ の多様体である（定理~\ref{A:thm:kuranishi}）。
+\item \emph{次元公式と錐}（§\ref{B:sec3}）：$\ind D_A=8k-3(1-b_1+b_+)$（定理~\ref{B:thm:index}）。$b_1=b_+=0$、$k=1$ で可約点 $A$ が $H^2_A=0$ をみたせば、$[A]$ の近傍は $\CP^2$ 上の開錐と同相（定理~\ref{B:thm:cone}）。
+\item \emph{横断性}（§\ref{B:sec4}）：一般の計量で、$k>0$ の既約な ASD 接続はすべて正則で、$\cM^*_k$ は次元 $8k-3(1-b_1+b_+)$ の滑らかな多様体。$b_+\ge1$ なら一般の計量で可約な ASD 接続は現れない（定理~\ref{B:thm:generic}）。
+\item \emph{向き}（§\ref{C:sec5}）：$X$ が単連結なら行列式直線束 $\det D_A\to\cB^*_l$ は自明で、$\cM^*_k$ は向きづけ可能（定理~\ref{C:thm:orient}）。
+\item \emph{Taubes の構成と端}（§\ref{C:sec6}）：$b_+=0$、$k=1$ で、点 $x$ に小さい尺度 $\lambda$ の標準 instanton を貼り付けた近似解の近くに ASD 接続がある（定理~\ref{C:thm:taubes}）。一般の計量で $\cM_1$ の境界 $\{\theta\}\times X$ の近傍は $X\times(0,\lambda_0)$ と微分同相（定理~\ref{C:thm:collar}）。
+\item \emph{Donaldson の定理と不変量}（§\ref{D:sec7}）：対角化定理（定理~\ref{D:thm:diag}、すなわち定理~\ref{A:thm:donaldson}）。$b_1=0$、$b_+\ge3$ が奇数の $X$ の多項式不変量 $q_{k,X}$ を定義し（定義~\ref{D:def:invariant}）、計量によらないこと（定理~\ref{D:thm:wd}）、連結和での消滅と Kähler 曲面での非消滅（定理~\ref{D:thm:vanish}）を述べる。
+\end{enumerate}
+(I) は関数解析と楕円型方程式の一般論、(II) は指数定理、(III) は Sard--Smale の定理、(IV) はホモトピー論、(V) は非線形の評価、(VI) は (I)--(V) とゲージ1 のコンパクト性の組み立てである。
+
+\Needspace*{20\baselineskip}
+\subsection{証明の地図}\label{A:ss:map}
+主定理の依存関係を図~\ref{A:fig:map} に示す。§\ref{A:sec2} の局所構造からすべてが出発し、§\ref{D:sec7} で合流する。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,text width=#1},
+  box/.default=3.3cm,
+  pre/.style={box=3.3cm,fill=gray!10},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  darr/.style={-{Stealth[length=2mm]},thick,dashed},
+  x=1cm,y=1cm]
+\node[pre] (k4) at (-2.3,0) {基礎4：楕円評価、\\Fredholm 性、Hodge 理論};
+\node[pre] (s1) at (2.3,0) {指数定理1：主定理\\（Clifford 加群の形）};
+\node[pre,text width=2.6cm] (g1) at (-6.2,-1.15) {ゲージ1：ゲージ群、\\可約接続、Sobolev、\\コンパクト化};
+\node[box,fill=blue!6] (A2) at (-2.3,-2.3) {§\ref{A:sec2} Sobolev 完備化、\\スライス定理、変形複体、\\Kuranishi の模型};
+\node[box,fill=blue!6] (B3) at (2.3,-2.3) {§\ref{B:sec3} 次元公式、\\可約接続、$\CP^2$ 上の錐};
+\node[box,fill=green!6] (B4) at (-4.3,-4.7) {§\ref{B:sec4} 横断性、\\可約点の正則性、層};
+\node[box,fill=green!6] (C5) at (0,-4.7) {§\ref{C:sec5} 行列式直線束、\\向きづけ可能性};
+\node[box,fill=green!6] (C6) at (4.3,-4.7) {§\ref{C:sec6} Taubes の構成、\\端 $X\times(0,\lambda_0)$};
+\node[box=4.2cm,fill=orange!8] (D7) at (0,-6.9) {§\ref{D:sec7} 対角化定理、\\多項式不変量};
+\node[pre,text width=5.2cm] (V3) at (0,-8.9) {第 3 巻：Seiberg--Witten 理論、\\第 4 巻：Morse 理論から Floer 理論へ};
+\draw[arr] (k4)--(A2);
+\draw[arr] (s1)--(B3);
+\draw[arr] (g1.east) -- (A2.west);
+\draw[arr] (A2)--(B3);
+\draw[arr] (A2.south west)--(B4.north);
+\draw[arr] (A2.south)--(C5.north);
+\draw[arr] (A2.south east)--(C6.north west);
+\draw[arr] (B3.south west)--(B4.north east);
+\draw[arr] (B4.south)--(D7.north west);
+\draw[arr] (C5.south)--(D7.north);
+\draw[arr] (C6.south)--(D7.north east);
+\draw[arr,rounded corners=6pt] (B3.east) -- (6.75,-2.3) -- (6.75,-6.9) -- (D7.east);
+\draw[arr,rounded corners=6pt] (g1.south) -- (-6.2,-6.9) -- (D7.west);
+\draw[darr] (D7.south)--(V3.north);
+\end{tikzpicture}
+\caption{この巻の証明の地図。灰色は前の巻と次の巻、実線の矢印は「証明に使う」、破線は「次の巻へ」。ゲージ1 のコンパクト化（定理 7.16・7.21）は §\ref{C:sec6} の端の記述と §\ref{D:sec7} で使う。}
+\label{A:fig:map}
+\end{figure}
+
+図の要点を言葉で言うと次のとおりである。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 局所構造の柱は「ゲージを固定した ASD 方程式は楕円型の Fredholm 写像で、その零点集合は陰関数定理で有限次元の模型 $\psi^{-1}(0)$ に帰着する」という 1 つの原理である（§\ref{A:sec2}）。線形化の指数が次元を与え、それを指数定理で計算するのが §\ref{B:sec3}、余核 $H^2_A$ を計量の摂動で消すのが §\ref{B:sec4} である。
+\item 可約点は楕円理論の枠の外にある特異点で、そこでの模型は安定化部分群 $\U(1)$ の作用の商 $\C^3/\U(1)$ になる（§\ref{B:sec3}）。符号数の議論で $\pm\CP^2$ が現れるのはここである。
+\item 非コンパクト性はゲージ1 の泡の解析で制御され、その逆向きの構成（張り合わせ）が §\ref{C:sec6} の Taubes の定理である。向き（§\ref{C:sec5}）は、境界の符号を数えるために要る。
+\end{itemize}
+
+\Needspace*{10\baselineskip}
+\subsection{この巻のあと}\label{A:ss:after}
+第 3 巻（Seiberg--Witten 理論）では、$\SU(2)$ 接続の代わりに $\U(1)$ 接続と spin$^c$ スピノルの組の方程式を扱う。モジュライ空間の局所構造はこの巻の §\ref{A:sec2} と同じ方法（スライスと Kuranishi の模型）で調べられ、期待次元は指数定理1 命題 7.14 の後の式 $\frac14(c_1(L)^2-2\chi-3\sigma)$ で与えられる。違いは、Weitzenböck の公式からモジュライ空間がいつもコンパクトになること（泡が立たない）で、Donaldson 不変量よりずっと扱いやすい不変量が得られる。Witten の予想は、単純型の多様体で Donaldson 不変量が Seiberg--Witten 不変量で書けることを主張する（§\ref{D:sec7} の末尾）。第 4 巻（Morse 理論から Floer 理論へ）では、閉 3 次元多様体 $Y$ の上の Chern--Simons 汎関数を Morse 関数とみなし、円柱 $\R\times Y$ の上の ASD 接続を勾配流として instanton Floer ホモロジーを構成する。そこでのモジュライ空間の局所構造と張り合わせは、この巻の §\ref{A:sec2} と §\ref{C:sec6} の議論を円柱の上に移したものである。
+
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{A:sec1} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 交叉形式 $Q_X(a,b)=\langle a\cup b,[X]\rangle$ はユニモジュラーで、階数・符号数 $\sigma=b_+-b_-$・偶奇が基本不変量。不定値なら Serre の分類で決まり、単連結な位相 4 次元多様体ではすべての形式が現れる（Freedman）。
+\item Donaldson の対角化定理：単連結な閉で滑らかな $X$ で $Q_X$ が負定値なら $Q_X\cong-I_n$。$-E_8\oplus-E_8$ の位相多様体は滑らかにならない。
+\item 証明：$b_+=0$ なら一般の計量で $\cM_1$ は 5 次元、可約点（$e^2=-1$ の $\pm e$ ごとに 1 点）で $\CP^2$ 上の錐、端は $X\times(0,\lambda_0)$。錐と端を除くと $X$ と $m$ 個の $\pm\CP^2$ のコボルディズム。$n=|\sigma(X)|\le m\le n$ と格子の補題から $Q_X\cong-I_n$。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{A:sec1} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item 「負定値」と「正定値」は向きのとり方で入れ替わる。この巻（と DK）は ASD 接続を使い、可約な ASD 接続が $e^2<0$ の類から来るので、負定値の場合を扱う。FU と Donaldson の最初の論文は向きを逆にして正定値・自己双対接続で述べている\tQ。
+\item 交叉形式は $H^2(X;\Z)$ のねじれ部分を割ったものの上で定義する。単連結なら $H^2(X;\Z)$ は自由で、$\Lambda_X=H^2(X;\Z)$。実係数の形式 $\int\alpha\wedge\beta$ だけでは $\Z$ 上の同型類（たとえば $-I_n$ か $-E_8\oplus\cdots$ か）は分からない。対角化定理は $\Z$ 上の主張である。
+\item 証明に現れる $\pm\CP^2$ の符号 $\varepsilon_i$ は、各可約点で錐の切り口の向きが $\cM_1$ の向きとどう合うかで決まる。証明では個々の符号は要らず、$|\sum\varepsilon_i|\le m$ だけを使う。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec1} の問題}
+\begin{probl}{★基本}{A_forms}
+(a) $H=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ と $\langle1\rangle\oplus\langle-1\rangle$ が、階数・行列式・符号数が等しいのに $\Z$ 上で同型でないことを示せ。これから $S^2\times S^2$ と $\CP^2\#\overline{\CP}{}^2$ は同相でない（ホモトピー同値ですらない）ことを結論せよ。
+(b) 頂点 $1,\dots,7$ を一列に並べ、頂点 $8$ を頂点 $5$ につないだ図形（$E_8$ の Dynkin 図形）の Cartan 行列を $E_8$ とする。左上の $k\times k$ 小行列式 $\Delta_k$ を $k=1,\dots,8$ について求め、$E_8$ が正定値でユニモジュラーであることを示せ。$E_8$ が偶であることも確かめよ。\hint{$k\le7$ は一列の図形の Cartan 行列 $A_k$ で、$\det A_k=k+1$。$\Delta_8$ は最後の行で展開する。}
+(c) K3 曲面の交叉形式 $2(-E_8)\oplus3H$ の階数・符号数・偶奇を求め、Rokhlin の定理と矛盾しないことを確かめよ。一方、$E_8$ を交叉形式にもつ単連結な閉 4 次元多様体は滑らかでありえないことを説明せよ。
+\end{probl}
+
+\begin{probl}{標準}{A_definite}
+(a) $-I_n$ で $e^2=-1$ となる元 $e$ はちょうど $2n$ 個（$\pm$ 基底ベクトル）であることを示せ。偶な形式には $e^2=-1$ となる元がないことも確かめよ。
+(b) 定理~\ref{A:thm:donaldson} を使って、単連結な閉で滑らかな 4 次元多様体の交叉形式が偶で定値なら $b_2=0$ であることを示せ。とくに $-E_8\oplus-E_8$ も $E_8\oplus E_8$ も現れない。
+(c) 単連結な閉で滑らかな 4 次元多様体で $b_2=2$ のものの交叉形式は、$H$、$\langle1\rangle\oplus\langle-1\rangle$、$2\langle1\rangle$、$2\langle-1\rangle$ のどれかと同型であることを示し、それぞれを実現する多様体を挙げよ。\hint{定値なら (b) と定理~\ref{A:thm:donaldson}、不定値なら定理~\ref{A:thm:serre}。}
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{配置空間と変形複体}\label{A:sec2}
+%==================================================
+\input{partA2.tex}
