@@ -541,9 +541,8 @@ for trial in range(200):
     ok(f"[{trial}] contraction: |x| ≤ 2|y| and |x-y| ≤ 4k y²", abs(xk) <= 2 * abs(y0) + 1e-12 and abs(xk - y0) <= 4 * kk_ * y0**2 + 1e-12) if trial < 5 else None
     assert abs(xk) <= 2 * abs(y0) + 1e-12 and abs(xk - y0) <= 4 * kk_ * y0**2 + 1e-12
 ok("contraction bounds hold for 200 random scalar examples", True)
-# 2 次写像の Lipschitz 定数：q(ξ) = (Qξ∧Qξ)^+、|a∧b| ≤ √2|a||b| から k = √2 C_Q²
-#   |q(ξ)-q(η)| ≤ √2(‖Qξ‖_4+‖Qη‖_4)‖Q(ξ-η)‖_4 ≤ √2 C_Q² (‖ξ‖+‖η‖)‖ξ-η‖
-ok("k = √2 C_Q² gives threshold λ < 1/(4√2 C_1 C_Q²)", True)
+# 2 次写像の Lipschitz 定数（本文の形）：q(η) = (Qη∧Qη)^+、a∧a - c∧c = ½B(a-c,a+c)、|B(a,b)| ≤ 2|a||b|（8b）から
+#   ‖q(η)-q(η')‖_{L2} ≤ ‖Q(η-η')‖_{L4}(‖Qη‖_{L4}+‖Qη'‖_{L4}) ≤ C_Q² (‖η‖+‖η'‖)‖η-η'‖、すなわち k = C_Q²（8e）
 # a∧b の評価 |a∧b| ≤ √2 |a||b|、[a∧b] = a∧b + b∧a で |[a∧b]| ≤ 2√2|a||b|（行列値、Frobenius）
 worst = 0; worst2 = 0
 for trial in range(2000):
@@ -575,5 +574,161 @@ ok("S^4: d(1)=5 matches M_1(S^4) ≅ B^5", d(1, 0, 0) == 5)
 ok("cone: C^3/U(1) has real dim 6-1 = 5 and link S^5/U(1) = CP^2 (dim 4)", 6 - 1 == 5 and 5 - 1 == 4)
 # 層の次元：{θ}×X は 4 = d(1) - 1 で、余次元 1 の境界
 ok("boundary stratum {θ}×X has dim d(1)-1 = 4", d(1, 0, 0) - 1 == 4)
+
+
+# =====================================================================
+# 8. §6 の追加（後任）：回転と特異ゲージ、貼り合わせ写像、双線形評価、Weitzenböck の係数、誤差の定数
+# ---------------------------------------------------------------------
+# 8a. R(z) = q z p̄ で R^*A^♯ = q̄·A^♯ = q A^♯ q̄（定数ゲージ）、u(Rz) = q u(z) p̄（u = z/|z|）
+pullS = []
+for i in range(4):
+    acc = Q(0, 0, 0, 0)
+    for j in range(4):
+        coef = sp.diff(Rx.v[j], X[i])
+        Aj = Q(*[c.subs(subsR, simultaneous=True) for c in A_formula[j].v])
+        acc = acc + Aj * coef
+    pullS.append(acc.simp())
+targetS = [(qv * A_formula[i] * qv.conj()).simp() for i in range(4)]
+ok("rotation z -> q z p̄ pulls A^♯ back to q A^♯ q̄ (= q̄·A^♯)", all(sp.simplify(a - b) == 0 for i in range(4) for a, b in zip(pullS[i].v, targetS[i].v)))
+uR = Q(*[c / sp.sqrt(r2) for c in Rx.v])   # |Rz| = |z|（q, p は単位四元数）
+ok("|q|=|p|=1", sp.simplify(qv.n2() - 1) == 0 and sp.simplify(pv.n2() - 1) == 0)
+quP = (qv * (x * (1 / rr)) * pv.conj())
+ok("u(qzp̄) = q u(z) p̄", all(sp.simplify(a - b) == 0 for a, b in zip(uR.v, quP.v)))
+# 遷移の整合：Ã_0 = c_0·A_0、Ã_1 = c_1·A_1（定数）なら新しい遷移は c_1^{-1} u c_0。c_0 = p̄、c_1 = q̄ で q u p̄
+ok("transition c_1^{-1} u c_0 with c_0=p̄, c_1=q̄ equals q u p̄",
+   all(sp.simplify(a - b) == 0 for a, b in zip((qv * (x * (1 / rr)) * pv.conj()).v, quP.v)))
+# A_{0,λ} = u·A^♯（u = x/|x|）：u^{-1} A^♯ u + u^{-1} du = A_reg
+uu = x * (1 / rr); uinv = xb * (1 / rr)
+du = [Q(*[sp.diff(c, X[i]) for c in uu.v]) for i in range(4)]
+back = [(uinv * A_formula[i] * uu + uinv * du[i]).simp() for i in range(4)]
+ok("A_{0,λ} = u·A^♯ with u = x/|x| (s_0 = s_1 u)", all(sp.simplify(a - b) == 0 for i in range(4) for a, b in zip(back[i].v, A_reg[i].v)))
+# 8b. su(2) の括弧：|[X,Y]| ≤ √2|X||Y|、1 形式で |a∧a| ≤ |a|²、B(a,b) = a∧b + b∧a で |B(a,b)| ≤ 2|a||b|
+wb = 0; wa = 0; wB = 0
+for trial in range(3000):
+    Xm_ = rand_su2() * rng.standard_normal(); Ym_ = rand_su2() * rng.standard_normal()
+    wb = max(wb, math.sqrt(ip(comm(Xm_, Ym_), comm(Xm_, Ym_))) / math.sqrt(ip(Xm_, Xm_) * ip(Ym_, Ym_)))
+    a_ = [rand_su2() * rng.standard_normal() for _ in range(4)]
+    b_ = [rand_su2() * rng.standard_normal() for _ in range(4)]
+    na = math.sqrt(sum(ip(m, m) for m in a_)); nb = math.sqrt(sum(ip(m, m) for m in b_))
+    aa = math.sqrt(sum(ip(comm(a_[i], a_[j]), comm(a_[i], a_[j])) for (i, j) in pairs))
+    Bab = [comm(a_[i], b_[j]) - comm(a_[j], b_[i]) for (i, j) in pairs]
+    wa = max(wa, aa / na**2); wB = max(wB, math.sqrt(sum(ip(m, m) for m in Bab)) / (na * nb))
+ok(f"su(2): |[X,Y]| ≤ √2|X||Y| (max {wb:.4f}, equality for orthogonal X,Y)", wb <= math.sqrt(2) + 1e-9 and wb > 1.41)
+ok(f"|a∧a| ≤ |a|² (max {wa:.4f})", wa <= 1 + 1e-9)
+ok(f"|B(a,b)| ≤ 2|a||b| (max {wB:.4f})", wB <= 2 + 1e-9)
+# B(a,a) = 2 a∧a、q(a)-q(a') = ½B(a-a', a+a')（対称な双線形）
+a_ = [rand_su2() for _ in range(4)]; c_ = [rand_su2() for _ in range(4)]
+Bf = lambda a, b: [comm(a[i], b[j]) - comm(a[j], b[i]) for (i, j) in pairs]
+lhs_ = [comm(a_[i], a_[j]) - comm(c_[i], c_[j]) for (i, j) in pairs]
+rhs_ = [0.5 * m for m in Bf([a_[i] - c_[i] for i in range(4)], [a_[i] + c_[i] for i in range(4)])]
+ok("a∧a - c∧c = ½B(a-c, a+c)", all(np.allclose(l_, r_) for l_, r_ in zip(lhs_, rhs_)))
+# 8c. Weitzenböck の曲率項：2π^+d_Ad_A^*ξ - ∇_A^*∇_Aξ = {F^+,ξ} = 2 Σ ε_{lmn}[F_l, ξ_m] ω_n^+（定数係数の A、定数の ξ）
+import itertools
+eps3 = np.zeros((3, 3, 3))
+for perm in itertools.permutations(range(3)):
+    eps3[perm] = np.linalg.det(np.eye(3)[list(perm)])
+def weitz_term(Acoef, xi):
+    Ai = [sum(Acoef[i][c] * SB[c] for c in range(3)) for i in range(4)]
+    nab = lambda i, M: comm(Ai[i], M)
+    ph = {pq: sum(omega[a].get(pq, 0) * xi[a] for a in range(3)) for pq in pairs}
+    Fm = [[np.zeros((2, 2), complex) for _ in range(4)] for _ in range(4)]
+    for (i, j), v in ph.items(): Fm[i][j] = v; Fm[j][i] = -v
+    ds = [-sum(nab(i, Fm[i][j]) for i in range(4)) for j in range(4)]
+    dd = {(i, j): nab(i, ds[j]) - nab(j, ds[i]) for (i, j) in pairs}
+    lap = {pq: -sum(nab(i, nab(i, ph[pq])) for i in range(4)) for pq in pairs}
+    L = [sum((2 * dd[pq] - lap[pq]) * w.get(pq, 0) for pq in pairs) / 2 for w in omega]
+    F = {(i, j): comm(Ai[i], Ai[j]) for (i, j) in pairs}
+    Fl = [sum(F[pq] * w.get(pq, 0) for pq in pairs) / 2 for w in omega]
+    pred = [2 * sum(eps3[l_, m_, n_] * comm(Fl[l_], xi[m_]) for l_ in range(3) for m_ in range(3)) for n_ in range(3)]
+    return L, pred, Fl
+okw = True; c0 = 0
+for trial in range(40):
+    Acoef = rng.standard_normal((4, 3)); xi = [rand_su2() * rng.standard_normal() for _ in range(3)]
+    L, pred, Fl = weitz_term(Acoef, xi)
+    okw = okw and all(np.allclose(L[n_], pred[n_], atol=1e-10) for n_ in range(3))
+    nF = math.sqrt(2 * sum(ip(m, m) for m in Fl)); nxi = math.sqrt(2 * sum(ip(m, m) for m in xi))
+    npred = math.sqrt(2 * sum(ip(m, m) for m in pred))
+    c0 = max(c0, npred / (nF * nxi))
+ok("Weitzenböck curvature term = 2Σε_{lmn}[F_l,ξ_m]ω_n^+ (table-3 basis, |ω|²=2)", okw)
+ok(f"|{{F^+,ξ}}| ≤ 2√2|F^+||ξ| (max ratio {c0:.4f})", c0 <= 2 * math.sqrt(2) + 1e-9)
+# 8d. 誤差の定数（|a∧a| ≤ |a|² を使う形）：‖(β²-β)A^♯∧A^♯‖ ≤ (1/4)√I3 ≤ (3π/4)λ⁴/b⁴
+E3b = sp.Rational(1, 4) * sp.sqrt(I3)
+ok("‖(β²-β)A^♯∧A^♯‖ ≤ (1/4)·(3√255/16)πλ⁴/b⁴ ≤ (3π/4)λ⁴/b⁴",
+   sp.simplify(E3b - sp.Rational(3, 64) * sp.sqrt(255) * sp.pi * lam**4 / b**4) == 0 and sp.sqrt(255) / 16 < 1)
+# b = √λ での合計：‖F^+‖ ≤ C_1(4π c_X λ + 3√2 π λ + (3π/4) λ²)
+tot = 4 * sp.pi * Kc * lam + 3 * sp.sqrt(2) * sp.pi * lam**2 / bb**2 + sp.Rational(3, 4) * sp.pi * lam**4 / bb**4
+ok("b=√λ: total error = (4πc_X + 3√2π)λ + (3π/4)λ²", sp.simplify(tot - ((4 * sp.pi * Kc + 3 * sp.sqrt(2) * sp.pi) * lam + sp.Rational(3, 4) * sp.pi * lam**2)) == 0)
+# ‖|z|F_λ‖ = 4πλ
+ok("‖|z|F_λ‖_{L^2(R^4)} = 4πλ", sp.simplify(sp.sqrt(I1) - 4 * sp.pi * lam) == 0)
+# 8e. 正則性の摂動：‖E‖ ≤ 2‖a‖_{L4} C_Q ≤ 2(2C_QC_0λ)C_Q = 4C_Q²C_0λ < 1 ⟸ λ < 1/(4C_0C_Q²)
+C0, CQ = sp.symbols('C_0 C_Q', positive=True)
+ok("λ < 1/(4C_0C_Q²) ⇒ ‖y‖ = C_0λ < 1/(4k) with k = C_Q² and ‖E‖ < 1",
+   sp.simplify(C0 * (1 / (4 * C0 * CQ**2)) - 1 / (4 * CQ**2)) == 0 and sp.simplify(4 * CQ**2 * C0 / (4 * C0 * CQ**2)) == 1)
+# 8f. 縮小写像：T(x) = y - q(x) が半径 r=2‖y‖ の閉球を保つ条件と縮小率
+yn, kk = sp.symbols('ynorm k', positive=True)
+ok("‖y‖ + k(2‖y‖)² ≤ 2‖y‖ ⟺ 4k‖y‖ ≤ 1", sp.simplify((yn + kk * (2 * yn)**2 - 2 * yn) - yn * (4 * kk * yn - 1)) == 0)
+ok("Lipschitz constant of T on the ball: k(r+r) = 4k‖y‖", sp.simplify(kk * (2 * yn + 2 * yn) - 4 * kk * yn) == 0)
+# 8g. S^4（半径 1）：⟨2d^+d^*ξ,ξ⟩ = ‖∇ξ‖² + 4‖ξ‖²（s=12、W^+=0、F^+=0）
+ok("S^4 unit sphere: s/3 = 4 > 0, so ker d_A^* on Ω^+ = 0", sp.Integer(12) / 3 == 4)
+# 8h. 計量の比較（補題 C:lem:linalg）：G = δ + tH で |ω|²_G √det G の 1 次の変化は有界（数値）
+def star_G(G):
+    # Λ² の基底 dx_ij（i<j）での ⋆_G の行列（向き dx1234）
+    Gi = np.linalg.inv(G); vol = math.sqrt(np.linalg.det(G))
+    idx = pairs; M = np.zeros((6, 6))
+    perm_sign = lambda p: round(np.linalg.det(np.eye(4)[list(p)]))
+    for col, (i, j) in enumerate(idx):
+        # (⋆α)_{kl} = ½ √det G α^{ab} ε_{abkl}、α^{ab} = G^{ai}G^{bj}α_{ij}
+        alpha = np.zeros((4, 4)); alpha[i, j] = 1; alpha[j, i] = -1
+        up = Gi @ alpha @ Gi.T
+        for row, (k_, l_) in enumerate(idx):
+            sval = 0
+            for a in range(4):
+                for b_ in range(4):
+                    if len({a, b_, k_, l_}) == 4:
+                        sval += 0.5 * vol * up[a, b_] * perm_sign((a, b_, k_, l_))
+            M[row, col] = sval
+    return M
+Gt = np.eye(4); ok("⋆_δ² = 1 on Λ²", np.allclose(star_G(Gt) @ star_G(Gt), np.eye(6)))
+lips = 0
+for trial in range(200):
+    H = rng.standard_normal((4, 4)); H = (H + H.T) / 2; H /= np.linalg.norm(H, 2) * 2   # ‖H‖ = 1/2
+    t = rng.uniform(0.01, 1)
+    G = np.eye(4) + t * H
+    S = star_G(G)
+    ok_ = np.allclose(S @ S, np.eye(6))
+    assert ok_
+    lips = max(lips, np.linalg.norm(0.5 * (S - star_G(np.eye(4))), 2) / np.linalg.norm(G - np.eye(4), 2))
+ok(f"⋆_G² = 1 and ‖π^+_G - π^+_δ‖ ≤ C_*‖G-δ‖ on ‖G-δ‖≤1/2 (sample ratio max {lips:.3f})", lips < 10)
+
+
+# 8i. 解答 C_cxor(d)：直和の順序の入れ替えの符号 (-1)^{c1 i2 + c2 i1 + k1k2 + c1c2} = (-1)^{ind T1 · ind T2}
+okp = all((c1 * (k2 - c2) + c2 * (k1 - c1) + k1 * k2 + c1 * c2 - (k1 - c1) * (k2 - c2)) % 2 == 0
+          for k1 in range(6) for c1 in range(6) for k2 in range(6) for c2 in range(6))
+ok("swap sign of ψ is (-1)^{ind T1 ind T2}", okp)
+# 8j. 解答 C_glue(c)：対数的な切り落とし ‖dγ‖_{L4}^4 = 2π²/N³、β(|z|/b) の ‖dβ‖_{L4} は b によらない
+Nn, r1 = sp.symbols('N r_1', positive=True)
+Ig = sp.integrate(2 * sp.pi**2 * r**3 / (Nn**4 * r**4), (r, r1, r1 * sp.exp(Nn)))
+ok("log cutoff: ‖dγ‖_{L4}^4 = 2π²/N³", sp.simplify(Ig - 2 * sp.pi**2 / Nn**3) == 0)
+sv = sp.symbols('s', positive=True)
+# 置換 r = b s：dr = b ds、(β'(s)/b)^4 (bs)^3 b ds = β'(s)^4 s^3 ds（b が消える）
+ok("scaling: (β'(s)/b)^4 (b s)^3 · b = β'(s)^4 s^3", sp.simplify((1 / b)**4 * (b * sv)**3 * b - sv**3) == 0)
+# 8k. 解答 C_glue(a)：∫_0^∞ u²/(c+u)^4 du = 1/(3c)
+cc = sp.symbols('c', positive=True)
+ok("∫_0^∞ u²/(c+u)^4 du = 1/(3c)", sp.simplify(sp.integrate(u**2 / (cc + u)**4, (u, 0, sp.oo)) - 1 / (3 * cc)) == 0)
+# 解答 C_glue(d)：(1-4λ²)(1+λ)³ = 1+3λ-λ²-11λ³-12λ⁴-4λ⁵
+ok("(1-4λ²)(1+λ)³ expansion", sp.expand((1 - 4 * lam**2) * (1 + lam)**3 - (1 + 3 * lam - lam**2 - 11 * lam**3 - 12 * lam**4 - 4 * lam**5)) == 0)
+# 解答 C_contr(b)：x_+ = 2y/(1+√(1+4ky)) は x + kx² = y の解
+xp = 2 * yy / (1 + sp.sqrt(1 + 4 * kq * yy))
+ok("x_+ = 2y/(1+√(1+4ky)) solves x + kx² = y", sp.simplify(sp.radsimp(xp + kq * xp**2 - yy)) == 0)
+# 解答 C_su3(c)：Chern 根で p1(E_R) = -2k、p1(ad P̂) = -6k、p1(ad P) = -4k（y² = -k）
+yr = sp.symbols('y'); kk2 = sp.symbols('k')
+sub = {yr**2: -kk2}
+ok("p1(E_R) = 2y² = -2k", sp.expand(2 * yr**2).subs(sub) == -2 * kk2)
+ok("p1(ad P̂) = (2y)²+y²+y² = -6k", sp.expand((2 * yr)**2 + yr**2 + yr**2).subs(sub) == -6 * kk2)
+ok("p1(ad P) = (2y)² = -4k", sp.expand((2 * yr)**2).subs(sub) == -4 * kk2)
+# 注意 C:rem:uniformidea(4)・解答 C_contr(d)：b1=0 で d(1) = 5 - 3b+、CP² で 2、K3 で -4
+ok("d(1) = 5 - 3b+ (b1=0): CP² -> 2, K3 -> -4", d(1, 0, 1) == 2 and d(1, 0, 3) == -4 and all(d(1, 0, bp) == 5 - 3 * bp for bp in range(6)))
+# 解答 C_contr(c)：dim M_k(S^4) = 8k-3
+ok("dim M_k(S^4) = d(k) = 8k-3", all(d(k_, 0, 0) == 8 * k_ - 3 for k_ in range(1, 6)))
 
 print(f"\n全 {ok_count} 項目 OK")

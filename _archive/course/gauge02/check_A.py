@@ -408,4 +408,115 @@ check("ψ(x,y) = xy、ψ(0)=0、dψ(0)=0", psi == X_ * Y_ and all(sp.diff(psi, w
 check("xy = t（t≠0）の上で勾配 (y,x) ≠ 0", sp.solve([X_ * Y_ - T_, Y_, X_], [X_, Y_], dict=True) == [] or
       all(sol.get(T_, None) == 0 for sol in sp.solve([X_ * Y_ - T_, Y_, X_], [X_, Y_, T_], dict=True)))
 
+# ------------------------------------------------------------------
+# 8. 正則性の (c)：可約な場合の四元数の恒等式（命題 A:prop:regularity）
+# ------------------------------------------------------------------
+def hn(M):
+    return np.array(M.evalf().tolist(), dtype=complex)
+
+
+def ip(Xn, Yn):  # ⟨X,Y⟩ = -tr(XY)
+    return -np.trace(Xn @ Yn).real
+
+
+Bas = [hn(Ri), hn(Rj), hn(Rk)]
+good = True
+for _ in range(20):
+    bv = rng.normal(size=3)
+    beta = sum(c * e for c, e in zip(bv, Bas))
+    good &= np.allclose(sum(e @ beta @ e for e in Bas), beta)
+    good &= np.allclose(sum(e @ (beta @ e - e @ beta) for e in Bas), 4 * beta)
+check("Σ_a e_a β e_a = β、Σ_a h_a[β,h_a] = 4β（β∈su(2)、h_a は四元数の単位）", good)
+
+
+def rot(v, th):
+    v = v / np.linalg.norm(v)
+    K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    return np.eye(3) + np.sin(th) * K + (1 - np.cos(th)) * K @ K
+
+
+good = True
+for _ in range(20):
+    # 正規直交で h1 h2 = h3 の組 h_a と、それを回転した h'_a
+    R0 = rot(rng.normal(size=3), rng.uniform(0, 3))
+    h = [sum(R0[i, a] * Bas[i] for i in range(3)) for a in range(3)]
+    good &= np.allclose(h[0] @ h[1], h[2])
+    R1 = rot(rng.normal(size=3), rng.uniform(0, 1.2))  # 1 に近い回転
+    hp = [sum(R1[i, a] * h[i] for i in range(3)) for a in range(3)]
+    g = np.eye(2) - sum(h[a] @ hp[a] for a in range(3))
+    good &= all(np.allclose(h[a] @ g, g @ hp[a]) for a in range(3))
+    GG = g.conj().T @ g
+    good &= np.allclose(GG, GG[0, 0] * np.eye(2)) and np.allclose(np.linalg.det(g), GG[0, 0])
+    gm4 = g - 4 * np.eye(2)
+    good &= np.allclose(gm4, -sum(h[a] @ (hp[a] - h[a]) for a in range(3)))
+    # 1 つだけの場合：g = 1 - h h1、h g = g h1、g^*g = 4 - ½|h-h1|^2
+    g1 = np.eye(2) - h[0] @ hp[0]
+    good &= np.allclose(h[0] @ g1, g1 @ hp[0])
+    GG1 = g1.conj().T @ g1
+    good &= np.allclose(GG1, (4 - 0.5 * ip(h[0] - hp[0], h[0] - hp[0])) * np.eye(2))
+    good &= np.allclose(np.linalg.det(g1), GG1[0, 0])
+check("g = 1 - Σ h_a h'_a で h_a g = g h'_a、g^*g = det g（スカラー）、g - 4 = -Σ h_a(h'_a - h_a)；"
+      "1 つなら g^*g = 4 - ½|h-h1|^2（20 例）", good)
+
+# 直交化：h1 h2 h1 = h2（h1 h2 = h3）、½(x + h1 x h1) は h1 と反可換で、x の h1 に直交な成分
+good = np.allclose(Bas[0] @ Bas[1] @ Bas[0], Bas[1])
+for _ in range(10):
+    xv = rng.normal(size=3); x = sum(c * e for c, e in zip(xv, Bas))
+    y = 0.5 * (x + Bas[0] @ x @ Bas[0])
+    good &= np.allclose(Bas[0] @ y + y @ Bas[0], 0) and abs(ip(y, Bas[0])) < 1e-12
+    good &= np.allclose(y, x - ip(x, Bas[0]) / 2 * Bas[0])
+check("h1 h2 h1 = h2、½(x + h1 x h1) = x - ½⟨x,h1⟩h1 は h1 と反可換", good)
+
+# 二項級数の係数 |binom(-1/2, n)| ≤ 1
+check("|binom(-1/2,n)| ≤ 1（n ≤ 60）", all(abs(sp.binomial(sp.Rational(-1, 2), n)) <= 1 for n in range(61)))
+
+# exp(f h)·B = B + h df（h 平行）：自明束、h = ρ(i)、B = β ρ(i)（対角）
+f = sp.Function('f', real=True)(x1, x2)
+u = sp.cos(f) * I2 + sp.sin(f) * Ri
+ui = sp.cos(f) * I2 - sp.sin(f) * Ri
+bet = [x2 * Ri, x1 ** 2 * Ri, 0 * Ri, x1 * Ri]
+ok = True
+for i in range(4):
+    new = ui * bet[i] * u + ui * u.diff(X4[i])
+    ok &= sp.simplify(new - bet[i] - Ri * f.diff(X4[i])) == sp.zeros(2)
+check("h 平行なら exp(fh)·B = B + h df", ok)
+
+# F_{A1 + β1 h} = F_{A1} + dβ1 h（A1 は h を平行にする。自明束で A1 = α ρ(i)、h = ρ(i)）
+al = {(0,): x2 * Ri, (1,): x3 * x1 * Ri, (2,): Ri, (3,): x4 * Ri}
+b1f = {(0,): x3, (1,): x1 * x4, (2,): x2 ** 2, (3,): x1}
+b1h = {I: c * Ri for I, c in b1f.items()}
+lhs = F(add(al, b1h))
+rhs = add(F(al), {I: c * Ri for I, c in dform(b1f, X4).items()})
+check("F_{A1+β1 h} = F_{A1} + (dβ1) h（h 平行、β1 実 1 形式）", is_zero(add(lhs, scal(-1, rhs))))
+
+# ------------------------------------------------------------------
+# 9. 問 A_quot：R の R^2 への作用 t·(x,y) = (e^t x, e^-t y) の商は Hausdorff でない
+# ------------------------------------------------------------------
+n_ = sp.symbols('n', positive=True)
+pn = (1 / n_, sp.Integer(1))
+tn = sp.log(n_)
+img = (sp.exp(tn) * pn[0], sp.exp(-tn) * pn[1])
+check("p_n = (1/n,1) → (0,1)、log n · p_n = (1,1/n) → (1,0)",
+      sp.simplify(img[0] - 1) == 0 and sp.limit(img[1], n_, sp.oo) == 0 and sp.limit(pn[0], n_, sp.oo) == 0)
+check("xy は不変、軌道 {xy=c≠0} は双曲線の各枝", sp.simplify(img[0] * img[1] - pn[0] * pn[1]) == 0)
+
+# ------------------------------------------------------------------
+# 10. 解答の補助（A_forms(b)、A_toy(c)、A_weitz(c)）
+# ------------------------------------------------------------------
+def Ak(k):
+    M = sp.zeros(k)
+    for i in range(k):
+        M[i, i] = 2
+        if i + 1 < k:
+            M[i, i + 1] = M[i + 1, i] = -1
+    return M
+
+
+check("det A_k = k+1（k ≤ 9）", all(Ak(k).det() == k + 1 for k in range(1, 10)))
+check("Δ8 = 2Δ7 - det A4·det A2 = 16 - 15 = 1", 2 * Ak(7).det() - Ak(4).det() * Ak(2).det() == 1 == E8.det())
+Jt = sp.Matrix([f1, f2 - T_]).jacobian([X_, Y_, Z_])
+check("df_t の 2×2 小行列式は (2x^2, -y, -x) ⇒ (x,y)≠0 で階数 2",
+      sp.Matrix([[sp.Matrix([Jt[:, [i, j]]]).det() for i, j in [(0, 1), (0, 2), (1, 2)]]]) == sp.Matrix([[2 * X_**2, -Y_, -X_]]))
+check("自明な接続：ind = 3b1 - 3 - 3b+ = d(0)", all(3 * b1 - 3 - 3 * bp == dk(0, b1, bp) for b1 in range(4) for bp in range(4)))
+
 print(f"\n{len(OK)} 項目、すべて OK")

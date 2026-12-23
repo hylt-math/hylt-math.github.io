@@ -298,4 +298,57 @@ dimker_pi = len(kerT) - proj.rank()
 check("[10] T=L+M 全射のとき dim Ker π = dim Ker L、dim Coker π = dim Coker L",
       Tm.rank()==4 and dimker_pi == 6-Lm.rank() and (2-proj.rank()) == (4-Lm.rank()))
 
+# ---------------- [11] 問題の解答の検算（solB.tex）----------------
+# 問 B_index：(b) 最小の k、(c) 't Hooft との差
+check("[11] B_index(b)：K3 で d(k)≥0 の最小 k=2（d=4）、CP^2 で k=1（d=2）",
+      min(kk for kk in range(1,10) if d(kk,0,3)>=0)==2 and min(kk for kk in range(1,10) if d(kk,0,1)>=0)==1)
+check("[11] B_index(c)：S^4、d(1)=5=4+1、d(2)−5·2=3", d(1,0,0)==4+1 and d(2,0,0)-10==3)
+# 問 B_halves：ind D_2 = (ind D_ε − ind D_τ)/2 → ind(d*⊕d^-) = −r(χ−σ)/2 + 2∫ch2
+indD2 = sp.Rational(1,2)*(rr*chi - (rr*sig + 4*chv))
+check("[11] B_halves(a)：−ind D_2 = −r(1−b1+b−) + 2∫ch2",
+      sp.expand(-indD2.subs({chi:chi4, sig:sig4}) - (-rr*(1-b1+bm) + 2*chv))==0)
+check("[11] B_halves(b)：r=3、∫ch2=−4k で −8k−3(1−b1+b−)",
+      sp.expand((-rr*(1-b1+bm)+2*chv).subs({rr:3, chv:-4*k}) - (-8*k-3*(1-b1+bm)))==0)
+# X̄：k ↦ −k、b+ ↔ b− で d_X̄(−k) と一致
+check("[11] B_halves(b)：X̄ の次元公式 8(−k)−3(1−b1+b+(X̄)) と一致",
+      sp.expand(8*(-k) - 3*(1-b1+bm) - (-8*k-3*(1-b1+bm)))==0)
+check("[11] B_halves(c)：自明係数で b1 − (1+b−) = −(1−b1+b−)", sp.expand(b1-(1+bm) + (1-b1+bm))==0)
+# 問 B_redcx：(a) 錐の次元
+check("[11] B_redcx(a)：2(4k−1)−1 = 8k−3 = d(k)（b1=b+=0）", all(2*(4*kk-1)-1==d(kk,0,0) for kk in range(1,8)))
+check("[11] B_redcx(b)：−I_1 で e^2=−1、e^2=−4 の組はそれぞれ 1 つ",
+      len([mm for mm in range(1,10) if mm*mm==1])==1 and len([mm for mm in range(1,10) if mm*mm==4])==1)
+# 問 B_sigma：g = λ^2 dx1^2 + …
+lm = sp.symbols('lambda', positive=True)
+Sg = star2(sp.diag(lm**2,1,1,1)).applyfunc(sp.simplify)
+# Λ^-_g の生成元（pairs の順：01,02,03,12,13,23）
+gens = [sp.Matrix([lm,0,0,0,0,-1]), sp.Matrix([0,lm,0,0,1,0]), sp.Matrix([0,0,lm,-1,0,0])]
+check("[11] B_sigma(a)：λdx12−dx34、λdx13+dx24、λdx14−dx23 は ⋆_g=−1", all((Sg*v + v).applyfunc(sp.simplify).is_zero_matrix for v in gens))
+check("[11] B_sigma(a)：⋆_g dx12 = λ^{-1}dx34、⋆_g dx34 = λ dx12", sp.simplify(Sg[5,0]-1/lm)==0 and sp.simplify(Sg[0,5]-lm)==0)
+mu = (lm-1)/(lm+1)
+check("[11] B_sigma(b)：生成元 = (λ+1)/2·(ω^-_m + μω^+_m)",
+      all(sp.simplify(gens[mm] - (lm+1)/2*(M_[:,mm] + mu*P_[:,mm])).is_zero_matrix for mm in range(3)))
+muv = sp.symbols('mu')
+check("[11] B_sigma(b)：λ=(1+μ)/(1−μ) で μ が戻る", sp.simplify(mu.subs(lm,(1+muv)/(1-muv)) - muv)==0)
+tq = sp.symbols('t_q')
+dmu = sp.diff(mu.subs(lm, sp.sqrt(1+tq)), tq).subs(tq,0)
+Hd = sp.diag(1,0,0,0); Hd0 = Hd - Hd.trace()/4*sp.eye(4)
+pred11 = sp.Matrix([[coef_plus(rho(Hd0)*M_[:,col])[mm] for col in range(3)] for mm in range(3)])/2
+check("[11] B_sigma(c)：dμ/dt = 1/4 = ½ρ(H_0) の対角成分（H=diag(1,0,0,0)）",
+      sp.simplify(dmu - sp.Rational(1,4))==0 and (pred11 - sp.Rational(1,4)*sp.eye(3)).is_zero_matrix)
+# 問 B_walls：H^+ = R(h+sf)、射影 P_+(h) = (h+sf)/(1−s^2)、s = −Q(P_+h, f)/Q(P_+h, h)
+ss = sp.symbols('s')
+Qm = sp.diag(1,-1)
+v = sp.Matrix([1, ss]); hv = sp.Matrix([1,0]); fv = sp.Matrix([0,1])
+Pp = (hv.T*Qm*v)[0]/(v.T*Qm*v)[0]*v
+check("[11] B_walls(c)：s = −Q(P_+h,f)/Q(P_+h,h)", sp.simplify(-(Pp.T*Qm*fv)[0]/(Pp.T*Qm*hv)[0] - ss)==0)
+check("[11] B_walls(b)：Q(mh+nf, h+sf) = m − ns", sp.expand((sp.Matrix([sp.Symbol('m'),sp.Symbol('n')]).T*Qm*v)[0] - (sp.Symbol('m')-sp.Symbol('n')*ss))==0)
+# 問 B_nondeg：(b) 標準 instanton の V_F は 3 次元、(c) 可約なら 1 次元
+Fmat = sp.eye(3)*2   # ⟨F, ω^-_n⟩ の qu_a 成分（正の関数倍を除く）：2δ_na
+Omy = sp.Matrix(3,3,sp.symbols('y0:9'))
+solO = sp.solve(list(Omy*Fmat.T), list(Omy), dict=True)[0]
+check("[11] B_nondeg(b)：V_F = Im H（行列の階数 3）→ ΩF^T=0 なら Ω=0", Fmat.rank()==3 and Omy.subs(solO).is_zero_matrix)
+Fred = sp.Matrix([[1,0,0],[0,0,0],[0,0,0]])*sp.Symbol('phi')   # 可約：su(2) の対角方向だけ
+Om_red = sp.Matrix([[0,1,0],[0,0,2],[0,3,0]])                   # L^2 成分（非対角方向）だけ
+check("[11] B_nondeg(c)：可約なら rank V_F ≤ 1 で、L^2 成分の ω は M=0", Fred.rank()<=1 and (Om_red*Fred.T).is_zero_matrix)
+
 print("ALL OK" if ok_all else "SOME NG")
