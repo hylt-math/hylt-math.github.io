@@ -1,0 +1,25 @@
+{%- comment -%} 記事一覧の1行。引数 post: 記事。概要・正式な題・タグは「概要」を押すと開く {%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign st = p.status | default: "wip" -%}
+{%- assign status_order = "proved,partial,conjecture,wip,open,textbook,retracted" | split: "," -%}
+<li class="post-item"
+    data-date="{{ p.date | date: '%Y-%m-%d' }}"
+    data-title="{{ p.short_title | default: p.title | escape }}"
+    data-status="{{ st }}"
+    data-status-rank="{% for s in status_order %}{% if s == st %}{{ forloop.index0 }}{% endif %}{% endfor %}"
+    data-tags="{{ p.tags | join: '|' | escape }}"
+    data-text="{{ p.title | append: ' ' | append: p.short_title | append: ' ' | append: p.series | append: ' ' | append: p.abstract | strip_html | strip_newlines | escape }}">
+  <a class="post-link" href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title | escape }}</a>
+  <div class="row-meta">
+    <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y-%m-%d' }}</time>
+    {% if p.updated %}<span>更新 {{ p.updated | date: '%Y-%m-%d' }}</span>{% endif %}
+    {% unless st == "textbook" %}<span class="status status-{{ st }}">{{ site.status_labels[st] | default: st }}</span>{% endunless %}
+    {% if p.pdf %}<a class="pdf-badge" href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}
+    <details class="row-abstract">
+      <summary>概要</summary>
+      {% if p.short_title %}<div class="full-title">{{ p.title | escape }}</div>{% endif %}
+      {% if p.abstract %}<div class="summary">{{ p.abstract | markdownify }}</div>{% endif %}
+      {% if p.tags.size > 0 %}<p class="tags">{% for t in p.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
+    </details>
+  </div>
+</li>
