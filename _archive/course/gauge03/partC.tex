@@ -1,0 +1,469 @@
+%==================================================
+% ゲージ理論 第3巻　§5（担当 C）：Seiberg--Witten 不変量
+%==================================================
+% 担当 C で加えるマクロ（統合で pre_gauge03.tex に集める。integ_notes_C.md に一覧）
+\providecommand{\cP}{\mathcal P}% 摂動 \eta の空間
+\providecommand{\Met}{\mathrm{Met}}% 計量の空間
+\providecommand{\cQ}{\mathcal Q}
+\providecommand{\cT}{\mathcal T}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Seiberg--Witten 不変量}\label{C:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 解の空間を基点つきゲージ群で割ると、$\cM$ の上の主 $\U(1)$ 束 $\tilde\cM\to\cM$ が得られる。その第 1 Chern 類を $h$ とし、$b_+\ge2$ のとき ${\SW_X(\fs)=\int_{\cM}h^{d/2}}$ と定める（定義~\ref{C:def:sw}）。
+\item 計量と摂動の道に沿った合併モジュライ空間はコンパクトな向きづけられたコボルディズムなので、$\SW_X(\fs)$ は $(g,\eta)$ によらない。$\SW_X(\fs)\ne0$ なら、\emph{すべての} $(g,\eta)$ で方程式に解がある（定理~\ref{C:thm:inv}）。
+\item 基本類は有限個、電荷共役で符号 $(-1)^{(\chi+\sigma)/4}$ がつき、正のスカラー曲率の計量があれば $\SW\equiv0$（定理~\ref{C:thm:props}）。
+\item $b_+=1$ では $(g,\eta)$ の空間が可約解の「壁」で二つの部屋に分かれる。$b_1=0$、$d(\fs)\ge0$ なら二つの部屋の不変量の差は $\pm1$ である（壁越え公式、定理~\ref{C:thm:wall}）。証明では、合併モジュライ空間の可約点の近くが $\CP^{N-1}$ 上の錐になることを使う。
+\item 両側が $b_+\ge1$ の連結和では $\SW\equiv0$（定理~\ref{C:thm:consum}）、1 点の爆発（blow-up）では基本類が $\pm E$ ずれて残る（定理~\ref{C:thm:blowup}）。
+\end{enumerate}
+\end{goalbox}
+
+\paragraph{この節で使う前の巻の番号。}\leavevmode\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item ゲージ2：補題 3.14（$\C^n/\U(1)$ は $\CP^{n-1}$ 上の錐）、定理 4.3（Sard--Smale\tC）、補題 4.4（射影の Fredholm 性）、補題 5.12（複素線形な族の向き）、命題 5.19・注意 5.20（正則な点での向き、ホモロジーの向き）、定理 7.24（連結和での消滅との比較）。
+\item 指数定理1：命題 7.14（$\dd^*+\dd^+$ の核と余核）。基礎1：定理 4.22（Stokes の定理）、問 59（$\cH^\pm$ と交叉形式の符号）。基礎4：定理 5.13（楕円型作用素の Fredholm 性と余核）、系 6.4（Hodge の定理）。
+\end{itemize}
+この巻の §\ref{B:sec3}・§\ref{B:sec4} からは、ゲージ固定（命題~\ref{B:prop:gauge}）、局所模型（定理~\ref{B:thm:local}）、横断性（定理~\ref{B:thm:trans}）、可約解（命題~\ref{B:prop:reducible}）、向き（命題~\ref{B:prop:orient}）、コンパクト性（定理~\ref{B:thm:compact}）、有限性（命題~\ref{B:prop:finite}）、正のスカラー曲率（系~\ref{B:cor:psc}）を使う。
+
+\paragraph{この節の約束。}$X$ は向きづけられた連結な閉 4 次元多様体、$\fs$ はその $\Spinc$ 構造、$L$ は $\fs$ の行列式直線束、$c_1(\fs):=c_1(L)$ である。Riemann 計量の空間を $\Met$、摂動 $\eta\in\Om^+(X;\R)$ の空間を $\cP_g$ と書く。Sard--Smale の定理を使うところでは、$\cP_g$ を、§\ref{B:sec3} と同じく、十分大きく固定した整数 $m$ についての Sobolev 空間 $L^2_m(\Lambda^+_g)$ とする（滑らかな $\eta$ だけで足りることは注意~\ref{C:rem:open}）。実数係数の類 $x,y\in H^2(X;\R)$ について $x\cdot y:=\int_Xx\smile y$、$x^2:=x\cdot x$ と書き、整数係数の類も同じ記号で書く。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{主 \texorpdfstring{$\U(1)$}{U(1)} 束と類 \texorpdfstring{$h$}{h}}\label{C:ss:h}
+%--------------------------------------------------
+Donaldson の多項式不変量（ゲージ2 定義 7.18）では、モジュライ空間の上のコホモロジー類を、普遍束の特性類から $\mu$ 写像で作った。Seiberg--Witten 理論では、同じ役目を一つの類 $h\in H^2(\cB^*;\Z)$ が果たす。
+
+点 $x_0\in X$ を固定し、\emph{基点つきゲージ群} $\cG^0:=\{u\in\cG:u(x_0)=1\}$ をとる。定数のゲージ変換の群を $\U(1)$ と書くと、$u\mapsto(u(x_0),u(x_0)^{-1}u)$ により $\cG=\U(1)\times\cG^0$ である。$\cG^0$ は配置空間 $\cC$ 全体に自由に作用する（$u\cdot(A,\varphi)=(A,\varphi)$ なら $\dd u=0$ で、$u(x_0)=1$ から $u=1$）。$\tilde\cB^*:=\cC^*/\cG^0$ とおくと、残りの $\U(1)$ が
+\begin{equation}\label{C:eq:u1}
+[A,\varphi]\cdot z=[A,z^{-1}\varphi]\qquad(z\in\U(1))
+\end{equation}
+により右から $\tilde\cB^*$ に作用し、$\varphi\not\equiv0$ なのでこの作用は自由である。スライス（定理~\ref{B:thm:local}）が局所切断を与えるので、${\tilde\cB^*\to\cB^*}$ は滑らかな主 $\U(1)$ 束である。
+
+\begin{defn}[類 $h$]\label{C:def:h}
+主 $\U(1)$ 束 ${\tilde\cB^*\to\cB^*}$ に同伴する複素直線束を
+\[
+\cL:=\tilde\cB^*\times_{\U(1)}\C,\qquad [p\cdot z,w]=[p,zw]
+\]
+とし、$h:=c_1(\cL)\in H^2(\cB^*;\Z)$ とおく。
+\end{defn}
+
+\begin{lem}[$h$ の意味]\label{C:lem:h}
+\tP\ (a) $h$ は基点 $x_0$ のとり方によらない。
+
+(b) $0$ でない線形写像 ${\lambda:S^+_{x_0}\to\C}$ について、$s_\lambda([A,\varphi]):=[(A,\varphi),\lambda(\varphi(x_0))]$ は $\cL$ の切断である。したがって $h$ は、$s_\lambda$ が $0$ と横断的なところでは、余次元 2 の条件 $\lambda(\varphi(x_0))=0$ の双対である。
+
+(c) $V\cong\C^N$ を複素ベクトル空間とし、$V\setminus0$ に $v\cdot z=z^{-1}v$ で $\U(1)$ を作用させる。${V\setminus0\to\CP^{N-1}}$ に定義~\ref{C:def:h} と同じ式で同伴する直線束は、超平面束 $\cO(1)$ である。とくに $h$ に対応する類について $\int_{\CP^{N-1}}h^{N-1}=1$。
+\end{lem}
+\begin{proof}
+(a) $x_0$ と $x_1$ を結ぶ道を $x_t$ とする。${\cC^*\times[0,1]\times\C}$ に $\cG$ を $u\cdot(A,\varphi,t,w)=(u\cdot(A,\varphi),t,u(x_t)^{-1}w)$ で作用させた商は、$\cB^*\times[0,1]$ の上の直線束である。$t=0,1$ への制限が $x_0$、$x_1$ で作った $\cL$ なので（$\cG^0$ で先に割ると、残りの $z\in\U(1)$ は $[p,w]=[p\cdot z,z^{-1}w]$ の同一視を与え、定義~\ref{C:def:h} と一致する）、第 1 Chern 類のホモトピー不変性により二つの $h$ は等しい。
+
+(b) $u\in\cG$ について $\lambda((u^{-1}\varphi)(x_0))=u(x_0)^{-1}\lambda(\varphi(x_0))$ で、これは (a) の作用と整合するので、$s_\lambda$ は商の上の切断を定める。直線束の第 1 Chern 類は、横断的な切断の零点集合の双対である（\tC：Bott--Tu 第 2 章\tQ）。
+
+(c) $[v,w]$ に、直線 $\C v$ の上の線形汎関数 $f$ で $f(v)=w$ となるものを対応させる。$[z^{-1}v,w]$ には $f(z^{-1}v)=w$、すなわち $f(v)=zw$ となる $f$ が対応し、これは $[v,zw]$ の像なので well-defined で、ファイバーごとに線形同型である。よって同伴する直線束は同語反復束の双対 $\cO(1)$ で、$\int_{\CP^{N-1}}c_1(\cO(1))^{N-1}=1$（超平面 $N-1$ 枚の交わりは 1 点）。
+\end{proof}
+
+\begin{rem}[$\cB^*$ のホモトピー型]\label{C:rem:homotopy}
+$\cC^*$ はアフィン空間と「無限次元の線形空間から $0$ を除いたもの」の積なので可縮である（\tC：無限次元の Hilbert 空間の単位球面は可縮）。$\cG$ は $\cC^*$ に自由に作用するので、$\cB^*$ は分類空間 $B\cG$ のホモトピー型をもつ。連結成分の群は $[X,\U(1)]=H^1(X;\Z)\cong\Z^{b_1}$ で、単位元の成分 $\{e^{if}\}$ は $\U(1)$ にホモトピー同値なので、
+\[
+\cB^*\simeq B\bigl(\U(1)\times\Z^{b_1}\bigr)=\CP^\infty\times T^{b_1}
+\]
+である。$h$ は $H^2(\CP^\infty;\Z)$ の生成元で、$b_1=0$ なら $\cB^*$ のコホモロジーは $\Z[h]$ で尽きる。$b_1>0$ では $T^{b_1}$ から来る 1 次の類も使って不変量を細かくできるが、この巻では扱わない。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{定義と不変性}\label{C:ss:def}
+%--------------------------------------------------
+\begin{defn}[良い組]\label{C:def:good}
+$g\in\Met$ と $\eta\in\cP_g$ の組 $(g,\eta)$ が $\fs$ について\emph{良い}とは、$\cM(\fs,g,\eta)$ が可約解を含まず、すべての解で線形化の複体の $H^2$ が $0$ であることをいう。すなわち、$\eta$ が $g$ と $\fs$ についての良い摂動（§\ref{B:sec3}）であることである。
+\end{defn}
+
+$b_+\ge1$ なら、各 $g$ について一般の $\eta$ で $(g,\eta)$ は良い（定理~\ref{B:thm:trans} と命題~\ref{B:prop:reducible}）。$(g,\eta)$ が良ければ、$\cM(\fs,g,\eta)=\cM^*(\fs,g,\eta)$ は次元 $d(\fs)$ の滑らかな多様体で（定理~\ref{B:thm:local}。$d(\fs)<0$ なら空集合）、コンパクトであり（定理~\ref{B:thm:compact}）、ホモロジーの向きを決めると向きが決まる（命題~\ref{B:prop:orient}）。すなわち $\cM$ は向きづけられた閉多様体で、不変量の定義に必要なものがすべてそろっている。
+
+\begin{rem}[良い組は開で稠密]\label{C:rem:open}
+$g$ を固定すると、$(g,\eta)$ が良いような $\eta$ の全体は $\cP_g$ の開かつ稠密な集合である。稠密なのは第 2 類集合だからである。開であることはコンパクト性から出る：良くない $\eta_n$ が $\eta$ に収束すれば、$\cM(\fs,g,\eta_n)$ の可約解か $H^2\ne0$ の解の部分列が $\cM(\fs,g,\eta)$ の解に収束し（定理~\ref{B:thm:compact}）、極限も可約であるか $H^2\ne0$ である（$H^2=0$ は作用素の全射性なので開条件）から、$\eta$ も良くない。とくに、滑らかな $\eta$ の中に良いものがあり、いくらでも $0$ に近くとれる。
+\end{rem}
+
+\begin{defn}[Seiberg--Witten 不変量]\label{C:def:sw}
+$b_+(X)\ge2$ とし、ホモロジーの向き（$H^1(X;\R)\oplus\cH^+$ の向き）を固定する。$\fs$ について良い組 $(g,\eta)$ をとり、$d:=d(\fs)$ とおく。
+\[
+\SW_X(\fs):=\int_{\cM(\fs,g,\eta)}h^{d/2}\in\Z\qquad(d\ge0\text{ が偶数のとき}),
+\]
+$d$ が負または奇数のときは $\SW_X(\fs):=0$ とする。$d=0$ なら、$\cM$ は有限個の点で、$\SW_X(\fs)$ はその符号つき個数である。
+
+$\SW_X(\fs)\ne0$ となる $\fs$ の $c_1(\fs)\in H^2(X;\Z)$ を $X$ の\emph{基本類}という。$\SW_X(\fs)\ne0$ なら必ず $d(\fs)=0$ となるとき、$X$ は（Seiberg--Witten の意味で）\emph{単純型}であるという。
+\end{defn}
+
+$h$ は整数係数の類なので、$\SW_X(\fs)$ は整数である。$d(\fs)=2N-(1-b_1+b_+)$ なので、$d(\fs)$ の偶奇は $1-b_1+b_+$ の偶奇で決まり、$\fs$ によらない。したがって $b_1=0$ なら、$b_+$ が奇数のときだけ $\SW_X$ は $0$ でない値をとりうる。これは Donaldson 不変量の場合（ゲージ2 定義 7.18）と同じ条件である。補題~\ref{C:lem:h}(b) によれば、$\SW_X(\fs)$ は「一般の $d/2$ 個の点 $x_i$ と汎関数 $\lambda_i$ について $\lambda_i(\varphi(x_i))=0$ をみたす解の符号つき個数」と考えてよい。
+
+\begin{thm}[不変性]\label{C:thm:inv}
+\tP\ $b_+(X)\ge2$ とし、ホモロジーの向きを固定する。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,before=\raggedright]
+\item $\SW_X(\fs)$ は良い組 $(g,\eta)$ のとり方によらない。
+\item 向きを保つ微分同相 ${f:X'\to X}$ が、ホモロジーの向きも保つなら $\SW_{X'}(f^*\fs)=\SW_X(\fs)$。ホモロジーの向きを逆にすると $\SW_X$ の符号が変わる。
+\item $\SW_X(\fs)\ne0$ なら、\emph{すべての}（良いとは限らない）$(g,\eta)$ について $\cM(\fs,g,\eta)\ne\emptyset$ である。とくに $\eta=0$ の方程式も、どの計量についても解をもつ。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $d=d(\fs)\ge0$ は偶数としてよい。$(g_0,\eta_0)$ と $(g_1,\eta_1)$ を良い組とする。$\Met$ は凸集合なので、$g_0$ と $g_1$ は道 $g_t$ で結べ、それに沿って $\eta_0$ と $\eta_1$ を結ぶ道 $\eta_t\in\cP_{g_t}$ もとれる。計量が動くと $\Lambda^+$ と Clifford 積が動くが、§\ref{B:sec3} で見たように、スピノル束 $S^\pm$ を固定して Clifford 積の方を動かせば、方程式の族は一つの配置空間 $\cC$ の上の族とみなせる。
+
+$b_+\ge2$ なので、一般の道 $(g_t,\eta_t)$ は可約解を避け（命題~\ref{B:prop:reducible}）、合併モジュライ空間
+\[
+\fM:=\bigcup_{t\in[0,1]}\cM(\fs,g_t,\eta_t)\times\{t\}\subset\cB^*\times[0,1]
+\]
+は、次元 $d+1$ の境界つきの滑らかな多様体になる（定理~\ref{B:thm:trans} の径数つきの形）。境界は $t=0,1$ の部分である。$\fM$ はコンパクトで（定理~\ref{B:thm:compact}）、向きは行列式直線束を $[0,1]$ の方向にも延ばして決まり（命題~\ref{B:prop:orient}）、境界の誘導向きは（共通の符号を除いて）$\partial\fM=\cM(\fs,g_1,\eta_1)\sqcup\bigl(-\cM(\fs,g_0,\eta_0)\bigr)$ である。$h$ は $\cB^*\times[0,1]$ に引き戻せるので、$\fM$ の上でその類を代表する閉 2 形式 $\alpha$（$\tilde\cB^*$ を $\fM$ に制限した主 $\U(1)$ 束の接続の曲率から作る）をとると、Stokes の定理（基礎1 定理 4.22）により
+\[
+0=\int_{\fM}\dd(\alpha^{d/2})=\int_{\cM(\fs,g_1,\eta_1)}h^{d/2}-\int_{\cM(\fs,g_0,\eta_0)}h^{d/2}.
+\]
+
+(b) $f$ で計量、$\Spinc$ 構造、摂動を引き戻すと、方程式、ゲージ群、類 $h$、行列式直線束がすべて $f$ で移り合うので、$\cM(\fs,g,\eta)\cong\cM(f^*\fs,f^*g,f^*\eta)$ は $h$ と向きを保つ微分同相である。(a) によりどの計量で計算してもよいので主張を得る。ホモロジーの向きを逆にすると $\cM$ の向きが逆になる（命題~\ref{B:prop:orient}）。
+
+(c) $\cM(\fs,g,\eta)=\emptyset$ とする。$(g,\eta_n)$ が良い $\eta_n\to\eta$ をとる（注意~\ref{C:rem:open}）。もし無限個の $n$ で $\cM(\fs,g,\eta_n)\ne\emptyset$ なら、径数つきのコンパクト性（定理~\ref{B:thm:compact}）により解の部分列が $\cM(\fs,g,\eta)$ の点に収束し、空であることに反する。よって大きい $n$ で $\cM(\fs,g,\eta_n)=\emptyset$ で、この良い組で計算して $\SW_X(\fs)=0$。
+\end{proof}
+
+(c) は、トポロジーから解析へ、解析から幾何へと情報を運ぶ、この理論の使い方の中心である。$\SW_X(\fs)\ne0$ を一つの計量（たとえば Kähler 計量）で確かめれば、\emph{別の}計量（たとえば曲面に沿って首を長く伸ばした計量）でも解があり、その解に §\ref{B:sec4} の評価を使うと、曲面の種数などの位相的な量に制限がつく。§\ref{C:sec7} の随伴不等式と Thom 予想はこの筋で証明する。
+
+\begin{rem}[Donaldson の場合との違い]\label{C:rem:compare}
+同じ主張（ゲージ2 定理 7.19）では、$\cM_k$ がコンパクトでないため、切断の零点 $V_\Sigma$ で切った空間のコンパクト性を安定範囲の次元の数え上げで確かめる必要があり、一般の計量（周期写像の変分、ゲージ2 命題 7.22）も必要だった。Seiberg--Witten では $\cM$ がはじめからコンパクトで、計量を固定して $\eta$ を動かすだけで横断性が得られるので、証明は Stokes の定理だけになる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{基本的な性質}\label{C:ss:props}
+%--------------------------------------------------
+\begin{thm}[基本的な性質]\label{C:thm:props}
+\tP\ $b_+(X)\ge2$ とし、ホモロジーの向きを固定する。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=1pt,before=\raggedright]
+\item $\SW_X(\fs)\ne0$ となる $\fs$ は有限個である。とくに基本類は有限個である。
+\item 電荷共役 $\bar\fs$（命題~\ref{A:prop:conj}。$c_1(\bar\fs)=-c_1(\fs)$）について $\SW_X(\bar\fs)=(-1)^{(\chi+\sigma)/4}\SW_X(\fs)$。ただし $\chi=\chi(X)$、$\sigma=\sigma(X)$ で、$\SW_X\not\equiv0$ なら $(\chi+\sigma)/4$ は整数である。
+\item $X$ がスカラー曲率がいたるところ正の計量をもてば、すべての $\fs$ で $\SW_X(\fs)=0$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $\Lambda^+$ は $\fs$ によらず、$\fs$ の同型類は可算個（$H^2(X;\Z)$ の torsor、命題~\ref{A:prop:spinc}）なので、$g$ を固定すると、可算個の第 2 類集合の共通部分をとって、すべての $\fs$ について同時に良い $\eta$ がとれる。この $(g,\eta)$ について $\cM(\fs,g,\eta)\ne\emptyset$ かつ $d(\fs)\ge0$ となる $\fs$ は有限個である（命題~\ref{B:prop:finite}）。$\SW_X(\fs)\ne0$ ならこの二つが成り立つ。
+
+(b) $d:=d(\fs)$ は $0$ 以上の偶数としてよい（$c_1^2$ は符号によらないので $d(\bar\fs)=d$、$N(\bar\fs)=N(\fs)=:N$）。命題~\ref{A:prop:conj} の反線形同型 ${J:S(\fs)\to S(\bar\fs)}$ は $c$、共変微分と可換で $\sigma(J\varphi)=-\sigma(\varphi)$ をみたす。$L^{-1}$ の上の双対接続を $\bar A$ と書くと $F_{\bar A}=-F_A$ なので、$F_A^+=\sigma(\varphi)+i\eta$、$D_A\varphi=0$ から
+\[
+F_{\bar A}^+=-\sigma(\varphi)-i\eta=\sigma(J\varphi)+i(-\eta),\qquad D_{\bar A}J\varphi=JD_A\varphi=0 .
+\]
+よって $\kappa(A,\varphi):=(\bar A,J\varphi)$ は $\fs$ の $(g,\eta)$ についての解を $\bar\fs$ の $(g,-\eta)$ についての解に移し、$\kappa(u\cdot(A,\varphi))=\bar u\cdot\kappa(A,\varphi)$ なので、微分同相 ${\kappa:\cM(\fs,g,\eta)\to\cM(\bar\fs,g,-\eta)}$ を与える。$(g,\eta)$ が $\fs$ について良ければ、$(g,-\eta)$ は $\bar\fs$ について良い。
+
+$\kappa$ が向きと $h$ をどう変えるかを数える。向きは、線形化した作用素を 0 階の摂動で
+\[
+(\dd^*\oplus\dd^+)\oplus D_A^+:\ i\Om^1\oplus\Gamma(S^+)\to\bigl(i\Om^0\oplus i\Om^+\bigr)\oplus\Gamma(S^-)
+\]
+に変形して決めた（命題~\ref{B:prop:orient}）。第 1 の部分の行列式直線は $\det H^1\otimes\det(H^0\oplus\cH^+)^*$ で、ホモロジーの向きと $H^0=\R$ の標準的な向きで向きづけられ、第 2 の部分は複素の向きをもつ。
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item $\kappa$ の線形化は $i\Om^\bullet$ の上で $-1$ 倍なので、$H^1$、$H^0$、$\cH^+$ への作用から符号 $(-1)^{b_1}\cdot(-1)^{1}\cdot(-1)^{b_+}=(-1)^{1-b_1+b_+}$ が出る。
+\item $D_A^+$ の部分では、反線形同型 $J$ が $\Ker D_A^\pm$ を $\Ker D_{\bar A}^\pm$ に写す。複素 $m$ 次元の空間の間の反線形同型は、複素の向きを $(-1)^m$ 倍に変えるので、符号は $(-1)^{N}$。
+\item $\kappa$ は \eqref{C:eq:u1} の作用を $\kappa(p\cdot z)=\kappa(p)\cdot\bar z$ と変えるので $\kappa^*h=-h$、したがって $h^{d/2}$ から $(-1)^{d/2}$。
+\end{itemize}
+$d=2N-(1-b_1+b_+)$ は偶数なので、$1-b_1+b_+$ は偶数で第 1 の符号は $1$、さらに $\chi+\sigma=2-2b_1+2b_+$ から $\frac{1-b_1+b_+}2=\frac{\chi+\sigma}4$ は整数で、$N+\frac d2=2N-\frac{\chi+\sigma}4$。よって符号の積は $(-1)^{N+d/2}=(-1)^{(\chi+\sigma)/4}$ である。
+
+(c) $g$ をスカラー曲率が正の計量とする。$b_+\ge1$ なので、$0$ に十分近い一般の $\eta$ について $\cM(\fs,g,\eta)=\emptyset$（系~\ref{B:cor:psc}）。解がないので $(g,\eta)$ は良い組で、$\SW_X(\fs)=0$。
+\end{proof}
+
+\begin{ex}[消える例と消えない例]\label{C:ex:first}
+(1) $b_+\ge2$ で $\SW\equiv0$ となる例：$m\CP^2\#n\CPb$（$m\ge2$）。正のスカラー曲率の計量をもつ多様体の連結和は、次元が 3 以上なら正のスカラー曲率の計量をもつ（\tC：Gromov--Lawson 1980、Schoen--Yau 1979）ので、定理~\ref{C:thm:props}(c) が使える。定理~\ref{C:thm:consum} からも分かる。
+
+(2) $\SW\not\equiv0$ となる例：$K3$ 曲面では $c_1(\fs)=0$ の $\fs$ がただ一つの基本類を与え、$\SW=\pm1$（定理~\ref{D:thm:gentype}）。より一般に、$b_+\ge2$ のシンプレクティック多様体では $\SW(\fs_\can)=\pm1$ である（定理~\ref{D:thm:taubes}）。したがってこれらは正のスカラー曲率の計量をもたない。たとえば $K3$ では、$\chi+\sigma=24-16=8$ なので (b) の符号は $+1$ で、$\bar\fs=\fs$ と矛盾しない。
+\end{ex}
+
+\begin{rem}[単純型]\label{C:rem:simple}
+$d(\fs)>0$ で $\SW_X(\fs)\ne0$ となる例（$b_+\ge2$）は知られていない。「$b_+\ge2$ なら $X$ は単純型である」というのが単純型予想である\tK。シンプレクティック多様体では正しい（\tC：Taubes。§\ref{D:sec6}）。ゲージ2 §7.8 の Donaldson 不変量の単純型予想に対応する。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{\texorpdfstring{$b_+=1$}{b+=1} の場合：壁と部屋}\label{C:ss:chamber}
+%--------------------------------------------------
+この小節と次の小節では $b_+(X)=1$ とする。計量 $g$ について $\cH^+_g$ は 1 次元である。$H^2(X;\R)$ の交叉形式の符号は $(1,b_-)$ なので、$\{x:x^2>0\}$ は二つの連結成分（向かい合う錐）からなる。その一方 $\cK^+$ を選ぶことは、$\cH^+$ の向きを選ぶことと同じである（$b_1=0$ ならホモロジーの向きを選ぶことにほかならない）。これを固定し、$\omega_g\in\cH^+_g$ を、$[\omega_g]\in\cK^+$、$[\omega_g]^2=1$ となる自己双対調和形式とする。
+
+\begin{defn}[壁と部屋]\label{C:def:chamber}
+$b_+=1$ とする。$g\in\Met$、$\eta\in\cP_g$ について
+\[
+w_\fs(g,\eta):=2\pi c_1(\fs)\cdot[\omega_g]+\int_X\eta\wedge\omega_g
+\]
+とおく。$w_\fs(g,\eta)=0$ となる $(g,\eta)$ の全体を $\fs$ の\emph{壁}、$w_\fs>0$、$w_\fs<0$ となる全体をそれぞれ\emph{正の部屋}、\emph{負の部屋}という。
+\end{defn}
+
+\begin{lem}[壁の意味]\label{C:lem:wall}
+\tP\ $b_+=1$ とする。(a) $(g,\eta)$ について可約解があるのは $w_\fs(g,\eta)=0$ のとき、かつそのときに限る。(b) 各部屋は弧状連結である。
+\end{lem}
+\begin{proof}
+(a) 命題~\ref{B:prop:reducible} の $b_+=1$ の場合だが、この節の記号で直接見ておく。$F_A^+=i\eta$ の解があるのは、基準の接続 $A_0$ について $\dd^+a=i\eta-F_{A_0}^+$（$a\in i\Om^1$）が解けるときである。$\dd^+$ の値域は $\cH^+_g=\R\omega_g$ の $L^2$ 直交補空間なので（指数定理1 命題 7.14 の証明）、条件は $\int_X(\eta+iF_{A_0})\wedge\omega_g=0$。$[iF_{A_0}]=2\pi c_1(\fs)$ なので、左辺は $w_\fs(g,\eta)$ である。
+
+(b) $(g_0,\eta_0)$、$(g_1,\eta_1)$ が正の部屋にあるとする。道 $g_t$ と $\eta_t\in\cP_{g_t}$ を任意に選び、$[0,1]$ の端点で $0$、内部で正の関数 $\beta(t)$ をとると、$w_\fs(g_t,\eta_t+C\beta(t)\omega_{g_t})=w_\fs(g_t,\eta_t)+C\beta(t)$ である（$\int\omega_g\wedge\omega_g=1$）。$w_\fs(g_t,\eta_t)$ は連続で端点で正なので、$C$ を大きくとればすべての $t$ で正になる。負の部屋も同じ。
+\end{proof}
+
+\begin{defn}[部屋ごとの不変量]\label{C:def:swpm}
+$b_+=1$ とし、$H^1(X;\R)\oplus\cH^+$ の向きと $\cK^+$ を固定する。$\fs$ について良い $(g,\eta)$ を正の部屋（負の部屋）からとり、定義~\ref{C:def:sw} の式で定めた整数を $\SW^+_X(\fs)$（$\SW^-_X(\fs)$）と書く。
+\end{defn}
+
+定理~\ref{C:thm:inv} の証明は、一つの部屋の中ではそのまま成り立つ：道を部屋の中にとれば可約解は現れず、横断性のための小さい摂動でも部屋から出ない。したがって $\SW^\pm_X(\fs)$ は well-defined で、(b)（$\cK^+$ も保つとき）と (c)（同じ部屋の $(g,\eta)$ について）も成り立つ。とくに
+\begin{equation}\label{C:eq:nonempty}
+\SW^\pm_X(\fs)\ne0,\ (g,\eta)\text{ は同じ符号の部屋にある}\ \Longrightarrow\ \cM(\fs,g,\eta)\ne\emptyset .
+\end{equation}
+対偶は「一つの $(g,\eta)$ で $\cM(\fs,g,\eta)=\emptyset$ なら、（可約解もないので $(g,\eta)$ は壁の上になく）その部屋の不変量は $0$」である。
+
+$\eta=0$ のとき、$(g,0)$ がどちらの部屋にあるかは $c_1(\fs)\cdot[\omega_g]$ の符号、すなわち計量の\emph{周期} $[\omega_g]$ が超平面 $c_1(\fs)^\perp$ のどちら側にあるかで決まる。次の補題は符号 $(1,n)$ の形式の初等的な性質で、§\ref{C:sec7} でも使う。
+
+\begin{lem}[光錐の補題]\label{C:lem:lightcone}
+\tP\ $b_+=1$ とし、$x,y\in\overline{\cK^+}\setminus0$（$\cK^+$ の閉包、$x^2,y^2\ge0$）とする。このとき $x\cdot y\ge0$ で、$x\cdot y=0$ となるのは $x^2=y^2=0$ かつ $y$ が $x$ の正の倍数のときに限る。
+\end{lem}
+\begin{proof}
+直交基底をとり $x=(x_0,\vec x)$、$x\cdot y=x_0y_0-\vec x\cdot\vec y$、$x_0,y_0>0$、$x_0\ge|\vec x|$、$y_0\ge|\vec y|$ とする。$x\cdot y\ge x_0y_0-|\vec x||\vec y|\ge0$。等号なら $|\vec x|=x_0$、$|\vec y|=y_0$ で、$\vec x$ と $\vec y$ は同じ向きに平行である。
+\end{proof}
+
+\begin{ex}[小さい摂動の部屋]\label{C:ex:small}
+$c_1(\fs)^2\ge0$ で $c_1(\fs)$ が $H^2(X;\R)$ で $0$ でないなら、$\pm c_1(\fs)\in\overline{\cK^+}\setminus0$ なので、補題~\ref{C:lem:lightcone} によりすべての計量で $c_1(\fs)\cdot[\omega_g]$ は同じ符号をもち、$0$ にならない。よって $(g,0)$ とその小さい摂動はいつも同じ部屋にある。$b_1=0$ で $d(\fs)\ge0$ なら
+\[
+c_1(\fs)^2\ge2\chi+3\sigma=2(3+b_-)+3(1-b_-)=9-b_-
+\]
+なので、$b_-\le9$ ならこの状況になる（$b_-=9$ では $c_1(\fs)$ が捩れ元の場合を除く）。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{壁越え公式}\label{C:ss:wall}
+%--------------------------------------------------
+\begin{thm}[壁越え公式]\label{C:thm:wall}
+\tP\ $b_+(X)=1$、$b_1(X)=0$ とし、$\fs$ について $d(\fs)\ge0$ とする。このとき $d(\fs)=2N-2$（$N=\ind_\C D^+\ge1$）は偶数で、
+\[
+\SW^+_X(\fs)-\SW^-_X(\fs)=\pm1 .
+\]
+\end{thm}
+
+証明の考えは単純である。壁を横切る道に沿った合併モジュライ空間 $\fM$ は、壁の上でただ一つの可約点をもち、その近くは $\CP^{N-1}$ 上の錐になる。錐の先を切り取ったコンパクトな多様体の境界は、両端の $\cM_{\pm}$ と $\CP^{N-1}$ で、$\int_{\CP^{N-1}}h^{N-1}=1$ が差として残る（図~\ref{C:fig:wall}）。ゲージ2 の対角化定理の証明（錐の断面 $\CP^2$ を数える）と同じ形の議論である。まず可約点の近くを調べる。ここでの二つの補題は §\ref{C:ss:diag} の対角化定理の別証明でも使うので、$b_+\le1$ をまとめて扱う。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Latex]
+\draw[->] (-5.2,-2.1)--(5.4,-2.1) node[right] {$t$};
+\foreach \x/\l in {-4.5/$-1$,0/$0$,4.5/$1$} {\draw (\x,-2.0)--(\x,-2.2) node[below] {\small\l};}
+\node[below] at (-2.4,-2.2) {\small 負の部屋};
+\node[below] at (2.4,-2.2) {\small 正の部屋};
+\draw[dashed,gray] (0,-2.0)--(0,1.9);\node[gray,above] at (0,1.9) {\small 壁};
+% 左端
+\draw[thick,blue!55!black] (-4.5,0.9) ellipse (0.16 and 0.45);
+\draw[thick,blue!55!black] (4.5,0.9) ellipse (0.16 and 0.45);
+\draw[thick,red!60!black] (4.5,-0.95) ellipse (0.16 and 0.45);
+\node[left] at (-4.75,0.9) {$\cM_-$};
+\node[right] at (4.75,0.0) {$\cM_+$};
+% 円筒の部分
+\draw (-4.5,1.35) .. controls (-2,1.9) and (2,1.0) .. (4.5,1.35);
+\draw (-4.5,0.45) .. controls (-2,0.95) and (2,0.1) .. (4.5,0.45);
+% 錐
+\draw (0,-0.95) .. controls (0.9,-0.55) and (2.4,-0.4) .. (4.5,-0.5);
+\draw (0,-0.95) .. controls (0.9,-1.35) and (2.4,-1.5) .. (4.5,-1.4);
+\fill (0,-0.95) circle (1.8pt);
+\node[left] at (-0.1,-0.95) {\small 可約点 $[A_*]$};
+\draw[thick,green!40!black] (0.95,-0.965) ellipse (0.09 and 0.34);
+\node[green!40!black] at (1.75,-1.75) {\small $\CP^{N-1}$};
+\draw[green!40!black] (1.3,-1.6)--(1.0,-1.3);
+\end{tikzpicture}
+\caption{壁を横切る道に沿った合併モジュライ空間 $\fM$（模式図）。壁の上の可約点の近くは $\CP^{N-1}$ 上の錐で、その断面が $\cM_+$ と $\cM_-$ の差になる。錐がどちら側に開くかは場合による。}
+\label{C:fig:wall}
+\end{figure}
+
+\paragraph{大域的なゲージ固定。}$b_1=0$ とする。$H^1(X;\Z)=0$ なので、すべてのゲージ変換は $u=e^{i\xi}$（${\xi:X\to\R}$）と書ける。接続 $A_*$ を固定し $\mathsf K:=\Ker\dd^*\subset L^2_l(i\Lambda^1)$ とおくと、任意の $(A_*+a',\varphi')$ に対し、$\dd^*(a'+2i\dd\xi)=0$ をみたす $\xi$ が定数を除いて一意にある（$\Delta\xi=\frac i2\dd^*a'$。右辺は実数値で積分が $0$）。よって（命題~\ref{B:prop:gauge}）
+\begin{equation}\label{C:eq:global}
+\cC/\cG^0\cong\mathsf K\times L^2_l(S^+),\qquad\cB\cong\bigl(\mathsf K\times L^2_l(S^+)\bigr)/\U(1),\quad (a,\varphi)\cdot z=(a,z^{-1}\varphi).
+\end{equation}
+また $b_1=0$ のとき、${\dd^+:\mathsf K\to L^2_{l-1}(i\Lambda^+)}$ は単射で、値域は $\cH^+$ の $L^2$ 直交補空間である（指数定理1 命題 7.14）。
+
+\begin{lem}[可約解での Dirac 作用素の全射性]\label{C:lem:redreg}
+\tP\ $b_1=0$、$b_+\le1$ とし、$g$ を固定する。可約解をもつ $\eta\in\cP_g$ の全体を $\cW$ とおく（$b_+=0$ なら $\cW=\cP_g$、$b_+=1$ なら $\cW=\{w_\fs(g,\cdot)=0\}$）。$\eta\in\cW$ の可約解は、ゲージ同値を除いてただ一つ $[A_\eta,0]$ である。$N\ge1$ なら、$D^+_{A_\eta}$ が全射となる $\eta$ の全体は $\cW$ で開かつ稠密である。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：可約解の径数づけ。}$\eta_0\in\cW$ とその可約解 $A_0$ を固定する。$\eta\in\cW$ の可約解は、\eqref{C:eq:global} のゲージで $A_0+a$、$\dd^*a=0$、$\dd^+a=i(\eta-\eta_0)$ と書け、$\eta-\eta_0\perp\cH^+$ と $\dd^+$ の単射性から $a$ はただ一つある（$L^2_{m+1}$ に入る。基礎4 定理 4.14）。よって $\cW$ は $\cA':=\Ker\dd^*\cap L^2_{m+1}(i\Lambda^1)$ と同型なアフィン空間で、$a\in\cA'$ を動かして $D_{A_0+a}=D_{A_0}+\frac12c(a)$ を調べればよい。
+
+\emph{第 2 段：径数つきの方程式。}
+\[
+\Phi:\ \cA'\times\bigl(L^2_l(S^+)\setminus0\bigr)\to L^2_{l-1}(S^-),\qquad\Phi(a,\psi)=D_{A_0+a}\psi
+\]
+の零点で $\dd\Phi$ が全射であることを示す。$\Phi(a,\psi)=0$ とし、$A:=A_0+a$ とおく。微分は $(b,\psi')\mapsto D_A\psi'+\frac12c(b)\psi$ である。$D_A^+$ の値域は閉で、余核は $\Ker D_A^-$ で代表される（基礎4 定理 5.13）。全射でなければ、$0\ne\chi\in\Ker D_A^-$ で
+\[
+\Re\int_X\langle c(b)\psi,\chi\rangle=0\qquad(b\in\cA')
+\]
+となるものがある。$b=i\dd f$ の形の形式についても、$D_A\psi=0$ から $D_A(if\psi)=c(i\dd f)\psi$ なので $c(i\dd f)\psi$ は $D_A^+$ の値域に入り、$\chi$ と直交する。Hodge 分解により、上の式はすべての滑らかな $b\in i\Om^1$ について成り立つ。$\psi\ne0$ の点では $b\mapsto c(b)\psi$ が $S^-$ への実線形同型なので（補題~\ref{A:lem:cliffiso}）、開集合 $\{\psi\ne0\}$ の上で $\chi=0$。$\psi\not\equiv0$ なのでこの開集合は空でなく、$D_A^-\chi=0$ と一意接続性（\tC：Aronszajn 1957）により $\chi\equiv0$ となって矛盾する。
+
+\emph{第 3 段：Sard--Smale。}よって $\cZ:=\Phi^{-1}(0)$ は Hilbert 多様体で、射影 ${\pi:\cZ\to\cA'}$ は各点で、$D_A^+$ と同じ核・余核の次元をもつ Fredholm 写像である（ゲージ2 補題 4.4）。Sard--Smale の定理（ゲージ2 定理 4.3）により、$\pi$ の正則値 $a$ の全体は第 2 類で、とくに稠密である。$a$ を正則値とする。$N\ge1$ なので $\Ker D^+_{A_0+a}\ne0$ であり、$\psi\in\Ker D^+_{A_0+a}\setminus0$ をとると $(a,\psi)\in\cZ$ で $\dd\pi$ は全射、したがって $D^+_{A_0+a}$ は全射である。全射性は開条件なので、全射となる $a$ の全体は開かつ稠密である。（$m$ は任意に大きくとれるので、滑らかな $\eta$ に限っても開かつ稠密である。）
+\end{proof}
+
+\begin{lem}[可約点の近くは $\CP^{N-1}$ 上の錐]\label{C:lem:cone}
+\tP\ $b_1=0$、$N\ge1$ とし、$\eta_*\in\cW$ の可約解 $A_*$ について $D^+_{A_*}$ は全射とする。次の二つの場合を考える。
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em,itemsep=1pt,before=\raggedright]
+\item $b_+=0$ とし、$\fM:=\cM(\fs,g,\eta_*)$ とおく。
+\item $b_+=1$ とし、$\eta_t\in\cP_g$（$|t|\le1$）を、$\eta_0=\eta_*$、$\frac{\dd}{\dd t}w_\fs(g,\eta_t)\big|_{t=0}\ne0$ をみたす $C^r$ 級の道、$\fM:=\bigcup_t\cM(\fs,g,\eta_t)\times\{t\}$ とおく。
+\end{enumerate}
+$V:=\Ker D^+_{A_*}\cong\C^N$ とし、$B_\varepsilon\subset V$ を $L^2$ ノルムの半径 $\varepsilon$ の開球とする。$\varepsilon$ が十分小さければ、可約点（(ii) では $([A_*,0],0)$）の $\fM$ での開近傍 $\cN_\varepsilon$ と同相写像 ${B_\varepsilon/\U(1)\cong\cN_\varepsilon}$ があって、$0$ の像が可約点、$0$ の外では $\cN_\varepsilon\setminus\{\text{可約点}\}\cong\CP^{N-1}\times(0,\varepsilon)$ が $\fM$ の正則な既約点からなる開集合への微分同相である。さらに断面 $\CP^{N-1}\times\{\varepsilon'\}$ への $h$ の制限は $c_1(\cO(1))$ で、$\int_{\CP^{N-1}}h^{N-1}=1$。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：方程式。}\eqref{C:eq:global} のゲージで $A=A_*+a$ と書く。(i) では $\cT:=0$、(ii) では $\cT:=(-1,1)\ni t$ とし（(i) では $\eta_t:=\eta_*$ と読む）、
+\[
+\begin{aligned}
+&F:\mathsf K\times L^2_l(S^+)\times\cT\to L^2_{l-1}(i\Lambda^+)\oplus L^2_{l-1}(S^-),\\
+&F(a,\varphi,t)=\bigl(\dd^+a-\sigma(\varphi)-i(\eta_t-\eta_*),\ D_{A_*}\varphi+\tfrac12c(a)\varphi\bigr)
+\end{aligned}
+\]
+とおく。$F_{A_*}^+=i\eta_*$ なので、$F^{-1}(0)/\U(1)=\fM$ である。$F$ は $C^r$ 級で、$z\in\U(1)$ の作用（$\varphi\mapsto z^{-1}\varphi$、終域では第 2 成分に $z^{-1}$ 倍）について同変である。
+
+\emph{第 2 段：$0$ での微分。}$\dd F_0(a',\psi,\tau)=(\dd^+a'-i\tau\dot\eta_0,\ D_{A_*}\psi)$。これは全射である：$(\xi,\chi)$ を与えると、$D_{A_*}\psi=\chi$ は解ける。(i) では $\cH^+=0$ なので $\dd^+a'=\xi$ が解ける。(ii) では $\int_X\dot\eta_0\wedge\omega_g=\frac{\dd}{\dd t}w_\fs|_{t=0}\ne0$ なので、$\xi+i\tau\dot\eta_0\perp\cH^+$ となる $\tau$ がただ一つあり、そのとき $\dd^+a'=\xi+i\tau\dot\eta_0$ が解ける。同じ計算で核は $a'=0$、$\tau=0$、$\psi\in V$、すなわち $\Ker\dd F_0=0\oplus V\oplus0$ である。
+
+\emph{第 3 段：座標。}陰関数定理により、$0$ の近くで $Z:=F^{-1}(0)$ は $C^r$ 級の $2N$ 次元の多様体で、$T_0Z=V$ である。$V$ への $L^2$ 直交射影を $P$ とし、${\pi:Z\to V}$、$\pi(a,\varphi,t):=P\varphi$ とおくと、$\pi$ は $\U(1)$ 同変で $\dd\pi_0=\id$。ノルムの小さい球（$\U(1)$ 不変）と $Z$ の共通部分 $Z_0$ の上で $\pi$ は開集合への微分同相になり、$B_\varepsilon\subset\pi(Z_0)$ となる $\varepsilon$ をとって $Z_\varepsilon:=(\pi|_{Z_0})^{-1}(B_\varepsilon)$ とおけば、${\pi:Z_\varepsilon\to B_\varepsilon}$ は $\U(1)$ 同変な微分同相である。商写像は開写像なので、$\cN_\varepsilon:=Z_\varepsilon/\U(1)$ は $\fM$ の開集合で、$B_\varepsilon/\U(1)$ と同相である。
+
+\emph{第 4 段：既約な部分。}$(a,0,t)\in Z_\varepsilon$ なら $\pi(a,0,t)=0$ なので $(a,0,t)=0$。よって $Z_\varepsilon\setminus0$ の点はすべて既約である。$\dd F$ の全射性は開条件なので、$\varepsilon$ を小さくとれば $Z_\varepsilon\setminus0$ の点で方程式は（(ii) では $t$ も変数に含めて）正則である。ゲージ2 補題 3.14 により $(B_\varepsilon\setminus0)/\U(1)\cong\CP^{N-1}\times(0,\varepsilon)$。
+
+\emph{第 5 段：$h$。}\eqref{C:eq:global} により、$Z_\varepsilon\setminus0$ は $\cN_\varepsilon\setminus\{\text{可約点}\}$ の上の主 $\U(1)$ 束 $\tilde\cB^*|_{\cN_\varepsilon}$ そのもので、$\pi$ により $B_\varepsilon\setminus0$（作用は $v\cdot z=z^{-1}v$）と同変に同一視される。補題~\ref{C:lem:h}(c) により主張を得る。
+\end{proof}
+
+(ii) で、錐が $t>0$、$t<0$ のどちらに開くかは決まらない。$F$ の第 1 成分と $\omega_g$ の内積をとると、$\dot\eta_0=\omega_g$ の場合
+\begin{equation}\label{C:eq:tq}
+t=\int_X\langle i\sigma(\varphi),\omega_g\rangle\,\dd\vol
+\end{equation}
+となり、右辺は $\varphi$ の 2 次形式で、$N\ge2$ では錐の上で符号を変えることもある。証明ではこの符号を使わない。
+
+\begin{proof}[定理~\ref{C:thm:wall} の証明]
+$b_1=0$、$b_+=1$ なので $d(\fs)=2N-2$、$d(\fs)\ge0$ から $N\ge1$ である。計量 $g$ を固定し、$\omega:=\omega_g$ とおく。
+
+\emph{第 1 段：道を選ぶ。}補題~\ref{C:lem:redreg} により、$\eta_*\in\cW$ を $D^+_{A_{\eta_*}}$ が全射となるようにとる。$(g,\eta_{\pm1})$ を良い組で $\pm w_\fs(g,\eta_{\pm1})>0$ となるものとする。$w_\fs(g,\cdot)$ は $\cP_g$ の上のアフィン関数なので、$C^\infty$ 級の道 $\eta_t$（$t\in[-1,1]$）を、$\eta_{\pm1}$ を結び、$t=0$ の近くで $\eta_t=\eta_*+t\omega$、$t\ne0$ で $w_\fs(g,\eta_t)$ が $t$ と同じ符号をもつようにとれる（二つの半空間はそれぞれ凸）。$t=0$ の近くで $w_\fs(g,\eta_t)=t$ なので、可約解が現れるのは $t=0$ だけである。
+
+\emph{第 2 段：道を一般の位置に動かす。}既約解のところで合併モジュライ空間が正則になるように道を動かす。$t=\pm1$ ではすべての解が正則なので、正則性の開性とコンパクト性から、ある $\delta>0$ について、道を小さく動かしても $1-2\delta\le|t|\le1$ のすべての解は正則である。摂動の空間として、$\cQ:=\{\zeta\in C^r([-1,1],\cP_g):\ \zeta_t\perp_{L^2}\omega,\ |t|\ge1-\delta\text{ で }\zeta_t=0\}$（$r$ は大きく固定）をとり、道を $\eta_t+\zeta_t$ に替える。$w_\fs(g,\eta_t+\zeta_t)=w_\fs(g,\eta_t)$ なので、可約解は依然として $t=0$ にただ一つで、$\zeta$ が小さければそこでも $D^+$ は全射である。
+
+普遍的な方程式 $F_\zeta(a,\varphi,t)=0$（$\varphi\not\equiv0$、$|t|<1-\delta$、$\zeta\in\cQ$ も変数）の微分が全射であることを示す。解の点で、微分の値域と直交する $(\xi,\chi)$（$\xi\in L^2(i\Lambda^+)$、$\chi\in L^2(S^-)$）をとる。$\zeta_t$ の変分は $\omega^\perp$ の中を自由に動く（$t$ を固定すると、$\zeta\mapsto\zeta_t$ は $\cP_g\cap\omega^\perp$ への全射）ので、$\xi=i\kappa\omega$（$\kappa\in\R$）。$a$ の変分から、$\int\langle\dd^+a',i\omega\rangle=0$ に注意して、$\Re\int\langle c(a')\varphi,\chi\rangle=0$（$a'\in\mathsf K$）。$\varphi$ の変分から
+\begin{equation}\label{C:eq:cok}
+\Re\int_X\langle D_A\psi,\chi\rangle-\kappa\int_X\langle\dd\sigma_\varphi(\psi),i\omega\rangle=0\qquad(\psi\in L^2_l(S^+)).
+\end{equation}
+$\psi=if\varphi$（$f$ は実関数）とすると、$\sigma(e^{isf}\varphi)=\sigma(\varphi)$ から第 2 項は $0$ で、$D_A(if\varphi)=c(i\dd f)\varphi$ なので、補題~\ref{C:lem:redreg} の第 2 段と同じく、すべての $b\in i\Om^1$ について $\Re\int\langle c(b)\varphi,\chi\rangle=0$ となる。よって $\{\varphi\ne0\}$ の上で $\chi=0$。この開集合に台をもつ $\psi$ で \eqref{C:eq:cok} を使うと、$\langle\dd\sigma_\varphi(\psi),i\omega\rangle=\frac12\Re\langle\psi,c(i\omega)\varphi\rangle$（補題~\ref{A:lem:sigma} と $|c(\cdot)|^2=4|\cdot|^2$ から）なので、$\kappa\,c(i\omega)\varphi=0$ が $\{\varphi\ne0\}$ の上で成り立つ。$c(i\omega)^2=2|\omega|^2$ で、調和形式 $\omega\ne0$ は空でない開集合の上で恒等的に $0$ にはならない（一意接続性）ので $\kappa=0$。すると \eqref{C:eq:cok} から $D_A^-\chi=0$ で、$\chi$ は空でない開集合の上で $0$ なので $\chi\equiv0$。
+
+よって普遍的な解の空間は Banach 多様体で、$\U(1)$ で割って $\cQ$ へ射影した Fredholm 写像の指数は $d(\fs)+1$ である。Sard--Smale の定理により、いくらでも小さい $\zeta\in\cQ$ で、道 $\eta_t+\zeta_t$ の合併モジュライ空間 $\fM$ の既約な部分 $\fM^*$ が正則になるものがとれる。以下この道をあらためて $\eta_t$ と書く。
+
+\emph{第 3 段：数える。}$\fM$ はコンパクトで（定理~\ref{B:thm:compact}）、$\fM^*$ は $d(\fs)+1=2N-1$ 次元の向きづけられた（命題~\ref{B:prop:orient}）境界つき多様体、$\fM\setminus\fM^*$ は可約点 1 点である。補題~\ref{C:lem:cone}(ii) の近傍を使って
+\[
+\widehat\fM:=\fM\setminus\cN_{\varepsilon/2}
+\]
+とおくと、$\widehat\fM$ はコンパクトな向きづけられた $2N-1$ 次元の境界つき多様体で、境界は（向きの符号を除いて）$\cM(\fs,g,\eta_1)$、$-\cM(\fs,g,\eta_{-1})$、$\pm\CP^{N-1}$ の非交和である。$h$ は $\widehat\fM\subset\cB^*\times[-1,1]$ の上で定義されているので、$h$ を代表する閉 2 形式 $\alpha$ をとると、Stokes の定理と補題~\ref{C:lem:cone} により
+\[
+0=\int_{\widehat\fM}\dd(\alpha^{N-1})=\SW^+_X(\fs)-\SW^-_X(\fs)\pm\int_{\CP^{N-1}}h^{N-1}=\SW^+_X(\fs)-\SW^-_X(\fs)\pm1 .\qedhere
+\]
+\end{proof}
+
+\begin{cor}[一方の部屋で空なら、他方では必ず解がある]\label{C:cor:other}
+\tP\ $b_+=1$、$b_1=0$、$d(\fs)\ge0$ とする。ある $(g_0,\eta_0)$ で $\cM(\fs,g_0,\eta_0)=\emptyset$ なら、$w_\fs(g,\eta)$ が $w_\fs(g_0,\eta_0)$ と反対の符号をもつすべての $(g,\eta)$ で $\cM(\fs,g,\eta)\ne\emptyset$ である。
+\end{cor}
+\begin{proof}
+可約解もないので $w_\fs(g_0,\eta_0)\ne0$ で、その部屋の不変量は $0$（\eqref{C:eq:nonempty} の対偶）。定理~\ref{C:thm:wall} によりもう一方の部屋の不変量は $\pm1\ne0$ で、\eqref{C:eq:nonempty} を使えばよい。
+\end{proof}
+
+\begin{ex}[$\CP^2$]\label{C:ex:cp2}
+$X=\CP^2$、$H$ を超平面の類とし、$\cK^+\ni H$ をとる。$\Spinc$ 構造は $c_1(\fs)=(2k+1)H$（$k\in\Z$）で決まり、
+\[
+d(\fs)=\tfrac14\bigl((2k+1)^2-9\bigr)=(k-1)(k+2),\qquad N=\tfrac{(2k+1)^2-1}8=\tfrac{k(k+1)}2 .
+\]
+$d(\fs)\ge0$ となるのは $k\ge1$ か $k\le-2$ のときである。Fubini--Study 計量はスカラー曲率が正なので、$\eta=0$ で解は可約解だけ（系~\ref{B:cor:psc}）、$c_1(\fs)\cdot H=2k+1\ne0$ なので可約解もない。よって $(g_{FS},0)$ の部屋（$k\ge1$ なら正、$k\le-2$ なら負）の不変量は $0$ で、壁越え公式により
+\[
+\SW^+=0,\ \SW^-=\pm1\ (k\ge1),\qquad\SW^+=\pm1,\ \SW^-=0\ (k\le-2).
+\]
+$k\ge1$ のとき、$N$ は次数 $k-1$ の平面曲線を定める多項式の空間の次元 $\dim H^0(\cO(k-1))$ に等しい。実際 $\fs=\fs_\can\otimes\cO(k-1)$ で、摂動で負の部屋に移ると、解は次数 $k-1$ の平面曲線（有効因子）に対応し、$\cM\cong\CP^{N-1}$ になる（§\ref{D:sec6} の Kähler 曲面の描像。ここでは使わない）。
+\end{ex}
+
+\begin{rem}[$b_1>0$ と符号]\label{C:rem:liliu}
+(1) $b_1>0$ では、壁の上の可約解の空間はトーラス $H^1(X;\R)/H^1(X;\Z)$ になり、差は、このトーラスの上の $D_A^+$ の指数束の特性類で書ける（\tC：Li--Liu 1995）。差は $\pm1$ とは限らない。(2) $\pm1$ の符号は、向きの規約から決めることができる。この巻の応用では「$0$ でない」ことだけを使うので、符号は決めない。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{連結和と blow-up}\label{C:ss:sum}
+%--------------------------------------------------
+1 点での爆発（blow-up）は、微分多様体としては $\CPb$ との連結和である。以下、公式の名前は慣用に従って「blow-up 公式」と書く。Donaldson 不変量の消滅定理（ゲージ2 定理 7.24(a)）に対応するのが次の定理である。連結和の首 $S^3$ が正のスカラー曲率をもつことが、解析を簡単にしている。
+
+\begin{thm}[連結和での消滅]\label{C:thm:consum}
+\tC\ $X=X_1\#X_2$ で $b_+(X_1)\ge1$、$b_+(X_2)\ge1$ なら、すべての $\fs$ で $\SW_X(\fs)=0$。
+
+出典：Witten 1994、Morgan の本、Nicolaescu の本 第 4 章\tQ、Donaldson 1996。
+\end{thm}
+\begin{proof}[証明の要点]
+首を $[-T,T]\times S^3$ と長く伸ばした計量 $g_T$ をとる。$\fs$ は $X_i$ の $\Spinc$ 構造 $\fs_i$ の組 $\fs_1\#\fs_2$ である（$H^2(X)=H^2(X_1)\oplus H^2(X_2)$、$S^3$ の $\Spinc$ 構造は一つ）。首の上ではスカラー曲率が正なので、評価（命題~\ref{B:prop:apriori} の証明）から $\varphi$ は首の中央に向かって指数的に小さくなり、$T\to\infty$ の極限で解は $X_1$、$X_2$ に円筒 $[0,\infty)\times S^3$ をつけた多様体の上の解の組になる。逆に、二つの解の組を首で貼り合わせることができ、$b_+(X_i)\ge1$ なので一般の摂動で両側とも可約解がない。貼り合わせでは両側の定数のゲージ変換 $\U(1)\times\U(1)$ のうち対角の部分だけが残るので、$T$ が大きいとき
+\[
+\cM(\fs,g_T)\cong(\tilde\cM_1\times\tilde\cM_2)/\U(1),\qquad \dim=(d_1+1)+(d_2+1)-1=d_1+d_2+1
+\]
+となる（$\tilde\cM_i\to\cM_i$ は $x_0$ を首の点にとった主 $\U(1)$ 束、$d_i=d(\fs_i)$）。右辺の次元は $d(\fs)$ に一致する（$c_1^2$ と $\sigma$ は加法的で、$\chi(X)=\chi(X_1)+\chi(X_2)-2$）。さて射影 ${q:\cM(\fs,g_T)\to\cM_1\times\cM_2}$ はファイバーが円周の束で、基点を $X_1$ の側にとれば $h=q^*h_1$ である。$\dim(\cM_1\times\cM_2)=d(\fs)-1$ なので、$h^{d/2}=q^*(h_1^{d/2})$ は次元の理由で $0$ である。よって $\SW_X(\fs)=0$（$d_i<0$ なら $\cM_i=\emptyset$ で、やはり $0$）。首を伸ばすときの収束と貼り合わせの解析は文献に譲る。
+\end{proof}
+
+\begin{thm}[blow-up 公式]\label{C:thm:blowup}
+\tC\ $b_+(X)\ge2$ とし、$\tilde X:=X\#\CPb$、$E\in H^2(\CPb;\Z)$ を例外球面の類（$E^2=-1$）とする。$\tilde X$ の $\Spinc$ 構造 $\tilde\fs$ を、整数 $k\ge0$ と $X$ の $\Spinc$ 構造 $\fs$ により $c_1(\tilde\fs)=c_1(\fs)\pm(2k+1)E$（$\tilde\fs=\fs\#\fs_{\pm(2k+1)}$）と表す。このとき $d(\tilde\fs)=d(\fs)-k(k+1)$ で、$d(\tilde\fs)\ge0$ なら（ホモロジーの向きを $H^1(\tilde X)\oplus\cH^+(\tilde X)\cong H^1(X)\oplus\cH^+(X)$ で合わせると、全体の符号を除いて）
+\[
+\SW_{\tilde X}(\tilde\fs)=\SW_X(\fs) .
+\]
+とくに $\SW_X(\fs)\ne0$ なら、$c_1(\fs)+E$ と $c_1(\fs)-E$ はどちらも $\tilde X$ の基本類である。
+
+出典：Fintushel--Stern 1995。
+\end{thm}
+\begin{proof}[証明の要点]
+$\CPb$ の特性元は $\pm(2k+1)E$ である。首を伸ばすと、$\CPb$ から球を除いて円筒をつけたものは $b_+=0$ で、正のスカラー曲率の計量をもつので、その上の解は可約解 1 点（安定化部分群 $\U(1)$）だけである。したがって $\cM_{\tilde X}(\tilde\fs)$ は、第一近似で $(\tilde\cM_X(\fs)\times\{\text{pt}\})/\U(1)=\cM_X(\fs)$ である。ただし $\CPb$ の側で
+\[
+N_2=\tfrac18\bigl(-(2k+1)^2+1\bigr)=-\tfrac{k(k+1)}2,
+\]
+すなわち Dirac 作用素は核をもたず、余核が複素 $r:=\frac{k(k+1)}2$ 次元ある。この余核は $\cM_X(\fs)$ の上の障害束 $\cL^{\oplus r}$ となり、$\cM_{\tilde X}(\tilde\fs)$ はその切断の零点、すなわち $h^r$ の双対である。よって
+\[
+\SW_{\tilde X}(\tilde\fs)=\int_{\cM_{\tilde X}(\tilde\fs)}h^{d(\tilde\fs)/2}=\pm\int_{\cM_X(\fs)}h^{d(\tilde\fs)/2+r}=\pm\int_{\cM_X(\fs)}h^{d(\fs)/2}.
+\]
+$k=0$ では障害がなく、$\cM_{\tilde X}(\tilde\fs)\cong\cM_X(\fs)$ である。
+\end{proof}
+
+$E\mapsto-E$ は $\CPb$ の向きを保つ微分同相（複素共役）を $\tilde X$ に延ばしたもので実現でき、ホモロジーの向きを保つので、$c_1(\fs)+E$ と $c_1(\fs)-E$ の不変量が等しいことは定理~\ref{C:thm:inv}(b) からも分かる。blow-up 公式は、交点数が正の曲面の問題を交点数 $0$ の場合に帰着するために使う（§\ref{C:ss:adj}）。
+
+\begin{rem}[$b_+(X_2)=0$ の連結和]\label{C:rem:negdef}
+同じ議論で、$b_1(X_2)=b_+(X_2)=0$ なら $X_1\#X_2$ の不変量は $X_1$ のものから分かる。首の片側に既約解がないので、Donaldson 理論のような泡やエネルギーの分配は現れない。定理~\ref{C:thm:consum} と合わせると、$\SW_X\not\equiv0$、$b_+(X)\ge2$ の $X$ が $X=X_1\#X_2$ と分かれるなら、一方は $b_+=0$ でなければならない。とくに、そのような $X$ が単連結なら、対角化定理（§\ref{C:ss:diag}）により一方の交叉形式は $-I_n$ である。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{C:sec5} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 良い $(g,\eta)$ では $\cM$ は次元 $d(\fs)$ の向きづけられた閉多様体である。$\U(1)$ 束 $\tilde\cM\to\cM$ の類 $h$ について $\SW_X(\fs)=\int_\cM h^{d/2}$（定義~\ref{C:def:sw}）。
+\item $b_+\ge2$ なら一般の道は可約解を避けるので、合併モジュライ空間と Stokes の定理により $\SW$ は不変である。$\SW\ne0$ なら、すべての $(g,\eta)$ で解がある（定理~\ref{C:thm:inv}）。
+\item 基本類は有限個、$\SW(\bar\fs)=(-1)^{(\chi+\sigma)/4}\SW(\fs)$、正のスカラー曲率なら $\SW\equiv0$（定理~\ref{C:thm:props}）。
+\item $b_+=1$ の壁は $2\pi c_1(\fs)\cdot[\omega_g]+\int\eta\wedge\omega_g=0$。$\eta=0$ では、部屋は $c_1(\fs)\cdot[\omega_g]$ の符号で決まる。
+\item 壁越え公式：$b_1=0$、$d\ge0$ なら $\SW^+-\SW^-=\pm1$。可約点の近くは $\Ker D^+_{A_*}/\U(1)=\C^N/\U(1)$ で、断面 $\CP^{N-1}$ の上で $\int h^{N-1}=1$（補題~\ref{C:lem:cone}、定理~\ref{C:thm:wall}）。
+\item 両側 $b_+\ge1$ の連結和で $\SW\equiv0$。1 点の爆発では $c_1(\fs)\pm E$ に同じ値が残る。
+\end{enumerate}
+\end{keybox}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} のつまずきやすい点}
+%--------------------------------------------------
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{「解がある」と「不変量が $0$ でない」は別である。}$\SW\ne0$ なら、どの $(g,\eta)$ でも解がある。逆に、ある計量で解があっても $\SW\ne0$ とは限らない（符号つきの個数が打ち消し合うかもしれない）。証明で使う向きは前者で、$\SW=0$ を示すには一つの組で $\cM=\emptyset$ を示せばよい。
+\item \emph{$\eta=0$ で使えるか。}$(g,0)$ は良い組とは限らないが、定理~\ref{C:thm:inv}(c) は良くない組にも使える。コンパクト性による極限の議論だからである。$b_+=1$ でも、$(g,0)$ が壁の上になければ同じである。
+\item \emph{可約点は二つの理由で避ける。}可約点では $\cB$ が多様体でなく、$h$ も定義されない（$\tilde\cB\to\cB$ の $\U(1)$ 作用に固定点がある）。$\CP^{N-1}$ の断面で $\int h^{N-1}\ne0$ であることは、$h$ が錐の先まで延びないことの現れである。
+\item \emph{壁は $\fs$ ごとに違う。}$b_+=1$ では「正の部屋」は $\fs$ ごとに定義される。$\eta=0$ で計量だけを動かすときの壁は $c_1(\fs)^\perp$ で、$c_1(\fs)^2\ge0$（$c_1(\fs)\ne0$）なら周期が壁に当たることはない（例~\ref{C:ex:small}）。
+\item \emph{$h$ の符号。}主 $\U(1)$ 束の作用を \eqref{C:eq:u1} でなく $[A,z\varphi]$ とする流儀では $h$ が $-h$ に変わり、$d/2$ が奇数の $\SW$ の符号が変わる。全体で一貫していれば、主張には影響しない。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{C:sec5} の問題}
+%--------------------------------------------------
+\begin{probl}{★基本}{C_dim}
+$b_1(X)=0$ とする。(a) $d(\fs)$ が偶数 $\iff$ $b_+$ が奇数、を示し、このとき $(\chi+\sigma)/4=(1+b_+)/2$ であることを確かめよ。(b) $X=K3$ では $c_1(\fs)=2e$（$e\in H^2(K3;\Z)$）と書け、$d(\fs)=e^2$ であることを示せ。(c) $\tilde X=X\#\CPb$、$c_1(\tilde\fs)=c_1(\fs)+(2k+1)E$ について $d(\tilde\fs)=d(\fs)-k(k+1)$ を確かめよ。$X$ が $b_+\ge2$ の単純型なら、$\tilde X$ の基本類は $c_1(\fs)\pm E$（$c_1(\fs)$ は $X$ の基本類）の形のものに限ることを、定理~\ref{C:thm:blowup} から示せ。(d) $b_+\equiv1\pmod4$、$b_+\ge5$ のとき、$c_1(\fs)=0$ で $H^2(X;\Z)$ が 2 捩れをもたないなら $\SW_X(\fs)=0$ であることを示せ。
+\hint{(b) $K3$ の交叉形式は偶で、$\chi=24$、$\sigma=-16$。(d) 定理~\ref{C:thm:props}(b) と $\bar\fs\cong\fs$。}
+\end{probl}
+
+\begin{probl}{標準}{C_s2s2}
+$X=S^2\times S^2$、$a,b\in H^2(X;\Z)$ を二つの因子の類（$a^2=b^2=0$、$a\cdot b=1$）とし、$\cK^+\ni a+b$ をとる。$c_1(\fs)=2pa+2qb$（$p,q\in\Z$）とする。(a) $N=pq$、$d(\fs)=2pq-2$ を示せ。(b) 半径の異なる丸い $S^2$ の積計量 $g_r$ で $[\omega_{g_r}]=\frac1{\sqrt2}(ra+r^{-1}b)$（$r>0$）となるものがある。これを認めて、$p,q\ge1$ のとき $\SW^+=0$、$\SW^-=\pm1$、$p,q\le-1$ のとき $\SW^+=\pm1$、$\SW^-=0$ を示せ。(c) $pq<0$ のとき、$(g_r,0)$ が壁を横切る $r$ を求めよ。このとき定理~\ref{C:thm:wall} と矛盾しないのはなぜか。
+\hint{(b) $g_r$ のスカラー曲率は正。(c) $d(\fs)$ の符号を見よ。}
+\end{probl}
+
+\begin{probl}{発展}{C_model}
+壁越えの有限次元模型を調べる。$q(v)=\sum_{j=1}^N\lambda_j|v_j|^2$（$\lambda_j\in\R\setminus0$）を $\C^N$ の上の 2 次形式とし、$\cM_t:=\{v\in\C^N\setminus0:q(v)=t\}/\U(1)$、$\fM^*:=\{(v,t):v\ne0,\ q(v)=t\}/\U(1)$ とおく（$\U(1)$ は $v\cdot z=z^{-1}v$ で作用。\eqref{C:eq:tq} の模型である）。
+(a) $\fM^*\cong(\C^N\setminus0)/\U(1)$ を示せ。すべての $\lambda_j>0$ のとき、$t>0$ で $\cM_t\cong\CP^{N-1}$、$t<0$ で $\cM_t=\emptyset$ となることを確かめ、$\int_{\cM_1}h^{N-1}-\int_{\cM_{-1}}h^{N-1}$ を求めよ。
+(b) $\ell_1,\dots,\ell_{N-1}$ を $\C^N$ の上の線形独立な線形汎関数とし、共通の零点を $\C v_0$ とする。$q(v_0)\ne0$ のとき、$\ell_1=\dots=\ell_{N-1}=0$ で $\fM^*$ を切ると半直線になり、それは $q(v_0)$ と同じ符号の $t$ の側だけにあることを示せ。
+(c) (b) の半直線を錐点から離れる向きに向きづけ、$t=1$ の端は符号 $+$ で、$t=-1$ の端は符号 $-$ で数えると（$\partial\fM=\cM_1-\cM_{-1}$）、$q$ が不定値でも「差」が $q(v_0)$ の符号によらず $1$ になることを示せ。
+\hint{(b) $v=sv_0$（$s\in\C\setminus0$）を代入する。補題~\ref{C:lem:h}(b) により、$\ell_i=0$ は $h$ の双対である。}
+\end{probl}

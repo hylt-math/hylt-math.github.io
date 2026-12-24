@@ -1,0 +1,657 @@
+%==================================================
+% ゲージ理論 第3巻　§6（担当 D）：シンプレクティック多様体と Kähler 曲面
+%==================================================
+% 担当 D で加えるマクロ（統合で pre_gauge03.tex に集める。integ_notes_D.md に一覧）
+\providecommand{\Div}{\operatorname{Div}}% 有効因子の集合 Div^+(E)
+\providecommand{\Gr}{\operatorname{Gr}}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{シンプレクティック多様体と Kähler 曲面}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item シンプレクティック形式 $\omega$ と両立する計量をとると、標準 spin$^c$ 構造 $\fs_\can$ のスピノル束は $\Lambda^{0,0}\oplus\Lambda^{0,2}$ で、定数 $1$ は $\dd\omega=0$ のおかげで調和スピノルになる。Dirac 作用素は $\sqrt2(\dbar_B+\dbar_B^*)$ である（命題~\ref{D:prop:symdirac}）。
+\item 摂動 $i\eta=F_{A_0}^+-\frac{ir}4\omega$ を入れると、解について基本恒等式（補題~\ref{D:lem:symid}）が成り立ち、$r$ が大きいと右辺の主な項は $2\pi E\cdot[\omega]$ だけになる。
+\item その結果、$b_+\ge2$ なら $\SW(\fs_\can)=\pm1$ で、$\SW(\fs_E)\ne0$ なら $0\le E\cdot[\omega]\le K\cdot[\omega]$（Taubes の定理、定理~\ref{D:thm:taubes}）。解の存在・一意性・非退化性まで完全に証明する。
+\item 系として、$b_+\ge2$ のシンプレクティック多様体は正のスカラー曲率の計量をもたず、$3\CP^2$ は概複素構造をもつのにシンプレクティック構造をもたない（系~\ref{D:cor:symp}）。
+\item Kähler 曲面では $\eta=0$ のまま方程式が解ける。解は $E$ の正則切断か $K\otimes E^{-1}$ の正則切断で、有効因子と対応する（命題~\ref{D:prop:kahlersol}、定理~\ref{D:thm:vortex}）。
+\item $b_+\ge2$ の極小一般型曲面の基本類は $\pm K_X$ だけで、$K_X$ は符号を除いて微分同相で不変である（定理~\ref{D:thm:gentype}）。
+\end{enumerate}
+\end{goalbox}
+
+\Needspace*{8\baselineskip}
+\paragraph{この節で使う前の巻の番号。}\leavevmode\par
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item 指数定理1：§3.1（Clifford 規約）、命題 3.2(b)（記号写像）、補題 3.7（Clifford 加群の構造）、定義 3.15（Clifford 接続）、命題 3.27（$\Lambda^{0,\bullet}\otimes V$ の Clifford 作用と Kähler の場合の Dirac 作用素）、定義 3.28（spin$^c$ 構造）、定理 4.3（Gauss--Bonnet--Chern）、定理 4.6（符号数定理）、例 4.7、式 (15)（曲面の Riemann--Roch）。
+\item 基礎2：命題 1.7（$(g,J,\omega)$ の三つ組）、命題 1.17（体積）、系 2.8（一致の定理）、命題 3.19（$\dbar^2=0$ と可積分性）、命題 5.8（$K_{\CP^n}$）、定理 5.15（$\dbar$ 作用素と正則構造）、定義 5.22（因子と $\cO(D)$）、定理 6.2・命題 6.4・式 (11)（Chern 接続と曲率）、定理 7.14・系 7.15（Kähler と $\nabla J=0$）、命題 7.16（Ricci 形式）。
+\item 基礎4：例 3.12（$(0,1)$ 形式のノルム）、注意 6.3・系 6.4（Hodge の定理、$\Delta f=w$ の可解性）。
+\item 三種の神器2：系 5.10（曲面の Hodge 指数定理）、例 5.11(3)（複素トーラス）。
+\end{itemize}
+この巻からは、概複素の公式（命題~\ref{A:prop:acx}）、電荷共役（命題~\ref{A:prop:conj}）、局所模型（定理~\ref{B:thm:local}）、コンパクト性（定理~\ref{B:thm:compact}）、不変量の定義と不変性（定義~\ref{C:def:sw}、定理~\ref{C:thm:inv}）、性質（定理~\ref{C:thm:props}）、$b_+=1$ の場合の部屋（定義~\ref{C:def:chamber}）を使う。
+% REF C:def:chamber：C の定義（表にないラベル）
+
+\paragraph{この節の約束。}$X$ は連結な閉 4 次元多様体。直線束 $E$ について、類 $c_1(E)$ も同じ文字 $E$ で書き、$E\cdot E'$、$E\cdot[\omega]:=\int_Xc_1(E)\wedge\omega$ などと書く。テンソル積は類の和なので、$K\otimes E^{-1}$ を $K-E$ とも書く。Hermite 内積は第 1 変数について複素線形、$\langle\ ,\ \rangle$ は点ごと、$\|\ \|$ は $L^2$ ノルム、積分は体積要素 $\dvol$ による。$\Lambda\gamma:=\langle\gamma,\omega\rangle$ は 2 形式 $\gamma$ と $\omega$ の（複素双線形に延ばした）内積で、$\Lambda\omega=|\omega|^2=2$。形式の束 $\Lambda^{p,q}$ と紛れることはない。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{シンプレクティック形式と標準 spin\texorpdfstring{$^c$}{c} 構造}\label{D:ss:sympl}
+%--------------------------------------------------
+\begin{defn}
+$X$ 上の閉 2 形式 $\omega$ が\emph{シンプレクティック形式}であるとは、各点で非退化、すなわち $\omega\wedge\omega$ がどこでも $0$ にならないこと。このとき $(X,\omega)$ を\emph{シンプレクティック多様体}といい、$X$ には $\omega\wedge\omega>0$ となる向きを入れる。
+\end{defn}
+
+$[\omega]^2=\int_X\omega\wedge\omega>0$ なので、必ず $b_+\ge1$ である。閉 Kähler 曲面はシンプレクティック多様体だが、逆は成り立たない。たとえば $T^2$ 束の上の $T^2$ 束である Kodaira--Thurston 多様体は、シンプレクティックだが $b_1=3$ が奇数なので Kähler でない（\tC：Thurston 1976）。
+
+\begin{lem}[両立する計量]\label{D:lem:compat}
+\tP\ $(X,\omega)$ に対して、$J^2=-1$ となる $J\in\Gamma(\End TX)$ と Riemann 計量 $g$ で、$g(Ju,Jv)=g(u,v)$、$\omega(u,v)=g(Ju,v)$ をみたすものがある。
+\end{lem}
+\begin{proof}
+任意の Riemann 計量 $g_0$ をとり、$\omega(u,v)=g_0(Au,v)$ で $A$ を定める。$A$ は $g_0$ について歪対称で可逆である。$|A|:=(-A^2)^{1/2}$ を正定値対称な平方根とし（$A$ に滑らかに依存する）、$J:=A|A|^{-1}$ とおく。$A$ は $A^2$ と可換なので $|A|$ とも可換で、$J^2=A^2|A|^{-2}=-1$、$J^{T}=-J$。すると $\omega(Ju,Jv)=g_0(AJu,Jv)=-g_0(JAJu,v)=-g_0(AJ^2u,v)=\omega(u,v)$、また $\omega(u,Ju)=g_0(Au,Ju)=-g_0(JAu,u)=g_0(|A|u,u)>0$（$u\ne0$）。よって $J$ は $\omega$ を保ち、基礎2 命題 1.7 の 2 により $g(u,v):=\omega(u,Jv)$ が求める計量である。
+\end{proof}
+
+以下、このような $(g,J)$ を一つ固定する。$(g,J,\omega)$ の組を\emph{概 Kähler 構造}という。$J$ が可積分なら Kähler 構造である。正規直交枠 $e_1,e_2=Je_1,e_3,e_4=Je_3$ で $\omega=e^1\wedge e^2+e^3\wedge e^4$ なので、$\omega$ は自己双対、$|\omega|=\sqrt2$、$\omega\wedge\omega=2\dvol$（基礎2 命題 1.17）。とくに $\omega$ は閉な自己双対形式、したがって調和形式である。任意の 2 形式 $\gamma$ について
+\begin{equation}\label{D:eq:wedge}
+\gamma\wedge\omega=\Lambda\gamma\dvol .
+\end{equation}
+
+\paragraph{標準 spin$^c$ 構造。}規約の表のとおり、$S(\fs_\can)=\Lambda^{0,\bullet}$ で、
+\[
+S^+=\Lambda^{0,0}\oplus\Lambda^{0,2},\qquad S^-=\Lambda^{0,1},\qquad L=\det S^+=\Lambda^{0,2}=K^{-1}\qquad(K:=\Lambda^{2,0}).
+\]
+Clifford 作用は指数定理1 命題 3.27(b) の式で定める（この部分は各点の代数なので、Kähler でなくてよい）。直線束 $E$ について $\fs_E:=\fs_\can\otimes E$、すなわち
+\[
+S^+(\fs_E)=E\oplus(E\otimes K^{-1}),\qquad S^-(\fs_E)=\Lambda^{0,1}\otimes E,\qquad L=K^{-1}\otimes E^2 .
+\]
+次の公式（命題~\ref{A:prop:acx}）を繰り返し使う（各点の公式で、計算機の記号計算でも確かめた）。$u_0:=1\in\Gamma(\Lambda^{0,0})$ とする。
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item[(C1)] $c(\omega)$ は $\Lambda^{0,0}$ の上で $-2i$、$\Lambda^{0,2}$ の上で $2i$、$S^-$ の上で $0$。
+\item[(C2)] $(0,1)$ 形式 $\theta$ について $c(\theta)=\sqrt2\,\theta\wedge$、$c(\bar\theta)u_0=0$。$(0,2)$ 形式 $\mu$ について $c(\mu)u_0=2\mu$、$c(\mu)|_{\Lambda^{0,2}}=0$、$c(\bar\mu)u_0=0$。
+\item[(C3)] $\varphi=(\alpha,\beta)$（$\alpha\in\Gamma(E)$、$\beta\in\Gamma(\Lambda^{0,2}\otimes E)$）について $\sigma(\varphi)=\frac i4(|\alpha|^2-|\beta|^2)\omega+\frac12\bar\alpha\beta-\overline{\frac12\bar\alpha\beta}$。ここで $\bar\alpha\beta$ は $h$ による $\bar E\otimes E\cong\C$ で $(0,2)$ 形式とみたもの。
+\end{itemize}
+
+\begin{lem}[$\fs_E$ と電荷共役]\label{D:lem:conjE}
+\tP\ (a) $X$ のどの spin$^c$ 構造も $\fs_E$ の形で、$E$ は同型を除いて一意である。実際 $E\cong\Ker\bigl(c(\omega)+2i\,\big|\,S^+\bigr)$。(b) $\overline{\fs_E}\cong\fs_{K-E}$。(c) $d(\fs_E)=E\cdot E-K\cdot E$。とくに $d(\fs_\can)=0$、$d(\fs_{K-E})=d(\fs_E)$。
+\end{lem}
+\begin{proof}
+(a) spin$^c$ 構造 $\fs$ のスピノル束を $S$ とし、$F:=\Hom_{\Cl}(\Lambda^{0,\bullet},S)$ とおく。指数定理1 補題 3.7 により $F$ は直線束で $S\cong\Lambda^{0,\bullet}\otimes F$、すなわち $\fs\cong\fs_F$。(C1) により $c(\omega)=-2i$ の固有空間は $\Lambda^{0,0}\otimes F\cong F$ なので、$F$ は $S$ から決まる。
+
+(b) 命題~\ref{A:prop:conj} の反線形同型 ${J_{\mathrm c}:S(\fs_E)\to S(\overline{\fs_E})}$ は実の形式の $c$ と可換なので、$c(\omega)v=2iv$ なら $c(\omega)J_{\mathrm c}v=J_{\mathrm c}(2iv)=-2iJ_{\mathrm c}v$。よって $S^+(\overline{\fs_E})$ の $-2i$ の固有空間は $J_{\mathrm c}(E\otimes K^{-1})\cong\overline{E\otimes K^{-1}}\cong K\otimes E^{-1}$ で、(a) から $\overline{\fs_E}\cong\fs_{K-E}$。
+
+(c) $TX$ を $J$ で複素ベクトル束とみると $c_1(TX)=-K$、$\int c_2(TX)=\chi$（指数定理1 定理 4.3）、$p_1=c_1^2-2c_2$、$\int p_1=3\sigma(X)$（指数定理1 定理 4.6）なので $K\cdot K=2\chi+3\sigma(X)$。$c_1(L)=2E-K$ から
+\[
+d(\fs_E)=\tfrac14\bigl((2E-K)^2-2\chi-3\sigma(X)\bigr)=\tfrac14\bigl(4E^2-4K\cdot E\bigr)=E\cdot E-K\cdot E .
+\]
+$E$ を $K-E$ に替えても $(K-E)^2-K\cdot(K-E)=E^2-K\cdot E$ で変わらない。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{標準接続と Dirac 作用素}\label{D:ss:dirac}
+%--------------------------------------------------
+Kähler の場合、Levi-Civita 接続は $\Lambda^{0,\bullet}$ の分解を保ち、$\nabla u_0=0$ である。概 Kähler では $\nabla J\ne0$ なので、$u_0$ は平行とは限らない。しかし $\dd\omega=0$ だけから、$u_0$ が Dirac 方程式をみたすことが出る。これが以下のすべての出発点である。
+
+$E$ の Hermite 計量 $h$ とユニタリ接続 $B$ について、$\dbar_B$ を次で定める：$\alpha\in\Gamma(E)$ について $\dbar_B\alpha:=(\dd_B\alpha)^{0,1}$、$\partial_B\alpha:=(\dd_B\alpha)^{1,0}$、$\chi\in\Om^{0,1}(E)$ について $\dbar_B\chi:=(\dd_B\chi)^{0,2}$。$\dbar_B^*$ は形式的随伴 ${\Om^{0,2}(E)\to\Om^{0,1}(E)}$ である。
+
+\begin{prop}[シンプレクティック多様体の Dirac 作用素]\label{D:prop:symdirac}
+\tP\ $(X,g,J,\omega)$ を概 Kähler 構造とする。
+
+(a) $L(\fs_\can)=K^{-1}$ のユニタリ接続 $A_0$ で、$\nabla_{A_0}u_0\in\Gamma(T^*X\otimes\Lambda^{0,2})$ となるものがただ一つある。このとき $\nabla_{A_0,v}u_0=\frac i4c(\nabla_v\omega)u_0=\frac i2(\nabla_v\omega)^{0,2}$ で、${D_{A_0}u_0=0}$。
+
+(b) $\fs_E$ の spin$^c$ 接続は、$E$ のユニタリ接続 $B$ によって $A=A_0\otimes B^2$（$F_A=F_{A_0}+2F_B$）とただ一通りに書け、
+\[
+D_A(\alpha+\beta)=\sqrt2\,\bigl(\dbar_B\alpha+\dbar_B^*\beta\bigr)\qquad(\alpha\in\Gamma(E),\ \beta\in\Om^{0,2}(E)).
+\]
+\end{prop}
+\begin{proof}
+(a) \emph{第 1 段：$A_0$ の一意存在。}$K^{-1}$ の任意のユニタリ接続 $A$ をとる。$|u_0|=1$ なので $\langle\nabla_Au_0,u_0\rangle$ は純虚な 1 形式である。$A$ を $A+a$（$a\in i\Om^1$）に替えると $\nabla_{A+a}=\nabla_A+\frac12a$ なので、この 1 形式は $\frac12a$ だけ動く。したがって $\langle\nabla_{A_0}u_0,u_0\rangle=0$ となる $A_0$ がただ一つある。$S^+=\Lambda^{0,0}\oplus\Lambda^{0,2}$ なので、これは $\nabla_{A_0}u_0\in\Gamma(T^*X\otimes\Lambda^{0,2})$ と同じことである。
+
+\emph{第 2 段：$\nabla_{A_0}u_0$ の公式。}(C1) の $c(\omega)u_0=-2iu_0$ をベクトル $v$ の方向に微分する。Clifford 接続なので（指数定理1 定義 3.15）、$b_v:=\nabla_{A_0,v}u_0$ について $c(\nabla_v\omega)u_0+c(\omega)b_v=-2ib_v$。$b_v\in\Lambda^{0,2}$ で $c(\omega)b_v=2ib_v$ だから $c(\nabla_v\omega)u_0=-4ib_v$、すなわち $b_v=\frac i4c(\nabla_v\omega)u_0$。$\nabla_v\omega$ は自己双対で、$|\omega|$ が一定なので $\omega$ と直交する。よって $\nabla_v\omega=\mu+\bar\mu$（$\mu=(\nabla_v\omega)^{0,2}$）と書け、(C2) から $c(\nabla_v\omega)u_0=2\mu$。
+
+\emph{第 3 段：$D_{A_0}u_0=0$。}2 形式 $\gamma$ と共変ベクトル $\xi$ について $c(\xi)c(\gamma)=c(\xi\wedge\gamma)-c(\iota_\xi\gamma)$（$\iota_\xi$ は計量で $\xi$ に対応するベクトルの内部積。指数定理1 命題 3.2(b) の記号写像の性質）。正規直交枠 $e_j$ で
+\begin{equation}\label{D:eq:cd}
+\sum_jc(e^j)c(\nabla_{e_j}\gamma)=c\Bigl(\sum_je^j\wedge\nabla_{e_j}\gamma\Bigr)-c\Bigl(\sum_j\iota_{e_j}\nabla_{e_j}\gamma\Bigr)=c(\dd\gamma)+c(\dd^*\gamma).
+\end{equation}
+$\omega$ は閉で自己双対なので $\dd^*\omega=-\star\dd\star\omega=-\star\dd\omega=0$。第 2 段と \eqref{D:eq:cd} から $D_{A_0}u_0=\sum_jc(e^j)b_{e_j}=\frac i4\bigl(c(\dd\omega)+c(\dd^*\omega)\bigr)u_0=0$。
+
+(b) \emph{第 4 段：接続の書き方。}$S(\fs_E)=\Lambda^{0,\bullet}\otimes E$ の Clifford 接続 $\nabla_{A_0}\otimes1+1\otimes B$ の行列式は $A_0\otimes B^2$ である。$\fs_E$ の spin$^c$ 接続は $i\Om^1$ の作用で単純推移的に移り合い（$\nabla_A\mapsto\nabla_A+\frac12a$）、$B\mapsto B+b$ はこれを $b=\frac12a$ だけ動かすので、どの spin$^c$ 接続もただ一通りに $\nabla_A=\nabla_{A_0}\otimes1+1\otimes B$ と書ける。
+
+\emph{第 5 段：$\alpha$ の項。}$\alpha\in\Gamma(E)$ は $u_0\otimes\alpha$ のことなので、第 3 段と (C2) から
+\[
+D_A\alpha=\sum_jc(e^j)\bigl(u_0\otimes\nabla_{B,e_j}\alpha\bigr)+(D_{A_0}u_0)\otimes\alpha=c(\dd_B\alpha)u_0=\sqrt2\,(\dd_B\alpha)^{0,1}=\sqrt2\,\dbar_B\alpha .
+\]
+
+\emph{第 6 段：$\beta$ の項。}$\beta\in\Om^{0,2}(E)$ は (C2) により $\beta=\frac12c(\beta)u_0$ と書ける。Levi-Civita 接続と $B$ から決まる共変微分を $\nabla_j\beta$ とすると（これは $(0,2)$ 型とは限らない）、
+\[
+2D_A\beta=\sum_jc(e^j)c(\nabla_j\beta)u_0+\sum_jc(e^j)c(\beta)\nabla_{A_0,e_j}u_0 .
+\]
+第 2 項は、$\nabla_{A_0,e_j}u_0\in\Lambda^{0,2}$ と (C2) の $c(\beta)|_{\Lambda^{0,2}}=0$ から $0$。第 1 項は \eqref{D:eq:cd}（$E$ 値でも同じ）から $c(\dd_B\beta)u_0+c(\dd_B^*\beta)u_0$。ここで $\beta$ は自己双対（$\Lambda^{0,2}\subset\Lambda^+\otimes\C$）なので $\dd_B^*\beta=-\star\dd_B\star\beta=-\star\dd_B\beta$。一方、$S^+$ の上では 3 形式 $\gamma$ について
+\[
+c(\gamma)=-c(\star\gamma)
+\]
+が成り立つ。実際 $\gamma=e^1\wedge e^2\wedge e^3$ なら $\star\gamma=e^4$ で、$\Gamma=-c_1c_2c_3c_4$ と $c_4^2=-1$ から $c_1c_2c_3=-c_1c_2c_3c_4c_4=\Gamma c_4$、これは $S^+$ の上で（$c_4$ の値は $S^-$ にあり $\Gamma=-1$ なので）$-c_4$ に等しい。向きを保つ正規直交枠のとり方によらない式なので、一般の $\gamma$ でも成り立つ。よって $c(\dd_B\beta)u_0=-c(\star\dd_B\beta)u_0=c(\dd_B^*\beta)u_0$ で、
+\[
+2D_A\beta=2c(\dd_B^*\beta)u_0=2\sqrt2\,(\dd_B^*\beta)^{0,1}.
+\]
+最後に $\chi\in\Om^{0,1}(E)$ について $\int\langle\dd_B^*\beta,\chi\rangle=\int\langle\beta,\dd_B\chi\rangle=\int\langle\beta,\dbar_B\chi\rangle$（$\beta$ は $(0,2)$ 型）なので $(\dd_B^*\beta)^{0,1}=\dbar_B^*\beta$。これで $D_A\beta=\sqrt2\,\dbar_B^*\beta$。
+\end{proof}
+
+\begin{rem}[この命題について]\label{D:rem:symdirac}
+(1) Kähler なら $\nabla\omega=0$（基礎2 系 7.15）なので $\nabla_{A_0}u_0=0$、すなわち $\nabla_{A_0}$ は Levi-Civita 接続の誘導する接続で、$A_0$ は $K^{-1}$ の Chern 接続 $A_\can$ に等しい（基礎2 定理 7.14）。(b) は指数定理1 命題 3.27(c)（命題~\ref{A:prop:acx}）の式になる。
+
+(2) $\dd\omega=0$ を使ったのは第 3 段だけである。一般の概 Hermite 構造では $D_{A_0}u_0=\frac i4c(\dd\omega+\dd^*\omega)u_0$ が残り、$D_A$ に 0 階の項が加わる。
+
+(3) Kodaira--Thurston 多様体の左不変な枠（$\dd e^4=e^1\wedge e^3$、ほかは $\dd e^j=0$、$\omega=e^1\wedge e^2+e^3\wedge e^4$）は $\nabla\omega\ne0$ の例である。この枠と一般の関数 $\alpha$、$\beta$、一般の接続 $B$ について、命題の公式と、次の補題~\ref{D:lem:nij} の公式を計算機の記号計算で確かめた。
+\end{rem}
+
+\begin{lem}[$\dbar_B$ の 2 乗と Nijenhuis テンソル]\label{D:lem:nij}
+\tP\ $(1,0)$ 形式 $\mu$ に $(\dd\mu)^{0,2}$ を対応させる写像は関数倍と可換で、束の準同型 ${N:\Lambda^{1,0}\to\Lambda^{0,2}}$ を定める。$N=0$ は $J$ が可積分であることと同値である。$\alpha\in\Gamma(E)$ について
+\[
+\dbar_B\dbar_B\alpha=F_B^{0,2}\alpha-N(\partial_B\alpha).
+\]
+\end{lem}
+\begin{proof}
+$(\dd(f\mu))^{0,2}=(\dd f\wedge\mu)^{0,2}+f(\dd\mu)^{0,2}=f(\dd\mu)^{0,2}$（$\mu$ が $(1,0)$ 型なので第 1 項は $(0,2)$ 成分をもたない）。可積分性との同値は基礎2 命題 3.19 と定理 3.20。$E$ 値の $(1,0)$ 形式 $\mu\otimes s$ でも $(\dd_B(\mu\otimes s))^{0,2}=N(\mu)\otimes s$ で、$\dd_B\dd_B\alpha=F_B\alpha$ の $(0,2)$ 成分は $(\dd_B\partial_B\alpha)^{0,2}+(\dd_B\dbar_B\alpha)^{0,2}=N(\partial_B\alpha)+\dbar_B\dbar_B\alpha$。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{摂動した方程式と基本恒等式}\label{D:ss:id}
+%--------------------------------------------------
+$r>0$ を実数とし、摂動 $\eta_r\in\Om^+(X;\R)$ を
+\begin{equation}\label{D:eq:pert}
+i\eta_r:=F_{A_0}^+-\frac{ir}4\,\omega
+\end{equation}
+で定める。$\fs_\can$ について $(A_0,\sqrt r\,u_0)$ が解になるように選んだ摂動である。実際 (C3) により $\sigma(\sqrt r\,u_0)=\frac{ir}4\omega$ なので $F_{A_0}^+=\sigma(\sqrt r\,u_0)+i\eta_r$、また命題~\ref{D:prop:symdirac}(a) により $D_{A_0}(\sqrt r\,u_0)=0$。
+
+$\fs_E$ について、$A=A_0\otimes B^2$、$\varphi=\sqrt r\,(\alpha,\beta)$ と書く。方程式 $D_A^+\varphi=0$、$F_A^+=\sigma(\varphi)+i\eta_r$ は、命題~\ref{D:prop:symdirac}(b) と (C3) から $2F_B^+=\sigma(\varphi)-\frac{ir}4\omega$、すなわち
+\begin{equation}\label{D:eq:tsw}
+\dbar_B\alpha=-\dbar_B^*\beta,\qquad
+i\Lambda F_B=\frac r4\bigl(1-|\alpha|^2+|\beta|^2\bigr),\qquad
+F_B^{0,2}=\frac r4\,\bar\alpha\beta
+\end{equation}
+と同値である（$F_B^+=-\frac{ir}8(1-|\alpha|^2+|\beta|^2)\omega+\frac r4\bar\alpha\beta-\overline{\frac r4\bar\alpha\beta}$ と $\Lambda\omega=2$。$F_B^{2,0}=-\overline{F_B^{0,2}}$ は自動的）。
+
+\begin{lem}[$\dbar_B$ のエネルギー]\label{D:lem:bw}
+\tP\ $\alpha\in\Gamma(E)$ について
+\[
+\|\nabla_B\alpha\|^2=2\|\dbar_B\alpha\|^2+\int_Xi\Lambda F_B\,|\alpha|^2\dvol .
+\]
+\end{lem}
+\begin{proof}
+枠 $e_1,e_2=Je_1,e_3,e_4=Je_3$ と $\nabla_j:=\nabla_{B,e_j}$ について、$\bar\theta^1:=e^1-ie^2$、$\bar\theta^2:=e^3-ie^4$ とおくと $\dbar_B\alpha=\frac12(\nabla_1+i\nabla_2)\alpha\,\bar\theta^1+\frac12(\nabla_3+i\nabla_4)\alpha\,\bar\theta^2$、$|\bar\theta^k|^2=2$（基礎4 例 3.12）。よって $2|\dbar_B\alpha|^2=|\nabla_1\alpha+i\nabla_2\alpha|^2+|\nabla_3\alpha+i\nabla_4\alpha|^2$ で、$2\Re\langle\nabla_1\alpha,i\nabla_2\alpha\rangle=2\Im\langle\nabla_1\alpha,\nabla_2\alpha\rangle$ から
+\begin{equation}\label{D:eq:pt}
+2|\dbar_B\alpha|^2=|\nabla_B\alpha|^2+2\cS,\qquad \cS:=\Im\langle\nabla_1\alpha,\nabla_2\alpha\rangle+\Im\langle\nabla_3\alpha,\nabla_4\alpha\rangle .
+\end{equation}
+1 形式 $\lambda:=\langle\nabla_B\alpha,\alpha\rangle$ について、$\dd\lambda=\langle F_B\alpha,\alpha\rangle-\tau$、$\tau(u,v):=\langle\nabla_u\alpha,\nabla_v\alpha\rangle-\langle\nabla_v\alpha,\nabla_u\alpha\rangle=2i\Im\langle\nabla_u\alpha,\nabla_v\alpha\rangle$ なので $\Lambda\,\dd\lambda=\Lambda F_B\,|\alpha|^2-2i\cS$。$\dd\omega=0$ と \eqref{D:eq:wedge} から
+\[
+0=\int_X\dd(\lambda\wedge\omega)=\int_X\dd\lambda\wedge\omega=\int_X\bigl(\Lambda F_B|\alpha|^2-2i\cS\bigr)\dvol .
+\]
+よって $2\int\cS=-\int i\Lambda F_B|\alpha|^2$。\eqref{D:eq:pt} を積分して主張が出る。
+\end{proof}
+
+\begin{lem}[基本恒等式]\label{D:lem:symid}
+\tP\ $\fs_E$ の摂動 $\eta_r$ についての解 $A=A_0\otimes B^2$、$\varphi=\sqrt r\,(\alpha,\beta)$ について
+\[
+\|\nabla_B\alpha\|^2+\frac r4\int_X\Bigl((1-|\alpha|^2)^2+|\beta|^2+|\alpha|^2|\beta|^2\Bigr)\dvol
+=2\pi E\cdot[\omega]+2\Re\int_X\bigl\langle N(\partial_B\alpha),\beta\bigr\rangle\dvol .
+\]
+\end{lem}
+\begin{proof}
+\emph{第 1 段：$\dbar_B\alpha$ の大きさ。}\eqref{D:eq:tsw} の第 1 式を 1 回だけ使い、補題~\ref{D:lem:nij} と \eqref{D:eq:tsw} の第 3 式を使うと
+\begin{align*}
+2\|\dbar_B\alpha\|^2&=-2\Re\int\langle\dbar_B\alpha,\dbar_B^*\beta\rangle=-2\Re\int\langle\dbar_B\dbar_B\alpha,\beta\rangle\\
+&=-2\Re\int\langle F_B^{0,2}\alpha,\beta\rangle+2\Re\int\langle N(\partial_B\alpha),\beta\rangle
+=-\frac r2\int|\alpha|^2|\beta|^2+2\Re\int\langle N(\partial_B\alpha),\beta\rangle .
+\end{align*}
+（$F_B^{0,2}\alpha=\frac r4\bar\alpha\beta\,\alpha=\frac r4|\alpha|^2\beta$。）
+
+\emph{第 2 段：位相の項。}\eqref{D:eq:wedge} と $c_1(E)=[\frac i{2\pi}F_B]$ から
+\begin{equation}\label{D:eq:top}
+\int_Xi\Lambda F_B\dvol=\int_XiF_B\wedge\omega=2\pi E\cdot[\omega].
+\end{equation}
+\eqref{D:eq:tsw} の第 2 式から、$|\alpha|^2=1-(1-|\alpha|^2)$ と分けて
+\begin{align*}
+\int i\Lambda F_B|\alpha|^2&=2\pi E\cdot[\omega]-\int i\Lambda F_B\,(1-|\alpha|^2)\\
+&=2\pi E\cdot[\omega]-\frac r4\int(1-|\alpha|^2)^2-\frac r4\int|\beta|^2+\frac r4\int|\alpha|^2|\beta|^2 .
+\end{align*}
+
+\emph{第 3 段。}補題~\ref{D:lem:bw} に第 1 段と第 2 段を代入すると、$|\alpha|^2|\beta|^2$ の係数は $-\frac r2+\frac r4=-\frac r4$ となり、移項して主張の式になる。
+\end{proof}
+
+右辺の第 2 項は、可積分でない $J$ から来る誤差で、$r$ が大きいと左辺に吸収される。$|N|$ を各点の作用素ノルムとし、
+\[
+C_N:=2\sup_X|N|^2
+\]
+とおく（$(X,g,J)$ だけで決まり、$r$、$E$ によらない）。$|\partial_B\alpha|\le|\nabla_B\alpha|$ なので
+\begin{equation}\label{D:eq:absorb}
+2\bigl|\langle N(\partial_B\alpha),\beta\rangle\bigr|\le2|N||\nabla_B\alpha||\beta|\le\tfrac12|\nabla_B\alpha|^2+C_N|\beta|^2 .
+\end{equation}
+
+\begin{cor}[解の評価]\label{D:cor:est}
+\tP\ $r>4C_N$ とする。$\fs_E$ の摂動 $\eta_r$ についての解はすべて
+\[
+\frac12\|\nabla_B\alpha\|^2+\frac r4\int_X(1-|\alpha|^2)^2+\frac r4\int_X|\alpha|^2|\beta|^2+\Bigl(\frac r4-C_N\Bigr)\int_X|\beta|^2\ \le\ 2\pi E\cdot[\omega]
+\]
+をみたす。とくに、解があれば $E\cdot[\omega]\ge0$ で、$E\cdot[\omega]=0$ なら $\nabla_B\alpha=0$、$|\alpha|\equiv1$、$\beta\equiv0$。
+\end{cor}
+\begin{proof}
+補題~\ref{D:lem:symid} の右辺に \eqref{D:eq:absorb} を使い、移項する。左辺の各項は $0$ 以上である。
+\end{proof}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Taubes の定理}\label{D:ss:taubes}
+%--------------------------------------------------
+$\SW_X(\fs)$ の定義（定義~\ref{C:def:sw}）は一般の $\eta$ を使う。$\eta_r$ は特別な摂動なので、それが「一般」であるかどうかは分からない。しかし、不変量を計算するには、その摂動での解がすべて既約で\emph{非退化}（正則、すなわち $H^2=0$。定義~\ref{B:def:regular}）であれば足りる。すなわち $(g,\eta_r)$ が定義~\ref{C:def:good} の意味で正則な組であればよい。$d(\fs)=0$ の場合に、このことを近くの一般の $\eta$ と比べて直接確かめておく。
+% REF C:def:good：C の定義（表にないラベル）
+% REF B:def:regular：B の定義（表にないラベル）
+
+\begin{lem}[非退化な解の個数で計算できる]\label{D:lem:count}
+\tP\ $d(\fs)=0$ とし、$(g,\eta_0)$ について $\cM(\fs,g,\eta_0)$ の点はすべて既約で非退化とする（空でもよい）。このとき $\cM(\fs,g,\eta_0)$ は有限集合である。さらに
+
+(a) $b_+\ge2$ なら、$\SW_X(\fs)=\sum_{p\in\cM(\fs,g,\eta_0)}\epsilon_p$（$\epsilon_p\in\{\pm1\}$ は定理~\ref{B:thm:local} と命題~\ref{B:prop:orient} の向きによる符号）。
+
+(b) $b_+=1$ なら、同じ和は $(g,\eta_0)$ の属する部屋の不変量 $\SW^\pm_X(\fs)$（定義~\ref{C:def:swpm}）に等しい。
+% REF C:def:swpm：C の定義（表にないラベル）
+
+とくに $\cM(\fs,g,\eta_0)=\emptyset$ なら（このときは $d(\fs)=0$ でなくても）、これらの不変量は $0$ である。
+\end{lem}
+\begin{proof}
+非退化な点は、$d(\fs)=0$ なので孤立点である（定理~\ref{B:thm:local}）。$\cM(\fs,g,\eta_0)$ はコンパクト（定理~\ref{B:thm:compact}）なので有限個で、$p_1,\dots,p_m$ とする。
+
+$p_i=[A_i,\varphi_i]$ のスライス $Z_i:=\{(a,\psi)\in i\Om^1\oplus\Gamma(S^+):\ \delta_i^*(a,\psi)=0\}$（$\delta_i$ は $(A_i,\varphi_i)$ での無限小ゲージ作用、完備化は §\ref{B:sec3} のとおり）の上で
+\[
+\Psi_i(\eta,(a,\psi)):=\bigl(F_{A_i+a}^+-\sigma(\varphi_i+\psi)-i\eta,\ D_{A_i+a}^+(\varphi_i+\psi)\bigr)
+\]
+を考える。$\Psi_i(\eta_0,0)=0$ で、$(a,\psi)$ についての微分は、既約（$H^0=0$）、$H^2=0$、$d(\fs)=0$（よって $H^1=0$）から同型である。陰関数定理により、$[A_i,\varphi_i]$ の $\cB^*_l$ での開近傍 $U_i$ と $\eta_0$ の近傍 $\cW$ があって、$\eta\in\cW$ について $U_i$ の中の解はちょうど一つ $p_i(\eta)$ で、$\eta$ に連続に依存する。可逆な作用素の全体は開集合なので、$\cW$ を小さくとれば $p_i(\eta)$ も非退化である。その符号は、行列式直線束の向き（命題~\ref{B:prop:orient}）と、可逆な作用素の行列式直線の標準的な元を比べたもので、$\eta$ について連続だから一定である。$U_i$ は互いに交わらず、可約点を含まないようにとる。
+
+$\eta_n\to\eta_0$（$C^\infty$）で、$\cM(\fs,g,\eta_n)$ が $U_1\cup\dots\cup U_m$ に入らない点 $q_n$ をもつとすると、$\{\eta_n\}\cup\{\eta_0\}$ はコンパクトなので、定理~\ref{B:thm:compact} の径数つきの形により $q_n$ の部分列が $\cM(\fs,g,\eta_0)$ の点 $q$ に収束する。$q$ は開集合 $\bigcup U_i$ に入らないので矛盾する。よって $\eta_0$ に十分近い $\eta$ について $\cM(\fs,g,\eta)=\{p_1(\eta),\dots,p_m(\eta)\}$ で、すべて既約、非退化、符号は $\epsilon_{p_i}$ である。
+
+一般の $\eta$ は稠密にある（定理~\ref{B:thm:trans}、命題~\ref{B:prop:reducible}）ので、$\eta_0$ に近い一般の $\eta$ をとって定義~\ref{C:def:sw} を使えば (a) が出る。$b_+=1$ では、可約解がないという条件は開条件で（いま示した）、$\eta_0$ に近い $\eta$ は同じ部屋にあるので (b)。$\cM(\fs,g,\eta_0)=\emptyset$ なら同じ議論で $\eta_0$ に近いすべての $\eta$ で $\cM(\fs,g,\eta)=\emptyset$ となり（注意~\ref{C:rem:open} も参照）、$d(\fs)$ が何であっても不変量は $0$ である。
+% REF C:rem:open：C の注意（表にないラベル）
+\end{proof}
+
+\begin{lem}[$\fs_\can$ の解]\label{D:lem:canon}
+\tP\ $r>4C_N$ とする。$\cM(\fs_\can,g,\eta_r)$ はただ 1 点 $[A_0,\sqrt r\,u_0]$ からなり、この点は既約で非退化である。
+\end{lem}
+\begin{proof}
+\emph{第 1 段：解は一つ。}$(A_0,\sqrt r\,u_0)$ が解であることは \eqref{D:eq:pert} のところで見た。$E=\underline\C$ とし、$A=A_0\otimes B^2$、$\varphi=\sqrt r(\alpha,\beta)$ を任意の解とする。$E\cdot[\omega]=0$ なので、系~\ref{D:cor:est} から $\beta=0$、$|\alpha|\equiv1$、$\nabla_B\alpha=0$。$\alpha$ は $X$ から $\U(1)$ への写像、すなわちゲージ変換 $u:=\alpha\in\cG$ で、$u\cdot(A,\varphi)=(A+2u^{-1}\dd u,u^{-1}\varphi)$ のスピノル成分は $\sqrt r\,u_0$ になる。接続を $u\cdot(A,\varphi)=(A_0\otimes B'^2,\sqrt r\,u_0)$ と書くと、ゲージ変換しても $\nabla_{B'}1=0$ が成り立つので $B'$ は自明な接続で、$u\cdot(A,\varphi)=(A_0,\sqrt r\,u_0)$。スピノルは $0$ でないので既約である。とくに可約解はない。
+
+\emph{第 2 段：線形化の核。}$d(\fs_\can)=0$（補題~\ref{D:lem:conjE}(c)）で $H^0=0$ なので、線形化の複体の指数から $\dim H^1=\dim H^2$。よって $H^1=0$ を示せばよい。解 $(A_0,\sqrt r\,u_0)$ の 1 次の変形を $A=A_0+2tb$（$b\in i\Om^1$）、$\varphi=\sqrt r\,(1+tx,ty)$（$x$ は複素数値関数、$y\in\Om^{0,2}$）と書く。$B$ の変形が $\dd+tb$ である。\eqref{D:eq:tsw} を $t$ で微分して $t=0$ とおくと、
+\begin{equation}\label{D:eq:lin}
+\dbar x+b^{0,1}=-\dbar^*y,\qquad i\Lambda\dd b=-\frac r2\Re x,\qquad(\dd b)^{0,2}=\frac r4\,y .
+\end{equation}
+示すべきことは、\eqref{D:eq:lin} の解 $(b,x,y)$ が無限小ゲージ変換 $(b,x,y)=(\dd\xi,-\xi,0)$（$\xi\in i\Om^0$。規約の $(2\dd\xi,-\xi\varphi)$）に限ることである。
+
+$P:=\dd x+b\in\Om^1(X;\C)$ とおく（$\nabla_B\alpha$ の線形化）。第 1 式は $P^{0,1}=-\dbar^*y$。
+
+\emph{第 3 段：$\|P\|$ の第 1 の式。}$P_j:=P(e_j)$ とすると、\eqref{D:eq:pt} と同じ計算で $2|P^{0,1}|^2=|P|^2+2\cS_P$、$\cS_P:=\Im(P_1\bar P_2)+\Im(P_3\bar P_4)$、また $\Lambda(P\wedge\bar P)=2i\cS_P$。$\bar b=-b$ なので
+\[
+P\wedge\bar P=(\dd x+b)\wedge(\dd\bar x-b)=\dd(x\,\dd\bar x)-\dd\bigl((x+\bar x)b\bigr)+(x+\bar x)\,\dd b .
+\]
+$\dd\omega=0$ なので $\omega$ と外積をとって積分すると完全形式の項は消え、\eqref{D:eq:wedge} と \eqref{D:eq:lin} の第 2 式から
+\[
+2i\int\cS_P=\int2\Re x\ \Lambda\dd b=-i\int2\Re x\cdot\Bigl(-\frac r2\Re x\Bigr)=ir\,\|\Re x\|^2 .
+\]
+よって $2\|P^{0,1}\|^2=\|P\|^2+r\,\|\Re x\|^2$。
+
+\emph{第 4 段：$\|P\|$ の第 2 の式。}$P^{0,1}=-\dbar^*y$ なので $2\|P^{0,1}\|^2=-2\Re\int\langle\dbar P^{0,1},y\rangle$。補題~\ref{D:lem:nij} の証明と同じく
+\[
+\dbar P^{0,1}=(\dd P^{0,1})^{0,2}=(\dd P)^{0,2}-(\dd P^{1,0})^{0,2}=(\dd b)^{0,2}-N(P^{1,0})=\frac r4\,y-N(P^{1,0}).
+\]
+よって $2\|P^{0,1}\|^2=-\frac r2\|y\|^2+2\Re\int\langle N(P^{1,0}),y\rangle$。
+
+\emph{第 5 段：結論。}二つの式を等しいとおき、\eqref{D:eq:absorb} と同じ評価をすると
+\[
+\|P\|^2+r\,\|\Re x\|^2+\frac r2\|y\|^2=2\Re\int\langle N(P^{1,0}),y\rangle\le\frac12\|P\|^2+C_N\|y\|^2 .
+\]
+$r>4C_N$ なので $P=0$、$\Re x=0$、$y=0$。よって $\xi:=-x\in i\Om^0$、$b=-\dd x=\dd\xi$ で、変形は無限小ゲージ変換である。すなわち $H^1=0$、したがって $H^2=0$。
+\end{proof}
+
+第 5 段の恒等式は、補題~\ref{D:lem:symid} の恒等式を解 $(1,0)$ のまわりで 2 次まで展開したものである。実際 $(1-|1+tx|^2)^2=4t^2(\Re x)^2+O(t^3)$、$|\beta|^2+|\alpha|^2|\beta|^2=2t^2|y|^2+O(t^3)$ で、$\frac r4$ を掛けると係数 $r$ と $\frac r2$ が出る。
+
+\begin{thm}[Taubes 1994]\label{D:thm:taubes}
+\tP\ $(X,\omega)$ を連結な閉シンプレクティック 4 次元多様体（向きは $\omega\wedge\omega>0$）とし、$b_+\ge2$ とする。
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item[(a)] $\SW_X(\fs_\can)=\pm1$、$\SW_X(\fs_K)=\pm1$。とくに $\pm c_1(K)$ は基本類である。
+\item[(b)] $\SW_X(\fs_E)\ne0$ なら $0\le E\cdot[\omega]\le K\cdot[\omega]$。左の等号が成り立つのは $E$ が自明なときに限り、右の等号が成り立つのは $E\cong K$ のときに限る。
+\end{itemize}
+\end{thm}
+\begin{proof}
+補題~\ref{D:lem:compat} の $(g,J)$ をとり、$r>4C_N$ とする。
+
+(a) 補題~\ref{D:lem:canon} により $\cM(\fs_\can,g,\eta_r)$ は既約で非退化な 1 点なので、補題~\ref{D:lem:count}(a) から $\SW_X(\fs_\can)=\pm1$。補題~\ref{D:lem:conjE}(b) により $\overline{\fs_\can}\cong\fs_K$ で、定理~\ref{C:thm:props} の $\SW_X(\overline{\fs})=\pm\SW_X(\fs)$ から $\SW_X(\fs_K)=\pm1$。行列式直線束は $c_1(\fs_\can)=-K$、$c_1(\fs_K)=2K-K=K$。
+
+(b) $\SW_X(\fs_E)\ne0$ なら、どの $(g,\eta)$ についても解がある（定理~\ref{C:thm:inv}）。とくに $(g,\eta_r)$ について解があるので、系~\ref{D:cor:est} から $E\cdot[\omega]\ge0$。$E\cdot[\omega]=0$ なら $|\alpha|\equiv1$ で、$\alpha$ は $E$ のどこでも $0$ にならない切断だから $E$ は自明である。右の不等式は、$\SW_X(\fs_{K-E})=\pm\SW_X(\fs_E)\ne0$（補題~\ref{D:lem:conjE}(b)、定理~\ref{C:thm:props}）に左の不等式を使うと $(K-E)\cdot[\omega]\ge0$、等号は $K\otimes E^{-1}$ が自明なときに限る。
+\end{proof}
+
+\begin{rem}[証明の見どころ]\label{D:rem:taubes}
+(1) $\omega$ が閉であることは、$D_{A_0}u_0=0$（解の存在）、\eqref{D:eq:wedge} を積分した位相の項 \eqref{D:eq:top}、補題~\ref{D:lem:bw} の部分積分の 3 か所で使った。どれも $\dd\omega=0$ がないと誤差の項が残る。閉でない $\omega$（概複素構造だけ）では定理は成り立たない：系~\ref{D:cor:symp}(d) の $3\CP^2$ がその例である。
+
+(2) 可約解 $\alpha=\beta=0$ は、系~\ref{D:cor:est} により $\frac r4\mathrm{Vol}(X)\le2\pi E\cdot[\omega]$ のときにしか現れない。$E$ を決めて $r$ を大きくすれば、可約解はない。
+
+(3) $b_+=1$ でも、$\fs_\can$ についての補題~\ref{D:lem:canon} はそのまま成り立つ。したがって、$\eta_r$（$r$ は大きい）の属する部屋の不変量は $\pm1$ である。この部屋は $\eta=0$ の属する部屋とは異なることがある（問~\ref{pr:D_chamber}）。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{系と「\texorpdfstring{$\SW\Rightarrow\mathrm{Gr}$}{SW=>Gr}」}\label{D:ss:cor}
+%--------------------------------------------------
+\begin{cor}\label{D:cor:symp}
+\tP\ $X$ を $b_+\ge2$ の連結な閉 4 次元多様体で、（与えられた向きで）シンプレクティック構造 $\omega$ をもつとする。
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item[(a)] $X$ はスカラー曲率が正の計量をもたない。
+\item[(b)] $K\cdot[\omega]\ge0$ で、等号は $K$ が自明なときに限る。$K$ が自明なら、$\SW_X(\fs)\ne0$ となる spin$^c$ 構造は $\fs_\can$ だけである。
+\item[(c)] $X$ は、$b_+(X_i)\ge1$（$i=1,2$）である閉多様体の連結和 $X_1\#X_2$ と微分同相でない。
+\item[(d)] $3\CP^2:=\CP^2\#\CP^2\#\CP^2$ は概複素構造をもつが、どちらの向きでもシンプレクティック構造をもたない。
+\end{itemize}
+\end{cor}
+\begin{proof}
+(a) 正のスカラー曲率の計量があれば $\SW_X\equiv0$（定理~\ref{C:thm:props}）で、定理~\ref{D:thm:taubes}(a) に反する。
+
+(b) $\SW_X(\fs_\can)\ne0$ に定理~\ref{D:thm:taubes}(b) を $E=\underline\C$ として使うと $0\le K\cdot[\omega]$、等号は $\underline\C\cong K$ のときに限る。$K$ が自明なら、$\SW_X(\fs_E)\ne0$ から $0\le E\cdot[\omega]\le0$ で $E$ は自明である。
+
+(c) 連結和での消滅（定理~\ref{C:thm:consum}\tC）と定理~\ref{D:thm:taubes}(a)。
+
+(d) $3\CP^2$ は $b_+=3$、$b_-=0$、$\chi=5$、$\sigma=3$。向きを逆にすると $b_+=0$ となり、シンプレクティック構造があれば $b_+\ge1$ であることに反する。元の向きでは、$\CP^2$ が正のスカラー曲率の計量をもつので、連結和 $3\CP^2$ ももつ（\tC：Gromov--Lawson 1980、Schoen--Yau 1979）。よって (a) によりシンプレクティック構造はない。（(c) からも出る。）概複素構造については、向きづけられた閉 4 次元多様体で、$c\equiv w_2$（mod 2）かつ $c^2=2\chi+3\sigma$ をみたす $c\in H^2(X;\Z)$ があれば $c_1=c$ の概複素構造がある（\tC：Hirzebruch--Hopf、Wu）。$3\CP^2$ では $2\chi+3\sigma=10+9=19=3^2+3^2+1^2$ で、$c=(3,3,1)$ は成分がすべて奇数なので $w_2$ の持ち上げ（特性元）である。
+\end{proof}
+
+$3\CP^2$ は、シンプレクティック形式の存在への「目に見える障害」をすべてみたしている（概複素構造があり、$[\omega]^2>0$ となる類もある）。それでもシンプレクティック構造がないことを示すには、滑らかな構造の不変量が必要だった。
+
+定理~\ref{D:thm:taubes} の証明では、$E\cdot[\omega]=0$ の場合だけ解の形が決まった。$E\cdot[\omega]>0$ の場合に、$r\to\infty$ での解の極限を調べたのが次の定理である。
+
+\begin{thm}[Taubes：$\SW\Rightarrow\mathrm{Gr}$]\label{D:thm:swgr}
+\tC\ $(X,\omega)$ を $b_+\ge2$ の連結な閉シンプレクティック 4 次元多様体、$J$ を $\omega$ と両立する概複素構造とする。$E\ne0$、$\SW_X(\fs_E)\ne0$ なら、互いに異なる既約な $J$ 正則曲線 $C_1,\dots,C_m\subset X$ と正の整数 $n_i$ があって
+\[
+\PD(E)=\sum_in_i[C_i]\in H_2(X;\Z).
+\]
+とくに、$K$ が自明でなければ $\PD(K)$ は $J$ 正則曲線で表される。さらに、一般の $J$ について $\SW_X(\fs_E)=\pm\mathrm{Gr}_X(E)$。右辺は類 $\PD(E)$ をもち $\frac12d(\fs_E)$ 個の一般の点を通る $J$ 正則曲線を（適切な重みと符号で）数えた Gromov 不変量である。
+\end{thm}
+\src{Taubes（1995、1996、2000）。解説は Hutchings--Taubes（1999）。}
+
+\paragraph{証明の要点。}(1) $\eta_r$ について解 $(B_r,\alpha_r,\beta_r)$ があり、系~\ref{D:cor:est} から、$r\to\infty$ で $\int(1-|\alpha_r|^2)^2\le\frac{8\pi}rE\cdot[\omega]\to0$、$\int|\beta_r|^2=O(1/r)$。すなわち、体積の意味ではほとんどの点で $|\alpha_r|$ は $1$ に近く、$\beta_r$ は小さい。
+
+(2) 最大値原理による点ごとの評価 $|\alpha_r|^2\le1+O(1/r)$、$|\beta_r|^2\le O(1/r)(1-|\alpha_r|^2)+O(1/r^2)$ と、単調性の公式により、零点集合 $\alpha_r^{-1}(0)$ から距離が $r^{-1/2}$ の定数倍より離れたところでは、$1-|\alpha_r|^2$ と $|F_{B_r}|/r$ は指数的に小さい。
+
+(3) $\alpha_r^{-1}(0)$ は $E$ の切断の零点集合なので $\PD(E)$ を代表し、曲率 $\frac i{2\pi}F_{B_r}$ はそのまわりの太さ $r^{-1/2}$ の管に集中する（図~\ref{D:fig:gr}）。管の断面では、$\beta$ と $N$ の項が無視できて、方程式は平面の\emph{渦の方程式}
+\[
+\dbar_b a=0,\qquad i\star F_b=\tfrac12(1-|a|^2)
+\]
+に近づく（長さを $r^{1/2}$ 倍ほどに拡大した後）。有限なエネルギーの解は零点の位置と位数で決まり、曲率の積分は $2\pi$ の（零点の個数）倍になる。
+
+(4) カレントとしての極限をとると、$J$ 不変な接平面をもつ 2 次元の閉集合が得られ、正則性の議論から $J$ 正則曲線になる。逆に、$J$ 正則曲線の法方向に渦を並べて貼り合わせると、$\eta_r$ の解が作れる（$\mathrm{Gr}\Rightarrow\SW$）。
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\draw[thick] (-3.1,-1.5) rectangle (2.7,1.6);
+\node[font=\small] at (-2.8,1.3) {$X$};
+\draw[gray!35,line width=11pt] plot[smooth] coordinates {(-2.6,-0.9) (-1.5,0.2) (-0.2,0.1) (0.9,0.75) (2.2,0.3)};
+\draw[thick,red!65!black] plot[smooth] coordinates {(-2.6,-0.9) (-1.5,0.2) (-0.2,0.1) (0.9,0.75) (2.2,0.3)};
+\node[font=\scriptsize,red!65!black] at (-1.9,0.78) {$\alpha_r^{-1}(0)$};
+\node[font=\scriptsize] at (0.6,-0.75) {$|\alpha_r|\approx1$、$\beta_r\approx0$、$F_{B_r}\approx0$};
+\draw[<->] (0.55,0.93) -- (0.83,0.4);
+\node[font=\scriptsize,anchor=west] at (0.45,1.2) {太さ $\sim r^{-1/2}$};
+\end{scope}
+\begin{scope}[xshift=5.2cm,yshift=-1.2cm]
+\draw[->] (-1.9,0) -- (3.2,0) node[right,font=\scriptsize] {断面の座標};
+\draw[->] (0.6,-0.1) -- (0.6,2.7);
+\draw[densely dotted] (-1.8,2) -- (3.1,2);
+\node[font=\scriptsize,anchor=east] at (-1.85,2) {$1$};
+\draw[thick,blue!60!black] plot[domain=-1.8:3,samples=80,smooth] (\x,{2*tanh(1.5*abs(\x-0.6))});
+\draw[thick,red!65!black] plot[domain=-1.8:3,samples=80,smooth] (\x,{1.2*(1-(tanh(1.5*abs(\x-0.6)))^2)});
+\node[font=\scriptsize,blue!60!black] at (2.35,2.25) {$|\alpha_r|$};
+\node[font=\scriptsize,red!65!black] at (1.75,0.8) {$|F_{B_r}|/r$};
+\end{scope}
+\end{tikzpicture}
+\caption{$r$ が大きいときの解の概念図。左：曲率は $\alpha_r^{-1}(0)$ のまわりの細い管に集中する。右：管の断面での $|\alpha_r|$ と曲率の大きさ（渦）。}\label{D:fig:gr}
+\end{figure}
+
+この定理により、$b_+\ge2$ のシンプレクティック多様体では、$\SW(\fs_E)\ne0$ なら $d(\fs_E)=0$、すなわち単純型である（\tC：Taubes 1996）。シンプレクティック多様体の中のシンプレクティック曲面が、同じホモロジー類の中で種数を最小にすること（シンプレクティック Thom 予想。Morgan--Szabó--Taubes 1996、Ozsváth--Szabó 2000）については §\ref{C:sec7} で述べる。
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{Kähler 曲面の解}\label{D:ss:kahler}
+%--------------------------------------------------
+この小節から §\ref{D:ss:vortex} まで、$(X,g,J,\omega)$ は連結な閉 Kähler 曲面とし、摂動は $\eta=0$ とする。このとき $N=0$、$A_0=A_\can$（$K^{-1}$ の Chern 接続）で、$F_{A_\can}$ は $(1,1)$ 型である（基礎2 命題 6.4）。$\fs_E$ の spin$^c$ 接続を $A=A_\can\otimes B^2$、スピノルを $\varphi=(\alpha,\beta)$ と書く。(C3) により、方程式 $D_A^+\varphi=0$、$F_A^+=\sigma(\varphi)$ は
+\begin{equation}\label{D:eq:ksw}
+\dbar_B\alpha+\dbar_B^*\beta=0,\qquad
+i\Lambda F_A=-\tfrac12\bigl(|\alpha|^2-|\beta|^2\bigr),\qquad
+F_B^{0,2}=\tfrac14\,\bar\alpha\beta
+\end{equation}
+となる（$F_A^{0,2}=2F_B^{0,2}=\frac12\bar\alpha\beta$）。第 2 式を積分すると、\eqref{D:eq:wedge} と $c_1(L)=[\frac i{2\pi}F_A]$ から
+\begin{equation}\label{D:eq:deg}
+c_1(L)\cdot[\omega]=\frac1{2\pi}\int_Xi\Lambda F_A\dvol=-\frac1{4\pi}\int_X\bigl(|\alpha|^2-|\beta|^2\bigr)\dvol .
+\end{equation}
+
+\begin{lem}[正則切断をもつ直線束の次数]\label{D:lem:deg}
+\tP\ $M\to X$ を正則直線束とし、$0$ でない正則切断 $s$ をもつとする。このとき $c_1(M)\cdot[\omega]\ge0$ で、等号が成り立てば $s$ はどこでも $0$ にならず、$M$ は自明である。
+\end{lem}
+\begin{proof}
+$M$ の Hermite 計量 $h$ を $e^{2f}h$（$f$ は実関数）に替えると、Chern 接続の曲率は $F$ から $F-2\partial\dbar f$ に変わる（基礎2 式 (11)）。$i\Lambda\partial\dbar f=-\frac12\Delta f$（$\Delta=\dd^*\dd$。Kähler 正規座標の中心で $i\Lambda\partial\dbar f=\frac12\sum_{j=1}^4\partial_j^2f$ と計算すればよい）なので
+\begin{equation}\label{D:eq:conf}
+i\Lambda F_{e^{2f}h}=i\Lambda F_h+\Delta f .
+\end{equation}
+$\lambda:=\mathrm{Vol}(X)^{-1}\int i\Lambda F_h=2\pi c_1(M)\cdot[\omega]/\mathrm{Vol}(X)$ とおくと、$\lambda-i\Lambda F_h$ は積分が $0$ なので $\Delta f=\lambda-i\Lambda F_h$ に滑らかな解 $f$ がある（基礎4 注意 6.3・系 6.4）。計量を取り替えて、$i\Lambda F_h=\lambda$（定数）としてよい。$s$ は正則なので、Chern 接続を $\nabla$ とすると補題~\ref{D:lem:bw} から $\|\nabla s\|^2=\lambda\|s\|^2$。よって $\lambda\ge0$。$\lambda=0$ なら $\nabla s=0$ で、$|s|$ は $0$ でない定数、$s$ は $M$ を自明化する。
+\end{proof}
+
+\begin{prop}[Kähler 曲面の SW 方程式の解]\label{D:prop:kahlersol}
+\tP\ $(X,\omega)$ を連結な閉 Kähler 曲面、$g$ をその計量とし、$(A,\varphi)$、$A=A_\can\otimes B^2$、$\varphi=(\alpha,\beta)$ を $\fs_E$ の $\eta=0$ での解とする。$c_1(L)=2E-K$ である。
+\begin{itemize}[leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+\item[(a)] $F_B^{0,2}=0$ で、$\dbar_B$ は $E$ に正則構造を定める。この構造で $\alpha$ は $E$ の正則切断、$\bar\beta$ は $K\otimes E^{-1}$ の正則切断で、$\alpha\equiv0$ または $\beta\equiv0$。
+\item[(b)] $c_1(L)\cdot[\omega]<0$ なら $\alpha\not\equiv0$、$\beta\equiv0$。$c_1(L)\cdot[\omega]>0$ なら $\alpha\equiv0$、$\beta\not\equiv0$。$c_1(L)\cdot[\omega]=0$ なら $\varphi\equiv0$。
+\item[(c)] $\cM(\fs_E,g,0)\ne\emptyset$ とする。$c_1(L)\cdot[\omega]<0$ なら、$E$ は $0$ でない正則切断をもつ正則直線束の構造をもち（$E$ は有効因子の類）、$E\cdot[\omega]\ge0$。$c_1(L)\cdot[\omega]>0$ なら、$K-E$ が同じ性質をもち、$(K-E)\cdot[\omega]\ge0$。
+\end{itemize}
+\end{prop}
+\begin{proof}
+(a) \eqref{D:eq:ksw} の第 1 式に $\dbar_B$ を施す。$N=0$ なので補題~\ref{D:lem:nij} から $\dbar_B\dbar_B\alpha=F_B^{0,2}\alpha=\frac14|\alpha|^2\beta$、よって
+\[
+\tfrac14|\alpha|^2\beta+\dbar_B\dbar_B^*\beta=0 .
+\]
+$\beta$ との $L^2$ 内積をとると $\frac14\int|\alpha|^2|\beta|^2\dvol+\|\dbar_B^*\beta\|^2=0$。二つの項は $0$ 以上なので、$\bar\alpha\beta\equiv0$、$\dbar_B^*\beta=0$、したがって $\dbar_B\alpha=0$、$F_B^{0,2}=\frac14\bar\alpha\beta=0$。$\dbar_B\dbar_B=F_B^{0,2}=0$ なので、基礎2 定理 5.15 により $\dbar_B$ は $E$ の正則構造を定め、$\alpha$ は正則切断である。
+
+$\beta$ について。命題~\ref{D:prop:symdirac} の証明の第 6 段により $\dbar_B^*\beta=(\dd_B^*\beta)^{0,1}=-(\star\dd_B\beta)^{0,1}$。Kähler なので $\dd_B\beta=\partial_B\beta\in\Om^{1,2}(E)$ で、$\star$ は $\Lambda^{1,2}$ を $\Lambda^{0,1}$ に同型に写すから、$\dbar_B^*\beta=0$ は $\partial_B\beta=0$ と同値である。複素共役をとると、$\bar\beta\in\Om^{2,0}(\bar E)$ は、$\bar E\cong E^{-1}$ の双対接続 $B^*$ について $\dbar_{B^*}\bar\beta=\overline{\partial_B\beta}=0$ をみたす。これは $\bar\beta$ が $K\otimes E^{-1}$ の正則切断であることにほかならない（$E^{-1}$ には $E$ の正則構造の双対を入れる）。
+
+$\alpha\not\equiv0$ とすると、一致の定理（基礎2 系 2.8）と $X$ の連結性から、$\alpha^{-1}(0)$ は内点をもたない。$\bar\alpha\beta=0$ なので $\beta$ は稠密な開集合の上で $0$、よって $\beta\equiv0$。
+
+(b) \eqref{D:eq:deg} により、$c_1(L)\cdot[\omega]<0$ なら $\int|\alpha|^2>\int|\beta|^2\ge0$ で $\alpha\not\equiv0$、(a) から $\beta\equiv0$。$>0$ の場合も同じ。$=0$ なら $\int|\alpha|^2=\int|\beta|^2$ で、一方が恒等的に $0$ なので両方 $0$。
+
+(c) (a)(b) と補題~\ref{D:lem:deg}（$M=E$、$K\otimes E^{-1}$）。
+\end{proof}
+
+\begin{cor}[解のない場合]\label{D:cor:kahlerempty}
+\tP\ $(X,\omega)$ を連結な閉 Kähler 曲面、$g$ をその計量とする。
+\begin{itemize}[leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+\item[(a)] $c_1(L)\cdot[\omega]>0$ かつ $(K-E)\cdot[\omega]<0$ なら $\cM(\fs_E,g,0)=\emptyset$。
+\item[(b)] $c_1(L)\cdot[\omega]<0$ かつ $E\cdot[\omega]<0$ なら $\cM(\fs_E,g,0)=\emptyset$。
+\item[(c)] とくに $K\cdot[\omega]<0$ なら $\cM(\fs_\can,g,0)=\emptyset$（$E$ は自明、$c_1(L)=-K$）。可約解もない。
+\end{itemize}
+これらの場合、$b_+=1$ なら $(g,\eta=0)$ の属する部屋の不変量は $0$ である。
+\end{cor}
+\begin{proof}
+(a)(b) は命題~\ref{D:prop:kahlersol}(c) の対偶である。(c) は (a) で $E=\underline\C$ とした場合で、$c_1(L)\cdot[\omega]=-K\cdot[\omega]>0$、$(K-E)\cdot[\omega]=K\cdot[\omega]<0$。どの場合も $c_1(L)\cdot[\omega]\ne0$ なので可約解はなく（命題~\ref{D:prop:kahlersol}(b)）、$(g,0)$ は壁の上にない。不変量については補題~\ref{D:lem:count}。
+\end{proof}
+
+(c) は §\ref{C:sec7} の Thom 予想の証明で、$\CP^2$ の爆発に使う。
+
+\begin{ex}[$\CP^2$]\label{D:ex:cp2}
+$\CP^2$ では $K=-3H$（基礎2 命題 5.8）で、$E=kH$ について $c_1(L)=(2k+3)H$、$d(\fs_E)=k^2+3k=k(k+3)$。$c_1(L)\cdot[\omega]\ne0$ なので可約解はない。$k\ge-1$ なら $c_1(L)\cdot[\omega]>0$、$(K-E)\cdot[\omega]=(-3-k)H\cdot[\omega]<0$、$k\le-2$ なら $c_1(L)\cdot[\omega]<0$、$E\cdot[\omega]<0$ なので、系~\ref{D:cor:kahlerempty} によりすべての $k$ で $\cM(\fs_E,g,0)=\emptyset$。Fubini--Study 計量のスカラー曲率が正であること（系~\ref{B:cor:psc}）と合っている。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{渦の方程式と有効因子}\label{D:ss:vortex}
+%--------------------------------------------------
+命題~\ref{D:prop:kahlersol} は、解があれば正則切断があることを述べている。逆に、正則切断から解を作れるだろうか。$c_1(L)\cdot[\omega]<0$ とし、$\beta=0$ とおくと、\eqref{D:eq:ksw} は「$\dbar_B\dbar_B=0$、$\dbar_B\alpha=0$」と一つのスカラー方程式になる。$iF_{A_\can}$ は Ricci 形式 $\rho$ で（基礎2 命題 7.16）、$\rho(e_1,Je_1)=\Ric(Je_1,Je_1)$ などから $\Lambda\rho=\frac12\scal$なので（$\scal$ はスカラー曲率。この小節では $s$ を切断の記号に使う）、\eqref{D:eq:ksw} の第 2 式は
+\begin{equation}\label{D:eq:vortex}
+i\Lambda F_B=-\tfrac14\bigl({\scal}+|\alpha|^2\bigr)
+\end{equation}
+と書ける。これを\emph{渦の方程式}という。
+
+有効因子は、正則直線束とその $0$ でない正則切断の組の同型類と同じものである（基礎2 定義 5.22）。そこで、$\Div^+(E)$ を、滑らかな束として $E$ と同型な正則直線束 $M$ とその正則切断 $s\not\equiv0$ の組 $(M,s)$ の同型類の集合とする。$(M,s)$ に零点の因子を対応させて、$\Div^+(E)$ を類 $E$ の有効因子の集合とみる。
+
+\begin{thm}[有効因子としてのモジュライ空間]\label{D:thm:vortex}
+$(X,\omega)$ を連結な閉 Kähler 曲面とし、$c_1(L)\cdot[\omega]=(2E-K)\cdot[\omega]<0$ とする。解 $[A_\can\otimes B^2,(\alpha,0)]$ に、$\dbar_B$ の定める正則直線束と $\alpha$ の組を対応させる写像
+\[
+\cM(\fs_E,g,0)\longrightarrow\Div^+(E)
+\]
+は全単射である（単射であること\tP、全射であること\tC：Kazdan--Warner 1974、Bradlow 1990）。とくに $b_1(X)=0$ なら、類 $E$ をもつ正則直線束 $M$ は（あれば）同型を除いてただ一つで、$\cM(\fs_E,g,0)\cong\bbP(H^0(X,M))$（ここでは集合としての全単射。位相も含めて同相である\tC）。$c_1(L)\cdot[\omega]>0$ のときは、電荷共役により $\cM(\fs_E,g,0)\cong\Div^+(K-E)$ である。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：写像は定義される。}ゲージ変換 $u\in\cG$ は $\dbar_{u\cdot B}=u^{-1}\circ\dbar_B\circ u$、$\alpha\mapsto u^{-1}\alpha$ と作用するので、組の同型類を変えない。
+
+\emph{第 2 段：単射。}二つの解 $(B,\alpha)$、$(B',\alpha')$ が同型な組を与えるとする。すなわち、滑らかな ${\kappa:X\to\C^*}$ で $\dbar_{B'}\circ\kappa=\kappa\circ\dbar_B$、$\alpha'=\kappa\alpha$ となるものがある。$(B,\alpha)$ をゲージ変換 $u=(\kappa/|\kappa|)^{-1}$ で動かして、$\kappa=e^f$（$f$ は実関数）としてよい。すると $\dbar_{B'}=e^f\circ\dbar_B\circ e^{-f}=\dbar_B-\dbar f$ で、$B'$ はユニタリなので $B'=B+\partial f-\dbar f$、$F_{B'}=F_B+\dd(\partial f-\dbar f)=F_B-2\partial\dbar f$。\eqref{D:eq:conf} と同じく $i\Lambda F_{B'}=i\Lambda F_B+\Delta f$。二つの解の \eqref{D:eq:vortex} の差をとると
+\[
+\Delta f+\tfrac14|\alpha|^2\bigl(e^{2f}-1\bigr)=0 .
+\]
+$f$ を掛けて積分すると $\|\dd f\|^2+\frac14\int|\alpha|^2(e^{2f}-1)f\dvol=0$。$(e^{2f}-1)f\ge0$（等号は $f=0$）なので $f$ は定数で、$\alpha\not\equiv0$ から $f=0$。よって $(B',\alpha')=(B,\alpha)$。
+
+\emph{第 3 段：全射。}組 $(M,s)$ をとり、$M$ の Hermite 計量 $h_0$ を一つ選んで $E$ と等長に同一視する。計量 $e^{2f}h_0$ の Chern 接続と切断 $s$ が \eqref{D:eq:vortex} をみたすことは、\eqref{D:eq:conf} により
+\begin{equation}\label{D:eq:kw}
+\Delta f+Pe^{2f}=w,\qquad P:=\tfrac14|s|_{h_0}^2\ge0,\quad w:=-i\Lambda F_{h_0}-\tfrac14\scal
+\end{equation}
+と同値である。$\frac12\int\scal\dvol=\int\Lambda\rho\dvol=\int i\Lambda F_{A_\can}\dvol=-2\pi K\cdot[\omega]$ なので
+\[
+\int_Xw\dvol=-2\pi E\cdot[\omega]+\pi K\cdot[\omega]=-\pi\,c_1(L)\cdot[\omega]>0 .
+\]
+$P\ge0$、$P\not\equiv0$、$\int w>0$ のとき \eqref{D:eq:kw} は滑らかな解をただ一つもつ（\tC：Kazdan--Warner 1974）。$e^{f}$ による $(M,e^{2f}h_0)\cong(E,h)$ で移せば、$(M,s)$ に写る解が得られる。
+
+\emph{第 4 段：$b_1=0$ の場合。}$X$ は Kähler なので $\dim H^1(X,\cO)=\frac12b_1=0$。二つの正則直線束 $M$、$M'$ がともに滑らかな束として $E$ に同型なら、$\dbar$ 作用素の差は $\dbar_{M'}-\dbar_M=\theta\in\Om^{0,1}$、$\dbar\theta=0$ で、$\theta=-\dbar v$ と書ける。このとき $e^{v}$ は $M\to M'$ の正則な同型である（$\dbar_{M'}(e^vs)=e^v(\dbar_Ms+\dbar v\,s+\theta s)$）。組 $(M,s)$ と $(M,s')$ は、$s'=\lambda s$（$\lambda\in\C^*$）のとき、かつそのときに限り同型である（$M$ の正則な自己同型は定数倍。基礎2 定理 3.13）。
+
+\emph{第 5 段：$c_1(L)\cdot[\omega]>0$ の場合。}電荷共役（命題~\ref{A:prop:conj}）は $\cM(\fs_E,g,0)\cong\cM(\fs_{K-E},g,0)$ を与え、$c_1(\overline{\fs_E})=-c_1(L)$ なので上の場合に帰着する。
+\end{proof}
+
+\begin{rem}[方程式 \eqref{D:eq:kw} の解の存在について]\label{D:rem:kw}
+存在の証明の方針は次のとおり。$\Delta v=w-\bar w$（$\bar w>0$ は $w$ の平均）を解いて $f=v+f_1$ とおくと、$\Delta f_1+Qe^{2f_1}=\bar w$、$Q:=Pe^{2v}\ge0$。十分小さい（負で絶対値の大きい）定数 $f_-$ は $\Delta f_-+Qe^{2f_-}\le\bar w$ をみたす。また $\Delta q=\bar Q-Q$ の解 $q$ と $t:=\bar w/\bar Q$、大きい定数 $C$ について、$f_+:=tq+C$ は $\Delta f_++Qe^{2f_+}=\bar w+Q(e^{2f_+}-t)\ge\bar w$ をみたす。このような下の解と上の解の間には真の解がある（単調反復法\tC）。
+\end{rem}
+
+\begin{rem}[$\eta=0$ は一般の摂動ではない]\label{D:rem:excess}
+$\cM(\fs_E,g,0)$ の次元は期待次元 $d(\fs_E)$ より大きいことがある。$b_1=0$、$p_g:=h^{2,0}$、$h^q:=\dim H^q(X,M)$ とすると、$\cM\cong\CP^{h^0-1}$ で、Riemann--Roch の定理（指数定理1 式 (15)）から
+\begin{equation}\label{D:eq:excess}
+\dim_\R\cM(\fs_E,g,0)-d(\fs_E)=2\bigl(p_g+h^1-h^2\bigr)
+\end{equation}
+となる（問~\ref{pr:D_excess}）。右辺が正のとき、解は非退化でなく、不変量を計算するには摂動するか、余核の束（障害束）の Euler 類を使う（\tC：Witten 1994、Friedman--Morgan 1997）。一方 $\fs_\can$ では $\cM=\{D=0\}$ は 1 点で、\eqref{D:eq:excess} は $0$（$M=\cO$、$h^1=0$、$h^2=p_g$）である。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{12\baselineskip}
+\subsection{極小一般型曲面、\texorpdfstring{$K3$}{K3} 曲面、楕円曲面}\label{D:ss:gentype}
+%--------------------------------------------------
+コンパクト複素曲面 $X$ の標準束 $K$ が \emph{nef} であるとは、$X$ のすべての既約な複素曲線 $C$ について $K\cdot C\ge0$ であること。$K$ が nef で $K\cdot K>0$ である曲面を\emph{極小一般型曲面}という。極小一般型曲面は射影的である（\tC：Barth--Hulek--Peters--Van de Ven\tQ）。
+
+\begin{thm}[極小一般型曲面の基本類]\label{D:thm:gentype}
+\tP\ $X$ を連結な極小一般型曲面で $b_+\ge2$（$p_g\ge1$ と同値）とする。$\SW_X(\fs)\ne0$ となる spin$^c$ 構造は $\fs_\can$ と $\fs_K=\overline{\fs_\can}$ だけで、どちらでも $\SW_X=\pm1$。したがって $X$ の基本類は $K_X$ と $-K_X$ だけである。
+\end{thm}
+\begin{proof}
+三種の神器2 系 5.10 により $b_+=2p_g+1$ なので、$b_+\ge2$ は $p_g\ge1$ と同値である。$\SW_X(\fs_\can)$、$\SW_X(\fs_K)$ が $\pm1$ であることは定理~\ref{D:thm:taubes}(a)。$\SW_X(\fs_E)\ne0$ とし、$E$ が自明か $E\cong K$ であることを示す。
+
+\emph{第 1 段：$K$ に近い Kähler 類。}$H$ を豊富な（正の）直線束とする。$K$ は nef なので、有理数 $\varepsilon>0$ について $K+\varepsilon H$ の正の整数倍は豊富である（\tC：Kleiman）。よって $c_1(K)+\varepsilon c_1(H)$ は Kähler 形式 $\omega_\varepsilon$ の類になる。$\omega_\varepsilon$ の定める向きと標準 spin$^c$ 構造は、$X$ の複素構造だけで決まる（$\Lambda^{0,\bullet}$ とその標準束。計量を替えても連続に変形できるので、同型類は変わらない）。
+
+\emph{第 2 段：$E$ の次数。}$\SW_X(\fs_{K-E})=\pm\SW_X(\fs_E)\ne0$ なので、必要なら $E$ を $K-E$ に替えて $K\cdot E\le\frac12K\cdot K$ としてよい。定理~\ref{D:thm:taubes}(b) を $\omega_\varepsilon$ に使うと $E\cdot(K+\varepsilon H)\ge0$。$\varepsilon\to0$ として
+\begin{equation}\label{D:eq:ke}
+0\le K\cdot E\le\tfrac12K\cdot K .
+\end{equation}
+
+\emph{第 3 段：$E\cdot E$ の下からの評価。}$\SW_X(\fs_E)\ne0$ なので $d(\fs_E)\ge0$、補題~\ref{D:lem:conjE}(c) から $E\cdot E\ge K\cdot E$。
+
+\emph{第 4 段：$E$ は $(1,1)$ 類。}$\omega_1$ の Kähler 計量と $\eta=0$ について解がある（定理~\ref{C:thm:inv}）。既約でも可約でも、命題~\ref{D:prop:kahlersol}(a) により $F_B^{0,2}=0$。$F_B^{2,0}=-\overline{F_B^{0,2}}=0$ なので $c_1(E)=[\frac i{2\pi}F_B]$ は $H^{1,1}_{\R}:=H^{1,1}(X)\cap H^2(X;\R)$ に入る。$c_1(K)$ もそうである。
+
+\emph{第 5 段：Hodge 指数定理。}三種の神器2 系 5.10 により、$H^{1,1}_{\R}$ の上の交叉形式の符号は $(1,h^{1,1}-1)$ である。$K\cdot K>0$ なので、$c_1(K)$ の直交補空間の上で交叉形式は負定値である。$E=tK+E_1$（$t=\frac{K\cdot E}{K\cdot K}$、$K\cdot E_1=0$）と分けると $E\cdot E=t^2K\cdot K+E_1\cdot E_1\le\frac{(K\cdot E)^2}{K\cdot K}$、等号は $E_1=0$ のときに限る。第 3 段と合わせて
+\[
+K\cdot E\ \le\ E\cdot E\ \le\ \frac{(K\cdot E)^2}{K\cdot K}.
+\]
+$K\cdot E>0$ とすると $K\cdot E\ge K\cdot K$ となり、\eqref{D:eq:ke} と $K\cdot K>0$ に反する。よって $K\cdot E=0$、したがって $0\le E\cdot E\le0$、等号条件から実係数で $c_1(E)=tK=0$。
+
+\emph{第 6 段：$E$ は自明。}$E\cdot[\omega_1]=0$ なので、定理~\ref{D:thm:taubes}(b) の等号の場合により $E$ は（捩れも含めて）自明である。最初に $E$ を $K-E$ に替えていた場合は $E\cong K$。
+\end{proof}
+
+\begin{cor}[標準類の微分同相不変性]\label{D:cor:diffeo}
+\tP\ $X$、$X'$ を $b_+\ge2$ の連結な極小一般型曲面とし、${f:X\to X'}$ を向きを保つ微分同相とする。このとき $f^*c_1(K_{X'})=\pm c_1(K_X)$。
+\end{cor}
+\begin{proof}
+定理~\ref{C:thm:inv} により $\SW_X(f^*\fs)=\pm\SW_{X'}(\fs)$ なので、$f^*$ は基本類の集合を基本類の集合に写す：$f^*\{\pm c_1(K_{X'})\}=\{\pm c_1(K_X)\}$。
+\end{proof}
+
+$K\cdot K=2\chi+3\sigma$ は位相不変量だが、類 $c_1(K)$ そのもの（たとえば、それを割り切る最大の整数）は同相写像では保たれない。このことから、同相だが微分同相でない曲面の組が見つかる（§\ref{C:sec7}）。
+
+\begin{cor}[$K3$ 曲面と複素トーラス]\label{D:cor:k3}
+\tP\ $X$ を $K3$ 曲面、または複素 2 次元のトーラスとする。$\SW_X(\fs)\ne0$ となる spin$^c$ 構造は $\fs_\can$（$c_1=0$）だけで、$\SW_X(\fs_\can)=\pm1$。とくに $K3$ の基本類は $0$ だけである。
+\end{cor}
+\begin{proof}
+どちらも Kähler で（$K3$ 曲面では\tC：Siu。$\CP^3$ の滑らかな 4 次曲面なら明らか）、$K$ は自明、$b_+=3$（指数定理1 例 4.7、三種の神器2 例 5.11(3)）。系~\ref{D:cor:symp}(b) と定理~\ref{D:thm:taubes}(a)。
+\end{proof}
+
+\begin{thm}[楕円曲面 $E(n)$]\label{D:thm:en}
+\tC\ $E(n)$（$n\ge1$）を、切断をもつ相対極小で単連結な楕円曲面で $\chi=12n$ であるものとし（$E(2)$ は $K3$）、$f\in H^2(E(n);\Z)$ をファイバーの Poincaré 双対とする。$K=(n-2)f$、$b_+=2n-1$、$\sigma=-8n$ である。$n\ge2$ のとき、不変量の生成関数は、符号の規約を除いて
+\[
+\sum_{\fs}\SW_{E(n)}(\fs)\,e^{c_1(\fs)}=(t-t^{-1})^{n-2},\qquad t:=e^f .
+\]
+すなわち基本類は $(n-2-2k)f$（$0\le k\le n-2$）で、そこでの値は $\pm\binom{n-2}k$ である。
+\end{thm}
+\src{Witten（1994）、Friedman--Morgan（1997）、Fintushel--Stern。教科書では Nicolaescu 第 3 章\tQ。}
+
+$E=kf$（$0\le k\le n-2$）とすると $c_1(L)=(2k-n+2)f$ で、$d(\fs_E)=0$。$c_1(L)\cdot[\omega]<0$ なら、定理~\ref{D:thm:vortex} により $\cM(\fs_E,g,0)$ は $k$ 本のファイバーの和の全体 $\CP^k$ である。期待次元は $0$ なので、値 $\binom{n-2}k$ は $\CP^k$ の上の障害束の Euler 数として現れる（問~\ref{pr:D_excess}）。$n=2$ の場合 $\SW_{K3}=1$（$c_1=0$ のみ）は系~\ref{D:cor:k3} と一致する。両端 $k=0,n-2$ の値 $\pm1$ は定理~\ref{D:thm:taubes}(a) と一致する。$E(n)$ では $K\cdot K=0$ で、$n\ge4$ なら $\pm K$ 以外の基本類もある。定理~\ref{D:thm:gentype} の仮定 $K\cdot K>0$ は外せない。Fintushel と Stern の結び目手術は、$E(n)$ のファイバーの近傍を結び目の補空間を使って入れ替え、この生成関数に結び目の Alexander 多項式を掛けたものを不変量にもつ多様体を作る。これにより $K3$ と同相で互いに微分同相でない多様体が無限個得られる（\tC：Fintushel--Stern 1998）。
+
+%--------------------------------------------------
+\Needspace*{14\baselineskip}
+\begin{keybox}{§\ref*{D:sec6} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 概 Kähler 構造では $\dd\omega=\dd^*\omega=0$ なので、標準スピノル $u_0=1$ は $D_{A_0}u_0=0$ をみたし、$D_A=\sqrt2(\dbar_B+\dbar_B^*)$ となる。
+\item 摂動 $i\eta_r=F_{A_0}^+-\frac{ir}4\omega$ を入れると、基本恒等式の右辺は $2\pi E\cdot[\omega]$ と、$r$ を大きくすれば吸収できる Nijenhuis テンソルの項だけになる。
+\item $E$ が自明なら解は $[A_0,\sqrt r\,u_0]$ だけで、非退化である。よって $b_+\ge2$ なら $\SW_X(\fs_\can)=\pm1$。$\SW_X(\fs_E)\ne0$ なら $0\le E\cdot[\omega]\le K\cdot[\omega]$。
+\item Kähler 曲面で $\eta=0$ のとき、解は $E$ の正則切断（$c_1(L)\cdot[\omega]<0$）か $K-E$ の正則切断（$>0$）に対応する。符号の合わない場合は解がない。とくに $K\cdot[\omega]<0$ なら $\cM(\fs_\can,g,0)=\emptyset$。
+\item $b_+\ge2$ の極小一般型曲面の基本類は $\pm K$ だけ、$K3$ の基本類は $0$ だけ。標準類は符号を除いて微分同相不変量である。
+\end{enumerate}
+\end{keybox}
+
+\Needspace*{10\baselineskip}
+\paragraph{つまずきやすい点。}\leavevmode\par
+\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=2pt,before=\raggedright]
+\item \emph{$c_1(L)$ と $E$ を混同しない。}$c_1(L)=2E-K$ である。$E=0$ が $c_1(L)=-K$、$E=K$ が $c_1(L)=K$ に当たる。基本類は $c_1(L)$ の方をいう。
+\item \emph{曲率の因子。}$F_A=F_{A_0}+2F_B$ なので、$F_A^{0,2}=\frac12\bar\alpha\beta$ から $F_B^{0,2}=\frac14\bar\alpha\beta$ になる。$\varphi=\sqrt r(\alpha,\beta)$ と縮尺を変えると $\frac r4$ が出る。
+\item \emph{$\dbar_B\dbar_B$ は曲率だけではない。}$J$ が可積分でないと $-N(\partial_B\alpha)$ が加わる。Taubes の証明で $r$ を大きくとるのは、この項を吸収するためである。Kähler なら $N=0$ なので、$r>0$ なら何でもよい。
+\item \emph{$\omega$ の向き。}シンプレクティック多様体の向きは $\omega\wedge\omega>0$ と決まっている。$\CPb$ はシンプレクティックでない（$b_+=0$）が、$\CP^2$ はシンプレクティックである。
+\item \emph{$b_+=1$ での $\SW_X(\fs_\can)$。}$r$ が大きい $\eta_r$ の部屋では $\pm1$ だが、$\eta=0$ の部屋では $0$ のことがある（$\CP^2$）。定理~\ref{D:thm:taubes} の仮定 $b_+\ge2$ は、この区別をなくすためにある。
+\item \emph{Kähler 計量で $\eta=0$ の場合の解の空間は、期待次元をもつとは限らない。}空であることは不変量が $0$ であることを導くが、空でないときに点の個数や Euler 数をそのまま不変量としてはいけない（注意~\ref{D:rem:excess}）。
+\end{enumerate}
+
+%--------------------------------------------------
+\Needspace*{8\baselineskip}
+\subsection*{§\ref*{D:sec6} の問題}
+%--------------------------------------------------
+\begin{probl}{★基本}{D_product}
+$X=\Sigma_g\times\Sigma_h$（$g,h\ge1$ は種数）に積の複素構造と積の Kähler 計量を入れる。$a:=\PD[\mathrm{pt}\times\Sigma_h]$、$b:=\PD[\Sigma_g\times\mathrm{pt}]$ とおくと $a\cdot a=b\cdot b=0$、$a\cdot b=1$ である。
+\par(a) $K=(2g-2)a+(2h-2)b$ を示し、$K\cdot K=2\chi(X)+3\sigma(X)$ を確かめよ。
+\par(b) $E=ma+nb$（$m,n\in\Z$）について、$c_1(L)$ と $d(\fs_E)$ を求め、$E$ を $K-E$ に替えても $d$ が変わらないことを確かめよ。
+\par(c) $g=h=1$ のとき、$\SW_X(\fs_E)\ne0$ となる $E$ をすべて求めよ。
+\par(d) $g,h\ge2$ のとき、$X$ の基本類をすべて求めよ。$X$ がスカラー曲率が正の計量をもたないことを示せ。
+\hint{(d) $K$ は Kähler 類の正の倍数になるように計量を選べる}
+\end{probl}
+
+\begin{probl}{★標準}{D_chamber}
+$(X,\omega)$ を $b_+=1$ の連結な閉シンプレクティック 4 次元多様体とし、概 Kähler 構造 $(g,J)$ と \eqref{D:eq:pert} の $\eta_r$ をとる。$\cK^+$ は $[\omega]\in\cK^+$ となるように選ぶ。$w_\fs$、$\SW_X^\pm$ は §\ref{C:ss:chamber} のもの。
+% REF C:ss:chamber：C の小節（表にないラベル）
+\par(a) $[\omega_g]=[\omega]/\sqrt{2\mathrm{Vol}(X)}$ と $w_{\fs_E}(g,\eta_r)=\frac1{\sqrt{2\mathrm{Vol}(X)}}\bigl(4\pi E\cdot[\omega]-\frac r2\mathrm{Vol}(X)\bigr)$ を示せ。
+\par(b) $\SW_X^-(\fs_\can)=\pm1$ を示せ。
+\par(c) $X$ は Kähler 曲面で $K\cdot[\omega]<0$、$b_1=0$ とする。$\SW_X^+(\fs_\can)=0$ を示し、壁越え公式（定理~\ref{C:thm:wall}）と合っていることを確かめよ。
+\par(d) $X$ は Kähler 曲面で $K\cdot[\omega]>0$ とする。$(g,0)$ はどちらの部屋にあるか。$\cM(\fs_\can,g,0)$ を定理~\ref{D:thm:vortex} から求め、(b) と比べよ。
+\end{probl}
+
+\begin{probl}{標準}{D_quintic}
+$X\subset\CP^3$ を滑らかな 5 次曲面とし、$H$ を超平面の類の $X$ への制限とする。
+\par(a) $K_X=H$、$K\cdot K=5$、$\chi(X)=55$、$\sigma(X)=-35$、$b_+=9$、$b_-=44$ を示せ。
+\par(b) $X$ が単連結であること（三種の神器2 注意 6.22\tC）と Freedman の分類（\tC）を使って、$X$ は $Y:=9\CP^2\#44\CPb$ と同相であることを示せ。
+\par(c) $X$ と $Y$ は微分同相でないことを示せ（向きを保つとは限らない微分同相についても考えよ）。
+\par(d) $b_+\ge2$ の単連結な極小一般型曲面 $X'$ について、$c_1(K_{X'})$ を割り切る最大の整数 $m(X')$ は、向きを保つ微分同相で不変であることを示せ。滑らかな $\delta$ 次曲面（$\delta\ge5$）では $\delta-4$ が $m$ を割り切ることも示せ。
+\end{probl}
+
+\begin{probl}{発展}{D_excess}
+$(X,\omega)$ を $b_1=0$ の連結な閉 Kähler 曲面とし、$c_1(L)\cdot[\omega]=(2E-K)\cdot[\omega]<0$ とする。$M$ を $E$ と滑らかに同型な正則直線束、$h^q:=\dim H^q(X,M)$、$h^0\ge1$ とする。
+\par(a) \eqref{D:eq:excess} を示せ。
+\par(b) $X=E(n)$、$M=\cO(kF)$（$F$ はファイバー、$0\le k$、$2k<n-2$）では $h^0=k+1$、$h^2=n-1-k$、$p_g=n-1$ である（認めてよい）。$h^1$ と \eqref{D:eq:excess} の値を求めよ。
+\par(c) 解 $(B,(\alpha,0))$ での線形化方程式を $(b,x,y)$（$B+tb$、$\alpha+tx$、$\beta=ty$）について書き、$y=0$ を示せ。
+\par(d) $H^1\cong H^0(X,M)/\C\alpha$ を示せ。したがって $\dim_\R H^1=\dim_\R\cM(\fs_E,g,0)$ で、$\dim_\R H^2$ は \eqref{D:eq:excess} の値に等しい。
+\hint{(d) $b^{0,1}=-\dbar v$ と書き、ゲージ変換で $v$ を実関数にする}
+\end{probl}
