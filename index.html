@@ -1,14 +1,34 @@
 ---
 layout: default
 ---
-{% assign status_order = "proved,partial,conjecture,wip,open,textbook,retracted" | split: "," %}
+{%- comment -%}
+トップページ。上から「新しい記事」「シリーズへのリンク」「絞り込み」「記事一覧（シリーズ別）」。
+シリーズの並び：研究（_config.yml の series_info のうち「教材」で始まらないもの）→ 教材（_data/course.yml の順）→ その他 → 旧版。
+新しい巻は記事の front matter の series / series_order と course.yml だけで正しい場所に入る。
+{%- endcomment -%}
+{%- assign old_series = "教材（旧版）" -%}
+{%- assign known = "|" | append: old_series | append: "|" -%}
+{%- for s in site.series_info -%}{%- unless s[0] contains "教材" -%}{%- assign known = known | append: s[0] | append: "|" -%}{%- endunless -%}{%- endfor -%}
+{%- for c in site.data.course -%}{%- assign known = known | append: c.series | append: "|" -%}{%- endfor -%}
 <section class="intro">
   <p>{{ site.description | escape }}</p>
-  <p>学び直し用の教科書と問題集は<a href="{{ '/course/' | relative_url }}">「教材」ページ</a>に、シリーズごとにまとめています。</p>
 </section>
 
-<section class="post-list">
-  <h2>記事一覧</h2>
+<section class="recent">
+  <h2>新しい記事</h2>
+  <ul>
+    {% for p in site.posts limit: 5 %}
+    <li><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y-%m-%d' }}</time><a href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="post-list" id="posts">
+  <h2>シリーズから探す</h2>
+  <nav class="series-jump" id="series-jump" aria-label="シリーズ">
+    <div><span>研究</span>{% for s in site.series_info %}{% unless s[0] contains "教材" %}<a href="#research-{{ forloop.index }}">{{ s[1].name | default: s[0] | escape }}</a>{% endunless %}{% endfor %}</div>
+    <div><span>教材</span>{% for c in site.data.course %}{% assign ps = site.posts | where: "series", c.series %}{% if ps.size > 0 %}<a href="#{{ c.key }}">{{ c.name | escape }}</a>{% endif %}{% endfor %}<a class="more" href="{{ '/course/' | relative_url }}">読む順番と今後の予定</a></div>
+  </nav>
 
   <div class="toolbar" id="toolbar" hidden>
     <label>表示
@@ -33,7 +53,7 @@ layout: default
       <details id="tag-details">
         <summary>タグで絞り込む<span class="tag-current" id="tag-current"></span></summary>
         <div class="tag-list">
-          {% for t in site.tags %}<button type="button" class="tag tag-btn" data-tag="{{ t[0] }}">{{ t[0] }} <small>{{ t[1].size }}</small></button>{% endfor %}
+          {% for t in site.tags %}<button type="button" class="tag tag-btn" data-tag="{{ t[0] | escape }}" data-n="{{ t[1].size }}">{{ t[0] | escape }} <small>{{ t[1].size }}</small></button>{% endfor %}
         </div>
       </details>
       <button type="button" class="tag-clear" id="tag-clear" hidden>× タグを解除</button>
@@ -41,59 +61,68 @@ layout: default
     <p class="count" id="count" aria-live="polite"></p>
   </div>
 
-  {% if site.posts.size == 0 %}
-    <p>まだ記事はありません。</p>
-  {% endif %}
+  <div id="groups">
+    {% for s in site.series_info %}{% unless s[0] contains "教材" %}
+    {% assign ps = site.posts | where: "series", s[0] | sort: "series_order" %}
+    {% if ps.size > 0 %}
+    <section class="series-group" id="research-{{ forloop.index }}">
+      <h3><span class="kind">研究</span>{{ s[1].name | default: s[0] | escape }}</h3>
+      <p class="series-summary">{{ s[1].summary | escape }}</p>
+      <ul>{% for p in ps %}{% include post-row.html post=p %}{% endfor %}</ul>
+    </section>
+    {% endif %}
+    {% endunless %}{% endfor %}
 
-  <ul id="posts">
-    {% for post in site.posts %}
-    {% assign st = post.status | default: "wip" %}
-    <li class="post-item"
-        data-date="{{ post.date | date: '%Y-%m-%d' }}"
-        data-title="{{ post.short_title | default: post.title | escape }}"
-        data-status="{{ st }}"
-        data-status-rank="{% for s in status_order %}{% if s == st %}{{ forloop.index0 }}{% endif %}{% endfor %}"
-        data-series="{{ post.series | escape }}"
-        data-order="{{ post.series_order | default: 0 }}"
-        data-tags="{{ post.tags | join: '|' | escape }}"
-        data-text="{{ post.title | append: ' ' | append: post.short_title | append: ' ' | append: post.abstract | strip_html | strip_newlines | escape }}">
-      <div class="meta">
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y-%m-%d' }}</time>
-        {% if post.updated %}<span>更新 {{ post.updated | date: '%Y-%m-%d' }}</span>{% endif %}
-        {% if post.series_label %}<span class="series-label">{{ post.series_label | escape }}</span>{% endif %}
-        {% if post.status %}<span class="status status-{{ post.status }}">{{ site.status_labels[post.status] | default: post.status }}</span>{% endif %}
-        {% if post.pdf %}<a class="pdf-badge" href="{{ post.pdf | relative_url }}">PDF</a>{% endif %}
-      </div>
-      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.short_title | default: post.title | escape }}</a>
-      {% if post.short_title %}<div class="full-title">{{ post.title | escape }}</div>{% endif %}
-      {% if post.abstract %}<div class="summary">{{ post.abstract | markdownify }}</div>{% endif %}
-      {% if post.tags.size > 0 %}<p class="tags">{% for t in post.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>{% endif %}
-    </li>
+    {% for c in site.data.course %}
+    {% assign ps = site.posts | where: "series", c.series | sort: "series_order" %}
+    {% if ps.size > 0 %}
+    <section class="series-group" id="{{ c.key }}">
+      <h3><span class="kind">教材</span>{{ c.name | escape }}</h3>
+      <p class="series-summary">{{ site.series_info[c.series].summary | default: c.summary | escape }}</p>
+      <ul>{% for p in ps %}{% include post-row.html post=p %}{% endfor %}</ul>
+    </section>
+    {% endif %}
     {% endfor %}
-  </ul>
 
-  <div hidden id="series-info">
-    {% for s in site.series_info %}<div data-series="{{ s[0] | escape }}">{{ s[1].summary | escape }}</div>{% endfor %}
+    <details class="series-group folded" id="others">
+      <summary>その他の記事</summary>
+      <ul>{% for p in site.posts %}{% assign key = "|" | append: p.series | append: "|" %}{% unless p.series and known contains key %}{% include post-row.html post=p %}{% endunless %}{% endfor %}</ul>
+    </details>
+
+    {% assign ps = site.posts | where: "series", old_series | sort: "series_order" %}
+    {% if ps.size > 0 %}
+    <details class="series-group folded" id="old">
+      <summary>{{ old_series | escape }}</summary>
+      <p class="series-summary">{{ site.series_info[old_series].summary | escape }}</p>
+      <ul>{% for p in ps %}{% include post-row.html post=p %}{% endfor %}</ul>
+    </details>
+    {% endif %}
   </div>
+  <ul id="flat" hidden></ul>
 </section>
 
 <script>
 (function () {
-  var list = document.getElementById('posts');
-  if (!list) return;
-  var items = Array.prototype.slice.call(list.querySelectorAll('.post-item'));
+  var root = document.getElementById('groups');
+  if (!root) return;
+  function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function ds(el, k) { return el.getAttribute('data-' + k) || ''; }
+  var flat = document.getElementById('flat'), jump = document.getElementById('series-jump');
+  var items = all('.post-item', root);
+  var groups = all('.series-group', root).map(function (g) {
+    return { el: g, ul: g.querySelector('ul'), items: all('.post-item', g), auto: false };
+  });
   var toolbar = document.getElementById('toolbar');
   var sortSel = document.getElementById('sort'), statusSel = document.getElementById('status-filter');
   var q = document.getElementById('q'), countEl = document.getElementById('count');
-  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var tagList = document.querySelector('.tag-list'), tagBtns = all('.tag-btn');
   var activeTag = '';
   var tagDetails = document.getElementById('tag-details');
   var tagCurrent = document.getElementById('tag-current'), tagClear = document.getElementById('tag-clear');
-  var infos = {};
-  Array.prototype.forEach.call(document.querySelectorAll('#series-info > div'), function (d) { infos[d.getAttribute('data-series')] = d.textContent; });
   toolbar.hidden = false;
+  tagBtns.sort(function (a, b) { return +ds(b, 'n') - +ds(a, 'n'); });   // 記事の多いタグから並べる
+  tagBtns.forEach(function (b) { tagList.appendChild(b); });
 
-  function ds(el, k) { return el.getAttribute('data-' + k) || ''; }
   var cmp = {
     'date-desc': function (a, b) { return ds(b, 'date').localeCompare(ds(a, 'date')); },
     'date-asc': function (a, b) { return ds(a, 'date').localeCompare(ds(b, 'date')); },
@@ -110,34 +139,23 @@ layout: default
   }
 
   function render() {
-    Array.prototype.forEach.call(list.querySelectorAll('.series-head'), function (h) { h.remove(); });
-    var shown = items.filter(matches);
-    items.forEach(function (el) { el.hidden = shown.indexOf(el) < 0; });
-    var order;
-    if (sortSel.value === 'series') {
-      var groups = {}, names = [];
-      shown.forEach(function (el) { var k = ds(el, 'series'); if (!groups[k]) { groups[k] = []; names.push(k); } groups[k].push(el); });
-      names.sort(function (a, b) {   // シリーズ（名前あり）を先、その他を後。各グループは最新日付の新しい順
-        if (!a !== !b) return a ? -1 : 1;
-        return cmp['date-desc'](groups[a][0], groups[b][0]) || a.localeCompare(b, 'ja');
-      });
-      order = [];
-      names.forEach(function (k) {
-        var g = groups[k];
-        g.sort(k ? function (a, b) { return +ds(a, 'order') - +ds(b, 'order'); } : cmp['date-desc']);
-        var head = document.createElement('li');
-        head.className = 'series-head';
-        var h = document.createElement('h3'); h.textContent = k || 'その他の記事'; head.appendChild(h);
-        if (k && infos[k]) { var p = document.createElement('p'); p.textContent = infos[k]; head.appendChild(p); }
-        order.push(head); order = order.concat(g);
-      });
-    } else {
-      order = shown.slice().sort(cmp[sortSel.value]);
-    }
-    items.forEach(function (el) { if (shown.indexOf(el) < 0) order.push(el); });
-    order.forEach(function (el) { list.appendChild(el); });
-    countEl.textContent = shown.length + ' / ' + items.length + ' 件';
-    tagBtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tag') === activeTag); });
+    var filtering = !!(statusSel.value || activeTag || q.value.trim());
+    var bySeries = sortSel.value === 'series', shown = 0;
+    items.forEach(function (el) { el.hidden = !matches(el); if (!el.hidden) shown++; });
+    groups.forEach(function (g) {
+      g.items.forEach(function (el) { if (bySeries) g.ul.appendChild(el); });
+      var hit = g.items.some(function (el) { return !el.hidden; });
+      g.el.hidden = !hit;
+      if (g.el.tagName === 'DETAILS') {   // 絞り込み中だけ、たたんだ欄も開いて結果を見せる
+        if (filtering && hit && !g.el.open) { g.el.open = true; g.auto = true; }
+        else if (!filtering && g.auto) { g.el.open = false; g.auto = false; }
+      }
+    });
+    if (!bySeries) items.slice().sort(cmp[sortSel.value]).forEach(function (el) { flat.appendChild(el); });
+    root.hidden = !bySeries; flat.hidden = bySeries;
+    jump.hidden = filtering || !bySeries;
+    countEl.textContent = shown + ' / ' + items.length + ' 件';
+    tagBtns.forEach(function (b) { b.classList.toggle('on', ds(b, 'tag') === activeTag); });
     tagCurrent.textContent = activeTag ? '：' + activeTag : '';
     tagClear.hidden = !activeTag;
   }
@@ -147,7 +165,7 @@ layout: default
   q.addEventListener('input', render);
   tagBtns.forEach(function (b) {
     b.addEventListener('click', function () {
-      var t = b.getAttribute('data-tag'); activeTag = (activeTag === t) ? '' : t;
+      var t = ds(b, 'tag'); activeTag = (activeTag === t) ? '' : t;
       if (activeTag) tagDetails.open = false;   // 選んだら一覧をたたみ、すぐ記事が見えるようにする
       render();
     });

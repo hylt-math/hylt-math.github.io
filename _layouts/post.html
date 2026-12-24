@@ -44,8 +44,18 @@ layout: default
     {{ content }}
   </div>
 
+  {% comment %} シリーズの記事は同じシリーズの前後、それ以外は日付の前後 {% endcomment %}
+  {% assign nav_prev = page.previous %}{% assign nav_next = page.next %}
+  {% if page.series %}
+    {% assign nav_prev = nil %}{% assign nav_next = nil %}{% assign found = false %}
+    {% for q in sp %}
+      {% if q.url == page.url %}{% assign found = true %}
+      {% elsif found == false %}{% assign nav_prev = q %}
+      {% elsif nav_next == nil %}{% assign nav_next = q %}{% endif %}
+    {% endfor %}
+  {% endif %}
   <nav class="post-nav">
-    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title | escape }}</a>{% else %}<span></span>{% endif %}
-    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} →</a>{% endif %}
+    {% if nav_prev %}<a href="{{ nav_prev.url | relative_url }}">← {{ nav_prev.short_title | default: nav_prev.title | escape }}</a>{% else %}<span></span>{% endif %}
+    {% if nav_next %}<a href="{{ nav_next.url | relative_url }}">{{ nav_next.short_title | default: nav_next.title | escape }} →</a>{% endif %}
   </nav>
 </article>

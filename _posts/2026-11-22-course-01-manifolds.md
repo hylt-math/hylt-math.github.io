@@ -6,7 +6,7 @@ series: "教材：基礎"
 series_order: 1
 series_label: "基礎 1"
 status: textbook
-tags: [学習コース, 教科書, 問題集]
+tags: [教材, 微分幾何]
 abstract: "多様体、ベクトル場と Frobenius、微分形式と Stokes の定理、de Rham コホモロジー、Riemann 計量と Hodge 理論、ベクトル束、接続と曲率、主束とゲージ変換、Chern–Weil の入口までを、問題88問と全問の解答つきでゆっくり詳しくまとめた第1巻（v3）。"
 pdf: /assets/pdf/course-01-v3-ja.pdf
 pdf_version: "v3"
