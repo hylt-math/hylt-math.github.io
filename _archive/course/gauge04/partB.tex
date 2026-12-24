@@ -1,0 +1,464 @@
+%==================================================
+% ゲージ理論 第4巻　§3〜§4
+%==================================================
+\clearpage
+\section{$\frac{\dd}{\dd s}+A(s)$ の指数とスペクトル流}\label{B:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $A(s)$ を、$s\to\pm\infty$ で可逆な自己共役作用素に近づく族とする（固有値は離散的で、上下に無限に続いてよい）。$D=\frac{\dd}{\dd s}+A(s)$ は Fredholm 作用素である。
+\item その指数は、$A(s)$ の固有値が負から正へ移った個数（スペクトル流）に等しい。有限次元では $n_-(A^-)-n_-(A^+)$、すなわち Morse 指数の差である。
+\item 端の作用素が核をもつときは、指数的な重みをつけて考える。二つの道をつなぐと、指数は「重みつきの指数の和＋核の次元」になる。
+\end{enumerate}
+\end{goalbox}
+
+この節は線形解析だけの節で、有限次元（§\ref{B:sec4}）と無限次元（§\ref{C:sec5}〜§\ref{E:sec7}）の両方で使う。使う前の巻の結果は、基礎4 補題 5.2・定理 5.8・定理 5.13（Fredholm 作用素の一般論：核と余核、像の閉性、コンパクトな摂動と変形での指数の不変性）と、指数定理6 定義 6.7・補題 6.8（スペクトル流）である。指数定理6 定理 7.1 は、この節の主定理の、有限の長さの円柱と APS 境界条件についての形にあたる（注意~\ref{B:rem:aps}）。
+
+\subsection{設定}\label{B:ss:setup}
+$H$ を可分な実 Hilbert 空間、$W\subset H$ を稠密な部分空間で、それ自身 Hilbert 空間であり、包含 $W\to H$ がコンパクトなものとする。
+\begin{defn}\label{B:def:SA}
+有界線形写像 $A:W\to H$ で、$W$ を定義域とする $H$ の作用素として自己共役なものの全体を $\cSA$ と書き、$L(W,H)$ の作用素ノルムの位相を入れる。
+\end{defn}
+主な例は次の二つである。(i) $W=H=\R^n$、$A$ は対称行列。(ii) $Y$ を閉多様体、$E\to Y$ を内積つきベクトル束、$H=L^2(Y;E)$、$W=L^2_1(Y;E)$、$A$ は 1 階の自己共役楕円型微分作用素（基礎4 定理 4.14・定理 4.15、Rellich の定理）。
+
+\begin{lem}\label{B:lem:SA}
+\tP\ $A_0\in\cSA$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 定数 $C$ があって $\nrm{w}_W\le C(\nrm{A_0w}_H+\nrm w_H)$（$w\in W$）。$A_0$ のスペクトルは、重複度が有限の実固有値だけからなり、有限の集積点をもたない。
+\item 対称な $K\in L(W,H)$（$\langle Kw,w'\rangle=\langle w,Kw'\rangle$）で $\nrm K$ が十分小さいものについて $A_0+K\in\cSA$。
+\item $\pm c\notin\operatorname{spec}A_0$（$c>0$）とする。$A$ が $A_0$ に近いとき $\pm c\notin\operatorname{spec}A$ で、区間 $(-c,c)$ のスペクトル射影 $P_{(-c,c)}(A)$ は有限階数で、$L(H,W)$ の元として $A$ に連続による。とくにその階数は一定である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 自己共役作用素は閉なので、$W$ はグラフノルム $\nrm{A_0w}+\nrm w$ について完備である。恒等写像 $(W,\nrm\cdot_W)\to(W,\text{グラフノルム})$ は有界な全単射なので、開写像定理により逆も有界である。$H$、$W$ を複素化すると $(A_0+i)^{-1}:H\to W\to H$ はコンパクトなので、スペクトルは離散的である。
+
+(b) $\nrm{(A_0\pm i)^{-1}y}_W\le C(\nrm{A_0(A_0\pm i)^{-1}y}+\nrm{(A_0\pm i)^{-1}y})\le2C\nrm y$ なので、$2C\nrm K<1$ なら $A_0+K\pm i=(1+K(A_0\pm i)^{-1})(A_0\pm i):W\to H$ は全単射である。対称で $A\pm i$ が全射な作用素は自己共役である。
+
+(c) $\pm c$ を通り $(-c,c)$ を囲む円周 $\gamma$ をとる。$\gamma$ は $\operatorname{spec}A_0$ と交わらず、(b) と同じ計算で、$A$ が $A_0$ に近ければ $z\in\gamma$ について $(z-A)^{-1}\in L(H,W)$ が存在し、$A$ に連続に（$z$ について一様に）よる。$P_{(-c,c)}(A)=\frac1{2\pi i}\oint_\gamma(z-A)^{-1}\dd z$。
+\end{proof}
+
+以下、$A:\R\to\cSA$ をノルム連続な族で
+\begin{equation}\label{B:eq:ends}
+A(s)\to A^\pm\ (s\to\pm\infty,\ L(W,H)\text{ で}),\qquad A^\pm\in\cSA\text{ は可逆}
+\end{equation}
+をみたすものとし、
+\[
+\scH:=L^2(\R,H),\qquad \scW:=L^2(\R,W)\cap W^{1,2}(\R,H),\qquad D=D_A:=\frac{\dd}{\dd s}+A(s):\scW\to\scH
+\]
+とおく。例 (ii) では $\scW=L^2_1(\R\times Y)$、$\scH=L^2(\R\times Y)$ で、$D$ は円柱の上の 1 階の楕円型作用素である。
+
+\subsection{Fredholm 性}\label{B:ss:fred}
+\begin{lem}[一定の族]\label{B:lem:const}
+\tP\ $A(s)\equiv A_0$ が可逆なら、$D:\scW\to\scH$ は同型で、$\nrm{\dot\xi}^2+\nrm{A_0\xi}^2=\nrm{D\xi}^2$（$\scH$ のノルム）。
+\end{lem}
+\begin{proof}
+$A_0$ の固有ベクトルからなる $H$ の正規直交基底 $(e_j)$、$A_0e_j=\lambda_je_j$ をとり、$\xi=\sum\xi_j(s)e_j$ と展開する。$D\xi=\eta$ は $\dot\xi_j+\lambda_j\xi_j=\eta_j$ で、$\lambda_j>0$ なら $\xi_j(s)=\int_{-\infty}^se^{-\lambda_j(s-t)}\eta_j(t)\dd t$、$\lambda_j<0$ なら $\xi_j(s)=-\int_s^\infty e^{-\lambda_j(s-t)}\eta_j(t)\dd t$ がただ一つの $L^2$ 解である（斉次の解 $e^{-\lambda_js}$ は $L^2$ でない）。$\nrm{\eta_j}^2=\nrm{\dot\xi_j}^2+\lambda_j^2\nrm{\xi_j}^2+\lambda_j\int(\xi_j^2)^{\boldsymbol\cdot}\dd s$ で最後の項は $0$。$j$ について加えれば等式が出て、補題~\ref{B:lem:SA}(a) と可逆性から $\nrm\xi_{\scW}\le C\nrm\eta$。
+\end{proof}
+
+\begin{thm}[Fredholm 性]\label{B:thm:fred}
+\tP\ \eqref{B:eq:ends} をみたす族 $A$ について次が成り立つ。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $D_A:\scW\to\scH$ は Fredholm 作用素で、$\Coker D_A\cong\Ker D_A^*$、$D_A^*:=-\frac{\dd}{\dd s}+A(s):\scW\to\scH$。
+\item $K(s)\in L(H,H)$ が $s$ について（作用素ノルムで）連続でコンパクトな台をもてば、$D_A+K$ も Fredholm で $\ind(D_A+K)=\ind D_A$。
+\item $A_\tau$（$\tau\in[0,1]$）が \eqref{B:eq:ends} をみたす族の連続な変形（$\sup_s\nrm{A_\tau(s)-A_{\tau'}(s)}\to0$、$\tau'\to\tau$）なら、$\ind D_{A_\tau}$ は一定である。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{第 1 段：評価。}$T$ と $C$ があって
+\begin{equation}\label{B:eq:semi}
+\nrm\xi_{\scW}\le C\bigl(\nrm{D_A\xi}_{\scH}+\nrm{\xi}_{L^2([-T,T],H)}\bigr)\qquad(\xi\in\scW)
+\end{equation}
+が成り立つことを示す。$s_0\in\R$ について、$\mu$ を $A(s_0)+\mu$ が可逆となる実数とする。補題~\ref{B:lem:const} から $\nrm\xi_\scW\le C_0\nrm{(\frac{\dd}{\dd s}+A(s_0)+\mu)\xi}$ なので、$\xi$ の台が $\sup\nrm{A(s)-A(s_0)}\le\frac1{2C_0}$ となる小さい区間に入っていれば、差を左辺に吸収して $\nrm\xi_\scW\le2C_0(\nrm{D_A\xi}+|\mu|\nrm\xi_\scH)$。台が $[T',\infty)$ または $(-\infty,-T']$ に入っているときは、$A^\pm$ が可逆なので $\mu=0$ ととれて $\nrm\xi_\scW\le2C_0\nrm{D_A\xi}$。$\R$ を有限個のこのような区間で覆い、1 の分割 $\chi_i$ をとると、$D_A(\chi_i\xi)=\chi_iD_A\xi+\dot\chi_i\xi$ と $\dot\chi_i$ の台がコンパクトなことから \eqref{B:eq:semi} が従う。
+
+\emph{第 2 段：コンパクト性。}制限写像 $\scW\to L^2([-T,T],H)$ はコンパクトである。実際、$A_0\in\cSA$ を一つとり、$P_N$ を固有値の絶対値が $N$ 以下の固有空間への射影とすると、$\nrm{(1-P_N)w}_H\le\frac1N\nrm{A_0w}_H\le\frac CN\nrm w_W$ なので、写像は $\xi\mapsto P_N\xi$ の作用素ノルムでの極限である。$P_N\xi$ は有限次元の空間に値をとる $W^{1,2}([-T,T])$ の関数で、Rellich の定理からコンパクトである。\eqref{B:eq:semi} と合わせて、$\Ker D_A$ は有限次元で $D_A$ の像は閉である（基礎4 §5 と同じ議論）。
+
+\emph{第 3 段：余核。}$\eta\in\scH$ が $D_A$ の像に直交するとする。$\eta\in\scW$ を示せば、部分積分で $D_A^*\eta=0$ となり、$D_A^*$（$=-(\frac{\dd}{\dd s}-A(s))$）にも第 1・2 段が使えるので $\dim\Ker D_A^*<\infty$、(a) が従う。$\chi$ を第 1 段の区間の一つに台をもつ関数、$s_0$、$\mu$ を対応するものとする（端の区間では $A(s_0)$ を $A^\pm$ に替え、$\mu=0$）。$\psi$ を台が少し大きい区間に入り $\chi$ の台の上で $1$ となる関数とし、
+\[
+S:=\frac{\dd}{\dd s}+A(s_0)+\mu+\psi(s)(A(s)-A(s_0)),\qquad S^*:=-\frac{\dd}{\dd s}+A(s_0)+\mu+\psi(s)(A(s)-A(s_0))
+\]
+とおく。どちらも同型 $\scW\to\scH$ の小さい摂動なので同型である。任意の $\xi\in\scW$ について $\langle\eta,D_A(\chi\xi)\rangle=0$ から
+\[
+\langle\chi\eta,S\xi\rangle=\langle\eta,\chi(D_A+\mu)\xi\rangle=\langle\eta,D_A(\chi\xi)-\dot\chi\xi+\mu\chi\xi\rangle=\langle(\mu\chi-\dot\chi)\eta,\xi\rangle .
+\]
+$\zeta:=(S^*)^{-1}((\mu\chi-\dot\chi)\eta)\in\scW$ も $\langle\zeta,S\xi\rangle=\langle S^*\zeta,\xi\rangle$ から同じ等式をみたすので、$\chi\eta-\zeta$ は $S$ の像 $=\scH$ に直交し、$\chi\eta=\zeta\in\scW$。1 の分割で足し合わせて $\eta\in\scW$。
+
+\emph{(b)(c)。}$K:\scW\to L^2([-T',T'],H)\to\scH$ は第 2 段のコンパクトな写像と有界作用素の合成なのでコンパクトである。(c) は $\tau\mapsto D_{A_\tau}\in L(\scW,\scH)$ がノルム連続な Fredholm 作用素の族であることから。
+\end{proof}
+同じ証明は、$\R$ の代わりに円周の上でも成り立つ：$A(s+\ell)=g^{-1}A(s)g$（$g$ は $W$ を保つ $H$ の直交変換）のとき、$\xi(s+\ell)=g^{-1}\xi(s)$ をみたす $\xi$ の空間の上で $D_A$ は Fredholm である（端がないので可逆性の条件は要らない）。
+
+\begin{lem}[解の指数的減衰]\label{B:lem:decay}
+\tP\ $\delta>0$ を、$A^+$ の固有値の絶対値の最小値より小さくとる。$\xi\in L^2([0,\infty),W)\cap W^{1,2}([0,\infty),H)$ が $D_A\xi=0$ をみたせば $\nrm{e^{\delta s}\xi}_{L^2([0,\infty),W)}<\infty$、とくに $\nrm{\xi(s)}_H\le Ce^{-\delta s}$ である。
+\end{lem}
+\begin{proof}
+$T$ を大きくとり、$A_T(s):=A(\max(s,T))$（$s\ge T$ では $A$ に等しい）とおく。$A_T$ は $A^+$ に一様に近いので $D_{A_T}$ は同型である。$\rho\ge0$ を滑らかな関数で、$s\le T$ で $0$、$s\ge T+1$ で $\rho'=\delta$、$0\le\rho'\le\delta$ とする。$e^{\rho}D_{A_T}e^{-\rho}=\frac{\dd}{\dd s}+A_T-\rho'$ も、$A_T-\rho'$ が $A^+-\rho'$（$[0,\delta]$ の数を引いたもので可逆）に近いので、第 1 段の評価から単射で像は閉、随伴も同様なので同型である。$\chi$ を $s\le T$ で $0$、$s\ge T+1$ で $1$ の関数とすると $D_{A_T}(\chi\xi)=\dot\chi\xi=:\eta$ は台がコンパクトなので $e^\rho\eta\in\scH$。$e^\rho D_{A_T}e^{-\rho}\zeta=e^\rho\eta$ の解 $\zeta\in\scW$ をとると $e^{-\rho}\zeta\in\scW$ は $D_{A_T}(e^{-\rho}\zeta)=\eta$ をみたし、一意性から $\chi\xi=e^{-\rho}\zeta$。各点の評価は $W^{1,2}(\R,H)\subset C^0(\R,H)$ から。
+\end{proof}
+
+\subsection{切り貼り}\label{B:ss:splice}
+$L_1$、$L_2$ をそれぞれ $\R$ または円周とし、その上に上のような族（円周なら上の意味で周期的な族）$A_1$、$A_2$ があるとする。$L_i$ の中の区間 $I_i\cong(-1,1)$ の上で $A_1(s)=A_2(s)=A_0$（同じ一定の作用素）であるとする。$L_1$、$L_2$ を $I_i$ の中点で切り、切り口を入れ替えて貼り直した 1 次元多様体を $L'$、その上の族を $A'$ とする。
+
+\begin{lem}[切り貼りの補題]\label{B:lem:splice}
+\tP\ $\ind D_{A_1}+\ind D_{A_2}=\ind D_{A'}$。
+\end{lem}
+\begin{proof}
+複素化しても指数（複素次元で数える）は変わらないので、$H$、$W$ は複素とする。$\U(2)$ は連結なので、滑らかな $R:(-1,1)\to\U(2)$ で、$s\le-\frac12$ で $R=1$、$s\ge\frac12$ で $R=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ となるものがある。$L_1\sqcup L_2$ の上の切断の組 $(\xi_1,\xi_2)$ に、$I_1\sqcup I_2$ の上では $R(s)\,{}^t(\xi_1(s),\xi_2(s))$ を対応させ、外では同じ点での値をそのまま対応させると、$L'$ の上の切断が得られる（$s\ge\frac12$ で成分が入れ替わるので、切り口を入れ替えた貼り方と合う）。これは $\scH$ のユニタリ同型 $\Phi$ で、$\scW$ の同型でもある。$A_0$ は $R(s)$ と可換なので
+\[
+\Phi^{-1}D_{A'}\Phi=D_{A_1}\oplus D_{A_2}+R^{-1}\dot R
+\]
+で、$R^{-1}\dot R$ はコンパクトな台をもつ有界作用素の連続な族である。定理~\ref{B:thm:fred}(b) から指数は等しい。
+\end{proof}
+使うのは次の二つの場合である。
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,before=\raggedright]
+\item \emph{道をつなぐ。}$L_1=L_2=\R$、$A_1$ は $s\ge-1$ で $A_0$、$A_2$ は $s\le1$ で $A_0$（可逆）とする。貼り直すと、$A_1$ のあとに $A_2$ をつないだ族 $A_1\#A_2$ と、一定の族 $A_0$（指数 $0$、補題~\ref{B:lem:const}）になるので
+\begin{equation}\label{B:eq:concat}
+\ind D_{A_1\#A_2}=\ind D_{A_1}+\ind D_{A_2}.
+\end{equation}
+\item \emph{輪を開く。}$L_1$ が円周で $A_1(0)=A_0$ が可逆、$L_2=\R$ で $A_2\equiv A_0$ とする。貼り直すと、$A_0$ から始まり $A_1$ を 1 周分たどって $g^{-1}A_0g$ で終わる $\R$ の上の族になる。その指数は円周の上の $D_{A_1}$ の指数に等しい。
+\end{enumerate}
+
+\subsection{指数＝スペクトル流}\label{B:ss:sf}
+連続な道 $A:[a,b]\to\cSA$ のスペクトル流を、指数定理6 定義 6.7 と同じように定める。分割 $a=s_0<\dots<s_K=b$ と $c_1,\dots,c_K>0$ を、$s\in[s_{k-1},s_k]$ で $\pm c_k\notin\operatorname{spec}A(s)$ となるようにとり（補題~\ref{B:lem:SA}(c) から存在する）、$n_c(s)$ を $[0,c)$ の中の $A(s)$ の固有値の個数として
+\begin{equation}\label{B:eq:sf}
+\sfl(A):=\sum_{k=1}^K\bigl(n_{c_k}(s_k)-n_{c_k}(s_{k-1})\bigr).
+\end{equation}
+とり方によらないことは指数定理6 補題 6.8 の証明がそのまま使える（使うのは補題~\ref{B:lem:SA}(c) の階数の局所定数性だけである）。$\sfl$ は、負から非負へ移った固有値の個数から、非負から負へ移った個数を引いたものである。\eqref{B:eq:ends} の族については、$|s|$ の大きいところに固有値の出入りはないので $\sfl(A):=\sfl(A|_{[-T,T]})$（$T$ は十分大）と定める。
+
+\begin{thm}[指数＝スペクトル流]\label{B:thm:sf}
+\tP\ \eqref{B:eq:ends} をみたす族 $A$ について $\ind D_A=\sfl(A)$。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：正規化。}$T$ を大きくとって $|s|\ge T$ で $A(s)$ を $A(\pm T)$ に替える（$A^\pm$ との間を線分でつなぐ変形は、$|s|\ge T$ で可逆のままなので指数も $\sfl$ も変えない）。\eqref{B:eq:sf} の分割 $-T=s_0<\dots<s_K=T$ と $c_k$ をとる。$\delta>0$ を小さくとり、$A$ を $A+\delta$ に替える。両端は可逆のままなので指数は変わらない（定理~\ref{B:thm:fred}(c)）。$\delta$ が小さければ $\pm c_k$ は $[s_{k-1},s_k]$ で固有値にならず、各 $s_k$ で $0$ の固有値は $\delta>0$ に、負の固有値は負のままなので、$n_{c_k}(s_k)$、$n_{c_k}(s_{k-1})$ は変わらず、$A(s_k)$ はすべて可逆になる。変数 $s$ を取り替えて（単調な関数との合成は変形である）、$A$ は各 $s_k$ の近くで一定としてよい。\eqref{B:eq:concat} を繰り返し使うと、$\ind D_A$ は、$A|_{[s_{k-1},s_k]}$ の両端を一定に延ばした族の指数の和になる。よって $K=1$ の場合、すなわち \emph{ある $c>0$ について、すべての $s$ で $\pm c\notin\operatorname{spec}A(s)$} の場合に、$\ind D_A=n_c(+\infty)-n_c(-\infty)$ を示せばよい。さらに $A$ を折れ線の道で近似し角を滑らかにして、$A$ は $s$ について滑らかで $|s|\ge T$ で一定とする（補題~\ref{B:lem:SA}(b) により $\cSA$ は対称な作用素の空間の開集合なので、近似した道も $\cSA$ に入る）。
+
+\emph{第 2 段：分裂。}$P(s):=P_{(-c,c)}(A(s))$ は有限階数 $m$ の射影の滑らかな族で、$L(H,W)$ に値をとる。$U(s)$ を $\dot U=[\dot P,P]U$、$U(-T)=1$ の解とする。$[\dot P,P]$ は歪対称で $H$ でも $W$ でも有界なので、$U(s)$ は $H$ の直交変換で $W$ を保ち、$|s|\ge T$ で一定である。$P^2=P$ から $P\dot PP=0$、よって $[[\dot P,P],P]=\dot PP-2P\dot PP+P\dot P=\dot P$ となり、$U^{-1}PU$ の微分は $U^{-1}(\dot P-[[\dot P,P],P])U=0$、すなわち $U(s)^{-1}P(s)U(s)=P(-T)=:P_0$。
+\[
+U^{-1}D_AU=\frac{\dd}{\dd s}+B(s)+U^{-1}\dot U,\qquad B(s):=U(s)^{-1}A(s)U(s)\in\cSA
+\]
+で、$U^{-1}\dot U$ は定理~\ref{B:thm:fred}(b) により指数に影響しない。$B(s)$ は $P_0$ と可換なので、$H=V\oplus V^\perp$（$V:=\Ran P_0$、$\dim V=m$）に従って $B=B_1\oplus B_2$ と分かれ、$\ind D_A=\ind D_{B_1}+\ind D_{B_2}$。$B_1(s)$ は $m\times m$ の対称行列で固有値は $(-c,c)$ に入り、$B_2(s)$ の固有値は $[-c,c]$ の外にある。
+
+\emph{第 3 段：有限次元の部分。}補題~\ref{A:lem:ode}(b) から $\ind D_{B_1}=n_-(B_1(-\infty))-n_-(B_1(+\infty))=n_+(B_1(+\infty))-n_+(B_1(-\infty))=n_c(+\infty)-n_c(-\infty)$。
+
+\emph{第 4 段：残りの部分の指数は $0$。}$\varepsilon\in(0,1]$ について $B_2^\varepsilon(s):=B_2(\varepsilon s)$ とおくと、これは可逆な作用素の族の変形なので $\ind D_{B_2^\varepsilon}$ は $\varepsilon$ によらない。$\xi\in\scW$（滑らかでコンパクトな台をもつものは稠密）について、$B_2$ の対称性から
+\[
+\nrm{D_{B_2^\varepsilon}\xi}^2=\nrm{\dot\xi}^2+\nrm{B_2^\varepsilon\xi}^2+2\int\langle\dot\xi,B_2^\varepsilon\xi\rangle\dd s=\nrm{\dot\xi}^2+\nrm{B_2^\varepsilon\xi}^2-\int\langle\xi,\dot B_2^\varepsilon\xi\rangle\dd s .
+\]
+$\nrm{\dot B_2^\varepsilon}_{L(W,H)}\le C\varepsilon$、$\nrm\xi_W\le C'\nrm{B_2^\varepsilon\xi}_H$（固有値が $0$ から $c$ 以上離れているので一様に成り立つ）から、最後の項の絶対値は $C''\varepsilon\nrm{B_2^\varepsilon\xi}^2$ 以下である。$\varepsilon$ が小さければ $D_{B_2^\varepsilon}$ は単射で、$D^*_{B_2^\varepsilon}=-(\frac{\dd}{\dd s}-B_2^\varepsilon)$ も同じ評価で単射、よって指数は $0$ である。
+\end{proof}
+
+\begin{cor}[輪の上の指数]\label{B:cor:loop}
+\tP\ $A(s+\ell)=g^{-1}A(s)g$ をみたす族について、円周の上の $D_A$ の指数は 1 周分の道 $A|_{[0,\ell]}$ のスペクトル流に等しい。
+\end{cor}
+\begin{proof}
+定数 $\mu$ を加えても、円周の上の指数は変わらず（定理~\ref{B:thm:fred}(b) と同じ理由）、1 周分のスペクトル流も変わらない：$\mu$ を $0$ から動かすあいだ、道の両端は同じスペクトルをもつ（$g$ で共役）ので、両端での出入りが打ち消し合う。よって $A(0)$ は可逆としてよく、切り貼りの場合 (ii) と定理~\ref{B:thm:sf} から従う。
+\end{proof}
+
+\begin{rem}[指数定理6 との関係]\label{B:rem:aps}
+(1) 指数定理6 定理 7.1 は、$[0,1]\times Y$ の上の Dirac 型作用素の APS 境界値問題について $\ind=\sfl(A)-\dim\Ker A(1)$ を示している。両端が可逆なら、両側に半円柱を付けて得る $\R\times Y$ の上の $L^2$ の指数は APS の指数に等しい（指数定理6 定理 3.18(b)）ので、定理~\ref{B:thm:sf} と一致する。指数定理6 の証明は $\eta$ 不変量の変分公式を通るが、ここの証明は微分作用素であることを使わない。
+(2) $\sfl(A)$ は両端を固定した変形で変わらない。逆に、$A^\pm$ が与えられても、間の道をどうとるかで $\sfl$ は変わりうる。$H$ が有限次元ならそうならない（$n_-(A^-)-n_-(A^+)$ で決まる）。無限次元で「指数の差」が道によることが、instanton Floer ホモロジーの次数が $\Z/8$ にしか値をとらない理由である（§\ref{C:ss:grading}）。
+\end{rem}
+
+\begin{ex}[円周の上の作用素]\label{B:ex:circle}
+$H=L^2(S^1;\C)$（$S^1=\R/2\pi\Z$）、$A_a:=-i\frac{\dd}{\dd\theta}+a$ とする。固有値は $k+a$（$k\in\Z$）である。滑らかな $a:\R\to\R$ が両端で一定で $a(\pm\infty)=a_\pm\notin\Z$ なら、$D=\frac{\dd}{\dd s}-i\frac{\dd}{\dd\theta}+a(s)$ の（複素の）指数は $\sfl=\#\{k:k+a_-<0<k+a_+\}=\lfloor a_+\rfloor-\lfloor a_-\rfloor$ である。直接にも、$\xi=\sum_k\xi_k(s)e^{ik\theta}$ とおくと $\dot\xi_k=-(k+a(s))\xi_k$ で、両端で減衰する解があるのは $k+a_-<0<k+a_+$ の $k$ のときちょうど一つずつである。$D$ は円柱の上の Cauchy--Riemann 作用素（$-i$ を掛けた向き）で、指数定理6 例 6.10・例 7.2 と同じ計算である。
+\end{ex}
+
+\subsection{重みつきの指数}\label{B:ss:weight}
+$A^\pm$ が可逆でないと $D_A$ は $\scW\to\scH$ として Fredholm でない（$0$ の固有ベクトルの方向で像が閉でない）。$\delta>0$ を、$A^\pm$ の $0$ でない固有値の絶対値の最小値より小さくとり、$\rho:\R\to\R$ を $|s|\ge1$ で $\rho(s)=|s|$ となる滑らかな関数として
+\[
+\scH_\delta:=e^{-\delta\rho}\scH,\qquad\scW_\delta:=e^{-\delta\rho}\scW
+\]
+（両端で $e^{-\delta|s|}$ より速く減衰する切断の空間）とおく。
+
+\begin{prop}[重みつきの指数]\label{B:prop:weight}
+\tP\ $A(s)$ は $|s|$ が大きいとき一定とする（一般には指数的に $A^\pm$ に近づけばよい）。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $D_A:\scW_\delta\to\scH_\delta$ は Fredholm で、指数 $\ind_\delta D_A$ は、$A^-+\delta$ から $A^+-\delta$ への道 $A(s)-\delta\rho'(s)$ のスペクトル流に等しい。
+\item $A_1$ が $A^-$ から $A_0$ への族、$A_2$ が $A_0$ から $A^+$ への族で、$A^\pm$ は可逆、$h:=\dim\Ker A_0$ とすると
+\begin{equation}\label{B:eq:weightglue}
+\ind D_{A_1\#A_2}=\ind_\delta D_{A_1}+h+\ind_\delta D_{A_2}.
+\end{equation}
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $e^{\delta\rho}D_Ae^{-\delta\rho}=\frac{\dd}{\dd s}+A(s)-\delta\rho'(s)$ で、$\rho'=\pm1$（$s\to\pm\infty$）なので端の作用素は $A^+-\delta$、$A^-+\delta$ で可逆である。定理~\ref{B:thm:fred}・\ref{B:thm:sf} を使う。(b) $\delta$ は小さいので、可逆な $A^\pm$ を $\pm\delta$ ずらしてもスペクトル流は変わらない。よって $\ind_\delta D_{A_1}=\sfl(A^-\to A_0-\delta)$、$\ind_\delta D_{A_2}=\sfl(A_0+\delta\to A^+)$。$A_0-\delta$ から $A_0+\delta$ への道のスペクトル流は $h$ で、三つをつなげばよい。
+\end{proof}
+式 \eqref{B:eq:weightglue} の $h$ は、§\ref{C:sec5} では自明な接続の安定化部分群 $\SU(2)$ の次元 $3$ として現れ、自明な接続で折れる軌道が低い次元に現れない理由になる。
+
+%--------------------------------------------------
+\Needspace*{13\baselineskip}
+\begin{keybox}{§\ref*{B:sec3} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 両端で可逆な自己共役の族について、$D=\frac{\dd}{\dd s}+A(s)$ は Fredholm、余核は $D^*=-\frac{\dd}{\dd s}+A(s)$ の核、$\ind D=\sfl(A)$。
+\item 証明の部品：一定の可逆な族は同型／切り貼りで道を短く切る／短い道では固有値の少ない有限次元の部分だけが動く。
+\item 輪の上の指数＝1 周分のスペクトル流。これで $S^1\times Y$ の上の指数定理からスペクトル流が計算できる。
+\item 端に核があるときは重み $e^{\delta|s|}$ をつける。つなぐと核の次元だけずれる。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec3} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{符号。}$D=\frac{\dd}{\dd s}+A$ の解は、$A$ の固有値 $\lambda$ の方向で $e^{-\lambda s}$ のように振る舞う。$+\infty$ で減衰するのは $\lambda>0$、$-\infty$ で減衰するのは $\lambda<0$ の方向なので、負から正へ動く固有値が核を生む。$\frac{\dd}{\dd s}-A$ なら符号が逆になる。
+\item \emph{ノルム連続性。}$A(s)$ は $L(W,H)$ のノルムで連続とした。係数が $s$ に滑らかによる微分作用素の族はこの条件をみたす。
+\item \emph{重みの符号。}$\ind_\delta$ は両端で減衰する空間での指数である。$\delta$ を $-\delta$ に替えた空間（増大を許す）での指数は、$\dim\Ker A^-+\dim\Ker A^+$ だけ大きい。
+\end{itemize}
+
+\subsection*{§\ref*{B:sec3} の問題}
+\begin{probl}{★基本}{B_tanh}
+$H=W=\R$、$a:\R\to\R$ を連続関数で $a(s)\to a_\pm\ne0$ とし、$D=\frac{\dd}{\dd s}+a(s)$ を考える。
+(a) $a(s)=\tanh s$ と $a(s)=-\tanh s$ について、$\Ker D$、$\Ker D^*$（$W^{1,2}(\R)$ の中）を具体的に求め、定理~\ref{B:thm:sf} を確かめよ。
+(b) 一般の $a$ について、$\ind D=\frac12(\sgn a_+-\sgn a_-)$ を示せ。
+(c) $\R$ の関数 $f(x)=\frac13x^3-x$ の、$\dot u=-f'(u)$ の解で $-1$ と $1$ を結ぶものを求め、$D_u=\frac{\dd}{\dd s}+f''(u(s))$ の指数を (b) と命題~\ref{A:prop:reglin} の両方で求めよ。
+\end{probl}
+
+\begin{probl}{標準}{B_cylinder}
+例~\ref{B:ex:circle} で $a_-\in\Z$、$a_+\notin\Z$ とする。
+(a) $\delta>0$ が小さいとき、$D:\scW_\delta\to\scH_\delta$ の複素の指数を、定義に戻って核と余核を数えて求め、命題~\ref{B:prop:weight}(a) を確かめよ。
+(b) $D:\scW\to\scH$ の像が閉でないことを、$a\equiv0$ の場合に示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_rot}
+$2\times2$ の対称行列の族 $A(s)=\begin{pmatrix}\cos\vartheta(s)&\sin\vartheta(s)\\\sin\vartheta(s)&-\cos\vartheta(s)\end{pmatrix}$（$\vartheta$ は両端で一定）について、$\ind D_A=0$ を示せ。$\vartheta(s)$ がゆっくり動くときは $D_A$ が同型であることを、定理~\ref{B:thm:sf} の証明の第 4 段の評価で確かめよ。$\Ker D_A\ne0$ となる $\vartheta$（連続でなくてもよい）の例を作れ。
+\end{probl}
+
+%==================================================
+\clearpage
+\section{Morse ホモロジー}\label{B:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 軌道の列は、部分列をとると折れた軌道に収束する。Morse--Smale なら折れるたびに指数が $1$ 以上落ちるので、指数の差が $1$ の軌道は有限個、差が $2$ の軌道の空間の端は 1 回だけ折れた軌道である。
+\item 逆に、1 回折れた軌道はどれも、ちょうど一つの端として現れる（貼り合わせ）。向きを込めて $\partial^2=0$ が出る。
+\item ホモロジーは特異ホモロジーと同型である。証明は、安定多様体を余次元の順に取り除く開集合の列による。Morse の不等式と Poincaré 双対はその系である。
+\end{enumerate}
+\end{goalbox}
+
+$M$ を連結な閉 $n$ 次元多様体、$(f,g)$ を Morse--Smale の組で標準的なもの（定義~\ref{A:def:std}）とする。使う前の巻の結果は、ゲージ2 補題 6.14（2 次の方程式の補題）だけである。
+
+\subsection{コンパクト性}\label{B:ss:comp}
+\begin{defn}\label{B:def:broken}
+$p$ から $q$ への\emph{折れた軌道}とは、相異なる臨界点の列 $p=r_0,r_1,\dots,r_m=q$ と $\hat v_i\in\Mh(r_{i-1},r_i)$（$1\le i\le m$）の組 $(\hat v_1,\dots,\hat v_m)$ をいう（$m\ge1$。$m=1$ は折れていない軌道）。$\Mh(p,q)$ の点列 $\hat u_n$ が $(\hat v_1,\dots,\hat v_m)$ に収束するとは、代表 $u_n$、$v_i$ と時刻 $s_n^1<\dots<s_n^m$ があって、$s_n^{i+1}-s_n^i\to\infty$、$u_n(\cdot+s_n^i)\to v_i$（$\R$ のコンパクト集合の上で一様に、すべての微分を込めて）となることをいう。
+\end{defn}
+
+\begin{thm}[コンパクト性]\label{B:thm:comp}
+\tP\ $f$ を Morse 関数、$g$ を任意の計量とする。$p\ne q$ のとき、$\Mh(p,q)$ の任意の点列は、折れた軌道に収束する部分列をもつ。$(f,g)$ が Morse--Smale なら、極限の折れた軌道は $m\le\mu(p)-\mu(q)$ をみたす。
+\end{thm}
+\begin{proof}
+$[f(q),f(p)]$ の中の臨界値を $f(p)=c_0>c_1>\dots>c_N=f(q)$ とし、$a_i\in(c_i,c_{i-1})$（$1\le i\le N$）をとる。$u_n\in\cM(p,q)$ を代表とし、$s_n^i$ を $f(u_n(s_n^i))=a_i$ となるただ一つの時刻とする。
+
+\emph{第 1 段：局所収束。}$M$ はコンパクトで $\dot u_n=-\grad f(u_n)$ なので、$u_n(\cdot+s_n^i)$ とその微分は一様に有界である。Arzelà--Ascoli の定理と対角線論法で部分列をとると、各 $i$ について $u_n(\cdot+s_n^i)\to v_i$（コンパクト集合の上ですべての微分を込めて）となる。$v_i$ は軌道で $f(v_i(0))=a_i$ は臨界値でないので定数でない。さらに部分列をとって、$s_n^{i+1}-s_n^i$ は有限の値に収束するか、$\infty$ に発散するとする。
+
+\emph{第 2 段：つながり。}有限の値に収束するときは $v_{i+1}$ は $v_i$ の平行移動である。$\infty$ に発散するとき、$v_i(+\infty)=v_{i+1}(-\infty)$ であることを示す。すべての $\sigma\ge0$ で $f(v_i(\sigma))=\lim_nf(u_n(s_n^i+\sigma))\ge a_{i+1}$ なので、$f(v_i(+\infty))$ は $[a_{i+1},a_i)$ の中の臨界値、すなわち $c_i$ である。同様に $f(v_{i+1}(-\infty))=c_i$。$x:=v_i(+\infty)$、$y:=v_{i+1}(-\infty)$ とし、$x\ne y$ と仮定する。臨界点のまわりの交わらない球 $B_\rho$ をとると、$\{|\grad f|\ge\kappa\}$ が球の外で成り立つ $\kappa>0$ がある。大きい $\sigma$ と $n$ について、$u_n(s_n^i+\sigma)$ は $x$ の $\rho/2$ 近傍に、$u_n(s_n^{i+1}-\sigma)$ は $y$ の $\rho/2$ 近傍に入り、そのあいだに $u_n$ は $x$ の球を出るので、その間の $f$ の減少は $\int|\dot u_n|^2\ge\kappa'\cdot\text{（長さ）}\ge\kappa'\rho/2$ 以上である（$\kappa'$ は $\{\rho/2\le d(\cdot,x)\le\rho\}$ の上の $|\grad f|$ の最小値）。ところが減少は $f(u_n(s^i_n+\sigma))-f(u_n(s_n^{i+1}-\sigma))\to f(v_i(\sigma))-f(v_{i+1}(-\sigma))$ で、$\sigma\to\infty$ で $c_i-c_i=0$ となり矛盾する。同じ議論で $v_1(-\infty)=p$、$v_N(+\infty)=q$ が分かる（$u_n(s)$ は $s\to-\infty$ で $p$ に近づく）。平行移動で一致するものをまとめれば折れた軌道が得られる。
+
+\emph{第 3 段。}Morse--Smale なら \eqref{A:eq:drop} により $\mu(r_{i-1})\ge\mu(r_i)+1$ なので $m\le\mu(p)-\mu(q)$。
+\end{proof}
+同じ証明は、$x_n\in\Wu(p)$、$x_n\to x$ となる点列（半分の軌道 $\phi_s(x_n)$、$s\le0$）にも使える：$x$ は $p$ から始まる折れた軌道 $p\to r_1\to\dots\to r_m$ の終点 $r_m$ の不安定多様体に入る（$x\in\Wu(r_m)$）。$\Ws$ についても同様である。
+
+\begin{cor}\label{B:cor:finite}
+\tP\ $(f,g)$ を Morse--Smale とする。(a) $\mu(p)=\mu(q)+1$ なら $\Mh(p,q)$ は有限集合である。(b) $\mu(p)=\mu(r)+2$ なら、$\Mh(p,r)$ は 1 次元多様体で、収束する部分列をもたない点列は、部分列をとると 1 回だけ折れた軌道 $(\hat u,\hat v)\in\Mh(p,q)\times\Mh(q,r)$、$\mu(q)=\mu(r)+1$、に収束する。(c) 各 $k$ について $\bigcup_{\mu(p)>k}\Ws(p)$ と $\bigcup_{\mu(p)\le k}\Wu(p)$ は $M$ の閉集合である。
+\end{cor}
+\begin{proof}
+(a) $\Mh(p,q)$ は $0$ 次元多様体で、定理から点列コンパクト（$m\le1$）。(b) 定理と $m\le2$ から。(c) $x_n\in\Ws(p)$、$x_n\to x$ なら、$x\in\Ws(r)$ で、$r=p$ であるか、$r$ から $p$ への折れた軌道がある。後者では $\mu(r)>\mu(p)>k$。$\Wu$ も同様。
+\end{proof}
+
+\begin{rem}[Morse--Smale 条件は開]\label{B:rem:open}
+$\Crit f$ の近くで計量を固定するとき、Morse--Smale の計量は（$C^2$ 位相で）開集合をなす。$g_n\to g$、$u_n$ を $g_n$ についての軌道で $D_{u_n}$ が全射でないものとすると、定理~\ref{B:thm:comp}（計量が収束する列でも同じ証明が使える）から $u_n$ は $g$ についての折れた軌道に収束する。その各部分で $D_{v_i}$ が全射なら、下の命題~\ref{B:prop:aglue} の証明の第 2 段（右逆写像の構成。$m$ 個に折れた軌道でも同じ）により $D_{u_n}$ も大きい $n$ で全射となって矛盾する。
+\end{rem}
+
+\subsection{貼り合わせ}\label{B:ss:glue}
+$\Wu(p)$ が $\Wu(q)$ にどのように集まるかを、標準的な座標で直接に調べる。各 $p\in\Crit f$ について $\Wu(p)\cong\R^{\mu(p)}$ の向き $o_p$ を一つずつ選んで固定する。$\Ws(q)$ の法束は、$\Ws(q)$ が可縮なので、$q$ での $T_qM/T_q\Ws(q)\cong T_q\Wu(q)$ の向き $o_q$ から向きが定まる。
+
+\begin{defn}[軌道の符号]\label{B:def:sign}
+$\mu(p)=\mu(q)+1$、$u\in\cM(p,q)$、$x=u(0)$ とする。Morse--Smale 条件から $T_x\Wu(p)\to T_xM/T_x\Ws(q)$ は全射で、核は $\R\dot u$ である。$T_x\Wu(p)$ の向き $o_p$ が「$\dot u$ を先頭に、次に $o_q$ の基底の持ち上げを並べた向き」に一致するとき $n(\hat u)=+1$、逆のとき $-1$ とする。これを $o_p=n(\hat u)\,(\dot u,o_q)$ と書く。
+\end{defn}
+
+\begin{lem}[不安定多様体の端]\label{B:lem:lambda}
+\tP\ $\mu(p)=\mu(q)+1$、$\hat u\in\Mh(p,q)$ とし、$V\subset\Wu(q)$ を閉包が $\Wu(q)$ のコンパクト集合となる開集合とする。$\sigma_0$ と滑らかな埋め込み ${\Psi_{\hat u}:(\sigma_0,\infty)\times V\to\Wu(p)}$ で次をみたすものがある。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\sigma\to\infty$ で、$\Psi_{\hat u}(\sigma,\cdot)$ は包含 $V\to M$ に、すべての微分を込めて一様に収束し、$\partial_\sigma\Psi_{\hat u}\to0$。
+\item $\Psi_{\hat u}$ は $(\partial_\sigma,o_q)$ を $n(\hat u)\,o_p$ に写す。
+\item $\sigma_0$ を大きくすれば、異なる $\hat u$ の像は交わらず、$x_n\in\Wu(p)$、$x_n\to y\in V$ となる点列は、大きい $n$ でどれかの $\hat u$ の像に入り、$x_n=\Psi_{\hat u}(\sigma_n,y_n)$、$\sigma_n\to\infty$、$y_n\to y$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$k:=\mu(q)$ とし、$q$ のまわりの標準的な座標 $(x_-,x_+)\in\R^k\times\R^{n-k}$ が $\{|x_\pm|\le2\rho\}$ を含むとする。流れは $\phi_s(x_-,x_+)=(e^sx_-,e^{-s}x_+)$、$\Wu(q)=\{x_+=0\}$、$\Ws(q)=\{x_-=0\}$ である。軌道 $u$ は点 $(0,a)$、$|a|=\rho$ を通るとしてよい。横断性から、$\Wu(p)\cap\{|x_+|=\rho\}$ は $(0,a)$ の近くで $k$ 次元の多様体で、$\{x_-=0\}$ と $\{|x_+|=\rho\}$ の中で横断的に交わるので、$x_+=h(x_-)$（$|x_-|<\varepsilon$、$h(0)=a$、$|h|=\rho$）というグラフである。$|y|<2\rho$、$e^{-\sigma}2\rho<\varepsilon$ について
+\begin{equation}\label{B:eq:Psi}
+\Psi(\sigma,y):=\phi_\sigma\bigl(e^{-\sigma}y,\,h(e^{-\sigma}y)\bigr)=\bigl(y,\,e^{-\sigma}h(e^{-\sigma}y)\bigr)\in\Wu(p)
+\end{equation}
+とおく。$|e^{-\sigma}h|=e^{-\sigma}\rho$ から $\sigma$ が読み取れるので $\Psi$ は埋め込みで、(a) は \eqref{B:eq:Psi} から明らかである。一般の $V$ には、$\phi_{-t}(V)\subset\{|y|<2\rho\}$ となる $t$ をとり $\Psi(\sigma,y):=\phi_t(\Psi(\sigma-t,\phi_{-t}y))$ とおく（座標の中では \eqref{B:eq:Psi} と一致する）。
+
+(b) $G(x_-):=(x_-,h(x_-))$、$X$ を流れのベクトル場とすると、\eqref{B:eq:Psi} の微分は、$\phi_\sigma$ で点 $G(e^{-\sigma}y)$ に引き戻して
+\[
+\partial_\sigma\mapsto X-e^{-\sigma}\dd G(y),\qquad \partial_{y_i}\mapsto e^{-\sigma}\dd G(\partial_{y_i})
+\]
+である。したがって $(\partial_\sigma,\partial_{y_1},\dots,\partial_{y_k})$ は $(X,\dd G(\partial_1),\dots,\dd G(\partial_k))$ と同じ向きで、これは $(\dot u,o_q\text{ の持ち上げ})$、すなわち $n(\hat u)o_p$ の向きである。
+
+(c) 流れで動かして $y$ は座標の中にあり $|y|<2\rho$ とする。$x_n=(y_n,z_n)$ とすると、$z_n\to0$、$z_n\ne0$（$z_n=0$ なら $x_n\in\Wu(q)$ となって $x_n\in\Wu(p)$ に反する）。$\sigma_n:=\log(\rho/|z_n|)\to\infty$ とおくと $\phi_{-\sigma_n}(x_n)=(e^{-\sigma_n}y_n,e^{\sigma_n}z_n)$ は部分列をとって $(0,a')$、$|a'|=\rho$ に収束する。$(0,a')\in\Ws(q)$ で、定理~\ref{B:thm:comp} の後の注意から、$(0,a')\in\Wu(r)$、$r=p$ または $\mu(p)>\mu(r)$ である。$r$ から $q$ への軌道があるので $\mu(r)\ge\mu(q)+1=\mu(p)$、よって $r=p$ で、$(0,a')$ は $\Mh(p,q)$ のある $\hat u$ の点である。$\Wu(p)$ は（局所的に閉な）部分多様体なので、大きい $n$ で $\phi_{-\sigma_n}(x_n)$ は $\hat u$ についてのグラフに載り、$x_n=\Psi_{\hat u}(\sigma_n,y_n)$。$\Mh(p,q)$ は有限なので、像が交わらないように $\sigma_0$ をとれることも同じ議論（異なる $\hat u$ の像に共通の点列があったとして $\phi_{-\sigma_n}$ で戻す）から出る。
+\end{proof}
+補題は、$\Wu(p)$ が $\Wu(q)$ の近くでは、$\hat u\in\Mh(p,q)$ ごとに一枚ずつ「$\Wu(q)$ を境界とする襟 $(\sigma_0,\infty]\times\Wu(q)$」のように見え、境界の向きが $n(\hat u)o_q$ であることを述べている。形式的に $\partial\overline{\Wu(p)}=\sum_{\hat u}n(\hat u)\Wu(q)$ と書ける。
+
+\begin{thm}[貼り合わせ]\label{B:thm:glue}
+\tP\ $\mu(p)=\mu(r)+2$ とする。$\hat u\in\Mh(p,q)$、$\hat v\in\Mh(q,r)$（$\mu(q)=\mu(r)+1$）の組ごとに、滑らかな埋め込み $(\sigma_0,\infty)\to\Mh(p,r)$、$\sigma\mapsto\hat u\#_\sigma\hat v$ があって、$\sigma\to\infty$ で $(\hat u,\hat v)$ に収束する。$\sigma_0$ を大きくすると、異なる組の像は交わらず、像の和集合の補集合は $\Mh(p,r)$ のコンパクト集合である。
+\end{thm}
+\begin{proof}
+$x_0\in\hat v$ を、$f(x_0)$ が臨界値でない点とし、$\Sigma:=f^{-1}(f(x_0))$ とする。軌道は $\Sigma$ と高々 1 点で横断的に交わる。$x_0$ の $\Wu(q)$ での近傍 $V$ をとる。$\Sigma$ の中で、$V\cap\Sigma$（$\mu(q)-1$ 次元）と $\Ws(r)\cap\Sigma$（$n-1-\mu(r)$ 次元）は $x_0$ で横断的に交わり、次元の和は $n-1$ なので、$V$ を小さくとれば交点は $x_0$ だけである。補題~\ref{B:lem:lambda}(a) により $\Psi_{\hat u}(\sigma,V)\cap\Sigma$ は $V\cap\Sigma$ に $C^1$ で近いので、陰関数定理から、大きい $\sigma$ について $\Ws(r)$ との交点が $x_0$ の近くにただ一つあり、それを $x(\sigma)$ とすると $\sigma$ に滑らかによる。$x(\sigma)\in\Wu(p)\cap\Ws(r)\cap\Sigma$ の定める軌道を $\hat u\#_\sigma\hat v$ とする。$x(\sigma)$ の $\Psi_{\hat u}$ での $\sigma$ 座標は $\sigma$ 自身なので埋め込みで（次元はともに $1$）、$\sigma\to\infty$ で $x(\sigma)\to x_0$、$\phi_{-\sigma}$ で戻した点は $\hat u$ の点に収束するので $(\hat u,\hat v)$ に収束する。
+
+像の外に、$\Mh(p,r)$ の中で収束する部分列をもたない点列 $\hat w_n$ があったとする。系~\ref{B:cor:finite}(b) から、部分列は 1 回折れた軌道 $(\hat u,\hat v)$ に収束する。$\hat w_n$ と $\Sigma$（$\hat v$ についてのもの）の交点 $x_n$ は $x_0$ に収束し、補題~\ref{B:lem:lambda}(c) から $x_n=\Psi_{\hat u'}(\sigma_n,y_n)$、$x_n\in\Ws(r)\cap\Sigma$、$\phi_{-\sigma_n}(x_n)$ の極限を見れば $\hat u'=\hat u$ である。交点の一意性から $x_n=x(\sigma_n)$ となり、$\hat w_n$ は像に入って矛盾する。異なる組の像が交わらないことも、極限を見れば同じように分かる。
+\end{proof}
+
+\subsection{$\partial^2=0$}\label{B:ss:d2}
+\begin{defn}[Morse 複体]\label{B:def:complex}
+$\CM_k(f,g):=\bigoplus_{\mu(p)=k}\Z\,p$、$\partial p:=\sum_{\mu(q)=\mu(p)-1}\ \sum_{\hat u\in\Mh(p,q)}n(\hat u)\,q$ とする（系~\ref{B:cor:finite}(a) により有限和）。向き $o_p$ を逆にすることは生成元 $p$ を $-p$ に替えることにあたるので、複体は向きの選び方によらず同型である。
+\end{defn}
+
+\begin{thm}\label{B:thm:d2}
+\tP\ $\partial^2=0$。
+\end{thm}
+\begin{proof}
+$\mu(p)=\mu(r)+2$ とし、$\sum_{(\hat u,\hat v)}n(\hat u)n(\hat v)=0$ を示す。$w\in\cM(p,r)$、$x=w(0)$ で、完全列 $0\to T_x\cM(p,r)\to T_x\Wu(p)\to T_xM/T_x\Ws(r)\to0$ によって $T_x\cM(p,r)$ に、$o_p=(o_{\cM},o_r)$ となる向き $o_\cM$ を入れる。$T_x\cM(p,r)$ の中で $\dot w$ は自明な方向なので、$\Mh(p,r)$ に、$o_\cM=(e,\dot w)$ となる向き $e$ を入れる。$\hat u\#_\sigma\hat v$ の端で $e$ と $\partial_\sigma$ を比べる。補題~\ref{B:lem:lambda}(b) により、$\Wu(p)$ の向きは $o_p=n(\hat u)(\partial_\sigma,o_q)$ で、$\sigma$ が大きいとき $\Psi_{\hat u}(\sigma,\cdot)$ は包含に $C^1$ で近いので、$\Wu(q)$ の向き $o_q=n(\hat v)(\dot v,o_r)$ を代入して
+\[
+o_p=n(\hat u)n(\hat v)\,(\partial_\sigma,\dot w,o_r)
+\]
+となる（$\dot w$ は $\dot v$ に近い）。よって $o_\cM=n(\hat u)n(\hat v)(\partial_\sigma,\dot w)$、$e=n(\hat u)n(\hat v)\partial_\sigma$。$\partial_\sigma$ は端に向かう向き（外向き）なので、定理~\ref{B:thm:glue} の像を $\sigma=\sigma_1$ で切り落とした、向きづけられたコンパクトな 1 次元多様体の境界の点の符号は $n(\hat u)n(\hat v)$ である。コンパクトな 1 次元多様体の境界の点の符号の和は $0$ なので、主張を得る。
+\end{proof}
+ホモロジー $\HM_*(f,g):=H_*(\CM_*(f,g),\partial)$ を\emph{Morse ホモロジー}という。係数を $\bbF=\Z/2$ にとれば符号は要らず、「軌道の個数を $2$ で割った余り」だけで定義できる。
+
+\subsection{特異ホモロジーとの同型}\label{B:ss:iso}
+\begin{thm}\label{B:thm:iso}
+\tP\ 自然な同型 $\HM_k(f,g)\cong H_k(M;\Z)$ がある。とくに $\HM_*$ は $(f,g)$ によらない。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：開集合の列。}$V_k:=M\setminus\bigcup_{\mu(p)>k}\Ws(p)$（$-1\le k\le n$）とおく。系~\ref{B:cor:finite}(c) により $V_k$ は開集合で、$\emptyset=V_{-1}\subset V_0\subset\dots\subset V_n=M$、$V_k\setminus V_{k-1}=\bigsqcup_{\mu(p)=k}\Ws(p)$ である。同じ系から、$V_k$ の中で $\bigsqcup_{\mu(p)=k}\Ws(p)$ は閉集合で、各 $\Ws(p)$ もそうである（$\Ws(p)$ の閉包に加わるのは指数が $k$ より大きい点の安定多様体だけ）。すなわち $\Ws(p)$（$\mu(p)=k$）は $V_k$ の、たがいに交わらない閉部分多様体で、余次元は $k$、$\R^{n-k}$ と微分同相である。
+
+\emph{第 2 段：相対ホモロジー。}これらの交わらない管状近傍 $N_p$ をとる。切除定理から
+\[
+H_j(V_k,V_{k-1})\cong\bigoplus_{\mu(p)=k}H_j(N_p,N_p\setminus\Ws(p)).
+\]
+$\Ws(p)$ は可縮なので $N_p\cong\Ws(p)\times\R^k$ で、右辺の各項は $H_j(\R^k,\R^k\setminus0)$、すなわち $j=k$ のとき $\Z$、ほかは $0$ である。生成元は、$\Wu(p)$ の中の $p$ を中心とする小さい閉球体 $D_p\cong D^k$（$\Ws(p)$ と $p$ だけで横断的に交わる）に向き $o_p$ を入れたものの類 $[D_p]$ である。
+
+\emph{第 3 段：胞体複体の議論。}$H_j(V_k,V_{k-1})=0$（$j\ne k$）なので、胞体複体のときとまったく同じ議論で、$C_k:=H_k(V_k,V_{k-1})$ と、三つ組 $(V_k,V_{k-1},V_{k-2})$ の連結準同型 $d:C_k\to C_{k-1}$ について $H_*(M;\Z)\cong H_*(C_*,d)$ である。
+
+\emph{第 4 段：$d=\partial$。}$d[D_p]$ は、球面 $S_p:=\partial D_p$ の類の $H_{k-1}(V_{k-1},V_{k-2})$ での像である（$S_p$ の点の軌道は指数が $k$ より小さい臨界点に収束するので $S_p\subset V_{k-1}$）。$S_p$ として、標準的な座標での球面をとれば、$S_p$ は $\Wu(p)\setminus\{p\}$ の各軌道とちょうど 1 点で横断的に交わる。$\Wu(p)\pitchfork\Ws(q)$ から $S_p\pitchfork\Ws(q)$ で、$\mu(q)=k-1$ なら交点は $\Mh(p,q)$ と 1 対 1 に対応する。$[S_p]$ の $H_{k-1}(N_q,N_q\setminus\Ws(q))$ の成分は交点数である。$S_p$ には $D_p$ の境界の向き（外向き法線を先に並べる）が入っていて、外向き法線は $\dot u$ なので（下向きの流れは $p$ から離れる）、$o_p=(\dot u,o_{S_p})$。一方 $o_p=n(\hat u)(\dot u,o_q)$ なので、$T_xS_p\to T_xM/T_x\Ws(q)$ は向き $o_{S_p}$ を $n(\hat u)o_q$ に写す。よって交点数は $\sum_{\hat u}n(\hat u)$ で、$d[D_p]=\sum_q\sum_{\hat u}n(\hat u)[D_q]$、すなわち $d=\partial$ である。
+\end{proof}
+この証明は $\partial^2=0$ の別証明にもなっている（$d^2=0$ は三つ組の完全列から出る）。使ったのはコンパクト性だけで、貼り合わせは要らなかった。しかし無限次元では $M$ のホモロジーに頼る証明は使えず、定理~\ref{B:thm:d2} の証明だけが生き残る。
+
+\begin{cor}[Morse の不等式]\label{B:cor:ineq}
+\tP\ $c_k$ を指数 $k$ の臨界点の個数、$b_k=\rank H_k(M;\Z)$ とする。係数が非負整数の多項式 $R(t)$ があって $\sum_kc_kt^k=\sum_kb_kt^k+(1+t)R(t)$。とくに $c_k\ge b_k$、$\sum_k(-1)^kc_k=\chi(M)$。
+\end{cor}
+\begin{proof}
+$\Q$ を係数とし、$r_k:=\rank(\partial:\CM_k\to\CM_{k-1})$ とおくと $c_k=b_k+r_k+r_{k+1}$ なので $R(t)=\sum_kr_{k+1}t^k$。
+\end{proof}
+
+\begin{cor}[Poincaré 双対]\label{B:cor:pd}
+\tP\ $M$ が向きづけられているとき $H_k(M;\Z)\cong H^{n-k}(M;\Z)$。係数が $\bbF$ なら向きづけの仮定は要らない。
+\end{cor}
+\begin{proof}
+$(-f,g)$ も Morse--Smale で、臨界点は同じ、指数は $n-\mu(p)$、安定多様体と不安定多様体が入れ替わり、$\cM_{-f}(q,p)$ は $\cM_f(p,q)$ の時間を逆にしたものである。$\Wu_{-f}(p)=\Ws_f(p)$ に、$T_pM=T_p\Wu_f\oplus T_p\Ws_f$ の向きが $M$ の向きになるように向きを入れると、対応する軌道の符号は、$k$ と $n$ だけによる共通の符号を除いて一致する（問~\ref{pr:B_dual}）。よって $\CM_{n-k}(-f)$ の境界作用素は、符号を除いて $\partial:\CM_{k+1}(f)\to\CM_k(f)$ の転置で、$\CM_{n-*}(-f)$ は $\CM_*(f)$ の双対の複体である。$H_{n-k}(M)\cong\HM_{n-k}(-f)\cong H^k(\Hom(\CM_*(f),\Z))\cong H^k(M;\Z)$。$k$ を $n-k$ に替える。
+\end{proof}
+
+\subsection{連続写像：複体のレベルでの不変性}\label{B:ss:cont}
+$\HM_*$ が $(f,g)$ によらないことは定理~\ref{B:thm:iso} から分かったが、無限次元のために、軌道だけを使う証明を与えておく。鍵は、関数の変形を一つ次元の高い多様体の Morse 関数とみることである。
+
+\begin{thm}[連続写像]\label{B:thm:cont}
+\tP\ $(f_0,g_0)$、$(f_1,g_1)$ を Morse--Smale の組とする。両者を結ぶ変形 $(f_t,g_t)$（$t\le\frac13$ で $(f_0,g_0)$、$t\ge\frac23$ で $(f_1,g_1)$）から、次数を保つ鎖写像 $\Phi:\CM_*(f_0,g_0)\to\CM_*(f_1,g_1)$ が、一般の摂動のもとで定まる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item 変形を替えると $\Phi$ は鎖ホモトピックな写像に替わる。
+\item 一定の変形からは恒等写像が得られ、変形をつなぐと合成になる（鎖ホモトピーを除いて）。
+\end{enumerate}
+とくに $\Phi$ はホモロジーの同型 $\HM_*(f_0,g_0)\cong\HM_*(f_1,g_1)$ を引き起こし、それは変形の選び方によらない。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：$\Phi$ の構成。}$S^1=\R/2\Z$ とし、$(f_t,g_t)$ を $t\mapsto-t$ で対称に $[-1,1]$ へ延ばして $M\times S^1$ の上の関数 $F(x,t):=f_t(x)+K\cos\pi t$ と計量 $g_t+\dd t^2$ を考える。$K$ を大きくとれば $\frac13\le t\le\frac23$ で $\partial_tF<0$ なので、臨界点は $(p,0)$（$p\in\Crit f_0$）と $(q,1)$（$q\in\Crit f_1$）で、指数は $\mu(p)+1$、$\mu(q)$ である。$M\times\{0\}$、$M\times\{1\}$ は流れで保たれるので $M\times[0,1]$ も保たれる。以下 $M\times[0,1]$ の中の軌道だけを数える。$M\times\{0\}$ の中の $(p,0)$ と $(p',0)$ を結ぶ軌道は $(f_0,g_0)$ の軌道で、$\Ws(p',0)\subset M\times\{0\}$、$\Wu(p,0)$ は $\partial_t$ の方向を含むので横断的である。$M\times\{1\}$ も同様。$(p,0)$ と $(q,1)$ を結ぶ軌道は $0<t<1$ を通るので、そこで計量を摂動して Morse--Smale にできる（定理~\ref{A:thm:ms} の証明）。$\Wu(p,0)$ の向きを $(\partial_t,o_p)$、$\Wu(q,1)$ の向きを $o_q$ とすると、$M\times\{0\}$ の中の軌道 $u$ について $(\partial_t,o_p)=n(\hat u)(\partial_t,\dot u,o_{p'})=-n(\hat u)(\dot u,\partial_t,o_{p'})$ なので
+\begin{equation}\label{B:eq:cone}
+\partial_F(p,0)=-(\partial_0p,0)+(\Phi p,1),\qquad\partial_F(q,1)=(\partial_1q,1).
+\end{equation}
+ここで $\Phi p:=\sum_{\mu(q)=\mu(p)}\sum n(\hat w)q$ は $(p,0)$ から $(q,1)$ への軌道の個数で、\eqref{B:eq:cone} が $\Phi$ の定義である。$\Mh((p,0),(r,1))$（1 次元の場合）の、$0<t<1$ を通る部分の端は $M\times[0,1]$ の中の折れた軌道なので、定理~\ref{B:thm:d2} の証明から $\partial_F^2=0$、その $(\cdot,1)$ 成分が $-\Phi\partial_0+\partial_1\Phi=0$ である。
+
+\emph{第 2 段：一定の変形。}$(f_t,g_t)\equiv(f,g)$ なら流れは積で、$(p,0)$ から $(q,1)$、$\mu(p)=\mu(q)$ への軌道は $p=q$ で $x\equiv p$ のものだけである。$\dot w=c\,\partial_t$（$c>0$）と $o_{(p,0)}=(\partial_t,o_p)$ から符号は $+1$、積は Morse--Smale なので（問~\ref{pr:A_tilt}(c)）$\Phi=1$。
+
+\emph{第 3 段：正方形の上の変形。}$M\times[0,1]^2$ の上の族 $f_{t,\tau}$ と $F(x,t,\tau)=f_{t,\tau}(x)+K\cos\pi t+K\cos\pi\tau$ について同じことをする。臨界点は四つの角 $(i,j)\in\{0,1\}^2$ の上にあり、指数は $\mu+2-i-j$ である。$\Phi_{ij\to i'j'}$ を辺の上の軌道を数えた写像、$S$ を内部を通って角 $(0,0)$ から $(1,1)$ へ行く軌道を数えた写像（次数を $1$ 上げる）とすると、$\partial_F^2=0$ の、角 $(0,0)$ から $(1,1)$ への成分は
+\[
+\pm S\partial\pm\partial S=\Phi_{01\to11}\Phi_{00\to01}-\Phi_{10\to11}\Phi_{00\to10}
+\]
+の形になる（右辺の相対的な符号は、向きを $(\partial_t,\partial_\tau,o_p)$ などとすると、二つの辺を通る順序が $\partial_t$ と $\partial_\tau$ を入れ替えることから $-1$ である）。(a)：$t=0$ の辺で $f_0$、$t=1$ の辺で $f_1$（$\tau$ によらず一定）、$\tau=0$ と $\tau=1$ の辺で二つの変形をとると、第 2 段から $\Phi_{\tau=1}-\Phi_{\tau=0}=\pm S\partial\pm\partial S$。(b)：$t=0$ の辺で $f_0$ から $f_1$、$\tau=1$ の辺で $f_1$ から $f_2$、$\tau=0$ の辺で $f_0$ から $f_2$、$t=1$ の辺で $f_2$（一定）をとると、$\Phi_{12}\Phi_{01}$ と $\Phi_{02}$ が鎖ホモトピックになる。
+
+最後の主張は、$f_0\to f_1\to f_0$ とつないだ変形が一定の変形に変形できることと (a)(b) から。
+\end{proof}
+この証明は、方程式の言葉では、時間による勾配流 $\dot u=-\grad f_{s}(u)$（$f_s$ は $s\to-\infty$ で $f_0$、$s\to+\infty$ で $f_1$）の解を数えることにあたる。§\ref{C:sec5} と §\ref{D:sec6} では、この方程式は、積でない計量を入れた円柱 $\R\times Y$ の上の 4 次元の方程式になる。
+
+\subsection{解析的な貼り合わせ}\label{B:ss:aglue}
+定理~\ref{B:thm:glue} の証明は $\Wu$、$\Ws$ という部分多様体を使った。無限次元で通用するのは、近似解を作って真の解に直す次の証明である。ゲージ2 §6 の Taubes の構成と同じ型の議論で、円柱の上ではそれよりずっとやさしい。
+
+$\mu(p)=\mu(q)+1=\mu(r)+2$、$u\in\cM(p,q)$、$v\in\cM(q,r)$ とし、$q$ のまわりの標準的な座標で $u(s)=(0,e^{-s}a)$（$s\ge0$）、$v(s)=(e^{s}b,0)$（$s\le0$）とする（時間をずらしてこうできる）。$\beta:\R\to[0,1]$ を $s\le-1$ で $0$、$s\ge1$ で $1$ の滑らかな関数とし、$T\ge2$ について\emph{近似解}を
+\begin{equation}\label{B:eq:preglue}
+w_T(s):=\begin{cases}u(s+T)&(s\le-1)\\\bigl(\beta(s)e^{s-T}b,\ (1-\beta(s))e^{-s-T}a\bigr)&(|s|\le1)\\v(s-T)&(s\ge1)\end{cases}
+\end{equation}
+とおく。
+\begin{prop}\label{B:prop:aglue}
+\tP\ $T_0$、$C$ があって、$T\ge T_0$ について、$w_T$ に沿ったベクトル場 $\xi_T$ で、$\exp_{w_T}\xi_T$ が $p$ から $r$ への軌道となり $\nrm{\xi_T}_{W^{1,2}}\le Ce^{-T}$ となるものがある。$\xi_T$ は $T$ に連続により、$\exp_{w_T}\xi_T$ の類は $T\to\infty$ で $(\hat u,\hat v)$ に収束する。
+\end{prop}
+\begin{proof}
+$\cF(w):=\dot w+\grad f(w)$ とおく。
+
+\emph{第 1 段：誤差。}座標の中で $\cF(w)=(\dot w_--w_-,\dot w_++w_+)$ なので、$\cF(w_T)=\dot\beta(s)\,(e^{s-T}b,-e^{-s-T}a)$ で台は $[-1,1]$、$\nrm{\cF(w_T)}_{L^2}\le Ce^{-T}$。
+
+\emph{第 2 段：右逆写像。}$w_T$ に沿った線形化を $D_T=\frac{\dd}{\dd s}+A_T(s)$ と書く。座標の中では計量は平坦、$f$ は 2 次式なので、そこでの $A_T$ は一定の行列 $A_q$ である。よって枠を合わせると、$A_u$、$A_v$ を $u$、$v$ に沿った族として $A_T(s)=A_u(s+T)$（$s\le T$）、$A_T(s)=A_v(s-T)$（$s\ge-T$）で、$|s|\le T$ ではどちらも $A_q$ である。$(f,g)$ は Morse--Smale なので $D_u$、$D_v$ は全射で、有界な右逆写像 $Q_u$、$Q_v:L^2\to W^{1,2}$（像は核の直交補空間）がある。時間をずらしたものも同じ記号で書く。$\beta_1$ を $s\le0$ で $1$、$s\ge\frac T2$ で $0$、$|\dot\beta_1|\le\frac4T$ の関数、$\beta_2(s):=\beta_1(-s)$ とし、
+\[
+\tilde Q_T\eta:=\beta_1Q_u(\eta|_{s<0})+\beta_2Q_v(\eta|_{s>0})
+\]
+とおく。$\beta_1$ の台では $D_T=D_u$ なので
+\[
+D_T\tilde Q_T\eta=\eta+\dot\beta_1Q_u(\eta|_{s<0})+\dot\beta_2Q_v(\eta|_{s>0}),\qquad\nrm{D_T\tilde Q_T\eta-\eta}\le\frac{C}{T}\nrm\eta .
+\]
+$T$ が大きければ $Q_T:=\tilde Q_T(D_T\tilde Q_T)^{-1}$ は $D_T$ の右逆写像で、$\nrm{Q_T}\le C$（$T$ によらない）。
+
+\emph{第 3 段：縮小写像。}$W^{1,2}(\R)\subset C^0(\R)$ なので、平行移動で $T_{\exp\xi}M$ を $T_{w_T}M$ と同一視して $\cF(\exp_{w_T}\xi)=\cF(w_T)+D_T\xi+N_T(\xi)$ と書くと、$|\xi|\le1$ のとき $\nrm{N_T(\xi)-N_T(\xi')}_{L^2}\le C(\nrm\xi_{W^{1,2}}+\nrm{\xi'}_{W^{1,2}})\nrm{\xi-\xi'}_{W^{1,2}}$（$M$ はコンパクトなので $C$ は $T$ によらない）。$\xi=Q_T\zeta$ とおけば、解くべき式は $\zeta+N_T(Q_T\zeta)=-\cF(w_T)$ で、ゲージ2 補題 6.14 により、$\nrm{\cF(w_T)}\le Ce^{-T}$ が小さければ $\nrm\zeta\le2Ce^{-T}$ の解がただ一つある。$\xi_T:=Q_T\zeta$。連続性は同じ補題の (c) から、収束は $\nrm{\xi_T}_{C^0}\le Ce^{-T}$ と \eqref{B:eq:preglue} から。
+\end{proof}
+逆に、$(\hat u,\hat v)$ に収束する軌道の列 $\hat w_n$ は、大きい $n$ で $\exp_{w_{T_n}}\xi_{T_n}$ の類に一致する。その理由は次のとおりである。$\Ker D_T$ は 2 次元で（指数 $2$ で全射）、近似解の族の接ベクトル $\partial_Tw_T$ と $\dot w_T$ が $\Ker D_T$ の補空間 $\Ran Q_T$ に対して一様に横断的なので、$(\sigma,T,\zeta)\mapsto\exp_{w_T(\cdot+\sigma)}(Q_T\zeta)$ は $w_T$ の近くの道を一様な大きさの近傍で径数づける。命題~\ref{A:prop:conv} のエネルギーの評価から $\hat w_n$ は首の部分でも $w_{T}$ に $W^{1,2}$ で近いので、ある $(\sigma_n,T_n,\zeta_n)$ で書け、第 3 段の一意性から $\zeta_n$ は上の解である。
+
+\begin{rem}[Floer 理論への翻訳]\label{B:rem:dict}
+この節の証明を無限次元に移すとき、各段は次のように置き換わる。
+(1) \emph{コンパクト性}（定理~\ref{B:thm:comp}）の第 1 段で使った「$M$ のコンパクト性と Arzelà--Ascoli」は、ASD 方程式では Uhlenbeck のコンパクト性（泡が出うる）、SW 方程式では先験的評価になる。第 2 段のエネルギーの議論はそのまま使える。
+(2) \emph{横断性}（定理~\ref{A:thm:ms}）は、汎関数の摂動と、線形化方程式の一意接続性で示す。
+(3) \emph{貼り合わせ}は命題~\ref{B:prop:aglue} の三段がそのまま使える。$Q_u$ の存在は横断性、$\beta_1$ の微分が $O(1/T)$ であること、非線形項の 2 次の評価だけが要る。
+(4) \emph{向き}は、$\Wu(p)$ の代わりに、線形化作用素の行列式直線束（ゲージ2 §5）を使う。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{13\baselineskip}
+\begin{keybox}{§\ref*{B:sec4} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 軌道の列の極限は折れた軌道。Morse--Smale なら折れる回数は指数の差で抑えられる。
+\item $\Wu(p)$ は $\hat u\in\Mh(p,q)$ ごとに一枚ずつ、向き $n(\hat u)o_q$ で $\Wu(q)$ を境界にもつ。これが $\partial^2=0$ の符号まで込めた説明である。
+\item $V_k=M\setminus\bigcup_{\mu(p)>k}\Ws(p)$ の列から $\HM_*\cong H_*(M;\Z)$。Morse の不等式、Poincaré 双対が従う。
+\item 解析的な貼り合わせ：近似解の誤差 $O(e^{-T})$、一様に有界な右逆写像、縮小写像。無限次元ではこちらを使う。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec4} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{$\Mh$ と $\cM$。}有限個になるのは $\Mh(p,q)$ で、$\cM(p,q)$ はその個数だけの直線である。
+\item \emph{中間の臨界点の指数。}$\mu(p)=\mu(r)+2$ のとき、中間に現れる臨界点は指数 $\mu(r)+1$ のものだけである。Morse--Smale でないと、指数が落ちない折れ方が起き、$\partial^2=0$ は成り立たない（問~\ref{pr:A_height}(c)）。
+\item \emph{$\Phi$ が数えるもの。}連続写像 $\Phi$ は、指数が\emph{等しい}臨界点の間の、時間による方程式の解を数える。この方程式は平行移動で不変でないので、$\R$ で割らない。
+\end{itemize}
+
+\subsection*{§\ref*{B:sec4} の問題}
+\begin{probl}{★標準}{B_rpn}
+問~\ref{pr:A_rpn} の $\RP^n$ の Morse 関数を使う。
+(a) $\Mh([e_j],[e_{j-1}])$ の 2 点の軌道の符号の比が $(-1)^{j}$ であることを、対称変換 $T:x_{j-1}\mapsto-x_{j-1}$（ほかの座標は不変）を使って示せ。
+(b) $\partial[e_j]=\pm(1+(-1)^j)[e_{j-1}]$ を示し、$H_*(\RP^n;\Z)$ と $H_*(\RP^n;\bbF)$ を求めよ。
+\end{probl}
+
+\begin{probl}{★基本}{B_surface}
+$\Sigma_g$ を種数 $g$ の向きづけられた閉曲面とする。
+(a) $\Sigma_g$ の上の Morse 関数の臨界点の個数は $2g+2$ 以上であることを示せ。等号が成り立つとき、$\bbF$ 係数で $\partial=0$ であることを示せ。
+(b) 図~\ref{A:fig:heart} の球面について、向きを選んで $\partial$ を計算し、$\partial^2=0$ と $H_*$ を確かめよ。
+(c) $M$ を閉 3 次元多様体で $H_1(M;\Z)=0$ とする。極大点と極小点が一つずつの Morse 関数では、指数 $1$ と $2$ の臨界点は同じ個数 $m$ で、$\partial:\CM_2\to\CM_1$ は行列式 $\pm1$ の $m\times m$ 整数行列であることを示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_dual}
+系~\ref{B:cor:pd} の証明の符号の主張を示せ：$M$ を向きづけ、$\Ws(p)$ の向き $o_p'$ を $(o_p,o_p')=o_M$ で定める。$\hat u\in\Mh_f(p,q)$、$\mu(p)=\mu(q)+1=k+1$ について、$-f$ の軌道 $\hat u^{-}\in\Mh_{-f}(q,p)$ の符号は $n(\hat u^-)=(-1)^{k+1}n(\hat u)$ である。
+\end{probl}
+
+\begin{probl}{標準}{B_cont}
+$M=S^1=\R/2\pi\Z$、$f_0(x)=\cos x$、$f_1(x)=\cos2x$ とする。
+(a) 二つの Morse 複体を書け（$\bbF$ 係数でよい）。
+(b) $\Phi:\CM_*(f_0)\to\CM_*(f_1)$ がホモロジーの同型であることだけを使って、$\Phi$ としてありうる写像をすべて求めよ。
+(c) $\Phi$ が鎖のレベルで同型になりえないことを確かめ、「不変なのはホモロジーだけである」ことを説明せよ。
+\end{probl}

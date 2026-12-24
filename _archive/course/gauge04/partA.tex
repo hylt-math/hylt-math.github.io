@@ -1,0 +1,426 @@
+%==================================================
+% ゲージ理論 第4巻　§1〜§2
+%==================================================
+\setcounter{section}{0}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{主題と地図}\label{A:sec1}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 閉多様体の Morse 関数 $f$ から、臨界点を生成元とし、勾配流の軌道を数えて境界作用素を作ると、もとの多様体のホモロジーが得られる。この作り方は「臨界点」「軌道」「軌道の空間の次元・コンパクト性・貼り合わせ」だけを使い、空間そのものの位相を直接には使わない。
+\item Floer 理論は同じ作り方を、無限次元の空間の上の汎関数に使う。臨界点の指数は無限大だが、軌道の空間の次元は有限で、作用素の族のスペクトル流として計算できる。
+\item 閉 3 次元多様体 $Y$ の上の Chern--Simons 汎関数からは instanton Floer ホモロジーが、Chern--Simons--Dirac 汎関数からは monopole Floer ホモロジーが得られる。軌道はそれぞれ円柱 $\R\times Y$ の上の ASD 接続と Seiberg--Witten 方程式の解である。
+\end{enumerate}
+\end{goalbox}
+
+この節は全体の見取り図である。Morse 理論の二つの見方を比べ、無限次元で何が残り何が変わるかを説明したあと、主定理と証明の地図を述べる。正確な定義と証明は §\ref{A:sec2} 以降で与える。この節で使う前の巻の結果は次のとおりである。ゲージ1 注意 2.16（3 次元の Chern--Simons 汎関数）、注意 7.10（勾配流としての ASD 方程式）、定理 7.21（Uhlenbeck のコンパクト化）。ゲージ2 定理 3.7（次元公式）、注意 4.17（ホロノミー摂動）。ゲージ3 命題 4.1（先験的評価）、§7.7（第 4 巻への予告）。指数定理6 定理 7.1（円柱の指数とスペクトル流）。
+
+\Needspace*{8\baselineskip}
+\subsection{Morse 理論の二つの見方}\label{A:ss:two}
+$M$ を閉多様体、${f:M\to\R}$ を滑らかな関数で、臨界点がすべて非退化なもの（Morse 関数）とする。臨界点 $p$ での Hesse 行列の負の固有値の個数を $p$ の\emph{指数}といい、$\mu(p)$ と書く。
+
+\emph{古典的な見方。}部分集合 $M^a:=\{f\le a\}$ を $a$ について大きくしていく。$a$ が臨界値を越えないあいだは $M^a$ の微分同相型は変わらず、指数 $k$ の臨界点を越えるたびに $k$ 次元の胞体が一つ付く。こうして $M$ は、臨界点と 1 対 1 に対応する胞体をもつ胞体複体とホモトピー同値になる（Morse、Bott、Milnor）\tC。
+
+\emph{軌道を数える見方。}Riemann 計量 $g$ を選び、下向きの勾配流 $\dot u=-\grad f(u)$ を考える。軌道 $u(s)$ は $s\to\pm\infty$ で臨界点に収束する。指数がちょうど $1$ だけ違う臨界点 $p$、$q$（$\mu(p)=\mu(q)+1$）を結ぶ軌道は、$g$ が一般なら（時間の平行移動を除いて）有限個である。符号をつけて数えた個数を $n(p,q)$ とし、
+\begin{equation}\label{A:eq:bd}
+C_k:=\bigoplus_{\mu(p)=k}\Z\,p,\qquad \partial p:=\sum_{\mu(q)=\mu(p)-1}n(p,q)\,q
+\end{equation}
+とおくと、$\partial^2=0$ で、ホモロジーは $H_*(M;\Z)$ に一致する。この見方は Thom、Smale、Milnor の仕事に含まれているが、「軌道を数える複体」としてはっきり取り上げられたのは Witten の 1982 年の論文（Supersymmetry and Morse theory）からである\tC。
+
+\emph{例（球面と、ゆがんだ球面）。}$S^2\subset\R^3$ の高さ関数の臨界点は北極（指数 $2$）と南極（指数 $0$）だけで、$\partial=0$、ホモロジーは $C_*$ そのもので $H_2=H_0=\Z$ となる。球面を押して頂上を二つにすると（図~\ref{A:fig:heart}）、極大点 $p_1$、$p_2$、鞍点 $q$、極小点 $r$ が現れる。$p_1$、$p_2$ から $q$ への軌道は一つずつ、$q$ から $r$ への軌道は手前と向こう側に二つある。符号を付けると $\partial p_1=q$、$\partial p_2=-q$、$\partial q=r-r=0$ となって、$H_2=\Z(p_1+p_2)$、$H_1=0$、$H_0=\Z r$ が得られる。関数を変えて臨界点が増えても、ホモロジーは変わらない。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.9,
+  crit/.style={circle,fill=black,inner sep=1.5pt},
+  mid/.style={postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=2mm]}}}}]
+\begin{scope}
+\draw[thick] (0,0.55) .. controls (0.35,1.7) and (1.7,1.75) .. (2,0.4) .. controls (2.25,-1) and (0.9,-1.9) .. (0,-1.9) .. controls (-0.9,-1.9) and (-2.25,-1) .. (-2,0.4) .. controls (-1.7,1.75) and (-0.35,1.7) .. (0,0.55);
+\node[crit,label=above:{$p_1$}] (p1) at (-1.12,1.35) {};
+\node[crit,label=above:{$p_2$}] (p2) at (1.12,1.35) {};
+\node[crit,label=above:{$q$}] (q) at (0,0.55) {};
+\node[crit,label=below:{$r$}] (r) at (0,-1.9) {};
+\draw[mid,blue!60!black] (p1) .. controls (-0.75,1.2) and (-0.4,0.9) .. (q);
+\draw[mid,blue!60!black] (p2) .. controls (0.75,1.2) and (0.4,0.9) .. (q);
+\draw[mid,red!60!black] (q) .. controls (-0.75,-0.1) and (-0.75,-1.2) .. (r);
+\draw[mid,red!60!black,dashed] (q) .. controls (0.75,-0.1) and (0.75,-1.2) .. (r);
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\node[crit,label=above:{$p$}] (P) at (0,1.5) {};
+\node[crit,label=left:{$q$}] (Q) at (-1.5,-0.2) {};
+\node[crit,label=right:{$q'$}] (Q2) at (1.5,-0.2) {};
+\node[crit,label=below:{$r$}] (R) at (0,-1.9) {};
+\foreach \b in {-34,-16,0,16,34}{\draw[gray!70] (P) to[bend left=\b] (R);}
+\draw[mid,thick,blue!60!black] (P)--(Q);\draw[mid,thick,blue!60!black] (Q)--(R);
+\draw[mid,thick,blue!60!black] (P)--(Q2);\draw[mid,thick,blue!60!black] (Q2)--(R);
+\end{scope}
+\end{tikzpicture}
+\caption{左：頂上が二つある球面の高さ関数（破線は向こう側の軌道）。右：指数が $2$ だけ違う $p$、$r$ を結ぶ軌道の 1 径数族。両端では軌道が中間の臨界点 $q$、$q'$ で折れる。1 次元のコンパクトな多様体の端は偶数個なので、折れた軌道の個数は（符号を付けて）$0$ になる。これが $\partial^2=0$ の理由である。}
+\label{A:fig:heart}
+\end{figure}
+
+\emph{$\partial^2=0$ の理由。}$\partial^2p$ の $r$ の係数は、折れた軌道 $p\to q\to r$ の個数である。$\mu(p)=\mu(r)+2$ のとき、$p$ から $r$ への軌道の空間は（平行移動で割って）1 次元の多様体で、その端がちょうど折れた軌道に対応する（コンパクト性と貼り合わせ）。1 次元のコンパクトな多様体の端の個数は符号を付けて $0$ なので $\partial^2=0$ となる。古典的な見方と違って、ここでは $M$ の部分集合の位相を使っていない。使ったのは、軌道の空間の\emph{次元}、\emph{コンパクト性}、\emph{貼り合わせ}である。
+
+\Needspace*{8\baselineskip}
+\subsection{無限次元で何が残るか}\label{A:ss:infinite}
+$M$ を無限次元の空間に、$f$ をその上の汎関数に替える。すぐに二つの困難が見える。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em,before=\raggedright]
+\item \emph{指数が無限大になる。}Chern--Simons 汎関数の Hesse 作用素は 3 次元の 1 階の自己共役楕円型作用素で、固有値は $\pm\infty$ の両側に並ぶ。臨界点の指数も余指数も無限大で、臨界点を越えても位相は変わらない（無限次元の胞体は可縮で、その境界の球面も可縮である）。古典的な見方は使えない。
+\item \emph{初期値問題が解けない。}同じ理由で、勾配流の方程式を初期値問題として見ると、どちら向きの時間にも解けない。
+\end{enumerate}
+Floer の発見は、それでも軌道を数える見方は生き残るということだった。鍵になるのは次の三点である。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \emph{軌道の方程式は楕円型である。}$-\infty$ と $+\infty$ での極限を指定した境界値問題として見れば、軌道の方程式は $\R\times Y$ の上の楕円型方程式で、線形化は Fredholm 作用素になる。
+\item \emph{指数の差は有限である。}線形化は ${\frac{\dd}{\dd s}+A(s)}$ の形で（$A(s)$ は軌道に沿った Hesse 作用素）、その Fredholm 指数は、$A(s)$ の固有値が $s$ とともに負から正へ何個移ったか、すなわちスペクトル流に等しい（定理~\ref{B:thm:sf}）。有限次元ではこれは $\mu(p)-\mu(q)$ である。
+\item \emph{コンパクト性は 4 次元のゲージ理論が与える。}軌道の列の極限は、折れた軌道か泡である。instanton の泡は次元を $8$ 落とすので低い次元では現れず、Seiberg--Witten 方程式ではそもそも泡が立たない。
+\end{itemize}
+比較を表~\ref{A:tab:compare} にまとめる。
+
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{4.7cm}@{}}
+\toprule
+ & Morse（§\ref{A:sec2}〜§\ref{B:sec4}） & instanton Floer（§\ref{C:sec5}） & monopole Floer（§\ref{D:sec6}） \\
+\midrule
+空間 & 閉多様体 $M$ & $\SU(2)$ 接続の空間 $\cB(Y)$ & $(B,\varphi)$ の空間 $\cB(Y,\fs)$ \\
+汎関数 & $f$ & $\ff=-\frac12\cs$（$4\pi^2\Z$ を法として定まる） & $\csd$（$c_1(\fs)$ が捩れなら一価） \\
+臨界点 & $\dd f=0$ & 平坦接続（$\pi_1(Y)\to\SU(2)$） & 3 次元の SW 方程式の解 \\
+軌道 & $\dot u=-\grad f$ & $\R\times Y$ の上の ASD 接続 & $\R\times Y$ の上の SW 方程式の解 \\
+Hesse 作用素 & 対称行列 & $L_B$（$\star\dd_B$ と $\dd_B$） & $\star\dd$ と Dirac 作用素 $D_B$ \\
+次数 & $\Z$ & $\Z/8$ & $\Z$（$c_1(\fs)$ が捩れのとき相対的に） \\
+コンパクト性 & 折れた軌道 & 折れた軌道と泡（次元 $8$ ずつ） & 折れた軌道だけ \\
+可約な臨界点 & なし & 自明な接続 $\theta$ & $\varphi=0$（避けられない。爆発で処理） \\
+得られるもの & $H_*(M;\Z)$ & $\FI_*(Y)$ & $\HMto_*$、$\HMfrom_*$、$\HMbar_*$ \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:compare}\centerline{表~\thetable: 三つの理論の比較（$Y$ は整係数ホモロジー球面とする）。}
+
+\Needspace*{8\baselineskip}
+\subsection{経緯}\label{A:ss:history}
+Witten の 1982 年の論文は、Morse 関数で変形した Laplacian の低い固有状態の間のトンネル効果として \eqref{A:eq:bd} を導いた。Floer は 1987--88 年に、シンプレクティック幾何の Arnold 予想（§\ref{E:sec7}）のために、ループ空間の上の作用汎関数について軌道の複体を作り、続いて 3 次元多様体の Chern--Simons 汎関数に同じ方法を使った（An instanton-invariant for 3-manifolds, Comm.\ Math.\ Phys.\ 118 (1988)）\tC。背景には、Casson が 1985 年に定義した整係数ホモロジー球面の不変量があった。Taubes は、Casson 不変量が（$2$ 倍と符号を除いて）平坦接続を符号つきで数えたもの、すなわち Chern--Simons 汎関数の「Euler 標数」であることを示し（J.\ Differential Geom.\ 31 (1990)）、Floer のホモロジーはその精密化になった\tC。Donaldson は、境界のある 4 次元多様体の Donaldson 不変量が境界の Floer ホモロジーに値をとり、切り貼りの公式をみたすことを示した\tC。1994 年以降は同じ理論が Seiberg--Witten 方程式について作られ、可約解の扱いを含めた完全な形は Kronheimer--Mrowka の本『Monopoles and Three-Manifolds』（2007）で与えられた\tC。
+
+\Needspace*{8\baselineskip}
+\subsection{主定理}\label{A:ss:main}
+この巻で扱う主定理は次のとおりである（正確な主張は各定理を見よ）。
+\begin{enumerate}[label=(\Roman*),leftmargin=2.2em,before=\raggedright]
+\item \emph{勾配流}（§\ref{A:sec2}）：Morse 関数は豊富にあり（命題~\ref{A:prop:exist}）、勾配流の軌道は臨界点に指数的に収束する（命題~\ref{A:prop:conv}）。安定多様体 $\Ws(p)$、不安定多様体 $\Wu(p)$ は Euclid 空間と微分同相な部分多様体で（定理~\ref{A:thm:stable}）、一般の計量についてたがいに横断的に交わる（定理~\ref{A:thm:ms}）。
+\item \emph{線形理論}（§\ref{B:sec3}）：$\R$ の両端で可逆な自己共役作用素の族 $A(s)$ について、$\frac{\dd}{\dd s}+A(s)$ は Fredholm で、指数はスペクトル流に等しい（定理~\ref{B:thm:fred}・\ref{B:thm:sf}）。有限次元でも無限次元でも同じ定理である。
+\item \emph{Morse ホモロジー}（§\ref{B:sec4}）：軌道の空間のコンパクト性（定理~\ref{B:thm:comp}）と貼り合わせ（定理~\ref{B:thm:glue}）から $\partial^2=0$ が出て、ホモロジーは特異ホモロジーと同型である（定理~\ref{B:thm:d2}・\ref{B:thm:iso}）。
+\item \emph{instanton Floer ホモロジー}（§\ref{C:sec5}）：整係数ホモロジー球面 $Y$ について、$\ff$ の軌道は円柱の上の ASD 接続で、次数は $\Z/8$ に値をとる（定理~\ref{C:thm:mod8}）。次元 $2$ 以下では泡も自明な接続での折れも起きず（定理~\ref{C:thm:comp}）、良い摂動を使って $\FI_*(Y)$ が定まる（定理~\ref{C:thm:floer}）。
+\item \emph{monopole Floer ホモロジー}（§\ref{D:sec6}）：円柱の上の SW 方程式の解はすべて各点で一様に抑えられる（命題~\ref{D:prop:apriori}）。可約解は爆発で境界の上の臨界点に変わり、境界つき多様体の Morse ホモロジー（定理~\ref{D:thm:bdry}）をモデルとして三つの群 $\HMto$、$\HMfrom$、$\HMbar$ が定まる。$S^3$ の場合を計算する（定理~\ref{D:thm:s3}）。
+\item \emph{広がり}（§\ref{E:sec7}）：コボルディズムの写像と貼り合わせ公式、手術の完全三角形、シンプレクティック幾何の Floer 理論と Arnold 予想、ほかの Floer 理論との関係。
+\end{enumerate}
+(I)〜(III) は完全に証明する。(IV) と (V) では、汎関数、線形化、次数、先験的評価、コンパクト性、$\partial^2=0$ の組み立てを証明し、摂動による横断性や、計量と摂動によらないことの細部は文献を引用する。範囲は冒頭の表~\ref{A:tab:scope} にまとめた。
+
+\Needspace*{20\baselineskip}
+\subsection{証明の地図}\label{A:ss:map}
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,inner sep=3pt,text width=#1},
+  box/.default=4.0cm,
+  pre/.style={box=3.9cm,fill=gray!10},
+  arr/.style={-{Stealth[length=2mm]},thick},
+  darr/.style={-{Stealth[length=2mm]},thick,dashed},
+  x=1cm,y=1cm]
+\node[box,fill=blue!6] (A2) at (-2.6,0) {§\ref{A:sec2} Morse 関数、安定多様体、\\Morse--Smale 条件};
+\node[box,fill=blue!6] (B3) at (2.6,0) {§\ref{B:sec3} $\frac{\dd}{\dd s}+A(s)$ の指数\\＝スペクトル流};
+\node[box=4.6cm,fill=blue!6] (B4) at (0,-2.1) {§\ref{B:sec4} コンパクト性、貼り合わせ、\\$\partial^2=0$、$H_*(M)$ との同型};
+\node[pre] (g12) at (-5.6,-2.1) {ゲージ1・2：$\cs$、\\Uhlenbeck のコンパクト性、\\次元公式};
+\node[pre] (g3) at (5.6,-2.1) {ゲージ3：SW 方程式、\\先験的評価};
+\node[box,fill=green!6] (C5) at (-3.1,-4.4) {§\ref{C:sec5} instanton Floer\\ホモロジー $\FI_*(Y)$};
+\node[box,fill=green!6] (D6) at (3.1,-4.4) {§\ref{D:sec6} monopole Floer\\ホモロジー};
+\node[box=4.6cm,fill=orange!8] (E7) at (0,-6.5) {§\ref{E:sec7} コボルディズム、手術、\\Arnold 予想};
+\node[pre,text width=7.4cm] (V4) at (0,-8.3) {シリーズ「Seiberg--Witten 理論とホモトピー論」};
+\draw[arr] (A2.south)--(B4.north west);
+\draw[arr] (B3.south)--(B4.north east);
+\draw[arr] (B4.south west)--(C5.north);
+\draw[arr] (B4.south east)--(D6.north);
+\draw[arr] (g12.south)--(C5.north west);
+\draw[arr] (g3.south)--(D6.north east);
+\draw[arr] (C5.south)--(E7.north west);
+\draw[arr] (D6.south)--(E7.north east);
+\draw[darr] (E7.south)--(V4.north);
+\end{tikzpicture}
+\caption{この巻の証明の地図。灰色は前の巻と次のシリーズ、実線の矢印は「使う」、破線は「次のシリーズへ」。§\ref{B:sec3} の線形理論は、§\ref{B:sec4} を通すほか、§\ref{C:sec5}〜§\ref{E:sec7} のすべてで次元の計算に直接使う。}
+\label{A:fig:map}
+\end{figure}
+
+依存関係を図~\ref{A:fig:map} に示す。§\ref{A:sec2}〜§\ref{B:sec4} はそれだけで閉じた有限次元の理論で、ゲージ理論の知識を使わない。§\ref{C:sec5} と §\ref{D:sec6} はたがいに独立に読める。どちらも「§\ref{B:sec4} の証明のどの段が、4 次元のゲージ理論のどの定理に置き換わるか」という形で書いてある。
+
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{A:sec1} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Morse 複体：生成元は臨界点、境界作用素は指数が $1$ 違う臨界点を結ぶ軌道の個数。$\partial^2=0$ は、1 次元の軌道の空間の端が折れた軌道であることから出る。
+\item 無限次元では指数は無限大だが、指数の差はスペクトル流として意味をもつ。軌道の方程式は $\R\times Y$ の上の楕円型方程式で、初期値問題ではなく境界値問題として扱う。
+\item 必要なのは「次元（Fredholm 理論）・横断性・コンパクト性・貼り合わせ・向き」の五つで、この順に準備する。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{A:sec1} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item 流れは\emph{下向き}（$\dot u=-\grad f$）にとる。$\cM(p,q)$ は $s\to-\infty$ で $p$、$s\to+\infty$ で $q$ に近づく軌道の空間で、空でなければ（$p\ne q$ のとき）$f(p)>f(q)$。上向きの流れを使う文献では、ホモロジーとコホモロジーが入れ替わる。
+\item 軌道の空間 $\cM(p,q)$（径数つき）と、時間の平行移動で割った $\Mh(p,q)$ を区別する。次元は $\mu(p)-\mu(q)$ と $\mu(p)-\mu(q)-1$ である。
+\item 複体 $(C_*,\partial)$ は計量と関数によって変わる。変わらないのはホモロジーである。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec1} の問題}
+\begin{probl}{★基本}{A_height}
+(a) $S^n\subset\R^{n+1}$ の関数 $f(x)=x_{n+1}$ が Morse 関数で、臨界点は 2 点、指数は $n$ と $0$ であることを確かめよ。丸い計量についての軌道を求め、$n\ge2$ のとき \eqref{A:eq:bd} から $H_*(S^n;\Z)$ を求めよ。
+(b) $T^2=(\R/2\pi\Z)^2$ の関数 $f(x,y)=\cos x+\cos y$ が Morse 関数であることを示し、臨界点と指数を求めよ。平坦な計量についての軌道をすべて求め、指数が $1$ だけ違う臨界点を結ぶ軌道の個数を数えよ。係数を $\bbF=\Z/2$ にとって $\partial=0$ を確かめ、$H_*(T^2;\bbF)$ を求めよ。
+(c) $T^2\subset\R^3$ をまっすぐ立てたトーラス（回転軸が水平）の高さ関数では、二つの鞍点を結ぶ軌道がある。このとき \eqref{A:eq:bd} をそのまま使えない理由を、$\cM(p,q)$ の期待される次元 $\mu(p)-\mu(q)$ から説明せよ。
+\end{probl}
+
+%==================================================
+\clearpage
+\section{Morse 関数と勾配流}\label{A:sec2}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 非退化な臨界点のまわりでは、座標を選べば $f=f(p)-|x_-|^2+|x_+|^2$ となる（Morse の補題）。ほとんどすべての線形関数の制限が Morse 関数である。
+\item 勾配流の軌道は両端で臨界点に指数的に収束する。その証明の要は不等式 $|f-f(p)|\le C|\grad f|^2$ で、同じ論法が §\ref{C:sec5} の ASD 接続にも使われる。
+\item 安定・不安定多様体は Euclid 空間と微分同相な部分多様体で、軌道の空間 $\cM(p,q)=\Wu(p)\cap\Ws(q)$ の横断性は、線形化作用素 $D_u=\nabla_s+\Hess f$ の全射性と同値である。一般の計量で横断性が成り立つ。
+\end{enumerate}
+\end{goalbox}
+
+$M$ を連結な閉 $n$ 次元多様体、$f\in\Cinf(M)$ とする。臨界点の集合を $\Crit f$ と書く。使う前の巻の結果は、基礎1 定理 A.5（Sard の定理）、ゲージ2 定義 4.2・定理 4.3・補題 4.4（Fredholm 写像と Sard--Smale の定理）である。
+
+\subsection{Morse 関数}\label{A:ss:morse}
+\begin{defn}\label{A:def:morse}
+$p\in\Crit f$ での Hesse 形式 $\Hess_pf:T_pM\times T_pM\to\R$ を、座標で $\bigl(\partial_i\partial_jf(p)\bigr)$ を行列とする対称双線形形式とする（$\dd f(p)=0$ なので座標のとり方によらない）。$\Hess_pf$ が非退化のとき $p$ を\emph{非退化}といい、負の固有値の個数 $\mu(p)$ を\emph{（Morse）指数}という。臨界点がすべて非退化な $f$ を\emph{Morse 関数}という。
+\end{defn}
+計量 $g$ があるとき、$\Hess_pf$ は $T_pM$ の対称な線形変換 $A_p$（$g(A_pv,w)=\Hess_pf(v,w)$）と同じもので、一般の点では $\nabla\grad f$ が対応する。$p$ が非退化なら $\dd f$ の局所表示の微分が可逆なので、$p$ は $\Crit f$ の孤立点である。$M$ はコンパクトなので、Morse 関数の臨界点は有限個である。
+
+\begin{lem}[Morse の補題]\label{A:lem:morse}
+\tP\ $p$ を $f$ の非退化な臨界点、$k=\mu(p)$ とする。$p$ のまわりの座標 $(y_1,\dots,y_n)$ で、$p$ が原点に対応し
+\[
+f=f(p)-y_1^2-\dots-y_k^2+y_{k+1}^2+\dots+y_n^2
+\]
+となるものがある。
+\end{lem}
+\begin{proof}
+座標 $x$ を $p=0$ のまわりの凸な開集合でとり、$f(0)=0$ とする。$f(x)=\int_0^1\!\!\int_0^1\sum_{i,j}t\,x_ix_j\,(\partial_i\partial_jf)(stx)\,\dd s\,\dd t$（$\dd f(0)=0$ に注意して微積分の基本定理を 2 回使う）なので、$f(x)=x^{\mathsf T}Q(x)x$、$Q(x)$ は $x$ に滑らかによる対称行列で $Q_0:=Q(0)=\frac12\Hess_0f$ は可逆である。$C(x):=Q_0^{-1}Q(x)$ は $C(0)=1$ をみたすので、$0$ の近くで $B(x):=C(x)^{1/2}$ が 2 項級数 $\sum_m\binom{1/2}m(C-1)^m$ で定まり、滑らかで $B(0)=1$、$B^2=C$ である。$C^{\mathsf T}Q_0=QQ_0^{-1}Q_0=Q=Q_0C$ から $B^{\mathsf T}Q_0=Q_0B$（級数の各項について成り立つ）、よって
+\[
+B^{\mathsf T}Q_0B=Q_0B^2=Q_0C=Q .
+\]
+$z:=B(x)x$ とおくと $f=z^{\mathsf T}Q_0z$ で、$\dd z(0)=1$ なので $z$ は $0$ のまわりの座標である。最後に線形変換で $Q_0$ を $\mathrm{diag}(-1,\dots,-1,1,\dots,1)$ にすればよい（Sylvester の慣性法則により $-1$ の個数は $k$）。
+\end{proof}
+
+\begin{prop}[Morse 関数の存在]\label{A:prop:exist}
+\tP\ $M\subset\R^N$ を埋め込まれた閉多様体とし、$v\in\R^N$ について $f_v(x):=\langle x,v\rangle$（$x\in M$）とおく。ほとんどすべての $v$ について $f_v$ は Morse 関数である。より一般に、任意の $f_0\in\Cinf(M)$ について、ほとんどすべての $v$ で $f_0+f_v$ は Morse 関数である。
+\end{prop}
+\begin{proof}
+後半を示す。$F:M\times\R^N\to T^*M$、$F(x,v):=\dd(f_0+f_v)(x)$ とおく。$x$ を固定すると $v\mapsto\langle\cdot,v\rangle|_{T_xM}$ は $\R^N$ から $T_x^*M$ への全射線形写像なので、$F$ は沈め込みである。よって $Z:=F^{-1}(\text{零切断})$ は $M\times\R^N$ の $N$ 次元の部分多様体で、射影 $\pi:Z\to\R^N$ の正則値 $v$ については、$\dd(f_0+f_v)$ が零切断と横断的に交わる（ゲージ2 補題 4.4 の有限次元版）。$\dd h$ が臨界点 $x$ で零切断と横断的であることは、局所座標で $x\mapsto(\partial_ih(x))_i$ の微分、すなわち Hesse 行列が可逆であることにほかならない。Sard の定理により、ほとんどすべての $v$ は $\pi$ の正則値である。
+\end{proof}
+$v$ を小さくとれるので、Morse 関数は $\Cinf(M)$ の中で（$C^\infty$ 位相で）稠密である。Morse 条件は $C^2$ 位相で開なので、Morse 関数の全体は稠密な開集合をなす。
+
+\begin{ex}\label{A:ex:morse}
+(1) $S^n$ の高さ関数、$T^2$ の $\cos x+\cos y$（問~\ref{pr:A_height}）。
+(2) $\CP^n$ の関数 $f([z])=\sum_j\lambda_j|z_j|^2/\sum_j|z_j|^2$（$\lambda_0<\dots<\lambda_n$）：臨界点は座標軸 $[e_j]$ で、$[e_j]$ のまわりの座標 $w_i=z_i/z_j$ について $f=\lambda_j+\sum_{i\ne j}(\lambda_i-\lambda_j)|w_i|^2+O(|w|^4)$ なので、指数は $\mu([e_j])=2\#\{i:\lambda_i<\lambda_j\}=2j$ である。指数が偶数の臨界点しかないので、\eqref{A:eq:bd} の $\partial$ は $0$ で、$H_*(\CP^n;\Z)$ は $0,2,\dots,2n$ 次に $\Z$ が一つずつとなる。この例は §\ref{D:sec6} で、$\C^n$ を無限次元のスピノルの空間に替えた形で再び現れる。
+(3) $\RP^n$ の関数 $\sum_ja_jx_j^2$（$|x|=1$、$a_0<\dots<a_n$）：指数 $0,1,\dots,n$ の臨界点が一つずつある（問~\ref{pr:A_rpn}）。
+\end{ex}
+
+\subsection{勾配流と収束}\label{A:ss:flow}
+計量 $g$ を固定し、下向きの勾配流の方程式
+\begin{equation}\label{A:eq:flow}
+\dot u(s)=-\grad f(u(s)),\qquad u:\R\to M
+\end{equation}
+を考える。$M$ はコンパクトなので、どの初期値についても解はすべての時間で存在する。流れを $\phi_s$ と書く。\eqref{A:eq:flow} の解を\emph{軌道}と呼ぶ。軌道に沿って
+\begin{equation}\label{A:eq:energy}
+\frac{\dd}{\dd s}f(u(s))=-|\grad f(u(s))|^2=-|\dot u(s)|^2,\qquad
+\int_{s_0}^{s_1}|\dot u|^2\,\dd s=f(u(s_0))-f(u(s_1)).
+\end{equation}
+$E(u):=\int_\R|\dot u|^2\dd s\le\max f-\min f$ を軌道のエネルギーという。
+
+\begin{prop}[収束と指数的減衰]\label{A:prop:conv}
+\tP\ $f$ を Morse 関数とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $q\in\Crit f$ について、$q$ の近傍 $U$ と定数 $C\ge1$ があって、$U$ の上で
+\begin{equation}\label{A:eq:loj}
+|f(x)-f(q)|\le C\,|\grad f(x)|^2,\qquad d(x,q)\le C\,|\grad f(x)| .
+\end{equation}
+\item 任意の軌道 $u$ について $\lim_{s\to+\infty}u(s)=q$、$\lim_{s\to-\infty}u(s)=p$ となる臨界点 $p$、$q$ がある。$u$ が定数でなければ $f(p)>f(q)$、$E(u)=f(p)-f(q)$ である。
+\item $\delta>0$ があって、すべての軌道と $j\ge0$ について、$s$ が十分大きいとき $d(u(s),q)\le C'e^{-\delta s}$、$|\nabla_s^j\dot u(s)|\le C'_je^{-\delta s}$（$s\to-\infty$ でも同様）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $q$ のまわりの座標で $q=0$ とすると、$\grad f(x)=A_qx+O(|x|^2)$、$A_q$ は可逆なので $|\grad f(x)|\ge c|x|$、また $|f(x)-f(q)|\le C|x|^2$。
+
+(b) $E(u)<\infty$ なので $s_n\to\infty$ で $|\grad f(u(s_n))|\to0$ となるものがあり、部分列をとって $u(s_n)\to q\in\Crit f$ とできる。$\rho>0$ を、$q$ の $\rho$ 近傍 $B_\rho$ が $U$ に含まれるようにとる。$h(s):=f(u(s))-f(q)$ は単調減少で $h(s_n)\to0$ なので $h\ge0$、$h\to0$ である。$h(s_1)=0$ となる $s_1$ があれば、その後 $f\circ u$ は定数、\eqref{A:eq:energy} から $u$ は定数で、主張は明らか。$h>0$ とする。$u(s)\in B_\rho$ であるかぎり \eqref{A:eq:loj} から $\sqrt h\le\sqrt C|\grad f(u)|$ なので
+\begin{equation}\label{A:eq:lojflow}
+-\frac{\dd}{\dd s}\sqrt{h}=\frac{|\grad f(u)|^2}{2\sqrt h}\ge\frac{1}{2\sqrt C}|\dot u| .
+\end{equation}
+$n$ を大きくとり $d(u(s_n),q)<\rho/2$、$2\sqrt{C\,h(s_n)}<\rho/2$ とする。$s\ge s_n$ で $u$ が $B_\rho$ を出るまでの長さは \eqref{A:eq:lojflow} を積分して $2\sqrt{Ch(s_n)}<\rho/2$ 以下なので、$u$ は $B_\rho$ から出ない。よって $s\ge s_n$ で $\int_s^\infty|\dot u|\le2\sqrt{Ch(s)}\to0$ となり、$u(s)$ は収束し、極限は $q$ である。$s\to-\infty$ は $-f$ を考えればよい。エネルギーの式は \eqref{A:eq:energy} から。
+
+(c) $u(s)\in U$ のあいだ $h'=-|\grad f|^2\le-h/C$ なので $h(s)\le C''e^{-s/C}$、したがって $d(u(s),q)\le\int_s^\infty|\dot u|\le2\sqrt{Ch(s)}\le C'e^{-s/2C}$。$\delta:=\frac1{2C}$ とおく（臨界点は有限個なので $C$ は共通にとれる）。$|\dot u|=|\grad f(u)|\le C'd(u,q)$ で、高階の微分は \eqref{A:eq:flow} を微分すれば $\dot u$ で抑えられる。
+\end{proof}
+\eqref{A:eq:loj} の形の不等式から収束を出す論法は Łojasiewicz のもので、線形化した方程式を使わず、エネルギーだけで指数的減衰が出るのが利点である。非退化でないと収束の速さは一般に多項式的になる（問~\ref{pr:A_slow}）。
+
+\subsection{安定多様体と不安定多様体}\label{A:ss:stable}
+\begin{defn}\label{A:def:stable}
+$p\in\Crit f$ について
+\[
+\Ws(p):=\{x\in M:\lim_{s\to+\infty}\phi_s(x)=p\},\qquad \Wu(p):=\{x\in M:\lim_{s\to-\infty}\phi_s(x)=p\}
+\]
+を $p$ の\emph{安定多様体}、\emph{不安定多様体}という。
+\end{defn}
+命題~\ref{A:prop:conv} により $M=\bigsqcup_p\Ws(p)=\bigsqcup_p\Wu(p)$ である。
+
+\begin{thm}[安定多様体定理]\label{A:thm:stable}
+\tP\ $f$ を Morse 関数とする。$\Wu(p)$、$\Ws(p)$ は $M$ の（局所的に閉な）部分多様体で、それぞれ $\R^{\mu(p)}$、$\R^{n-\mu(p)}$ と微分同相である。$T_p\Wu(p)$、$T_p\Ws(p)$ は $A_p$ の負の固有空間の和、正の固有空間の和である。
+\end{thm}
+\begin{proof}
+$f$ を $-f$ に替えれば $\Wu$ と $\Ws$ が入れ替わるので、$\Ws(p)$ について示す。$p$ のまわりの座標を、$p=0$、$g(0)$ が標準内積となるようにとり、$A:=A_p$（対称行列）とする。方程式は
+\[
+\dot x=-Ax+R(x),\qquad R(0)=0,\ \dd R(0)=0
+\]
+となる（$R$ は $0$ の近傍の外で $0$ になるように切り落とし、$\R^n$ 全体で定義しておく）。$E_\pm$ を $A$ の正・負の固有空間の和、$P_\pm$ をその上への直交射影とし、$A$ の固有値の絶対値はすべて $2\delta$ より大きいとする。
+
+\emph{第 1 段：積分方程式。}$[0,\infty)$ の上の有界連続関数の空間 $X:=C_b([0,\infty),\R^n)$ で考える。$x\in X$ が方程式の解であることは、$a:=P_+x(0)$ として
+\begin{equation}\label{A:eq:perron}
+x(s)=e^{-sA}a+\int_0^se^{-(s-t)A}P_+R(x(t))\,\dd t-\int_s^\infty e^{-(s-t)A}P_-R(x(t))\,\dd t
+\end{equation}
+と同値である。実際、右辺を微分すると $-Ax+P_+R+P_-R$ となるので \eqref{A:eq:perron} の解は方程式の解である。逆に有界な解 $x$ について、右辺の二つの積分の項を $y(s)$ とおくと $w:=x-y$ は $\dot w=-Aw$ をみたす有界関数なので（$E_-$ の成分は $e^{-sA}$ で指数的に増大するから $0$）、$w=e^{-sA}w(0)$、$w(0)\in E_+$、$P_+y(0)=0$ から $w(0)=a$ である。
+
+\emph{第 2 段：局所安定多様体。}\eqref{A:eq:perron} の右辺を $\Theta(a,x)$ とすると、$|e^{-tA}P_+|\le e^{-2\delta t}$、$|e^{tA}P_-|\le e^{-2\delta t}$（$t\ge0$）から $\Theta:E_+\times X\to X$ は滑らかで（$x\mapsto R\circ x$ は $X$ の上の滑らかな写像である）、$\Theta(0,0)=0$、$\partial_x\Theta(0,0)=0$ である。陰関数定理により、小さい $\varepsilon$、$r$ について、$|a|<\varepsilon$ ごとに \eqref{A:eq:perron} の解 $x_a$ で $\sup|x_a|<r$ となるものがただ一つあり、$a$ に滑らかによる。
+\[
+W_{\mathrm{loc}}:=\{x_a(0):|a|<\varepsilon\}
+\]
+は $a\mapsto x_a(0)=a+P_-x_a(0)$ による $E_+$ の上のグラフで、$\partial_aP_-x_a(0)|_{a=0}=0$ なので $T_0W_{\mathrm{loc}}=E_+$。$r$ を小さくとれば $\{|x|<r\}$ にとどまる解は命題~\ref{A:prop:conv} の証明により $p$ に収束する。よって、$x\in\Ws(p)$ で前向きの軌道 $\phi_{[0,\infty)}(x)$ が球 $\{|\cdot|<r\}$ にとどまり $|P_+x|<\varepsilon$ となるものの全体がちょうど $W_{\mathrm{loc}}$ である。
+
+\emph{第 3 段：大域的な構造。}$f|_{W_{\mathrm{loc}}}$ は $p$ で非退化な最小値 $f(p)$ をとるので、小さい $\eta>0$ について $D_\eta:=\{x\in W_{\mathrm{loc}}:f(x)\le f(p)+\eta\}$（の $p$ を含む連結成分）は、Morse の補題により閉球体と微分同相で、$f$ は $\partial D_\eta$ の上で一定、勾配流は境界を内向きに横切る。$\Ws(p)=\bigcup_{t\ge0}\phi_{-t}(\operatorname{int}D_\eta)$ で、$D_\eta$ の境界の襟を流れで延ばせば $\Ws(p)\cong\operatorname{int}D_\eta\cong\R^{n-\mu(p)}$ が、単射なはめ込みの像として得られる。
+
+\emph{第 4 段：部分多様体であること。}$x\in\Ws(p)$、$x_n\in\Ws(p)$、$x_n\to x$ とする。ある $T$ で $\phi_T(x)\in\operatorname{int}D_{\eta}$、しかも $\phi_T(x)$ は $p$ にいくらでも近くとれる。$\phi_T(x_n)$ も $p$ に近い。もし $\phi_T(x_n)$ からの前向きの軌道が球 $\{|\cdot|<r\}$ を出るなら、$\{r/2\le|\cdot|\le r\}$ を横切るあいだに、$|\grad f|\ge c>0$ なので $f$ は一定の量 $c'>0$ 以上減る（$\int|\dot u|^2\ge c\int|\dot u|$）。$f(\phi_T(x_n))<f(p)+c'$ となるように $T$ と $n$ を大きくとっておけば、そのあと $f<f(p)$ となって $p$ には収束できない。これは $x_n\in\Ws(p)$ に反する。よって軌道は球にとどまり、第 2 段から $\phi_T(x_n)\in W_{\mathrm{loc}}$。したがって $x$ の近くで $\Ws(p)$ は $\phi_{-T}(W_{\mathrm{loc}})$ の開集合に一致し、部分多様体である。
+\end{proof}
+
+\subsection{軌道の空間と線形化}\label{A:ss:lin}
+$p,q\in\Crit f$ について、軌道の空間
+\[
+\cM(p,q):=\Bigl\{u:\R\to M\ \Big|\ \dot u=-\grad f(u),\ \lim_{s\to-\infty}u=p,\ \lim_{s\to+\infty}u=q\Bigr\}
+\]
+は $u\mapsto u(0)$ によって $\Wu(p)\cap\Ws(q)$ と同一視される。$\R$ は時間の平行移動 $(\sigma\cdot u)(s)=u(s+\sigma)$ で作用し、$p\ne q$ なら作用は自由である（$f\circ u$ は狭義に単調）。商を $\Mh(p,q):=\cM(p,q)/\R$ と書く。
+
+\begin{defn}[Morse--Smale 条件]\label{A:def:ms}
+Morse 関数 $f$ と計量 $g$ の組 $(f,g)$ が\emph{Morse--Smale} であるとは、すべての $p,q\in\Crit f$ について $\Wu(p)$ と $\Ws(q)$ が横断的に交わることをいう。
+\end{defn}
+$(f,g)$ が Morse--Smale なら、$\cM(p,q)$ は次元
+\begin{equation}\label{A:eq:dim}
+\dim\cM(p,q)=\mu(p)+(n-\mu(q))-n=\mu(p)-\mu(q)
+\end{equation}
+の多様体で（空のこともある）、$p\ne q$ なら $\Mh(p,q)$ は $\mu(p)-\mu(q)-1$ 次元の多様体である。とくに
+\begin{equation}\label{A:eq:drop}
+p\ne q,\ \cM(p,q)\ne\emptyset\ \Longrightarrow\ \mu(p)\ge\mu(q)+1 .
+\end{equation}
+
+次に、同じことを方程式の線形化で述べる。無限次元で使えるのはこちらの形である。軌道 $u$ に沿ったベクトル場 $\xi\in\Gam(u^*TM)$ について
+\begin{equation}\label{A:eq:Du}
+D_u\xi:=\nabla_s\xi+\nabla_\xi\grad f
+\end{equation}
+とおく。これは $u\mapsto\dot u+\grad f(u)$ の $u$ での微分である。$u$ に沿って平行な正規直交枠をとると、$\nabla_s=\frac{\dd}{\dd s}$ で、$\nabla\grad f$ は対称なので
+\begin{equation}\label{A:eq:DA}
+D_u=\frac{\dd}{\dd s}+A(s),\qquad A(s)\in\R^{n\times n}\text{ は対称},\quad A(s)\to A^\pm\ (s\to\pm\infty)
+\end{equation}
+となる。$|\dot u|$ は積分可能なので枠は両端で収束し、$A^-$、$A^+$ はそれぞれ $A_p$、$A_q$ と直交行列で移り合う。とくに可逆である。
+
+\begin{lem}[両端で可逆な線形方程式]\label{A:lem:ode}
+\tP\ $A(s)$（$s\in\R$）を対称行列の連続な族とし、$A(s)\to A^\pm$（$s\to\pm\infty$）で $A^\pm$ は可逆とする。$n_-(\cdot)$、$n_+(\cdot)$ を負・正の固有値の個数とし、方程式 $\dot\xi+A\xi=0$ の解について
+\[
+V^+:=\{\xi(0):\xi(s)\to0\ (s\to+\infty)\},\qquad V^-:=\{\xi(0):\xi(s)\to0\ (s\to-\infty)\}
+\]
+とおく。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\dim V^+=n_+(A^+)$、$\dim V^-=n_-(A^-)$ で、$V^\pm$ に属する解は対応する端で指数的に減衰し、属さない解は対応する端で $|\xi|\to\infty$ となる。
+\item $D=\frac{\dd}{\dd s}+A(s):W^{1,2}(\R,\R^n)\to L^2(\R,\R^n)$ は Fredholm で、$\Ker D\cong V^-\cap V^+$、$\Coker D\cong(V^-+V^+)^\perp$、
+\begin{equation}\label{A:eq:odeind}
+\ind D=n_-(A^-)-n_-(A^+).
+\end{equation}
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $+\infty$ の側を示す。$P_\pm$ を $A^+$ の正・負の固有空間への射影、固有値の絶対値は $2\delta$ より大きいとする。$K(s):=A^+-A(s)$ とし、$T$ を $\sup_{s\ge T}|K(s)|\le\varepsilon$ となるようにとる。$[T,\infty)$ の上の $e^{-\delta s}$ で減衰する連続関数の空間（ノルム $\sup e^{\delta(s-T)}|\xi|$）と有界連続関数の空間のどちらでも、\eqref{A:eq:perron} で $A$ を $A^+$、$R(x)$ を $K\xi$、始点を $T$ に替えた積分方程式は、$\varepsilon$ が小さければ縮小写像で、$a\in E_+$ ごとにただ一つの解をもつ。二つの空間での解は一致するので、有界な解は指数的に減衰する解で、その全体は $n_+(A^+)$ 次元である。有界でない解について、$v_\pm:=|P_\pm\xi|$ とおくと、$\dot v_-\ge2\delta v_--\varepsilon(v_++v_-)$、$\dot v_+\le-2\delta v_++\varepsilon(v_++v_-)$ なので、$\varepsilon<\delta/2$ なら $v_->v_+$ となる時刻のあとはつねに $v_->v_+$ で、$v_-$ は指数的に増大する。$v_-\le v_+$ がつねに成り立つなら $\dot v_+\le-\delta v_+$ で $\xi$ は有界である。よって有界でない解では $|\xi|\to\infty$。$V^-$ は $s\mapsto-s$ で帰着する（$A$ が $-A(-s)$ に替わる）。
+
+(b) 核：$W^{1,2}$ の解は両端で $0$ に近づく（$W^{1,2}(\R)\subset C^0$ で無限遠で $0$）ので $\xi(0)\in V^-\cap V^+$、逆は (a) から。像：$\eta\in L^2$ に対し $D\xi=\eta$ を解く。$[0,\infty)$ の上では、$[T,\infty)$ での上の積分方程式に $\eta$ を加えたものが $L^2$ の解をもち（$e^{-2\delta|t|}$ との合成積は $L^2$ で有界）、$[0,T]$ へは ODE として延長できるので、$W^{1,2}([0,\infty))$ の解 $\xi^+$ がある。同様に $(-\infty,0]$ の上の解 $\xi^-$ がある。解の全体は $\xi^\pm$ に $V^\pm$ の解を加えたものなので、$\R$ 全体の解がある $\iff$ $\xi^-(0)-\xi^+(0)\in V^-+V^+$。$\xi^-(0)-\xi^+(0)$ は $\eta$ を動かすと $\R^n$ 全体を動く（$[0,1]$ に台をもつ $\eta$ で $\xi^+(0)$ を任意に変えられる）ので、像は閉で $\Coker D\cong\R^n/(V^-+V^+)$。指数は $\dim V^-\cap V^+-n+\dim(V^-+V^+)=\dim V^-+\dim V^+-n=n_-(A^-)+n_+(A^+)-n$ である。
+\end{proof}
+
+\begin{prop}[横断性と線形化]\label{A:prop:reglin}
+\tP\ $u\in\cM(p,q)$、$x=u(0)$ とする。\eqref{A:eq:Du} の $D_u$ について $V^-=T_x\Wu(p)$、$V^+=T_x\Ws(q)$ である。よって $\Ker D_u\cong T_x\Wu(p)\cap T_x\Ws(q)$、$\Coker D_u\cong(T_x\Wu(p)+T_x\Ws(q))^\perp$ で、$\Wu(p)$ と $\Ws(q)$ が $x$ で横断的である $\iff$ $D_u$ が全射。$\ind D_u=\mu(p)-\mu(q)$ である。
+\end{prop}
+\begin{proof}
+$x_\tau$ を $\Ws(q)$ の中の曲線、$x_0=x$ とすると、$\xi(s):=\partial_\tau\phi_s(x_\tau)|_{\tau=0}$ は $D_u\xi=0$ をみたす。定理~\ref{A:thm:stable} の証明の第 2 段から、時刻 $T$ のあとの解は $a\in E_+$ に $C_b$ の元として滑らかによるので $\xi$ は $s\ge0$ で有界、よって $\xi(0)\in V^+$（補題~\ref{A:lem:ode}(a)）。$T_x\Ws(q)\subset V^+$ で次元はともに $n-\mu(q)$ なので等しい。$V^-$ も同様。残りは補題~\ref{A:lem:ode}(b) から。
+\end{proof}
+
+\subsection{一般の計量}\label{A:ss:generic}
+\begin{thm}[Morse--Smale の組の存在]\label{A:thm:ms}
+\tP（Sard--Smale の定理を引用）\ $f$ を Morse 関数、$g_0$ を計量とする。$\Crit f$ の任意の近傍 $U$ について、$U$ で $g_0$ に等しく、$C^r$ 位相で $g_0$ にいくらでも近い計量 $g$（$r$ は任意に固定した大きい整数）で $(f,g)$ が Morse--Smale となるものがある。
+\end{thm}
+\begin{proof}
+$U$ を小さくして、臨界点ごとに交わらない小さい球の和とし、$U$ の一つの成分にずっととどまる軌道は定数だけであるとしてよい（命題~\ref{A:prop:conv}(b)。両端の臨界点が同じ成分にあれば $p=q$ で定数である）。したがって定数でない軌道は必ず $M\setminus\overline U$ を通る（$\overline U$ の成分は交わらない）。$r\ge n+2$ を固定し、$\overline U$ で $g_0$ に等しい $C^r$ 級の計量の空間を $\cG_r$ とする（$C^r$ 級の対称 2 テンソルの Banach 空間の開集合）。
+
+\emph{第 1 段：設定。}$p\ne q$ とする。両端が $p$、$q$ の $W^{1,2}$ 級の道の空間 $\cP(p,q)$ を、$p$ と $q$ を結び両端の近くで一定の滑らかな道 $w$ のまわりで $u=\exp_w\xi$、$\xi\in W^{1,2}(\R,w^*TM)$ と表して Banach 多様体とみる。$\cE\to\cP(p,q)$ を $\cE_u=L^2(\R,u^*TM)$ をファイバーとする束とし、その切断
+\[
+\cF(u,g):=\dot u+\grad_gf(u),\qquad \cF:\cP(p,q)\times\cG_r\to\cE
+\]
+を考える（$\overline U$ の上で $g=g_0$ であり、両端の近くで $u\in U$ なので $\cF(u,g)\in L^2$）。$\cF$ は $C^{r-1}$ 級で、$\cF(u,g)=0$ の解は $g$ についての軌道にほかならない（命題~\ref{A:prop:conv}(c) により軌道は $\cP(p,q)$ に入る）。
+
+\emph{第 2 段：径数つきの全射性。}$\cF(u,g)=0$ とする。$\grad_gf=g^{-1}\dd f$ なので、$g$ を対称 2 テンソル $h$（$\overline U$ で $0$）の方向に動かすと
+\[
+\dd\cF_{(u,g)}(\xi,h)=D_u\xi-\hat h(\grad_gf)(u),\qquad g(\hat hv,w)=h(v,w).
+\]
+$D_u$ は Fredholm（補題~\ref{A:lem:ode}）なので像は閉で余次元有限である。$\eta\in L^2$ がこの像に直交するとする。$\xi$ を動かして $\eta\in(\Ran D_u)^\perp$、よって $\eta$ は $-\dot\eta+A\eta=0$ の解で（弱解は滑らか）、$\eta\not\equiv0$ なら ODE の一意性からどの点でも $0$ でない。軌道 $u$ が $M\setminus\overline U$ を通る時刻 $s_0$ をとり、$x_0=u(s_0)$、$v:=\grad_gf(x_0)\ne0$ とする。対称な線形変換 $\hat h$ で $\hat hv=\eta(s_0)$ となるものがある（たとえば $v$ と $\eta(s_0)$ の張る空間の中で作れる）。$h$ をこの値から $x_0$ の近くに台をもつようにとって切り落とす。$u$ は単射で（$f\circ u$ が狭義に単調）、両端では $x_0$ から離れているので、台を小さくとれば $\langle\hat h(\grad_gf)(u(s)),\eta(s)\rangle$ は $s_0$ の近くでだけ $0$ でなく、そこで正である。よって $\int\langle\hat h(\grad_gf)(u),\eta\rangle>0$ となり直交性に反する。したがって $\dd\cF$ は全射である。
+
+\emph{第 3 段：Sard--Smale。}陰関数定理により $\cZ(p,q):=\cF^{-1}(0)$ は Banach 多様体で（核は閉な補空間をもつ：ゲージ2 補題 4.4(a)）、射影 $\cZ(p,q)\to\cG_r$ は指数 $\mu(p)-\mu(q)\le n$ の $C^{r-1}$ 級 Fredholm 写像である。$r-1>n$ なので、Sard--Smale の定理（ゲージ2 定理 4.3）により正則値の全体は第 2 類で、$g$ が正則値ならすべての $u\in\cM(p,q)$ で $D_u$ が全射（ゲージ2 補題 4.4(b)）、すなわち命題~\ref{A:prop:reglin} により $\Wu(p)\pitchfork\Ws(q)$ である。組 $(p,q)$ は有限個なので共通の $g$ がとれる。$p=q$ のときは $\Wu(p)\cap\Ws(p)=\{p\}$ で、そこでの横断性は定理~\ref{A:thm:stable} から明らかである。
+\end{proof}
+得られる計量は $C^r$ 級だが、Morse--Smale 条件は（臨界点の近くを固定して）開いた条件なので（注意~\ref{B:rem:open}）、滑らかな計量で近似して $C^\infty$ 級にもとれる。以下 $g$ は滑らかとする。また $U$ の中の $g_0$ は自由に選べるので、次の形に正規化しておける。
+
+\begin{defn}[標準的な組]\label{A:def:std}
+$(f,g)$ が\emph{標準的}であるとは、各臨界点 $p$ のまわりに座標 $x=(x_-,x_+)\in\R^{\mu(p)}\times\R^{n-\mu(p)}$ があって、$f=f(p)-\frac12|x_-|^2+\frac12|x_+|^2$、$g=\sum_i\dd x_i^2$ となることをいう。このとき流れはその座標で $\phi_s(x_-,x_+)=(e^sx_-,e^{-s}x_+)$ である。
+\end{defn}
+Morse の補題と定理~\ref{A:thm:ms} により、どの Morse 関数 $f$ についても、$(f,g)$ が標準的で Morse--Smale となる計量 $g$ がある。
+
+%--------------------------------------------------
+\Needspace*{13\baselineskip}
+\begin{keybox}{§\ref*{A:sec2} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 臨界点の近くで $|f-f(q)|\le C|\grad f|^2$。これだけから、軌道が 1 点に収束すること、エネルギーと距離が指数的に減衰することが出る。
+\item $\Wu(p)\cong\R^{\mu(p)}$、$\Ws(p)\cong\R^{n-\mu(p)}$。$\cM(p,q)=\Wu(p)\cap\Ws(q)$、$\dim=\mu(p)-\mu(q)$。
+\item $D_u=\nabla_s+\nabla\grad f$ は両端で可逆な $\frac{\dd}{\dd s}+A(s)$ の形で、$\ind D_u=\mu(p)-\mu(q)$、横断性 $\iff$ $D_u$ の全射性。
+\item 横断性の証明：余核の元 $\eta$ は ODE の解なのでどこでも $0$ でなく、軌道の途中の 1 点で計量を動かせば打ち消せる。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{A:sec2} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{$\Ws(p)$ は閉集合ではない。}$\Ws(p)$ の閉包には、ほかの臨界点の安定多様体の点が加わる（定理~\ref{B:thm:comp}）。
+\item \emph{$D_u$ の核は $0$ にならない。}$p\ne q$ なら $\dot u\in\Ker D_u$ である（方程式が時間の平行移動で不変）。$\mu(p)-\mu(q)=1$ で $D_u$ が全射なら $\Ker D_u=\R\dot u$。
+\item \emph{摂動するのは計量か関数か。}ここでは $f$ を固定して $g$ を動かした。$g$ を固定して $f$ を動かしてもよい。無限次元の §\ref{C:sec5}・§\ref{D:sec6} では、空間の計量を動かす自由がないので、汎関数のほうを摂動する。
+\end{itemize}
+
+\subsection*{§\ref*{A:sec2} の問題}
+\begin{probl}{基本}{A_rpn}
+$a_0<a_1<\dots<a_n$ とし、$\RP^n=S^n/\{\pm1\}$ の関数 $f([x])=\frac12\sum_ja_jx_j^2$（$|x|=1$）を考える。計量は $S^n$ の丸い計量から来るものとする。
+(a) $f$ は Morse 関数で、臨界点は $[e_j]$（$0\le j\le n$）、$\mu([e_j])=j$ であることを示せ。
+(b) 勾配流は $x(s)=e^{-sL}x(0)/|e^{-sL}x(0)|$（$L=\mathrm{diag}(a_0,\dots,a_n)$）であることを確かめ、$\Wu([e_j])$ と $\Ws([e_j])$ を求めよ。Morse--Smale 条件が成り立つことを示せ。
+(c) $\Mh([e_j],[e_{j-1}])$ はちょうど 2 点からなることを示せ。
+\end{probl}
+
+\begin{probl}{標準}{A_tilt}
+$T^2=(\R/2\pi\Z)^2$ の関数 $f(x,y)=\cos x+\cos y$ に、計量 $g=\dd x^2+\dd y^2$ をとる。
+(a) $(f,g)$ が Morse--Smale であることを、流れが積に分かれることを使って示せ。
+(b) $S^2$ の 2 つの写し $S_1$、$S_2$ と、それぞれの高さ関数をとる。積 $S_1\times S_2$ の関数 $f_1+f_2$ と積計量について、臨界点、指数、$\cM(p,q)$ を求め、\eqref{A:eq:dim} を確かめよ。
+(c) 一般に、$(f_1,g_1)$、$(f_2,g_2)$ が $M_1$、$M_2$ の Morse--Smale の組なら、$(f_1+f_2,g_1\oplus g_2)$ は $M_1\times M_2$ の Morse--Smale の組であることを示せ。
+\end{probl}
+
+\begin{probl}{標準}{A_slow}
+$\R$ の関数 $f(x)=\frac14x^4$ と $h(x)=\frac12x^2$ の、下向きの勾配流の解 $x(s)$（$x(0)=x_0>0$）を求めよ。$f$ について、$|f(x)-f(0)|\le C|f'(x)|^{\theta}$ が $0$ の近くで成り立つ最大の $\theta$ を求め、命題~\ref{A:prop:conv} の証明の方法で得られる減衰の評価と、実際の減衰を比べよ。
+\end{probl}
+
+\begin{probl}{発展}{A_linking}
+$M$ を連結な閉多様体、$f$ を Morse 関数とする。
+(a) $M\setminus\bigcup_{\mu(p)\ge1}\Ws(p)$ は、指数 $0$ の臨界点の安定多様体の非交和であることを示せ。
+(b) $(f,g)$ が Morse--Smale のとき、指数 $0$ の臨界点を頂点、指数 $1$ の臨界点を辺（$\Wu(p)\setminus\{p\}$ の 2 本の軌道の行き先を結ぶ）とするグラフは連結であることを、$\Ws(p)$（$\mu(p)\ge2$）の余次元が $2$ 以上であることを使って示せ。
+(c) (b) から、\eqref{A:eq:bd} の $\bbF$ 係数の複体について $H_0=\bbF$ を導け。
+\end{probl}

@@ -1,0 +1,305 @@
+%==================================================
+% ゲージ理論 第4巻　§6
+%==================================================
+\clearpage
+\section{monopole Floer ホモロジー}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 閉 3 次元多様体 $Y$ と spin$^c$ 構造について、Chern--Simons--Dirac 汎関数の下向きの勾配流は、円柱 $\R\times Y$ の上の Seiberg--Witten 方程式である。円柱の上の解はすべて $|\varphi|^2\le\max(0,-\min s)$ をみたし、泡は立たない。
+\item 可約な臨界点は避けられず、安定化部分群 $\U(1)$ のために商空間が特異になる。スピノルを「長さと方向」に分ける爆発で、特異点は境界に変わり、可約な臨界点は Dirac 作用素の固有ベクトルごとに一つずつの臨界点に分かれる。
+\item モデルは境界つき多様体 $N$ の Morse ホモロジーで、三つの群 $H_*(N)$、$H_*(N,\partial N)$、$H_*(\partial N)$ が、臨界点を選び分けた三つの複体で計算される。これに対応するのが $\HMto$、$\HMfrom$、$\HMbar$ である。$S^3$ では手で計算できる。
+\end{enumerate}
+\end{goalbox}
+
+\textbf{この節で使う前の巻の結果。}ゲージ3：定義 2.2・2.3（spin$^c$ 構造）、命題 2.7（2 形式の作用）、補題 2.9（$\sigma(\varphi)$）、命題 2.13（Lichnerowicz の公式）、命題 4.1・定理 4.3（先験的評価とコンパクト性）、問 11（最大値原理による局所評価）、定義 5.1（類 $h$）、定理 7.3（対角化定理）。
+
+$Y$ は向きづけられた連結な閉 3 次元 Riemann 多様体、$s$ はそのスカラー曲率とする。§\ref{D:ss:csd} の後半から $b_1(Y)=0$（\emph{有理ホモロジー球面}）を仮定する。この節のホモロジーの係数は $\bbF=\Z/2$ である。
+
+\subsection{3 次元の spin$^c$ 構造}\label{D:ss:spinc3}
+\begin{defn}\label{D:def:spinc3}
+$Y$ の spin$^c$ 構造 $\fs=(S,\rho)$ とは、階数 2 の Hermite ベクトル束 $S\to Y$ と、束の写像 ${\rho:T^*Y\to\End S}$ で、$\rho(v)$ は歪 Hermite、$\rho(v)^2=-|v|^2$、正の向きの正規直交枠について $\rho(e_1)\rho(e_2)\rho(e_3)=1$ となるものの組をいう。$L:=\det S$、$c_1(\fs):=c_1(L)$ とおく。$L$ のユニタリ接続 $B$ は $S$ の接続 $\nabla_B$ を定め、$D_B:=\sum_j\rho(e_j)\nabla_{B,e_j}$ を Dirac 作用素という。
+\end{defn}
+$TY$ は自明なので spin$^c$ 構造は存在し、同型類には $H^2(Y;\Z)$ が $\fs\mapsto\fs\otimes E$ で単純推移的に作用する\tC（ゲージ3 命題 2.4 と同じ議論）。$\rho$ を 2 形式に $\rho(e_i\wedge e_j)=\rho(e_i)\rho(e_j)$（$i\ne j$）で延ばすと、$\rho(e_1)\rho(e_2)\rho(e_3)=1$ から
+\begin{equation}\label{D:eq:rhostar}
+\rho(\star\beta)=-\rho(\beta)\qquad(\beta\in\Lambda^1).
+\end{equation}
+$\rho$ は $iT^*Y$ と $S$ のトレース 0 の Hermite 変換の空間の同型で、$|\rho(b)|^2=2|b|^2$。$\varphi\in S$ に対し $\tau(\varphi)\in iT^*Y$ を
+\begin{equation}\label{D:eq:tau}
+\rho(\tau(\varphi))=\varphi\otimes\varphi^*-\tfrac12|\varphi|^2
+\end{equation}
+で定める。右辺の固有値は $\pm\frac12|\varphi|^2$ なので $|\tau(\varphi)|=\frac12|\varphi|^2$、また $b\in iT^*Y$ について
+\begin{equation}\label{D:eq:taudual}
+\langle\rho(b)\varphi,\varphi\rangle=\tr\bigl(\rho(b)\rho(\tau(\varphi))\bigr)=2\langle b,\tau(\varphi)\rangle .
+\end{equation}
+
+\begin{lem}[円柱との関係]\label{D:lem:cyl}
+\tP\ $X=\R\times Y$（向き $\dd s\wedge\vol_Y$）の spin$^c$ 構造 $(S^\pm,c)$ について、$S:=S^+|_{Y}$、$\rho(v):=-c(\dd s)c(v)|_{S^+}$ は $Y$ の spin$^c$ 構造で、これは $X$ と $Y$ の spin$^c$ 構造の 1 対 1 対応を与える。時間ゲージの $A=B(s)$ について
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $D_A^+=c(\dd s)\bigl(\frac{\partial}{\partial s}+D_{B(s)}\bigr)$；
+\item $c(F_A^+)=-\rho(\partial_sB+\star F_B)$；
+\item $D_B$ は自己共役で、$D_{B+b}=D_B+\frac12\rho(b)$、$D_B^2=\nabla_B^*\nabla_B+\frac s4+\frac12\rho(F_B)$。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$c_0:=c(\dd s)$、$c_j:=c(e_j)$ とする。$\rho(e_j)^2=c_0c_jc_0c_j=-c_0^2c_j^2=-1$、$\rho(e_i)\rho(e_j)=c_0c_ic_0c_j=c_ic_j$（$c_0^2=-1$）、$\rho(e_1)\rho(e_2)\rho(e_3)=c_1c_2(-c_0c_3)=-c_0c_1c_2c_3=\Gamma$ で、$S^+$ の上で $\Gamma=1$（ゲージ3 の規約）。逆に $(S,\rho)$ から $S^\pm:=S$、$c_0:S^+\to S^-$ を恒等写像として復元できる。(a) $D_A^+=c_0\nabla_s+\sum c_j\nabla_j=c_0(\nabla_s-\sum c_0c_j\nabla_j)$。(b) $F_A=\dd s\wedge\partial_sB+F_B$ なので、命題~\ref{C:prop:cyl}(c) の証明の公式から $F_A^+=\frac12(\dd s\wedge\alpha+\star_Y\alpha)$、$\alpha:=\partial_sB+\star F_B$。$c(\dd s\wedge\alpha)=c_0c(\alpha)=-\rho(\alpha)$、$c(\star_Y\alpha)=\rho(\star\alpha)=-\rho(\alpha)$。(c) $\rho(e_j)$ は歪 Hermite で平行なので $D_B$ は形式的に自己共役、閉多様体の上の楕円型作用素なので自己共役である。最後の式は、$s$ によらない $A=B$ にゲージ3 命題 2.13 を使えばよい：(a) と同様に $D_A^-c_0=-\frac{\partial}{\partial s}+D_B$ なので $D_A^-D_A^+=-\frac{\partial^2}{\partial s^2}+D_B^2$、$c(F_A^+)=-\rho(\star F_B)=\rho(F_B)$、円柱のスカラー曲率は $s$ である。
+\end{proof}
+
+\subsection{Chern--Simons--Dirac 汎関数}\label{D:ss:csd}
+配置空間を $\cC(Y,\fs):=\cA(L)\times\Gam(S)$、ゲージ群を $\cG(Y):=\Map(Y,\U(1))$、作用を $u\cdot(B,\varphi)=(B+2u^{-1}\dd u,u^{-1}\varphi)$ とする（ゲージ3 と同じ）。基準の接続 $B_0$ を固定し
+\begin{equation}\label{D:eq:csd}
+\csd(B,\varphi):=-\frac12\int_Y(B-B_0)\wedge(F_B+F_{B_0})+\int_Y\langle D_B\varphi,\varphi\rangle\,\dvol
+\end{equation}
+とおく。接空間 $i\Om^1(Y)\oplus\Gam(S)$ の内積は $\langle b,b'\rangle_{L^2}+2\Re\langle\psi,\psi'\rangle_{L^2}$ とする。
+
+\begin{prop}\label{D:prop:csd}
+\tP
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\grad\csd(B,\varphi)=\bigl(\star F_B+\tau(\varphi),\,D_B\varphi\bigr)$。
+\item 下向きの勾配流 $\partial_sB=-(\star F_B+\tau(\varphi))$、$\partial_s\varphi=-D_B\varphi$ は、時間ゲージの $(A,\varphi)$ についての、円柱 $\R\times Y$ の上の Seiberg--Witten 方程式 $D_A^+\varphi=0$、$F_A^+=\sigma(\varphi)$ と同値である。
+\item $\csd(u\cdot(B,\varphi))=\csd(B,\varphi)-8\pi^2\langle[u]\cup c_1(\fs),[Y]\rangle$、$[u]:=\bigl[\frac1{2\pi i}u^{-1}\dd u\bigr]\in H^1(Y;\Z)$。よって $c_1(\fs)$ が捩れなら $\csd$ は $\cG(Y)$ 不変である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $b\in i\Om^1$ について、第 1 項の微分は、$F_{B+tb}=F_B+t\,\dd b$ と部分積分から $-\int b\wedge F_B=\int\langle b,\star F_B\rangle\dvol$（$b=i\beta$、$F_B=iF'$ とすると $-b\wedge F_B=\beta\wedge F'$）。第 2 項は \eqref{D:eq:taudual} から $\frac12\int\langle\rho(b)\varphi,\varphi\rangle=\int\langle b,\tau(\varphi)\rangle$。$\varphi$ の方向は $2\Re\int\langle D_B\varphi,\psi\rangle$ で、内積の係数 $2$ と合わせて勾配は $D_B\varphi$ である。
+(b) 補題~\ref{D:lem:cyl}(a) から $D_A^+\varphi=0\iff\partial_s\varphi=-D_B\varphi$、(b) と $c(\sigma(\varphi))=\varphi\otimes\varphi^*-\frac12|\varphi|^2=\rho(\tau(\varphi))$ から $F_A^+=\sigma(\varphi)\iff-(\partial_sB+\star F_B)=\tau(\varphi)$。
+(c) $\vartheta:=u^{-1}\dd u$ は閉形式で、$F_{B+2\vartheta}=F_B$、$D_{B+2\vartheta}(u^{-1}\varphi)=u^{-1}D_B\varphi$。第 1 項の変化は $-\int\vartheta\wedge(F_B+F_{B_0})=-2\int\vartheta\wedge F_B$（$F_B-F_{B_0}$ は完全）。$\vartheta=2\pi i[u]$、$F_B=-2\pi i\,c_1(L)$ を代入すると $-2\cdot4\pi^2\int[u]\cup c_1(L)$。
+\end{proof}
+臨界点の方程式は
+\begin{equation}\label{D:eq:sw3}
+D_B\varphi=0,\qquad \star F_B=-\tau(\varphi)
+\end{equation}
+で、これが\emph{3 次元の Seiberg--Witten 方程式}である。勾配流に沿って
+\begin{equation}\label{D:eq:energy}
+\csd|_{s=s_0}-\csd|_{s=s_1}=\int_{s_0}^{s_1}\bigl(\nrm{\partial_sB}^2+2\nrm{\partial_s\varphi}^2\bigr)\dd s .
+\end{equation}
+
+以下 $b_1(Y)=0$ とする。$H^2(Y;\Z)$ は有限群なので $c_1(\fs)$ はつねに捩れで、$\csd$ は商空間の上の実数値関数である。\emph{可約な}臨界点（$\varphi=0$）は $F_B=0$ の接続で、二つの平坦接続の差は完全形式 $i\,\dd f=2u^{-1}\dd u$（$u=e^{if/2}$）なので、ゲージ同値を除いてただ一つある。これを $(B_0,0)$ と書く（$B_0$ は $L$ の平坦接続）。安定化部分群は定数の $\U(1)$ である。§\ref{C:sec5} の $\theta$ と違って、これはどの計量、どの小さい摂動についても残り、しかも軌道がここで折れることを次元だけで排除することはできない（安定化部分群の次元が $1$ と小さい）。
+
+\begin{cor}[正のスカラー曲率]\label{D:cor:psc}
+\tP\ $s>0$ なら、臨界点は可約な $(B_0,0)$ だけで、$\Ker D_{B_0}=0$ である。
+\end{cor}
+\begin{proof}
+臨界点では $F_B=-\star\tau(\varphi)$、\eqref{D:eq:rhostar} から $\rho(F_B)=\rho(\tau(\varphi))$ なので、$\frac12\rho(F_B)\varphi=\frac14|\varphi|^2\varphi$。補題~\ref{D:lem:cyl}(c) と $\varphi$ の内積を積分して $0=\int|\nabla_B\varphi|^2+\frac s4|\varphi|^2+\frac14|\varphi|^4$、よって $\varphi=0$。$F_{B_0}=0$ なので後半も同じ公式から。
+\end{proof}
+
+\subsection{円柱の上の先験的評価とコンパクト性}\label{D:ss:apriori}
+\begin{prop}\label{D:prop:apriori}
+\tP\ $\kappa:=\max(0,-\min_Ys)$ とする。$(a,b)\times Y$（$-\infty\le a<b\le\infty$）の上の Seiberg--Witten 方程式の任意の滑らかな解 $(A,\varphi)$ について
+\begin{equation}\label{D:eq:apriori}
+|\varphi(s,y)|^2\le\kappa+12\Bigl(\frac1{(s-a)^2}+\frac1{(b-s)^2}\Bigr).
+\end{equation}
+とくに $\R\times Y$ 全体の上の解は、エネルギーについての仮定なしに $|\varphi|^2\le\kappa$ をみたす。
+\end{prop}
+\begin{proof}
+$w:=|\varphi|^2$、$\triangle:=\partial_s^2-\Delta_Y$（符号が負の Laplacian）とする。Lichnerowicz の公式と方程式から $\nabla_A^*\nabla_A\varphi=-\frac s4\varphi-\frac14|\varphi|^2\varphi$ なので（ゲージ3 命題 4.1 の証明）
+\[
+\tfrac12\triangle w=|\nabla_A\varphi|^2-\Re\langle\nabla_A^*\nabla_A\varphi,\varphi\rangle\ge\tfrac s4w+\tfrac14w^2\ge\tfrac14w(w-\kappa).
+\]
+区間を少し縮めて、$a,b$ は有限で解は $[a,b]\times Y$ まで滑らかとしてよい（あとで極限をとる）。$v(s):=\kappa+12(x^{-2}+y^{-2})$、$x:=s-a$、$y:=b-s$ とおくと
+\[
+v''=72(x^{-4}+y^{-4})\le\tfrac12\cdot144(x^{-2}+y^{-2})^2\le\tfrac12v(v-\kappa).
+\]
+$w-v$ は $s\to a,b$ で $-\infty$ に発散するので最大値を内部の点でとる。最大値が正なら、その点で $w>v\ge\kappa$、$0\ge\triangle(w-v)\ge\frac12w(w-\kappa)-\frac12v(v-\kappa)>0$ となって矛盾する。よって $w\le v$。
+\end{proof}
+ゲージ3 問 11 と同じ論法で、方程式の非線形項 $\frac14|\varphi|^4$ が、境界の値によらない内部の評価を与えている。ASD 方程式にはこれにあたるものがない。
+
+\begin{thm}[コンパクト性]\label{D:thm:comp}
+\tP（$L^p$ の楕円評価を引用）\ $b_1(Y)=0$ とする。$\R\times Y$ の上の解の列 $(A_n,\varphi_n)$（時間ゲージで $(B_n(s),\varphi_n(s))$）が $\sup_n\bigl(\csd(-\infty)-\csd(+\infty)\bigr)<\infty$ をみたすとする。部分列とゲージ変換をとると、$\R\times Y$ のコンパクト集合の上で $C^\infty$ 収束する。さらに臨界点がすべて非退化（商空間の適当な意味で孤立）なら、列は折れた軌道に、定理~\ref{B:thm:comp} の意味で収束する。
+\end{thm}
+\begin{proof}
+命題~\ref{D:prop:apriori} により $|\varphi_n|^2\le\kappa$。$I=[s_0-2,s_0+2]$ の上で、\eqref{D:eq:energy} と $\star F_B=-\partial_sB-\tau(\varphi)$、$|\tau(\varphi)|\le\frac\kappa2$ から、$\nrm{F_{A_n}}_{L^2(I\times Y)}$ は一様に有界である。$H^1(I\times Y;\R)=0$ なので、$I\times Y$ の上で平坦接続 $B_0$ との差 $a_n$ を、$\dd^*a_n=0$、境界で法線成分 $0$ にゲージ変換でき、$\nrm{a_n}_{L^2_1}\le C\nrm{\dd a_n}_{L^2}$ が成り立つ（$I\times Y$ の上の Hodge 理論）。あとは内部の楕円評価によるブートストラップ（ゲージ3 定理 4.3 の証明の各段）で、少し小さい区間の上のすべての微分が抑えられ、Arzelà--Ascoli の定理から局所収束が出る。後半は、定理~\ref{B:thm:comp} の証明の第 1 段をこの局所収束に、臨界点の近くの不等式を補題~\ref{C:lem:loj} と同じ評価に置き換えればよい。
+\end{proof}
+
+\subsection{可約解と爆発}\label{D:ss:blowup}
+可約な臨界点 $(B_0,0)$ の近くの様子は、線形化すると分かる。$B$ の方向は $\star\dd$（$\Ker\dd^*$ の上で、$b_1=0$ なので可逆）、$\varphi$ の方向は $\partial_s\varphi=-D_{B_0}\varphi$ で、これを $\U(1)$ で割る。$\Gam(S)$ を $\C^n$ に、$D_{B_0}$ を Hermite 行列に替えたモデルを考える。
+
+\begin{ex}[モデル]\label{D:ex:model}
+$\cL$ を $\C^n$ の Hermite 行列、固有値を $\lambda_1<\dots<\lambda_n$（すべて単純で $0$ でない）とし、流れ $\dot\varphi=-\cL\varphi$ を考える。$\C^n/\U(1)$ は $0$ で $\CP^{n-1}$ 上の錐の特異点をもつ。$\varphi=r\psi$、$r=|\varphi|\ge0$、$|\psi|=1$ と書くと
+\begin{equation}\label{D:eq:blowflow}
+\dot r=-\Lambda(\psi)r,\qquad\dot\psi=-(\cL\psi-\Lambda(\psi)\psi),\qquad\Lambda(\psi):=\langle\cL\psi,\psi\rangle .
+\end{equation}
+これは $r=0$ でも意味をもち、$[0,\infty)\times\CP^{n-1}$（$\C^n/\U(1)$ の\emph{爆発}）の上の、境界 $\{0\}\times\CP^{n-1}$ に接する滑らかな流れである。境界の上では $\frac12\Lambda$ の下向きの勾配流で、臨界点は固有ベクトルの類 $[\psi_i]$、境界の中での指数は $2(i-1)$ である（例~\ref{A:ex:morse}(2)、問~\ref{pr:D_linear}）。法方向は $\dot r=-\lambda_ir$ なので、$\lambda_i>0$ なら内部から境界に近づき、$\lambda_i<0$ なら境界から離れる。
+\end{ex}
+配置空間でも同じことをする。$\cC^\sigma(Y,\fs):=\{(B,r,\psi):r\ge0,\ \nrm\psi_{L^2}=1\}$ とし、$\varphi=r\psi$ で $\cC(Y,\fs)$ に写す。$\cG(Y)$ は $\cC^\sigma$ に\emph{自由に}作用し、$\cB^\sigma:=\cC^\sigma/\cG(Y)$ は境界 $\{r=0\}$ をもつ Hilbert 多様体になる。勾配流は
+\begin{equation}\label{D:eq:blowcsd}
+\partial_sB=-(\star F_B+r^2\tau(\psi)),\quad\partial_sr=-\Lambda r,\quad\partial_s\psi=-(D_B\psi-\Lambda\psi),\qquad\Lambda=\langle D_B\psi,\psi\rangle_{L^2}
+\end{equation}
+に延びる。$\cB^\sigma$ の上の臨界点は次の三種類である。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 既約な臨界点（$r>0$）：\eqref{D:eq:sw3} の $\varphi\ne0$ の解。集合を $\fC^o$ と書く。
+\item 可約で\emph{境界安定}な臨界点：$[B_0,0,\psi]$、$D_{B_0}\psi=\lambda\psi$、$\lambda>0$。集合を $\fC^s$ と書く。
+\item 可約で\emph{境界不安定}な臨界点：同じく $\lambda<0$ のもの。集合を $\fC^u$ と書く。
+\end{itemize}
+摂動して $D_{B_0}$ の固有値はすべて単純で $0$ でないとする。Dirac 作用素のスペクトルは両側に無限に続くので、$\fC^s$ も $\fC^u$ も無限集合である。一つの可約な臨界点が、無限個の臨界点に分かれた。
+
+\subsection{境界つき多様体の Morse ホモロジー}\label{D:ss:bdry}
+$\cB^\sigma$ の理論の有限次元のモデルを完全に調べる。$N$ を境界 $\partial N$ をもつコンパクトな $n$ 次元多様体、$f$ を $N$ の上の Morse 関数、$g$ を計量で、$\grad f$ が $\partial N$ に\emph{接する}ものとする。このとき $\partial N$ も内部 $N^\circ$ も流れで保たれ、$f|_{\partial N}$ は $\partial N$ の Morse 関数である。境界の臨界点 $p$ では、$\Hess_pf$ は法方向と接方向に分かれ、法方向の固有値が正のものを\emph{境界安定}、負のものを\emph{境界不安定}という。臨界点の集合を $\fC^o$（内部）、$\fC^s$（境界安定）、$\fC^u$（境界不安定）に分ける。$N$ での指数を $\mu$、$\partial N$ での指数を $\bar\mu$ とすると
+\begin{equation}\label{D:eq:mubar}
+\bar\mu=\mu\ (\fC^s\text{ の上}),\qquad\bar\mu=\mu-1\ (\fC^u\text{ の上}).
+\end{equation}
+$p\in\fC^s$ なら $\Wu(p)\subset\partial N$、$q\in\fC^u$ なら $\Ws(q)\subset\partial N$ である。よって $p\in\fC^s$、$q\in\fC^u$ のとき、$\Wu(p)$ と $\Ws(q)$ は $N$ の中で横断的に交わることができない。
+
+\begin{defn}\label{D:def:regular}
+$(f,g)$ が\emph{正則}であるとは、$(f|_{\partial N},g|_{\partial N})$ が $\partial N$ の Morse--Smale の組で、$(p,q)\in\fC^s\times\fC^u$ 以外のすべての組について $\Wu(p)\pitchfork\Ws(q)$（$N$ の中で）となることをいう。
+\end{defn}
+定理~\ref{A:thm:ms} の証明を、まず $\partial N$ の計量に、次に内部の計量に使えば、正則な組が存在することが分かる。このとき、軌道の空間の次元は
+\begin{equation}\label{D:eq:bdim}
+\dim\cM(p,q)=\begin{cases}\mu(p)-\mu(q)+1&(p\in\fC^s,\ q\in\fC^u)\\\mu(p)-\mu(q)&(\text{それ以外})\end{cases}
+\end{equation}
+である。一つめは $\bar\mu(p)-\bar\mu(q)$ に等しい。この場合を\emph{境界で障害のある}場合という。
+
+係数を $\bbF$ とし、$C^o,C^s,C^u$ をそれぞれの臨界点で張られるベクトル空間とする。次の写像を、孤立した（平行移動で割って $0$ 次元の）軌道の個数で定める。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $\partial^o_o$、$\partial^o_s$、$\partial^u_o$、$\partial^u_s$：$N^\circ$ の中を通る軌道。上の添字が出発点、下の添字が到着点の種類である。
+\item $\db^s_s$、$\db^s_u$、$\db^u_s$、$\db^u_u$：$\partial N$ の中の軌道。
+\end{itemize}
+$\mu$ で数えると、$\db^s_s$、$\db^u_u$ と $N^\circ$ の軌道の写像は次数を $1$ 下げるが、$\db^s_u$ は $\mu$ を\emph{変えず}、$\db^u_s$ は $2$ 下げる。
+\begin{equation}\label{D:eq:three}
+\begin{gathered}
+\Cb:=C^s\oplus C^u,\quad\db=\begin{pmatrix}\db^s_s&\db^u_s\\\db^s_u&\db^u_u\end{pmatrix};\qquad
+\Ch:=C^o\oplus C^s,\quad\check\partial=\begin{pmatrix}\partial^o_o&\partial^u_o\db^s_u\\\partial^o_s&\db^s_s+\partial^u_s\db^s_u\end{pmatrix};\\
+\Cht:=C^o\oplus C^u,\quad\hat\partial=\begin{pmatrix}\partial^o_o&\partial^u_o\\\db^s_u\partial^o_s&\db^u_u+\db^s_u\partial^u_s\end{pmatrix}
+\end{gathered}
+\end{equation}
+とおく。$\Cb$ の次数は $\bar\mu$、$\Ch$、$\Cht$ の次数は $\mu$ とする。
+
+\begin{thm}\label{D:thm:bdry}
+\tP\ $(f,g)$ を正則とする。$\db$、$\check\partial$、$\hat\partial$ は 2 乗すると $0$ で、
+\[
+H_*(\Cb,\db)\cong H_*(\partial N;\bbF),\qquad H_*(\Ch,\check\partial)\cong H_*(N;\bbF),\qquad H_*(\Cht,\hat\partial)\cong H_*(N,\partial N;\bbF).
+\]
+\end{thm}
+\begin{proof}
+$\Cb$ は $f|_{\partial N}$ の Morse 複体なので、定理~\ref{B:thm:iso} そのものである。
+
+\emph{第 1 段：$\Ch$ の開集合の列。}$N^\circ\subset N$ はホモトピー同値なので $H_*(N^\circ)$ を計算する。$N^\circ$ の点の前向きの軌道は $N^\circ$ にとどまり、極限は $\fC^u$ の点ではない（$\Ws(q)\subset\partial N$、$q\in\fC^u$）。よって $\fC':=\fC^o\cup\fC^s$ として $N^\circ=\bigsqcup_{q\in\fC'}\Ws(q)^\circ$、$\Ws(q)^\circ:=\Ws(q)\cap N^\circ$。$q\in\fC^o$ なら $\Ws(q)^\circ=\Ws(q)\cong\R^{n-\mu(q)}$、$q\in\fC^s$ なら $\Ws(q)$ は境界 $\Ws(q)\cap\partial N$ をもつ半空間で、その内部 $\Ws(q)^\circ\cong\R^{n-\mu(q)}$ である。どちらも余次元 $\mu(q)$ の可縮な部分多様体である。
+
+$x\in N^\circ$ が $\Ws(q)^\circ$ の閉包に入るとし、$x\in\Ws(r)^\circ$、$r\in\fC'$、$r\ne q$ とする。定理~\ref{B:thm:comp} により $r$ から $q$ への折れた軌道がある。その各段で $\mu$ は \eqref{D:eq:bdim} により、$\fC^s\to\fC^u$ の段では $0$ 以上、ほかの段では $1$ 以上落ちる。$\fC^s\to\fC^u$ の段の次の段は $\fC^u$ から出るので $1$ 以上落ち、最後の点 $q$ は $\fC^u$ に入らないので、全体で $\mu(r)\ge\mu(q)+1$ である。したがって $V_k:=N^\circ\setminus\bigcup_{q\in\fC',\,\mu(q)>k}\Ws(q)^\circ$ は開集合で、定理~\ref{B:thm:iso} の証明の第 1〜3 段がそのまま使え、$H_*(N^\circ)$ は $C_k:=H_k(V_k,V_{k-1})=\bigoplus_{q\in\fC',\,\mu(q)=k}\bbF$ と連結準同型 $d$ の複体で計算される。$d=\check\partial$ を示せばよい（$\check\partial^2=0$ も従う）。
+
+\emph{第 2 段：$p\in\fC^o$。}生成元は $\Wu(p)$ の中の円板 $D_p$ で、境界の球面 $S_p$ と $\Ws(q)^\circ$（$\mu(q)=\mu(p)-1$）の交点は $p$ から $q$ への軌道なので、$dp=\partial^o_op+\partial^o_sp$。
+
+\emph{第 3 段：$p\in\fC^s$ の生成元。}$k:=\mu(p)$ とする。$\Wu(p)\subset\partial N$ なので、$p$ を中心とする円板 $D_p\subset\Wu(p)$ と境界の球面 $S_p$ を、襟の座標 $(t,x)\in[0,\varepsilon)\times\partial N$（臨界点の近くでは標準的なもの）で高さ $t=\delta$ に持ち上げた $D^\delta_p$、$S^\delta_p\subset N^\circ$ を考える。$\delta$ が小さければ、
+\begin{center}
+($*$)\ $r\in\fC'$、$\mu(r)\ge k$ なら $S_p^\delta\cap\Ws(r)=\emptyset$、$D_p^\delta\cap\Ws(r)$ は $r\ne p$ なら空、$r=p$ なら $(\delta,p)$ の 1 点
+\end{center}
+である。実際、$\delta_j\to0$、$x_j\in D^{\delta_j}_p\cap\Ws(r)$ とすると、極限 $x\in D_p$ から $r$ への折れた軌道があり、$x\ne p$ なら、$x$ は $p$ から $r_1$（$\partial N$ の中の軌道の行き先）に向かう。$r_1\in\fC^s$ なら $\mu(r_1)\le k-1$ で $\mu(r)\le k-1$、$r_1\in\fC^u$ なら $\mu(r_1)\le k$ で、$r\notin\fC^u$ だからその先でさらに $1$ 以上落ちて $\mu(r)\le k-1$ となる。$x=p$ のときも、$r\ne p$ なら同じ数え方で $\mu(r)\le k-1$、$r=p$ なら標準的な座標の中で $\Ws(p)=\{x_-=0\}$ との交点 $(\delta,p)$ しかない。よって $[D_p^\delta]$ は $H_k(V_k,V_{k-1})$ の $p$ の生成元で、$dp$ は $S_p^\delta$ と $\Ws(q)^\circ$（$q\in\fC'$、$\mu(q)=k-1$）の交点の個数で決まる。
+
+\emph{第 4 段：交点を数える。}$\delta\to0$ での交点の極限を、上と同じように調べる。$\mu(q)=k-1$ なので、可能なのは次の二つだけである。
+
+(i) $x$ は $\partial N$ の中の $p$ から $q\in\fC^s$ への軌道の上にある。$S_p$ と $\Ws(q)\cap\partial N$ は $\partial N$ の中で $x$ で横断的に交わり、$\Ws(q)$ は $\partial N$ に横断的なので、小さい $\delta$ ごとに $x$ の近くに交点がちょうど一つある。寄与は $\db^s_sp$ である。
+
+(ii) $x$ は $\partial N$ の中の $p$ から $b\in\fC^u$ への軌道 $\hat u$ の上にあり、$\mu(b)=k$、そのあと $b$ から $q$ への軌道 $\hat v$ に続く。$\hat v$ は $\mu(b)-\mu(q)=1$ なので孤立していて、$N^\circ$ を通る（$q\in\fC^s$ のとき、$\partial N$ の中の軌道だとすると $\bar\mu(b)-\bar\mu(q)=0$ で存在しない）。このような組 $(\hat u,\hat v)$ ごとに、小さい $\delta$ で交点がちょうど一つあることを示す。$b$ のまわりの標準的な座標を $(t,x_-,x_+)\in[0,2\rho)\times\R^{k-1}\times\R^{n-k}$ とすると、流れは $(e^st,e^sx_-,e^{-s}x_+)$、$\Wu(b)=\{x_+=0\}$ である。$S_p$ と $\Ws(b)$ は $\partial N$ の中で横断的なので、$S_p^\delta$ の $x$ の近くの部分を、$\hat u$ に沿って $\{|x_+|=\rho\}$ の近くまで流すと、$\{(\delta a(x_-),x_-,h(x_-))\}$（$|x_-|<\varepsilon$、$a>0$、$|h|=\rho$。$a$、$h$ は $\delta$ にも滑らかによる）というグラフになる。これを流れで広げた $k$ 次元の集合の点は $(e^\sigma\delta a,e^\sigma x_-,e^{-\sigma}h)$ で、$t':=e^\sigma\delta a$、$y:=e^\sigma x_-$ を座標にとると $x_-=\delta ay/t'$、$e^{-\sigma}=\delta a/t'$ なので、$t'$ が正の下限をもつ範囲で、$\delta\to0$ のとき $\{(t',y,0)\}=\Wu(b)\cap N^\circ$ に $C^1$ で収束する。$\hat v$ の点 $x_0\in\Wu(b)\cap N^\circ$ を通る等位面の中で定理~\ref{B:thm:glue} の証明の前半と同じ議論をすれば、$\Ws(q)$ との交点が（軌道として）ちょうど一つ得られる。寄与は $(\partial^u_o+\partial^u_s)\db^s_up$ である。
+
+(i)(ii) を合わせて $dp=\db^s_sp+(\partial^u_o+\partial^u_s)\db^s_up$、すなわち $d=\check\partial$。
+
+\emph{第 5 段：$\Cht$。}$-f$ を考える。$\fC^o$ は同じで、$\fC^s$ と $\fC^u$ は入れ替わり、$\mu_{-f}=n-\mu$、軌道は逆向きになる。$(-f,g)$ も正則で、$\Ch(-f)$ の境界作用素を転置すると、たとえば $(\partial^u_o\db^s_u)_{-f}$ は $(\partial^o_s)^{\mathsf T}(\db^s_u)^{\mathsf T}=(\db^s_u\partial^o_s)^{\mathsf T}$、$(\partial^u_s\db^s_u)_{-f}$ は $(\db^s_u\partial^u_s)^{\mathsf T}$ になり、ちょうど $\hat\partial$ が得られる。よって $\Cht_k(f)=\Hom(\Ch_{n-k}(-f),\bbF)$ が複体として成り立ち、$H_k(\Cht)\cong H^{n-k}(N;\bbF)\cong H_k(N,\partial N;\bbF)$（Lefschetz 双対）。
+\end{proof}
+$(N,\partial N)$ のホモロジーの長完全列に対応して
+\begin{equation}\label{D:eq:les}
+\cdots\to H_k(\Cb)\xrightarrow{\ i_*\ }H_k(\Ch)\xrightarrow{\ j_*\ }H_k(\Cht)\xrightarrow{\ p_*\ }H_{k-1}(\Cb)\to\cdots
+\end{equation}
+がある。鎖のレベルでは $i=\begin{pmatrix}0&\partial^u_o\\1&\partial^u_s\end{pmatrix}$、$j=\begin{pmatrix}1&0\\0&\db^s_u\end{pmatrix}$、$p=\begin{pmatrix}\partial^o_s&\partial^u_s\\0&1\end{pmatrix}$ で与えられる\tC（Kronheimer--Mrowka の本、第 2 章・第 22 章\tQ）。
+
+\begin{ex}\label{D:ex:interval}
+$N=[-1,1]$、$f(x)=\cos\pi x$ とする。$x=0$ は内部の極大点（$\mu=1$）、$x=\pm1$ では $f''=\pi^2>0$ なので境界安定（$\mu=0$）。$\Ch$ は $0\mapsto(+1)+(-1)$ で $H_0(\Ch)=\bbF$、$H_1(\Ch)=0$。$\Cht$ の生成元は $0$ だけで $H_1(\Cht)=\bbF=H_1(N,\partial N)$。$\Cb$ は 2 点である。
+\end{ex}
+
+\subsection{三つの Floer ホモロジー}\label{D:ss:hm}
+\begin{thm}[Kronheimer--Mrowka]\label{D:thm:hm}
+\tC\ $Y$ を $b_1(Y)=0$ の閉 3 次元多様体、$\fs$ を spin$^c$ 構造とする。汎関数 $\csd$ の適当な（tame な）摂動をとると、$\cB^\sigma(Y,\fs)$ の上の摂動した流れ \eqref{D:eq:blowcsd} の臨界点は非退化で、軌道の空間は定義~\ref{D:def:regular} の意味で正則になる。\eqref{D:eq:three} と同じ式で定まる三つの複体のホモロジー
+\[
+\HMto_*(Y,\fs)=H_*(\Ch),\qquad\HMfrom_*(Y,\fs)=H_*(\Cht),\qquad\HMbar_*(Y,\fs)=H_*(\Cb)
+\]
+は、計量と摂動によらない。相対的な $\Z$ の次数、長完全列
+\begin{equation}\label{D:eq:hmles}
+\cdots\to\HMbar_k\xrightarrow{i_*}\HMto_k\xrightarrow{j_*}\HMfrom_k\xrightarrow{p_*}\HMbar_{k-1}\to\cdots
+\end{equation}
+と、次数 $-2$ の作用素 $U$ をもち、\eqref{D:eq:hmles} は $\bbF[U]$ 加群の完全列である（$\HMto_*$ などは適当に完備化する）。
+\end{thm}
+\src{P.~B.~Kronheimer, T.~S.~Mrowka『Monopoles and Three-Manifolds』第 IV〜VII 部\tQ。}
+有限次元との対応は、$N\leftrightarrow\cB^\sigma$、$\partial N\leftrightarrow\{r=0\}$ である。$\cB^\sigma$ は $\CP^\infty$ とホモトピー同値なので（$b_1=0$。ゲージ3 注意 5.3 と同じ）、もしこれが有限次元の多様体なら $H_*(\Ch)$ は $H_*(\CP^\infty)$ になるはずだが、実際にはそうならない。指数が無限大なので、$\Ch$ は $\cB^\sigma$ の普通のホモロジーではなく、「半無限次元の」サイクルのホモロジーを計算している。$U$ は、ゲージ3 の類 $h\in H^2(\cB^\sigma;\Z)$ との cap 積で、軌道の空間を $h$ の双対で切って数えることで定義される。$j_*$ の像を\emph{被約}な群 $\HM^{\mathrm{red}}_*(Y,\fs)$ と書く。これは有限次元で、可約解の寄与を取り除いた部分である。
+
+次数は、臨界点の間のスペクトル流で決まる。可約な臨界点 $\mathfrak a_i:=[B_0,0,\psi_i]$（$D_{B_0}\psi_i=\lambda_i\psi_i$、$\dots<\lambda_{-1}<0<\lambda_0<\lambda_1<\cdots$）どうしでは、例~\ref{D:ex:model} と同じく境界の中での次数の差は
+\begin{equation}\label{D:eq:grred}
+\overline{\gradi}(\mathfrak a_i)-\overline{\gradi}(\mathfrak a_j)=2(i-j)
+\end{equation}
+である：$\psi$ の方向の線形化は $D_{B_0}-\Lambda$ で、$\Lambda$ が $\lambda_i$ から $\lambda_j$ に動くあいだに、間にある固有値が一つにつき（複素 $1$ 次元なので）$2$ ずつ寄与する。
+
+\begin{thm}[$S^3$ の計算]\label{D:thm:s3}
+\tP（定理~\ref{D:thm:hm} を認めて）\ $Y$ を、正のスカラー曲率の計量をもつ $b_1=0$ の閉 3 次元多様体（たとえば $S^3$、$S^3/\Gamma$）とし、$\fs$ を任意の spin$^c$ 構造とする。$\mathfrak a_0$ の次数を $0$ とすると、
+\begin{align*}
+\HMbar_k(Y,\fs)&=\begin{cases}\bbF&(k\text{ は偶数})\\0&(k\text{ は奇数}),\end{cases}\qquad
+\HMto_k(Y,\fs)=\begin{cases}\bbF&(k\ge0\text{ は偶数})\\0&(\text{ほか}),\end{cases}\\
+\HMfrom_k(Y,\fs)&=\begin{cases}\bbF&(k\le-1\text{ は奇数})\\0&(\text{ほか}).\end{cases}
+\end{align*}
+$U$ は、両側とも $0$ でないところではつねに同型である。$j_*=0$ で $\HM^{\mathrm{red}}_*=0$。すなわち $\HMbar_*\cong\bbF[U,U^{-1}]$、$\HMto_*\cong\bbF[U,U^{-1}]/U\bbF[U]$、$\HMfrom_*\cong\bbF[U]$（次数を $1$ ずらす）である。
+\end{thm}
+\begin{proof}
+系~\ref{D:cor:psc} により $\fC^o=\emptyset$、$\Ker D_{B_0}=0$ で、これは小さい摂動でも変わらない（臨界点は可約なものだけで、定理~\ref{D:thm:comp} と同じコンパクト性から、小さい摂動で既約な臨界点が新しく生じることはない）。摂動して $D_{B_0}$ の固有値を単純にすると、$\fC^s=\{\mathfrak a_i\}_{i\ge0}$、$\fC^u=\{\mathfrak a_i\}_{i<0}$ である。\eqref{D:eq:grred} により $\overline{\gradi}(\mathfrak a_i)=2i$ はすべて偶数なので $\db=0$。\eqref{D:eq:mubar} から、$\Ch$ での $\mathfrak a_i$（$i\ge0$）の次数は $2i$、$\Cht$ での $\mathfrak a_i$（$i<0$）の次数は $2i+1$ である。$\check\partial$ は次数を $1$ 下げる写像なので $0$、$\hat\partial$ も同様に $0$。よって三つの群が得られる。$U$ は、可約な部分では、$\mathfrak a_i$ から $\mathfrak a_{i-1}$ への軌道の空間（実 2 次元で、$\psi_i$ と $\psi_{i-1}$ の張る $\CP^1$ から 2 点を除いたもの）と超平面の類との交点数で、$1$ である。$\HMto_k$ と $\HMfrom_k$ が $0$ でない $k$ の偶奇が違うので $j_*=0$。
+\end{proof}
+完全列 \eqref{D:eq:hmles} はこの場合 $0\to\HMfrom_{k+1}\to\HMbar_k\to\HMto_k\to0$ となって、$\bbF[U,U^{-1}]$ を $k\ge0$ の部分と $k<0$ の部分に分けている。一般の $Y$（$b_1=0$）でも $\HMbar_*(Y,\fs)\cong\bbF[U,U^{-1}]$ で、$\HMto_*(Y,\fs)$ は、十分高い次数で $\bbF[U^{-1}]$ と同じ形の「塔」と、有限次元の $\HM^{\mathrm{red}}_*$ からなる。$Y$ の情報は、塔がどの次数から始まるかと、$\HM^{\mathrm{red}}_*$ に入っている。
+
+\subsection{Frøyshov 型の不等式}\label{D:ss:froyshov}
+$b_1(Y)=0$ なら、次数を $\Q$ に値をとる絶対的なものに直せる。$(W,\fs_W)$ を境界が $(Y,\fs)$ のコンパクトな 4 次元多様体とし、$W$ から球を除いたものを $S^3$ から $Y$ へのコボルディズムとみて、可約な臨界点の間の指数を $\frac14(c_1(\fs_W)^2-2\chi-3\sigma)$ 型の公式で補正するのである。$\HMbar_*\to\HMto_*$ の像の最低の次数を $d(Y,\fs)\in\Q$ と書く（$d(S^3)=0$ と正規化する）。
+
+\begin{thm}\label{D:thm:froyshov}
+\tC\ $W$ を、向きづけられたコンパクトな 4 次元多様体で、$b_1(W)=0$、交叉形式が負定値、$\partial W=Y$ が有理ホモロジー球面であるものとする。$W$ の任意の spin$^c$ 構造 $\fs_W$ について
+\begin{equation}\label{D:eq:froyshov}
+c_1(\fs_W)^2+b_2(W)\le4\,d(Y,\fs_W|_Y).
+\end{equation}
+\end{thm}
+\src{K.~A.~Frøyshov, Math.\ Res.\ Lett.\ 3 (1996)；P.~Ozsváth, Z.~Szabó, Adv.\ Math.\ 173 (2003)（Heegaard Floer ホモロジーの $d$ 不変量。monopole Floer でも同じ形で成り立つ\tQ）。}
+証明の要点は、ゲージ3 定理 7.3 の対角化定理の別証明と同じである。$W$ から球を除いたコボルディズムは写像 $\HMbar_*(S^3)\to\HMbar_*(Y,\fs)$ を定める。$b_1=b_+=0$ なので可約解はただ一つで、この写像は $\bbF[U,U^{-1}]$ の同型になり、次数を $\frac14(c_1(\fs_W)^2+b_2(W))$ だけ動かす。$\HMbar\to\HMto$ と可換なので、$S^3$ の塔の底（次数 $0$）より下の元、すなわち $\HMto$ で $0$ になる元の行き先も $\HMto$ で $0$ にならなければならず、塔の底の位置が比べられて \eqref{D:eq:froyshov} が出る。
+
+$Y=S^3$ なら \eqref{D:eq:froyshov} は $c^2\le-b_2$ で、ゲージ3 定理 7.3 の不等式そのものである。Poincaré 球面 $\Sigma(2,3,5)$ を、$-E_8$ を交叉形式とする単連結な 4 次元多様体の境界として向きづけると、$c_1=0$ の spin$^c$ 構造から $0+8\le4d$ で $d\ge2$、実際 $d=2$ である\tC。したがって $\Sigma(2,3,5)$ は、$S^3$ と同じように正のスカラー曲率の計量をもち、$\HM^{\mathrm{red}}=0$ でもあるが、塔の始まる次数が違い、$H_*(W)\cong H_*(D^4)$ となる $W$ の境界にはならない（なれば $W$ と $-W$ の両方から $d=0$ が出る）。
+
+\subsection{Seiberg--Witten 不変量との関係}\label{D:ss:swhm}
+$X$ を閉 4 次元多様体、$X=X_1\cup_YX_2$、$b_+(X_i)\ge1$ とする。$X_i$ から球を除き、$X_1$ を $S^3$ から $Y$ への、$X_2$ を $Y$ から $S^3$ へのコボルディズムとみる。$b_+(X_1)\ge1$ なので、一般の摂動で $X_1$ の上に可約解はなく、$X_1$ の定める写像は $\HMbar$ の部分で $0$ になり、$\HMfrom_*(S^3)\to\HMto_*(Y)$ の写像に持ち上がる。
+
+\begin{thm}\label{D:thm:swpairing}
+\tC\ $b_1(Y)=0$、$b_+(X_1),b_+(X_2)\ge1$ とする。$Y$ の上で同じ spin$^c$ 構造に制限される $X$ の spin$^c$ 構造についての Seiberg--Witten 不変量の（適当な）和は、$X_1$ と $X_2$ から定まる $\HM^{\mathrm{red}}_*(Y)$ と $\HM^{\mathrm{red}}_*(-Y)$ の元の双対の対の値である。とくに $\HM^{\mathrm{red}}_*(Y,\fs)=0$ がすべての $\fs$ で成り立てば、$\SW_X\equiv0$。
+\end{thm}
+\src{Kronheimer--Mrowka の本、第 3 章・第 27 章\tQ。}
+$Y=S^3$ なら $\HM^{\mathrm{red}}=0$（定理~\ref{D:thm:s3}）なので、連結和での消滅（ゲージ3 定理 5.23）が得られる。同じ理由で、$S^3/\Gamma$ のような、正のスカラー曲率をもつ有理ホモロジー球面で切れる $X$（両側で $b_+\ge1$）の不変量も消える。ゲージ3 で「首を伸ばす」と呼んだ議論が、ここでは代数の言葉になっている。
+
+%--------------------------------------------------
+\Needspace*{13\baselineskip}
+\begin{keybox}{§\ref*{D:sec6} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\grad\csd=(\star F_B+\tau(\varphi),D_B\varphi)$。下向きの流れは $\R\times Y$ の上の SW 方程式。
+\item $\R\times Y$ の上のすべての解で $|\varphi|^2\le\max(0,-\min s)$。証明は最大値原理と比較関数 $12(x^{-2}+y^{-2})$。
+\item 爆発すると、可約な臨界点は $D_{B_0}$ の固有ベクトルごとに分かれ、$\lambda>0$ が境界安定、$\lambda<0$ が境界不安定。
+\item 境界つき多様体では $\Ch=C^o\oplus C^s$ が $H_*(N)$、$\Cht=C^o\oplus C^u$ が $H_*(N,\partial N)$、$\Cb=C^s\oplus C^u$ が $H_*(\partial N)$ を計算する。$\check\partial$ の補正項 $\partial^u\db^s_u$ は、境界に沿って $\fC^u$ の点まで行ってから内部へ出る軌道である。
+\item $S^3$：$\HMbar=\bbF[U,U^{-1}]$、$\HMto$ はその $k\ge0$ の部分、$\HMfrom$ は $k<0$ の部分。
+\end{enumerate}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec6} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \emph{次数が二つある。}境界不安定な臨界点の次数は、$\Cb$ では $\bar\mu$、$\Cht$ では $\mu=\bar\mu+1$ である。\eqref{D:eq:les} の連結準同型が次数を $1$ 下げるのはこのためである。
+\item \emph{$\db^s_u$ は $\mu$ を変えない。}$\fC^s$ から $\fC^u$ への軌道の空間は、$\mu$ の差から予想される次元より $1$ 大きい。1 次元の軌道の空間の端に、この種の軌道を含む 2 回折れた軌道が現れ、$\partial^o_o$ だけでは $\partial^2=0$ にならない。
+\item \emph{$c(F_A^+)$ と $\rho$。}$\rho(\star\beta)=-\rho(\beta)$ の符号に注意。Clifford 積の規約を $\rho_1\rho_2\rho_3=-1$ にとる文献では、$\csd$ の Dirac の項の符号が変わる。
+\end{itemize}
+
+\subsection*{§\ref*{D:sec6} の問題}
+\begin{probl}{★基本}{D_linear}
+例~\ref{D:ex:model} の流れについて次を示せ。
+(a) \eqref{D:eq:blowflow} を $\varphi=r\psi$ から導け。
+(b) $\CP^{n-1}$ の上の流れ $[\psi]\mapsto[e^{-s\cL}\psi]$ について、$[\psi_i]$ の安定多様体と不安定多様体を求め、境界の中での指数が $2(i-1)$、$\cM([\psi_i],[\psi_j])$（$i>j$）の次元が $2(i-j)$ であることを確かめよ。
+(c) $\lambda_m<0<\lambda_{m+1}$ とする。$r\le1$ の部分 $N=[0,1]\times\CP^{n-1}$ の代わりに、$\fC^s=\{[\psi_i]:i>m\}$ だけで作った群 $\bigoplus_{i>m}\bbF[\psi_i]$（次数 $\mu=2(i-1)$）を、球面 $S^{2m}=\C^m\cup\{\infty\}$ の $S^1$ 同変ホモロジー $\tilde H^{S^1}_*(S^{2m})$ のうち次数 $2(n-1)$ 以下の部分と比べよ。\hint{同変 Thom 同型 $\tilde H^{S^1}_*(S^{2m})\cong H_{*-2m}(\CP^\infty)$。}
+\end{probl}
+
+\begin{probl}{標準}{D_disc}
+閉円板 $N=D^2$ の上の正則な組 $(f,g)$ で、臨界点が、内部の極大点 $a$ と極小点 $c$、境界の $p$（境界安定で、$f|_{\partial N}$ の極大点）と $b$（境界不安定で、$f|_{\partial N}$ の極小点）の四つであるものを考える。
+(a) 各臨界点の $\mu$ と $\bar\mu$ を求め、$\#\{\mu\text{ が偶数の }\fC^o\cup\fC^s\}-\#\{\mu\text{ が奇数の }\fC^o\cup\fC^s\}=\chi(N)$ を確かめよ。
+(b) $\db^s_up$ を求めよ。$H_*(D^2)$ と $H_*(D^2,\partial D^2)$ が正しく出ることから、$\partial^o_sa$ と $\partial^u_ob$ を決めよ。
+(c) $\Ch$、$\Cht$、$\Cb$ のホモロジーを求め、\eqref{D:eq:les} の完全性を確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{D_lens}
+$Y=L(p,1)=S^3/(\Z/p)$（$p\ge2$）とする。
+(a) $Y$ の spin$^c$ 構造の個数を求め、それぞれの $\HMto_*$ を（相対的な次数で）書け。
+(b) \eqref{D:eq:hmles} で $U$ の作用も込めて $p_*$、$i_*$ を書き、$\HM^{\mathrm{red}}_*=0$ を確かめよ。
+(c) $Y$ を、自己交点数 $-p$ の球面のまわりの円板束 $W_p$ の境界とする。$c_1(\fs_W)$ が $H^2(W_p)\cong\Z$ の生成元の $k$ 倍（$k\equiv p\bmod2$）のとき、\eqref{D:eq:froyshov} の左辺を求め、$d(Y,\fs_W|_Y)$ の下からの評価を書け。$p=1$ のとき $S^3$ と矛盾しないことを確かめよ。
+\end{probl}
