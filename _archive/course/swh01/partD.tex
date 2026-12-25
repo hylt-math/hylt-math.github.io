@@ -1,0 +1,399 @@
+%==================================================
+% SW 理論とホモトピー論 第1巻　§6
+%==================================================
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{同変 $K$ 理論と Bott 周期性}\label{D:sec6}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $K_G(X)$ は $X$ の上の $G$ ベクトル束から作る。$K_G(\pt)=R(G)$（表現環）、自由な作用なら $K_G(X)=K(X/G)$、$K_G(G/H)=R(H)$ である。
+\item $R(\Pin)$ は $\ct$（符号表現）と $h$（$\HH$）で生成され、関係は $\ct^2=1$、$\ct h=h$ である。
+\item 複素表現 $V$ について、$K_G(X)\to K_G(X\times V)$、$a\mapsto a\boxtimes\lambda_V$ は同型である（同変 Bott 周期性）。逆写像 $\alphaT$ は、球面 $S(V)$ の上の Toeplitz 作用素の族の指数で与えられる。
+\item $G$ 束 $E\to X$ について Thom 同型 $K_G(X)\cong K_G(E)$ が成り立ち、$K_G(S(V))$ が Euler 類 $\eK(V)=\sum(-1)^k[\Lambda^kV]$ から計算できる。
+\end{enumerate}
+\end{goalbox}
+
+指数定理2 の Bott 周期性の証明は、$S^2$ の上の束の clutching 関数を多項式で近似するもので、$V$ が 1 次元の表現の和でないと、そのままでは同変にならない。ここでは Atiyah（1968）の方法を使う。逆写像の候補を解析（指数）で作り、三つの形式的な性質だけから、それが両側の逆写像であることを導く。Atiyah は Dolbeault 作用素を使ったが、この節では球面の上の Toeplitz 作用素を使うので、必要な解析は基礎4 §5（Fredholm 作用素）だけである。
+
+この節で使う前の巻の結果は次のとおりである。基礎4 定理 5.7（Atkinson の定理）、定理 5.8（指数の安定性）。指数定理2 §2（束の延長・ホモトピー不変性・補束）、§3（$K$ 群、三つ組、コンパクト台の $K$ 群）、定義 5.6・命題 5.9（三つ組の積）、補題 5.17（Koszul 三つ組）、定義 6.3・命題 6.4（Koszul 類）。
+
+\Needspace*{8\baselineskip}
+\subsection{表現環}\label{D:ss:rep}
+$G$ をコンパクト Lie 群とする。Haar 測度による平均、表現の既約分解、指標についての基本の事実は、指数定理4 §3.3 の (G1)〜(G4) と同じ形で引用する\tC。もう一つ、次を引用する。
+\begin{enumerate}[label=(PW),leftmargin=3em]
+\item \emph{Peter--Weyl の定理。}有限次元表現の行列成分の 1 次結合は $C(G)$ で稠密である。したがって $G$ が連続に作用する Banach 空間で、\emph{$G$ 有限}なベクトル（$G$ で動かしたものが有限次元の空間を張るもの）は稠密である\tC（Bröcker--tom Dieck 第 III 章\tQ）。
+\end{enumerate}
+
+\begin{defn}[表現環と Euler 類]\label{D:def:RG}
+有限次元の複素表現の同型類が作る Grothendieck 環を $R(G)$ と書く。指標 $\chi\mapsto\chi(g)$ により $R(G)$ は $G$ の上の（共役で不変な）連続関数の環の部分環である。複素表現 $V$ の \emph{$K$ 理論の Euler 類}を
+\[
+\eK(V):=\sum_{k\ge0}(-1)^k[\Lambda^kV]\in R(G)
+\]
+と定める。
+\end{defn}
+$g$ の $V$ の上の固有値を $\mu_1,\dots,\mu_n$ とすると、$\Lambda^kV$ の上のトレースは $k$ 次の基本対称式なので
+\begin{equation}\label{D:eq:euler}
+\eK(V)(g)=\prod_i(1-\mu_i)=\det(1-g\,|\,V).
+\end{equation}
+$\eK(V\oplus W)=\eK(V)\eK(W)$ である。$\eK(V)(g)\ne0$ は $V^g=0$ と同値である。
+
+\begin{ex}\label{D:ex:RG}
+(1) $G=S^1$：既約表現は $t^n$（$z\mapsto z^n$、$n\in\Z$）で、$R(S^1)=\Z[t,t^{-1}]$。$\eK(t^n)=1-t^n$。
+(2) $G=\Z/n$：$R(\Z/n)=\Z[t]/(t^n-1)$。
+(3) $G=\SU(2)=\Sp(1)$：既約表現は $h=\C^2$ の対称積で、$R(\SU(2))=\Z[h]$。極大トーラスへの制限は $h\mapsto t+t^{-1}$ である\tC。$\det h=1$ なので $\eK(h)=1-h+1=2-h$。
+\end{ex}
+
+\begin{prop}[$\Pin$ の表現環]\label{D:prop:Rpin}\tP\
+$\Pin=S^1\cup jS^1$（$jzj^{-1}=\bar z$、$j^2=-1$）の既約な複素表現は次のもので尽きる。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $1$ と $\ct$（$S^1$ は自明、$j$ は $-1$）。
+\item $h_n$（$n\ge1$）：基底 $v_+,v_-$ について $zv_\pm=z^{\pm n}v_\pm$、$jv_+=v_-$、$jv_-=(-1)^nv_+$。
+\end{itemize}
+$h:=h_1$ は $\HH$（左からの積。複素構造は右からの積）である。指標は
+\[
+\ct(z)=1,\quad\ct(jz)=-1,\qquad h_n(z)=z^n+z^{-n},\quad h_n(jz)=0
+\]
+で、$R(\Pin)=\Z[\ct,h]/(\ct^2-1,\ \ct h-h)$。$\Z$ 加群としての基底は $1,\ct,h,h^2,h^3,\dots$ である。
+\end{prop}
+\begin{proof}
+$V$ を既約とし、$S^1$ の固有空間に $V=\bigoplus V_n$（$V_n$ では $z$ が $z^n$ 倍）と分ける。$zj=j\bar z$ なので $jV_n=V_{-n}$ である。$V_0\ne0$ なら、$V_0$ は $\Pin$ で不変なので $V=V_0$ で、$j^2=-1\in S^1$ は $V_0$ の上で恒等写像だから $j$ の固有値は $\pm1$、既約性から $V=1$ か $\ct$。$V_0=0$ なら、ある $n\ge1$ と $0\ne v\in V_n$ があり、$j^2v=(-1)^nv$ なので $v$ と $jv$ の張る空間は不変で、$h_n$ と同型である。これが $V$ に等しい。
+
+指標は定義から計算できる。$jz$ は $v_+$ と $v_-$ を入れ替えるのでトレースは $0$ である。指標を比べて
+\[
+\ct\,h_n=h_n,\qquad h_mh_n=h_{m+n}+h_{m-n}\ (m>n),\qquad h_n^2=h_{2n}+1+\ct .
+\]
+よって $h^n=h_n+(\text{$h_{n-2},h_{n-4},\dots,1,\ct$ の 1 次結合})$ で、$\{1,\ct,h_1,h_2,\dots\}$ が $R(\Pin)$ の基底だから $\{1,\ct,h,h^2,\dots\}$ も基底である。環 $\Z[\ct,h]/(\ct^2-1,\ct h-h)$ は $1,\ct,h,h^2,\dots$ で張られるので、$R(\Pin)$ への全射は同型である。
+
+$\HH$ に右からの積で複素構造を入れると、$1$ と $j$ が基底で、$z\cdot1=1\cdot z$、$z\cdot j=j\cdot\bar z$、$j\cdot1=j$、$j\cdot j=-1$ なので $h_1$ である。
+\end{proof}
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & 複素化 & $\eK$ & $g=z$（一般） & $g=-1$ & $g=j$ \\\midrule
+$\R$ & $1$ & $0$ & 固定、$0$ & 固定、$0$ & 固定、$0$ \\
+$\Rt$ & $\ct$ & $1-\ct$ & 固定、$0$ & 固定、$0$ & 固定点 $0$、$2$ \\
+$\HH$ & $2h$ & $(2-h)^2$ & 固定点 $0$、$|1-z|^4$ & 固定点 $0$、$16$ & 固定点 $0$、$4$ \\
+\bottomrule
+\end{tabular}
+\caption{$\Pin$ の実表現、その複素化の Euler 類と、元 $g$ での値 $\det(1-g)$。$\HH\otimes_\R\C\cong h\oplus h$ である（実表現 $\HH$ の複素化の指標は $2h$）。}
+\label{D:tab:pin}
+\end{table}
+
+\Needspace*{8\baselineskip}
+\subsection{$G$ ベクトル束と $K_G$}\label{D:ss:KG}
+$X$ をコンパクト Hausdorff な $G$ 空間とする。\emph{$G$ ベクトル束}（$G$ 束）とは、複素ベクトル束 $E\to X$ で、$G$ が $E$ に連続に、射影が $G$ 写像で、ファイバーの間の写像 $E_x\to E_{gx}$ が線形になるように作用するものをいう。準同型は $G$ 写像であるものだけを考える。
+
+\begin{lem}[平均による同変化]\label{D:lem:average}\tP\
+$E$、$F$ を $X$ の上の $G$ 束とする。
+\begin{enumerate}[label=(\alph*)]
+\item $E$ には $G$ 不変な Hermite 計量がある。閉 $G$ 部分空間 $Y$ の上の同変な切断は $X$ の上の同変な切断に延びる。$Y$ の上の $G$ 同型 $E|_Y\cong F|_Y$ は、$Y$ の $G$ 不変な近傍の上の $G$ 同型に延びる。
+\item $E\to X\times[0,1]$ を $G$ 束とすると（$[0,1]$ への作用は自明）、$E|_{X\times0}\cong E|_{X\times1}$。
+\item $E$ は $X\times V$（$V$ は $G$ の有限次元表現）の形の束の直和因子である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 群の作用を忘れて延長・計量をとり（指数定理2 補題 2.6・命題 2.9）、Haar 測度で平均する。$Y$ の上で同変な切断の平均は、$Y$ の上では変わらない。同型は束 $\Hom(E,F)$ の同変な切断で、延長が可逆な点の集合は開集合で $G$ 不変。
+(b) 指数定理2 定理 2.14 の証明（$E|_{X\times\{t\}}$ から引き戻した束との同型を $t$ の近くに延ばす）が (a) によりそのまま成り立つ。
+(c) 連続な切断の空間 $\Gamma(E)$ は Banach 空間で、$(gs)(x)=g\,s(g^{-1}x)$ により $G$ が連続に作用する。(PW) により $G$ 有限な切断は稠密である。各点 $x$ で $E_x$ を張る有限個の $G$ 有限な切断がとれ（基底の近くの元も基底である）、それらは $x$ の近傍でも $E$ を張る。コンパクト性から、有限個の $G$ 有限な切断が $X$ のすべての点で $E$ を張る。それらを $G$ で動かしたものが張る有限次元の空間を $V\subset\Gamma(E)$ とすると、$X\times V\to E$、$(x,s)\mapsto s(x)$ は全射な $G$ 準同型で、不変な計量による核の直交補束が $E$ と同型である。
+\end{proof}
+
+\begin{defn}[同変 $K$ 群]\label{D:def:KG}
+$X$ の上の $G$ 束の同型類が直和について作るモノイドの Grothendieck 群を $K_G(X)$ とする。テンソル積で可換環になり、$R(G)=K_G(\pt)$ 代数である。局所コンパクトな $G$ 空間 $Y$ について $K_G(Y):=\Ker(K_G(Y^+)\to K_G(\infty))$、$K_G^{-n}(Y):=K_G(Y\times\R^n)$、閉部分空間 $A\subset X$ について $K_G(X,A):=K_G(X\setminus A)$、基点つきの空間について $\Kt_G(X):=\Ker(K_G(X)\to K_G(*))$ とおく。
+\end{defn}
+局所コンパクトな空間についても、（指数定理2 の $\Kc$ のように添字をつけず）コンパクト台の群を $K_G$ と書く。$K_G(V)=\Kt_G(S^V)$ である。
+
+指数定理2 §3 の構成と証明は、補題~\ref{D:lem:average} の三つを「延長」「ホモトピー不変性」「補束」に使えば、束と準同型をすべて同変なものに替えてそのまま成り立つ。使うのは次の形である。
+\begin{enumerate}[label=(K\arabic*),leftmargin=2.8em,before=\raggedright]
+\item （ホモトピー不変性・関手性）$K_G$ は固有な $G$ 写像について反変で、固有な $G$ ホモトピーで変わらない。開埋め込みについて共変である。
+\item （長完全列）閉 $G$ 部分空間 $A\subset Y$ について
+$\cdots\to K_G^{-1}(Y)\to K_G^{-1}(A)\to K_G(Y\setminus A)\to K_G(Y)\to K_G(A)$ は完全。
+\item （三つ組）$K_G(Y)$ の元は、$Y$ の上の $G$ 束 $E_0,E_1$ と、コンパクト集合の外で同型な $G$ 準同型 $\sigma:E_0\to E_1$ の三つ組 $[E_0,E_1,\sigma]$ で表される。コンパクトな対 $(X,A)$ では、$A$ の上の同型 $\sigma:E_0|_A\cong E_1|_A$ でよい。同型な三つ組、$\sigma$ のホモトピー、同型 $\sigma$ が $X$ の上に延びる三つ組を足すこと、で類は変わらず、これらの関係で類が等しいことが尽くされる。
+\item （積）$K_G(Y)\otimes K_G(Y')\to K_G(Y\times Y')$、$a\otimes b\mapsto a\boxtimes b$。三つ組では指数定理2 定義 5.6 の積で表される。
+\end{enumerate}
+
+\begin{prop}[基本の計算]\label{D:prop:basic}\tP\
+$X$ をコンパクトな $G$ 空間とする。
+\begin{enumerate}[label=(\alph*)]
+\item $G$ が $X$ に自明に作用するとき、$K(X)\otimes R(G)\to K_G(X)$、$[E]\otimes[V]\mapsto[E\otimes V]$ は同型である。局所コンパクトな空間と $K_G^{-n}$ でも同様。
+\item $G$ が $X$ に自由に作用するとき、引き戻し $K(X/G)\to K_G(X)$ は同型である。
+\item 閉部分群 $H$ とコンパクトな $H$ 空間 $Z$ について $K_G(G\times_HZ)\cong K_H(Z)$（$\{e\}\times Z$ への制限）。とくに $K_G(G/H)=R(H)$、$K_G^{-1}(G/H)=0$ で、$R(G)$ は $R(H)$ に制限を通して作用する。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $E$ を $G$ 束とし、既約表現 $\rho$ について $E_\rho:=\Hom_G(\rho,E)$ とおく。これは平均の射影 $\int_G g\,\dd g$ の、$\Hom(\rho,E)$ の上の像なのでベクトル束で（指数定理2 補題 2.10）、$\bigoplus_\rho E_\rho\otimes\rho\cong E$（各連結成分で有限和）。これが逆写像を与える。局所コンパクトな場合は 1 点コンパクト化で考える。
+(b) $X\to X/G$ は主 $G$ 束である（Gleason）\tC。$G$ 束 $E$ に対して $E/G\to X/G$ は、局所切断の上で $E$ の制限と同型なのでベクトル束で、$E\cong\pi^*(E/G)$。逆に $(\pi^*F)/G\cong F$。
+(c) $E\mapsto E|_{\{e\}\times Z}$ の逆は $F\mapsto G\times_HF$。$K_G^{-1}(G/H)=K_H^{-1}(\pt)=K^{-1}(\pt)\otimes R(H)=0$（(a)）。
+\end{proof}
+
+\Needspace*{8\baselineskip}
+\subsection{Koszul 類と周期性定理}\label{D:ss:bott}
+$V$ を複素表現とし、$G$ 不変な Hermite 内積を固定する。$v\in V$ について、$\Lambda^*V$ の上の外積 $\ext_v=v\wedge$ とその随伴 $\iota_v$ は $(\ext_v+\iota_v)^2=|v|^2$ をみたし、$g(\ext_v+\iota_v)g^{-1}=\ext_{gv}+\iota_{gv}$ である。だから
+\[
+\lambda_V:=[V\times\Lev V,\ V\times\Lodd V,\ \ext_v+\iota_v]\in K_G(V)=\Kt_G(S^V)
+\]
+が定まる。これを \emph{Koszul 類}（Bott 類）という。指数定理2 定義 6.3 の $\lambda_V$ の同変版で、$\lambda_{V\oplus W}=\lambda_V\boxtimes\lambda_W$、原点への制限は
+\begin{equation}\label{D:eq:resteuler}
+i_0^*\lambda_V=\eK(V)\in K_G(\pt)=R(G)
+\end{equation}
+である。
+
+\begin{thm}[同変 Bott 周期性]\label{D:thm:bott}\tP\
+$G$ をコンパクト Lie 群、$V$ を有限次元の複素表現とする。局所コンパクトな $G$ 空間 $X$（1 点コンパクト化が Hausdorff なもの）について
+\[
+\beta_V:K_G(X)\to K_G(X\times V),\qquad a\mapsto a\boxtimes\lambda_V
+\]
+は同型である。とくに $\Kt_G(S^V)=K_G(V)$ は $\lambda_V$ を基底とする階数 $1$ の自由 $R(G)$ 加群で、$K_G^{-1}(V)=0$ である。
+\end{thm}
+$V=\C$（自明な表現）とすると $K_G^{-2}(X)\cong K_G(X)$ で、$K_G^*$ は $\Z/2$ 次数の理論になる。証明は次の二つの小節で行う。先に筋道を書いておく。
+\begin{enumerate}[label=\emph{第 \arabic* 段},leftmargin=4em,before=\raggedright]
+\item $\sigma:F_0\to F_1$ を $X\times S(V)$ の上の同型とする。各 $x$ について、球面 $S(V)$ の上の Hardy 空間で「$\sigma_x$ を掛けて射影する」作用素 $T_{\sigma_x}$ は Fredholm である。族の指数をとって準同型 $\alphaT_X:K_G(X\times V)\to K_G(X)$ を作る。
+\item $\alphaT$ は $X$ について自然、$K_G(X)$ 線形で、$\alphaT(\lambda_V)=1$。これから $\alphaT\beta_V=\id$。
+\item $V\oplus V$ の二つの因子を入れ替える写像が恒等写像とホモトピックであることから、$\beta_V\alphaT=\id$。
+\end{enumerate}
+
+\Needspace*{8\baselineskip}
+\subsection{球面の上の Toeplitz 作用素}\label{D:ss:toeplitz}
+$n=\dim_\C V\ge1$ とし、正規直交基底による座標を $z_1,\dots,z_n$ と書く。$S(V)$ に全測度 $1$ の不変測度を入れ、$G$ は $L^2(S(V))$ に $(gu)(v)=u(g^{-1}v)$ で作用する。$\Hd_d$ を $\bar z_1,\dots,\bar z_n$ の $d$ 次の斉次多項式の空間（の $S(V)$ への制限）とし、
+\[
+\cH=\cH(V):=\widehat{\bigoplus_{d\ge0}}\,\Hd_d\subset L^2(S(V)),\qquad P:L^2(S(V))\to\cH\ \text{は直交射影}
+\]
+とおく。$\cH$ を（反正則な）\emph{Hardy 空間}という。$\Hd_d$ は $G$ の有限次元表現で、$z\mapsto e^{i\theta}z$ の作用の固有値が違うので互いに直交する。$n=1$ なら $\cH$ は $\bar z^d$（$d\ge0$）で張られ、基礎4 §5 の Hardy 空間の複素共役である。
+
+有限次元ベクトル空間 $F_0$、$F_1$ と連続関数 $\sigma:S(V)\to\Hom(F_0,F_1)$ について
+\[
+T_\sigma:\cH\otimes F_0\to\cH\otimes F_1,\qquad T_\sigma u:=P(\sigma u)
+\]
+を\emph{Toeplitz 作用素}という。$\|T_\sigma\|\le\sup|\sigma|$ である。
+
+\begin{lem}[Toeplitz 作用素の合成]\label{D:lem:toep}\tP\
+$\sigma$、$\tau$ が連続なら $T_\tau T_\sigma-T_{\tau\sigma}$ はコンパクトである。$\sigma$ が各点で可逆なら $T_\sigma$ は Fredholm である。
+\end{lem}
+\begin{proof}
+$T_{\tau\sigma}-T_\tau T_\sigma=P\tau(1-P)\sigma P$ なので、関数 $f\in C(S(V))$ を掛ける作用素 $M_f$ について $[P,M_f]$ がコンパクトであることを示せばよい（$P\tau(1-P)=[P,\tau](1-P)$）。$[P,M_f]$ がコンパクトになる $f$ の全体は、$C(S(V))$ の閉部分代数で、複素共役で閉じている。Stone--Weierstrass の定理により、$f=\bar z_j$ について示せば十分である。
+
+$\bar z_j\cH\subset\cH$ なので $[P,M_{\bar z_j}]=PM_{\bar z_j}(1-P)=:K_j$ である。
+\[
+K_jK_j^*=PM_{\bar z_j}(1-P)M_{z_j}P=T_{|z_j|^2}-T_{\bar z_j}T_{z_j},\qquad \sum_jK_jK_j^*=1-\sum_jT_{\bar z_j}T_{z_j}.
+\]
+右辺を計算する。$\C^n$ の上の $\int|z^\alpha|^2e^{-|z|^2}=\pi^n\alpha!$ を極座標で書くと、
+\[
+\|\bar z^\alpha\|^2_{L^2(S(V))}=\frac{(n-1)!\,\alpha!}{(n-1+|\alpha|)!}
+\]
+が得られる（$\alpha!=\prod\alpha_i!$）。$\bar z^\alpha$ は互いに直交し（トーラスの作用の固有値が違う）、正規化したものを $e_\alpha$ と書くと、$T_{\bar z_j}e_\alpha=\sqrt{\frac{\alpha_j+1}{n+|\alpha|}}\,e_{\alpha+\varepsilon_j}$。$T_{z_j}=T_{\bar z_j}^*$ なので $T_{\bar z_j}T_{z_j}e_\alpha=\frac{\alpha_j}{n-1+|\alpha|}e_\alpha$。したがって
+\[
+\sum_jK_jK_j^*=1-\frac{d}{n-1+d}=\frac{n-1}{n-1+d}\qquad(\Hd_d\text{ の上で}).
+\]
+$\Hd_d$ は有限次元で、固有値は $d\to\infty$ で $0$ に近づくので、右辺はコンパクトである。$0\le K_jK_j^*\le\sum_iK_iK_i^*$ だから $K_jK_j^*$ もコンパクトで（コンパクトな正の作用素で上から押さえられる正の作用素はコンパクト）、$K_j$ もコンパクトである。
+
+$\sigma$ が可逆なら $T_{\sigma^{-1}}T_\sigma-1$、$T_\sigma T_{\sigma^{-1}}-1$ はコンパクトで、Atkinson の定理（基礎4 定理 5.7）による。
+\end{proof}
+
+\paragraph{族の指数。}$X$ をコンパクトな $G$ 空間、$F_0,F_1$ を $X$ の上の $G$ 束（不変な計量を入れる）、$\sigma=\{\sigma_x\}$ を $X\times S(V)$ の上の同変な同型 $\pr^*F_0\to\pr^*F_1$ とする。各 $x$ について Fredholm 作用素 $T_x:=T_{\sigma_x}:\cH\otimes F_{0,x}\to\cH\otimes F_{1,x}$ があり、$F_i$ の局所自明化でみると $x$ について作用素ノルムで連続で、$gT_xg^{-1}=T_{gx}$ をみたす。$P_{\ge N}:\cH\to\widehat\bigoplus_{d\ge N}\Hd_d$ を射影、$\cH_{<N}:=\bigoplus_{d<N}\Hd_d$（$G$ の有限次元表現）とする。
+
+\begin{lem}[族の指数]\label{D:lem:famind}\tP\
+$N$ が十分大きければ、すべての $x\in X$ で $P_{\ge N}T_x:\cH\otimes F_{0,x}\to P_{\ge N}\cH\otimes F_{1,x}$ は全射で、$\Ker(P_{\ge N}T):=\bigcup_x\Ker(P_{\ge N}T_x)$ は $X$ の上の $G$ 束である。
+\[
+\Ind T:=[\Ker(P_{\ge N}T)]-[\cH_{<N}\otimes F_1]\in K_G(X)
+\]
+は $N$ によらず、同変な同型 $\sigma$ のホモトピーで変わらず、直和を和に移し、引き戻しについて自然である。$X=\pt$ なら $\Ind T=[\Ker T]-[\Coker T]\in R(G)$。
+\end{lem}
+\begin{proof}
+$x_0\in X$ を固定する。$\operatorname{im}T_{x_0}$ は閉で余次元有限、$\bigcup_N\cH_{<N}\otimes F_{1,x_0}$ は稠密なので、有限次元の商 $\Coker T_{x_0}$ への像は全体である。よってある $N$ で $\cH_{<N}\otimes F_{1,x_0}+\operatorname{im}T_{x_0}$ は全体、すなわち $P_{\ge N}T_{x_0}$ は全射である。全射性は作用素ノルムの小さい摂動で保たれ、$N$ を大きくしても保たれるので、$X$ のコンパクト性から共通の $N$ がとれる。$S_x:=P_{\ge N}T_x$ は全射な Fredholm 作用素の連続な族で、核への射影 $1-S_x^*(S_xS_x^*)^{-1}S_x$ は $x$ についてノルム連続だから、核は（近い射影の像が同型であることにより：指数定理2 補題 2.13 と同じ）有限階数のベクトル束になる。$G$ の作用は明らかである。
+
+$N$ を $N+1$ に替えると、$P_NT_x$（$P_N$ は $\Hd_N$ への射影）により
+\[
+0\to\Ker(P_{\ge N}T)\to\Ker(P_{\ge N+1}T)\to\Hd_N\otimes F_1\to0
+\]
+が完全になる（$P_{\ge N}T$ の全射性）。不変な計量で分裂するので $\Ind$ は変わらない。ホモトピー不変性は $X\times[0,1]$ に使って補題~\ref{D:lem:average}(b)。直和と自然性は定義から。$X=\pt$ では、$0\to\Ker T\to\Ker(P_{\ge N}T)\xrightarrow{T}\cH_{<N}\otimes F_1\to\Coker T\to0$ が完全である。
+\end{proof}
+
+\paragraph{$\alphaT$ の定義。}$X$ をコンパクトとする。$K_G(X\times V)\cong K_G(X\times D(V),X\times S(V))$ の元を三つ組 $(E_0,E_1,\sigma)$（$E_i$ は $X\times D(V)$ の上の $G$ 束、$\sigma$ は $X\times S(V)$ の上の同型）で表す。$D(V)$ は原点に $G$ 同変に縮むので、$F_i:=E_i|_{X\times0}$ とおくと、$X\times0$ の上で恒等写像である同型 $\phi_i:E_i\cong\pr^*F_i$ がある（補題~\ref{D:lem:average}(b)）。
+\[
+\alphaT_X[E_0,E_1,\sigma]:=\Ind(T_{\tilde\sigma}),\qquad\tilde\sigma:=\phi_1\sigma\phi_0^{-1}:\pr^*F_0\to\pr^*F_1
+\]
+と定める。$\phi_i$ を別のものに替えると、$X\times0$ の上で恒等写像である $\pr^*F_i$ の自己同型 $\psi(x,v)$ が $\tilde\sigma$ に掛かるが、$\psi(x,sv)$（$0\le s\le1$）により恒等写像とホモトピックなので、指数は変わらない。三つ組の同型、ホモトピー、直和と両立し、$\sigma$ が $X\times D(V)$ の上の同型に延びるときは、同じ理由で $\tilde\sigma$ は $S(V)$ の座標によらない同型 $\sigma(x,0)$ とホモトピックで、指数は $0$ である。よって（K3）により $\alphaT_X:K_G(X\times V)\to K_G(X)$ は矛盾なく定まる準同型である。
+
+$X$ が局所コンパクトのときは、$K_G(X\times V)=\Ker(K_G(X^+\times V)\to K_G(\{\infty\}\times V))$（$\{\infty\}$ へのレトラクションにより (K2) が分裂する）なので、$\alphaT_{X^+}$ の制限として定める。自然性から値は $\Ker(K_G(X^+)\to K_G(\infty))=K_G(X)$ に入る。
+
+\begin{prop}[$\alphaT$ の性質]\label{D:prop:alpha}\tP\
+\begin{enumerate}[label=(A\arabic*),leftmargin=2.6em]
+\item $\alphaT$ は $X$ について自然である。
+\item $a\in K_G(X\times V)$、$c\in K_G(C)$ について、$X\times C\times V$ と $X\times V\times C$ を同一視すると $\alphaT_{X\times C}(a\boxtimes c)=\alphaT_X(a)\boxtimes c$。
+\item $X=\pt$ で $\alphaT(\lambda_V)=1\in R(G)$。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(A1) 補題~\ref{D:lem:famind} の自然性。
+(A2) コンパクトな場合、$G$ 束 $E$ について $T_{\tilde\sigma\otimes\id_E}=T_{\tilde\sigma}\otimes\id_E$ なので $\alphaT$ は $K_G(X)$ 線形である。$a\boxtimes c=\pr_{X\times V}^*a\cdot\pr_C^*c$ と自然性から従う。局所コンパクトな場合は $X^+$、$C^+$ に使って制限する。
+
+(A3) $X=\pt$、$F_0=\Lev V$、$F_1=\Lodd V$、$\sigma(v)=\ext_v+\iota_v$（$|v|=1$）。基底 $e_j$ について $\ext_j:=e_j\wedge$、$\iota_j:=\ext_j^*$ とすると $\sigma=\sum_j(z_j\ext_j+\bar z_j\iota_j)$ なので、
+\[
+T_\sigma=\delta+\delta^*,\qquad\delta:=\sum_jw_j\,\iota_j,\quad w_j:=T_{\bar z_j}=(\bar z_j\text{ を掛ける作用素}),\quad\delta^*=\sum_jT_{z_j}\ext_j .
+\]
+$\delta$、$\delta^*$ は $\cH\otimes\Lambda^*V$ 全体の上の作用素とみる。$w_j$ は互いに可換、$\iota_j$ は互いに反可換なので $\delta^2=0$ で、$\delta$ は多項式の次数を $1$ 上げ、外積の次数を $1$ 下げる。\emph{全次数} $m$（多項式の次数と外積の次数の和）の部分 $\bigoplus_p\Hd_{m-p}\otimes\Lambda^pV$ は有限次元で、$\delta$、$\delta^*$ で保たれる。
+\[
+\|(\delta+\delta^*)u\|^2=\|\delta u\|^2+\|\delta^*u\|^2
+\]
+だから、各部分で $\Ker(\delta+\delta^*)=\Ker\delta\cap\Ker\delta^*$ は複体 $(\Hd_{m-*}\otimes\Lambda^*V,\delta)$ のホモロジーに同型である。
+
+このホモロジーを求める。$\theta:=\sum_k\partial_{w_k}\ext_k$（$\partial_{w_k}$ は多項式の微分）とおくと、$\{\iota_j,\ext_k\}=\delta_{jk}$ から
+\[
+\delta\theta+\theta\delta=\sum_{j,k}\bigl(w_j\partial_{w_k}\iota_j\ext_k+\partial_{w_k}w_j\,\ext_k\iota_j\bigr)=\sum_jw_j\partial_{w_j}+\sum_j\ext_j\iota_j=m .
+\]
+よって $m>0$ ではホモロジーは $0$ である。$m=0$ の部分は $\Hd_0\otimes\Lambda^0V=\C$ で、$\delta=0$、$G$ の作用は自明である。したがって $\Ker(\delta+\delta^*)=\C\subset\cH\otimes\Lev V$ で、$T_\sigma:\cH\otimes\Lev V\to\cH\otimes\Lodd V$ の核は自明な 1 次元の表現、余核（奇数次の部分での $\delta+\delta^*$ の核）は $0$ である。$\alphaT(\lambda_V)=1$。
+\end{proof}
+
+\Needspace*{8\baselineskip}
+\subsection{周期性定理の証明}\label{D:ss:proof}
+\begin{proof}[定理~\ref{D:thm:bott} の証明]
+$n=0$ なら $\lambda_V=1$ で明らか。$n\ge1$ とする。
+
+\emph{$\alphaT\beta_V=\id$。}$a\in K_G(X)$ について、(A2)（$X$ を $\pt$、$C$ を $X$ とする）と (A3) により $\alphaT_X(a\boxtimes\lambda_V)=a\cdot\alphaT(\lambda_V)=a$。
+
+\emph{$\beta_V\alphaT=\id$。}$a\in K_G(X\times V)$ とする。$X\times V\times V$ の上の類
+\[
+y:=a\boxtimes\lambda_V,\qquad y(x,v,v')=a(x,v)\cdot\lambda_V(v')
+\]
+と、入れ替え $\tau(x,v,v'):=(x,v',v)$ を考える。第 1 の $V$ の方向に $\alphaT$ をとる操作を $\alphaT^{(1)}$ と書く。
+
+(i) $\alphaT^{(1)}(y)=\alphaT_X(a)\boxtimes\lambda_V=\beta_V(\alphaT_X(a))$。これは (A2)（$C=V$、$c=\lambda_V$）である。
+
+(ii) $\alphaT^{(1)}(\tau^*y)=a$。実際 $(\tau^*y)(x,v,v')=a(x,v')\cdot\lambda_V(v)$ なので、$X\times V'$ を底とみて (A2)、(A3) により $a\cdot\alphaT(\lambda_V)=a$。
+
+(iii) $\tau^*y=y$。$V\oplus V=\C^2\otimes V$ と書くと、入れ替えは $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}\otimes\id_V$ である。$\U(2)$ は連結なので、単位行列と $\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$ を結ぶ $\U(2)$ の道 $A_s$ がある。$A_s\otimes\id_V$ は $G$ の作用と可換で、長さを保つので、$X\times V\times V$ の固有な $G$ ホモトピーを与える。(K1) により $\tau^*=\id$。
+
+以上から $\beta_V(\alphaT_X(a))=a$。
+
+最後の主張：$X=\pt$ とすると $K_G(V)=R(G)\lambda_V$、$X=\R$ とすると $K_G^{-1}(V)\cong K_G(\R)=K^{-1}(\pt)\otimes R(G)=0$。
+\end{proof}
+この証明で本質的なのは、解析から来る (A3) と、(iii) の「$V$ を二つ並べると入れ替えが恒等写像とホモトピックになる」ことだけである。(ii) と (i) は形式的な性質で、$\alphaT$ が解析で作られたことを使っていない。$\alphaT$ を与える別の方法（$P(V\oplus\C)$ の上の Dolbeault 作用素など）を使っても、同じ議論が通る。
+
+\begin{rem}[周期性の三つの証明]\label{D:rem:three}
+このサイトの教材には、周期性定理（または Thom 同型）の証明が三つある。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 指数定理2 §4（Atiyah--Bott）：clutching 関数を Laurent 多項式で近似し、1 次式に直して、積分で定まる射影で分解する。逆写像が束の言葉で具体的に書ける。1 次元の表現の和なら、同変な場合にも使える。
+\item 指数定理4 §4：$\R^k$ の Bott 類を球面 $S^k$ の上の作用素で実現し、その同変指数が $1$ であることを示す。擬微分作用素の一般論を使う。
+\item この節：$S^{2n-1}$ の上の Toeplitz 作用素。解析は「交換子がコンパクト」という一つの計算だけで、残りは代数である。
+\end{itemize}
+$n=1$ では、第 1 の証明の射影と、この節の核 $\Ker(P_{\ge N}T)$ は、同じ束を別の方法で書いたものになっている。どの証明でも、ループ $z\mapsto z^k$ の回転数が整数として現れるところに解析が使われる。
+\end{rem}
+
+\begin{ex}[$V$ が 1 次元のとき]\label{D:ex:onedim}
+$V=t$（$S^1$ の標準表現）では、$S(V)=S^1$、$\cH$ は $\bar z^d$（$d\ge0$）で張られ、$g=\zeta\in S^1$ は $\bar z^d$ に $(g\bar z^d)(v)=\overline{\zeta^{-1}v}^{\,d}=\zeta^d\bar z^d$ と作用するので $\Hd_d=t^d$ である。$\lambda_V=[\C,t,z]$ で、$T_z:\cH\to\cH\otimes t$ は $\bar z^d\mapsto\bar z^{d-1}$（$d\ge1$）、$1\mapsto0$。核は $1$（自明な表現）、余核は $0$ で、確かに指数は $1$ である。$\bar z^d$ の重み $t^d$ が $t^{d-1}\otimes t$ に移っていることも確かめられる。
+\end{ex}
+
+\Needspace*{8\baselineskip}
+\subsection{Thom 同型と球面の $K$ 群}\label{D:ss:thom}
+\begin{thm}[同変 Thom 同型]\label{D:thm:thom}\tP\
+$X$ をコンパクトな $G$ 空間、$\pi:E\to X$ を複素 $G$ 束とし、$\lambda_E:=[\pi^*\Lev E,\pi^*\Lodd E,\ext_v+\iota_v]\in K_G(E)$ とする。$K_G^*(X)\to K_G^*(E)$、$a\mapsto\pi^*a\cdot\lambda_E$ は同型である。
+\end{thm}
+\begin{proof}
+補題~\ref{D:lem:average}(c) により $E\oplus E'\cong X\times V$ となる $E'$ がとれる。もっと一般に、局所コンパクトな底空間 $Z$ と、$Z\to X$ で引き戻した束についての同じ写像を $\varphi$ と書く。$\lambda_{E\oplus E'}=\lambda_E\cdot\lambda_{E'}$ なので、合成
+\[
+K_G(X)\xrightarrow{\varphi_1}K_G(E)\xrightarrow{\varphi_2}K_G(E\oplus E')\xrightarrow{\varphi_3}K_G(E\oplus E'\oplus E)
+\]
+（$\varphi_1$ は $\lambda_E$、$\varphi_2$ は $E$ の上に引き戻した $E'$ の $\lambda_{E'}$、$\varphi_3$ は $\lambda_E$ を掛ける写像）について、$\varphi_2\varphi_1$ は $X\times V$ の上の $\beta_V$、$\varphi_3\varphi_2$ は $E$ を底とする $\beta_V$（$E'\oplus E\cong X\times V$ の引き戻し）で、どちらも定理~\ref{D:thm:bott} により同型である。$\varphi_2$ は全射かつ単射だから同型で、$\varphi_1$ も同型である。$K_G^{-1}$ では $X\times\R$ を底にして同じことをする。
+\end{proof}
+
+\begin{prop}[Gysin 列]\label{D:prop:gysin}\tP\
+$V$ を複素表現、$X$ をコンパクトな $G$ 空間とする。$\Z/2$ 次数の 6 項完全列
+\[
+\cdots\to K_G^{*}(X)\xrightarrow{\ \cdot\,\eK(V)\ }K_G^{*}(X)\xrightarrow{\ \pr^*\ }K_G^{*}(X\times S(V))\to K_G^{*+1}(X)\xrightarrow{\ \cdot\,\eK(V)\ }\cdots
+\]
+がある。とくに $K_G^0(S(V))\cong R(G)/(\eK(V))$、$K_G^{1}(S(V))\cong\{a\in R(G):a\,\eK(V)=0\}$。
+\end{prop}
+\begin{proof}
+対 $(X\times D(V),X\times S(V))$ の完全列で、$K_G^*(X\times V)\cong K_G^*(X)$（$\beta_V$）、$K_G^*(X\times D(V))\cong K_G^*(X)$ と同一視すると、$K_G^*(X\times V)\to K_G^*(X\times D(V))\to K_G^*(X\times0)$ は $a\boxtimes\lambda_V\mapsto a\,\eK(V)$（\eqref{D:eq:resteuler}）。$X=\pt$ では $K_G^1(\pt)=0$。
+\end{proof}
+
+\begin{ex}[$\CP^{m-1}$ と $\RP^{2m-1}$]\label{D:ex:CP}
+(1) $G=S^1$、$V=\C^m=mt$ とすると、$S(V)$ への作用は自由で、命題~\ref{D:prop:basic}(b) により
+\[
+K(\CP^{m-1})=K_{S^1}(S(\C^m))=\Z[t,t^{-1}]/(1-t)^m,\qquad K^1(\CP^{m-1})=0 .
+\]
+$t$ は束 $S(\C^m)\times_{S^1}\C=H$ に対応する（定理~\ref{C:thm:s1maps} の証明）ので、指数定理2 定理 5.29 の $K(\CP^{m-1})=\Z[H]/(H-1)^m$ が、射影束の定理を使わずに得られた。
+
+(2) $G=\Z/2$、$V=m\sigma_\C$ とすると $\eK(V)=(1-\sigma)^m=2^{m-1}(1-\sigma)$（$\sigma^2=1$ から $(1-\sigma)^2=2(1-\sigma)$）で、
+\[
+K^0(\RP^{2m-1})\cong\Z\oplus\Z/2^{m-1},\qquad K^1(\RP^{2m-1})\cong\Z .
+\]
+（問~\ref{pr:D_rpk}）。$K$ 群に $2^{m-1}$ という大きなねじれが現れるのは、$\eK(V)$ が $2$ のべきで割れるからである。この「$2$ のべき」が、10/8 定理の不等式の源である。
+\end{ex}
+
+\begin{thm}[射影空間の同変 $K$ 群]\label{D:thm:proj}\tP\
+$V$ を $G$ の $n$ 次元の複素表現（$n\ge1$）、$X$ をコンパクトな $G$ 空間とし、$H$ を $P(V)$ の上の超平面束（タウトロジー直線束の双対）とする。
+\[
+K_G^*(X\times P(V))\cong K_G^*(X)[H]\Big/\Bigl(\sum_{k=0}^n(-1)^k[\Lambda^kV]\,H^k\Bigr)
+\]
+で、$K_G^*(X)$ 加群として $1,H,\dots,H^{n-1}$ を基底とする自由加群である。
+\end{thm}
+\begin{proof}
+群 $G\times S^1$ の表現 $V\otimes t$（$S^1$ はスカラー倍）を考える。$S^1$ は $S(V\otimes t)$ に自由に作用し、商は $P(V)$ なので、命題~\ref{D:prop:basic}(b) と同じ理由で $K^*_{G\times S^1}(X\times S(V\otimes t))\cong K_G^*(X\times P(V))$、$t\mapsto H$（例~\ref{D:ex:CP}(1) と同じ）。$S^1$ は $X$ に自明に作用するので $K^*_{G\times S^1}(X)=K_G^*(X)[t,t^{-1}]$（命題~\ref{D:prop:basic}(a) と同じ）。命題~\ref{D:prop:gysin} の列に現れるのは
+\[
+\eK(V\otimes t)=\sum_{k=0}^n(-1)^k[\Lambda^kV]\,t^k
+\]
+を掛ける写像である。この $t$ の多項式は定数項が $1$、最高次の係数が $\pm[\Lambda^nV]$（$R(G)$ の可逆元）なので、掛ける写像は単射で、商 $K_G^*(X)[t,t^{-1}]/(\eK(V\otimes t))$ では $t$ のべきを $1,t,\dots,t^{n-1}$ に一意的に直せる。
+\end{proof}
+$G$ が自明なら指数定理2 定理 5.30（射影束の定理）の、積の束の場合である。指数定理2 では射影束の定理から Thom 同型を導いたが、ここでは順序が逆になっている。
+
+\begin{ex}[$\Rt$ の球面]\label{D:ex:Rt}
+複素表現でない球面では、$K_G$ は自由とは限らない。$G=\Pin$、$W=\Rt$ とすると $S(\Rt)=G/S^1$ なので、$(D(\Rt),S(\Rt))$ の完全列は
+\[
+0\to K_G(\Rt)\to R(\Pin)\xrightarrow{\ \res\ }R(S^1)\to K_G^1(\Rt)\to0
+\]
+となる。制限の核は $\Z(1-\ct)$、像は $\Z[t+t^{-1}]$ である（問~\ref{pr:D_rpin}(b)）。よって $K_G(\Rt)\cong\Z$、$K^1_G(\Rt)\cong\Z[t^{\pm1}]/\Z[t+t^{-1}]$ で、どちらも $R(\Pin)$ の上で自由でない。写像度を定義するとき、$\Rt$ を複素化して $\Ct=\Rt\oplus\Rt$ にしてから使うのは、このためである。
+\end{ex}
+
+\begin{rem}[実表現と実 $K$ 理論]\label{D:rem:real}
+定理~\ref{D:thm:bott} は複素表現についての定理である。実表現 $W$ の球面 $S^W$ には、$W\oplus W=W\otimes_\R\C$ を使って複素表現に直してから使う（§\ref{E:ss:degree}）。$W$ が偶数次元で同変なスピン構造をもてば、スピノル束から作った類が $\Kt_G(S^W)$ を生成する。同変な実 $K$ 理論 $\mathrm{KO}_G$ にも、$8$ 次元のスピン表現について同じ形の周期性がある（どちらも Atiyah, 1968）\tC。Furuta の原論文や、その後の 10/8 定理の改良ではこれらも使われる。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{D:sec6} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\eK(V)(g)=\det(1-g|V)$。$R(\Pin)=\Z[\ct,h]/(\ct^2-1,\ct h-h)$、$\ct(j)=-1$、$h(j)=0$。
+\item $K_G(\text{自明な }X)=K(X)\otimes R(G)$、$K_G(\text{自由な }X)=K(X/G)$、$K_G(G\times_HZ)=K_H(Z)$。
+\item 定理~\ref{D:thm:bott}：$K_G(X)\cong K_G(X\times V)$。逆写像は $\alphaT[F_0,F_1,\sigma]=\Ind(T_\sigma)$。
+\item 証明の三つの柱：Toeplitz 作用素の交換子のコンパクト性（$\sum K_jK_j^*=\frac{n-1}{n-1+d}$）、Koszul 複体による $\alphaT(\lambda_V)=1$、$\U(2)$ の連結性による入れ替え。
+\item $K_G^0(S(V))=R(G)/(\eK(V))$、$K_G^1(S(V))=\operatorname{Ann}(\eK(V))$。
+\end{enumerate}
+\end{keybox}
+
+\Needspace*{8\baselineskip}
+\subsection*{§\ref*{D:sec6} のつまずきやすい点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{反正則な Hardy 空間を使う理由。}正則な多項式を使っても Fredholm 作用素は得られるが、$\alphaT(\lambda_V)$ は $(-1)^n[\Lambda^nV]$ になる。これも $R(G)$ の可逆元なので証明は通るが、$1$ になるほうを選んだ。
+\item \emph{$\eK(V)$ は $0$ になりうるし、零因子にもなりうる。}$V$ が自明な表現を含めば $\eK(V)=0$。有限群や非連結な群では、$\eK(V)\ne0$ でも零因子のことがある（$\Z/2$ の $1-\sigma$、$\Pin$ の $1-\ct$）。$S^1$ や連結な群では $R(G)$ は整域である。
+\item \emph{$K_G(X)$ と $K(X/G)$ は、自由でない作用では違う。}$X=\pt$ でも $R(G)\ne\Z$。
+\item \emph{$h$ は複素 2 次元、$\HH$ は実 4 次元。}$\HH$ を複素表現とみれば $h$、実表現とみて複素化すれば $2h$ である。どちらを使うかで Euler 類が $2-h$ か $(2-h)^2$ かが変わる。
+\end{enumerate}
+
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec6} の問題}
+\begin{probl}{★基本}{D_rpin}
+(a) $h^3$ を既約表現 $h_n$、$\ct$、$1$ の和に分解せよ。
+(b) 制限 $R(\Pin)\to R(S^1)=\Z[t^{\pm1}]$ の核と像を求めよ。
+(c) $\langle j\rangle\cong\Z/4$ への制限 $R(\Pin)\to R(\Z/4)=\Z[s]/(s^4-1)$（$s(j)=i$）で、$\ct$ と $h$ の像を求めよ。
+\end{probl}
+
+\begin{probl}{★標準}{D_rpk}
+(a) 例~\ref{D:ex:CP}(2) の計算を完成させよ。
+(b) $p$ を奇素数とし、$\Z/p$ が $S(mt)=S^{2m-1}$ に自由に作用するとき、$K^0(S^{2m-1}/(\Z/p))$ のねじれ部分群の位数が $p^{m-1}$ であることを示せ。
+\hint{$R(\Z/p)/(1-t)^m$ から、$R(\Z/p)/(N)$、$N=1+t+\dots+t^{p-1}$ を考え、$\Z[\zeta]/(1-\zeta)^{m-1}$ の位数に帰着する。}
+\end{probl}
+
+\begin{probl}{標準}{D_toep}
+$X=\pt$、$G=S^1$、$V=t$ とする。$k\ge0$ について三つ組 $[\C,t^k,z^k]\in K_{S^1}(V)$ の $\alphaT$ による像を求め、$[\C,t^k,z^k]=(1+t+\dots+t^{k-1})\lambda_V$ を示せ。原点に制限して確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{D_pinS}
+$G=\Pin$、$k\ge1$ とする。$S(\HH^k)$ への作用は自由である。
+(a) $K^0(S(\HH^k)/\Pin)$ を $R(\Pin)$ の商環として書け。
+(b) $k=1$ のとき $S(\HH)/\Pin=\RP^2$ である。(a) から $K^0(\RP^2)\cong\Z\oplus\Z/2$ を導け。
+\end{probl}
