@@ -1,0 +1,345 @@
+%==================================================
+% SW 理論とホモトピー論 第1巻　§3〜§4
+%==================================================
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{スペクトラム}\label{B:sec3}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 有限複体に「負の懸垂」を形式的に加えると Spanier--Whitehead 圏ができる。第2巻の Bauer--Furuta 不変量は、この圏の射（の同変版）である。
+\item スペクトラム $E=(E_n)$ は、空間の列とつなぎの写像 $\Sus E_n\to E_{n+1}$ である。コホモロジー論 $E^*$ とホモロジー論 $E_*$ がそこから定まり、特異コホモロジー、$K$ 理論、安定コホモトピーが同じ枠に入る。
+\item 有限スペクトラム $X$ には双対 $DX$ があり、$\st{W\wedge X}{Z}\cong\st{W}{Z\wedge DX}$ が成り立つ。
+\item ベクトル束の Thom 空間は「束でねじった懸垂」で、仮想束 $E-F$ にも Thom スペクトラム $X^{E-F}$ が定まる。
+\end{enumerate}
+\end{goalbox}
+
+この節では §\ref{A:sec2} の結果と、指数定理2 の $K$ 群の定義および Bott 周期性（系 4.36）を使う。
+
+\Needspace*{8\baselineskip}
+\subsection{負の懸垂と Spanier--Whitehead 圏}\label{B:ss:SW}
+安定な世界では $\st{\Sus X}{\Sus Y}=\st XY$ なので、懸垂はもう情報を失わない。そこで懸垂の逆を形式的に付け加える。
+\begin{defn}[Spanier--Whitehead 圏]\label{B:def:SW}
+対象を有限複体 $X$ と整数 $n$ の組 $(X,n)$（$\Sus^{n}X$ と書き、「$X$ の $n$ 回の懸垂」と読む。$n$ は負でもよい）、射を
+\[
+\st{\Sus^mX}{\Sus^nY}:=\varinjlim_k\,[\Sus^{k+m}X,\Sus^{k+n}Y]
+\]
+とする圏を $\SWc$ と書く。$\SWc$ の対象を\emph{有限スペクトラム}とよぶ。$S^{n}:=(S^0,n)$（$n\in\Z$）とおき、$S^0$ を球面スペクトラムとして見るときは $\sS$ とも書く。
+\end{defn}
+$(X,n)$ と $(\Sus X,n-1)$ は $\SWc$ で同型である。射の集合はアーベル群で、$\wedge$（$(X,m)\wedge(Y,n)=(X\wedge Y,m+n)$）と $\vee$ がある。$\st{S^n}{X}=\pis_n(X)$、$\st{X}{S^n}=\pis^n(X)$ である。$\SWc$ の射 $f:A\to X$ は、十分懸垂すれば空間の写像で表され、余ファイバー $C_f$ が $\SWc$ の対象として（同型を除いて）定まり、
+\[
+A\xrightarrow{f}X\xrightarrow{i}C_f\xrightarrow{p}\Sus A
+\]
+はどちら側から写像をとっても長完全列を与える（命題~\ref{A:prop:exact}）。$\Sus^{-1}C_f\to A\to X$ と書けば、$\Sus^{-1}C_f$ は $f$ の「ファイバー」の役割をする。
+
+\begin{lem}[余ファイバーの写像と 5 項補題]\label{B:lem:whitehead}\tP\
+$\SWc$ の射 $f:X\to Y$ について次は同値である。(a) $f$ は同型。(b) すべての $n$ で $f_*:\pis_n(X)\to\pis_n(Y)$ は同型。(c) $f_*:\Ht_*(X;\Z)\to\Ht_*(Y;\Z)$ は同型。
+\end{lem}
+\begin{proof}
+(a)$\Rightarrow$(b)、(a)$\Rightarrow$(c) は明らか。(b)$\Rightarrow$(a)：胞体の個数についての帰納法と命題~\ref{A:prop:exact}（第 1 の列）、5 項補題から、すべての有限複体 $W$ について $f_*:\st WX\to\st WY$ は同型。$W=Y$ として $fg=\id_Y$ となる $g$ をとり、$W=X$ として $f(gf)=f=f\id_X$ から $gf=\id_X$。(c)$\Rightarrow$(b)：$f$ を懸垂して、単連結な複体の間の写像とする。写像柱により (T3) を使うと $f$ は弱同値で、(T2) によりホモトピー同値。
+\end{proof}
+
+\Needspace*{8\baselineskip}
+\subsection{スペクトラムとコホモロジー論}\label{B:ss:spectra}
+有限複体だけでは足りない。$K$ 理論やコホモロジーを「空間のようなもの」として扱うために、次の定義をする。
+\begin{defn}[スペクトラム]\label{B:def:spectrum}
+\emph{スペクトラム} $E$ とは、基点つきの CW 複体（とホモトピー同値な空間）の列 $E_n$（$n\ge0$）と、写像 ${\epsilon_n:\Sus E_n\to E_{n+1}}$ の組である。$\epsilon_n$ に対応する $\tilde\epsilon_n:E_n\to\Loo E_{n+1}$ がすべて弱同値のとき \emph{$\Loo$ スペクトラム}という。ホモトピー群を
+\[
+\pi_k(E):=\varinjlim_n\pi_{n+k}(E_n)\qquad(k\in\Z)
+\]
+と定める。$\Loo$ スペクトラムなら $\pi_k(E)=\pi_{n+k}(E_n)$（$n+k\ge0$）である。
+\end{defn}
+
+\begin{ex}\label{B:ex:spectra}
+(1) \emph{懸垂スペクトラム} $\Sus^\infty X$：$E_n=\Sus^nX$、$\epsilon_n=\id$。$\pi_k(\Sus^\infty X)=\pis_k(X)$。$X=S^0$ のとき\emph{球面スペクトラム} $\sS$ である。$\Loo$ スペクトラムではない。
+
+(2) \emph{Eilenberg--MacLane スペクトラム} $HA$（$A$ はアーベル群）：$E_n=K(A,n)$（$\pi_n=A$ で他のホモトピー群は $0$ の空間）、$\Loo K(A,n+1)\simeq K(A,n)$。$\pi_0(HA)=A$、ほかは $0$。
+
+(3) \emph{$K$ 理論スペクトラム} $\KU$：$\KU_{2n}=\Z\times\BU$、$\KU_{2n+1}=\U$。ここで $\U=\bigcup\U(N)$、$\BU=\bigcup_N\BU(N)$ で、コンパクト Hausdorff 空間 $X$ について $K(X)=[X_+,\Z\times\BU]$、$K^{-1}(X)=[X_+,\U]$ である（指数定理2 命題 2.11・3.11。$\BU(N)$ は無限次元の Grassmann 多様体）。$\Loo\BU\simeq\U$ は一般論で、もう一つの $\Loo\U\simeq\Z\times\BU$ が Bott 周期性（指数定理2 系 4.36）である。$\pi_k(\KU)=\Kt(S^k)$ は $k$ が偶数で $\Z$、奇数で $0$。
+\end{ex}
+
+\begin{prop}[$\Loo$ スペクトラムが定めるコホモロジー]\label{B:prop:coh}\tP\
+$E$ を $\Loo$ スペクトラムとし、CW 複体 $X$ について $\tilde E^n(X):=[X,E_n]$（$n\ge0$）、$\tilde E^{-n}(X):=[\Sus^nX,E_0]$ とおく。$\tilde E^*$ は簡約コホモロジー論である。すなわち、アーベル群に値をとるホモトピー不変な関手で、$\tilde E^{n+1}(\Sus X)\cong\tilde E^n(X)$ と、余ファイバー列の長完全列が成り立つ。
+\end{prop}
+\begin{proof}
+$[X,E_n]\cong[X,\Loo^2E_{n+2}]\cong[\Sus^2X,E_{n+2}]$ はアーベル群で、懸垂同型は $[\Sus X,E_{n+1}]\cong[X,\Loo E_{n+1}]\cong[X,E_n]$（(T2)）。完全性は命題~\ref{A:prop:puppe}。
+\end{proof}
+
+\begin{prop}[スペクトラムが定めるホモロジー]\label{B:prop:hom}\tP\
+$E$ をスペクトラムとし、$\tilde E_k(X):=\pi_k(E\wedge X)=\varinjlim_n\pi_{n+k}(E_n\wedge X)$ とおく。$\tilde E_*$ は簡約ホモロジー論である。
+\end{prop}
+\begin{proof}
+$\varinjlim_n\pi_{n+k}(E_n\wedge X)$ は、各段で懸垂の極限を先にとっても変わらない（二重の帰納極限の共終性）ので $\varinjlim_n\pis_{n+k}(E_n\wedge X)$ に等しい。余ファイバー列 $A\to X\to C$ に $E_n\wedge$ をつけても余ファイバー列で、$\pis_*$ の長完全列（命題~\ref{A:prop:exact} の第 2 の列。$W$ は球面なので、$A$、$X$ が有限複体でなくても証明は同じである）の帰納極限は完全である。懸垂同型も $\pis_*$ のものから従う。
+\end{proof}
+$E=\sS$ なら $\tilde E_*=\pis_*$、$E=H\Z$ なら $\tilde E_*=\Ht_*(\cdot\,;\Z)$ である（ホモロジー論は点での値で決まる\tC）。逆に、CW 複体の上の（無限の一点和を直積に移す）コホモロジー論は、すべて $\Loo$ スペクトラムから得られる（Brown の表現定理）\tC。コホモロジー論とスペクトラムは、ほぼ同じものの二つの見方である。
+
+\begin{rem}[安定ホモトピー圏]\label{B:rem:SH}
+スペクトラムの間の射は、「無限に多くの胞体に、胞体ごとに十分懸垂してから定める」写像のホモトピー類である。こうして得られる圏を\emph{安定ホモトピー圏}といい、$E\mapsto\pi_*(E)$ が同型を見分け、余ファイバー列とファイバー列が一致し、$\wedge$ と無限の $\vee$ をもち、$\SWc$ を充満部分圏として含む（Boardman、Adams『Stable Homotopy and Generalised Homology』第 III 部）\tC。$E^n(X)=\st{X}{\Sus^nE}$、$E_n(X)=\st{S^n}{E\wedge X}$ と書ける。この巻と次の巻で実際に計算するのは有限スペクトラムの間の射なので、この圏の構成には立ち入らない。
+\end{rem}
+
+\begin{defn}[単位と Hurewicz 準同型]\label{B:def:hurewicz}
+$E$ が環スペクトラム（積 $E\wedge E\to E$ と単位 $\iota:\sS\to E$ をもつもの。$H\Z$、$\KU$ など）のとき、単位が誘導する自然変換 $h_E:\pis_*(X)\to\tilde E_*(X)$、$h^E:\pis^*(X)\to\tilde E^*(X)$ を \emph{Hurewicz 準同型}という。$h^E$ は、$f:\Sus^kX\to S^{n+k}$ を $f^*(\text{生成元})$ に移す写像である。
+\end{defn}
+$h^{H\Z}$ は $f\in\st X{S^n}$ を $f^*[S^n]\in\Ht^n(X;\Z)$ に移す。§\ref{A:ss:PT} の言葉では、枠つき部分多様体を（Poincaré 双対の）ホモロジー類に移す写像である。
+
+\begin{prop}[有理係数では情報が落ちない]\label{B:prop:rational}
+有限複体 $X$ について $h\otimes\Q:\pis^n(X)\otimes\Q\to\Ht^n(X;\Q)$ は同型である。$\pis_n(X)\otimes\Q\cong\Ht_n(X;\Q)$ も同様。
+\end{prop}
+\begin{proof}
+$X$ が球面のとき、$k\ne0$ で $\pis_k\otimes\Q=0$（$k<0$ は定理~\ref{A:thm:deg}、$k>0$ は Serre の有限性定理\tC）、$\pis_0\otimes\Q=\Q$ なので正しい。両辺はコホモロジー論で（$\otimes\Q$ は完全性を保つ：指数定理2 補題 7.28）、$h$ は長完全列と両立するので、胞体の個数についての帰納法と 5 項補題による。
+\end{proof}
+だから、安定ホモトピー論がコホモロジーより細かいのは\emph{ねじれ}の部分だけである。それでも、Bauer--Furuta 不変量はこのねじれの部分で $K3\#K3$ などを見分ける（第2巻）。
+
+\Needspace*{8\baselineskip}
+\subsection{双対}\label{B:ss:dual}
+有限次元ベクトル空間の $\Hom(W\otimes X,Z)\cong\Hom(W,Z\otimes X^*)$ にあたることが、有限スペクトラムで成り立つ。
+\begin{defn}[双対]\label{B:def:dual}
+$X,Y\in\SWc$ と射 $e:Y\wedge X\to\sS$ について、
+\[
+\varphi_W:\st WY\to\st{W\wedge X}{\sS},\qquad g\mapsto e\circ(g\wedge\id_X)
+\]
+がすべての $W\in\SWc$ で同型のとき、$(Y,e)$ を $X$ の\emph{双対}（Spanier--Whitehead 双対）といい、$Y=DX$ と書く。
+\end{defn}
+米田の補題により、双対は（$e$ ごと）一意的な同型を除いて一意である。
+
+\begin{thm}[双対の存在]\label{B:thm:dual}\tP\
+どの $X\in\SWc$ にも双対がある。$X\mapsto DX$ は反変関手で、余ファイバー列 $A\xrightarrow fX\to C_f$ を余ファイバー列 $DC_f\to DX\xrightarrow{Df}DA$ に移し、$D(S^n)=S^{-n}$、$DDX\cong X$ である。
+\end{thm}
+\begin{proof}
+\emph{球面。}$e:S^{-n}\wedge S^n=\sS$ を恒等写像とすると $\varphi_W:\st W{S^{-n}}\to\st{\Sus^nW}{\sS}$ は懸垂同型である。
+
+\emph{余ファイバー。}$A$、$X$ に双対 $(DA,e_A)$、$(DX,e_X)$ があるとする。$Df:DX\to DA$ を、$e_X\circ(\id\wedge f)\in\st{DX\wedge A}{\sS}$ に対応する射、すなわち $e_A\circ(Df\wedge\id_A)=e_X\circ(\id\wedge f)$ となるものとする。十分懸垂して、すべてを空間の写像とホモトピーで表す（行き先は球面 $S^N$）。$Y:=\Sus^{-1}C_{Df}$ を $Df$ のファイバーとする。すなわち、$j:Y\to DX$ と、$Df\circ j$ を定値写像につなぐ標準的なホモトピー $N$ がある。${e_C:Y\wedge C_f\to\sS}$ を次のように定める。$Y\wedge X$ の上では $e_X\circ(j\wedge\id)$ とする。$Y\wedge\Cn A$ の上では、$e_X\circ(j\wedge f)$ を、まず上の等式のホモトピーで $e_A\circ(Df\,j\wedge\id_A)$ につなぎ、次に $e_A\circ(N\wedge\id_A)$ で定値写像につなぐ。
+
+$W\in\SWc$ について、図式
+\[
+\begin{tikzcd}[column sep=1.1em]
+\st{W}{\Sus^{-1}DX}\arrow[r]\arrow[d]&\st{W}{\Sus^{-1}DA}\arrow[r]\arrow[d]&\st WY\arrow[r,"j_*"]\arrow[d,"\varphi^C_W"]&\st W{DX}\arrow[r,"(Df)_*"]\arrow[d,"\varphi^X_W"]&\st W{DA}\arrow[d,"\varphi^A_W"]\\
+\st{W\wedge\Sus X}\sS\arrow[r]&\st{W\wedge\Sus A}\sS\arrow[r,"p^*"]&\st{W\wedge C_f}\sS\arrow[r,"i^*"]&\st{W\wedge X}\sS\arrow[r,"f^*"]&\st{W\wedge A}\sS
+\end{tikzcd}
+\]
+を考える。両方の行は完全である（命題~\ref{A:prop:exact}）。右の二つの四角は $e_C$、$Df$ の定義から可換である。$\Sus^{-1}DA\to Y$ は、$j$ が定値写像で $N$ が $DA$ の中のループになる部分の包含なので、$e_C$ をそこに制限したものは $Y\wedge X$ の部分で自明、$Y\wedge\Cn A$ の部分では $\Sus A$ を経由する $e_A$ の懸垂である。だから左から 2 番目の四角も（符号を除いて）可換で、いちばん左の四角も同じである。5 項補題により $\varphi^C_W$ は同型である。よって $DC_f=Y$。胞体の個数についての帰納法で、すべての有限複体に双対がある。
+
+$DDX\cong X$：$e\circ\text{（入れ替え）}:X\wedge DX\to\sS$ について、$\st W X\to\st{W\wedge DX}\sS$ が同型であることを、同じ帰納法で示せばよい（球面では懸垂同型、余ファイバー列では上と同じ図式）。
+\end{proof}
+
+\begin{cor}[双対の公式]\label{B:cor:dual}\tP\
+$X\in\SWc$、$W\in\SWc$、CW 複体 $Z$ について $\st{W\wedge X}Z\cong\st W{Z\wedge DX}$。とくに $\pis^{n}(X)\cong\pis_{-n}(DX)$、$\Ht^n(X;\Z)\cong\Ht_{-n}(DX;\Z)$、$\Kt^{n}(X)\cong\widetilde{\KU}_{-n}(DX)$。
+\end{cor}
+\begin{proof}
+$DX\cong X^*$ の「余評価」$u:\sS\to X\wedge DX$ を、$\varphi_\bullet$ が $\id$ に対応する元で定める。すなわち $D(X\wedge DX)\cong DX\wedge X$ と同一視して $u:=De$。写像 $\st W{Z\wedge DX}\to\st{W\wedge X}Z$、$g\mapsto(\id_Z\wedge e)(g\wedge\id_X)$ は $Z$ について余ファイバー列と両立し、$Z$ が球面のとき定義により同型である。$Z$ が有限複体のときは帰納法と 5 項補題、一般の $Z$ は有限部分複体の帰納極限である。スペクトラム $E$ については $Z=E_n$ として極限をとる。
+\end{proof}
+
+\begin{ex}\label{B:ex:dual}
+(1) $X\subset S^{N}$ が（基点を含まない、よい）コンパクト部分集合のとき、$D(X_+)\simeq\Sus^{-(N-1)}(S^{N}\setminus X)$（簡約のもの。基点のとり方に注意が要る）で、$H$ をとると Alexander 双対になる\tC。
+(2) $M$ が閉多様体なら $D(M_+)=M^{-TM}$（§\ref{B:ss:thom} の記号の Thom スペクトラム）である（Atiyah 双対）\tC。$M$ を $\R^N$ に埋め込んだときのつぶす写像 $S^N\to\Th(\nu_M)$ が双対の「余評価」を与える。$H\Z$ をとると、向きがあれば Thom 同型と合わせて Poincaré 双対 $H^n(M)\cong H_{\dim M-n}(M)$ になる。
+\end{ex}
+
+\Needspace*{8\baselineskip}
+\subsection{Thom 空間と Thom スペクトラム}\label{B:ss:thom}
+\begin{defn}[Thom 空間]\label{B:def:thom}
+コンパクト Hausdorff 空間 $X$ の上の実ベクトル束 $E$（計量を入れる）について、$\Th(E):=D(E)/S(E)$ を\emph{Thom 空間}という。$E$ の全空間の 1 点コンパクト化 $E^+$ と同相である。
+\end{defn}
+$E=X\times\R^n$ なら $\Th(E)=\Sus^n(X_+)$、一般に $\Th(E\oplus\triv{}_\R^n)=\Sus^n\Th(E)$、$\Th(E\boxplus F)=\Th(E)\wedge\Th(F)$（$E\boxplus F$ は $X\times Y$ の上の外部直和）である。ここで $\triv{}_\R^n$ は階数 $n$ の自明な実ベクトル束を表す。Thom 空間は、点ごとに異なる球面 $E_x^+$ で懸垂したもので、向きづけられた階数 $r$ の束では $\Ht^{n+r}(\Th(E))\cong H^n(X)$（Thom 同型）となる。
+
+\begin{defn}[仮想束の Thom スペクトラム]\label{B:def:thomsp}
+$X$ を有限複体、$E,F$ を $X$ の上の実ベクトル束とする。$F\oplus F'\cong\triv{}_\R^N$ となる $F'$ を選び、
+\[
+X^{E-F}:=\Sus^{-N}\Th(E\oplus F')\in\SWc
+\]
+と定める。
+\end{defn}
+$F'$ の選び方によらない。別の $F\oplus F''\cong\triv{}_\R^{M}$ について $E\oplus F'\oplus\triv{}_\R^M\cong E\oplus F'\oplus F\oplus F''\cong E\oplus F''\oplus\triv{}_\R^N$ なので、$\Sus^M\Th(E\oplus F')\cong\Sus^N\Th(E\oplus F'')$ である。
+
+\begin{ex}[射影空間]\label{B:ex:stunted}
+$L$ を $\CP^{m-1}$ のタウトロジー直線束、$H=L^*$ とする。
+\begin{equation}\label{B:eq:stunted}
+\Th\bigl(H^{\oplus k}\to\CP^{m-1}\bigr)\cong\CP^{m+k-1}/\CP^{k-1}.
+\end{equation}
+実際、直線 $\ell\subset\C^m$ と $\phi\in\Hom(\ell,\C^k)=(H^{\oplus k})_\ell$ の組に $\phi$ のグラフ $\{(v,\phi(v))\}\subset\C^{m}\oplus\C^k$ を対応させると、$H^{\oplus k}$ の全空間から、$0\oplus\C^k$ に含まれない直線の全体 $\CP^{m+k-1}\setminus\CP^{k-1}$ への同相写像が得られる。1 点コンパクト化をとればよい。$k=1$ なら $\Th(H\to\CP^{m-1})=\CP^m$ である。右辺は $k<0$ では意味をもたないが、左辺は $(\CP^{m-1})^{kH}$ として意味をもつ。§\ref{C:ss:s1} で、$S^1$ 同変な球面の写像にこのスペクトラムが現れる。
+\end{ex}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{B:sec3} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\SWc$：有限複体と整数の組。$S^n$（$n\in\Z$）があり、余ファイバー列が両側で長完全列を与える。同型はホモロジーで見分けられる（補題~\ref{B:lem:whitehead}）。
+\item $\Loo$ スペクトラム $E$ は $\tilde E^n(X)=[X,E_n]$ を、一般のスペクトラムは $\tilde E_n(X)=\pi_n(E\wedge X)$ を定める。$\sS$、$H\Z$、$\KU$ が基本の例。
+\item 双対 $DX$：$\st{W\wedge X}Z\cong\st W{Z\wedge DX}$（定理~\ref{B:thm:dual}、系~\ref{B:cor:dual}）。
+\item $\Th(E\oplus\triv{}^n_\R)=\Sus^n\Th(E)$。仮想束にも $X^{E-F}$ が定まる。$\Th(kH\to\CP^{m-1})=\CP^{m+k-1}/\CP^{k-1}$。
+\end{enumerate}
+\end{keybox}
+
+\Needspace*{8\baselineskip}
+\subsection*{§\ref*{B:sec3} のつまずきやすい点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{スペクトラムの $\pi_k$ は負の $k$ でも $0$ とは限らない。}$\KU$ は $\pi_{-2}=\Z$ をもつ。球面スペクトラムと、空間の懸垂スペクトラムでは $k<0$ で $0$ である。
+\item \emph{$H\Z$ と $\sS$ は $\pi_0$ が同じで、違うスペクトラムである。}単位 $\sS\to H\Z$ は $\pi_0$ の同型だが、$\sS$ には $\pis_1=\Z/2$ などがある。逆向きの写像 $H\Z\to\sS$ は $0$ しかない\tC。
+\item \emph{仮想束 $E-F$ は $\mathrm{KO}(X)$ の元だが、Thom スペクトラムの間の同型は束の同型に依存する。}$X^{E-F}$ の同型類は決まるが、同型そのものは一意でない。第2巻で、指数束の Thom スペクトラムを扱うときに気をつける。
+\end{enumerate}
+
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{B:sec3} の問題}
+\begin{probl}{基本}{B_dualmoore}
+問~\ref{pr:A_moore} の $M(m)=S^1\cup_mD^2$ について、$DM(m)\cong\Sus^{-3}M(m)$ を示せ。これを使って $\pis^2(M(m))$ を求めよ。
+\end{probl}
+
+\begin{probl}{★標準}{B_stunted}
+(a) \eqref{B:eq:stunted} を使って、$(\CP^{1})^{kH}$（$k\in\Z$）が $2k$ 胞体と $(2k+2)$ 胞体をもつことを示せ。
+(b) $\CP^{m-1}$ の上で $T\CP^{m-1}\oplus\triv1\cong H^{\oplus m}$ を認めて、$D(\CP^{m-1}_+)$ を、例~\ref{B:ex:dual}(2) と例~\ref{B:ex:stunted} の記号で表せ。$m=2$ のとき、これが $S^0\vee S^{-2}$ に同型であることを確かめよ。
+\end{probl}
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{$K$ 理論と Adams 演算}\label{B:sec4}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 写像 $f$ が $K$ 群に $0$ を誘導しても、余ファイバー $C_f$ の $K$ 群の\emph{拡大}に情報が残る。それを読む道具が Adams 演算 $\psi^k$ と Chern 指標である。
+\item $S^{4n-1}\to S^{2n}$ の Hopf 不変量が奇数になるのは $n=1,2,4$ に限る。証明は $\psi^2\psi^3=\psi^3\psi^2$ と、$2^n\mid3^n-1$ となる $n$ の計算である。
+\item $e$ 不変量 $e:\pis_{2k-1}\to\Q/\Z$ は $e(\eta)=\frac12$、$e(\nu)=\frac1{12}$ をみたす。とくに $\eta\ne0$ で $\pis_1=\Z/2$。
+\end{enumerate}
+\end{goalbox}
+
+§\ref{A:sec2} で残した $\eta\ne0$ を示し、$K$ 理論が球面の間の写像をどのように見分けるかを、群の作用がない場合に調べる。使うのは指数定理2 の、外積の演算 $\lambda^k$（定義 5.15）、分裂原理（定理 5.31）、$K(\CP^n)$（定理 5.29）、球面の $K$ 群（命題 5.1）、Chern 指標（命題 7.2、補題 7.27、定理 7.31、例 7.33）である。
+
+\Needspace*{8\baselineskip}
+\subsection{Adams 演算}\label{B:ss:adams}
+変数 $x_1,\dots,x_r$ のべき和 $\sum x_i^k$ は、基本対称式の整数係数多項式 $s_k(e_1,\dots,e_k)$ で書ける（Newton。$r$ によらない。$j>r$ では $e_j=0$ とおく）。$s_1=e_1$、$s_2=e_1^2-2e_2$、$s_3=e_1^3-3e_1e_2+3e_3$ である。
+
+\begin{defn}[Adams 演算]\label{B:def:psi}
+コンパクト Hausdorff 空間 $X$ の上のベクトル束 $E$ と $k\ge1$ について
+\[
+\psi^k(E):=s_k(\lambda^1(E),\dots,\lambda^k(E))\in K(X),\qquad\lambda^i(E)=[\Lambda^iE]
+\]
+とおき、$\psi^k([E]-[F]):=\psi^k(E)-\psi^k(F)$ と定める。
+\end{defn}
+
+\begin{thm}[Adams 演算の性質]\label{B:thm:psi}\tP\
+$\psi^k:K(X)\to K(X)$ は矛盾なく定まり、次をみたす。
+\begin{enumerate}[label=(\alph*)]
+\item $\psi^k$ は自然な環準同型で、直線束 $L$ について $\psi^k(L)=L^k$。この性質で一意に決まる。
+\item $\psi^k\psi^l=\psi^{kl}$。
+\item 素数 $p$ について $\psi^p(x)-x^p\in p\,K(X)$。
+\item 有限複体 $X$ について、$\ch_q:K(X)\to H^{2q}(X;\Q)$ を Chern 指標の $2q$ 次の部分とすると $\ch_q(\psi^kx)=k^q\ch_q(x)$。とくに $\Kt(S^{2n})=\Z$ の上で $\psi^k=k^n$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+分裂原理（指数定理2 定理 5.31）により、有限個の束 $E_1,\dots,E_m\to X$ について、$p:F\to X$ で $p^*:K(X)\to K(F)$ が単射、$p^*E_i$ がすべて直線束の直和となるものがある。$E=L_1\oplus\dots\oplus L_r$ なら $\lambda^i(E)=e_i(L_1,\dots,L_r)$ なので $\psi^k(E)=\sum L_j^k$ である。これから $\psi^k(E\oplus E')=\psi^k(E)+\psi^k(E')$、$\psi^k(E\otimes E')=\psi^k(E)\psi^k(E')$、$\psi^k\psi^l(E)=\psi^{kl}(E)$ が $K(F)$ で、したがって $K(X)$ で成り立つ。加法性から $K(X)$ の上に矛盾なく延び、(a)(b) が従う。一意性も分裂原理から。
+
+(c) $s_p(e_1,\dots,e_p)-e_1^p$ は、$x_i$ で書くと $\sum x_i^p-(\sum x_i)^p$ で、係数がすべて $p$ の倍数の対称式なので、$p\,q(e_1,\dots,e_p)$（$q$ は整数係数）と書ける。よって束 $E$ について $\psi^p(E)=E^p+p\,q(\lambda^1E,\dots)$。$x=[E]-[F]$ では $\psi^p(x)\equiv E^p-F^p\equiv(E-F)^p\pmod p$（$p$ が奇数なら 2 項展開、$p=2$ なら $E^2-F^2-(E-F)^2=2F(E-F)$）。
+
+(d) 直線束について $\ch(L^k)=e^{kc_1(L)}$ なので $\ch_q(\psi^kL)=k^q\ch_q(L)$。一般の束は分裂原理により直線束の和に帰着する（$H^*(X;\Q)\to H^*(F;\Q)$ も単射である。$\ch\otimes\Q$ が同型だから（指数定理2 定理 7.31。$F$ も有限複体にとれる））。$\Kt(S^{2n})$ では $\ch=\ch_n$ が単射。
+\end{proof}
+
+\Needspace*{8\baselineskip}
+\subsection{余ファイバーの $K$ 群}\label{B:ss:ext}
+$f:S^{2m+2k-1}\to S^{2m}$（$m,k\ge1$）とし、$C_f=S^{2m}\cup_fD^{2m+2k}$ とする。$K^{-1}(S^{2m})=\Kt^{-1}(S^{2m+2k})=0$ なので
+\begin{equation}\label{B:eq:ext}
+0\to\Kt(S^{2m+2k})\xrightarrow{p^*}\Kt(C_f)\xrightarrow{i^*}\Kt(S^{2m})\to0
+\end{equation}
+は完全である。群としては $\Kt(C_f)\cong\Z^2$ で、いつも分裂する。$f$ の情報は、環の構造と $\psi^k$ の作用に入る。生成元を次のように選ぶ。$u\in H^{2m}(C_f;\Z)$、$w\in H^{2m+2k}(C_f;\Z)$ を球面の向きから来る生成元とする。$\ch$ は $\Kt(S^{2n})$ から $H^{2n}(S^{2n};\Z)$ への同型なので（指数定理2 系 7.19）、
+\[
+a\in\Kt(C_f):\ \ch(a)=w,\qquad b\in\Kt(C_f):\ \ch(b)=u+\epsilon\,w\quad(\epsilon\in\Q)
+\]
+となる $a$（$p^*$ の像の生成元）と $b$（$i^*b$ が生成元）がとれる。$b$ は $b+na$（$n\in\Z$）に取り替えられるので、$\epsilon$ は $\Q/\Z$ の元として決まる。
+
+\begin{defn}[$e$ 不変量]\label{B:def:e}
+$e(f):=\epsilon\bmod\Z\in\Q/\Z$ を（複素の）\emph{Adams の $e$ 不変量}という。
+\end{defn}
+
+\begin{prop}[$e$ 不変量の性質]\label{B:prop:e}\tP\
+\begin{enumerate}[label=(\alph*)]
+\item $e$ は準同型 $e:\pis_{2k-1}\to\Q/\Z$ を定める。
+\item すべての $r\ge1$ について $r^{m}(r^{k}-1)\,\epsilon\in\Z$。したがって $e(f)$ の分母は、$M_k:=\gcd_{r}\bigl(r^{N}(r^k-1)\bigr)$（$N$ は十分大きい。この値は $N$ によらない）を割り切る。$M_1=2$、$M_2=24$、$M_3=2$、$M_4=240$ である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) \emph{ホモトピー不変性}は $C_f$ のホモトピー型と生成元が $f$ のホモトピー類で決まることから。\emph{懸垂}：$C_{\Sus^2f}=\Sus^2C_f$ で、Bott 周期性 $\Kt(\Sus^2C_f)\cong\Kt(C_f)$ は $\beta'\in\Kt(S^2)$（$\ch\beta'=[S^2]$ となる生成元）の積で与えられ、$\ch$ は積を保つ。だから $\epsilon$ は変わらない。\emph{加法性}：$f,g$ について $f+g$ は $S^{2m+2k-1}\to S^{2m+2k-1}\vee S^{2m+2k-1}\xrightarrow{(f,g)}S^{2m}$ なので、$C_{f+g}\to C_{(f,g)}=S^{2m}\cup_fD\cup_gD$ がある。右辺の $\Kt$ は $b$ と $a_f,a_g$ で生成され、$C_f$、$C_g$ に制限すると $\ch(b)=u+\epsilon_fw_f+\epsilon_gw_g$（$\epsilon_f$、$\epsilon_g$ は代表）となる。$C_{f+g}$ に引き戻すと $w_f,w_g\mapsto w$ なので $\ch=u+(\epsilon_f+\epsilon_g)w$。
+
+(b) $\psi^r(b)=r^mb+\mu_ra$（$\mu_r\in\Z$）と書ける（定理~\ref{B:thm:psi}(d) を $S^{2m}$ に使う）。両辺の $\ch$ の $w$ の係数を比べると、定理~\ref{B:thm:psi}(d) により $r^{m+k}\epsilon=r^m\epsilon+\mu_r$。よって $\mu_r=r^m(r^k-1)\epsilon\in\Z$。$m$ は懸垂でいくらでも大きくできる。
+
+$M_k$ の値：素数 $p$ のべき $p^j$ が $M_k$ を割り切ることは、$N$ が大きいとき、$p$ と素なすべての $r$ について $r^k\equiv1\pmod{p^j}$ となることと同値である（$p\mid r$ のときは $r^N$ が $p^j$ で割れる）。$k$ が奇数なら $r=-1\equiv p^j-1$ から $p^j\mid2$。$k=2$ では、$(\Z/8)^\times$、$(\Z/3)^\times$ の指数が $2$、$(\Z/16)^\times$ の指数が $4$、$(\Z/9)^\times$ の指数が $6$、$(\Z/p)^\times$ の指数が $p-1$ なので $M_2=8\cdot3$。$k=4$ では $(\Z/16)^\times$ が指数 $4$、$(\Z/32)^\times$ が指数 $8$、$3$、$5$ は 1 乗だけで $M_4=16\cdot3\cdot5$。
+\end{proof}
+
+\begin{thm}[$\eta$ と $\nu$]\label{B:thm:etanonzero}\tP\
+$e(\eta)=\frac12$、$e(\nu)=\pm\frac1{12}$。とくに $\pis_1=\Z/2$（生成元 $\eta$）で、$\nu\in\pis_3$ の位数は $12$ の倍数か無限大である。
+\end{thm}
+\begin{proof}
+$C_\eta=\CP^2$。$x=c_1(H)$ とすると $\ch([H]-1)=e^x-1=x+\frac12x^2$ で、$x$、$x^2$ は $H^2$、$H^4$ の生成元。$[H]-1$ は $\CP^1$ に制限すると生成元なので $b$ にとれ、$\epsilon=\frac12$。$\ch(([H]-1)^2)=x^2$ なので $a=([H]-1)^2$。$e(\eta)\ne0$ と定理~\ref{A:thm:pi1} から $\pis_1=\Z/2$。
+
+$C_\nu=\HH P^2$。$\gamma$ を $\HH P^2$ のタウトロジー四元数直線束（$S^{11}\to\HH P^2$ に付随する複素階数 $2$ の束）とし、$y:=[\gamma]-2$ とおく。$q:\CP^5\to\HH P^2$ を、複素直線にそれが生成する四元数直線を対応させる写像とすると $q^*\gamma=L\oplus\bar L$ なので、
+\[
+q^*\ch(y)=e^x+e^{-x}-2=x^2+\tfrac1{12}x^4.
+\]
+$H^*(\HH P^2;\Z)=\Z[u]/u^3$ で、$q^*u=\pm x^2$（$c_2(L\oplus\bar L)=-x^2$ と、$c_2(\gamma)$ が生成元であることから）なので $q^*$ は単射で、$\ch(y)=\pm u+\frac1{12}u^2$、$\ch(y^2)=u^2$。よって $b=\pm y$、$a=\pm y^2$、$e(\nu)=\pm\frac1{12}$。
+\end{proof}
+実際は $\pis_3=\Z/24$ で、$e$ は $12\nu=\eta^3$ を見落とす。実ベクトル束の $K$ 理論 $\mathrm{KO}$ を使うと、この 2 倍の差まで見える\tC。Adams は、$e$ 不変量（とその実の版）の像が、直交群から来る写像 $J:\pi_{k}(\SO)\to\pis_k$ の像をちょうど測ることを示した（1966）\tC。
+
+\Needspace*{8\baselineskip}
+\subsection{Hopf 不変量}\label{B:ss:hopf}
+$k=m=n$ の場合、すなわち $f:S^{4n-1}\to S^{2n}$ では、積の構造からも整数がとれる。$b^2$ は $S^{2n}$ への制限で $0$（$\Kt(S^{2n})$ の積は $0$）なので、
+\begin{equation}\label{B:eq:hopf}
+b^2=h(f)\,a,\qquad u^2=h(f)\,w
+\end{equation}
+となる整数 $h(f)$ がある（二つの等式の $h$ が等しいことは、$\ch(b)^2=u^2$ から分かる。$ab=0$、$a^2=0$ なので $b$ のとり方によらない）。これを \emph{Hopf 不変量}という。$\CP^2$、$\HH P^2$、八元数射影平面から $h(\eta),h(\nu),h(\sigma)=\pm1$。
+
+\begin{thm}[Adams]\label{B:thm:hopf}\tP\
+$f:S^{4n-1}\to S^{2n}$ の Hopf 不変量が奇数なら $n=1,2,4$ である。
+\end{thm}
+\begin{proof}
+（Adams--Atiyah）$\psi^2(b)=2^nb+\mu_2a$、$\psi^3(b)=3^nb+\mu_3a$、$\psi^r(a)=r^{2n}a$ と書く。定理~\ref{B:thm:psi}(c) により $\psi^2(b)\equiv b^2=h(f)a\pmod2$ なので、$h(f)$ が奇数なら $\mu_2$ は奇数である。$\psi^2\psi^3=\psi^3\psi^2$ の $a$ の係数を比べる。
+\[
+\psi^3\psi^2(b)=2^n(3^nb+\mu_3a)+3^{2n}\mu_2a,\qquad\psi^2\psi^3(b)=3^n(2^nb+\mu_2a)+2^{2n}\mu_3a
+\]
+から $2^n(2^n-1)\mu_3=3^n(3^n-1)\mu_2$。$\mu_2$ と $3^n$ は奇数なので $2^n\mid3^n-1$。
+
+$3^n-1$ を割り切る $2$ のべきを $2^{v(n)}$ とする。$n$ が奇数なら $3^n\equiv3\pmod8$ で $v(n)=1$。$n=2^jl$（$l$ は奇数、$j\ge1$）なら、$3^{n}-1=(3^{l}-1)(3^l+1)(3^{2l}+1)\cdots(3^{2^{j-1}l}+1)$ で、各因子は、$3^l-1$ が $2$、$3^l+1\equiv4\pmod8$ が $2^2$、残りの $j-1$ 個は $3^{\text{偶数}}+1\equiv2\pmod8$ が $2$ でちょうど割り切れるから、$v(n)=j+2$。$n\le v(n)$ となるのは、奇数では $n=1$、偶数では $2^jl\le j+2$ から $n=2$、$4$ だけである。
+\end{proof}
+この定理から、$\R^n$ が（結合的とは限らない）可除代数の構造をもつのは $n=1,2,4,8$ だけであることが従う。
+
+\begin{rem}[この節の方法と、これからの方法]\label{B:rem:method}
+ここでの議論の型を取り出しておく。写像 $f$ が（コホモロジーや $K$ 群の元として見えなくても）あれば、余ファイバーの $K$ 群に\emph{整数の行列}が現れる。それに $\psi^k$ や $\ch$ という別の構造を合わせると、整数であることが $f$ の存在を制限する。同変の場合は、$K$ 群の係数が $\Z$ から表現環 $R(G)$ に広がり、$\psi^k$ のかわりに群の元 $g$ での指標の値が使えるので、余ファイバーまで行かなくても、$f^*$ そのものから制限が出る（§\ref{E:sec7}）。10/8 定理の証明がこの形である。両方を組み合わせると、もっと細かい制限が得られる\tC。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{B:sec4} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\psi^k$：直線束で $L\mapsto L^k$ となるただ一つの自然な環準同型。$\psi^p(x)\equiv x^p\pmod p$、$\Kt(S^{2n})$ の上で $k^n$ 倍。
+\item 余ファイバーの $\Kt(C_f)=\Z a\oplus\Z b$ で、$\ch(b)=u+\epsilon w$ の $\epsilon\bmod\Z$ が $e$ 不変量。
+\item $e(\eta)=\frac12$、$e(\nu)=\pm\frac1{12}$。$\pis_1=\Z/2$。
+\item Hopf 不変量が奇数になるのは $S^3\to S^2$、$S^7\to S^4$、$S^{15}\to S^8$ だけ。
+\end{enumerate}
+\end{keybox}
+
+\Needspace*{8\baselineskip}
+\subsection*{§\ref*{B:sec4} のつまずきやすい点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{$\psi^k$ は Bott 周期性と可換でない。}$\Kt(X)\cong\Kt(\Sus^2X)$ のもとで、$\psi^k$ は $k\psi^k$ に対応する（$\Kt(S^2)$ で $k$ 倍だから）。そのため $\psi^k$ は $k$ を可逆にしない限り、コホモロジー論 $K^*$ の安定な演算にはならない。
+\item \emph{$h(f)$ は安定な量ではない。}$\Sus f$ の余ファイバーでは積が $0$ になる。「$h(f)$ が奇数」は、「$C_f$ の $\bmod2$ コホモロジーで $\mathrm{Sq}^{2n}\ne0$」という安定な条件と同値である\tC。
+\item \emph{$h$ の偶奇だけが定理の対象である。}$h(f)=2$ の写像は、すべての $n$ で存在する（問~\ref{pr:B_white}）。
+\end{enumerate}
+
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{B:sec4} の問題}
+\begin{probl}{★基本}{B_psiCP}
+$z:=[H]-1\in K(\CP^n)$ とする。
+(a) $\psi^2(z)$、$\psi^3(z)$ を $z$ の多項式で書け。
+(b) $\CP^2$ で $\psi^2\psi^3(z)=\psi^3\psi^2(z)$ を直接確かめよ。
+(c) $\CP^2$ と $S^2\vee S^4$ は安定にも（$\SWc$ で）同型でないことを、$\psi^2$ を使って示せ。
+\end{probl}
+
+\begin{probl}{標準}{B_cpattach}
+$n\ge1$ とし、$\CP^{n+1}/\CP^{n-1}=S^{2n}\cup_fD^{2n+2}$ とみる。$f\in\pi_{2n+1}(S^{2n})$ の安定な類が $n\eta$ であることを示せ。とくに $\CP^3/\CP^1$ は安定に $S^4\vee S^6$ と同型である。
+\hint{$([H]-1)^n$ の Chern 指標。}
+\end{probl}
+
+\begin{probl}{標準}{B_white}
+$n\ge1$ とし、${w:S^{4n-1}\to S^{2n}\vee S^{2n}}$ を、$S^{2n}\times S^{2n}$ の $4n$ 胞体の接着写像とする。$\nabla:S^{2n}\vee S^{2n}\to S^{2n}$ を折りたたみとし、$f:=\nabla\circ w$ とする。$h(f)=\pm2$ を示せ。また $h:\pi_{4n-1}(S^{2n})\to\Z$ が準同型であることを示し、$\pi_{4n-1}(S^{2n})$ が無限群であることを導け。
+\end{probl}
+
+\begin{probl}{発展}{B_eta2}
+$e$ 不変量は $\pis_{2k-1}$ でしか定義されない。$\eta^2\in\pis_2$ が $0$ でないことを、次のように示せ。$\eta^2=0$ と仮定すると、$S^{n}\cup_\eta D^{n+2}$ に胞体 $D^{n+4}$ を貼った複体 $X$ で、$X/S^n\simeq S^{n+2}\cup_\eta D^{n+4}$ となるものがある（$n$ は大きい偶数）。$\Kt(X)$ の上の $\ch$ を考え、$\psi^r$ の整数性から矛盾を導け。
+\hint{$\ch(b)=u+\frac12w+\epsilon v$ の $\epsilon$ について、$\psi^{-1}$ または $\psi^3$ を使う。}
+\end{probl}
