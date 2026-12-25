@@ -1,0 +1,249 @@
+%==================================================
+% 一般化幾何 第1巻　§4
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Poisson 多様体}\label{C:sec4}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Poisson 括弧は、2 重ベクトル場 $\sigma$ で $[\sigma,\sigma]=0$（Schouten 括弧）をみたすものと同じである。
+\item $\sigma$ は $T^*M$ に Lie 亜代数の構造を与える。その微分は $[\sigma,\cdot]$、アンカーは $\sigma\sh$ である。
+\item Poisson コホモロジーの低い次数は、Casimir 関数、対称性、無限小変形を表す。シンプレクティックなら de Rham コホモロジーになる。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、基礎1 の命題 3.12（導分とベクトル場）、命題 3.20、§4.4（Cartan の公式）、§4.9（シンプレクティック形式）である。
+
+\subsection{定義と例}\label{C:ss:def}
+\begin{defn}[Poisson 多様体]\label{C:def:poisson}
+多様体 $M$ の \textbf{Poisson 括弧}とは、$\Cinf(M)$ の $\R$ 双線形な Lie 括弧 $\pb\cdot\cdot$ で、$\pb f{gh}=\pb fg\,h+g\pb fh$ をみたすものである。組 $(M,\pb\cdot\cdot)$ を \textbf{Poisson 多様体}という。
+\end{defn}
+
+$g\mapsto\pb fg$ は導分なので、ベクトル場 $X_f$ で $X_fg=\pb fg$ となるものがある（基礎1 命題 3.12）。$X_f$ を $f$ の \textbf{Hamilton ベクトル場}という。反対称性から $\pb fg$ は $\dd f$ と $\dd g$ だけによるので、2 重ベクトル場 $\sigma\in\Gam(\Lambda^2TM)$ で
+\begin{equation}\label{C:eq:sigma}
+\pb fg=\sigma(\dd f,\dd g)
+\end{equation}
+となるものがただ 1 つある。ここで $\Lambda^pTM$ の元は、$(X_1\wedge\dots\wedge X_p)(\alpha_1,\dots,\alpha_p)=\det(\alpha_i(X_j))$ によって $T^*M$ の上の交代形式とみる。
+\[
+\sigma\sh:T^*M\to TM,\qquad\sigma\sh(\xi):=\sigma(\xi,\cdot)
+\]
+とおくと $X_f=\sigma\sh(\dd f)$ である。座標では $\sigma=\frac12\sigma^{ij}\pa_i\wedge\pa_j$、$\sigma^{ij}=\pb{x^i}{x^j}$、
+\[
+\pb fg=\sigma^{ij}\pa_if\,\pa_jg,\qquad X_f=\sigma^{ij}(\pa_if)\,\pa_j .
+\]
+逆に、2 重ベクトル場 $\sigma$ から \eqref{C:eq:sigma} で反対称な双導分ができ、Jacobi 恒等式だけが条件として残る。
+\begin{equation}\label{C:eq:Jac}
+\Jac(f,g,h):=\pb f{\pb gh}+\pb g{\pb hf}+\pb h{\pb fg}
+\end{equation}
+とおく。計算すると 2 階微分の項は打ち消し合い、$\Jac$ は $\dd f,\dd g,\dd h$ について 3 重線形で交代的、すなわち 3 重ベクトル場である。よって Jacobi 恒等式は座標関数で確かめれば十分で、
+\begin{equation}\label{C:eq:Jacloc}
+\sum_{(i,j,k)}\sigma^{il}\,\pa_l\sigma^{jk}=0
+\end{equation}
+と書ける。$\Jac$ が $0$ なら $[X_f,X_g]h=\pb f{\pb gh}-\pb g{\pb fh}=\pb{\pb fg}h$、すなわち
+\begin{equation}\label{C:eq:ham}
+[X_f,X_g]=X_{\pb fg}
+\end{equation}
+である。
+
+\begin{ex}\label{C:ex:list}
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+\item $\sigma=0$。また、係数が定数の $\sigma$ は \eqref{C:eq:Jacloc} をみたす。$\sum_i\pa_{p_i}\wedge\pa_{q^i}$ が \eqref{A:eq:canpb} の括弧を与える。
+\item 2 次元では 3 重ベクトル場は $0$ なので、任意の $h$ について $\sigma=h\,\pa_x\wedge\pa_y$ は Poisson である。$\pb xy=h$、$X_f=h(f_x\pa_y-f_y\pa_x)$。
+\item $\R^3$ の関数 $F$ に対し、$\pb gh\,\dd x\wedge\dd y\wedge\dd z=\dd F\wedge\dd g\wedge\dd h$ とおくと Poisson 括弧になる（問~\ref{pr:C_R3}）。$\pb xy=F_z$、$\pb yz=F_x$、$\pb zx=F_y$ で、$F$ はすべての関数との括弧が $0$ である。
+\item $\sigma=\sum_{i<j}\lambda^{ij}\,x_ix_j\,\pa_i\wedge\pa_j$（$\lambda^{ij}$ は反対称な定数、$x_i$ は $\R^n$ の座標）。$x_i\ne0$ のところで $u_i=\log|x_i|$ とおくと、係数が定数の $\lambda^{ij}$ になるので Poisson である。トーリック多様体の Poisson 構造の局所的な形である（例~\ref{E:ex:list}）。
+\end{enumerate}
+\end{ex}
+
+\begin{ex}[線形 Poisson 構造]\label{C:ex:lin}
+$\g$ を有限次元の Lie 代数とし、$M=\g^*$ とする。$f\in\Cinf(\g^*)$ の点 $\xi$ での微分 $\dd_\xi f$ は $(\g^*)^*=\g$ の元とみなせる。
+\begin{equation}\label{C:eq:KKS}
+\pb fg(\xi):=\langle\xi,[\dd_\xi f,\dd_\xi g]\rangle
+\end{equation}
+とおく。$v\in\g$ を $\g^*$ の線形関数とみると $\pb vw=[v,w]$ で、座標関数についての Jacobi 恒等式は $\g$ のものである。よって \eqref{C:eq:KKS} は Poisson 括弧である。$\g$ の基底 $x_1,\dots,x_n$ を $\g^*$ の座標とみれば $\pb{x_i}{x_j}=c^k{}_{ij}x_k$ となる。逆に、ベクトル空間の上の Poisson 構造で、線形関数の括弧がまた線形になるものは、双対空間の Lie 代数の構造から来る。§\ref{A:ss:mech} の括弧は $\g=\sut\cong\so(3)$ の場合である。
+\end{ex}
+
+\subsection{Schouten 括弧}\label{C:ss:sch}
+Jacobi 恒等式を $\sigma$ の方程式として書くために、ベクトル場の括弧を多重ベクトル場に拡張する。あとで $TM$ 以外にも使うので、一般の Lie 亜代数 $A$ で行う。
+
+\begin{thm}[Schouten 括弧]\label{C:thm:sch}
+\tP\ $A$ を Lie 亜代数とする。$\R$ 双線形な括弧 $[\cdot,\cdot]:\Gam(\Lambda^pA)\times\Gam(\Lambda^qA)\to\Gam(\Lambda^{p+q-1}A)$ で、次の (S1)〜(S3) をみたすものがただ 1 つあり、さらに (S4) をみたす。
+\begin{enumerate}[leftmargin=3em,label=(S\arabic*)]
+\item $f,g\in\Cinf(M)$、$a,b\in\Gam(A)$ について、$[f,g]=0$、$[a,f]=\rho(a)f$ で、$[a,b]$ は $A$ の括弧。
+\item $[P,Q]=-(-1)^{(p-1)(q-1)}[Q,P]$。
+\item $[P,Q\wedge R]=[P,Q]\wedge R+(-1)^{(p-1)q}\,Q\wedge[P,R]$。
+\item $[P,[Q,R]]=[[P,Q],R]+(-1)^{(p-1)(q-1)}[Q,[P,R]]$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+一意性は、局所的にどの $P$ も $fa_1\wedge\dots\wedge a_p$ の和であることから、(S2)、(S3) によって (S1) に帰着することで分かる（局所性は §\ref{A:ss:def} と同じ議論による）。
+
+存在を、$\Om_A^\bullet$ の上の作用素を使って示す。次数 $m$ の作用素 $S$ と次数 $n$ の作用素 $T$ について $[S,T]:=ST-(-1)^{mn}TS$ とおく。この括弧は、作用素の合成が結合的なことから、次数つきの Jacobi 恒等式 $[S,[T,U]]=[[S,T],U]+(-1)^{mn}[T,[S,U]]$ と、$[S,TU]=[S,T]U+(-1)^{mn}T[S,U]$ をみたす。$P\in\Gam(\Lambda^pA)$ に対し、次数 $-p$ の作用素 $\iota_P$ を、$\iota_f=f$、$\iota_a$ は内部積、$\iota_{P\wedge Q}:=\iota_P\iota_Q$ で定める（$\iota_a\iota_b=-\iota_b\iota_a$ なので矛盾なく決まる）。$[\iota_P,\iota_Q]=0$ で、$P\mapsto\iota_P$ は単射である。$L_P:=[\iota_P,\dd_A]$ とおく。これは次数 $1-p$ で、$L_a$ は §\ref{B:ss:dA} のもの、$L_f=-\dd_Af\wedge$ である。
+
+\emph{主張：}$[L_P,\iota_Q]$ は、ある $R\in\Gam(\Lambda^{p+q-1}A)$ により $\iota_R$ と書ける。まず $p,q\le1$ では、\eqref{B:eq:cartan} と \eqref{B:eq:cartan2} から
+\[
+[L_f,\iota_g]=0,\quad[L_a,\iota_f]=\iota_{\rho(a)f},\quad[L_f,\iota_a]=-\iota_{\rho(a)f},\quad[L_a,\iota_b]=\iota_{[a,b]}
+\]
+である（第 3 式は $-(\dd_Af\wedge\iota_a+\iota_a\,\dd_Af\wedge)=-(\rho(a)f)$）。次に
+\[
+[L_P,\iota_{Q\wedge R}]=[L_P,\iota_Q]\iota_R+(-1)^{(p-1)q}\iota_Q[L_P,\iota_R],\qquad L_{P\wedge Q}=\iota_PL_Q+(-1)^qL_P\iota_Q
+\]
+が成り立つ。第 1 式から $q$ についての帰納法が、第 2 式と $[\iota_P,\iota_R]=0$ から
+\[
+[L_{P\wedge Q},\iota_R]=\iota_P[L_Q,\iota_R]\pm[L_P,\iota_R]\iota_Q
+\]
+となって $p$ についての帰納法が進む。右辺の作用素はいつも $\iota$ の積の和なので、主張が示された。
+
+そこで $\iota_{[P,Q]}:=[L_P,\iota_Q]$ で $[P,Q]$ を定める。(S1) は上の 4 つの式、(S3) は上の第 1 式である。(S2) は、$[\iota_P,\iota_Q]=0$ と Jacobi 恒等式から $[L_P,\iota_Q]=[[\iota_P,\dd_A],\iota_Q]=[\iota_P,[\dd_A,\iota_Q]]$ となり、$[\dd_A,\iota_Q]=-(-1)^qL_Q$、$[\iota_P,L_Q]=-(-1)^{p(q-1)}[L_Q,\iota_P]$ を使うと、$[L_P,\iota_Q]=(-1)^{q+p(q-1)}[L_Q,\iota_P]$ となって従う（$q+p(q-1)\equiv(p-1)(q-1)+1$ (mod $2$)）。(S4) のために、$\dd_A^2=0$ から $[L_P,\dd_A]=0$ であることに注意する。よって $L_{[P,Q]}=[[L_P,\iota_Q],\dd_A]=[L_P,[\iota_Q,\dd_A]]=[L_P,L_Q]$ であり、
+\[
+\iota_{[P,[Q,R]]}=[L_P,[L_Q,\iota_R]]=[[L_P,L_Q],\iota_R]+(-1)^{(p-1)(q-1)}[L_Q,[L_P,\iota_R]]
+\]
+が (S4) を与える。
+\end{proof}
+
+$A=TM$ の場合が普通の Schouten 括弧である。(S1) と (S3) から $[X,P]=\Lie_XP$ で、分解できる元については
+\[
+[a_1\wedge\dots\wedge a_p,\,b_1\wedge\dots\wedge b_q]=\sum_{i,j}(-1)^{i+j}[a_i,b_j]\wedge a_1\wedge\cdots\hat a_i\cdots\wedge a_p\wedge b_1\wedge\cdots\hat b_j\cdots\wedge b_q
+\]
+となる。関数との括弧は、(S2) と (S3) から
+\begin{equation}\label{C:eq:Pf}
+[f,P]=-\iota_{\dd f}P,\qquad[P,f]=(-1)^{p-1}\iota_{\dd f}P\qquad(\iota_{\dd f}P:=P(\dd f,\cdot,\dots))
+\end{equation}
+である。とくに $[\sigma,f]=-\sigma\sh\dd f=-X_f$ となる。
+
+\begin{prop}\label{C:prop:jac}
+\tP\ 2 重ベクトル場 $\sigma$ と \eqref{C:eq:sigma} の括弧について
+\[
+\Jac(f,g,h)=\tfrac12[\sigma,\sigma](\dd f,\dd g,\dd h),\qquad\Lie_{X_f}\sigma=\tfrac12\,\iota_{\dd f}[\sigma,\sigma] .
+\]
+したがって、$\sigma$ が Poisson 括弧を定めることと $[\sigma,\sigma]=0$ は同値である。このとき Hamilton ベクトル場は $\sigma$ を保つ。
+\end{prop}
+\begin{proof}
+(S4) で $P=Q=\sigma$、$R=f$ とすると $2[\sigma,[\sigma,f]]=[[\sigma,\sigma],f]$。左辺は、$[\sigma,X]=-\Lie_X\sigma$（(S2)）と $[\sigma,f]=-X_f$ から $2\Lie_{X_f}\sigma$、右辺は \eqref{C:eq:Pf} から $\iota_{\dd f}[\sigma,\sigma]$ である。また、$\Jac$ の定義と $\sigma(\dd g,\dd h)=\pb gh$ から
+\[
+(\Lie_{X_f}\sigma)(\dd g,\dd h)=X_f\pb gh-\pb{X_fg}h-\pb g{X_fh}=\pb f{\pb gh}-\pb{\pb fg}h-\pb g{\pb fh}=\Jac(f,g,h).\qedhere
+\]
+\end{proof}
+
+以下、$[\sigma,\sigma]=0$ をみたす $\sigma$ を \textbf{Poisson 構造}という。
+
+\subsection{シンプレクティックな場合}\label{C:ss:symp}
+\begin{prop}\label{C:prop:symp}
+\tP\ $\sigma\sh$ がすべての点で同型であるとし、2 形式 $\omega$ を
+\begin{equation}\label{C:eq:omega}
+\omega(\sigma\sh\alpha,\sigma\sh\beta)=\sigma(\alpha,\beta)
+\end{equation}
+で定める。このとき $\iota_{X_f}\omega=-\dd f$ で、$[\sigma,\sigma]=0$ と $\dd\omega=0$ は同値である。
+\end{prop}
+\begin{proof}
+$\omega(X_f,\sigma\sh\beta)=\sigma(\dd f,\beta)=-\sigma(\beta,\dd f)=-\dd f(\sigma\sh\beta)$ なので $\iota_{X_f}\omega=-\dd f$。とくに $\omega(X_g,X_h)=\pb gh$、$\omega(Y,X_h)=Yh$ である。基礎1 の不変公式（ここでは \eqref{B:eq:d2}）から
+\[
+\dd\omega(X_f,X_g,X_h)=\sum_{(f,g,h)}\bigl(X_f\pb gh-[X_f,X_g]h\bigr)=\Jac(f,g,h)-\sum_{(f,g,h)}\bigl(\pb f{\pb gh}-\pb g{\pb fh}\bigr).
+\]
+最後の和は $2\Jac(f,g,h)$ なので $\dd\omega(X_f,X_g,X_h)=-\Jac(f,g,h)$。各点で Hamilton ベクトル場は接空間を張るので、主張が従う。
+\end{proof}
+座標で $\sigma=\sum_i\pa_{p_i}\wedge\pa_{q^i}$ なら $\omega=\sum_i\dd p_i\wedge\dd q^i$ で、基礎1 §4.9 の規約と一致する。2 次元の $\sigma=h\,\pa_x\wedge\pa_y$（$h\ne0$）では $\omega=h^{-1}\dd x\wedge\dd y$。$h$ が $0$ に近づくと $\omega$ は発散し、$\sigma$ のほうは滑らかなまま $0$ になる。退化を扱うのに $\omega$ でなく $\sigma$ を使う理由である。
+
+\subsection{余接束の Lie 亜代数}\label{C:ss:cot}
+\begin{thm}\label{C:thm:cot}
+\tP\ $\sigma$ を $M$ の Poisson 構造とする。$T^*M$ には、アンカーが $\sigma\sh$、括弧が
+\begin{equation}\label{C:eq:cot}
+[a,b]_\sigma=\Lie_{\sigma\sh a}b-\Lie_{\sigma\sh b}a-\dd\bigl(\sigma(a,b)\bigr)
+\end{equation}
+の Lie 亜代数の構造が入る。これを $(T^*M)_\sigma$ と書く。その複体は $\Om^k_{(T^*M)_\sigma}=\Gam(\Lambda^kTM)$、微分は $\dd_\sigma:=[\sigma,\cdot]$ である。また $[\dd f,\dd g]_\sigma=\dd\pb fg$、$[\dd f,b]_\sigma=\Lie_{X_f}b$ が成り立つ。
+\end{thm}
+\begin{proof}
+$A=T^*M$ とすると $\Lambda^kA^*=\Lambda^kTM$ である。$\dd_\sigma=[\sigma,\cdot]$ は、(S3) の $p=2$ の場合により次数 $1$ の微分で、(S4) から $\dd_\sigma^2=\frac12[[\sigma,\sigma],\cdot]=0$ である。よって定理~\ref{B:thm:vaintrob}(b) により、$T^*M$ の上の Lie 亜代数の構造がただ 1 つ決まる。アンカーは $\rho(a)f=(\dd_\sigma f)(a)=-a(X_f)=-\sigma(\dd f,a)=\sigma(a,\dd f)=(\sigma\sh a)f$ で、$\rho=\sigma\sh$。括弧は、$X\in\Gam(TM)=\Om_A^1$ について \eqref{B:eq:d1} と $\dd_\sigma X=-\Lie_X\sigma$ から
+\begin{equation}\label{C:eq:pf1}
+\langle X,[a,b]\rangle=(\sigma\sh a)\bigl(b(X)\bigr)-(\sigma\sh b)\bigl(a(X)\bigr)+(\Lie_X\sigma)(a,b)
+\end{equation}
+で決まる。一方、$\langle X,\Lie_{\sigma\sh a}b\rangle=(\sigma\sh a)(b(X))+b(\Lie_X(\sigma\sh a))$ で、$\Lie_X(\sigma\sh a)=(\Lie_X\sigma)\sh a+\sigma\sh(\Lie_Xa)$ なので
+\[
+\langle X,\Lie_{\sigma\sh a}b-\Lie_{\sigma\sh b}a\rangle=(\sigma\sh a)(b(X))-(\sigma\sh b)(a(X))+2(\Lie_X\sigma)(a,b)+\sigma(\Lie_Xa,b)+\sigma(a,\Lie_Xb).
+\]
+$X(\sigma(a,b))=(\Lie_X\sigma)(a,b)+\sigma(\Lie_Xa,b)+\sigma(a,\Lie_Xb)$ を引くと \eqref{C:eq:pf1} の右辺になり、\eqref{C:eq:cot} が示された。$a=\dd f$ とすると $\Lie_{\sigma\sh b}\dd f=\dd(\sigma(b,\dd f))=-\dd(\sigma(\dd f,b))$ なので、$[\dd f,b]_\sigma=\Lie_{X_f}b$。$b=\dd g$ とすれば $\dd(X_fg)=\dd\pb fg$ である。
+\end{proof}
+
+\eqref{C:eq:cot} は統合論文の記号表の括弧と同じ式である。命題~\ref{A:prop:anchor} から $\sigma\sh([a,b]_\sigma)=[\sigma\sh a,\sigma\sh b]$ となり、\eqref{C:eq:ham} が 1 形式全体に広がった。点 $x$ の等方 Lie 代数は $\Ker\sigma\sh_x\subset T_x^*M$ で、括弧は $[\dd_xf,\dd_xg]=\dd_x\pb fg$ である。
+
+\begin{cor}\label{C:cor:rho}
+\tP\ $k$ 形式 $\alpha$ に対し $(\rhos\alpha)(a_1,\dots,a_k)=\alpha(\sigma\sh a_1,\dots,\sigma\sh a_k)$ とおくと、
+\begin{equation}\label{C:eq:rhosign}
+\rhos=\Lambda^k(-\sigma\sh)=(-1)^k\Lambda^k\sigma\sh:\Om^k(M)\to\Gam(\Lambda^kTM)
+\end{equation}
+で、$\rhos$ は複体の写像 $(\Om^\bullet(M),\dd)\to(\Gam(\Lambda^\bullet TM),\dd_\sigma)$ である。$\sigma$ が非退化なら同型である。
+\end{cor}
+\begin{proof}
+1 形式では $(\rhos\alpha)(a)=\alpha(\sigma\sh a)=\sigma(a,\alpha)=-a(\sigma\sh\alpha)$、すなわち $\rhos\alpha=-\sigma\sh\alpha$。$\rhos$ は外積を保つので \eqref{C:eq:rhosign} が出る。複体の写像であることは命題~\ref{B:prop:mor} による。
+\end{proof}
+符号に注意する。$\Lambda^k\sigma\sh$ そのものは、微分と符号 $-1$ を除いて可換になる。
+
+\subsection{Poisson コホモロジー}\label{C:ss:coh}
+\begin{defn}\label{C:def:PC}
+$H_\sigma^k(M):=H^k(\Gam(\Lambda^\bullet TM),\dd_\sigma)$ を \textbf{Poisson コホモロジー}という（Lichnerowicz）。
+\end{defn}
+低い次数の意味は次のとおりである。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $H_\sigma^0(M)=\{f:X_f=0\}$。すべての関数との括弧が $0$ になる関数で、\textbf{Casimir 関数}という。
+\item $H_\sigma^1(M)=\{X:\Lie_X\sigma=0\}/\{X_f\}$。$\Lie_X\sigma=0$ のベクトル場を \textbf{Poisson ベクトル場}という。
+\item $H_\sigma^2(M)$。$\sigma+\varepsilon\tau$ が $\varepsilon$ の 1 次まで Poisson である条件は $[\sigma,\tau]=0$ である。ベクトル場 $X$ の流れで $\sigma$ を動かした変化は $\Lie_X\sigma=-\dd_\sigma X$ なので、$H_\sigma^2(M)$ は無限小変形を、微分同相で移るものを除いて分類する。
+\item $H_\sigma^3(M)$ には、無限小変形を高次まで延ばすときの障害が入る。第5巻で扱う。
+\end{itemize}
+系~\ref{C:cor:rho} から、写像 $\rhos:H_{\mathrm{dR}}^k(M)\to H_\sigma^k(M)$ があり、シンプレクティックなら同型である。$\sigma=0$ なら $H_\sigma^k(M)=\Gam(\Lambda^kTM)$ で、無限次元である。
+
+\begin{ex}\label{C:ex:quad}
+$\R^2$ の上の $\sigma=h\,\pa_x\wedge\pa_y$ では、$\dd_\sigma f=-X_f=h(f_y\pa_x-f_x\pa_y)$ で、$X=u\pa_x+v\pa_y$ について
+\begin{equation}\label{C:eq:2d}
+\dd_\sigma X=-\Lie_X\sigma=\bigl(h\,(u_x+v_y)-Xh\bigr)\pa_x\wedge\pa_y .
+\end{equation}
+Poisson ベクトル場の条件は $Xh=h\dv X$ で、統合論文 補題 10 の条件「$V(h)=h\dv V$」はこれである。$h=x$ の場合、$\pa_y$ は Poisson ベクトル場だが Hamilton ベクトル場でない（Hamilton ベクトル場は $x=0$ で $0$ になる）。$h=x$ では $\dim H_\sigma^k=1,1,0$（$k=0,1,2$）となる（定理~\ref{F:thm:HP} の実の場合）。
+\end{ex}
+
+\paragraph{Poisson 写像。}Poisson 多様体の間の滑らかな写像 ${\Phi:M\to N}$ が $\pb fg_N\circ\Phi=\pb{f\circ\Phi}{g\circ\Phi}_M$ をみたすとき、\textbf{Poisson 写像}という。$\sigma_M$ と $\sigma_N$ が $\Phi$ で関連していること、すなわち $\Lambda^2\dd\Phi(\sigma_M)=\sigma_N\circ\Phi$ と同じである。たとえば、Poisson 作用のモーメント写像 $M\to\g^*$ は Poisson 写像で、第5巻の簡約で中心になる。
+
+\subsection{modular ベクトル場}\label{C:ss:mod}
+$M$ に体積形式 $\mu$ を 1 つ固定し、$\Lie_X\mu=(\dv_\mu X)\mu$ とおく。
+
+\begin{prop}[Weinstein]\label{C:prop:mod}
+\tP\ $\phi_\mu(f):=\dv_\mu X_f$ は $\Cinf(M)$ の導分で、ベクトル場 $\phi_\mu$ を定める。$\Lie_{\phi_\mu}\sigma=0$ で、$0$ にならない関数 $g$ について $\phi_{g\mu}=\phi_\mu-X_{\log|g|}$ である。座標で $\mu=\dd x^1\wedge\dots\wedge\dd x^n$ なら
+\begin{equation}\label{C:eq:modloc}
+\phi_\mu=-\sum_{i,j}\pa_i\sigma^{ij}\,\pa_j .
+\end{equation}
+\end{prop}
+\begin{proof}
+$\dv_\mu(uX)=u\dv_\mu X+Xu$ と $X_{fg}=fX_g+gX_f$ から $\phi_\mu(fg)=f\phi_\mu(g)+g\phi_\mu(f)+\pb gf+\pb fg$ で、後の 2 項は打ち消し合う。座標では $X_f^j=\sigma^{ij}\pa_if$ なので、$\dv X_f=\pa_j\sigma^{ij}\,\pa_if$（$\sigma^{ij}\pa_i\pa_jf=0$）、添字を入れ替えて $\sigma^{ji}=-\sigma^{ij}$ を使えば \eqref{C:eq:modloc} になる。$\dv_{g\mu}X=\dv_\mu X+X\log|g|$ と $X_f\log|g|=-X_{\log|g|}f$ から枠の変換の式が出る。最後に、$[\Lie_X,\Lie_Y]=\Lie_{[X,Y]}$ から $\dv[X_f,X_g]=X_f\dv X_g-X_g\dv X_f$、すなわち $\phi_\mu(\pb fg)=\pb f{\phi_\mu(g)}+\pb{\phi_\mu(f)}g$ で、これは $\Lie_{\phi_\mu}\sigma=0$ である。
+\end{proof}
+
+よって類 $[\phi_\mu]\in H_\sigma^1(M)$ は体積形式によらない。これが $0$ であることは、すべての Hamilton ベクトル場が保つ体積形式があることと同値で、このとき Poisson 多様体は \textbf{unimodular} であるという。
+
+\begin{ex}\label{C:ex:mod}
+(1) シンプレクティックなら $\mu=\omega^n$ が保たれるので unimodular である。(2) $\g^*$ と平行移動で不変な体積では、$\sigma^{ij}=c^k{}_{ij}x_k$ から $\phi_\mu=\sum_j\bigl(\sum_ic^i{}_{ji}\bigr)\pa_{x_j}$、すなわち $\phi_\mu(v)=\tr(\ad_v)$（$v\in\g$ は線形関数）で、定数のベクトル場である。(3) $\sigma=h\pa_x\wedge\pa_y$、$\mu=\dd x\wedge\dd y$ では $\phi_\mu=h_y\pa_x-h_x\pa_y$。$h=x$ なら $\phi_\mu=-\pa_y$ で、例~\ref{C:ex:quad} で見たように類は $0$ でない。
+\end{ex}
+
+\begin{rem}[$K^2$ が現れる理由]\label{C:rem:K2}
+$A=(T^*M)_\sigma$ の表現 $Q_A=\Lambda^nT^*M\otimes\Lambda^nT^*M$（命題~\ref{B:prop:QA}）を計算する。定理~\ref{C:thm:cot} から $[\dd f,\mu]_\sigma=\Lie_{X_f}\mu$ なので、
+\[
+\nabla_{\dd f}(\mu\otimes\mu)=\Lie_{X_f}\mu\otimes\mu+\mu\otimes\Lie_{X_f}\mu=2\phi_\mu(f)\,\mu\otimes\mu .
+\]
+したがって $\modc\bigl((T^*M)_\sigma\bigr)=2[\phi_\mu]$ である\tP（[ELW]）。また、$\nabla_{\dd f}\mu:=\Lie_{X_f}\mu$ は直線束 $\Lambda^nT^*M$ を $(T^*M)_\sigma$ の表現にする。複素多様体では $Q_A$ は $K_X^2$ に当たり、これが統合論文 定理 18 の双対性に $K_X^2$ が現れる理由である。統合論文は、$K_X$ の表現を $V_K=\phi_\mu$、$M=-\phi_\mu$（$M^j=\sum_i\pa_i\sigma^{ij}$）と書き、$M$ のほうを modular ベクトル場と呼んでいる。符号が逆なので注意する。
+\end{rem}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\pb fg=\sigma(\dd f,\dd g)$、$X_f=\sigma\sh\dd f$、$\dd_\sigma f=-X_f$、$\dd_\sigma X=-\Lie_X\sigma$。
+\item Jacobi 恒等式 $\iff[\sigma,\sigma]=0\iff\dd_\sigma^2=0$。最後の形から、$T^*M$ の Lie 亜代数が自動的に得られる。
+\item de Rham 複体からの写像は $\rhos=\Lambda^k(-\sigma\sh)$ で、シンプレクティックなら同型。
+\item 体積形式の変化は modular ベクトル場で測る。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec4} の問題}
+\begin{probl}{基本}{C_ang}
+\eqref{A:eq:canpb} の括弧について、$J=p\times q$ の成分が $\pb{J_1}{J_2}=J_3$ をみたすことを示し、$\pb{J_i}{|J|^2}=0$ を導け。
+\end{probl}
+\begin{probl}{★基本}{C_2d}
+$\R^2$ の上の $\sigma=h\,\pa_x\wedge\pa_y$ について、(a) $\sigma\sh\dd x$、$\sigma\sh\dd y$、$[\dd x,\dd y]_\sigma$ を求め、アンカーが括弧を保つことを直接確かめよ。(b) 点 $p$ で $h(p)=0$ とする。$p$ での等方 Lie 代数を求め、$\dd h(p)\ne0$ なら $\aff$ と同型、$\dd h(p)=0$ なら可換であることを示せ。(c) \eqref{C:eq:2d} を導け。
+\end{probl}
+\begin{probl}{★標準}{C_R3}
+例~\ref{C:ex:list}(3) の括弧について、(a) $\pb x{\pb yz}+\pb y{\pb zx}+\pb z{\pb xy}=0$ を計算で示せ。(b) $X_g$ が $F$ の等位面に接することを示せ。(c) $\mu=\dd x\wedge\dd y\wedge\dd z$ について $\phi_\mu=0$ を示せ。(d) $F=\frac12(x^2+y^2+z^2)$ と $F=\frac12(x^2+y^2-z^2)$ の線形 Poisson 構造は、どの Lie 代数に対応するか。
+\end{probl}
+\begin{probl}{標準}{C_toric}
+$\sigma=\sum_{i<j}\lambda^{ij}x_ix_j\pa_i\wedge\pa_j$ と $e_i:=x_i\pa_i$ について、(a) 単項式 $x^m=x_1^{m_1}\cdots x_n^{m_n}$ に対し $\dd_\sigma x^m=x^mV_m$ となるベクトル場 $V_m=\sum_jc_je_j$ を求めよ。(b) $\dd_\sigma(x^m\,e_{i_1}\wedge\dots\wedge e_{i_k})=x^mV_m\wedge e_{i_1}\wedge\dots\wedge e_{i_k}$ を示せ。(c) $e_1,\dots,e_n$ と多項式の係数で作った部分複体について、$V_m\ne0$ となる $m$ の部分は完全であることを示し、$\lambda$ が可逆なときのコホモロジーを求めよ。
+\end{probl}

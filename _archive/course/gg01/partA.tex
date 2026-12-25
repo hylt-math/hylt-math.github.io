@@ -1,0 +1,258 @@
+%==================================================
+% 一般化幾何 第1巻　§1〜§2
+%==================================================
+\section{主題と地図}\label{A:sec1}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Poisson 括弧は、力学の $\{p,q\}=1$ から非退化性をはずしたものである。退化を許すと、空間は次元の違うシンプレクティック多様体（葉）に分かれる。
+\item ベクトル場の括弧、Lie 代数、Poisson 多様体の 1 形式の括弧、対数ベクトル場の括弧は、どれも「括弧つきの切断とアンカーをもつベクトル束」、すなわち Lie 亜代数である。Lie 亜代数を 1 つ決めるごとに、de Rham 複体の類似ができる。
+\item 統合論文の一般化 Dolbeault 複体は、正則 Poisson 構造 $\sigma$ の定める Lie 亜代数 $(T^*)_\sigma$ の複体である。$\sigma$ が滑らかな因子 $D$ に沿って対数シンプレクティックなら、係数が自明な場合のコホモロジーは $H^\bullet(X\setminus D;\C)$ になる（定理~\ref{F:thm:HP}）。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{力学の括弧から退化した括弧へ}\label{A:ss:mech}
+基礎1 §4.9 では、$T^*\R^n$ のシンプレクティック形式 $\omega=\sum_i\dd\xi_i\wedge\dd x^i$ と、$\iota_{X_H}\omega=-\dd H$ で決まる Hamilton ベクトル場を扱った。運動量を $p_i=\xi_i$、位置を $q^i=x^i$ と書いて、関数の括弧を
+\begin{equation}\label{A:eq:canpb}
+\pb fg:=X_fg=\sum_i\Bigl(\frac{\pa f}{\pa p_i}\frac{\pa g}{\pa q^i}-\frac{\pa f}{\pa q^i}\frac{\pa g}{\pa p_i}\Bigr)
+\end{equation}
+とおくと、$\pb{p_i}{q^j}=\delta_i{}^j$ で、Hamilton の方程式は $\dot g=\pb Hg$ と書ける。この括弧は反対称で、各変数について積の微分法則をみたし、Jacobi 恒等式をみたす。
+
+ここで $\R^3$ の粒子の角運動量を考える。$J=p\times q$、すなわち $J_1=p_2q^3-p_3q^2$ などとおくと、\eqref{A:eq:canpb} から
+\[
+\pb{J_1}{J_2}=J_3,\qquad\pb{J_2}{J_3}=J_1,\qquad\pb{J_3}{J_1}=J_2
+\]
+となる（問~\ref{pr:C_ang}）。つまり $J_1,J_2,J_3$ の関数どうしの括弧は、また $J_1,J_2,J_3$ の関数である。そこで、$(x_1,x_2,x_3)$ を座標とする $\R^3$ の上に、$\pb{x_1}{x_2}=x_3$ とその巡回で決まる括弧を考えることができる。この括弧は次元が奇数の空間の上にあり、シンプレクティック形式からは作れない。実際 $|x|^2$ はすべての関数との括弧が $0$ で、運動は球面 $|x|=r$ の上に閉じ込められる。各球面の上では括弧は非退化で、球面の面積形式の $1/r$ 倍に対応する（例~\ref{D:ex:su2}）。
+
+このように、括弧の公理だけを残して非退化性をはずしたものが Poisson 多様体である。退化した点のまわりで何が起こるか、空間がどのように葉に分かれるかが、この巻の一つ目の主題である。
+
+\subsection{同じ形をした括弧}\label{A:ss:same}
+多様体 $M$ のベクトル場の括弧は $[X,fY]=f[X,Y]+(Xf)Y$ をみたす（基礎1 命題 3.20）。Poisson 多様体では、1 形式の間に
+\[
+[\dd f,\dd g]=\dd\pb fg,\qquad[a,f\,b]=f[a,b]+(\sigma\sh(a)f)\,b
+\]
+をみたす括弧がただ 1 つある（§\ref{C:ss:cot}）。ここで $\sigma\sh$ は、$\dd f$ を Hamilton ベクトル場 $X_f$ に写す束の写像 $T^*M\to TM$ である。2 つの式の形は同じで、違いは「$b$ の係数を何で微分するか」を決める写像だけである。
+
+ベクトル束 $A\to M$ に、切断の Lie 括弧と、$[a,fb]=f[a,b]+(\rho(a)f)b$ をみたす写像 $\rho:A\to TM$（アンカー）を与えたものを Lie 亜代数という。表~\ref{A:tab:list} に、この巻に出てくる例をまとめる。どの例でも、外微分の公式の $X$ を $\rho(a)$ に置き換えるだけで、$\Gam(\Lambda^\bullet A^*)$ の上に $\dd_A^2=0$ をみたす微分ができる。
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+Lie 亜代数 $A$ & アンカー $\rho$ & コホモロジー $H^\bullet(A)$ \\
+\midrule
+接束 $TM$ & 恒等写像 & de Rham コホモロジー \\
+Lie 代数 $\g$（$M$ は 1 点） & $0$ & Lie 代数のコホモロジー \\
+包合的な部分束 $F\subset TM$ & 包含 & 葉層に沿った de Rham コホモロジー \\
+$T^{0,1}X$（$X$ は複素多様体） & 包含 & Dolbeault コホモロジー $H^{0,\bullet}$ \\
+$(T^*M)_\sigma$（$\sigma$ は Poisson） & $\sigma\sh$ & Poisson コホモロジー \\
+$\Tlog D$（$D$ は因子） & 包含 & $H^\bullet(X\setminus D;\C)$（定理~\ref{F:thm:logdR}） \\
+\bottomrule
+\end{tabular}
+\caption{この巻に出てくる Lie 亜代数。$T^{0,1}X$ は複素係数のもの、最後の行は正則なもので、コホモロジーは層の超コホモロジー（§\ref{E:ss:coh}）の意味である。}\label{A:tab:list}
+\end{table}
+
+\subsection{統合論文との関係}\label{A:ss:paper}
+この巻は、研究ノート「統合論文」（巻末の [統合]。査読を受けていない）を読むための準備でもある。そこでは、複素多様体 $X$ の正則 Poisson 構造 $\sigma$ から一般化複素構造 $J_\sigma$ を作り、その一般化 Dolbeault コホモロジーを
+\[
+\Hb^k\bigl(X;(\Lambda^\bullet T\otimes E,\ \dd_E)\bigr),\qquad \dd_E=[\sigma,\,\cdot\,]+V\wedge
+\]
+として計算する。$E$ が自明な場合の複体 $(\Lambda^\bullet T,[\sigma,\cdot])$ は、Lie 亜代数 $A=(T^*)_\sigma$ の複体 $(\Lambda^\bullet A^*,\dd_A)$ である。この巻では、$E$ が自明な場合の土台を、統合論文の結果を使わずに証明する。係数 $E$（Poisson 加群）は第3巻、一般化複素構造は第2巻、統合論文の定理の点検は第4巻で扱う。記号と符号は統合論文に合わせ、違いがあるところは巻末の対応表に書いた。
+
+\subsection{主な定理と節の関係}\label{A:ss:main}
+この巻で証明する主な定理は次のとおりである。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{葉の存在（定理~\ref{A:thm:leaf}）。}Lie 亜代数のアンカーの像は、階数が跳んでも積分でき、$M$ は葉に分かれる。
+\item \textbf{微分と括弧の対応（定理~\ref{B:thm:vaintrob}）。}$A$ の Lie 亜代数の構造と、$\Gam(\Lambda^\bullet A^*)$ の次数 1 の微分で 2 乗が $0$ のものは、同じものである。
+\item \textbf{余接束の Lie 亜代数（定理~\ref{C:thm:cot}）。}Poisson 構造 $\sigma$ は $T^*M$ に Lie 亜代数の構造を与え、その微分は Schouten 括弧 $[\sigma,\cdot]$ である。
+\item \textbf{分裂定理（定理~\ref{D:thm:split}）。}Poisson 多様体は、局所的に「シンプレクティック多様体」と「1 点で $0$ になる Poisson 構造」の積である。
+\item \textbf{正則な Lie 亜代数と滑らかなモデル（定理~\ref{E:thm:match}）。}正則な Lie 亜代数 $A$ の超コホモロジーは、複素 Lie 亜代数 $T^{0,1}\oplus A$ のコホモロジーに等しい。
+\item \textbf{対数シンプレクティック構造（定理~\ref{F:thm:equiv}、\ref{F:thm:HP}）。}退化因子が被約な正規交差であることから対数的な非退化性が出る。因子が滑らかなら、Poisson コホモロジーは補集合のコホモロジーに等しい。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=9mm},>={Stealth[length=2mm]}]
+\node[box] (s2) at (0,0) {§2 Lie 亜代数\\葉};
+\node[box] (s3) at (4.2,0) {§3 コホモロジー\\と表現};
+\node[box] (s4) at (8.4,0) {§4 Poisson\\多様体};
+\node[box] (s5) at (12.6,0) {§5 シンプレク\\ティック葉};
+\node[box] (s6) at (4.2,-2.2) {§6 正則 Poisson\\構造};
+\node[box] (s7) at (8.4,-2.2) {§7 対数シンプ\\レクティック};
+\draw[->] (s2)--(s3);\draw[->] (s3)--(s4);\draw[->] (s4)--(s5);
+\draw[->] (s3)--(s6);\draw[->] (s6)--(s7);\draw[->] (s4)--(s7);
+\draw[->] (s5) |- (s7);
+\draw[->] (s4)--(s6);
+\end{tikzpicture}
+\caption{節の関係。§\ref{E:sec6} は §\ref{D:sec5} の分裂定理も使う。}\label{A:fig:map}
+\end{figure}
+
+\Needspace*{16\baselineskip}
+\section{Lie 亜代数}\label{A:sec2}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Lie 亜代数は、切断の Lie 括弧とアンカー $\rho:A\to TM$ をもつベクトル束である。アンカーは括弧を保つ。
+\item $\Ker\rho_x$ は Lie 代数、$\rho(A)$ は葉の接空間になる。$\rho$ の階数が一定でなくても葉がある。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、基礎1 の命題 3.20（括弧の性質）、定理 3.13（流れ）、命題 3.15（完備性）、定理 3.22（Lie 微分）、定理 3.32（Frobenius）、補題 8.2（局所性）である。$K$ は $\R$ または $\C$ を表す。
+
+\subsection{定義と最初の性質}\label{A:ss:def}
+\begin{defn}[Lie 亜代数]\label{A:def:LA}
+多様体 $M$ の上の\textbf{Lie 亜代数}（Lie algebroid）とは、実ベクトル束 $A\to M$ と、束の写像 ${\rho:A\to TM}$（\textbf{アンカー}）と、$\Gam(A)$ の $\R$ 双線形な Lie 括弧 $[\cdot,\cdot]$ の組で、
+\begin{equation}\label{A:eq:leib}
+[a,fb]=f[a,b]+(\rho(a)f)\,b\qquad(a,b\in\Gam(A),\ f\in\Cinf(M))
+\end{equation}
+をみたすものである。$A$ が複素ベクトル束で、$\rho$ が $A\to T_\C M:=TM\otimes\C$、括弧が $\C$ 双線形、$f$ が複素数値のものを\textbf{複素 Lie 亜代数}という。
+\end{defn}
+
+Lie 括弧とは、反対称で Jacobi 恒等式をみたすものをいう。用語に注意する。英語の Lie groupoid を Lie 亜群、Lie algebroid を Lie 亜代数という。統合論文の日本語版は Lie algebroid を「Lie 亜群」と書いているが、この本ではいつも Lie 亜代数と書く。
+
+\begin{prop}\label{A:prop:anchor}
+\tP\ Lie 亜代数で $\rho([a,b])=[\rho(a),\rho(b)]$ が成り立つ。
+\end{prop}
+\begin{proof}
+$c\in\Gam(A)$、$f\in\Cinf(M)$ とし、Jacobi 恒等式 $[[a,b],fc]=[a,[b,fc]]-[b,[a,fc]]$ の両辺を \eqref{A:eq:leib} で展開する。左辺は $f[[a,b],c]+(\rho([a,b])f)c$ である。右辺の第 1 項は
+\[
+[a,\,f[b,c]+(\rho(b)f)c]=f[a,[b,c]]+(\rho(a)f)[b,c]+(\rho(b)f)[a,c]+(\rho(a)\rho(b)f)\,c
+\]
+で、第 2 項はこの式の $a$ と $b$ を入れ替えたものである。差をとると中央の 2 項は消え、$f$ の付いた項は $c$ についての Jacobi 恒等式で左辺と打ち消し合う。残りは $(\rho([a,b])f)c=([\rho(a),\rho(b)]f)c$ である。階数 $0$ の束では主張は自明なので階数を $1$ 以上とし、各点で $0$ でない $c$ をとれば主張が従う。
+\end{proof}
+
+\paragraph{局所性と構造関数。}$b$ が開集合 $U$ の上で $0$ なら、$[a,b]$ も $U$ の上で $0$ である。実際、$p\in U$ に対し $\chi(p)=1$、$\supp\chi\subset U$ となる $\chi$ をとると $\chi b=0$ で、$0=[a,\chi b](p)=[a,b](p)+(\rho(a)\chi)(p)\,b(p)=[a,b](p)$。よって括弧は開集合への制限の上でも定義される（基礎1 補題 8.2 と同じ議論）。$U$ の上の座標 $x^\mu$ と $A$ の局所枠 $e_1,\dots,e_r$ をとり、
+\[
+[e_i,e_j]=c^k{}_{ij}\,e_k,\qquad\rho(e_i)=\rho_i{}^\mu\,\pa_\mu
+\]
+と書く。$c^k{}_{ij}$ と $\rho_i{}^\mu$ は $U$ の上の関数で、\eqref{A:eq:leib} により括弧はこれらで決まる。命題~\ref{A:prop:anchor} と Jacobi 恒等式は、それぞれ
+\begin{gather}
+\rho_i{}^\nu\pa_\nu\rho_j{}^\mu-\rho_j{}^\nu\pa_\nu\rho_i{}^\mu=c^k{}_{ij}\,\rho_k{}^\mu,\label{A:eq:str1}\\
+\sum_{(i,j,k)}\bigl(\rho_i{}^\mu\pa_\mu c^l{}_{jk}+c^m{}_{jk}\,c^l{}_{im}\bigr)=0\label{A:eq:str2}
+\end{gather}
+になる（和は $i,j,k$ の巡回置換にわたる）。逆に、局所枠の上で確かめれば十分である。
+
+\begin{lem}\label{A:lem:frame}
+\tP\ ベクトル束 $A$ に、反対称で \eqref{A:eq:leib} をみたす括弧と束の写像 $\rho$ があるとする。各点の近くの、ある局所枠 $e_i$ について $\rho([e_i,e_j])=[\rho(e_i),\rho(e_j)]$ と、$e_i,e_j,e_k$ についての Jacobi 恒等式が成り立つなら、$A$ は Lie 亜代数である。
+\end{lem}
+\begin{proof}
+$R(a,b):=\rho([a,b])-[\rho(a),\rho(b)]$ とおくと、$R(a,fb)=f\rho([a,b])+(\rho(a)f)\rho(b)-f[\rho(a),\rho(b)]-(\rho(a)f)\rho(b)=fR(a,b)$ で、$R$ は $\Cinf$ 双線形である。枠で $0$ なので $R=0$。次に $J(a,b,c):=[a,[b,c]]+[b,[c,a]]+[c,[a,b]]$ とおく。命題~\ref{A:prop:anchor} の証明の展開から $J(a,b,fc)=fJ(a,b,c)-(R(a,b)f)c=fJ(a,b,c)$ となり、$J$ は巡回置換で変わらないので 3 つの変数について $\Cinf$ 線形である。枠で $0$ なので $J=0$。
+\end{proof}
+
+\subsection{例}\label{A:ss:ex}
+\begin{ex}[基本の例]\label{A:ex:basic}
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+\item $A=TM$、$\rho=\id$、括弧はベクトル場の括弧。
+\item $M$ が 1 点なら、Lie 亜代数は有限次元の Lie 代数である。一般に $\rho=0$ なら括弧は $\Cinf$ 双線形で、$A$ は Lie 代数の束になる。
+\item 包合的な部分束 $F\subset TM$（基礎1 定義 3.31）。$\rho$ が単射な Lie 亜代数は、これと同じものである。
+\item 階数 $1$ の自明束 $A=M\times\R$（枠 $e$）。$\rho(e)=X$ とすると $[fe,ge]=(f\,Xg-g\,Xf)e$ で、どんなベクトル場 $X$ でも Lie 亜代数になる（枠の元は $e$ だけなので、補題~\ref{A:lem:frame} の条件は自明）。
+\item $X$ が複素多様体なら、$T^{0,1}X\subset T_\C X$ は複素 Lie 亜代数である（基礎2 命題 3.19 の可積分性の条件）。
+\end{enumerate}
+\end{ex}
+
+\begin{ex}[作用の Lie 亜代数]\label{A:ex:action}
+$\g$ を Lie 代数、${v\mapsto V_v}$ を $\g$ から $\X(M)$ への Lie 代数の準同型とする（群の左からの作用から来る基本ベクトル場は反準同型なので、符号を変えたものをとる。基礎1 注意 3.30）。自明束 $A=M\times\g$ に、$\rho(x,v)=V_v(x)$ と、定数の切断 $v,w\in\g$ については $\g$ の括弧、一般には
+\[
+[a,b](x)=[a(x),b(x)]_\g+(V_{a}b)(x)-(V_{b}a)(x)
+\]
+で括弧を入れる（$V_ab$ は、$\g$ 値の関数 $b$ をベクトル場 $\rho(a)$ で微分したもの）。補題~\ref{A:lem:frame} により Lie 亜代数である。これを $\g\ltimes M$ と書く。
+\end{ex}
+
+\begin{ex}[超曲面に沿って接するベクトル場]\label{A:ex:b}
+$Z\subset M$ を閉じた滑らかな超曲面とする。$Z$ の各点で $Z$ に接するベクトル場の全体は、括弧で閉じた $\Cinf(M)$ 加群である。$Z=\{x=0\}$ となる座標 $(x,y^1,\dots,y^{n-1})$ では、ベクトル場 $u\pa_x+v^j\pa_{y^j}$ が $Z$ に接するのは $u|_{x=0}=0$、すなわち $u=x\tilde u$（$\tilde u$ は滑らか。Hadamard の補題）のときなので、この加群は
+\[
+x\pa_x,\ \pa_{y^1},\dots,\pa_{y^{n-1}}
+\]
+を基底とする自由加群である。したがって階数 $n$ のベクトル束 $\bT M$ の切断の加群になる（枠どうしの変換は、この加群の基底の取り替えなので滑らかで可逆）。$\bT M$ を $b$ \textbf{接束}といい、束の写像 ${\rho:\bT M\to TM}$ は $Z$ の外で同型、$Z$ の上では $x\pa_x$ を $0$ に写す。指数定理7 §2 では $Z$ が境界の場合を扱った。複素多様体の因子については §\ref{F:ss:log} で同じことをする。
+\end{ex}
+
+\begin{ex}[Atiyah の Lie 亜代数]\label{A:ex:atiyah}
+$E\to M$ を階数 $r$ のベクトル束とする。$\R$ 線形写像 ${D:\Gam(E)\to\Gam(E)}$ で、あるベクトル場 $X$ について $D(fs)=fDs+(Xf)s$ をみたすものを $E$ の\textbf{導分}という。$X$ は $D$ から決まる。局所枠 $e=(e_1,\dots,e_r)$ では $D(eu)=e(Xu+Bu)$（$B$ は行列値の関数）と書けるので、導分の全体は階数 $\dim M+r^2$ のベクトル束 $\At(E)$ の切断になる。交換子 $[D_1,D_2]$ はまた導分で、$\rho(D)=X$ とすると $[D_1,fD_2]=f[D_1,D_2]+(X_1f)D_2$ なので、$\At(E)$ は Lie 亜代数である。$\Ker\rho=\End E$ であり、
+\begin{equation}\label{A:eq:atiyah}
+0\longrightarrow\End E\longrightarrow\At(E)\xrightarrow{\ \rho\ }TM\longrightarrow0
+\end{equation}
+は完全である。$\rho$ の右逆 ${X\mapsto\nabla_X}$ を選ぶことは $E$ の接続を選ぶことにほかならず、$[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$ は曲率 $F(X,Y)$ である（基礎1 定理 8.13）。右逆が括弧を保つことと、接続が平坦であることは同じである。
+\end{ex}
+
+\subsection{等方 Lie 代数と葉}\label{A:ss:leaf}
+\begin{prop}[等方 Lie 代数]\label{A:prop:iso}
+\tP\ 点 $x\in M$ について $\g_x:=\Ker(\rho_x:A_x\to T_xM)$ とおく。$a,b\in\Gam(A)$ が $a(x),b(x)\in\g_x$ をみたすとき、$[a(x),b(x)]:=[a,b](x)$ は $x$ での値だけで決まり、$\g_x$ は Lie 代数になる。
+\end{prop}
+\begin{proof}
+$b(x)=0$ とすると、$x$ の近くで $b=\sum_if^ib_i$、$f^i(x)=0$ と書ける。$[a,b](x)=\sum_i\bigl(f^i(x)[a,b_i](x)+(\rho(a)f^i)(x)\,b_i(x)\bigr)$ で、$\rho(a)(x)=0$ なのでこれは $0$。反対称性から $a$ についても同じである。命題~\ref{A:prop:anchor} により $\rho([a,b])(x)=[\rho(a),\rho(b)](x)$ で、$x$ で $0$ になるベクトル場どうしの括弧は $x$ で $0$ なので、$[a,b](x)\in\g_x$。Jacobi 恒等式は $\Gam(A)$ のものから従う。
+\end{proof}
+
+次に、$\rho(A_x)\subset T_xM$ を接空間とする部分多様体を作る。$\rho$ の階数は点によって変わるので、Frobenius の定理は直接には使えない。鍵は、階数が流れに沿って変わらないことである。
+
+\begin{lem}\label{A:lem:inv}
+\tP\ $a\in\Gam(A)$ とし、$X=\rho(a)$ の流れを $\phi_t$ とする。$\phi_t(p)$ が定義されるすべての $t$ で
+\[
+(\dd\phi_t)_p\bigl(\rho(A_p)\bigr)=\rho\bigl(A_{\phi_t(p)}\bigr)
+\]
+が成り立つ。とくに $\rho$ の階数は $X$ の積分曲線に沿って一定である。
+\end{lem}
+\begin{proof}
+積分曲線 $\phi_t(p)$ のうち、$A$ の局所枠 $e_1,\dots,e_r$ がとれる部分を考える（有限個つなげば一般の場合になる）。$[a,e_i]=\gamma^j{}_i\,e_j$ とおくと、命題~\ref{A:prop:anchor} から $[X,\rho(e_i)]=\gamma^j{}_i\,\rho(e_j)$。$v_i(t):=\dd\phi_{-t}\bigl(\rho(e_i)_{\phi_t(p)}\bigr)\in T_pM$ とおくと、基礎1 定理 3.22（Lie 微分）と流れの性質から
+\[
+\frac{\dd}{\dd t}v_i(t)=\dd\phi_{-t}\bigl([X,\rho(e_i)]_{\phi_t(p)}\bigr)=\gamma^j{}_i(\phi_t(p))\,v_j(t).
+\]
+これは $(v_1,\dots,v_r)$ についての線形常微分方程式なので、解は $v_i(t)=G^j{}_i(t)v_j(0)$（$G(t)$ は可逆行列）で、$v_1(t),\dots,v_r(t)$ の張る空間は $t$ によらない。$t=0$ ではそれは $\rho(A_p)$ であり、$\dd\phi_t$ で写せば主張になる。
+\end{proof}
+
+点 $x,y\in M$ が、コンパクト台の切断 $a\in\Gam(A)$ から来るベクトル場 $\rho(a)$ の流れを有限回つないで結べるとき、同値であるという。同値類を $A$ の\textbf{葉}（または軌道）という。コンパクト台のベクトル場は完備なので（基礎1 命題 3.15）、流れはすべての時刻で定義されている。
+
+\begin{thm}[葉]\label{A:thm:leaf}
+\tP\ $A$ の各葉 $L$ には、包含 $L\hookrightarrow M$ が単射なはめ込みで、すべての $x\in L$ で $T_xL=\rho(A_x)$ となるような、連結な多様体の構造がただ 1 つある。
+\end{thm}
+\begin{proof}
+\emph{第 1 段：小片。}$q\in M$、$k=\dim\rho(A_q)$ とする。コンパクト台の切断 $a_1,\dots,a_k$ を、$X_i:=\rho(a_i)$ の $q$ での値が $\rho(A_q)$ の基底になるようにとり、$X_i$ の流れを $\phi^i$ として
+\[
+\Psi_q(t_1,\dots,t_k):=\phi^1_{t_1}\circ\cdots\circ\phi^k_{t_k}(q)
+\]
+とおく。$\pa\Psi_q/\pa t_i=\dd(\phi^1_{t_1}\circ\cdots\circ\phi^{i-1}_{t_{i-1}})(X_i)$ は、補題~\ref{A:lem:inv} により $\rho(A_{\Psi_q(t)})$ に入る。$t=0$ ではこれらは $X_1(q),\dots,X_k(q)$ で 1 次独立なので、小さな球 $B$ の上で $\Psi_q$ は埋め込みである。階数は流れに沿って一定なので $\dim\rho(A_{\Psi_q(t)})=k$ で、$S_q:=\Psi_q(B)$ は、すべての点で接空間が $\rho(A)$ に等しい $k$ 次元の埋め込まれた部分多様体である。$S_q$ は $q$ の葉に含まれる。このような部分多様体を小片と呼ぶ。
+
+\emph{第 2 段：小片どうしの交わり。}$S,S'$ を小片（各点の接空間が $\rho(A)$ に等しい、埋め込まれた部分多様体）とし、$q\in S\cap S'$ とする。第 1 段の $X_1,\dots,X_k$ はどれも $S$ に接するので、$S$ の点から出る積分曲線は、短い時間は $S$ の中にある（$S$ の上のベクトル場 $X_i|_S$ の積分曲線は $M$ での積分曲線でもあり、一意性から両者は一致する）。よって $B$ を小さくとれば $\Psi_q(B)\subset S$ で、$\Psi_q:B\to S$ は $0$ で微分が同型である。したがって $\Psi_q(B)$ は $S$ の開集合で、$\Psi_q$ は $S$ の座標になる。$S'$ についても同じなので、$\Psi_q(B)$ は $S$ と $S'$ の両方で開いていて、2 つの滑らかな構造はその上で一致する。
+
+\emph{第 3 段：貼り合わせ。}葉 $L$ に、小片の開集合を基とする位相を入れる。第 2 段により、小片の座標は $L$ の座標近傍系をなし、座標変換は滑らかである。包含 $L\to M$ は各小片の上で埋め込みなので、単射なはめ込みで、$T_xL=\rho(A_x)$。$M$ が Hausdorff なので $L$ も Hausdorff である。$L$ の 2 点は、コンパクト台の $\rho(a)$ の積分曲線をつないで結べ、その曲線は局所的に小片の中を動くので $L$ の中で連続であり、$L$ は連結である。$M$ の Riemann 計量を $L$ に引き戻すと、連結な $L$ は距離空間になる。連結な局所 Euclid 的な距離空間は第 2 可算である\tC。
+
+\emph{第 4 段：一意性。}$L$ に条件をみたす別の構造 $L'$ があるとする。$q\in L$ のまわりの $L'$ の中の小さな埋め込まれた部分は小片なので、第 2 段により $\Psi_q$ が両方の座標になる。よって恒等写像 $L\to L'$ は微分同相である。
+\end{proof}
+
+\begin{ex}\label{A:ex:leaves}
+(1) 包合的な部分束 $F$ では、葉は葉層の葉で、定理~\ref{A:thm:leaf} は Frobenius の定理の大域版である。(2) $\g\ltimes M$ の葉は、作用する連結な群の軌道である。(3) $\R$ の上の $A=\R e$、$\rho(e)=x\pa_x$ では、葉は $\{0\}$、$(0,\infty)$、$(-\infty,0)$。(4) $\bT M$ の葉は、$Z$ の連結成分と $M\setminus Z$ の連結成分である。$Z$ の点での等方 Lie 代数は $x\pa_x$ で張られる 1 次元の Lie 代数である。
+\end{ex}
+
+\begin{rem}[葉に沿った一様性]\label{A:rem:transitive}
+葉 $L$ の上では $\rho:A|_L\to TL$ が全射で、$0\to\g_L\to A|_L\to TL\to0$ は \eqref{A:eq:atiyah} と同じ形の完全列になる。葉の上の点の等方 Lie 代数はすべて互いに同型である\tC（切断 $a$ の流れが、$A$ の自己同型の流れに持ち上がることから従う。[Mac]）。
+\end{rem}
+
+\subsection{準同型と、積分についての注意}\label{A:ss:int}
+$A,B$ が同じ $M$ の上の Lie 亜代数のとき、束の写像 ${\Phi:A\to B}$ が $\rho_B\circ\Phi=\rho_A$ と $\Phi([a,b])=[\Phi(a),\Phi(b)]$ をみたすなら、\textbf{Lie 亜代数の準同型}という。アンカー ${\rho:A\to TM}$ は準同型である。平坦な接続は、準同型 $TM\to\At(E)$ である（例~\ref{A:ex:atiyah}）。
+
+Lie 代数が Lie 群の無限小の姿であるように、Lie 亜代数は Lie 亜群の無限小の姿である。Lie 亜群とは、対象の多様体 $M$ と射の多様体 $\mathcal G$ をもち、すべての射が可逆な圏で、始点・終点の写像が沈め込み、合成と逆が滑らかなものである。単位射に沿って始点のファイバーの接ベクトルをとると、Lie 亜代数 $A(\mathcal G)$ ができる。たとえば、組 $(y,x)$ を $x$ から $y$ への射とみた $M\times M$ からは $TM$ が、群の作用からは作用の Lie 亜代数ができる。Lie 代数の場合と違い、Lie 亜群から来ない Lie 亜代数がある。
+
+\begin{thm}[Crainic--Fernandes]\label{A:thm:CF}
+\tC\ Lie 亜代数 $A$ が Lie 亜群から来るための必要十分条件は、各点 $x$ の\textbf{モノドロミー群} $N_x\subset\g_x$ が一様に離散的なことである。$N_x$ は、$x$ を通る葉 $L$ の $\pi_2(L,x)$ から、$A|_L$ の曲率を積分して作られる。
+\src{[CF]。この巻では使わない。}
+\end{thm}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $[a,fb]=f[a,b]+(\rho(a)f)b$ と Jacobi 恒等式から、$\rho$ が括弧を保つことが従う。確かめるのは局所枠の上だけでよい。
+\item $\Ker\rho_x$ は Lie 代数、$\rho(A_x)$ は葉の接空間。階数は葉の上で一定、葉から葉へは跳んでよい。
+\item ベクトル場が $Z$ に接するという条件は、階数の跳ぶ分布を与えるが、対応するベクトル束 $\bT M$ の階数は跳ばない。退化した幾何を、跳ばない束の上で扱えるのが利点である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{A:sec2} の問題}
+\begin{probl}{★基本}{A_b}
+$\R^2$ の座標を $(x,y)$、$Z=\{x=0\}$ とし、$\bT\R^2$ の枠を $e_1=x\pa_x$、$e_2=\pa_y$ とする。(a) $a=fe_1+ge_2$、$b=he_1+ke_2$ の括弧を求めよ。(b) 点 $(0,0)$ と $(1,0)$ で、等方 Lie 代数と葉を求めよ。(c) $e_1'=x\pa_x+x\pa_y$、$e_2'=\pa_y$ も枠であることを示し、$[e_1',e_2']$ を求めよ。(d) $\pa_x$ と $x\pa_y$ が生成する加群 $\{u\,\pa_x+xv\,\pa_y\}$ は括弧で閉じないことを示せ。
+\end{probl}
+\begin{probl}{標準}{A_sl2}
+$\slt$ の基底を $E=\begin{pmatrix}0&1\\0&0\end{pmatrix}$、$H=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$、$F=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ とする。(a) $\R$ の上で $V_E=-\pa_x$、$V_H=-2x\pa_x$、$V_F=x^2\pa_x$ とおくと、$v\mapsto V_v$ が Lie 代数の準同型であることを示せ。(b) $\slt\ltimes\R$ の点 $x$ での等方 Lie 代数を求め、それが可解であることを示せ。(c) $\R^2$ の線形なベクトル場 $V_A(v)=-Av$ による $\slt\ltimes\R^2$ の葉を求め、原点と $(1,0)$ での等方 Lie 代数を求めよ。
+\end{probl}
+\begin{probl}{標準}{A_atiyah}
+$E\to M$ を複素直線束とし、導分は $\C$ 線形なものを考える。接続 $\nabla$ を選び、$\At(E)\cong TM\oplus\C$ を $D=\nabla_X+f$ で同一視する。(a) 括弧が
+\[
+[(X,f),(Y,g)]=\bigl([X,Y],\ Xg-Yf+F(X,Y)\bigr)
+\]
+となることを示せ（$F$ は曲率）。(b) 一般の複素数値 2 形式 $F$ について、この式が Lie 括弧を定めるための必要十分条件は $\dd F=0$ であることを示せ。(c) 接続を $\nabla'=\nabla+\alpha$ に取り替えると、同一視と $F$ はどう変わるか。
+\end{probl}

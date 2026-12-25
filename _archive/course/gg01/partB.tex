@@ -1,0 +1,235 @@
+%==================================================
+% 一般化幾何 第1巻　§3
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Lie 亜代数のコホモロジーと表現}\label{B:sec3}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Lie 亜代数の構造と、$\Gam(\Lambda^\bullet A^*)$ の次数 $1$ の微分 $\dd_A$ で $\dd_A^2=0$ をみたすものは、1 対 1 に対応する。
+\item 平坦な $A$ 接続（$A$ の表現）は、$\dd_A$ のねじれた版を与える。直線束では $H^1(A)$ の類で決まる。
+\item 体積形式の変化は $A$ の自然な 1 次元の表現で、その類が modular 類である。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、基礎1 の定理 4.5（外微分の一意性）、命題 4.8（不変公式）、定理 4.14 と系 4.15（Cartan の公式）、§8（接続と曲率）、基礎4 の命題 3.4、補題 3.18、定理 6.2（楕円複体の Hodge の定理）である。後の 2 つは §\ref{B:ss:ell} だけで使う。
+
+\subsection{微分と括弧の対応}\label{B:ss:dA}
+$\Om_A^k:=\Gam(\Lambda^kA^*)$ と書き、その元を $A$ の $k$ 形式と呼ぶ。外積は基礎1 と同じ行列式規約である。$a\in\Gam(A)$ による内部積を $\iota_a$ とする。次数 $1$ の\textbf{微分}とは、$\R$ 線形写像 ${D:\Om_A^k\to\Om_A^{k+1}}$（$k\ge0$）で
+\begin{equation}\label{B:eq:der}
+D(\alpha\wedge\beta)=D\alpha\wedge\beta+(-1)^k\alpha\wedge D\beta\qquad(\alpha\in\Om_A^k)
+\end{equation}
+をみたすものをいう。
+
+\begin{thm}[微分と括弧の対応]\label{B:thm:vaintrob}
+\tP\ $A\to M$ をベクトル束とする。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $A$ が Lie 亜代数なら、
+\begin{gather}
+(\dd_Af)(a)=\rho(a)f,\label{B:eq:d0}\\
+(\dd_A\alpha)(a,b)=\rho(a)\bigl(\alpha(b)\bigr)-\rho(b)\bigl(\alpha(a)\bigr)-\alpha([a,b])\label{B:eq:d1}
+\end{gather}
+をみたす次数 $1$ の微分 $\dd_A$ がただ 1 つあり、$\dd_A^2=0$ である。
+\item 逆に、$D^2=0$ をみたす次数 $1$ の微分 $D$ に対し、$\dd_A=D$ となる Lie 亜代数の構造がただ 1 つある。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{第 1 段：存在と一意性。}反対称で \eqref{A:eq:leib} をみたす括弧と束の写像 $\rho$ の組（Jacobi 恒等式は仮定しない）をとる。\eqref{B:eq:d0} の右辺は $a$ について $\Cinf$ 線形である。\eqref{B:eq:d1} の右辺で $b$ を $fb$ に替えると、第 1 項から $(\rho(a)f)\alpha(b)$、第 3 項から $-(\rho(a)f)\alpha(b)$ が出て打ち消し合うので、右辺は $\Cinf$ 双線形で反対称、すなわち 2 形式である。同じように計算すると $\dd_A(f\alpha)=\dd_Af\wedge\alpha+f\dd_A\alpha$ が成り立つ。局所枠の双対枠 $e^1,\dots,e^r$ をとり、$\alpha=\sum_I\alpha_Ie^I$（$e^I=e^{i_1}\wedge\dots\wedge e^{i_k}$）に対して
+\[
+\dd_A\alpha:=\sum_I\Bigl(\dd_A\alpha_I\wedge e^I+\alpha_I\sum_{s=1}^k(-1)^{s-1}e^{i_1}\wedge\dots\wedge\dd_Ae^{i_s}\wedge\dots\wedge e^{i_k}\Bigr)
+\]
+とおく。\eqref{B:eq:der} は、$\alpha=fe^I$、$\beta=ge^J$ の場合に確かめればよく、右辺の $s$ についての和が $e^I\wedge e^J$ の因子ごとに分かれることから従う。逆に \eqref{B:eq:der}、\eqref{B:eq:d0}、\eqref{B:eq:d1} をみたすものはこの式で決まるので、一意である。一意性から、局所的に作ったものは重なりで一致し、$M$ の上の微分になる。
+
+\emph{第 2 段：2 乗。}\eqref{B:eq:der} から $\dd_A^2(\alpha\wedge\beta)=\dd_A^2\alpha\wedge\beta+\alpha\wedge\dd_A^2\beta$ なので（交差項は符号が逆で消える）、$\dd_A^2=0$ は関数と 1 形式の上で確かめればよい。関数については \eqref{B:eq:d1} から
+\begin{equation}\label{B:eq:dd0}
+(\dd_A^2f)(a,b)=\rho(a)\rho(b)f-\rho(b)\rho(a)f-\rho([a,b])f=\bigl([\rho(a),\rho(b)]-\rho([a,b])\bigr)f .
+\end{equation}
+2 形式 $\beta$ の微分は、$\beta=\alpha_1\wedge\alpha_2$ について \eqref{B:eq:der} と \eqref{B:eq:d1} から計算して
+\begin{equation}\label{B:eq:d2}
+(\dd_A\beta)(a,b,c)=\sum_{(a,b,c)}\Bigl(\rho(a)\bigl(\beta(b,c)\bigr)-\beta([a,b],c)\Bigr)
+\end{equation}
+となる（和は巡回置換にわたる。一般の公式は注意~\ref{B:rem:koszul}）。$\beta=\dd_A\alpha$ を代入する。$\rho$ が括弧を保つとすると、$\rho(a)\rho(b)\alpha(c)$ の形の項は $\rho([a,b])\alpha(c)$ の項と、$\rho(a)\alpha([b,c])$ の形の項は互いに打ち消し合い、
+\begin{equation}\label{B:eq:dd1}
+(\dd_A^2\alpha)(a,b,c)=\alpha\Bigl(\sum_{(a,b,c)}[[a,b],c]\Bigr)
+\end{equation}
+が残る。$A$ が Lie 亜代数なら、命題~\ref{A:prop:anchor} と Jacobi 恒等式から \eqref{B:eq:dd0} と \eqref{B:eq:dd1} は $0$ である。これで (a) が示された。
+
+\emph{第 3 段：逆。}$D$ を微分とする。$f\mapsto(Df)(a)$ は $\Cinf(M)$ の導分なので、ベクトル場 $\rho(a)$ が決まり、$a$ について $\Cinf$ 線形である。$a,b\in\Gam(A)$ に対し
+\[
+\alpha\mapsto\rho(a)\bigl(\alpha(b)\bigr)-\rho(b)\bigl(\alpha(a)\bigr)-(D\alpha)(a,b)
+\]
+は $\alpha\in\Om_A^1$ について $\Cinf$ 線形である。実際 $\alpha$ を $f\alpha$ に替えると、はじめの 2 項から出る $(\rho(a)f)\alpha(b)-(\rho(b)f)\alpha(a)$ は、$D(f\alpha)=Df\wedge\alpha+fD\alpha$ の第 1 項と打ち消し合う。よって、この値が $\alpha([a,b])$ に等しくなる切断 $[a,b]$ がただ 1 つある。反対称性は明らかで、\eqref{A:eq:leib} は
+\[
+\alpha([a,fb])=\rho(a)\bigl(f\alpha(b)\bigr)-f\rho(b)\bigl(\alpha(a)\bigr)-f(D\alpha)(a,b)=\alpha\bigl(f[a,b]+(\rho(a)f)b\bigr)
+\]
+から従う。第 1 段の一意性から $D$ はこの組の $\dd_A$ である。$D^2=0$ なので、\eqref{B:eq:dd0} から $\rho$ は括弧を保ち、したがって \eqref{B:eq:dd1} から Jacobi 恒等式が成り立つ。
+\end{proof}
+
+複素 Lie 亜代数でも、$\C$ 値の関数を使えば定理とその証明はそのまま成り立つ。この対応は Vaintrob による（[Va]）。局所枠では $\dd_A$ は構造関数で
+\begin{equation}\label{B:eq:local}
+\dd_Ax^\mu=\rho_i{}^\mu e^i,\qquad\dd_Ae^k=-\tfrac12\,c^k{}_{ij}\,e^i\wedge e^j
+\end{equation}
+と書け、\eqref{A:eq:str1} と \eqref{A:eq:str2} は $\dd_A^2x^\mu=0$ と $\dd_A^2e^k=0$ である。
+
+\paragraph{Cartan の公式。}$a\in\Gam(A)$ に対し $L_a:=\iota_a\dd_A+\dd_A\iota_a$ とおく。これは次数 $0$ の微分（符号のない積の法則をみたす）で、
+\begin{equation}\label{B:eq:cartan}
+L_af=\rho(a)f,\qquad(L_a\alpha)(b)=\rho(a)\bigl(\alpha(b)\bigr)-\alpha([a,b])\quad(\alpha\in\Om_A^1).
+\end{equation}
+さらに
+\begin{equation}\label{B:eq:cartan2}
+[L_a,\iota_b]=\iota_{[a,b]},\qquad[L_a,L_b]=L_{[a,b]},\qquad[L_a,\dd_A]=0
+\end{equation}
+が成り立つ。第 1 式は両辺とも次数 $-1$ の微分（$\iota$ と同じ符号の積の法則をみたす）なので、1 形式の上で見ればよく、そこでは \eqref{B:eq:cartan} の第 2 式そのものである。第 3 式は $\dd_A^2=0$ から、第 2 式は第 1 式と第 3 式から出る。
+
+\begin{rem}[一般の公式]\label{B:rem:koszul}
+\eqref{B:eq:cartan} から、$\alpha\in\Om_A^k$ について $(L_a\alpha)(b_1,\dots,b_k)=\rho(a)\bigl(\alpha(b_1,\dots,b_k)\bigr)-\sum_i\alpha(b_1,\dots,[a,b_i],\dots,b_k)$ となる。$(\dd_A\alpha)(a_0,\dots,a_k)=(L_{a_0}\alpha-\dd_A\iota_{a_0}\alpha)(a_1,\dots,a_k)$ に使い、$k$ についての帰納法で計算すると、基礎1 と同じ形の公式
+\begin{multline}\label{B:eq:koszul}
+(\dd_A\alpha)(a_0,\dots,a_k)=\sum_i(-1)^i\rho(a_i)\bigl(\alpha(\dots,\hat a_i,\dots)\bigr)\\
++\sum_{i<j}(-1)^{i+j}\alpha([a_i,a_j],\dots,\hat a_i,\dots,\hat a_j,\dots)
+\end{multline}
+を得る。\eqref{B:eq:d2} は $k=2$ の場合である。
+\end{rem}
+
+\begin{prop}\label{B:prop:mor}
+\tP\ $A,B$ を $M$ の上の Lie 亜代数、${\Phi:A\to B}$ を束の写像とする。$\Phi$ が準同型であることと、引き戻し ${\Phi^*:\Om_B^\bullet\to\Om_A^\bullet}$ が $\Phi^*\dd_B=\dd_A\Phi^*$ をみたすことは同値である。とくにアンカーは複体の写像 ${\rhos:\Om^\bullet(M)\to\Om_A^\bullet}$ を与える。
+\end{prop}
+\begin{proof}
+$\Phi^*$ は外積を保つので、$\Phi^*\dd_B-\dd_A\Phi^*$ が $0$ かどうかは関数と 1 形式の上で決まる。関数では $\bigl(\rho_B(\Phi(a))-\rho_A(a)\bigr)f$、これが $0$ のとき 1 形式では $\beta\bigl(\Phi([a,b])-[\Phi(a),\Phi(b)]\bigr)$ になる。
+\end{proof}
+
+\subsection{コホモロジーの例}\label{B:ss:coh}
+\begin{defn}\label{B:def:coh}
+$H^k(A):=\Ker(\dd_A:\Om_A^k\to\Om_A^{k+1})/\dd_A\Om_A^{k-1}$ を Lie 亜代数 $A$ のコホモロジーという。
+\end{defn}
+$H^0(A)$ は、葉の上で局所的に一定な関数の空間である。$H^1(A)$ は、\eqref{B:eq:d1} から $\alpha([a,b])=\rho(a)\alpha(b)-\rho(b)\alpha(a)$ をみたす $\alpha$ を、$\dd_Af$ を除いて考えたものになる。
+
+\begin{ex}[Lie 代数]\label{B:ex:liealg}
+$\g$ の双対基底 $e^k$ では $\dd_\g e^k=-\frac12c^k{}_{ij}e^i\wedge e^j$。$H^1(\g)=(\g/[\g,\g])^*$ である。$\sut$（$[e_1,e_2]=e_3$ とその巡回）では $\dd e^1=-e^2\wedge e^3$ などとなり、$H^\bullet$ の次元は $(1,0,0,1)$ である（$S^3$ の Betti 数と同じ）。
+\end{ex}
+
+\begin{ex}[葉層：有限次元とは限らない]\label{B:ex:kron}
+$T^2=\R^2/\Z^2$ の上の、$X=\pa_x+\theta\pa_y$ が張る部分束 $F$ を考える。$\Om_F^0=\Om_F^1=\Cinf(T^2)$、$\dd_Ff=Xf$ なので、$H^0(F)=\Ker X$、$H^1(F)=\Cinf(T^2)/X\Cinf(T^2)$ である。Fourier 級数 $f=\sum\hat f(m,n)e^{2\pi i(mx+ny)}$ で書くと、$Xf=g$ は $2\pi i(m+n\theta)\hat f(m,n)=\hat g(m,n)$ になる。
+\begin{itemize}[leftmargin=1.6em]
+\item $\theta=0$ なら $H^0\cong H^1\cong\Cinf(S^1)$ で、どちらも無限次元である。
+\item $\theta$ が無理数で、ある $C,N>0$ について $|m+n\theta|\ge C(|m|+|n|)^{-N}$（$(m,n)\ne(0,0)$）をみたすなら、$\hat g(0,0)=0$ のとき $\hat f$ も急減少なので解があり、$H^0=H^1=\R$ となる。
+\item 条件をみたさない無理数（Liouville 数）では $H^1$ は無限次元で、$X\Cinf(T^2)$ は閉じていない\tC。
+\end{itemize}
+$M$ がコンパクトでも、$H^\bullet(A)$ は有限次元とは限らない。
+\end{ex}
+
+次の例は §\ref{F:sec7} で使う。閉じた滑らかな超曲面 $Z\subset M$ について、$b$ 接束 $A=\bT M$（例~\ref{A:ex:b}）を考える。$\Om_A^k$ の元は、$Z=\{x=0\}$ の近くで
+\begin{equation}\label{B:eq:bform}
+\alpha=\frac{\dd x}x\wedge\beta+\gamma\qquad(\beta,\gamma\text{ は }\dd x\text{ を含まない滑らかな形式})
+\end{equation}
+と書ける。$\Res\alpha:=\beta|_Z\in\Om^{k-1}(Z)$ を\textbf{留数}という。定義関数を $x'=ux$（$u\ne0$）に替えると $\frac{\dd x'}{x'}=\frac{\dd x}x+\frac{\dd u}u$ で、第 2 項は滑らかなので、留数は座標によらない。
+
+\begin{thm}[Mazzeo--Melrose]\label{B:thm:MM}
+\tP\ $H^k(\bT M)\cong H^k_{\mathrm{dR}}(M)\oplus H^{k-1}_{\mathrm{dR}}(Z)$。
+\end{thm}
+\begin{proof}
+$\Res\alpha=0$ なら $\beta=x\beta'$（$\beta'$ は滑らか）で、$\alpha$ は滑らかな形式である。よって
+\begin{equation}\label{B:eq:res}
+0\longrightarrow\Om^k(M)\longrightarrow\Om_{\bT M}^k\xrightarrow{\ \Res\ }\Om^{k-1}(Z)
+\end{equation}
+は完全である。$\dd\alpha=-\frac{\dd x}x\wedge\dd\beta+\dd\gamma$ から $\Res\dd\alpha=-\dd\Res\alpha$ となる（$\dd\beta$ と $\dd\gamma$ に現れる $\dd x$ の項は、$\frac{\dd x}x\wedge\dd x=0$ と、滑らかな形式の留数が $0$ であることから効かない）。
+
+複体の写像としての右逆を作る。$Z$ の管状近傍 ${p:N\to Z}$ を法束の近傍と同一視し、法束の計量による長さを $r$ とする。$\chi$ を、$r=0$ の近くで $1$、$N$ の中に台をもつ $r$ の滑らかな関数とし、$\lambda:=\chi\log r$ とおく。長さ 1 の局所枠による法座標 $x$ では $r=|x|$ なので、$Z$ の近くで $\dd\lambda=\frac{\dd x}x$。この式は $x$ の符号のとり方によらず、$\dd\lambda$ は $M$ の上の $\bT M$ の閉じた 1 形式になる。そこで $\beta\in\Om^{k-1}(Z)$ に
+\[
+s(\beta):=\dd\lambda\wedge p^*\beta
+\]
+を対応させる（$N$ の外では $0$）。$\Res s(\beta)=\beta$、$\dd s(\beta)=-\dd\lambda\wedge p^*\dd\beta=-s(\dd\beta)$ である。したがって \eqref{B:eq:res} の右端は全射で、複体として $\Om_{\bT M}^\bullet=\Om^\bullet(M)\oplus s\bigl(\Om^{\bullet-1}(Z)\bigr)$ と直和に分かれる。$\Om^{\bullet-1}(Z)$ の微分の符号 $-1$ はコホモロジーを変えない。
+\end{proof}
+
+$M=\R$、$Z=\{0\}$ では $H^0=\R$、$H^1=\R[\frac{\dd x}x]$ である。補集合 $M\setminus Z$ は 2 つの半直線で、$H^0(M\setminus Z)=\R^2$、$H^1=0$ なので、$H^\bullet(\bT M)$ と $H^\bullet(M\setminus Z)$ は違う。複素の場合は、$\C\setminus\{0\}$ が $S^1$ とホモトピー同値で $\frac{\dd z}z$ がその $H^1$ を張るので、両者は一致する（定理~\ref{F:thm:logdR}）。
+
+\subsection{複素 Lie 亜代数の楕円性}\label{B:ss:ell}
+\begin{prop}\label{B:prop:ell}
+\tP\ $L$ を $M$ の上の複素 Lie 亜代数で、すべての点で
+\begin{equation}\label{B:eq:ell}
+\rho(L)+\overline{\rho(L)}=T_\C M
+\end{equation}
+をみたすものとする。このとき $(\Om_L^\bullet,\dd_L)$ は楕円複体である。$M$ が向きづけられた閉多様体なら、$H^k(L)$ はすべて有限次元である。
+\end{prop}
+\begin{proof}
+$\dd_L(f\alpha)=\dd_Lf\wedge\alpha+f\dd_L\alpha$ で、$\dd_Lf=\rhos(\dd f)$。よって $\dd_L$ は階数 $1$ の微分作用素で、実の余接ベクトル $\xi$ での主シンボルは、定数倍を除いて $\rhos\xi\in L^*$ による外積である。$\rhos\xi\ne0$ なら外積の列は完全である（基礎4 補題 3.18）。$\rhos\xi=0$ とすると、$\xi$ は $\rho(L)$ の上で $0$ で、$\xi$ が実なので $\overline{\rho(L)}$ の上でも $0$。\eqref{B:eq:ell} から $\xi=0$ である。有限次元性は基礎4 定理 6.2 による。
+\end{proof}
+
+$T_\C M$ と $T^{0,1}X$ は \eqref{B:eq:ell} をみたす。実の Lie 亜代数の複素化では、\eqref{B:eq:ell} は $\rho$ が全射であることを意味する。例~\ref{B:ex:kron} や定理~\ref{B:thm:MM} の複体は楕円的でない。第2巻の一般化複素構造の $+i$ 固有束 $L$ は \eqref{B:eq:ell} をみたし、そのコホモロジーが一般化 Dolbeault コホモロジーである。
+
+\subsection{表現：平坦な \texorpdfstring{$A$}{A} 接続}\label{B:ss:rep}
+\begin{defn}[$A$ 接続、表現]\label{B:def:rep}
+$E\to M$ をベクトル束とする。$E$ の $A$ \textbf{接続}とは、双線形写像 $\nabla:\Gam(A)\times\Gam(E)\to\Gam(E)$、$(a,s)\mapsto\nabla_as$ で、
+\[
+\nabla_{fa}s=f\nabla_as,\qquad\nabla_a(fs)=f\nabla_as+(\rho(a)f)s
+\]
+をみたすものである。曲率を $R(a,b)s:=\nabla_a\nabla_bs-\nabla_b\nabla_as-\nabla_{[a,b]}s$ とおく。$R=0$ のとき $\nabla$ は\textbf{平坦}であるといい、組 $(E,\nabla)$ を $A$ の\textbf{表現}という。
+\end{defn}
+$R$ がすべての引数について $\Cinf$ 線形であることは、基礎1 定理 8.13 と同じ計算と命題~\ref{A:prop:anchor} から分かる。$E$ の接続 $\nabla^E$ があれば $\nabla_a:=\nabla^E_{\rho(a)}$ は $A$ 接続になる。$\Om_A^k(E):=\Gam(\Lambda^kA^*\otimes E)$ の上に、$\dd_\nabla(\alpha\otimes s)=\dd_A\alpha\otimes s+(-1)^k\alpha\wedge\nabla s$ で次数 $1$ の作用素を定めると、$\dd_\nabla^2=R\wedge$ となる。したがって $\nabla$ が平坦なら $(\Om_A^\bullet(E),\dd_\nabla)$ は複体で、そのコホモロジーを $H^\bullet(A;E)$ と書く。平坦な $A$ 接続は、準同型 $A\to\At(E)$、$a\mapsto\nabla_a$ と同じものである。
+
+\begin{prop}[直線束の表現]\label{B:prop:line}
+\tP\ $E$ を枠 $e$ をもつ自明な直線束とする。$\nabla_ae=\theta(a)e$ とおくと、$\theta\in\Om_A^1$ で、$\nabla$ が平坦であることと $\dd_A\theta=0$ は同値である。枠を $e'=ge$（$g$ は $0$ にならない関数）に替えると $\theta'=\theta+g^{-1}\dd_Ag$ となる。
+\end{prop}
+\begin{proof}
+$R(a,b)e=\bigl(\rho(a)\theta(b)-\rho(b)\theta(a)-\theta([a,b])\bigr)e=(\dd_A\theta)(a,b)e$。また $\nabla_a(ge)=(\rho(a)g+g\theta(a))e$。
+\end{proof}
+
+\begin{ex}\label{B:ex:rep}
+(1) $TM$ の表現は平坦束、$\g$ の表現は普通の意味の表現である。(2) $T^{0,1}X$ の表現は、$\dbar$ 作用素で $\dbar_E^2=0$ をみたすもの、すなわち正則ベクトル束である（基礎2 定理 5.15）。(3) $\C$ の上の対数ベクトル場の Lie 亜代数（枠 $z\pa_z$）では、$\nabla_{z\pa_z}e=re$（$r\in\C$）は平坦で、$z\ne0$ では普通の接続 $\nabla=\dd+r\frac{\dd z}z$ になる。$r$ を留数という。(4) 正則 Poisson 構造の $(T^*)_\sigma$ の表現が、統合論文の Poisson 加群である。$\nabla_\beta e=\beta(V)e$ と書くと $\theta=V\in\Gam(T)=\Om_A^1$ で、平坦性は $[\sigma,V]=0$ になる（定理~\ref{C:thm:cot} から分かる）。これは統合論文 補題 10 の内容である。(3) と (4) の関係と、留数の性質は第3巻で扱う。
+\end{ex}
+
+\begin{ex}[共鳴]\label{B:ex:reson}
+$\R$ の上の $A=\bT\R$（$Z=\{0\}$、枠 $e_1=x\pa_x$）で、直線束の表現 $\nabla_{e_1}e=\lambda e$（$\lambda\in\R$）を考える。複体は $\Cinf(\R)\to\Cinf(\R)$、$f\mapsto xf'+\lambda f$ である。$x^n$ は $(n+\lambda)x^n$ に写るので、$\lambda\notin\{0,-1,-2,\dots\}$ のときと $\lambda=-n$ のときで様子が変わる。前者では $H^0=H^1=0$、後者では $H^0$、$H^1$ とも 1 次元である（問~\ref{pr:B_reson}）。留数が整数かどうかでコホモロジーが変わる現象の、最も簡単な例である。
+\end{ex}
+
+\subsection{modular 類}\label{B:ss:mod}
+$r=\rk A$、$n=\dim M$ とし、実直線束 $Q_A:=\Lambda^rA\otimes\Lambda^nT^*M$ を考える。$a\in\Gam(A)$ の作用を、括弧 $[a,\cdot]$ を積の法則で $\Lambda^rA$ に延ばしたものを使って
+\begin{equation}\label{B:eq:QA}
+\nabla_a(W\otimes\mu):=[a,W]\otimes\mu+W\otimes\Lie_{\rho(a)}\mu
+\end{equation}
+とおく。
+
+\begin{prop}[Evens--Lu--Weinstein]\label{B:prop:QA}
+\tP\ \eqref{B:eq:QA} は $Q_A$ の平坦な $A$ 接続である。
+\end{prop}
+\begin{proof}
+$s$ についての積の法則は明らかである。$a$ についての $\Cinf$ 線形性を見る。$W=e_1\wedge\dots\wedge e_r$ とすると $[fa,e_i]=f[a,e_i]-(\rho(e_i)f)a$ なので、$a=a^ie_i$ とおけば
+\[
+[fa,W]=f[a,W]-\sum_i(\rho(e_i)f)a^i\,W=f[a,W]-(\rho(a)f)W .
+\]
+一方 $\Lie_{f\rho(a)}\mu=\dd(f\iota_{\rho(a)}\mu)=f\Lie_{\rho(a)}\mu+(\rho(a)f)\mu$（$\dd f\wedge\iota_Y\mu=(Yf)\mu$ を使った）。和をとると余分な項は消える。$[a,\cdot]$ と $\Lie_{\rho(a)}$ はどちらも交換子を保つので平坦である。
+\end{proof}
+
+$Q_A$ が自明なら、枠 $s$ を選んで $\nabla_as=\theta_s(a)s$ とおく。命題~\ref{B:prop:line} により $\theta_s$ は $\dd_A$ 閉で、枠を $gs$ に替えると $\theta_{gs}=\theta_s+\dd_A\log|g|$ である。よって類 $\modc(A):=[\theta_s]\in H^1(A)$ は枠によらない。これを $A$ の \textbf{modular 類}という。$Q_A$ が自明でないときは、自明な直線束 $Q_A\otimes Q_A$ の類の半分とする。$\modc(A)=0$ は、$Q_A\otimes Q_A$ が $A$ の作用で不変な正の枠をもつことと同値である。
+
+\begin{ex}\label{B:ex:mod}
+(1) $A=\g$ では、$\modc(\g)$ は指標 $a\mapsto\tr(\ad_a)$ である。(2) $A=TM$ では、$W$ を $\mu$ の双対にとると $W\otimes\mu$ は座標のとり方によらない枠で、座標 $x^i$ で $\pa_1\wedge\dots\wedge\pa_n\otimes\dd x^1\wedge\dots\wedge\dd x^n$ と書ける。$a=\pa_j$ の作用で不変なので $\modc(TM)=0$。(3) $\bT M$ では、同じ $W\otimes\mu$ を $W_b\otimes\mu$、$W_b=x\pa_x\wedge\pa_{y^1}\wedge\cdots$ と比べると $W_b\otimes\mu=x\,(W\otimes\mu)$ なので、$\theta=\dd_A\log|x|=\frac{\dd x}x$（$\bT M$ の 1 形式として）となる。$\Res\theta=1$ なので、$Z\ne\emptyset$ なら定理~\ref{B:thm:MM} により $\modc(\bT M)\ne0$ である。
+\end{ex}
+
+\begin{rem}[双対性]\label{B:rem:dual}
+$E$ が $A$ の表現のとき、$M$ がコンパクトで向きづけられていれば、外積と積分から対
+\[
+H^k(A;E)\times H^{r-k}(A;E^*\otimes Q_A)\longrightarrow\R
+\]
+が定まる\tC（[ELW]）。複体が楕円的なら、これは完全対である。統合論文の双対性（定理 18）に現れる $K_X^2$ は、$A=(T^*)_\sigma$ の正則版の $Q_A$ である（注意~\ref{C:rem:K2}）。証明は第3巻で扱う。
+\end{rem}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\dd_A$ は関数と 1 形式での値で決まる。$\dd_A^2=0$ は「$\rho$ が括弧を保つ」と「Jacobi 恒等式」を合わせたものである。
+\item 構造を与えるのに、括弧の代わりに $D^2=0$ をみたす微分を書けばよい。§\ref{C:sec4} の余接束と §\ref{E:sec6} の $T^{0,1}\oplus A$ は、この方法で作る。
+\item 一般の $H^\bullet(A)$ は無限次元になりうる。$\rho(L)+\overline{\rho(L)}=T_\C M$ なら楕円的である。
+\item 直線束の表現は、局所的には閉じた 1 形式 $\theta\in\Om_A^1$ で、枠の取り替えで $\dd_A\log g$ だけ変わる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec3} の問題}
+\begin{probl}{★基本}{B_aff}
+(a) 2 次元の Lie 代数 $\aff$（$[e_1,e_2]=e_2$）のコホモロジー $H^k$ と、指標 $\tr\ad$ を求めよ。(b) $\aff$ の 1 次元の表現 $\nabla_{e_1}e=\lambda e$、$\nabla_{e_2}e=0$ について $H^k(\aff;E)$ を求め、$\lambda$ によってどう変わるかを述べよ。
+\end{probl}
+\begin{probl}{★標準}{B_rank1}
+$\R$ の上の階数 $1$ の Lie 亜代数 $A=\R e$、$\rho(e)=X$ を考える。(a) $X=x\pa_x$、(b) $X=x^2\pa_x$ のそれぞれについて $H^0(A)$ と $H^1(A)$ を求めよ。(c) $\modc(A)$ を求め、(a) と (b) で $0$ かどうかを判定せよ。\hint{$g/x$、$g/x^2$ が原点で滑らかになる条件を見る}
+\end{probl}
+\begin{probl}{発展}{B_reson}
+例~\ref{B:ex:reson} の $T_\lambda f:=xf'+\lambda f$ について、(a) $\Ker T_\lambda$ を求めよ。(b) すべての Taylor 係数が $0$ である $g\in\Cinf(\R)$ に対し、$T_\lambda f=g$ をみたす $f\in\Cinf(\R)$ があることを示せ。(c) $H^1$ を求めよ。\hint{(b) $f=x^{-\lambda}\int_0^xs^{\lambda-1}g(s)\,\dd s$。(c) 与えられた Taylor 係数をもつ滑らかな関数があること（Borel の補題）を使う}
+\end{probl}
+\begin{probl}{標準}{B_ell}
+(a) $T^2$ の上の複素ベクトル場 $L=\pa_x+\tau\pa_y$（$\tau\in\C$）が張る複素 Lie 亜代数が \eqref{B:eq:ell} をみたすのは $\Im\tau\ne0$ のときに限ることを示せ。(b) $\Im\tau\ne0$ のとき、Fourier 級数で $H^0$ と $H^1$ を求め、有限次元であることを確かめよ。
+\end{probl}
