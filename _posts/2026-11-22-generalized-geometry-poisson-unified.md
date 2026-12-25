@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "一般化複素幾何の「三種の神器」へのアプローチ：正則 Poisson 構造の例から（統合論文）"
-short_title: "統合論文：全体を主題別に書き直した1本（49ページ）"
+short_title: "統合論文：全体を主題別に書き直した1本（50ページ）"
 series: "一般化複素幾何の三種の神器（正則 Poisson 構造の例から）"
 series_order: 0
 series_label: "統合論文"
@@ -22,7 +22,7 @@ updated: 2026-12-26
 
 ## この論文について
 
-先に公開した[総合版]({{ '/2026/11/22/generalized-geometry-poisson-main/' | relative_url }})（80ページ）は Part I–V を1冊にまとめた合本でした。本稿はそれを主題別に1本の論文として書き直したものです（日本語49ページ、英語52ページ）。証明を載せた主張は本文で証明し、省いたものは根拠のスクリプト名を明記して【計算で確認】にとどめています。状態タグは、本文の証明の範囲を超えて格上げしていません。
+先に公開した[総合版]({{ '/2026/11/22/generalized-geometry-poisson-main/' | relative_url }})（80ページ）は Part I–V を1冊にまとめた合本でした。本稿はそれを主題別に1本の論文として書き直したものです（日本語50ページ、英語52ページ）。証明を載せた主張は本文で証明し、省いたものは根拠のスクリプト名を明記して【計算で確認】にとどめています。状態タグは、本文の証明の範囲を超えて格上げしていません。
 
 ## 主な結果
 
@@ -48,4 +48,4 @@ updated: 2026-12-26
 
 - 2026-11-22：v1 公開（日本語版・英語版）。
 - 2026-11-22：予想 91 の「$$\mathbb P^2$$、$$m\ge3$$ は未計算」は、[Part VI]({{ '/2026/11/22/generalized-geometry-poisson-part6/' | relative_url }})で $$m=3$$ を計算した結果（非トーリックで拡張は数値的に見つからない）に更新される。PDF は未改訂。
-- 2026-12-26：v1.1（日本語版・英語版）。(1) 日本語版で Lie algebroid を「Lie 亜群」と訳していたのを「Lie 亜代数」に直した（英語版は、Hu の仕事に触れた2か所の Lie groupoid を Lie algebroid に直した）。(2) 定理 9(e) の同型に抜けていた符号を補い、次数 $$b$$ で $$(-1)^b\wedge^b\sigma^\sharp$$ とした。証明と、この同型を使う2か所（定理 40 の証明、§7 の冒頭）も合わせた。ほかの主張、定理の番号、数値は変わらない。旧版：[v1 日本語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-ja.pdf' | relative_url }})、[v1 英語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-en.pdf' | relative_url }})。
+- 2026-12-26：v1.1（日本語版・英語版）。(1) 日本語版で Lie algebroid を「Lie 亜群」と訳していたのを「Lie 亜代数」に直した（英語版は、Hu の仕事に触れた2か所の Lie groupoid を Lie algebroid に直した）。(2) 定理 9(e) の同型に抜けていた符号を補い、次数 $$b$$ で $$(-1)^b\wedge^b\sigma^\sharp$$ とした。証明と、この同型を使う2か所（定理 40 の証明、§7 の冒頭）も合わせた。(3) 同じ規約に合わせて、命題 55（$$H_i=-\sigma^\sharp(\mathrm{dlog}\,z_i)$$、$$V=-\sigma^\sharp(\sum r_i\,\mathrm{dlog}\,z_i)+\cdots$$）、命題 58(b)（$$\nu=(1-r)\partial_{w_1}$$）、定理 18 の証明の主シンボル、§10.4 の $$\nabla z^k=(k+r)z^k\,dz/z$$ の符号を直した。命題 55 は【要確認】のまま。(4) 日本語版の §10.4 の「b-対称多様体」を「b-シンプレクティック多様体」に直した。ほかの主張、定理の番号、数値は変わらない。旧版：[v1 日本語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-ja.pdf' | relative_url }})、[v1 英語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-en.pdf' | relative_url }})。

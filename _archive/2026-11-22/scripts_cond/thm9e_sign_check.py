@@ -60,7 +60,7 @@ for h in [z[0]*z[1]*(1+z[0]+3*z[1]), z[0]*(2+z[1]**2+z[0])]:
     print('n=2',h,run(2,S,z,th,F))
 # n=4: omega=const log form + d(beta) closed, sigma=omega^{-1} (nonconstant in log frame)
 z=sp.symbols('z1:5')
-W=sp.zeros(4,4); c={(0,1):1,(0,2):2,(0,3):-1,(1,2):3,(1,3):1,(2,3):5}
+W=sp.zeros(4,4); c={(0,1):1,(0,2):2,(0,3):-1,(1,2):3,(1,3):2,(2,3):5}
 beta=[z[1]*z[2],0,z[3]*z[0],z[1]]
 for (i,j),v in c.items():
     W[i,j]=sp.Integer(v)/(z[i]*z[j])+sp.diff(beta[j],z[i])-sp.diff(beta[i],z[j]); W[j,i]=-W[i,j]
