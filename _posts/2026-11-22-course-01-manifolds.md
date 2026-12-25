@@ -7,10 +7,10 @@ series_order: 1
 series_label: "基礎 1"
 status: textbook
 tags: [教材, 微分幾何]
-abstract: "多様体、ベクトル場と Frobenius、微分形式と Stokes の定理、de Rham コホモロジー、Riemann 計量と Hodge 理論、ベクトル束、接続と曲率、主束とゲージ変換、Chern–Weil の入口までを、問題88問と全問の解答つきでゆっくり詳しくまとめた第1巻（v3）。"
-pdf: /assets/pdf/course-01-v3-ja.pdf
-pdf_version: "v3"
-updated: 2026-12-12
+abstract: "多様体、ベクトル場と Frobenius、微分形式と Stokes の定理、de Rham コホモロジー、Riemann 計量と Hodge 理論、ベクトル束、接続と曲率、主束とゲージ変換、Chern–Weil の入口までを、問題88問と全問の解答つきでゆっくり詳しくまとめた第1巻（v3.1）。"
+pdf: /assets/pdf/course-01-v3-1-ja.pdf
+pdf_version: "v3.1"
+updated: 2026-12-25
 ---
 
 企画：森　／　執筆：Claude
@@ -46,6 +46,8 @@ updated: 2026-12-12
 - 【要確認】のもの：一部の参考文献の章・節番号（Kobayashi–Nomizu、Milnor–Stasheff、Husemoller、Hirzebruch、Petersen、Lee『Riemannian Manifolds』など）。統合論文 定理9(c) の符号と本巻の規約との照合は第13巻で行います。
 
 ## 改訂履歴
+
+- 2026-12-25：v3.1。教材の計画の組み直し（gerbe を一般化幾何から独立したシリーズにした）に合わせて、gerbe と twisted K 理論の巻への案内を新しいシリーズ名と巻番号に直しました。巻末の「後の巻への橋渡し」の表は、一部の行が次のページへ移りました。数学の内容、定理などの番号、ページ数は変わっていません。v3 の PDF は[こちら]({{ '/assets/pdf/course-01-v3-ja.pdf' | relative_url }})。
 
 - 2026-12-12：v3（証明の補筆、163ページ）。これまで引用や骨格だけだった証明を補いました。付録 A を新設して、逆関数定理、常微分方程式の解の存在・一意性と初期値への滑らかな依存、同じ次元の間の写像の Sard の定理、弱い Whitney 埋め込み定理、Künneth の公式を証明し、本文の証明の不足31か所を埋めました。補った部分は、執筆とは別の AI が独立に査読し、表記も点検しました。§10 に命題が加わったため、旧 10.9・10.10 は 10.12・10.13 に、注意 5.9 は命題 5.9 になりました。v2.2 の PDF は[こちら]({{ '/assets/pdf/course-01-v2-2-ja.pdf' | relative_url }})。
 

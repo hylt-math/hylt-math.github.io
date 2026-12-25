@@ -8,8 +8,9 @@ series_label: "指数定理 2"
 status: textbook
 tags: [教材, 指数定理, K理論, 位相幾何]
 abstract: "コンパクト空間上の複素ベクトル束から位相的 $$K$$ 理論を組み立て、Bott 周期性 $$\\widetilde K(X)\\cong\\widetilde K(\\Sigma^2X)$$ を Atiyah–Bott の初等的な方法で完全に証明する。6項完全列、$$K(\\mathbb{CP}^n)$$、射影束の定理、分裂原理、Koszul 類と Thom 同型、コンパクト台の Chern 指標まで。問題17問（★必須7問）と全問の解答つき。"
-pdf: /assets/pdf/shisu-02-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/shisu-02-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-25
 ---
 
 企画：森　／　執筆：Claude
@@ -37,5 +38,7 @@ pdf_version: "v1"
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-25：v1.1。教材の計画の組み直し（gerbe を一般化幾何から独立したシリーズにした）に合わせて、gerbe と twisted K 理論の巻への案内を新しいシリーズ名と巻番号に直しました。数学の内容、定理などの番号、ページ数は変わっていません。v1 の PDF は[こちら]({{ '/assets/pdf/shisu-02-v1-ja.pdf' | relative_url }})。
 
 - 2026-12-12：v1 公開（110ページ、問題17問・★7問）。
