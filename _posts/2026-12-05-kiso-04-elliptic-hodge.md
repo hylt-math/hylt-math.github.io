@@ -8,9 +8,9 @@ series_label: "基礎 4"
 status: textbook
 tags: [教材, 解析, 複素幾何]
 abstract: "Sobolev 空間、微分作用素のシンボルと楕円性、楕円評価と正則性、Fredholm 作用素と指数、楕円複体の Hodge 理論（de Rham・Dolbeault、Poincaré 双対、Serre 双対、$$\\chi(X,E)$$ を指数として読むこと）を、問題26問（★必須11問）と全問の解答つきでまとめた基礎シリーズ第4巻（最終巻）。"
-pdf: /assets/pdf/kiso-04-v2-ja.pdf
-pdf_version: "v2"
-updated: 2026-12-12
+pdf: /assets/pdf/kiso-04-v2-1-ja.pdf
+pdf_version: "v2.1"
+updated: 2026-12-25
 ---
 
 企画：森　／　執筆：Claude
@@ -41,6 +41,8 @@ updated: 2026-12-12
 - 【要確認】：参考文献（Folland、Taylor、Donaldson–Kronheimer など）の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-25：v2.1。指数定理シリーズの巻への案内を、改訂前の計画（全3巻）の番号から今の番号（族の指数定理は第5巻、APS は第6巻、b 計算は第7巻）に直しました。数学の内容、定理などの番号、ページ数は変わっていません。v2 の PDF は[こちら]({{ '/assets/pdf/kiso-04-v2-ja.pdf' | relative_url }})。
 
 - 2026-12-12：v2（証明の補筆、83ページ）。これまで骨格と出典で示していた一般の閉多様体の解析を、付録 A を新設して証明しました。トーラス上の変数係数の楕円評価、閉多様体上の Sobolev 空間の基本性質、楕円評価と楕円正則性、Green 作用素、コンパクト自己随伴作用素のスペクトル定理、楕円作用素の固有値分解と固有値の個数の評価です。閉多様体上の Sobolev 空間の指数 $$s$$ は整数に統一しました。補った部分は、執筆とは別の AI が独立に査読し、表記も点検しました。本文の番号は変わっていません。v1 の PDF は[こちら]({{ '/assets/pdf/kiso-04-v1-ja.pdf' | relative_url }})。
 
