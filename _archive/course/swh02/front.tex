@@ -1,0 +1,142 @@
+%==================================================
+% SW 理論とホモトピー論 第2巻　冒頭：表紙・この巻で分かるようになること・前提・読み方・証明する範囲・目次・規約
+%==================================================
+
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：Seiberg--Witten 理論とホモトピー論}\\[6mm]
+{\Large\sffamily 第 2 巻}\\[8mm]
+{\Huge\sffamily\bfseries 10/8 定理と\\[3mm]Bauer--Furuta 不変量}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 25 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査、計算での検算、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は第1巻とゲージ3。Seiberg--Witten 方程式の解を数えるかわりに、方程式を定める写像を有限次元で近似し、その同変安定ホモトピー類を不変量とする。前半では、線形な Fredholm 作用素とコンパクトな写像の和についての近似定理を証明し、Bauer--Furuta 不変量を定義して、Seiberg--Witten 不変量との関係を調べる。後半では、スピン構造から来る $\mathrm{Pin}(2)$ 対称性と第1巻の写像度の公式から Furuta の 10/8 定理を証明し、連結和の公式を使って、Seiberg--Witten 不変量では見えない現象を調べる。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{有限次元近似（§\ref{A:sec2}）：}$F=L+C$ の形の写像について、零点の有界性だけから安定ホモトピー類 $[F]$ が定まることを証明し、簡単な微分方程式で $[F]$ を計算できる。
+\item \textbf{Bauer--Furuta 不変量（§\ref{B:sec3}）：}ゲージ3 のコンパクト性から不変量を定義し、計量によらないことを証明できる。$b_1$ を仮定しない対角化定理を導ける。
+\item \textbf{Seiberg--Witten 不変量との関係（§\ref{C:sec4}）：}二つの不変量の一致する部分と違う部分を説明し、壁越え公式と整除性を導ける。
+\item \textbf{10/8 定理（§\ref{D:sec5}）：}証明のすべての段階を、有限次元近似から表現環の計算まで再現できる。交叉形式とホモロジー球面に応用できる。
+\item \textbf{連結和（§\ref{E:sec6}）：}$K3\#K3$ の不変量が $\eta^2$ から来ることを説明し、Seiberg--Witten 不変量で区別できない多様体の組を区別できる。
+\item \textbf{その先（§\ref{E:sec7}）：}11/8 予想について、同変写像の存在から分かることと分からないことの境目を説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}第1巻「安定ホモトピー論と同変 $K$ 理論」（とくに §5〜§7）と、ゲージ3「Seiberg--Witten 理論」（§2〜§5）。Fredholm 作用素と Sobolev 空間の基本は基礎4 による。前の巻の番号は「第1巻 定理 5.14」「ゲージ3 定理 4.3」のように引き、全体の一覧は巻末にある。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \emph{10/8 定理へ：}§\ref{A:ss:setting}・§\ref{A:ss:approx}、§\ref{B:ss:mu}、§\ref{D:ss:pin}〜§\ref{D:ss:108}。写像度の公式を認めれば、定理~\ref{D:thm:pin} の証明は 1 ページで読める。
+\item \emph{$K3\#K3$ へ：}上の二つに §\ref{B:ss:BF}、§\ref{C:ss:pi}、§\ref{C:ss:forget}、§\ref{E:ss:sum}〜§\ref{E:ss:appl} を加える。
+\item \emph{初読で飛ばしてよい：}§\ref{A:ss:family} の証明、§\ref{B:ss:pic}、§\ref{C:ss:div}、§\ref{D:ss:K3map} の後半。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:A_schauder}・\ref{pr:A_ode}（§\ref{A:sec2}）、問~\ref{pr:B_table}（§\ref{B:sec3}）、問~\ref{pr:C_div}・\ref{pr:C_d1}（§\ref{C:sec4}）、問~\ref{pr:D_alpha}・\ref{pr:D_inforder}（§\ref{D:sec5}）、問~\ref{pr:E_blow}（§\ref{E:sec6}）である。
+
+\textbf{4 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果で、出典を付けた。本文では証明しない（要点を述べることはある）。
+\item \tP は本文中に証明がある。証明の中で文献の定理を使うときは、その名前を添えた。
+\item \tK は未解決の予想。
+\item \tQ は出典の章番号や細部が記憶に基づき、確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。先頭に★の付いたものが必須問題。問題は全 \kisoprobtotal{} 問で §\ref{A:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\begin{keybox}{この巻で証明する範囲}
+\small
+10/8 定理は、第1巻とゲージ3 の結果から、有限次元近似を含めて完全に証明する。連結和の公式は、証明の要点だけを述べて引用し、そこから先の議論は証明する。\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+有限次元近似、族の場合、零点の空間との関係 & 完全に証明 & §\ref{A:sec2} \\
+Seiberg--Witten 写像の零点の有界性 & ゲージ3 定理 4.3 から証明 & §\ref{B:sec3} \\
+$\BF(X,\fs)$ の定義と不変性、解の存在 & 完全に証明 & §\ref{B:sec3} \\
+対角化定理（$b_1$ は任意） & 証明（Elkies の定理は引用） & §\ref{B:sec3} \\
+$b_1>0$ の族の不変量 & 証明（Kuiper の定理は引用） & §\ref{B:sec3} \\
+$\SW$ との一致、壁越え公式、整除性、忘却写像 & 完全に証明 & §\ref{C:sec4} \\
+Furuta の 10/8 定理 & 完全に証明 & §\ref{D:sec5} \\
+交叉形式、$\Sigma(2,3,11)$ への応用 & 証明（形式の分類、Freedman の定理、Milnor ファイバーの形式は引用） & §\ref{D:sec5} \\
+$b_+=3$、$\sigma=-16$ での偶奇の定理 & 完全に証明 & §\ref{D:sec5} \\
+連結和の公式（Bauer） & 引用（証明の要点） & §\ref{E:sec6} \\
+blow-up 公式、消滅、$K3\#K3$、$E(4)\#K3$ & 連結和の公式を認めて証明 & §\ref{E:sec6} \\
+11/8 予想の現状、$b(k)$ の値 & 主張だけ & §\ref{E:sec7} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+
+\smallskip
+\emph{読めるようになる論文。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item Furuta, Monopole equation and the $\frac{11}8$-conjecture（2001）：§\ref{D:sec5} のもとになった論文。
+\item Bauer--Furuta, A stable cohomotopy refinement of Seiberg--Witten invariants: I と、Bauer の同 II（2004）：§\ref{A:sec2}〜§\ref{C:sec4} と §\ref{E:sec6}。
+\item Bryan, Seiberg--Witten theory and $\Z/2^p$ actions on spin 4-manifolds（1998）：写像度の公式を使った証明の整理と、群の作用がある場合。
+\end{itemize}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：第1巻から持ってくるもの、筋道、経緯と主定理 \\
+§\ref{A:sec2} & 有限次元近似：安定ホモトピー類 $[F]$ の構成、族の場合、零点の空間 \\
+§\ref{B:sec3} & Seiberg--Witten 写像と Bauer--Furuta 不変量：定義と不変性、対角化定理、$b_1>0$ の場合 \\
+§\ref{C:sec4} & Seiberg--Witten 不変量との比較：一致、壁越え公式、整除性、作用を忘れた写像 \\
+§\ref{D:sec5} & 10/8 定理：$\Pin$ 対称性、写像度の計算、交叉形式、$\Sigma(2,3,11)$、偶奇の定理 \\
+§\ref{E:sec6} & 連結和：Bauer の公式、消滅と blow-up、$K3\#K3$、同相だが微分同相でない組 \\
+§\ref{E:sec7} & その先：11/8 予想、変化形、第3巻へ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+ホモトピー論の規約（$S^V$ の基点は $\infty$、$\st XY^G$、$\lambda_V$、$\aK_f$ など）は第1巻、Seiberg--Witten 方程式の規約（Clifford 積、$\sigma(\varphi)$、$c_1(\fs)$、ホモロジーの向きなど）はゲージ3 を継承する。この巻で加わる規約を表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+写像 & $F=L+C:\cU\to\cW$。$L$ は線形 Fredholm、$C$ はコンパクトな写像。 & 直線束 $L_\fs=\det S^+$ と区別する。 \\
+近似 & $W'\subset\cW$ は有限次元で $\Coker L\subset W'$、$V'=L^{-1}(W')$、$f_{W'}=\pr_{W'}F|_{V'}$。$\Coker L:=(\Ran L)^\perp$。 & 行き先の $W'$ を先に選ぶ。 \\
+類 & $[F]\in\st{S^{\Ker L}}{S^{\Coker L}}^G$。 & 零点の全体が有界なとき。 \\
+$\mu$ & $\mu(a,\varphi)=(\dd^*a,\dd^+a+F^+_{A_0}-\sigma(\varphi)-i\eta,D^+_{A_0}\varphi+\frac12c(a)\varphi)$、$a\perp i\cH^1$。 & 方程式の係数はゲージ3 と同じ。 \\
+$S^1$ の作用 & $z\cdot(a,\varphi)=(a,z\varphi)$。 & ゲージ3 の右作用 $(a,z^{-1}\varphi)$ の逆。類 $h$ は同じ。 \\
+指数と次元 & $N=m-l=\ind_\C D^+=\frac18(c_1(\fs)^2-\sigma)$、$b=b_+$、$d(\fs)=2N-1-b$（$b_1=0$）。 & Sobolev の指数は $\nu$ と書く。 \\
+$\BF(X,\fs)$ & $\st{S^{\C^m}}{S^{\C^l\oplus\R^{b_+}}}^{S^1}$ の元。 & $\cH^+$ の向きを決める。 \\
+$\hur$ & $H^{2l+b-1}(\CP^{m-1};\Z)$ への準同型。$x=c_1(H)$。 & 符号は全体で一つを除いて考える。 \\
+$\Pin$ の作用 & $j\cdot(a,\varphi)=(-a,J\varphi)$。$k=-\sigma/16$。 & $V'=\HH^{k+x}\oplus\Rt^y$、$W'=\HH^x\oplus\Rt^{y+b_+}$。 \\
+\bottomrule
+\end{tabular}
+\caption{この巻で加わる規約。}
+\label{A:tab:conv}
+\end{table}
+\bigskip\Needspace*{16\baselineskip}
