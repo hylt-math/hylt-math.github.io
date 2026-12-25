@@ -1,0 +1,215 @@
+%==================================================
+% SW 理論とホモトピー論 第3巻　§5
+%==================================================
+
+%==================================================
+\Needspace*{16\baselineskip}
+\section{$\Pin$ 同変コホモロジーと $\alpha,\beta,\gamma$}\label{D:sec5}
+%==================================================
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $H^*(B\Pin;\bbF)=\bbF[q,v]/(q^3)$。次数 $0,1,2\pmod4$ の三つの塔がある。
+\item $\swf(Y)$ の固定点への制限の像の、三つの塔の底の位置が、整数 $\alpha(Y)\ge\beta(Y)\ge\gamma(Y)$ を与える。どれも $\bmod2$ で Rokhlin 不変量に等しい。
+\item $\alpha,\beta,\gamma$ はホモロジー同境で変わらず、$\alpha(-Y)=-\gamma(Y)$、$\beta(-Y)=-\beta(Y)$。
+\item したがって、Rokhlin 不変量が $1$ で $\HC$ での位数が $2$ のホモロジー球面はない。
+\end{enumerate}
+\end{goalbox}
+
+この節では $G=\Pin$ とし、$Y$ は整係数ホモロジー球面とする（有理ホモロジー球面とスピン構造の組でも、値が有理数になるだけで同じことができる）。係数はつねに $\bbF$ である。
+
+\Needspace*{8\baselineskip}
+\subsection{$B\Pin$ のコホモロジー}\label{D:ss:BPin}
+\begin{prop}\label{D:prop:BPin}\tP\
+$q:=w_1(\ell)\in H^1(BG)$ を、表現 $\Rt$ から作った実直線束 $\ell=EG\times_G\Rt$ の Stiefel--Whitney 類、$v\in H^4(BG)$ を、$\HH$ から作った 4 次元の束の Euler 類（$\bmod2$）とする。
+\[
+\TG=H^*(BG;\bbF)=\bbF[q,v]/(q^3),\qquad\deg q=1,\ \deg v=4.
+\]
+$k\ge1$ について $H^*(S(\HH^k)/G;\bbF)=\bbF[q,v]/(q^3,v^k)$。$S^1\subset G$ への制限は $q\mapsto0$、$v\mapsto U^2$ である。
+\end{prop}
+\begin{proof}
+$G\subset\Sp(1)$ が $S(\HH^k)$ に自由に作用するので、$S(\HH^k)/G\to S(\HH^k)/\Sp(1)=\HH P^{k-1}$ はファイバーが $\Sp(1)/G=\RP^2$ のファイバー束である（第1巻 例 5.20）。$\ell$ を $\RP^2$ に制限すると自明でない直線束なので、$1,q,q^2$ は $H^*(\RP^2)$ の基底に制限される。Leray--Hirsch の定理により、$H^*(S(\HH^k)/G)$ は $H^*(\HH P^{k-1})=\bbF[v]/(v^k)$ の上の、$1,q,q^2$ を基底とする自由加群である。$H^3$ は $v^iq^j$（$4i+j=3$、$j\le2$）で張られるので $0$、よって $q^3=0$。$k\to\infty$ として $BG$ の場合を得る。$\Rt$ は $S^1$ に制限すると自明で、$\HH$ は $\C\oplus\overline\C$ になるので、最後の主張が出る。
+\end{proof}
+$\TG^r$ は、$r\ge0$、$r\equiv0,1,2\pmod4$ のとき $\bbF$、ほかは $0$ である。§\ref{C:ss:borel} で使った性質（$\TG^r$ の次元は $1$ 以下、$v$ は零因子でない）はこれで確かめられた。$\TT=\bbF[q,v,v^{-1}]/(q^3)$ である。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.75cm,font=\footnotesize,>={Stealth[length=1.6mm]}]
+\foreach \r in {-1,...,10} \node[gray] at (\r,-1.0) {$\r$};
+\node[gray,anchor=east] at (-1.6,-1.0) {次数};
+\foreach \i/\n in {0/1,4/v,8/v^2}{\fill (\i,0) circle (1.7pt); \node[below=1pt] at (\i,0) {$\n$};}
+\foreach \i/\n in {1/q,5/qv,9/qv^2}{\fill[blue!70!black] (\i,1) circle (1.7pt); \node[blue!70!black,left=1pt] at (\i,1.12) {$\n$};}
+\foreach \i/\n in {2/q^2,6/q^2v,10/q^2v^2}{\fill[red!70!black] (\i,2) circle (1.7pt); \node[red!70!black,above=1pt] at (\i,2) {$\n$};}
+\foreach \i in {0,4,8}{\draw[->,gray] (\i+0.08,0.08)--(\i+0.92,0.92);\draw[->,gray] (\i+1.08,1.08)--(\i+1.92,1.92);}
+\foreach \i in {0,4}{\draw[->,thick] (\i+0.12,0)--(\i+3.88,0);\draw[->,thick,blue!70!black] (\i+1.12,1)--(\i+4.35,1);\draw[->,thick,red!70!black] (\i+2.12,2)--(\i+5.88,2);}
+\end{tikzpicture}
+\caption{$H^*(B\Pin;\bbF)$。横の矢印は $v$ 倍、斜めの矢印は $q$ 倍。三つの塔が $\alpha$（黒）、$\beta$（青）、$\gamma$（赤）に対応する。}
+\label{D:fig:tower}
+\end{figure}
+
+\Needspace*{8\baselineskip}
+\subsection{定義と基本性質}\label{D:ss:def}
+\begin{defn}[$\alpha,\beta,\gamma$]\label{D:def:abc}
+$X$ を $G$ 同変な SWF 型の空間とする。$i=0,1,2$ について
+\[
+a_i(X):=\min\{r:r\equiv i\bmod4,\ \Img^r(X)\ne0\}-i
+\]
+とおき、形式的な懸垂については $a_i(\Sus^{-m\Rt}\Sus^{-r\HH}X):=a_i(X)-4r$（$r\in\Q$）とする。整係数ホモロジー球面 $Y$ について
+\[
+\alpha(Y):=\tfrac12a_0(\swf(Y)),\quad\beta(Y):=\tfrac12a_1(\swf(Y)),\quad\gamma(Y):=\tfrac12a_2(\swf(Y)).
+\]
+\end{defn}
+補題~\ref{C:lem:loc} により、十分高い次数では $\Img=\TG$ なので、$a_i(X)$ は定まる。空間 $X$ については $a_i(X)$ は $4$ の倍数である。$\alpha(S^3)=\beta(S^3)=\gamma(S^3)=0$。
+
+\begin{thm}[Manolescu]\label{D:thm:abc}\tP（(c)(d) は定理~\ref{C:thm:rel}、(b) は定理~\ref{C:thm:dual}・\ref{C:thm:tate} を認めて）\
+\begin{enumerate}[label=(\alph*)]
+\item $\alpha,\beta,\gamma$ は整数で、$\alpha(Y)\ge\beta(Y)\ge\gamma(Y)$、$\alpha(Y)\equiv\beta(Y)\equiv\gamma(Y)\equiv\Ro(Y)\pmod2$。
+\item $\alpha(-Y)=-\gamma(Y)$、$\beta(-Y)=-\beta(Y)$、$\gamma(-Y)=-\alpha(Y)$。
+\item $W$ が $Y_0$ から $Y_1$ への、スピンで負定値（$b_+(W)=0$）なコボルディズムなら、$\theta=\alpha,\beta,\gamma$ のどれについても $\theta(Y_0)+\frac18b_2(W)\le\theta(Y_1)$。
+\item $Y_0$ と $Y_1$ がホモロジー同境なら $\theta(Y_0)=\theta(Y_1)$（$\theta=\alpha,\beta,\gamma$）。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $\Img(X)$ は $\TG$ 加群で、$r\equiv0\pmod4$、$\Img^r(X)\ne0$ なら $v^{r/4}\in\Img(X)$、よって $qv^{r/4}$、$q^2v^{r/4}\in\Img(X)$ である。したがって $a_0\ge a_1$、同様に $a_1\ge a_2$。$\swf(Y)=\Sus^{-s\Rt}\Sus^{-(l+\frac n2)\HH}I_\lambda^\mu$（$\Vlm\lambda0=\Rt^s\oplus\HH^l$、$n=n(Y,g)$）なので
+\[
+a_i(\swf(Y))=a_i(I_\lambda^\mu)-4l-2n\equiv-2n\pmod4 .
+\]
+$2$ で割って、補題~\ref{B:lem:n}(d) により、$\alpha,\beta,\gamma$ は整数で $\equiv n\equiv\Ro(Y)\pmod2$。
+
+(b) $X=\swf(Y)$ とおく。$\swf(-Y)=DX$ である。$X$ と $DX$ を同時に $\Sus^{r\HH}$、$\Sus^{-r\HH}$ で動かしても主張は変わらないので、$\Img(X)$ の次数は整数としてよい。命題~\ref{C:prop:dualimg} により、$r\equiv i\pmod4$ について
+\[
+\Img^r(DX)\ne0\iff\Img^{-r-2}(X)=0 .
+\]
+$-r-2\equiv2-i=:i'\pmod4$ である。$e\equiv i'$ について、$\Img^e(X)=0$ となるのは $e<a_{i'}(X)+i'$、すなわち $e\le a_{i'}(X)+i'-4$ のときである。よって、$\Img^r(DX)\ne0$ となる最小の $r$ は
+\[
+r=-2-(a_{i'}(X)+i'-4)=2-i'-a_{i'}(X)=i-a_{i'}(X)
+\]
+で、$a_i(DX)=-a_{2-i}(X)$。
+
+(c) $m\C=\frac{b_2(W)}{16}\HH$ なので、$\Psi_W:\Sus^{\frac{b_2(W)}{16}\HH}\swf(Y_0)\to\swf(Y_1)$ は固定点の上でホモトピー同値な $G$ 写像である。補題~\ref{C:lem:mono} から $a_i(\swf(Y_0))+\frac{b_2(W)}4\le a_i(\swf(Y_1))$。
+
+(d) ホモロジー同境 $W$ では $H^2(W;\Z)=0$、$H^1(W;\Z/2)=0$ なので $W$ はスピンで $b_2(W)=0$。$W$ と $-W$ に (c) を使う。
+\end{proof}
+
+三つの塔のうち、双対で自分自身に移るのは真ん中の塔だけである。命題~\ref{C:prop:dualimg} の次数の対応 $r\mapsto-r-2$ で、$r\equiv1$ が $-r-2\equiv1$ に移るからである。$S^1$ 同変の $\delta$ も $\delta(-Y)=-\delta(Y)$ をみたすが、$\bmod2$ で Rokhlin 不変量になるとは限らない（$\delta(\Sigma(2,3,7))=0$、$\Ro=1$）。$\beta$ は両方をみたす。
+
+\begin{prop}\label{D:prop:between}\tP（(b) と同じものを認めて）\
+$\gamma(Y)\le\delta(Y)\le\alpha(Y)$。
+\end{prop}
+\begin{proof}
+$X$ を $G$ 同変な SWF 型とする。作用を $S^1$ に制限する写像は、$\Img$ と両立し、$\TT_G\to\TT_{S^1}$、$v\mapsto U^2$ を誘導する。$v^{r/4}\in\Img_G(X)$ なら $U^{r/2}\in\Img_{S^1}(X)$ だから $\bd(X)\le a_0(X)$、よって $\delta(Y)\le\alpha(Y)$。これを $-Y$ に使うと $-\delta(Y)\le\alpha(-Y)=-\gamma(Y)$。
+\end{proof}
+
+\Needspace*{8\baselineskip}
+\subsection{位数 2 の元}\label{D:ss:order2}
+\begin{thm}[Manolescu]\label{D:thm:order2}\tP（定理~\ref{D:thm:abc} と同じものを認めて）\
+$Y$ を整係数ホモロジー球面で $\Ro(Y)=1$ のものとすると、$Y\#Y$ は、$H_*(D^4;\Z)$ と同じホモロジーをもつコンパクトで滑らかな 4 次元多様体の境界にならない。すなわち、$\HC$ に、位数が $2$ で Rokhlin 不変量が $1$ の元はない。
+\end{thm}
+\begin{proof}
+$\HC$ で $2[Y]=0$ とすると $[Y]=[-Y]$ なので、定理~\ref{D:thm:abc}(d)(b) により $\beta(Y)=\beta(-Y)=-\beta(Y)$、すなわち $\beta(Y)=0$。(a) から $\Ro(Y)\equiv\beta(Y)=0$。
+\end{proof}
+言い換えると、Rokhlin 不変量の定める完全列
+\begin{equation}\label{D:eq:rok}
+0\to\Ker\Ro\to\HC\xrightarrow{\Ro}\Z/2\to0
+\end{equation}
+は分裂しない。これが §\ref{E:sec6} で三角形分割の問題に使われる。
+
+証明で使った性質は、「$\Ro$ の整数への持ち上げ $\beta$ で、ホモロジー同境で不変、$\beta(-Y)=-\beta(Y)$ となるものがある」ことだけである。$\beta$ が準同型である必要はなく、実際に準同型ではない（問~\ref{pr:D_nohom}）。Casson 不変量 $\lambda$ も $\lambda(Y)\equiv\Ro(Y)\pmod2$ と $\lambda(-Y)=-\lambda(Y)$ をみたすが、ホモロジー同境では変わる。たとえば、$\Sigma(2,3,13)$ は可縮な 4 次元多様体の境界になるが、$\lambda\ne0$ である\tC。
+
+\Needspace*{8\baselineskip}
+\subsection{計算}\label{D:ss:ex}
+\begin{prop}\label{D:prop:values}\tP（\eqref{B:eq:sigma} を引用）\
+表~\ref{D:tab:values} の $\delta,\alpha,\beta,\gamma$ の値が成り立つ。
+\end{prop}
+\begin{proof}
+$\Sigma(2,3,5)$：$\swf=S^{\frac12\HH}$ なので $a_i=2$、$\alpha=\beta=\gamma=1$。
+
+$\Sigma(2,3,11)$：$\swf=\Gt$ で、$P=G$、$P/G$ は 1 点だから、補題~\ref{C:lem:susp} により $\Img(\Gt)=\Ker(\TG\to\bbF)$ は正の次数の元の全体である。次数が $0,1,2\pmod4$ の最小のものは $v,q,q^2$ なので $(a_0,a_1,a_2)=(4,0,0)$、$(\alpha,\beta,\gamma)=(2,0,0)$。
+
+$\Sigma(2,3,7)$：$\swf=\Sus^{-\frac12\HH}\Gt$ で、$a_i$ が $2$ ずつ下がり $(2,-2,-2)$、$(\alpha,\beta,\gamma)=(1,-1,-1)$。
+
+$\delta$ は例~\ref{C:ex:s2311}。向きを逆にしたものは定理~\ref{D:thm:abc}(b) と系~\ref{C:cor:deltadual} から。
+\end{proof}
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcrrrrrl@{}}
+\toprule
+$Y$ & $\Ro$ & $\delta$ & $\alpha$ & $\beta$ & $\gamma$ & $\kappa$ & $\swf(Y)$\\\midrule
+$S^3$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$ & $S^0$\\
+$\Sigma(2,3,5)$ & $1$ & $1$ & $1$ & $1$ & $1$ & $1$ & $S^{\frac12\HH}$\\
+$-\Sigma(2,3,5)$ & $1$ & $-1$ & $-1$ & $-1$ & $-1$ & $-1$ & $S^{-\frac12\HH}$\\
+$\Sigma(2,3,7)$ & $1$ & $0$ & $1$ & $-1$ & $-1$ & $1$ & $\Sus^{-\frac12\HH}\Gt$\\
+$-\Sigma(2,3,7)$ & $1$ & $0$ & $1$ & $1$ & $-1$ & $1$ & $\Sus^{-\frac12\HH}\Tt$\\
+$\Sigma(2,3,11)$ & $0$ & $1$ & $2$ & $0$ & $0$ & $2$ & $\Gt$\\
+$-\Sigma(2,3,11)$ & $0$ & $-1$ & $0$ & $0$ & $-2$ & $0$ & $\Sus^{-\HH}\Tt$\\
+\bottomrule
+\end{tabular}
+\caption{整数の不変量の値。$\Tt$ は問~\ref{pr:D_table}、$\kappa$ は §\ref{E:ss:kappa} で定める。$\alpha,\beta,\gamma,\kappa$ は Manolescu の論文の値と一致する。}
+\label{D:tab:values}
+\end{table}
+
+表から、いくつかのことが読み取れる。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $\Sigma(2,3,7)$ は $\delta=0$ だが $\beta=-1$。$\Sigma(2,3,11)$ は $\Ro=0$、$\beta=0$ だが、$\alpha=2$、$\delta=1$ なので $S^3$ とホモロジー同境でない。どの不変量も、ほかの不変量で見えないものを見る。
+\item $\Sigma(2,3,7)$ と $\Sigma(2,3,5)$ は $\Ro$ が等しいが、$\Sigma(2,3,7)$ のほうは $\alpha\ne\gamma$ で、$\swf$ は球面と局所的に同値（固定点の上で同値な写像が両向きにある）でさえない。
+\end{itemize}
+
+\begin{rem}[スペクトラムの言葉]\label{D:rem:ROG}
+第1巻 §5.10 で予告した道具がどう使われたかをまとめる。$\Sus^{-m\Rt}\Sus^{-r\HH}$ という正規化は、仮想表現 $m\Rt+r\HH$ による次数、すなわち $\mathrm{RO}(G)$ 次数で考えることにあたる。Borel コホモロジーが $\Rt$ と $\HH$ の両方について Thom 同型をもつので、$\alpha,\beta,\gamma$ では整数の次数だけで済んだ。同変 $K$ 理論では $\Rt$ についての Thom 同型がないので、§\ref{E:ss:kappa} では $\Rt$ を偶数個ずつ扱う。tom Dieck の分裂は、固定点と自由な部分を分ける考え方の一般形で、この節では余ファイバー列 $X^{S^1}\to X\to X/X^{S^1}$ がその役割をした。
+\end{rem}
+
+%--------------------------------------------------
+\Needspace*{10\baselineskip}
+\begin{keybox}{§\ref*{D:sec5} の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $H^*(B\Pin;\bbF)=\bbF[q,v]/(q^3)$。
+\item $a_i(X)$：次数 $\equiv i\pmod4$ で $\Img^r(X)\ne0$ となる最小の $r$ から $i$ を引いたもの。$\alpha,\beta,\gamma=\frac12a_0,\frac12a_1,\frac12a_2$。
+\item $\alpha\ge\beta\ge\gamma$、$\alpha\ge\delta\ge\gamma$。$\alpha\equiv\beta\equiv\gamma\equiv\Ro\pmod2$。
+\item 双対：$a_i(DX)=-a_{2-i}(X)$。真ん中の $\beta$ だけが $\beta(-Y)=-\beta(Y)$。
+\item $2[Y]=0$ なら $\beta(Y)=0$、よって $\Ro(Y)=0$。完全列 $0\to\Ker\Ro\to\HC\to\Z/2\to0$ は分裂しない。
+\end{enumerate}
+\end{keybox}
+
+\Needspace*{8\baselineskip}
+\subsection*{§\ref*{D:sec5} のつまずきやすい点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \emph{$\Ro$ の持ち上げであることの出どころ。}$\alpha\equiv\Ro$ は、$H^*(B\Pin)$ の塔の周期が $4$ であること（$v$ の次数）と、Dirac 作用素の指数が四元数の次元で数えられることの、二つから出る。$S^1$ では $U$ の次数が $2$ なので、$\bmod2$ の情報は残らない。
+\item \emph{$\alpha,\beta,\gamma$ は $\HC$ の上の関数だが、準同型ではない。}連結和についての公式は一般にはない。
+\item \emph{「位数 2 の元がない」とは言っていない。}Rokhlin 不変量が $0$ の位数 $2$ の元があるかどうかは、この方法では分からない。
+\end{enumerate}
+
+\Needspace*{10\baselineskip}
+\subsection*{§\ref*{D:sec5} の問題}
+\begin{probl}{基本}{D_BPin}
+(a) $\Img(S^{\HH^k})$ を求め、$a_0=a_1=a_2=4k$ を確かめよ。
+(b) $Y=S^3$ の場合の定理~\ref{D:thm:abc}(c) は、閉スピン多様体 $X$ について何を言っているか。
+(c) 被覆 $BS^1\to B\Pin$ は 2 重被覆である。その Gysin 列（$q$ を掛ける写像を含む長完全列）が、$\TG=\bbF[q,v]/(q^3)$ と $\bbF[U]$ について合っていることを、次数 $0$ から $4$ まで確かめよ。
+\end{probl}
+
+\begin{probl}{★標準}{D_table}
+$T\subset S(\HH)$ を、$S(\HH)\to S(\HH)/G=\RP^2$ による $\RP^1\subset\RP^2$ の逆像とし、$\Tt$ をその非簡約懸垂とする。
+(a) $\Img(\Tt)=(q^2,v)$ を示し、$a_0,a_1,a_2$ を求めよ。
+(b) $S^{\HH}$ から $\Tt$ を除いた部分が、自由な胞体 $G\times\inte D^3$ であることを示せ。
+(c) $D\Gt\cong\Sus^{-\HH}\Tt$ を認めて、$\swf(-\Sigma(2,3,11))$、$\swf(-\Sigma(2,3,7))$ と、その $\alpha,\beta,\gamma$ を求め、定理~\ref{D:thm:abc}(b) と合うことを確かめよ。
+\end{probl}
+
+\begin{probl}{標準}{D_neg}
+$W$ を、$\pa W=Y$ が整係数ホモロジー球面である、負定値でスピンのコンパクトな 4 次元多様体とする。
+(a) $b_2(W)\le8\gamma(Y)$ を示せ。
+(b) $\Sigma(2,3,7)$ も $-\Sigma(2,3,7)$ も、このような $W$ の境界にならないことを示せ。
+(c) $\Sigma(2,3,11)$ がこのような $W$ の境界なら $b_2(W)=0$ であることを示し、実際には $\Sigma(2,3,11)$ はこのような $W$ の境界にならないことを示せ。
+\end{probl}
+
+\begin{probl}{標準}{D_inv}
+$\theta:\HC\to\Z$ を、$\theta(-Y)=-\theta(Y)$ をみたす関数（準同型とは限らない）で、$\theta(Y)\bmod2$ が準同型 $\rho:\HC\to\Z/2$ になるものとする。
+(a) $\rho(Y)=1$ なら $2[Y]\ne0$ であることを示せ。
+(b) さらに $\theta$ が準同型なら、$\rho(Y)=1$ となる $Y$ は無限位数であることを示せ。
+(c) $\alpha$ には (a) の議論が使えないことを、表~\ref{D:tab:values} の例で説明せよ。
+\end{probl}
+
+\begin{probl}{発展}{D_nohom}
+(a) 自由な有限 $G$-CW 複体 $P$、$P'$ について $\widetilde P\wedge\widetilde{P'}\cong\widetilde{P*P'}$（$P*P'$ は結、$G$ は対角に作用）を示せ。
+(b) $(G*G)/G$ が、$G$ を（作用を忘れて）空間とみたものの非簡約懸垂と同相で、$S^2\vee S^2\vee S^1$ とホモトピー同値であることを示せ。
+(c) \eqref{C:eq:smash} を使って、$Y=\Sigma(2,3,11)\#\Sigma(2,3,11)$ の $\alpha,\beta,\gamma$ を求め、$\beta$ が準同型でないことを示せ。
+\end{probl}
