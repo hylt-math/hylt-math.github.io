@@ -2,175 +2,68 @@
 layout: default
 ---
 {%- comment -%}
-トップページ。上から「新しい記事」「シリーズへのリンク」「絞り込み」「記事一覧（シリーズ別）」。
-シリーズの並び：研究（_config.yml の series_info のうち「教材」で始まらないもの）→ 教材（_data/course.yml の順）→ その他 → 旧版。
-新しい巻は記事の front matter の series / series_order と course.yml だけで正しい場所に入る。
+ホーム。「研究」「教材（シリーズごとに1行、押すと巻の一覧）」「新しい記事」の3つだけを置く。
+巻が増えても行は増えない（増えるのはシリーズが増えたときだけ）。全記事の一覧と絞り込みは search.html。
+研究は _config.yml の series_info（「教材」で始まらないもの）、教材は _data/course.yml から自動で並ぶ。
 {%- endcomment -%}
-{%- assign old_series = "教材（旧版）" -%}
-{%- assign known = "|" | append: old_series | append: "|" -%}
-{%- for s in site.series_info -%}{%- unless s[0] contains "教材" -%}{%- assign known = known | append: s[0] | append: "|" -%}{%- endunless -%}{%- endfor -%}
+{%- assign known = "|教材（旧版）|" -%}
+{%- for s in site.series_info -%}{%- assign known = known | append: s[0] | append: "|" -%}{%- endfor -%}
 {%- for c in site.data.course -%}{%- assign known = known | append: c.series | append: "|" -%}{%- endfor -%}
 <section class="intro">
   <p>{{ site.description | escape }}</p>
 </section>
 
-<section class="recent">
+<section class="home-block" id="research">
+  <h2>研究</h2>
+  {% for s in site.series_info %}{% unless s[0] contains "教材" %}
+  {% assign ps = site.posts | where: "series", s[0] | sort: "series_order" %}
+  {% if ps.size > 0 %}
+  {% assign lead = ps | first %}
+  <div class="lead-card">
+    <p class="lead-kind">{{ lead.series_label | default: "論文" | escape }}{% if lead.pdf_version %} {{ lead.pdf_version }}{% endif %}{% if lead.updated %}<span>{{ lead.updated | date: '%Y-%m-%d' }} 更新</span>{% endif %}</p>
+    <a class="lead-title" href="{{ lead.url | relative_url }}">{{ s[1].name | default: s[0] | escape }}</a>
+    <p class="lead-text">{{ s[1].summary | escape }}</p>
+    <p class="lead-links"><a href="{{ lead.url | relative_url }}">主な結果を読む</a>{% if lead.pdf %}<a href="{{ lead.pdf | relative_url }}">PDF</a>{% endif %}</p>
+  </div>
+  {% if ps.size > 1 %}
+  <div class="series-list">
+    <details class="series">
+      <summary><span class="series-name">{{ s[1].rest_label | default: "このシリーズのほかの記事" | escape }}</span><span class="series-count">{{ ps.size | minus: 1 }}本</span></summary>
+      <ul class="vols">
+        {% for p in ps offset: 1 %}
+        <li><a class="vol-title" href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title | escape }}</a>{% if p.pdf %}<a class="vol-pdf" href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  </div>
+  {% endif %}
+  {% endif %}
+  {% endunless %}{% endfor %}
+  {%- comment -%} どのシリーズにも入っていない記事（お知らせを除く）があれば、ここにたたんで出す {%- endcomment -%}
+  {%- capture singles -%}{%- for p in site.posts -%}{%- assign key = "|" | append: p.series | append: "|" -%}{%- unless p.tags contains "お知らせ" -%}{%- unless p.series and known contains key %}
+        <li><a class="vol-title" href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title | escape }}</a>{% if p.pdf %}<a class="vol-pdf" href="{{ p.pdf | relative_url }}">PDF</a>{% endif %}</li>
+  {%- endunless -%}{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+  {% if singles != "" %}
+  <div class="series-list"><details class="series"><summary><span class="series-name">そのほかの研究ノート</span></summary><ul class="vols">{{ singles }}</ul></details></div>
+  {% endif %}
+</section>
+
+<section class="home-block" id="course">
+  <h2>教材</h2>
+  <p class="block-note">まず「基礎」から。シリーズ名を押すと巻の一覧が開きます。</p>
+  <div class="series-list">
+    {% for c in site.data.course %}{% include series-row.html series=c mode="home" %}{% endfor %}
+  </div>
+  <p class="block-more"><a href="{{ '/course/' | relative_url }}">読む順番・前提・今後の予定 →</a></p>
+</section>
+
+<section class="home-block" id="recent">
   <h2>新しい記事</h2>
-  <ul>
-    {% for p in site.posts limit: 5 %}
-    <li><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y-%m-%d' }}</time><a href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title | escape }}</a></li>
+  <ul class="recent-list">
+    {% for p in site.posts limit: 3 %}
+    <li><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-m月%-d日' }}</time><a href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title | escape }}</a></li>
     {% endfor %}
   </ul>
+  <p class="block-more"><a href="{{ '/search/' | relative_url }}">すべての記事から探す（検索・タグ）→</a></p>
 </section>
-
-<section class="post-list" id="posts">
-  <h2>シリーズから探す</h2>
-  <nav class="series-jump" id="series-jump" aria-label="シリーズ">
-    <div><span>研究</span>{% for s in site.series_info %}{% unless s[0] contains "教材" %}<a href="#research-{{ forloop.index }}">{{ s[1].name | default: s[0] | escape }}</a>{% endunless %}{% endfor %}</div>
-    <div><span>教材</span>{% for c in site.data.course %}{% assign ps = site.posts | where: "series", c.series %}{% if ps.size > 0 %}<a href="#{{ c.key }}">{{ c.name | escape }}</a>{% endif %}{% endfor %}<a class="more" href="{{ '/course/' | relative_url }}">読む順番と今後の予定</a></div>
-  </nav>
-
-  <div class="toolbar" id="toolbar" hidden>
-    <label>表示
-      <select id="sort">
-        <option value="series">シリーズ別</option>
-        <option value="date-desc">日付（新しい順）</option>
-        <option value="date-asc">日付（古い順）</option>
-        <option value="title">タイトル順</option>
-        <option value="status">状態順</option>
-      </select>
-    </label>
-    <label>状態
-      <select id="status-filter">
-        <option value="">すべて</option>
-        {% for s in site.status_labels %}<option value="{{ s[0] }}">{{ s[1] }}</option>{% endfor %}
-      </select>
-    </label>
-    <label class="grow">検索
-      <input type="search" id="q" placeholder="タイトル・概要・タグ">
-    </label>
-    <div class="tag-filter" id="tag-filter">
-      <details id="tag-details">
-        <summary>タグで絞り込む<span class="tag-current" id="tag-current"></span></summary>
-        <div class="tag-list">
-          {% for t in site.tags %}<button type="button" class="tag tag-btn" data-tag="{{ t[0] | escape }}" data-n="{{ t[1].size }}">{{ t[0] | escape }} <small>{{ t[1].size }}</small></button>{% endfor %}
-        </div>
-      </details>
-      <button type="button" class="tag-clear" id="tag-clear" hidden>× タグを解除</button>
-    </div>
-    <p class="count" id="count" aria-live="polite"></p>
-  </div>
-
-  <div id="groups">
-    {% for s in site.series_info %}{% unless s[0] contains "教材" %}
-    {% assign ps = site.posts | where: "series", s[0] | sort: "series_order" %}
-    {% if ps.size > 0 %}
-    <section class="series-group" id="research-{{ forloop.index }}">
-      <h3><span class="kind">研究</span>{{ s[1].name | default: s[0] | escape }}</h3>
-      <p class="series-summary">{{ s[1].summary | escape }}</p>
-      <ul>{% for p in ps %}{% include post-row.html post=p %}{% endfor %}</ul>
-    </section>
-    {% endif %}
-    {% endunless %}{% endfor %}
-
-    {% for c in site.data.course %}
-    {% assign ps = site.posts | where: "series", c.series | sort: "series_order" %}
-    {% if ps.size > 0 %}
-    <section class="series-group" id="{{ c.key }}">
-      <h3><span class="kind">教材</span>{{ c.name | escape }}</h3>
-      <p class="series-summary">{{ site.series_info[c.series].summary | default: c.summary | escape }}</p>
-      <ul>{% for p in ps %}{% include post-row.html post=p %}{% endfor %}</ul>
-    </section>
-    {% endif %}
-    {% endfor %}
-
-    <details class="series-group folded" id="others">
-      <summary>その他の記事</summary>
-      <ul>{% for p in site.posts %}{% assign key = "|" | append: p.series | append: "|" %}{% unless p.series and known contains key %}{% include post-row.html post=p %}{% endunless %}{% endfor %}</ul>
-    </details>
-
-    {% assign ps = site.posts | where: "series", old_series | sort: "series_order" %}
-    {% if ps.size > 0 %}
-    <details class="series-group folded" id="old">
-      <summary>{{ old_series | escape }}</summary>
-      <p class="series-summary">{{ site.series_info[old_series].summary | escape }}</p>
-      <ul>{% for p in ps %}{% include post-row.html post=p %}{% endfor %}</ul>
-    </details>
-    {% endif %}
-  </div>
-  <ul id="flat" hidden></ul>
-</section>
-
-<script>
-(function () {
-  var root = document.getElementById('groups');
-  if (!root) return;
-  function all(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
-  function ds(el, k) { return el.getAttribute('data-' + k) || ''; }
-  var flat = document.getElementById('flat'), jump = document.getElementById('series-jump');
-  var items = all('.post-item', root);
-  var groups = all('.series-group', root).map(function (g) {
-    return { el: g, ul: g.querySelector('ul'), items: all('.post-item', g), auto: false };
-  });
-  var toolbar = document.getElementById('toolbar');
-  var sortSel = document.getElementById('sort'), statusSel = document.getElementById('status-filter');
-  var q = document.getElementById('q'), countEl = document.getElementById('count');
-  var tagList = document.querySelector('.tag-list'), tagBtns = all('.tag-btn');
-  var activeTag = '';
-  var tagDetails = document.getElementById('tag-details');
-  var tagCurrent = document.getElementById('tag-current'), tagClear = document.getElementById('tag-clear');
-  toolbar.hidden = false;
-  tagBtns.sort(function (a, b) { return +ds(b, 'n') - +ds(a, 'n'); });   // 記事の多いタグから並べる
-  tagBtns.forEach(function (b) { tagList.appendChild(b); });
-
-  var cmp = {
-    'date-desc': function (a, b) { return ds(b, 'date').localeCompare(ds(a, 'date')); },
-    'date-asc': function (a, b) { return ds(a, 'date').localeCompare(ds(b, 'date')); },
-    'title': function (a, b) { return ds(a, 'title').localeCompare(ds(b, 'title'), 'ja'); },
-    'status': function (a, b) { return (+ds(a, 'status-rank') - +ds(b, 'status-rank')) || cmp['date-desc'](a, b); }
-  };
-
-  function matches(el) {
-    if (statusSel.value && ds(el, 'status') !== statusSel.value) return false;
-    if (activeTag && ('|' + ds(el, 'tags') + '|').indexOf('|' + activeTag + '|') < 0) return false;
-    var s = q.value.trim().toLowerCase();
-    if (s && ds(el, 'text').toLowerCase().indexOf(s) < 0 && ds(el, 'tags').toLowerCase().indexOf(s) < 0) return false;
-    return true;
-  }
-
-  function render() {
-    var filtering = !!(statusSel.value || activeTag || q.value.trim());
-    var bySeries = sortSel.value === 'series', shown = 0;
-    items.forEach(function (el) { el.hidden = !matches(el); if (!el.hidden) shown++; });
-    groups.forEach(function (g) {
-      g.items.forEach(function (el) { if (bySeries) g.ul.appendChild(el); });
-      var hit = g.items.some(function (el) { return !el.hidden; });
-      g.el.hidden = !hit;
-      if (g.el.tagName === 'DETAILS') {   // 絞り込み中だけ、たたんだ欄も開いて結果を見せる
-        if (filtering && hit && !g.el.open) { g.el.open = true; g.auto = true; }
-        else if (!filtering && g.auto) { g.el.open = false; g.auto = false; }
-      }
-    });
-    if (!bySeries) items.slice().sort(cmp[sortSel.value]).forEach(function (el) { flat.appendChild(el); });
-    root.hidden = !bySeries; flat.hidden = bySeries;
-    jump.hidden = filtering || !bySeries;
-    countEl.textContent = shown + ' / ' + items.length + ' 件';
-    tagBtns.forEach(function (b) { b.classList.toggle('on', ds(b, 'tag') === activeTag); });
-    tagCurrent.textContent = activeTag ? '：' + activeTag : '';
-    tagClear.hidden = !activeTag;
-  }
-
-  sortSel.addEventListener('change', render);
-  statusSel.addEventListener('change', render);
-  q.addEventListener('input', render);
-  tagBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var t = ds(b, 'tag'); activeTag = (activeTag === t) ? '' : t;
-      if (activeTag) tagDetails.open = false;   // 選んだら一覧をたたみ、すぐ記事が見えるようにする
-      render();
-    });
-  });
-  tagClear.addEventListener('click', function () { activeTag = ''; render(); });
-  render();
-})();
-</script>
+{% include open-hash.html %}
