@@ -1,0 +1,134 @@
+%==================================================
+% 一般化幾何 第6巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：一般化幾何}\\[6mm]
+{\Large\sffamily 第 6 巻}\\[8mm]
+{\Huge\sffamily\bfseries 一般化 Kähler 幾何}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 26 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は基礎4、三種の神器2、一般化幾何2・5。Kähler 構造は、可換な 2 つの一般化複素構造の組で、積が計量を表すものとみることができる。この見方で Kähler 幾何を広げたものが、一般化 Kähler 幾何である。1 つの計量に両立する 2 つの複素構造と、捩れを表す 3 形式で書き直せること、Kähler 恒等式と Hodge 分解が短い計算で成り立つこと、射影空間の正則 Poisson 構造から新しい例が作れること、簡約と両立することを証明する。最後に、直線束を係数とする恒等式を示し、消滅定理について何が未解決かを述べる。全 6 巻のシリーズの最終巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{2 つの見方（§\ref{B:sec2}・§\ref{C:sec3}）：}一般化 Kähler 構造を、2 つの一般化複素構造の組としても、計量と 2 つの複素構造の組としても扱い、互いに書き直せる。
+\item \textbf{Hodge 分解（§\ref{D:sec4}）：}$\dd_H$ を 4 つの部分に分け、Kähler 恒等式の一般化と Hodge 分解を、座標を使わずに証明できる。
+\item \textbf{例（§\ref{C:ss:ex}・§\ref{E:sec5}）：}Hopf 曲面、コンパクト Lie 群、$\CP^2$ の上の一般化 Kähler 構造を式で書ける。
+\item \textbf{簡約（§\ref{F:sec6}）：}$\C^{n+1}$ から $\CP^n$ の一般化 Kähler 構造を作れる。
+\item \textbf{消滅定理の問題（§\ref{G:sec7}）：}直線束係数の Nakano の恒等式を証明し、それだけでは消滅定理が出ない理由を説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}一般化幾何2「一般化複素幾何」（「第2巻」。とくに §2〜§6）と、一般化幾何5「変形と簡約」（「第5巻」。§2.2 と §5・§6）、三種の神器2 の §2・§3（Kähler 恒等式）と §6（消滅定理）、基礎4 の §6（楕円複体の Hodge の定理）。正則 Poisson 構造（一般化幾何1 §6。「第1巻」）も使う。第3巻と第4巻は読んでいなくてよい。前の巻の番号は「第2巻 定理 5.4」のように引き、一覧は巻末にある。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{Hodge 分解まで：}§\ref{B:ss:def}・§\ref{B:ss:L}、命題~\ref{C:prop:pm}・定理~\ref{C:thm:int} の主張、§\ref{D:ss:U}、補題~\ref{D:lem:star} の主張、定理~\ref{D:thm:id}、§\ref{D:ss:hodge}。
+\item \textbf{$\CP^2$ の例：}命題~\ref{E:prop:F}、§\ref{E:ss:flow}、§\ref{E:ss:toric}。
+\item \textbf{簡約：}§\ref{F:sec6}（§\ref{E:ss:toric} の式を使う）。
+\item \textbf{初読で飛ばしてよい：}§\ref{C:ss:conn}、定理~\ref{C:thm:hitchin} の証明の計算、§\ref{D:ss:ddc}、命題~\ref{E:prop:CP2}。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_C2}・\ref{pr:B_hk}（§\ref{B:sec2}）、問~\ref{pr:C_hopf}（§\ref{C:sec3}）、問~\ref{pr:D_curve}・\ref{pr:D_mix}（§\ref{D:sec4}）、問~\ref{pr:E_C2}（§\ref{E:sec5}）、問~\ref{pr:F_CP1}（§\ref{F:sec6}）、問~\ref{pr:G_CPn}（§\ref{G:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+主な定理は、Goto の安定性の定理を除いて、すべて本文で証明する。\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+$(\cJ_1,\cJ_2)$ と $(g,b,\Jp,\Jm)$ の対応、型 & 証明 & §\ref{B:sec2} \\
+可積分性と $\dc_+\op=H=-\dc_-\omm$、接続 $\nabla^\pm$ & 証明 & §\ref{C:ss:int}・§\ref{C:ss:conn} \\
+コンパクト Lie 群の例 & 証明（ルート分解は引用） & §\ref{C:ss:ex} \\
+正則 Poisson 構造 $\sigma_\pm$ & 証明 & §\ref{C:ss:poi} \\
+一般化 Kähler 恒等式、Hodge 分解、$\dd_H\dd^{\cJ}$ 補題 & 証明（楕円型の理論は基礎4） & §\ref{D:sec4} \\
+$\dd\dd^\Lambda$ 補題と強 Lefschetz の性質の同値 & 主張だけ引用 & §\ref{D:ss:ddc} \\
+シンプレクティック型の判定、流れによる構成 & 証明 & §\ref{E:ss:symp}・§\ref{E:ss:flow} \\
+Goto の安定性の定理 & 主張だけ引用 & §\ref{E:ss:flow} \\
+$\CP^2$ の例の計量と、正定値になる範囲 & 証明 & §\ref{E:ss:toric} \\
+一般化 Kähler 構造の簡約、$\CP^n$ の例 & 証明 & §\ref{F:sec6} \\
+直線束係数の恒等式と、消滅が出ない理由 & 証明 & §\ref{G:sec7} \\
+\midrule
+一般の一般化 Kähler 構造での消滅定理 & 未解決 & §\ref{G:ss:van} \\
+曲面の分類、一般化 Kähler--Ricci 流、gerbe との関係 & 扱わない & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：Kähler 構造を 2 つの一般化複素構造とみる、2 つの複素構造、Hodge 分解 \\
+§\ref{B:sec2} & 線形代数：一般化計量、双 Hermite 構造との対応、固有空間の 4 つの部分、型 \\
+§\ref{C:sec3} & 可積分性：$\dc_\pm\omega_\pm$ の条件、捩れのある接続、Hopf 曲面と Lie 群、正則 Poisson 構造 \\
+§\ref{D:sec4} & Hodge 分解：$U^{r,s}$、Hodge 星と随伴、Laplacian、$\dd_H\dd^{\cJ}$ 補題 \\
+§\ref{E:sec5} & 正則 Poisson 構造からの構成：シンプレクティック型、流れ、$\CP^2$ のトーリックな例 \\
+§\ref{F:sec6} & 簡約：$\cJ_2K=K$、シンプレクティック型の簡約、$\C^{n+1}$ から $\CP^n$ へ \\
+§\ref{G:sec7} & 直線束：一般化接続、Nakano の恒等式、消滅定理の問題、まとめ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+第2巻と第5巻の規約を継承する。よく使うものと、この巻で加わるものを表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+内積と括弧 & $\ip{X+\xi}{Y+\eta}=\frac12(\xi(Y)+\eta(X))$、$\brH{X+\xi}{Y+\eta}=[X,Y]+\Lie_X\eta-\iota_Y\dd\xi+\iota_X\iota_YH$ & $\cl(\brH xy)=[[\dd_H,\cl(x)],\cl(y)]$、$\dd_H=\dd+H\wedge$ \\
+$\cJ_J$、$\cJ_\omega$ & $\cJ_J=\begin{pmatrix}-J&0\\0&J^*\end{pmatrix}$、$\cJ_\omega=\begin{pmatrix}0&-(\omega^\flat)^{-1}\\\omega^\flat&0\end{pmatrix}$ & $L$ は $+i$ 固有束。$L_J=T^{0,1}\oplus\Lambda^{1,0}$ \\
+Kähler 形式 & $\omega(X,Y)=g(JX,Y)$、$\omega_\pm=g\Jpm$ & $\C^n$ では $\frac i2\sum\dd z_j\wedge\dd\bar z_j$ \\
+一般化計量 & $G=\cJ_1\cJ_2$ & 文献では $G=-\cJ_1\cJ_2$ が多い（$\cJ_2$ の符号の違い） \\
+$\Jp$、$\Jm$ & $\cJ_1=-\Jpm$（$C_\pm\cong TM$ の上） & Kähler なら $\Jp=\Jm=J$ \\
+$\dc$ & $\dc=i(\dbar-\pa)$、$\dd\dc=2i\pa\dbar$ & 関数では $\dc f=-\dd f\circ J$ \\
+$P\xi$、$F X$ & $P\xi=P(\xi,\cdot)$、$FX=\iota_XF$ & §\ref{E:sec5} 以降、$\sharp,\flat$ を省く \\
+作用のベクトル場 & $X_a=\frac{\dd}{\dd t}\exp(-ta)p|_{t=0}$、$\iota_{X_a}F=-\dd\mu_a$ & 第5巻と同じ \\
+$[S,T]$、$\{S,T\}$ & $[\dd_H,\cl(x)]$ などでは偶奇の符号つきの交換子。$\{S,T\}=ST+TS$ & 第2巻 §3.1 \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約。}\label{A:tab:conv}
+\end{table}
+\clearpage
