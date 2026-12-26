@@ -1,0 +1,27 @@
+{%- comment -%}
+教材の1シリーズ（たたんだ1行。押すと巻の一覧）。引数 series: _data/course.yml の1件、mode: "home" か "course"。
+home：短い説明と、公開済みの巻だけ。1巻も公開していないシリーズは出さない。
+course：前提、くわしい説明、巻ごとの前提、執筆中・予定の巻も出す。
+{%- endcomment -%}
+{%- assign c = include.series -%}
+{%- assign pub = c.volumes | where: "status", "published" -%}
+{%- unless include.mode == "home" and pub.size == 0 -%}
+<details class="series" id="{{ c.key }}">
+  <summary>
+    <span class="series-name">{{ c.name | escape }}</span>
+    <span class="series-count">{% if pub.size == c.volumes.size %}全{{ c.volumes.size }}巻{% elsif pub.size == 0 %}予定・全{{ c.volumes.size }}巻{% else %}{{ pub.size }}/{{ c.volumes.size }}巻{% endif %}</span>
+    <span class="series-sub">{% if include.mode == "home" %}{{ c.short | default: c.summary | escape }}{% else %}前提：{{ c.prereq | escape }}{% endif %}</span>
+  </summary>
+  {% if include.mode != "home" %}<p class="series-text">{{ c.summary | escape }}</p>{% endif %}
+  <ol class="vols">
+    {% for v in c.volumes %}
+    {% if v.status == "published" and v.url %}
+    {% assign p = site.posts | where: "url", v.url | first %}
+    <li><span class="vol-no">{{ v.vol }}</span><a class="vol-title" href="{{ v.url | relative_url }}">{{ v.title | escape }}</a>{% if p.pdf %}<a class="vol-pdf" href="{{ p.pdf | relative_url }}" aria-label="第{{ v.vol }}巻の PDF">PDF</a>{% endif %}{% if include.mode != "home" and v.prereq != "—" %}<span class="vol-pre">前提：{{ v.prereq | escape }}</span>{% endif %}</li>
+    {% elsif include.mode != "home" %}
+    <li class="vol-later"><span class="vol-no">{{ v.vol }}</span><span class="vol-title">{{ v.title | escape }}</span><span class="vol-state">{% if v.status == "writing" %}執筆中{% else %}予定{% endif %}</span>{% if v.prereq != "—" %}<span class="vol-pre">前提：{{ v.prereq | escape }}</span>{% endif %}</li>
+    {% endif %}
+    {% endfor %}
+  </ol>
+</details>
+{%- endunless -%}

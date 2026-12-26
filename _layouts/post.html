@@ -9,21 +9,18 @@ layout: default
       {% if page.updated %}<span>（更新: {{ page.updated | date: '%Y年%-m月%-d日' }}）</span>{% endif %}
       {% if page.status %}<span class="status status-{{ page.status }}">{{ site.status_labels[page.status] | default: page.status }}</span>{% endif %}
     </p>
-    {% if page.tags.size > 0 %}
-    <p class="tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</p>
-    {% endif %}
   </header>
 
   {% if page.series %}
   {% assign sp = site.posts | where: "series", page.series | sort: "series_order" %}
-  <section class="series-box">
-    <h2>シリーズ：{{ page.series | escape }}</h2>
+  <details class="series-box">
+    <summary>シリーズ「{{ site.series_info[page.series].name | default: page.series | remove: "教材：" | escape }}」の一覧（{{ sp.size }}本）</summary>
     <ol>
       {% for sp_post in sp %}
       <li{% if sp_post.url == page.url %} class="current"{% endif %}>{% if sp_post.url == page.url %}{{ sp_post.short_title | default: sp_post.title | escape }}{% else %}<a href="{{ sp_post.url | relative_url }}">{{ sp_post.short_title | default: sp_post.title | escape }}</a>{% endif %}</li>
       {% endfor %}
     </ol>
-  </section>
+  </details>
   {% endif %}
 
   {% if page.abstract %}
@@ -43,6 +40,10 @@ layout: default
   <div class="post-body">
     {{ content }}
   </div>
+
+  {% if page.tags.size > 0 %}
+  <p class="tags post-tags"><span>タグ</span>{% for t in page.tags %}<a class="tag" href="{{ '/search/' | relative_url }}?tag={{ t | url_encode }}">{{ t | escape }}</a>{% endfor %}</p>
+  {% endif %}
 
   {% comment %} シリーズの記事は同じシリーズの前後、それ以外は日付の前後 {% endcomment %}
   {% assign nav_prev = page.previous %}{% assign nav_next = page.next %}

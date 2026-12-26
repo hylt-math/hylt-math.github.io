@@ -62,12 +62,24 @@ series_order: 2            # シリーズ内の並び順（総合版は 0）
 series_label: "Part II"    # 一覧のバッジ
 ```
 
-- シリーズの紹介文は `_config.yml` の `series_info` に同じシリーズ名で書く。
-- 一覧ページ（`index.html`）は上から「新しい記事」「シリーズへのリンク」「絞り込み」「シリーズ別の一覧」。シリーズの並びは、研究（`series_info` のうち名前が「教材」で始まらないもの）→ 教材（`_data/course.yml` の順）→ その他 → 旧版（たたんである）。教材の新しいシリーズは `course.yml` に、研究の新しいシリーズは `series_info` に（短い名前は `name:`）書けば自動で並ぶ。1行の表示は `_includes/post-row.html`、概要は「概要」を押すと開く。
-- 一覧は、シリーズ別／日付順／タイトル順／状態順の切り替えと、状態・タグ・キーワードでの絞り込みができる（JavaScript 使用）。タグの一覧は「タグで絞り込む」でたたんであり、常には表示しない。
-- 新しいシリーズ記事を追加するときは `short_title` を付けること。
+- 新しいシリーズ記事には `short_title` を付けること。
 
-- 教材はテーマ別シリーズ（「教材：基礎」「教材：三種の神器」「教材：指数定理」「教材：一般化幾何」「教材：gerbe」「教材：ゲージ理論」「教材：Seiberg–Witten 理論とホモトピー論」）。`status: textbook`、`series` にシリーズ名、`series_order` に巻番号、`series_label` に「基礎 1」など。シリーズと巻の一覧・状態は `_data/course.yml`（教材ページ `/course/` がこれを表示）で管理し、巻を公開・着手したら必ず更新する。最初の計画で作った巻は `series: "教材（旧版）"`（消さずに残す）。原稿・計画は `_archive/course/`（PLAN_v3.md）。
+## ページの役割（増えても散らからないための決まり）
+
+- **ホーム（`index.html`）**：「研究」「教材」「新しい記事3件」だけ。教材は1シリーズ1行で、押すと巻の一覧が開く。巻が増えても行は増えない。記事を1件ずつ並べたり、絞り込みの部品を置いたりしない。
+- **教材（`course.html`、`/course/`）**：読む順番、前提関係の図、巻ごとの前提、執筆中・予定の巻、旧版。
+- **記事を探す（`search.html`、`/search/`）**：全記事の一覧、検索、並べ替え、状態、タグ（「タグで絞り込む」でたたんである。常には表示しない）。`/search/?tag=タグ名` で絞り込んだ状態で開き、記事ページの下のタグはここへつながる。1行の表示は `_includes/post-row.html`。
+- 教材のシリーズの1行は `_includes/series-row.html`（ホームと教材ページで共通）。
+
+## 教材の巻・シリーズを足す手順
+
+教材は `status: textbook`、`series: "教材：シリーズ名"`、`series_order` に巻番号、`series_label` に「基礎 1」など。
+
+- **巻を公開する**：`_posts/` に記事を足し、`_data/course.yml` のその巻の行を `status: published` にして `url:`（記事の URL、前後の `/` まで正確に）を書く。ホーム・教材・記事を探すの3ページに自動で出る。PDF のボタンは、`url:` が一致した記事の `pdf:` から付く。着手したら `status: writing`。
+- **シリーズを足す**：`_data/course.yml` に1件足す（`key` `series` `name` `short` `summary` `prereq` `volumes`）。`short` はホームに出る短い説明（30字くらいまで）。`_config.yml` には書かない。ホームには、1巻目が公開されると出る。並び順は `course.yml` の順。前提関係の図（`_archive/course/deps.dot` → `assets/img/course-deps.png`）も直す。
+- **研究のシリーズを足す**：`_config.yml` の `series_info` に書く（`name` `summary` `rest_label`）。`series_order: 0` の記事がホームの大きい枠に出て、ほかはたたまれる。
+- どのシリーズにも入らない記事は、ホームの「研究」の下の「そのほかの研究ノート」にたたんで出る（タグ「お知らせ」の記事は出ない）。
+- 最初の計画で作った巻は `series: "教材（旧版）"`（消さずに残す）。原稿・計画は `_archive/course/`（PLAN_v3.md）。
 
 ## 方針
 
