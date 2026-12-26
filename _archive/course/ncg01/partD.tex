@@ -1,0 +1,182 @@
+%==================================================
+% 非可換幾何 第1巻　§4
+%==================================================
+\Needspace*{16\baselineskip}
+\section{\texorpdfstring{$K_1$ と完全列}{K1 と完全列}}\label{D:sec4}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $K_1(A)$ は、可逆な行列の群 $\GLinf(A)$ の弧状連結成分の群である。$A=C(X)$ なら $K^{-1}(X)$ になる。
+\item 閉両側イデアル $J\subset A$ から、$K_1(J)\to K_1(A)\to K_1(A/J)\xrightarrow{\delta}K_0(J)\to K_0(A)\to K_0(A/J)$ という完全列ができる。
+\item 指数写像 $\delta$ は、$A/J$ で可逆な元を $A$ に持ち上げるときの「核と余核の差」である。$A=\cB(\sHil)$、$J=\Kop$ なら Fredholm 指数になる。
+\end{enumerate}
+\end{goalbox}
+この節では、C*環 $A$ は単位元をもたなくてもよい。単位元が要るときは $\Ap$ を使う。
+
+\subsection{\texorpdfstring{$K_1$ の定義}{K1 の定義}}\label{D:ss:K1}
+\begin{defn}\label{D:def:K1}
+$\GL_n(A):=\{g\in\GL_n(\Ap):g-1\in\Mat_n(A)\}$、$\GLinf(A):=\bigcup_n\GL_n(A)$（$g$ を $g\oplus1$ と同一視）とし、$K_1(A)$ を、$\GLinf(A)$ の元を「ある $\GL_n(A)$ の中の連続な道で結べる」という関係で分けた類の全体とする。
+\end{defn}
+$A$ が単位元をもつときは、$\Ap\cong A\times\C$ により、$\GL_n(A)$ は普通の意味の、$\Mat_n(A)$ の可逆元の群と同じものである。
+
+\Needspace*{7\baselineskip}
+\begin{lem}\label{D:lem:K1}
+\tP
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\GL_n(A)$ の、$1$ と道で結べる元は、$\exp(x_1)\cdots\exp(x_m)$（$x_i\in\Mat_n(A)$）の形のものの全体である。
+\item $g\in\GL_n(A)$ について、$g\oplus g^{-1}$ は $\GL_{2n}(A)$ の中で $1$ と結べる。$[g][h]:=[gh]=[g\oplus h]$ によって、$K_1(A)$ は可換群になる。
+\item $\pi:A\to Q$ を全射な準同型とする。$\GL_n(Q)$ の中で $1$ と結べる元は、$\GL_n(A)$ の中で $1$ と結べる元に持ち上がる。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) 道 $g_t$ を細かく分けて $\|g_{t_l}^{-1}g_{t_{l+1}}-1\|<1$ とすると、対数の級数で $g_{t_l}^{-1}g_{t_{l+1}}=\exp(x_l)$ と書ける。逆は $\exp(sx_i)$ を使う。
+(b) $R_t=\begin{pmatrix}\cos t&-\sin t\\\sin t&\cos t\end{pmatrix}$ とすると、$(g\oplus1)R_t(1\oplus h)R_t^{-1}$（$0\le t\le\frac\pi2$）は、$g\oplus h$ と $gh\oplus1$ を結ぶ $\GL_{2n}(A)$ の道である。$h=g^{-1}$ とすれば前半が出る。また、$R_t(g\oplus h)R_t^{-1}$ は $g\oplus h$ と $h\oplus g$ を結ぶので、可換である。
+(c) (a) の $x_i\in\Mat_n(Q)$ を $\Mat_n(A)$ の元に持ち上げればよい。
+\end{proof}
+$\varphi:A\to B$ は $\varphi_*:K_1(A)\to K_1(B)$ を引き起こし、ホモトピー不変性が成り立つ。$K_1(\Mat_n(A))=K_1(A)$ は定義から明らかである。また、補題~\ref{C:lem:cont} と同じ状況で $\varinjlim K_1(A_i)\cong K_1(A)$ である。$g\in\GL_n(A)$ を $\GL_n(A_i)$ の元で近似し、道も折れ線で近似すればよい。よって、すべての $A$ について $K_1(\AK A)=K_1(A)$ である。
+
+$g\in\GL_n(A)$ は、道 $g(g^*g)^{-s/2}$（$0\le s\le1$）でユニタリ元と結べる（問~\ref{pr:B_unitary}(b)）。そこで、$K_1$ の元は、必要ならユニタリ元で表す。
+
+\begin{ex}\label{D:ex:K1}
+(1) $K_1(\C)=0$、したがって $K_1(\Kop)=0$。(2) $X$ がコンパクトなら、$\GL_n(C(X))$ は写像 $X\to\GL_n(\C)$ の全体なので、$K_1(C(X))=K^{-1}(X)$ である（指数定理2 命題 3.11）。とくに $K_1(C(\U(1)))=\Z[z]$ で、$[g]$ は $\det g$ の回転数の分の $[z]$ である（指数定理2 命題 2.21）。$X$ が局所コンパクトなら $K_1(C_0(X))=\Kc^{-1}(X)$ である（$X^+$ の場合に帰着する。下の命題~\ref{D:prop:split} と $K_1(\C)=0$ による）。
+\end{ex}
+
+\subsection{指数写像}\label{D:ss:delta}
+$J\subset A$ を閉両側イデアル、$Q=A/J$、$\pi:A\to Q$ を射影とする。$\Ap\to Q^+$ の核は $J$ で、$\Jp\subset\Ap$ は $\pi$ の値がスカラーになる元の全体である。$g\in\GL_n(Q)$ に対して
+\begin{equation}\label{D:eq:W}
+W\in\GL_N(A)\ (N\ge n),\qquad\pi(W)=\begin{pmatrix}g&0\\0&k\end{pmatrix}\quad(k\in\GL_{N-n}(Q)\text{ は何でもよい})
+\end{equation}
+となる $W$ をとる。$k=g^{-1}$、$N=2n$ とすれば、補題~\ref{D:lem:K1}(b)(c) により、このような $W$ がある。$e:=Wp_nW^{-1}$ は $\pi(e)=p_n$ をみたすので、$\Mat_N(\Jp)$ の冪等元で、$e-p_n\in\Mat_N(J)$ である。
+
+\begin{prop}\label{D:prop:delta}
+\tP\ $\delta[g]:=[Wp_nW^{-1}]-[p_n]\in K_0(J)$ は、$W$、$k$、$N$ のとり方によらず、準同型 $\delta:K_1(Q)\to K_0(J)$ を定める。これを\textbf{指数写像}（index map）という。§\ref{E:sec5} の、指数関数で書ける写像 $\pa$（exponential map）とは別のものである。
+\end{prop}
+\begin{proof}
+\emph{$W$ によらないこと。}$W,W'\in\GL_N(A)$ を、$g\oplus k$、$g\oplus k'$ の持ち上げとする（$k$ に $1$ を加えれば $N$ はそろえられ、$e$ には $0$ が加わるだけである）。$a=k^{-1}k'$ とおく。補題~\ref{D:lem:K1} により、$a\oplus1_n\oplus a^{-1}$ の持ち上げ $C\in\GL_{2N-n}(A)$ がある。また、$L:=W'^{-1}W\in\GL_N(A)$ は $1_n\oplus a^{-1}$ の持ち上げである。そこで
+\[
+\widehat W:=(W\oplus1_N)(1_n\oplus C),\qquad\widehat W':=W'\oplus L
+\]
+とおくと、どちらも $\GL_{2N}(A)$ の元で、$\pi$ の値は $g\oplus k'\oplus1_n\oplus a^{-1}$ である。よって $r=\widehat W'\widehat W^{-1}\in\GL_{2N}(J)$ である。$1_n\oplus C$ は $p_n$ と可換なので $\widehat Wp_n\widehat W^{-1}=Wp_nW^{-1}\oplus0$、また $\widehat W'p_n\widehat W'^{-1}=W'p_nW'^{-1}\oplus0$ だから、この 2 つは $r$ で共役であり、$K_0(J)$ の同じ元を定める。
+
+\emph{$g$ の類だけで決まること。}$h\in\GL_n(Q)$ が $1$ と結べるなら、$1$ と結べる $a\in\GL_n(A)$、$\pi(a)=h$ をとり、道 $a_t$（$a_0=1$、$a_1=a$）を選ぶ。$W_t=(a_t\oplus1)W$ は $\pi(a_t)g\oplus k$ の持ち上げなので、$W_tp_nW_t^{-1}$ は $\Mat_N(\Jp)$ の冪等元の連続な道である。よって $\delta[hg]=\delta[g]$ となる。$g\oplus1$ と $g$、$g_1\oplus g_2$ については、持ち上げの直和をとり、成分の順序を入れ替えるスカラー行列で共役をとればよい。
+\end{proof}
+
+\begin{thm}\label{D:thm:exact}
+\tP\ 次の列は完全である。
+\begin{equation}\label{D:eq:exact}
+K_1(J)\to K_1(A)\to K_1(Q)\xrightarrow{\ \delta\ }K_0(J)\to K_0(A)\to K_0(Q).
+\end{equation}
+$\delta$ は自然である。すなわち、$\varphi:A\to A'$ が $\varphi(J)\subset J'$ をみたせば、$\delta$ と $\varphi_*$ は可換である。
+\end{thm}
+\begin{proof}
+合成が $0$ になることは、どこでもすぐに分かる（$K_1(Q)$ では、$g=\pi(a)$ なら $W=a\oplus a^{-1}$ がとれて $Wp_nW^{-1}=p_n$。$K_0(J)$ では、$Wp_nW^{-1}$ は $\Ap$ の中で $p_n$ と共役）。核が像に入ることを示す。
+
+\emph{$K_1(A)$。}$g\in\GL_n(A)$ について $[\pi(g)]=0$ とする。$n$ を大きくして、$\pi(g)$ は $1$ と結べるとしてよい。補題~\ref{D:lem:K1}(c) から $\pi(a)=\pi(g)$、$[a]=0$ となる $a$ があり、$[g]=[ga^{-1}]$、$ga^{-1}\in\GL_n(J)$ である。
+
+\emph{$K_1(Q)$。}$\delta[g]=0$ とする。補題~\ref{C:lem:std}(b) により、$g$ を $g\oplus1_k$ に取り替えて、$r(Wp_nW^{-1})r^{-1}=p_n$ となる $r\in\GL_N(\Jp)$ があるとしてよい。両辺をスカラー行列に移すと、$r$ のスカラー部分 $s$ は $p_n$ と可換である。$r$ を $s^{-1}r$ に取り替えて $r\in\GL_N(J)$ としてよい。$rW$ は $p_n$ と可換なので $rW=a\oplus b$ と書け、$\pi(a)=g$ である。
+
+\emph{$K_0(J)$。}$x=[e]-[p_n]$（補題~\ref{C:lem:std}(a) の形）が $K_0(A)$ で $0$ とする。必要なら $e$、$p_n$ に $p_k$ を加えて（順序を入れ替えて $p_{n+k}$ とみる）、$e=wp_nw^{-1}$、$w\in\GL_N(\Ap)$ としてよい。$\pi(e)=p_n$ なので、$\pi(w)$ と $w$ のスカラー部分 $s$ は $p_n$ と可換である。$w$ を $ws^{-1}$ に取り替えて $w\in\GL_N(A)$ としてよい。$\pi(w)=g\oplus k$ と書けるから、$W=w$ は \eqref{D:eq:W} の条件をみたし、$x=\delta[g]$ である。
+
+\emph{$K_0(A)$。}$x=[e]-[p_n]\in K_0(A)$ が $K_0(Q)$ で $0$ とする。同じように、$g\pi(e)g^{-1}=p_n$ となる $g\in\GL_N(Q)$ があるとしてよい。$g\oplus g^{-1}$ の持ち上げ $w$ をとると、$e'=w(e\oplus0)w^{-1}$ は $\pi(e')=p_n$ をみたすので $\Jp$ の行列で、$x=[e']-[p_n]$ は $K_0(J)$ から来る。
+
+自然性は、$W$ の像をとればよい。
+\end{proof}
+この証明は、\eqref{D:eq:W} の $k$ を何でもよいとしたおかげで短くなっている。
+
+\subsection{Fredholm 指数}\label{D:ss:fred}
+\begin{prop}\label{D:prop:pi}
+\tP\ $g\in\GL_n(Q)$ をユニタリとし、$\pi(v)=g$ となる\textbf{部分等長元} $v\in\Mat_n(\Ap)$（$v=vv^*v$ となる元。このとき $v^*v$ と $vv^*$ は射影）があるとする。このとき $1-v^*v$、$1-vv^*$ は $\Mat_n(J)$ の射影で
+\begin{equation}\label{D:eq:pi}
+\delta[g]=[1-v^*v]-[1-vv^*] .
+\end{equation}
+\end{prop}
+\begin{proof}
+$W=\begin{pmatrix}v&1-vv^*\\1-v^*v&v^*\end{pmatrix}$ とおく。$v(1-v^*v)=0$、$(1-vv^*)v=0$ から $WW^*=W^*W=1$ で、$\pi(W)=g\oplus g^{*}$ である。$Wp_nW^*=vv^*\oplus(1-v^*v)$ なので、$\delta[g]=[vv^*]+[1-v^*v]-[1_n]=[1-v^*v]-[1-vv^*]$ となる（$v$ のスカラー部分は $g$ と同じく $1$ なので、$W\in\GL_{2n}(A)$ である）。$A$ が単位元をもつときは、$g$、$v$ を $Q$、$A$ に成分をもつ普通の行列と考えてよい。
+\end{proof}
+
+\begin{ex}[Fredholm 指数]\label{D:ex:fred}
+$A=\cB(\sHil)$、$J=\Kop$ とする。$Q=\cB(\sHil)/\Kop$ を Calkin 環という。Atkinson の定理（基礎4 定理 5.7）により、$T$ が Fredholm であることは $\pi(T)$ が可逆であることと同じである。$K_0(\Kop)=\Z$（階数。問~\ref{pr:C_BH}）のもとで
+\begin{equation}\label{D:eq:fred}
+\delta[\pi(T)]=\dim\Ker T-\dim\Coker T=\ind T
+\end{equation}
+である。実際、$\Ker T$ への射影を $P_0$ とすると、$|T|+P_0$ は可逆で正なので、極分解 $T=v|T|$ から $\pi(T)=\pi(v)\pi(|T|+P_0)$ で、$[\pi(T)]=[\pi(v)]$ である（$|T|+P_0$ は $1$ と結べる）。$v$ は $\Ker v=\Ker T$、$\Ran v=\Ran T$ となる部分等長作用素なので、\eqref{D:eq:pi} から \eqref{D:eq:fred} が出る。\eqref{D:eq:exact} の $K_1(Q)$ での完全性は、「$T$ の指数が $0$ なら、ある $m$ について、$T\oplus1_m$ にコンパクト作用素を加えて可逆にできる」ことを言っている（実際には $m=0$ でよい。$\Ker T$ から $(\Ran T)^\perp$ への同型を $T$ に加えれば可逆になる）。
+\end{ex}
+
+\begin{ex}[Toeplitz 作用素]\label{D:ex:toep}
+$\ell^2(\N)$（$\N=\{0,1,2,\dots\}$）の右シフト $S$ について、$S^*S=1$ で、$1-SS^*$ は最初の成分への射影である。$S$ の生成する C*環は $\Kop$ を含み（$S^m(1-SS^*)S^{*n}$ は行列単位だから）、$\Kop$ で割るとユニタリ元 $z=\pi(S)$ の生成する環になる。$\lambda\in\U(1)$ について、対角なユニタリ作用素 $\mathrm{diag}(1,\lambda,\lambda^2,\dots)$ による共役は $S$ を $\lambda S$ に、$\Kop$ を $\Kop$ に移すので、$\Spec(z)$ は回転で変わらず、$\U(1)$ 全体である。よって、この環は $C(\U(1))$ である。\eqref{D:eq:pi} から $\delta[z]=-[1-SS^*]$、すなわち $\delta[z]=-1\in K_0(\Kop)=\Z$ である。$K_1(C(\U(1)))=\Z[z]$ なので、これは Toeplitz 作用素の指数定理 $\ind T_f=-\wind f$（基礎4 定理 5.12）にほかならない。
+\end{ex}
+
+\subsection{分裂する列、安定性、和}\label{D:ss:split}
+\begin{prop}\label{D:prop:split}
+\tP\ $\pi:A\to Q$ に、$\pi\circ s=\id$ となる準同型 $s:Q\to A$ があれば、$i=0,1$ について $0\to K_i(J)\to K_i(A)\to K_i(Q)\to0$ は完全で、$s_*$ により分裂する。
+\end{prop}
+\begin{proof}
+$K_i(A)\to K_i(Q)$ は全射なので、$\delta=0$、よって $K_0(J)\to K_0(A)$ は単射である。$g\in\GL_n(J)$ が $\GL_n(A)$ の道 $g_t$ で $1$ と結べるなら、$g_t\cdot s(\pi(g_t))^{-1}$ は $\GL_n(J)$ の中の道で、$g$ と $1$ を結ぶ。よって $K_1(J)\to K_1(A)$ も単射である。
+\end{proof}
+この命題により、単位元のない環の主張は、多くの場合、単位元のある環の主張に帰着する。たとえば $0\to\Mat_n(A)\to\Mat_n(\Ap)\to\Mat_n(\C)\to0$ は分裂するので、すべての $A$ について $K_0(\Mat_n(A))\cong K_0(A)$ となり、補題~\ref{C:lem:cont} と合わせて
+\begin{equation}\label{D:eq:stab}
+K_i(A)\cong K_i(\Mat_n(A))\cong K_i(\AK A)\qquad(a\mapsto a\oplus0)
+\end{equation}
+が成り立つ。$K_i(A\times B)=K_i(A)\oplus K_i(B)$ も分かる。
+
+次の補題は、これから何度も使う。
+\begin{lem}\label{D:lem:add}
+\tP\ $i=0,1$ とする。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\varphi,\psi:A\to B$ が準同型で、すべての $a,a'$ について $\varphi(a)\psi(a')=0$ なら、$\varphi+\psi$ も準同型で、$(\varphi+\psi)_*=\varphi_*+\psi_*$ である。
+\item $M$ を単位元をもつ C*環、$B\subset M$ を閉両側イデアル、$v\in M$ を等長元（$v^*v=1$）とする。$\varphi:A\to B$ に対し、$v\varphi v^*:a\mapsto v\varphi(a)v^*$ も準同型で、$(v\varphi v^*)_*=\varphi_*$ である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $\Mat_2(B)$ への準同型 $a\mapsto\varphi(a)\otimes e_{11}+\psi(a)\otimes R_te_{11}R_t^{-1}$（$0\le t\le\frac\pi2$、$R_t$ は回転行列）は、$(\varphi+\psi)\oplus0$ と $\varphi\oplus\psi$ を結ぶホモトピーである。後者は $A\to B\times B\subset\Mat_2(B)$ と分解し、$K_i(B\times B)=K_i(B)\oplus K_i(B)$ だから、$\varphi_*+\psi_*$ を引き起こす（$b\mapsto0\oplus b$ は、回転行列による共役で $b\mapsto b\oplus0$ とホモトピックである）。
+(b) $w=\begin{pmatrix}v&1-vv^*\\0&v^*\end{pmatrix}$ は $\Mat_2(M)$ のユニタリ元で、$w(b\oplus0)w^*=vbv^*\oplus0$ である。$\Mat_4(M)$ の中で $w\oplus w^*$ は、ユニタリ元の道で $1$ と結べるので、これによる $\Mat_4(B)$ の自己同型は恒等写像とホモトピックで、$K_i$ には恒等写像を引き起こす。
+\end{proof}
+
+\subsection{懸垂と、列の左への延長}\label{D:ss:sus}
+$\Sus A:=C_0((0,1),A)$ を\textbf{懸垂}という。$\GL_n(\Sus A)$ は、$\GL_n(A)$ の、$1$ を基点とするループの群なので
+\begin{equation}\label{D:eq:pi1}
+K_1(\Sus A)=\varinjlim_n\pi_1(\GL_n(A),1),\qquad K_1(\Sus^mA)=\varinjlim_n\pi_m(\GL_n(A),1)
+\end{equation}
+である。ループの径数 $t\in[0,1]$ と $z=\ee(t)\in\U(1)$ を同一視する。$\Sus A$ は $C(\U(1),A)$ の、$z=1$ で $0$ になる元の全体であり、定数の埋め込み $A\to C(\U(1),A)$ があるので、命題~\ref{D:prop:split} から
+\begin{equation}\label{D:eq:circle}
+K_i(C(\U(1),A))\cong K_i(A)\oplus K_i(\Sus A).
+\end{equation}
+
+\begin{prop}\label{D:prop:sus}
+\tP
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\{f\in C([0,1],A):f(0)=0\}\to A$、$f\mapsto f(1)$ の核は $\Sus A$ で、指数写像 $K_1(A)\to K_0(\Sus A)$ は同型である。
+\item $\GL_n(Q)$ のループ $g_t$（$g_0=g_1=1$）を、$\GL_n(A)$ の道 $\tilde g_t$、$\tilde g_0=1$ に持ち上げ、$\pa[g]:=[\tilde g_1]\in K_1(J)$ とおくと、\eqref{D:eq:exact} の左に続く列
+\begin{equation}\label{D:eq:left}
+K_1(\Sus A)\to K_1(\Sus Q)\xrightarrow{\ \pa\ }K_1(J)\to K_1(A)
+\end{equation}
+は完全である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) 真ん中の環では、$f_s(t)=f(st)$ が恒等写像と $0$ を結ぶホモトピーなので、$K_0$、$K_1$ は $0$ である。\eqref{D:eq:exact} を使えばよい。
+
+(b) まず、次のことを示す。\emph{$T$ をコンパクト空間、$G:T\times[0,1]\to\GL_n(Q)$ を連続写像とし、$G_0$ の持ち上げ $T\to\GL_n(A)$ があれば、$G$ の持ち上げで、$t=0$ で与えられたものに等しいものがある。}$[0,1]$ を細かく分けて、小区間 $[t_l,t_{l+1}]$ の上で $\|G_{t_l}^{-1}G_t-1\|<1$ とし、$\ell_t=\log(G_{t_l}^{-1}G_t)$ とおく。$C(T\times[t_l,t_{l+1}],A)\to C(T\times[t_l,t_{l+1}],Q)$ は全射なので（1 の分割で、有限個の点の値の持ち上げを混ぜれば像が稠密なことが分かり、命題~\ref{B:prop:quot} により像は閉じている）、$\ell$ の持ち上げ $\tilde\ell$ がある。$\tilde\ell_t-\tilde\ell_{t_l}$ に取り替えて $\tilde\ell_{t_l}=0$ とし、$\tilde G_t=\tilde G_{t_l}\exp(\tilde\ell_t)$ とつなげばよい。
+
+$T$ が 1 点のとき、ループの持ち上げ $\tilde g$ がある。別の持ち上げ $\tilde g'$ については、$\tilde g'_t\tilde g_t^{-1}\in\GL_n(J)$ が $1$ と $\tilde g_1'\tilde g_1^{-1}$ を結ぶ。ループのホモトピーも持ち上がる（$T=[0,1]$。ホモトピーの両端 $t=0$ では $1$ に持ち上げておく。$t=1$ での値は $\GL_n(J)$ の道になる）。よって $\pa$ は矛盾なく決まる。持ち上げの積は積の持ち上げなので、$\pa$ は準同型である。完全性：$\pa[g]=0$ なら、$n$ を大きくして $\tilde g_1$ を $\GL_n(J)$ の道で $1$ と結べる。$\tilde g$ にこの道をつないだものは $\GL_n(A)$ のループで、$Q$ での像は $g$ とホモトピックである。$h\in\GL_n(J)$ が $K_1(A)$ で $0$ なら、$\GL_n(A)$ の道で $1$ と $h$ を結び、その $Q$ での像を $g$ とすれば $\pa[g]=[h]$ である。合成が $0$ になることは明らかである。
+\end{proof}
+残っているのは、$K_1(\Sus A)$ と $K_0(A)$ の関係である。$p\in\Mat_n(A)$ が射影（または冪等元）なら、$1-p+zp$（$z\in\U(1)$）は $\GL_n(A)$ のループである。これが同型 $K_0(A)\cong K_1(\Sus A)$ を与えることが Bott 周期性で、次の節で証明する。
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $K_1(A)=\pi_0(\GLinf(A))$、$K_1(\Sus A)=\pi_1(\GLinf(A))$、$K_1(A)\cong K_0(\Sus A)$。
+\item $\delta[g]=[Wp_nW^{-1}]-[p_n]$、$W$ は $g\oplus k$ の持ち上げ。部分等長元 $v$ が持ち上げなら $[1-v^*v]-[1-vv^*]$。
+\item $\delta[z]=-[1-SS^*]$ が Toeplitz の指数定理である。
+\item 直交する準同型の和は $\varphi_*+\psi_*$。等長元による共役は $K_i$ を変えない。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★標準}{D_disk}
+$D=\{z\in\C:|z|\le1\}$ とし、$0\to C_0(D\setminus\pa D)\to C(D)\to C(\U(1))\to0$ を考える。(a) $W(z)=\begin{pmatrix}z&\sqrt{1-|z|^2}\\-\sqrt{1-|z|^2}&\bar z\end{pmatrix}$ を使って $\delta[z]$ を計算し、同相写像 $D\setminus\pa D\cong\C$、$z\mapsto z/\sqrt{1-|z|^2}$ のもとで、問~\ref{pr:C_bott} の Bott 元 $[b]-[p_1]$ に等しいことを示せ。(b) $\delta:K_1(C(\U(1)))\to K_0(C_0(\C))$ が同型であることを示せ。
+\end{probl}
+\begin{probl}{標準}{D_K1BH}
+$\sHil$ を可分な無限次元とする。(a) $K_1(\cB(\sHil))=0$ を示せ。\hint{$\varphi(T)=T\oplus T\oplus\cdots$ について、$\varphi$ と $\id\oplus\varphi$ を比べる} (b) \eqref{D:eq:exact} と問~\ref{pr:C_BH} から、Calkin 環 $Q$ について $K_1(Q)\cong\Z$、$K_0(Q)=0$ であることを示せ。ただし $K_0(Q)=0$ には、§\ref{E:sec5} の 6 項完全列（定理~\ref{E:thm:six}）を使ってよい。
+\end{probl}
+\begin{probl}{標準}{D_lift}
+$J\subset A$、$Q=A/J$ とし、$A$ は単位元をもつとする。(a) $q\in Q$ を射影とし、$x=x^*\in A$ を $q$ の持ち上げとする。$\exp(2\pi ix)\in\GL_1(J)$ を示し、その類は $x$ のとり方によらないことを示せ。(b) \eqref{D:eq:left} の $\pa$ について、$\pa[1-q+zq]=[\exp(2\pi ix)]$ を示せ。(c) $q$ が $A$ の射影に持ち上がれば、この類は $0$ であることを確かめよ。
+\end{probl}

@@ -1,0 +1,157 @@
+%==================================================
+% 非可換幾何 第1巻　§3
+%==================================================
+\Needspace*{16\baselineskip}
+\section{\texorpdfstring{ベクトル束の代わり：射影加群と $K_0$}{ベクトル束の代わり：射影加群と K0}}\label{C:sec3}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item コンパクト空間の上のベクトル束は、$C(X)$ の上の有限生成射影加群と同じものである（Serre--Swan）。
+\item 環 $A$ の $K_0(A)$ は、$A$ の上の有限生成射影加群の Grothendieck 群である。元は行列環の冪等元（射影）で書ける。
+\item トレースは、階数の代わりになる準同型 $K_0(A)\to\C$ を与える。値は整数とは限らない。
+\item 充満な射影 $p$ から作った環 $p\Mat_n(A)p$ は、$A$ と同じ加群の理論をもつ（森田同値）。$K_0$ は変わらない。
+\end{enumerate}
+\end{goalbox}
+この節では、加群はすべて\textbf{右加群}とする（gerbe 第1巻 表 5 の約束）。$A^n$ の元は縦ベクトルで書き、$\Mat_n(A)$ は左から掛ける。
+
+\subsection{ベクトル束と射影加群}\label{C:ss:SS}
+$A$ を単位元をもつ環とする。ある $n$ と加群 $\mathsf M'$ について $\mathsf M\oplus\mathsf M'\cong A^n$ となる加群 $\mathsf M$ を、\textbf{有限生成射影加群}という。$A^n$ から $\mathsf M$ への射影は $A$ 線形なので、行列 $e\in\Mat_n(A)$、$e^2=e$ を掛ける写像であり、$\mathsf M\cong eA^n$ となる。逆に、\textbf{冪等元} $e$ から $eA^n\oplus(1-e)A^n=A^n$ である。
+
+\begin{thm}[Serre--Swan]\label{C:thm:SS}
+\tP\ $X$ をコンパクト Hausdorff 空間とする。ベクトル束 $E\to X$ に連続な切断の加群 $\Gam(E)$ を対応させると、ベクトル束と準同型の圏から、有限生成射影 $C(X)$ 加群の圏への同値になる。
+\end{thm}
+\begin{proof}
+指数定理2 系 2.12 により、$E$ は連続な射影 $p:X\to\Mat_N(\C)$ の像と同型で、$\Gam(\Ran p)=p\,C(X)^N$ は有限生成射影加群である。逆に、有限生成射影加群 $eC(X)^N$ は、$e:X\to\Mat_N(\C)$ の像のなすベクトル束（指数定理2 補題 2.10）の切断の加群である。準同型については、$\Hom(E,F)$ の切断を $\Gam(E)\to\Gam(F)$ の $C(X)$ 線形写像に移す写像が全単射であることを示せばよい。$E,F$ が自明なら、どちらも $C(X)$ に成分をもつ行列の全体である。一般の場合は、直和因子に制限すればよい。
+\end{proof}
+こうして、「環 $A$ の上のベクトル束」を有限生成射影 $A$ 加群と考えることができる。
+
+\subsection{冪等元}\label{C:ss:idem}
+$A$ を単位元をもつ C*環とする。$\Minf(A)=\bigcup_n\Mat_n(A)$（$a$ を $a\oplus0$ と同一視）の冪等元 $e\in\Mat_n(A)$、$f\in\Mat_m(A)$ について
+\begin{equation}\label{C:eq:equiv}
+e\sim f\iff xy=e,\ yx=f\text{ となる }x\in\Mat_{n,m}(A),\ y\in\Mat_{m,n}(A)\text{ がある}
+\end{equation}
+とする。$x,y$ を $exf$、$fye$ に取り替えると、$x:fA^m\to eA^n$ と $y$ は互いに逆の同型になる。よって $e\sim f$ は $eA^n\cong fA^m$ と同じことで、とくに同値関係である。
+
+\begin{lem}\label{C:lem:idem}
+\tP
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $e\sim f$ なら、$w(e\oplus0_m)w^{-1}=0_n\oplus f$ となる $w\in\GL_{n+m}(A)$ がある。逆に、共役な冪等元は同値である。
+\item $e,f\in\Mat_n(A)$ が $\|e-f\|<\|2e-1\|^{-1}$ をみたせば、$u:=ef+(1-e)(1-f)$ は可逆で、$eu=uf$ である。
+\item $e_t\in\Mat_n(A)$（$t\in[0,1]$）が冪等元の連続な道なら、$g_te_0g_t^{-1}=e_t$、$g_0=1$ となる $\GL_n(A)$ の連続な道 $g_t$ がある。
+\item どの冪等元 $e$ にも、$ep=p$、$pe=e$ となる射影 $p$ がある。とくに $e\sim p$ である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $x=exf$、$y=fye$ としてよい。
+\[
+w=\begin{pmatrix}1-e&x\\y&1-f\end{pmatrix}
+\]
+とおくと、$(1-e)x=0$、$x(1-f)=0$ などから $w^2=1$ で、$w(e\oplus0)w=\begin{pmatrix}0&0\\y&0\end{pmatrix}w=0\oplus yx=0\oplus f$ となる。逆は、$f=geg^{-1}$ なら $x=eg^{-1}$、$y=ge$ とすればよい。
+(b) $eu=ef=uf$ は明らかで、$u=1+(2e-1)(f-e)$ だから $\|u-1\|<1$ である。
+(c) $[0,1]$ を細かく分け、$s,t$ が同じ小区間にあれば (b) の条件が成り立つようにする。小区間 $[t_l,t_{l+1}]$ では、$u_t=e_te_{t_l}+(1-e_t)(1-e_{t_l})$ が $e_tu_t=u_te_{t_l}$、$u_{t_l}=1$ をみたすので、$g_t=u_tg_{t_l}$ とつないでいけばよい。
+(d) $k=e^*-e$、$z=1+k^*k\ge1$ とおく。$k^*k=(e-e^*)(e^*-e)=ee^*+e^*e-e-e^*$ なので、$ez=ee^*e=ze$、$*$ をとって $e^*z=ze^*$ である。$p:=ee^*z^{-1}$ とすると $p^*=p$、$p^2=(ee^*e)e^*z^{-2}=eze^*z^{-2}=p$、$ep=p$、$pe=ee^*ez^{-1}=e$ となる。$x=p$、$y=e$ とすれば、$xy=e$、$yx=p$ である。
+\end{proof}
+(d) により、冪等元の代わりに射影だけを考えても、同値類は同じである。冪等元は計算に、射影はノルムの評価に便利なので、両方を使う。
+
+\subsection{\texorpdfstring{$K_0$ の定義}{K0 の定義}}\label{C:ss:K0}
+\begin{defn}\label{C:def:K0}
+$A$ を単位元をもつ C*環とする。$\Minf(A)$ の冪等元の同値類の全体は、$[e]+[f]=[e\oplus f]$ で可換モノイドになる。その Grothendieck 群を $K_0(A)$ と書く。
+\end{defn}
+言いかえると、$K_0(A)$ は、有限生成射影加群 $\mathsf M$ の類 $[\mathsf M]$ で生成され、$[\mathsf M\oplus\mathsf M']=[\mathsf M]+[\mathsf M']$ を関係式とする群である。単位的な準同型 $\varphi:A\to B$ は、行列の成分ごとに働いて $\varphi_*:K_0(A)\to K_0(B)$ を引き起こす。定義から直接、次のことが分かる。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $K_0(\C)=\Z$（階数）。定理~\ref{C:thm:SS} により、$K_0(C(X))=K^0(X)$ は指数定理2 の $K$ 群である。
+\item $K_0(\Mat_n(A))=K_0(A)$（$\Mat_k(\Mat_n(A))=\Mat_{kn}(A)$ による）。$K_0(A\times B)=K_0(A)\oplus K_0(B)$。
+\item \textbf{ホモトピー不変性。}単位的な準同型の族 $\varphi_t:A\to B$ で、各 $a$ について $t\mapsto\varphi_t(a)$ が連続なものがあれば、$(\varphi_0)_*=(\varphi_1)_*$ である（補題~\ref{C:lem:idem}(c)）。
+\end{itemize}
+
+\textbf{単位元のない場合。}$A$ が単位元をもつとは限らないとき、$\Ap\to\C$、$a+\lambda1\mapsto\lambda$ を使って
+\begin{equation}\label{C:eq:nonunital}
+K_0(A):=\Ker\bigl(K_0(\Ap)\to K_0(\C)=\Z\bigr)
+\end{equation}
+とする。$A$ が単位元をもつときは $\Ap\cong A\times\C$ なので、前の定義と一致する。$A=C_0(X)$ なら、$K_0(A)=\Kc^0(X)$ である。どんな準同型 $\varphi:A\to B$（単位的でなくてよい）も $\Ap\to B^+$ を通して $\varphi_*:K_0(A)\to K_0(B)$ を引き起こす。$A,B$ が単位元をもつときは、$\varphi_*[e]=[\varphi(e)]$ である。ホモトピー不変性も成り立つ。
+
+$p_n$ で、対角成分の最初の $n$ 個が $1$、ほかが $0$ の行列を表す（大きさは文脈で決める）。
+
+\begin{lem}\label{C:lem:std}
+\tP\ (a) $K_0(A)$ の元はすべて、$[e]-[p_n]$ の形に書ける。ここで $e\in\Mat_N(\Ap)$ は冪等元で、$e-p_n\in\Mat_N(A)$ である。(b) このような元が $0$ であることは、ある $k,l$ と $g\in\GL_{N+k+l}(\Ap)$ で $g(e\oplus p_k\oplus0_l)g^{-1}=p_n\oplus p_k\oplus0_l$ となるものがあることと同値である。
+\end{lem}
+\begin{proof}
+(a) $[e_1]-[e_2]$ に $[1-e_2]-[1-e_2]$ を加えて、$e_2=1_n$ としてよい。$e_1$ を $\C$ に移した行列は、階数 $n$ の冪等行列なので（核の元だから）、スカラーの可逆行列による共役で $p_n$ に移せる。同じ行列で $e_1$ を共役したものを $e$ とすればよい。(b) $K_0(\Ap)$ で $[e]=[p_n]$ であることは、ある冪等元 $f$ について $e\oplus f\sim p_n\oplus f$ となることで、$1-f$ を加えて $f=1_k$ としてよい。あとは補題~\ref{C:lem:idem}(a) と、成分の順序を入れ替える行列による共役を使う。
+\end{proof}
+
+\begin{lem}[極限との交換]\label{C:lem:cont}
+\tP\ $A_1\subset A_2\subset\cdots\subset A$ を C*環の増大列で、$\bigcup A_i$ が $A$ で稠密なものとする。このとき $\varinjlim K_0(A_i)\to K_0(A)$ は同型である。
+\end{lem}
+\begin{proof}
+$\Ap$ と $A_i^+$ に取り替えて、単位元を共有するとしてよい。\emph{全射。}$p\in\Mat_n(A)$ を射影とする。$\|x-p\|<\frac14$ となる自己共役な $x\in\Mat_n(A_i)$ をとると、$\Spec(x)$ は $0$ または $1$ からの距離が $\frac14$ より小さい点だけからなる（$\lambda\notin\{0,1\}$ について $\|(\lambda-p)^{-1}\|=\mathrm{dist}(\lambda,\{0,1\})^{-1}$ なので、この距離が $\|x-p\|$ より大きければ $\lambda-x=(\lambda-p)(1-(\lambda-p)^{-1}(x-p))$ は可逆）。$\frac12$ より大きい所で $1$、小さい所で $0$ となる関数を $x$ に施すと、射影 $q\in\Mat_n(A_i)$ で $\|q-x\|<\frac14$ となるものが得られ、$\|p-q\|<\frac12$ だから、補題~\ref{C:lem:idem}(b) により $p\sim q$ である。\emph{単射。}$e,f\in\Mat_n(A_i)$ を冪等元とし、$g\in\GL_n(A)$、$geg^{-1}=f$ とする（補題~\ref{C:lem:std}(b) により、この形の場合を考えればよい）。$g$ を $g'\in\GL_n(A_j)$（$j\ge i$）で近似すると、$g'eg'^{-1}$ は $f$ に近いので、$\Mat_n(A_j)$ の中で $f$ と共役である。
+\end{proof}
+
+\textbf{コンパクト作用素とのテンソル積。}左上への埋め込み $\Mat_n(A)\subset\Mat_{n+1}(A)$ は単射な準同型だから等長で、合併 $\Minf(A)$ には C*環のノルムが 1 つに決まる。その完備化を $\AK A$ と書く。$A=\C$ なら $\Kop$ であり、$A=\Kop$ なら $\AK\Kop\cong\Kop$ である（$\Kop(\sHil)$ の行列環は $\Kop(\sHil^n)$ だから）。$X$ がコンパクトなら $\AK{C(X)}=C(X,\Kop)$ である。補題~\ref{C:lem:cont} から、単位元をもつ $A$ について
+\begin{equation}\label{C:eq:stab}
+K_0(A)\cong K_0(\AK A)\qquad(\text{左上の成分への埋め込み }a\mapsto a\oplus0)
+\end{equation}
+となる。単位元のない場合は §\ref{D:ss:split} で示す。
+
+\subsection{トレースと次元}\label{C:ss:trace}
+$A$ を単位元をもつ C*環、$\tau$ をトレース状態とする。$\tau$ を $\Mat_n(A)$ に $\tau(a):=\sum_i\tau(a_{ii})$ で延ばすと、$\tau(xy)=\tau(yx)$（$x\in\Mat_{n,m}(A)$、$y\in\Mat_{m,n}(A)$）なので、$e\sim f$ なら $\tau(e)=\tau(f)$ である。よって
+\begin{equation}\label{C:eq:trace}
+\tau_*:K_0(A)\to\R,\qquad\tau_*[e]=\tau(e)
+\end{equation}
+が決まる。射影 $p$ については $\tau(p)=\tau(p^*p)\ge0$ なので、値は実数である。$A=\C$ なら階数、$A=C(X)$ で $\tau$ が確率測度 $\mu$ なら、$\int_X\rank E\,\dd\mu$ である。$X$ が連結なら整数になる。非可換な環では、整数にならないことがある。これが §\ref{G:sec7} の主題である。
+
+\subsection{充満な射影と森田同値}\label{C:ss:morita}
+$E\to X$ をどこでも $0$ でないベクトル束とすると、$\Gam(\End E)$ は、$C(X)$ とは違う環だが、同じ空間 $X$ を表しているはずである。このような環の関係を、\textbf{森田同値}という。
+
+$B$ を C*環とし、$P\in B$ を射影とする。$PBP$ は $P$ を単位元とする C*環である。$BPB=\{\sum_ix_iPy_i\ (\text{有限和})\}$ が $B$ で稠密なとき、$P$ は\textbf{充満}であるという。
+
+\begin{lem}\label{C:lem:full}
+\tP\ $P,P'\in B$ を射影とし、$P'$ は $BPB$ の閉包に入るとする。このとき、$z_1,\dots,z_r\in PBP'$ で $\sum_iz_i^*z_i=P'$ となるものがある。縦に並べたものを $Z$ とすると、$q=ZZ^*=(z_iz_j^*)\in\Mat_r(PBP)$ は射影で、
+\[
+P'BP'\to q\,\Mat_r(PBP)\,q,\qquad b\mapsto ZbZ^*
+\]
+は C*環の同型である。$P$ が充満でなくても成り立つ。$P'$ が充満なら、$q$ は $\Mat_r(PBP)$ の中で充満である。
+\end{lem}
+\begin{proof}
+$\|P'-\sum_{i=1}^rx_iPy_i\|<1$ となる $x_i,y_i$ をとる。$\mathbf x$ を $P'x_iP$ を横に並べた行、$\mathbf y$ を $Py_iP'$ を縦に並べた列とすると、$c=\mathbf x\mathbf y\in P'BP'$ は $\|P'-c\|<1$ をみたすので、$P'BP'$（$P'$ を単位元とする）で可逆である。$c^*c=\mathbf y^*\mathbf x^*\mathbf x\mathbf y\le\|\mathbf x\|^2\mathbf y^*\mathbf y$ だから、$\mathbf y^*\mathbf y$ もある正の数以上で、$P'BP'$ で可逆である。$Z:=\mathbf y(\mathbf y^*\mathbf y)^{-1/2}$ とすれば $Z^*Z=P'$ となる。$q^2=ZP'Z^*=q$、$Z=qZ$ で、逆写像は $b'\mapsto Z^*b'Z$ である。最後に、$P'$ が充満であるとする。$P\in\overline{BP'B}$ で $P'=Z^*Z$ だから、$P$ は $\sum_lPu_lZ^*\cdot Zv_lP$（$u_l,v_l\in B$）の形の元で近似できる。$R_l:=Pu_lZ^*$ は成分 $Pu_lz_i^*\in PBP$ の行、$C_l:=Zv_lP$ は成分 $z_iv_lP\in PBP$ の列で、$Z=qZ$ から $R_lC_l=R_l\,q\,C_l$ である。$R_l$ を第 $1$ 行、$C_l$ を第 $1$ 列にもち、ほかの成分が $0$ の $r$ 次行列 $\widetilde R_l,\widetilde C_l\in\Mat_r(PBP)$ を使えば、$\sum_l\widetilde R_l\,q\,\widetilde C_l=\bigl(\sum_lR_lC_l\bigr)\oplus0$ は $P\oplus0$ に近い。よって $P\oplus0$ は $q$ の生成する閉両側イデアルに入る。$P$ は $PBP$ の単位元なので、行列単位を左右から掛ければ、$\Mat_r(PBP)$ の単位元もこのイデアルに入る。
+\end{proof}
+
+\begin{defn}\label{C:def:morita}
+単位元をもつ C*環 $A,B$ について、ある $n$ と、$\Mat_n(A)$ の充満な射影 $p$ で $B\cong p\Mat_n(A)p$ となるものがあるとき、$A$ と $B$ は\textbf{森田同値}であるという。
+\end{defn}
+補題~\ref{C:lem:full} を $\Mat_n(A)$ と $P=p$、$P'=p_1$（$p_1\Mat_n(A)p_1=A$）に使うと、$A\cong q\Mat_r(B)q$ となるので、この関係は対称である。同じ補題から、反射律と推移律も分かり、同値関係になる（問~\ref{pr:C_equiv}）。$A$、$B$ が森田同値であることは、右加群の圏が $\C$ 線形な圏として同値であることと同じである\tC（代数の森田の定理と、$\C$ 上の環として同型な C*環は $*$ も含めて同型であるという定理による）。単位元のない環では、$\AK A\cong\AK B$ であるとき\textbf{安定同型}であるという言葉を使う。単位元をもつ場合には、安定同型と森田同値は一致する\tC（Brown--Green--Rieffel [BGR]）。
+
+\begin{thm}\label{C:thm:morita}
+\tP\ $A$ を単位元をもつ C*環、$p\in\Mat_n(A)$ を充満な射影、$B=p\Mat_n(A)p$ とする。包含 $\Mat_k(B)\subset\Mat_{kn}(A)$ は同型 $K_0(B)\cong K_0(A)$ を引き起こす。加群で書くと、$\mathsf M\mapsto\mathsf M\otimes_BpA^n$ である。
+\end{thm}
+\begin{proof}
+\emph{全射。}補題~\ref{C:lem:full} を、環 $\Mat_n(A)$ と $P=p$、$P'=1$ に使い、$Z^*Z=1$ となる $Z$（$p\Mat_n(A)$ の元を $r$ 個縦に並べたもの）をとる。$\Minf(A)$ の冪等元は、$0$ を加えて、ある $k$ についての冪等元 $f\in\Mat_k(\Mat_n(A))$ とみなせる。$Z_k=Z\oplus\dots\oplus Z$（$k$ 個）とおくと、$Z_kfZ_k^*$ は $\Mat_{kr}(B)$ の冪等元で、$x=fZ_k^*$、$y=Z_kf$ とすれば $xy=f$、$yx=Z_kfZ_k^*$ なので、$f$ と同値である。\emph{単射。}$f,f'$ を $\Minf(B)$ の冪等元とし、$\Minf(A)$ で同値とする。$xy=f$、$yx=f'$、$x=fxf'$、$y=f'yf$ となる $x,y$ をとると、$f,f'$ は $p$ を並べた射影で左右から挟んでも変わらないので、$x,y$ の成分は $p\Mat_n(A)p=B$ に入り、$f$ と $f'$ は $\Minf(B)$ でも同値である。$K_0(A)$ で $[f]-[f']=0$ なら、$\Minf(A)$ の冪等元 $h$ で $f\oplus h\sim f'\oplus h$ となるものがある。全射の証明から $h$ は $\Minf(B)$ の冪等元にとれるので、$K_0(B)$ でも $[f]=[f']$ である。\emph{加群。}最後の主張は、$fB^k\otimes_BpA^n\cong f(pA^n)^k=fA^{kn}$ による。
+\end{proof}
+
+\begin{ex}\label{C:ex:morita}
+(1) $\Mat_n(A)$ と $A$ は森田同値である（$p=1$）。(2) $E\to X$ を、コンパクト空間の上の、どの点でも階数が $1$ 以上のベクトル束とする。$E=\Ran p$ と書くと、$\Gam(\End E)=p\Mat_N(C(X))p$ で、$p$ は充満である（$C(X,\Mat_N(\C))$ の閉両側イデアルは、$X$ のある閉集合の上で $0$ になる関数の全体だから。問~\ref{pr:C_equiv}(b)）。よって $\Gam(\End E)$ と $C(X)$ は森田同値である。(3) 可換な環どうしでは、森田同値なら同型である。中心は森田同値で変わらないからである（問~\ref{pr:C_equiv}(c)）。
+\end{ex}
+「空間」を森田同値を除いて考えるなら、$\Gam(\End E)$ と $C(X)$ は同じ空間を表す。gerbe のねじれが入ると、局所的には $C(X)$ と森田同値なのに、全体ではそうでない環が現れる（§\ref{F:sec6}）。
+
+\Needspace*{12\baselineskip}
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item ベクトル束 $\leftrightarrow$ 有限生成射影 $C(X)$ 加群 $\leftrightarrow$ $\Minf(C(X))$ の冪等元。
+\item $K_0(A)=\{[e]-[p_n]\}$。近い冪等元、道で結べる冪等元は共役である。
+\item $\tau_*:K_0(A)\to\R$ が階数の代わりになる。
+\item $p$ が充満なら、$K_0(p\Mat_n(A)p)\cong K_0(A)$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_bott}
+$z\in\C$ に対し
+\[
+b(z)=\frac1{1+|z|^2}\begin{pmatrix}|z|^2&z\\\bar z&1\end{pmatrix}
+\]
+とおく。(a) $b(z)$ は階数 $1$ の射影で、$|z|\to\infty$ のとき $p_1=1\oplus0$ に近づくことを確かめよ。したがって $[b]-[p_1]\in K_0(C_0(\C))$ である。(b) $b$ の像のなす $S^2=\C\cup\{\infty\}$ の上の線束は、タウトロジー直線束 $\cO(-1)$ と同型であることを示し、$[b]-[p_1]$ が指数定理2 の Bott 元であることを説明せよ。\hint{$b(z)$ の像は $(z,1)$ が張る}
+\end{probl}
+\begin{probl}{標準}{C_BH}
+(a) $\sHil$ を可分な無限次元とする（(b)(c) も同じ）。$\Kop(\sHil)$ について、$K_0(\Kop)\cong\Z$ で、同型は有限階数の射影の階数で与えられることを示せ。(b) $K_0(\cB(\sHil))=0$ を示せ。\hint{$\sHil\cong\sHil\oplus\sHil\oplus\cdots$ から、どの射影 $e$ にも $e\oplus f\sim f$ となる $f$ がある} (c) $\cB(\sHil)$ には、トレース状態がないことを示せ。
+\end{probl}
+\begin{probl}{★標準}{C_equiv}
+(a) 定義~\ref{C:def:morita} の関係の推移律を示せ。(b) $X$ をコンパクトとする。$C(X,\Mat_N(\C))$ の閉両側イデアルは、ある閉集合 $F\subset X$ について $\{a:a|_F=0\}$ であることを示せ。(c) $p\in\Mat_n(A)$ を充満な射影とし、$Z(A)$ を $A$ の中心とする。$Z(A)\to Z(p\Mat_n(A)p)$、$c\mapsto cp$ が同型であることを示せ。\hint{逆写像は、補題~\ref{C:lem:full} の $Z$ を使って $c'\mapsto\sum_iz_i^*c'z_i$ とする}
+\end{probl}

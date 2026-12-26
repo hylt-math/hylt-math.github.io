@@ -1,0 +1,253 @@
+%==================================================
+% 非可換幾何 第1巻　§2
+%==================================================
+\Needspace*{16\baselineskip}
+\section{C*環と Gelfand--Naimark の定理}\label{B:sec2}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item C*環のノルムは、環の構造だけで決まる。準同型は自動的にノルムを増やさず、単射なら等長である。
+\item 単位元をもつ可換な C*環は、コンパクト Hausdorff 空間の上の連続関数の環にほかならない。空間は、環の指標（$\C$ への準同型）の全体として取り戻せる。
+\item 正規な元 $a$ と、そのスペクトルの上の連続関数 $f$ から、$f(a)$ が作れる。この節の証明は、ほとんどがこの関数計算でできている。
+\item どの C*環も、Hilbert 空間の上の作用素の環として実現できる（GNS 構成）。
+\end{enumerate}
+\end{goalbox}
+この節では、作用素環の初歩を、証明をつけて復習する。使うのは、Hahn--Banach の定理、一様有界性の原理、Stone--Weierstrass の定理、Banach--Alaoglu の定理、Krein--Milman の定理、コンパクト Hausdorff 空間の上に連続関数が十分にあること（Urysohn、Tietze）と、1 変数の複素関数論だけである。よく覚えている読者は、定義~\ref{B:def:cstar}、定理~\ref{B:thm:GN}、命題~\ref{B:prop:fc}、§\ref{B:ss:univ} だけを見て、§\ref{C:sec3} に進んでよい。
+
+\subsection{定義と例}\label{B:ss:def}
+\begin{defn}\label{B:def:cstar}
+$\C$ 上の Banach 環 $A$（積をもつ完備なノルム空間で $\|ab\|\le\|a\|\|b\|$）に、反線形な写像 $a\mapsto a^*$ で $(ab)^*=b^*a^*$、$a^{**}=a$ となるものがあり
+\begin{equation}\label{B:eq:cstar}
+\|a^*a\|=\|a\|^2\qquad(a\in A)
+\end{equation}
+が成り立つとき、$A$ を\textbf{C*環}という。C*環の間の\textbf{準同型}とは、線形で、積と $*$ を保つ写像をいう。どちらの環にも単位元があるとき、$\varphi(1)=1$ となる準同型を\textbf{単位的}という。
+\end{defn}
+\eqref{B:eq:cstar} から $\|a\|^2\le\|a^*\|\|a\|$、したがって $\|a^*\|=\|a\|$ である。$a^*=a$ のとき\textbf{自己共役}、$a^*a=aa^*$ のとき\textbf{正規}、$u^*u=uu^*=1$ のとき\textbf{ユニタリ}、$p=p^*=p^2$ のとき\textbf{射影}という。$A\ne0$ に単位元があれば $\|1\|=1$、ユニタリ元のノルムも $1$ である。
+
+\begin{ex}\label{B:ex:first}
+(1) $X$ を局所コンパクトな Hausdorff 空間とする。無限遠で消える連続関数の全体 $C_0(X)$ は、$f^*=\bar f$ と最大値ノルムで可換な C*環である。単位元があるのは $X$ がコンパクトのときに限り、そのとき $C(X)$ と書く。(2) Hilbert 空間 $\sHil$ の有界作用素の全体 $\cB(\sHil)$ は C*環である。$\|Tx\|^2=\ip{T^*Tx}{x}\le\|T^*T\|\|x\|^2$ から $\|T\|^2\le\|T^*T\|\le\|T^*\|\|T\|=\|T\|^2$、すなわち \eqref{B:eq:cstar} が出る。そのなかで $*$ と積とノルムの極限について閉じた部分空間も C*環で、行列環 $\Mat_n(\C)$ とコンパクト作用素の環 $\Kop=\Kop(\sHil)$ がその例である。(3) $X$ をコンパクトとすると、$C(X,\Mat_n(\C))$ は C*環で、$n\ge2$ なら非可換である。(4) gerbe 第2巻の $A(Z)=\Gam_0(Z,\Kop_\cE)$ も C*環である。
+\end{ex}
+
+\textbf{単位元の付加。}単位元をもたない環を扱うために、$\Ap:=A\oplus\C$ とし、$(a,\lambda)$ を $a+\lambda1$ と書いて、積を自然に定める。
+
+\begin{lem}\label{B:lem:unit}
+\tP\ $A$ が C*環なら、$\Ap$ は C*環で、$A$ はその閉両側イデアル、$\Ap/A=\C$ である。$A$ が単位元 $1_A$ をもつときは、$\Ap\cong A\times\C$（$a+\lambda1\mapsto(a+\lambda1_A,\lambda)$）である。
+\end{lem}
+\begin{proof}
+$A$ が単位元をもてば、後半の写像は $*$ 環の同型なので、右辺のノルム（2 つのノルムの大きいほう）を移せばよい。$A$ が単位元をもたないとする。$x=a+\lambda1$ に対し $\|x\|:=\sup\{\|xb\|:b\in A,\|b\|\le1\}$ とおく。$a\in A$ のノルムは、$b=a^*/\|a\|$ とすれば分かるように、もとのノルムと同じである。$\|x\|=0$、$\lambda\ne0$ なら、$e=-\lambda^{-1}a$ はすべての $b\in A$ に対し $eb=b$ をみたし、$*$ をとると $be^*=b$ となるので、$e=ee^*=e^*$ が $A$ の単位元になって矛盾する。よって $\|\cdot\|$ はノルムである。$A$ は $\Ap$ の中で完備な余次元 $1$ の部分空間なので、$\Ap$ は完備である。最後に $\|xb\|^2=\|b^*x^*xb\|\le\|x^*x\|$ から $\|x\|^2\le\|x^*x\|\le\|x^*\|\|x\|$ となり、$\|x\|=\|x^*\|$ と \eqref{B:eq:cstar} が従う。
+\end{proof}
+
+\subsection{スペクトル}\label{B:ss:spec}
+$A$ を単位元をもつ Banach 環とする。$a\in A$ の\textbf{スペクトル}を
+\[
+\Spec(a)=\Spec_A(a):=\{\lambda\in\C:\lambda1-a\text{ が }A\text{ で可逆でない}\}
+\]
+とし、単位元のない C*環の元には $\Spec_{\Ap}$ を使う。$\|x\|<1$ なら $(1-x)^{-1}=\sum_{n\ge0}x^n$ なので、可逆元の全体は開集合で、逆元をとる写像は連続である。また $|\lambda|>\|a\|$ なら $\lambda\notin\Spec(a)$ なので、$\Spec(a)$ はコンパクトである。
+
+\begin{thm}\label{B:thm:radius}
+\tP\ $A\ne0$ とする。$\Spec(a)$ は空でなく、$r(a):=\max\{|\lambda|:\lambda\in\Spec(a)\}=\lim_{n\to\infty}\|a^n\|^{1/n}$ である。
+\end{thm}
+\begin{proof}
+$R(\lambda)=(\lambda1-a)^{-1}$ とおく。$R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$ なので、連続な線形汎関数 $\varphi$ について $\varphi(R(\lambda))$ は $\C\setminus\Spec(a)$ で正則で、$|\lambda|\to\infty$ のとき $0$ に近づく。$\Spec(a)=\emptyset$ なら、Liouville の定理により $\varphi(R(\lambda))=0$ がすべての $\varphi$ で成り立ち、Hahn--Banach の定理から $R(\lambda)=0$ となって、可逆であることに矛盾する。
+
+$\varphi(R(\lambda))=\sum_{n\ge0}\varphi(a^n)\lambda^{-n-1}$ は、$|\lambda|>\|a\|$ での展開だが、左辺は $|\lambda|>r(a)$ で正則なので、級数もそこで収束する。よって $|\lambda|>r(a)$ なら、すべての $\varphi$ について $\sup_n|\varphi(\lambda^{-n}a^n)|<\infty$ で、一様有界性の原理から $\sup_n\|\lambda^{-n}a^n\|<\infty$、したがって $\limsup\|a^n\|^{1/n}\le|\lambda|$ である。逆に $\lambda\in\Spec(a)$ なら、$\lambda^n-a^n=(\lambda-a)b=b(\lambda-a)$（$b=\sum_{i+j=n-1}\lambda^ia^j$）は可逆でないので $|\lambda|^n\le\|a^n\|$ である。よって $r(a)\le\liminf\|a^n\|^{1/n}$ となる。
+\end{proof}
+
+\begin{prop}\label{B:prop:norm}
+\tP\ $A$ を C*環とする。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item すべての $a\in A$ について $\|a\|^2=r(a^*a)$ である。したがって、C*環のノルムは、$*$ 環としての構造だけで決まる。
+\item 準同型 $\varphi:A\to B$ は $\|\varphi(a)\|\le\|a\|$ をみたす。
+\item $A$ が単位元をもつとき、自己共役な $a$ について $\Spec(a)\subset\R$、ユニタリな $u$ について $\Spec(u)\subset\U(1)$ である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $h=h^*$ なら $\|h^2\|=\|h\|^2$ なので、$\|h^{2^m}\|=\|h\|^{2^m}$、よって $r(h)=\|h\|$ である。$h=a^*a$ とすればよい。
+(b) $\varphi$ を $\Ap\to B^+$ に延ばして、単位的としてよい。$\lambda-a$ が可逆なら $\lambda-\varphi(a)$ も可逆なので $\Spec(\varphi(a))\subset\Spec(a)$、よって $\|\varphi(a)\|^2=r(\varphi(a^*a))\le r(a^*a)=\|a\|^2$ となる。
+(c) $\lambda=\alpha+i\beta\in\Spec(a)$ とする。$t\in\R$ について $\lambda+it\in\Spec(a+it)$ なので
+\[
+\alpha^2+(\beta+t)^2\le\|a+it\|^2=\|(a+it)^*(a+it)\|=\|a^2+t^2\|\le\|a\|^2+t^2,
+\]
+すなわち $\alpha^2+\beta^2+2\beta t\le\|a\|^2$ がすべての $t$ で成り立ち、$\beta=0$ である。$u$ がユニタリなら、$\|u\|=\|u^{-1}\|=1$ から、$\lambda\in\Spec(u)$ について $|\lambda|\le1$、$|\lambda^{-1}|\le1$ である。
+\end{proof}
+
+\subsection{可換な C*環は空間である}\label{B:ss:GN}
+$A$ を単位元をもつ可換な C*環とする。$\C$ への $0$ でない準同型 $\chi:A\to\C$（積を保つ線形写像）を\textbf{指標}といい、その全体を $\hA$ と書く。$\chi(1)=1$ で、$a-\chi(a)1\in\Ker\chi$ は可逆でないから $\chi(a)\in\Spec(a)$、とくに $|\chi(a)|\le\|a\|$ である。$a=a^*$ なら $\chi(a)\in\Spec(a)\subset\R$ なので、$\chi(a^*)=\overline{\chi(a)}$ は自動的に成り立つ。$\hA$ には、すべての $a$ について $\chi\mapsto\chi(a)$ が連続になる最も弱い位相を入れる。$\hA$ は双対空間の単位球の、弱$*$位相での閉集合なので、コンパクト Hausdorff 空間である（Banach--Alaoglu の定理）。
+
+\begin{lem}\label{B:lem:char}
+\tP\ $\Spec(a)=\{\chi(a):\chi\in\hA\}$。
+\end{lem}
+\begin{proof}
+$\supset$ は上で見た。$\lambda\in\Spec(a)$ なら $(\lambda-a)A$ は $1$ を含まないイデアルなので、極大イデアル $\mathfrak m$ に含まれる。$\mathfrak m$ の閉包も $1$ を含まない（$\|1-x\|<1$ なら $x$ は可逆だから）ので、$\mathfrak m$ は閉じている。$A/\mathfrak m$ は体で Banach 環だから、どの元 $x$ も、$\lambda'\in\Spec(x)$（定理~\ref{B:thm:radius}）をとると $\lambda'1-x$ が可逆でないので $x=\lambda'1$ である。よって $A/\mathfrak m=\C$ で、射影 $A\to\C$ は $\chi(a)=\lambda$ となる指標である。
+\end{proof}
+
+\begin{thm}[Gelfand--Naimark]\label{B:thm:GN}
+\tP
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $A$ を単位元をもつ可換な C*環とする。$a\mapsto\hat a$、$\hat a(\chi):=\chi(a)$ は、C*環の同型 $A\cong C(\hA)$ である。
+\item $X$ をコンパクト Hausdorff 空間とする。$x\mapsto\Ev_x$（$\Ev_x(f)=f(x)$）は、同相写像 $X\cong\widehat{C(X)}$ である。
+\item 連続写像 $F:X\to Y$ と、単位的な準同型 $\varphi:C(Y)\to C(X)$ は、$\varphi(f)=f\circ F$ によって 1 対 1 に対応する。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) $a\mapsto\hat a$ は準同型で、補題~\ref{B:lem:char} と命題~\ref{B:prop:norm}(a) から $\|\hat a\|^2=\sup_\chi\chi(a^*a)=r(a^*a)=\|a\|^2$、すなわち等長である。像は閉じた $*$ 部分環で、定数を含み、$\hA$ の点を分けるので、Stone--Weierstrass の定理により $C(\hA)$ に等しい。
+
+(b) 連続な単射で、$X$ はコンパクト、右辺は Hausdorff だから、全射を示せばよい。$\chi\in\widehat{C(X)}$ がどの $\Ev_x$ とも違うとする。各 $x$ について $\chi(f_x)=0$、$f_x(x)\ne0$ となる $f_x$ がある（$\chi(f)\ne f(x)$ となる $f$ から $f-\chi(f)$ を作る）。有限個の $x_1,\dots,x_m$ で $g=\sum_i\overline{f_{x_i}}f_{x_i}>0$ が $X$ 全体で成り立つようにできる。$g$ は可逆なのに $\chi(g)=0$ となり、矛盾する。
+
+(c) $\varphi$ に対し、$x\mapsto\Ev_x\circ\varphi\in\widehat{C(Y)}=Y$ を $F$ とすればよい。連続性は位相の定義から出る。
+\end{proof}
+こうして、コンパクト Hausdorff 空間を調べることと、単位元をもつ可換な C*環を調べることは、同じことになる。単位元のない可換な C*環 $A$ については、$\Ap\cong C(X^+)$ と、点 $\infty$（$\Ap\to\C$ という指標）を除いた $X=X^+\setminus\{\infty\}$ を使えば、$A\cong C_0(X)$ となる。空間の言葉と環の言葉の対応を、表~\ref{B:tab:dict} にまとめる。最後の 3 行は、これから説明する。
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+空間 $X$ & 環 $A=C(X)$、一般の C*環 \\
+\midrule
+コンパクト／コンパクトでない & 単位元がある／ない（$A=C_0(X)$） \\
+点 & 指標（非可換では、既約表現） \\
+閉集合 $F$、開集合 $X\setminus F$ & 商 $A\to C(F)$、閉両側イデアル $C_0(X\setminus F)$ \\
+1 点コンパクト化 & 単位元の付加 $\Ap$ \\
+連続写像 $X\to Y$ & 単位的な準同型 $C(Y)\to C(X)$（向きが逆） \\
+連結である & 射影が $0$ と $1$ だけである \\
+正の測度で全体の大きさが $1$ のもの & 状態（§\ref{B:ss:gns}） \\
+ベクトル束 & 有限生成射影加群（§\ref{C:sec3}） \\
+悪い商空間 & 接合積（§\ref{E:sec5}、§\ref{G:sec7}） \\
+\bottomrule
+\end{tabular}
+\caption{空間と環の対応。}\label{B:tab:dict}
+\end{table}
+
+\subsection{関数計算と正の元}\label{B:ss:fc}
+\begin{lem}\label{B:lem:perm}
+\tP\ $B\subset A$ を、単位元を共有する C*環とする。$b\in B$ が $A$ で可逆なら、$b^{-1}\in B$ である。よって $\Spec_B(b)=\Spec_A(b)$。
+\end{lem}
+\begin{proof}
+まず $b=b^*$ とする。命題~\ref{B:prop:norm}(c) を $B$ で使うと、$b+\frac in$ は $B$ で可逆である。$n\to\infty$ のとき、$(b+\frac in)^{-1}\to b^{-1}$ が $A$ で成り立ち、$B$ は閉じているので $b^{-1}\in B$ である。一般の $b$ では、$b^*b$ と $bb^*$ が可逆なので、$(b^*b)^{-1}b^*\in B$ が左逆元、$b^*(bb^*)^{-1}\in B$ が右逆元になる。
+\end{proof}
+
+\begin{prop}[関数計算]\label{B:prop:fc}
+\tP\ $A$ を単位元をもつ C*環、$a\in A$ を正規な元とする。$1$ と $a$ の生成する C*環を $\Cstar(1,a)$ とする。同型 $C(\Spec(a))\cong\Cstar(1,a)$、$f\mapsto f(a)$ で、恒等関数 $z$ を $a$ に、$1$ を $1$ に移すものがただ 1 つある。さらに
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\Spec(f(a))=f(\Spec(a))$、$\|f(a)\|=\max_{\Spec(a)}|f|$。
+\item $\varphi:A\to B$ が単位的な準同型なら $\varphi(f(a))=f(\varphi(a))$。
+\item $J\subset A$ が閉両側イデアルで $a\in J$、$f\in C(\Spec(a)\cup\{0\})$、$f(0)=0$ なら $f(a)\in J$。
+\item $\Omega\subset\C$ をコンパクト集合、$f\in C(\Omega)$ とする。$\Spec(a)\subset\Omega$ となる正規な元 $a$ の全体の上で、$a\mapsto f(a)$ はノルムで連続である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$C=\Cstar(1,a)$ は可換である。$\hat C\to\Spec_C(a)=\Spec_A(a)$、$\chi\mapsto\chi(a)$ は、補題~\ref{B:lem:char} により全射で、$\chi$ は $\chi(a)$ で決まるので単射、したがって同相である。定理~\ref{B:thm:GN}(a) と合わせて同型が得られる。$z,\bar z$ の多項式は $C(\Spec(a))$ で稠密なので、同型はただ 1 つである。(a) は同型から、(b) は多項式の場合から極限をとって出る。(c) $f(0)=0$ なら、$f$ は $\Spec(a)\cup\{0\}$ の上で、$z,\bar z$ の定数項のない多項式 $P$ で近似できる（近似する多項式から $0$ での値を引く）。$a=a^*$ なら $P(a,a)\in J$ なので、$f(a)\in J$ である。一般の正規な $a$ では $a^*\in J$ も使う。閉両側イデアルが $*$ で閉じていることは、\eqref{B:eq:au} のすぐ後で、自己共役な元についての (c) だけを使って示す。(d) は、$f$ を $\Omega$ の上で多項式 $P$ により誤差 $\varepsilon$ で近似すると、$\|f(a)-P(a,a^*)\|\le\varepsilon$ が一様に成り立ち、$P$ については連続だからである。
+\end{proof}
+単位元のない $A$ では、$\Ap$ の中で計算する。$f(0)=0$ なら $f(a)\in A$ である（(c)）。
+
+\begin{cor}\label{B:cor:inj}
+\tP\ 単射な準同型 $\varphi:A\to B$ は等長である。
+\end{cor}
+\begin{proof}
+$\Ap\to B^+$ に延ばした写像も単射なので、単位的としてよい。\eqref{B:eq:cstar} により、自己共役な $a$ について $\|\varphi(a)\|=\|a\|$ を示せばよい。そうでなければ $\Spec(\varphi(a))\subsetneq\Spec(a)$ で、$\Spec(\varphi(a))$ で $0$、$\Spec(a)$ では恒等的に $0$ でない連続関数 $f$ がある。$f(a)\ne0$ なのに $\varphi(f(a))=f(\varphi(a))=0$ となり、単射であることに矛盾する。
+\end{proof}
+
+自己共役な元 $a$ が $\Spec(a)\subset[0,\infty)$ をみたすとき\textbf{正}であるといい、$a\ge0$ と書く。このとき $a^{1/2}\ge0$ が関数計算で決まり、$a=(a^{1/2})^2$ である。
+
+\begin{prop}\label{B:prop:pos}
+\tP\ (a) $a,b\ge0$ なら $a+b\ge0$。(b) $a\ge0$ かつ $-a\ge0$ なら $a=0$。(c) どの $a\in A$ についても $a^*a\ge0$。
+\end{prop}
+\begin{proof}
+(a) 自己共役な $h$ と $t\ge\|h\|$ について、$h\ge0$ と $\|t-h\|\le t$ は同値である（関数計算）。$s=\|a\|$、$t=\|b\|$ とすると $\|(s+t)-(a+b)\|\le s+t$ なので、$a+b\ge0$。(b) $\Spec(a)=\{0\}$ から $\|a\|=0$。(c) $c=a^*a$ は自己共役なので、$c=c_+-c_-$（$c_\pm\ge0$、$c_+c_-=0$）と書ける。$b=ac_-$ とおくと $b^*b=c_-cc_-=-c_-^3$ なので $-b^*b\ge0$ である。一般に $\Spec(xy)\cup\{0\}=\Spec(yx)\cup\{0\}$（$\lambda\ne0$ で $\lambda-xy$ が可逆なら、$\lambda^{-1}(1+y(\lambda-xy)^{-1}x)$ が $\lambda-yx$ の逆元）なので、$-bb^*\ge0$ でもある。$b=h+ik$（$h,k$ は自己共役）とすると $b^*b+bb^*=2h^2+2k^2\ge0$ だから、$b^*b=(2h^2+2k^2)+(-bb^*)\ge0$ となり、(b) から $c_-^3=0$、よって $c_-=0$ である。
+\end{proof}
+$a-b\ge0$ のとき $a\ge b$ と書く。$a\ge b$ なら $c^*ac-c^*bc=(d c)^*(dc)\ge0$（$d=(a-b)^{1/2}$）である。また $a^*a\le\|a\|^21$ である。
+
+\subsection{イデアルと商}\label{B:ss:ideal}
+$J\subset A$ を閉両側イデアルとする。$j\in J$、$\varepsilon>0$ に対して
+\begin{equation}\label{B:eq:au}
+\begin{gathered}
+u_\varepsilon:=(j^*j)(j^*j+\varepsilon)^{-1}\in J,\qquad0\le u_\varepsilon\le1,\\
+\|j(1-u_\varepsilon)\|^2=\bigl\|(1-u_\varepsilon)j^*j(1-u_\varepsilon)\bigr\|=\sup_{t\in\Spec(j^*j)}\frac{t\varepsilon^2}{(t+\varepsilon)^2}\le\varepsilon
+\end{gathered}
+\end{equation}
+である（計算は $\Ap$ の中で行う。$u_\varepsilon\in J$ は、自己共役な $j^*j\in J$ についての命題~\ref{B:prop:fc}(c)）。とくに $j=\lim ju_\varepsilon$ なので $j^*=\lim u_\varepsilon j^*\in J$、すなわち $J^*=J$ である。
+
+\begin{prop}\label{B:prop:quot}
+\tP\ $A/J$ は、商ノルム $\|[a]\|=\inf_{j\in J}\|a-j\|$ によって C*環になる。準同型 $\varphi:A\to B$ の像は閉じていて、$A/\Ker\varphi$ と等長に同型である。
+\end{prop}
+\begin{proof}
+$A/J$ は Banach 環で、$J^*=J$ から $\|[a]^*\|=\|[a]\|$ である。$U=\{u\in J:0\le u\le1\}$ とおくと
+\begin{equation}\label{B:eq:qnorm}
+\|[a]\|=\inf_{u\in U}\|a(1-u)\|
+\end{equation}
+である。実際、$au\in J$ なので $\le$ は明らかで、$j\in J$ に対して \eqref{B:eq:au} の $u_\varepsilon$ をとると $\|a(1-u_\varepsilon)\|\le\|(a-j)(1-u_\varepsilon)\|+\|j(1-u_\varepsilon)\|\le\|a-j\|+\sqrt\varepsilon$ となる。よって
+\[
+\|[a]\|^2\le\inf_u\|(1-u)a^*a(1-u)\|\le\inf_u\|a^*a(1-u)\|=\|[a^*a]\|\le\|[a]^*\|\|[a]\|=\|[a]\|^2
+\]
+で、\eqref{B:eq:cstar} が成り立つ。後半は、単射な準同型 $A/\Ker\varphi\to B$ が系~\ref{B:cor:inj} により等長で、完備な空間の等長な像は閉じているからである。
+\end{proof}
+gerbe 第2巻では、像が閉じていることを引用して使った。ここで証明できたことになる。
+
+\subsection{状態と GNS 構成}\label{B:ss:gns}
+$A$ を単位元をもつ C*環とする。線形汎関数 $\varphi:A\to\C$ が、$a\ge0$ なら $\varphi(a)\ge0$、$\varphi(1)=1$ をみたすとき\textbf{状態}という。$A=C(X)$ なら、Riesz の表現定理により、$X$ の上の確率測度と同じものである。$\varphi(ab)=\varphi(ba)$ をみたす状態を\textbf{トレース状態}という。
+
+\begin{lem}\label{B:lem:state}
+\tP\ (a) 線形汎関数 $\varphi$ が $\|\varphi\|=\varphi(1)=1$ をみたせば、$\varphi$ は状態である。逆に、状態のノルムは $1$ である。(b) $0\ne a\in A$ に対して、$\varphi(a^*a)=\|a\|^2$ となる状態 $\varphi$ がある。
+\end{lem}
+\begin{proof}
+(a) $a=a^*$ とし、$\varphi(a)=\alpha+i\beta$ とすると、命題~\ref{B:prop:norm}(c) の証明と同じく、$\alpha^2+(\beta+t)^2=|\varphi(a+it)|^2\le\|a\|^2+t^2$（$t\in\R$）から $\beta=0$ である。$0\le a\le1$ なら $\|1-a\|\le1$ なので $1-\varphi(a)\le1$、すなわち $\varphi(a)\ge0$ である。逆に、$\varphi$ が状態なら $(a,b)\mapsto\varphi(b^*a)$ は半正定値の Hermite 形式なので、Cauchy--Schwarz の不等式から $|\varphi(a)|^2\le\varphi(1)\varphi(a^*a)\le\|a\|^2$ となる。
+(b) $b=a^*a$ とする。$\Cstar(1,b)\cong C(\Spec(b))$ の上で、点 $\|b\|\in\Spec(b)$ での値をとる汎関数は、ノルム $1$ で $1$ を $1$ に、$b$ を $\|b\|$ に移す。Hahn--Banach の定理で、ノルムを保って $A$ に延ばせば、(a) により状態である。
+\end{proof}
+
+\textbf{GNS 構成。}$\varphi$ を状態とし、$N_\varphi=\{a:\varphi(a^*a)=0\}$ とおく。Cauchy--Schwarz の不等式から $N_\varphi=\{a:\varphi(b^*a)=0\ (\forall b)\}$ で、これは左イデアルである。$A/N_\varphi$ を内積 $\ip{[a]}{[b]}=\varphi(b^*a)$ で完備化した Hilbert 空間を $\sHil_\varphi$ とし、$\pi_\varphi(a)[b]:=[ab]$ とする。$b^*a^*ab\le\|a\|^2b^*b$ なので $\|\pi_\varphi(a)\|\le\|a\|$ で、$\pi_\varphi:A\to\cB(\sHil_\varphi)$ は準同型である。$\xi_\varphi=[1]$ とすると
+\begin{equation}\label{B:eq:gns}
+\varphi(a)=\ip{\pi_\varphi(a)\xi_\varphi}{\xi_\varphi},\qquad\overline{\pi_\varphi(A)\xi_\varphi}=\sHil_\varphi .
+\end{equation}
+Hilbert 空間への準同型 $\pi:A\to\cB(\sHil)$ を\textbf{表現}という（$A$ が単位元をもつときは単位的なものだけを考える）。$\pi\ne0$ で、$\pi(A)$ で不変な閉部分空間が $0$ と $\sHil$ だけのとき\textbf{既約}という。$\pi(A)$ の可換子（$\pi(A)$ のすべての元と可換な有界作用素の全体）は C*環で、$\pi\ne0$ のとき、$\pi$ が既約であることは、可換子の射影が $0,1$ だけであること、さらに、可換子が $\C1$ であることと同値である。実際、可換子の自己共役な元 $h$ のスペクトルが 2 点以上あれば、$fg=0$ となる連続関数で $f(h),g(h)\ne0$ となるものがあり、$\overline{f(h)\sHil}$ は自明でない不変部分空間になる（Schur の補題）。
+
+\begin{thm}[Gelfand--Naimark]\label{B:thm:GN2}
+\tP\ $A\ne0$ を C*環とする。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $A$ は、ある $\cB(\sHil)$ の閉じた $*$ 部分環と同型である。
+\item $\|a\|=\max\{\|\pi(a)\|:\pi\text{ は }A\text{ の既約表現}\}$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+単位元がなければ $\Ap$ で考えればよい。(a) では、$\Ap$ の表現を $A$ に制限する。(b) では $a\ne0$ としてよい（$a=0$ では、どの既約表現でも等号になる。既約表現があることは、$0$ でない元についての結果から分かる）。$\|\pi(a)\|=\|a\|$ となる $\Ap$ の既約表現 $\pi$ は、$A$ の上で $0$ でない。$\Ap=A+\C1$ で $\pi(1)=1$ だから、$\pi(A)$ で不変な部分空間は $\pi(\Ap)$ でも不変であり、$\pi|_A$ は $A$ の既約表現である。以下、$A$ は単位元をもつとする。(a) 補題~\ref{B:lem:state}(b) の $\varphi$ について $\|\pi_\varphi(a)\xi_\varphi\|^2=\varphi(a^*a)=\|a\|^2$ なので、$a\ne0$ ごとに $\pi_\varphi$ を選んで直和をとれば、単射な表現になる。系~\ref{B:cor:inj} から等長である。(b) どの表現でも $\|\pi(a)\|\le\|a\|$ である。$\varphi(a^*a)=\|a\|^2$ をみたす状態 $\varphi$ については、いま見た式から $\|\pi_\varphi(a)\|=\|a\|$ なので、$\pi_\varphi$ が既約になる $\varphi$ を選べばよい。このような状態の全体 $K_a$ は、空でなく、弱$*$位相でコンパクトな凸集合なので、Krein--Milman の定理により端点 $\varphi$ をもつ。$\pi_\varphi$ が既約でないとすると、可換子に自明でない射影 $P$ がある。$t=\|P\xi_\varphi\|^2$ とおく。$\xi_\varphi$ は \eqref{B:eq:gns} をみたすので、$P\xi_\varphi\ne0$、$(1-P)\xi_\varphi\ne0$、すなわち $0<t<1$ である（$P\xi_\varphi=0$ なら $P\pi_\varphi(b)\xi_\varphi=\pi_\varphi(b)P\xi_\varphi=0$ から $P=0$ となる。$1-P$ も同じ）。$\varphi_1(b)=t^{-1}\ip{\pi_\varphi(b)P\xi_\varphi}{\xi_\varphi}$、$\varphi_2(b)=(1-t)^{-1}\ip{\pi_\varphi(b)(1-P)\xi_\varphi}{\xi_\varphi}$ は状態で、$\varphi=t\varphi_1+(1-t)\varphi_2$ である。$\varphi_i(a^*a)\le\|a\|^2$ だから、どちらも $K_a$ に入り、端点であることから $\varphi_1=\varphi$ となる。よって $\ip{(P-t)\pi_\varphi(b)\xi_\varphi}{\pi_\varphi(c)\xi_\varphi}=0$ がすべての $b,c$ で成り立ち、$P=t$ となって矛盾する。
+\end{proof}
+(b) は、gerbe 第2巻の命題 7.7 と問 17(c) で引用した事実である。
+
+\textbf{行列環。}$A\subset\cB(\sHil)$ とすると、$\Mat_n(A)$ は $\cB(\sHil^n)$ の閉じた $*$ 部分環だから C*環で、そのノルムは命題~\ref{B:prop:norm}(a) により実現の仕方によらない。$\max_{ij}\|a_{ij}\|\le\|(a_{ij})\|\le\sum_{ij}\|a_{ij}\|$ なので、位相は成分ごとの収束の位相である。コンパクト空間 $T$ について、$C(T,A)$ も同じように C*環である。
+
+\subsection{生成元と関係式で決まる C*環}\label{B:ss:univ}
+生成元の集合と、それらのみたす関係式を与えて C*環を決めることが、この巻では何度もある。関係式をみたす Hilbert 空間の上の作用素の組（以下、実現という）が少なくとも 1 つあり、どの生成元のノルムも、実現によらない定数で抑えられるとする。生成元の非可換な $*$ 多項式 $P$ に対し
+\[
+\|P\|_{\mathrm u}:=\sup\{\|P\text{ の実現での値}\|\}
+\]
+とおく。$\|P\|_{\mathrm u}=0$ となる $P$ の全体で割って完備化したものを、その関係式の\textbf{普遍 C*環}という。つくり方から、次の性質（普遍性）をもつ。
+
+\smallskip
+\noindent\hspace*{1em}\parbox{0.92\linewidth}{C*環 $B$ の元の組が関係式をみたせば、生成元をその元に移す準同型が、普遍 C*環から $B$ へただ 1 つある。}
+\smallskip
+
+関係式は、「$P=0$」の形のもの（いくつあってもよい）を考える。普遍性は、$B$ を定理~\ref{B:thm:GN2}(a) で $\cB(\sHil)$ に入れれば、$B$ での値のノルムが $\|P\|_{\mathrm u}$ 以下になることから出る。ただ 1 つであることは、生成元の多項式が稠密なことによる。関係式に $1$ が現れるときは、多項式に定数項を許し、実現では $1$ を恒等作用素に移す。このときは、$B$ も準同型も単位的なものを考える。
+
+与えられた C*環 $A$ の元をすべて生成元にとり、$A$ の中で成り立つ和、スカラー倍、積、$*$ の関係（$A$ の単位元を $1$ とするときは、それも）をすべて関係式に入れることもある（§\ref{E:sec5} の接合積）。このとき、実現は $A$ の表現を含むので、命題~\ref{B:prop:norm}(b) により、$a\in A$ の実現でのノルムは $\|a\|$ 以下であり、生成元のノルムについての条件は自動的にみたされる。ほかの生成元が等長元やユニタリ元なら、そのノルムは $1$ 以下である。
+
+\begin{ex}\label{B:ex:univ}
+(1) 1 つのユニタリ元 $u$ で生成される普遍 C*環は $C(\U(1))$ である（$u$ は座標関数 $z$）。実際、どの実現 $v$ でも $\|P(v,v^*)\|=\max_{\Spec(v)}|P(z,\bar z)|\le\max_{\U(1)}|P(z,\bar z)|$ で、$C(\U(1))\subset\cB(L^2(\U(1)))$ の $z$ で等号になる。$B$ のユニタリ元 $v$ に対応する準同型 $C(\U(1))\to B$ は、関数計算 $f\mapsto f(v)$ である。(2) $UV=\ee(\theta)VU$ をみたすユニタリ元 $U,V$ で生成される普遍 C*環が、非可換トーラス $\Ath$ である（gerbe 第2巻 定義 7.4）。(3) $S^*S=1$ をみたす 1 つの元 $S$ で生成される普遍 C*環を\textbf{Toeplitz 環}といい、$\Toe$ と書く。§\ref{E:sec5} の主役である。(4) 離散群 $\Gam$ の元 $\gamma$ ごとにユニタリ元 $\lambda_\gamma$ を考え、$\lambda_\gamma\lambda_{\gamma'}=\lambda_{\gamma\gamma'}$ で決まる普遍 C*環を、\textbf{群 C*環} $\Cstar(\Gam)$ という。$\Cstar(\Z)=C(\U(1))$、$\Cstar(\Z^2)=C(\U(1)^2)$ である（後者は可換なので定理~\ref{B:thm:GN}(a) が使え、普遍性から、指標は $2$ つの生成元の値 $(u,v)\in\U(1)^2$ と 1 対 1 に対応する）。
+\end{ex}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\|a\|^2=r(a^*a)$。準同型はノルムを増やさず、単射なら等長で、像は閉じている。
+\item 可換な C*環 $=C_0(X)$。$X$ の点は指標、開集合はイデアル。
+\item 正規な $a$ と $f\in C(\Spec(a))$ から $f(a)$。$\varphi(f(a))=f(\varphi(a))$。
+\item どの C*環も $\cB(\sHil)$ に入り、元のノルムは既約表現での値のノルムの最大値である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_ideal}
+$X$ をコンパクト Hausdorff 空間とする。(a) 閉集合 $F\subset X$ に対し $J_F=\{f\in C(X):f|_F=0\}$ とおく。$C(X)$ の閉両側イデアルはすべて $J_F$ の形で、$F$ はただ 1 つに決まることを示せ。(b) $C(X)/J_F\cong C(F)$ を示せ。(c) $X$ が連結であることと、$C(X)$ の射影が $0$ と $1$ だけであることは同値であることを示せ。
+\end{probl}
+\begin{probl}{標準}{B_mat}
+(a) $\Mat_n(\C)$ の閉両側イデアルは $0$ と全体だけであることを示せ。(b) $\Kop(\sHil)$ の $0$ でない閉両側イデアルは $\Kop(\sHil)$ だけであることを示せ。(c) $B=\{f\in C([0,1],\Mat_2(\C)):f(0)\text{ は対角行列}\}$ の既約表現を、同値を除いてすべて求めよ。$[0,1]$ の点に対応する表現の様子から、$B$ を「空間」とみなすとどんな形になるか説明せよ。\hint{$C([0,1])$ が $B$ の中心に入ることを使う}
+\end{probl}
+\begin{probl}{標準}{B_unitary}
+$A$ を単位元をもつ C*環とする。(a) $\|a\|<1$、$a=a^*$ なら、$a\pm i(1-a^2)^{1/2}$ はユニタリ元であることを示し、どの元も 4 つのユニタリ元の 1 次結合であることを導け。(b) $g\in A$ を可逆元とし、$|g|=(g^*g)^{1/2}$、$u=g|g|^{-1}$ とおく。$u$ はユニタリで、$g$ と $u$ は可逆元の道で結べることを示せ。(c) ユニタリ元 $u$ が $\|u-1\|<2$ をみたせば、$u=\exp(ih)$ となる自己共役な $h\in A$ があることを示せ。
+\end{probl}

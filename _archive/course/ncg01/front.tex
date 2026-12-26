@@ -1,0 +1,136 @@
+%==================================================
+% 非可換幾何 第1巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：非可換幾何}\\[6mm]
+{\Large\sffamily 第 1 巻}\\[8mm]
+{\Huge\sffamily\bfseries C*環と $K$ 理論}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 27 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は指数定理2（$K$ 理論と Bott 周期性）。gerbe 第1巻・第2巻は §\ref{F:sec6} と §\ref{G:sec7} の一部で、基礎4 は Toeplitz 作用素の指数との比較で使う。作用素環の知識は仮定せず、スペクトルと関数計算から始める。空間を関数の環から取り戻す Gelfand--Naimark の定理、C*環の $K$ 理論と完全列、森田同値を準備し、Toeplitz 環の 1 つの計算から、Bott 周期性と、接合積の $K$ 群を求める Pimsner--Voiculescu の完全列を証明する。後半では、gerbe に対応する C*環と twisted $K$ 理論の関係、非可換トーラスの $K$ 群、トレースの値、森田同値の分類を、すべて証明つきで扱う。全 4 巻のシリーズの最初の巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{Gelfand--Naimark の定理（§\ref{B:sec2}）：}可換な C*環が空間の関数環であることを証明し、関数計算を使って C*環の元を扱える。
+\item \textbf{$K_0$ と森田同値（§\ref{C:sec3}）：}ベクトル束を射影で書き、環 $p\Mat_n(A)p$ と $A$ の $K_0$ が等しい理由を説明できる。
+\item \textbf{完全列（§\ref{D:sec4}）：}イデアルから $K$ 群の完全列を作り、指数写像を Fredholm 指数として理解できる。
+\item \textbf{Bott 周期性と接合積（§\ref{E:sec5}）：}Toeplitz 環を使って Bott 周期性を証明し、$A\cpZ$ の $K$ 群を計算できる。
+\item \textbf{gerbe の C*環（§\ref{F:sec6}）：}環 $A(M)$ から $M$ と DD 類を取り戻し、twisted $K$ 理論を環の $K$ 理論として扱える。
+\item \textbf{非可換トーラス（§\ref{G:sec7}）：}$K$ 群の生成元を具体的に書き、$\tau_*(K_0(\Ath))=\Z+\theta\Z$ から、$\Ath$ の同型と森田同値を分類できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}指数定理2（コンパクト空間の $K$ 群、$K^{-1}$ と $\GL_N(\C)$、Bott 周期性）。基礎4 は、Fredholm 作用素と Toeplitz 作用素の指数との比較（§\ref{D:ss:fred}）だけで使う。gerbe 第1巻・第2巻は、§\ref{F:sec6} の全体と、§\ref{G:sec7} の $\Ath$ の基本的な性質（gerbe 第2巻 命題 7.5）、§\ref{G:ss:gerbe} で使う。Hilbert 空間、Banach 空間の基本的な定理（Hahn--Banach など）は知っているものとする。作用素環の初歩は §\ref{B:sec2} で証明する。§\ref{E:sec5} の Bott 周期性の証明は、指数定理2 の証明とは独立である。前の巻の番号は「指数定理2 命題 3.11」「gerbe 第2巻 定理 2.5」のように引き、一覧は巻末にある。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{C*環を一度勉強した読者：}§\ref{B:sec2} は表~\ref{B:tab:dict} と要点だけを見て、§\ref{C:ss:morita} から読む。
+\item \textbf{gerbe の C*環へ：}§\ref{C:sec3}、§\ref{D:ss:delta}、§\ref{E:ss:bott} の主張、§\ref{F:sec6}。
+\item \textbf{非可換トーラスへ：}§\ref{C:ss:trace}・§\ref{C:ss:morita}、§\ref{E:ss:cp}、定理~\ref{E:thm:six}・\ref{E:thm:PV} の主張、§\ref{G:sec7}。
+\item \textbf{初読で飛ばしてよい：}定理~\ref{B:thm:GN2} の証明、命題~\ref{D:prop:delta} の証明、定理~\ref{F:thm:lambda}、§\ref{E:ss:thom}。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_ideal}（§\ref{B:sec2}）、問~\ref{pr:C_bott}・\ref{pr:C_equiv}（§\ref{C:sec3}）、問~\ref{pr:D_disk}（§\ref{D:sec4}）、問~\ref{pr:E_toe}・\ref{pr:E_dim}（§\ref{E:sec5}）、問~\ref{pr:F_S3}（§\ref{F:sec6}）、問~\ref{pr:G_rat}（§\ref{G:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+スペクトル、可換な C*環の Gelfand--Naimark の定理、関数計算、イデアルと商、GNS 構成 & 証明（関数解析の基本定理は使う） & §\ref{B:sec2} \\
+Serre--Swan の定理、$K_0$、充満な射影と $K_0$ の同型 & 証明 & §\ref{C:sec3} \\
+森田同値と、加群の圏の同値、安定同型の関係（Brown--Green--Rieffel） & 主張だけ引用（使わない） & §\ref{C:ss:morita} \\
+$K_1$、指数写像、完全列、Fredholm 指数との一致 & 証明 & §\ref{D:sec4} \\
+Bott 周期性、6 項完全列、Pimsner--Voiculescu の完全列（Cuntz の方法） & 証明 & §\ref{E:sec5} \\
+$\R$ による接合積の Connes の Thom 同型 & 主張だけ引用（使わない） & §\ref{E:ss:thom} \\
+$A(M)$ から $M$ と DD 類が決まること、$\Kg^i(M)\cong K_i(A(M))$、捩れ元の場合の $\cG$ 加群による記述 & 証明（分類定理は gerbe 第2巻） & §\ref{F:sec6} \\
+捩れ元の DD 類には有限階数の加群があること（Serre） & 主張だけ引用 & §\ref{F:ss:tors} \\
+$\Ath$ の $K$ 群、Powers--Rieffel の射影、トレースの値、同型と森田同値の分類 & 証明（$\theta$ が無理数のとき単純でトレースが 1 つであることは gerbe 第2巻） & §\ref{G:sec7} \\
+$c_1(p)$ が整数であること、加群 $\Sch(\R)$ & 主張だけ引用（$p_\theta$ では $c_1$ を計算） & §\ref{G:ss:morita}・\ref{G:ss:next} \\
+\midrule
+von Neumann 環、$KK$ 理論、核型性、一般の群の接合積、分類理論 & 扱わない & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：関数の環から空間へ、非可換な環の 3 つの出どころ、Toeplitz 環の役割 \\
+§\ref{B:sec2} & C*環：スペクトル、Gelfand--Naimark の定理、関数計算、イデアル、状態と表現 \\
+§\ref{C:sec3} & 射影加群と $K_0$：Serre--Swan の定理、冪等元、トレース、森田同値 \\
+§\ref{D:sec4} & $K_1$ と完全列：指数写像、Fredholm 指数、懸垂 \\
+§\ref{E:sec5} & Toeplitz 環：接合積、準準同型、Bott 周期性、Pimsner--Voiculescu の完全列 \\
+§\ref{F:sec6} & gerbe に対応する C*環：イデアルと既約表現、twisted $K$ 理論、行列環の束 \\
+§\ref{G:sec7} & 非可換トーラス：$K$ 群、Powers--Rieffel の射影、トレース、森田同値、次の巻へ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+指数定理2 の規約と、gerbe 第1巻 §7.4 の表 5 の約束を継承する。よく使うものと、この巻で決めるものを表~\ref{A:tab:conv} にまとめる。第2〜4巻でも、この約束を使う。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+準同型 & $*$ を保つ環の準同型。単位的とは限らない & $\varphi(1)=1$ のとき「単位的」 \\
+Hilbert 空間 & 内積は第 1 成分で線形。$\Kop=\Kop(\sHil)$（$\sHil$ は可分な無限次元）、$\N=\{0,1,2,\dots\}$ & gerbe 第2巻と同じ \\
+加群 & 右加群。$eA^n$（$e^2=e\in\Mat_n(A)$） & $\cG$ 加群 $F\leftrightarrow\Hom(E,F)$ \\
+単位元の付加 & $\Ap=A\oplus\C1$。$A$ が単位元をもつときも同じ式 & $K_0(A)=\Ker(K_0(\Ap)\to\Z)$ \\
+$\GL_n(A)$ & $1+\Mat_n(A)$ の可逆元。$K_1(A)=\pi_0(\GLinf(A))$ & gerbe 第2巻の $\GL(A)$ は $\GL_1(A)$ \\
+懸垂 & $\Sus A=C_0((0,1),A)$、$z=\ee(t)=\exp(2\pi it)$ & $C(\U(1),A)$ の、$z=1$ で $0$ の元 \\
+指数写像 & $\delta[g]=[Wp_nW^{-1}]-[p_n]$ & $\delta[\pi(T)]=\ind T$、$\delta[z]=-1$ \\
+Bott 写像 & $\beta_A[p]=[1-p+zp]$ & $\delta\beta_A=-1$。$\pa[q]=[\exp(2\pi ix)]$ \\
+Bott 元 & $[b]-[p_1]=[\cO(-1)]-1$ & 指数定理2 と同じ \\
+接合積 & $uau^*=\alpha(a)$ & Toeplitz 環では $Sa=\alpha(a)S$、$e=1-SS^*$ \\
+非可換トーラス & $UV=\ee(\theta)VU$、$VfV^*=f(\cdot-\theta)$、$U(s)=\ee(s)$ & gerbe 第2巻、[Co1] と同じ。文献では $VU=\ee(\theta)UV$ とするものもある \\
+$\Ath$ の微分 & $\delta_1U=2\pi iU$、$\delta_2V=2\pi iV$ & $c_1(p)=\frac1{2\pi i}\tau(p[\delta_1p,\delta_2p])$。$\theta=0$ では、普通の $c_1$ の積分の $-1$ 倍 \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約。}\label{A:tab:conv}
+\end{table}
+\clearpage
