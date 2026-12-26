@@ -8,9 +8,9 @@ series_label: "基礎 4"
 status: textbook
 tags: [教材, 解析, 複素幾何]
 abstract: "Sobolev 空間、微分作用素のシンボルと楕円性、楕円評価と正則性、Fredholm 作用素と指数、楕円複体の Hodge 理論（de Rham・Dolbeault、Poincaré 双対、Serre 双対、$$\\chi(X,E)$$ を指数として読むこと）を、問題26問（★必須11問）と全問の解答つきでまとめた基礎シリーズ第4巻（最終巻）。"
-pdf: /assets/pdf/kiso-04-v2-1-ja.pdf
-pdf_version: "v2.1"
-updated: 2026-12-25
+pdf: /assets/pdf/kiso-04-v2-2-ja.pdf
+pdf_version: "v2.2"
+updated: 2026-12-26
 ---
 
 企画：森　／　執筆：Claude
@@ -41,6 +41,8 @@ updated: 2026-12-25
 - 【要確認】：参考文献（Folland、Taylor、Donaldson–Kronheimer など）の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-26：v2.2。§7.3 の統合論文の指数予想の紹介で、局所模型の式を統合論文 v1.1 に合わせました。$$\nabla z^k$$ の係数を $$k-r$$ から $$k+r$$ に、指数根を $$k=r$$ から $$k=-r$$ に直し、例7.5 との対応の説明と、引用する統合論文の版も改めました。ほかの本文、問題と解答、定理などの番号、ページ数は変わっていません。v2.1 の PDF は[こちら]({{ '/assets/pdf/kiso-04-v2-1-ja.pdf' | relative_url }})。
 
 - 2026-12-25：v2.1。指数定理シリーズの巻への案内を、改訂前の計画（全3巻）の番号から今の番号（族の指数定理は第5巻、APS は第6巻、b 計算は第7巻）に直しました。数学の内容、定理などの番号、ページ数は変わっていません。v2 の PDF は[こちら]({{ '/assets/pdf/kiso-04-v2-ja.pdf' | relative_url }})。
 
