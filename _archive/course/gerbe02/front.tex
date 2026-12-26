@@ -1,0 +1,137 @@
+%==================================================
+% gerbe 第2巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：gerbe}\\[6mm]
+{\Large\sffamily 第 2 巻}\\[8mm]
+{\Huge\sffamily\bfseries twisted $K$ 理論と T 双対}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 26 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は gerbe 第1巻と指数定理2（一部で指数定理5 と一般化幾何2 も使う）。gerbe でねじった $K$ 理論を、コンパクト作用素の束の切断を使って定義し、完全列、Thom 同型、Chern 指標が複素係数で同型になることを証明する。そのために、$\PU(\sHil)$ 束の分類（Dixmier--Douady の定理）から始める。続いて、自己共役な Dirac 作用素の族から決まる指数 gerbe を調べ、円の束の T 双対を gerbe の自明化の空間として構成して、twisted $K$ 理論の同型を証明する。最後に、トーラスの上の平坦な加群から非可換トーラスが現れることを見て、次のシリーズ「非可換幾何」につなぐ。全 2 巻のシリーズの最終巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{Dixmier--Douady の定理（§\ref{B:sec2}）：}$\U(\sHil)$ が可縮であることから、$\PU(\sHil)$ 束と $\Kop$ の束が $H^3(M;\Z)$ で分類されることを証明できる。
+\item \textbf{twisted $K$ 理論（§\ref{C:sec3}）：}定義と完全列から、$S^3$ や $S^1\times S^2$ の twisted $K$ 群を計算できる。
+\item \textbf{ねじれた Chern 指標（§\ref{D:sec4}）：}局所データから作る有限サイズの行列環で Chern 指標を書き、複素係数で同型になることを示せる。
+\item \textbf{指数 gerbe（§\ref{E:sec5}）：}固有空間の行列式から gerbe を作り、その類を指数の Chern 指標の 3 次の部分として計算できる。
+\item \textbf{T 双対（§\ref{F:sec6}）：}双対の円の束と gerbe を構成し、$c_1$ と $H$ が入れ替わること、twisted $K$ 理論が次数を 1 ずらして同型になることを証明できる。
+\item \textbf{非可換トーラス（§\ref{G:sec7}）：}トーラスの上の平坦な $\cG$ 加群が、関係 $UV=\ee(\theta)VU$ の表現であることを示し、非可換トーラスが双対の役をする理由を説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}gerbe 第1巻（gerbe の分類、接続と curving、自明化、加群、ホロノミー）と、指数定理2（$K$ 理論、$K^{-1}$ と $\GL_N(\C)$、Bott 周期性、奇数次の Chern 指標）。指数定理5 は、ファイバーに沿う積分の約束（§\ref{D:sec4}）と、行列式の線束との比較（§\ref{E:sec5}）だけで使う。一般化幾何2 は、注意~\ref{F:rem:cour} と問~\ref{pr:F_cour} だけで使う。Hilbert 空間の上の有界作用素とコンパクト作用素の初歩は、知っているものとする。C*環の一般論は仮定せず、使う事実はその場で述べる。前の巻の番号は「第1巻 定理 2.14」「指数定理2 命題 3.11」のように引き、一覧は巻末にある。「第1巻」は、いつも gerbe 第1巻を指す。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{非可換幾何1（C*環と $K$ 理論）へ：}§\ref{B:sec2}、§\ref{C:ss:def}・§\ref{C:ss:ex}、§\ref{G:sec7}。
+\item \textbf{T 双対だけ：}§\ref{A:ss:T0}、§\ref{F:ss:conv}〜§\ref{F:ss:dR}（第1巻だけで読める）。$K$ 理論の同型まで読むなら、§\ref{C:sec3} も。
+\item \textbf{非可換トーラスだけ：}§\ref{G:ss:circle}〜§\ref{G:ss:Ath}（第1巻だけで読める）。
+\item \textbf{初読で飛ばしてよい：}定理~\ref{B:thm:AutK} の証明、補題~\ref{D:lem:compare} の証明、定理~\ref{D:thm:iso} の証明、§\ref{E:ss:fock}、補題~\ref{F:lem:gysin}。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_model}（§\ref{B:sec2}）、問~\ref{pr:C_S3}（§\ref{C:sec3}）、問~\ref{pr:D_alg}・\ref{pr:D_S3}（§\ref{D:sec4}）、問~\ref{pr:E_su2}（§\ref{E:sec5}）、問~\ref{pr:F_S3}・\ref{pr:F_dR}（§\ref{F:sec6}）、問~\ref{pr:G_rat}（§\ref{G:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+$\U(\sHil)$ の可縮性（強位相）、$\cG$ Hilbert 束の存在と一意性、$\PU(\sHil)$ 束と $\Kop$ の束の分類 & 証明 & §\ref{B:sec2} \\
+$\U(\sHil)$ のノルム位相での可縮性（Kuiper） & 主張だけ引用（使わない） & §\ref{B:ss:contr} \\
+twisted $K$ 群の長完全列、Thom 同型、Bott 周期性（$K^{-n}=\pi_{n+1}$、$n\ge0$） & 証明（普通の $K$ 理論の周期性は指数定理2） & §\ref{C:sec3} \\
+$\Kg^1(M)$ の元がすべて 1 つの可逆元で表せること、Fredholm 作用素や C*環の $K$ 理論による定義との一致 & 主張だけ引用（証明では使わない） & §\ref{C:ss:thom}・§\ref{C:ss:ex} \\
+$S^3$、$S^1\times S^2$ の twisted $K$ 群 & 証明 & §\ref{C:ss:ex} \\
+ねじれた Chern 指標の構成、$\dd-H\wedge$ で閉じること、複素係数での同型 & 証明 & §\ref{D:sec4} \\
+$\U(n)$ の gerbe と指数 gerbe の DD 類（実係数） & 証明（$H^3(\U(n);\Z)$ は引用） & §\ref{E:sec5} \\
+指数 gerbe の曲率の公式、ねじれた族の指数定理、ループ群の表現との関係 & 主張だけ引用 & §\ref{E:ss:rel} \\
+円の束の T 双対：構成、2 回でもとに戻ること、de Rham コホモロジーと twisted $K$ 理論の同型 & 証明（$\DD$ のファイバー積分の記述は引用） & §\ref{F:sec6} \\
+トーラスの上の平坦な加群と $UV=\ee(\theta)VU$、$\Ath$ の基本的な性質、$T^3$ の例 & 証明 & §\ref{G:ss:flat}〜§\ref{G:ss:T3} \\
+$\Ath$ の $K$ 理論、一般の $T^2$ 束の双対（Mathai--Rosenberg） & 主張だけ引用 & §\ref{G:sec7} \\
+\midrule
+同変な twisted $K$ 理論、接合積、一般のトーラス束の双対の公理的な扱い & 扱わない & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：ねじれた束の差、3 つの登場人物、T 双対と非可換トーラスの考え方 \\
+§\ref{B:sec2} & Dixmier--Douady の定理：$\U(\sHil)$ の可縮性、$\cG$ Hilbert 束、分類定理 \\
+§\ref{C:sec3} & twisted $K$ 理論：定義、完全列、Thom 同型、例、円の束の押し出し \\
+§\ref{D:sec4} & ねじれた Chern 指標：ねじれた行列、Chern 形式、複素係数での同型 \\
+§\ref{E:sec5} & 指数 gerbe：$\U(n)$ の gerbe、自己共役な作用素の族、Fock 空間 \\
+§\ref{F:sec6} & T 双対：双対の円の束と gerbe、de Rham コホモロジーと twisted $K$ 理論の同型 \\
+§\ref{G:sec7} & トーラス束と非可換トーラス：平坦な加群、$\Ath$、$T^3$ と Heisenberg 群、非可換幾何へ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+第1巻の規約（第1巻の表 2 と §7.4 の表 5）と、指数定理2 の規約を継承する。よく使うものと、この巻で加わるものを表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+gerbe（第1巻） & $e_{ij}e_{jk}=e_{ik}g_{ijk}$、$g_{ijk}=\ee(f_{ijk})$、$\ee(f)=\exp(2\pi if)$、$\DD(\cG)=[\delta f]$ & $L_{(y_1,y_2)}\otimes L_{(y_2,y_3)}\to L_{(y_1,y_3)}$ \\
+接続と curving（第1巻） & $\delta a=-\dd f$、$b_j-b_i=\dd a_{ij}$、$H=\dd b_i$ & $\Psi[H]=\DD(\cG)_\R$ \\
+加群、自明化（第1巻） & $L_{(y_1,y_2)}\otimes E_{y_2}\cong E_{y_1}$、$h_{ij}h_{jk}=g_{ijk}h_{ik}$ & 自明化では $b=-F_Q+\pi^*B$、$H=\dd B$ \\
+ねじれた微分 & $\dd-H\wedge$。$\Hg^i$ はそのコホモロジー & $\tr\exp(\frac i{2\pi}F_E+b)$ が閉じる向き \\
+Hilbert 空間 & 可分な無限次元。内積は第 1 成分で線形。$\U(\sHil)$、$\PU(\sHil)$ は強位相 & $\Kop$ はノルム位相 \\
+twisted $K$ 群 & $\Kg^{-n}(Z)=\pi_{n+1}(\GL(A(Z)))$（$n\ge0$）、$\Kg^1:=\Kg^{-1}$ & $g\in\GL(A(Z))$ は $[g]=\beta(g)$ を通して $\Kg^1$ の元 \\
+Bott 元 & $\beta=[\cO(-1)]-1$、$\int_{S^2}\ch(\beta)=-1$ & 指数定理2 と同じ \\
+奇数次の Chern 指標 & $\frac i{2\pi}\tr(g^{-1}\dd g)+\frac1{24\pi^2}\tr((g^{-1}\dd g)^3)+\cdots$ & 指数定理2 と同じ \\
+主 $\U(1)$ 束 & $\U(1)=\RZ$、接続 $\Theta$ はファイバーで $\dd r$、$\dd\Theta=F$、$c_1(X)=-[F]$ & 線束の曲率 $F_R$ では $F=-F_R$ \\
+ファイバー積分 & $\pi_*(\Theta\wedge\beta+\gamma)=\beta$（ファイバー方向が先） & $\pi_*\dd=-\dd\pi_*$。§\ref{D:sec4} の球面に沿う積分は、指数定理5 の約束（底が先） \\
+双対 & $[Q]\cdot c=[Q\otimes R_c^*]$、$\hF=-\pi_*H$、$H=-\Theta\wedge\hF+h_3$ & $p^*H-\phat^*\hat H=\dd(\Theta\wedge\hTh)$ \\
+非可換トーラス & $UV=\ee(\theta)VU$、$\ee(\theta)=\Hol_\cG(T)$ & 文献では $VU=\ee(\theta)UV$ とするものもある \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約。}\label{A:tab:conv}
+\end{table}
+\clearpage
