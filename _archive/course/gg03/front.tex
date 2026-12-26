@@ -1,0 +1,130 @@
+%==================================================
+% 一般化幾何 第3巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：一般化幾何}\\[6mm]
+{\Large\sffamily 第 3 巻}\\[8mm]
+{\Huge\sffamily\bfseries 一般化正則束と\\[4mm] Poisson 加群}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 26 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は基礎1〜4 と一般化幾何1・2（一部で三種の神器2・3、指数定理4 の結果を引く）。一般化複素構造のコホモロジーに係数をつけ、正則 Poisson 構造では、係数が Poisson 加群になることを示す。対数シンプレクティックな場合には、Poisson 加群は因子に沿って対数極をもつ平坦な接続で、因子の成分ごとの留数がコホモロジーを決める。後半では、任意の楕円的な Lie 亜代数の双対性と、第 1 Chern 類によらない Euler 標数の公式を証明する。全 6 巻のシリーズの第 3 巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{係数（§\ref{A:sec2}・§\ref{B:sec3}）：}一般化正則束を説明し、$\cJ_\sigma$ の一般化正則束が Poisson 加群と同じものであること、そのコホモロジーが層の複体の超コホモロジーに等しいことを証明できる。
+\item \textbf{留数（§\ref{C:sec4}）：}平坦な対数接続の留数が $c_1$ を決めること、留数の値によって、補集合のコホモロジーとコンパクト台のコホモロジーのどちらが出るかを説明できる。
+\item \textbf{対数シンプレクティック構造（§\ref{D:sec5}）：}Poisson 加群である直線束を対数接続に読み替え、因子が滑らかなときのコホモロジーを計算できる。
+\item \textbf{双対性（§\ref{E:sec6}）：}Serre 双対性、Poincaré 双対性、Poisson 加群の双対性を、1 つの定理から導ける。
+\item \textbf{Euler 標数（§\ref{F:sec7}）：}Euler 標数が $E$ の階数と位相だけで決まることを証明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}基礎1（微分形式、接続と曲率、平坦な接続）、基礎2（複素多様体、正則ベクトル束、Chern 接続）、基礎3（層のコホモロジーと超コホモロジー）、基礎4（楕円複体の Hodge の定理）、一般化幾何1・2（以下「第1巻」「第2巻」と書く。Lie 亜代数と表現、正則 Poisson 構造、対数シンプレクティック構造、$\cJ_\sigma$）。ほかに、三種の神器2 の 2 つの結果（$\pa\dbar$ 補題、Serre 型の消滅定理）を命題~\ref{C:prop:exist} と命題~\ref{F:prop:serre} で、三種の神器3 の Chern 指標の計算と指数定理4 の Hirzebruch--Riemann--Roch の定理を定理~\ref{F:thm:chi} で、指数定理1・4 の指数定理を定理~\ref{F:thm:gc} で使う。これらは主張だけ知っていれば読める。前の巻の番号は「基礎1 定理 8.25」「第1巻 定理 7.9」のように引き、一覧は巻末にある。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{第4巻（統合論文への案内）へ：}§\ref{A:ss:poi}・§\ref{A:ss:line}、§\ref{B:ss:model}（定理~\ref{B:thm:model} の証明は飛ばしてよい）、§\ref{C:ss:res}・§\ref{C:ss:c1}・§\ref{C:ss:DR}、§\ref{D:sec5}、§\ref{E:ss:hol}、§\ref{F:ss:hol}・§\ref{F:ss:log}。
+\item \textbf{第5巻（変形と簡約）・第6巻（一般化 Kähler 幾何）へ：}§\ref{A:ss:def}、§\ref{B:ss:def}・§\ref{B:ss:model}、§\ref{E:ss:stokes}・§\ref{E:ss:dual}。
+\item \textbf{初読で飛ばしてよい：}命題~\ref{A:prop:exist}、注意~\ref{C:rem:rank}、§\ref{C:ss:exist}、定理~\ref{F:thm:gc} の証明。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:A_ends}・\ref{pr:A_line}（§\ref{A:sec2}）、問~\ref{pr:B_CP1}（§\ref{B:sec3}）、問~\ref{pr:C_res}・\ref{pr:C_stalk}（§\ref{C:sec4}）、問~\ref{pr:D_C2}（§\ref{D:sec5}）、問~\ref{pr:E_E1}（§\ref{E:sec6}）、問~\ref{pr:F_chi}（§\ref{F:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。先頭に★の付いたものが必須問題。問題は全 \kisoprobtotal{} 問で §\ref{A:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+主な定理はすべて本文で証明する。統合論文は査読を受けていないので、その主張を根拠に使うことはしない。\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+両端の一般化正則束、$L_\sigma$ の表現と Poisson 加群 & 証明 & §\ref{A:sec2} \\
+直線束の構造の存在と一意性、$K_X$ の構造 & 証明 & §\ref{A:ss:line} \\
+係数つきコホモロジーと超コホモロジー、有限次元性 & 証明 & §\ref{B:sec3} \\
+留数が定数であること、標準形 & 証明（因子の滑らかな部分の連結性は引用） & §\ref{C:ss:res} \\
+$c_1(E)=-\sum r_i[D_i]$ と、その逆 & 証明 & §\ref{C:ss:c1}・§\ref{C:ss:exist} \\
+対数 de Rham 複体と $U$ のコホモロジー & 証明 & §\ref{C:ss:DR} \\
+Poisson 加群と対数接続の対応、滑らかな因子の場合 & 証明 & §\ref{D:sec5} \\
+楕円的な Lie 亜代数の双対性と、その 4 つの場合 & 証明 & §\ref{E:ss:dual}・§\ref{E:ss:hol} \\
+留数が整数でないときの消滅 & 証明（アフィン多様体のホモトピー型は引用） & §\ref{E:ss:van} \\
+Euler 標数（正則な Lie 亜代数） & 証明（指数定理4 の HRR を使う） & §\ref{F:ss:hol} \\
+Euler 標数（一般の一般化複素構造） & 証明（指数定理1・4 を使う。Thom 同型は引用） & §\ref{F:ss:gc} \\
+2 重点のある因子、トーリック多様体、高い次元の簡約定理 & 扱わない（第4巻） & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：1 次元の原型、係数をつける、統合論文との関係 \\
+§\ref{A:sec2} & 一般化正則束と Poisson 加群：両端の例、$L_A$ の表現、直線束と Poisson ベクトル場、標準束 \\
+§\ref{B:sec3} & 係数つきのコホモロジー：楕円性、超コホモロジー、平坦な切断、$\CP^1$・複素トーラス・$\CP^2$ \\
+§\ref{C:sec4} & 平坦な対数接続と留数：標準形、留数と $c_1$、存在の条件、対数 de Rham 複体 \\
+§\ref{D:sec5} & 対数シンプレクティックな場合：対数接続との対応、階数 2 の例、滑らかな因子、$\CP^2$ の $\cO(m)$ \\
+§\ref{E:sec6} & 双対性：部分積分、楕円的な Lie 亜代数、4 つの特別な場合、消滅 \\
+§\ref{F:sec7} & Euler 標数：正則な Lie 亜代数、一般の一般化複素構造、横断次数での消滅、統合論文との対応 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+第1・2巻の規約を継承する。この巻で加わる規約を表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+係数つきの微分 & $\dd_\nabla(\alpha\otimes s)=\dd_L\alpha\otimes s+(-1)^k\alpha\wedge\nabla s$ & Poisson 加群では $\dd_E=[\sigma,\cdot]+V\wedge$ \\
+Poisson 加群 & $\nabla_a(fs)=f\nabla_as+((\sigma\sh a)f)s$、$\nabla_ae=a(V)e$ & 枠 $ge$ では $V-X_{\log g}$ \\
+$K_X$ の構造 & $\nabla_{\dd f}\mu=\Lie_{X_f}\mu$、$V=\phi_\mu$ & 統合論文の $M$ は $-\phi_\mu$ \\
+対数接続 & $\nlog e=\theta\,e$、留数 $r_i=\Res_{D_i}\theta$ & 平坦な切断は $z^{-r}e'$。$D_i$ を 1 周すると $e^{-2\pi ir_i}$ 倍 \\
+対応 & $\nabla_a=\nlog_{\sigma\sh a}$、$V=-\sigma\sh\theta$ & 複体の同型は $\Lambda^b(-\sigma\sh)$ \\
+因子の類 & $[D_i]=c_1(\cO(D_i))$、$c_1=\bigl[\frac i{2\pi}F\bigr]$ & $\cO(D_i)$ の標準的な接続（$s_i$ が平坦）の留数は $-1$ \\
+双対性の係数 & $Q_L=\Lambda^\ell L\otimes\Lambda^NT_\C^*M$、$Q_A=\Lambda^mA\otimes K_X$ & 第1巻 命題 3.13 \\
+コホモロジー & $\Hb^k(X,A;E)$、$\Hb_\sigma^k(X;E)$、$\DRl E$ & 統合論文の $\mathbb{HH}^k(E)$ は $\Hb_\sigma^k(X;E)$ \\
+\bottomrule
+\end{tabular}
+\caption{この巻で加わる規約。}\label{A:tab:conv}
+\end{table}
+\clearpage
