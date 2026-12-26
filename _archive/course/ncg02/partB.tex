@@ -1,0 +1,243 @@
+%==================================================
+% 非可換幾何 第2巻　§2
+%==================================================
+\Needspace*{16\baselineskip}
+\section{巡回コホモロジー}\label{B:sec2}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 積分 $\int f^0\,\dd f^1\wedge\cdots\wedge\dd f^n$ がもつ代数的な性質を取り出すと、非可換な環でも意味をもつ「巡回コサイクル」になる。$n=0$ ならトレースである。
+\item 巡回コサイクルは、環の上の微分形式の環と、閉じたトレース（積分）の組から得られるものと同じである。
+\item Hochschild コホモロジー $\Hoch^n$ と巡回コホモロジー $\HC^n$ は、1 つの長い完全列（SBI 完全列）でつながる。次数を $2$ 上げる写像 $S$ があり、式で具体的に書ける。
+\end{enumerate}
+\end{goalbox}
+この節の代数 $\cA$ は、$\C$ 上の結合的な代数である。C*環でなくてよい。$\cA$ が Fr\'echet 代数（完備で、可算個のセミノルムで位相が決まり、積が連続な代数）のときは、多重線形形式はすべて連続なものだけを考える。以下の議論に出てくる操作（$b$、$b'$、$\lambda$ の多項式、$1$ の代入）はどれも連続性を保つので、証明はそのまま通用する。
+
+\subsection{積分の性質を取り出す}\label{B:ss:int}
+$M$ を、向きづけられた $n$ 次元の閉多様体とする。$\cA=\Cinf(M)$ の上の $(n+1)$ 重線形形式
+\begin{equation}\label{B:eq:int}
+\varphi(f^0,f^1,\dots,f^n)=\int_Mf^0\,\dd f^1\wedge\cdots\wedge\dd f^n
+\end{equation}
+は、次の 2 つの性質をもつ。1 つは
+\begin{equation}\label{B:eq:cyc}
+\varphi(f^n,f^0,\dots,f^{n-1})=(-1)^n\varphi(f^0,f^1,\dots,f^n)
+\end{equation}
+で、Stokes の定理 $\int_M\dd(f^nf^0\dd f^1\cdots\dd f^{n-1})=0$ から出る。もう 1 つは
+\begin{equation}\label{B:eq:b}
+\sum_{i=0}^{n}(-1)^i\varphi(f^0,\dots,f^if^{i+1},\dots,f^{n+1})+(-1)^{n+1}\varphi(f^{n+1}f^0,f^1,\dots,f^n)=0
+\end{equation}
+で、Leibniz の公式 $\dd(f^if^{i+1})=f^i\dd f^{i+1}+(\dd f^i)f^{i+1}$ を使うと、隣り合う項が打ち消し合い、最後に $\int f^0\dd f^1\cdots\dd f^nf^{n+1}=\int f^{n+1}f^0\dd f^1\cdots\dd f^n$ だけが必要になる。どちらの性質も、関数の値や点を使わずに、環 $\cA$ の積だけで書かれている。そこで、この 2 つを定義にする。
+
+\begin{defn}[Connes {[Co3]}]\label{B:def:hc}
+$C^n(\cA)$ を、$\cA$ の上の $(n+1)$ 重線形形式の空間とする（$n<0$ なら $0$）。$\varphi\in C^n(\cA)$ に対して
+\begin{align}
+(b'\varphi)(a^0,\dots,a^{n+1})&=\sum_{i=0}^n(-1)^i\varphi(a^0,\dots,a^ia^{i+1},\dots,a^{n+1}),\nonumber\\
+(b\varphi)(a^0,\dots,a^{n+1})&=(b'\varphi)(a^0,\dots,a^{n+1})+(-1)^{n+1}\varphi(a^{n+1}a^0,a^1,\dots,a^n),\label{B:eq:bdef}\\
+(\lambda\varphi)(a^0,\dots,a^n)&=(-1)^n\varphi(a^n,a^0,\dots,a^{n-1}),\qquad \mathsf N=\sum_{i=0}^n\lambda^i\nonumber
+\end{align}
+とおく。$\Cla n(\cA)=\{\varphi:\lambda\varphi=\varphi\}$ の元を\textbf{巡回余鎖}といい、$b\varphi=0$ となる巡回余鎖を\textbf{巡回コサイクル}という。複体 $(C^*(\cA),b)$ のコホモロジー $\Hoch^n(\cA)$ を \textbf{Hochschild コホモロジー}、複体 $(\Cla*(\cA),b)$ のコホモロジー $\HC^n(\cA)$ を\textbf{巡回コホモロジー}という。
+\end{defn}
+$(\Cla*(\cA),b)$ が複体になることは、次の補題による。
+
+\begin{lem}\label{B:lem:rel}
+\tP\ $b^2=0$、$b'^2=0$ で
+\begin{equation}\label{B:eq:rel}
+(1-\lambda)b=b'(1-\lambda),\qquad \mathsf Nb'=b\,\mathsf N
+\end{equation}
+である。とくに、$\varphi$ が巡回余鎖なら $b\varphi$ も巡回余鎖である。
+\end{lem}
+\begin{proof}
+$i$ 番目と $i+1$ 番目の成分を掛ける操作を $\mu_i\varphi(a^0,\dots,a^{n+1})=\varphi(\dots,a^ia^{i+1},\dots)$（$0\le i\le n$）、$\mu_{n+1}\varphi(a^0,\dots,a^{n+1})=\varphi(a^{n+1}a^0,a^1,\dots,a^n)$ と書く。結合律から $\mu_j\mu_i=\mu_i\mu_{j-1}$（$i<j$）なので、$b^2$ と $b'^2$ の項は、2 つずつ逆の符号で打ち消し合う。
+
+$d:=(-1)^{n+1}\mu_{n+1}=b-b'$ とおく。$C^{n+1}(\cA)$ の上では
+\[
+(\lambda^{-1}\chi)(a^0,\dots,a^{n+1})=(-1)^{n+1}\chi(a^1,\dots,a^{n+1},a^0)
+\]
+だから、$\lambda^{-(i+1)}$ は、符号 $(-1)^{(n+1)(i+1)}$ を付けて、引数を $(a^{i+1},\dots,a^{n+1},a^0,\dots,a^i)$ に替える。これに $d$ を合わせると、最後の $a^i$ が最初の $a^{i+1}$ の左から掛かり、$\lambda^i$ が残りを元の順に戻す。符号は $(n+1)(i+1)+(n+1)+ni\equiv i\pmod2$ なので
+\[
+(-1)^i\mu_i=\lambda^{-(i+1)}d\,\lambda^i\quad(0\le i\le n+1),\qquad
+b=\sum_{i=0}^{n+1}\lambda^{-(i+1)}d\lambda^i,\quad b'=\sum_{i=0}^n\lambda^{-(i+1)}d\lambda^i
+\]
+となる（$i=n+1$ では $\lambda^{n+2}=1$、$\lambda^{n+1}=1$ をそれぞれ $C^{n+1}$、$C^n$ の上で使う）。よって $\lambda b=\sum_{i=0}^{n+1}\lambda^{-i}d\lambda^i=d+b'\lambda$ で、$b-\lambda b=b'+d-d-b'\lambda=b'(1-\lambda)$ を得る。また、$\mathsf N\lambda^{-1}=\mathsf N=\lambda\mathsf N$ から、$\mathsf Nb'=\mathsf Nd\,\mathsf N=b\,\mathsf N$ である。
+\end{proof}
+
+\begin{ex}\label{B:ex:first}
+(1) $\Cla0(\cA)$ の元 $\tau$ がコサイクルであることは、$\tau(a^0a^1)-\tau(a^1a^0)=0$、すなわち $\tau$ が\textbf{トレース}であることと同じである。$\HC^0(\cA)=\Hoch^0(\cA)$ は、トレースの空間である。
+
+(2) 式 \eqref{B:eq:int} の $\varphi$ は巡回 $n$ コサイクルである。もっと一般に、$C$ を $M$ の上の $n$ 次の閉カレント（$n$ 形式の空間の上の連続な線形汎関数で、完全形式の上で $0$ となるもの）とすると
+\begin{equation}\label{B:eq:current}
+\varphi_C(f^0,\dots,f^n)=\langle C,f^0\,\dd f^1\wedge\cdots\wedge\dd f^n\rangle
+\end{equation}
+は $\Cinf(M)$ の巡回 $n$ コサイクルである。証明は同じである。
+
+(3) $\cA=\C$ とする。$\varphi\in C^n(\C)$ は値 $\varphi(1,\dots,1)$ で決まり、巡回余鎖の条件は $(-1)^n=1$ または $\varphi=0$ である。よって $\Cla n(\C)$ は、$n$ が偶数なら $\C$、奇数なら $0$ で
+\begin{equation}\label{B:eq:HCC}
+\HC^{2m}(\C)=\C,\qquad\HC^{2m+1}(\C)=0\qquad(m\ge0)
+\end{equation}
+となる。1 点の空間でも、偶数次には $\C$ が残る。この現象が、次数を $2$ 上げる写像 $S$ と結びついている（§\ref{B:ss:SBI}）。
+\end{ex}
+
+\subsection{サイクルとその指標}\label{B:ss:cycle}
+\begin{defn}\label{B:def:cycle}
+$\cA$ の上の $n$ 次元の\textbf{サイクル}とは、次の組 $(\Om,\dd,\int)$ である。$\Om=\bigoplus_{k\ge0}\Om^k$ は次数つきの代数、$\dd:\Om^k\to\Om^{k+1}$ は $\dd^2=0$、$\dd(\omega\eta)=(\dd\omega)\eta+(-1)^{|\omega|}\omega\,\dd\eta$ をみたす線形写像、$\int:\Om^n\to\C$ は線形写像で
+\begin{equation}\label{B:eq:closed}
+\int\dd\omega=0,\qquad\int\omega\eta=(-1)^{|\omega||\eta|}\int\eta\omega
+\end{equation}
+をみたし、さらに代数の準同型 $\cA\to\Om^0$ が与えられている。このとき
+\begin{equation}\label{B:eq:char}
+\varphi(a^0,\dots,a^n)=\int a^0\,\dd a^1\,\dd a^2\cdots\dd a^n
+\end{equation}
+を、サイクルの\textbf{指標}という。
+\end{defn}
+微分形式の環と違って、$\omega\eta=\pm\eta\omega$ は積分の中でしか仮定しない。
+
+$\cA$ から決まる普遍なサイクルを作る。$\cAp=\cA\oplus\C1$ を、$\cA$ に新しい単位元 $1$ を付け加えた代数とする（$\cA$ が単位元 $1_\cA$ をもつときも、$1\ne1_\cA$ である）。$\Omu^0=\cAp$、$\Omu^k=\cAp\otimes\cA^{\otimes k}$ とし、$a^0\otimes a^1\otimes\cdots\otimes a^k$ を $a^0\dd a^1\cdots\dd a^k$ と書く。$\dd(a^0\dd a^1\cdots\dd a^k)=\dd a^0\dd a^1\cdots\dd a^k$（$a^0\in\cA$）、$\dd1=0$ とし、積は、$(\dd a)b=\dd(ab)-a\,\dd b$ を繰り返して $\dd$ の右にある元を左に移すことで決める。
+
+結合律と Leibniz の公式を確かめておく。$\Omu^1=\cAp\otimes\cA$ に、右からの作用を $(x\,\dd a)b:=x\,\dd(ab)-xa\,\dd b$（$x\in\cAp$、$a,b\in\cA$）で定めると
+\[
+\bigl((x\,\dd a)b\bigr)c=x\,\dd(abc)-xab\,\dd c-xa\,\dd(bc)+xab\,\dd c=(x\,\dd a)(bc)
+\]
+なので、$\Omu^1$ は $\cAp$ の両側加群である。左加群としては $\cAp\otimes\cA$ だから、$\Omu^k$ は $\Omu^1$ を $\cAp$ の上で $k$ 個テンソルしたものと同一視でき、上の積はテンソル代数の積である。よって結合律が成り立つ。次に、$\omega=a^0\dd a^1\cdots\dd a^k$、$b=a^{k+1}\in\cA$ について、$b$ を左に移していくと
+\[
+(-1)^k\omega b=a^0a^1\dd a^2\cdots\dd a^{k+1}+\sum_{i=1}^k(-1)^ia^0\dd a^1\cdots\dd(a^ia^{i+1})\cdots\dd a^{k+1}
+\]
+となる。これに $\dd$ を施したものと、$(\dd\omega)b=(1\,\dd a^0\cdots\dd a^k)b$ に同じ式を使ったものを比べると、$\dd(\omega b)=(\dd\omega)b+(-1)^k\omega\,\dd b$ が分かる（$a^0=1$ のときは $\dd\omega=0$、$\dd(\omega b)=(-1)^k\omega\,\dd b$ である）。$\dd(\omega\,\dd b)=(\dd\omega)\dd b$ は定義そのもので、$\Omu$ は $\cAp$ と $\dd\cA$ で生成されるので、Leibniz の公式は一般に成り立つ。$\dd^2=0$ は $\dd1=0$ から出る。
+
+\begin{prop}[Connes]\label{B:prop:cycle}
+\tP\ $\varphi\in C^n(\cA)$ について、次は同値である。(i) $\varphi$ は巡回コサイクルである。(ii) $\varphi$ は、$\cA$ の上のある $n$ 次元のサイクルの指標である。(iii) $\Omu^n$ の上の線形形式
+\begin{equation}\label{B:eq:hatphi}
+\int^\varphi(a^0+\mu1)\dd a^1\cdots\dd a^n:=\varphi(a^0,\dots,a^n)\qquad(a^0\in\cA,\ \mu\in\C)
+\end{equation}
+は \eqref{B:eq:closed} をみたす。
+\end{prop}
+\begin{proof}
+(iii)$\Rightarrow$(ii)：$(\Omu,\dd,\int^\varphi)$ と包含 $\cA\subset\cAp$ がサイクルで、指標は $\varphi$ である。(ii)$\Rightarrow$(i)：$n\ge1$ のとき（$n=0$ なら巡回性の条件はない）、$\int\dd(a^na^0\dd a^1\cdots\dd a^{n-1})=0$ を展開すると、$\int\dd a^n\,a^0\dd a^1\cdots\dd a^{n-1}+\int a^n\dd a^0\cdots\dd a^{n-1}=0$ となる。1 項目は $(-1)^{n-1}\int a^0\dd a^1\cdots\dd a^n$ に等しいので、$\varphi$ は巡回余鎖である。次に、Leibniz の公式から
+\begin{equation}\label{B:eq:tele}
+\sum_{i=0}^{n}(-1)^i\,a^0\dd a^1\cdots\dd(a^ia^{i+1})\cdots\dd a^{n+1}=(-1)^na^0\dd a^1\cdots\dd a^n\,a^{n+1}
+\end{equation}
+である（$i=0$ の項は $a^0a^1\dd a^2\cdots\dd a^{n+1}$ とする）。隣り合う項が打ち消し合うからである。積分のトレースの性質から、$(b'\varphi)(a^0,\dots,a^{n+1})=(-1)^n\varphi(a^{n+1}a^0,a^1,\dots,a^n)$、すなわち $b\varphi=0$ となる。
+
+(i)$\Rightarrow$(iii)：$\int^\varphi\dd\omega=0$ は、\eqref{B:eq:hatphi} の右辺が $\mu$ によらないことである。$\varphi$ を $\hat\varphi(a^0+\mu1,a^1,\dots,a^n)=\varphi(a^0,\dots,a^n)$ で延ばすと、第 0 成分だけ $\cAp$ の元にした $b\hat\varphi=0$ も成り立つ。実際、第 0 成分が $1$ のときは
+\[
+(b\hat\varphi)(1,a^1,\dots,a^{n+1})=\varphi(a^1,\dots,a^{n+1})+(-1)^{n+1}\varphi(a^{n+1},a^1,\dots,a^n)=0
+\]
+である（ほかの項は第 0 成分が $1$ なので $0$）。トレースの性質は、$\eta$ が $a\in\cA$ と $\dd a$ のときに示せば、これらと $1$ が $\Omu$ を生成するので十分である（$\eta_1$、$\eta_2$ で成り立てば、$\omega\eta_1\eta_2$ の $\eta_2$、$\eta_1$ を順に左に回して、$\eta_1\eta_2$ でも成り立つ）。$\omega=a^0\dd a^1\cdots\dd a^n$ とすると、\eqref{B:eq:tele} と $b\hat\varphi=0$ から
+\[
+\int^\varphi\omega a=(-1)^n(b'\hat\varphi)(a^0,\dots,a^n,a)=\hat\varphi(aa^0,a^1,\dots,a^n)=\int^\varphi a\,\omega
+\]
+である。$\omega=a^0\dd a^1\cdots\dd a^{n-1}$ とすると、$\dd a\,\omega=\dd(aa^0)\dd a^1\cdots-a\,\dd a^0\dd a^1\cdots$ と巡回性から
+\[
+\int^\varphi\dd a\,\omega=-\varphi(a,a^0,\dots,a^{n-1})=(-1)^{n-1}\varphi(a^0,\dots,a^{n-1},a)=(-1)^{n-1}\int^\varphi\omega\,\dd a
+\]
+である（$a^0=1$ のときは、どちらも $0$ になる）。
+\end{proof}
+
+\begin{ex}\label{B:ex:der}
+$\tau$ を $\cA$ のトレース、$\delta_1,\dots,\delta_n$ を、互いに可換な $\cA$ の微分（$\delta_j(ab)=\delta_j(a)b+a\delta_j(b)$）で、$\tau\circ\delta_j=0$ をみたすものとする。$\varepsilon^1,\dots,\varepsilon^n$ を $\C^n$ の基底とし
+\[
+\Om=\cA\otimes\Lambda(\C^n),\qquad\dd(a\otimes\eta)=\sum_j\delta_j(a)\otimes\varepsilon^j\wedge\eta,\qquad\int a\otimes\varepsilon^1\wedge\cdots\wedge\varepsilon^n=\tau(a)
+\]
+とおくと、$n$ 次元のサイクルになる（$\dd^2=0$ は $\delta_j$ が可換であることによる）。$n=1$、$n=2$ のときの指標は
+\begin{equation}\label{B:eq:dercoc}
+\varphi_j(a^0,a^1)=\tau(a^0\delta_j(a^1)),\qquad
+\varphi_{jk}(a^0,a^1,a^2)=\tau\bigl(a^0(\delta_ja^1\,\delta_ka^2-\delta_ka^1\,\delta_ja^2)\bigr)
+\end{equation}
+である。滑らかな非可換トーラス $\Athi$（第1巻 定義 7.7）では、トレース $\tau$ と微分 $\delta_1,\delta_2$ がこの仮定をみたす。$\pth$ は、第1巻の $c_1(p)=\frac1{2\pi i}\tau(p[\delta_1p,\delta_2p])$ の中身であった。すなわち
+\begin{equation}\label{B:eq:c1phi}
+c_1(p)=\frac1{2\pi i}\,\pth(p,p,p)
+\end{equation}
+である。非可換な環の上にも、2 次元の「積分」がある。
+\end{ex}
+
+\subsection{\texorpdfstring{SBI 完全列と $S$}{SBI 完全列と S}}\label{B:ss:SBI}
+$\cA$ は単位元 $1$ をもつとする。包含 $\Cla*(\cA)\subset C^*(\cA)$ の引き起こす写像を $I:\HC^n(\cA)\to\Hoch^n(\cA)$ と書く。
+
+\begin{thm}[Connes の完全列]\label{B:thm:SBI}
+\tP\ 単位元をもつ $\cA$ について、長完全列
+\begin{equation}\label{B:eq:SBI}
+\cdots\to\HC^n(\cA)\xrightarrow{\ I\ }\Hoch^n(\cA)\xrightarrow{\ B\ }\HC^{n-1}(\cA)\xrightarrow{\ S\ }\HC^{n+1}(\cA)\xrightarrow{\ I\ }\Hoch^{n+1}(\cA)\to\cdots
+\end{equation}
+がある。
+\end{thm}
+\begin{proof}
+$D^n:=\Ran(1-\lambda)\subset C^n(\cA)$ とおく。$C^n(\cA)$ には、$\lambda$ が巡回群 $\Z/(n+1)$ の生成元として働くので、$\Ker(1-\lambda)=\Cla n=\Ran\mathsf N$、$\Ker\mathsf N=\Ran(1-\lambda)=D^n$ である（$\C$ 上では、$\lambda$ の固有空間に分ければ分かる）。\eqref{B:eq:rel} から、$D^*$ は $b'$ で閉じていて
+\begin{equation}\label{B:eq:two}
+0\to(\Cla*,b)\to(C^*,b)\xrightarrow{1-\lambda}(D^*,b')\to0,\qquad
+0\to(D^*,b')\to(C^*,b')\xrightarrow{\ \mathsf N\ }(\Cla*,b)\to0
+\end{equation}
+は、複体の短完全列である。$(C^*,b')$ のコホモロジーは $0$ である。実際、$(s\varphi)(a^0,\dots,a^{n-1}):=\varphi(1,a^0,\dots,a^{n-1})$ とおくと
+\[
+(sb'\varphi)(a^0,\dots,a^n)=(b'\varphi)(1,a^0,\dots,a^n)=\varphi(a^0,\dots,a^n)-(b's\varphi)(a^0,\dots,a^n)
+\]
+なので、$sb'+b's=1$ である。よって、\eqref{B:eq:two} の 2 番目の列のつなぎ写像 $\HC^{n-1}(\cA)\to H^n(D^*)$ は同型で、1 番目の列の長完全列で $H^n(D^*)$ を $\HC^{n-1}(\cA)$ に置き換えれば \eqref{B:eq:SBI} になる。
+\end{proof}
+$S$ を具体的に書く。$\varphi$ を巡回 $n$ コサイクルとする。2 番目の列で $\varphi=\mathsf N(\frac1{n+1}\varphi)$ と持ち上げ、$\frac1{n+1}b'\varphi\in D^{n+1}$ を $(1-\lambda)\psi$ と書けば、つなぎ写像を 2 回続けた結果は $b\psi$ である。後で使う対の値がきれいになるように、これを $(n+1)(n+2)$ 倍したものを $S$ とする。$0$ でない定数を掛けても核と像は変わらないので、\eqref{B:eq:SBI} は、この $S$ についても完全である。
+
+\begin{defn}\label{B:def:S}
+巡回 $n$ コサイクル $\varphi$ に対して、$(1-\lambda)\psi=(n+2)\,b'\varphi$ となる $\psi\in C^{n+1}(\cA)$ をとり、$S[\varphi]:=[b\psi]\in\HC^{n+2}(\cA)$ とする。
+\end{defn}
+\eqref{B:eq:rel} から $\mathsf Nb'\varphi=b\,\mathsf N\varphi=(n+1)b\varphi=0$ なので、このような $\psi$ はある。$S[\varphi]$ は \eqref{B:eq:two} の 2 つの列のつなぎ写像の合成（の定数倍）だから、$\psi$ や代表 $\varphi$ のとり方によらない。ここまでは、$\cA$ に単位元がなくてもよい。単位元を使うのは、$(C^*,b')$ のコホモロジーが $0$ になること、すなわち \eqref{B:eq:SBI} が完全になることだけである。
+\begin{prop}\label{B:prop:S}
+\tP\ $\varphi$ を巡回 $n$ コサイクル、$\int=\int^\varphi$ を \eqref{B:eq:hatphi} の積分とする。
+\begin{equation}\label{B:eq:S}
+(S\varphi)(a^0,\dots,a^{n+2}):=\sum_{j=1}^{n+1}\int a^0\,\dd a^1\cdots\dd a^{j-1}\,(a^ja^{j+1})\,\dd a^{j+2}\cdots\dd a^{n+2}
+\end{equation}
+は巡回 $(n+2)$ コサイクルで、$S[\varphi]$ を代表する。この式は、$\cA$ が単位元をもたなくても、巡回コサイクルを巡回コサイクルに移す。
+\end{prop}
+\begin{proof}
+$1\le j\le n+1$ について $T_j(a^0,\dots,a^{n+1}):=\int a^0\dd a^1\cdots\dd a^{j-1}\,a^j\,\dd a^{j+1}\cdots\dd a^{n+1}$ とし、$\psi:=\sum_{j=1}^{n+1}(-1)^{j-1}T_j$ とおく。
+
+\emph{$(1-\lambda)\psi=(n+2)b'\varphi$ であること。}$E:=\int a^{n+1}a^0\dd a^1\cdots\dd a^n$ とおくと、\eqref{B:eq:tele} から $b'\varphi=(-1)^nE$ で、$T_{n+1}=E$ である。$\lambda\psi$ は
+\[
+(-1)^{n+1}\Bigl(E+\sum_{j=2}^{n+1}(-1)^{j-1}\int a^{n+1}\dd a^0\cdots\dd a^{j-2}\,a^{j-1}\,\dd a^j\cdots\dd a^n\Bigr)
+\]
+である。$j\ge2$ のとき、$\int\dd\bigl(a^{n+1}a^0\dd a^1\cdots a^{j-1}\cdots\dd a^n\bigr)=0$ を展開し、$\dd a^{n+1}$ を右端に回すと、右の積分は $(-1)^nT_{j-1}-(-1)^jE$ に等しい（$j=2$ のときは、$a^0a^1\dd a^2\cdots$ と読む）。代入すると $\lambda\psi=(-1)^{n+1}(n+1)E+\sum_{i=1}^n(-1)^{i-1}T_i$ となり、$\psi-\lambda\psi=(-1)^nT_{n+1}+(-1)^n(n+1)E=(n+2)b'\varphi$ である。
+
+\emph{$b\psi$ が \eqref{B:eq:S} であること。}\eqref{B:eq:S} の $j$ 番目の項を $G_j$ とおき、$bT_j=(-1)^{j-1}G_j$ を示す。$T_j$ の引数のうち、$a^0$ から $a^{j}$ の間を掛ける項（$0\le i\le j-1$）の和は、\eqref{B:eq:tele} により $(-1)^{j-1}G_j$ である。$i=j$ の項は $(-1)^jG_j$ で、これと打ち消し合う。$j+1\le i\le n+1$ の項の和は、$a^j\dd a^{j+1}\cdots$ の部分に \eqref{B:eq:tele} と同じ打ち消し合いを使うと、$(-1)^{j+1}G_j+(-1)^{n+1}\int a^0\dd a^1\cdots a^j\cdots\dd a^{n+1}\,a^{n+2}$ となり（$j=n+1$ なら、この和は空である）、最後の項は、$b$ の定義の最後の項 $(-1)^{n+2}\int a^{n+2}a^0\cdots$ と打ち消し合う。$j=n+1$ のときは、$b$ の最後の項が $(-1)^nG_{n+1}$ になるので、やはり $bT_{n+1}=(-1)^nG_{n+1}$ である。よって $b\psi=\sum_jG_j$ となる。
+
+$b(b\psi)=0$ で、\eqref{B:eq:rel} から $(1-\lambda)b\psi=(n+2)b'b'\varphi=0$ なので、$b\psi$ は巡回コサイクルである。ここまでの計算に単位元は使っていない。
+\end{proof}
+
+\begin{ex}\label{B:ex:SC}
+$\cA=\C$、$\varphi\in\Cla{2m}(\C)$、$\varphi(1,\dots,1)=1$ とする。$e:=1_\C\in\Omu^0$ について $e\,\dd e\,e=0$（$\dd e=\dd(e^2)=\dd e\,e+e\,\dd e$ の両側から $e$ を掛ける）なので、$\dd e\,e=(1-e)\dd e$ で、$(\dd e)^2$ は $e$ と可換である。\eqref{B:eq:S} の第 $j$ 項 $\int e(\dd e)^{j-1}e(\dd e)^{2m+1-j}$ は、$j-1$ が奇数なら $e(\dd e)^{j-1}e=(\dd e)^{j-2}e\,\dd e\,e=0$ から $0$、偶数なら $\varphi(1,\dots,1)$ である。$j-1\in\{0,2,\dots,2m\}$ は $m+1$ 個なので
+\begin{equation}\label{B:eq:SC}
+(S\varphi)(1,\dots,1)=(m+1)\,\varphi(1,\dots,1)
+\end{equation}
+である。$S:\HC^{2m}(\C)\to\HC^{2m+2}(\C)$ は同型である。
+\end{ex}
+
+\subsection{周期巡回コホモロジー}\label{B:ss:HP}
+$S$ で次数を上げ続けた極限
+\[
+\HP^{0}(\cA)=\varinjlim_m\HC^{2m}(\cA),\qquad\HP^{1}(\cA)=\varinjlim_m\HC^{2m+1}(\cA)
+\]
+を\textbf{周期巡回コホモロジー}という。\eqref{B:eq:HCC} と例~\ref{B:ex:SC} から $\HP^0(\C)=\C$、$\HP^1(\C)=0$ で、1 点のコホモロジーが正しく出る。$K$ 理論の Bott 周期性にあたるものが、ここでは $S$ による極限として、はじめから組み込まれている。
+
+滑らかな関数の環では、周期巡回コホモロジーは普通の de Rham 理論になる。
+
+\begin{thm}[Connes {[Co3]}]\label{B:thm:HPM}
+\tC\ $M$ を閉多様体とし、連続な余鎖を使う。$C\mapsto\varphi_C$（式 \eqref{B:eq:current}）は同型
+\[
+\bigoplus_{k\equiv i\,(2)}H_k(M;\C)\cong\HP^i(\Cinf(M))\qquad(i=0,1)
+\]
+を引き起こす。ここで $H_k(M;\C)$ は、閉カレントの類の空間（de Rham ホモロジー）である。
+\end{thm}
+Hochschild コホモロジー $\Hoch^k(\Cinf(M))$ のほうは、すべての $k$ 次のカレントの空間になり\tC、\eqref{B:eq:SBI} の $B$ と $I$ を合わせた写像が、カレントの境界作用素にあたる。関数の環から、$S$ と $B$ を通して、微分形式と外微分が取り戻される。この定理は、この巻の証明では使わない。
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 巡回コサイクル：$\varphi(a^n,a^0,\dots)=(-1)^n\varphi(a^0,\dots,a^n)$ と $b\varphi=0$。サイクル $(\Om,\dd,\int)$ の指標 $\int a^0\dd a^1\cdots\dd a^n$ と同じもの。
+\item $\Athi$ には $\varphi_j(a^0,a^1)=\tau(a^0\delta_ja^1)$ と $\pth(a^0,a^1,a^2)=\tau(a^0(\delta_1a^1\delta_2a^2-\delta_2a^1\delta_1a^2))$ がある。
+\item $S:\HC^n\to\HC^{n+2}$ は \eqref{B:eq:S} で与えられる。極限が $\HP^0,\HP^1$ である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_stokes}
+$M$ を向きづけられた閉曲面とし、$h\in\Cinf(M)$ を固定する。$\varphi(f^0,f^1,f^2)=\int_Mh\,f^0\,\dd f^1\wedge\dd f^2$ とおく。(a) $b\varphi=0$ を確かめよ。(b) $M$ が連結なとき、$\varphi$ が巡回コサイクルになるのは、$h$ が定数のときに限ることを示せ。(c) $\varphi$ は $\Hoch^2$ の元を決めるが $\HC^2$ の元を決めないことがある。この違いを、「カレントが閉じているか」という言葉で説明せよ。
+\end{probl}
+\begin{probl}{標準}{B_der}
+$\tau$ を $\cA$ のトレース、$\delta_1,\delta_2$ を $\tau\circ\delta_j=0$ をみたす微分とし、可換とは限らないとする。\eqref{B:eq:dercoc} の $\varphi_{12}$ について、$b\varphi_{12}=0$ はつねに成り立つことを示し、$\varphi_{12}(a^2,a^0,a^1)-\varphi_{12}(a^0,a^1,a^2)$ を $\tau$ と $[\delta_1,\delta_2]$ で書け。
+\end{probl}
+\begin{probl}{★標準}{B_SBI}
+(a) $\Hoch^n(\C)$ を定義から計算し、$\Hoch^0(\C)=\C$、$\Hoch^n(\C)=0$（$n\ge1$）を示せ。(b) \eqref{B:eq:SBI} から、$S:\HC^n(\C)\to\HC^{n+2}(\C)$ が同型であることを導き、\eqref{B:eq:HCC} と合っていることを確かめよ。(c) 単位元をもつ $\cA$ が、ある $N$ について $\Hoch^n(\cA)=0$（$n>N$）をみたすとする。$n\ge N$ なら $S:\HC^n(\cA)\to\HC^{n+2}(\cA)$ は同型であることを示せ。$M$ の次元と比べて、意味を述べよ。
+\end{probl}

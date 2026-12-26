@@ -1,0 +1,139 @@
+%==================================================
+% 非可換幾何 第2巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：非可換幾何}\\[6mm]
+{\Large\sffamily 第 2 巻}\\[8mm]
+{\Huge\sffamily\bfseries 巡回コホモロジーと指数定理}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 27 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は非可換幾何1（C*環の $K$ 理論と非可換トーラス）。§\ref{G:sec7} では指数定理1 の主定理を使い、基礎4 と指数定理2 は一部で使う。多様体の上の積分の代わりになる巡回コサイクルを導入し、Connes の完全列を証明する。次に、巡回コサイクルと $K$ 群の対を作り、それが作用素の指数に等しくなる仕組みを、Fredholm 加群とスペクトル三つ組の言葉で証明する。中心になるのは非可換トーラスの指数定理である。第1巻で引用だけにした「射影の $c_1$ が整数になること」を、$K$ 群の生成元を使う方法と、指数を使う方法の 2 通りで証明し、第1巻で未解決だった、$c_1$ の符号が Connes の論文と逆になる理由も明らかにする。最後に、Atiyah--Singer の指数定理との関係と、局所的な公式の主張を述べる。全 4 巻のシリーズの 2 巻目である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{巡回コホモロジー（§\ref{B:sec2}）：}巡回コサイクルを、微分形式の環とその上の積分から作り、Connes の完全列と $S$ を使える。
+\item \textbf{$K$ 群との対（§\ref{C:sec3}）：}冪等元や可逆元と巡回コサイクルの対を計算し、普通の Chern 指標と比べられる。
+\item \textbf{滑らかな部分環（§\ref{D:sec4}）：}$\Athi$ と $\Ath$ の $K$ 群が等しい理由を説明し、$c_1:K_0(\Ath)\to\Z$ を計算できる。
+\item \textbf{Fredholm 加群（§\ref{E:sec5}）：}2 つの射影の差のトレースが指数になることを証明し、指数を与える巡回コサイクルを作れる。
+\item \textbf{非可換トーラスの指数定理（§\ref{F:sec6}）：}$\ind(p(\delta_1+i\delta_2)p)=-c_1(p)$ を、三角形の面積の公式から証明できる。
+\item \textbf{一般の指数定理（§\ref{G:sec7}）：}Atiyah--Singer の指数定理を、スペクトル三つ組と $K$ 群の対として読み直せる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}非可換幾何1（とくに §3 の冪等元と $K_0$、§4 の $K_1$、§7 の非可換トーラス）。基礎4 は Fredholm 作用素の基本性質（定理 5.7・5.8）だけを使う。§\ref{G:ss:AS} では指数定理1 の主定理を使う。指数定理2 の Chern 指標と、指数定理3 の Toeplitz 作用素の例は、比べるためだけに引く。Hilbert 空間の上のトレース族の作用素の基本的な性質（§\ref{E:ss:schatten} にまとめる）は、証明なしで使う。前の巻の番号は「第1巻 定理 7.2」「指数定理1 定理 4.1」のように引く（「第1巻」は非可換幾何1 を指す）。一覧は巻末にある。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{$c_1$ が整数になる理由だけ知りたい読者：}§\ref{E:ss:pair}、§\ref{F:ss:dirac}〜§\ref{F:ss:ch}。定理~\ref{E:thm:index} は偶の場合だけでよい。
+\item \textbf{巡回コホモロジーの入門として：}§\ref{B:sec2}、§\ref{C:sec3}、例~\ref{E:ex:circle}。
+\item \textbf{符号の問題だけ：}問~\ref{pr:D_flip}、§\ref{F:ss:sign}。
+\item \textbf{初読で飛ばしてよい：}命題~\ref{B:prop:S} の証明、定理~\ref{C:thm:odd} の証明、補題~\ref{E:lem:schur}・\ref{E:lem:compare} の証明、§\ref{G:ss:local}。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_stokes}・\ref{pr:B_SBI}（§\ref{B:sec2}）、問~\ref{pr:C_bott}（§\ref{C:sec3}）、問~\ref{pr:D_rat}（§\ref{D:sec4}）、問~\ref{pr:E_shift}（§\ref{E:sec5}）、問~\ref{pr:F_tri}・\ref{pr:F_osc}（§\ref{F:sec6}）、問~\ref{pr:G_dix}（§\ref{G:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+巡回コサイクルとサイクルの対応、SBI 完全列、$S$ の具体的な式 & 証明 & §\ref{B:sec2} \\
+$\Cinf(M)$、$\Athi$ の周期巡回コホモロジーの決定 & 主張だけ引用（証明では使わない） & §\ref{B:ss:HP}・\ref{D:ss:HPA} \\
+$K_0$、$K_1$ との対、$S$ で変わらないこと、普通の Chern 指標との一致 & 証明 & §\ref{C:sec3} \\
+$\Athi$ が関数計算で閉じること、滑らかな部分環の $K$ 群 & 証明 & §\ref{D:sec4} \\
+$c_1$ が整数であること（第1の証明：第1巻の生成元による） & 証明 & §\ref{D:ss:c1} \\
+トレース族、Schatten イデアルの基本性質 & 標準的な事実として使う & §\ref{E:ss:schatten} \\
+Fredholm 加群の指標と、指数との一致 & 証明 & §\ref{E:sec5} \\
+指標の $S$ での一致 $[\chn{n+2}]=S[\chn n]$ & 主張だけ引用（対の一致は証明） & §\ref{E:ss:fred} \\
+三角形の公式、非可換トーラスの指数定理（$c_1$ の整数性の第2の証明） & 証明 & §\ref{F:sec6} \\
+$c_1(p_\theta)$ の符号と交換関係の約束 & 証明（Connes の論文は英訳と照合） & §\ref{F:ss:sign} \\
+$\Sch(\R)$ が射影加群で、階数が $\theta$ であること & 主張だけ引用 & §\ref{F:ss:osc} \\
+スピン多様体の Dirac 作用素の指数 & 指数定理1 の主定理から導く & §\ref{G:ss:AS} \\
+Dixmier トレースによる指標の公式、Connes--Moscovici の局所指数公式 & 主張だけ引用（$\Athi$ では一部を計算） & §\ref{G:ss:local} \\
+\midrule
+$KK$ 理論、$K$ ホモロジーの一般論、葉層の指数定理、Dixmier トレースの理論、量子 Hall 効果の物理 & 扱わない（一部は言及だけ） & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：$c_1$ はなぜ整数か、3 つの道具 \\
+§\ref{B:sec2} & 巡回コホモロジー：サイクルと指標、SBI 完全列、$S$、周期巡回コホモロジー \\
+§\ref{C:sec3} & $K$ 群との対：冪等元、可逆元、普通の Chern 指標 \\
+§\ref{D:sec4} & 滑らかな部分環：正則関数計算、$K$ 群の一致、$c_1$ の整数性（1） \\
+§\ref{E:sec5} & Fredholm 加群：2 つの射影と指数、指標、スペクトル三つ組 \\
+§\ref{F:sec6} & 非可換トーラスの指数定理：三角形の公式、$c_1$ の整数性（2）、$\Sch(\R)$、符号 \\
+§\ref{G:sec7} & 一般の形：Atiyah--Singer の指数定理、局所公式、積の変形、次の巻へ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+第1巻の規約（第1巻 表 2）を継承する。よく使うものと、この巻で決めるものを表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+$\ee(t)$ & $\exp(2\pi it)$ & 第1巻と同じ \\
+代数 $\cA$ & $\C$ 上の結合的な代数。§\ref{E:sec5} 以降は $*$ をもつ & C*環は $A$ と書く \\
+巡回作用素 & $(\lambda\varphi)(a^0,\dots,a^n)=(-1)^n\varphi(a^n,a^0,\dots,a^{n-1})$ & 巡回余鎖は $\lambda\varphi=\varphi$ \\
+$\cAp$ & $\cA\oplus\C1$。新しい単位元を付け加える & 微分形式の環 $\Omu$ で使う \\
+$S$ & \eqref{B:eq:S} の式で定める。$(S\varphi)(e,\dots,e)=(m+1)\varphi(e,\dots,e)$ & $2\pi i$ を掛ける流儀もある \\
+$K$ 群との対 & $\frac1{m!}\varphi(e,\dots,e)$、$\kappa_{2m-1}\varphi(u^{-1}-1,u-1,\dots)$ & $2\pi i$ の冪を付けない \\
+曲率と $\ch$ & $\ch(E)=\tr\exp(\frac i{2\pi}F)$ & $\pair{\varphi_C}{[e]}=(-2\pi i)^m\langle C,\ch_m\rangle$ \\
+非可換トーラス & $UV=\ee(\theta)VU$、$\delta_1U=2\pi iU$、$\delta_2V=2\pi iV$ & [Co4] は $VU=\ee(\theta)UV$（§\ref{F:ss:sign}） \\
+$c_1(p)$ & $\frac1{2\pi i}\tau(p[\delta_1p,\delta_2p])$ & $\theta=0$ では普通の $c_1$ の積分の $-1$ 倍 \\
+$k\wedge l$ & $k_1l_2-k_2l_1$（$k,l\in\Z^2$） & $W_kW_l=\ee(\frac\theta2k\wedge l)W_{k+l}$ \\
+Fredholm 加群 & $F=F^*$、$F^2=1$。偶なら $F=\begin{pmatrix}0&U^*\\U&0\end{pmatrix}$ & 指数は $eUe:e\sHil^+\to e\sHil^-$ \\
+回転数 & $\wind(\ee(s))=1$、$\ind T_f=-\wind f$ & 第1巻と同じ \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約。}\label{A:tab:conv}
+\end{table}
+\clearpage
