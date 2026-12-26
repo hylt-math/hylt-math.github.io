@@ -1,5 +1,6 @@
 ---
 layout: post
+date: 2026-12-26 20:00:00 +0900
 title: "教材 gerbe 第1巻　gerbe と Deligne コホモロジー"
 short_title: "gerbe 第1巻：gerbe と Deligne コホモロジー"
 series: "教材：gerbe"
