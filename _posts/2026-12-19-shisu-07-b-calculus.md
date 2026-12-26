@@ -8,8 +8,9 @@ series_label: "指数定理 7"
 status: textbook
 tags: [教材, 指数定理, b計算, Mellin変換, 重みつきSobolev空間, 相対指数定理]
 abstract: "境界の近くで退化する b 微分作用素を、重みつき b Sobolev 空間の上で扱う。Mellin 変換と指標族 $$I(P,\\lambda)$$ を使い、$$P:x^\\alpha H_{\\mathrm b}^{k+m}\\to x^\\alpha H_{\\mathrm b}^k$$ が Fredholm であることと重み $$\\alpha$$ が許されることの同値、解の漸近展開、重みを動かしたときの指数の跳びを与える相対指数定理 $$\\operatorname{ind}_\\alpha P-\\operatorname{ind}_\\beta P=\\sum_{-\\beta<\\operatorname{Im}\\lambda<-\\alpha}\\dim\\mathcal F(P,\\lambda)$$ を完全に証明する。Dirac 型作用素では重み $$\\pm\\varepsilon$$ の指数を APS 指数と結ぶ b 版の APS 指数定理を導き、対数接束と点つき Riemann 面の重みつき $$\\bar\\partial$$ を通して統合論文の指数予想の舞台を紹介する。問題23問（★必須9問）と全問の解答つき。"
-pdf: /assets/pdf/shisu-07-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/shisu-07-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-26
 ---
 
 企画：森　／　執筆：Claude
@@ -36,5 +37,7 @@ pdf_version: "v1"
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-26：v1.1。統合論文 §10.4 の局所模型の引用（§1 と §7）を、統合論文 v1.1 の $$\nabla z^k=(k+r)z^k\,dz/z$$、指数的根 $$k=-r$$ に合わせました。論文の §10.4 と §2 で符号が逆だという注記は、論文が直ったので取り除きました。代わりに、この巻の $$r$$（自然な重み）は論文の留数の符号を変えたものだと説明し、問23(c) などの「留数」を「留数のパラメータ」に改めました。計算と、命題・定理の内容は変わっていません。定理などの番号とページ数は変わっていません。v1 の PDF は[こちら]({{ '/assets/pdf/shisu-07-v1-ja.pdf' | relative_url }})。
 
 - 2026-12-19：v1 公開（104ページ、問題23問・★9問）。

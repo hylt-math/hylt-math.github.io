@@ -8,9 +8,9 @@ series_label: "指数定理 1"
 status: textbook
 tags: [教材, 指数定理, 微分幾何]
 abstract: "Clifford 加群上の Dirac 型作用素について Atiyah–Singer の指数定理 $$\\operatorname{ind}D^+=\\int_M\\hat A(M)\\operatorname{ch}(E/S)$$ を述べ、熱核と Getzler の再スケーリングによって完全に証明し、Gauss–Bonnet–Chern・符号数定理・Hirzebruch–Riemann–Roch・$$\\hat A$$ 種数を導く。問題20問（★必須7問）と全問の解答つき。"
-pdf: /assets/pdf/shisu-01-v1-3-ja.pdf
-pdf_version: "v1.3"
-updated: 2026-12-25
+pdf: /assets/pdf/shisu-01-v1-4-ja.pdf
+pdf_version: "v1.4"
+updated: 2026-12-26
 ---
 
 企画：森　／　執筆：Claude
@@ -39,6 +39,8 @@ updated: 2026-12-25
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-26：v1.4。§7.7 の統合論文の指数予想の紹介で、局所模型の式を統合論文 v1.1 に合わせました。$$\nabla z^k$$ の係数を $$k-r$$ から $$k+r$$ に、指数根を $$k=r$$ から $$k=-r$$ に直し、引用する統合論文の版も改めました。ほかの本文と、問題・解答は変わっていません。定理などの番号とページ数は変わっていません。v1.3 の PDF は[こちら]({{ '/assets/pdf/shisu-01-v1-3-ja.pdf' | relative_url }})。
 
 - 2026-12-25：v1.3。指数定理シリーズの巻への案内を、改訂前の計画（全3巻）の番号から今の番号（族の指数定理は第5巻、APS は第6巻、b 計算は第7巻）に直しました。指数定理5 で扱わない行列式直線束と Quillen 計量は、「文献を挙げるにとどめる」と書き直しました。数学の内容、定理などの番号、ページ数は変わっていません。v1.2 の PDF は[こちら]({{ '/assets/pdf/shisu-01-v1-2-ja.pdf' | relative_url }})。
 
