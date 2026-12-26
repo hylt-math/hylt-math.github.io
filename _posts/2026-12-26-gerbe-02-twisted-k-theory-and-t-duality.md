@@ -9,8 +9,9 @@ series_label: "gerbe 2"
 status: textbook
 tags: [教材, gerbe, K 理論, twisted K 理論, T 双対, 非可換トーラス, 指数定理, Chern 指標]
 abstract: "gerbe でねじった K 理論を、コンパクト作用素の束の切断を使って定義し、完全列、Thom 同型、複素係数で同型になる Chern 指標までを証明する。その準備として Dixmier–Douady の定理を示し、応用として、自己共役な Dirac 作用素の族から決まる指数 gerbe と、円の束の T 双対を扱う。最後に、トーラスの上の平坦な加群から非可換トーラスが現れることを見て、非可換幾何につなぐ。問題19問（★必須8問）と全問の解答つき。"
-pdf: /assets/pdf/gerbe-02-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/gerbe-02-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-27
 ---
 
 企画：森　／　執筆：Claude
@@ -63,5 +64,7 @@ $$
 - 参考文献の多くは、引用した主張を原典の本文とは照合していません。公開されている版で確かめたのは、巻末で（*）をつけたものの、そこに書いた範囲だけです。Dixmier–Douady、Freed–Hopkins–Teleman、Raeburn–Rosenberg の原典は確かめていません。
 
 ## 改訂履歴
+
+- 2026-12-27：v1.1。§7 の表 3 の、非可換トーラスの森田同値に出てくる群を、$$\mathrm{SL}_2(\mathbb Z)$$ から $$\mathrm{GL}_2(\mathbb Z)$$ に直しました（証明は非可換幾何 第1巻にあります）。この巻の証明には関係しません。定理などの番号とページ数は変わっていません。v1 の PDF は[こちら]({{ '/assets/pdf/gerbe-02-v1-ja.pdf' | relative_url }})。
 
 - 2026-12-26：v1 公開（51ページ、問題19問・★8問）。
