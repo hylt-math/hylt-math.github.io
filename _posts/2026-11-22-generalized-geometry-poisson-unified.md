@@ -8,15 +8,15 @@ series_label: "統合論文"
 status: partial
 tags: [一般化複素幾何, 正則Poisson構造, Riemann-Roch, Serre消滅, Kodaira埋め込み, 統合論文]
 abstract: "Part I–V の結果を、Part ごとの並びではなく主題別（Serre 型消滅と双対性、Euler 標数、対数シンプレクティック曲面、トーリックと局所項、一般次元の簡約定理、正則型との比較、Kodaira 型、Riemann–Roch 型公式と指数予想）に書き直した1本の論文。重複を整理し、番号を通し番号にし、状態表と記号表を1つにまとめた。査読を受けていない。"
-pdf: /assets/pdf/generalized-geometry-poisson-unified-v1-2-ja.pdf
-pdf_version: "v1.2"
+pdf: /assets/pdf/generalized-geometry-poisson-unified-v1-3-ja.pdf
+pdf_version: "v1.3"
 updated: 2026-12-26
 ---
 
 調査・執筆：Claude　／　問題設定：森
 
 <div class="remark">
-**英語版 PDF**：[generalized-geometry-poisson-unified-v1-2-en.pdf]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-2-en.pdf' | relative_url }})（日本語版が原本で、英語版は翻訳です）。
+**英語版 PDF**：[generalized-geometry-poisson-unified-v1-3-en.pdf]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-3-en.pdf' | relative_url }})（日本語版が原本で、英語版は翻訳です）。
 本稿は**査読を受けていない研究ノート**で、証明の検査は AI だけによるものです。各主張には【文献】【証明済】【教材で証明】【計算で確認】【予想】【要確認】の区別を付けています。
 **v1.1 をお読みの方へ**：v1.1 の一般次元の簡約定理（定理 59）は、仮定が4次元以上の多くの例で成り立たず、v1.2 で仮定と結論を直しました。曲面の主定理（定理 28）と、一般の $$\sigma$$ のトーリックの定理（定理 44）は変わりません。
 </div>
@@ -62,3 +62,4 @@ updated: 2026-12-26
   9. 混合留数の消滅（未解決問題 3）は一般には成り立たない例を書いた。注意 24 の予想は[第3巻]({{ '/2026/12/26/gg-03-generalized-holomorphic-bundles/' | relative_url }})で証明されたので、結果に替えた。
   10. 定理 88 の係数 $$\tfrac12$$ を明記し、「$$m\ge3$$ は未計算」を Part VI の計算に合わせて直した。
   11. 定理 39 のモノドロミーの符号を直した（結論は変わらない）。
+- 2026-12-26：v1.3（日本語版・英語版）。一般化 Kähler 多様体の直線束についての Bochner–Kodaira–Nakano 恒等式を「まだ書かれていない」としていたが、既に知られた随伴の公式（Bursztyn–Cavalcanti–Gualtieri、arXiv:1203.2385）から導けることが分かったので、§2.1 の表と注意 1、§10.3 の「Hodge 理論」、§11 の未解決問題 8 の説明を直し、文献を3つ加えた。高い次数の Kodaira 型の消滅定理は未解決のまま。定理などの主張と番号、ページ数は変わらない。旧版：[v1.2 日本語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-2-ja.pdf' | relative_url }})、[v1.2 英語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-2-en.pdf' | relative_url }})。
