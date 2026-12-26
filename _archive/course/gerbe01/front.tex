@@ -1,0 +1,136 @@
+%==================================================
+% gerbe 第1巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：gerbe}\\[6mm]
+{\Large\sffamily 第 1 巻}\\[8mm]
+{\Huge\sffamily\bfseries gerbe と Deligne コホモロジー}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 26 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は基礎1・3（最後の節だけ一般化幾何2 も使う）。gerbe は、直線束を 1 段上げたもので、$H^3(M;\Z)$ の類を幾何的に表す。直線束だけを使う bundle gerbe の定義から始めて、Dixmier--Douady 類による分類、接続と 3 形式の曲率、Deligne コホモロジー、閉曲面に沿うホロノミーを、すべて証明をつけて説明する。続いて、束の持ち上げの障害とねじれたベクトル束を扱い、最後に、一般化幾何の exact Courant 代数との関係を調べる。gerbe を一度学んだことのある人が、証明を自分で追いながら思い出せるように書いた。全 2 巻のシリーズの第 1 巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{定義と分類（§\ref{B:sec2}）：}gerbe を直線束の族と積で書き、$H^3(M;\Z)$ で分類されることを証明できる。
+\item \textbf{曲率（§\ref{C:sec3}）：}gerbe の接続、curving、3 形式の曲率 $H$ を局所データで計算し、整数的な閉 3 形式がすべて曲率になることを示せる。
+\item \textbf{Deligne コホモロジー（§\ref{D:sec4}）：}接続つきの線束と gerbe を、同じ形の複体の超コホモロジーで分類できる。
+\item \textbf{ホロノミー（§\ref{E:sec5}）：}閉曲面に沿うホロノミーを、自明化からも局所データからも計算できる。
+\item \textbf{ねじれた束（§\ref{F:sec6}）：}束の持ち上げの障害を gerbe で表し、ねじれた Chern 指標が $\dd-H\wedge$ で閉じることを示せる。
+\item \textbf{Courant 代数（§\ref{G:sec7}）：}一般化幾何2 の $H$ と $B$ 変換を、gerbe の言葉で説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}基礎1（微分形式、線束とベクトル束の接続と曲率、主束、Chern 形式）と、基礎3（層、\Cech{} コホモロジー、長完全列、\Cech{}--de Rham 複体、$c_1$、超コホモロジー）。§\ref{G:ss:cour}〜§\ref{G:ss:group} では、一般化幾何2 の §3 と §7 も使う（例~\ref{G:ex:su2} の数値だけは、ゲージ理論1 の写像度の公式も引く）。前の巻の番号は「基礎3 定理 7.6」のように引き、一覧は巻末にある。整係数コホモロジーについての位相幾何の標準的な事実（ホモトピー不変性、普遍係数定理など）は、出典を示して使う。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{第2巻（twisted K 理論と T 双対）へ：}§\ref{B:ss:def}〜§\ref{B:ss:class}、§\ref{C:sec3}、§\ref{F:sec6}、表~\ref{G:tab:next}。
+\item \textbf{非可換幾何の、gerbe に対応する C*環だけ：}§\ref{B:sec2}、§\ref{F:ss:lift}・§\ref{F:ss:mod}・§\ref{F:ss:inf}。
+\item \textbf{一般化幾何の $H$ の意味を知りたい：}§\ref{B:ss:def}・§\ref{B:ss:DD}、§\ref{C:sec3}、定理~\ref{D:thm:seq} と補題~\ref{D:lem:B} の主張、§\ref{G:sec7}。
+\item \textbf{初読で飛ばしてよい：}補題~\ref{B:lem:refine} の証明、定理~\ref{D:thm:seq} の証明、§\ref{E:ss:local}、§\ref{E:ss:det}。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_calc}・\ref{pr:B_two}（§\ref{B:sec2}）、問~\ref{pr:C_gauge}・\ref{pr:C_S3}（§\ref{C:sec3}）、問~\ref{pr:D_low}（§\ref{D:sec4}）、問~\ref{pr:E_S3}（§\ref{E:sec5}）、問~\ref{pr:F_clock}（§\ref{F:sec6}）、問~\ref{pr:G_S3}（§\ref{G:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+DD 類が選び方によらないこと、自明化の判定、$H^3(M;\Z)$ による分類 & 証明 & §\ref{B:sec2} \\
+接続と curving の存在、$\Psi[H]=\DD(\cG)_\R$、整数的な 3 形式が曲率になること & 証明 & §\ref{C:sec3} \\
+$H^3(S^3;\Z)\cong\Z$ など、個々の空間の整係数コホモロジー & 主張だけ引用 & 各所 \\
+整係数の Mayer--Vietoris 完全列との関係 & 主張だけ引用（ほかの証明では使わない） & 注意~\ref{B:rem:MV} \\
+Deligne コホモロジーの 2 つの完全列、接続つきの gerbe の分類 & 証明 & §\ref{D:sec4} \\
+微分指標（Cheeger--Simons）との一致 & 主張だけ引用 & §\ref{D:ss:gerbe} \\
+ホロノミーの Stokes の公式、局所公式 & 証明 & §\ref{E:ss:def}・§\ref{E:ss:local} \\
+ホロノミーが gerbe を決めること & 証明（普遍係数定理などは引用） & §\ref{E:ss:det} \\
+閉曲線の空間の上の線束 & 主張だけ引用 & §\ref{E:ss:wzw} \\
+持ち上げの障害、有限階数の加群と捩れ、ねじれた Chern 指標 & 証明 & §\ref{F:ss:lift}〜§\ref{F:ss:ch} \\
+捩れの DD 類には有限階数の加群があること（Serre） & 主張だけ引用 & §\ref{F:ss:mod} \\
+$\PU(\sHil)$ 束の分類（Dixmier--Douady） & 主張だけ引用（証明は第2巻） & §\ref{F:ss:inf} \\
+gerbe と exact Courant 代数の対応 & 証明（一般化幾何2 の結果を使う） & §\ref{G:ss:cour}・§\ref{G:ss:sym} \\
+\midrule
+圏としての gerbe（stack）、正則な gerbe、同変な gerbe & 扱わない & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：直線束から gerbe へ、gerbe が現れる場所、符号の方針 \\
+§\ref{B:sec2} & gerbe と Dixmier--Douady 類：bundle gerbe、例、自明化、安定同型と分類 \\
+§\ref{C:sec3} & 接続と曲率：curving、3 形式 $H$、局所データ、$S^3$ と $S^1\times N$ の例 \\
+§\ref{D:sec4} & Deligne コホモロジー：定義、2 つの完全列、接続つきの gerbe の分類 \\
+§\ref{E:sec5} & ホロノミー：Stokes の公式、局所公式、gerbe を決めること、$\SU(2)$ の例 \\
+§\ref{F:sec6} & 持ち上げの gerbe とねじれたベクトル束：$\PU(n)$、加群、ねじれた Chern 指標、無限次元の場合 \\
+§\ref{G:sec7} & Courant 代数との関係：curving と分解、$B$ 変換、Lie 群、第2巻と非可換幾何へ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+基礎1 と基礎3 の規約を継承する。よく使うものと、この巻で加わるものを表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+層 & $\cA^q$：滑らかな実 $q$ 形式、$\Om^q(M)=\cA^q(M)$。$\cT$：滑らかな $\U(1)$ 値関数。$\ee(f)=\exp(2\pi if)$ & $0\to\uZ\to\cA^0\xrightarrow{\ee}\cT\to0$。基礎3 では $\Om^p$ を正則形式に使った \\
+\Cech{} 余鎖 & 交代的。$(\delta c)_{i_0\cdots i_{p+1}}=\sum_k(-1)^kc_{i_0\cdots\widehat{i_k}\cdots i_{p+1}}$。乗法的な層も同じ & 基礎3 と同じ \\
+全複体 & $D=\dd+(-1)^{q+1}\delta$（$q$ は形式の次数） & 基礎3 と同じ。$\Psi$ もこの $D$ で決まる \\
+連結準同型 $\pa$ & 持ち上げて $\delta$ をとる。符号なし & $\pa:H^2(M,\cT)\cong H^3(M;\Z)$ \\
+線束 & Hermite 計量つきの複素直線束。$e_j=e_ig_{ij}$ & 枠は長さ $1$ \\
+正規化した接続形式 & $\theta=\frac i{2\pi}A$、$F_R=\frac i{2\pi}F_\nabla$（実数値） & $\theta_j-\theta_i=-\dd f_{ij}$、$\Psi[F_R]=c_1(R)$、$\hol_R(\gamma)=\ee(\oint\theta)$ \\
+gerbe & $e_{ij}e_{jk}=e_{ik}g_{ijk}$、$g_{ijk}=\ee(f_{ijk})$、$\DD(\cG)=\pa[g]=[\delta f]$ & $L_{(y_1,y_2)}\otimes L_{(y_2,y_3)}\to L_{(y_1,y_3)}$ \\
+gerbe の接続 & $\delta a=-\dd f$、$b_j-b_i=\dd a_{ij}$、$H=\dd b_i$ & $F_L=b(y_2)-b(y_1)$、$\Psi[H]=\DD(\cG)_\R$ \\
+自明化、加群 & $L_{(y_1,y_2)}\otimes E_{y_2}\cong E_{y_1}$ & 自明化は階数 $1$ の加群。加群の向きは [BCMMS] と同じ。[BCMMS] の自明化は、この巻の $Q^*$ にあたる \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約。文献では、$a_{ij}$、$b_i$、$H$ に $2\pi i$ や符号が付くことが多い。}\label{A:tab:conv}
+\end{table}
+\clearpage

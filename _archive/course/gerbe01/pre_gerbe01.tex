@@ -1,0 +1,313 @@
+\input{pre_course.tex}
+\usepackage{float}
+\setlength{\headheight}{14pt}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\makeatletter\renewcommand{\@pnumwidth}{1.9em}\renewcommand{\@tocrmarg}{2.8em}\makeatother
+\tcbuselibrary{breakable}\tcbset{breakable}
+\AtBeginDocument{\renewcommand{\tablename}{表}}
+\usepackage{needspace}
+\usepackage{stmaryrd}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,decorations.pathreplacing,patterns,positioning}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Om}{\Omega}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\pa}{\partial}
+\newcommand{\Ad}{\operatorname{Ad}}% 演算子名（「\Ad P」が「Ad P」と空く。\ad と同じ扱い）
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\bs}{\boldsymbol}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Ran}{Im}
+\newfontfamily\Lat{DejaVu Serif}
+\newcommand{\Cech}{{\Lat \v{C}ech}}
+\renewcommand{\contentsname}{目次}\renewcommand{\figurename}{図}
+\renewcommand{\End}{\operatorname{End}}\renewcommand{\Hom}{\operatorname{Hom}}\renewcommand{\rk}{\operatorname{rk}}\renewcommand{\ch}{\operatorname{ch}}\renewcommand{\Td}{\operatorname{Td}}
+% この巻の共通マクロ（統合時に front・partA〜D・solA 冒頭の \providecommand から集約。担当間で定義の食い違いなし。未使用のもの（\cF \cM \dR \jb \Fol \grad \divg）は置かない）
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Cinf}{C^\infty}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\dstar}{\dd^{*}}
+\newcommand{\dbs}{\dbar^{*}}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\wind}{wind}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+% 特性類・Clifford 代数（§2〜§6）
+\newcommand{\Ahat}{\hat A}
+\newcommand{\Lcl}{\mathrm{L}}
+\DeclareMathOperator{\scal}{scal}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Pf}{Pf}
+\DeclareMathOperator{\str}{str}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\Spinc}{\mathrm{Spin}^c}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Clc}{\C\mathrm{l}}
+\newcommand{\qc}{\mathbf c}
+% 外積 $v\wedge$ を作用素として書く記号（次数作用素 $\varepsilon_E$ と区別するため $\varepsilon_v$ は使わない）
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\inda}{\ind_{\mathrm a}}
+\newcommand{\indt}{\ind_{\mathrm t}}
+% Hodge 星は基礎1 と同じ記号 \star（$\star$）。二項演算子の空きが入らないよう通常の記号として扱う
+\let\hodgestarbin\star
+\renewcommand{\star}{\mathord{\hodgestarbin}}
+% 問題の総数を巻末で aux に書き出し、表紙裏の「全 N 問」に使う（front.tex から移動）
+\newcommand{\kisoprobtotal}{??}
+\makeatletter
+\AtEndDocument{\immediate\write\@auxout{\string\gdef\string\kisoprobtotal{\the\value{probno}}}}
+\makeatother
+\fancyhead[L]{\small 第1巻　gerbe と Deligne コホモロジー}
+% 問題と解答（ラベルつき。問番号は通し番号で、解答は \ref で番号を引く）
+% \begin{probl}{基本}{キー}  ...  \end{probl}    \begin{soll}{キー} ... \end{soll}
+\newenvironment{probl}[2]{\refstepcounter{probno}\label{pr:#2}\par\medskip\noindent\textbf{問~\theprobno}\;\textcolor{red!60!black}{\small[#1]}\;}{\par}
+\newenvironment{soll}[1]{\par\medskip\noindent\textbf{解答~\ref{pr:#1}}\;}{\par}
+\newcommand{\hint}[1]{\;\textcolor{gray!70!black}{\small（ヒント：#1）}}
+% ★必須問題: \begin{probl}{★基本}{key} のようにレベルの先頭に★を付ける
+% 句読点「、。」などの直後に数式・命令が続くところにも改行の候補を置く（「$x$、$y$、$z$」が改行できず行が間延びするのを防ぐ）
+\XeTeXinterchartoks\cjkclose 4095={\cjkglue}
+% タグ【文献】などが行末で「【文／献】」と分かれないよう、1 つの箱にする（pre_course.tex の定義をこの巻だけで上書き）
+\renewcommand{\tC}{\mbox{\textcolor{blue!55!black}{\textbf{【文献】}}}}
+\renewcommand{\tP}{\mbox{\textcolor{green!45!black}{\textbf{【証明あり】}}}}
+\renewcommand{\tQ}{\mbox{\textcolor{orange!85!black}{\textbf{【要確認】}}}}
+% \ind（pre_course.tex では \mathrm）を演算子名にする。「ind$D^+$」と詰まらず「ind $D^+$」と空きが入る（\ind(…)、\ind_{\mathrm a} はそのまま）
+\renewcommand{\ind}{\operatorname{ind}}
+% 文中の数式が「=」「+」の直後で行をまたぐのを強く避ける（避けられないときだけ分割を許す。\mbox で固めると行が間延びするため）
+\relpenalty=5000 \binoppenalty=9000
+% ---- 担当ファイルで追加したマクロは冒頭で \providecommand し、統合時にここへ集約する ----
+% ---- 指数定理3 で加えるマクロ ----
+\DeclareSymbolFont{cmrbar}{OT1}{cmr}{m}{n}
+\DeclareMathSymbol{\dslashbar}{\mathord}{cmrbar}{"16}
+\newcommand{\dslash}{{\dslashbar\mkern-12mu \mathrm d}}% đ := (2\pi)^{-n}d
+\providecommand{\Szego}{Szeg{\Lat ő}}% ő は本文フォントにないので DejaVu Serif で組む
+\newcommand{\jp}[1]{\langle #1\rangle}% Japanese bracket <x>=(1+|x|^2)^{1/2}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\Psido}{\Psi}
+\newcommand{\Sch}{\mathcal S}
+\renewcommand{\supp}{\operatorname{supp}}
+\DeclareMathOperator{\singsupp}{sing\,supp}
+\newcommand{\Mat}{\mathrm{M}}
+\newcommand{\triv}[1]{\underline{\C}^{#1}}
+\newcommand{\Kc}{K_{\mathrm c}}
+\newcommand{\Os}{\operatorname{Os}}
+\newcommand{\Opt}{\widetilde{\Op}}
+\newcommand{\cD}{\mathcal D}
+% ---- 指数定理5 で加えるマクロ ----
+\newcommand{\Ind}{\operatorname{Ind}}% 指数束 \Ind T \in K(B)
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cL}{\mathcal L}
+\DeclareMathOperator{\Diff}{Diff}
+\DeclareMathOperator{\Fred}{Fred}
+\DeclareMathOperator{\Iso}{Iso}
+\DeclareMathOperator{\pr}{pr}
+\newcommand{\bbB}{\mathbb B}
+\providecommand{\AC}{\mathrm{AC}}% 1 次元の絶対連続な関数の空間 AC^k
+\providecommand{\erfc}{\operatorname{erfc}}
+\providecommand{\sgnX}{\operatorname{sign}}
+\providecommand{\sfl}{\operatorname{sf}}
+\providecommand{\cI}{\mathcal I}
+
+% ---- この巻のマクロ（担当 A〜D は自分のファイルの冒頭で \providecommand し、統合でここへ集める）
+\newcommand{\tK}{\mbox{\textcolor{red!55!black}{\textbf{【予想】}}}}
+\newtheorem{conj}[defn]{予想}
+\providecommand{\cO}{\mathcal O}\providecommand{\cA}{\mathcal A}\providecommand{\cK}{\mathcal K}\providecommand{\cE}{\mathcal E}
+\providecommand{\cG}{\mathcal G}% ゲージ群
+\providecommand{\cB}{\mathcal B}% A/G
+\providecommand{\cM}{\mathcal M}% モジュライ空間
+\providecommand{\HH}{\mathbb H}% 四元数
+\providecommand{\su}{\mathfrak{su}}
+\providecommand{\so}{\mathfrak{so}}
+\providecommand{\g}{\mathfrak g}
+\providecommand{\ad}{\operatorname{ad}}
+\providecommand{\YM}{\operatorname{YM}}
+\providecommand{\CS}{\operatorname{CS}}
+\providecommand{\Sp}{\mathrm{Sp}}
+\providecommand{\Hol}{\operatorname{Hol}}
+\providecommand{\Stab}{\operatorname{Stab}}
+\providecommand{\Aut}{\operatorname{Aut}}
+\providecommand{\Map}{\operatorname{Map}}
+% ---- 担当 B〜D の追加（統合で集約）
+\providecommand{\qe}{\mathsf e}% 四元数の実基底 e_1=1, e_2=i, e_3=j, e_4=k
+\providecommand{\qu}{\mathsf u}% 純虚な単位 u_1=i, u_2=j, u_3=k
+\providecommand{\nrm}[1]{\lVert #1\rVert}
+\providecommand{\mean}{\operatorname{m}}% 球の上の平均
+\providecommand{\Bb}{\overline{B}}% 閉単位球
+\providecommand{\cX}{\mathcal X}\providecommand{\cY}{\mathcal Y}\providecommand{\cS}{\mathcal S}\providecommand{\cN}{\mathcal N}\providecommand{\cD}{\mathcal D}
+\providecommand{\Sym}{\operatorname{Sym}}
+\providecommand{\dist}{\operatorname{dist}}
+\providecommand{\csn}{\operatorname{cs}}% S^3 上の Chern--Simons 汎関数
+\providecommand{\IM}{\mathrm{I}\cM}% 理想 instanton の空間
+% ---- 表記点検（T1）で partB・partC・partD 冒頭の \providecommand から集約（定義は同じ）
+\providecommand{\cC}{\mathcal C}% C^r 計量の空間
+\providecommand{\fM}{\mathfrak M}% 径数つきモジュライ空間
+\providecommand{\cZ}{\mathcal Z}
+\providecommand{\cW}{\mathcal W}
+\providecommand{\dvol}{\,\dd\vol}
+\providecommand{\Fr}{\mathrm{Fr}}% 向きづけられた正規直交枠の束
+\providecommand{\Gr}{\operatorname{Gr}}
+\providecommand{\tors}{\operatorname{tors}}
+\providecommand{\bbP}{\mathbb P}
+\providecommand{\CPb}{\overline{\CP}{}^2}% 向きを逆にした CP^2
+% ---- この巻（ゲージ理論3）で加えるマクロ
+\providecommand{\fs}{\mathfrak s}% spin^c 構造
+\providecommand{\SW}{\operatorname{SW}}% Seiberg--Witten 不変量
+\providecommand{\PD}{\operatorname{PD}}% Poincaré 双対
+\providecommand{\can}{\mathrm{can}}% 標準 spin^c 構造の添字
+\providecommand{\cP}{\mathcal P}% 摂動の空間 L^2_m(\Lambda^+)
+\providecommand{\Gh}{\cG_{\mathrm h}}% 調和的なゲージ変換の群
+\providecommand{\sG}{\mathsf G}% 無限小ゲージ作用
+\providecommand{\sP}{\mathsf P}% 方程式の線形化
+\providecommand{\sD}{\mathsf D}% \sG^*\oplus\sP
+\providecommand{\sL}{\mathsf L}% Coulomb ゲージの楕円型作用素
+\providecommand{\SWF}{\mathcal F}% Seiberg--Witten 写像
+\providecommand{\cT}{\mathcal T}% 径数のコンパクト空間
+\providecommand{\Met}{\mathrm{Met}}% 計量の空間
+\providecommand{\cQ}{\mathcal Q}
+\providecommand{\Div}{\operatorname{Div}}% 有効因子の集合 Div^+(E)
+\providecommand{\fD}{\mathbf D}
+\hyphenation{Kähler}% 「Käh-ler」と行をまたがない
+% ---- 一般化幾何1 で加えるマクロ
+\providecommand{\cF}{\mathcal F}
+\newcommand{\sh}{^{\sharp}}
+\newcommand{\rhos}{\rho^{*}}
+\newcommand{\br}[2]{[#1,#2]}
+\newcommand{\pb}[2]{\{#1,#2\}}% Poisson 括弧
+\newcommand{\bT}{{}^{b}T}
+\newcommand{\Tlog}[1]{T_X(-\log #1)}
+\newcommand{\TD}{T_D}
+\newcommand{\Olog}{\Omega^{1}(\log D)}
+\newcommand{\Ologk}[1]{\Omega^{#1}(\log D)}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\dlog}{\operatorname{dlog}}
+\newcommand{\Hb}{\mathbb H}% 超コホモロジー
+\newcommand{\At}{\operatorname{At}}
+\newcommand{\modc}{\operatorname{mod}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\aff}{\mathfrak{aff}(1)}
+\newcommand{\slt}{\mathfrak{sl}(2,\R)}
+\newcommand{\sut}{\mathfrak{su}(2)}
+\newcommand{\Jac}{\operatorname{Jac}}
+\DeclareMathOperator{\topd}{top}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\lt}{\ltimes}
+\newcommand{\jj}{\mathsf j}
+% ---- 一般化幾何2 で加えるマクロ
+\providecommand{\TM}{\mathbb TM}% TM+T^*M
+\newcommand{\TT}{\mathbb T}
+\newcommand{\VV}{\mathbb V}% V+V^*
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\brH}[2]{[#1,#2]_H}
+\newcommand{\cbr}[2]{\llbracket #1,#2\rrbracket}% 反対称化した括弧
+\newcommand{\cl}{\mathsf c}% Clifford 作用
+\newcommand{\dH}{\dd_H}
+\newcommand{\pit}{\pi^{*}}
+\newcommand{\Omcl}{\Omega_{\mathrm{cl}}}
+\DeclareMathOperator{\type}{type}
+\newcommand{\vv}{\bar v}
+\newcommand{\Severa}{{\Lat Š}evera}% Š は本文フォントにないので DejaVu Serif で組む
+% ---- 一般化幾何3 で加えるマクロ
+\newcommand{\dE}{\dd_{E}}
+\newcommand{\dbE}{\dbar_{E}}
+\newcommand{\nlog}{\nabla^{\log}}
+\newcommand{\DR}{\mathrm{DR}}
+\newcommand{\DRl}[1]{\DR_{\log}(#1)}
+\newcommand{\Ld}{\mathsf L}% U の上の平坦切断の局所系
+\newcommand{\pair}[2]{\bigl(#1\,\big|\,#2\bigr)}% 双対性の対
+\newcommand{\lamL}{\lambda}
+\newcommand{\Ps}{\mathcal P}% Poisson ベクトル場の層
+\providecommand{\Pic}{\operatorname{Pic}}
+% ---- 一般化幾何4 で加えるマクロ
+\newcommand{\cTE}{\mathcal T_{E}}% \Lambda^\bullet T\otimes E
+\newcommand{\cTDE}{\mathcal T_{D,E}}% \Lambda^\bullet T_D\otimes E
+\newcommand{\QE}{\mathcal Q_{E}}
+\newcommand{\sA}{\mathscr A}% Dolbeault 分解
+\usepackage{mathrsfs}
+\newcommand{\bres}{b}% 双留数
+\newcommand{\om}{\omega}
+\newcommand{\omf}{\omega^{\flat}}
+\newcommand{\htil}{\tilde h}
+\newcommand{\Pois}{P}% Poincaré 多項式
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Pfaff}{\operatorname{Pf}}
+\newcommand{\Hc}{H_{\mathrm c}}
+\newcommand{\nd}{\mathrm{nd}}% 双留数行列が非退化な層の集合
+\newcommand{\Str}{\mathfrak S}
+\newcommand{\Van}{\mathrm V}
+\newcommand{\zc}{(\mathrm N)}
+% ---- 一般化幾何5 で加えるマクロ
+\newcommand{\hp}{\mathsf h}% 調和部分への射影
+\newcommand{\Grn}{\mathsf G}% Green 作用素
+\newcommand{\Harm}{\mathcal H}% 調和な元の空間
+\newcommand{\dbJ}{\dbar_{L}}% d_H の U^k → U^{k+1} の成分
+\newcommand{\paJ}{\pa_{L}}% d_H の U^k → U^{k-1} の成分
+\newcommand{\dLs}{\dd_L^{*}}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\red}{\mathrm{red}}
+\newcommand{\Lred}{L_{\red}}
+\newcommand{\Jred}{\cJ_{\red}}
+\newcommand{\Hred}{H_{\red}}
+\newcommand{\cEred}{\cE_{\red}}
+\newcommand{\sq}{/\!\!/}
+\newcommand{\spn}{\operatorname{span}}
+% ---- 一般化幾何6 で加えるマクロ
+\newcommand{\dbp}{\bar\delta_{+}}
+\newcommand{\dbm}{\bar\delta_{-}}
+\newcommand{\dpp}{\delta_{+}}
+\newcommand{\dpm}{\delta_{-}}
+\newcommand{\spJ}{\mathscr J}% 𝒥 の微分形式への作用
+\newcommand{\Jp}{J_{+}}
+\newcommand{\Jm}{J_{-}}
+\newcommand{\Jpm}{J_{\pm}}
+\newcommand{\op}{\omega_{+}}
+\newcommand{\omm}{\omega_{-}}
+\newcommand{\dc}{\dd^{c}}
+\newcommand{\bst}{\star}
+\newcommand{\Dg}{\mathsf D}% d_H の直線束係数への拡張
+\newcommand{\Rg}{\mathsf R}% 曲率項（𝕋M の準同型）
+\newcommand{\Rh}{\hat{\mathsf R}}% その微分形式への作用
+% ---- gerbe1 で加えるマクロ
+\newcommand{\ee}{\mathrm e}% e(f)=exp(2πi f)
+\newcommand{\Dl}[1]{\mathcal D(#1)}% Deligne 複体
+\newcommand{\hH}{\hat H}% 微分コホモロジー
+\DeclareMathOperator{\DD}{DD}% Dixmier--Douady 類
+\DeclareMathOperator{\curv}{curv}
+\DeclareMathOperator{\ccl}{cc}% 特性類
+\DeclareMathOperator{\hol}{hol}
+\newcommand{\Yf}[1]{Y^{[#1]}}% ファイバー積
+\newcommand{\uZ}{\underline{\Z}}
+\newcommand{\uR}{\underline{\R}}
+\newcommand{\RZ}{\R/\Z}
+\newcommand{\uRZ}{\underline{\R/\Z}}
+\newcommand{\Cv}{\check C}% Čech 余鎖
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Omz}{\Om_{\Z}}% 閉形式で類が整数的なもの
+\newcommand{\PU}{\mathrm{PU}}
+\newcommand{\hG}{\hat G}
+\newcommand{\cEG}{\cE_{\cG}}
+\newcommand{\EndG}{\End}
+\newcommand{\sFF}{\mathscr F}% 補正した曲率
+\newcommand{\sHil}{\mathcal H}% Hilbert 空間
+\newcommand{\Kop}{\mathcal K}% コンパクト作用素
+\newcommand{\nablabar}{\overline{\nabla}}
+\providecommand{\cV}{\mathcal V}

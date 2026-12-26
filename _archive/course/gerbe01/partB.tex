@@ -1,0 +1,215 @@
+%==================================================
+% gerbe 第1巻　§2
+%==================================================
+\Needspace*{16\baselineskip}
+\section{gerbe と Dixmier--Douady 類}\label{B:sec2}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item bundle gerbe は、沈め込み $\pi:Y\to M$ と、$\Yf2$ の上の直線束 $L$、結合的な積 $\mu:L_{(y_1,y_2)}\otimes L_{(y_2,y_3)}\to L_{(y_1,y_3)}$ の組である。
+\item 局所切断 $s_i:U_i\to Y$ と枠を選ぶと \Cech{} の 2 コサイクル $g_{ijk}$ が得られ、$\DD(\cG)=\pa[g]\in H^3(M;\Z)$ は選び方によらない。
+\item 自明化は、$Y$ の上の直線束 $Q$ と同型 $L\cong Q_{y_1}\otimes Q_{y_2}^*$ の組である。$\DD(\cG)=0$ は自明化があることと同値で、gerbe は安定同型を除いて $H^3(M;\Z)$ で分類される。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、基礎3 の定理 4.1（長完全列）、定理 4.7（細層）、補題 A.2（持ち上げの補題）である。
+
+\subsection{準備：層と記号}\label{B:ss:prep}
+多様体は、Hausdorff で第2可算とする（1 の分割がある）。$M$ を多様体とし、$\cA^q$ を滑らかな実 $q$ 形式の層、$\Om^q(M)=\cA^q(M)$ とし、$\cT$ を滑らかな $\U(1)$ 値関数の層とする。$\ee(f):=\exp(2\pi if)$ によって
+\begin{equation}\label{B:eq:exp}
+0\longrightarrow\uZ\longrightarrow\cA^0\xrightarrow{\ \ee\ }\cT\longrightarrow0
+\end{equation}
+は層の完全列である（局所的に対数がとれる）。$\cA^0$ は細層なので、$q\ge1$ で $H^q(M,\cA^0)=0$ であり、長完全列から連結準同型
+\begin{equation}\label{B:eq:partial}
+\pa:H^{q}(M,\cT)\xrightarrow{\ \cong\ }H^{q+1}(M;\Z)\qquad(q\ge1)
+\end{equation}
+は同型になる。具体的には、$g=\ee(f)$ となる持ち上げ $f$ をとって $\pa[g]=[\delta f]$ である（符号は付けない。基礎3）。\Cech{} 余鎖はいつも交代的にとる。被覆を細かくしながら余鎖を持ち上げるときは、基礎3 の補題 A.2 を使う。
+
+以下、\textbf{線束}といえば Hermite 計量をもつ複素直線束、同型といえば計量を保つ同型を指す。線束 $R$ の双対 $R^*$ は、計量により複素共役とみなせる。線束の\textbf{枠}は、長さ $1$ の切断である。線束の貼り合わせは $e_j=e_ig_{ij}$ と書く。
+
+\subsection{定義}\label{B:ss:def}
+$\pi:Y\to M$ を全射な沈め込みとする（ファイバーはコンパクトでも連結でもなくてよい）。ファイバー積を
+\[
+\Yf p:=\{(y_1,\dots,y_p)\in Y^p:\pi(y_1)=\dots=\pi(y_p)\}
+\]
+と書く。$\pi$ が沈め込みなので、$\Yf p$ は多様体である。
+
+\begin{defn}[bundle gerbe、{[Mu]}]\label{B:def:gerbe}
+$M$ の上の \textbf{bundle gerbe}（以下、単に \textbf{gerbe}）$\cG=(Y,L,\mu)$ とは、次の組である。
+\begin{enumerate}[leftmargin=2em,label=(\roman*)]
+\item 全射な沈め込み $\pi:Y\to M$。
+\item $\Yf2$ の上の線束 $L$。点 $(y_1,y_2)$ でのファイバーを $L_{(y_1,y_2)}$ と書く。
+\item $\Yf3$ の上の滑らかな同型 ${\mu:L_{(y_1,y_2)}\otimes L_{(y_2,y_3)}\to L_{(y_1,y_3)}}$ で、\textbf{結合的}なもの。すなわち、$\Yf4$ の上で $\mu(\mu(u\otimes v)\otimes w)=\mu(u\otimes\mu(v\otimes w))$ が成り立つ。
+\end{enumerate}
+\end{defn}
+積 $\mu(u\otimes v)$ を $uv$ と書く。結合的なので、$uvw$ と書いてもあいまいさはない。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},scale=1.0]
+\fill (0,0) circle (1.6pt) node[below left]{$y_1$};
+\fill (3.2,0) circle (1.6pt) node[below right]{$y_2$};
+\fill (1.6,2.0) circle (1.6pt) node[above]{$y_3$};
+\draw[->,thick,blue!60!black] (0.12,0)--node[below,font=\small]{$u\in L_{(y_1,y_2)}$}(3.08,0);
+\draw[->,thick,blue!60!black] (3.12,0.12)--node[right,font=\small]{$v\in L_{(y_2,y_3)}$}(1.7,1.9);
+\draw[->,thick,red!60!black] (0.08,0.12)--node[left,font=\small]{$uv\in L_{(y_1,y_3)}$}(1.5,1.9);
+\node[align=left,font=\small,anchor=west] at (6.3,1.0) {$y_1,y_2,y_3$ は同じファイバー $\pi^{-1}(x)$ の点。\\[2pt] 線束 $L$ の元を、点から点への矢印と考えると、\\[2pt] $\mu$ は矢印の合成である。};
+\end{tikzpicture}
+\caption{gerbe の積。}\label{B:fig:mult}
+\end{figure}
+
+\begin{lem}\label{B:lem:unit}
+\tP\ (a) $L_{(y,y)}$ には、$1_y1_y=1_y$ をみたす $0$ でない元 $1_y$ がただ 1 つあり、$1_{y}v=v$、$v1_{y'}=v$（$v\in L_{(y,y')}$）が成り立つ。$|1_y|=1$ で、$y\mapsto1_y$ は滑らかである。(b) $0\ne v\in L_{(y_1,y_2)}$ に対し、$vv^{-1}=1_{y_1}$ となる $v^{-1}\in L_{(y_2,y_1)}$ がただ 1 つあり、$v^{-1}v=1_{y_2}$ も成り立つ。とくに $L_{(y_2,y_1)}\cong L_{(y_1,y_2)}^*$ である。
+\end{lem}
+\begin{proof}
+(a) $0\ne v\in L_{(y,y)}$ をとると、$L_{(y,y)}$ は 1 次元なので $vv=\lambda v$（$\lambda\ne0$）で、$(cv)(cv)=cv$ となるのは $c=\lambda^{-1}$ のときだけである。$v\in L_{(y,y')}$ について $1_y(1_yv)=(1_y1_y)v=1_yv$ で、$1_y$ を左から掛ける写像は単射だから $1_yv=v$ となる。右から掛ける場合も同じである。$\mu$ は計量を保つので $|1_y|^2=|1_y|$、よって $|1_y|=1$。滑らかな局所枠 $v$ について $\lambda$ は滑らかなので、$1_y$ も滑らかである。(b) $\mu:L_{(y_1,y_2)}\otimes L_{(y_2,y_1)}\to L_{(y_1,y_1)}=\C1_{y_1}$ は同型なので、$v^{-1}$ がただ 1 つある。$v(v^{-1}v)=1_{y_1}v=v=v1_{y_2}$ から $v^{-1}v=1_{y_2}$。
+\end{proof}
+
+\subsection{例}\label{B:ss:ex}
+\begin{ex}[開被覆の上の gerbe]\label{B:ex:cover}
+$Y=\bigsqcup_iU_i$（高々可算個の開集合の非交和）とすると、$\Yf2=\bigsqcup_{i,j}U_{ij}$ である。$L$ は線束 $L_{ij}\to U_{ij}$ の族、$\mu$ は同型 $L_{ij}\otimes L_{jk}\cong L_{ik}$ の族で、§\ref{A:ss:ladder} の説明そのものになる。とくに、$\cT$ に値をとる交代的な 2 コサイクル $g_{ijk}$ から、$L_{ij}=U_{ij}\times\C$（枠を $1_{ij}$ と書く）、
+\begin{equation}\label{B:eq:fromcocycle}
+1_{ij}\,1_{jk}:=1_{ik}\,g_{ijk}
+\end{equation}
+として gerbe が作れる。結合的であることは
+\[
+(1_{ij}1_{jk})1_{kl}=1_{il}\,g_{ijk}g_{ikl},\qquad1_{ij}(1_{jk}1_{kl})=1_{il}\,g_{jkl}g_{ijl}
+\]
+と、コサイクル条件 $(\delta g)_{ijkl}=g_{jkl}g_{ikl}^{-1}g_{ijl}g_{ijk}^{-1}=1$ による。
+\end{ex}
+
+\begin{ex}[2 枚の開集合]\label{B:ex:two}
+$M=U_1\cup U_2$ とし、$U_{12}$ の上の線束 $R$ をとる。$L_{12}=R$、$L_{21}=R^*$、$L_{11}$ と $L_{22}$ は自明な線束とし、積は自然な縮約 $R\otimes R^*\to\C$、$R^*\otimes R\to\C$ とスカラー倍で定める。$r,r'\in R_x$、$\rho\in R_x^*$ について $\rho(r)\,r'=r\,\rho(r')$ なので（$R_x$ は 1 次元）、積は結合的で、gerbe になる。
+\end{ex}
+
+\begin{ex}[自明な gerbe]\label{B:ex:trivial}
+$Q$ を $Y$ の上の線束とする。$L_{(y_1,y_2)}:=Q_{y_1}\otimes Q_{y_2}^*$ とし、積を縮約 $Q_{y_2}^*\otimes Q_{y_2}\to\C$ で定めると、gerbe になる。これを $\delta Q$ と書く。
+\end{ex}
+
+\begin{ex}[関数と線束の積]\label{B:ex:cup}
+$R\to N$ を線束とし、$M=S^1\times N$、$S^1=\RZ$ とする。$Y=\R\times N\to M$ をとると、$\Yf2$ は、$t'-t=n\in\Z$ となる点 $((t,x),(t',x))$ の全体である。
+\begin{equation}\label{B:eq:cup}
+L_{((t,x),(t+n,x))}:=R_x^{\otimes n}
+\end{equation}
+（$n<0$ なら $(R^*_x)^{\otimes|n|}$）とし、積を $R^n\otimes R^m=R^{n+m}$ とすると、gerbe になる。これを $\cG_R$ と書く。$S^1$ の座標の類と $c_1(R)$ の積を表す gerbe である（例~\ref{C:ex:cup}、問~\ref{pr:D_cup}）。$N=T^2$ で $c_1(R)$ が生成元なら、$T^3$ の上の、DD 類が $0$ でない gerbe になる（例~\ref{C:ex:cup} の $H$ の積分が $\pm1$ だから）。
+\end{ex}
+持ち上げの障害を表す gerbe は、§\ref{F:sec6} で扱う。
+
+\textbf{引き戻し、積、双対。}$\varphi:M'\to M$ に対し、$\varphi^*\cG$ は $Y'=M'\times_MY$ と $L$ の引き戻しで定める。$\cG^*$ は $L$ を $L^*$ に替えたもの、$\cG\otimes\cG'$ は、$Y\times_MY'$ の上の、$L_{(y_1,y_2)}\otimes L'_{(y'_1,y'_2)}$ で定める gerbe である。
+
+\subsection{Dixmier--Douady 類}\label{B:ss:DD}
+$\cG=(Y,L,\mu)$ とする。$\pi$ は全射な沈め込みなので、$M$ の開被覆 $\{U_i\}$ と局所切断 $s_i:U_i\to Y$ がある。$U_{ij}$ の上の線束を
+\[
+L_{ij}:=(s_i,s_j)^*L
+\]
+とする。$L_{ij}$ が自明とは限らないので、まず被覆を細かくする。
+
+\begin{lem}\label{B:lem:refine}
+\tP\ 開被覆 $\cU=\{U_i\}$ と、$U_{ij}$ の上の線束 $L_{ij}$ の族があるとき、細分 $\cV=\{V_a\}$（$V_a\subset U_{\tau(a)}$）で、すべての $a,b$ について $L_{\tau(a)\tau(b)}|_{V_{ab}}$ が自明になるものがある。
+\end{lem}
+\begin{proof}
+基礎3 の持ち上げの補題（補題 A.2）と同じ選び方をする。$\cU$ は局所有限としてよい。開集合 $W_i$ を、$\overline W_i\subset U_i$、$\bigcup W_i=M$ となるようにとる。点 $x$ について $J(x)=\{i:x\in U_i\}$（有限集合）とし、$x\in W_{\tau(x)}$ となる $\tau(x)$ を選ぶ。$x$ の近傍 $V_x$ を、(a) $V_x\subset U_i$（$i\in J(x)$）、(b) $x\notin\overline W_i$ なら $V_x\cap\overline W_i=\emptyset$、(c) $V_x\subset W_{\tau(x)}$、(d) $i,j\in J(x)$ なら $L_{ij}|_{V_x}$ は自明、となるようにとる。(b) は、$x$ の近くで交わる $\overline W_i$ が有限個（局所有限性）なので、そのうち $x$ を含まないものを避ければよく、(d) は有限個の条件なので、小さい球をとればよい。$V_x\cap V_{x'}\ne\emptyset$ なら、$V_x$ は $V_{x'}\subset W_{\tau(x')}$ と交わるから、(b) により $x\in\overline W_{\tau(x')}\subset U_{\tau(x')}$、すなわち $\tau(x')\in J(x)$ である。$\tau(x)\in J(x)$ でもあるから、(d) により $L_{\tau(x)\tau(x')}$ は $V_x$ の上で、したがって $V_x\cap V_{x'}$ の上で自明である。
+\end{proof}
+切断 $s_{\tau(a)}|_{V_a}$ を使えば、はじめから $L_{ij}$ はすべて自明としてよい。枠 $e_{ij}$ を、$e_{ii}=1$（補題~\ref{B:lem:unit} の単位元）、$e_{ji}=e_{ij}^{-1}$ となるように選び（番号に全順序を入れ、$i<j$ のものを自由に選べばよい）、
+\begin{equation}\label{B:eq:g}
+e_{ij}\,e_{jk}=e_{ik}\,g_{ijk}\qquad(g_{ijk}\in\cT(U_{ijk}))
+\end{equation}
+で $g_{ijk}$ を定める。
+
+\begin{prop}\label{B:prop:DD}
+\tP\ $(g_{ijk})$ は交代的な 2 コサイクルで、類 $[g]\in H^2(M,\cT)$ は、被覆、切断 $s_i$、枠 $e_{ij}$ の選び方によらない。
+\end{prop}
+\begin{proof}
+\emph{コサイクル。}例~\ref{B:ex:cover} の計算と同じく、$(e_{ij}e_{jk})e_{kl}=e_{il}\,g_{ijk}g_{ikl}$ と $e_{ij}(e_{jk}e_{kl})=e_{il}\,g_{jkl}g_{ijl}$ が等しいので、$\delta g=1$ である。
+
+\emph{交代的。}$e_{ii}=1$ から $g_{iij}=g_{ijj}=1$、$e_{ij}e_{ji}=1$ から $g_{iji}=1$ である。コサイクル条件を $(i,j,i,k)$ に使うと $g_{jik}\,g_{iik}^{-1}\,g_{ijk}\,g_{iji}^{-1}=1$、すなわち $g_{jik}=g_{ijk}^{-1}$。$(i,j,k,j)$ に使うと $g_{jkj}\,g_{ikj}^{-1}\,g_{ijj}\,g_{ijk}^{-1}=1$、すなわち $g_{ikj}=g_{ijk}^{-1}$ となる。
+
+\emph{枠。}$e'_{ij}=e_{ij}\lambda_{ij}$（$\lambda_{ii}=1$、$\lambda_{ji}=\lambda_{ij}^{-1}$）とすると、$e'_{ij}e'_{jk}=e_{ik}g_{ijk}\lambda_{ij}\lambda_{jk}=e'_{ik}\,g_{ijk}\lambda_{ij}\lambda_{jk}\lambda_{ik}^{-1}$、すなわち $g'=g\cdot\delta\lambda$ である。
+
+\emph{切断。}$s'_i$ を別の切断とする。被覆を小さい球に細かくして、$(s'_i,s_i)^*L$ に枠 $u_i$ があるとしてよい。$e'_{ij}:=u_i\,e_{ij}\,u_j^{-1}$ は $(s'_i,s'_j)^*L$ の枠で、$e'_{ij}e'_{jk}=u_ie_{ij}e_{jk}u_k^{-1}=e'_{ik}g_{ijk}$ となり、同じ $g$ を与える。
+
+\emph{被覆。}細分 $\tau$ に対して $s_{\tau(a)}|_{V_a}$ と $e_{\tau(a)\tau(b)}$ を使うと、コサイクルは $\tau^*g$ になり、これは $g$ と同じ類を表す。被覆と切断と枠の選び方が 2 組あるときは、共通の細分に制限すると、同じ被覆の上の 2 組の切断と枠になるから、上の 2 つの場合に帰着する。
+\end{proof}
+
+\begin{defn}\label{B:def:DD}
+$\cG$ の \textbf{Dixmier--Douady 類}を
+\begin{equation}\label{B:eq:DD}
+\DD(\cG):=\pa[g]=[\delta f]\in H^3(M;\Z),\qquad g_{ijk}=\ee(f_{ijk})
+\end{equation}
+で定める。$\delta f$ は $(\delta f)_{ijkl}=f_{jkl}-f_{ikl}+f_{ijl}-f_{ijk}\in\Z$ である。
+\end{defn}
+定義と \eqref{B:eq:g} から
+\begin{equation}\label{B:eq:DDprop}
+\DD(\varphi^*\cG)=\varphi^*\DD(\cG),\qquad \DD(\cG\otimes\cG')=\DD(\cG)+\DD(\cG'),\qquad\DD(\cG^*)=-\DD(\cG)
+\end{equation}
+がすぐに分かる。順に、切断 $\varphi^*s_i$、切断 $(s_i,s'_i)$ と枠 $e_{ij}\otimes e'_{ij}$、枠 $e_{ij}^*$ を使うと、コサイクルが $\varphi^*g$、$gg'$、$g^{-1}$ になるからである。
+
+\subsection{自明化}\label{B:ss:triv}
+\begin{defn}\label{B:def:triv}
+$\cG=(Y,L,\mu)$ の\textbf{自明化}とは、$Y$ の上の線束 $Q$ と、$\Yf2$ の上の同型
+\begin{equation}\label{B:eq:triv}
+\phi:L_{(y_1,y_2)}\otimes Q_{y_2}\to Q_{y_1}
+\end{equation}
+の組で、$\phi(u\otimes\phi(v\otimes q))=\phi(uv\otimes q)$ をみたすものである。$\phi(u\otimes q)$ を $uq$ と書く。
+\end{defn}
+$\phi$ を与えることは、$\mu$ と縮約に両立する同型 $L_{(y_1,y_2)}\cong Q_{y_1}\otimes Q_{y_2}^*$、$u\mapsto uq\otimes q^*$（$0\ne q\in Q_{y_2}$、$q^*(q)=1$）を与えること、すなわち、$\cG$ と $\delta Q$ を同一視することと同じである。
+
+\begin{thm}\label{B:thm:triv}
+\tP\ $\cG$ が自明化をもつための必要十分条件は $\DD(\cG)=0$ である。
+\end{thm}
+\begin{proof}
+\emph{必要。}被覆を細かくして、$s_i^*Q$ に枠 $q_i$ があるとしてよい。$e_{ij}q_j=q_i$ となる $e_{ij}\in L_{ij}$ がただ 1 つあり、これは $L_{ij}$ の枠で、$e_{ii}=1$、$e_{ji}=e_{ij}^{-1}$ をみたす。$(e_{ij}e_{jk})q_k=e_{ij}q_j=q_i=e_{ik}q_k$ なので、$e_{ij}e_{jk}=e_{ik}$、すなわち $g=1$ である。
+
+\emph{十分。}\eqref{B:eq:partial} の $\pa$ は同型なので $[g]=0$ である。被覆を細かくすると $g=\delta\lambda^{-1}$ と書けるので、枠を $e_{ij}\lambda_{ij}$ に取り替えると、$g_{ijk}=1$、すなわち $e_{ij}e_{jk}=e_{ik}$ とできる。$\pi^{-1}(U_i)$ の上の線束を
+\begin{equation}\label{B:eq:Qi}
+Q^i_y:=L_{(y,\,s_i(\pi(y)))}
+\end{equation}
+とし、$\pi^{-1}(U_{ij})$ の上で $Q^i_y\to Q^j_y$、$v\mapsto v\,e_{ij}$ で貼り合わせる。$(ve_{ij})e_{jk}=ve_{ik}$ なので、貼り合わせは両立し、$Y$ の上の線束 $Q$ ができる。$u\in L_{(y_1,y_2)}$ と $v\in Q^i_{y_2}$ に対し $uv\in Q^i_{y_1}$ とすると、$u(ve_{ij})=(uv)e_{ij}$ により貼り合わせと両立し、$\phi$ が定まる。結合律から、$(Q,\phi)$ は自明化である。
+\end{proof}
+
+\begin{prop}\label{B:prop:torsor}
+\tP\ $(Q,\phi)$ を自明化、$R$ を $M$ の上の線束とすると、$(Q\otimes\pi^*R,\phi\otimes\id)$ も自明化である。どの自明化も、ある $R$ についてこれと同型で（自明化の同型は、$\phi$ を写し合うものをいう）、$R$ は同型を除いてただ 1 つに決まる。
+\end{prop}
+\begin{proof}
+$R$ のファイバー $R_{\pi(y_1)}$ と $R_{\pi(y_2)}$ は同じなので、前半は定義から分かる。$(Q,\phi)$ と $(Q',\phi')$ を自明化とし、$P:=Q'\otimes Q^*$ とおく。$0\ne u\in L_{(y_1,y_2)}$ について $\chi:P_{y_2}\to P_{y_1}$、$q'\otimes q^*\mapsto uq'\otimes(uq)^*$（$q^*(q)=1$、$(uq)^*(uq)=1$）とおくと、これは $u$ の定数倍によらない。$\chi$ は $\Yf3$ の上で $\chi_{(y_1,y_2)}\chi_{(y_2,y_3)}=\chi_{(y_1,y_3)}$ をみたす。したがって、$\pi^{-1}(x)$ の点 $y$ についての $P_y$ は、$\chi$ によってすべて、矛盾なく同一視される。$R_x$ をこの共通の空間とする。$U_i$ の上では $R\cong s_i^*P$ なので、$R$ は $M$ の上の滑らかな線束で、$\pi^*R\cong P$、すなわち $Q'\cong Q\otimes\pi^*R$ である。この同型は $\phi$ と $\phi'$ を写し合う。ただ 1 つであること：$Q'\cong Q\otimes\pi^*R'$ が $\phi$ と $\phi'$ を写し合えば、$P\cong\pi^*R'$ で、$\chi$ は $\pi^*R'$ の恒等写像 $R'_x\to R'_x$ に対応する。よって、$\chi$ で同一視した空間 $R_x$ は $R'_x$ と同型で、$R\cong R'$ である。
+\end{proof}
+線束の自明化（枠）の違いが $\U(1)$ 値関数だったように、gerbe の自明化の違いは線束である。あとで、gerbe の対称性としてもう一度現れる（§\ref{G:ss:sym}）。
+
+\subsection{安定同型と分類}\label{B:ss:class}
+同じ類をもつ gerbe でも、$Y$ は違ってよい。そこで、$Y$ の違いを無視する同値関係を使う。
+\begin{defn}\label{B:def:stable}
+$\cG$ と $\cG'$ が\textbf{安定同型}であるとは、$\cG^*\otimes\cG'$ が自明化をもつことをいう。
+\end{defn}
+たとえば、$Z\to M$ を全射な沈め込みとし、$M$ の上の写像 $Z\to Y$ で $L$ を引き戻すと、$\cG$ と安定同型な gerbe になる（DD 類が変わらないから、次の定理による）。被覆の細分は、この操作の例である。
+
+\begin{thm}[分類、{[MS, Theorem 3.3]}]\label{B:thm:class}
+\tP\ $\cG$ と $\cG'$ が安定同型であることと、$\DD(\cG)=\DD(\cG')$ であることは同値である。$\cG\mapsto\DD(\cG)$ は、$M$ の上の gerbe の安定同型類の全体から $H^3(M;\Z)$ への全単射で、積 $\otimes$ を和に写す。
+\end{thm}
+\begin{proof}
+\eqref{B:eq:DDprop} と定理~\ref{B:thm:triv} から、$\cG^*\otimes\cG'$ が自明化をもつことは $\DD(\cG')-\DD(\cG)=0$ と同値である。とくに安定同型は同値関係で、写像は well-defined かつ単射である。全射であること：$c\in H^3(M;\Z)$ に対し、\eqref{B:eq:partial} により $\pa[g]=c$ となる $\cT$ の 2 コサイクル $g$ が、ある（可算な）開被覆の上にある。例~\ref{B:ex:cover} の gerbe は、切断 $s_i:U_i\subset Y$ と枠 $1_{ij}$ について \eqref{B:eq:g} の $g$ をもつので、DD 類は $c$ である。
+\end{proof}
+
+\begin{rem}[2 枚の開集合と Mayer--Vietoris]\label{B:rem:MV}
+例~\ref{B:ex:two} の gerbe の DD 類は、$c_1(R)\in H^2(U_{12};\Z)$ の、Mayer--Vietoris の連結準同型 $H^2(U_{12};\Z)\to H^3(M;\Z)$ による像（の $\pm1$ 倍）である\tC。実係数では、例~\ref{C:ex:two} で求める曲率 $H=\dd\rho_1\wedge F_R$ が、de Rham コホモロジーの連結準同型の公式（基礎3 例 5.6）そのものになることで確かめられる。整係数の主張は、この巻の証明では使わない。
+
+この主張と長完全列から、$U_1$ と $U_2$ の上の線束 $R_1,R_2$ について $R\cong R_1^*\otimes R_2$ と書けるとき、かつそのときに限り、この gerbe は自明化をもつことが出る。こちらは、定義から直接にも分かる。自明化 $Q$ は $U_1,U_2$ の上の線束 $Q_1,Q_2$ で、$R=L_{12}\cong Q_1\otimes Q_2^*$ をみたすもの（$R_i=Q_i^*$）だからである。
+\end{rem}
+
+\Needspace*{9\baselineskip}
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\cG=(Y,L,\mu)$。$L$ の元は、同じファイバーの 2 点を結ぶ矢印で、$\mu$ は合成である。
+\item $e_{ij}e_{jk}=e_{ik}g_{ijk}$、$\DD(\cG)=[\delta f]$（$g=\ee(f)$）。
+\item 自明化 $Q$ は $L_{(y_1,y_2)}\otimes Q_{y_2}\cong Q_{y_1}$ をみたす線束。自明化の違いは $M$ の上の線束である。
+\item 安定同型類の全体 $\cong H^3(M;\Z)$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_calc}
+$g_{ijk}$ を、\eqref{B:eq:g} の $\cT$ の 2 コサイクルとする。(a) $g_{ijk}=\ee(f_{ijk})$ で $f$ が交代的なら、$(\delta f)_{ijkl}$ は整数で、$\delta(\delta f)=0$ であることを確かめよ。(b) $f$ を、$g=\ee(f')$ となる別の $f'$ に替えると、$\delta f$ は整数係数のコバウンダリだけ変わることを示せ。(c) $\DD(\cG^{\otimes n})=n\DD(\cG)$ を、局所データで確かめよ。
+\end{probl}
+\begin{probl}{★標準}{B_two}
+$M=U_1\cup U_2$ の上の、例~\ref{B:ex:two} の gerbe $\cG(R)$ を考える。(a) $\cG(R)\otimes\cG(R')$ は $\cG(R\otimes R')$ と安定同型であることを示せ。(b) $R$ が $U_1$ の上の線束の制限なら、$\cG(R)$ は自明化をもつことを、自明化を書いて示せ。(c) $M=S^4$ を 2 枚の開球で覆う（$U_{12}\simeq S^3$）と、この作り方では自明な gerbe しか得られない理由を述べ、$H^3(S^4;\Z)=0$ と合うことを確かめよ。
+\end{probl}
+\begin{probl}{標準}{B_cup}
+例~\ref{B:ex:cup} の $\cG_R$（$M=S^1\times N$）について、(a) $R$ が自明なら $\cG_R$ は自明化をもつことを、$Q$ を書いて示せ。(b) 逆に、$\cG_R$ が自明化をもてば $R$ は自明であることを示せ。\hint{$Q|_{\{t\}\times N}$ と $Q|_{\{t+1\}\times N}$ を比べる。$[0,1]\times N$ の上の線束は $N$ の線束の引き戻しと同型である} (c) $\ee$ によって $S^1=\RZ$ を $\U(1)$ と同一視する。$S^1$ の代わりに、$g:N'\to\U(1)$ で引き戻した $N'\times N$ の上の gerbe $(g\times\id)^*\cG_R$ が自明になるのは、たとえばどんなときか。
+\end{probl}
