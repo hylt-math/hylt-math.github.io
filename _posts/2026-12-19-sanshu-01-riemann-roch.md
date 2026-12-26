@@ -8,8 +8,9 @@ series_label: "三種の神器 1"
 status: textbook
 tags: [教材, 三種の神器, Riemann面, Riemann-Roch, Serre双対, Abelの定理]
 abstract: "コンパクト Riemann 面の上の正則直線束とベクトル束のコホモロジーを、有限次元性から完全に証明して、Riemann–Roch の定理 $$\\chi(\\mathcal O(D))=\\deg D+1-g$$ と、留数による Serre 双対 $$H^1(X,\\mathcal O(D))^*\\cong H^0(X,\\Omega(-D))$$ を導く。種数の3つの意味（$$\\dim H^1(X,\\mathcal O)$$、正則 1 形式の次元、位相的種数）の一致、Riemann–Hurwitz、$$\\deg\\ge 2g+1$$ での射影埋め込み、標準写像と超楕円曲線、種数 0・1 の分類と平面 3 次曲線、Abel の定理と Jacobi の逆問題までを扱う。統合論文の「三種の神器」（HRR・Serre・Kodaira）の 1 次元版。問題21問（★必須8問）と全問の解答つき。"
-pdf: /assets/pdf/sanshu-01-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/sanshu-01-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-26
 ---
 
 企画：森　／　執筆：Claude
@@ -44,5 +45,7 @@ $$\dim H^0(X,\mathcal O(D))-\dim H^0(X,\mathcal O(K-D))=\deg D+1-g .$$
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-26：v1.1。§7.8 の統合論文の指数予想（予想 94）の紹介を、統合論文 v1.2 に合わせました。数学の内容は変わっていません。定理などの番号とページ数は変わっていません。v1 の PDF は[こちら]({{ '/assets/pdf/sanshu-01-v1-ja.pdf' | relative_url }})。
 
 - 2026-12-19：v1 公開（101ページ、問題21問・★8問）。

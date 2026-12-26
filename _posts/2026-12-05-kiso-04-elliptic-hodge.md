@@ -8,8 +8,8 @@ series_label: "基礎 4"
 status: textbook
 tags: [教材, 解析, 複素幾何]
 abstract: "Sobolev 空間、微分作用素のシンボルと楕円性、楕円評価と正則性、Fredholm 作用素と指数、楕円複体の Hodge 理論（de Rham・Dolbeault、Poincaré 双対、Serre 双対、$$\\chi(X,E)$$ を指数として読むこと）を、問題26問（★必須11問）と全問の解答つきでまとめた基礎シリーズ第4巻（最終巻）。"
-pdf: /assets/pdf/kiso-04-v2-3-ja.pdf
-pdf_version: "v2.3"
+pdf: /assets/pdf/kiso-04-v2-4-ja.pdf
+pdf_version: "v2.4"
 updated: 2026-12-26
 ---
 
@@ -41,6 +41,8 @@ updated: 2026-12-26
 - 【要確認】：参考文献（Folland、Taylor、Donaldson–Kronheimer など）の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-26：v2.4。§7.3 の統合論文の指数予想の紹介を、統合論文 v1.2 に合わせました。境目の重みと指数の値、証明されている部分の範囲を書き直しています。ほかの本文、問題と解答は変わっていません。定理などの番号とページ数は変わっていません。v2.3 の PDF は[こちら]({{ '/assets/pdf/kiso-04-v2-3-ja.pdf' | relative_url }})。
 
 - 2026-12-26：v2.3。§7.3 の統合論文の紹介の最後で、「複素 Lie 亜群」と書いていたのを、統合論文 v1.1 の訳語に合わせて「複素 Lie 亜代数」に直しました。定理などの番号とページ数は変わっていません。v2.2 の PDF は[こちら]({{ '/assets/pdf/kiso-04-v2-2-ja.pdf' | relative_url }})。
 
