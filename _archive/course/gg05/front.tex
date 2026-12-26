@@ -1,0 +1,132 @@
+%==================================================
+% 一般化幾何 第5巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：一般化幾何}\\[6mm]
+{\Large\sffamily 第 5 巻}\\[8mm]
+{\Huge\sffamily\bfseries 変形と簡約}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 26 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は基礎4 と一般化幾何1・2。前半では、1 つの一般化複素構造の近くにある構造を調べる。変形は Lie 亜代数の 2 次のコホモロジーで、障害は 3 次のコホモロジーで表され、コンパクトな多様体では、小さい変形のすべてを有限次元の空間で表せる。後半では、群の作用で割った商に構造を移す「簡約」を、接束と余接束の直和の上で行い、シンプレクティック商、Poisson 構造の商、Kähler 商を 1 つの方法で扱う。最後に、射影空間の正則 Poisson 構造の定める一般化複素構造を、両方の見方で調べる。全 6 巻のシリーズの第 5 巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{変形の方程式（§\ref{B:sec2}）：}一般化複素構造の変形を $\Lambda^2L^*$ の切断で表し、Maurer--Cartan 方程式を導ける。
+\item \textbf{変形の空間（§\ref{C:sec3}）：}小さい変形が、$H^2(L)$ の中の解析的な部分集合で尽くされることを、楕円型作用素の理論から証明できる。
+\item \textbf{例（§\ref{D:sec4}）：}$\CP^n$、シンプレクティック多様体、3 次曲線から作る $\cJ_\sigma$ の変形を決定できる。
+\item \textbf{簡約（§\ref{E:sec5}・§\ref{F:sec6}）：}群の作用から部分束 $K$ を作り、Courant 代数、Dirac 構造、一般化複素構造を商に移す条件を説明できる。
+\item \textbf{Kähler 商（§\ref{G:sec7}）：}$\C^{n+1}$ の Poisson 構造から $\CP^n$ の $\cJ_\sigma$ を作れる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}一般化幾何2「一般化複素幾何」（以下「第2巻」。とくに §2〜§6）と、一般化幾何1「Lie 亜代数と Poisson 幾何」（「第1巻」。§4・§6・§7）。§\ref{C:sec3} では、基礎4 の Sobolev 空間と楕円型作用素の理論を使う。§\ref{E:sec5} では、基礎1 の主束と接続の言葉を使う。第3巻と第4巻は読んでいなくてよい。前の巻の番号は「第2巻 定理 5.4」のように引き、一覧は巻末にある。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{変形：}§\ref{B:ss:graph}、§\ref{B:ss:U}（証明は飛ばしてよい）、§\ref{B:ss:MC}・§\ref{B:ss:cx}、定理~\ref{C:thm:kur}・\ref{C:thm:complete}・命題~\ref{C:prop:crit} の主張、§\ref{D:sec4}。
+\item \textbf{簡約：}§\ref{E:sec5}〜§\ref{G:sec7}。§\ref{B:sec2}〜§\ref{D:sec4} を読まなくても、§\ref{G:ss:CPn} の途中まで読める。
+\item \textbf{第6巻（一般化 Kähler 幾何）へ：}§\ref{B:ss:U}、§\ref{E:ss:red}、§\ref{F:ss:GC}、§\ref{G:ss:kahler}。
+\item \textbf{初読で飛ばしてよい：}§\ref{C:ss:sob}、補題~\ref{C:lem:act} の証明、補題~\ref{E:lem:brK} の証明、命題~\ref{E:prop:H} の証明。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_belt}・\ref{pr:B_formal}（§\ref{B:sec2}）、問~\ref{pr:C_K3}（§\ref{C:sec3}）、問~\ref{pr:D_torus}・\ref{pr:D_tri}（§\ref{D:sec4}）、問~\ref{pr:E_S3}（§\ref{E:sec5}）、問~\ref{pr:F_T4}（§\ref{F:sec6}）、問~\ref{pr:G_F}（§\ref{G:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+主な定理はすべて本文で証明する。\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+$\dd_H$ の分解、$\dd_L$ と括弧の両立、Maurer--Cartan 方程式 & 証明 & §\ref{B:sec2} \\
+形式的な変形の障害 & 証明 & §\ref{B:ss:formal} \\
+Sobolev 空間の積と合成、準線形方程式の正則性 & 証明（基礎4 の結果を使う） & §\ref{C:ss:sob} \\
+Kuranishi の族と完備性 & 証明 & §\ref{C:ss:kur}・§\ref{C:ss:comp} \\
+族から判定する方法 & 証明（Brouwer の不動点定理は引用） & §\ref{C:ss:crit} \\
+$\CP^n$、シンプレクティック多様体、トーラス、曲面の $\cJ_\sigma$、2 重点 & 証明 & §\ref{D:sec4} \\
+$\CP^3$ の Poisson 構造の 6 つの成分、stable な構造、Hitchin の定理 & 主張だけ引用 & §\ref{D:ss:CPn}・§\ref{D:ss:node} \\
+Courant 代数の簡約、商の 3 形式 & 証明 & §\ref{E:sec5} \\
+Dirac 構造と一般化複素構造の簡約、シンプレクティック簡約、Poisson 簡約 & 証明 & §\ref{F:sec6} \\
+Kähler 商と $\cJ_\sigma$、$\CP^2$ & 証明 & §\ref{G:sec7} \\
+$\CP^n$ の Poisson 構造の持ち上げ（一般の $n$）、Delzant の構成 & 主張だけ引用 & §\ref{G:ss:CPn} \\
+\midrule
+自由でない作用、$0$ が正則値でない場合、$K$ がイソトロピックでない簡約 & 扱わない & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：近くにある構造、対称性で割る、2 つの話が出会うところ \\
+§\ref{B:sec2} & Maurer--Cartan 方程式：グラフ、スピノルの分解、閉じる条件、複素多様体の場合、障害 \\
+§\ref{C:sec3} & 小さい変形の空間：Sobolev 空間、Kuranishi の族、完備性、族から判定する方法 \\
+§\ref{D:sec4} & 変形の例：$\CP^n$、シンプレクティック多様体とトーラス、$\cJ_\sigma$、2 重点の類 \\
+§\ref{E:sec5} & 群の作用と Courant 代数の簡約：モーメント写像、拡大された作用、商の 3 形式 \\
+§\ref{F:sec6} & Dirac 構造と一般化複素構造の簡約：線形代数、シンプレクティック簡約、型の変わる例 \\
+§\ref{G:sec7} & Kähler 商と $\cJ_\sigma$：射影空間、変形と簡約の関係、まとめ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+第1巻と第2巻の規約を継承する。よく使うものと、この巻で加わるものを表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+内積と括弧 & $\ip{X+\xi}{Y+\eta}=\frac12(\xi(Y)+\eta(X))$、$\brH{X+\xi}{Y+\eta}=[X,Y]+\Lie_X\eta-\iota_Y\dd\xi+\iota_X\iota_YH$ & $\cl(\brH xy)=[[\dd_H,\cl(x)],\cl(y)]$ \\
+$L$ と $L^*$ & $L$ は $\cJ$ の $+i$ 固有束。$2\ip\cdot\cdot$ により $\bar L\cong L^*$ & 複素多様体では $L=T^{0,1}\oplus\Lambda^{1,0}$ \\
+グラフ & $L_\varepsilon=\{x+\iota_x\varepsilon\}$、$\iota_x\varepsilon=\varepsilon(x,\cdot)$ & 純スピノルは $e^{-\varepsilon}\varphi$ \\
+Schouten 括弧 & 第1巻 定理 4.4。$[P,f]=(-1)^{p-1}\iota_{\dd f}P$ & 変形の方程式は $\dd_L\varepsilon+\frac12[\varepsilon,\varepsilon]=0$ \\
+$\sigma\sh$、$X_f$ & $\sigma\sh\xi=\sigma(\xi,\cdot)$、$X_f=\sigma\sh\dd f$、$\iota_{X_f}\omega=-\dd f$ & $\pb fg=X_fg$ \\
+作用のベクトル場 & $X_a=\frac{\dd}{\dd t}\exp(-ta)p|_{t=0}$、$[X_a,X_b]=X_{[a,b]}$ & モーメント写像は $X_a=\sigma\sh\dd\mu_a$ \\
+Kähler 形式 & $\omega(X,Y)=g(JX,Y)$ & $\C^n$ では $\frac i2\sum\dd z_j\wedge\dd\bar z_j$ \\
+接続 & $\theta^a(X_b)=\delta^a_b$ & 曲率の符号は使わない \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約。}\label{A:tab:conv}
+\end{table}
+\clearpage

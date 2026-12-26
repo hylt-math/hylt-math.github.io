@@ -1,0 +1,189 @@
+%==================================================
+% 一般化幾何 第5巻　§5
+%==================================================
+\Needspace*{16\baselineskip}
+\section{群の作用と Courant 代数の簡約}\label{E:sec5}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 群 $G$ の作用のベクトル場 $X_a$ に 1 形式 $\xi_a$ をつけた $x_a=X_a+\xi_a$ が、3 つの条件をみたすとき、$G$ の作用を $\TM$ の括弧で生成できる。
+\item 不変な部分多様体 $N$ の上で、$x_a$ と $N$ の余法束の張る部分束を $K$ とすると、$(K^\perp/K)/G$ は $N/G$ の上の exact Courant 代数になる。
+\item 商の 3 形式 $\Hred$ は、$N\to N/G$ の接続から計算できる。もとの $H$ が $0$ でも、$\Hred$ の類は $0$ と限らない。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、基礎1 の主束と接続（§9。水平部分空間）、第1巻の例 2.5（作用の Lie 亜代数）、例 4.3（線形 Poisson 構造）、命題 4.6、第2巻の定理 3.2、定理 3.5、定義 7.1、命題 7.3、定理 7.4 である。$G$ はコンパクトな連結 Lie 群、$\g$ はその Lie 代数とし、$G$ は多様体 $M$ に左から滑らかに作用するとする。$a\in\g$ に対し
+\[
+X_a(p):=\tfrac{\dd}{\dd t}\exp(-ta)\cdot p\,\big|_{t=0}
+\]
+とおく。符号 $-$ は、$a\mapsto X_a$ が Lie 代数の準同型 $[X_a,X_b]=X_{[a,b]}$ になるようにつけた。
+
+\subsection{Hamilton 作用とモーメント写像}\label{E:ss:ham}
+\begin{defn}\label{E:def:ham}
+$(M,\sigma)$ を Poisson 多様体とする。$G$ の作用が \textbf{Hamilton 作用}であるとは、$G$ について同変な写像 ${\mu:M\to\g^*}$ で、$\mu_a:=\langle\mu,a\rangle$ とおくと
+\[
+X_a=\sigma\sh\dd\mu_a\qquad(a\in\g)
+\]
+となるものがあることをいう。$\mu$ を\textbf{モーメント写像}という。
+\end{defn}
+シンプレクティック多様体では、条件は $\iota_{X_a}\omega=-\dd\mu_a$ と書ける（第1巻 命題 4.6）。
+
+\begin{lem}\label{E:lem:mu}
+\tP\ モーメント写像は $\pb{\mu_a}{\mu_b}=\mu_{[a,b]}$ をみたす。すなわち、$\mu$ は $M$ から、$\g^*$ の線形 Poisson 構造への Poisson 写像である。
+\end{lem}
+\begin{proof}
+$\mu$ の同変性 $\mu(gp)=\Ad^*_g\mu(p)$ は $\mu_b(gp)=\mu_{\Ad_{g^{-1}}b}(p)$ と書ける。$g=\exp(-ta)$ として $t=0$ で微分すると $X_a\mu_b=\mu_{[a,b]}$ となる。左辺は $\pb{\mu_a}{\mu_b}$ である。$\g^*$ の Poisson 括弧は線形関数 $a,b\in\g$ について $\pb ab=[a,b]$ だから、$\pb{\mu^*a}{\mu^*b}=\mu^*\pb ab$ で、線形関数の微分が $T^*\g^*$ を張るので、$\mu$ は Poisson 写像である。
+\end{proof}
+
+\begin{ex}\label{E:ex:Cn}
+$\C^n$ の $\omega=\frac i2\sum_j\dd z_j\wedge\dd\bar z_j=\sum_j\dd x_j\wedge\dd y_j$ と、$S^1$ の作用 $e^{i\theta}\cdot z=(e^{i\theta}z_1,\dots,e^{i\theta}z_n)$ を考える。$\g=\R$ の元 $1$ のベクトル場は $X=-\sum_j(x_j\pa_{y_j}-y_j\pa_{x_j})$ で、$\iota_X\omega=\sum_j(x_j\dd x_j+y_j\dd y_j)$ だから、$\mu=-\frac12|z|^2+c$（$c$ は定数）がモーメント写像である。
+\end{ex}
+
+\subsection{拡大された作用}\label{E:ss:ext}
+$\TM$ の切断 $x=X+\xi$ は、括弧 $\brH x\cdot$ によって、$\TM$ の無限小の対称性を生成した（第2巻 §3.2）。$G$ の作用を、$\TM$ の切断で生成することを考える。
+
+\begin{defn}\label{E:def:ext}
+$G$ の作用に対し、$a$ について線形な 1 形式の族 $\xi_a\in\Om^1(M)$（$a\in\g$）で
+\begin{enumerate}[leftmargin=3em,label=(E\arabic*)]
+\item $\iota_{X_a}H=-\dd\xi_a$、
+\item $\Lie_{X_a}\xi_b=\xi_{[a,b]}$、
+\item $\xi_a(X_b)+\xi_b(X_a)=0$
+\end{enumerate}
+をみたすものを選んだとき、$x_a:=X_a+\xi_a$ を\textbf{（イソトロピックな）拡大された作用}という。
+\end{defn}
+(E1) から $\Lie_{X_a}H=\dd\iota_{X_a}H=0$ なので、$H$ は $G$ で不変である。
+
+\begin{lem}\label{E:lem:ext}
+\tP\ (E1)〜(E3) は、それぞれ次と同値である（(E2) では (E1) を仮定する）。(i) $\brH{x_a}\cdot=\Lie_{X_a}$。(ii) $\brH{x_a}{x_b}=x_{[a,b]}$。(iii) $\ip{x_a}{x_b}=0$。
+\end{lem}
+\begin{proof}
+$\brH{x_a}{Y+\eta}=\Lie_{X_a}(Y+\eta)-\iota_Y(\dd\xi_a+\iota_{X_a}H)$（第2巻 §3.2）から (i) が出る。このとき $\brH{x_a}{x_b}=[X_a,X_b]+\Lie_{X_a}\xi_b$ なので (ii) が出る。(iii) は内積の定義である。
+\end{proof}
+$H=0$、$\xi_a=0$ なら、普通の作用である。$H\ne0$ のとき、(E1)〜(E3) は、$H+\sum_iu^i\xi_{e_i}$（$e_i$ は $\g$ の基底、$u^i$ は $\g^*$ の座標）が Cartan の同変 de Rham 複体の閉じた元であることと同じである。$H$ の類が、同変コホモロジーに延びることを要求している。以下では、この言い方は使わない。
+
+\subsection{簡約}\label{E:ss:red}
+$N\subset M$ を、閉じた埋め込まれた部分多様体で、$G$ で不変なものとし、$G$ は $N$ に自由に作用するとする。$G$ はコンパクトなので、$N/G$ は多様体で、${\varpi:N\to N/G}$ は主 $G$ 束である。典型的な場合は、$G$ について同変な写像 $\mu:M\to\g^*$（モーメント写像など）の正則値 $0$ の逆像 $N=\mu^{-1}(0)$ である。
+
+$N$ の点で、$TN$ を消す $T^*M$ の元の全体（余法束）を $\Ann(TN)$ と書き、
+\begin{equation}\label{E:eq:K}
+K:=\spn\{x_a:a\in\g\}+\Ann(TN)\ \subset\ \TM|_N
+\end{equation}
+とおく。$N=\mu^{-1}(0)$ なら $K=\spn\{x_a,\dd\mu_b\}$ である。$X_a$ は $N$ に接し、(E3) が成り立つので、$K$ はイソトロピックである。$X_a$ は $N$ の各点で 1 次独立だから、$\rk K=\dim G+\operatorname{codim}N$ で、
+\begin{equation}\label{E:eq:Kperp}
+K^\perp=\{Y+\eta:\ Y\in TN,\ \eta(X_a)+\xi_a(Y)=0\ (a\in\g)\}\supset K
+\end{equation}
+となる。(E2) から $K$ と $K^\perp$ は $G$ で不変である。
+
+\begin{lem}\label{E:lem:brK}
+\tP\ $y_1,y_2$ を、$\TM$ の $G$ 不変な切断で、$N$ の上で $K^\perp$ に入るものとする。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\brH{y_1}{y_2}$ は $N$ の上で $K^\perp$ に入る。
+\item $y_1$ または $y_2$ が、$N$ の上で $K$ に入るなら、$\brH{y_1}{y_2}$ は $N$ の上で $K$ に入る。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+$N$ の点で、$\pi(y_i)$ は $N$ に接する。よって、$N$ の上で $0$ の関数 $h$ については、$\pi(y_i)h$ も $N$ の上で $0$ である。また、$\dd h|_N\in\Ann(TN)\subset K$ である。
+
+(a) $\pi(\brH{y_1}{y_2})=[\pi(y_1),\pi(y_2)]$ は $N$ に接する。補題~\ref{E:lem:ext}(i) と不変性から $\brH{x_a}{y_1}=0$ なので、(C5) により $\brH{y_1}{x_a}=2\dd\ip{y_1}{x_a}$ で、$\ip{y_1}{x_a}$ は $N$ の上で $0$ だから、これは $N$ の上で $\Ann(TN)$ に入る。(C4) から
+\[
+\ip{\brH{y_1}{y_2}}{x_a}=\pi(y_1)\ip{y_2}{x_a}-\ip{y_2}{\brH{y_1}{x_a}}
+\]
+で、右辺は $N$ の上で $0$ である。
+
+(b) $N$ の上で $\brH{y_1}{y_2}+\brH{y_2}{y_1}=2\,\dd\ip{y_1}{y_2}$ は、どちらかが $K$ に入るなら $\Ann(TN)$ に入る。よって $y_1|_N\in\Gam(K)$ の場合を示せばよい。局所的に、$N$ の上で $0$ の関数で、微分が $\Ann(TN)$ の枠になるもの $h_j$ をとると、$\TM$ の局所枠 $c_k$ を使って
+\[
+y_1=\sum_ag^ax_{a}+\sum_je^j\dd h_j+\sum_kf^kc_k,\qquad f^k|_N=0
+\]
+と書ける（はじめの和は $\g$ の基底についての和）。第2巻 式(18) $\brH{fx}y=f\brH xy-(\pi(y)f)x+2\ip xy\dd f$ を各項に使う。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $\brH{g^ax_a}{y_2}=-(\pi(y_2)g^a)x_a+2\ip{x_a}{y_2}\dd g^a$（$\brH{x_a}{y_2}=0$）で、$N$ の上では第 2 項は $0$、第 1 項は $K$ に入る。
+\item $\brH{e^j\dd h_j}{y_2}=-(\pi(y_2)e^j)\dd h_j+2\ip{\dd h_j}{y_2}\dd e^j$（$\brH{\dd h_j}{y_2}=0$）で、$2\ip{\dd h_j}{y_2}=\pi(y_2)h_j$ は $N$ の上で $0$ だから、$K$ に入る。
+\item $\brH{f^kc_k}{y_2}=f^k\brH{c_k}{y_2}-(\pi(y_2)f^k)c_k+2\ip{c_k}{y_2}\dd f^k$ で、$N$ の上では、はじめの 2 項は $0$、最後の項は $\Ann(TN)$ に入る。\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{thm}[Bursztyn--Cavalcanti--Gualtieri]\label{E:thm:red}
+\tP\ $\cEred:=(K^\perp/K)/G$ は $N/G$ の上のベクトル束で、内積、$N/G$ の接束への射影、括弧
+\[
+[\,[y_1],[y_2]\,]:=\bigl[\brH{\tilde y_1}{\tilde y_2}\big|_N\bigr]
+\]
+が $\TM$ から定まり、exact Courant 代数になる。ここで $y_i$ は $K^\perp$ の $G$ 不変な切断、$\tilde y_i$ はそれを $\TM$ に延ばした $G$ 不変な切断である。
+\end{thm}
+\begin{proof}
+$G$ は $N$ に自由に作用し、$K$、$K^\perp$ は不変なので、$K^\perp/K$ は $N/G$ の上の束に落ち、その切断は、$K^\perp$ の $G$ 不変な切断を $K$ の $G$ 不変な切断で割ったものである（$K^\perp/K$ の不変な切断は、$K$ の補空間を $G$ 不変な計量で選べば、$K^\perp$ の不変な切断に持ち上がる）。$K^\perp/K$ には、非退化な内積が定まる。射影は $[Y+\eta]\mapsto\varpi_*Y$ で、$\pi(K)=\spn\{X_a\}$ だから矛盾なく決まる。
+
+$K^\perp$ の不変な切断は、$N$ が閉じているので $\TM$ の切断に延び、$G$ の上で平均すれば $G$ 不変な切断に延びる。括弧が延ばし方と $K$ の元の選び方によらないことは、補題~\ref{E:lem:brK} による（延ばし方の差は $N$ の上で $0$ なので、とくに $K$ に入る）。$\TM$ で成り立つ (C1)〜(C5) は、そのまま商に移る。たとえば (C5) の $\dd\ip{\tilde y}{\tilde y}$ は、$N$ の上で、$N/G$ の関数 $\ip yy$ の微分の引き戻しに、$\Ann(TN)$ の元を加えたものである。
+
+exact であることを示す。$\pi_\red:\cEred\to T(N/G)$ は全射である。$Y\in TN$ に対し、$\eta(X_a)=-\xi_a(Y)$ となる $\eta$ があるからである。階数は $2\dim M-2\rk K=2(\dim N-\dim G)=2\dim(N/G)$ なので、$\Ker\pi_\red$ の階数は $\dim(N/G)$ である。$\pi_\red^*T^*(N/G)$ は $\Ker\pi_\red$ に入り（(C5) と (C2) による。直接にも、$N$ の上で $\varpi^*\zeta$ に制限される 1 形式の類として確かめられる）、階数が等しいので一致する。
+\end{proof}
+
+\subsection{\texorpdfstring{商の 3 形式}{商の 3 形式}}\label{E:ss:H}
+$\theta$ を主 $G$ 束 $N\to N/G$ の接続とし、$\g$ の基底 $e_a$ について $\theta=\theta^ae_a$、$\theta^a(X_{e_b})=\delta^a_b$ と書く。$X_a:=X_{e_a}$、$\xi_a:=\xi_{e_a}$ と略す。$N$ の上の 2 形式を
+\begin{equation}\label{E:eq:B}
+\mathcal B:=\theta^a\wedge\xi_a+\tfrac12\,\xi_b(X_a)\,\theta^a\wedge\theta^b
+\end{equation}
+で定める（$a,b$ について和をとる。$\xi_a$ は $N$ に制限する）。
+
+\begin{prop}\label{E:prop:H}
+\tP\ $\mathcal B$ は $G$ 不変で $\iota_{X_a}\mathcal B=\xi_a$ をみたす。$H|_N-\dd\mathcal B=\varpi^*\Hred$ となる $N/G$ の閉 3 形式 $\Hred$ があり、$\cEred$ の \Severa{} 類は $[\Hred]\in H^3(N/G;\R)$ である。
+\end{prop}
+\begin{proof}
+$c_{ab}:=\xi_b(X_a)$ は (E3) により反対称である。$\iota_{X_c}(\theta^a\wedge\xi_a)=\xi_c-c_{ca}\theta^a$、$\iota_{X_c}(\frac12c_{ab}\theta^a\wedge\theta^b)=c_{cb}\theta^b$ から $\iota_{X_c}\mathcal B=\xi_c$。不変性は、$\theta$ の同変性と (E2) から分かる（\eqref{E:eq:B} は基底の選び方によらない）。よって (E1) から
+\[
+\iota_{X_a}(H-\dd\mathcal B)=-\dd\xi_a-\Lie_{X_a}\mathcal B+\dd\iota_{X_a}\mathcal B=0
+\]
+で、$H|_N-\dd\mathcal B$ は $G$ 不変でもあるから、$N/G$ の 3 形式 $\Hred$ の引き戻しである。$\varpi^*$ は単射なので $\Hred$ は閉じている。
+
+$Y\in\X(N/G)$ の水平な持ち上げを $Y^h$ とし、$s(Y):=[Y^h+\iota_{Y^h}\mathcal B]$ とおく。1 形式は $N$ の上で考え、$M$ には好きなように延ばす（差は $\Ann(TN)$ に入る）。$\mathcal B(Y^h,X_a)+\xi_a(Y^h)=-\xi_a(Y^h)+\xi_a(Y^h)=0$ だから $Y^h+\iota_{Y^h}\mathcal B\in K^\perp$ で、$s$ は $\cEred$ のイソトロピックな分解である。$N$ に接するベクトル場と、$N$ に制限した形式だけで計算できるので、第2巻 命題 3.4 により
+\[
+[Y^h+\iota_{Y^h}\mathcal B,\,Z^h+\iota_{Z^h}\mathcal B]_H=e^{\mathcal B}\bigl([Y^h,Z^h]+\iota_{Y^h}\iota_{Z^h}(H-\dd\mathcal B)\bigr)
+\]
+となる。$W^h+\iota_{W^h}\mathcal B$ との内積の $-2$ 倍は $-\iota_{W^h}\iota_{Y^h}\iota_{Z^h}(H-\dd\mathcal B)=(H-\dd\mathcal B)(Y^h,Z^h,W^h)=\Hred(Y,Z,W)$ である。第2巻 命題 7.3 と定理 7.4 により、これが \Severa{} 類の代表元である。
+\end{proof}
+
+$\xi_a=0$ なら $\mathcal B=0$ で、$\Hred$ は $\varpi^*\Hred=H|_N$ で決まる。とくに、$H=0$、$\xi_a=0$ なら $\Hred=0$ で、$\cEred=\TT(N/G)$ である。
+
+\begin{ex}[ねじれが生まれる例]\label{E:ex:S3S1}
+$M=N=S^3\times S^1$、$H=0$ とし、$G=S^1$ を $S^3$ の Hopf 作用で働かせる。$t$ を 2 番目の $S^1=\R/\Z$ の座標とし、$\xi:=\dd t$ とおく。$\dd\xi=0$、$\Lie_X\xi=0$、$\xi(X)=0$ なので (E1)〜(E3) が成り立つ。$\theta$ を Hopf 束の接続 1 形式（$\theta(X)=1$）とすると、$\mathcal B=\theta\wedge\dd t$ で
+\[
+\varpi^*\Hred=-\dd\mathcal B=-\dd\theta\wedge\dd t .
+\]
+$\dd\theta$ は $S^2$ の 2 形式の引き戻しで、その積分は $0$ でないから、$[\Hred]\ne0\in H^3(S^2\times S^1;\R)$ である。ねじれのない $\TT(S^3\times S^1)$ から、$S^2\times S^1$ の上のねじれた Courant 代数が生まれた。1 形式を $\xi=0$ とすれば、同じ作用で $\Hred=0$ になる。円の束の「太さ」のデータ（曲率 $\dd\theta$）と $\Hred$ が入れ替わるこの現象は、T 双対の基になるもので、別のシリーズ「gerbe」の第2巻で扱う。
+\end{ex}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]}]
+\node (M) at (0,1.6) {$(M,\ \TM)$};
+\node (N) at (4.6,1.6) {$(N,\ K^\perp)$};
+\node (Q) at (4.6,-0.4) {$(N,\ K^\perp/K)$};
+\node (R) at (9.4,-0.4) {$(N/G,\ \cEred)$};
+\draw[->] (M)--(N) node[midway,above,font=\small] {$N$ に制限};
+\draw[->] (N)--(Q) node[midway,right,font=\small] {$K$ で割る};
+\draw[->] (Q)--(R) node[midway,above,font=\small] {$G$ で割る};
+\draw[->,densely dashed] (M)--(R);
+\node[font=\small,align=left,anchor=west] at (6.6,1.35) {$K=\spn\{x_a\}+\Ann(TN)$};
+\end{tikzpicture}
+\caption{Courant 代数の簡約。階数は、$K^\perp$ への制限と $K$ による商で、$\rk K$ ずつ、合わせて $2\rk K$ 減る。}\label{E:fig:red}
+\end{figure}
+
+\begin{rem}\label{E:rem:gen}
+Bursztyn--Cavalcanti--Gualtieri [BCG] は、もっと一般に、$\g$ の作用を Courant 代数 $\mathfrak a\to\g$ の作用に拡げた枠組みを作った。モーメント写像は、$\mathfrak a$ のうち $\g$ に $0$ で写る部分から現れる。この巻では、$N$ を先に与えることで、必要な場合を短く扱った。$\ip{x_a}{x_b}\ne0$ の場合（$K$ がイソトロピックでない場合）は扱わない。
+\end{rem}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $x_a=X_a+\xi_a$。(E1) $\iota_{X_a}H=-\dd\xi_a$、(E2) 同変性、(E3) イソトロピック。
+\item $K=\spn\{x_a\}+\Ann(TN)$。$\cEred=(K^\perp/K)/G$ は $N/G$ の上の exact Courant 代数。
+\item $\varpi^*\Hred=H|_N-\dd\mathcal B$、$\iota_{X_a}\mathcal B=\xi_a$。$H=0$ でも $[\Hred]\ne0$ のことがある。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★基本}{E_S3}
+例~\ref{E:ex:S3S1} で、$\xi=k\,\dd t$（$k\in\R$）とする。Hopf 束の接続 $\theta$ は $\int_{S^2}\dd\theta=\pm2\pi$（$\theta(X)=1$、$X$ の周期は $2\pi$）をみたすとしてよい。(a) $K$ と $K^\perp$ の階数と、$\cEred$ の階数を求めよ。(b) $\Hred$ と、$\int_{S^2\times S^1}\Hred$ の絶対値を求めよ。(c) $k\ne0$ のとき、$S^2\times S^1$ の上の $\cEred$ に、$T^*$ と横断的な Dirac 構造がないことを示せ。
+\end{probl}
+\begin{probl}{標準}{E_change}
+$b$ を $M$ の $G$ 不変な 2 形式とする。拡大された作用 $x_a=X_a+\xi_a$（3 形式は $H$）に対し、(a) $e^bx_a=X_a+\xi_a+\iota_{X_a}b$ は、3 形式 $H+\dd b$ についての拡大された作用であることを、(E1)〜(E3) を直接確かめて示せ。(b) 2 つの簡約の $\cEred$ は同型であることを示せ。(c) $N=M$ とする。命題~\ref{E:prop:H} を使って、どんな拡大された作用も、$b$ を選ぶと $\xi_a=0$ の場合に帰着することを示せ。
+\end{probl}
+\begin{probl}{標準}{E_torus}
+$M=\R^3\times S^1$（座標 $x,y,z$ と $\theta$）、$G=S^1$ は $\theta$ の回転とし、$X=\pa_\theta$ とする。$H=\dd x\wedge\dd y\wedge\dd\theta$ とする。(a) (E1)〜(E3) をみたす $\xi$ をすべて求めよ。(b) $\xi=-x\,\dd y+f\dd z$（$f$ は定数）として $\Hred$ を求めよ。(c) $M$ の接続を $\theta'=\dd\theta+z\,\dd x$ に替えて $\Hred$ を計算し、(b) との差が完全形式であることを確かめよ。
+\end{probl}

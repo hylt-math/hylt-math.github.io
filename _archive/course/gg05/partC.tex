@@ -1,0 +1,228 @@
+%==================================================
+% 一般化幾何 第5巻　§3
+%==================================================
+\Needspace*{16\baselineskip}
+\section{小さい変形の空間}\label{C:sec3}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item コンパクトな一般化複素多様体では、$H^2(L)$ の $0$ の近くの各点 $t$ に $\varepsilon(t)$ を対応させ、$\varepsilon(t)$ が Maurer--Cartan 方程式をみたすかどうかを、有限個の解析関数 $\Phi:H^2(L)\to H^3(L)$ の零点で判定できる。
+\item $\cJ$ に近い一般化複素構造は、どれも $\Phi(t)=0$ となる $\varepsilon(t)$ のどれかと同値である。
+\item 1 次の変形がすべて実現する族が 1 つ見つかれば、それが小さい変形のすべてである。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、基礎4 の補題 2.5（Peetre と Young の不等式）、定理 2.14（閉多様体上の Sobolev 空間）、定理 4.15（楕円正則性）、定理 5.13（Fredholm 性）、定理 6.2（楕円複体の Hodge の定理）と、第2巻の定理 3.5、命題 5.5（楕円性）である。
+
+$M$ を $m$ 次元の閉多様体、$\cJ$ を $H$ でねじれた一般化複素構造、$L$ をその $+i$ 固有束とし、$L^*\cong\bar L$ とみなす。Kodaira--Spencer と Kuranishi による複素構造の変形理論を、Gualtieri [Gu] が一般化複素構造に広げた。方法は同じだが、証明の細部は、この巻では基礎4 の道具だけで済むように組み立てる。
+
+\subsection{Sobolev 空間での準備}\label{C:ss:sob}
+$M$ の計量と、出てくるベクトル束の計量と接続を固定し、$H^k$ のノルムを $\nrm\cdot_k$ と書く。\textbf{整数 $r>\frac m2$、$r\ge1$ を 1 つ固定する。}このとき $H^r\subset C^0$ である。定数はどれも $C$ と書く。
+
+\begin{lem}[積]\label{C:lem:prod}
+\tP\ $i,j\ge0$、$i+j\le r$ とする。束の双線形写像による積は $\nrm{fg}_{r-i-j}\le C\nrm f_{r-i}\nrm g_{r-j}$ をみたす。とくに $H^r$ の積は $H^r$ に入り、$H^r$ と $H^k$（$0\le k\le r$）の積は $H^k$ に入る。
+\end{lem}
+\begin{proof}
+よい座標系で局所化すれば（基礎4 定理 2.14）、トーラス $T^m$ の上の関数について示せばよい。$k:=r-i-j$ とおく。$\widehat{fg}(n)=\sum_l\hat f(n-l)\hat g(l)$ の和を、$\jp{n-l}\ge\jp l$ の部分とそうでない部分に分ける。前者では $\jp n\le\jp{n-l}+\jp l\le2\jp{n-l}$ なので
+\[
+\jp n^k|\hat f(n-l)\hat g(l)|\le2^k\jp{n-l}^{r-i}|\hat f(n-l)|\cdot\jp{n-l}^{-j}|\hat g(l)|\le2^k\,\jp{n-l}^{r-i}|\hat f(n-l)|\cdot\jp l^{-j}|\hat g(l)|
+\]
+である。$\jp l^{-j}|\hat g(l)|=\jp l^{-r}\cdot\jp l^{r-j}|\hat g(l)|$ は、$r>\frac m2$ により 2 つの $\ell^2$ の数列の積だから $\ell^1$ に入り、その和は $C\nrm g_{r-j}$ 以下である。よって Young の不等式から、この部分の $\ell^2$ ノルムは $C\nrm f_{r-i}\nrm g_{r-j}$ 以下になる。後者の部分は、$f$ と $g$ を入れ替えれば同じである。
+\end{proof}
+
+\begin{lem}[合成]\label{C:lem:comp}
+\tP\ $V,W$ を $M$ の上の実ベクトル束、$D\subset V$ を、ある半径の閉じた球の束、$g:D\to W$ を、$D$ の近傍で定義された、ファイバーを保つ滑らかな写像とする。$u,u'\in H^r(V)$ が $D$ に値をもち、$\nrm u_r,\nrm{u'}_r\le1$ なら、$g(u),g(u')\in H^r$ で
+\[
+\nrm{g(u)}_r\le C\nrm g_{C^r},\qquad\nrm{g(u)-g(u')}_r\le C\nrm g_{C^{r+1}}\nrm{u-u'}_r
+\]
+が成り立つ。$C$ は $g,u,u'$ によらない。$u\in H^{r+l}(V)$（$l\ge0$）なら $g(u)\in H^{r+l}$ である。
+\end{lem}
+\begin{proof}
+$u$ が滑らかなとき、$\nabla^j(g(u))$（$j\le r$）は、$(D^ag)(u)\cdot\nabla^{i_1}u\cdots\nabla^{i_a}u$（$i_\nu\ge1$、$\sum i_\nu\le j$）の形の項の和である。$D^ag$ は有界で、$\nabla^{i_\nu}u\in H^{r-i_\nu}$ だから、補題~\ref{C:lem:prod} を繰り返し使うと、積は $L^2$ に入り、ノルムは $C\nrm g_{C^r}\nrm u_r^a$ 以下になる。2 番目の不等式は、$g(v)-g(v')=\bigl(\int_0^1(D_vg)(v'+t(v-v'))\,\dd t\bigr)(v-v')$ と書き、かっこの中を $V\oplus V$ の球の束の上の滑らかな写像とみて、1 番目の不等式と補題~\ref{C:lem:prod} を使えばよい。$u$ が滑らかでないときは、滑らかな $u_\nu\to u$ で近似すると、$g(u_\nu)$ は $H^r$ の Cauchy 列で、一様に $g(u)$ に収束するので、同じ不等式が成り立つ。最後の主張は、$r$ を $r+l$ に替えて、定数が $\nrm u_{r+l}$ によってもよいとすれば同じである。
+\end{proof}
+
+$L^*$ に Hermite 計量を入れ、$\dLs$ を $\dd_L$ の形式的随伴、$\Delta:=\dd_L\dLs+\dLs\dd_L$ とする。$(\Gam(\Lambda^\bullet L^*),\dd_L)$ は楕円複体なので（第2巻 命題 5.5）、$\Harm^k:=\Ker\Delta\subset\Gam(\Lambda^kL^*)$ は有限次元で $H^k(L)$ と同型である（基礎4 定理 6.2）。$\Harm^k$ への直交射影を $\hp$ とする。$\Delta+\hp$ は形式的に自己随伴な楕円型作用素（に滑らかな核の有限階の作用素を加えたもの）で、核は $0$ だから、すべての整数 $k$ で同型 $H^{k+2}\to H^k$ である。$\Grn:=(\Delta+\hp)^{-1}-\hp$ とおくと
+\begin{equation}\label{C:eq:green}
+1=\hp+\Delta\Grn,\qquad\Grn\hp=\hp\Grn=0,\qquad\Grn\dd_L=\dd_L\Grn,\quad\Grn\dLs=\dLs\Grn
+\end{equation}
+で、$\Grn:H^k\to H^{k+2}$、$\dLs\Grn:H^k\to H^{k+1}$ は有界である。
+
+\begin{lem}[正則性]\label{C:lem:reg}
+\tP\ $E$ をベクトル束（複素ベクトル束も実ベクトル束とみる）とし、$\Delta$ を $E$ の上の、形式的に自己随伴な 2 階の楕円型作用素とする。$A$ と $B$ を、$u$ とその 1 階微分 $(u,\nabla u)$ の滑らかな関数（ファイバーを保つ写像）とし、$u\in H^{r+1}(E)$ が
+\begin{equation}\label{C:eq:quasi}
+\Delta u=A(u,\nabla u)\cdot\nabla^2u+B(u,\nabla u)
+\end{equation}
+をみたすとする。$\Delta$ と $r$ だけで決まる $\delta_0>0$ があり、$\nrm{A(u,\nabla u)}_r\le\delta_0$ なら、$u$ は滑らかである。
+\end{lem}
+\begin{proof}
+$A:=A(u,\nabla u)\in H^r$、$S w:=\Delta w+\hp w-A\cdot\nabla^2w$ とおく。補題~\ref{C:lem:prod} により、$w\mapsto A\cdot\nabla^2w$ は $H^{k+2}\to H^k$（$k=r-1,r$）の作用素として、ノルムが $C\delta_0$ 以下である。$\Delta+\hp$ は同型なので、$\delta_0$ が小さければ、${S:H^{k+2}\to H^k}$ は $k=r-1$ と $k=r$ の両方で同型である。したがって
+\begin{equation}\label{C:eq:gain}
+w\in H^{r+1},\ Sw\in H^r\ \Longrightarrow\ w\in H^{r+2}
+\end{equation}
+が成り立つ（$Sw'=Sw$ となる $w'\in H^{r+2}$ をとると、$H^{r+1}$ での単射性から $w=w'$）。
+
+$u\in H^{r+1+l}$（$l\ge0$）から $u\in H^{r+2+l}$ を示せば、帰納法により $u$ は滑らかである。$X_1,\dots,X_N$ を、各点で $TM$ を張るベクトル場とし、$D=\nabla_{X_{i_1}}\cdots\nabla_{X_{i_l}}$ とおく。$Du\in H^{r+1}$ で、
+\[
+S(Du)=D\bigl(B(u,\nabla u)+\hp u\bigr)+[\Delta+\hp,D]u-[A\cdot\nabla^2,D]u
+\]
+である。右辺が $H^r$ に入ることを確かめる。補題~\ref{C:lem:comp} により $B(u,\nabla u)\in H^{r+l}$ なので、第 1 項は $H^r$ に入る。$[\Delta,D]$ は $l+1$ 階なので、第 2 項も $H^r$ に入る。第 3 項は、$l\ge1$ のとき、$(\nabla^iA)\cdot\nabla^ju$（$0\le i\le l$、$j\le l+1$）の形の項の和である。$A\in H^{r+l}$ だから $\nabla^iA\in H^r$、$\nabla^ju\in H^r$ で、積も $H^r$ に入る。よって \eqref{C:eq:gain} から $Du\in H^{r+2}$ である。$i_1,\dots,i_l$ は任意なので $u\in H^{r+2+l}$ となる。
+\end{proof}
+
+\subsection{Kuranishi の族}\label{C:ss:kur}
+括弧 $[\alpha,\beta]$ は、$\alpha,\nabla\beta$ の積と $\nabla\alpha,\beta$ の積（と、微分のない項）の和なので、$\nrm{[\alpha,\beta]}_r\le C\nrm\alpha_{r+1}\nrm\beta_{r+1}$ である。
+
+\begin{thm}[Kuranishi、Gualtieri]\label{C:thm:kur}
+\tP\ $\Harm^2$ の $0$ の開近傍 $B$ と、$\varepsilon:B\to\Gam(\Lambda^2L^*)$ で、次をみたすものがある。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\varepsilon(t)$ は滑らかな切断で、$\dLs\varepsilon(t)=0$、$\hp\varepsilon(t)=t$ である。$t\mapsto\varepsilon(t)\in H^{r+1}$ は複素解析的で、$\varepsilon(t)=t+O(|t|^2)$ である。
+\item ${\Phi:B\to\Harm^3}$、$\Phi(t):=\hp[\varepsilon(t),\varepsilon(t)]$ は複素解析的で、$\Phi(t)=\hp[t,t]+O(|t|^3)$ である。$\varepsilon(t)$ が Maurer--Cartan 方程式をみたすことと、$\Phi(t)=0$ は同値である。
+\item ある $\rho>0$ について、$\nrm\varepsilon_{r+1}<\rho$、$\dLs\varepsilon=0$、$\dd_L\varepsilon+\frac12[\varepsilon,\varepsilon]=0$ をみたす滑らかな $\varepsilon$ は、どれも $\varepsilon(t)$（$t=\hp\varepsilon$、$\Phi(t)=0$）である。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\emph{構成。}方程式
+\begin{equation}\label{C:eq:keq}
+\varepsilon=t-\tfrac12\dLs\Grn[\varepsilon,\varepsilon]
+\end{equation}
+を考える。右辺を $T_t(\varepsilon)$ とおくと、$\nrm{T_t(\varepsilon)-T_t(\varepsilon')}_{r+1}\le C(\nrm\varepsilon_{r+1}+\nrm{\varepsilon'}_{r+1})\nrm{\varepsilon-\varepsilon'}_{r+1}$ である。よって $\rho$ が小さければ、$\nrm t_{r+1}<\rho/2$ のとき、$T_t$ は $\{\nrm\varepsilon_{r+1}\le\rho\}$ の縮小写像になり、ただ 1 つの解 $\varepsilon(t)$ がある。解は級数でも書ける。$\varepsilon_1(t):=t$、$\varepsilon_k(t):=-\frac12\dLs\Grn\sum_{i+j=k}[\varepsilon_i(t),\varepsilon_j(t)]$ とおくと、$\varepsilon_k$ は $t$ の $k$ 次斉次多項式である。$a_1=\nrm t_{r+1}$、$a_k=C\sum_{i+j=k}a_ia_j$ とすると $\nrm{\varepsilon_k}_{r+1}\le a_k$ で、$y=\sum a_k$ は $y=a_1+Cy^2$ の小さいほうの解の Taylor 展開だから、$a_1<\frac1{4C}$ で収束する。よって $\sum\varepsilon_k(t)$ は $t$ が小さければ収束して \eqref{C:eq:keq} の解になり、一意性から $\varepsilon(t)$ に等しい。
+
+\emph{(a)} \eqref{C:eq:keq} と $(\dLs)^2=0$、$\dLs t=0$ から $\dLs\varepsilon(t)=0$、$\hp\dLs=0$ から $\hp\varepsilon(t)=t$ である。\eqref{C:eq:keq} に $\Delta$ を作用させると、\eqref{C:eq:green} により
+\[
+\Delta\varepsilon=-\tfrac12\dLs[\varepsilon,\varepsilon]
+\]
+となる。右辺は $A(\varepsilon)\cdot\nabla^2\varepsilon+B(\varepsilon,\nabla\varepsilon)$ の形で、$A$ は $\varepsilon$ について 1 次だから、$\nrm{A(\varepsilon)}_r\le C\rho$ である。$\rho$ を小さくとれば、補題~\ref{C:lem:reg} により $\varepsilon(t)$ は滑らかである。
+
+\emph{(b)} $\varepsilon=\varepsilon(t)$、$F:=\dd_L\varepsilon+\frac12[\varepsilon,\varepsilon]$ とおく。\eqref{C:eq:keq} と $\dd_L\dLs\Grn=1-\hp-\dLs\Grn\dd_L$ から
+\[
+\dd_L\varepsilon=-\tfrac12\dd_L\dLs\Grn[\varepsilon,\varepsilon]=-\tfrac12[\varepsilon,\varepsilon]+\tfrac12\hp[\varepsilon,\varepsilon]+\tfrac12\dLs\Grn\dd_L[\varepsilon,\varepsilon] .
+\]
+命題~\ref{B:prop:obs} の証明のとおり、$\frac12\dd_L[\varepsilon,\varepsilon]=[\dd_L\varepsilon,\varepsilon]=[F,\varepsilon]$ なので
+\begin{equation}\label{C:eq:F}
+F=\tfrac12\Phi(t)+\dLs\Grn[F,\varepsilon]
+\end{equation}
+である。$\Phi(t)=0$ なら $\nrm F_r\le C\nrm{[F,\varepsilon]}_{r-1}\le C'\nrm F_r\nrm\varepsilon_{r+1}$（$\nabla F\cdot\varepsilon$ は $H^{r-1}$ と $H^r$ の積、$F\cdot\nabla\varepsilon$ は $H^r$ と $H^r$ の積である）。$\rho$ を $C'\rho<1$ となるようにとれば $F=0$ となる。逆に $F=0$ なら、\eqref{C:eq:F} から $\Phi(t)=0$ である。
+
+\emph{(c)} $\Delta\varepsilon=\dLs\dd_L\varepsilon=-\frac12\dLs[\varepsilon,\varepsilon]$ なので、$t:=\hp\varepsilon$ とおくと $\varepsilon=t+\Grn\Delta\varepsilon=t-\frac12\dLs\Grn[\varepsilon,\varepsilon]$ で、$\varepsilon$ は \eqref{C:eq:keq} の解である。$\nrm t_{r+1}\le C\nrm\varepsilon_{r+1}$ だから、$\nrm\varepsilon_{r+1}$ が十分小さければ、解の一意性から $\varepsilon=\varepsilon(t)$ である。
+\end{proof}
+$\Phi^{-1}(0)\subset H^2(L)$ を \textbf{Kuranishi 空間}という。$H^3(L)=0$ なら、$H^2(L)$ の $0$ の近傍全体である。
+
+\subsection{完備性}\label{C:ss:comp}
+次に、小さい変形が、これですべてであることを示す。$\cJ$ に近い一般化複素構造 $L_\varepsilon$ を、対称性で動かして、定理~\ref{C:thm:kur}(c) の条件 $\dLs\varepsilon=0$ をみたすようにすればよい。
+
+小さい実の切断 $x=X+\xi\in\Gam(\TM)$ に対し、対称性 $F_x$ を次のように作る。$\phi_x(p):=\exp_p(X_p)$ とし（$\exp$ は計量の指数写像）、
+\[
+B_x:=\dd\xi+\int_0^1\iota_{\pa_t}(h^*H)\,\dd t\ \in\Om^2(M),\qquad h:[0,1]\times M\to M,\ h(t,p):=\exp_p(tX_p)
+\]
+とおく。$\dd H=0$ とホモトピーの公式から $\phi_x^*H-H=\dd B_x$ なので、$\phi_x$ が微分同相なら、第2巻 定理 3.5 により $F_x:=(\phi_x)_*\circ e^{B_x}$ は $\TM$ の対称性である。$F_{\tau x}$ の $\tau=0$ での微分は $-\brH x\cdot$ である。
+
+$v\in\Gam(L^*)$ に対して $x:=-(v+\bar v)$ とし、小さい $\varepsilon\in\Gam(\Lambda^2L^*)$ について
+\[
+F_x^{-1}(L_\varepsilon)=L_{v\cdot\varepsilon}
+\]
+で $v\cdot\varepsilon\in\Gam(\Lambda^2L^*)$ を定める。
+
+\begin{lem}\label{C:lem:act}
+\tP\ $\varepsilon$ を滑らかで $\nrm\varepsilon_{C^{r+1}}\le\delta$、$v,v'\in H^{r+1}(L^*)$ を $\nrm v_{r+1},\nrm{v'}_{r+1}\le\delta$ とする。$\delta$ が小さければ
+\begin{equation}\label{C:eq:act}
+v\cdot\varepsilon=\varepsilon+\dd_Lv+R(v,\varepsilon),\qquad R(0,\varepsilon)=0,\qquad\nrm{R(v,\varepsilon)-R(v',\varepsilon)}_r\le C\delta\nrm{v-v'}_{r+1}
+\end{equation}
+である。$R(v,\varepsilon)$ は $(v,\nabla v)$ の滑らかな関数で（$\varepsilon$ を決めるごとに）、その $\nabla v$ についての微分は、$H^r$ ノルムが $C\delta$ 以下である。
+\end{lem}
+\begin{proof}
+$p\in M$ での $v\cdot\varepsilon$ の値は、$e^{-B_x}(\dd\phi_x)^{-1}$ で $(L_\varepsilon)_{\phi_x(p)}$ を引き戻したもので決まる。$\dd\phi_x$ と $B_x$ の $p$ での値は、$x$ と $\nabla x$ の $p$ での値の滑らかな関数である。$\mathcal E(w):=P_w^{-1}\varepsilon(\exp_pw)$（$w\in T_pM$、$P_w$ は測地線にそった平行移動）とおくと、滑らかな関数 $\Psi$ によって
+\[
+v\cdot\varepsilon=\Psi\bigl(v,\nabla v;\,\mathcal E(X)\bigr),\qquad\Psi(0,0;e)=e
+\]
+と書ける。$j=(v,\nabla v)$ と書く。補題~\ref{B:lem:inf} と同じ計算により、$x=-(v+\bar v)$ について、$F_{\tau x}^{-1}$ の微分は $\brH x\cdot$ だから、$\Psi$ の $(0;0)$ での $j$ についての微分は $j\mapsto\dd_Lv$ である。よって $\Psi(j;e)=e+\dd_Lv+q(j;e)$ と書くと、$q(0;e)=0$、$(D_jq)(0;0)=0$、$(D_eq)(0;e)=0$ で、
+\[
+R(v,\varepsilon)=\bigl(\mathcal E(X)-\mathcal E(0)\bigr)+q\bigl(j;\mathcal E(X)\bigr)
+\]
+である。$\mathcal E$ は $TM$ の球の束から $\Lambda^2L^*$ への、$C^{r+1}$ ノルムが $C\delta$ 以下の写像なので、第 1 項の差は、補題~\ref{C:lem:comp} により $C\delta\nrm{v-v'}_r$ で押さえられる。$q$ については、
+\[
+q(j;e)-q(j';e')=q_1\cdot(j-j')+q_2\cdot(e-e')
+\]
+と書ける。$q_1,q_2$ は $(j,e,j',e')$ の滑らかな関数で、すべての変数が $0$ のとき $0$ になるから、補題~\ref{C:lem:comp} により $H^r$ ノルムは $C\delta$ 以下である。補題~\ref{C:lem:prod} により、$q$ の差も $C\delta\nrm{v-v'}_{r+1}$ 以下となる。最後の主張は、$\nabla v$ が $R$ に現れるのは $q$ の中だけで、$(D_jq)(0;0)=0$ だからである。
+\end{proof}
+
+\begin{thm}[完備性]\label{C:thm:complete}
+\tP\ $r-1>\frac m2$ とする。$\cJ$ に $C^{r+1}$ で十分近い一般化複素構造は、どれも、$\Phi(t)=0$ をみたすある $t\in B$ の $L_{\varepsilon(t)}$ の定める一般化複素構造と同値である。同値を与える対称性は、小さい $x\in\Gam(\TM)$ による $F_x$ の形にとれる。
+\end{thm}
+\begin{proof}
+近い一般化複素構造を $L_\varepsilon$、$\nrm\varepsilon_{C^{r+1}}\le\eta$ とする。$\dLs(v\cdot\varepsilon)=0$ となる $v$ を、$\dLs v=0$、$\hp v=0$ の範囲で探す。このとき $\dLs\dd_Lv=\Delta v$ なので、\eqref{C:eq:act} から、解くべき式は
+\begin{equation}\label{C:eq:gauge}
+v=-\Grn\dLs\bigl(\varepsilon+R(v,\varepsilon)\bigr)
+\end{equation}
+である（右辺は $\dLs\Grn(\cdots)$ の形なので、解は自動的に $\dLs v=0$、$\hp v=0$ をみたす）。$\Grn\dLs:H^r\to H^{r+1}$ は有界だから、\eqref{C:eq:act} により、$\delta$ を小さく固定すると右辺は $v$ について縮小率 $\frac12$ 以下で、さらに $\eta\le\delta$ を小さくとれば、$\{\nrm v_{r+1}\le\delta\}$ を自分自身に写す。よって解 $v\in H^{r+1}$ があり、$\nrm v_{r+1}\le C\nrm\varepsilon_r$ である。
+
+$v$ は滑らかである。\eqref{C:eq:gauge} に $\Delta$ を作用させると $\Delta v=-\dLs(\varepsilon+R(v,\varepsilon))$ で、$R$ は $(v,\nabla v)$ の滑らかな関数だから、右辺は $A(v,\nabla v)\cdot\nabla^2v+B(v,\nabla v)$ の形である。$A$ は $R$ の $\nabla v$ についての微分から来るので、補題~\ref{C:lem:act} により $\nrm A_r\le C\delta$。$\delta$ をはじめに小さくとっておけば、補題~\ref{C:lem:reg} が使える。
+
+$x=-(v+\bar v)$ は滑らかで、$C^1$ ノルムが小さい。よって $\phi_x$ は $\id$ に $C^1$ で近く、微分同相である。$\varepsilon':=v\cdot\varepsilon$ とおくと、$L_{\varepsilon'}=F_x^{-1}(L_\varepsilon)$ は括弧で閉じるので、$\varepsilon'$ は Maurer--Cartan 方程式をみたす。また $\dLs\varepsilon'=0$ で、\eqref{C:eq:act} から $\nrm{\varepsilon'}_r\le C\nrm\varepsilon_{C^{r+1}}$ は小さい。定理~\ref{C:thm:kur}(c) を、$r$ の代わりに $r-1$ で使うと、$\varepsilon'=\varepsilon(t)$、$t=\hp\varepsilon'$、$\Phi(t)=0$ となる。
+\end{proof}
+定理~\ref{C:thm:kur} の $\varepsilon(t)$ は $r$ によらない（$r$ を替えると、$t$ の範囲が狭くなることがあるだけである）。解の一意性による。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},scale=1.0]
+\begin{scope}
+\draw[rounded corners=6pt,fill=blue!4] (-2.4,-1.4) rectangle (2.4,1.5);
+\draw[very thick,blue!60!black] (-1.9,-0.9) .. controls (-0.8,-0.2) .. (0,0) .. controls (0.8,0.25) .. (2.0,0.4);
+\draw[very thick,blue!60!black] (-0.6,1.2) .. controls (-0.3,0.5) .. (0,0) .. controls (0.25,-0.5) .. (0.4,-1.1);
+\fill (0,0) circle (2pt);\node[font=\small,anchor=north west] at (0.05,0.0) {$0$};
+\node[font=\small,anchor=west] at (0.85,0.75) {$\Phi^{-1}(0)$};
+\node[font=\small] at (0,-1.85) {(a) $H^2(L)$ の中の Kuranishi 空間};
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\draw[rounded corners=6pt,fill=gray!6] (-2.4,-1.4) rectangle (2.4,1.5);
+\foreach \x in {-1.8,-0.9,0,0.9,1.8}{\draw[gray!70!black] (\x,-1.25) .. controls (\x+0.25,-0.2) and (\x-0.2,0.6) .. (\x+0.1,1.35);}
+\draw[very thick,blue!60!black] (-2.2,0.05)--(2.2,0.05);
+\node[font=\small,anchor=south east,fill=gray!6,inner sep=1pt] at (2.3,0.14) {$\dLs\varepsilon=0$};
+\fill (0.41,-0.8) circle (0pt);
+\fill (0.98,-0.85) circle (2pt);\node[font=\small,anchor=west] at (1.02,-0.85) {$\varepsilon$};
+\fill (0.95,0.05) circle (2pt);
+\draw[->,thick] (0.93,-0.72) .. controls (0.98,-0.4) .. (0.95,-0.06);
+\node[font=\small] at (0,-1.85) {(b) 同値類にそって動かす};
+\end{scope}
+\end{tikzpicture}
+\caption{定理~\ref{C:thm:kur} と定理~\ref{C:thm:complete}。(a) は $\Phi$ の零点の模式図。(b) の縦の曲線は、同値な構造の集まりを表す。}\label{C:fig:kur}
+\end{figure}
+
+\begin{rem}[同値の範囲]\label{C:rem:equiv}
+$F_x$ は、恒等写像とつながった対称性である。第2巻 §5.1 の同値では、恒等写像とつながらない対称性や、完全形式でない閉 2 形式による $B$ 変換も許す。したがって、$\Phi^{-1}(0)$ の異なる点が、第2巻の意味で同値になることもある（注意~\ref{D:rem:B}）。また、$H^1(L)\ne0$ のときは、$\Phi^{-1}(0)$ の異なる点が $F_x$ で移りあうこともある（例~\ref{D:ex:cubics}）。
+\end{rem}
+
+\subsection{族から判定する}\label{C:ss:crit}
+具体的な場合には、$\Phi$ を計算するより、一般化複素構造の族を直接作るほうが早いことが多い。
+
+\begin{prop}\label{C:prop:crit}
+\tP\ $V$ を有限次元のベクトル空間とし、$V$ の $0$ の近傍で定義された滑らかな族 $\{\varepsilon_\tau\}\subset\Gam(\Lambda^2L^*)$ が、$\varepsilon_0=0$ で、どの $\tau$ でも Maurer--Cartan 方程式をみたすとする。1 次の項の類をとる線形写像
+\[
+\kappa:V\to H^2(L),\qquad\kappa(\tau):=\Bigl[\tfrac{\dd}{\dd s}\varepsilon_{s\tau}\big|_{s=0}\Bigr]
+\]
+が全射なら、$\Phi$ は $0$ の近くで恒等的に $0$ で、$\cJ$ に十分近い一般化複素構造は、どれもある $\varepsilon_\tau$ の定めるものと同値である。
+\end{prop}
+\begin{proof}
+$V$ を、$\Ker\kappa$ の補空間に替えて、$\kappa$ は同型としてよい。定理~\ref{C:thm:complete} の証明により、小さい $\tau$ に対し、$v_\tau$ と $t(\tau):=\hp(v_\tau\cdot\varepsilon_\tau)$ が決まり、$\varepsilon_\tau$ は $\varepsilon(t(\tau))$ と同値で $\Phi(t(\tau))=0$ である。縮小写像の不動点は $\varepsilon$ について連続なので、$t(\tau)$ は $\tau$ について連続である（$R(v,\varepsilon)$ が $\varepsilon$ について連続なことは、補題~\ref{C:lem:act} の証明の式から分かる）。$\nrm{\varepsilon_\tau}_{C^{r+1}}=O(|\tau|)$、$\nrm{v_\tau}_{r+1}=O(|\tau|)$ なので、補題~\ref{C:lem:act} を $\delta=O(|\tau|)$ で使うと $\nrm{R(v_\tau,\varepsilon_\tau)}_r=O(|\tau|^2)$ である。$\hp\dd_L=0$ だから
+\[
+t(\tau)=\hp\varepsilon_\tau+\hp R(v_\tau,\varepsilon_\tau)=\kappa(\tau)+O(|\tau|^2)
+\]
+となる（$H^2(L)=\Harm^2$ とみる）。よって $f:=\kappa^{-1}\circ t$ は連続で $f(\tau)=\tau+O(|\tau|^2)$ である。小さい $w$ について、$\tau\mapsto\tau-f(\tau)+w$ は小さい閉球を自分自身に写すので、Brouwer の不動点定理により $f(\tau)=w$ となる $\tau$ がある。したがって $t(\tau)$ は $\Harm^2$ の $0$ の近傍を覆い、そこで $\Phi=0$ である。$\cJ$ に近い一般化複素構造は、ある小さい $t$ の $\varepsilon(t)$ と同値で、$t=t(\tau)$ と書けるから、$\varepsilon_\tau$ と同値である。
+\end{proof}
+
+$H^2(L)=0$ なら、$V=0$ として、$\cJ$ に近い一般化複素構造はすべて $\cJ$ と同値である。このとき $\cJ$ は\textbf{剛性}をもつという。
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\varepsilon(t)=t-\frac12\dLs\Grn[\varepsilon(t),\varepsilon(t)]$。Maurer--Cartan 方程式は $\Phi(t)=\hp[\varepsilon(t),\varepsilon(t)]=0$ と同値。
+\item $\cJ$ に近い構造は、対称性で動かして $\dLs\varepsilon=0$ にでき、$\varepsilon(t)$ のどれかになる。
+\item $H^3(L)=0$ なら障害はない。$H^3(L)\ne0$ でも、$H^2(L)$ のすべての方向に動く族があれば、障害は $0$ である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{標準}{C_third}
+(a) $\varepsilon(t)$ の 3 次までの項を、$t$、$\dLs$、$\Grn$ と括弧で書け。(b) $\Phi(t)=\hp[t,t]-\hp\bigl[t,\dLs\Grn[t,t]\bigr]+O(|t|^4)$ を示せ。(c) $\Phi(t)=0$ なら $\hp[t,t]=O(|t|^3)$ である。これが命題~\ref{B:prop:obs} の最初の障害とどう対応するかを述べよ。
+\end{probl}
+\begin{probl}{★基本}{C_K3}
+$X$ を K3 曲面とする。$K_X$ は自明で、Hodge 数は $h^{0,0}=h^{2,0}=h^{0,2}=h^{2,2}=1$、$h^{1,1}=20$、$h^{p,q}=0$（$p+q$ が奇数）である。(a) $\Lambda^pT\cong\Om^{2-p}_X$ を使って、$\cJ_J$ の $H^k(L)$ の次元を $k=0,\dots,4$ で求めよ。(b) Kuranishi 空間は何か。(c) $H^2(L)$ の次元を、$H^2(X;\C)$ の次元と比べよ。
+\end{probl}
+\begin{probl}{発展}{C_moser}
+$M$ を閉多様体、$\varepsilon_0=B-i\omega$ を複素数値の閉 2 形式で $\omega$ が非退化なものとする（$H=0$、型 $0$ の一般化複素構造）。$\alpha$ を小さい複素数値の 1 形式とし、$\varepsilon_s:=\varepsilon_0+s\,\dd\alpha$（$0\le s\le1$）とおく。Moser の方法で、$\Gamma_{\varepsilon_0}$ と $\Gamma_{\varepsilon_1}$ が同値であることを直接示せ。\hint{$\alpha=a-ib$ と分け、$\iota_{X_s}\omega_s=-b$ となる $X_s$ の流れを使う}
+\end{probl}
