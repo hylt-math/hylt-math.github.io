@@ -1,0 +1,216 @@
+%==================================================
+% 一般化幾何 第4巻　§4
+%==================================================
+\Needspace*{16\baselineskip}
+\section{高い次元の簡約定理}\label{D:sec4}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 商複体には、$D$ の層（成分の交わり）ごとの部分がある。層 $S$ の部分は、$S$ での $\sigma$ の逆の 2 重留数の行列 $\bres_S$ で決まる。
+\item $\bres_S$ が退化していれば、ふつう、その部分は消える。非退化なら、$S$ の上の対数 de Rham 複体になる。
+\item コホモロジーは、$\bres_S$ が非退化な層についての直和になる。統合論文の簡約定理は、4 次元以上では仮定がみたされず、この形に直す必要がある。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、第1巻の命題 4.6、命題 7.5、第3巻の命題 4.1、定理 4.7、定理 5.2、命題 5.5、定理 6.6、系 7.2 と、§\ref{B:sec2} の補題~\ref{B:lem:Theta} である。$X$ は $n$ 次元の複素多様体（$n$ は偶数）、$D=\bigcup_{i=1}^cD_i$ は単純正規交差因子（成分 $D_i$ はどれも滑らか）、$\sigma$ は $D$ に沿って対数シンプレクティックな正則 Poisson 構造、$E$ は Poisson 加群である直線束、$r_i$ は $D_i$ に沿った留数、$\nlog e=\theta e$ とする。
+
+\subsection{層と 2 重留数}\label{D:ss:bires}
+$I\subset\{1,\dots,c\}$ に対し $D_I:=\bigcap_{i\in I}D_i$（$D_\emptyset=X$）とおく。$D_I$ の連結成分を\textbf{層}とよび、$S$、$I(S)=I$、$|S|:=|I|$（余次元）と書く。$S$ は滑らかで、$S':=S\cap\bigcup_{j\notin I}D_j$ は $S$ の正規交差因子である。$S^\circ:=S\setminus S'$ とおく。$X$ も余次元 $0$ の層に数える。
+
+$\omf:=(\sigma\sh)^{-1}:\TD\to\Olog$ とし、$\om(v,w):=\omf(v)(w)$ とおく。$\om$ は対数 2 形式で、$U$ の上でシンプレクティック形式だから閉じている（第1巻 命題 4.6）。$D_i$ を $z_i=0$ とする適合座標で $E_i:=z_i\pa_{z_i}\in\TD$ とおく。$D_i$ の点での $E_i$ の値は、座標のとり方によらない（$\TD|_{D_i}\to T_{D_i}$ の核の標準的な枠である）。
+
+\begin{lem}\label{D:lem:b}
+\tP\ 層 $S$ と $i,j\in I(S)$ について、$\bres_{ij}:=\om(E_i,E_j)|_S$ は定数である。歪対称行列 $\bres_S:=(\bres_{ij})_{i,j\in I(S)}$ を $S$ での\textbf{2 重留数}の行列という。
+\end{lem}
+\begin{proof}
+$\om=\bres_{ij}\dlog z_i\wedge\dlog z_j+\cdots$ の係数を $\{z_i=z_j=0\}$ に制限したものである。閉じた対数形式の $D_i$ に沿った留数は $D_i$ の閉じた対数形式で、その $D_i\cap D_j$ に沿った留数も閉じている。関数なので局所的に定数で、$S$ は連結だから定数である。
+\end{proof}
+$n=2$ の 2 重点では、$\sigma=cE_1\wedge E_2$ から $\omf(E_2)=c^{-1}\dlog z_1$、$\omf(E_1)=-c^{-1}\dlog z_2$ で、$\bres_{12}=-c^{-1}$ である。$n$ 個の成分が交わる点（$|S|=n$）では、$E_1,\dots,E_n$ が $\TD$ の枠なので、$\bres_S$ はいつも非退化である。$|S|$ が奇数なら、$\bres_S$ はいつも退化している。
+
+\subsection{商複体の分解}\label{D:ss:gr}
+$k\ge0$ に対し
+\[
+\mathcal F_k:=\Bigl(\sum_{l\le k}\Lambda^lT\wedge\Lambda^\bullet\TD\Bigr)\otimes E\ \subset\ \cTE
+\]
+とおく。$\mathcal F_0=\cTDE$、$\mathcal F_n=\cTE$ である。$D_i$（$i\in I$）が通る点で、$\pa_K:=\bigwedge_{i\in K}\pa_{z_i}$（$K\subset I$）と書くと、$\mathcal F_k$ は $\pa_K\wedge P$（$|K|\le k$、$P\in\Lambda^\bullet\TD$）で生成される。
+
+$N_S$ を $S$ の法束とし、$\det N_S:=\Lambda^{|S|}N_S$ とおく。$E_S:=E|_S\otimes\det N_S$ とする。
+\begin{prop}\label{D:prop:gr}
+\tP\ $\mathcal F_k$ は $\cTE$ の部分複体で、複体として
+\[
+\mathcal F_k/\mathcal F_{k-1}\cong\bigoplus_{|S|=k}\mathcal G_S,\qquad\mathcal G_S^b=\Lambda^{b-k}T_S(-\log S')\otimes E_S .
+\]
+$P\in\Lambda^\bullet T_S(-\log S')$ とすると、$\mathcal G_S$ の微分は
+\begin{equation}\label{D:eq:dgr}
+\pa_{I(S)}\wedge P\longmapsto(-1)^k\,\pa_{I(S)}\wedge\bigl([\sigma_S,P]+\nu_S\wedge P\bigr)
+\end{equation}
+である。ここで $\sigma_S$ は、$\sigma$ の $\Lambda^2T_S(-\log S')$ への像、$\nu_S$ は
+\begin{equation}\label{D:eq:nu}
+-\sigma\sh\beta_S,\qquad\beta_S:=\theta-\sum_{i\in I(S)}\dlog z_i
+\end{equation}
+の $T_S(-\log S')$ への像である。
+\end{prop}
+\begin{proof}
+\emph{部分商。}$z_1,\dots,z_s$ を $D$ の成分を定める座標、$z_{s+1},\dots,z_n$ を残りの座標とする。$\Lambda^\bullet T$ の元は $z^a\,\pa_K\wedge\pa_J$（$K\subset\{1,\dots,s\}$、$J\subset\{s+1,\dots,n\}$）の和に一意に書ける。$K_0:=\{i\in K\mid a_i=0\}$ とおくと、$z_i\pa_{z_i}\in\TD$ なので、この元は $\pm\pa_{K_0}\wedge(\TD\text{ の元の積})$ で、$\mathcal F_{|K_0|}$ に入る。よって $\mathcal F_k$ は $|K_0|\le k$ となる単項式で張られ、部分商は $|K_0|=k$ となるもので張られる。$K_0$ を固定した部分は $\pa_{K_0}\wedge P$ の全体で、$P$ は、$z_i$（$i\in K_0$）倍と $E_i$（$i\in K_0$）との外積を $0$ とみた $\Lambda^\bullet\TD$ の元である。$\TD|_{D_{K_0}}/\langle E_i\mid i\in K_0\rangle\cong T_{D_{K_0}}(-\log)$ だから、$P\in\Lambda^\bullet T_S(-\log S')$ と思える。座標を替えると $\pa_{K_0}$ は $\det N_S$ の枠として変わる。
+
+\emph{微分。}$W_i:=\sigma\sh(\dlog z_i)\in\TD$ とおく。$\sigma=\frac12\sum A_{jl}\,e_j\wedge e_l$（$e_j=E_j$ または $\pa_{z_j}$）と書いて $\pa_{z_i}$ で微分すると、$\Lie_{\pa_{z_i}}E_i=\pa_{z_i}$ だから
+\begin{equation}\label{D:eq:brpa}
+[\sigma,\pa_{z_i}]=-\Lie_{\pa_{z_i}}\sigma=W_i\wedge\pa_{z_i}-R_i,\qquad R_i:=\tfrac12\sum_{j,l}(\pa_{z_i}A_{jl})\,e_j\wedge e_l\in\Lambda^2\TD
+\end{equation}
+となる。$V\in\TD$ と合わせて、$\dd_E$ は $\mathcal F_k$ を保つ。$\mathcal F_{k-1}$ を法とすると $R_i$ の項は消え、$|K|=k$ のとき
+\[
+\dd_E(\pa_K\wedge P)\equiv\Bigl(V+\sum_{i\in K}W_i\Bigr)\wedge\pa_K\wedge P+(-1)^k\pa_K\wedge[\sigma,P]=(-1)^k\pa_K\wedge\Bigl([\sigma,P]+\bigl(V+\sum_{i\in K}W_i\bigr)\wedge P\Bigr)
+\]
+である。$V=-\sigma\sh\theta$ なので、かっこの中のベクトル場は $-\sigma\sh\beta_S$ である。$\TD\to T_S(-\log S')$ は括弧を保つので、$[\sigma,P]$ は $[\sigma_S,P]$ になる。
+\end{proof}
+$n=2$、$|S|=1$ なら、$\nu_S=(1-r)\pa_y$ で、第3巻 命題 5.6 の $\dd_{\mathcal Q}$ の式に戻る。
+
+$\beta_S$ には、$S$ を通らない成分に沿った部分も含まれる。統合論文の命題 55(b) は、部分商の微分を書くとき、$E$ を $S$ に制限した接続の寄与をこの式に入れていない（v1.1 の本文にも書かれていない）。\eqref{D:eq:nu} がその正しい形である。
+
+\begin{prop}\label{D:prop:degen}
+\tP\ $S$ を余次元 $k\ge1$ の層、$I=I(S)$ とし、$r_S-1:=(r_i-1)_{i\in I}\in\C^I$ とおく。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\bres_S$ が退化していて、$r_S-1$ が $\bres_S$ の像に入らなければ、$\mathcal G_S$ の茎はすべて完全である。
+\item $\bres_S$ が非退化なら、$\sigma_S$ は $S'$ に沿って対数シンプレクティックで、$E_S$ は $S$ の上の Poisson 加群になり、$\mathcal G_S\cong\DRl{E_S}[-k]$ である。$j\notin I$ について、$S\cap D_j$ に沿った $E_S$ の留数は
+\begin{equation}\label{D:eq:rS}
+r_j^S=r_j-\sum_{k,l\in I}(r_k-1)\,(\bres_S^{-1})_{kl}\,\bres_{lj}
+\end{equation}
+である。ここで $\bres_{lj}$ は、$S\cap D_j$（の考えている成分）での値である。
+\end{enumerate}
+\end{prop}
+$\mathcal K[-k]$ は、次数を $k$ だけ上にずらした複体（$\mathcal K[-k]^b=\mathcal K^{b-k}$）である。
+\begin{proof}
+$S$ の上で、$\mathfrak e:=\langle E_i\mid i\in I\rangle\subset\TD|_S$ とおく。対数 1 形式の $S$ への制限 $\gamma$ が $\mathfrak e$ の上で $0$ なら、$\gamma\in\Om_S^1(\log S')$ とみなせ、もとの形式が閉じていれば $\gamma$ も閉じている。このとき、$\sigma\sh\gamma$ の $T_S(-\log S')$ への像は $\sigma_S\sh\gamma$ である。
+
+(a) $\bres_S$ の像は核の直交補空間（$\bres_S$ は歪対称）なので、仮定から、$\sum_{i\in I}c_i\bres_{ij}=0$（$j\in I$）、$\sum c_i(r_i-1)\ne0$ となる $c\in\C^I$ がある。$v:=\sum c_iE_i$、$\gamma:=\omf(v)|_S$ とおく。$\gamma(E_j)=\sum_ic_i\bres_{ij}=0$ なので $\gamma\in\Om^1_S(\log S')$ である。$\dd(\iota_{E_i}\om)=\Lie_{E_i}\om$ で、$\Lie_{E_i}$ は対数形式の係数に $z_i\pa_{z_i}$ として働くから、右辺は $z_i=0$ の上で $0$ である。よって $\gamma$ は閉じている。$\sigma\sh\omf(v)=v$ の像は $0$ なので、$\sigma_S\sh\gamma=0$ である。\eqref{B:eq:Cartan} を $S$、$\sigma_S$ に使うと（$w=0$）、$\iota_\gamma$ は $[\sigma_S,\cdot]$ と反可換で、
+\[
+\iota_\gamma\bigl(\nu_S\wedge P\bigr)+\nu_S\wedge\iota_\gamma P=\gamma(\nu_S)P,\qquad\gamma(\nu_S)=-\omf(v)(\sigma\sh\beta_S)=\beta_S(v)=\sum_ic_i(r_i-1).
+\]
+右の式では、$\omf(v)(\sigma\sh\beta)=\om(v,\sigma\sh\beta)=-\om(\sigma\sh\beta,v)=-\beta(v)$ と $\beta_S(E_i)|_S=r_i-1$ を使った。これは $0$ でない定数なので、$\iota_\gamma$ をこの数で割ったものがホモトピーになる。
+
+(b) $\om$ は $\mathfrak e$ の上で非退化だから、$\TD|_S=\mathfrak e\oplus\mathfrak e^{\perp}$（$\om$ についての直交補空間）と分かれ、$\mathfrak e^\perp\cong T_S(-\log S')$ である。$\sigma$ は $\om$ の逆なので、この分解に沿って分かれ、$\sigma_S$ は $\om|_{\mathfrak e^\perp}$ の逆である。とくに非退化で、$\sigma_S$ は $S'$ に沿って対数シンプレクティックである。$[\sigma_S,\sigma_S]=0$ は $[\sigma,\sigma]=0$ から出る。
+
+$\sum_kc_k\bres_{ki}=r_i-1$（$i\in I$）となる $c$、すなわち $c=(r_S-1)\bres_S^{-1}$（行ベクトル）をとり、$\theta_S:=\bigl(\beta_S-\sum_kc_k\omf(E_k)\bigr)\big|_S$ とおく。$\theta_S(E_i)=r_i-1-\sum_kc_k\bres_{ki}=0$ なので $\theta_S\in\Om_S^1(\log S')$ で、(a) と同じ理由で閉じている。$\sigma\sh\omf(E_k)=E_k$ の像は $0$ だから $\nu_S=-\sigma_S\sh\theta_S$ となる。枠の取り替え（$E$ の枠と座標 $z_i$）で $\theta_S$ は $E_S$ の接続形式として変わるので、$\theta_S$ は $E_S$ の平坦な対数接続を定め、対応する Poisson 加群の複体が、符号 $(-1)^k$ を除いて \eqref{D:eq:dgr} である。符号は次数ごとの $\pm1$ 倍で吸収できる。第3巻 命題 5.5 から $\mathcal G_S\cong\DRl{E_S}[-k]$ を得る。留数は $\theta_S(E_j)=r_j-\sum_kc_k\bres_{kj}$ である。
+\end{proof}
+
+\begin{defn}\label{D:def:N}
+次の条件を $\zc$ とよぶ。$S\ne X$ で $\bres_S$ が退化しているどの層 $S$ についても、$r_S-1$ は $\bres_S$ の像に入らない。
+\end{defn}
+$|S|=1$ なら $\bres_S=(0)$ なので、$\zc$ は、すべての $i$ について $r_i\ne1$ であることを含む。$n=2$ では、2 重点の $\bres_S$ は非退化だから、これがすべてである。
+
+\begin{lem}\label{D:lem:lambda}
+\tP\ $\zc$ を仮定する。$\bres_S$ が非退化な層 $S\ne X$ について、$\lambda^S\in\C^{I(S)}$ を $\bres_S\lambda^S=r_S-1$ で定める。$\lambda^S$ の成分はどれも $0$ でない。
+\end{lem}
+\begin{proof}
+$\lambda_i^S=0$ とする。$|S|$ は偶数で $2$ 以上なので、$K:=I(S)\setminus\{i\}$ は空でない。$S$ を含む、$I(T)=K$ の層 $T$ をとると、$\bres_T$ は $\bres_S$ から $i$ の行と列を除いたもので、奇数次の歪対称行列だから退化している。$\bres_T(\lambda_j^S)_{j\in K}=r_T-1$ なので $r_T-1$ は $\bres_T$ の像に入り、$\zc$ に反する。
+\end{proof}
+
+\subsection{簡約定理}\label{D:ss:red}
+\begin{thm}[簡約定理]\label{D:thm:red}
+\tP\ $X$ を $n$ 次元のコンパクト複素多様体、$D$ を単純正規交差因子、$\sigma$ を $D$ に沿って対数シンプレクティックな正則 Poisson 構造とし、$E$ を、$\zc$ をみたす Poisson 加群である直線束とする。$\Str_{\nd}$ を、$\bres_S$ が非退化な層の全体（$X$ を含む）とすると、すべての $k$ で
+\begin{equation}\label{D:eq:red}
+\Hb_\sigma^k(X;E)\cong\bigoplus_{S\in\Str_{\nd}}\Hb^{k-|S|}\bigl(S,\DRl{E_S}\bigr)
+\end{equation}
+である。ここで $E_X=E$ とする。
+\end{thm}
+\begin{proof}
+\emph{(1) 作用素を作る。}$\sA^\bullet(\mathcal K):=\cA^{0,\bullet}\otimes_{\cO}\mathcal K$ とおく。滑らかな関数の芽の環は正則関数の芽の環の上で平坦なので\tC（[Ma]）、$\mathcal F_k$ や $\mathcal G_S$ のように局所自由でないものについても、$\mathcal K\to\sA(\mathcal K)$ は細層による分解になる。$\cO(D_i)$ の Hermite 計量をとり、$\eta_i:=\pa\log|s_i|^2$ とおく。局所的には $\eta_i=\dlog z_i+\zeta_i$ で、$\zeta_i$ は滑らかな $(1,0)$ 形式である。$\sA(\cTDE)$ の上で
+\[
+\Theta_i:=\dd_{\sA}\iota_{\eta_i}+\iota_{\eta_i}\dd_{\sA}
+\]
+とおく（$\iota_{\eta_i}$ には、$\cA^{0,a}$ の部分で符号 $(-1)^a$ をつける）。$\Theta_i$ は $\sA(\cTE)$ に延びる。実際、$\iota_{\zeta_i}$ は $\sA(\cTE)$ に働き、$\iota_{\dlog z_i}$ と $\dbar$ の反交換子は $0$ で、$\iota_{\dlog z_i}$ と $\dd_E$ の反交換子は、補題~\ref{B:lem:Theta} により $\Lie_{W_i}+\theta(W_i)$（$W_i=\sigma\sh\dlog z_i$）である。$\Theta_i$ は $\dd_{\sA}$ と可換で、$W_i\in\TD$ と、$\iota_{\zeta_i}$ が $T$ を関数に写すことから、各 $\sA(\mathcal F_k)$ を保つ。$\mathcal F_0$ の上では $0$ とホモトープである。
+
+\emph{(2) 部分商への働き。}$S$ を余次元 $k\ge1$ の層で $\bres_S$ が非退化なものとし、$\Theta_i$ の $\sA(\mathcal G_S)$ への働きを計算する。$\mathcal F_{k-1}$ を法として
+\[
+\Lie_{W_i}\pa_{I(S)}\equiv-\sum_{l\in I(S)}\dlog z_l(W_i)\;\pa_{I(S)},\qquad\iota_{\zeta_i}(\pa_{I(S)}\wedge P)\equiv(-1)^k\pa_{I(S)}\wedge\iota_{\zeta_i}P
+\]
+である（$[W_i,\pa_{z_l}]$ のうち、$\pa_{z_l}$ に比例しない部分は $\TD$ に入る。$\iota_{\zeta_i}$ が $\pa_{z_l}$ に働く項は $\mathcal F_{k-1}$ に入る）。$\zeta_i(E_l)$ は $S$ の上で $0$ なので、$\zeta_i|_S$ は $S$ の $(1,0)$ 形式である。よって、$\Theta_i$ は $\mathcal G_S$ の上で
+\begin{equation}\label{D:eq:ThetaS}
+P\longmapsto\Lie_{\bar W_i}P+\beta_S(W_i)P+(\text{$\iota_{\zeta_i|_S}$ と微分の反交換子})
+\end{equation}
+となる。$\bar W_i$ は $W_i$ の $T_S(-\log S')$ への像である。
+
+$a_k:=(\bres_S^{-1})_{ik}$（$i\in I(S)$ のとき）、$a_k:=0$（$i\notin I(S)$ のとき）とおくと、$\xi:=\dlog z_i-\sum_{k\in I(S)}a_k\omf(E_k)$ は $\xi(E_l)|_S=0$（$l\in I(S)$）をみたし、命題~\ref{D:prop:degen} の証明のとおり $\xi|_S$ は閉じた $\Om_S^1(\log S')$ の元である。$\sigma\sh\omf(E_k)=E_k$ だから $\bar W_i=\sigma_S\sh\xi|_S$ である。また $\beta_S=\theta_S+\sum_kc_k\omf(E_k)$（$c=(r_S-1)\bres_S^{-1}$）と
+\[
+\sigma\bigl(\omf(E_k),\omf(E_l)\bigr)=\omf(E_l)(E_k)=\bres_{lk},\qquad\sigma\bigl(\gamma,\omf(E_l)\bigr)=-\gamma(E_l)
+\]
+から、$S$ の上で
+\[
+\beta_S(W_i)=\sigma(\dlog z_i,\beta_S)=\sigma_S(\xi,\theta_S)+\sum_{k,l}a_kc_l\bres_{lk}=\theta_S(\bar W_i)+\sum_ka_k(r_k-1)
+\]
+となる。最後の和は、$i\in I(S)$ なら $\lambda_i^S$（補題~\ref{D:lem:lambda}）、$i\notin I(S)$ なら $0$ である。補題~\ref{B:lem:Theta} を $S$ の上で使うと、\eqref{D:eq:ThetaS} のはじめの 2 項は、$\iota_\xi$ と微分の反交換子に、定数 $\lambda_i^S$（または $0$）を加えたものである。したがって $\Theta_i$ は $\sA(\mathcal G_S)$ の上で定数
+\[
+\lambda_i^S\ (i\in I(S)),\qquad0\ (i\notin I(S))
+\]
+倍とホモトープである。
+
+\emph{(3) 分裂。}$\hat\lambda^S\in\C^c$ を、$i\in I(S)$ の成分が $\lambda_i^S$、ほかの成分が $0$ のベクトルとする。$\hat\lambda^X=0$ とおく。補題~\ref{D:lem:lambda} により、$0$ でない成分の番号の集合はちょうど $I(S)$ だから、$|S|\ne|T|$ なら $\hat\lambda^S\ne\hat\lambda^T$ である。$X$ はコンパクトで層は有限個なので、$t\in\C^c$ をうまくとって、$|S|\ne|T|$ となるすべての組で $t\cdot\hat\lambda^S\ne t\cdot\hat\lambda^T$ とできる。$\Theta:=\sum t_i\Theta_i$ とおく。
+
+$k$ についての帰納法で、$\Hb^\bullet(X,\mathcal F_k)\cong\bigoplus_{|S|\le k}\Hb^\bullet(X,\mathcal G_S)$（$\mathcal G_X:=\mathcal F_0$）で、$\Theta$ の固有値が $t\cdot\hat\lambda^S$（$|S|\le k$、$S\in\Str_{\nd}$）だけであることを示す。$\bres_S$ が退化した $\mathcal G_S$ のコホモロジーは $0$ である（命題~\ref{D:prop:degen}(a)）。$0\to\mathcal F_{k-1}\to\mathcal F_k\to\mathcal F_k/\mathcal F_{k-1}\to0$ の連結写像 $\delta:\Hb^j(X,\mathcal F_k/\mathcal F_{k-1})\to\Hb^{j+1}(X,\mathcal F_{k-1})$ は $\Theta$ と可換である。左辺の $\Theta$ は対角化でき、固有値は $t\cdot\hat\lambda^S$（$|S|=k$）、右辺の固有値は $|S|<k$ のもので、共通の値がない。よって $\delta=0$ で、帰納法が進む。$k=n$ とし、命題~\ref{D:prop:degen}(b) を使えば \eqref{D:eq:red} になる。
+\end{proof}
+$|S|=n$ の層は 1 点で、$\C$ を次数 $n$ に与える。$n=2$ では、$\Str_{\nd}$ は $X$ と 2 重点からなり、定理~\ref{B:thm:main}（$D$ が単純正規交差で $X$ がコンパクトの場合）に戻る。$E=\cO$（$r_i=0$）のとき、$\zc$ は、$\bres_S$ が退化したどの層でも $(1,\dots,1)$ が $\bres_S$ の像に入らないという条件になる。この場合の分解は Matviichuk--Pym--Schedler が別の方法で示している（[MPS]\tC）。係数 $E$ をつけた \eqref{D:eq:red} と留数の公式 \eqref{D:eq:rS} が既に知られているかどうかは、確認できていない\tQ。
+
+\subsection{Euler 標数と、値が決まる場合}\label{D:ss:chi}
+\begin{prop}\label{D:prop:chi}
+\tP\ $X$ をコンパクトとする。$\bres_S$ が退化した層では $\chi(S^\circ)=0$ で、
+\[
+\chi(X)=\sum_{S\in\Str_{\nd}}\chi(S^\circ).
+\]
+\end{prop}
+\begin{proof}
+$\chi(X)=\sum_S\chi(S^\circ)$（和はすべての層）である。$\bres_S$ が退化していれば、$0$ でない $c\in\C^{I(S)}$ について、$\gamma=\omf(\sum c_iE_i)|_S$ は $\Om_S^1(\log S')$ の切断で、$\omf$ が同型だからどこでも $0$ にならない。よって $\Om_S^1(\log S')$ の最高次の Chern 類は $0$ で、$\chi(S^\circ)=\int_Sc_{\topd}(T_S(-\log S'))=0$ である（第3巻 系 7.2(b)）。
+\end{proof}
+
+\begin{cor}\label{D:cor:gen}
+\tP\ 定理~\ref{D:thm:red} の状況で、どの $S\in\Str_{\nd}$ についても、$S^\circ$ がアフィンで、$E_S$ の留数がどれも整数でないなら（$S=X$ と、$S$ が点の場合を含む。点では留数の条件はない）、
+\[
+\Hb_\sigma^k(X;E)=0\ (k\ne n),\qquad\dim\Hb_\sigma^n(X;E)=\chi(X).
+\]
+\end{cor}
+\begin{proof}
+第3巻 定理 6.6 を $S$、$S'$、$E_S$ に使うと、$\Hb^j(S,\DRl{E_S})$ は $j=n-|S|$ だけで $0$ でない。\eqref{D:eq:red} ではすべて次数 $n$ に入り、次元は Euler 標数で決まる。
+\end{proof}
+
+統合論文の系 63 は、$U$ がアフィンで、$E$ の留数 $r_i$ がどれも整数でなければ同じ結論になると述べる。4 次元以上では、それだけでは足りない。途中の層の留数 $r_j^S$ が整数になることがあるからで、例~\ref{E:ex:half} がその例である。
+
+\subsection{統合論文の簡約定理との比較}\label{D:ss:GEN}
+統合論文の定理 59 は、次の仮定のもとで $\Hb_\sigma^k(X;E)\cong\Hb^k(X,\DRl E)\oplus(\C^{\#D_{(n)}}\ (k=n))$ を主張する。$D_{(n)}$ は $n$ 個の成分が交わる点の集合である。
+\begin{quote}
+(GEN$_Q$)：商複体 $\QE$ のコホモロジーの層は、次数 $n$ だけにあり、$D_{(n)}$ の各点に 1 次元ずつ台をもつ。
+\end{quote}
+\begin{prop}\label{D:prop:GEN}
+\tP\ $n\ge4$ で、$D$ に $n$ 個の成分が交わる点があれば、どの $E$ についても (GEN$_Q$) は成り立たない。
+\end{prop}
+\begin{proof}
+$p$ を $n$ 個の成分が交わる点とする。$\bres_p$ は非退化だから、$\bres_{ij}\ne0$ となる $i,j$ がある。$D_i\cap D_j$ の $p$ を通る成分を $S$ とし、$q\in S^\circ$ をとる。$q$ を通る成分は $D_i,D_j$ だけである。$r_i$ か $r_j$ が $1$ なら、第3巻 命題 5.6 により、$\QE$ の次数 $1$ のコホモロジーの層が、$D_i$ か $D_j$ の滑らかな点で $0$ でない。どちらも $1$ でなければ、$q$ での $\QE$ の茎では、余次元 $1$ の部分商は完全で、余次元 $2$ の部分商は $\DRl{E_S}[-2]$ だから、次数 $2<n$ のコホモロジーが 1 次元ある。
+\end{proof}
+論文の証明は、(GEN$_Q$) を認めれば正しい。しかし、トーリック多様体のように $n$ 個の成分が交わる点をもつものには、4 次元以上では 1 つも使えない。論文は、一般の $\sigma$ ではトーリック多様体で (GEN$_Q$) が成り立つと書いているが、これは誤りである。成り立つのは、途中の層の寄与が $\Hb^{\bullet}(S,\DRl{E_S})=0$ のために\emph{大域的に}消えることで、茎で消えることではない（§\ref{E:ss:gen}）。定理~\ref{D:thm:red} は、寄与が消えない場合も含めた正しい形である。論文の結論の式そのものは、次のときに正しい。
+
+\begin{cor}\label{D:cor:paper}
+\tP\ 定理~\ref{D:thm:red} の状況で、$0<|S|<n$ となるすべての $S\in\Str_{\nd}$ について $\Hb^\bullet(S,\DRl{E_S})=0$ なら、$\Hb_\sigma^k(X;E)\cong\Hb^k(X,\DRl E)\oplus(\C^{\#D_{(n)}}\ (k=n))$ である。
+\end{cor}
+
+\begin{ex}[直積]\label{D:ex:prod}
+$X=X_1\times X_2$ を対数シンプレクティックな 2 つのコンパクト曲面の直積、$\sigma=\sigma_1+\sigma_2$、$E=E_1\boxtimes E_2$ とする。2 重留数の行列は $2$ つの因子に分かれ、$\Str_{\nd}$ の元は、$S_1\times S_2$（$S_i$ は $X_i$ か、$X_i$ の 2 重点）である。\eqref{D:eq:red} は、Künneth の公式 $\Hb_\sigma^\bullet(X;E)=\Hb_{\sigma_1}^\bullet(X_1;E_1)\otimes\Hb_{\sigma_2}^\bullet(X_2;E_2)$ に、それぞれの曲面の定理~\ref{B:thm:main} を代入したものになる。$X_1$ の因子が 2 重点を $\mu_1$ 個、$X_2$ の因子が $\mu_2$ 個もつとき、余次元 $2$ の層 $\{p\}\times X_2$ と $X_1\times\{q\}$ が寄与し、論文の式には現れない項を与える。
+\end{ex}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 層 $S$ の部分商の微分は $[\sigma_S,\cdot]+\nu_S\wedge$、$\nu_S=-\sigma\sh(\theta-\sum_{i\in I(S)}\dlog z_i)$ の像。
+\item $\bres_S$ が退化：$\sum c_i(r_i-1)\ne0$ となる核の元があれば完全。非退化：$\DRl{E_S}[-|S|]$、留数は \eqref{D:eq:rS}。
+\item $\Theta_i$ は $S$ の部分に $\lambda_i^S=\bigl(\bres_S^{-1}(r_S-1)\bigr)_i$ 倍で働く。$\zc$ のもとで固有値が分かれ、直和になる。
+\item $n\ge4$ で $n$ 個の成分が交わる点があれば、統合論文の (GEN$_Q$) は成り立たない。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★標準}{D_two}
+$n=2$ とする。(a) 2 重点で $\sigma=cE_1\wedge E_2$ のとき、$\bres_S$、$\bres_S^{-1}$、$\lambda^S$ を求め、§\ref{B:ss:split} で得た $\Theta_{\dlog z_1}$ の固有値と比べよ。(b) $D$ の成分 $S=D_1$ について、$\nu_S$ を標準形の座標で求め、$\mathcal G_S$ が完全になる条件を直接確かめよ。(c) $\zc$ がすべての $i$ で $r_i\ne1$ であることと同値なことを確かめよ。
+\end{probl}
+\begin{probl}{標準}{D_N}
+$S\in\Str_{\nd}$ とし、$D_j$（$j\notin I(S)$）が $S$ と交わるとする。$S\cap D_j$ の成分を $T$ とする（$I(T)=I(S)\cup\{j\}$）。(a) $\bres_T$ の核が 1 次元で、$c=(-\bres_{j\,\cdot}\,\bres_S^{-1},\,1)$（$I(S)$ の成分と $j$ の成分）で張られることを示せ。(b) $r_T-1$ が $\bres_T$ の像に入ることと、$r_j^S=1$ が同値であることを示せ。(c) $\zc$ のもとでは、$E_S$ も $S$ の上で $r_j^S\ne1$ をみたすことを結論せよ。
+\end{probl}
+\begin{probl}{標準}{D_prod}
+$X=\CP^2\times\CP^2$、$D=(D_1\times\CP^2)\cup(\CP^2\times D_2)$ とし、$D_1$ を滑らかな 3 次曲線、$D_2$ を 3 本の直線の和、$\sigma=\sigma_1+\sigma_2$、$E=\cO$ とする。(a) $\Str_{\nd}$ と $\chi(S^\circ)$ をすべて求め、命題~\ref{D:prop:chi} を確かめよ。(b) \eqref{D:eq:red} から $\dim\Hb_\sigma^k(X)$ を求め、Künneth の公式と比べよ。(c) 統合論文の予想 94 (I2) は、$\chi(U)+\#D_{(4)}=\chi(X)$ を含む。この例で両辺を計算せよ。
+\end{probl}
+\begin{probl}{発展}{D_four}
+$n=4$ で、$D$ の 4 つの成分が 1 点 $p$ で交わるとする。$\bres_p=(\bres_{ij})$ の Pfaffian は $\bres_{12}\bres_{34}-\bres_{13}\bres_{24}+\bres_{14}\bres_{23}$ である。(a) $p$ を含む余次元 $2$ の層のうち、$\bres_S$ が非退化なものは少なくとも 2 つあることを示せ。(b) $r_i=0$（$i=1,\dots,4$）のとき、$p$ を含む余次元 $3$ の層での $\zc$ の条件を $\bres_{ij}$ で書け。(c) 余次元 $2$ の層がすべて非退化で、$\zc$ をみたすとき、$p$ での $\cTE$ の茎のコホモロジーのうち、余次元 $2$ の層から来る部分が $0$ でないための条件を、$r_j^S$ で述べよ。
+\end{probl}

@@ -1,0 +1,134 @@
+%==================================================
+% 一般化幾何 第4巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：一般化幾何}\\[6mm]
+{\Large\sffamily 第 4 巻}\\[8mm]
+{\Huge\sffamily\bfseries 統合論文への案内}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 26 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で、証明されていない主張は\tK で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は一般化幾何3 と、そこまでの巻（指数の部分は指数定理7 も使う）。対数シンプレクティックな正則 Poisson 構造をもつ複素多様体で、直線束を係数とする Poisson コホモロジーを計算する。因子に 2 重点や尖点がある曲面、任意の偶数次元、トーリック多様体を扱い、後半では Kodaira 型の埋め込みと指数定理との関係を調べる。本サイトの研究ノート「統合論文」（査読なし）の主張を点検し直し、証明できたこと、直す必要のあること、予想のまま残ることを分けて書く。全 6 巻のシリーズの第 4 巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{曲面（§\ref{B:sec2}・§\ref{C:sec3}）：}因子の特異点が、次数 $2$ のコホモロジーに Milnor 数の分だけ寄与することを証明し、$\CP^2$ や $\CP^1\times\CP^1$ で次元を求められる。
+\item \textbf{高い次元（§\ref{D:sec4}）：}コホモロジーが、2 重留数の行列が非退化な層についての直和になることを説明できる。
+\item \textbf{トーリック多様体（§\ref{E:sec5}）：}格子点の数え上げでコホモロジーを計算し、$\sigma$ の選び方で答えが変わる例を作れる。
+\item \textbf{Kodaira 型の問題（§\ref{F:sec6}）：}一般化正則切断で埋め込めない理由と、Poisson 構造と両立する埋め込みの問題を説明できる。
+\item \textbf{指数（§\ref{G:sec7}）：}留数と重みの関係、統合論文の指数予想のどこが分かっていて、どこが予想かを説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}一般化幾何3「一般化正則束と Poisson 加群」（以下「第3巻」。とくに §4〜§7）と、第1巻 §7（対数シンプレクティック構造）、基礎3（超コホモロジー）。§\ref{F:sec6} では三種の神器2 の Kodaira の埋め込み定理を、§\ref{G:sec7} では指数定理7 の b 計算を使う。どちらも主張だけ知っていれば読める。§\ref{E:sec5} では、トーリック多様体の扇と因子の基本的な事実を [CLS] から引く。前の巻の番号は「第3巻 定理 4.7」のように引き、一覧は巻末にある。
+
+\textbf{統合論文を読んでいなくてもよい。}この巻は、それだけで読めるように書いてある。論文の番号は、論文と照らし合わせたい人のために付けた。
+
+\textbf{最短で読むなら。}§\ref{A:ss:method}、§\ref{B:ss:Q}・§\ref{B:ss:split}・§\ref{B:ss:closed}、§\ref{D:ss:bires}〜§\ref{D:ss:red}、§\ref{E:ss:weight}・§\ref{E:ss:ex}、§\ref{G:ss:conj}、表~\ref{G:tab:paper}。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{初読で飛ばしてよい：}命題~\ref{C:prop:compare} の証明、定理~\ref{E:thm:gen} の証明、§\ref{G:ss:fred}、命題~\ref{G:prop:mixed}。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_node}・\ref{pr:B_P2}（§\ref{B:sec2}）、問~\ref{pr:C_cusp}（§\ref{C:sec3}）、問~\ref{pr:D_two}（§\ref{D:sec4}）、問~\ref{pr:E_P1P1}・\ref{pr:E_half}（§\ref{E:sec5}）、問~\ref{pr:F_prod}（§\ref{F:sec6}）、問~\ref{pr:G_torus}（§\ref{G:sec7}）である。
+
+\textbf{4 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの論文の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\item \tK は、証明されていない主張。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+主な定理はすべて本文で証明する。統合論文の主張を根拠に使うことはしない。\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+2 重点のある曲面の主定理 & 証明 & §\ref{B:ss:split} \\
+閉じた公式と周期性 & 証明（$U$ の $H^1$ と $H_1$ についての標準的な事実は引用） & §\ref{B:ss:closed} \\
+被約な反標準因子の特異点の分類 & 証明（添加公式と $\delta=1$ の特異点の分類は引用） & §\ref{C:ss:sing} \\
+特異点での局所公式、大域的な分裂 & 証明 & §\ref{C:ss:local}・§\ref{C:ss:global} \\
+対数複体と $U$ のコホモロジーの比較（特異点のある $D$） & 証明（有理型の接続の比較定理は引用） & §\ref{C:ss:global} \\
+高い次元の簡約定理、留数の公式 & 証明（滑らかな関数の環の平坦性は引用） & §\ref{D:sec4} \\
+トーリック多様体の公式 & 証明（層コホモロジーの公式は引用） & §\ref{E:sec5} \\
+一般化正則切断と葉の空間 & 証明（Kodaira の埋め込み定理は三種の神器2） & §\ref{F:ss:no}・§\ref{F:ss:leaf} \\
+トーリックの Poisson 埋め込み、$\CP^2$ の例 & 証明（例の Jacobi 恒等式は計算機） & §\ref{F:ss:PK} \\
+重みつきの複体、滑らかな $D$ での Fredholm 性 & 証明 & §\ref{G:ss:weight}・§\ref{G:ss:fred} \\
+混ざった留数での消滅 & 証明（Artin の消滅定理は引用） & §\ref{G:ss:mixed} \\
+\midrule
+$r_i=1$ の一般の公式、Poisson--Kodaira の予想、角のある場合の指数予想 & 予想として述べる & §\ref{B:ss:one}、\ref{F:ss:PK}、\ref{G:ss:conj} \\
+被約でない $D$、型が一定の場合の定理 67 & 扱わない & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：出発点、分裂を示す方法、統合論文の点検の結果 \\
+§\ref{B:sec2} & 2 重点のある曲面：商複体、作用素 $\Theta_\alpha$、混ざった留数、閉じた公式、周期性 \\
+§\ref{C:sec3} & 特異点のある曲面の因子：4 種類の特異点、局所公式、例外の留数、$\CP^2$ \\
+§\ref{D:sec4} & 高い次元の簡約定理：層と 2 重留数、商複体の分解、簡約定理、論文との比較 \\
+§\ref{E:sec5} & トーリック多様体：重みの公式、錐ごとの公式、一般の $\sigma$、途中の層が寄与する例 \\
+§\ref{F:sec6} & Kodaira 型の問題：不可能性、葉の空間、Poisson 埋め込み \\
+§\ref{G:sec7} & 指数予想：重みつきの複体、Fredholm 性、直した予想、統合論文の主張の一覧 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+第1〜3巻の規約を継承する。よく使うものと、この巻で加わるものを表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+$\sigma\sh$、$X_f$ & $\sigma\sh\xi=\sigma(\xi,\cdot)$、$X_f=\sigma\sh\dd f$、$[\sigma,f]=-X_f$ & $\sigma=h\,\pa_z\wedge\pa_w$ なら $\sigma\sh\dd z=h\pa_w$ \\
+Poisson 加群 & $\nabla_ae=a(V)e$、$\dd_E(P\otimes e)=([\sigma,P]+V\wedge P)\otimes e$ & 第3巻 §2.3 \\
+対数接続と留数 & $\nlog e=\theta e$、$r_i=\Res_{D_i}\theta$、$V=-\sigma\sh\theta$ & 平坦な切断は $z^{-r}e'$。$K_X$ の留数は $1$ \\
+留数の記号 & 成分には $r_i$、2 重点や座標の枝には $\rho_i$、§\ref{C:sec3} の特異点の枝には $s_i$ & 同じ成分の枝では等しい \\
+複体 & $\cTE=\Lambda^\bullet T\otimes E$、$\cTDE=\Lambda^\bullet\TD\otimes E$、$\QE=\cTE/\cTDE$ & $\cTDE\cong\DRl E$（正規交差のとき） \\
+次数のずらし & $\mathcal K[-k]^b=\mathcal K^{b-k}$ & $\C[-2]$ は次数 $2$ の $\C$ \\
+$\om$、$\omf$、$\bres_{ij}$ & $\omf=(\sigma\sh)^{-1}$、$\om(v,w)=\omf(v)(w)$、$\bres_{ij}=\om(E_i,E_j)$ & $\sigma=cE_1\wedge E_2$ なら $\bres_{12}=-c^{-1}$ \\
+トーリック & $u_i$、$a_i$、$\rho$、$r_i=\langle\rho,u_i\rangle-a_i$ & §\ref{E:sec5} の $\rho$ は接続形式で、枝の留数 $\rho_i$ とは別 \\
+次元の書き方 & $(1,2,4)$ は、$k=0,1,2$ の次元。書いていない次数は $0$ & 母関数では $1+2t+4t^2$ \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約。}\label{A:tab:conv}
+\end{table}
+\clearpage

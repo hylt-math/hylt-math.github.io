@@ -1,0 +1,188 @@
+%==================================================
+% 一般化幾何 第4巻　§2
+%==================================================
+\Needspace*{16\baselineskip}
+\section{2 重点のある曲面}\label{B:sec2}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $D$ に 2 重点があると、商複体に、2 重点 1 つにつき 1 次元のコホモロジーが次数 $2$ で残る。
+\item どの留数も $1$ でなければ、この部分は対数 de Rham 複体の部分と直和に分かれる。証明には、2 重点のまわりで働く 1 つの作用素を使う。
+\item 留数がすべて等しく、$X$ が単連結で $U$ がアフィンなら、すべての次数の次元が、位相不変量と留数だけで書ける。
+\end{enumerate}
+\end{goalbox}
+この節で使う前の巻の結果は、第1巻の命題 7.8、第3巻の命題 4.1、定理 4.7、命題 5.5、命題 5.6、定理 6.3、定理 6.6、系 7.2 である。$X$ は複素曲面、$D$ は正規交差因子で、2 重点は有限個（$\mu$ 個）とする。成分が自分自身と交わっていてもよい。$\sigma$ は $D$ に沿って対数シンプレクティックな正則 Poisson 構造、$E$ は Poisson 加群である直線束、$r_i$ は成分 $D_i$ に沿った留数、$U:=X\setminus D$ とする。
+\[
+\cTE^\bullet:=\Lambda^\bullet T\otimes E,\qquad\cTDE^\bullet:=\Lambda^\bullet\TD\otimes E,\qquad\QE^\bullet:=\cTE^\bullet/\cTDE^\bullet
+\]
+と書く。微分はどれも $\dd_E=[\sigma,\cdot]+V\wedge$ から決まるもので、$\cTDE^\bullet\cong\DRl E$ である（第3巻 命題 5.5）。
+
+\subsection{商複体}\label{B:ss:Q}
+\begin{prop}\label{B:prop:Q}
+\tP\ どの $r_i$ も $1$ でないとする。$\QE^\bullet$ の茎は、$D$ の滑らかな点では完全である。2 重点 $p$ では、コホモロジーは次数 $2$ だけにあり、1 次元である。$p$ を中心とする標準形の座標と枠 $e'$ について、$\pa_{z_1}\wedge\pa_{z_2}\otimes e'$ の類がその基底になる。
+\end{prop}
+\begin{proof}
+滑らかな点では第3巻 命題 5.6 である。2 重点では、第1巻 命題 7.8 により $\sigma=h\,\pa_{z_1}\wedge\pa_{z_2}$、$h=cz_1z_2$（$c\in\C^\times$）とし、第3巻 命題 4.1(b) の枠 $e'$ をとる。$\theta=\rho_1\dlog z_1+\rho_2\dlog z_2$ である。$\sigma\sh(\dlog z_1)=cz_2\pa_{z_2}$、$\sigma\sh(\dlog z_2)=-cz_1\pa_{z_1}$ なので
+\[
+V=-\sigma\sh\theta=c\rho_2z_1\pa_{z_1}-c\rho_1z_2\pa_{z_2}.
+\]
+$\QE^1$ の元は $P=a(z_2)\pa_{z_1}+b(z_1)\pa_{z_2}$、$\QE^2$ の元は $\bigl(\cO/(z_1z_2)\bigr)\pa_{z_1}\wedge\pa_{z_2}$ で表され、第1巻 定理 7.11 の証明の計算に $V\wedge P$ を加えると
+\begin{equation}\label{B:eq:dQ}
+\dd_{\mathcal Q}P=-c\bigl((1-\rho_1)z_2\,a(z_2)+(1-\rho_2)z_1\,b(z_1)\bigr)\,\pa_{z_1}\wedge\pa_{z_2}
+\end{equation}
+となる。$\rho_1,\rho_2\ne1$ なら単射で、像は、原点で $0$ になる元の全体である。
+\end{proof}
+したがって $\Hb^k(X,\QE^\bullet)$ は $k=2$ のとき $\C^\mu$、ほかでは $0$ で、第1巻 定理 7.11 の証明と同じ写像錐の議論から、完全列
+\begin{equation}\label{B:eq:les}
+0\to\Hb^2(X,\cTDE)\to\Hb_\sigma^2(X;E)\to\C^\mu\xrightarrow{\ \delta\ }\Hb^3(X,\cTDE)\to\Hb_\sigma^3(X;E)\to0
+\end{equation}
+と、$k\ne2,3$ での同型 $\Hb^k(X,\cTDE)\cong\Hb^k_\sigma(X;E)$ が得られる。係数が自明なときは、$U$ への制限が単射であることから $\delta=0$ が出た。留数が正の整数のときは、$\Hb^k(X,\DRl E)$ は $U$ のコホモロジーに単射に入らないので、この議論は使えない。統合論文の補題 32 は、局所コホモロジーを重みごとに調べる計算を略して、計算機による確認を根拠にしている。次の小節で、別の方法で証明する。
+
+\subsection{対数形式の定める作用素と分裂}\label{B:ss:split}
+対数 1 形式 $\alpha$ による縮約 $\iota_\alpha$ は $\Lambda^\bullet\TD$ に働くが、$\iota_{\dlog z_1}\pa_{z_1}=z_1^{-1}$ なので $\Lambda^\bullet T$ には働かない。ところが、微分との反交換子は $\Lambda^\bullet T$ にも働く。これがこの巻で何度も使う仕掛けである。
+
+\begin{lem}\label{B:lem:Theta}
+\tP\ $X$ を任意の次元の複素多様体、$\sigma\in H^0(X,\Lambda^2\TD)$ を正則 Poisson 構造、$\alpha$ を開集合 $W$ の上の閉じた対数 1 形式とし、$w:=\sigma\sh\alpha\in\TD$ とおく。$\Lambda^\bullet\TD|_W$ の上で
+\begin{equation}\label{B:eq:Cartan}
+[\sigma,\iota_\alpha P]+\iota_\alpha[\sigma,P]=\Lie_wP
+\end{equation}
+である。$\sigma$ が $D$ に沿って対数シンプレクティックで、$E$ が Poisson 加群である直線束なら、$\cTDE|_W$ の上の作用素 $\Theta_\alpha:=\dd_E\iota_\alpha+\iota_\alpha\dd_E$ は
+\begin{equation}\label{B:eq:Theta}
+\Theta_\alpha(P\otimes e)=\bigl(\Lie_wP+\theta(w)P\bigr)\otimes e
+\end{equation}
+と書ける。右辺の式は $\cTE|_W$ の上でも意味をもち、$\dd_E$ と可換で、$\cTDE$ を保つ。
+\end{lem}
+\begin{proof}
+$U$ の上で示せば、連続性からすべての点で成り立つ。$U$ では局所的に $\alpha=\dd g$ で、$\iota_{\dd g}P$ は、次数だけで決まる符号を除いて $[P,g]$ に等しい（第1巻 定理 4.4）。階つきの Jacobi 恒等式から、\eqref{B:eq:Cartan} の左辺は、あるベクトル場 $Y=\pm[\sigma,g]$ による $[Y,P]=\Lie_YP$ である。関数 $f$ の上では $\iota_\alpha[\sigma,f]=-\alpha(\sigma\sh\dd f)=-\sigma(\dd f,\alpha)=\sigma(\alpha,\dd f)=w(f)$ なので、$Y=w$ である。残りは $\iota_\alpha(V\wedge P)+V\wedge\iota_\alpha P=\alpha(V)P$ と、$\alpha(V)=-\sigma(\theta,\alpha)=\sigma(\alpha,\theta)=\theta(w)$ から出る。枠を $ge$ に替えると、$\theta(w)$ の変化 $w(\log g)$ と、$\Lie_w(g^{-1}P)$ から出る $-w(\log g)$ が打ち消し合い、式は枠によらない。$w\in\TD$ なので $\Lie_w$ は $\Lambda^\bullet\TD$ を保つ。$\Theta_\alpha$ は $\cTDE$ の上で $\dd_E$ と可換なので、$U$ の上で、したがって $\cTE$ の上でも可換である。
+\end{proof}
+
+コホモロジーは滑らかな形式を使って計算する。正則ベクトル束からなる層の複体 $\mathcal K^\bullet$ について、$\sA^k(\mathcal K):=\bigoplus_{a+b=k}\cA^{0,a}(\mathcal K^b)$、$\dd_{\sA}:=\dbar+(-1)^a\dd_{\mathcal K}$ とおく。$\Hb^k(X,\mathcal K^\bullet)$ は $\sA^\bullet(\mathcal K)$ の大域切断の複体のコホモロジーである（第3巻 §3.2）。$\sA(\QE):=\sA(\cTE)/\sA(\cTDE)$ とおくと、$\cTDE\to\sA(\cTDE)$ と $\cTE\to\sA(\cTE)$ が擬同型なので、$\QE\to\sA(\QE)$ も擬同型である。$\Theta_\alpha$ は正則な作用素なので、$\dbar$ とも可換である。
+
+\begin{lem}\label{B:lem:cpt}
+\tP\ $W$ を多様体、$p\in W$ とし、$\mathcal K^\bullet$ を、下に有界な細層の複体で、$W\setminus\{p\}$ の上で完全なものとする。このとき、台がコンパクトな切断の複体と、すべての切断の複体は、同じコホモロジーをもつ。
+\end{lem}
+\begin{proof}
+商 $\Gam(W,\mathcal K^\bullet)/\Gam_{\mathrm c}(W,\mathcal K^\bullet)$ が完全であることを示せばよい。$y\in\Gam(W,\mathcal K^k)$ で $\dd y$ の台がコンパクトなものをとる。$p$ と $\operatorname{supp}\dd y$ を含むコンパクト集合 $C$ をとると、$W\setminus C$ の上で $y$ は閉じている。下に有界な細層の完全列は、開集合 $W\setminus C$ の上の切断でも完全なので（基礎3 定理 4.7、4.10）、$y=\dd u$ と書ける。$C$ の近くで $0$、あるコンパクト集合の外で $1$ となる関数 $\chi$ をとると、$y-\dd(\chi u)$ の台はコンパクトである。
+\end{proof}
+
+\begin{thm}[曲面の主定理]\label{B:thm:main}
+\tP\ $X$ を複素曲面、$D$ を、2 重点を $\mu$ 個（有限個）もつ正規交差因子、$\sigma$ を $D$ に沿って対数シンプレクティックな正則 Poisson 構造とし、$E$ を Poisson 加群である直線束とする。どの留数 $r_i$ も $1$ でないなら、
+\[
+\Hb_\sigma^k(X;E)\cong\Hb^k(X,\DRl E)\oplus\begin{cases}\C^\mu&(k=2)\\0&(k\ne2)\end{cases}
+\]
+である。
+\end{thm}
+\begin{proof}
+\eqref{B:eq:les} の $\delta$ が $0$ であることを示せばよい。$p$ を 2 重点、$W$ を $p$ の小さな近傍とし、命題~\ref{B:prop:Q} の座標と枠をとる。補題~\ref{B:lem:cpt} により、$p$ に対応する $\Hb^2(X,\QE)$ の類は、$W$ の中にコンパクトな台をもつ $x\in\Gam_{\mathrm c}(W,\sA^2(\QE))$ で表せる。
+
+$\alpha:=\dlog z_1$ とする。$w=cz_2\pa_{z_2}$、$\theta(w)=c\rho_2$ なので、\eqref{B:eq:Theta} により
+\[
+\Theta_\alpha\bigl(\pa_{z_1}\wedge\pa_{z_2}\otimes e'\bigr)=c(\rho_2-1)\,\pa_{z_1}\wedge\pa_{z_2}\otimes e'
+\]
+である。$\QE$ の $W$ の上のコホモロジーは、この元の類で張られるから、$\Theta_\alpha$ は $\lambda:=c(\rho_2-1)\ne0$ 倍として働く。補題~\ref{B:lem:cpt} の同型は $\Theta_\alpha$ と両立するので、ある $v\in\Gam_{\mathrm c}(W,\sA^1(\QE))$ で $\Theta_\alpha x=\lambda x+\dd_{\sA}v$ となる。$x$ を $\tilde x\in\Gam_{\mathrm c}(W,\sA^2(\cTE))$ に持ち上げ、$b:=\dd_{\sA}\tilde x\in\Gam_{\mathrm c}(W,\sA^3(\cTDE))$ とおくと、$\delta[x]=[b]$ である。$\Theta_\alpha\tilde x$ は $\Theta_\alpha x$ の持ち上げだから
+\[
+\lambda\,\delta[x]=\delta[\Theta_\alpha x]=[\dd_{\sA}\Theta_\alpha\tilde x]=[\Theta_\alpha b].
+\]
+$b$ は $\sA(\cTDE)$ の閉じた元で、その上では $\iota_\alpha$ が定義され、$\Theta_\alpha b=\pm\dd_{\sA}(\iota_\alpha b)$（符号は $\dbar$ の次数による）である。$\iota_\alpha b$ の台も $W$ の中でコンパクトだから、$[\Theta_\alpha b]=0$、よって $\delta[x]=0$ である。
+\end{proof}
+$E=\cO$ の場合が第1巻 定理 7.11 である。証明のかなめは、$\Theta_\alpha$ が部分複体の上では $0$ とホモトープで、商の上では $0$ でない定数倍になることである。$r_1=r_2=1$ なら、$\dlog z_1$ と $\dlog z_2$ のどちらを使っても固有値は $0$ で、この方法は使えない。
+
+\subsection{留数に正の整数と 0 以下の整数が混ざるとき}\label{B:ss:mixed}
+$\Hb^k(X,\DRl E)$ を $U$ の言葉で書く。第3巻 定理 4.7 は、留数がどれも正の整数でない場合と、どれも $0$ 以下の整数でない場合を扱った。一般には、成分ごとに 2 つの延ばし方を使い分ける。
+\[
+D_*:=\bigcup_{r_i\in\Z_{\le0}}D_i,\qquad D_!:=\bigcup_{r_i\notin\Z_{\le0}}D_i
+\]
+とおく。開集合 $W\subset X$ に、$W\cap U$ の上の $E$ に値をもつ滑らかな形式で、台の $W$ での閉包が $D_!$ と交わらないものの全体を対応させる層を $\mathcal M_E^\bullet$ とする。微分は $\nabla$ である。
+
+\begin{prop}\label{B:prop:mixed}
+\tP\ $X$ を任意の次元の複素多様体、$D$ を正規交差因子とし、$E$ を平坦な対数接続をもつ直線束とする。$\DRl E$ と $\mathcal M_E^\bullet$ の超コホモロジーは同型である。とくに $X$ がコンパクトなら、$\Hb^k(X,\DRl E)$ は、$U$ の上の $E$ に値をもつ形式で、$D_!$ の近くで $0$ になるものの複体のコホモロジーである。
+\end{prop}
+\begin{proof}
+$\DRl E$ の切断で、台が $D_!$ と交わらないものからなる部分複体を $\mathcal N^\bullet$ とする。包含 $\mathcal N\to\DRl E$ と $\mathcal N\to\mathcal M_E$ がどちらも擬同型であることを茎で示す。$D_!$ の点では、$\mathcal N$ と $\mathcal M_E$ の茎は $0$ である。その点を通る枝の中に留数が $0$ 以下の整数でないものがあるので、$\DRl E$ の茎のコホモロジーも $0$ である（第3巻 定理 4.7(a)）。$D_!$ の外の点では $\mathcal N=\DRl E$ で、その点を通る枝の留数はすべて $0$ 以下の整数だから、第3巻 定理 4.7(b) の証明により、$\DRl E\to\mathcal M_E$ は茎のコホモロジーの同型を与える。$\mathcal M_E$ は、$X$ の滑らかな関数を掛けられるので細層である。
+\end{proof}
+$D_!=\emptyset$ なら $H^k(U;\Ld_U)$、$D_*=\emptyset$ で $X$ がコンパクトなら $\Hc^k(U;\Ld_U)$ になる。統合論文は、この層の複体を $\mathcal F=j_{2!}Rj_{1*}L_U$ と書いている。
+
+\begin{cor}\label{B:cor:chi}
+\tP\ $X$ がコンパクトなら $\chi(U)+\mu=\chi(X)$ で、定理~\ref{B:thm:main} の状況では、どの $E$ についても $\sum_k(-1)^k\dim\Hb_\sigma^k(X;E)=\chi(X)$ である。
+\end{cor}
+\begin{proof}
+後半は第3巻 系 7.2(a) である。$E=\cO$ では、定理~\ref{B:thm:main} と第3巻 定理 4.7(b) から、交代和は $\chi(U)+\mu$ に等しい。
+\end{proof}
+
+\subsection{閉じた公式と周期性}\label{B:ss:closed}
+\begin{thm}\label{B:thm:closed}
+\tP\ $X$ を単連結なコンパクト複素曲面、$U$ をアフィン代数多様体とし、どの成分の留数も同じ値 $r\ne1$ とする。$D$ の既約成分の数を $c$、$[D_1],\dots,[D_c]$ が $H^2(X;\C)$ の中で張る空間の次元を $\varrho$ とし、
+\[
+b_1:=c-\varrho,\qquad b_2:=\chi(X)-\mu-1+b_1
+\]
+とおく。$P(t):=\sum_k\dim\Hb_\sigma^k(X;E)\,t^k$ は
+\[
+P(t)=\begin{cases}1+b_1t+(b_2+\mu)t^2&(r=0,-1,-2,\dots)\\ \chi(X)\,t^2&(r\notin\Z)\\ (b_2+\mu)t^2+b_1t^3+t^4&(r=2,3,\dots)\end{cases}
+\]
+である。
+\end{thm}
+\begin{proof}
+$r$ が整数なら、$D$ のまわりのモノドロミーは自明で、$X$ が単連結だから $H_1(U;\Z)$ は $D$ のまわりのループで生成される\tC。よって $\Ld_U$ は自明である。$U$ は連結で $\dim H^0(U;\C)=1$、完全列 $0\to H^1(X;\C)\to H^1(U;\C)\to\C^c\to H^2(X;\C)$（最後の写像は $e_i\mapsto[D_i]$\tC）から $\dim H^1(U;\C)=b_1$ である。$U$ はアフィンなので $k>2$ では $H^k(U;\C)=0$\tC、系~\ref{B:cor:chi} から $\dim H^2(U;\C)=\chi(X)-\mu-1+b_1=b_2$ となる。$r\le0$ なら、定理~\ref{B:thm:main} と第3巻 定理 4.7(b) から第 1 式を得る。$r\ge2$ なら $\Hc^k(U;\C)\cong H^{4-k}(U;\C)^*$（第3巻 系 6.5）から第 3 式を得る。$r\notin\Z$ なら、第3巻 定理 6.6 により $H^k(U;\Ld_U)=0$（$k\ne2$）で、$k=2$ の次元は $\chi(U)$ である。これに $\mu$ を加えて $\chi(X)$ になる。
+\end{proof}
+統合論文の定理 34 である。論文は、$r\notin\Z$ のときの消滅 $H^0(U;L_U)=H^1(U;L_U)=0$ を仮定 (H4) に加え、8 つの例で確かめている。これは第3巻 定理 6.6 からいつでも成り立つので、仮定しなくてよい。論文の (H1) は $H^1(X;\C)=0$ だが、$\Ld_U$ が自明であることを言うには、$H_1(X;\Z)$ の有限部分も $0$ でなければならない。上では単連結と仮定した。双対性（第3巻 定理 6.3）は $r$ を $2-r$ に写し、第 1 式と第 3 式が入れ替わる。
+
+\begin{ex}\label{B:ex:table}
+$X=\CP^2$ と $X=\CP^1\times\CP^1$ で、$D$ が 2 重点だけをもつ反標準因子の場合の値を表~\ref{B:tab:ex} にまとめる。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}llccccl@{}}
+\toprule
+$X$ & $D$ & $\mu$ & $b_1$ & $b_2$ & $r=0,-1,\dots$ & $r\notin\Z$ \\
+\midrule
+$\CP^2$ & 滑らかな 3 次曲線 & 0 & 0 & 2 & $1,0,2$ & $0,0,3$ \\
+ & 2 重点が 1 つの既約な 3 次曲線 & 1 & 0 & 1 & $1,0,2$ & $0,0,3$ \\
+ & 2 次曲線と、横断的に交わる直線 & 2 & 1 & 1 & $1,1,3$ & $0,0,3$ \\
+ & 3 本の直線 $z_0z_1z_2=0$ & 3 & 2 & 1 & $1,2,4$ & $0,0,3$ \\
+\midrule
+$\CP^1\times\CP^1$ & 滑らかな $(2,2)$ 曲線 & 0 & 0 & 3 & $1,0,3$ & $0,0,4$ \\
+ & 横断的に交わる 2 本の $(1,1)$ 曲線 & 2 & 1 & 2 & $1,1,4$ & $0,0,4$ \\
+ & $(1,1)$、$(1,0)$、$(0,1)$ 曲線 & 3 & 1 & 1 & $1,1,4$ & $0,0,4$ \\
+ & 4 本の直線（$(1,0)$ と $(0,1)$ が 2 本ずつ） & 4 & 2 & 1 & $1,2,5$ & $0,0,4$ \\
+\bottomrule
+\end{tabular}
+\caption{成分の留数がすべて $r$ のときの $\dim\Hb_\sigma^k(X;E)$（$k=0,1,2$。$k=3,4$ は $0$）。$r=2,3,\dots$ では、$r\le0$ の値を逆の順に $k=2,3,4$ に置いたものになる。}\label{B:tab:ex}
+\end{table}
+$\CP^2$ の $\cO(m)$ では $r=-\frac m3$、$\CP^1\times\CP^1$ の $\cO(m,m)$ では $r=-\frac m2$ である。$\CP^2$ の場合の $m=-2,\dots,6$ について、大域切断の複体の階数を計算機で求め、一致することを確かめた。
+\end{ex}
+
+$m$ を動かすと、$r\le0$ の範囲では、値は $r$ が整数かどうかだけで決まる。成分ごとに留数が違ってもよい形で述べておく。
+
+\begin{thm}[周期性]\label{B:thm:period}
+\tP\ $X$ を単連結なコンパクト複素曲面とし、$E_0$ を、留数が $-a_i$（$a_i$ は正の有理数）の Poisson 加群である直線束とする。$N$ を $a_i$ の分母の最小公倍数とする。$m\ge1$ なら
+\[
+\Hb_\sigma^k(X;E_0^m)\cong H^k(U;\Ld_U^{(m)})\oplus(\C^\mu\ (k=2)),
+\]
+で、次元は $m$ を $N$ で割った余りだけで決まる。$U$ がアフィンなら、$k\ge3$ で $0$ である。
+\end{thm}
+\begin{proof}
+$E_0^m$ の留数 $-ma_i$ は負なので、定理~\ref{B:thm:main} と第3巻 定理 4.7(b) から同型が出る。$\Ld_U^{(m)}$ は階数 1 の局所系で、$H_1(U;\Z)$ の上の指標で決まる。$X$ は単連結だから、$H_1(U;\Z)$ は $D_i$ のまわりのループで生成され、その値は $e^{2\pi ima_i}$ で、$m$ を $N$ で割った余りだけで決まる。
+\end{proof}
+統合論文の定理 39 である。正則切断の空間 $H^0(X,E_0^m)$ の次元は $m^2$ の程度で大きくなるのに、Poisson 加群のコホモロジーは周期的に同じ値を繰り返す。一般化正則束の世界で、直線束のべきを大きくすることが、複素幾何とは違う働きをすることの、もっとも簡単な現れである。
+
+\subsection{留数が 1 の成分があるとき}\label{B:ss:one}
+$r_i=1$ となる成分があると、\eqref{B:eq:dQ} の係数の一方が $0$ になり、$\QE$ の茎は無限次元になる。大域的なコホモロジーは有限次元だから、$D_i$ の上の正則な束のコホモロジーが残る。すべての留数が $1$ の $E=K_X$ では、第3巻 例 5.8 のように $H^a(X,\Lambda^bT\otimes K_X)\cong H^a(X,\Om^{2-b})$ から直接計算できる。一部の成分だけの留数が $1$ のときの公式を、統合論文は観察 46 として、計算機による表への当てはめで述べている。連結写像の扱いが分かっていないので、これは予想のままである\tK。トーリック曲面で、寄与の個数がどう数えられるかは問~\ref{pr:E_res} で見る。
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 2 重点では $\dd_{\mathcal Q}(a\,\pa_{z_1}+b\,\pa_{z_2})=-c\bigl((1-\rho_1)z_2a+(1-\rho_2)z_1b\bigr)\pa_{z_1}\wedge\pa_{z_2}$。余核 $\C$ が残る。
+\item $\Theta_\alpha=\dd_E\iota_\alpha+\iota_\alpha\dd_E=\Lie_w+\theta(w)$ は $\cTE$ にも働く。部分複体では $0$ とホモトープ、商では $c(\rho_2-1)$ 倍。だから分かれる。
+\item $r\in\Z_{\le0}$ の成分へは普通に延ばし、それ以外の成分へは $0$ で延ばす。
+\item 留数が等しい単連結な場合：$P(t)$ は $\chi(X)$、$\mu$、$c$、$\varrho$ と $r$ で決まる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★標準}{B_node}
+$\C^2$ の $\sigma=z_1z_2\,\pa_{z_1}\wedge\pa_{z_2}$ と、$\theta=\rho_1\dlog z_1+\rho_2\dlog z_2$ の定める自明な直線束の構造を考える。(a) $\dd_Ef$ と $\dd_E(p\,\pa_{z_1}+q\,\pa_{z_2})$ を書け。(b) 微分が $z_1$、$z_2$ それぞれの重み（$z_i$ を重み $1$、$\pa_{z_i}$ を重み $-1$ とする）を保つことを使い、重み $(k_1,k_2)$ の部分の複体を $\lambda_i:=k_i+\rho_i$ で書け。(c) $\rho_1,\rho_2\ne1$ のとき、原点での $\cTE$ の茎のコホモロジーの次元が、$\rho_1,\rho_2$ がともに $0$ 以下の整数なら $(1,2,2)$、そうでなければ $(0,0,1)$ であることを示せ。(d) $\rho_1=\rho_2=1$ のとき、重み $(-1,-1)$ の部分の $\pa_{z_1}\wedge\pa_{z_2}$ に $\Theta_{\dlog z_1}$ がどう働くか述べよ。
+\end{probl}
+\begin{probl}{★標準}{B_P2}
+$\CP^2$ の 2 重点を 1 つもつ既約な 3 次曲線と、2 次曲線と直線の和について、$E=\cO(m)$ で成分の留数がすべて等しいとき、すべての $m\in\Z$ について $\dim\Hb_\sigma^k(\CP^2;\cO(m))$ を求めよ（$m=-3$ を含む）。交代和と双対性を確かめよ。
+\end{probl}
+\begin{probl}{標準}{B_mix}
+$X=\CP^2$、$D=\{z_0z_1z_2=0\}$ とし、$E=\cO(m)$ の平坦な対数接続で、留数 $(r_0,r_1,r_2)$ がすべて $1$ でない整数のものを考える（$r_0+r_1+r_2=-m$）。正の留数の個数が $1$ または $2$ のとき、$\Hb^k(X,\DRl E)=0$（すべての $k$）を示し、$\Hb_\sigma^k(X;E)$ の次元を求めよ。\hint{$\Ld_U$ は自明である。命題~\ref{B:prop:mixed} の複体は、$X\setminus D_*$ の上の形式で $D_!$ の近くで $0$ になるもの、すなわち対 $(X\setminus D_*,D_!\setminus D_*)$ のコホモロジーを計算する}
+\end{probl}
