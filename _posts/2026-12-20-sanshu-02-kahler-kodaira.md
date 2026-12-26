@@ -8,8 +8,9 @@ series_label: "三種の神器 2"
 status: textbook
 tags: [教材, 三種の神器, Kähler多様体, Hodge分解, 強Lefschetz, Kodairaの消滅定理, Kodairaの埋め込み定理]
 abstract: "コンパクト Kähler 多様体の Hodge 理論と、正の直線束についての Kodaira の消滅定理・埋め込み定理を完全に証明する。各点の $$\\mathfrak{sl}_2$$ 表現と Weil の公式から、Kähler 恒等式 $$[\\Lambda,\\bar\\partial]=-i\\partial^*$$、$$\\Delta_d=2\\Delta_{\\bar\\partial}$$、Hodge 分解 $$H^k(X,\\mathbb C)=\\bigoplus_{p+q=k}H^{p,q}$$、強 Lefschetz と Hodge–Riemann の双線形関係、Lefschetz の (1,1) 定理を導く。Nakano の恒等式から Kodaira–Akizuki–Nakano の消滅 $$H^q(X,\\Omega^p\\otimes L)=0\\ (p+q>n)$$、Serre 型の消滅、Lefschetz の超平面定理を示し、1 点の爆発の上の消滅を使って Kodaira の埋め込み定理と、複素トーラスが射影的になる Riemann 条件を証明する。問題22問（★必須8問）と全問の解答つき。"
-pdf: /assets/pdf/sanshu-02-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/sanshu-02-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-26
 ---
 
 企画：森　／　執筆：Claude
@@ -40,5 +41,7 @@ $$X$$ をコンパクト Kähler 多様体、$$L$$ を正の正則直線束と�
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-26：v1.1。§7.8 で、統合論文の予想 91 が古典の Kodaira の定理に一致する場合の説明に、「加群の構造も自明なら」という条件を足しました（統合論文 v1.2 に合わせた直し）。数学の内容は変わっていません。定理などの番号とページ数は変わっていません。v1 の PDF は[こちら]({{ '/assets/pdf/sanshu-02-v1-ja.pdf' | relative_url }})。
 
 - 2026-12-20：v1 公開（100ページ、問題22問・★8問）。
