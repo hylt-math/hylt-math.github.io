@@ -116,7 +116,7 @@
 \@ifundefined{Cech}{}{\renewcommand{\Cech}{\hy@caron{C}{-0.6em}ech}}
 \@ifundefined{Severa}{}{\renewcommand{\Severa}{\hy@caron{S}{-0.58em}evera}}
 %------------------------------------------------ 番号なしの小見出し
-\newcommand{\hyokimidashifont}{\normalfont\sffamily\bfseries\boldmath}
+\newcommand{\hyokimidashifont}{\global\hy@last=0 \normalfont\sffamily\bfseries\boldmath}
 \titleformat{\section}{\large\sffamily\bfseries\boldmath}{\thesection}{0.8em}{}
 \titleformat{\subsection}{\normalsize\sffamily\bfseries\boldmath}{\thesubsection}{0.8em}{}
 \titleformat{\paragraph}[runin]{\hyokimidashifont}{}{0pt}{}
@@ -147,16 +147,21 @@
 \setlist[enumerate,1]{label=(\arabic*),ref=(\arabic*)}
 \setlist[enumerate,2]{label=(\alph*),ref=(\alph*)}
 %------------------------------------------------ 目次：節の前の空きを小さく（次のページに数行だけこぼれるのを防ぐ）
-\renewcommand*{\l@section}[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.55em\@plus\p@}%
+\renewcommand*{\l@section}[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.5em\@plus\p@}%
   \setlength\@tempdima{1.7em}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
-  \leavevmode\sffamily\bfseries\boldmath\advance\leftskip\@tempdima\hskip-\leftskip#1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par\endgroup\fi}
+  \leavevmode\sffamily\bfseries\boldmath\advance\leftskip\@tempdima\hskip-\leftskip#1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par\nobreak\endgroup\fi}
 \renewcommand*{\l@subsection}{\@dottedtocline{2}{1.7em}{2.7em}}
-\let\hy@toc\tableofcontents \renewcommand{\tableofcontents}{\begingroup\linespread{1.06}\selectfont\hy@toc\endgroup}
+\let\hy@toc\tableofcontents \renewcommand{\tableofcontents}{\begingroup\linespread{1.02}\selectfont\hy@toc\endgroup}
+% 定理などの見出しの直後が箇条書きのときは、見出しだけで1行にする
+\def\hy@listhead{\if@inlabel\ifnum\@listdepth=\z@\leavevmode\par\nobreak\fi\fi}
+\AddToHook{env/enumerate/before}{\hy@listhead}\AddToHook{env/itemize/before}{\hy@listhead}
 %------------------------------------------------ 図表の見出し：「図 3」＋空き＋説明
 \long\def\@makecaption#1#2{\vskip\abovecaptionskip
   \sbox\@tempboxa{\small{\hyokimidashifont#1}\hskip1em\relax#2}%
   \ifdim\wd\@tempboxa>\hsize {\small{\hyokimidashifont#1}\hskip1em\relax#2\par}\else
   \global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}\fi\vskip\belowcaptionskip}
+%------------------------------------------------ 数式の中の \mathbf は、数式と同じ書体の太字（本文の太字ゴシックが混ざるのを防ぐ）
+\AtBeginDocument{\DeclareMathAlphabet{\mathbf}{OT1}{cmr}{bx}{n}}
 %------------------------------------------------ 可換図式の矢印：tikz-cd の標準（文中の → と同じ大きさ）
 % tikzcd では >= や arrow style、線の太さを上書きしない。tikzpicture で複体や可換図式を描くときは [kakan] を使う
 \@ifpackageloaded{tikz-cd}{\tikzset{kakan/.style={-tikzcd to,line width=0.4pt}}}{}

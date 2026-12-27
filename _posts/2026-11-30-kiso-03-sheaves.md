@@ -8,15 +8,15 @@ series_label: "基礎 3"
 status: textbook
 tags: [教材, 複素幾何, 層]
 abstract: "層、Čech コホモロジー、長完全列と非輪状分解、de Rham と Dolbeault の定理、直線束と第1 Chern 類（$$\\mathrm{Pic}=H^1(\\mathcal O^*)$$、指数完全列）、層の複体の超コホモロジーの入門までを、問題28問（★必須10問）と全問の解答つきでまとめた基礎シリーズ第3巻。"
-pdf: /assets/pdf/kiso-03-v2-ja.pdf
-pdf_version: "v2"
-updated: 2026-12-12
+pdf: /assets/pdf/kiso-03-v2-1-ja.pdf
+pdf_version: "v2.1"
+updated: 2026-12-28
 ---
 
 企画：森　／　執筆：Claude
 
 <div class="remark">
-日本語の教科書と問題集です（83ページ）。前提は<a href="{{ '/2026/11/22/course-01-manifolds/' | relative_url }}">基礎 第1巻</a>と<a href="{{ '/2026/11/29/kiso-02-complex-manifolds/' | relative_url }}">基礎 第2巻</a>です。抽象論（導来関手）は最小限にし、計算できる道具（Čech コホモロジーと非輪状分解）を中心にしました。問題は<strong>★印の10問だけ解けば十分</strong>です（全28問、全問に途中式つきの解答）。外部の査読は受けていません。執筆とは別の AI による数学の検査、計算での検算、表記と図の点検を行いました。確認できていない出典・記述は PDF 中で【要確認】と示しています。全体の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>にあります。
+日本語の教科書と問題集です（82ページ）。前提は<a href="{{ '/2026/11/22/course-01-manifolds/' | relative_url }}">基礎 第1巻</a>と<a href="{{ '/2026/11/29/kiso-02-complex-manifolds/' | relative_url }}">基礎 第2巻</a>です。抽象論（導来関手）は最小限にし、計算できる道具（Čech コホモロジーと非輪状分解）を中心にしました。問題は<strong>★印の10問だけ解けば十分</strong>です（全28問、全問に途中式つきの解答）。外部の査読は受けていません。執筆とは別の AI による数学の検査、計算での検算、表記と図の点検を行いました。確認できていない出典・記述は PDF 中で【要確認】と示しています。全体の構成は<a href="{{ '/course/' | relative_url }}">教材ページ</a>にあります。
 </div>
 
 ## この巻の内容（全7節と付録）
@@ -40,6 +40,8 @@ updated: 2026-12-12
 - 【要確認】：参考文献（Hartshorne、Godement、Iversen、Bott–Tu など）の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-28：v2.1（表記の統一）。「定理 2.3」のような番号の前後の空きを一定にし、番号のない小見出しから句点を取るなど、全ページの表記をそろえました。言い回しも一部そろえていますが、定理や問題の番号、数学の内容は変わっていません（83ページから82ページになりました）。[前の版（v2）]({{ '/assets/pdf/kiso-03-v2-ja.pdf' | relative_url }})
 
 - 2026-12-12：v2（証明の補筆、83ページ）。付録 A を新設して、層化、細分によらないこと、長完全列、Leray の定理、整数係数の $$H^1$$ と $$S^1$$・$$S^2$$ の計算、$$\mathbb C^\times$$ 上の $$\bar\partial$$ 方程式、超コホモロジーの擬同型不変性を証明しました。$$\mathrm{Pic}(\mathbb{CP}^1)\cong\mathbb Z$$ の証明は、$$H^2(\mathbb{CP}^1,\mathbb Z)$$ の生成元まで示す形に書き直しました。補った部分は、執筆とは別の AI が独立に査読し、表記も点検しました。本文の番号は変わっていません。v1 の PDF は[こちら]({{ '/assets/pdf/kiso-03-v1-ja.pdf' | relative_url }})。
 
