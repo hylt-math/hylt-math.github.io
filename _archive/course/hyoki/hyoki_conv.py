@@ -83,12 +83,15 @@ def refs(t):
     t = re.sub(r'(§(?:\\ref\{[^{}]*\}|[A-Z]?\d+(?:\.\d+)?))〜(\\ref\{[^{}]*\}|\d)', r'\1〜§\2', t)
     t = re.sub(r'((?:' + k + r')~\\ref\{[^{}]*\})--(\\ref\{[^{}]*\})', r'\1〜\2', t)
     t = re.sub(r'§ (?=\d)', '§', t)
+    t = re.sub(r'(?<![A-Za-z}])([0-9A-Za-z])-(?=[ァ-ヶ一-龥])', r'\1 ', t)  # 「1-インスタントン」「B-場」
     return t
 
 def spaces(t):
     t = re.sub(r'(?<=[^\s\\&])(?:\\ | )+(?=[（「『、。）」』])', '', t)
     t = re.sub(r'(?<=[（「『])[ ]+', '', t)
     t = re.sub(r' ?＝ ?', '＝', t)
+    t = re.sub(r'(?<=[' + C + r']) +(?=[ぁ-ん])|(?<=[ぁ-ん]) +(?=(?:\\emph\{)?[' + C + r'])', '', t)
+    t = re.sub(r'付録 (?=定理|補題|命題|定義|系)', '付録の', t)
     t = re.sub(r'(?<=[' + C + r'])\n(?=[' + C + r'])', '', t)
     return t
 
@@ -122,8 +125,18 @@ def bib(s):  # 巻末（文献など英文の多い箇条書き）は左寄せ
     s = re.sub(r'\\begin\{(itemize|description)\}(?!\[)', r'\\begin{\1}[before=\\raggedright]', s)
     return re.sub(r'(\\begin\{(?:itemize|description)\}\[)(?![^\]]*raggedright)([^\]]*)\]', r'\1\2,before=\\raggedright]', s)
 
+def qedtag(s):  # 別行立ての式の終わりの □ は、右端に置く
+    return re.sub(r'\\q?quad\s*\\(?:qed|square|Box)\s*(?=\\\])', lambda _: '\\tag*{\\qedsymbol}\n', s)
+
+def shoumei(s):  # 段落の途中で始まり □ で終わる証明は、証明環境にする
+    s = re.sub(r'\n*(?:\\noindent)?\\komidashi\{証明\}((?:(?!\\komidashi\{証明\}|\\begin\{proof\}|\n\n\\(?:sub)?section).)*?)\s*\$\\square\$[ ]*\n?', lambda m: '\n\\begin{proof}\n' + m.group(1).strip() + '\n\\end{proof}\n', s, flags=re.S)
+    return re.sub(r'(\$[^$\n]+\$)-(?=[ぁ-んァ-ヶ一-龥])', r'\1', s)  # 「$D$-正則」→「$D$ 正則」
+
+def danraku(s):  # 段落の途中の小見出しは、そこで段落を改める
+    return re.sub(r'。[ ]*\n?(?=\\komidashi\{)', '。\n\n', s)
+
 def convert(s):
-    s = ragged(unbox(s))
+    s = qedtag(shoumei(ragged(unbox(s))))
     keep = []
     def hide(m): keep.append(m.group(0)); return '\ue000%d\ue001' % (len(keep) - 1)
     t = PROT.sub(hide, s)
@@ -136,7 +149,7 @@ def convert(s):
     t = re.sub('\ue000(\\d+)\ue001,[ \\n](?=\ue000(\\d+)\ue001)', lambda m: m.group(0)[:-2] + '、' if inl(m.group(1)) and inl(m.group(2)) else m.group(0), t)
     t = re.sub(r'(?<=[\d}])(?<!~\d), ?(?=§)', '、', t); t = re.sub(r'(ref\{[^{}]*\}), ?(?=\\(?:eq)?ref|（|[ぁ-龥])', r'\1、', t)
     for _ in range(3): t = re.sub('\ue000(\\d+)\ue001', lambda m: keep[int(m.group(1))], t)
-    return t
+    return danraku(t)
 
 SKIP = ('pre_', 'main', 'hyoki', 'template')
 def files(d):

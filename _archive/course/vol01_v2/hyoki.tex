@@ -90,8 +90,9 @@
 \hy@pairb{0 }\hy@pairb\hy@Q
 % 節記号 §（字の左右の余白が大きいので詰め、番号との間を開けない）
 \def\hy@sk{\kern-0.22em\relax}
-\hy@tk\hy@C\hy@S{\hyoki@aki\hy@sk}\hy@tk\hy@N\hy@S{\hyoki@aki\hy@sk}\hy@tk\hy@K\hy@S{\hyoki@ku\hy@sk}
-\hy@tk\hy@M\hy@S{\hyoki@ji\hy@sk}\hy@tk\hy@O\hy@S{\hy@sk}\hy@tk{0 }\hy@S{\hy@sk}\hy@tk\hy@P\hy@S{\hy@sk}\hy@tk\hy@Q\hy@S{\hy@sk}
+\def\hy@skb{\hbox{}\hy@sk}  % 行頭でも詰まるように（改行の直後の \kern は捨てられるので、空の箱を先に置く）
+\hy@tk\hy@C\hy@S{\hyoki@aki\hy@skb}\hy@tk\hy@N\hy@S{\hyoki@aki\hy@skb}\hy@tk\hy@K\hy@S{\hyoki@ku\hy@skb}
+\hy@tk\hy@M\hy@S{\hyoki@ji\hy@skb}\hy@tk\hy@O\hy@S{\hy@sk}\hy@tk{0 }\hy@S{\hy@sk}\hy@tk\hy@P\hy@S{\hy@sk}\hy@tk\hy@Q\hy@S{\hy@sk}
 \hy@tk\hy@S{0 }{\nobreak\hy@sk}\hy@tk\hy@S\hy@C{\nobreak\hy@sk}
 \hy@tk\hy@S{4095 }{\nobreak\hy@sk\global\hy@last=0 }
 % 境界
@@ -105,20 +106,26 @@
 \hy@tk{4095 }\hy@O{\hy@join\hyoki@ji\hyoki@ji{\hskip-0.5em plus0.12em\relax}\hyoki@ji}
 \hy@tk{4095 }{0 }{\hy@join\hyoki@aki{}\hyoki@ku{}}
 \hy@tk{4095 }\hy@P{\hy@join\hyoki@aki{}\hyoki@ku{}}
-\hy@tk{4095 }\hy@S{\hy@join\hyoki@aki{}\hyoki@ku{}\hy@sk}
+\hy@tk{4095 }\hy@S{\hy@join\hyoki@aki{}\hyoki@ku{}\hy@skb}
 \hy@tk{4095 }\hy@K{\hy@join{}{}{\kern-0.5em\relax}{}}
 %------------------------------------------------ 強調（定義する用語など）：ゴシック
-\newfontfamily\hyokigothic{Noto Sans CJK JP Medium}[BoldFont={Noto Sans CJK JP Bold}]
+\newfontfamily\hyokigothic{Noto Sans CJK JP Medium}[BoldFont={Noto Sans CJK JP Bold},Ligatures=TeX]
 \DeclareEmphSequence{\hyokigothic}
+%------------------------------------------------ 本文の書体にない Č と Š：同じ書体の字に ˇ を重ねる（検索は C、S で当たる）
+\newcommand{\hy@caron}[2]{#1\hbox to0pt{\kern#2\raise0.2em\hbox{\special{pdf:literal direct /Span<</ActualText<FEFF>>>BDC}ˇ\special{pdf:literal direct EMC}}\hss}}
+\@ifundefined{Cech}{}{\renewcommand{\Cech}{\hy@caron{C}{-0.6em}ech}}
+\@ifundefined{Severa}{}{\renewcommand{\Severa}{\hy@caron{S}{-0.58em}evera}}
 %------------------------------------------------ 番号なしの小見出し
-\newcommand{\hyokimidashifont}{\normalfont\sffamily\bfseries}
+\newcommand{\hyokimidashifont}{\normalfont\sffamily\bfseries\boldmath}
+\titleformat{\section}{\large\sffamily\bfseries\boldmath}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\boldmath}{\thesubsection}{0.8em}{}
 \titleformat{\paragraph}[runin]{\hyokimidashifont}{}{0pt}{}
 \titlespacing*{\paragraph}{0pt}{1.6ex plus0.4ex minus0.2ex}{1em}
 % 段落や箇条書きの中の小見出し
 \newcommand{\komidashi}[1]{\leavevmode{\hyokimidashifont #1}\hskip1em\relax\ignorespaces}
 %------------------------------------------------ 定理・証明
 \newtheoremstyle{hyoki}{7pt plus2pt minus1pt}{7pt plus2pt minus1pt}{\normalfont}{0pt}{\hyokimidashifont}{}{0.75em}%
-  {\thmname{#1}\thmnumber{\nobreakspace#2}\thmnote{{\normalfont（#3）\kern-0.5em\relax}}}
+  {\thmname{#1}\thmnumber{\nobreakspace#2}\thmnote{{\normalfont\unboldmath（#3）\kern-0.5em\relax}}}
 \let\th@definition\th@hyoki  % すでに \newtheorem で定義した環境にも効く
 \renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
   \trivlist\item[\hskip\labelsep\hyokimidashifont#1\hskip0.5em]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
@@ -139,6 +146,12 @@
 %------------------------------------------------ 箇条書き：1段目は (1)、2段目は (a)
 \setlist[enumerate,1]{label=(\arabic*),ref=(\arabic*)}
 \setlist[enumerate,2]{label=(\alph*),ref=(\alph*)}
+%------------------------------------------------ 目次：節の前の空きを小さく（次のページに数行だけこぼれるのを防ぐ）
+\renewcommand*{\l@section}[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.55em\@plus\p@}%
+  \setlength\@tempdima{1.7em}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
+  \leavevmode\sffamily\bfseries\boldmath\advance\leftskip\@tempdima\hskip-\leftskip#1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par\endgroup\fi}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1.7em}{2.7em}}
+\let\hy@toc\tableofcontents \renewcommand{\tableofcontents}{\begingroup\linespread{1.06}\selectfont\hy@toc\endgroup}
 %------------------------------------------------ 図表の見出し：「図 3」＋空き＋説明
 \long\def\@makecaption#1#2{\vskip\abovecaptionskip
   \sbox\@tempboxa{\small{\hyokimidashifont#1}\hskip1em\relax#2}%
