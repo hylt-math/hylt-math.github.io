@@ -1,18 +1,76 @@
 %==================================================
 % 圏論 第1巻　§3
 %==================================================
-\Needspace*{16\baselineskip}
+\clearpage
 \section{米田の補題と普遍性}\label{C:sec3}
-\begin{goalbox}{この節の要点}
+\begin{goalbox}{この節のねらい}
 \begin{enumerate}[leftmargin=2em,before=\raggedright]
 \item 対象 $A$ は、ほかの対象から $A$ への射の全体 $\cC(-,A)$ で、同型を除いて決まる（米田の補題）。
-\item 「普遍性をもつもの」とは、ある関手を表現する対象のことである。一意性は、いつも米田の補題から出る。
+\item「普遍性をもつもの」とは、ある関手を表現する対象のことである。一意性は、いつも米田の補題から出る。
 \item テンソル積、Grothendieck 群、分類空間は、どれも、ある関手を表現している。
-\item 表現可能な関手の間の自然変換は、1 つの元で決まる。特性類の分類は、この形をしている。
+\item 表現可能な関手の間の自然変換は、1~つの元で決まる。特性類の分類は、この形をしている。
 \end{enumerate}
 \end{goalbox}
 
 \subsection{米田の補題}\label{C:ss:yo}
+\paragraph{対象を、入ってくる矢印で見る}対象 $A$ の「中身」を見る代わりに、ほかの対象 $B$ から $A$ に入ってくる矢印を全部集める。それが集合 $\cC(B,A)$ である。$B$ を $u:B'\to B$ で取り替えると、矢印は $u$ を前につないだものに変わる。
+\begin{zus}
+\begin{zu}{$A$ に入ってくる矢印}
+\begin{tikzcd}[row sep=1.2em]
+B_1\arrow[dr,shift left=2pt]\arrow[dr,shift right=2pt] & \\ B_2\arrow[r] & A\\ B_3\arrow[ur]\arrow[ur,bend right=25] &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$u$ を前につなぐ}
+\begin{tikzcd}
+B'\arrow[r,"u"]\arrow[dr,"fu"'] & B\arrow[d,"f"]\\ & A
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{同じことを、集合の写像で}
+\begin{tikzcd}[row sep=1.6em]
+\cC(B,A)\arrow[r,"u^*"] & \cC(B',A)\\ f\arrow[r,mapsto] & fu
+\end{tikzcd}
+\end{zu}
+\end{zus}
+つまり $\cC(-,A):\cC\op\to\Set$ は関手である。「$A$ をこの関手に置き換えても、何も失われない」というのが、米田の補題である。
+
+\begin{exbox}{小さい例：有向グラフ}
+対象が $\gV,\gE$ の 2~つ、恒等射でない射が $\sigma,\tau:\gV\rightrightarrows\gE$ の 2~本だけの圏を $\Gr$ とする。関手 $P:\Gr\op\to\Set$ は、矢印の向きが逆になって
+\begin{zus}
+\begin{tikzcd}[column sep=large]
+\gV\arrow[r,shift left=3.6pt,"\sigma"]\arrow[r,shift right=3.6pt,"\tau"'] & \gE
+\end{tikzcd}
+\qquad を\qquad
+\begin{tikzcd}[column sep=large]
+P(\gV) & P(\gE)\arrow[l,shift right=3.6pt,"P(\sigma)"']\arrow[l,shift left=3.6pt,"P(\tau)"]
+\end{tikzcd}
+\qquad に移すもの
+\end{zus}
+である。$P(\gV)$ を頂点の集合、$P(\gE)$ を辺の集合、$P(\sigma)$、$P(\tau)$ を「辺の始点」「辺の終点」と読めば、これは\emph{有向グラフ}である。自然変換は、始点と終点を保つ写像、すなわちグラフの写像になる。2~つの対象 $\gV,\gE$ に入ってくる矢印を集めると、次のグラフができる。たとえば $\Gr(-,\gE)$ では、頂点の集合は $\Gr(\gV,\gE)=\{\sigma,\tau\}$、辺の集合は $\Gr(\gE,\gE)=\{1_\gE\}$ で、辺 $1_\gE$ の始点は $1_\gE\sigma=\sigma$、終点は $1_\gE\tau=\tau$ である。
+\begin{zus}
+\begin{zu}{$\Gr(-,\gV)$：頂点 $1_\gV$ だけ}
+\begin{tikzpicture}[gph]\node[vx,label=below:$1_\gV$](a) at (0,0){};\path (-1.2,0.4)--(1.2,-0.3);\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Gr(-,\gE)$：頂点 $\sigma,\tau$ と、辺 $1_\gE$}
+\begin{tikzpicture}[gph]\node[vx,label=below:$\sigma$](a) at (0,0){};\node[vx,label=below:$\tau$](b) at (2,0){};\draw[->] (a)--node[above]{$1_\gE$}(b);\end{tikzpicture}
+\end{zu}
+\end{zus}
+グラフ $P$ への写像を数えてみる。「1~点のグラフから $P$ への写像」は、$P$ の\emph{頂点を 1~つ選ぶ}ことと同じである。「矢印 1~本のグラフから $P$ への写像」は、$P$ の\emph{辺を 1~つ選ぶ}ことと同じである（辺 $1_\gE$ の行き先を決めると、両端の行き先も決まる）。
+\begin{zus}
+\begin{tikzpicture}[kakan,baseline=(current bounding box.center)]
+\node[vx,label=above:$\sigma$](s) at (0,1.5){};\node[vx,label=above:$\tau$](t) at (2,1.5){};\draw[->,shorten <=2pt,shorten >=2pt](s)--node[above]{$1_\gE$}(t);\node[left] at (-0.9,1.5){$\Gr(-,\gE)$};
+\node[vx,label=below:$p$](p) at (0,0){};\node[vx,label=below:$q$](q) at (2,0){};\node[vx,label=below:$r$](r) at (4,0){};
+\draw[->,shorten <=2pt,shorten >=2pt](p)--node[below]{$d$}(q);\draw[->,shorten <=2pt,shorten >=2pt](q)--node[below]{$e$}(r);\node[left] at (-0.9,0){$P$};
+\draw[|->,whc,shorten <=3pt,shorten >=3pt](s)--(p);\draw[|->,whc,shorten <=3pt,shorten >=3pt](t)--(q);\draw[|->,uqc,shorten <=3pt,shorten >=3pt](1,1.45)--(1,0.05);
+\end{tikzpicture}\qquad\qquad
+\begin{minipage}{6.2cm}\small 辺 $1_\gE$ を辺 $d$ に送ると決めると（青）、始点 $\sigma$ は $d$ の始点 $p$ に、終点 $\tau$ は $d$ の終点 $q$ に行くしかない（灰色）。\end{minipage}
+\end{zus}
+すなわち
+\[
+\Nat(\Gr(-,\gV),P)\cong P(\gV),\qquad\Nat(\Gr(-,\gE),P)\cong P(\gE).
+\]
+これが、どんな圏でも成り立つ。
+\end{exbox}
+
 \begin{thm}[米田の補題]\label{C:thm:yo}
 \tP\ $\cC$ を局所的に小さい圏、$A\in\cC$ とする。
 
@@ -25,70 +83,276 @@
 (b) 関手 $F:\cC\to\Set$ について、同じ式で、$\Nat(\cC(A,-),F)\cong F(A)$ となる。
 \end{thm}
 \begin{proof}
-(b) は、(a) を $\cC\op$ に使ったものである。(a) を示す。$\alpha:\cC(-,A)\To F$ を自然変換、$x=\alpha_A(1_A)$ とする。$f:B\to A$ についての自然性
-\[
+(b) は、(a) を $\cC\op$ に使ったものである。(a) を、3~段に分けて示す。
+
+\Step{1}{自然変換は、$1_A$ の行き先で決まる}$\alpha:\cC(-,A)\To F$ を自然変換とし、$x:=\alpha_A(1_A)$ とおく。射 $f:B\to A$ を 1~つとり、$\alpha$ の自然性の四角を書く。右は、左上の元 $1_A$ を、2~つの道で右下まで運んだものである。
+\begin{zus}
+\begin{zu}{集合と写像}
 \begin{tikzcd}[column sep=large]
-\cC(A,A)\arrow[r,"\alpha_A"]\arrow[d,"f^*"'] & F(A)\arrow[d,"F(f)"]\\
+\cC(A,A)\arrow[r,"\alpha_A"]\arrow[d,"f^*"']\arrow[dr,phantom,"\why{$\alpha$ の自然性}"] & F(A)\arrow[d,"F(f)"]\\
 \cC(B,A)\arrow[r,"\alpha_B"'] & F(B)
 \end{tikzcd}
-\]
-に $1_A$ を入れると、$\alpha_B(f)=F(f)(x)$ となる。よって $\alpha=\alpha^x$ で、\eqref{C:eq:yo} は単射である。逆に、$x\in F(A)$ について、$\alpha^x$ は自然である。実際、$u:B'\to B$ について $\alpha^x_{B'}(fu)=F(fu)(x)=F(u)F(f)(x)=F(u)(\alpha^x_B(f))$ となる。$\alpha^x_A(1_A)=x$ だから、\eqref{C:eq:yo} は全射である。
+\end{zu}\qquad\qquad
+\begin{zu}{$1_A$ を追う}
+\begin{tikzcd}[column sep=large]
+1_A\arrow[r,mapsto]\arrow[d,mapsto] & x\arrow[d,mapsto]\\
+f\arrow[r,mapsto] & \alpha_B(f)=F(f)(x)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右下で 2~つの道が出会うので、$\alpha_B(f)=F(f)(x)$ である。$\alpha$ の値は、すべて $x$ だけで決まった。すなわち $\alpha=\alpha^x$ で、\eqref{C:eq:yo} は単射である。
 
-自然性を確かめる。$\theta:F\To G$ について、$(\theta\alpha)_A(1_A)=\theta_A(\alpha_A(1_A))$ である。$a:A'\to A$ が引き起こす $a_*:\cC(-,A')\To\cC(-,A)$ について、$(\alpha a_*)_{A'}(1_{A'})=\alpha_{A'}(a)=F(a)(\alpha_A(1_A))$ である。
+\Step{2}{どの $x$ からも、自然変換ができる}逆に、$x\in F(A)$ を 1~つ選び、$\alpha^x_B(f):=F(f)(x)$ とおく。これが自然であることを見る。$u:B'\to B$ について
+\begin{zus}
+\begin{zu}{可換かどうか調べる四角}
+\begin{tikzcd}[column sep=large]
+\cC(B,A)\arrow[r,"\alpha^x_B"]\arrow[d,"u^*"'] & F(B)\arrow[d,"F(u)"]\\
+\cC(B',A)\arrow[r,"\alpha^x_{B'}"'] & F(B')
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$f$ を追う}
+\begin{tikzcd}[column sep=large]
+f\arrow[r,mapsto]\arrow[d,mapsto] & F(f)(x)\arrow[d,mapsto]\\
+fu\arrow[r,mapsto] & F(fu)(x)=F(u)F(f)(x)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右下の等号は、$F$ が（反変）関手であることによる。よって四角は可換で、$\alpha^x$ は自然変換である。$\alpha^x_A(1_A)=F(1_A)(x)=x$ だから、\eqref{C:eq:yo} は全射でもある。
+
+\Step{3}{全単射は、$F$ と $A$ について自然}$\theta:F\To G$ と $a:A'\to A$ をとる。$a$ は、$a_*:\cC(-,A')\To\cC(-,A)$、$f\mapsto af$ を引き起こす。調べるのは、次の 2~つの四角である。横は、どちらも \eqref{C:eq:yo}（$1$ の行き先をとる写像）である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em]
+\Nat(\cC(-,A),F)\arrow[r,"\sim"]\arrow[d,"\theta\circ-"'] & F(A)\arrow[d,"\theta_A"]\\
+\Nat(\cC(-,A),G)\arrow[r,"\sim"'] & G(A)
+\end{tikzcd}\qquad\quad
+\begin{tikzcd}[column sep=2.2em]
+\alpha\arrow[r,mapsto]\arrow[d,mapsto] & \alpha_A(1_A)\arrow[d,mapsto]\\
+\theta\alpha\arrow[r,mapsto] & \theta_A(\alpha_A(1_A))
+\end{tikzcd}
+
+\medskip
+\begin{tikzcd}[column sep=2.2em]
+\Nat(\cC(-,A),F)\arrow[r,"\sim"]\arrow[d,"-\circ a_*"'] & F(A)\arrow[d,"F(a)"]\\
+\Nat(\cC(-,A'),F)\arrow[r,"\sim"'] & F(A')
+\end{tikzcd}\qquad\quad
+\begin{tikzcd}[column sep=2.2em]
+\alpha\arrow[r,mapsto]\arrow[d,mapsto] & \alpha_A(1_A)\arrow[d,mapsto]\\
+\alpha a_*\arrow[r,mapsto] & \alpha_{A'}(a)=F(a)(\alpha_A(1_A))
+\end{tikzcd}
+\end{zus}
+下の段の等号は、第 1 段の式（$f=a$ の場合）である。どちらも可換なので、\eqref{C:eq:yo} は自然である。
 \end{proof}
 証明は短いが、内容は強い。左辺は、すべての対象にわたる写像の族の全体で、集合として小さいかどうかも、すぐには分からない。それが、集合 $F(A)$ と一致する。
 
-$\cC$ から前層の圏 $\PSh(\cC):=\Fun{\cC\op}\Set$ への関手 $\yo:A\mapsto\cC(-,A)$、$a\mapsto a_*$ を、\textbf{米田の埋め込み}という。$\cC$ が小さくないとき、$\PSh(\cC)$ は局所的に小さいとは限らないが、定理~\ref{C:thm:yo} により、$\cC(-,A)$ からの射の全体は小さい。
+\paragraph{米田の埋め込み}関手 $\cC\op\to\Set$ を、$\cC$ の上の（集合の）\emph{前層}といい、前層の圏を $\PSh(\cC):=\Fun{\cC\op}\Set$ と書く。$A$ を $\cC(-,A)$ に移す次の関手 $\yo:\cC\to\PSh(\cC)$ を、\emph{米田の埋め込み}という。
+\begin{zus}
+\begin{zu}{$\cC$ の中}
+\begin{tikzcd}
+A\arrow[d,"a"]\\ A'
+\end{tikzcd}
+\end{zu}\qquad\zuto{\yo}\qquad
+\begin{zu}{$\PSh(\cC)$ の中}
+\begin{tikzcd}
+\cC(-,A)\arrow[d,Rightarrow,"a_*"]\\ \cC(-,A')
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$a_*$ のすること（後ろに $a$ をつなぐ）}
+\begin{tikzcd}
+B\arrow[r,"f"]\arrow[dr,"a_*(f)=af"'] & A\arrow[d,"a"]\\ & A'
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\cC$ が小さくないとき、$\PSh(\cC)$ は局所的に小さいとは限らないが、定理~\ref{C:thm:yo} により、$\cC(-,A)$ からの射の全体は小さい。
 
 \begin{cor}\label{C:cor:yo}
-\tP\ (a) $\yo$ は充満忠実である。すなわち、自然変換 $\cC(-,A)\To\cC(-,A')$ は、ただ 1 つの $a:A\to A'$ の合成 $a_*$ である。
+\tP\ (a) $\yo$ は充満忠実である。すなわち、自然変換 $\cC(-,A)\To\cC(-,A')$ は、ただ 1~つの $a:A\to A'$ の合成 $a_*$ である。
 
 (b) $\cC(-,A)\cong\cC(-,A')$ なら $A\cong A'$ である。$\cC(A,-)\cong\cC(A',-)$ でも同じ。
 
 (c) $a:A\to A'$ が同型であることと、すべての $B\in\cC$ で $a_*:\cC(B,A)\to\cC(B,A')$ が全単射であることは、同値である。
 \end{cor}
 \begin{proof}
-(a) \eqref{C:eq:yo} で $F=\cC(-,A')$ とすると、$a\in\cC(A,A')$ に対応する自然変換は $f\mapsto F(f)(a)=af$ である。(b)、(c) は、(a) と補題~\ref{B:lem:ff}、補題~\ref{B:lem:iso} による。
+(a) \eqref{C:eq:yo} で $F=\cC(-,A')$ とすると、右辺は $F(A)=\cC(A,A')$ である。元 $a\in\cC(A,A')$ に対応する自然変換は、$f\mapsto F(f)(a)=f^*(a)=af$、すなわち $a_*$ である。
+
+(b)、(c) を示す。$a:A\to A'$ について、次が成り立つ。
+\begin{zus}
+\begin{tikzcd}[column sep=7em]
+a\text{ が同型}\arrow[r,Leftrightarrow,"\why{$\yo$ は充満忠実}","\why{補題 \ref*{B:lem:ff}}"'] & a_*\text{ が自然同型}\arrow[r,Leftrightarrow,"\why{値ごとに判定}","\why{補題 \ref*{B:lem:iso}}"'] & \text{すべての }B\text{ で }a_*\text{ が全単射}
+\end{tikzcd}
+\end{zus}
+(c) は、2~つの $\iff$ をつないだものである。(b) は、(a) により、同型 $\cC(-,A)\cong\cC(-,A')$ が、ある $a$ の $a_*$ と書けるので、左の $\iff$ による（後半は $\cC\op$ に使う）。
 \end{proof}
+(c) は、$a$ が同型かどうかを、「$B$ から見た」写像 $a_*$ だけで判定する。
+\begin{zus}
+\begin{tikzcd}
+B\arrow[r,uniq,"\eu f"]\arrow[dr,"g"'] & A\arrow[d,"a"]\\ & A'
+\end{tikzcd}
+\qquad
+\begin{minipage}{9.2cm}
+$a$ が同型 $\iff$ どの $B$ と、どの $g:B\to A'$ についても、左の三角を可換にする $f$ がただ 1~つある。
+\end{minipage}
+\end{zus}
 基礎3 では、層の射が同型かどうかを茎で判定した。(c) は、どんな圏でも使える、同じ種類の判定法である。対象 $A$ を「$B$ の形の点」の集合 $\cC(B,A)$ の全体で見ていることになる。
 
 \subsection{表現可能関手と普遍元}\label{C:ss:rep}
-\begin{defn}\label{C:def:rep}
-関手 $F:\cC\to\Set$ が\textbf{表現可能}であるとは、ある対象 $A$ と自然同型 $\alpha:\cC(A,-)\cong F$ があることをいう。$A$（と $\alpha$）は $F$ を\textbf{表現する}という。$\alpha$ に対応する元 $x=\alpha_A(1_A)\in F(A)$ を\textbf{普遍元}という。$F:\cC\op\to\Set$ についても、$\cC(-,A)\cong F$ を使って同じように定める。
-\end{defn}
-定理~\ref{C:thm:yo} により、$(A,x)$ が $F:\cC\to\Set$ を表現するとは
-\begin{equation}\label{C:eq:univ}
-\text{どの }B\in\cC\text{ と }y\in F(B)\text{ にも、}F(f)(x)=y\text{ となる }f:A\to B\text{ がただ 1 つある}
-\end{equation}
-ことである。$F:\cC\op\to\Set$ については、どの $B\in\cC$ と $y\in F(B)$ にも、$F(f)(x)=y$ となる $f:B\to A$ がただ 1 つあることである。これが、「普遍性」とよばれてきたものの一般の形である。
+\paragraph{よく見る図式から始める}テンソル積、Grothendieck 群、層化の「普遍性」を並べると、同じ形の三角になる。
+\begin{zus}
+\begin{zu}{テンソル積}
+\begin{tikzcd}
+V\times W\arrow[r,"\otimes"]\arrow[dr,"\why{双線形}\ y"'] & V\ot W\arrow[d,uniq,"\eu f\ \why{線形}"]\\ & U
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{Grothendieck 群}
+\begin{tikzcd}[column sep=4.2em]
+M\arrow[r,"m\mapsto m-0"]\arrow[dr,"y"'] & G(M)\arrow[d,uniq,"\eu f"]\\ & A
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{層化}
+\begin{tikzcd}
+P\arrow[r,"\theta"]\arrow[dr,"y"'] & P\sh\arrow[d,uniq,"\eu f"]\\ & \sF
+\end{tikzcd}
+\end{zu}
+\end{zus}
+どれも、「斜めのデータ $y$ が来るたびに、縦の射 $f$ がただ 1~つ決まる」と言っている。斜めのデータの集合を $F(U)$、$F(A)$、$F(\sF)$ と書けば、$F$ は行き先についての関手で、三角は $\cC(\text{右上},-)\cong F$ という同型を表している。
 
-\begin{defn}\label{C:def:el}
-対象 $I$ から、どの対象への射もただ 1 つあるとき、$I$ を\textbf{始対象}という。どの対象からも射がただ 1 つある対象を\textbf{終対象}という。関手 $F:\cC\to\Set$ の\textbf{元の圏} $\el F$ とは、$A\in\cC$ と $x\in F(A)$ の組 $(A,x)$ を対象とし、$F(f)(x)=y$ となる $f:A\to B$ を $(A,x)$ から $(B,y)$ への射とする圏である。$F:\cC\op\to\Set$ については、$F(f)(y)=x$ となる $f:A\to B$ を $(A,x)$ から $(B,y)$ への射とする。
+\begin{defn}\label{C:def:rep}
+関手 $F:\cC\to\Set$ が\emph{表現可能}であるとは、ある対象 $A$ と自然同型 $\alpha:\cC(A,-)\cong F$ があることをいう。$A$（と $\alpha$）は $F$ を\emph{表現する}という。$\alpha$ に対応する元 $x=\alpha_A(1_A)\in F(A)$ を\emph{普遍元}という。$F:\cC\op\to\Set$ についても、$\cC(-,A)\cong F$ を使って同じように定める。
 \end{defn}
+定理~\ref{C:thm:yo} により、$x\in F(A)$ に対応する自然変換は $f\mapsto F(f)(x)$ である。これがすべての $B$ で全単射であることが、$(A,x)$ が $F:\cC\to\Set$ を表現することである。すなわち
+\begin{equation}\label{C:eq:univ}
+\text{どの }B\in\cC\text{ と }y\in F(B)\text{ にも、}F(f)(x)=y\text{ となる }f:A\to B\text{ がただ 1~つある}
+\end{equation}
+ことである。図式で書くと、次のようになる。与えられるのは黒いもの、ただ 1~つ決まるのは青いものである。
+\begin{zus}
+\begin{zu}{$F:\cC\to\Set$ の場合：$\cC$ の中と、元の行き先}
+\begin{tikzcd}[row sep=2.6em]
+A\arrow[d,uniq,"\eu f"'] & F(A)\arrow[d,"F(f)"'] & x\arrow[d,mapsto]\arrow[l,phantom,"\ni"]\\
+B & F(B) & y\arrow[l,phantom,"\ni"]
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$F:\cC\op\to\Set$ の場合：矢印が逆になる}
+\begin{tikzcd}[row sep=2.6em]
+B\arrow[d,uniq,"\eu f"'] & F(B) & y\arrow[l,phantom,"\ni"]\\
+A & F(A)\arrow[u,"F(f)"] & x\arrow[u,mapsto]\arrow[l,phantom,"\ni"]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の場合を言葉で書くと、どの $B\in\cC$ と $y\in F(B)$ にも、$F(f)(x)=y$ となる $f:B\to A$ がただ 1~つあることである。これが、「普遍性」と呼ばれてきたものの一般の形である。
+
+\paragraph{普遍元を、いちばん端の対象とみる}$(A,x)$ のような「対象と元の組」を、それ自身、1~つの圏の対象とみなす。
+\begin{defn}\label{C:def:el}
+対象 $I$ から、どの対象への射もただ 1~つあるとき、$I$ を\emph{始対象}という。どの対象からも射がただ 1~つある対象を\emph{終対象}という。関手 $F:\cC\to\Set$ の\emph{元の圏}（げんのけん）$\el F$ とは、$A\in\cC$ と $x\in F(A)$ の組 $(A,x)$ を対象とし、$F(f)(x)=y$ となる $f:A\to B$ を $(A,x)$ から $(B,y)$ への射とする圏である。$F:\cC\op\to\Set$ については、$F(f)(y)=x$ となる $f:A\to B$ を $(A,x)$ から $(B,y)$ への射とする。
+\end{defn}
+\begin{zus}
+\begin{zu}{始対象}
+\begin{tikzcd}[row sep=1em,column sep=2em]
+ & B_1\\ I\arrow[ur,uniq]\arrow[r,uniq]\arrow[dr,uniq] & B_2\\ & B_3
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{終対象}
+\begin{tikzcd}[row sep=1em,column sep=2em]
+B_1\arrow[dr,uniq] & \\ B_2\arrow[r,uniq] & T\\ B_3\arrow[ur,uniq] &
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{$\el F$ の射：$F$ が共変}
+\begin{tikzcd}[row sep=1.6em]
+(A,x)\arrow[r,"f"] & (B,y)\\ x\arrow[r,mapsto,"F(f)"] & y
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{$\el F$ の射：$F$ が反変}
+\begin{tikzcd}[row sep=1.6em]
+(A,x)\arrow[r,"f"] & (B,y)\\ x & y\arrow[l,mapsto,"F(f)"']
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\begin{exbox}{小さい例：グラフの「元の圏」}
+有向グラフ $P:\Gr\op\to\Set$ の元の圏 $\el P$ の対象は、$P$ の頂点と辺の全部である。射は、頂点から、それを端にもつ辺へ向かう。たとえば
+\begin{zus}
+\begin{zu}{グラフ $P$}
+\begin{tikzpicture}[gph]\node[vx,label=below:$p$](a) at (0,0){};\node[vx,label=below:$q$](b) at (1.6,0){};\node[vx,label=below:$r$](c) at (3.2,0){};\draw[->] (a)--node[above]{$d$}(b);\draw[->] (b)--node[above]{$e$}(c);\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{元の圏 $\el P$（恒等射は省く）}
+\begin{tikzcd}[column sep=1.6em,row sep=1.8em]
+ & (\gE,d) & & (\gE,e) & \\ (\gV,p)\arrow[ur,"\sigma"] & & (\gV,q)\arrow[ul,"\tau"']\arrow[ur,"\sigma"] & & (\gV,r)\arrow[ul,"\tau"']
+\end{tikzcd}
+\end{zu}
+\end{zus}
+グラフを「部品の表」に分解したものである。この見方は §\ref{D:ss:dense} の稠密性定理で使う。
+\end{exbox}
 
 \begin{prop}\label{C:prop:init}
-\tP\ (a) 始対象は、あれば、ただ 1 つの同型を除いて一意である。終対象も同じ。
+\tP\ (a) 始対象は、あれば、ただ 1~つの同型を除いて一意である。終対象も同じ。
 
 (b) $(A,x)$ が $F:\cC\to\Set$ を表現することと、$(A,x)$ が $\el F$ の始対象であることは同値である。$F:\cC\op\to\Set$ では、終対象になる。
 
-(c) $(A,x)$ と $(A',x')$ が、どちらも $F$ を表現するなら、$x$ を $x'$ に移す同型 $A\cong A'$ がただ 1 つある。
+(c) $(A,x)$ と $(A',x')$ が、どちらも $F$ を表現するなら、$x$ を $x'$ に移す同型 $A\cong A'$ がただ 1~つある。
 \end{prop}
 \begin{proof}
-(a) $I,I'$ が始対象なら、$f:I\to I'$ と $g:I'\to I$ がある。$gf$ と $1_I$ は、どちらも $I$ から $I$ への射だから等しい。$fg=1$ も同じである。(b) は \eqref{C:eq:univ} の言い換えで、(c) は (a) と (b) による。
+(a) $I$ と $I'$ が、どちらも始対象だとする。$I$ が始対象だから $f$ が、$I'$ が始対象だから $g$ が、それぞれただ 1~つある。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+I\arrow[r,uniq,"f"]\arrow[rr,equal,bend right=32,"1_I"'] & I'\arrow[r,uniq,"g"] & I
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=3.4em]
+I'\arrow[r,uniq,"g"]\arrow[rr,equal,bend right=32,"1_{I'}"'] & I\arrow[r,uniq,"f"] & I'
+\end{tikzcd}
+\end{zus}
+左の図で、上の道 $gf$ と下の道 $1_I$ は、どちらも $I$ から $I$ への射である。$I$ は始対象なので、そのような射は 1~つしかない。よって $gf=1_I$ である。右の図から、同じように $fg=1_{I'}$ となる。
+
+(b) \eqref{C:eq:univ} を、$\el F$ の言葉に直すと、「どの $(B,y)$ にも、$(A,x)$ からの射がただ 1~つある」となる。反変の場合は、射の向きが逆なので「どの $(B,y)$ からも、$(A,x)$ への射がただ 1~つある」となる。
+
+(c) (b) により、どちらも $\el F$ の始対象（または終対象）だから、(a) による。
 \end{proof}
+普遍性をもつものの一意性の証明は、どれもこの (a) の図~1~枚である。
 
 \begin{ex}\label{C:ex:rep}
 次の関手は表現可能である。括弧の中は普遍元。
 
-(1) 忘却関手 $\Grp\to\Set$ は $\Z$（元 $1$）で、$\Mod R\to\Set$ は $R$（元 $1$）で、$\CRing\to\Set$ は多項式環 $\Z[t]$（元 $t$）で、$\Top\to\Set$ は 1 点の空間で表現される。
+(1) 忘却関手 $\Grp\to\Set$ は $\Z$（元 $1$）で、$\Mod R\to\Set$ は $R$（元 $1$）で、$\CRing\to\Set$ は多項式環 $\Z[t]$（元 $t$）で、$\Top\to\Set$ は 1~点の空間で表現される。元 $y$ を 1~つ選ぶことが、射を 1~本選ぶことになる。
+\begin{zus}
+\begin{zu}{$\Grp$（$B$ の元 $y$）}
+\begin{tikzcd}[row sep=1.5em]
+\Z\arrow[r,uniq,"\eu f"] & B\\ 1\arrow[r,mapsto] & y
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Mod R$}
+\begin{tikzcd}[row sep=1.5em]
+R\arrow[r,uniq,"\eu f"] & N\\ 1\arrow[r,mapsto] & y
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\CRing$}
+\begin{tikzcd}[row sep=1.5em]
+\Z[t]\arrow[r,uniq,"\eu f"] & R\\ t\arrow[r,mapsto] & y
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Top$}
+\begin{tikzcd}[row sep=1.5em]
+\pt\arrow[r,uniq,"\eu f"] & B\\ *\arrow[r,mapsto] & y
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-(2) \textbf{テンソル積。}$\kk$ ベクトル空間 $V,W$ を決めると、双線形写像の集合 $\mathrm{Bil}(V,W;U)$ は、$U$ についての関手 $\Vect_\kk\to\Set$ である。これは $V\ot W$ で表現され、普遍元は $(v,w)\mapsto v\ot w$ である。基礎1 §1 の普遍性は、\eqref{C:eq:univ} そのものである。
+(2) \komidashi{テンソル積}$\kk$ ベクトル空間 $V,W$ を決めると、双線形写像の集合 $\mathrm{Bil}(V,W;U)$ は、$U$ についての関手 $\Vect_\kk\to\Set$ である。これは $V\ot W$ で表現され、普遍元は $(v,w)\mapsto v\ot w$ である。基礎1~§1 の普遍性は、\eqref{C:eq:univ} そのものである（この小節の最初の三角の 1~つ目）。
 
-(3) \textbf{Grothendieck 群。}可換モノイド $M$ に対し、モノイドの準同型の集合 $\Mon(M,A)$ は、Abel 群 $A$ についての関手である。これは $G(M)$ で表現され、普遍元は $m\mapsto m-0$ である（指数定理2 §3.1）。$M=\mathrm{Vect}(X)$ のとき、$G(M)=K(X)$ である。
+(3) \komidashi{Grothendieck 群}可換モノイド $M$ に対し、モノイドの準同型の集合 $\Mon(M,A)$ は、Abel 群 $A$ についての関手である。これは $G(M)$ で表現され、普遍元は $m\mapsto m-0$ である（指数定理2~§3.1。三角の 2~つ目）。$M=\mathrm{Vect}(X)$ のとき、$G(M)=K(X)$ である。
 
-(4) \textbf{層化。}$X$ の上の前層 $P$ に対し、$\Nat(P,\sF)$ は、層 $\sF$ についての関手である。これは $P\sh$ で表現され、普遍元は $\theta:P\to P\sh$ である（基礎3 定理 2.10）。
+(4) \komidashi{層化}$X$ の上の前層 $P$ に対し、$\Nat(P,\sF)$ は、層 $\sF$ についての関手である。これは $P\sh$ で表現され、普遍元は $\theta:P\to P\sh$ である（基礎3~定理~2.10。三角の 3~つ目）。
 
-(5) \textbf{双対。}Spanier--Whitehead 圏 $\ct{SW}$（SW ホモトピー1 定義 3.1）で、反変関手 $W\mapsto\{W\wedge X,S\}$ は $DX$ で表現され、普遍元は $e:DX\wedge X\to S$ である（同 定義 3.10）。双対が一意であること、$X\mapsto DX$ が関手になることは、この節の一般論から出る。
+(5) \komidashi{双対}Spanier--Whitehead 圏 $\ct{SW}$（SW ホモトピー1~定義~3.1）で、反変関手 $W\mapsto\{W\wedge X,S\}$ は $DX$ で表現され、普遍元は $e:DX\wedge X\to S$ である（同 定義~3.10）。反変なので、ただ 1~つの射は $DX$ に\emph{入る}。
+\begin{zus}
+\begin{zu}{$\ct{SW}$ の中のただ 1~つの射}
+\begin{tikzcd}
+W\arrow[d,uniq,"\eu f"]\\ DX
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{それがみたす条件}
+\begin{tikzcd}
+W\wedge X\arrow[d,"f\wedge1"']\arrow[dr,"y"] & \\ DX\wedge X\arrow[r,"e"'] & S
+\end{tikzcd}
+\end{zu}
+\end{zus}
+双対が一意であること、$X\mapsto DX$ が関手になることは、この節の一般論から出る。
 \end{ex}
 
 \begin{ex}\label{C:ex:tens}
@@ -96,67 +360,187 @@ $\cC$ から前層の圏 $\PSh(\cC):=\Fun{\cC\op}\Set$ への関手 $\yo:A\mapst
 \begin{equation}\label{C:eq:cur}
 \Hom(V\ot W,U)\cong\Hom(V,\Hom(W,U))
 \end{equation}
-で、これは $V,W,U$ について自然である。すると、$U$ について自然な同型の列
-\begin{align*}
-\Hom((V_1\ot V_2)\ot V_3,U)&\cong\Hom(V_1\ot V_2,\Hom(V_3,U))\cong\Hom(V_1,\Hom(V_2,\Hom(V_3,U)))\\
-&\cong\Hom(V_1,\Hom(V_2\ot V_3,U))\cong\Hom(V_1\ot(V_2\ot V_3),U)
-\end{align*}
-ができ、系~\ref{C:cor:yo}(b) により、$(V_1\ot V_2)\ot V_3\cong V_1\ot(V_2\ot V_3)$ となる。$U=(V_1\ot V_2)\ot V_3$ とし、左端の $1_U$ の行き先を追うと、射 $V_1\ot(V_2\ot V_3)\to(V_1\ot V_2)\ot V_3$ が得られる。これは、$v_1\ot(v_2\ot v_3)$ を $(v_1\ot v_2)\ot v_3$ に移すものである。
+で、これは $V,W,U$ について自然である。これをくり返し使うと、$U$ について自然な同型の列ができる。
+\begin{zus}
+\begin{tikzcd}[column sep=-2.2em,row sep=2.4em]
+\Hom((V_1\ot V_2)\ot V_3,U)\arrow[d,"\cong"] & & \Hom(V_1\ot(V_2\ot V_3),U)\arrow[d,"\cong"']\\
+\Hom(V_1\ot V_2,\Hom(V_3,U))\arrow[dr,"\cong"] & & \Hom(V_1,\Hom(V_2\ot V_3,U))\arrow[dl,"\cong"']\\
+ & \Hom(V_1,\Hom(V_2,\Hom(V_3,U))) &
+\end{tikzcd}
+\end{zus}
+どの $\cong$ も \eqref{C:eq:cur} である。上の段の 2~つの関手（$U$ についての）が自然同型なので、系~\ref{C:cor:yo}(b) により
+\[
+(V_1\ot V_2)\ot V_3\;\cong\;V_1\ot(V_2\ot V_3)
+\]
+となる。同型の具体的な形は、$U=(V_1\ot V_2)\ot V_3$ とし、左上の $1_U$ の行き先を追えば分かる。得られる射 $V_1\ot(V_2\ot V_3)\to(V_1\ot V_2)\ot V_3$ は、$v_1\ot(v_2\ot v_3)$ を $(v_1\ot v_2)\ot v_3$ に移すものである。
 \end{ex}
 
-表現する対象は、関手の側から見ると、勝手に選べない。$F$ が関手 $\cB\op\times\cC\to\Set$ で、各 $B\in\cB$ について $F(B,-)$ が $(A_B,x_B)$ で表現されるとする。$b:B\to B'$ に対し、$F(b,A_{B'}):F(B',A_{B'})\to F(B,A_{B'})$ による $x_{B'}$ の像を考えると、$x_B$ の普遍性から、射 $A_B\to A_{B'}$ がただ 1 つ決まる。
+\paragraph{普遍性から、射の行き先も決まる}$V\ot W$ は対象ごとに作ったが、線形写像 $a:V\to V'$、$b:W\to W'$ があると、$a\ot b$ も自動的に決まる。普遍性の三角を、次の四角に使えばよい。
+\begin{zus}
+\begin{zu}{$V\ot W$ の普遍性で、右の縦の射がただ 1~つ決まる}
+\begin{tikzcd}[column sep=large]
+V\times W\arrow[r,"\otimes"]\arrow[d,"a\times b"'] & V\ot W\arrow[d,uniq,"\eu{a\ot b}"]\\
+V'\times W'\arrow[r,"\otimes"'] & V'\ot W'
+\end{tikzcd}
+\end{zu}
+\end{zus}
+（左下を回る道が、$V\times W$ からの双線形写像である。）これを一般の形で述べる。$F$ が関手 $\cB\op\times\cC\to\Set$ で、各 $B\in\cB$ について $F(B,-)$ が $(A_B,x_B)$ で表現されるとする（上の例では $B=(V,W)$、$F(B,U)=\mathrm{Bil}(V,W;U)$、$A_B=V\ot W$）。$b:B\to B'$ に対し、$F(b,A_{B'}):F(B',A_{B'})\to F(B,A_{B'})$ による $x_{B'}$ の像を考えると、$x_B$ の普遍性から、射 $A_B\to A_{B'}$ がただ 1~つ決まる。この射を $A_b$ と書く。
+\begin{zus}
+\begin{zu}{$\cB$ の中}
+\begin{tikzcd}
+B\arrow[d,"b"]\\ B'
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\cC$ の中}
+\begin{tikzcd}
+A_B\arrow[d,uniq,"\eu{A_b}"]\\ A_{B'}
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$A_b$ を決める条件：2~つの普遍元が $F(B,A_{B'})$ で出会う}
+\begin{tikzcd}[column sep=4.4em]
+F(B,A_B)\arrow[r,"{F(B,A_b)}"] & F(B,A_{B'}) & F(B',A_{B'})\arrow[l,"{F(b,A_{B'})}"']\\[-1.6em]
+x_B\arrow[r,mapsto] & \bullet & x_{B'}\arrow[l,mapsto]
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 \begin{prop}\label{C:prop:param}
-\tP\ この対応で、$B\mapsto A_B$ は関手 $\cB\to\cC$ になり、$\cC(A_B,C)\cong F(B,C)$ は $B$ についても自然になる。この 2 つの性質をみたす $B\mapsto A_B$ の射への延ばし方は、ただ 1 つである。
+\tP\ この対応で、$B\mapsto A_B$ は関手 $\cB\to\cC$ になり、$\cC(A_B,C)\cong F(B,C)$ は $B$ についても自然になる。対象の対応 $B\mapsto A_B$ を、この 2~つの性質をみたすように射にまで広げる方法は、ただ 1~つである。
 \end{prop}
 \begin{proof}
-$\alpha^B:\cC(A_B,-)\cong F(B,-)$ を、$x_B$ の定める自然同型とする。$b:B\to B'$ について、合成
-\[
-\cC(A_{B'},-)\xrightarrow{\alpha^{B'}}F(B',-)\xrightarrow{F(b,-)}F(B,-)\xrightarrow{(\alpha^B)^{-1}}\cC(A_B,-)
-\]
-は自然変換だから、系~\ref{C:cor:yo}(a)（$\cC\op$ に使う）により、ただ 1 つの $A_b:A_B\to A_{B'}$ による合成 $(A_b)^*$ に等しい。$1_{A_{B'}}$ の行き先を見ると、これは上で作った射である。$\alpha$ が $B$ について自然であることは、$\alpha^B(A_b)^*=F(b,-)\alpha^{B'}$ がすべての $b$ で成り立つことだから、$A_b$ は、この条件で一意に決まる。$F(b'b,-)=F(b,-)F(b',-)$ と一意性から、$A_{b'b}=A_{b'}A_b$、$A_1=1$ となる。
+$\alpha^B:\cC(A_B,-)\cong F(B,-)$ を、$x_B$ の定める自然同型とする。
+
+\Step{1}{四角を閉じる射が、ただ 1~つある}$b:B\to B'$ について、次の四角で、左の縦の自然変換を求める。横は同型なので、右を回る道 $(\alpha^B)^{-1}\,F(b,-)\,\alpha^{B'}$ に等しいものが、ただ 1~つある。
+\begin{equation*}
+\begin{tikzcd}[column sep=huge]
+\cC(A_{B'},-)\arrow[r,"\alpha^{B'}","\cong"']\arrow[d,uniq,"(A_b)^*"'] & F(B',-)\arrow[d,"{F(b,-)}"]\\
+\cC(A_B,-)\arrow[r,"\alpha^B"',"\cong"] & F(B,-)
+\end{tikzcd}
+\end{equation*}
+これは表現可能な関手の間の自然変換だから、系~\ref{C:cor:yo}(a)（$\cC\op$ に使う）により、ただ 1~つの射 $A_b:A_B\to A_{B'}$ の合成 $(A_b)^*$ である。左上の $1_{A_{B'}}$ を追うと、右回りで $F(b,A_{B'})(x_{B'})$、左回りで $F(B,A_b)(x_B)$ となるので、$A_b$ は、上で作った射である。
+
+\Step{2}{自然性と一意性}この四角がすべての $b$ で可換であることが、「$\alpha$ が $B$ についても自然である」ことにほかならない。だから、$A_b$ は、この条件で一意に決まる。
+
+\Step{3}{関手になる}$B\xrightarrow{b}B'\xrightarrow{b'}B''$ について、第 1 段の四角を縦に 2~つつなぐ。
+\begin{equation*}
+\begin{tikzcd}[column sep=huge]
+\cC(A_{B''},-)\arrow[r,"\alpha^{B''}"]\arrow[d,"(A_{b'})^*"']\arrow[dr,phantom,"\why{第 1 段（$b'$）}"] & F(B'',-)\arrow[d,"{F(b',-)}"]\\
+\cC(A_{B'},-)\arrow[r,"\alpha^{B'}"]\arrow[d,"(A_b)^*"']\arrow[dr,phantom,"\why{第 1 段（$b$）}"] & F(B',-)\arrow[d,"{F(b,-)}"]\\
+\cC(A_B,-)\arrow[r,"\alpha^B"'] & F(B,-)
+\end{tikzcd}
+\end{equation*}
+外側の長方形は可換で、右の縦は $F(b,-)F(b',-)=F(b'b,-)$、左の縦は $(A_b)^*(A_{b'})^*=(A_{b'}A_b)^*$ である。$b'b$ についての第 1 段の一意性から、$A_{b'b}=A_{b'}A_b$ となる。$b=1$ なら、$A_1=1$ が四角を可換にするので、これも一意性による。
 \end{proof}
 たとえば、$V\ot W$ は $V,W$ についての関手に、$G(M)$ は $M$ についての関手に、自動的になる。これが随伴関手の最初の形である（§\ref{E:sec5}）。
 
 \subsection{表現可能関手の間の自然変換：特性類}\label{C:ss:char}
-$F=\cC(-,A)$、$G=\cC(-,A')$ の間の自然変換は、$G(A)$ の元と 1 対 1 に対応する（定理~\ref{C:thm:yo}）。$F$ と $G$ がホモトピー論の関手のとき、これは特性類やコホモロジー作用素の分類になる。
+$F=\cC(-,A)$、$G=\cC(-,A')$ の間の自然変換は、$G(A)$ の元と 1~対 1 に対応する（定理~\ref{C:thm:yo}）。$F$ と $G$ がホモトピー論の関手のとき、これは特性類やコホモロジー作用素の分類になる。この小節は、代数的位相幾何の例なので、はじめは飛ばしてよい。
 
-次の 2 つの事実を引用する\tC。$X$ は CW 複体とする。
+次の 2~つの事実を引用する\tC。$X$ は CW 複体とする。
 \begin{itemize}[leftmargin=1.6em,before=\raggedright]
 \item 階数 $n$ の複素ベクトル束の同型類の集合を $\mathrm{Vect}_n(X)$ と書くと、$\mathrm{Vect}_n:\hTop\op\to\Set$ は $\BU(n)$ で表現される。普遍元は、普遍束 $\gamma_n\to\BU(n)$ の類である。とくに、直線束は $\BU(1)=\CP^\infty$ で表現される。
 \item Abel 群 $A$ について、$H^k(-;A):\hTop\op\to\Set$ は Eilenberg--Mac~Lane 空間 $K(A,k)$ で表現される。普遍元を $\iota_k\in H^k(K(A,k);A)$ と書く。
 \end{itemize}
+どちらも反変の場合の普遍性なので、同じ形の図になる。
+\begin{zus}
+\begin{zu}{階数 $n$ のベクトル束 $E$ を分類する写像}
+\begin{tikzcd}[row sep=2em]
+X\arrow[d,uniq,"\eu{f_E}"'] & E\cong f_E^*\gamma_n\\
+\BU(n) & \gamma_n\arrow[u,mapsto,"f_E^*"']
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{コホモロジー類 $c\in H^k(X;A)$ を分類する写像}
+\begin{tikzcd}[row sep=2em]
+X\arrow[d,uniq,"\eu{f_c}"'] & c=f_c^*\iota_k\\
+K(A,k) & \iota_k\arrow[u,mapsto,"f_c^*"']
+\end{tikzcd}
+\end{zu}
+\end{zus}
+「ただ 1~つ」は、$\hTop$ の射として、すなわちホモトピーを除いて、ただ 1~つという意味である。
 
 \begin{prop}\label{C:prop:char}
-\tP（上の 2 つの引用から）\ (a) 自然変換 $\mathrm{Vect}_n\To H^k(-;\Z)$、すなわち、階数 $n$ のベクトル束の $k$ 次の\textbf{特性類}は、$c\mapsto c(\gamma_n)$ によって、$H^k(\BU(n);\Z)$ の元と 1 対 1 に対応する。
+\tP（上の 2~つの引用から）\ (a) 自然変換 $\mathrm{Vect}_n\To H^k(-;\Z)$、すなわち、階数 $n$ のベクトル束の $k$ 次の\emph{特性類}は、$c\mapsto c(\gamma_n)$ によって、$H^k(\BU(n);\Z)$ の元と 1~対 1 に対応する。
 
-(b) 集合に値をとる関手としての自然変換 $H^k(-;A)\To H^m(-;A')$ は（準同型とは限らないものも含めて）、$H^m(K(A,k);A')$ の元と 1 対 1 に対応する。
+(b) 集合に値をとる関手としての自然変換 $H^k(-;A)\To H^m(-;A')$ は（準同型とは限らないものも含めて）、$H^m(K(A,k);A')$ の元と 1~対 1 に対応する。
 
 (c) $K(\Z,2)\simeq\CP^\infty$ であり、直線束の同型類は $c_1\in H^2(X;\Z)$ で分類される。
 \end{prop}
 \begin{proof}
-(a)、(b) は、$F$ を表現する対象を $\BU(n)$、$K(A,k)$ として、定理~\ref{C:thm:yo}(a) を使ったものである。(c) $\CP^\infty$ は単連結で、$\C^\infty\setminus\{0\}$ が可縮であることと、ファイバー束 $\C^\times\to\C^\infty\setminus\{0\}\to\CP^\infty$ のホモトピー完全列から、$\pi_2=\Z$、ほかの $\pi_i$ は $0$ である。よって $\CP^\infty$ は $K(\Z,2)$ である。$\mathrm{Vect}_1\cong[-,\CP^\infty]\cong H^2(-;\Z)$ という自然同型は、(a) により、$\gamma_1$ の行き先 $u\in H^2(\CP^\infty;\Z)$ で決まる特性類 $L\mapsto f_L^*u$（$f_L$ は $L$ を分類する写像）である。
+(a)、(b) は、$F$ を表現する対象を $\BU(n)$、$K(A,k)$ として、定理~\ref{C:thm:yo}(a) を使ったものである。(a) の場合に、米田の補題の四角を書き直すと
+\begin{zus}
+\begin{tikzcd}[column sep=large]
+\mathrm{Vect}_n(\BU(n))\arrow[r,"c"]\arrow[d,"f_E^*"']\arrow[dr,phantom,"\why{$c$ の自然性}"] & H^k(\BU(n);\Z)\arrow[d,"f_E^*"]\\
+\mathrm{Vect}_n(X)\arrow[r,"c"'] & H^k(X;\Z)
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=large]
+\gamma_n\arrow[r,mapsto]\arrow[d,mapsto] & c(\gamma_n)\arrow[d,mapsto]\\
+E\arrow[r,mapsto] & c(E)=f_E^*c(\gamma_n)
+\end{tikzcd}
+\end{zus}
+となる。普遍束での値 $c(\gamma_n)$ を決めれば、すべての束での値が決まる。
 
-$u$ が $H^2(\CP^\infty;\Z)\cong\Z$ の生成元であることを示す。上の同型を $X=\CP^\infty$ で見ると、$f\mapsto f^*u$ は、$[\CP^\infty,\CP^\infty]$ から $H^2(\CP^\infty;\Z)$ への全単射である。$f^*$ は $\Z$ の自己準同型なので整数倍で、$f^*u\in\Z u$ である。これが $\Z$ のすべての元を尽くすから、$u$ は生成元である。$c_1(\gamma_1)$ も生成元なので、$u=\pm c_1(\gamma_1)$ となる。よって $L\mapsto c_1(L)=\pm f_L^*u$ も、$H^2(X;\Z)$ への全単射である。
+(c) $\C^\infty\setminus\{0\}$ が可縮であることと、ファイバー束
+\begin{zus}
+\begin{tikzcd}
+\C^\times\arrow[r] & \C^\infty\setminus\{0\}\arrow[r] & \CP^\infty
+\end{tikzcd}
+\end{zus}
+のホモトピー完全列から、$\pi_i(\CP^\infty)\cong\pi_{i-1}(\C^\times)$（$i\ge2$）で、$\CP^\infty$ は単連結である。$\pi_2=\Z$、ほかの $\pi_i$ は $0$ なので、$\CP^\infty$ は $K(\Z,2)$ である。よって、同じ空間が 2~つの関手を表現する。
+\begin{zus}
+\begin{tikzcd}[column sep=5em]
+\mathrm{Vect}_1\arrow[r,Rightarrow,"\cong"',"\why{直線束の分類}"] & {[-,\CP^\infty]}\arrow[r,Rightarrow,"\cong"',"\why{$H^2$ の表現}"] & H^2(-;\Z)
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}
+L\arrow[r,mapsto] & f_L\arrow[r,mapsto] & f_L^*u
+\end{tikzcd}
+\end{zus}
+ここで $u\in H^2(\CP^\infty;\Z)$ は、$\gamma_1$ の行き先である（(a) による）。残るのは、$u=\pm c_1(\gamma_1)$ を示すことである。
+
+$X=\CP^\infty$ で見ると、右の同型は、全単射 $[\CP^\infty,\CP^\infty]\to H^2(\CP^\infty;\Z)\cong\Z$、$f\mapsto f^*u$ である。$f^*$ は $\Z$ の自己準同型なので整数倍で、$f^*u\in\Z u$ である。これが $\Z$ のすべての元を尽くすから、$u$ は生成元である。$c_1(\gamma_1)$ も生成元なので、$u=\pm c_1(\gamma_1)$ となる。よって $L\mapsto c_1(L)=\pm f_L^*u$ も、$H^2(X;\Z)$ への全単射である。
 \end{proof}
-基礎3 注意 4.8 では、多様体の上の滑らかな直線束について、同じ分類を層の完全列から得た。こちらの証明は、「直線束」と「$H^2$」という 2 つの関手が、同じ空間で表現されることを見ている。多様体 $M$ の上の gerbe が $H^3(M;\Z)$ で分類されること（gerbe1 定理 2.14）も、$K(\Z,3)$ が、射影ユニタリ群 $\mathrm{PU}(H)$（$H$ は可分な無限次元の Hilbert 空間）の分類空間であることと対応している（gerbe1 定理 6.9）。
+基礎3~注意~4.8 では、多様体の上の滑らかな直線束について、同じ分類を層の完全列から得た。こちらの証明は、「直線束」と「$H^2$」という 2~つの関手が、同じ空間で表現されることを見ている。多様体 $M$ の上の gerbe が $H^3(M;\Z)$ で分類されること（gerbe1~定理~2.14）も、$K(\Z,3)$ が、射影ユニタリ群 $\mathrm{PU}(H)$（$H$ は可分な無限次元の Hilbert 空間）の分類空間であることと対応している（gerbe1~定理~6.9）。
 
 \begin{rem}[米田の補題の使いどころ]\label{C:rem:use}
 この節の論法は、いつも同じ形をしている。
-\begin{enumerate}[label=(\roman*),leftmargin=2.2em,before=\raggedright]
-\item 作りたいものを、「それへの（あるいは、それからの）射の集合」で言い表す。
-\item 射の集合の間の同型を、自然に作る。
-\item 米田の補題で、対象の間の同型や射に戻す。
-\end{enumerate}
-(ii) の「自然に」を確かめるのを忘れると、(iii) は使えない。対象ごとに全単射があるだけでは、何も言えない。たとえば、$\Top$ のどの対象 $B$ についても、$\Top(B,\R)$ と $\Top(B,\R^2)$ の濃度は等しいが、$\R$ と $\R^2$ は同相ではない（$B\ne\emptyset$ なら $\Top(B,\R)$ は無限集合なので、$\Top(B,\R^2)=\Top(B,\R)^2$ と濃度が等しい。$B=\emptyset$ なら、どちらも 1 点である）。
+\begin{zus}
+\begin{tikzpicture}[bx/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=5pt},>={Computer Modern Rightarrow}]
+\node[bx](a) at (0,0){作りたい対象 $A$、$A'$};
+\node[bx](b) at (0,-2.4){射の集合の関手\\$\cC(A,-)$、$\cC(A',-)$};
+\node[bx](c) at (7.4,-2.4){自然な同型（や自然変換）\\$\cC(A,-)\cong\cC(A',-)$};
+\node[bx](d) at (7.4,0){対象の間の同型や射\\$A\cong A'$};
+\draw[->](a)--node[left,font=\small]{(i) 射の集合で言い表す}(b);
+\draw[->](b)--node[above,font=\small]{(ii) \emph{自然に}作る}(c);
+\draw[->](c)--node[right,font=\small]{(iii) 米田の補題}(d);
+\end{tikzpicture}
+\end{zus}
+(ii) の「自然に」を確かめるのを忘れると、(iii) は使えない。対象ごとに全単射があるだけでは、何も言えない。たとえば、$\Top$ のどの対象 $B$ についても、$\Top(B,\R)$ と $\Top(B,\R^2)$ の濃度は等しいが、$\R$ と $\R^2$ は同相ではない（$B\ne\emptyset$ なら $\Top(B,\R)$ は無限集合なので、$\Top(B,\R^2)=\Top(B,\R)^2$ と濃度が等しい。$B=\emptyset$ なら、どちらも 1~点である）。選んだ全単射 $\phi_B$ について、四角
+\begin{zus}
+\begin{tikzcd}[column sep=large]
+\Top(B,\R)\arrow[r,"\phi_B"]\arrow[d,"u^*"']\arrow[dr,phantom,"\why{可換とは限らない}"] & \Top(B,\R^2)\arrow[d,"u^*"]\\
+\Top(B',\R)\arrow[r,"\phi_{B'}"'] & \Top(B',\R^2)
+\end{tikzcd}
+\end{zus}
+が、すべての $u:B'\to B$ で可換になるようには、どう選んでもできない。
 \end{rem}
 
 \begin{keybox}{§3 の要点}
 \begin{itemize}[leftmargin=1.4em]
-\item $\Nat(\cC(-,A),F)\cong F(A)$、$\alpha\mapsto\alpha_A(1_A)$。
-\item 普遍性 $=$ 関手を表現すること $=$ 元の圏の始対象（反変なら終対象）。だから、ただ 1 つの同型を除いて一意である。
+\item $\Nat(\cC(-,A),F)\cong F(A)$、$\alpha\mapsto\alpha_A(1_A)$。証明は、$1_A$ を自然性の四角の 2~つの道で運ぶだけである。
+\item 普遍性 $=$ 関手を表現すること $=$ 元の圏の始対象（反変なら終対象）。だから、ただ 1~つの同型を除いて一意である。
 \item パラメータつきの普遍性からは、関手ができる（命題~\ref{C:prop:param}）。
 \end{itemize}
+\begin{center}
+\begin{zu}{$F:\cC\to\Set$ の普遍性}
+\begin{tikzcd}
+A\arrow[d,uniq,"\eu f"'] & x\arrow[d,mapsto,"F(f)"]\\ B & y
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$F:\cC\op\to\Set$ の普遍性}
+\begin{tikzcd}
+B\arrow[d,uniq,"\eu f"'] & y\\ A & x\arrow[u,mapsto,"F(f)"']
+\end{tikzcd}
+\end{zu}
+\end{center}
 \end{keybox}
 
 \subsection*{§\ref*{C:sec3} の問題}

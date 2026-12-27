@@ -2,51 +2,136 @@
 % 圏論 第1巻　§1
 %==================================================
 \section{主題と地図}\label{A:sec1}
-\begin{goalbox}{この節の要点}
+\begin{goalbox}{この節のねらい}
 \begin{enumerate}[leftmargin=2em,before=\raggedright]
-\item これまでの教材では、「普遍性で一意に決まる」「自然な同型」「極限をとる操作と完全性」という議論を、対象を変えながら何度もくり返した。圏論は、それを 1 度の証明にまとめる。
-\item 中心にあるのは、表現可能関手、極限、随伴の 3 つである。どれも「ある集合を、射の集合として表す」ことの変化形である。
+\item これまでの教材では、「普遍性で一意に決まる」「自然な同型」「極限をとる操作と完全性」という議論を、対象を変えながら何度もくり返した。圏論は、それを 1~度の証明にまとめる。
+\item 中心にあるのは、表現可能関手、極限、随伴の 3~つである。どれも「ある集合を、射の集合として表す」ことの変化形である。
 \item 具体的な例は、層、ベクトル束、$K$ 理論、$C^*$環からとる。
 \end{enumerate}
 \end{goalbox}
 
 \subsection{くり返し現れた議論}\label{A:ss:rep}
-次の 4 つの主張は、これまでの教材に出てきたものである。
+この節は見取り図である。圏、関手、随伴などの正確な定義は §\ref{B:sec2} 以降にある。いまは、対象は点、射は矢印とだけ思って、図の形を眺めればよい。
 
-\begin{itemize}[leftmargin=1.6em,before=\raggedright]
-\item 双線形写像 $V\times W\to U$ は、線形写像 $V\ot W\to U$ とただ 1 通りに対応する（基礎1 §1）。
-\item 前層 $P$ から層 $\sF$ への射は、層化 $P\sh$ からの射とただ 1 通りに対応する（基礎3 定理 2.10）。
-\item 可換モノイド $M$ から Abel 群 $A$ への準同型は、Grothendieck 群 $G(M)$ からの準同型とただ 1 通りに対応する（指数定理2 §3.1）。
-\item 安定な写像 $W\wedge X\to S$ は、$W\to DX$ とただ 1 通りに対応する（SW ホモトピー1 §3）。
-\end{itemize}
-どれも、「あるデータの集合が、特別な対象への（または、特別な対象からの）射の集合と一致する」と言っている。それぞれの場所では、対象の作り方が主役だった。しかし、そのあとで使った性質、たとえば、一意であること、ほかの操作と両立すること、写像に対しても定まることは、作り方によらず、「一致する」という事実だけから出る。その部分を取り出して、1 度だけ証明するのが、この巻の目標である。
+次の 4~つの主張は、これまでの教材に出てきたものである。並べて図に描くと、どれも同じ形をしている。黒の実線は与えられた射、青の破線は、それに対して「ただ 1~つある」射である。
 
-もう 1 つの例は、完全性である。大域切断 $\Gamma(X,-)$ は左完全だが、一般には右完全ではなく、テンソル積 $-\ot N$ は右完全だが、一般には左完全ではない。茎は完全である。この違いは、偶然ではない。$\Gamma(X,-)$ は右随伴、$-\ot N$ は左随伴、茎はフィルター余極限で、しかも左随伴である。
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 双線形写像 $V\times W\to U$ は、線形写像 $V\ot W\to U$ と 1~対 1 に対応する（基礎1~§1）。
+\item 前層 $P$ から層 $\sF$ への射は、層化 $P\sh$ からの射と 1~対 1 に対応する（基礎3~定理~2.10）。
+\item 可換モノイド $M$ から Abel 群 $A$ への準同型は、Grothendieck 群 $G(M)$ からの準同型と 1~対 1 に対応する（指数定理2~§3.1）。
+\item 安定な写像 $W\wedge X\to S$ は、$W\to DX$ と 1~対 1 に対応する（SW ホモトピー1~§3）。
+\end{enumerate}
+\begin{zus}
+\begin{zu}{(1) テンソル積}
+\begin{tikzcd}[column sep=2.2em]
+V\times W\arrow[r,"\ot"]\arrow[dr,"\why{双線形}"'] & V\ot W\arrow[d,uniq,"\why{線形}"]\\ & U
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{(2) 層化}
+\begin{tikzcd}[column sep=2.2em]
+P\arrow[r,"\theta"]\arrow[dr] & P\sh\arrow[d,uniq,"\exists!"]\\ & \sF
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{(3) Grothendieck 群}
+\begin{tikzcd}[column sep=2.2em]
+M\arrow[r]\arrow[dr] & G(M)\arrow[d,uniq,"\exists!"]\\ & A
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{(4) 双対}
+\begin{tikzcd}[column sep=2.2em]
+W\wedge X\arrow[r]\arrow[d,uniq,"\exists!\,\wedge\,1"'] & S\\ DX\wedge X\arrow[ur,"\why{評価}"'] &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(1) から (3) では、左上から出るどの射も、上の射を 1~つ通れば、縦の射に置き換えられる。(4) は矢印の向きが逆で、右上へ入るどの射も、評価の射 $DX\wedge X\to S$ を通る。
 
-\subsection{3 つの概念}\label{A:ss:three}
-\textbf{表現可能関手（§\ref{C:sec3}）。}圏 $\cC$ の対象 $A$ を、射の集合 $\cC(A,B)$ が $B$ によってどう変わるかで見る。米田の補題は、この見方で $A$ の情報が失われないことを保証する。
+どれも、「あるデータの集合が、特別な対象への（または、特別な対象からの）射の集合と一致する」と言っている。それぞれの場所では、対象の作り方が主役だった。しかし、そのあとで使った性質、たとえば、一意であること、ほかの操作と両立すること、写像に対しても定まることは、作り方によらず、「一致する」という事実だけから出る。その部分を取り出して、1~度だけ証明するのが、この巻の目標である。
 
-\textbf{極限と余極限（§\ref{D:sec4}）。}対象の図式 $(D_i)$ が与えられたとき、「すべての $D_i$ への、両立する射の組」を表現する対象が極限である。積、核、ファイバー積、逆極限が、1 つの定義にまとまる。
+もう 1~つの例は、完全性である。大域切断 $\Gamma(X,-)$ は左完全だが、一般には右完全ではなく、テンソル積 $-\ot N$ は右完全だが、一般には左完全ではない。茎は完全である。この違いは、偶然ではない。$\Gamma(X,-)$ は右随伴、$-\ot N$ は左随伴、茎はフィルター余極限で、しかも左随伴である。
 
-\textbf{随伴（§\ref{E:sec5}）。}$\cD(FA,B)\cong\cC(A,GB)$ という自然な同型で結ばれた関手の組である。上の 4 つの主張も、どれも随伴の形に書ける。2 つ目と 3 つ目は、$P$ と $M$ を動かせば、そのまま随伴である。1 つ目は $\Hom(V\ot W,U)\cong\Hom(V,\Hom(W,U))$ と、4 つ目は、$S$ を一般の $Y$ に替えた $\{W\wedge X,Y\}\cong\{W,Y\wedge DX\}$（SW ホモトピー1 系 3.12）と書けばよい。
+\begin{exbox}{図式で考えるとは}
+圏論では、対象を点、射を矢印で描き、「どの道をたどっても同じ」（図式が\emph{可換}である）という形で等式を書く。たとえば (2) の三角は、「$P\to\sF$ が与えられると、$P\to P\sh\to\sF$ が元の射に等しくなるような $P\sh\to\sF$ が、ただ 1~つある」という文を、1~つの図にしたものである。この巻では、定理も証明も、まず図を描き、何が与えられていて、何がただ 1~つ決まるかを言ってから、式に進む。描き方の約束は、§\ref{A:sec1} の前の「図式の読み方」にまとめた。
+\end{exbox}
 
-3 つの概念は、互いに言い換えられる。極限は、定数図式をとる関手の随伴であり、随伴は、表現可能性の族であり、表現する対象は、元の圏の始対象（空の図式の余極限）である。この言い換えの行き着く先が、第2巻の Kan 拡張である。
+\subsection{3~つの概念}\label{A:ss:three}
+\komidashi{表現可能関手（§\ref{C:sec3}）}圏 $\cC$ の対象 $A$ を、射の集合 $\cC(A,B)$ が $B$ によってどう変わるかで見る。米田の補題は、この見方で $A$ の情報が失われないことを保証する。
+\begin{zus}
+\begin{zu}{$A$ から出る射で、$A$ を見る}
+\begin{tikzcd}[column sep=2.6em,row sep=1em]
+ & B\\ A\arrow[ur]\arrow[r]\arrow[dr] & B'\\ & B''
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$A$ に入る射で、$A$ を見る}
+\begin{tikzcd}[column sep=2.6em,row sep=1em]
+T\arrow[dr] & \\ T'\arrow[r] & A\\ T''\arrow[ur] &
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-圏、関手、自然変換の一般的な定義は、Eilenberg と Mac~Lane の 1945 年の論文 [EM] で、随伴関手は、Kan の 1958 年の論文 [Kan] で導入された。この巻の構成は、Mac~Lane の教科書『圏論の基礎』[ML] を参考にしているが、文章、証明、問題は、これまでの教材に合わせて書き起こした。
+\komidashi{極限と余極限（§\ref{D:sec4}）}対象の図式 $(D_i)$ が与えられたとき、「すべての $D_i$ への、両立する射の組」を表現する対象が極限である。積、核、引き戻し、逆極限が、1~つの定義にまとまる。
+\begin{zus}
+\begin{zu}{積}
+\begin{tikzcd}[column sep=1.2em,row sep=1.8em]
+ & T\arrow[d,uniq,"\exists!"]\arrow[ddl,bend right=22]\arrow[ddr,bend left=22] & \\ & A\times B\arrow[dl]\arrow[dr] & \\ A & & B
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{引き戻し（ファイバー積）}
+\begin{tikzcd}[column sep=1.6em,row sep=1.8em]
+T\arrow[dr,uniq,"\exists!"{description}]\arrow[drr,bend left=16]\arrow[ddr,bend right=16] & & \\ & A\times_SB\arrow[r]\arrow[d]\arrow[dr,phantom,"\pb"{pos=0.08}] & B\arrow[d]\\ & A\arrow[r] & S
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{逆極限}
+\begin{tikzcd}[column sep=1.4em,row sep=1.8em]
+ & & T\arrow[d,uniq,"\exists!"]\arrow[ddl,bend right=24]\arrow[dd,bend left=60]\arrow[ddr,bend left=30] & \\ & & \lim D_n\arrow[dl]\arrow[d]\arrow[dr] & \\ \cdots\arrow[r] & D_2\arrow[r] & D_1\arrow[r] & D_0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\komidashi{随伴（§\ref{E:sec5}）}$\cD(FA,B)\cong\cC(A,GB)$ という自然な同型で結ばれた関手の組である。2~つの圏の間で、射を行き来させる規則と思えばよい。
+\begin{zus}
+\begin{zu}{$\cC$ の中}
+\begin{tikzcd}
+A\arrow[r] & GB
+\end{tikzcd}
+\end{zu}\qquad\raisebox{-4.4ex}{$\longleftrightarrow$}\qquad
+\begin{zu}{$\cD$ の中}
+\begin{tikzcd}
+FA\arrow[r] & B
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{2~つの圏}
+\begin{tikzcd}[column sep=4em]
+\cC\arrow[r,bend left=20,"F"]\arrow[r,phantom,"\why{$\bot$}"] & \cD\arrow[l,bend left=20,"G"]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+上の 4~つの主張も、どれも随伴の形に書ける。2~つ目と 3~つ目は、$P$ と $M$ を動かせば、そのまま随伴である。1~つ目は $\Hom(V\ot W,U)\cong\Hom(V,\Hom(W,U))$ と、4~つ目は、$S$ を一般の $Y$ に替えた $\{W\wedge X,Y\}\cong\{W,Y\wedge DX\}$（SW ホモトピー1~系~3.12）と書けばよい。
+
+3~つの概念は、互いに言い換えられる。極限は、定数図式をとる関手の随伴であり、随伴は、表現可能性の族であり、表現する対象は、「対象と元の組」のなす圏の始対象（空の図式の余極限）である。この言い換えの行き着く先が、第2巻の Kan 拡張である。
+\begin{zus}
+\begin{tikzpicture}[box/.style={draw=whc!70,rounded corners=2pt,font=\small,inner sep=5pt},lab/.style={font=\scriptsize\sffamily,text=whc,align=center},<->,>={Computer Modern Rightarrow}]
+\node[box](r) at (0,1.7){表現可能関手（§\ref*{C:sec3}）};\node[box](l) at (-4.9,0){極限と余極限（§\ref*{D:sec4}）};\node[box](a) at (4.9,0){随伴（§\ref*{E:sec5}）};
+\draw(r)--node[lab,above left]{極限は、錐の全体を表現する\\表現する対象は、始対象である}(l);
+\draw(r)--node[lab,above right]{随伴は、$A$ ごとの\\表現可能性の族}(a);
+\draw(l)--node[lab,below=2pt]{定数図式をとる関手 $\Delta$ の、右随伴と左随伴}(a);
+\end{tikzpicture}
+\end{zus}
+
+圏、関手、自然変換の一般的な定義は、Eilenberg と Mac~Lane の 1945~年の論文 [EM] で、随伴関手は、Kan の 1958~年の論文 [Kan] で導入された。この巻の構成は、Mac~Lane の教科書『圏論の基礎』[ML] を参考にしているが、文章、証明、問題は、これまでの教材に合わせて書き起こした。
 
 \subsection{主な定理と節の関係}\label{A:ss:main}
 \begin{itemize}[leftmargin=1.6em,before=\raggedright]
-\item \textbf{米田の補題（定理~\ref{C:thm:yo}）。}$\Nat(\cC(-,A),F)\cong F(A)$。
-\item \textbf{フィルター余極限と有限極限の交換（定理~\ref{D:thm:filt}）。}茎が完全であることの理由。
-\item \textbf{稠密性定理（定理~\ref{D:thm:dense}）。}小さい圏の上のどの前層も、表現可能な前層の余極限である。
-\item \textbf{右随伴は極限を保つ（定理~\ref{E:thm:rapl}）。}
-\item \textbf{随伴関手定理（定理~\ref{F:thm:gaft}、\ref{F:thm:saft}）。}極限を保つ関手が、いつ左随伴をもつか。応用として、自由群と、Stone--\Cech{} コンパクト化。
-\item \textbf{層の 6 つの関手（定理~\ref{G:thm:six}、命題~\ref{G:prop:glue}）。}$X$ の上の層を、開集合とその補集合の上の層から組み立てる。
+\item \komidashi{米田の補題（定理~\ref{C:thm:yo}）}$\Nat(\cC(-,A),F)\cong F(A)$。
+\item \komidashi{フィルター余極限と有限極限の交換（定理~\ref{D:thm:filt}）}茎が完全であることの理由。
+\item \komidashi{稠密性定理（定理~\ref{D:thm:dense}）}小さい圏の上のどの前層も、表現可能な前層の余極限である。
+\item \komidashi{右随伴は極限を保つ（定理~\ref{E:thm:rapl}）}
+\item \komidashi{随伴関手定理（定理~\ref{F:thm:gaft}、\ref{F:thm:saft}）}極限を保つ関手が、いつ左随伴をもつか。応用として、自由群と、Stone--\Cech{} コンパクト化。
+\item \komidashi{層の 6~つの関手（定理~\ref{G:thm:six}、命題~\ref{G:prop:glue}）}$X$ の上の層を、開集合とその補集合の上の層から組み立てる。
 \end{itemize}
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=9mm},>={Stealth[length=2mm]}]
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=9mm},>={Computer Modern Rightarrow}]
 \node[box] (s2) at (0,0) {§2 圏、関手、\\自然変換、圏同値};
 \node[box] (s3) at (4.3,0) {§3 米田の補題、\\普遍性};
 \node[box] (s4) at (8.6,0) {§4 極限と余極限、\\稠密性定理};

@@ -1,9 +1,9 @@
 %==================================================
 % 圏論 第1巻　§5
 %==================================================
-\Needspace*{16\baselineskip}
+\clearpage
 \section{随伴関手}\label{E:sec5}
-\begin{goalbox}{この節の要点}
+\begin{goalbox}{この節のねらい}
 \begin{enumerate}[leftmargin=2em,before=\raggedright]
 \item 随伴 $F\adj G$ とは、自然な同型 $\cD(FA,B)\cong\cC(A,GB)$ のことである。「各 $A$ ごとの普遍性」の族と言っても、「単位と余単位」の組と言っても同じである。
 \item 随伴は一意で、合成できる。圏同値は、随伴に取り替えられる。
@@ -12,73 +12,248 @@
 \end{enumerate}
 \end{goalbox}
 
-\subsection{3 つの定義}\label{E:ss:def}
+\subsection{3~つの定義}\label{E:ss:def}
+\begin{exbox}{小さい例：基底の行き先だけで、線形写像が決まる}
+集合 $S$ を基底とするベクトル空間を $\kk^{\oplus S}$ と書く。線形写像 $g:\kk^{\oplus S}\to W$ を与えることと、基底の行き先、すなわち、ただの写像 $f:S\to W$ を与えることは同じである。
+\begin{zus}
+\begin{zu}{集合の圏 $\Set$ の中}
+\begin{tikzcd}[column sep=3em]
+S\arrow[r,"f"] & UW
+\end{tikzcd}
+\end{zu}\qquad\raisebox{-4.4ex}{$\longleftrightarrow$}\qquad
+\begin{zu}{ベクトル空間の圏 $\Vect_\kk$ の中}
+\begin{tikzcd}[column sep=3em]
+\kk^{\oplus S}\arrow[r,"g"] & W
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$UW$ は、$W$ の構造を忘れて集合とみたものである。左の圏では「行き先」に関手 $U$ が、右の圏では「出発点」に関手 $S\mapsto\kk^{\oplus S}$ がかかっている。この対応が、随伴である。
+\end{exbox}
 \begin{defn}\label{E:def:adj}
 関手 $F:\cC\to\cD$ と $G:\cD\to\cC$ について、$A\in\cC$ と $B\in\cD$ の両方について自然な全単射
 \begin{equation}\label{E:eq:adj}
 \Phi_{A,B}:\cD(FA,B)\simto\cC(A,GB)
 \end{equation}
-が与えられているとき、$F$ は $G$ の\textbf{左随伴}、$G$ は $F$ の\textbf{右随伴}であるといい、$F\adj G$ と書く。$\Phi$ で対応する射を、互いの\textbf{転置}という。$B=FA$ のときの $1_{FA}$ の転置 $\eta_A:A\to GFA$ を\textbf{単位}、$A=GB$ のときの $1_{GB}$ の転置 $\varepsilon_B:FGB\to B$ を\textbf{余単位}という。
+が与えられているとき、$F$ は $G$ の\emph{左随伴}、$G$ は $F$ の\emph{右随伴}であるといい、$F\adj G$ と書く。$\Phi$ で対応する射を、互いの\emph{転置}という。$B=FA$ のときの $1_{FA}$ の転置 $\eta_A:A\to GFA$ を\emph{単位}、$A=GB$ のときの $1_{GB}$ の転置 $\varepsilon_B:FGB\to B$ を\emph{余単位}という。
 \end{defn}
-自然性から、転置は単位と余単位で書ける。$g:FA\to B$ は $g=g\cdot1_{FA}$ なので、$B$ についての自然性により
+\begin{zus}
+\begin{zu}{2~つの圏と、2~つの関手}
+\begin{tikzcd}[column sep=4em]
+\cC\arrow[r,bend left=20,"F"]\arrow[r,phantom,"\why{$\bot$}"] & \cD\arrow[l,bend left=20,"G"]
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{転置}
+\begin{tikzcd}[row sep=1.4em,column sep=3.6em]
+\why{$\cD$ の中} &[-2.4em] FA\arrow[r,"g"] & B\\ \why{$\cC$ の中} & A\arrow[r,"f=\Phi(g)"] & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+図の $\bot$ は、$\adj$ を回したもので、上の関手 $F$ が、下の関手 $G$ の左随伴であることを表す。
+\begin{zus}
+\begin{zu}{単位と余単位は、恒等射の転置}
+\begin{tikzcd}[row sep=1.4em]
+FA\arrow[r,"1_{FA}"] & FA & FGB\arrow[r,"\varepsilon_B"] & B\\ A\arrow[r,"\eta_A"] & GFA & GB\arrow[r,"1_{GB}"] & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\Phi$ が自然であるとは、転置が、前後に射をつなぐ操作と両立することである。$b:B\to B'$、$a:A'\to A$ について
+\begin{zus}
+\begin{zu}{$B$ について：$\Phi(bg)=G(b)\,\Phi(g)$}
+\begin{tikzcd}[row sep=1.4em,column sep=2.6em]
+FA\arrow[r,"g"] & B\arrow[r,"b"] & B'\\ A\arrow[r,"\Phi(g)"] & GB\arrow[r,"G(b)"] & GB'
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$A$ について：$\Phi(g\,F(a))=\Phi(g)\,a$}
+\begin{tikzcd}[row sep=1.4em,column sep=2.6em]
+FA'\arrow[r,"F(a)"] & FA\arrow[r,"g"] & B\\ A'\arrow[r,"a"] & A\arrow[r,"\Phi(g)"] & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\paragraph{転置は、単位と余単位で書ける}$g:FA\to B$ は $g=g\cdot1_{FA}$ なので、$B$ についての自然性により、$\Phi(g)=G(g)\eta_A$ となる。同じように、$A$ についての自然性により、$\Phi^{-1}(f)=\varepsilon_BF(f)$ である。
 \begin{equation}\label{E:eq:tr}
 \Phi(g)=G(g)\,\eta_A\quad(g:FA\to B),\qquad\Phi^{-1}(f)=\varepsilon_B\,F(f)\quad(f:A\to GB)
 \end{equation}
-となる（後の式は、$A$ についての自然性による）。
+図式では、次の 2~つの三角になる。左の図は「$\eta_A$ は、$A$ から $G(\cdot)$ への射のうち、いちばん普遍的なもの」と読める。
+\begin{zus}
+\begin{zu}{単位の普遍性（$\cC$ の中の三角と、$\cD$ の中の射）}
+\begin{tikzcd}
+A\arrow[r,"\eta_A"]\arrow[dr,"f"'] & GFA\arrow[d,"G(g)"] & FA\arrow[d,uniq,"\eu g"]\\ & GB & B
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{余単位の普遍性（$\cC$ の中の射と、$\cD$ の中の三角）}
+\begin{tikzcd}
+A\arrow[d,uniq,"\eu f"'] & FA\arrow[d,"F(f)"']\arrow[dr,"g"] & \\ GB & FGB\arrow[r,"\varepsilon_B"'] & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 \begin{thm}\label{E:thm:adj}
-\tP\ 関手 $G:\cD\to\cC$ について、次の 3 つのデータは、互いに 1 対 1 に対応する。
+\tP\ 関手 $G:\cD\to\cC$ について、次の 3~つのデータは、互いに 1~対 1 に対応する。
 \begin{enumerate}[label=(\alph*),leftmargin=2.2em]
 \item 関手 $F$ と、自然な全単射 \eqref{E:eq:adj}。
-\item 関手 $F$ と、自然変換 $\eta:1_\cC\To GF$、$\varepsilon:FG\To1_\cD$ で、\textbf{三角等式}
+\item 関手 $F$ と、自然変換 $\eta:1_\cC\To GF$、$\varepsilon:FG\To1_\cD$ で、\emph{三角等式}
 \begin{equation}\label{E:eq:tri}
 \varepsilon F\cdot F\eta=1_F,\qquad G\varepsilon\cdot\eta G=1_G
 \end{equation}
 をみたすもの。
-\item 各 $A\in\cC$ についての、対象 $F_A\in\cD$ と射 $\eta_A:A\to GF_A$ で、次の普遍性をもつもの：どの $B\in\cD$ と $f:A\to GB$ にも、$G(g)\eta_A=f$ となる $g:F_A\to B$ がただ 1 つある。
+\item 各 $A\in\cC$ についての、対象 $F_A\in\cD$ と射 $\eta_A:A\to GF_A$ で、次の普遍性をもつもの：どの $B\in\cD$ と $f:A\to GB$ にも、$G(g)\eta_A=f$ となる $g:F_A\to B$ がただ 1~つある。
 \end{enumerate}
 \end{thm}
+三角等式の $\cdot$ は、対象ごとの合成である。対象ごとに図式で書くと、次の 2~つの三角になる。「$F$ や $G$ を往復で 1~回余計にかけても、もとに戻れる」ことを言っている。
+\begin{zus}
+\begin{zu}{$\varepsilon F\cdot F\eta=1_F$（$\cD$ の中）}
+\begin{tikzcd}[column sep=large]
+FA\arrow[r,"F(\eta_A)"]\arrow[dr,equal] & FGFA\arrow[d,"\varepsilon_{FA}"]\\ & FA
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$G\varepsilon\cdot\eta G=1_G$（$\cC$ の中）}
+\begin{tikzcd}[column sep=large]
+GB\arrow[r,"\eta_{GB}"]\arrow[dr,equal] & GFGB\arrow[d,"G(\varepsilon_B)"]\\ & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \begin{proof}
-\textbf{(a)$\Rightarrow$(b)。}$\eta$ の自然性を見る。$a:A\to A'$ について、$GF(a)\eta_A$ は、\eqref{E:eq:tr} により $F(a)=1_{FA'}F(a)$ の転置で、$A$ についての自然性により $\Phi(1_{FA'})a=\eta_{A'}a$ に等しい。$\varepsilon$ も同様である。$1_{FA}=\Phi^{-1}(\eta_A)=\varepsilon_{FA}F(\eta_A)$ が三角等式の 1 つ目、$1_{GB}=\Phi(\varepsilon_B)=G(\varepsilon_B)\eta_{GB}$ が 2 つ目である。
+\komidashi{(a) から (b)}まず、$\eta$ の自然性を見る。$a:A\to A'$ について、四角の 2~つの道は、どちらも同じ射 $F(a):FA\to FA'$ の転置である。
+\begin{zus}
+\begin{tikzcd}[column sep=large]
+A\arrow[r,"\eta_A"]\arrow[d,"a"'] & GFA\arrow[d,"GF(a)"]\\ A'\arrow[r,"\eta_{A'}"'] & GFA'
+\end{tikzcd}\qquad\quad
+\begin{minipage}{8.6cm}
+\small 右回り：$GF(a)\,\eta_A=\Phi(F(a))$（式 \eqref{E:eq:tr}）\\[4pt]
+左回り：$\eta_{A'}\,a=\Phi(1_{FA'})\,a=\Phi(1_{FA'}F(a))$（$A$ についての自然性）
+\end{minipage}
+\end{zus}
+$\varepsilon$ も同様である。三角等式は、\eqref{E:eq:tr} を $\eta_A$ と $\varepsilon_B$ 自身に使ったものである：
+\[
+1_{FA}=\Phi^{-1}(\eta_A)=\varepsilon_{FA}F(\eta_A),\qquad 1_{GB}=\Phi(\varepsilon_B)=G(\varepsilon_B)\eta_{GB}.
+\]
 
-\textbf{(b)$\Rightarrow$(a)。}$\Phi(g)=G(g)\eta_A$、$\Psi(f)=\varepsilon_BF(f)$ とおく。このとき
-\begin{align*}
-\Psi\Phi(g)&=\varepsilon_B\,FG(g)\,F(\eta_A)=g\,\varepsilon_{FA}F(\eta_A)=g,\\
-\Phi\Psi(f)&=G(\varepsilon_B)\,GF(f)\,\eta_A=G(\varepsilon_B)\eta_{GB}f=f
-\end{align*}
-である。それぞれの 2 つ目の等号は、$\varepsilon$ と $\eta$ の自然性による。$\Phi$ の自然性は、$b:B\to B'$、$a:A'\to A$ について $G(b\,g\,F(a))\eta_{A'}=G(b)G(g)\,GF(a)\eta_{A'}=G(b)\,G(g)\eta_A\,a$ から分かる。(a) から作った (b) から (a) を作り直すと、\eqref{E:eq:tr} により元に戻る。逆の順でも、$\Phi(1_{FA})=\eta_A$、$\Psi(1_{GB})=\varepsilon_B$ なので元に戻る。
+\dan{(b) から (a)}$\Phi(g)=G(g)\eta_A$、$\Psi(f)=\varepsilon_BF(f)$ とおき、互いに逆であることを図で示す。$\Psi\Phi(g)$ は、次の図の上から右を通る道である。
+\begin{zus}
+\begin{zu}{$\Psi\Phi(g)=g$（$\cD$ の中）}
+\begin{tikzcd}[column sep=4.4em]
+FA\arrow[r,"F(\eta_A)"]\arrow[dr,equal,"\why{三角等式}"'{pos=0.7}] & FGFA\arrow[r,"FG(g)"]\arrow[d,"\varepsilon_{FA}"']\arrow[dr,phantom,"\why{$\varepsilon$ の自然性}"] & FGB\arrow[d,"\varepsilon_B"]\\ & FA\arrow[r,"g"'] & B
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$\Phi\Psi(f)=f$（$\cC$ の中）}
+\begin{tikzcd}[column sep=3.4em]
+A\arrow[r,"f"]\arrow[d,"\eta_A"']\arrow[dr,phantom,"\why{$\eta$ の自然性}"] & GB\arrow[d,"\eta_{GB}"]\arrow[dr,equal,"\why{三角等式}"{pos=0.4}] & \\ GFA\arrow[r,"GF(f)"'] & GFGB\arrow[r,"G(\varepsilon_B)"'] & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+左の図の上から右の道は $\varepsilon_B\,FG(g)\,F(\eta_A)=\varepsilon_BF(\Phi(g))=\Psi\Phi(g)$、左下の道は $g$ である。右の図の左から下の道は $G(\varepsilon_B)\,GF(f)\,\eta_A=G(\Psi(f))\,\eta_A=\Phi\Psi(f)$、上の道は $f$ である。$\Phi$ の自然性は、$b:B\to B'$、$a:A'\to A$ について
+\[
+G(b\,g\,F(a))\,\eta_{A'}=G(b)G(g)\,GF(a)\eta_{A'}=G(b)\,G(g)\eta_A\,a
+\]
+から分かる。(a) から作った (b) から (a) を作り直すと、\eqref{E:eq:tr} により元に戻る。逆の順でも、$\Phi(1_{FA})=\eta_A$、$\Psi(1_{GB})=\varepsilon_B$ なので元に戻る。
 
-\textbf{(a)$\Leftrightarrow$(c)。}(c) は、各 $A$ について、$(F_A,\eta_A)$ が関手 $\cC(A,G-):\cD\to\Set$ を表現することである（式 \eqref{C:eq:univ}）。命題~\ref{C:prop:param} により、$A\mapsto F_A$ は、ただ 1 通りに、\eqref{E:eq:adj} が $A$ についても自然になるような関手に延びる。(a) が (c) を与えることは、\eqref{E:eq:tr} による。
+\dan{(a) と (c)}(c) は、各 $A$ について、$(F_A,\eta_A)$ が関手 $\cC(A,G-):\cD\to\Set$ を表現することである（式 \eqref{C:eq:univ}）。命題~\ref{C:prop:param} により、$A\mapsto F_A$ は、ただ 1~通りに、\eqref{E:eq:adj} が $A$ についても自然になるような関手に延びる。延ばし方は、次の四角である。
+\begin{zus}
+\begin{zu}{$\cC$ の中}
+\begin{tikzcd}[column sep=large]
+A\arrow[r,"\eta_A"]\arrow[d,"a"'] & GF_A\arrow[d,"G(F(a))"]\\ A'\arrow[r,"\eta_{A'}"'] & GF_{A'}
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\cD$ の中}
+\begin{tikzcd}
+F_A\arrow[d,uniq,"\eu{F(a)}"]\\ F_{A'}
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(a) が (c) を与えることは、\eqref{E:eq:tr} による。
 \end{proof}
-実際に随伴を作るときは、(c) が使いやすい。関手 $F$ を前もって与える必要はなく、対象ごとに普遍的なものを 1 つ見つければよい。計算には (b) が使いやすい。双対に、$F$ が右随伴をもつことは、各 $B\in\cD$ について $\cD(F-,B):\cC\op\to\Set$ が表現可能であることと同じである。
+実際に随伴を作るときは、(c) が使いやすい。関手 $F$ を前もって与える必要はなく、対象ごとに普遍的なものを 1~つ見つければよい。計算には (b) が使いやすい。双対に、$F$ が右随伴をもつことは、各 $B\in\cD$ について $\cD(F-,B):\cC\op\to\Set$ が表現可能であることと同じである。
 
 \begin{ex}\label{E:ex:adj}
-(1) \textbf{自由と忘却。}忘却関手 $\Mod R\to\Set$ の左随伴は、$S$ に、$S$ を基底とする自由加群 $R^{\oplus S}$ を対応させる。単位は、元を基底の元に移す写像である。$\Grp\to\Set$ の左随伴は自由群、$\CRing\to\Set$ の左随伴は多項式環 $\Z[t_s:s\in S]$ である。
+(1) \komidashi{自由と忘却}忘却関手 $\Mod R\to\Set$ の左随伴は、$S$ に、$S$ を基底とする自由加群 $R^{\oplus S}$ を対応させる。単位は、元を基底の元に移す写像である。$\Grp\to\Set$ の左随伴は自由群、$\CRing\to\Set$ の左随伴は多項式環 $\Z[t_s:s\in S]$ である。
+\begin{zus}
+\begin{zu}{加群}
+\begin{tikzcd}
+S\arrow[r,"s\mapsto e_s"]\arrow[dr,"f"'] & R^{\oplus S}\arrow[d,uniq,"\eu g"]\\ & M
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{群}
+\begin{tikzcd}
+S\arrow[r]\arrow[dr,"f"'] & \why{自由群}\arrow[d,uniq,"\eu g"]\\ & H
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{可換環}
+\begin{tikzcd}
+S\arrow[r,"s\mapsto t_s"]\arrow[dr,"f"'] & {\Z[t_s]}\arrow[d,uniq,"\eu g"]\\ & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
+（どれも、上の横の射と斜めの射は集合の写像、右の縦の射は準同型である。三角は、集合の写像の図式として可換である。）
 
-(2) \textbf{テンソルと Hom。}\eqref{C:eq:cur} は、$-\ot W\adj\Hom(W,-)$ を表す。一般に、環の準同型 $R\to S$ による制限 $\Mod S\to\Mod R$ は、左随伴 $S\ot_R-$ と、右随伴 $\Hom_R(S,-)$ の両方をもつ。部分群 $H\subset G$ から決まる群環の包含 $\kk[H]\to\kk[G]$ に使えば、これらは表現の誘導と余誘導で、随伴は Frobenius の相互律である。
+(2) \komidashi{テンソルと Hom}\eqref{C:eq:cur} は、$-\ot W\adj\Hom(W,-)$ を表す。一般に、環の準同型 $R\to S$ による制限 $\Mod S\to\Mod R$ は、左随伴 $S\ot_R-$ と、右随伴 $\Hom_R(S,-)$ の両方をもつ。
+\begin{zus}
+\begin{tikzcd}[column sep=8em]
+\Mod S\arrow[r,"\why{制限}"{description}] & \Mod R\arrow[l,bend right=26,"S\ot_R-"']\arrow[l,bend left=26,"{\Hom_R(S,-)}"]
+\end{tikzcd}\qquad\quad 上から順に、左随伴 $\adj$ 制限 $\adj$ 右随伴
+\end{zus}
+部分群 $H\subset G$ から決まる群環の包含 $\kk[H]\to\kk[G]$ に使えば、これらは表現の誘導と余誘導で、随伴は Frobenius の相互律である。
 
-(3) \textbf{Grothendieck 群。}$G:\Mon\to\Ab$（$M\mapsto G(M)$）は、包含 $\Ab\subset\Mon$ の左随伴である。包含は、右随伴 $M\mapsto\{\text{可逆元}\}$ ももつ。
+(3) \komidashi{Grothendieck 群}Grothendieck 群をとる関手 $\Mon\to\Ab$、$M\mapsto G(M)$ は、包含 $\Ab\subset\Mon$ の左随伴である。包含は、右随伴 $M\mapsto\{\text{可逆元}\}$ ももつ。
 
-(4) \textbf{層化。}$(-)\sh:\PSh(X)\to\Sh(X)$ は、包含 $\Sh(X)\subset\PSh(X)$ の左随伴である。単位が $\theta:P\to P\sh$ である。
+(4) \komidashi{層化}$(-)\sh:\PSh(X)\to\Sh(X)$ は、包含 $\Sh(X)\subset\PSh(X)$ の左随伴である。単位が $\theta:P\to P\sh$ である。
 
-(5) \textbf{極限。}$\cC$ に $\cI$ の形の極限と余極限があるとき、\eqref{D:eq:lim} は、$\Delta:\cC\to\Fun\cI\cC$ について
+(5) \komidashi{極限}$\cC$ に $\cI$ の形の極限と余極限があるとき、\eqref{D:eq:lim} は、$\Delta:\cC\to\Fun\cI\cC$ について
 \begin{equation}\label{E:eq:limadj}
 \colim_\cI\ \adj\ \Delta\ \adj\ \lim_\cI
 \end{equation}
-であることを表す。命題~\ref{C:prop:param} により、$\lim_\cI$、$\colim_\cI$ は、図式についての関手になる。
+であることを表す。$\Delta\adj\lim$ の余単位 $\Delta(\lim D)\To D$ は極限の錐、$\colim\adj\Delta$ の単位 $D\To\Delta(\colim D)$ は余極限の余錐である。命題~\ref{C:prop:param} により、$\lim_\cI$、$\colim_\cI$ は、図式についての関手になる。
+\begin{zus}
+\begin{tikzcd}[column sep=8em]
+\cC\arrow[r,"\Delta"{description}] & \Fun\cI\cC\arrow[l,bend right=26,"\colim_\cI"']\arrow[l,bend left=26,"\lim_\cI"]
+\end{tikzcd}
+\end{zus}
 
-(6) \textbf{位相。}忘却関手 $\Top\to\Set$ の左随伴は離散位相、右随伴は密着位相である。
+(6) \komidashi{位相}忘却関手 $\Top\to\Set$ の左随伴は離散位相、右随伴は密着位相である。離散空間から出る写像と、密着空間に入る写像は、どれも連続だからである。
+\begin{zus}
+\begin{tikzcd}[column sep=8em]
+\Top\arrow[r,"\why{忘却}"{description}] & \Set\arrow[l,bend right=26,"\why{離散位相}"']\arrow[l,bend left=26,"\why{密着位相}"]
+\end{tikzcd}
+\end{zus}
 
-(7) \textbf{包絡環。}体 $\kk$ の上の、単位元をもつ結合的な代数 $A$ に、交換子を括弧とする Lie 代数を対応させる関手の左随伴が、普遍包絡環 $\g\mapsto U(\g)$ である。非可換幾何3 §2.4 では、その変形 $\mathcal U_\hbar(\g)$ を使った。
+(7) \komidashi{包絡環}体 $\kk$ の上の、単位元をもつ結合的な代数 $A$ に、交換子を括弧とする Lie 代数を対応させる関手の左随伴が、普遍包絡環 $\g\mapsto U(\g)$ である。非可換幾何3~§2.4 では、その変形 $\mathcal U_\hbar(\g)$ を使った。
 
-(8) \textbf{懸垂とループ。}基点つきの CW 複体のホモトピー類の圏では、$[\Sigma X,Y]\cong[X,\Omega Y]$ である（$\Omega Y$ は CW 複体とホモトピー同値なので、置き換えて考える\tC）。
+(8) \komidashi{懸垂とループ}基点つきの CW 複体のホモトピー類の圏では、$[\Sigma X,Y]\cong[X,\Omega Y]$ である（$\Omega Y$ は CW 複体とホモトピー同値なので、置き換えて考える\tC）。
 
-(9) \textbf{順序集合。}前順序集合の間の順序を保つ写像 $f:P\to Q$、$g:Q\to P$ について、$f\adj g$ とは、$f(p)\le q\iff p\le g(q)$ のことである（Galois 接続）。写像 $\varphi:S\to T$ の逆像 $\varphi^{-1}:2^T\to2^S$ は、左随伴に像 $A\mapsto\varphi(A)$、右随伴に $A\mapsto\{t:\varphi^{-1}(t)\subset A\}$ をもつ。
+(9) \komidashi{順序集合}前順序集合の間の順序を保つ写像 $f:P\to Q$、$g:Q\to P$ について、$f\adj g$ とは、$f(p)\le q\iff p\le g(q)$ のことである（Galois 接続）。写像 $\varphi:S\to T$ の逆像 $\varphi^{-1}:2^T\to2^S$ は、左随伴に像 $A\mapsto\varphi(A)$、右随伴に $A\mapsto\{t:\varphi^{-1}(t)\subset A\}$ をもつ。
+\begin{zus}
+\begin{zu}{Galois 接続}
+\begin{tikzcd}[row sep=1.2em]
+\why{$Q$ の中} & f(p)\arrow[r,"\le"] & q\\ \why{$P$ の中} & p\arrow[r,"\le"] & g(q)
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{部分集合の順序集合}
+\begin{tikzcd}[column sep=7em]
+2^T\arrow[r,"\varphi^{-1}"{description}] & 2^S\arrow[l,bend right=26,"A\mapsto\varphi(A)"']\arrow[l,bend left=26,"A\mapsto\{t:\varphi^{-1}(t)\subset A\}"]
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \end{ex}
+
+\begin{exbox}{小さい例：切り上げと切り捨て}
+整数の全体 $\Z$ と実数の全体 $\R$ を、大小関係で圏とみる。包含 $\iota:\Z\to\R$ は、左随伴に切り上げ $\lceil x\rceil$、右随伴に切り捨て $\lfloor x\rfloor$ をもつ。$n\in\Z$、$x\in\R$ について
+\[
+\lceil x\rceil\le n\iff x\le\iota(n),\qquad\qquad\iota(n)\le x\iff n\le\lfloor x\rfloor.
+\]
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw (-0.3,0)--(6.3,0);
+\foreach \x/\l in {0/1,2/2,4/3,6/4}{\node[vx,label=below:$\l$] at (\x,0){};}
+\draw (2.9,0.09)--(2.9,-0.09);\node[above] at (2.9,0.08){$x=2.45$};
+\draw[->] (2.9,-0.75) to[bend left=20] node[below left]{$\lfloor x\rfloor$} (2,-0.5);
+\draw[->] (2.9,-0.75) to[bend right=20] node[below right]{$\lceil x\rceil$} (4,-0.5);
+\end{tikzpicture}
+\end{zus}
+左随伴は「$x$ 以上の整数で、いちばん小さいもの」、右随伴は「$x$ 以下の整数で、いちばん大きいもの」である。左随伴は大きい側から、右随伴は小さい側から $x$ に近づく。この例は、第2巻の Kan 拡張でもう一度使う。
+\end{exbox}
 
 \subsection{一意性と合成、圏同値}\label{E:ss:uniq}
 \begin{prop}\label{E:prop:uniq}
-\tP\ (a) $F\adj G$、$F'\adj G$ なら、$F\cong F'$ である。単位と両立する自然同型は、ただ 1 つである。右随伴についても同じ。
+\tP\ (a) $F\adj G$、$F'\adj G$ なら、$F\cong F'$ である。単位と両立する自然同型は、ただ 1~つである。右随伴についても同じ。
 
 (b) $F\adj G$（$\cC\rightleftarrows\cD$）、$F'\adj G'$（$\cD\rightleftarrows\cE$）なら、$F'F\adj GG'$ である。
 
@@ -89,39 +264,131 @@
 \cD(F_1A,B)\arrow[r,"\sim"'] & \cC(A,G_1B)
 \end{tikzcd}
 \]
-によって 1 対 1 に対応する。$\alpha$ が同型であることと、$\beta$ が同型であることは同値である。
+によって 1~対 1 に対応する。$\alpha$ が同型であることと、$\beta$ が同型であることは同値である。
 \end{prop}
 \begin{proof}
-(b) $\cE(F'FA,B)\cong\cD(FA,G'B)\cong\cC(A,GG'B)$ で、どの同型も自然である。(c) 米田の補題により、$\alpha$ は、$A,B$ について自然な変換 $\cD(F_2A,B)\to\cD(F_1A,B)$ と同じもの、$\beta$ は、自然な変換 $\cC(A,G_2B)\to\cC(A,G_1B)$ と同じものである（系~\ref{C:cor:yo}(a) を、$B$、$A$ についてそれぞれ使う。残りの変数についての自然性が、$\alpha$、$\beta$ の自然性にあたる）。横の全単射でこれらを移し合えばよい。合成と恒等も移り合うので、同型は同型に対応する。(a) は、(c) で $F_1=F$、$F_2=F'$、$G_1=G_2=G$、$\beta=1$ としたものである。図式で $B=F'A$ として $1_{F'A}$ の行き先を見ると、$\beta=1$ に対応する $\alpha$ は、$G(\alpha_A)\eta_A=\eta'_A$ をみたす。この等式は、定理~\ref{E:thm:adj}(c) の普遍性により $\alpha_A$ を決めるので、単位と両立する自然同型は $\alpha$ だけである。
+(b)、(c)、(a) の順に示す。まず (b) では、随伴を 2~つつなぐ。
+\begin{zus}
+\begin{zu}{関手の合成}
+\begin{tikzcd}[column sep=2em]
+\cC\arrow[r,shift left=4.4pt,"F"] & \cD\arrow[r,shift left=4.4pt,"F'"]\arrow[l,shift left=4.4pt,"G"] & \cE\arrow[l,shift left=4.4pt,"G'"]
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{転置を 2~回とる}
+\begin{tikzcd}[column sep=3em]
+\cE(F'FA,B)\arrow[r,"\cong"',"\why{$F'\adj G'$}"] & \cD(FA,G'B)\arrow[r,"\cong"',"\why{$F\adj G$}"] & \cC(A,GG'B)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+どの同型も自然なので、$F'F\adj GG'$ である。
+
+(c) 命題の四角で、横は全単射なので、左の縦の写像と右の縦の写像は、互いに移し合える。左の縦で、$A,B$ について自然なものは、米田の補題により、$\alpha:F_1\To F_2$ と同じものである。右の縦で、$A,B$ について自然なものは、$\beta:G_2\To G_1$ と同じものである（系~\ref{C:cor:yo}(a) を、$B$、$A$ についてそれぞれ使う。残りの変数についての自然性が、$\alpha$、$\beta$ の自然性にあたる）。合成と恒等も移り合うので、同型は同型に対応する。
+
+(a) (c) で $F_1=F$、$F_2=F'$、$G_1=G_2=G$、$\beta=1$ とすると、対応する $\alpha:F\To F'$ は同型である。四角で $B=F'A$ とし、$1_{F'A}$ の行き先を見る。
+\begin{zus}
+\begin{tikzcd}
+\cD(F'A,F'A)\arrow[r,"\sim"]\arrow[d,"\alpha_A^*"'] & \cC(A,GF'A)\arrow[d,equal]\\ \cD(FA,F'A)\arrow[r,"\sim"'] & \cC(A,GF'A)
+\end{tikzcd}\qquad
+\begin{tikzcd}
+1\arrow[r,mapsto]\arrow[d,mapsto] & \eta'_A\arrow[d,mapsto]\\ \alpha_A\arrow[r,mapsto] & G(\alpha_A)\eta_A=\eta'_A
+\end{tikzcd}
+\end{zus}
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em]
+ & A\arrow[dl,"\eta_A"']\arrow[dr,"\eta'_A"] & \\ GFA\arrow[rr,"G(\alpha_A)"'] & & GF'A
+\end{tikzcd}
+\end{zus}
+下の三角は、「$\alpha$ が単位と両立する」ことを表す。この等式は、定理~\ref{E:thm:adj}(c) の普遍性により $\alpha_A$ を決めるので、単位と両立する自然同型は $\alpha$ だけである。
 \end{proof}
-(a) は、「$G$ の左随伴」という言い方で関手を定義してよいことを、(b) は、随伴の合成から関手の同型が得られることを意味する。たとえば、連続写像 $f,g$ について $(gf)_*=g_*f_*$ は明らかなので、左随伴の一意性から $(gf)^{-1}\cong f^{-1}g^{-1}$ が、計算なしに出る（§\ref{G:sec7}）。
+(a) は、「$G$ の左随伴」という言い方で関手を定義してよいことを、(b) は、随伴の合成から関手の同型が得られることを意味する。たとえば、連続写像 $X\xrightarrow fY\xrightarrow gZ$ について $(gf)_*=g_*f_*$ は明らかなので、左随伴の一意性から $(gf)^{-1}\cong f^{-1}g^{-1}$ が、計算なしに出る（§\ref{G:sec7}）。
+\begin{zus}
+\begin{zu}{右随伴どうしは等しい}
+\begin{tikzcd}[column sep=2.4em,row sep=2em]
+\Sh(X)\arrow[r,"f_*"]\arrow[dr,"(gf)_*"'] & \Sh(Y)\arrow[d,"g_*"]\\ & \Sh(Z)
+\end{tikzcd}
+\end{zu}\qquad\raisebox{-6.4ex}{$\Longrightarrow$}\qquad
+\begin{zu}{左随伴どうしは自然に同型}
+\begin{tikzcd}[column sep=2.4em,row sep=2em]
+\Sh(X) & \Sh(Y)\arrow[l,"f^{-1}"']\\ & \Sh(Z)\arrow[u,"g^{-1}"']\arrow[ul,"(gf)^{-1}"]
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 \begin{prop}\label{E:prop:eqadj}
 \tP\ $F:\cC\to\cD$ を圏同値、$G$ を逆向きの関手、$\eta:1\cong GF$ を自然同型とする。このとき、$\eta$ を単位とする随伴 $F\adj G$ があり、余単位も自然同型である。また、$G\adj F$ でもある。とくに、圏同値は、極限も余極限も保つ。
 \end{prop}
 \begin{proof}
-$F$ は充満忠実（定理~\ref{B:thm:eqv}）である。$F':\cD\to\cC$ を、$F'F\cong1$、$FF'\cong1$ となる関手とすると、$G\cong GFF'\cong F'$ なので、$G$ も圏同値で、充満忠実である。写像 $\Phi:\cD(FA,B)\to\cC(A,GB)$、$g\mapsto G(g)\eta_A$ は、$G$ が充満忠実で $\eta_A$ が同型なので、全単射である。$A$、$B$ について自然であることは、定理~\ref{E:thm:adj} の (b)$\Rightarrow$(a) の計算と同じ（$\eta$ の自然性だけを使う）。余単位は、三角等式 $G(\varepsilon_B)\eta_{GB}=1$ から $G(\varepsilon_B)$ が同型で、$G$ が充満忠実なので、補題~\ref{B:lem:ff} により同型である。$\varepsilon^{-1}:1\cong FG$ を使って、同じ議論を $G$ と $F$ を入れ替えて使うと、$G\adj F$ が出る。最後の主張は、次の定理~\ref{E:thm:rapl} による。
+$F$ は充満忠実（定理~\ref{B:thm:eqv}）である。$F':\cD\to\cC$ を、$F'F\cong1$、$FF'\cong1$ となる関手とすると、$G\cong GFF'\cong F'$ なので、$G$ も圏同値で、充満忠実である。$\Phi(g)=G(g)\eta_A$ とおくと、これは 2~つの全単射の合成である。
+\begin{zus}
+\begin{tikzcd}[column sep=large]
+\cD(FA,B)\arrow[r,"G","\cong"'] & \cC(GFA,GB)\arrow[r,"\eta_A^*","\cong"'] & \cC(A,GB)
+\end{tikzcd}\qquad\quad
+\begin{tikzcd}
+g\arrow[r,mapsto] & G(g)\arrow[r,mapsto] & G(g)\eta_A
+\end{tikzcd}
+\end{zus}
+（左は $G$ が充満忠実だから、右は $\eta_A$ が同型だからである。）$A$、$B$ について自然であることは、定理~\ref{E:thm:adj} の (b) から (a) を出した計算と同じ（$\eta$ の自然性だけを使う）。余単位は、三角等式 $G(\varepsilon_B)\eta_{GB}=1$ から $G(\varepsilon_B)$ が同型で、$G$ が充満忠実なので、補題~\ref{B:lem:ff} により同型である。$\varepsilon^{-1}:1\cong FG$ を使って、同じ議論を $G$ と $F$ を入れ替えて使うと、$G\adj F$ が出る。最後の主張は、次の定理~\ref{E:thm:rapl} による。
 \end{proof}
 
 \subsection{右随伴は極限を保つ}\label{E:ss:rapl}
 \begin{thm}\label{E:thm:rapl}
 \tP\ $F\adj G$、$F:\cC\to\cD$ とする。$G$ は、$\cD$ にあるすべての極限を保つ。$F$ は、$\cC$ にあるすべての余極限を保つ。
 \end{thm}
+\paragraph{考え方}$A$ から $GD$ への錐を転置すると、$FA$ から $D$ への錐になる。錐を転置で行き来させるだけで、証明が終わる（両端は $\cC$ の中、中央の 2~つは $\cD$ の中）。
+\begin{zus}
+\begin{zu}{$GD$ への錐}
+\begin{tikzcd}[column sep=1.2em]
+ & A\arrow[dl,"f_i"']\arrow[dr,"f_j"] & \\ GD_i\arrow[rr] & & GD_j
+\end{tikzcd}
+\end{zu}\ \raisebox{-7ex}{$\overset{\text{転置}}{\longleftrightarrow}$}\ 
+\begin{zu}{$D$ への錐}
+\begin{tikzcd}[column sep=1.2em]
+ & FA\arrow[dl]\arrow[dr] & \\ D_i\arrow[rr] & & D_j
+\end{tikzcd}
+\end{zu}\ \raisebox{-7ex}{$\overset{\text{普遍性}}{\longleftrightarrow}$}\ 
+\begin{zu}{$L$ への射}
+\begin{tikzcd}[row sep=1.2em]
+FA\arrow[d,uniq,"\exists!"]\\ L
+\end{tikzcd}
+\end{zu}\ \raisebox{-7ex}{$\overset{\text{転置}}{\longleftrightarrow}$}\ 
+\begin{zu}{$GL$ への射}
+\begin{tikzcd}[row sep=1.2em]
+A\arrow[d,uniq,"\exists!"]\\ GL
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \begin{proof}
 $D:\cI\to\cD$ の極限を $L$ とする。$A\in\cC$ について自然に
-\[
-\cC(A,GL)\cong\cD(FA,L)\cong\lim_i\cD(FA,D_i)\cong\lim_i\cC(A,GD_i)
-\]
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+\cC(A,GL)\arrow[r,"\cong"',"\why{転置}"] & \cD(FA,L)\arrow[r,"\cong"',"\why{極限}"] & \lim_i\cD(FA,D_i)\arrow[r,"\cong"',"\why{転置}"] & \lim_i\cC(A,GD_i)
+\end{tikzcd}
+\end{zus}
 となる。射影を $p_i:L\to D_i$ とすると、転置の自然性 $\Phi(p_ig)=G(p_i)\Phi(g)$ により、この同型の $i$ 成分は $f\mapsto G(p_i)f$ である。命題~\ref{D:prop:rep}(d) により、$GL$ は $GD$ の極限である。後半は双対である。
 \end{proof}
 この定理は、短いわりに、使い道が広い。
 
 \begin{ex}\label{E:ex:rapl}
-(1) 左 $R$ 加群 $N$ について、右 $R$ 加群の圏から $\Ab$ への関手 $-\ot_RN$ は、右随伴 $\Hom_\Z(N,-)$ をもつので、余核と直和を保つ。とくに、右完全である。$\Hom_R(M,-):\Mod R\to\Ab$ は、$A\mapsto M\ot_\Z A$ の右随伴なので、極限を保つ。とくに、核を保ち、左完全である。
+(1) $N$ を左 $R$ 加群とする。関手 $-\ot_RN$（右 $R$ 加群の圏から $\Ab$ へ）は、右随伴 $\Hom_\Z(N,-)$ をもつので、余核と直和を保つ。とくに、右完全である。$\Hom_R(M,-):\Mod R\to\Ab$ は、$A\mapsto M\ot_\Z A$ の右随伴なので、極限を保つ。とくに、核を保ち、左完全である。
+\begin{zus}
+\begin{zu}{左随伴 $-\ot_RN$ は、余核を余核に移す}
+\begin{tikzcd}[column sep=1.6em,row sep=1.2em]
+L\arrow[r] & M\arrow[r,epi] & Q\arrow[r] & 0\\ L\ot N\arrow[r] & M\ot N\arrow[r,epi] & Q\ot N\arrow[r] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{zus}
+\begin{zu}{右随伴 $\Hom_R(M,-)$ は、核を核に移す}
+\begin{tikzcd}[column sep=1.6em,row sep=1.2em]
+0\arrow[r] & K\arrow[r,mono] & P\arrow[r] & Q\\ 0\arrow[r] & \Hom(M,K)\arrow[r,mono] & \Hom(M,P)\arrow[r] & \Hom(M,Q)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+（どちらも、上の段が完全なら、下の段も完全である。）
 
 (2) 群の圏から集合の圏への忘却関手は、極限を保つ。だから、群の積や等化子の下にある集合は、集合の積や等化子でなければならない。一方、余積は保たない（自由積の下にある集合は非交和ではない）ので、忘却関手は右随伴をもたない。
 
-(3) $K$ 群をとる操作 $G:\Mon\to\Ab$ は、左随伴なので、有限の積（$=$ 余積、直和）を保つ。$\mathrm{Vect}(X\sqcup Y)=\mathrm{Vect}(X)\times\mathrm{Vect}(Y)$ から、$K(X\sqcup Y)=K(X)\oplus K(Y)$ が出る。
+(3) Grothendieck 群をとる関手 $\Mon\to\Ab$ は、左随伴なので、有限の積（$=$ 余積、直和）を保つ。$\mathrm{Vect}(X\sqcup Y)=\mathrm{Vect}(X)\times\mathrm{Vect}(Y)$ から、$K(X\sqcup Y)=K(X)\oplus K(Y)$ が出る。
 
 (4) 層の圏で、核は、開集合ごとに核をとればよい。余核は、開集合ごとに余核をとってから、層化しなければならない。この非対称は、包含 $\Sh(X)\subset\PSh(X)$ が右随伴であることの現れである（次の小節）。
 \end{ex}
@@ -131,16 +398,29 @@ $D:\cI\to\cD$ の極限を $L$ とする。$A\in\cC$ について自然に
 \tP\ $F\adj G$ とする。(a) $G$ が充満忠実であることと、余単位 $\varepsilon:FG\To1$ が自然同型であることは同値である。(b) $F$ が充満忠実であることと、単位 $\eta$ が自然同型であることは同値である。
 \end{prop}
 \begin{proof}
-(a) $B,B'\in\cD$ について、合成
-\[
-\cD(B,B')\xrightarrow{\ G\ }\cC(GB,GB')\xrightarrow{\Phi^{-1}}\cD(FGB,B')
-\]
-は、$h\mapsto\varepsilon_{B'}FG(h)=h\,\varepsilon_B$、すなわち $\varepsilon_B^*$ である。$\Phi^{-1}$ は全単射だから、$G$ が充満忠実であることは、すべての $B,B'$ で $\varepsilon_B^*$ が全単射であること、すなわち（系~\ref{C:cor:yo}(c) を $\cD\op$ に使って）すべての $\varepsilon_B$ が同型であることと同値である。(b) は双対である。
+(a) $B,B'\in\cD$ について、$G$ で移してから転置で戻す写像を考える。
+\begin{zus}
+\begin{tikzcd}[column sep=0.6em]
+\cD(B,B')\arrow[rr,"\varepsilon_B^*"]\arrow[dr,"G"'] & & \cD(FGB,B')\\ & \cC(GB,GB')\arrow[ur,"\Phi^{-1}"',"\cong"] &
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=1em]
+h\arrow[rr,mapsto]\arrow[dr,mapsto] & & \varepsilon_{B'}FG(h)=h\,\varepsilon_B\\ & G(h)\arrow[ur,mapsto] &
+\end{tikzcd}
+\end{zus}
+右上の等号は $\varepsilon$ の自然性なので、三角は可換である。$\Phi^{-1}$ は全単射だから、$G$ が充満忠実であることは、すべての $B,B'$ で $\varepsilon_B^*$ が全単射であること、すなわち（系~\ref{C:cor:yo}(c) を $\cD\op$ に使って）すべての $\varepsilon_B$ が同型であることと同値である。(b) は双対である。
 \end{proof}
 
 \begin{defn}\label{E:def:refl}
-充満部分圏 $\cD\subset\cC$ の包含 $G$ が左随伴 $F$ をもつとき、$\cD$ を\textbf{反射的部分圏}、$F$ を\textbf{反射}という。$\cD$ は、$\cC$ での同型で閉じているとする。
+充満部分圏 $\cD\subset\cC$ の包含 $G$ が左随伴 $F$ をもつとき、$\cD$ を\emph{反射的部分圏}、$F$ を\emph{反射}という。$\cD$ は、$\cC$ での同型で閉じているとする。
 \end{defn}
+\begin{zus}
+\begin{tikzcd}
+A\arrow[r,"\eta_A"]\arrow[dr,"f"'] & FA\arrow[d,uniq,"\eu g"]\\ & D
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{9.4cm}
+$A\in\cC$、$FA,D\in\cD$。$\cD$ の対象への射は、どれも、$\eta_A$ をただ 1~通りに経由する。$FA$ は、「$A$ を、$\cD$ の中でいちばんよく近似したもの」である。
+\end{minipage}
+\end{zus}
 
 \begin{thm}\label{E:thm:refl}
 \tP\ $\cD\subset\cC$ を反射的部分圏、$F$ を反射、$D:\cI\to\cD$ を図式とする。
@@ -154,7 +434,36 @@ $D:\cI\to\cD$ の極限を $L$ とする。$A\in\cC$ について自然に
 \begin{proof}
 (b) $F$ は余極限を保つので、$FK=\colim_iFG(D_i)$ で、命題~\ref{E:prop:ffadj} により $FG(D_i)\cong D_i$（自然に）である。
 
-(a) $L\in\cD$ を示せば、$\cD$ は充満なので、$L$ は $\cD$ での極限になる。射影 $p_i:L\to D_i$ は、$D_i\in\cD$ なので、$\eta_L:L\to FL$ を通して $p_i=p_i'\eta_L$、$p_i':FL\to D_i$ とただ 1 通りに書ける（$G$ は書かない）。一意性から、$(p_i')$ は $D$ への錐になる。よって $r:FL\to L$ で $p_ir=p_i'$ となるものがある。$p_i\,r\eta_L=p_i'\eta_L=p_i$ だから、$r\eta_L=1_L$ である。すると $(\eta_Lr)\eta_L=\eta_L=1_{FL}\eta_L$ で、$FL\in\cD$ への射は $\eta_L$ との合成で決まるから、$\eta_Lr=1_{FL}$ となる。$L\cong FL\in\cD$ である。(c) は (a) と (b) による。
+(a) $L\in\cD$ を示せば、$\cD$ は充満なので、$L$ は $\cD$ での極限になる。$\eta_L:L\to FL$ が同型であることを示す（$G$ は書かない）。
+
+\Step{1}{逆向きの射 $r$ を作る}射影 $p_i:L\to D_i$ は、$D_i\in\cD$ なので、$\eta_L$ をただ 1~通りに経由する（左の図の $p_i'$）。一意性から、$(p_i')$ は $D$ への錐になる。$L$ は極限だから、$p_ir=p_i'$ となる $r:FL\to L$ がただ 1~つある（右の図）。
+\begin{zus}
+\begin{zu}{反射の普遍性}
+\begin{tikzcd}
+L\arrow[r,"\eta_L"]\arrow[dr,"p_i"'] & FL\arrow[d,uniq,"\eu{p_i'}"]\\ & D_i
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{極限の普遍性}
+\begin{tikzcd}
+FL\arrow[r,uniq,"\eu r"]\arrow[dr,"p_i'"'] & L\arrow[d,"p_i"]\\ & D_i
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\Step{2}{$r\eta_L=1_L$}2~つの三角をつなぐと、$p_i\,(r\eta_L)=p_i'\eta_L=p_i=p_i\,1_L$ がすべての $i$ で成り立つ。$L$ への射は $p_i$ との合成で決まるから、$r\eta_L=1_L$ である。
+\begin{zus}
+\begin{tikzcd}
+L\arrow[r,"\eta_L"]\arrow[dr,"p_i"'] & FL\arrow[r,"r"]\arrow[d,"p_i'"] & L\arrow[dl,"p_i"]\\ & D_i &
+\end{tikzcd}
+\end{zus}
+
+\Step{3}{$\eta_Lr=1_{FL}$}$(\eta_Lr)\eta_L=\eta_L(r\eta_L)=\eta_L=1_{FL}\eta_L$ である。$FL\in\cD$ への射は $\eta_L$ との合成で決まるから、$\eta_Lr=1_{FL}$ となる。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+L\arrow[r,"\eta_L"]\arrow[dr,"\eta_L"'] & FL\arrow[d,shift left=3.6pt,"\eta_Lr"]\arrow[d,shift right=3.6pt,"1"']\\ & FL
+\end{tikzcd}
+\end{zus}
+よって $L\cong FL\in\cD$ である。(c) は (a) と (b) による。
 \end{proof}
 
 \begin{ex}\label{E:ex:refl}
@@ -164,7 +473,29 @@ $D:\cI\to\cD$ の極限を $L$ とする。$A\in\cC$ について自然に
 
 (3) 完備な距離空間は、（距離を増やさない写像の圏で）反射的で、反射は完備化である。捩れのない Abel 群は $\Ab$ の中で反射的で、反射は捩れ部分群による商である。
 
-(4) $\CHaus\subset\Top$ は反射的である。反射は Stone--\Cech{} コンパクト化とよばれる。これは、§\ref{F:ss:saft} で、随伴関手定理の例として示す。
+(4) $\CHaus\subset\Top$ は反射的である。反射は Stone--\Cech{} コンパクト化と呼ばれる。これは、§\ref{F:ss:saft} で、随伴関手定理の例として示す。
+\begin{zus}
+\begin{zu}{(1) $A$ は Abel 群}
+\begin{tikzcd}[column sep=2em]
+G\arrow[r,epi]\arrow[dr,"f"'] & G/[G,G]\arrow[d,uniq,"\exists!"]\\ & A
+\end{tikzcd}
+\end{zu}\quad
+\begin{zu}{(2) $\sF$ は層}
+\begin{tikzcd}[column sep=2em]
+P\arrow[r,"\theta"]\arrow[dr,"f"'] & P\sh\arrow[d,uniq,"\exists!"]\\ & \sF
+\end{tikzcd}
+\end{zu}\quad
+\begin{zu}{(3) $Y$ は完備}
+\begin{tikzcd}[column sep=2em]
+X\arrow[r,mono]\arrow[dr,"f"'] & \widehat X\arrow[d,uniq,"\exists!"]\\ & Y
+\end{tikzcd}
+\end{zu}\quad
+\begin{zu}{(4) $Y\in\CHaus$}
+\begin{tikzcd}[column sep=2em]
+X\arrow[r,"\eta_X"]\arrow[dr,"f"'] & \beta X\arrow[d,uniq,"\exists!"]\\ & Y
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \end{ex}
 反射は、「$\cD$ の対象にする、いちばん経済的な方法」である。反射的部分圏の見方は、「特定の射をむりに同型にする」操作（局所化）とも関係する。第2巻の導来圏は、擬同型を同型にする局所化である。
 
@@ -175,6 +506,18 @@ $D:\cI\to\cD$ の極限を $L$ とする。$A\in\cC$ について自然に
 \item 右随伴は極限を、左随伴は余極限を保つ。
 \item 右随伴が充満忠実 $\iff$ 余単位が同型。反射的部分圏の余極限は、反射を施して計算する。
 \end{itemize}
+\begin{center}
+\begin{zu}{単位の普遍性}
+\begin{tikzcd}
+A\arrow[r,"\eta_A"]\arrow[dr,"f"'] & GFA\arrow[d,"G(g)"] & FA\arrow[d,uniq,"\eu g"]\\ & GB & B
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{三角等式}
+\begin{tikzcd}
+FA\arrow[r,"F\eta"]\arrow[dr,equal] & FGFA\arrow[d,"\varepsilon F"] & GB\arrow[r,"\eta G"]\arrow[dr,equal] & GFGB\arrow[d,"G\varepsilon"]\\ & FA & & GB
+\end{tikzcd}
+\end{zu}
+\end{center}
 \end{keybox}
 
 \subsection*{§\ref*{E:sec5} の問題}

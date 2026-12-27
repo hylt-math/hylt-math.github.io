@@ -1,20 +1,36 @@
 %==================================================
 % 圏論 第1巻　§7
 %==================================================
-\Needspace*{16\baselineskip}
+\clearpage
 \section{層の圏で使う}\label{G:sec7}
-\begin{goalbox}{この節の要点}
+\begin{goalbox}{この節のねらい}
 \begin{enumerate}[leftmargin=2em,before=\raggedright]
 \item 層の圏は、前層の圏の反射的部分圏で、層化は完全である。茎は、有限極限とすべての余極限を保つ。
 \item 連続写像 $f$ から、随伴 $f^{-1}\adj f_*$ ができる。茎も、定数層も、その特別な場合である。
-\item 開集合 $U$ とその補集合 $Z$ から、$j_!\adj j^{-1}\adj j_*$、$i^{-1}\adj i_*\adj i^!$ という 6 つの関手ができ、$X$ の上の層は、$U$ と $Z$ の上の層と、1 つの射から組み立てられる。
+\item 開集合 $U$ とその補集合 $Z$ から、$j_!\adj j^{-1}\adj j_*$、$i^{-1}\adj i_*\adj i^!$ という 6~つの関手ができ、$X$ の上の層は、$U$ と $Z$ の上の層と、1~つの射から組み立てられる。
 \item 右随伴は（左随伴がモノ射を保てば）入射的対象を保つ。層の圏に入射的対象が十分あることが、これから出る。
 \end{enumerate}
 \end{goalbox}
 この節では、$X,Y$ は位相空間、層は Abel 群の層とする。$\PSh(X):=\Fun{\Op(X)\op}\Ab$、$\Sh(X)\subset\PSh(X)$ を層の充満部分圏とする。
 
 \subsection{層の圏の極限と余極限}\label{G:ss:sh}
-基礎3 では、前層に $\sF(\emptyset)=0$ を仮定した。ここでは仮定しない。層については、例~\ref{D:ex:sheaf} で見たように、自動的に成り立つ。層化の構成（基礎3 定理 2.10）は、この仮定を使っておらず、そのまま通用する（$P\sh(\emptyset)=0$ になる）。
+基礎3 では、前層に $\sF(\emptyset)=0$ を仮定した。ここでは仮定しない。層については、例~\ref{D:ex:sheaf} で見たように、自動的に成り立つ。層化の構成（基礎3~定理~2.10）は、この仮定を使っておらず、そのまま通用する（$P\sh(\emptyset)=0$ になる）。
+\begin{zus}
+\begin{tikzcd}[column sep=4em]
+\PSh(X)\arrow[r,bend left=18,"(-)\sh"]\arrow[r,phantom,"\why{$\bot$}"] & \Sh(X)\arrow[l,bend left=18,"\why{包含}"]
+\end{tikzcd}\qquad\quad 層化は、包含の左随伴（例~\ref{E:ex:adj}(4)）
+\end{zus}
+\begin{exbox}{小さい例：余極限では、層化が要る}
+$X=\C^\times$ とし、正則関数の層 $\cO$ から、$0$ にならない正則関数の（掛け算の）層 $\cO^\times$ への射 $\exp:f\mapsto e^f$ の余核を考える。開集合ごとに余核をとった前層を $Q$ とする。
+\begin{zus}
+\begin{zu}{前層の圏 $\PSh(X)$ の中（$Q\sh$ は $Q$ の層化）}
+\begin{tikzcd}[column sep=2.6em]
+\cO\arrow[r,"\exp"] & \cO^\times\arrow[r,epi] & Q\arrow[r,"\theta"] & Q\sh=0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$Q(\C^\times)\ne0$ である（$z\in\cO^\times(\C^\times)$ は、$\C^\times$ の上の 1~価な対数をもたない）。しかし、小さい円板の上では対数がとれるので、$Q$ の茎は $0$、よって層化は $Q\sh=0$ である。層の圏での余核は $0$ で、$\exp$ は層の全射である。
+\end{exbox}
 
 \begin{thm}\label{G:thm:sh}
 \tP\ (a) $\Sh(X)$ は完備かつ余完備である。極限は、開集合ごとの極限で、余極限は、開集合ごとの余極限の層化である。
@@ -27,8 +43,20 @@
 (a) $\PSh(X)$ は、命題~\ref{D:prop:fun} により完備かつ余完備で、極限も余極限も開集合ごとに計算できる。$\Sh(X)$ は反射的部分圏だから、定理~\ref{E:thm:refl} による。
 
 (b) 前層の茎 $\PSh(X)\to\Ab$ は、フィルター余極限なので、有限極限を保ち（定理~\ref{D:thm:filt}）、すべての余極限を保つ（命題~\ref{D:prop:inter}）。(a) により、層の極限は前層の極限だから、有限極限については正しい。余極限については、$\theta:P\to P\sh$ が茎の同型を引き起こすことによる。
+\begin{zus}
+\begin{zu}{極限（包含は極限を保つ）}
+\begin{tikzcd}[column sep=2.6em]
+\Sh(X)\arrow[r,mono]\arrow[dr,"\sF\mapsto\sF_x"'] & \PSh(X)\arrow[d,"P\mapsto P_x"]\\ & \Ab
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{余極限（前層の余極限を層化する）}
+\begin{tikzcd}[column sep=2.6em]
+\PSh(X)\arrow[r,"(-)\sh"]\arrow[dr,"P\mapsto P_x"'] & \Sh(X)\arrow[d,"\sF\mapsto\sF_x"]\\ & \Ab
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-(c) 余極限を保つのは、左随伴だからである。$j\mapsto P_j$ を前層の有限図式とする。自然な射 $(\lim_jP_j)\sh\to\lim_jP_j\sh$ は、層の射で、$x$ での茎は、(b) の証明と、$\theta$ が茎の同型を引き起こすことから、$\lim_j(P_j)_x\to\lim_j(P_j)_x$ の恒等写像になる。茎ごとに同型な層の射は同型である（基礎3 命題 2.14）。
+(c) 余極限を保つのは、左随伴だからである。$j\mapsto P_j$ を前層の有限図式とする。自然な射 $(\lim_jP_j)\sh\to\lim_jP_j\sh$ は、層の射で、$x$ での茎は、(b) の証明と、$\theta$ が茎の同型を引き起こすことから、$\lim_j(P_j)_x\to\lim_j(P_j)_x$ の恒等写像になる。茎ごとに同型な層の射は同型である（基礎3~命題~2.14）。
 \end{proof}
 層の積を無限個とるときは、茎は積と交換するとは限らない。
 
@@ -38,6 +66,24 @@ $f:X\to Y$ を連続写像とする。$P\in\PSh(X)$ と $Q\in\PSh(Y)$ に対し
 (f_*P)(V)=P(f^{-1}(V)),\qquad(\fp Q)(U)=\colim_{V\supset f(U)}Q(V)
 \end{equation}
 とおく。余極限は、$f(U)$ を含む $Y$ の開集合 $V$ の全体を、小さくなる向きに並べたものの上でとる。
+\begin{zus}
+\begin{zu}{順像：$Y$ の開集合 $V$ を、引き戻して見る}
+\begin{tikzpicture}[kakan]
+\draw(0,0)rectangle(2.5,1.7);\node at(0.2,1.5){$X$};\draw(4.1,0)rectangle(6.2,1.7);\node at(4.3,1.5){$Y$};
+\draw[fill=whc!15](1.35,0.75)ellipse(0.85 and 0.5);\node at(1.35,0.75){$f^{-1}(V)$};
+\draw[fill=whc!15](5.2,0.75)ellipse(0.55 and 0.42);\node at(5.2,0.75){$V$};
+\draw[->](2.65,0.75)--node[above]{$f$}(3.95,0.75);
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{逆像：$f(U)$ を囲む $V$ を、小さくしていく}
+\begin{tikzpicture}[kakan]
+\draw(0,0)rectangle(2.1,1.7);\node at(0.2,1.5){$X$};\draw(3.7,0)rectangle(6.2,1.7);\node at(3.9,1.5){$Y$};
+\draw[fill=whc!15](1.1,0.75)ellipse(0.5 and 0.38);\node at(1.1,0.75){$U$};
+\draw[dashed](5,0.78)ellipse(1.02 and 0.72);\draw[dashed](5,0.76)ellipse(0.78 and 0.52);\draw[fill=whc!15](5,0.75)ellipse(0.5 and 0.28);\node at(5,0.75){$f(U)$};
+\draw[->](2.25,0.75)--node[above]{$f$}(3.55,0.75);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
 
 \begin{thm}\label{G:thm:inv}
 \tP\ (a) $\fp:\PSh(Y)\rightleftarrows\PSh(X):f_*$ は随伴 $\fp\adj f_*$ である。
@@ -49,34 +95,131 @@ $f:X\to Y$ を連続写像とする。$P\in\PSh(X)$ と $Q\in\PSh(Y)$ に対し
 (d) $(\fin\sG)_x\cong\sG_{f(x)}$ である。$\fin$ は、有限極限とすべての余極限を保つ。$f_*$ は、すべての極限を保つ。とくに、$\fin$ は完全、$f_*$ は左完全である。
 \end{thm}
 \begin{proof}
-(a) 射 $\fp Q\to P$ は、$f(U)\subset V$ となる組 $(U,V)$ ごとの準同型 $h_{U,V}:Q(V)\to P(U)$ で、制限と両立するものである。$f(U)\subset V$ は $U\subset f^{-1}(V)$ と同じなので、$h_{U,V}$ は、$h_{f^{-1}(V),V}:Q(V)\to P(f^{-1}V)$ と制限 $P(f^{-1}V)\to P(U)$ の合成である。よって $h$ は、$V$ について制限と両立する族 $(h_{f^{-1}(V),V})_V$、すなわち射 $Q\to f_*P$ と 1 対 1 に対応する。この対応は、$P$ と $Q$ について自然である。
+(a) 射 $\fp Q\to P$ は、余極限の普遍性により、$f(U)\subset V$ となる組 $(U,V)$ ごとの準同型 $h_{U,V}:Q(V)\to P(U)$ で、制限と両立するものである。$f(U)\subset V$ は $U\subset f^{-1}(V)$ と同じなので、$h_{U,V}$ は、いちばん大きい $U=f^{-1}(V)$ の場合だけで決まる。
+\begin{zus}
+\begin{zu}{$h_{U,V}$ は $h_{f^{-1}(V),V}$ で決まる}
+\begin{tikzcd}[column sep=3.6em]
+Q(V)\arrow[r,"{h_{f^{-1}(V),V}}"]\arrow[dr,"{h_{U,V}}"'] & P(f^{-1}(V))\arrow[d,"\why{制限}"]\\ & P(U)
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{残る条件：$V'\subset V$ について可換}
+\begin{tikzcd}[column sep=2.2em]
+Q(V)\arrow[r,"{h_{f^{-1}(V),V}}"]\arrow[d,"\why{制限}"'] &[2.4em] P(f^{-1}(V))\arrow[r,equal]\arrow[d,"\why{制限}"] & (f_*P)(V)\arrow[d]\\ Q(V')\arrow[r,"{h_{f^{-1}(V'),V'}}"'] & P(f^{-1}(V'))\arrow[r,equal] & (f_*P)(V')
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の四角は、族 $(h_{f^{-1}(V),V})_V$ が射 $Q\to f_*P$ であることを言っている。よって、$h$ は射 $Q\to f_*P$ と 1~対 1 に対応する。この対応は、$P$ と $Q$ について自然である。
 
-(b) $\{V_a\}$ が $V$ の開被覆なら、$\{f^{-1}(V_a)\}$ は $f^{-1}(V)$ の開被覆だから、$f_*\sF$ は層である。$\sF\in\Sh(X)$ について、$\Hom(\fin\sG,\sF)\cong\Hom(\fp\sG,\sF)\cong\Hom(\sG,f_*\sF)$ となる。
+(b) $\{V_a\}$ が $V$ の開被覆なら、$\{f^{-1}(V_a)\}$ は $f^{-1}(V)$ の開被覆だから、$f_*\sF$ は層である。$\sF\in\Sh(X)$ について、$\Hom(\fin\sG,\sF)\cong\Hom(\fp\sG,\sF)\cong\Hom(\sG,f_*\sF)$ となる（1~つ目は層化の普遍性、2~つ目は (a)）。
+\begin{zus}
+\begin{zu}{右随伴 $f_*$ は、前層でも層でも同じ}
+\begin{tikzcd}[column sep=3em]
+\PSh(X)\arrow[r,"f_*"] & \PSh(Y)\\ \Sh(X)\arrow[r,"f_*"']\arrow[u,mono'] & \Sh(Y)\arrow[u,mono]
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{左随伴 $\fin$ は、最後に層化する}
+\begin{tikzcd}[column sep=3em]
+\PSh(X)\arrow[d,"(-)\sh"'] & \PSh(Y)\arrow[l,"\fp"']\\ \Sh(X) & \Sh(Y)\arrow[l,"\fin"]\arrow[u,mono]
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-(c) 1 つ目は \eqref{G:eq:inv} から明らかである。$\fin g^{-1}$ と $(gf)^{-1}$ は、どちらも $g_*f_*=(gf)_*$ の左随伴（命題~\ref{E:prop:uniq}(b)）なので、同 (a) による。
+(c) 1~つ目は \eqref{G:eq:inv} から明らかである。$\fin g^{-1}$ と $(gf)^{-1}$ は、どちらも $g_*f_*=(gf)_*$ の左随伴（命題~\ref{E:prop:uniq}(b)）なので、同 (a) による。
 
-(d) 1 点 $x$ の包含を $i_x:\pt\to X$ とする。$\Sh(\pt)=\Ab$（大域切断をとる）で、\eqref{G:eq:inv} から $i_x^{-1}\sF=\colim_{V\ni x}\sF(V)=\sF_x$ である。$fi_x=i_{f(x)}$ と (c) から、$(\fin\sG)_x=i_x^{-1}\fin\sG\cong i_{f(x)}^{-1}\sG=\sG_{f(x)}$ となる。有限極限 $\lim_j\sG_j$ について、$\fin(\lim_j\sG_j)\to\lim_j\fin\sG_j$ は、茎をとると、定理~\ref{G:thm:sh}(b) により同型である。よって、これは同型である。残りは定理~\ref{E:thm:rapl} による。
+(d) 1~点 $x$ の包含を $i_x:\pt\to X$ とする。$\Sh(\pt)=\Ab$（大域切断をとる）で、\eqref{G:eq:inv} から $i_x^{-1}\sF=\colim_{V\ni x}\sF(V)=\sF_x$ である。すなわち、茎は 1~点への逆像である。$fi_x=i_{f(x)}$ と (c) から、$(\fin\sG)_x=i_x^{-1}\fin\sG\cong i_{f(x)}^{-1}\sG=\sG_{f(x)}$ となる。
+\begin{zus}
+\begin{zu}{空間の三角}
+\begin{tikzcd}[column sep=2.8em]
+\pt\arrow[r,"i_x"]\arrow[dr,"i_{f(x)}"'] & X\arrow[d,"f"]\\ & Y
+\end{tikzcd}
+\end{zu}\qquad\zuto{\text{逆像}}\qquad
+\begin{zu}{層の圏の三角（向きは逆になる）}
+\begin{tikzcd}[column sep=3.6em]
+\Ab & \Sh(X)\arrow[l,"\sF\mapsto\sF_x"']\\ & \Sh(Y)\arrow[u,"\fin"']\arrow[ul,"\sG\mapsto\sG_{f(x)}"]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+有限極限 $\lim_j\sG_j$ について、$\fin(\lim_j\sG_j)\to\lim_j\fin\sG_j$ は、茎をとると、定理~\ref{G:thm:sh}(b) により同型である。よって、これは同型である。残りは定理~\ref{E:thm:rapl} による。
 \end{proof}
-(d) の茎の計算では、2 重の余極限を 1 度も書いていない。「茎も逆像の 1 つである」と気づけば、随伴の一意性がすべてを片づける。
+(d) の茎の計算では、2~重の余極限を 1~度も書いていない。「茎も逆像の 1~つである」と気づけば、随伴の一意性がすべてを片づける。
 
 \begin{ex}\label{G:ex:inv}
-(1) \textbf{大域切断と定数層。}$a:X\to\pt$ について、$a_*\sF=\Gamma(X,\sF)$ である。Abel 群 $A$ の逆像 $A_X:=a^{-1}A$ は、値 $A$ の定数前層の層化、すなわち局所定数関数の層である（基礎3 例 2.11）。随伴は
+(1) \komidashi{大域切断と定数層}$a:X\to\pt$ について、$a_*\sF=\Gamma(X,\sF)$ である。Abel 群 $A$ の逆像 $A_X:=a^{-1}A$ は、値 $A$ の定数前層の層化、すなわち局所定数関数の層である（基礎3~例~2.11）。随伴は
 \begin{equation}\label{G:eq:const}
 \Hom(A_X,\sF)\cong\Hom(A,\Gamma(X,\sF)),\qquad\text{とくに }\Hom(\Z_X,\sF)\cong\Gamma(X,\sF)
 \end{equation}
-を表す。$\Gamma(X,-)$ は $\Hom(\Z_X,-)$ なので、左完全である。基礎3 命題 2.21 の、圏論的な証明になっている。
+を表す。$\Gamma(X,-)$ は $\Hom(\Z_X,-)$ なので、左完全である。基礎3~命題~2.21 の、圏論的な証明になっている。
+\begin{zus}
+\begin{zu}{$\Sh(X)$ の中}
+\begin{tikzcd}
+A_X\arrow[r] & \sF
+\end{tikzcd}
+\end{zu}\qquad\raisebox{-4.4ex}{$\longleftrightarrow$}\qquad
+\begin{zu}{$\Ab$ の中}
+\begin{tikzcd}
+A\arrow[r] & \Gamma(X,\sF)
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$A=\Z$ のとき}
+\begin{tikzcd}
+\Z\arrow[r,"1\mapsto s"] &[1em] \Gamma(X,\sF)
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-(2) \textbf{摩天楼層。}$i_x:\pt\to X$ について、$(i_x)_*A$ は、$x$ を含む $V$ で $A$、含まない $V$ で $0$ となる摩天楼層である。茎の関手 $i_x^{-1}$ は、摩天楼層をとる関手の左随伴である：$\Hom(\sF_x,A)\cong\Hom(\sF,(i_x)_*A)$。
+(2) \komidashi{摩天楼層}$i_x:\pt\to X$ について、$(i_x)_*A$ は、$x$ を含む $V$ で $A$、含まない $V$ で $0$ となる摩天楼層である。茎の関手 $i_x^{-1}$ は、摩天楼層をとる関手の左随伴である：$\Hom(\sF_x,A)\cong\Hom(\sF,(i_x)_*A)$。
+\begin{zus}
+\begin{zu}{$\Ab$ の中}
+\begin{tikzcd}
+\sF_x\arrow[r] & A
+\end{tikzcd}
+\end{zu}\qquad\raisebox{-4.4ex}{$\longleftrightarrow$}\qquad
+\begin{zu}{$\Sh(X)$ の中}
+\begin{tikzcd}
+\sF\arrow[r] & (i_x)_*A
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-(3) \textbf{開集合への制限。}$j:U\to X$ が開集合の包含なら、$j(W)=W$ は $X$ の開集合だから、$(j^{\mathrm p}\sF)(W)=\sF(W)$ で、これはすでに層である。$j^{-1}\sF=\sF|_U$ となる。
+(3) \komidashi{開集合への制限}$j:U\to X$ が開集合の包含なら、$j(W)=W$ は $X$ の開集合だから、$(j^{\mathrm p}\sF)(W)=\sF(W)$ で、これはすでに層である。$j^{-1}\sF=\sF|_U$ となる。
 
-(4) \textbf{ベクトル束の引き戻しとの違い。}$\fin$ は、位相的な逆像で、関数を掛ける構造は変わらない。$Y$ の上のベクトル束 $E$ の切断の層 $\sG$ について、$\fin\sG$ の茎は $\sG_{f(x)}$ で、$f^*E$ の切断の芽とは違う。$f$ が 1 点への写像なら、$\sG_{f(x)}$ は有限次元で、切断の芽の空間よりずっと小さい。$f$ が 1 点の包含なら、逆に、$\sG_{f(x)}$ のほうが、1 点の上の束の切断（ファイバー）よりずっと大きい。関数環を取り替える $\cO_X\ot_{\fin\cO_Y}\fin\sG$ が、$f^*E$ の切断の層になる。$\cO$ 加群の圏では、これが $f_*$ の左随伴である（係数環を拡大する随伴、例~\ref{E:ex:adj}(2) を合成したもの）。
+(4) \komidashi{ベクトル束の引き戻しとの違い}$\fin$ は、位相的な逆像で、関数を掛ける構造は変わらない。$Y$ の上のベクトル束 $E$ の切断の層 $\sG$ について、$\fin\sG$ の茎は $\sG_{f(x)}$ で、$f^*E$ の切断の芽とは違う。$f$ が 1~点への写像なら、$\sG_{f(x)}$ は有限次元で、切断の芽の空間よりずっと小さい。$f$ が 1~点の包含なら、逆に、$\sG_{f(x)}$ のほうが、1~点の上の束の切断（ファイバー）よりずっと大きい。関数環を取り替える $\cO_X\ot_{\fin\cO_Y}\fin\sG$ が、$f^*E$ の切断の層になる。$\cO$ 加群の圏では、これが $f_*$ の左随伴である（係数環を拡大する随伴、例~\ref{E:ex:adj}(2) を合成したもの）。
 \end{ex}
 
 \subsection{開集合と閉集合}\label{G:ss:six}
-$U\subset X$ を開集合、$Z=X\setminus U$ とし、$j:U\to X$、$i:Z\to X$ を包含とする。前の小節の $j^{-1}\adj j_*$、$i^{-1}\adj i_*$ に、もう 1 つずつ随伴を付け加える。
+$U\subset X$ を開集合、$Z=X\setminus U$ とし、$j:U\to X$、$i:Z\to X$ を包含とする。前の小節の $j^{-1}\adj j_*$、$i^{-1}\adj i_*$ に、もう 1~つずつ随伴を付け加える。
+\begin{zus}
+\begin{zu}{空間}
+\begin{tikzpicture}[kakan]
+\draw[fill=whc!15](0,0)rectangle(2.6,1.6);\node at(0.3,1.35){$U$};
+\draw[fill=white,thick](1.55,0.7)ellipse(0.62 and 0.42);\node at(1.55,0.7){$Z$};\node at(2.95,1.35){$X$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{この小節で使う 6~つの関手}
+\begin{tikzcd}[column sep=6.5em]
+\Sh(U)\arrow[r,bend left=30,"j_!"]\arrow[r,bend right=30,"j_*"'] & \Sh(X)\arrow[l,"j^{-1}"{description}]\arrow[r,bend left=30,"i^{-1}"]\arrow[r,bend right=30,"i^!"'] & \Sh(Z)\arrow[l,"i_*"{description}]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+どちらの側も、上の関手が下の関手の左随伴になる：$j_!\adj j^{-1}\adj j_*$、$i^{-1}\adj i_*\adj i^!$。左の側では $U$ の上の層を $X$ に延ばす方法が 2~通り、右の側では $X$ の上の層を $Z$ に制限する方法が 2~通りある。
 
-$\sF\in\Sh(U)$ に対し、前層 $V\mapsto\sF(V)$（$V\subset U$ のとき）、$V\mapsto0$（$V\not\subset U$ のとき）の層化を $j_!\sF$ と書き、\textbf{$0$ による延長}という。$\sG\in\Sh(X)$ に対し、$V\mapsto\{s\in\sG(V):s|_{V\setminus Z}=0\}$ は $\sG$ の部分層である。これを $\Gamma_Z\sG$ と書き、$i^!\sG:=i^{-1}\Gamma_Z\sG$ とおく。
+$\sF\in\Sh(U)$ に対し、前層 $V\mapsto\sF(V)$（$V\subset U$ のとき）、$V\mapsto0$（$V\not\subset U$ のとき）の層化を $j_!\sF$ と書き、\emph{$0$ による延長}という。$\sG\in\Sh(X)$ に対し、$V\mapsto\{s\in\sG(V):s|_{V\setminus Z}=0\}$ は $\sG$ の部分層である。これを $\Gamma_Z\sG$ と書き、$i^!\sG:=i^{-1}\Gamma_Z\sG$ とおく。
+
+それぞれの茎は、次の表のようになる。$j_!,i_*$ の行は次の補題で、$i_*i^!$ の行は定理~\ref{G:thm:six}(c) の証明で分かる。どの性質も、この表を見れば思い出せる。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\qquad}c@{\qquad}c@{\qquad}l@{}}
+\toprule
+層 & $x\in U$ での茎 & $x\in Z$ での茎 & 意味 \\
+\midrule
+$\sG$ & $\sG_x$ & $\sG_x$ & \\
+$j_!j^{-1}\sG$ & $\sG_x$ & $0$ & $Z$ の上を $0$ にする \\
+$i_*i^{-1}\sG$ & $0$ & $\sG_x$ & $U$ の上を $0$ にする \\
+$j_*j^{-1}\sG$ & $\sG_x$ & $\colim_{V\ni x}\sG(V\cap U)$ & $U$ の側から $x$ に近づく切断 \\
+$i_*i^!\sG=\Gamma_Z\sG$ & $0$ & $\Ker\bigl(\sG_x\to(j_*j^{-1}\sG)_x\bigr)$ & $U$ の上で $0$ になる切断 \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{lem}\label{G:lem:stk}
 \tP\ (a) $(j_!\sF)_x$ は、$x\in U$ で $\sF_x$、$x\in Z$ で $0$ である。$(i_*\sF)_x$ は、$x\in Z$ で $\sF_x$、$x\in U$ で $0$ である。$j_!$ と $i_*$ は完全である。
@@ -86,9 +229,9 @@ $\sF\in\Sh(U)$ に対し、前層 $V\mapsto\sF(V)$（$V\subset U$ のとき）�
 (c) $\sG\in\Sh(X)$ が $\sG|_U=0$ をみたすなら、単位 $\sG\to i_*i^{-1}\sG$ は同型である。
 \end{lem}
 \begin{proof}
-(a) $x\in U$ なら、$U$ に含まれる近傍だけで茎を計算でき、$x\in Z$ なら、どの近傍も $U$ に含まれないので、$j_!$ の主張が出る。$x\in U$ なら、$V\subset U$ について $(i_*\sF)(V)=\sF(\emptyset)=0$ である。$x\in Z$ なら、$V\cap Z$（$V\ni x$）は、$Z$ での $x$ の近傍をすべて尽くすので、$(i_*\sF)_x=\sF_x$ となる。完全性は茎で判定できる（基礎3 命題 2.14）。
+(a) $x\in U$ なら、$U$ に含まれる近傍だけで茎を計算でき、$x\in Z$ なら、どの近傍も $U$ に含まれないので、$j_!$ の主張が出る。$x\in U$ なら、$V\subset U$ について $(i_*\sF)(V)=\sF(\emptyset)=0$ である。$x\in Z$ なら、$V\cap Z$（$V\ni x$）は、$Z$ での $x$ の近傍をすべて尽くすので、$(i_*\sF)_x=\sF_x$ となる。完全性は茎で判定できる（基礎3~命題~2.14）。
 
-(b) $j_!\adj j^{-1}$ は、次の定理の証明で示す。開集合 $V\subset U$ で $(j_*\sF)(V)=\sF(V)$ なので、$j^{-1}j_*\to1$ は恒等写像である。残りの 2 つは、(a) から、茎で同型になる（茎での写像は、どちらも、芽を同じ芽に移す）。充満忠実性は、命題~\ref{E:prop:ffadj} による。
+(b) $j_!\adj j^{-1}$ は、次の定理の証明で示す。開集合 $V\subset U$ で $(j_*\sF)(V)=\sF(V)$ なので、$j^{-1}j_*\to1$ は恒等写像である。残りの 2~つは、(a) から、茎で同型になる（茎での写像は、どちらも、芽を同じ芽に移す）。充満忠実性は、命題~\ref{E:prop:ffadj} による。
 
 (c) $x\in U$ では両辺の茎は $0$、$x\in Z$ では、どちらも $\sG_x$ で、写像は恒等写像である。
 \end{proof}
@@ -106,15 +249,36 @@ $\sF\in\Sh(U)$ に対し、前層 $V\mapsto\sF(V)$（$V\subset U$ のとき）�
 \begin{proof}
 (a) $j_!\sF$ から層 $\sG$ への射は、層化する前の前層からの射、すなわち、$V\subset U$ についての準同型 $\sF(V)\to\sG(V)$ の両立する族で、$\Hom(\sF,j^{-1}\sG)$ の元と同じものである（$V\not\subset U$ での値は $0$ からの射なので、情報をもたない。$V\subset V'$、$V'\not\subset U$ のとき、制限と両立する条件は、$0$ からの射についての条件になり、いつも成り立つ）。よって $j_!\adj j^{-1}$ である。
 
-$i_*\adj i^!$ を示す。$\varphi:i_*\sF\to\sG$ の像は、$(i_*\sF)|_U=0$ なので、$\Gamma_Z\sG$ に入る。$(\Gamma_Z\sG)|_U=0$ だから、補題~\ref{G:lem:stk}(c) により $\Gamma_Z\sG\cong i_*i^{-1}\Gamma_Z\sG=i_*i^!\sG$ である。$i_*$ は充満忠実なので（この部分の証明は、$i_*\adj i^!$ を使っていない）、自然に
+$i_*\adj i^!$ を示す。$\varphi:i_*\sF\to\sG$ の像は、$(i_*\sF)|_U=0$ なので、$\Gamma_Z\sG$ に入る。$(\Gamma_Z\sG)|_U=0$ だから、補題~\ref{G:lem:stk}(c) により $\Gamma_Z\sG\cong i_*i^{-1}\Gamma_Z\sG=i_*i^!\sG$ である。
+\begin{zus}
+\begin{zu}{$\Sh(X)$ の中}
+\begin{tikzcd}[column sep=2.8em]
+i_*\sF\arrow[r,"\varphi"]\arrow[d,uniq,"\exists!"'] & \sG\\ \Gamma_Z\sG\arrow[ur,mono]\arrow[r,phantom,"\cong"] & i_*i^!\sG
+\end{tikzcd}
+\end{zu}\qquad\raisebox{-8ex}{$\longleftrightarrow$}\qquad
+\begin{zu}{$\Sh(Z)$ の中（$i_*$ は充満忠実）}
+\begin{tikzcd}
+\sF\arrow[d]\\ i^!\sG
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$i_*$ は充満忠実なので（この部分の証明は、$i_*\adj i^!$ を使っていない）、自然に
 \[
 \Hom(i_*\sF,\sG)=\Hom(i_*\sF,\Gamma_Z\sG)\cong\Hom(i_*\sF,i_*i^!\sG)\cong\Hom(\sF,i^!\sG)
 \]
 となる。
 
-(b) 最初の 2 つは、茎を見ればよい。$i^!j_*$ は、$j^{-1}i_*=0$ の右随伴（命題~\ref{E:prop:uniq}(b)）なので、$\Hom(\sF,i^!j_*\sK)\cong\Hom(j^{-1}i_*\sF,\sK)=0$ がすべての $\sF$ で成り立ち、$\sF=i^!j_*\sK$ とすれば $0$ である。$i_*$ は充満忠実な左随伴なので、命題~\ref{E:prop:ffadj}(b) により $1\cong i^!i_*$ である。
+(b) 最初の 2~つは、茎を見ればよい。$i^!j_*$ は、$j^{-1}i_*=0$ の右随伴（命題~\ref{E:prop:uniq}(b)）なので、$\Hom(\sF,i^!j_*\sK)\cong\Hom(j^{-1}i_*\sF,\sK)=0$ がすべての $\sF$ で成り立ち、$\sF=i^!j_*\sK$ とすれば $0$ である。$i_*$ は充満忠実な左随伴なので、命題~\ref{E:prop:ffadj}(b) により $1\cong i^!i_*$ である。
 
-(c) 1 つ目は、茎を見ると、$x\in U$ では $0\to\sG_x\to\sG_x\to0\to0$、$x\in Z$ では $0\to0\to\sG_x\to\sG_x\to0$ なので完全である。2 つ目では、$i_*i^!\sG=\Gamma_Z\sG$ が、$\sG(V)\to\sG(V\cap U)=(j_*j^{-1}\sG)(V)$ の核である。
+(c) 1~つ目は、茎を見ると、次のようになり、完全である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.1em]
+ & 0\arrow[r] & j_!j^{-1}\sG\arrow[r] & \sG\arrow[r] & i_*i^{-1}\sG\arrow[r] & 0\\
+x\in U: & 0\arrow[r] & \sG_x\arrow[r,"1"] & \sG_x\arrow[r] & 0\arrow[r] & 0\\
+x\in Z: & 0\arrow[r] & 0\arrow[r] & \sG_x\arrow[r,"1"] & \sG_x\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+2~つ目では、$i_*i^!\sG=\Gamma_Z\sG$ が、$\sG(V)\to\sG(V\cap U)=(j_*j^{-1}\sG)(V)$ の核である。
 \end{proof}
 
 \begin{ex}\label{G:ex:loc}
@@ -122,42 +286,110 @@ $X=\C$、$U=\C^\times$、$Z=\{0\}$ とする。
 
 (1) $\C_U$ を定数層とする。$(j_!\C_U)_0=0$ である。$0$ を中心とする円板 $V$ について $V\cap U$ は連結だから、$(j_*\C_U)_0=\C$ で、$j_*\C_U=\C_X$ となる。
 
-(2) $\cL$ を、$\C^\times$ の上の階数 $1$ の局所系（局所的に $\C_U$ と同型な、$\C$ ベクトル空間の層）で、$0$ のまわりを 1 周したときのモノドロミーが $\lambda\in\C^\times$ であるものとする。円板から $0$ を除いたものの上の切断は、$\lambda$ 倍で不変な元だから、$(j_*\cL)_0=\Ker(\lambda-1)$ である。$\lambda\ne1$ なら $0$ で、$j_!\cL\to j_*\cL$ は同型になる。$\lambda=1$ なら同型ではない。例として、$z\frac{\dd}{\dd z}\phi=\alpha\phi$ の解の層は、$\lambda=e^{2\pi i\alpha}$ の局所系である。
+(2) $\cL$ を、$\C^\times$ の上の階数 $1$ の局所系（局所的に $\C_U$ と同型な、$\C$ ベクトル空間の層）で、$0$ のまわりを 1~周したときのモノドロミーが $\lambda\in\C^\times$ であるものとする。円板から $0$ を除いたものの上の切断は、$\lambda$ 倍で不変な元だから、$(j_*\cL)_0=\Ker(\lambda-1)$ である。$\lambda\ne1$ なら $0$ で、$j_!\cL\to j_*\cL$ は同型になる。$\lambda=1$ なら同型ではない。例として、$z\frac{\dd}{\dd z}\phi=\alpha\phi$ の解の層は、$\lambda=e^{2\pi i\alpha}$ の局所系である。
+\begin{zus}
+\begin{zu}{$0$ のまわりを 1~周する}
+\begin{tikzpicture}[kakan]
+\draw[fill=whc!15](0,0)circle(0.95);\draw[fill=white](0,0)circle(0.08);\node at(0,-0.27){$0$};
+\draw[->,uqc](0.6,0)arc(0:330:0.6);\node[text=uqc]at(-0.1,0.33){$\lambda$};
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$0$ での茎の比較：$j_!\cL\to j_*\cL$}
+\begin{tikzcd}[column sep=4.4em,row sep=1.2em]
+\lambda\ne1: &[-3.4em] 0\arrow[r,"\why{同型}"] & 0\\ \lambda=1: & 0\arrow[r,"\why{同型でない}"] & \C
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-一般化幾何4 §7.5 では、留数が整数でない対数接続の平坦な切断の局所系 $L_U$ について、$Rj_*L_U=j_!L_U$ という式が出てきた。(2) は、その 0 次の部分を、1 次元で見たものである。$Rj_*$ は $j_*$ の導来関手で、第2巻で扱う。
+一般化幾何4~§7.5 では、留数が整数でない対数接続の平坦な切断の局所系 $L_U$ について、$Rj_*L_U=j_!L_U$ という式が出てきた。(2) は、その 0~次の部分を、1~次元で見たものである。$Rj_*$ は $j_*$ の導来関手で、第2巻で扱う。
 \end{ex}
 
-$X$ の上の層は、$U$ の部分と $Z$ の部分に分かれるだけでなく、2 つの部分のつながり方のデータももつ。それは、単位 $\sG\to j_*j^{-1}\sG$ を $Z$ に制限した射
+$X$ の上の層は、$U$ の部分と $Z$ の部分に分かれるだけでなく、2~つの部分のつながり方のデータももつ。それは、単位 $\sG\to j_*j^{-1}\sG$ を $Z$ に制限した射
 \begin{equation}\label{G:eq:gl}
 \gamma_\sG:i^{-1}\sG\to i^{-1}j_*j^{-1}\sG
 \end{equation}
-である。
+である。「$Z$ の上の芽 $a$ を、$U$ の側へ少しだけ延ばした切断」を対応させる射と読める。
 
 \begin{prop}[貼り合わせ]\label{G:prop:glue}
 \tP\ $\cA\in\Sh(Z)$、$\cB\in\Sh(U)$ と射 $\gamma:\cA\to i^{-1}j_*\cB$ の組を対象とし、$(\alpha:\cA\to\cA',\beta:\cB\to\cB')$ で $\gamma'\alpha=i^{-1}j_*(\beta)\gamma$ となるものを射とする圏を $\ct{Gl}$ とする。$\sG\mapsto(i^{-1}\sG,j^{-1}\sG,\gamma_\sG)$ は、圏同値 $\Sh(X)\simeq\ct{Gl}$ である。
+\begin{zus}
+\begin{zu}{$\ct{Gl}$ の対象}
+\begin{tikzcd}
+\cA\arrow[d,"\gamma"']\\ i^{-1}j_*\cB
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$\ct{Gl}$ の射}
+\begin{tikzcd}[column sep=3.6em]
+\cA\arrow[r,"\alpha"]\arrow[d,"\gamma"'] & \cA'\arrow[d,"\gamma'"]\\ i^{-1}j_*\cB\arrow[r,"i^{-1}j_*(\beta)"'] & i^{-1}j_*\cB'
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \end{prop}
 \begin{proof}
-$(\cA,\cB,\gamma)$ に、引き戻し
-\[
-\begin{tikzcd}
-\sG\arrow[r]\arrow[d] & i_*\cA\arrow[d,"i_*\gamma"]\\
+\komidashi{第 1 段（逆向きの関手 $R$）}$(\cA,\cB,\gamma)$ に、次の引き戻し $\sG=R(\cA,\cB,\gamma)$ を対応させる関手 $R:\ct{Gl}\to\Sh(X)$ を考える（$\eta$ は $i^{-1}\adj i_*$ の単位）。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+\sG\arrow[r,"q"]\arrow[d,"p"']\arrow[dr,phantom,"\pb"{pos=0.08}] & i_*\cA\arrow[d,"i_*\gamma"]\\
 j_*\cB\arrow[r,"\eta"'] & i_*i^{-1}j_*\cB
+\end{tikzcd}\qquad\quad
+\begin{minipage}{8.2cm}\small「$U$ の上の切断 $b$ と、$Z$ の上の切断 $a$ で、$\gamma(a)$ が、$b$ の $Z$ のまわりでの様子と合うもの」を切断とする層\end{minipage}
+\end{zus}
+これが逆であることを見る。
+
+\Step{2}{$\sG$ から始めて、元に戻る}$\sG\in\Sh(X)$ について、$\cB=j^{-1}\sG$、$\cA=i^{-1}\sG$、$\gamma=\gamma_\sG$ とする。$\sG$ から $j_*\cB$ と $i_*\cA$ への単位は、$\eta$ の自然性により、上の四角を可換にする。よって $\sG\to R(\cA,\cB,\gamma)$ がある。これが同型であることを、茎で確かめる。茎は引き戻しを保つ。
+\begin{zus}
+\begin{zu}{$x\in U$ での茎：右の列が $0$}
+\begin{tikzcd}[column sep=2.8em]
+\sG_x\arrow[r]\arrow[d,equal]\arrow[dr,phantom,"\pb"{pos=0.08}] & 0\arrow[d]\\ \sG_x\arrow[r] & 0
 \end{tikzcd}
-\]
-を対応させる関手 $R:\ct{Gl}\to\Sh(X)$ を考える（$\eta$ は $i^{-1}\adj i_*$ の単位）。これが逆であることを見る。
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$x\in Z$ での茎：横の射が恒等写像}
+\begin{tikzcd}[column sep=2.8em]
+\sG_x\arrow[r,equal]\arrow[d]\arrow[dr,phantom,"\pb"{pos=0.08}] & \sG_x\arrow[d]\\ (j_*\cB)_x\arrow[r,equal] & (j_*\cB)_x
+\end{tikzcd}
+\end{zu}
+\end{zus}
+どちらの四角も引き戻しなので、$\sG\to R(\cA,\cB,\gamma)$ は同型である。
 
-$\sG\in\Sh(X)$ から始める。$\cB=j^{-1}\sG$、$\cA=i^{-1}\sG$、$\gamma=\gamma_\sG$ とすると、$\sG$ は、単位によって、上の図式の $j_*\cB$ と $i_*\cA$ に写り、$\eta$ の自然性により、四角は可換である。$\sG\to R(\cA,\cB,\gamma)$ が同型であることを、茎で確かめる。茎は引き戻しを保つ。$x\in U$ では、右の列は $0$ で、$\sG_x\to(j_*\cB)_x=\sG_x$ は恒等写像である。$x\in Z$ では、下の行は恒等写像、$(i_*\cA)_x=\sG_x$ なので、引き戻しは $\sG_x$ である。
+\Step{3}{$(\cA,\cB,\gamma)$ から始めて、対象が元に戻る}$\sG=R(\cA,\cB,\gamma)$ とする。$j^{-1}$ と $i^{-1}$ は引き戻しを保つ。第 1 段の四角にそれぞれを施すと、次のようになる。
+\begin{zus}
+\begin{zu}{$j^{-1}$ を施す（$j^{-1}i_*=0$）}
+\begin{tikzcd}[column sep=2.8em]
+j^{-1}\sG\arrow[r]\arrow[d,"\cong"']\arrow[dr,phantom,"\pb"{pos=0.08}] & 0\arrow[d]\\ \cB\arrow[r] & 0
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$i^{-1}$ を施し、余単位 $i^{-1}i_*\cong1$ で書き直す}
+\begin{tikzcd}[column sep=2.8em]
+i^{-1}\sG\arrow[r,"\cong"]\arrow[d,"i^{-1}(p)"']\arrow[dr,phantom,"\pb"{pos=0.08}] & \cA\arrow[d,"\gamma"]\\ i^{-1}j_*\cB\arrow[r,equal,"\why{三角等式}"'] & i^{-1}j_*\cB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+左から $j^{-1}\sG\cong j^{-1}j_*\cB\cong\cB$ である。右では、下の行が、$i^{-1}(\eta)$ と余単位の合成なので、三角等式により恒等射になる。よって、上の行 $i^{-1}\sG\to\cA$ は同型である。
 
-$(\cA,\cB,\gamma)$ から始める。$\sG=R(\cA,\cB,\gamma)$ に $j^{-1}$ を施すと、$j^{-1}i_*=0$ なので、$j^{-1}\sG\cong j^{-1}j_*\cB\cong\cB$ となる。$i^{-1}$ を施すと、$i^{-1}$ は引き戻しを保ち、$i^{-1}i_*\cong1$ で、下の行は同型になるから、$i^{-1}\sG\cong\cA$ である。$\sG$ から $j_*\cB$、$i_*\cA$ への射を $p,q$ とする。$p$ は、単位 $\sG\to j_*j^{-1}\sG$ と、同型 $j^{-1}\sG\cong\cB$ の $j_*$ による像の合成だから、この同一視で $\gamma_\sG$ は $i^{-1}(p)$ である。図式の可換性 $\eta p=i_*(\gamma)q$ に $i^{-1}$ を施し、余単位 $i^{-1}i_*\to1$ を合成すると、三角等式により、$i^{-1}(p)$ は、同型 $i^{-1}\sG\cong\cA$ と $\gamma$ の合成に等しい。よって $\gamma_\sG$ は $\gamma$ に対応する。どの同型も自然である。
+\Step{4}{つながり方も元に戻る}$p$ は、単位 $\sG\to j_*j^{-1}\sG$ と、同型 $j^{-1}\sG\cong\cB$ の $j_*$ による像の合成だから、この同一視で $\gamma_\sG$ は $i^{-1}(p)$ である。第 3 段の右の四角の可換性は、$i^{-1}(p)$ が、同型 $i^{-1}\sG\cong\cA$ と $\gamma$ の合成に等しいことを言っている。よって $\gamma_\sG$ は $\gamma$ に対応する。どの同型も自然である。
 \end{proof}
 例~\ref{G:ex:loc} の状況で、$U$ への制限が局所系であるような、$\C$ の上の層（ベクトル空間の層）を考える。命題~\ref{G:prop:glue} は、同じ証明で、ベクトル空間の層についても成り立つ。基点を選ぶと、$\C^\times$ の上の局所系の圏は、ベクトル空間 $V$ と自己同型 $T$（モノドロミー）の組の圏と圏同値で\tC、$(j_*\cL)_0=V^T=\Ker(T-1)$ なので、このような層の圏は、線形代数のデータ
 \[
 (A,\ V,\ T\in\GL(V),\ \gamma:A\to V^T)
 \]
-の圏と圏同値である。$j_!\cL$ は $A=0$、$j_*\cL$ は $A=V^T$ にあたる。$A$ と $V$ が有限次元なら、位相空間の上の層を、有限個の行列に置き換えたことになる。
+の圏と圏同値である。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+A\arrow[r,"\gamma"] & V^T\arrow[r,mono] & V\arrow[loop right,looseness=5,"T"]
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{7.2cm}\small $A$：$0$ での茎、\ $V$：基点での茎、\\ $T$：$0$ のまわりを 1~周する効果\end{minipage}
+\end{zus}
+$j_!\cL$ は $A=0$、$j_*\cL$ は $A=V^T$ にあたる。$A$ と $V$ が有限次元なら、位相空間の上の層を、有限個の行列に置き換えたことになる。
 
 \subsection{入射的対象}\label{G:ss:inj}
-圏 $\cC$ の対象 $I$ が\textbf{入射的}であるとは、どのモノ射 $m:A\to B$ とどの $f:A\to I$ にも、$gm=f$ となる $g:B\to I$（ただ 1 つでなくてよい）があることをいう。
+圏 $\cC$ の対象 $I$ が\emph{入射的}であるとは、どのモノ射 $m:A\to B$ とどの $f:A\to I$ にも、$gm=f$ となる $g:B\to I$（ただ 1~つでなくてよい）があることをいう。普遍性ではなく「存在」だけを言うので、橙の点線で描く。
+\begin{zus}
+\begin{zu}{$I$ が入射的：モノ射に沿って延ばせる}
+\begin{tikzcd}
+A\arrow[r,mono,"m"]\arrow[d,"f"'] & B\arrow[dl,some,"\exists g"]\\ I &
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 \begin{prop}\label{G:prop:inj}
 \tP\ (a) $F\adj G$ で、左随伴 $F$ がモノ射を保つなら、右随伴 $G$ は入射的対象を保つ。
@@ -165,11 +397,54 @@ $(\cA,\cB,\gamma)$ から始める。$\sG=R(\cA,\cB,\gamma)$ に $j^{-1}$ を施
 (b) $\Ab$ と $\Sh(X)$ では、どの対象も、入射的対象へのモノ射をもつ。
 \end{prop}
 \begin{proof}
-(a) $I$ を入射的、$m:A\to B$ をモノ射、$f:A\to GI$ とする。転置 $\tilde f:FA\to I$ は、$F(m)$ がモノ射だから、$\tilde f=\tilde gF(m)$ と延びる。$\tilde g$ の転置 $g:B\to GI$ は、自然性により $gm=f$ をみたす。
+(a) $I$ を $F$ の行き先の圏の入射的対象、$m:A\to B$ をモノ射、$f:A\to GI$ とする。転置して、$F$ の側で延ばし、また転置で戻す。
+\begin{zus}
+\begin{zu}{延ばしたいもの}
+\begin{tikzcd}
+A\arrow[r,mono,"m"]\arrow[d,"f"'] & B\\ GI &
+\end{tikzcd}
+\end{zu}\quad\zuto{\text{転置}}\quad
+\begin{zu}{$F(m)$ はモノ射なので延びる}
+\begin{tikzcd}
+FA\arrow[r,mono,"F(m)"]\arrow[d,"\tilde f"'] & FB\arrow[dl,some,"\tilde g"]\\ I &
+\end{tikzcd}
+\end{zu}\quad\zuto{\text{転置}}\quad
+\begin{zu}{求める延長}
+\begin{tikzcd}
+A\arrow[r,mono,"m"]\arrow[d,"f"'] & B\arrow[dl,some,"g"]\\ GI &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\tilde f=\tilde gF(m)$ を転置すると、$A$ についての自然性により $f=gm$ となる。
 
-(b) $\Ab$ については、問~\ref{pr:G_inj} で示す。$\sF\in\Sh(X)$ の各点 $x$ で、入射的な Abel 群 $I_x$ への単射 $\sF_x\to I_x$ をとる。茎をとる関手 $i_x^{-1}$ は完全なので、(a) により $(i_x)_*I_x$ は入射的である。入射的対象の積は（$\Hom$ が積を保つので）入射的だから、$\mathcal I:=\prod_x(i_x)_*I_x$ は入射的である。随伴で $\sF_x\to I_x$ に対応する射 $\sF\to(i_x)_*I_x$ を合わせた $\sF\to\mathcal I$ は、$s\in\sF(V)$ を $(s_x\text{ の像})_{x\in V}$ に移す。$s_x$ がすべて $0$ なら $s=0$ なので、単射である。
+(b) $\Ab$ については、問~\ref{pr:G_inj} で示す。$\sF\in\Sh(X)$ の各点 $x$ で、入射的な Abel 群 $I_x$ への単射 $\sF_x\to I_x$ をとる。茎をとる関手 $i_x^{-1}$ は完全なので、(a) により $(i_x)_*I_x$ は入射的である。入射的対象の積は（$\Hom$ が積を保つので）入射的だから、$\mathcal I:=\prod_x(i_x)_*I_x$ は入射的である。随伴で $\sF_x\to I_x$ に対応する射 $\sF\to(i_x)_*I_x$ を合わせて、$\sF\to\mathcal I$ を作る。
+\begin{zus}
+\begin{zu}{点ごとに（$\Ab$ の中）}
+\begin{tikzcd}
+\sF_x\arrow[r,mono] & I_x
+\end{tikzcd}
+\end{zu}\quad\zuto{\text{転置}}\quad
+\begin{zu}{点ごとに（$\Sh(X)$ の中）}
+\begin{tikzcd}
+\sF\arrow[r] & (i_x)_*I_x
+\end{tikzcd}
+\end{zu}\quad\zuto{\text{全部の }x}\quad
+\begin{zu}{積にまとめる}
+\begin{tikzcd}[column sep=2.4em]
+\sF\arrow[r,mono,uniq,"\exists!"]\arrow[dr] & \mathcal I\arrow[d,"\pr_x"]\\ & (i_x)_*I_x
+\end{tikzcd}
+\end{zu}
+\end{zus}
+これは、$s\in\sF(V)$ を $(s_x\text{ の像})_{x\in V}$ に移す。茎がすべて $0$ の切断は $0$ だから単射である。
 \end{proof}
-基礎3 §4.4 で、層コホモロジーを大域切断の「右導来関手」として定義する流儀があると述べた。右導来関手は、入射的対象による分解 $0\to\sF\to\mathcal I^0\to\mathcal I^1\to\cdots$ を使って定義する。(b) は、その分解がいつもあることを保証する。
+基礎3~§4.4 で、層コホモロジーを大域切断の「右導来関手」として定義する流儀があると述べた。右導来関手は、入射的対象による分解 $0\to\sF\to\mathcal I^0\to\mathcal I^1\to\cdots$ を使って定義する。(b) は、その分解がいつもあることを保証する。
+1~段ずつ、余核を入射的対象に埋め込んでいけばよい。
+\begin{zus}
+\begin{tikzcd}[column sep=1.5em,row sep=1.5em]
+0\arrow[r] & \sF\arrow[r,mono] & \mathcal I^0\arrow[rr]\arrow[dr,epi] & & \mathcal I^1\arrow[rr]\arrow[dr,epi] & & \mathcal I^2\arrow[r] & \cdots\\
+ & & & \mathcal I^0/\sF\arrow[ur,mono] & & \Coker\arrow[ur,mono] & &
+\end{tikzcd}
+\end{zus}
 
 \subsection{第2巻へ}\label{G:ss:next}
 この巻では、極限と随伴を、別々の概念として扱った。しかし、それらを定める式は、前層への延長の式も含めて、よく似ている。
@@ -178,7 +453,27 @@ $(\cA,\cB,\gamma)$ から始める。$\sG=R(\cA,\cB,\gamma)$ に $j^{-1}$ を施
 \text{随伴：}&\quad\cD(FA,B)\cong\cC(A,GB),\\
 \text{前層への延長：}&\quad\cE(F_!P,E)\cong\Nat(P,\cE(F-,E)).
 \end{align*}
-第2巻では、関手 $K:\cC\to\cD$ と $F:\cC\to\cE$ が与えられたとき、$F$ を $K$ に沿って $\cD$ の上へ延ばす、いちばん自然な方法を考える。これが Kan 拡張である。延ばし方には左と右の 2 種類がある。左 Kan 拡張は、$\cD=\ct1$（対象 1 つ、恒等射だけ）とすれば $F$ の余極限に、$K$ を米田の埋め込みとすれば、定理~\ref{F:thm:ext} の $F_!$ になる。$F$ を $\cC$ の恒等関手とすると、$K$ が右随伴をもつとき、左 Kan 拡張は、その右随伴である（逆に、左 Kan 拡張が $K$ の右随伴であるためには、$K$ がその Kan 拡張を保つ、という条件が要る）。右 Kan 拡張からは、極限と左随伴が出る。導来関手も、「擬同型を同型にする関手」に沿った Kan 拡張とみることができる。
+図式でも、どれも「普遍的なものが 1~つあり、ほかのものは、それをただ 1~通りに経由する」という同じ形をしている。
+\begin{zus}
+\begin{zu}{極限}
+\begin{tikzcd}[column sep=1.5em,row sep=2em]
+ & C\arrow[d,uniq,"\exists!"]\arrow[ddl,bend right=20]\arrow[ddr,bend left=20] & \\ & \lim D\arrow[dl]\arrow[dr] & \\ D_i\arrow[rr] & & D_j
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{随伴}
+\begin{tikzcd}[row sep=2em]
+A\arrow[r,"\eta_A"]\arrow[dr] & GFA\arrow[d,uniq,"G(\exists!)"]\\ & GB
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{前層への延長}
+\begin{tikzcd}[column sep=1.5em,row sep=2em]
+F(C)\arrow[rr]\arrow[dr]\arrow[ddr,bend right=20] & & F(C')\arrow[dl]\arrow[ddl,bend left=20]\\ & F_!P\arrow[d,uniq,"\exists!"] & \\ & E &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+第2巻では、関手 $K:\cC\to\cD$ と $F:\cC\to\cE$ が与えられたとき、$F$ を $K$ に沿って $\cD$ の上へ延ばす、いちばん自然な方法を考える。これが Kan 拡張である。延ばし方には左と右の 2~種類がある。左 Kan 拡張は、$\cD=\ct1$（対象 1~つ、恒等射だけ）とすれば $F$ の余極限に、$K$ を米田の埋め込みとすれば、定理~\ref{F:thm:ext} の $F_!$ になる。$F$ を $\cC$ の恒等関手とすると、$K$ が右随伴をもつとき、左 Kan 拡張は、その右随伴である（逆に、左 Kan 拡張が $K$ の右随伴であるためには、$K$ がその Kan 拡張を保つ、という条件が要る）。右 Kan 拡張からは、極限と左随伴が出る。導来関手も、「擬同型を同型にする関手」に沿った Kan 拡張とみることができる。
+
+第2巻の節立ては、次のように予定している。§1 主題と地図、§2 モナド、§3 アーベル圏、§4 Kan 拡張、§5 Kan 拡張の例、§6 導来圏の入口、§7 導来関手とまとめ。
 
 \begin{table}[H]
 \centering\footnotesize
@@ -187,7 +482,7 @@ $(\cA,\cB,\gamma)$ から始める。$\sG=R(\cA,\cB,\gamma)$ に $j^{-1}$ を施
 \toprule
 項目 & この巻 & 第2巻で \\
 \midrule
-随伴 $F\adj G$ の合成 $GF$ & 単位と余単位（定理~\ref{E:thm:adj}） & モナドとその代数、Beck の定理 \\
+随伴 $F\adj G$ の合成 $GF$ & 単位と余単位（定理~\ref{E:thm:adj}） & モナドとその代数、Beck の定理~\\
 核、余核、完全性 & $\Ab$、$\Mod R$、$\Sh(X)$ で個別に & アーベル圏として公理化する \\
 極限、随伴、$F_!$ & 別々に定義（§\ref{D:sec4}〜§\ref{F:sec6}） & Kan 拡張の特別な場合として見直す \\
 前層の逆像 $\fp$ & \eqref{G:eq:inv} の余極限 & 左 Kan 拡張の「点ごとの公式」 \\
@@ -199,23 +494,33 @@ $j_!,j^{-1},j_*$、$i^{-1},i_*,i^!$ & 層の圏の随伴（定理~\ref{G:thm:six
 \caption{第2巻「モナド・アーベル圏・Kan 拡張」への引き継ぎ。}\label{G:tab:next}
 \end{table}
 
-第2巻の節立ては、次のように予定している。§1 主題と地図、§2 モナド、§3 アーベル圏、§4 Kan 拡張、§5 Kan 拡張の例、§6 導来圏の入口、§7 導来関手とまとめ。
-
 \begin{keybox}{§7 の要点}
 \begin{itemize}[leftmargin=1.4em]
 \item 層の極限は開集合ごと、余極限は層化を施す。層化と茎は、有限極限とすべての余極限を保つ。
 \item $\fin\adj f_*$。$(gf)^{-1}\cong\fin g^{-1}$ と $(\fin\sG)_x=\sG_{f(x)}$ は、随伴の一意性から出る。
 \item $j_!\adj j^{-1}\adj j_*$、$i^{-1}\adj i_*\adj i^!$。層 $=$（$Z$ の上の層、$U$ の上の層、$\cA\to i^{-1}j_*\cB$）。
 \end{itemize}
+\begin{zus}
+\begin{zu}{順像と逆像}
+\begin{tikzcd}[column sep=3.2em]
+\Sh(X)\arrow[r,bend right=20,"f_*"'] & \Sh(Y)\arrow[l,bend right=20,"\fin"']\arrow[l,phantom,"\why{$\bot$}"]
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{開集合と閉集合}
+\begin{tikzcd}[column sep=4em]
+\Sh(U)\arrow[r,bend left=30,"j_!"]\arrow[r,bend right=30,"j_*"'] & \Sh(X)\arrow[l,"j^{-1}"{description,fill=yellow!8!white}]\arrow[r,bend left=30,"i^{-1}"]\arrow[r,bend right=30,"i^!"'] & \Sh(Z)\arrow[l,"i_*"{description,fill=yellow!8!white}]
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \end{keybox}
 
 \subsection*{§\ref*{G:sec7} の問題}
 \begin{probl}{★標準}{G_gen}
-$j:U\to X$ を開集合の包含とし、$\Z_{U\subset X}:=j_!\Z_U$ とおく。(a) $\Hom(\Z_{U\subset X},\sF)\cong\sF(U)$ を示せ。(b) $\{\Z_{U\subset X}\}_U$ は $\Sh(X)$ の生成集合である（余生成集合の双対。違う 2 つの射は、ある $\Z_{U\subset X}$ からの射で区別できる）ことを示し、どの層も、$\bigoplus\Z_{U\subset X}$ の形の層の商であることを導け。(c) $f:X\to\pt$、$X=\{0,1\}$（離散空間）のとき、$\fin$、$f_*$ と、$f_*$ の右随伴を、$\Sh(X)=\Ab\times\Ab$ の言葉で書け。
+$j:U\to X$ を開集合の包含とし、$\Z_{U\subset X}:=j_!\Z_U$ とおく。(a) $\Hom(\Z_{U\subset X},\sF)\cong\sF(U)$ を示せ。(b) $\{\Z_{U\subset X}\}_U$ は $\Sh(X)$ の生成集合である（余生成集合の双対。違う 2~つの射は、ある $\Z_{U\subset X}$ からの射で区別できる）ことを示し、どの層も、$\bigoplus\Z_{U\subset X}$ の形の層の商であることを導け。(c) $f:X\to\pt$、$X=\{0,1\}$（離散空間）のとき、$\fin$、$f_*$ と、$f_*$ の右随伴を、$\Sh(X)=\Ab\times\Ab$ の言葉で書け。
 \end{probl}
 \begin{probl}{標準}{G_inj}
 (a) $\Q/\Z$ は $\Ab$ の入射的対象であることを示せ。\hint{$A\subset B$、$f:A\to\Q/\Z$ について、延長の全体に Zorn の補題を使い、極大な延長の定義域が $B$ であることを示す。}(b) Abel 群 $A$ について、$A\to\prod_{\Hom(A,\Q/\Z)}\Q/\Z$ が単射であることを示し、$\Ab$ の命題~\ref{G:prop:inj}(b) を導け。(c) 環 $R$ について、忘却関手 $\Mod R\to\Ab$ の右随伴を使って、$\Mod R$ でも同じことが成り立つことを示せ。
 \end{probl}
 \begin{probl}{発展}{G_two}
-$X=\C$、$U=\C^\times$、$Z=\{0\}$ とし、$(A,V,T,\gamma)$ を、$X$ の上の、複素ベクトル空間の層 $\sG$ に対応するデータとし、$\cL=\sG|_U$ とおく（命題~\ref{G:prop:glue} の後の説明。$\cL$ は局所系である）。(a) $\Gamma(X,\sG)$ と $\Gamma_Z\sG$ の $0$ での茎を、このデータで表せ。(b) \eqref{G:eq:rec} の 2 つの列を、データの言葉で書け。(c) 定数層 $\C_X$ から $\sG$ への射の全体を求め、(a) と合うことを確かめよ。(d) $j_!\cL\to j_*\cL$ の余核は、どんな層か。
+$X=\C$、$U=\C^\times$、$Z=\{0\}$ とし、$(A,V,T,\gamma)$ を、$X$ の上の、複素ベクトル空間の層 $\sG$ に対応するデータとし、$\cL=\sG|_U$ とおく（命題~\ref{G:prop:glue} の後の説明。$\cL$ は局所系である）。(a) $\Gamma(X,\sG)$ と $\Gamma_Z\sG$ の $0$ での茎を、このデータで表せ。(b) \eqref{G:eq:rec} の 2~つの列を、データの言葉で書け。(c) 定数層 $\C_X$ から $\sG$ への射の全体を求め、(a) と合うことを確かめよ。(d) $j_!\cL\to j_*\cL$ の余核は、どんな層か。
 \end{probl}

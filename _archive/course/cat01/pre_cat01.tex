@@ -71,3 +71,53 @@
 \newcommand{\g}{\mathfrak g}
 \newcommand{\dd}{\mathrm d}\newcommand{\cL}{\mathcal L}
 \newcommand{\bs}{\boldsymbol}
+% ---- 図式（v2 で追加）
+\usetikzlibrary{decorations.pathreplacing,backgrounds}
+\definecolor{uqc}{RGB}{20,70,190}\definecolor{smc}{RGB}{200,95,0}\definecolor{whc}{gray}{0.38}
+% 線の太さと矢じりは tikz-cd の標準のまま使う。区別は色と線の種類だけで付ける
+\tikzcdset{
+  uniq/.style={dashed,color=uqc},% ただ1つ存在する射
+  some/.style={densely dotted,color=smc},% 存在する射（1つとは限らない）
+  mono/.style={hook},mono'/.style={hook'},epi/.style={two heads},
+  nt/.style={Rightarrow,shorten <=3pt,shorten >=3pt},% 2-セル（自然変換）
+  diagrams={column sep=2.8em,row sep=2.5em},
+  every label/.append style={font=\small}}
+% ⇒ と ＝ の 2 本の線を、白抜きではなく、2 本の線として描く（低い解像度の表示で片方が消えたり、太さが違って見えたりしない）
+\usetikzlibrary{decorations}
+\makeatletter
+\pgfdeclaredecoration{heikou}{init}{%
+  \state{init}[width=0pt,next state=seg]{\pgfpathmoveto{\pgfpoint{0pt}{\pgfdecorationsegmentamplitude}}}
+  \state{seg}[width=1.5pt]{\pgfpathlineto{\pgfpoint{1.5pt}{\pgfdecorationsegmentamplitude}}}
+  \state{final}{\pgfpathlineto{\pgfpoint{\pgfdecoratedremainingdistance}{\pgfdecorationsegmentamplitude}}}}
+\def\dblpre{0pt}\def\dblpost{0pt}
+\tikzcdset{
+  twoline/.style={/tikz/postaction={/tikz/solid,/tikz/double=none,/tikz/arrows=-,/tikz/draw,/tikz/line width=rule_thickness,/tikz/decorate,
+      /tikz/decoration={heikou,amplitude=#1,post=moveto,post length=\dblpost,pre=moveto,pre length=\dblpre}}},
+  double line/.code={\tikzset{double equal sign distance,double=none,double=white,dash pattern=on 0pt off 9999pt}\tikzcdset{twoline=1.03pt,twoline=-1.03pt}},
+  Rightarrow/.code={\def\dblpost{2pt}\tikzcdset{double line}\pgfsetarrows{tikzcd implies cap-tikzcd implies}},
+  Leftrightarrow/.code={\def\dblpost{2pt}\def\dblpre{2pt}\tikzcdset{double line}\pgfsetarrows{tikzcd implies-tikzcd implies}},
+  equal/.code={\tikzcdset{double line}\pgfsetarrows{tikzcd implies cap-tikzcd implies cap}}}
+\makeatother
+\newcommand{\why}[1]{\text{\normalfont\scriptsize\sffamily\textcolor{whc}{#1}}}% 四角や三角がなぜ可換か
+\newcommand{\com}{\textcolor{whc}{\circlearrowright}}% 可換
+\newcommand{\eu}[1]{\exists!\,#1}
+\newcommand{\pb}{\text{\Large$\lrcorner$}}% 引き戻しの印
+\newcommand{\po}{\text{\Large$\ulcorner$}}% 押し出しの印
+% 見出しつきの図式。\begin{zu}{見出し} … \end{zu} を横に並べる
+\newsavebox{\zubox}
+\newenvironment{zu}[1]{\def\zutitle{#1}\begin{lrbox}{\zubox}$\displaystyle}{$\end{lrbox}\begin{tabular}[t]{@{}c@{}}{\footnotesize\sffamily\zutitle}\\[5pt]\usebox{\zubox}\end{tabular}}
+\makeatletter
+\newenvironment{zus}{\par\nobreak\vskip-10pt\nobreak\@beginparpenalty=10000\relax\begin{center}\lineskiplimit=8pt\lineskip=14pt\relax}{\end{center}\smallskip}% 図の前で改ページしない。折り返したときは段の間を空ける
+\makeatother
+\newcommand{\zuto}[1]{\raisebox{-6.4ex}{$\xrightarrow{\ \ #1\ \ }$}}% 見出しつきの図式の間の矢印
+\newcommand{\dan}[1]{\par\smallskip\noindent\komidashi{#1}}% 証明の中の小見出し
+\newcommand{\Step}[2]{\par\smallskip\noindent\komidashi{第 #1 段（#2）}}% 証明の段
+% 小さい例（番号なし）
+\newtcolorbox{exbox}[1]{colback=green!4!white,colframe=green!35!black,title={#1},fonttitle=\sffamily\bfseries,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt}
+% 有向グラフの圏 {V ⇉ E}
+\newcommand{\Gr}{\ct{G}}\newcommand{\gV}{\mathrm V}\newcommand{\gE}{\mathrm E}
+\tikzset{gph/.style={baseline=(current bounding box.center),>={Computer Modern Rightarrow},every node/.style={font=\small}},vx/.style={circle,fill=black,inner sep=1.3pt}}
+
+\tcbset{before={\par\Needspace{11\baselineskip}\addvspace{9pt plus 2pt minus 1pt}\noindent},after={\par\addvspace{9pt plus 2pt minus 1pt}}}
+% 表記と空きの共通設定（この行は最後に置く）
+\input{hyoki.tex}

@@ -1,14 +1,14 @@
 %==================================================
 % 圏論 第1巻　§6
 %==================================================
-\Needspace*{16\baselineskip}
+\clearpage
 \section{随伴関手定理}\label{F:sec6}
-\begin{goalbox}{この節の要点}
+\begin{goalbox}{この節のねらい}
 \begin{enumerate}[leftmargin=2em,before=\raggedright]
 \item 右随伴は極限を保つ。逆に、極限を保つ関手は、「大きさ」についての条件のもとで、左随伴をもつ。
 \item 一般随伴関手定理から、自由群や、群の余積の存在が、作り方を書かずに分かる。
 \item 特殊随伴関手定理から、Stone--\Cech{} コンパクト化が得られる。有界な連続関数の環のスペクトルと同じものである。
-\item 小さい圏 $\cC$ から余完備な圏への関手は、前層の圏 $\PSh(\cC)$ からの余連続な関手に、同型を除いてただ 1 通りに延びる。延ばした関手は左随伴である。
+\item 小さい圏 $\cC$ から余完備な圏への関手は、前層の圏 $\PSh(\cC)$ からの余連続な関手に、同型を除いてただ 1~通りに延びる。延ばした関手は左随伴である。
 \end{enumerate}
 \end{goalbox}
 
@@ -17,88 +17,248 @@ $G:\cD\to\cC$ が左随伴をもつことは、各 $A\in\cC$ について $\cC(A
 \begin{equation}\label{F:eq:init}
 G\text{ が左随伴をもつ}\iff\text{どの }A\in\cC\text{ についても、}\cma AG\text{ に始対象がある。}
 \end{equation}
-よって、始対象を作る方法が要る。
+\begin{zus}
+\begin{zu}{対象 $(B,f)$}
+\begin{tikzcd}
+A\arrow[d,"f"']\\ GB
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{射 $b:(B,f)\to(B',f')$}
+\begin{tikzcd}[column sep=1.6em]
+ & A\arrow[dl,"f"']\arrow[dr,"f'"] & \\ GB\arrow[rr,"G(b)"'] & & GB'
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{始対象 $(FA,\eta_A)$}
+\begin{tikzcd}[column sep=1.6em]
+ & A\arrow[dl,"\eta_A"']\arrow[dr,"f"] & \\ GFA\arrow[rr,uniq,"G(\eu g)"'] & & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の三角は、単位の普遍性（§\ref{E:ss:def}）そのものである。よって、始対象を作る方法が要る。
+
+始対象は、すべての対象への射をもつ。これを弱めて、対象の小さい集合 $\{W_s\}_{s\in S}$ で、どの対象にも、ある $W_s$ からの射が（ただ 1~つでなくてよいので）あるものを、\emph{弱始集合}という。道筋は次のとおりである。
+\begin{zus}
+\begin{tikzcd}[column sep=6.5em,cells={nodes={draw=whc!60,rounded corners=2pt,inner sep=5pt,font=\small}}]
+\text{弱始集合 }\{W_s\}\arrow[r,"\why{積をとる}"] & \text{弱始対象 }W=\prod_sW_s\arrow[r,"\why{等化子をとる}"] & \text{始対象 }I
+\end{tikzcd}
+\end{zus}
+弱始対象とは、どの対象へも射が「少なくとも 1~つ」ある対象、始対象とは、「ちょうど 1~つ」ある対象である。積も等化子も極限なので、$\cma AG$ が完備であればよい。まず、それを確かめる。
 
 \begin{lem}\label{F:lem:comma}
 \tP\ $\cD$ が完備で、$G:\cD\to\cC$ が連続なら、$\cma AG$ も完備で、極限は $\cD$ で計算できる。
 \end{lem}
 \begin{proof}
-図式 $i\mapsto(B_i,f_i)$ をとり、$L=\lim_iB_i$、$p_i:L\to B_i$ とする。$(f_i:A\to GB_i)$ は、$i\mapsto GB_i$ への錐である。$GL=\lim_iGB_i$ だから、$G(p_i)f=f_i$ となる $f:A\to GL$ がただ 1 つある。$(L,f)$ が極限であることを見る。$(B,h)$ からの錐 $(b_i:B\to B_i)$ は、$p_ib=b_i$ となる $b:B\to L$ をただ 1 つ定め、$G(p_i)G(b)h=G(b_i)h=f_i=G(p_i)f$ がすべての $i$ で成り立つので、$G(b)h=f$、すなわち、$b$ は $\cma AG$ の射である。
+図式 $i\mapsto(B_i,f_i)$ をとり、$L=\lim_iB_i$、$p_i:L\to B_i$ とする。$\cma AG$ の射の定義から、$(f_i:A\to GB_i)$ は、$i\mapsto GB_i$ への錐である。$GL=\lim_iGB_i$ だから、$G(p_i)f=f_i$ となる $f:A\to GL$ がただ 1~つある（左の図）。$(L,f)$ が極限であることを見る。$(B,h)$ からの錐 $(b_i:B\to B_i)$ は、$p_ib=b_i$ となる $b:B\to L$ をただ 1~つ定め、$G(p_i)G(b)h=G(b_i)h=f_i=G(p_i)f$ がすべての $i$ で成り立つので、$G(b)h=f$、すなわち、$b$ は $\cma AG$ の射である（右の図の左の三角）。
+\begin{zus}
+\begin{zu}{極限の対象 $(L,f)$ を作る（$\cC$ の中）}
+\begin{tikzcd}[column sep=3.2em]
+A\arrow[d,uniq,"\eu f"']\arrow[dr,"f_i"] & \\ GL\arrow[r,"G(p_i)"'] & GB_i
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{錐 $(b_i)$ が $(L,f)$ を通る（$\cC$ の中）}
+\begin{tikzcd}[column sep=3.2em]
+ & A\arrow[dl,"h"']\arrow[d,"f"]\arrow[dr,"f_i"] & \\ GB\arrow[r,"G(b)"']\arrow[rr,bend right=32,"G(b_i)"'] & GL\arrow[r,"G(p_i)"'] & GB_i
+\end{tikzcd}
+\end{zu}
+\end{zus}
+よって、$(L,f)$ は $\cma AG$ での極限である。
 \end{proof}
-
-始対象は、すべての対象への射をもつ。これを弱めて、対象の小さい集合 $\{W_s\}_{s\in S}$ で、どの対象にも、ある $W_s$ からの射が（ただ 1 つでなくてよいので）あるものを、\textbf{弱始集合}という。
 
 \begin{lem}\label{F:lem:weak}
 \tP\ 完備で局所的に小さい圏 $\cE$ に弱始集合 $\{W_s\}_{s\in S}$ があれば、$\cE$ に始対象がある。
 \end{lem}
 \begin{proof}
-$W=\prod_sW_s$ とする。射影 $W\to W_s$ があるので、$W$ からどの対象へも射がある。$\cE(W,W)$ は小さい集合なので、$W$ のすべての自己射の等化子 $e:I\to W$（$ue=ve$ がすべての $u,v\in\cE(W,W)$ で成り立つ、普遍的なもの）がある。$1_W$ があるから、$ue=e$（$u\in\cE(W,W)$）である。
+\komidashi{第 1 段（弱始対象 $W$）}$W=\prod_sW_s$ とする。どの対象 $X$ にも、ある $s$ と射 $W_s\to X$ があるので、射影と合成して、$W\to X$ がある。
+\begin{zus}
+\begin{zu}{第 1 段：$W$ からどこへも行ける}
+\begin{tikzcd}[column sep=2.6em]
+W\arrow[r,"\pr_s"] & W_s\arrow[r,some] & X
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{第 2 段：$W$ の自己射をすべてそろえる}
+\begin{tikzcd}[column sep=3.4em]
+I\arrow[r,mono,"e"] & W\arrow[r,shift left=6pt,"1_W"]\arrow[r,phantom,"\scriptstyle\vdots"]\arrow[r,shift right=6pt,"u"'] & W
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-$I$ からどの対象へも、$W$ を通る射がある。$f,g:I\rightrightarrows X$ をとり、等化子 $k:J\to I$ を考える。$h:W\to J$ をとると、$ekh$ は $W$ の自己射なので、$ekhe=e$ である。$e$ は等化子だからモノ射で、$khe=1_I$ となる。$fk=gk$ に右から $he$ を合成すると、$f=g$ である。
+\Step{2}{自己射の等化子 $I$}$\cE(W,W)$ は小さい集合なので、$W$ のすべての自己射の等化子 $e:I\to W$（$ue=ve$ がすべての $u,v\in\cE(W,W)$ で成り立つ、普遍的なもの）がある。自己射の中には $1_W$ があるから
+\[
+ue=e\qquad(u\in\cE(W,W))
+\]
+である。$I$ からどの対象へも、$W$ を通る射がある。
+
+\Step{3}{$I$ からの射は 1~つしかない}$f,g:I\rightrightarrows X$ をとり、その等化子 $k:J\to I$ を考える。$h:W\to J$ をとる（第 1 段）。
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em,row sep=3.2em]
+I\arrow[r,mono,"e"]\arrow[dr,equal] & W\arrow[d,"kh"]\arrow[r,some,"h"] & J\arrow[dl,mono,"k"{pos=0.3}]\\ & I\arrow[r,shift left=3.6pt,"f"]\arrow[r,shift right=3.6pt,"g"'] & X
+\end{tikzcd}\qquad\quad
+\begin{minipage}{8.4cm}
+\small 左の三角 $khe=1_I$ の理由：$ekh:W\to J\to I\to W$ は $W$ の自己射なので、第 2 段により $(ekh)e=e=e\cdot1_I$。$e$ は等化子だからモノ射で、$e$ を左から消せる。
+\end{minipage}
+\end{zus}
+$fk=gk$ に右から $he$ を合成すると、$f=f\,khe=g\,khe=g$ である。
 \end{proof}
 
 \subsection{一般随伴関手定理}\label{F:ss:gaft}
 \begin{thm}[一般随伴関手定理。Freyd]\label{F:thm:gaft}
-\tP\ $\cD$ を完備で局所的に小さい圏、$\cC$ を局所的に小さい圏とする。$G:\cD\to\cC$ が左随伴をもつための必要十分条件は、$G$ が連続で、次の\textbf{解集合条件}をみたすことである：どの $A\in\cC$ にも、小さい族 $(f_s:A\to GB_s)_{s\in S}$ があって、どの $f:A\to GB$ も、ある $s$ と $b:B_s\to B$ で $f=G(b)f_s$ と書ける。
+\tP\ $\cD$ を完備で局所的に小さい圏、$\cC$ を局所的に小さい圏とする。$G:\cD\to\cC$ が左随伴をもつための必要十分条件は、$G$ が連続で、次の\emph{解集合条件}をみたすことである：どの $A\in\cC$ にも、小さい族 $(f_s:A\to GB_s)_{s\in S}$ があって、どの $f:A\to GB$ も、ある $s$ と $b:B_s\to B$ で $f=G(b)f_s$ と書ける。
 \end{thm}
 \begin{proof}
-左随伴があれば、$G$ は連続（定理~\ref{E:thm:rapl}）で、1 つの元からなる族 $\{\eta_A\}$ が解集合である。逆に、解集合条件は、$\cma AG$ に弱始集合があることを言っている。$\cma AG$ は、補題~\ref{F:lem:comma} により完備で、$\cD$ と同じく局所的に小さい。よって、補題~\ref{F:lem:weak} により始対象をもち、\eqref{F:eq:init} が使える。
+左随伴があれば、$G$ は連続（定理~\ref{E:thm:rapl}）で、1~つの元からなる族 $\{\eta_A\}$ が解集合である（左の図）。逆に、解集合条件は、$\cma AG$ に弱始集合 $\{(B_s,f_s)\}$ があることを言っている（右の図）。$\cma AG$ は、補題~\ref{F:lem:comma} により完備で、$\cD$ と同じく局所的に小さい。よって、補題~\ref{F:lem:weak} により始対象をもち、\eqref{F:eq:init} が使える。
+\begin{zus}
+\begin{zu}{左随伴があるとき：1~つの $\eta_A$ で足りる}
+\begin{tikzcd}[column sep=1.8em]
+ & A\arrow[dl,"\eta_A"']\arrow[dr,"f"] & \\ GFA\arrow[rr,uniq,"G(\eu g)"'] & & GB
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{解集合条件：どれかの $f_s$ を通る}
+\begin{tikzcd}[column sep=1.8em]
+ & A\arrow[dl,"f_s"']\arrow[dr,"f"] & \\ GB_s\arrow[rr,some,"G(b)"'] & & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の図の $s$ と $b$ は、$f$ ごとに少なくとも 1~つあればよい。それを「ただ 1~つ」に変えるのが、補題~\ref{F:lem:weak} の等化子である。
 \end{proof}
 
 \begin{ex}\label{F:ex:gaft}
-(1) \textbf{自由群。}忘却関手 $U:\Grp\to\Set$ は連続である。集合 $A$ と写像 $f:A\to U(B)$ について、$f(A)$ の生成する部分群 $B'\subset B$ をとると、$f$ は $U(B')$ を通る。$B'$ の濃度は $\max(|A|,\aleph_0)$ 以下なので、このような群は、同型を除いて小さい集合しかない。それらと $A$ からの写像の全体が解集合になる。よって左随伴、すなわち自由群がある。語の簡約の議論は要らない。
+(1) \komidashi{自由群}忘却関手 $U:\Grp\to\Set$ は連続である。集合 $A$ と写像 $f:A\to U(B)$ について、$f(A)$ の生成する部分群 $B'\subset B$ をとると、$f$ は $U(B')$ を通る。$B'$ の濃度は $\max(|A|,\aleph_0)$ 以下なので、このような群は、同型を除いて小さい集合しかない。それらと $A$ からの写像の全体が解集合になる。よって左随伴、すなわち自由群がある。語の簡約の議論は要らない。
+\begin{zus}
+\begin{zu}{$f$ は、小さい部分群 $B'$ を通る}
+\begin{tikzcd}[column sep=2.6em]
+A\arrow[r,"f'"]\arrow[dr,"f"'] & U(B')\arrow[d,mono]\\ & U(B)
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{minipage}[t]{8.2cm}
+\small\vspace{1.2em}
+$B'$：$f(A)$ の生成する部分群\\[3pt]
+$|B'|\le\max(|A|,\aleph_0)$ なので、$B'$ と $f'$ の候補は、同型を除いて小さい集合しかない。
+\end{minipage}
+\end{zus}
 
-(2) \textbf{余極限。}$\cI$ を小さい圏とする。$\Delta:\Grp\to\Fun\cI\Grp$ は連続で、余錐 $(q_i:D_i\to C)$ は、像 $q_i(D_i)$ の全体が生成する部分群を通る。その濃度は $\max(\sum|D_i|,\aleph_0)$ 以下だから、解集合条件が成り立つ。よって $\Delta$ は左随伴をもち、$\Grp$ は余完備である。同じ議論で、環の圏やモノイドの圏も余完備である。一般に、有限個の元についての演算と、その間の等式で定まる代数系（演算の全体は小さい集合とする）の圏は、完備かつ余完備で、演算や等式の一部を忘れる関手は左随伴をもつ。演算の変数が有限個なので、生成される部分系の濃度をおさえられるからである。
+(2) \komidashi{余極限}$\cI$ を小さい圏とする。$\Delta:\Grp\to\Fun\cI\Grp$ は連続で、余錐 $(q_i:D_i\to C)$ は、像 $q_i(D_i)$ の全体が生成する部分群を通る。その濃度は $\max(\sum|D_i|,\aleph_0)$ 以下だから、解集合条件が成り立つ。よって $\Delta$ は左随伴をもち、$\Grp$ は余完備である。同じ議論で、環の圏やモノイドの圏も余完備である。一般に、有限個の元についての演算と、その間の等式で定まる代数系（演算の全体は小さい集合とする）の圏は、完備かつ余完備で、演算や等式の一部を忘れる関手は左随伴をもつ。演算の変数が有限個なので、生成される部分系の濃度をおさえられるからである。
 \end{ex}
 この定理は、存在を言うだけで、自由群の元がどう書けるかは教えない。たとえば、$A\to U(FA)$ が単射であることは、別に示す必要がある（元の組を分ける群と写像があればよい。$A$ を基底とする自由 Abel 群をとればよい）。普遍性で存在を決め、性質はよい例への射で調べる、という使い方をする。
 
 \begin{ex}[解集合条件は省けない]\label{F:ex:ord}
-小さい順序数の全体を、大小関係で圏とみたものを $\Ord$ とする。$\cD=\Ord\op$ では、小さい図式の極限は、順序数の小さい集合の上限なので、いつもある。よって $\cD$ は完備で、局所的に小さい。対象が 1 つ、射が恒等射だけの圏 $\ct 1$ への関手 $G:\cD\to\ct1$ は連続である。$G$ の左随伴は、$\cD$ の始対象、すなわち、最大の順序数を与えることになる。どの順序数 $\alpha$ にも $\alpha+1$ があるので、そのようなものはない。「すべての順序数の上限」がとれないのは、順序数の全体が小さい集合でないからである。
+小さい順序数の全体を、大小関係で圏とみたものを $\Ord$ とする。$\cD=\Ord\op$ では、小さい図式の極限は、順序数の小さい集合の上限なので、いつもある。よって $\cD$ は完備で、局所的に小さい。（図では、矢印の向きを $\Ord$ のまま描く。）
+\begin{zus}
+\begin{tikzcd}[column sep=1.3em]
+0\arrow[r] & 1\arrow[r] & 2\arrow[r] & \cdots\arrow[r] & \omega\arrow[r] & \omega+1\arrow[r] & \cdots\arrow[r] & \alpha\arrow[r] & \alpha+1\arrow[r] & \cdots
+\end{tikzcd}\quad 右端はない
+\end{zus}
+対象が 1~つ、射が恒等射だけの圏 $\ct 1$ への関手 $G:\cD\to\ct1$ は連続である。$G$ の左随伴は、$\cD$ の始対象、すなわち、最大の順序数を与えることになる。どの順序数 $\alpha$ にも $\alpha+1$ があるので、そのようなものはない。「すべての順序数の上限」がとれないのは、順序数の全体が小さい集合でないからである。
 \end{ex}
 
 \subsection{特殊随伴関手定理}\label{F:ss:saft}
-解集合を、$A$ によらない形で用意できることがある。対象の小さい集合 $\{Q_t\}_{t\in T}$ が、圏 $\cD$ の\textbf{余生成集合}であるとは、どの $b\ne b':B\rightrightarrows B'$ にも、$qb\ne qb'$ となる $t$ と $q:B'\to Q_t$ があることをいう。$B$ へのモノ射の同型類（$B$ の\textbf{部分対象}。$m:S\to B$ と $m':S'\to B$ は、$m'u=m$ となる同型 $u$ があるとき同じとみなす）の全体が、どの $B$ についても小さい集合であるとき、$\cD$ は\textbf{整冪的}（well-powered）であるという。
+解集合を、$A$ によらない形で用意できることがある。対象の小さい集合 $\{Q_t\}_{t\in T}$ が、圏 $\cD$ の\emph{余生成集合}であるとは、どの $b\ne b':B\rightrightarrows B'$ にも、$qb\ne qb'$ となる $t$ と $q:B'\to Q_t$ があることをいう。$B$ へのモノ射の同型類（$B$ の\emph{部分対象}。$m:S\to B$ と $m':S'\to B$ は、$m'u=m$ となる同型 $u$ があるとき同じとみなす）の全体が、どの $B$ についても小さい集合であるとき、$\cD$ は\emph{整冪的}（well-powered）であるという。
 
 \begin{thm}[特殊随伴関手定理。Freyd]\label{F:thm:saft}
 \tP\ $\cD$ を、完備、局所的に小さい、整冪的で、小さい余生成集合 $\{Q_t\}_{t\in T}$ をもつ圏、$\cC$ を局所的に小さい圏とする。$G:\cD\to\cC$ が左随伴をもつための必要十分条件は、$G$ が連続であることである。
 \end{thm}
 \begin{proof}
-必要であることは、定理~\ref{E:thm:rapl} による。$G$ を連続とし、解集合条件を示せば、定理~\ref{F:thm:gaft} が使える。$A\in\cC$ に対し
+必要であることは、定理~\ref{E:thm:rapl} による。$G$ を連続とし、解集合条件を示せば、定理~\ref{F:thm:gaft} が使える。
+
+\Step{1}{$A$ から余生成集合への射をすべて集める}$A\in\cC$ に対し
 \[
 P:=\prod_{t\in T}\ \prod_{a\in\cC(A,GQ_t)}Q_t,\qquad GP=\prod_{t,a}GQ_t
 \]
-とおく。$\cC(A,GQ_t)$ は小さい集合だから、$P$ はある。成分が $a$ である射を $\pi:A\to GP$ とする。$P$ の部分対象 $m:S\to P$ と、$G(m)f_S=\pi$ となる $f_S:A\to GS$ の組の全体は、整冪的であることから、（$S$ を同型類の代表に限れば）小さい。$G$ は連続なので、$G(m)$ はモノ射で（問~\ref{pr:D_pull}(c)）、$f_S$ は、$m$ ごとに高々 1 つである。これらの $(S,f_S)$ が解集合であることを示す。
+とおく。$\cC(A,GQ_t)$ は小さい集合だから、$P$ はある。成分が $a$ である射を $\pi:A\to GP$ とする。
 
-$f:A\to GB$ をとる。$B$ について、$R:=\prod_t\prod_{q\in\cD(B,Q_t)}Q_t$ とし、成分が $q$ である射を $m_B:B\to R$ とする。$\{Q_t\}$ が余生成集合だから、$m_B$ はモノ射である。$(t,q)$ 成分が、$P$ の $(t,G(q)f)$ 成分への射影であるような射を $v:P\to R$ とする。$m_B$ と $v$ の引き戻しを
-\[
-\begin{tikzcd}
-S\arrow[r,"b"]\arrow[d,"m"'] & B\arrow[d,"m_B"]\\
+\Step{2}{解集合の候補}$P$ の部分対象 $m:S\to P$ と、$G(m)f_S=\pi$ となる $f_S:A\to GS$ の組の全体は、整冪的であることから、（$S$ を同型類の代表に限れば）小さい。$G$ は連続なので、$G(m)$ はモノ射で（問~\ref{pr:D_pull}(c)）、$f_S$ は、$m$ ごとに高々 1~つである。
+\begin{zus}
+\begin{zu}{第 1 段：$\pi$ の定義}
+\begin{tikzcd}[column sep=3em]
+A\arrow[r,uniq,"\eu\pi"]\arrow[dr,"a"'] & GP\arrow[d,"\pr_{(t,a)}"]\\ & GQ_t
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{第 2 段：$\pi$ が部分対象 $S$ を通る}
+\begin{tikzcd}[column sep=3em]
+A\arrow[r,"f_S"]\arrow[dr,"\pi"'] & GS\arrow[d,mono,"G(m)"]\\ & GP
+\end{tikzcd}
+\end{zu}
+\end{zus}
+これらの $(S,f_S)$ が解集合であることを示す。$f:A\to GB$ をとる。
+
+\Step{3}{$B$ を積に埋め込み、引き戻す}$R:=\prod_t\prod_{q\in\cD(B,Q_t)}Q_t$ とし、成分が $q$ である射を $m_B:B\to R$ とする。$\{Q_t\}$ が余生成集合だから、$m_B$ はモノ射である。$(t,q)$ 成分が、$P$ の $(t,G(q)f)$ 成分への射影であるような射を $v:P\to R$ とする。$m_B$ と $v$ の引き戻しを $S$ とすると、$m$ はモノ射である（問~\ref{pr:D_pull}(b)）。
+\begin{zus}
+\begin{zu}{$\cD$ の中：$S$ を作る}
+\begin{tikzcd}[column sep=3em]
+S\arrow[r,"b"]\arrow[d,mono,"m"']\arrow[dr,phantom,"\pb"{pos=0.08}] & B\arrow[d,mono,"m_B"]\\
 P\arrow[r,"v"'] & R
 \end{tikzcd}
-\]
-とすると、$m$ はモノ射である（問~\ref{pr:D_pull}(b)）。$G(v)\pi$ の $(t,q)$ 成分は $G(q)f$ で、これは $G(m_B)f$ の $(t,q)$ 成分に等しい。よって $G(v)\pi=G(m_B)f$ である。$G$ は引き戻しを保つので、$G(m)f_S=\pi$、$G(b)f_S=f$ となる $f_S:A\to GS$ がある。
+\end{zu}\qquad\zuto{G}\qquad
+\begin{zu}{$\cC$ の中：$f_S$ を作る}
+\begin{tikzcd}[column sep=3em]
+A\arrow[dr,uniq,"\eu{f_S}"{description}]\arrow[drr,bend left=16,"f"]\arrow[ddr,bend right=16,"\pi"'] & & \\
+ & GS\arrow[r,"G(b)"]\arrow[d,mono,"G(m)"]\arrow[dr,phantom,"\pb"{pos=0.08}] & GB\arrow[d,mono,"G(m_B)"]\\
+ & GP\arrow[r,"G(v)"'] & GR
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\Step{4}{外側の四角は可換}$G(v)\pi$ の $(t,q)$ 成分は、$\pi$ の $(t,G(q)f)$ 成分、すなわち $G(q)f$ である。これは $G(m_B)f$ の $(t,q)$ 成分に等しい。よって $G(v)\pi=G(m_B)f$ である。$G$ は引き戻しを保つので、$G(m)f_S=\pi$、$G(b)f_S=f$ となる $f_S:A\to GS$ がある。後の式は、$f$ が $(S,f_S)$ を通ることを言っている。
 \end{proof}
 
 \begin{thm}[Stone--\Cech{} コンパクト化]\label{F:thm:beta}
-\tP\ (a) 包含 $\CHaus\to\Top$ は、左随伴 $\beta$ をもつ。すなわち、どの位相空間 $X$ にも、コンパクト Hausdorff 空間 $\beta X$ と連続写像 $\eta_X:X\to\beta X$ があって、コンパクト Hausdorff 空間 $Y$ への連続写像 $X\to Y$ は、どれも、ただ 1 通りに $\beta X$ に延びる。
+\tP\ (a) 包含 $\CHaus\to\Top$ は、左随伴 $\beta$ をもつ。すなわち、どの位相空間 $X$ にも、コンパクト Hausdorff 空間 $\beta X$ と連続写像 $\eta_X:X\to\beta X$ があって、コンパクト Hausdorff 空間 $Y$ への連続写像 $X\to Y$ は、どれも、ただ 1~通りに $\beta X$ に延びる。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+X\arrow[r,"\eta_X"]\arrow[dr,"h"'] & \beta X\arrow[d,uniq,"\eu{\bar h}"]\\ & Y
+\end{tikzcd}\qquad\quad
+\begin{minipage}{6.6cm}\small $Y$：コンパクト Hausdorff 空間\\[3pt] $h$：任意の連続写像\end{minipage}
+\end{zus}
 
 (b) $\eta_X^*:C(\beta X)\to\Cb(X)$ は、$C^*$環の同型である（$\Cb(X)$ は、$X$ の上の複素数値の有界な連続関数の環）。よって $\beta X$ は、可換な $C^*$環 $\Cb(X)$ の指標の空間である。
 \end{thm}
 \begin{proof}
-(a) $\CHaus$ の積は、Tychonoff の定理により、$\Top$ の積である。等化子は、行き先が Hausdorff だから閉集合で、コンパクトである。よって $\CHaus$ は完備で、極限は積と等化子から作れる（定理~\ref{D:thm:ex}）ので、包含は連続である。$\CHaus$ のモノ射は（1 点からの射を考えれば）単射で、コンパクト空間から Hausdorff 空間への単射は像への同相写像なので、部分対象は閉部分集合と対応し、小さい。単位区間 $[0,1]$ は、Urysohn の補題により、$\CHaus$ の余生成集合である（$b(x)\ne b'(x)$ なら、この 2 点を分ける連続関数がある）。定理~\ref{F:thm:saft} を使う。
+(a) 定理~\ref{F:thm:saft} の仮定を、1~つずつ確かめる。
+\begin{itemize}[leftmargin=1.4em]
+\item 完備で、包含は連続：$\CHaus$ の積は、Tychonoff の定理により、$\Top$ の積である。等化子は、行き先が Hausdorff だから閉集合で、コンパクトである。極限は積と等化子から作れる（定理~\ref{D:thm:ex}）。
+\item 整冪的：$\CHaus$ のモノ射は（1~点からの射を考えれば）単射で、コンパクト空間から Hausdorff 空間への単射は像への同相写像なので、部分対象は閉部分集合と対応し、小さい。
+\item 余生成集合 $\{[0,1]\}$：$b(x)\ne b'(x)$ なら、Urysohn の補題により、この 2~点を分ける連続関数 $q:B'\to[0,1]$ がある。
+\end{itemize}
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+B\arrow[r,shift left=3.6pt,"b"]\arrow[r,shift right=3.6pt,"b'"'] & B'\arrow[r,some,"q"] & {[0,1]}
+\end{tikzcd}\qquad\quad $qb\ne qb'$
+\end{zus}
 
-(b) $r>0$ に対し、$D_r=\{z\in\C:|z|\le r\}$ はコンパクト Hausdorff である。(a) により $\Top(\beta X,D_r)\cong\Top(X,D_r)$、$g\mapsto g\eta_X$ は全単射である。$r$ について合わせると、$\eta_X^*:C(\beta X)\to\Cb(X)$ は全単射で、明らかに $*$ 準同型である。単射な $*$ 準同型は等長なので（非可換幾何1 系 2.10）、$C^*$環の同型である。後半は、非可換幾何1 定理 2.7(b) による。
+(b) $r>0$ に対し、$D_r=\{z\in\C:|z|\le r\}$ はコンパクト Hausdorff である。(a) により $\Top(\beta X,D_r)\cong\Top(X,D_r)$、$g\mapsto g\eta_X$ は全単射である（上の三角で $Y=D_r$ としたもの）。$r$ について合わせると、$\eta_X^*:C(\beta X)\to\Cb(X)$ は全単射で、明らかに $*$ 準同型である。単射な $*$ 準同型は等長なので（非可換幾何1~系~2.10）、$C^*$環の同型である。後半は、非可換幾何1~定理~2.7(b) による。
 \end{proof}
 証明をたどると、$\beta X$ は、$X\to\prod_{\Top(X,[0,1])}[0,1]$ の像の閉包であることも分かる（問~\ref{pr:F_beta}）。$X$ が、コンパクトでない局所コンパクト Hausdorff 空間のとき、$C_0(X)$ に単位元を付け加えた $C(X^+)$ は、いちばん小さいコンパクト化、$\Cb(X)=C(\beta X)$ は、いちばん大きいコンパクト化に対応する。
 
 \subsection{前層の圏からの余連続な関手}\label{F:ss:ext}
-左随伴の側から見た、もう 1 つの基本的な存在定理を述べる。第2巻の Kan 拡張の、最初の例になる。
+左随伴の側から見た、もう 1~つの基本的な存在定理を述べる。第2巻の Kan 拡張の、最初の例になる。
 
 $\cC$ を小さい圏、$\cE$ を余完備で局所的に小さい圏、$F:\cC\to\cE$ を関手とする。$E\in\cE$ に対し、前層
 \begin{equation}\label{F:eq:nerve}
 N_F(E):=\cE(F(-),E):\cC\op\to\Set
 \end{equation}
 を対応させる関手 $N_F:\cE\to\PSh(\cC)$ を考える。$\cE$ の対象を、$F(C)$ の形の対象からの射だけで見る関手である。
+\begin{exbox}{小さい例：グラフを、図形として実現する}
+$\cC=\Gr=\{\gV\rightrightarrows\gE\}$、$\cE=\Top$ とし、頂点に 1~点、辺に区間を対応させる：$F(\gV)=\pt$、$F(\gE)=[0,1]$ で、2~つの射は、端点 $0$ と $1$ を選ぶ。$\PSh(\Gr)$ は有向グラフの圏である（§\ref{C:sec3}）。
+\begin{zus}
+\begin{zu}{部品の行き先 $F$}
+\begin{tikzcd}[column sep=2.6em]
+\gV\arrow[r,shift left=3.6pt]\arrow[r,shift right=3.6pt] & \gE\\
+\pt\arrow[r,shift left=3.6pt,"0"]\arrow[r,shift right=3.6pt,"1"'] & {[0,1]}
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{グラフ $P$}
+\begin{tikzpicture}[kakan]
+\node[vx,label=left:$x$](x) at (0,0){};\node[vx,label=right:$z$](z) at (1.7,0){};\node[vx,label=above:$y$](y) at (0.85,1.1){};
+\draw[->,shorten <=2pt,shorten >=2pt](x)--(y);\draw[->,shorten <=2pt,shorten >=2pt](y)--(z);\draw[->,shorten <=2pt,shorten >=2pt](x)--(z);
+\end{tikzpicture}
+\end{zu}\qquad\zuto{F_!}\qquad
+\begin{zu}{図形 $F_!(P)$}
+\begin{tikzpicture}[kakan]
+\draw[very thick](0,0)--(1.7,0)--(0.85,1.1)--cycle;
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$F_!(P)$（一般の定義は、次の定理）は、辺 1~本ごとに区間を 1~つ用意し、頂点で貼り合わせたもので、この例では円周と同相である。逆向きの $N_F$ は、空間 $X$ に、「頂点は $X$ の点、辺は $X$ の道、辺の両端は道の両端」という大きなグラフを対応させる。グラフの射 $P\To N_F(X)$ とは、頂点の行き先の点と、辺の行き先の道を、端点が合うように選ぶことで、それは連続写像 $F_!(P)\to X$ と同じである。
+\end{exbox}
 
 \begin{thm}\label{F:thm:ext}
 \tP\ (a) $N_F$ は、左随伴 $F_!:\PSh(\cC)\to\cE$ をもつ。$P\in\PSh(\cC)$ について
@@ -106,16 +266,50 @@ N_F(E):=\cE(F(-),E):\cC\op\to\Set
 F_!(P)=\colim_{(C,x)\in\el P}F(C)
 \end{equation}
 で、$F_!\yo\cong F$ である。
+\begin{zus}
+\begin{zu}{$F$ を、前層の圏の上へ延ばす}
+\begin{tikzcd}[column sep=4.4em,row sep=3em]
+\cC\arrow[r,mono,"\yo"]\arrow[dr,"F"'] & \PSh(\cC)\arrow[d,bend right=22,"F_!"'{pos=0.45}]\arrow[d,phantom,"\why{$\adj$}"]\\ & \cE\arrow[u,bend right=22,"N_F"'{pos=0.55}]
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{転置}
+\begin{tikzcd}[row sep=1.4em]
+\why{$\cE$ の中} & F_!(P)\arrow[r] & E\\ \why{$\PSh(\cC)$ の中} & P\arrow[r,Rightarrow] & N_F(E)
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 (b) 余連続な関手 $H:\PSh(\cC)\to\cE$ で $H\yo\cong F$ となるものは、$F_!$ と自然同型である。すなわち、$\yo$ との合成は、余連続な関手 $\PSh(\cC)\to\cE$ の圏から $\Fun\cC\cE$ への圏同値を与える。
 \end{thm}
 \begin{proof}
-(a) \eqref{F:eq:ext} の右辺を $F_!(P)$ とおく。$E\in\cE$ について、自然に
+(a) \eqref{F:eq:ext} の右辺を $F_!(P)$ とおく。考え方は、$P\To N_F(E)$ と $F_!(P)\to E$ が、どちらも「$x\in P(C)$ ごとに射 $F(C)\to E$ を、両立するように選ぶこと」だということである。
+\begin{zus}
+\begin{zu}{$\varphi:P\To N_F(E)$ を与えること}
+\begin{tikzcd}[column sep=2.2em]
+P(C)\arrow[d,"\varphi_C"'] & x\arrow[d,mapsto]\\ \cE(F(C),E) & \varphi_C(x)
+\end{tikzcd}
+\end{zu}\quad\raisebox{-6.4ex}{$\longleftrightarrow$}\quad
+\begin{zu}{$F_!(P)\to E$ を与えること}
+\begin{tikzcd}[column sep=1.4em]
+F(C)\arrow[rr,"F(u)"]\arrow[dr,"\iota_{(C,x)}"{description}]\arrow[ddr,bend right=22,"\varphi_C(x)"'] & & F(C')\arrow[dl,"\iota_{(C'\!,x')}"{description}]\arrow[ddl,bend left=22,"\varphi_{C'}(x')"]\\[0.6em] & F_!(P)\arrow[d,uniq,"\exists!"] & \\ & E &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の図で、$u:C\to C'$ は $x=P(u)(x')$ となる射、すなわち $\el P$ の射 $(C,x)\to(C',x')$ である。外側の三角の可換性 $\varphi_{C'}(x')F(u)=\varphi_C(x)$ が、$\varphi$ の自然性にあたる。
+
+式で書くと、$E\in\cE$ について、自然に
 \begin{align*}
 \cE(F_!(P),E)&\cong\lim_{(C,x)}\cE(F(C),E)=\lim_{(C,x)}N_F(E)(C)\\
 &\cong\lim_{(C,x)}\Nat(\yo(C),N_F(E))\cong\Nat\bigl(\colim_{(C,x)}\yo(C),N_F(E)\bigr)\cong\Nat(P,N_F(E))
 \end{align*}
-となる。最初と 4 つ目の同型は命題~\ref{D:prop:rep}(b)、3 つ目は米田の補題、最後は稠密性定理~\ref{D:thm:dense} である。よって $F_!(P)$ は、$\Nat(P,N_F(-))$ を表現する。命題~\ref{C:prop:param} により、$F_!$ は関手で、$F_!\adj N_F$ である。$P=\yo(C_0)$ のとき、$\cE(F_!\yo(C_0),E)\cong\Nat(\yo(C_0),N_F(E))\cong\cE(F(C_0),E)$ は $C_0$ と $E$ について自然なので、$F_!\yo\cong F$ である。余極限の余錐を $\iota_{(C,x)}:F(C)\to F_!(P)$ と書くと、普遍元は $P\To N_F(F_!(P))$、$x\mapsto\iota_{(C,x)}$ である。よって、$p:P\To P'$ に対する $F_!(p)$ は、$F_!(p)\,\iota_{(C,x)}=\iota_{(C,p(x))}$ で決まる射である。
+となる。最初と 4~つ目の同型は命題~\ref{D:prop:rep}(b)、3~つ目は米田の補題、最後は稠密性定理~\ref{D:thm:dense} である。よって $F_!(P)$ は、$\Nat(P,N_F(-))$ を表現する。命題~\ref{C:prop:param} により、$F_!$ は関手で、$F_!\adj N_F$ である。
+
+$P=\yo(C_0)$ のとき、$\cE(F_!\yo(C_0),E)\cong\Nat(\yo(C_0),N_F(E))\cong\cE(F(C_0),E)$ は $C_0$ と $E$ について自然なので、$F_!\yo\cong F$ である。余極限の余錐を $\iota_{(C,x)}:F(C)\to F_!(P)$ と書くと、普遍元は $P\To N_F(F_!(P))$、$x\mapsto\iota_{(C,x)}$ である。よって、$p:P\To P'$ に対する $F_!(p)$ は、次の三角で決まる射である。
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+ & F(C)\arrow[dl,"\iota_{(C,x)}"']\arrow[dr,"\iota_{(C,p(x))}"] & \\ F_!(P)\arrow[rr,uniq,"\eu{F_!(p)}"'] & & F_!(P')
+\end{tikzcd}\qquad\quad $F_!(p)\,\iota_{(C,x)}=\iota_{(C,p(x))}\quad(x\in P(C))$
+\end{zus}
 
 (b) $F_!$ は左随伴なので余連続である。$H$ が余連続なら、稠密性定理により
 \[
@@ -123,17 +317,65 @@ H(P)\cong H\bigl(\colim_{(C,x)}\yo(C)\bigr)\cong\colim_{(C,x)}H\yo(C)
 \]
 となる。$P\To P'$ は元の圏の間の関手 $\el P\to\el{P'}$ を引き起こし、この同型はそれと両立するので、$P$ について自然である。$H\yo\cong F$ なら、右辺は $F_!(P)$ で、$P$ についての関手としても一致する（(a) の最後）。
 
-圏同値の主張のうち、本質的な全射性は (a) による。充満忠実性を示す。$\theta:H\yo\To H'\yo$ を自然変換とする。$\tilde\theta:H\To H'$ が $\tilde\theta\yo=\theta$ をみたすなら、$x\in P(C)$ を $\yo(C)\to P$ とみたときの自然性から、$\tilde\theta_PH(x)=H'(x)\theta_C$ である。$(H(x))_{(C,x)}$ は余極限の余錐だから、$\tilde\theta_P$ はただ 1 つに決まる。逆に、$(H'(x)\theta_C)_{(C,x)}$ は $\theta$ の自然性により余錐なので、この式で $\tilde\theta_P$ を定義できる。$P=\yo(C)$、$x=1_C$ とすれば、$\tilde\theta\yo=\theta$ である。$P$ についての自然性は、$p:P\to P'$ について、$\tilde\theta_{P'}H(p)H(x)=\tilde\theta_{P'}H(px)=H'(px)\theta_C=H'(p)\tilde\theta_PH(x)$ から分かる。
+圏同値の主張のうち、本質的な全射性は (a) による。充満忠実性を示す。$\theta:H\yo\To H'\yo$ を自然変換とする。$\tilde\theta:H\To H'$ が $\tilde\theta\yo=\theta$ をみたすなら、$x\in P(C)$ を $x:\yo(C)\To P$ とみたときの自然性から、次の四角が可換でなければならない。
+\begin{zus}
+\begin{zu}{$\tilde\theta_P$ を決める四角}
+\begin{tikzcd}[column sep=3.4em]
+H\yo(C)\arrow[r,"\theta_C"]\arrow[d,"H(x)"'] & H'\yo(C)\arrow[d,"H'(x)"]\\ H(P)\arrow[r,uniq,"\eu{\tilde\theta_P}"'] & H'(P)
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$P$ についての自然性}
+\begin{tikzcd}[column sep=3em]
+H\yo(C)\arrow[r,"H(x)"]\arrow[d,"\theta_C"'] & H(P)\arrow[r,"H(p)"]\arrow[d,"\tilde\theta_P"] & H(P')\arrow[d,"\tilde\theta_{P'}"]\\ H'\yo(C)\arrow[r,"H'(x)"'] & H'(P)\arrow[r,"H'(p)"'] & H'(P')
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$(H(x))_{(C,x)}$ は余極限の余錐だから、$\tilde\theta_P$ はただ 1~つに決まる。逆に、$(H'(x)\theta_C)_{(C,x)}$ は $\theta$ の自然性により余錐なので、左の四角で $\tilde\theta_P$ を定義できる。$P=\yo(C)$、$x=1_C$ とすれば、$\tilde\theta\yo=\theta$ である。
+
+$P$ についての自然性は、右の図の右の四角の可換性である。左の四角は $\tilde\theta_P$ の定義で、外側の長方形は、$px\in P'(C)$ についての $\tilde\theta_{P'}$ の定義で可換である。よって、右の四角の 2~つの道は、$H(x)$ を前につなぐと一致する：
+\[
+\tilde\theta_{P'}H(p)H(x)=\tilde\theta_{P'}H(px)=H'(px)\theta_C=H'(p)H'(x)\theta_C=H'(p)\tilde\theta_PH(x).
+\]
+$x$ は任意で、$(H(x))$ は余極限の余錐なので、$\tilde\theta_{P'}H(p)=H'(p)\tilde\theta_P$ である。
 \end{proof}
 
 \begin{ex}\label{F:ex:ext}
-(1) \textbf{幾何学的実現。}$[n]=\{0<1<\dots<n\}$（$n\ge0$）と順序を保つ写像の圏を $\bs\Delta$ と書く。$\PSh(\bs\Delta)$ の対象を\textbf{単体的集合}という。標準単体 $F:[n]\mapsto|\Delta^n|\subset\R^{n+1}$ を $\bs\Delta\to\Top$ とみると、$N_F(X)_n=\Top(|\Delta^n|,X)$ は特異単体の集合である。左随伴 $F_!$ は、単体を貼り合わせる幾何学的実現 $K\mapsto|K|$ で、\eqref{F:eq:ext} は「$K$ の単体 1 つごとに $|\Delta^n|$ を 1 枚用意し、面と退化の関係で貼り合わせる」ことを表す。
+(1) \komidashi{幾何学的実現}$[n]=\{0<1<\dots<n\}$（$n\ge0$）と順序を保つ写像の圏を $\bs\Delta$ と書く。$\PSh(\bs\Delta)$ の対象を\emph{単体的集合}という。標準単体 $F:[n]\mapsto|\Delta^n|\subset\R^{n+1}$ を $\bs\Delta\to\Top$ とみると、$N_F(X)_n=\Top(|\Delta^n|,X)$ は特異単体の集合である。左随伴 $F_!$ は、単体を貼り合わせる幾何学的実現 $K\mapsto|K|$ で、\eqref{F:eq:ext} は「$K$ の単体 1~つごとに $|\Delta^n|$ を 1~枚用意し、面と退化の関係で貼り合わせる」ことを表す。初めの例のグラフの実現を、高い次元まで広げたものである。
+\begin{zus}
+\begin{zu}{$|\Delta^0|$}
+\begin{tikzpicture}[kakan]\node[vx]at(0,0){};\useasboundingbox(-0.3,-0.2)rectangle(0.3,1.1);\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$|\Delta^1|$}
+\begin{tikzpicture}[kakan]\draw[-](0,0)node[vx]{}--(1.3,0)node[vx]{};\useasboundingbox(-0.1,-0.2)rectangle(1.4,1.1);\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$|\Delta^2|$}
+\begin{tikzpicture}[kakan]\filldraw[fill=whc!15](0,0)--(1.3,0)--(0.65,1.05)--cycle;\foreach\p in{(0,0),(1.3,0),(0.65,1.05)}\node[vx]at\p{};\useasboundingbox(-0.1,-0.2)rectangle(1.4,1.1);\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{随伴}
+\begin{tikzcd}[column sep=4em]
+\PSh(\bs\Delta)\arrow[r,bend left=16,"{K\mapsto|K|}"]\arrow[r,phantom,"\why{$\bot$}"] & \Top\arrow[l,bend left=16,"\why{特異単体}"]
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
-(2) \textbf{圏の神経。}順序集合 $[n]$ を圏とみて $\bs\Delta\to\ct{Cat}$（小さい圏と関手の圏。余完備である\tC）とすると、$N_F(\cC)_n$ は、$\cC$ の合成できる $n$ 個の射の列の集合である。これが「$N$」という記号の由来である。
+(2) \komidashi{圏の神経}順序集合 $[n]$ を圏とみて $\bs\Delta\to\ct{Cat}$（小さい圏と関手の圏。余完備である\tC）とすると、$N_F(\cC)_n$ は、$\cC$ の合成できる $n$ 個の射の列 $C_0\to C_1\to\dots\to C_n$ の集合である。これが「$N$」という記号の由来である。
 
-(3) \textbf{前層の逆像。}$f:X\to Y$ を連続写像とする。$F:\Op(Y)\to\PSh(\Op(X))$、$V\mapsto\yo(f^{-1}(V))$ の延長 $F_!$ は、集合の前層の逆像 $\fp$（式 \eqref{G:eq:inv} の余極限を $\Set$ でとったもの）である。$N_F(P)(V)=\Nat(\yo(f^{-1}V),P)=P(f^{-1}V)$ だから、$N_F$ は前層の順像 $f_*$ である。§\ref{G:sec7} で使う。
+(3) \komidashi{前層の逆像}連続写像 $f:X\to Y$ から、関手 $F:\Op(Y)\to\PSh(\Op(X))$ を $V\mapsto\yo(f^{-1}(V))$ で定める。その延長 $F_!$ は、集合の前層の逆像 $\fp$（式 \eqref{G:eq:inv} の余極限を $\Set$ でとったもの）である。$N_F(P)(V)=\Nat(\yo(f^{-1}V),P)=P(f^{-1}V)$ だから、$N_F$ は前層の順像 $f_*$ である。§\ref{G:sec7} で使う。
 \end{ex}
 \eqref{F:eq:ext} は、$F$ を、$\cC$ よりも大きい圏 $\PSh(\cC)$ の上へ、いちばん自然に延ばす方法を与えている。延ばした値は、「$P$ に $\cC$ の側から近づくもの」の上の余極限である。$\yo:\cC\to\PSh(\cC)$ を、一般の関手 $K:\cC\to\cD$ に取り替えて、同じことをするのが、左 Kan 拡張である。
+\begin{zus}
+\begin{zu}{この節：$\yo$ に沿って延ばす}
+\begin{tikzcd}
+\cC\arrow[r,"\yo"]\arrow[dr,"F"'] & \PSh(\cC)\arrow[d,"F_!"]\\ & \cE
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{第2巻：一般の $K$ に沿って延ばす}
+\begin{tikzcd}
+\cC\arrow[r,"K"]\arrow[dr,"F"'] & \cD\arrow[d,"L"]\\ & \cE
+\end{tikzcd}
+\end{zu}
+\end{zus}
+左の三角は、同型 $F\cong F_!\yo$ を除いて可換である。右の三角は、一般には可換ではなく、自然変換 $F\To LK$ があるだけである。$L$ は、そのような自然変換をもつ関手のうち、普遍的なものである。
 
 \begin{keybox}{§6 の要点}
 \begin{itemize}[leftmargin=1.4em]
@@ -141,14 +383,31 @@ H(P)\cong H\bigl(\colim_{(C,x)}\yo(C)\bigr)\cong\colim_{(C,x)}H\yo(C)
 \item 余生成集合をもち、整冪的な完備な圏からは、連続なら左随伴をもつ。$\beta X$ がその例で、$C(\beta X)=\Cb(X)$。
 \item $F:\cC\to\cE$ から $F_!\adj N_F$、$F_!(P)=\colim_{\el P}F$、$N_F(E)=\cE(F-,E)$。
 \end{itemize}
+\begin{zus}
+\begin{zu}{解集合条件}
+\begin{tikzcd}[column sep=1.4em,row sep=2em]
+ & A\arrow[dl,"f_s"']\arrow[dr,"f"] & \\ GB_s\arrow[rr,some,"G(b)"'] & & GB
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$\beta X$}
+\begin{tikzcd}[row sep=2em]
+X\arrow[r,"\eta_X"]\arrow[dr,"h"'] & \beta X\arrow[d,uniq,"\exists!"]\\ & Y
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$F_!\adj N_F$}
+\begin{tikzcd}[row sep=2em]
+\cC\arrow[r,"\yo"]\arrow[dr,"F"'] & \PSh(\cC)\arrow[d,bend right=20,"F_!"']\\ & \cE\arrow[u,bend right=20,"N_F"']
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \end{keybox}
 
 \subsection*{§\ref*{F:sec6} の問題}
 \begin{probl}{★標準}{F_real}
-\eqref{F:eq:ext} を使って、次を求めよ。(a) $\cC=\ct1$（対象 1 つ、恒等射だけ）、$F(*)=E$ のとき、$F_!$ と $N_F$。(b) $\cC=\Bg{G}\op$、$\cE=\Set$ とし、$F$ を、右から $G$ が作用する集合 $T$ とする。$\PSh(\cC)$ は左 $G$ 集合の圏である。$F_!(S)=T\times_GS=(T\times S)/\bigl((tg,s)\sim(t,gs)\bigr)$ を示し、随伴 $F_!\adj N_F$ を書け。(c) (b) は、テンソル積 $M\ot_RN$ の、何の類似か。
+\eqref{F:eq:ext} を使って、次を求めよ。(a) $\cC=\ct1$（対象 1~つ、恒等射だけ）、$F(*)=E$ のとき、$F_!$ と $N_F$。(b) $\cC=\Bg{G}\op$、$\cE=\Set$ とし、$F$ を、右から $G$ が作用する集合 $T$ とする。$\PSh(\cC)$ は左 $G$ 集合の圏である。$F_!(S)=T\times_GS=(T\times S)/\bigl((tg,s)\sim(t,gs)\bigr)$ を示し、随伴 $F_!\adj N_F$ を書け。(c) (b) は、テンソル積 $M\ot_RN$ の、何の類似か。
 \end{probl}
 \begin{probl}{標準}{F_beta}
-$X$ を位相空間とし、$e:X\to Q=\prod_{h\in\Top(X,[0,1])}[0,1]$、$e(x)=(h(x))_h$ とする。(a) $\overline{e(X)}\subset Q$ が、$\beta X$ の普遍性をもつことを、直接示せ。\hint{$Y=[0,1]$ の場合、$Y=[0,1]^J$ の場合、一般の $Y\subset[0,1]^J$ の場合、と進む。}(b) $\eta_X$ が像への同相写像であるための必要十分条件は、$X$ が完全正則（1 点が閉集合で、点と、それを含まない閉集合を、$[0,1]$ に値をとる連続関数で分けられる）であることを示せ。(c) $\beta\N$ の開かつ閉な部分集合は、$\N$ の部分集合と 1 対 1 に対応することを示せ。$\beta\N$ が $\N$ の 1 点コンパクト化と同相でないことを確かめよ。
+$X$ を位相空間とし、$e:X\to Q=\prod_{h\in\Top(X,[0,1])}[0,1]$、$e(x)=(h(x))_h$ とする。(a) $\overline{e(X)}\subset Q$ が、$\beta X$ の普遍性をもつことを、直接示せ。\hint{$Y=[0,1]$ の場合、$Y=[0,1]^J$ の場合、一般の $Y\subset[0,1]^J$ の場合、と進む。}(b) $\eta_X$ が像への同相写像であるための必要十分条件は、$X$ が完全正則（1~点が閉集合で、点と、それを含まない閉集合を、$[0,1]$ に値をとる連続関数で分けられる）であることを示せ。(c) $\beta\N$ の開かつ閉な部分集合は、$\N$ の部分集合と 1~対 1 に対応することを示せ。$\beta\N$ が $\N$ の 1~点コンパクト化と同相でないことを確かめよ。
 \end{probl}
 \begin{probl}{発展}{F_poset}
 (a) $P$ を完備束（どの部分集合にも下限がある順序集合）、$Q$ を順序集合とする。順序を保つ写像 $g:P\to Q$ が左随伴をもつことと、$g$ がすべての下限を保つことは同値であることを示し、左随伴 $f$ の式を書け。解集合条件は、なぜ要らないか。(b) 完備束には上限もあることを導け。(c) ベクトル空間の部分空間の全体や、群の部分群の全体で、上限はどう書けるか。位相空間 $X$ の開集合の全体 $\Op(X)$ での、無限個の開集合の下限は何か。
