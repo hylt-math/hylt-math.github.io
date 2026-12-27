@@ -1,0 +1,194 @@
+%==================================================
+% 非可換幾何 第3巻　§6
+%==================================================
+\Needspace*{16\baselineskip}
+\section{結合律の証明}\label{F:sec6}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 地上の頂点が 3 つのグラフについて、$\int_{\Cbar_{n,3}}\dd\omega_\Gamma=0$ に Stokes の定理を使う。
+\item 境界のうち、実軸に点が集まる部分は、$(f\sta g)\sta h$ と $f\sta(g\sta h)$ を与える。2 点が上半平面の中でぶつかる部分は、Jacobi 恒等式で消える。
+\item 3 点以上が上半平面の中でぶつかる部分の積分は、いつも $0$ である。これが、証明の要になる補題である。
+\end{enumerate}
+\end{goalbox}
+この節では、定理~\ref{E:thm:star} を証明する。$B_n(1,g)=B_n(f,1)=0$ と 1 次の項は、命題~\ref{E:prop:parity} と補題~\ref{E:lem:w1} で済んでいる（これらは結合律を使っていない）。残るのは、$(f\sta g)\sta h=f\sta(g\sta h)$ である。
+
+\subsection{配置空間のコンパクト化}\label{F:ss:comp}
+$C_{n,m}$ は、点どうしが近づくときや、点が実軸に近づくときに、端がある。端に境界をつけて、Stokes の定理が使える形にする。
+
+$n\ge2$ について、$\C$ の互いに異なる $n$ 個の点の組の空間を、$z\mapsto az+b$（$a>0$、$b\in\C$）で割った空間を $C_n$ とする。次元は $2n-3$ で、$C_2$ は、$\Arg(z_2-z_1)$ を座標とする円周である。
+
+\begin{thm}[配置空間のコンパクト化]\label{F:thm:comp}
+\tC\ $C_{n,m}$（$2n+m\ge2$）と $C_n$（$n\ge2$）には、角つきのコンパクトな多様体 $\Cbar_{n,m}$、$\Cbar_n$ で、内部がそれぞれ $C_{n,m}$、$C_n$ であるものがある。各辺の角 $\phi_e$ は、$\Cbar_{n,m}$ の上の、$\R/2\pi\Z$ に値をとる滑らかな関数に延びる。同じように、$C_n$ の上の $\Arg(z_l-z_k)$ は $\Cbar_n$ の上の滑らかな関数に延びる。$\Cbar_{n,m}$ の余次元 $1$ の境界の面は、次の 2 種類である。
+\begin{itemize}[leftmargin=2.6em,before=\raggedright]
+\item[(S1)] $\{p_1,\dots,p_n\}$ の $i\ge2$ 個の点の集まり $S$ が、$\up$ の中の 1 点に集まる。面の内部は $C_S\times C_{n-i+1,m}$ である。
+\item[(S2)] $i$ 個の $p$ の集まり $S$ と、$j$ 個の隣り合う $q$ の集まり $S'$ が、実軸の 1 点に集まる。$2i+j\ge2$ で、全部の点が集まる場合は除く。$j=0$ のときは、集まる場所として、実軸から $q$ を除いた区間を 1 つ選ぶ。面の内部は $C_{i,j}\times C_{n-i,m-j+1}$ である。
+\end{itemize}
+面の内部の点の近くでは、集まる点の位置を、(S1) では $p_k=p_*+\rho z_k$（$k\in S$、$(z_k)$ は $C_S$ の点の代表）、(S2) では $p_k=q_*+\rho u_k$、$q_l=q_*+\rho v_l$（$(u_k),(v_l)$ は $C_{i,j}$ の点の代表）と書くと、$\rho\ge0$ と、$C_S$（または $C_{i,j}$）の座標と、残りの空間の座標が、$\Cbar_{n,m}$ の座標になり、面は $\rho=0$ である。
+\end{thm}
+Fulton--MacPherson のコンパクト化の実数版で、Kontsevich の論文 §5 にある。集まる点どうしの「顕微鏡で見た形」（$C_S$ や $C_{i,j}$ の点）を、極限のデータに加えることがポイントである（図~\ref{F:fig:strata}）。$\omega_\Gamma$ がコンパクトな空間に滑らかに延びるので、\eqref{E:eq:w} の積分は絶対収束する。
+
+境界の面での $\phi$ の値は、§\ref{E:ss:wt} で見た性質から分かる。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item (S1) の面で、$k,l\in S$ なら、$\phi(p_k,p_l)=\Arg(z_l-z_k)-\frac\pi2$ である。$S$ の点とそれ以外の点の間の $\phi$ では、$S$ の点を $p_*$ とみればよい。
+\item (S2) の面で、集まる点どうしの $\phi$ は、$C_{i,j}$ での $\phi$ である。集まりの外の点から集まりの点への $\phi$ は $\phi(\cdot,q_*)$ で、集まりの点から外の点への $\phi$ は $0$（定数）である。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=1.8mm]},v/.style={circle,fill=black,inner sep=1.3pt},g/.style={circle,draw,fill=white,inner sep=1.2pt},font=\small]
+\begin{scope}
+\draw[gray] (-0.4,0)--(4.0,0);
+\node[g] at (0.2,0) {};\node[g] at (1.9,0) {};\node[g] at (3.4,0) {};
+\node[below] at (0.2,-0.08) {$f$};\node[below] at (1.9,-0.08) {$g$};\node[below] at (3.4,-0.08) {$h$};
+\draw[densely dotted] (1.3,1.35) circle(0.42);
+\node[v] at (1.15,1.25) {};\node[v] at (1.45,1.45) {};\node[v] at (2.8,1.0) {};
+\node at (1.8,-0.95) {(S1) 上半平面の中で集まる};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\draw[gray] (-0.4,0)--(4.0,0);
+\draw[densely dotted] (-0.05,0) arc[start angle=180,end angle=0,radius=0.62]--cycle;
+\node[g] at (0.25,0) {};\node[g] at (0.9,0) {};\node[g] at (3.4,0) {};
+\node[below] at (0.25,-0.08) {$f$};\node[below] at (0.9,-0.08) {$g$};\node[below] at (3.4,-0.08) {$h$};
+\node[v] at (0.55,0.33) {};\node[v] at (1.6,1.5) {};\node[v] at (2.8,1.0) {};
+\node at (1.8,-0.95) {(S2) $(f\sta g)\sta h$ の項};
+\end{scope}
+\begin{scope}[xshift=10.4cm]
+\draw[gray] (-0.4,0)--(4.0,0);
+\draw[densely dotted] (2.45,0) arc[start angle=180,end angle=0,radius=0.62]--cycle;
+\node[g] at (0.2,0) {};\node[g] at (2.75,0) {};\node[g] at (3.4,0) {};
+\node[below] at (0.2,-0.08) {$f$};\node[below] at (2.75,-0.08) {$g$};\node[below] at (3.4,-0.08) {$h$};
+\node[v] at (3.05,0.33) {};\node[v] at (1.6,1.5) {};\node[v] at (0.9,1.0) {};
+\node at (1.8,-0.95) {(S2) $f\sta(g\sta h)$ の項};
+\end{scope}
+\end{tikzpicture}
+\caption{$\Cbar_{3,3}$ の境界の面の例。点線の中の点が、1 点に集まる。}\label{F:fig:strata}
+\end{figure}
+
+\subsection{消滅補題}\label{F:ss:van}
+(S1) の面で $i\ge3$ のとき、次の形の積分が出る。
+
+\begin{lem}[Kontsevich]\label{F:lem:van}
+\tP\ $n\ge3$ とし、$e_1,\dots,e_{2n-3}$ を、$\{1,\dots,n\}$ の異なる 2 つの元の組 $e_\alpha=(k_\alpha,l_\alpha)$ の列とする（同じものがあってもよい）。$\theta_\alpha:=\Arg(z_{l_\alpha}-z_{k_\alpha})$ とおくと
+\begin{equation}\label{F:eq:van}
+\int_{C_n}\dd\theta_1\wedge\cdots\wedge\dd\theta_{2n-3}=0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+\emph{第 1 段：回転について積分する。}$e_1=(1,2)$ としてよい。$C_n$ の点の代表を、$z_1=0$、$|z_2|=1$ となるようにとり、$z_2=e^{i\psi}$、$z_k=e^{i\psi}w_k$ と書く。$w_1=0$、$w_2=1$ で、$w=(w_3,\dots,w_n)$ は
+\[
+Y:=\{w\in\C^{n-2}:w_1=0,\ w_2=1,\ w_3,\dots,w_n\ \text{はどの 2 つも異なる}\}
+\]
+を動き、$C_n\cong S^1\times Y$ である。$\theta_1=\psi$、$\theta_\alpha=\psi+\Arg(w_{l_\alpha}-w_{k_\alpha})$ だから、$\eta_\alpha:=\dd\Arg(w_{l_\alpha}-w_{k_\alpha})$ とおくと
+\begin{equation}\label{F:eq:red}
+\int_{C_n}\dd\theta_1\wedge\cdots\wedge\dd\theta_{2n-3}=\pm2\pi\int_Y\eta_2\wedge\cdots\wedge\eta_{2n-3}
+\end{equation}
+となる。$N:=n-2\ge1$ とおくと、右辺は、複素 $N$ 次元の $Y$ の上の、$2N$ 個の 1 形式の積の積分である。
+
+\emph{第 2 段：偏角を絶対値に替える。}$Z_\alpha:=w_{l_\alpha}-w_{k_\alpha}$ は、$Y$ の上で $0$ にならない正則関数である。$a_\alpha:=\dd\log Z_\alpha$ とおくと、$\eta_\alpha=\frac1{2i}(a_\alpha-\bar a_\alpha)$、$\dd\log|Z_\alpha|=\frac12(a_\alpha+\bar a_\alpha)$ である。$2N$ 個の積を展開すると、$a$ がちょうど $N$ 個、$\bar a$ が $N$ 個の項だけが残る（$a_\alpha$ は $(1,0)$ 形式で、$\dim_\C Y=N$）。$\bar a$ の符号を除いたそれらの項の和を $\Sigma$ とすると、$\eta_\alpha$ の積は $(2i)^{-2N}(-1)^N\Sigma=4^{-N}\Sigma$、$\dd\log|Z_\alpha|$ の積も $2^{-2N}\Sigma$ で、等しい。すなわち
+\begin{equation}\label{F:eq:arglog}
+\bigwedge_{\alpha=2}^{2n-3}\dd\Arg Z_\alpha=\bigwedge_{\alpha=2}^{2n-3}\dd\log|Z_\alpha|\qquad(Y\text{ の上}).
+\end{equation}
+
+\emph{第 3 段：グラフがつながっていない場合。}$\{1,\dots,n\}$ を頂点、$e_1,\dots,e_{2n-3}$ を辺とするグラフがつながっていなければ、$1$、$2$ を含まない連結成分がある。その成分の $w_k$ をいっせいに平行移動しても、どの $Z_\alpha$ も変わらない。したがって、$Y$ の上の $0$ でないベクトル場で、すべての $\eta_\alpha$ との縮約が $0$ になるものがある。$0$ でないベクトルとの縮約が $0$ になる最高次の形式は $0$ なので、$\bigwedge\eta_\alpha=0$ で、積分は $0$ である。以下、グラフはつながっているとする。
+
+\emph{第 4 段：打ち切り。}$R>0$ に対し、滑らかな関数 $\chi_R:\R\to\R$ を、$|u|\le R$ で $\chi_R(u)=u$、$0\le\chi_R'\le1$ で、$u\ge R+2$ と $u\le-R-2$ ではそれぞれ定数となるようにとる。$F_\alpha:=\chi_R(\log|Z_\alpha|)$ は、$Z_\alpha=0$ の近くで定数だから、$\C^N$ 全体の滑らかな関数に延びる。$\dd F_\alpha=\chi_R'(\log|Z_\alpha|)\,\dd\log|Z_\alpha|$ なので
+\[
+\bigwedge_\alpha\dd F_\alpha=\Bigl(\prod_\alpha\chi_R'(\log|Z_\alpha|)\Bigr)\bigwedge_\alpha\dd\log|Z_\alpha|
+\]
+である。$R\to\infty$ で、右辺のかっこの中は $1$ に各点で収束し、$1$ 以下である。\eqref{F:eq:van} の形式は、コンパクトな $\Cbar_n$ の上の滑らかな形式に延びる（定理~\ref{F:thm:comp}）ので絶対可積分で、$C_n\cong S^1\times Y$ と \eqref{F:eq:arglog} から、$\bigwedge\dd\log|Z_\alpha|$ も $Y$ の上で絶対可積分である。よって、優収束定理から
+\[
+\int_Y\bigwedge_\alpha\dd\log|Z_\alpha|=\lim_{R\to\infty}\int_{\C^N}\bigwedge_\alpha\dd F_\alpha
+\]
+となる。
+
+\emph{第 5 段：右辺は $0$ である。}$c$ を $u\ge R+2$ での $\chi_R$ の値とし、$\beta:=(F_2-c)\,\dd F_3\wedge\cdots\wedge\dd F_{2n-3}$ とおく。$\dd\beta=\dd F_2\wedge\cdots\wedge\dd F_{2n-3}$ である。$\beta$ の台では、すべての $\alpha\ge2$ について $|Z_\alpha|\le e^{R+2}$ である（$F_2-c$ は $|Z_2|>e^{R+2}$ で $0$、$\dd F_\alpha$ も $|Z_\alpha|>e^{R+2}$ で $0$）。$e_1=(1,2)$ については $|w_2-w_1|=1$ である。グラフがつながっているので、すべての $|w_k|$ が有界になり、$\beta$ の台はコンパクトである。Stokes の定理から、$\int_{\C^N}\dd\beta=0$ となる。
+\end{proof}
+もとの証明は、超関数としての $\log|Z|$ と、代数多様体のコンパクト化を使う。ここでは、打ち切りの関数を使って初等的に書いた。$n=3$ のときは、対称性だけで分かる（問~\ref{pr:F_three}）。
+
+\subsection{Stokes の定理を使う}\label{F:ss:stokes}
+$\Gn_{n}^{(3)}$ を、定義~\ref{E:def:graph} で地上の頂点を 3 つ（$1,2,3$ に対応して $\mathsf a_1,\mathsf a_2,\mathsf a_3$ と書く）にしたグラフの集合とする。各空中の頂点から 2 本の辺が出る。$B_{\Gamma,\sigma}(f,g,h)$ と $\omega_\Gamma$（$C_{n,3}$ の上の $2n$ 形式）を、同じように定める。$\dim C_{n,3}=2n+1$ である。$\dd\omega_\Gamma=0$ なので、$\Cbar_{n,3}$ での Stokes の定理から
+\begin{equation}\label{F:eq:stokes}
+\sum_{n\ge0}\frac{\hb^n}{n!\,2^n(2\pi)^{2n}}\sum_{\Gamma\in\Gn_n^{(3)}}\Bigl(\int_{\pa\Cbar_{n,3}}\omega_\Gamma\Bigr)B_{\Gamma,\sigma}(f,g,h)=0
+\end{equation}
+が成り立つ。境界には、外向きの法線を先頭に置く向きを入れる。左辺を、面ごとに計算する。角（余次元 $2$ 以上の部分）は積分に寄与しない。
+
+\begin{lem}\label{F:lem:S2}
+\tP\ (S2) の面のうち、積分が $0$ でないことがあるのは、$j=2$ のものだけである。$S'=\{q_1,q_2\}$ の面全体の寄与は $-\,(f\sta g)\sta h$、$S'=\{q_2,q_3\}$ の面全体の寄与は $f\sta(g\sta h)$ である。
+\end{lem}
+\begin{proof}
+$S$ の点から、集まりの外に出る辺 $e$ があれば、面の上で $\phi_e$ は定数だから、$\omega_\Gamma$ は $0$ になる。以下、そのような辺はないとする。$S$ の $i$ 個の点から出る $2i$ 本の辺は、すべて集まりの中に行くので、$\omega_\Gamma$ は、$C_{i,j}$ の上の $2i$ 形式 $\omega_{\Gamma_1}$ と、$C_{n-i,4-j}$ の上の $2(n-i)$ 形式 $\omega_{\Gamma_2}$ の積になる。$\Gamma_1$ は集まりの中のグラフ、$\Gamma_2$ は集まりを 1 つの地上の頂点につぶしたグラフである。$\omega_{\Gamma_1}$ が最高次の形式になるのは $2i=2i+j-2$、すなわち $j=2$ のときだけで、それ以外では、2 つの因子のどちらかで次数が次元を超え、積は $0$ である。
+
+$j=2$ とする。$C_{n,3}$ を、$q_1=0$、$q_2=q$、$q_3=1$ と正規化する。向きは $\dd\vol\wedge\dd q$ で、$\dd\vol$ は $p_1,\dots,p_n$ の面積要素の積（偶数次なので、順序によらない）である。
+
+$S'=\{q_1,q_2\}$ のとき：面は $q\to0$ で、$p_k=q\,u_k$（$k\in S$）とおくと、$(u_k)$ は、$q_1=0$、$q_2=1$ と正規化した $C_{i,2}$ の点である。$\dd\vol\wedge\dd q=q^{2i}\,\dd\vol_u\wedge\dd\vol_{\text{外}}\wedge\dd q$ だから、外向きの法線 $-\pa_q$ を先頭に置いた境界の向きは $-\dd\vol_u\wedge\dd\vol_{\text{外}}$ である。よって
+\begin{equation}\label{F:eq:S2w}
+\frac1{(2\pi)^{2n}}\int_{\text{面}}\omega_\Gamma=-\,w_{\Gamma_1}w_{\Gamma_2}
+\end{equation}
+となる。次に、$\Gamma_1$ と $\Gamma_2$ を固定し、つぶすと $(\Gamma_1,\Gamma_2)$ になる $\Gamma$ をすべて動かす。違いは、$\Gamma_2$ で集まりに向かっていた辺が、$\Gamma$ では集まりの中のどの頂点に向かうかだけである。辺に対応する $\pa_i$ が、$B_{\Gamma_1}(f,g)$ を作っている $\sigma$、$f$、$g$ のどれに作用するかを、すべて足すと、Leibniz の公式から
+\begin{equation}\label{F:eq:leib}
+\sum_{\Gamma\mapsto(\Gamma_1,\Gamma_2)}B_\Gamma(f,g,h)=B_{\Gamma_2}\bigl(B_{\Gamma_1}(f,g),h\bigr)
+\end{equation}
+となる。ここで、$\Gamma$ の 1 つの頂点から、集まりの中の異なる 2 点に辺が出ていることがある。このとき、$\Gamma_2$ では 2 本の辺の行き先が同じになり、$\Gn_{n-i}$ の元ではないが、$\omega_\Gamma$ は $\dd\phi\wedge\dd\phi=0$ を因子にもつので、寄与はない。$n$ 個の番号から $S$ を選ぶ方法は $\binom ni$ 通りで、$\frac1{n!}\binom ni=\frac1{i!}\cdot\frac1{(n-i)!}$、$2^n=2^i2^{n-i}$ だから、\eqref{F:eq:stokes} の中で、これらの面の寄与は
+\[
+-\sum_{i,l\ge0}\frac{\hb^{i+l}}{i!\,2^i\;l!\,2^l}\sum_{\Gamma_1\in\Gn_i,\,\Gamma_2\in\Gn_l}w_{\Gamma_1}w_{\Gamma_2}B_{\Gamma_2}\bigl(B_{\Gamma_1}(f,g),h\bigr)=-(f\sta g)\sta h
+\]
+である（$l=n-i$。$(i,l)=(0,n)$ や $(n,0)$ の面もあり、$C_{0,2}$ は 1 点で、重みは $1$ である）。
+
+$S'=\{q_2,q_3\}$ のとき：面は $q\to1$ で、$s=1-q$、$p_k=q+s\,u_k$ とおく。$\dd\vol\wedge\dd q=s^{2i}\dd\vol_u\wedge\dd\vol_{\text{外}}\wedge\dd q$ で、外向きの法線は $+\pa_q$ だから、符号が逆になる。ほかは同じで、寄与は $f\sta(g\sta h)$ である。
+\end{proof}
+
+\begin{lem}\label{F:lem:S1}
+\tP\ (S1) の面の寄与の和は $0$ である。
+\end{lem}
+\begin{proof}
+面 $C_S\times C_{n-i+1,3}$ の上で、$S$ の 2 点を結ぶ辺の $\dd\phi_e$ は $C_S$ の上の $\dd\theta_e$ で、それ以外の辺の $\dd\phi_e$ は $C_{n-i+1,3}$ から来る。よって、$S$ の中の辺の数が $\dim C_S=2i-3$ に等しくなければ、積分は $0$ である。$i\ge3$ なら、補題~\ref{F:lem:van} により、このときも $0$ である。
+
+$i=2$、$S=\{k,l\}$ とする。$S$ の中の辺は 1 本で、$k$ から $l$ に向かうとする。$p_l=p_k+\rho e^{i\psi}$ とおくと、$p_k,p_l$ の面積要素の積は、$p_k$ の面積要素と $\rho\,\dd\rho\wedge\dd\psi$ の積だから、面の向きは、$\Gamma$ によらない共通の符号 $\epsilon$ で、$\epsilon\,\dd\psi\wedge(\text{残りの向き})$ と書ける。$S$ の中の辺についての積分は $\int_{S^1}\dd\psi=2\pi$ である。
+
+$S$ から外に出る辺は、$k$ から出る残りの 1 本と、$l$ から出る 2 本の、合わせて 3 本である。その行き先を $v_1$（$k$ から）、$v_2,v_3$（$l$ から、この順）とする。$k$ から出る 2 本の辺は、$l$ に向かうものを先としてよい（後の場合は、$\omega_\Gamma$ と $B_\Gamma$ の符号がどちらも変わり、寄与は等しい）。$\omega_\Gamma$ の、この 4 本の辺の部分は $\dd\psi\wedge\dd\phi_{v_1}\wedge\dd\phi_{v_2}\wedge\dd\phi_{v_3}$ である。ここで、$\phi_v:=\phi(p_*,v)$ とおいた。$B_\Gamma$ の中の、$S$ の 2 つの $\sigma$ の部分は
+\[
+\sigma^{ma_1}\,\pa_m\sigma^{a_2a_3}
+\]
+で、$a_1,a_2,a_3$ は $v_1,v_2,v_3$ に作用する微分の添字である。外から $S$ に入る辺については、行き先が $k$ のときと $l$ のときの和をとると、Leibniz の公式から、積 $\sigma^{ma_1}\pa_m\sigma^{a_2a_3}$ 全体を微分したものになる（$S$ の外の 1 つの頂点から $k$ と $l$ の両方に辺が出ている $\Gamma$ では、2 本の辺の $\dd\phi$ が面の上で等しいので、寄与はない）。
+
+$S$ の外の様子と、行き先の集合 $\{v_1,v_2,v_3\}$ を固定する（行き先に同じものがあれば $\dd\phi\wedge\dd\phi=0$ なので、3 つは異なるとしてよい）。$v_1,v_2,v_3$ をこの 3 つにどう割り当てるかで、$6$ 通りの $\Gamma$ がある。$v_2$ と $v_3$ の入れ替えは、寄与を変えない。巡回的な入れ替えでは、$\dd\phi_{v_1}\wedge\dd\phi_{v_2}\wedge\dd\phi_{v_3}$ は変わらない。よって、和は
+\[
+\sum_{(a_1,a_2,a_3)}\sigma^{ma_1}\pa_m\sigma^{a_2a_3}=-\sum_{(a_1,a_2,a_3)}\sigma^{a_1m}\pa_m\sigma^{a_2a_3}
+\]
+（巡回和）を含み、Jacobi 恒等式（一般化幾何1 式 (22)）から $0$ である。$S$ の中の辺が $l$ から $k$ に向かう場合も同じである。$k$ と $l$ の両方から互いに辺が出ていると、$\dd\psi\wedge\dd\psi=0$ が現れて、寄与はない。
+\end{proof}
+
+\begin{proof}[定理~\ref{E:thm:star} の証明]
+\eqref{F:eq:stokes} の左辺は、補題~\ref{F:lem:S2}、\ref{F:lem:S1} により $f\sta(g\sta h)-(f\sta g)\sta h$ である。
+\end{proof}
+Jacobi 恒等式を使ったのは、補題~\ref{F:lem:S1} の $i=2$ のところだけである。そこでは、$\sigma$ を $[\pi,\pi]=0$ をみたす級数 $\pi$ に替えてもよいので、系~\ref{E:cor:formal} も同時に示された。
+
+\subsection{証明から分かること}\label{F:ss:rem}
+\textbf{角の選び方。}証明で使った $\phi$ の性質は、$\Cbar_{2,0}$ などへの滑らかな延長、(S1) と (S2) の面での値、$z\mapsto az+b$ で変わらないことだけである。これらをみたす別の角の関数を使っても、star 積が得られる\tC。このうち、(S1) の面でぶつかる点の間の角が、定数を除いて $\Arg(z_l-z_k)$ であることは、消滅補題で使っているので、外せない。
+
+\textbf{$L_\infty$ 射。}$\sigma$ を $n$ 個使う代わりに、次数の違う多重ベクトル場 $P_1,\dots,P_n$ を使い、地上の頂点を $m$ 個にする。$P_k$ が $s_k$ 次の多重ベクトル場なら、$k$ から $s_k$ 本の辺を出し、辺の総数が $2n+m-2$ のグラフについて、$C_{n,m}$ の上の積分を重みとする。これで
+\[
+U_n:\Tp^{s_1-1}(\R^d)\times\cdots\times\Tp^{s_n-1}(\R^d)\to\Dp^{m-1}(\R^d),\qquad m=\sum_k(s_k-2)+2
+\]
+が定まり（$\Tp^{s-1}$ の元は $s$ 次の多重ベクトル場）、次数はちょうど $1-n$ 上がる。$n=1$ なら、$m=s_1$ で、$U_1$ は、向きと符号の約束を合わせれば \eqref{C:eq:U1} になる。$\Cbar_{n,m}$ で Stokes の定理を使うと、(S1) の $i=2$ の面から $[P_k,P_l]$ の項が、(S2) の面から $[U,U]_{\mathrm G}$ と $\delta U$ の項が出て、$L_\infty$ 射の条件 \eqref{D:eq:linf} になる。$i\ge3$ の (S1) の面は、同じ消滅補題で消える。$\sigma$ だけを使う場合には、$\omega_\Gamma$ が 2 形式の積だったので、順序の符号を気にしなくてよかった。一般の場合には、符号を注意深く追う必要がある。これが、次の節で引用する形式性定理の証明である。
+
+\textbf{弦理論との関係。}\eqref{E:eq:K} は、Poisson シグマ模型とよばれる 2 次元の場の理論の、円板の上での摂動展開（Feynman 図の和）として説明できる\tC（Cattaneo--Felder）。円板の境界の 3 点に $f,g$ と、値を見る点を置く。定数倍を除いて、$\dd\phi$ がこの理論の伝播関数にあたる。
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\int_{\pa\Cbar_{n,3}}\omega_\Gamma=0$ を、すべての $\Gamma$ について足し合わせる。
+\item $\{q_1,q_2\}$ が集まる面 $\to-(f\sta g)\sta h$、$\{q_2,q_3\}$ が集まる面 $\to f\sta(g\sta h)$。
+\item 2 点がぶつかる面 $\to$ Jacobi 恒等式。3 点以上がぶつかる面 $\to$ 消滅補題（$\Arg$ を $\log|\cdot|$ に替える）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{F:sec6} の問題}
+\begin{probl}{★標準}{F_three}
+$n=3$ の消滅補題を、対称性から示す。(a) \eqref{F:eq:red} の右辺が、$w\in\C\setminus\{0,1\}$ の上の、$\dd\Arg w$、$\dd\Arg(w-1)$ から作った 2 形式の積分になることを確かめよ。(b) 複素共役 $w\mapsto\bar w$ を使って、積分が $0$ であることを示せ。(c) 同じ議論で、$n$ が奇数なら消滅補題が成り立つことを示せ。$n$ が偶数のとき、この議論ではなぜ足りないか。
+\end{probl}
+\begin{probl}{標準}{F_one}
+$n=1$ のときの \eqref{F:eq:stokes} を、直接確かめる。(a) $\Cbar_{1,3}$（3 次元）の余次元 $1$ の面をすべて挙げ、それぞれの次元を求めよ。(b) $\Gamma$ を、$1$ から $\mathsf a_1$ と $\mathsf a_3$ に辺が出るグラフとする。$\int_{\text{面}}\omega_\Gamma$ が $0$ でない面を挙げ、値を求めて、和が $0$ であることを確かめよ。(c) $\hb$ の 1 次の項で、\eqref{F:eq:stokes} が $bB_1=0$ を表すことを確かめよ。
+\end{probl}
+\begin{probl}{発展}{F_scale}
+消滅補題の第 4 段で、打ち切りをしないで $\bigwedge\dd\log|Z_\alpha|=\dd\bigl(\log|Z_2|\,\dd\log|Z_3|\wedge\cdots\bigr)$ に、$Y$ の端を切り取った領域で Stokes の定理を直接使うと、何を確かめなければならないか。$N=1$、$Z_2=w$、$Z_3=w-1$ の場合に、$|w|=\varepsilon$、$|w-1|=\varepsilon$、$|w|=1/\varepsilon$ の上の積分を評価し、$\varepsilon\to0$ で $0$ になることを確かめよ。
+\end{probl}

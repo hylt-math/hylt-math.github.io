@@ -1,0 +1,228 @@
+%==================================================
+% 非可換幾何 第3巻　§5
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Kontsevich の公式}\label{E:sec5}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\R^d$ のどんな Poisson 構造にも使える star 積の公式がある。各項はグラフで表され、係数は、上半平面の点の配置についての積分である。
+\item 係数が定数なら Moyal 積に戻る。2 次の項の $\frac1{12}$ は、積分を計算しなくても、結合律から決まる。
+\item 線形な Poisson 構造からは包絡環が、2 次の Poisson 構造からは、2 次の関係式で定まる次数つきの環が得られる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{考え方}\label{E:ss:idea}
+$B_n(f,g)$ は、$\sigma^{ij}$ を $n$ 個と、$f$、$g$ を 1 個ずつ使い、いくつかを微分して、添字をすべて縮約したものになるはずである。使える材料を絵にすると、有向グラフになる。$\sigma$ を 1 つの頂点とし、その 2 つの添字を、頂点から出る 2 本の矢印で表す。矢印の先にあるもの（$f$、$g$、または別の $\sigma$）を、その添字の方向に微分する。\eqref{C:eq:B2} の項は、図~\ref{E:fig:graphs} の (b)、(c)、(d) である。
+
+残る問題は、それぞれのグラフの係数である。結合律は、係数についての無限個の 2 次方程式になる。Kontsevich は、係数を、ある空間の上の積分として与えた。結合律は、その積分に Stokes の定理を使うと出る。1 次元高い空間の境界が 2 種類に分かれ、一方が $(f\sta g)\sta h$ に、他方が $f\sta(g\sta h)$ になる。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=1.8mm]},v/.style={circle,fill=black,inner sep=1.3pt},g/.style={circle,draw,fill=white,inner sep=1.2pt},font=\small,scale=0.92]
+\begin{scope}
+\draw[gray] (-0.3,0)--(1.7,0);\node[g] (L) at (0.2,0) {};\node[g] (R) at (1.2,0) {};\node[v] (1) at (0.7,1) {};
+\draw[->] (1)--(L);\draw[->] (1)--(R);\node[below] at (L.south) {$f$};\node[below] at (R.south) {$g$};\node at (0.7,-0.95) {(a) $\frac12$};
+\end{scope}
+\begin{scope}[xshift=3cm]
+\draw[gray] (-0.3,0)--(1.7,0);\node[g] (L) at (0.2,0) {};\node[g] (R) at (1.2,0) {};\node[v] (1) at (0.15,1.2) {};\node[v] (2) at (1.25,1.2) {};
+\draw[->] (1)--(L);\draw[->] (1)--(R);\draw[->] (2)--(L);\draw[->] (2)--(R);\node[below] at (L.south) {$f$};\node[below] at (R.south) {$g$};\node at (0.7,-0.95) {(b) $\frac14$};
+\end{scope}
+\begin{scope}[xshift=6cm]
+\draw[gray] (-0.3,0)--(1.7,0);\node[g] (L) at (0.2,0) {};\node[g] (R) at (1.2,0) {};\node[v] (1) at (0.1,1.4) {};\node[v] (2) at (0.95,0.9) {};
+\draw[->] (1)--(L);\draw[->] (1)--(2);\draw[->] (2)--(L);\draw[->] (2)--(R);\node[below] at (L.south) {$f$};\node[below] at (R.south) {$g$};\node at (0.7,-0.95) {(c) $\frac1{12}$};
+\end{scope}
+\begin{scope}[xshift=9cm]
+\draw[gray] (-0.3,0)--(1.7,0);\node[g] (L) at (0.2,0) {};\node[g] (R) at (1.2,0) {};\node[v] (1) at (1.3,1.4) {};\node[v] (2) at (0.45,0.9) {};
+\draw[->] (1)--(R);\draw[->] (1)--(2);\draw[->] (2)--(L);\draw[->] (2)--(R);\node[below] at (L.south) {$f$};\node[below] at (R.south) {$g$};\node at (0.7,-0.95) {(d) $-\frac1{12}$};
+\end{scope}
+\begin{scope}[xshift=12cm]
+\draw[gray] (-0.3,0)--(1.7,0);\node[g] (L) at (0.2,0) {};\node[g] (R) at (1.2,0) {};\node[v] (1) at (0.2,1.1) {};\node[v] (2) at (1.2,1.1) {};
+\draw[->] (1)--(L);\draw[->] (1) to[bend left=30] (2);\draw[->] (2) to[bend left=30] (1);\draw[->] (2)--(R);\node[below] at (L.south) {$f$};\node[below] at (R.south) {$g$};\node at (0.7,-0.95) {(e) $-\frac1{24}$};
+\end{scope}
+\end{tikzpicture}
+\caption{1 次と 2 次の項のグラフ。黒い点が $\sigma$、白い点が $f$ と $g$ である。数は、辺の順序を (c) では（$f$ への辺、もう 1 つの $\sigma$ への辺）と（$f$ への辺、$g$ への辺）、(d) では（$g$ への辺、もう 1 つの $\sigma$ への辺）と（$f$ への辺、$g$ への辺）、(e) では、左の点が（右の点への辺、$f$ への辺）、右の点が（左の点への辺、$g$ への辺）としたときの重み $w_\Gamma$。(e) の値は引用である。}\label{E:fig:graphs}
+\end{figure}
+
+\subsection{グラフと微分作用素}\label{E:ss:graph}
+\begin{defn}\label{E:def:graph}
+$n\ge0$ とする。$\Gn_n$ を、次の有向グラフ $\Gamma$ の集合とする。頂点は $1,\dots,n$（\textbf{空中の頂点}）と $\lft,\rgt$（\textbf{地上の頂点}）である。各 $k\in\{1,\dots,n\}$ から、ちょうど 2 本の辺 $e_k^1,e_k^2$ が、この順序をつけて出る。行き先は $k$ 以外の頂点で、2 本の行き先は異なる。地上の頂点からは辺は出ない。
+\end{defn}
+$\Gn_n$ の元の数は $(n(n+1))^n$ である。$V\subset\R^d$ を開集合、$\sigma$ を $V$ の上の 2 重ベクトル場とする。$\Gamma\in\Gn_n$ に対し、2 重微分作用素 $B_{\Gamma,\sigma}$ を
+\begin{equation}\label{E:eq:BG}
+B_{\Gamma,\sigma}(f,g):=\sum_{I}\Bigl(\prod_{k=1}^n\pa_{\mathrm{in}(k)}\sigma^{I(e_k^1)I(e_k^2)}\Bigr)\,\pa_{\mathrm{in}(\lft)}f\;\pa_{\mathrm{in}(\rgt)}g
+\end{equation}
+で定める。$I$ は、$2n$ 本の辺のそれぞれに添字 $1,\dots,d$ を割り当てるすべての写像を動く。$\pa_{\mathrm{in}(v)}$ は、頂点 $v$ に入る辺 $e$ のすべてについての $\pa_{I(e)}$ の積である。たとえば、図~\ref{E:fig:graphs} の (c) では、$B_\Gamma(f,g)=\sigma^{ij}\,\pa_j\sigma^{kl}\,\pa_i\pa_kf\,\pa_lg$ である。
+
+\subsection{重み}\label{E:ss:wt}
+$\up=\{z\in\C:\Im z>0\}$ を上半平面とする。$p\in\up$、$q\in\up\cup\R$、$p\ne q$ に対し
+\begin{equation}\label{E:eq:phi}
+\phi(p,q):=\Arg\frac{q-p}{q-\bar p}\in\R/2\pi\Z
+\end{equation}
+とおく。双曲幾何でいうと、$p$ から真上（無限遠点）に向かう測地線と、$p$ から $q$ に向かう測地線の間の角を、反時計回りに測ったものである（図~\ref{E:fig:angle}）。次の性質は、定義からすぐに分かる。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $z\mapsto az+b$（$a>0$、$b\in\R$）で $p,q$ を動かしても、$\phi$ は変わらない。
+\item $p$ が実軸上の点に近づく（$q$ はそれ以外の点）とき、$\phi(p,q)\to0$ である。
+\item $p$、$q$ が $\up$ の中の同じ点に近づくとき、$\phi(p,q)-\bigl(\Arg(q-p)-\frac\pi2\bigr)\to0$ である。
+\item $z\mapsto-\bar z$ で、$\phi$ は $-\phi$ になる。
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=1.8mm]},font=\small,scale=1.0]
+\draw[gray] (-2.6,0)--(3.2,0);
+\coordinate (p) at (-1,1.4);
+\draw[densely dashed] (p)--(-1,3.0);
+% geodesic circle centred on real axis through p and q=(1.6,1.0)
+\pgfmathsetmacro{\c}{(1.6*1.6+1.0*1.0-1-1.96)/(2*(1.6+1))}
+\pgfmathsetmacro{\r}{sqrt((-1-\c)*(-1-\c)+1.96)}
+\pgfmathsetmacro{\ap}{acos((-1-\c)/\r)}
+\pgfmathsetmacro{\aq}{acos((1.6-\c)/\r)}
+\draw[->,thick] (p) arc[start angle=\ap,end angle=\aq,radius=\r];
+\fill (p) circle(1.6pt) node[left] {$p$};
+\fill (1.6,1.0) circle(1.6pt) node[right] {$q$};
+\pgfmathsetmacro{\tan}{\ap-90}
+\draw[->] ($(p)+(90:0.55)$) arc[start angle=90,end angle={\tan+360},radius=0.55];
+\node at (-1.95,1.75) {$\phi(p,q)$};
+\node at (-1,3.2) {$\infty$};
+\end{tikzpicture}
+\caption{角 $\phi(p,q)$。破線は $p$ から真上に向かう測地線、太線は $p$ から $q$ に向かう測地線（実軸に直交する円弧）である。}\label{E:fig:angle}
+\end{figure}
+
+$\up$ の互いに異なる $n$ 個の点 $p_1,\dots,p_n$ と、実数 $q_1<\cdots<q_m$ の組の全体を、$z\mapsto az+b$（$a>0$、$b\in\R$）の作用で割った空間を $C_{n,m}$ とする（$2n+m\ge2$）。次元は $2n+m-2$ である。$m\ge2$ なら、$q_1=0$、$q_m=1$ となる代表がただ 1 つとれるので、$C_{n,m}$ は、$p_1,\dots,p_n,q_2,\dots,q_{m-1}$ を座標とする $\R^{2n+m-2}$ の開集合である。向きは、$p_k=x_k+iy_k$ として
+\begin{equation}\label{E:eq:orient}
+\dd x_1\wedge\dd y_1\wedge\cdots\wedge\dd x_n\wedge\dd y_n\wedge\dd q_2\wedge\cdots\wedge\dd q_{m-1}
+\end{equation}
+で決める。
+
+\begin{defn}\label{E:def:w}
+$\Gamma\in\Gn_n$ の\textbf{重み}を
+\begin{equation}\label{E:eq:w}
+w_\Gamma:=\frac1{(2\pi)^{2n}}\int_{C_{n,2}}\omega_\Gamma,\qquad\omega_\Gamma:=\bigwedge_{k=1}^n\dd\phi_{e_k^1}\wedge\dd\phi_{e_k^2}
+\end{equation}
+とする。$\phi_e$ は、辺 $e:k\to v$ に対する $\phi(p_k,v)$ で、$v=\lft,\rgt$ は $q_1=0$、$q_2=1$ とみる。
+\end{defn}
+積分は絶対収束する。$C_{n,2}$ には、角つきの多様体としてのコンパクト化があり、$\phi_e$ がそこまで滑らかに延びるからである（§\ref{F:ss:comp} で引用する）。
+
+\begin{thm}[Kontsevich]\label{E:thm:star}
+\tP\ $V\subset\R^d$ を開集合、$\sigma$ をその上の Poisson 構造とする。
+\begin{equation}\label{E:eq:K}
+f\sta g:=\sum_{n\ge0}\frac{\hb^n}{n!\,2^n}\sum_{\Gamma\in\Gn_n}w_\Gamma\,B_{\Gamma,\sigma}(f,g)
+\end{equation}
+は $V$ の上の star 積で、$f\sta g=fg+\frac\hb2\pb fg+O(\hb^2)$ である。
+\end{thm}
+証明は §\ref{F:sec6} で行う。使う引用は、コンパクト化の性質だけである。辺の順序 $e_k^1$、$e_k^2$ を入れ替えると、$w_\Gamma$ と $B_\Gamma$ の符号がどちらも変わるので、積 $w_\Gamma B_\Gamma$ は変わらない。$2^n$ で割っているのは、この入れ替えの数である。もとの論文は、$2^n$ で割らず、$\sigma$ の $\frac12$ 倍にあたるものを使って書いている。
+
+\eqref{E:eq:K} は、$\sigma$ を $\hb$ のべき級数に替えても意味をもつ。
+
+\begin{cor}\label{E:cor:formal}
+\tP\ $\pi=\hb\sigma_1+\hb^2\sigma_2+\cdots$ を $V$ の上の 2 重ベクトル場の級数で、$[\pi,\pi]=0$ をみたすものとする。\eqref{E:eq:K} の $\hb^nB_{\Gamma,\sigma}$ を $B_{\Gamma,\pi}$ に替えたものも、$V$ の上の star 積である。
+\end{cor}
+定理の証明で使うのは、$\sigma$ についての Jacobi 恒等式だけだからである。例~\ref{C:ex:stuck} の行き詰まりは、$[\sigma_1,\sigma_2]\ne0$ であったことによる。
+
+\subsection{最初の計算}\label{E:ss:first}
+\begin{lem}\label{E:lem:w1}
+\tP\ $\Gamma$ を図~\ref{E:fig:graphs} の (a) とし、$e_1^1:1\to\lft$、$e_1^2:1\to\rgt$ とする。$w_\Gamma=\frac12$ である。
+\end{lem}
+\begin{proof}
+$p\in\up$ について、$\phi(p,0)=\Arg\frac{-p}{-\bar p}=2\arg p$、$\phi(p,1)=\Arg\frac{1-p}{1-\bar p}=2\arg(p-1)$ である。$\alpha=\arg p$、$\beta=\arg(p-1)$ とおくと、$p\mapsto(\alpha,\beta)$ は、$\up$ から三角形 $\{0<\alpha<\beta<\pi\}$ への微分同相である（$p$ は、$0$ から角 $\alpha$ の半直線と、$1$ から角 $\beta$ の半直線の交点）。$p=x+iy$ とすると
+\[
+\dd\alpha\wedge\dd\beta=\frac{(x\,\dd y-y\,\dd x)\wedge((x-1)\,\dd y-y\,\dd x)}{|p|^2|p-1|^2}=\frac{y}{|p|^2|p-1|^2}\,\dd x\wedge\dd y
+\]
+なので、向きを保つ。よって $\int\dd\phi_1\wedge\dd\phi_2=4\cdot\frac{\pi^2}2=\frac{(2\pi)^2}2$ である。
+\end{proof}
+
+\begin{prop}\label{E:prop:moyal}
+\tP\ $\sigma^{ij}$ が定数なら、\eqref{E:eq:K} は Moyal 積 \eqref{B:eq:moyal} である。
+\end{prop}
+\begin{proof}
+空中の頂点に辺が入るグラフでは $B_\Gamma=0$ である。残るのは、各 $k$ から $\lft$ と $\rgt$ に辺が 1 本ずつ出る $2^n$ 個のグラフで、$w_\Gamma B_\Gamma$ はどれも等しい。$\omega_\Gamma$ は、$p_k$ ごとの 2 形式の積で、$p_k=p_l$ となるところは測度 $0$ だから、$w_\Gamma=(\frac12)^n$ である。よって $\hb^n$ の項は $\frac1{n!\,2^n}\cdot2^n\cdot\frac1{2^n}(\sigma^{ij}\pa_i\otimes\pa_j)^n$ となり、\eqref{B:eq:moyal} の項に等しい。
+\end{proof}
+重みの積分が点ごとの積分の積に分かれるので、$(\frac12)^n$ が現れ、$\exp$ の展開と一致する。
+
+\begin{prop}\label{E:prop:parity}
+\tP\ \eqref{E:eq:K} の $B_n$ は、$B_n(g,f)=(-1)^nB_n(f,g)$ と、$B_n(1,g)=B_n(f,1)=0$（$n\ge1$）をみたす。
+\end{prop}
+\begin{proof}
+$\Gamma$ の $\lft$ と $\rgt$ を入れ替えたグラフを $\Gamma'$ とする。$B_{\Gamma'}(g,f)=B_\Gamma(f,g)$ である。写像 $z\mapsto1-\bar z$ は、$0$ と $1$ を入れ替え、$C_{n,2}$ の自己微分同相を引き起こす。$p_k$ ごとに向きを逆にするので、向きは $(-1)^n$ 倍になる。$\phi$ は $-\phi$ になるが、$\omega_\Gamma$ は偶数個の $\dd\phi$ の積だから、$\omega_\Gamma$ は $\omega_{\Gamma'}$ に移る。よって $w_{\Gamma'}=(-1)^nw_\Gamma$ である。
+
+$B_\Gamma(f,1)\ne0$ なら、$\rgt$ に入る辺はない。このとき $\omega_\Gamma$ は $q_2$ によらず、$C_{n,2}\to C_{n,1}$（$q_2$ を忘れる）で $C_{n,1}$ から引き戻したものである。$\dim C_{n,1}=2n-1$ なので、$2n$ 形式は $0$ である。$B_\Gamma(1,g)$ についても同じである。
+\end{proof}
+
+\subsection{2 次の項}\label{E:ss:two}
+$\Gn_2$ のグラフで、$w_\Gamma B_\Gamma$ が $0$ にならないものは、頂点の番号と辺の順序を除いて、図~\ref{E:fig:graphs} の (b)〜(e) である。(b) は、番号の入れ替えで自分自身に戻るので $4$ 個、(c)、(d)、(e) は $8$ 個ずつある。空中の頂点に 2 本の辺が入ることはない（$2$ に入る辺は $1$ から出るものだけで、$1$ から出る 2 本の行き先は異なる）。したがって
+\begin{equation}\label{E:eq:B2K}
+\begin{aligned}
+B_2(f,g)={}&\tfrac18\,\sigma^{ij}\sigma^{kl}\,\pa_i\pa_kf\,\pa_j\pa_lg+\sigma^{ij}\,\pa_j\sigma^{kl}\bigl(w_c\,\pa_i\pa_kf\,\pa_lg+w_d\,\pa_kf\,\pa_i\pa_lg\bigr)\\
+&+w_e\,\pa_k\sigma^{ij}\,\pa_i\sigma^{kl}\,\pa_jf\,\pa_lg
+\end{aligned}
+\end{equation}
+となる。$w_c,w_d,w_e$ は、図の説明の順序で辺を並べた (c)、(d)、(e) の重みである。
+
+\begin{prop}\label{E:prop:w12}
+\tP\ $w_c=\frac1{12}$、$w_d=-\frac1{12}$ である。
+\end{prop}
+\begin{proof}
+(c) で $\lft$ と $\rgt$ を入れ替えると、(d) で、$\lft,\rgt$ に向かう辺の順序を逆にしたものになる。命題~\ref{E:prop:parity} の証明から $w_c=-w_d$ である。定理~\ref{E:thm:star} により、\eqref{E:eq:B2K} は \eqref{C:eq:ord} をみたす。(e) の項は $f$、$g$ のどちらについても微分なので、$b$ を施すと $0$ になる。問~\ref{pr:C_B2} の計算から、(c) と (d) の項の $b$ は、$S_2(f,g,h):=\sigma^{ij}\pa_j\sigma^{kl}\,\pa_ig\,\pa_kh\,\pa_lf$ として $3w_c\,S_2$ で、これが $\frac14S_2$ に等しくなければならない。$S_2\ne0$ となる Poisson 構造（たとえば $\sut^*$ の線形な Poisson 構造）があるので、$w_c=\frac1{12}$ である。
+\end{proof}
+4 次元の空間の上の積分が、結合律だけから求められた。(e) の項は、$b$ で消えるので、この方法では決まらない。$f,g$ について対称な項だから、系~\ref{C:cor:sym} により $bT$ の形で、同値な star 積に移れば消せる。値は $w_e=-\frac1{24}$ である\tC（§\ref{G:ss:duflo} で、Lie 代数の表現から、この値の意味を説明する。数値積分では $-0.041666\pm0.000005$ となり、$-\frac1{24}=-0.041666\dots$ と合う）。
+
+\subsection{線形な場合と 2 次の場合}\label{E:ss:poly}
+$\sigma$ の係数が多項式なら、\eqref{E:eq:K} の各 $B_n$ は多項式の組を多項式に移す。$\sigma^{ij}$ がすべて斉次 $r$ 次なら、$f$ が斉次 $a$ 次、$g$ が斉次 $b$ 次のとき
+\begin{equation}\label{E:eq:deg}
+\deg B_n(f,g)=a+b+(r-2)n
+\end{equation}
+である（または $B_n(f,g)=0$）。各頂点が次数 $r$ の係数を持ちこみ、2 本の辺が微分で次数を 2 下げるからである。
+
+\begin{prop}\label{E:prop:lin}
+\tP\ $\g$ を有限次元の Lie 代数、$\sigma$ を $\g^*$ の線形な Poisson 構造とし、\eqref{E:eq:K} の積を $\sta_{\mathrm K}$ とする。$S(\g)[\hb]$ は $\sta_{\mathrm K}$ で閉じ、$x\in\g$ を $x$ に移す準同型 $\Uh(\g)\to(S(\g)[\hb],\sta_{\mathrm K})$ は同型である。
+\end{prop}
+\begin{proof}
+$r=1$ なので、\eqref{E:eq:deg} から $B_n(f,g)$ は $a+b-n$ 次で、$n>a+b$ なら $0$ である。よって $S(\g)[\hb]$ は $\sta_{\mathrm K}$ で閉じる。$x,y\in\g$ では、$n\le2$ の項だけが残る。命題~\ref{E:prop:parity} から $B_2$ は対称だから、$x\sta_{\mathrm K}y-y\sta_{\mathrm K}x=\hb[x,y]$ がちょうど成り立ち、準同型が定まる。$\Uh(\g)$ を、$\g$ と $\hb$ の次数をどちらも $1$ として次数づけると、この準同型は、\eqref{E:eq:deg} から次数を保つ。$x_1\cdots x_n$ の像は、$S(\g)$ での積 $x_1\cdots x_n$ に、$\hb$ で割り切れる項を足したものである。したがって、この準同型は $\hb=0$ で恒等写像 $S(\g)\to S(\g)$ になり、次数についての帰納法で全射である（$\hb$ で割り切れる差は、$\hb$ と次数の低い元の積だから、像に入る）。$\Uh(\g)$ は、PBW の定理により、次数も込めて $S(\g)[\hb]$ と同型なので、各次数の部分の次元は両辺で等しく、有限である。よって全射は同型である。
+\end{proof}
+$\sta_{\mathrm K}$ と、§\ref{B:ss:gutt} の $\sta_{\mathrm G}$ は、どちらも $\Uh(\g)$ を表す。2 つの積の間の同型は微分作用素の級数 $j(\hb\pa)$ で書けるので（定理~\ref{G:thm:duflo}\tC）、2 つは同値である。しかし、同じ積ではない。違いは (e) のようなループをもつグラフから生まれ、Lie 代数の不変式についての Duflo の定理と関係する（§\ref{G:ss:duflo}）。
+
+次の命題は、第4巻で非可換な射影平面を作るときの出発点になる。$\kk$ 上の次数つき代数が\textbf{2 次代数}であるとは、次数 $1$ の元で生成され、関係式がすべて次数 $2$ の関係式から出ることをいう。
+
+\begin{prop}\label{E:prop:quad}
+\tP\ $\sigma$ を、$\R^d$ または $\C^d$ の上の、係数が斉次 2 次の多項式である Poisson 構造とし、$S=\kk[x_1,\dots,x_d]$ とする。$A:=(S\kh,\sta_{\mathrm K})$ について、次が成り立つ。ただし $S\kh$ は、次数ごとに $\hb$ のべき級数を係数にもつものとし、$A=\bigoplus_nA_n$、$A_n=S_n\kh$ とする。$\C^d$ のときは、$\pa_i$ を座標 $x_i$ についての複素微分とみて、$S$ の上で \eqref{E:eq:K} を使う（結合律の証明で使うのは Leibniz の公式と Jacobi 恒等式だけなので、同じように成り立つ）。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $A$ は $\kk\kh$ 上の次数つき代数で、$A_n$ は階数 $\dim S_n=\binom{n+d-1}{d-1}$ の自由加群である。
+\item $A$ は $x_1,\dots,x_d$ で生成され、関係式は $\binom d2$ 個の 2 次の関係式 $x_i\sta x_j-x_j\sta x_i=\hb\pb{x_i}{x_j}+O(\hb^2)$（右辺も、$x_k\sta x_l$ の 1 次結合で書く）から、すべて出る。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $r=2$ なので、\eqref{E:eq:deg} から、$\sta$ は $S_a\times S_b$ を $S_{a+b}\kh$ に移す。
+
+(b) $T=\bigoplus_nT_n$ を、$x_1,\dots,x_d$ の生成する $\kk\kh$ 上の自由な結合代数とする。準同型 $T\to A$ は、$\hb=0$ では $T/\hb T\to S$ という全射である。$T_n$ と $A_n$ は有限階数の自由加群だから、中山の補題により $T_n\to A_n$ は全射である。その核を $K_n$ とする。$A_n$ は自由だから、$K_n/\hb K_n$ は $T_n/\hb T_n\to S_n$ の核 $I_n$ に等しい。$I=\bigoplus I_n$ は、$I_2$、すなわち $x_ix_j-x_jx_i$ で生成される両側イデアルである。$K_2$ の生成する両側イデアルを $K'$ とすると、$K'_n\subset K_n$ で、$K'_n\to K_n/\hb K_n=I_n$ は全射である。もう一度、中山の補題により $K_n'=K_n$ である。$K_2$ の階数は $\dim I_2=\binom d2$ で、$x_i\sta x_j-x_j\sta x_i$ は、$\hb$ で割り切れる $A_2$ の元である。$x_k\sta x_l$（$k\le l$）は $\hb=0$ で $S_2$ の基底になるので $A_2$ の基底で、上の元は、$\hb$ で割り切れる係数をもつ、これらの 1 次結合に書ける。こうして得られる $\binom d2$ 個の関係式は $\hb=0$ で $I_2$ の基底になるので、中山の補題により $K_2$ の基底である。
+\end{proof}
+多項式の環の大きさ（各次数の次元）を保ったまま、関係式だけが非可換になる。例~\ref{B:ex:abel}(3) の量子アフィン空間は、$\sigma=\sum_{i<j}\lambda^{ij}x_ix_j\,\pa_i\wedge\pa_j$ のときの例である。\eqref{B:eq:qplane} の積は、\eqref{E:eq:K} の積と同じとは限らないが、同じ Poisson 構造の変形量子化である。
+
+\begin{ex}\label{E:ex:skl}
+$d=3$ とし、$F$ を $x_1,x_2,x_3$ の斉次 3 次式とする。一般化幾何1 例 4.2(3) の Poisson 構造
+\[
+\pb{x_1}{x_2}=\frac{\pa F}{\pa x_3},\qquad\pb{x_2}{x_3}=\frac{\pa F}{\pa x_1},\qquad\pb{x_3}{x_1}=\frac{\pa F}{\pa x_2}
+\]
+の係数は 2 次である。命題~\ref{E:prop:quad} から、3 つの生成元と 3 つの 2 次の関係式をもち、3 変数の多項式環と同じ大きさの環ができる。$\CP^2$ の 3 次曲線 $F=0$ から決まる、この種の環が、第4巻の主役（Sklyanin 代数）である。
+\end{ex}
+
+\subsection{公式の限界}\label{E:ss:limit}
+\eqref{E:eq:K} の $B_\Gamma$ は、添字の縮約だけでできているので、座標のアフィン変換 $x\mapsto Ax+c$ で変わらない（正確には、$\sigma$ と $f,g$ を一緒に移せば、積も一緒に移る）。しかし、一般の座標変換では、$\sigma^{ij}$ の高階の微分がテンソルでないので、変わってしまう。そのため、多様体の上で \eqref{E:eq:K} を局所座標ごとに使っても、そのままでは貼り合わない。貼り合わせには、同値による補正が要る（§\ref{G:ss:global}）。
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $f\sta g=\sum\frac{\hb^n}{n!\,2^n}\sum_{\Gamma\in\Gn_n}w_\Gamma B_\Gamma(f,g)$、$w_\Gamma=(2\pi)^{-2n}\int_{C_{n,2}}\bigwedge\dd\phi_{e_k^1}\wedge\dd\phi_{e_k^2}$。
+\item 1 次の重みは $\frac12$。定数係数なら Moyal 積。$B_n(g,f)=(-1)^nB_n(f,g)$。
+\item 線形なら $\Uh(\g)$、2 次なら、多項式環と同じ大きさの 2 次代数になる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★基本}{E_graph}
+(a) $\Gn_1$ のグラフをすべて書き、\eqref{E:eq:K} の 1 次の項が $\frac12\pb fg$ であることを、辺の順序もこめて確かめよ。(b) $\Gn_2$ の $36$ 個のグラフを、図~\ref{E:fig:graphs} の (b)〜(e) と、$w_\Gamma B_\Gamma=0$ となるものに分類し、それぞれの数を数えよ。(c) $n\ge4$ では、1 つの空中の頂点に 3 本の辺が入るグラフがある。係数が 2 次の多項式である $\sigma$ について、そのようなグラフの $B_\Gamma$ がいつも $0$ であることを説明し、$n=4$ の例を 1 つ挙げよ。
+\end{probl}
+\begin{probl}{標準}{E_aff}
+$\R^2$ の $\sigma=x\,\pa_x\wedge\pa_y$ を考える。(a) 命題~\ref{E:prop:lin} を使って、$x\sta_{\mathrm K}y$ と $y\sta_{\mathrm K}x$ を求めよ。(b) 例~\ref{B:ex:abel}(4) の star 積では、$x\sta y$ はどうなるか。(c) $y\sta y$ は、2 つの積でどうなるか。2 つの star 積が同値であることを、定理~\ref{C:thm:symp} と、一般化幾何1 例 4.10 の $\dim H_\sigma^2(\R^2)=0$ から示せ。
+\end{probl}
+\begin{probl}{★標準}{E_quad}
+$\C^2$ の $\sigma=\lambda xy\,\pa_x\wedge\pa_y$ について、\eqref{E:eq:K} の積を考える。(a) $(x,y)\mapsto(sx,ty)$（$s,t\ne0$）が $\sigma$ を保つことから、$x\sta y=c(\hb)\,xy$ となる $c(\hb)\in\C\kh$ があることを示せ。(b) 命題~\ref{E:prop:parity} から、$y\sta x=c(-\hb)\,xy$ を示し、$x\sta y=q\,y\sta x$、$q=c(\hb)/c(-\hb)=1+\lambda\hb+O(\hb^2)$ を導け。(c) $c(\hb)$ を $\hb^2$ の項まで求めよ（$w_e=-\frac1{24}$ を使う）。$q=e^{\lambda\hb}$ と、$\hb^2$ まで合うことを確かめよ。
+\end{probl}

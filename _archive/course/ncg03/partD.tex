@@ -1,0 +1,203 @@
+%==================================================
+% 非可換幾何 第3巻　§4
+%==================================================
+\Needspace*{16\baselineskip}
+\section{\texorpdfstring{Maurer--Cartan 方程式と $L_\infty$ 射}{Maurer--Cartan 方程式と L∞ 射}}\label{D:sec4}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item star 積と Poisson 構造は、どちらも、微分のついた次数つき Lie 代数（DGLA）の Maurer--Cartan 方程式の解である。同値は、どちらもゲージ変換にあたる。
+\item 2 つの DGLA の間に、コホモロジーの同型を引き起こす写像があっても、それだけでは解は移らない。括弧のずれを高次の項で補う $L_\infty$ 射があれば、解が移る。
+\item コホモロジーの同型を引き起こす $L_\infty$ 射は、解の同値類の全単射を引き起こす。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{2 つの DGLA}\label{D:ss:dgla}
+\begin{defn}\label{D:def:dgla}
+\textbf{DGLA}（微分つきの次数つき Lie 代数）とは、次数つきのベクトル空間 $\g=\bigoplus_{k\in\Z}\g^k$ と、次数 $1$ の微分 $\dd$（$\dd^2=0$）、括弧 $[\cdot,\cdot]:\g^k\times\g^l\to\g^{k+l}$ で
+\begin{gather*}
+[x,y]=-(-1)^{|x||y|}[y,x],\qquad[x,[y,z]]=[[x,y],z]+(-1)^{|x||y|}[y,[x,z]],\\
+\dd[x,y]=[\dd x,y]+(-1)^{|x|}[x,\dd y]
+\end{gather*}
+をみたすものである。
+\end{defn}
+一般化幾何5 §2 では、Lie 亜代数 $L$ の複体 $\Gam(\Lambda^{\bullet+1}L^*)$ がこの例で、一般化複素構造の変形が Maurer--Cartan 方程式で書けた。ここで使うのは、次の 2 つである。
+
+\begin{ex}[多重ベクトル場]\label{D:ex:T}
+$\Tp^k(M):=\Gam(\Lambda^{k+1}TM)$（$k\ge-1$）とし、微分は $0$ とする。括弧は、Schouten 括弧 $[\cdot,\cdot]$ を使って $[P,Q]_{\Tp}:=-[Q,P]$ と定める。一般化幾何1 定理 4.4 の (S2)、(S4) を、$p$ 次の多重ベクトル場の次数を $k=p-1$ として読めば、これは DGLA である。(S2) から $[P,Q]_{\Tp}=(-1)^{kl}[P,Q]$ なので、ベクトル場 $X$ については $[X,Q]_{\Tp}=\Lie_XQ$ で変わらず、2 重ベクトル場どうしでは $[\sigma,\tau]_{\Tp}=-[\sigma,\tau]$ である。この符号の理由は、注意~\ref{D:rem:sign} で述べる。
+\end{ex}
+
+\begin{ex}[多重微分作用素]\label{D:ex:D}
+$\Dp^k(M):=\Cn{k+1}(M)$（$k\ge-1$）とする。$D\in\Dp^k$、$E\in\Dp^l$ に対し
+\begin{align}
+(D\circ E)(f_0,\dots,f_{k+l})&:=\sum_{i=0}^k(-1)^{li}D(f_0,\dots,f_{i-1},E(f_i,\dots,f_{i+l}),f_{i+l+1},\dots,f_{k+l}),\label{D:eq:circ}\\
+[D,E]_{\mathrm G}&:=D\circ E-(-1)^{kl}E\circ D\nonumber
+\end{align}
+とおく（\textbf{Gerstenhaber 括弧}）。$k=l=1$ のときの $\circ$ は \eqref{C:eq:circ} である。$m(f,g)=fg$ とし、$\delta D:=[m,D]_{\mathrm G}$ とおく。$m$ は定数を入れても $0$ にならないので $\Dp^1$ の元ではないが、$\delta D$ は $\Dp^{k+1}$ に入る。実際、\eqref{C:eq:b} と比べると
+\begin{equation}\label{D:eq:delta}
+\delta D=[m,D]_{\mathrm G}=(-1)^k\,bD\qquad(D\in\Dp^k(M))
+\end{equation}
+である。
+\end{ex}
+
+\begin{prop}\label{D:prop:G}
+\tP\ $(\Dp^\bullet(M),\delta,[\cdot,\cdot]_{\mathrm G})$ は DGLA である。
+\end{prop}
+\begin{proof}
+$(D\circ E)\circ F-D\circ(E\circ F)$ を考える。$E$ の中に $F$ が入る項は打ち消し合い、$D$ の異なる 2 つの場所に $E$ と $F$ が入る項だけが残る。$D$ の $i$ 番目に $E$、$j$ 番目に $F$ が入る項の符号は、$i<j$ なら $(-1)^{|E|i+|F|(j+|E|)}$ である（先に入れた $E$ が引数を $|E|$ 個増やしている）。$E$ と $F$ の役割を入れ替えた $(D\circ F)\circ E-D\circ(F\circ E)$ の中の同じ項の符号は $(-1)^{|F|j+|E|i}$ である。$i>j$ でも同じように比べると
+\[
+(D\circ E)\circ F-D\circ(E\circ F)=(-1)^{|E||F|}\bigl((D\circ F)\circ E-D\circ(F\circ E)\bigr)
+\]
+が分かる。左辺を $A(D,E,F)$ と書くと、これは $A(D,E,F)=(-1)^{|E||F|}A(D,F,E)$ である。$[D,[E,F]_{\mathrm G}]_{\mathrm G}-[[D,E]_{\mathrm G},F]_{\mathrm G}-(-1)^{|D||E|}[E,[D,F]_{\mathrm G}]_{\mathrm G}$ を $\circ$ で展開すると、12 個の項は、左端が $D$、$E$、$F$ のどれであるかで 4 個ずつに分かれる。左端が $D$ の 4 項の和は $-A(D,E,F)+(-1)^{|E||F|}A(D,F,E)=0$、$E$ の 4 項の和は $(-1)^{|D||E|}\bigl(A(E,D,F)-(-1)^{|D||F|}A(E,F,D)\bigr)=0$ で、$F$ についても同じである。これが Jacobi 恒等式である。この計算は、$m$ を加えた空間でも通用する。$[m,m]_{\mathrm G}=2m\circ m$ は、$m$ の結合律から $0$ なので、Jacobi 恒等式から $\delta^2=\frac12[[m,m]_{\mathrm G},\cdot]_{\mathrm G}=0$ で、$\delta$ が括弧の微分であることも Jacobi 恒等式そのものである。
+\end{proof}
+
+\subsection{Maurer--Cartan 方程式とゲージ変換}\label{D:ss:mc}
+DGLA $\g$ と $x\in\g^1$ に対し、\textbf{曲率}を $\Fc(x):=\dd x+\frac12[x,x]\in\g^2$ とおく。$\hb$ のべき級数を係数にもつ $\hb\g^k\kh$ を考える（$\Dp$ では、$\hb$ の各次数の係数が $\Dp^k(M)$ の元）。
+\[
+\MCh(\g):=\{x\in\hb\,\g^1\kh:\Fc(x)=0\}
+\]
+の元を \textbf{Maurer--Cartan 元}という。$\Fc$ は \textbf{Bianchi の恒等式}
+\begin{equation}\label{D:eq:bianchi}
+\dd\Fc(x)+[x,\Fc(x)]=0
+\end{equation}
+をみたす（$\dd\Fc(x)=[\dd x,x]$、$[x,\dd x]=-[\dd x,x]$、$[x,[x,x]]=0$ から）。
+
+ゲージ変換を定義するために、$\g$ に次数 $1$ の元 $\partial$ を 1 つ付け加え、$[\partial,x]:=\dd x$、$[\partial,\partial]:=0$ とする。これも次数つき Lie 代数で、$x\in\g^1$ について $\Fc(x)=\frac12[\partial+x,\partial+x]$ となる。$\lambda\in\hb\g^0\kh$ に対し
+\begin{equation}\label{D:eq:gauge}
+e^\lambda\cdot x:=e^{\ad\lambda}(\partial+x)-\partial=x+[\lambda,x]-\dd\lambda+(\lambda\text{ について 2 次以上})
+\end{equation}
+とおく。$e^{\ad\lambda}$ は括弧を保つので
+\begin{equation}\label{D:eq:Fgauge}
+\Fc(e^\lambda\cdot x)=e^{\ad\lambda}\Fc(x)
+\end{equation}
+で、Maurer--Cartan 元は Maurer--Cartan 元に移る。$e^\lambda\cdot(e^\mu\cdot x)=e^{\BCH(\lambda,\mu)}\cdot x$ なので、これは群 $\exp(\hb\g^0\kh)$ の作用である。この作用で移り合う元を\textbf{ゲージ同値}という。
+
+\begin{prop}\label{D:prop:two}
+\tP\ (a) $\sigma_\hb=\hb\sigma_1+\hb^2\sigma_2+\cdots\in\hb\Tp^1(M)\kh$ が Maurer--Cartan 元であることと、$[\sigma_\hb,\sigma_\hb]=0$ は同値である。ゲージ同値は、$\hb$ に形式的に依存するベクトル場 $X_\hb\in\hb\Tp^0(M)\kh$ の流れ $e^{\Lie_{X_\hb}}$ で移り合うことである。(b) $B=\sum_{n\ge1}\hb^nB_n\in\hb\Dp^1(M)\kh$ が Maurer--Cartan 元であることと、$m+B$ が star 積であることは同値である。ゲージ同値は、star 積の同値（定義~\ref{B:def:eq}）である。
+\end{prop}
+\begin{proof}
+(a) は $\dd=0$ と例~\ref{D:ex:T} から明らかである。(b) $\Fc(B)=\frac12[m+B,m+B]_{\mathrm G}=(m+B)\circ(m+B)$ で、これは $m+B$ の結合律のずれ $(f\sta g)\sta h-f\sta(g\sta h)$ である。ゲージ変換では、$\partial$ の役割を $m$ がしているので、$m+B$ は $e^{\ad\lambda}(m+B)$ に移る。$\lambda\in\hb\Dp^0(M)\kh$ は定数を $0$ に移す微分作用素の級数で、$[\lambda,D]_{\mathrm G}(f,g)=\lambda(D(f,g))-D(\lambda f,g)-D(f,\lambda g)$（$D\in\Dp^1$）だから、$T=e^\lambda$ とおくと、$e^{\ad\lambda}D(f,g)=T(D(T^{-1}f,T^{-1}g))$ である。$T_n1=0$ をみたす $T=1+\sum\hb^nT_n$ は、いつも $e^\lambda$ の形に書ける（$\lambda=\log T$）。
+\end{proof}
+こうして、star 積の分類は $\Dp(M)$ の、（$\hb$ について形式的な）Poisson 構造の分類は $\Tp(M)$ の、Maurer--Cartan 元のゲージ同値類を調べることになった。HKR の定理（定理~\ref{C:thm:hkr}）は、
+\begin{equation}\label{D:eq:hkr}
+U_1:(\Tp(M),0)\to(\Dp(M),\delta)
+\end{equation}
+がコホモロジーの同型を引き起こすと言っている。もし $U_1$ が括弧を保てば、Maurer--Cartan 元を Maurer--Cartan 元に移すので、問題は解ける。しかし、$U_1$ は括弧を保たない。たとえば $\R^d$ の Poisson 構造 $\sigma\ne0$ について、$fg+\frac\hb2\sigma(\dd f,\dd g)$ は、$\sigma$ の係数が定数でも、それだけでは結合的にならず、$\hb$ の 2 次以上の項が要る。保たれるのは、コホモロジーの上でだけである。
+
+\begin{rem}[符号]\label{D:rem:sign}
+\eqref{C:eq:altjac} は、$[U_1(\sigma),U_1(\sigma)]_{\mathrm G}=2B\circ B$ の類が、$-[\sigma,\sigma]=[\sigma,\sigma]_{\Tp}$ の $U_1$ による像の類に等しいことを言っている（$\Alt$ で比べる）。一般の次数でも、$U_1$ はコホモロジーの上で $[\cdot,\cdot]_{\Tp}$ を $[\cdot,\cdot]_{\mathrm G}$ に移す\tC。Schouten 括弧そのものでなく $-[Q,P]$ を使うのは、このためである。$P\mapsto(-1)^{k(k-1)/2}P$（$P\in\Tp^k$）は $[\cdot,\cdot]_{\Tp}$ と Schouten 括弧をもつ 2 つの DGLA の間の同型で、$k=0,1$ では恒等写像だから、Maurer--Cartan 元とゲージ変換の話では、どちらを使っても同じである。
+\end{rem}
+
+\subsection{\texorpdfstring{$L_\infty$ 射}{L∞ 射}}\label{D:ss:linf}
+$U_1$ が括弧を保たないずれを、順に補う写像の列を考える。Maurer--Cartan 元を移すことが目的なので、それがそのまま見える形で定義する。
+
+$R$ を、次数つき可換な微分つき代数とする。$\g\otimes R$ は、$\dd(x\otimes r)=\dd x\otimes r+(-1)^{|x|}x\otimes\dd r$、$[x\otimes r,y\otimes s]=(-1)^{|r||y|}[x,y]\otimes rs$ により DGLA になる。
+
+\begin{defn}\label{D:def:linf}
+DGLA $\g$ から $\mathfrak h$ への \textbf{$L_\infty$ 射} $U$ とは、次数 $1-n$ の多重線形写像 $U_n:\g^{\times n}\to\mathfrak h$（$n\ge1$）の列で、$[x_1,x_2]$ と同じ対称性 $U_n(\dots,x_i,x_{i+1},\dots)=-(-1)^{|x_i||x_{i+1}|}U_n(\dots,x_{i+1},x_i,\dots)$ をもち、次をみたすものである。すべての $R$ と、$\g\otimes\hb R\kh$ の次数 $1$ の元 $x$ について
+\begin{equation}\label{D:eq:linf}
+\Fc\bigl(\Uhat(x)\bigr)=\sum_{n\ge0}\frac1{n!}\,U_{n+1}\bigl(x,\dots,x,\Fc(x)\bigr),\qquad\Uhat(x):=\sum_{n\ge1}\frac1{n!}\,U_n(x,\dots,x).
+\end{equation}
+$U_n$ は $R$ の元について線形に延ばす。符号は、$U_n$ の引数を入れ替えたときの対称性と、$R$ の元を右に出すときの Koszul の規則で決める（$U_2(x\otimes r,y\otimes s)=(-1)^{|r||y|}U_2(x,y)\otimes rs$ など）。$U_1$ がコホモロジーの同型を引き起こすとき、$U$ を\textbf{擬同型}という。
+\end{defn}
+\eqref{D:eq:linf} で $\Fc(x)$ を最後の引数に置くのは、符号のためである。$\Fc(x)$ の次数は $2$ なので、次数 $1$ の $x$ を 1 つ越えて前に出すたびに符号が変わり、最初に置くなら $(-1)^n$ が要る。$U_n$ の次数は $1-n$ なので、$R$ の微分が $U_n$ と引数を通り抜けるときにも符号が出るが、最後に置けばそれらがちょうど打ち消し合い、\eqref{D:eq:linf} の両辺から $R$ の微分を含む項が消える。
+
+\eqref{D:eq:linf} を展開して $x$ の成分ごとに比べると、$U_n$ と括弧についての関係式の列が得られる（$R$ として外積代数や多項式環を使えば、どの成分も取り出せる）。普通の定義はその関係式を書き並べるもので、符号の約束は文献によって違うが、内容は同じである\tC。低い次数では次のようになる。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 1 次：$\dd U_1(x)=U_1(\dd x)$。$U_1$ は複体の写像である。
+\item 2 次：$x$ が次数 $1$ の元のとき、$\frac12[U_1x,U_1x]-\frac12U_1([x,x])=U_2(x,\dd x)-\frac12\dd U_2(x,x)$。$U_1$ が括弧を保たないずれは、$U_2$ によるホモトピーで書ける。
+\end{itemize}
+\eqref{D:eq:linf} から、$x$ が Maurer--Cartan 元なら $\Uhat(x)$ も Maurer--Cartan 元である。
+
+\subsection{擬同型と Maurer--Cartan 元}\label{D:ss:thm}
+この節の目標は、次の定理である。Goldman--Millson、Kontsevich などによる、形式的な変形理論の基本定理である。
+\begin{thm}\label{D:thm:MC}
+\tP\ $U:\g\to\mathfrak h$ を DGLA の間の $L_\infty$ 射で、擬同型とする。$x\mapsto\Uhat(x)$ は全単射
+\[
+\MCh(\g)/\text{ゲージ同値}\;\longrightarrow\;\MCh(\mathfrak h)/\text{ゲージ同値}
+\]
+を引き起こす。
+\end{thm}
+証明では、ゲージ同値を「道でつながること」に言い換える。$\Om_1:=\kk[t]\oplus\kk[t]\,\dd t$ を、区間の上の多項式係数の微分形式の環とし、$\g_I:=\g\otimes\Om_1$ とおく。$t=0,1$ での値をとり、$\dd t$ を $0$ にする写像 $\Ev_0,\Ev_1:\g_I\to\g$ は、DGLA の準同型である。
+
+\begin{lem}\label{D:lem:path}
+\tP\ $x_0,x_1\in\MCh(\g)$ がゲージ同値であることと、$z\in\MCh(\g_I)$ で $\Ev_0(z)=x_0$、$\Ev_1(z)=x_1$ となるものがあることは、同値である。
+\end{lem}
+\begin{proof}
+$z=a(t)+\beta(t)\,\dd t$（$a(t)\in\hb\g^1[t]\kh$、$\beta(t)\in\hb\g^0[t]\kh$）と書くと、$\Fc(z)=\Fc(a(t))+\bigl(-\dot a+\dd\beta+[a,\beta]\bigr)\dd t$ である。よって $z$ が Maurer--Cartan 元である条件は、$\Fc(a(t))=0$ と
+\begin{equation}\label{D:eq:flow}
+\dot a=\dd\beta+[a,\beta]=[-\beta,\partial+a]
+\end{equation}
+である。$e^\lambda\cdot x_0=x_1$ なら、$a(t)=e^{t\lambda}\cdot x_0$、$\beta=-\lambda$ とおけばよい（$a(t)$ は $\hb$ の各次数で $t$ の多項式である）。逆に、\eqref{D:eq:flow} をみたす $z$ があれば、$\partial+a(t)$ は、$\dot g=-\beta(t)g$、$g(0)=1$ の解 $g(t)\in\exp(\hb\g^0\kh)$ によって $\ad$ で動かしたものになる。実際、$\dot g=-\beta(t)g$ は、包絡環 $\mathcal U(\g^0)$ の元を係数とするべき級数の中で、$\hb$ の低い次数から順に、$t$ について積分すればただ 1 通りに解ける。$\beta(t)$ は Lie 代数の元なので、余積を $\Delta$ とすると $\Delta(g)$ と $g\otimes g$ は同じ方程式の解で、一致する。よって $g(t)=e^{\lambda(t)}$、$\lambda(t)\in\hb\g^0[t]\kh$ と書ける。$e^{\ad\lambda(t)}(\partial+x_0)$ と $\partial+a(t)$ は、どちらも $\dot u=[-\beta,u]$、$u(0)=\partial+x_0$ の解で、この解も $\hb$ の低い次数から順にただ 1 つに決まるから、等しい。$\lambda=\lambda(1)$ とすれば、$x_1=e^\lambda\cdot x_0$ である。
+\end{proof}
+
+\begin{lem}\label{D:lem:lift}
+\tP\ $U:\g\to\mathfrak h$ を定理のとおりとし、$\g'\subset\g$、$\mathfrak h'\subset\mathfrak h$ を、部分空間で次をみたすものとする。
+\begin{enumerate}[leftmargin=2.4em,label=(\roman*)]
+\item $\dd$ で閉じ、$[\g,\g']\subset\g'$、$[\mathfrak h,\mathfrak h']\subset\mathfrak h'$ である。引数の 1 つが $\g'$ の元なら、$U_n$ の値は $\mathfrak h'$ に入る。
+\item $U_1:\g'\to\mathfrak h'$ は、コホモロジーの同型を引き起こす。
+\end{enumerate}
+$y\in\MCh(\mathfrak h)$ と $x^\circ\in\hb\g^1\kh$ が、$\Fc(x^\circ)\in\hb\g'\kh$、$\Uhat(x^\circ)-y\in\hb\mathfrak h'\kh$ をみたすとする。このとき、$x\in\MCh(\g)$ で $x-x^\circ\in\hb\g'\kh$ となるものと、$\lambda\in\hb\mathfrak h'^0\kh$ があって、$\Uhat(x)=e^\lambda\cdot y$ となる。
+\end{lem}
+\begin{proof}
+$k\ge1$ についての帰納法で、$x^{(k)}\in x^\circ+\hb\g'^1\kh$ と、$y$ を $\hb\mathfrak h'^0\kh$ の元で次々にゲージ変換した $y^{(k)}$ で
+\[
+\Fc(x^{(k)})\in\hb^k\g'\kh,\qquad\Uhat(x^{(k)})-y^{(k)}\in\hb^k\mathfrak h'\kh
+\]
+をみたすものを作る。$k=1$ では $x^{(1)}=x^\circ$、$y^{(1)}=y$ でよい。
+
+$x=x^{(k)}$、$y=y^{(k)}$ と書き、$\Fc(x)=\hb^ko+O(\hb^{k+1})$、$\Uhat(x)=y+\hb^kz+O(\hb^{k+1})$ とおく（$o\in\g'^2$、$z\in\mathfrak h'^1$）。$x,y$ は $\hb$ で割り切れるので、\eqref{D:eq:bianchi} の $\hb^k$ の項は $\dd o=0$ である。また、\eqref{D:eq:linf} の両辺の $\hb^k$ の項を比べる。左辺は $\Fc(y+\hb^kz+\cdots)$ で、$\Fc(y)=0$ だから、$\hb^k$ の係数は $\dd z$ である。右辺の $\hb^k$ の係数は $U_1(o)$ である。よって
+\[
+U_1(o)=\dd z
+\]
+となる。$U_1:H^2(\g')\to H^2(\mathfrak h')$ は単射なので、$o=-\dd w$ となる $w\in\g'^1$ がある。このとき $\dd(z+U_1(w))=U_1(o)+U_1(\dd w)=0$ で、$U_1:H^1(\g')\to H^1(\mathfrak h')$ は全射だから、$z+U_1(w)=-U_1(w')+\dd v$ となる $w'\in\g'^1$（$\dd w'=0$）、$v\in\mathfrak h'^0$ がある。そこで
+\[
+x^{(k+1)}:=x+\hb^k(w+w'),\qquad y^{(k+1)}:=e^{-\hb^kv}\cdot y
+\]
+とおく。$\Fc(x^{(k+1)})=\hb^k(o+\dd w)+O(\hb^{k+1})=O(\hb^{k+1})$ で、\eqref{D:eq:gauge} から $y^{(k+1)}=y+\hb^k\dd v+O(\hb^{k+1})$ なので、$\Uhat(x^{(k+1)})-y^{(k+1)}=\hb^k(z+U_1(w+w')-\dd v)+O(\hb^{k+1})=O(\hb^{k+1})$ である。差がどれも $\g'$、$\mathfrak h'$ に入ることは、(i) から分かる。
+
+$k\to\infty$ とすると、$x^{(k)}$ と、ゲージ変換の合成は、$\hb$ の各次数で一定になり、極限が求めるものである。
+\end{proof}
+
+\begin{proof}[定理~\ref{D:thm:MC} の証明]
+\emph{よく定まること。}$U_n$ を $\Om_1$ の元について線形に延ばした $U\otimes\Om_1:\g_I\to\mathfrak h_I$ は、定義~\ref{D:def:linf} で $R$ を $R\otimes\Om_1$ とすれば分かるように、$L_\infty$ 射である。$x_0$ と $x_1$ が $z\in\MCh(\g_I)$ でつながれば、$\Uhat(z)$ が $\Uhat(x_0)$ と $\Uhat(x_1)$ をつなぐ。補題~\ref{D:lem:path} から、ゲージ同値な元はゲージ同値な元に移る。
+
+\emph{全射。}$y\in\MCh(\mathfrak h)$ に対し、補題~\ref{D:lem:lift} を、$\g'=\g$、$\mathfrak h'=\mathfrak h$、$x^\circ=0$ として使えばよい。
+
+\emph{単射。}$x_0,x_1\in\MCh(\g)$ で、$\Uhat(x_0)$ と $\Uhat(x_1)$ がゲージ同値とする。補題~\ref{D:lem:path} により、$y\in\MCh(\mathfrak h_I)$ で $\Ev_i(y)=\Uhat(x_i)$ となるものがある。補題~\ref{D:lem:lift} を、$U\otimes\Om_1:\g_I\to\mathfrak h_I$ と
+\[
+\g'=\Ker\Ev_0\cap\Ker\Ev_1,\qquad\mathfrak h'=\Ker\Ev_0\cap\Ker\Ev_1,\qquad x^\circ=(1-t)x_0+t\,x_1
+\]
+に使う。(i) は、$\Ev_i$ が準同型で、$U_n$ と可換なことから出る。(ii) は、$\Om_1$ の元のうち $t=0,1$ で $0$ になるものの複体 $\Om_1'$ のコホモロジーが、次数 $1$ だけで $\kk$ であること（$\int_0^1$ による）と、$\g'=\g\otimes\Om_1'$ から $H^i(\g')\cong H^{i-1}(\g)$ となることによる。$\Ev_i\Fc(x^\circ)=\Fc(x_i)=0$、$\Ev_i(\Uhat(x^\circ)-y)=0$ なので、仮定がみたされる。補題の与える $x\in\MCh(\g_I)$ は、$x-x^\circ\in\hb\g'\kh$ から $\Ev_i(x)=x_i$ となり、$x_0$ と $x_1$ をつなぐ。
+\end{proof}
+
+\begin{cor}\label{D:cor:class}
+\tP\ $M$ について、\eqref{D:eq:hkr} の $U_1$ を 1 次の項とする $L_\infty$ 射 $U:\Tp(M)\to\Dp(M)$ があるとする。このとき、star 積の同値類と、$\hb$ に形式的に依存する Poisson 構造 $\hb\sigma_1+\hb^2\sigma_2+\cdots$ の、$\hb$ に形式的に依存する（$\hb=0$ で恒等写像の）微分同相による同値類は、1 対 1 に対応する。とくに、どの Poisson 構造 $\sigma$ にも変形量子化
+\begin{equation}\label{D:eq:starU}
+f\sta g=fg+\sum_{n\ge1}\frac{\hb^n}{n!}\,U_n(\sigma,\dots,\sigma)(f,g)
+\end{equation}
+がある。
+\end{cor}
+\begin{proof}
+定理~\ref{C:thm:hkr} と \eqref{D:eq:delta} から $U$ は擬同型なので、定理~\ref{D:thm:MC} と命題~\ref{D:prop:two} を使えばよい。\eqref{D:eq:starU} は $m+\Uhat(\hb\sigma)$ で、1 次の項は $U_1(\sigma)(f,g)=\frac12\pb fg$ である。
+\end{proof}
+問題は、$U_1$ を延ばす $L_\infty$ 射を見つけることになった。このような $U$ があることを、$\Dp(M)$ の\textbf{形式性}（formality）という。$\Dp(M)$ が、DGLA として、自分のコホモロジー $\Tp(M)$ と「同じ」だという主張である。次の節の公式は、$M=\R^d$ のときの $U_n(\sigma,\dots,\sigma)$ を、グラフと積分で具体的に与える。
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\Tp$：$[\sigma,\sigma]=0$、$\Dp$：$(m+B)\circ(m+B)=0$。どちらも $\Fc(x)=\dd x+\frac12[x,x]=0$ の形。
+\item ゲージ変換：$e^\lambda\cdot x=e^{\ad\lambda}(\partial+x)-\partial$。$\Tp$ では微分同相、$\Dp$ では star 積の同値。
+\item $L_\infty$ 射は $\Fc(\Uhat(x))=\sum\frac1{n!}U_{n+1}(x,\dots,x,\Fc(x))$ をみたす。
+\item 擬同型である $L_\infty$ 射は、Maurer--Cartan 元のゲージ同値類の全単射を引き起こす。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★基本}{D_gauge}
+(a) \eqref{D:eq:gauge} の $\lambda$ について 2 次の項を、$\dd$ と括弧で書け。(b) $\g=\Mat_N(\kk)\otimes\Om^\bullet(M)$（次数は微分形式の次数、括弧は次数つきの交換子、$\dd$ は外微分）のとき、$\Fc(x)$ と $e^\lambda\cdot x$ は、接続の理論で何にあたるか。(c) $\g$ が可換（括弧がすべて $0$）なら、$\MCh(\g)$ のゲージ同値類は何か。
+\end{probl}
+\begin{probl}{標準}{D_linf2}
+$U$ を $\g$ から $\mathfrak h$ への $L_\infty$ 射とする。(a) \eqref{D:eq:linf} から、$\dd U_1=U_1\dd$ と、本文の 2 次の関係式を導け。(b) $x,y\in\g^0$ がどちらも $\dd x=\dd y=0$ をみたすとき、$U_1([x,y])-[U_1x,U_1y]$ が $\mathfrak h$ のコバウンダリであることを示せ。（ヒント：$R$ を、次数 $1$ の元 $\epsilon_1,\epsilon_2$ の生成する外積代数とし、$x\otimes\epsilon_1+y\otimes\epsilon_2$ を考える。）
+\end{probl}
+\begin{probl}{標準}{D_strict}
+DGLA の準同型 $\phi:\g\to\mathfrak h$ が $H^1$ の全射、$H^2$ の単射を引き起こすとする。(a) $\MCh(\g)\to\MCh(\mathfrak h)/$ゲージ同値 が全射であることを確かめよ。(b) $H^0$ について何も仮定しないと、ゲージ同値類の写像は単射とは限らない。$\g$ を $\g^0=0$、$\g^1=\kk$、$\dd=0$、$\mathfrak h$ を、$\mathfrak h^0=\kk\lambda$、$\mathfrak h^1=\kk e$、$[\lambda,e]=e$、$\dd=0$ とし、$\phi$ を $\g^1$ の基底 $1$ を $e$ に移す写像として、これを確かめよ。
+\end{probl}
