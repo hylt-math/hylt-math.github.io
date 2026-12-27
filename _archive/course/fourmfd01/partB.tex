@@ -1,0 +1,224 @@
+%==================================================
+% 4次元多様体 第1巻　§2
+%==================================================
+\Needspace*{16\baselineskip}
+\section{ハンドル分解}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $n$ 次元の $k$ ハンドルは $D^k\times D^{n-k}$ で、$S^{k-1}\times D^{n-k}$ に沿って境界に付ける。付け方は、付ける球面とその法束の枠で決まる。
+\item Morse 関数の指数 $k$ の臨界点を 1 つ越えることは、$k$ ハンドルを 1 つ付けることである。
+\item ハンドルは指数の順に並べ替えられる。付ける球面とベルト球面が 1 点で交わる $k$ ハンドルと $k+1$ ハンドルは、対で消せる。
+\item ハンドルの個数を階数とする複体が、ホモロジーを計算する。上下を逆さにすると、$k$ ハンドルは $n-k$ ハンドルになる。
+\end{enumerate}
+\end{goalbox}
+
+この巻の多様体は、断らない限り、滑らかで、コンパクトで、向きづけられているとする。$\diffeo$ は、向きを保つ微分同相を表す。
+
+\subsection{ハンドルを付ける}\label{B:ss:handle}
+$X$ を境界つきの $n$ 次元多様体とし、$0\le k\le n$ とする。
+
+\begin{defn}\label{B:def:handle}
+$\varphi:S^{k-1}\times D^{n-k}\to\bd X$ を滑らかな埋め込みとする。$X$ と $D^k\times D^{n-k}$ を $\varphi$ で貼り合わせ、できた角を丸めた多様体を $X\cup_\varphi h^k$ と書き、$X$ に $n$ 次元の \emph{$k$ ハンドル} $h^k=D^k\times D^{n-k}$ を付けたものという（$k=0$ では $S^{-1}=\emptyset$ で、球 $D^n$ を非交和で足す）。$D^k\times0$ を\emph{芯}、$0\times D^{n-k}$ を\emph{余芯}、$\varphi(S^{k-1}\times0)$ を\emph{付ける球面}、$0\times S^{n-k-1}$ を\emph{ベルト球面}という（図~\ref{B:fig:handle}）。
+\end{defn}
+角を丸めた結果は、微分同相を除いて 1 つに決まる\tC（[GS] 第 1 章）。$X\cup_\varphi h^k$ は、$X$ に芯 $D^k$ を付けたものに変形レトラクトする。境界は
+\begin{equation}\label{B:eq:surg}
+\bd(X\cup_\varphi h^k)=\bigl(\bd X\setminus\varphi(S^{k-1}\times\interior D^{n-k})\bigr)\cup_{S^{k-1}\times S^{n-k-1}}\bigl(D^k\times S^{n-k-1}\bigr)
+\end{equation}
+に変わる。$S^{k-1}\times D^{n-k}$ を $D^k\times S^{n-k-1}$ で置き換えるこの操作を、付ける球面に沿う\emph{手術}という。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95,>={Stealth[length=2mm]}]
+\fill[gray!18] (-3,-1.2) rectangle (3,0);
+\draw[thick] (-3,0)--(-1.75,0) (1.75,0)--(3,0) (-0.85,0)--(0.85,0);
+\fill[blue!12] (-1.75,0) .. controls (-1.75,2.4) and (1.75,2.4) .. (1.75,0)--(0.85,0) .. controls (0.85,1.2) and (-0.85,1.2) .. (-0.85,0)--cycle;
+\draw[thick] (-1.75,0) .. controls (-1.75,2.4) and (1.75,2.4) .. (1.75,0);
+\draw[thick] (-0.85,0) .. controls (-0.85,1.2) and (0.85,1.2) .. (0.85,0);
+\draw[blue!70!black,very thick] (-1.3,0) .. controls (-1.3,1.8) and (1.3,1.8) .. (1.3,0);
+\draw[red!70!black,very thick] (0,0.9)--(0,1.8);
+\fill[red!70!black] (0,0.9) circle (2.2pt) (0,1.8) circle (2.2pt);
+\fill[blue!70!black] (-1.3,0) circle (2.2pt) (1.3,0) circle (2.2pt);
+\node at (-2.4,-0.7) {$X$};
+\node[blue!70!black] at (-2.75,1.45) {\small 芯 $D^k\times0$};
+\draw[->,blue!70!black] (-1.85,1.35)--(-1.0,1.0);
+\node[blue!70!black] at (0,-0.55) {\small 付ける球面（2 点）};
+\draw[->,blue!70!black] (-0.6,-0.35)--(-1.2,-0.08);\draw[->,blue!70!black] (0.6,-0.35)--(1.2,-0.08);
+\node[red!70!black] at (3.0,1.45) {\small 余芯 $0\times D^{n-k}$};
+\draw[->,red!70!black] (1.8,1.4)--(0.08,1.3);
+\node[red!70!black] at (0,2.15) {\small ベルト球面（赤い 2 点）};
+\end{tikzpicture}
+\caption{2 次元の 1 ハンドル（$n=2$、$k=1$）}\label{B:fig:handle}
+\end{figure}
+
+付け方が何で決まるかを整理する。
+
+\begin{prop}\label{B:prop:isotopy}
+\tP（アイソトピー拡張定理と、管状近傍の一意性を引用）(a) $\varphi_0,\varphi_1$ が、埋め込みのままつながる（アイソトピックである）なら、$X\cup_{\varphi_0}h^k\diffeo X\cup_{\varphi_1}h^k$ である。
+
+(b) $\varphi$ のアイソトピー類は、付ける球面 $S=\varphi(S^{k-1}\times0)$ の（埋め込み $\varphi|_{S^{k-1}\times0}$ としての）アイソトピー類と、法束の自明化（\emph{枠}）$\nu_S\cong S\times\R^{n-k}$ のホモトピー類で決まる。$k\ge1$ のとき、1 つの $S$ の上の枠の全体は、空でなければ、枠全体に $\OO(n-k)$ の 1 つの元を掛ける取り替えを除いて、$\pi_{k-1}(\OO(n-k))$ の元で数えられる。この取り替えは、できる多様体を変えない。
+\end{prop}
+\begin{proof}
+(a) コンパクトな部分多様体のアイソトピーは、全体の微分同相の族 $\Phi_t:\bd X\to\bd X$、$\Phi_0=1$ に延びる（アイソトピー拡張定理\tC、[Hi] 第 8 章）。$\Phi_1\varphi_0=\varphi_1$ である。境界の襟 $\bd X\times[0,1]$ の上で $(x,t)\mapsto(\Phi_{t}(x),t)$ とし（端で $t$ によらないように $t$ をとり直す。$t=1$ が $\bd X$）、ほかで恒等とした $X$ の微分同相は、$\varphi_0$ を $\varphi_1$ に移す。ハンドルの上で恒等写像を貼れば、求める微分同相になる。
+
+(b) $\varphi$ は、$S$ の管状近傍とその自明化である。管状近傍は、アイソトピーを除いて一意なので\tC、残るのは、自明化のホモトピー類である。2 つの自明化の差は、写像 $g:S^{k-1}\to\OO(n-k)$ である。枠全体に $R\in\OO(n-k)$ を掛けることは、$\varphi$ を $\varphi\circ(1\times R)$ に替えることで、$1\times R$ はハンドル $D^k\times D^{n-k}$ の微分同相に延びるから、できる多様体は変わらない。これで、$S^{k-1}$ の基点での $g$ の値を $1$ にそろえれば、$g$ は $\pi_{k-1}(\OO(n-k))$ の元を表す。
+\end{proof}
+
+$n=4$ で、向きを保つ付け方だけを考えると、枠の選び方は次のようになる。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 1 ハンドル：$S^0$ は 2 点で、$\pi_0(\OO(3))=\Z/2$ のうち、全体が向きづけられるものは 1 通り。
+\item 2 ハンドル：$\pi_1(\SO(2))=\Z$。円周を付けるときの、整数の自由度である。§\ref{C:sec3} の主役になる。
+\item 3 ハンドル：$S^2\subset\bd X$ の法束は直線束で、向きを決めれば 1 通り。
+\item 4 ハンドル：$S^3$ の成分に $D^4$ を貼る。貼り方は、$S^3$ の微分同相が $D^4$ に延びる（Cerf\tC、[Ce1]）ので、1 通り。
+\end{itemize}
+
+\subsection{Morse 関数からハンドル分解へ}\label{B:ss:morse}
+$W$ をコンパクトな $n$ 次元多様体、$\bd W=\bd_-W\sqcup\bd_+W$ とする。Morse 関数 $f:W\to[0,1]$ は、$f^{-1}(0)=\bd_-W$、$f^{-1}(1)=\bd_+W$ で、臨界点が内部にあるものとする。閉多様体の上の Morse 関数の存在と、臨界点のまわりで
+\begin{equation}\label{B:eq:morse}
+f=c-|x|^2+|y|^2\qquad(x\in\R^k,\ y\in\R^{n-k})
+\end{equation}
+と書ける座標（Morse の補題）は、ゲージ4 補題 2.2・命題 2.3 で証明した。境界があるときの存在は引用する\tC（[Mi2] 第 2 節）。$W^a:=\{f\le a\}$ とおく。
+
+\begin{thm}[臨界点とハンドル]\label{B:thm:morse}
+\tP\ $0<a<b\le1$ とする。(a) $f^{-1}([a,b])$ に臨界点がなければ、$W^b\diffeo W^a$ で、$f^{-1}([a,b])\diffeo f^{-1}(a)\times[a,b]$ である。
+
+(b) $f^{-1}([a,b])$ の臨界点がただ 1 つで、その臨界値 $c$ が $a<c<b$ をみたし、指数が $k$ なら、$W^b$ は、$W^a$ に $k$ ハンドルを 1 つ付けたものと微分同相である。
+\end{thm}
+\begin{proof}
+(a) Riemann 計量をとり、$f^{-1}([a,b])$ の上のベクトル場 $\xi=\nabla f/|\nabla f|^2$ を考える。$\xi f=1$ なので、$\xi$ の流れは、値 $a$ の点を、時刻 $t$ に値 $a+t$ の点へ移す。$f^{-1}([a,b])$ はコンパクトだから流れは途切れず、$f^{-1}(a)\times[a,b]\to f^{-1}([a,b])$ を与える。逆向きの流れが逆写像である。$f^{-1}(a)$ の襟の中で縮めれば、$W^b\diffeo W^a$ を得る。
+
+(b) 臨界値を $c$ とし、\eqref{B:eq:morse} の座標を、$|x|^2+|y|^2\le2\varepsilon$ をみたす球を含む近傍 $U$ の上でとる。(a) により、$a=c-\varepsilon$、$b=c+\varepsilon$ としてよい（$\varepsilon$ は小さい）。$\xi=|x|^2$、$\eta=|y|^2$ と書く。滑らかな関数 $\mu:[0,\infty)\to[0,\infty)$ を
+\[
+\mu(0)>\varepsilon,\qquad\mu(r)=0\ (r\ge2\varepsilon),\qquad-1<\mu'(r)\le0
+\]
+にとり、$U$ の上で $F=f-\mu(\xi+2\eta)$、$U$ の外で $F=f$ とおく（図~\ref{B:fig:morse}）。
+
+\komidashi{第 1 段}$\{F\le c+\varepsilon\}=\{f\le c+\varepsilon\}$ である。$F\le f$ なので $\supset$ は明らか。$F(q)\le c+\varepsilon<f(q)$ となる $q$ があれば、$\mu>0$ なので $\xi+2\eta<2\varepsilon$ だが、$f=c-\xi+\eta\le c+\frac12(\xi+2\eta)<c+\varepsilon$ で矛盾する。
+
+\komidashi{第 2 段}$F$ の臨界点は $f$ と同じである。$U$ の上で
+\[
+\frac{\bd F}{\bd\xi}=-1-\mu'(\xi+2\eta)<0,\qquad\frac{\bd F}{\bd\eta}=1-2\mu'(\xi+2\eta)\ge1
+\]
+なので、$dF=0$ となるのは $d\xi=d\eta=0$、すなわち原点だけである。$F(0)=c-\mu(0)<c-\varepsilon$ なので、$F^{-1}([c-\varepsilon,c+\varepsilon])$ に臨界点はない。(a) と第 1 段から
+\[
+W^{c+\varepsilon}=\{F\le c+\varepsilon\}\diffeo\{F\le c-\varepsilon\}.
+\]
+
+\komidashi{第 3 段}$\{F\le c-\varepsilon\}=W^{c-\varepsilon}\cup H$、$H:=U\cap\{F\le c-\varepsilon\le f\}$ とおく。以下、$U$ の中で考える（$F\ne f$ となるのは $\xi+2\eta<2\varepsilon$ の所だけである）。$\bd F/\bd\eta\ge1$ なので、$F\le c-\varepsilon$ は、滑らかな関数 $h$ によって $\eta\le h(\xi)$ と書ける。$F\le f$ なので $h(\xi)\ge\xi-\varepsilon$ で、$\eta=0$ では $F\le F(0)<c-\varepsilon$ なので（$\bd F/\bd\xi<0$）、常に $h(\xi)>0$ である。よって
+\[
+H=\{(x,y):\ \max(0,\,|x|^2-\varepsilon)\le|y|^2\le h(|x|^2)\}.
+\]
+$H$ を $|x|^2=\varepsilon$ で 2 つに分ける。外側 $|x|^2\ge\varepsilon$ の部分 $H'$ は、$\bd W^{c-\varepsilon}$ の上に積もった層で、$|x|^2\ge\frac43\varepsilon$ では厚みがない（$\eta=\xi-\varepsilon$ のとき、$\xi+2\eta\ge2\varepsilon$ となるのは $\xi\ge\frac43\varepsilon$ のときで、そこでは $\mu=0$ だから $h(\xi)=\xi-\varepsilon$）。$W^{c-\varepsilon}\cup H'$ は、$U$ の中では $\{|x|^2\ge\varepsilon,\ |y|^2\le h(|x|^2)\}$ である。$h$ は単調に増えるので（$h'=-\frac{\bd F}{\bd\xi}/\frac{\bd F}{\bd\eta}>0$）、$W^{c-\varepsilon}$ も $W^{c-\varepsilon}\cup H'$ も、$|x|^2\ge g(y)$ の形をしていて、$g$ は $y=0$ の近くだけで違う。よって、$x$ の動径方向に動かし、角を丸めれば、$W^{c-\varepsilon}\cup H'\diffeo W^{c-\varepsilon}$ である。内側 $|x|^2\le\varepsilon$ の部分は、$y$ を $\sqrt{h(|x|^2)}$ で割れば $D^k\times D^{n-k}$ で、$W^{c-\varepsilon}\cup H'$ の壁 $\{|x|^2=\varepsilon,\ |y|^2\le h(\varepsilon)\}\cong S^{k-1}\times D^{n-k}$ に付いている。すなわち、$W^{c-\varepsilon}\cup H$ は、$W^{c-\varepsilon}$ に $k$ ハンドルを付けて角を丸めたものである。
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2mm]}]
+\begin{scope}
+\clip (-2.6,-1.75) rectangle (2.6,1.75);
+\fill[gray!20] plot[domain=-1.6:1.6,samples=40] ({sqrt(1+\x*\x)},{\x})--(3,1.75)--(3,-1.75)--cycle;
+\fill[gray!20] plot[domain=-1.6:1.6,samples=40] ({-sqrt(1+\x*\x)},{\x})--(-3,1.75)--(-3,-1.75)--cycle;
+\fill[blue!15] plot[domain=-1.154:1.154,samples=60] ({\x},{sqrt(\x*\x-1+0.779*pow(max(0,1.33333-\x*\x),1.2))})--plot[domain=1.154:-1.154,samples=60] ({\x},{-sqrt(\x*\x-1+0.779*pow(max(0,1.33333-\x*\x),1.2))})--cycle;
+\fill[gray!20] plot[domain=-1.6:1.6,samples=40] ({sqrt(1+\x*\x)},{\x})--(3,1.75)--(3,-1.75)--cycle;
+\fill[gray!20] plot[domain=-1.6:1.6,samples=40] ({-sqrt(1+\x*\x)},{\x})--(-3,1.75)--(-3,-1.75)--cycle;
+\draw[thick] plot[domain=-1.7:1.7,samples=40] ({sqrt(1+\x*\x)},{\x});
+\draw[thick] plot[domain=-1.7:1.7,samples=40] ({-sqrt(1+\x*\x)},{\x});
+\draw[thick,densely dashed] plot[domain=-1.7:1.7,samples=40] ({\x},{sqrt(1+\x*\x)});
+\draw[thick,densely dashed] plot[domain=-1.7:1.7,samples=40] ({\x},{-sqrt(1+\x*\x)});
+\end{scope}
+\draw[->,gray] (-2.7,0)--(2.8,0) node[right]{\small $x$};\draw[->,gray] (0,-1.8)--(0,1.95) node[above]{\small $y$};
+\draw[blue!70!black,very thick] (-1,0)--(1,0);
+\fill (0,0) circle (1.6pt);
+\node at (1.95,-0.35) {\small $f\le c-\varepsilon$};
+\node[blue!60!black] at (0.42,0.15) {\small $H$};
+\node[right] at (2.62,1.45) {\small $f=c-\varepsilon$（実線）};
+\node[right] at (1.3,2.0) {\small $f=c+\varepsilon$（破線）};
+\end{tikzpicture}
+\caption{臨界点の近くの様子（$k=1$、$n=2$）。灰色の $\{f\le c-\varepsilon\}$ に、青い $H$ を足した $\{F\le c-\varepsilon\}$ が、$\{f\le c+\varepsilon\}$ と微分同相になる。青い線分が芯である。}\label{B:fig:morse}
+\end{figure}
+
+臨界値がすべて異なるように $f$ を少し動かせるので（臨界点の近くだけで定数を足す）、$W$ は、$\bd_-W\times[0,1]$ に有限個のハンドルを順に付けて得られる。これを $W$ の\emph{ハンドル分解}という。$\bd_-W=\emptyset$ なら、空集合から始める。
+
+\begin{ex}\label{B:ex:cpn}
+$\CP^m$ の上の関数 $f([z])=\sum_jj|z_j|^2$（$\sum|z_j|^2=1$）は Morse 関数で、臨界点は座標の点 $e_0,\dots,e_m$、$e_j$ の指数は $2j$ である（ゲージ4 例 2.4(2)、問~\ref{pr:B_cpn}）。よって $\CP^m$ は、$0,2,4,\dots,2m$ ハンドルを 1 つずつもつ。とくに $\CP^2=h^0\cup h^2\cup h^4$ である。
+\end{ex}
+
+\subsection{並べ替えと消去}\label{B:ss:cancel}
+\begin{prop}[並べ替え]\label{B:prop:order}
+\tP\ $X\cup h^k\cup h^l$ で $l\le k$ なら、$h^l$ の付け方をアイソトピーで動かして、$h^l$ を $X$ に直接付け、$h^k$ と交わらないようにできる。よって、どのハンドル分解も、指数の小さい順に付けるものに直せる。
+\end{prop}
+\begin{proof}
+$h^l$ の付ける球面 $A$ の次元は $l-1$、$h^k$ のベルト球面 $B$ の次元は $n-k-1$ で、どちらも $n-1$ 次元の $\bd(X\cup h^k)$ の中にある。$(l-1)+(n-k-1)\le n-2<n-1$ なので、$A$ を少し動かして横断的にすれば、$A\cap B=\emptyset$ になる（横断性定理\tC）。$h^k$ の境界の部分 $D^k\times S^{n-k-1}$ から $B=0\times S^{n-k-1}$ を除いた所では、$x\in D^k\setminus0$ を外へ押す流れがある。これで $A$ を $h^k$ の外へ押し出し、$h^l$ の太さも縮めておけばよい。
+\end{proof}
+
+\begin{thm}[消去]\label{B:thm:cancel}
+\tP\ $X\cup h^k\cup h^{k+1}$ で、$h^{k+1}$ の付ける球面 $A$ と $h^k$ のベルト球面 $B$ が、横断的に、ちょうど 1 点で交わるなら、$X\cup h^k\cup h^{k+1}\diffeo X$ である。$h^{k+1}$ の枠は何でもよい。
+\end{thm}
+\begin{proof}
+$A$ は $k$ 次元、$B$ は $n-k-1$ 次元で、$h^k=D^k\times D^{n-k}$ の境界の部分 $D^k\times S^{n-k-1}$ の中では $B=0\times S^{n-k-1}$ である。交点の近くで $A$ は $D^k$ の上のグラフなので、小さい円板 $D^k_\delta$ の上で $D^k_\delta\times q$（$q\in S^{n-k-1}$）になるように動かせる。$D^k_\delta\times S^{n-k-1}$ の外には $A\cap B$ がないので、$D^k$ の動径方向に押し広げて、$A\cap(D^k\times S^{n-k-1})=D^k\times q$ としてよい。すると $A=(D^k\times q)\cup A'$、$A'\subset\bd X$、$\bd A'=S^{k-1}\times q$ である。球面 $S^k$ から、埋め込まれた $k$ 次元の円板の内部を除いた残りは円板なので（円板定理\tC：連結な多様体の中の同じ次元の円板は、向きが合えば、すべてアイソトピック。[Hi] 第 8 章）、$A'$ は $k$ 次元の円板である。$D^k$ は可縮なので、$h^{k+1}$ が付く部分も、$h^k$ の上では $D^k\times E$（$E\subset S^{n-k-1}$ は $q$ の近傍の円板）という積の形にできる。
+
+まず、$h^k\cup h^{k+1}$ は、2 つの $n$ 次元の球を、境界の中の円板 $D^k\times E$ に沿って貼ったものなので、球 $D^n$ である（円板定理により、貼る円板は半球としてよい）。次に、この球が $\bd X$ に付く部分は
+\[
+P=(S^{k-1}\times D^{n-k})\cup(A'\times E),\qquad(A'\times E)\cap(S^{k-1}\times D^{n-k})=S^{k-1}\times E
+\]
+である。$D^{n-k}$ を、境界の円板 $E$ の襟とみて $D^{n-k}\cong[0,1]\times E$ と書くと、$P\cong\bigl((S^{k-1}\times[0,1])\cup A'\bigr)\times E\cong D^k\times E$ となり、$P$ は $n-1$ 次元の円板である。よって $X\cup h^k\cup h^{k+1}$ は、$X$ に球 $D^n$ を、境界の円板に沿って貼ったもので、$X$ と微分同相である。
+\end{proof}
+
+逆に、どこにでも、消える対 $h^k\cup h^{k+1}$ を付け足せる。
+
+\begin{cor}\label{B:cor:conn}
+\tP\ 連結で空でないコンパクトな $W$（$\bd_-W=\emptyset$）は、0 ハンドルを 1 つだけもつハンドル分解をもつ。さらに $W$ が閉多様体なら、$n$ ハンドルも 1 つだけにできる。
+\end{cor}
+\begin{proof}
+0 ハンドルが 2 つ以上あれば、$W$ が連結なので、異なる 0 ハンドルをつなぐ 1 ハンドル $h^1$ がある（指数 2 以上のハンドルの付ける球面は連結なので、成分をつながない）。並べ替えて、1 ハンドルを、すべて 0 ハンドルの境界に直接付ける。$h^1$ の付ける球面の 2 点のうち、1 点だけが片方の 0 ハンドルの境界（ベルト球面 $S^{n-1}$）にあるので、定理~\ref{B:thm:cancel} で消せる。$n$ ハンドルについては、次の小節のように上下を逆さにして、同じことをすればよい（0 ハンドルは増えない）。
+\end{proof}
+
+\subsection{上下を逆さにする}\label{B:ss:dual}
+$f$ の代わりに $1-f$ を使うと、指数 $k$ の臨界点は指数 $n-k$ になる。ハンドルでは、$D^k\times D^{n-k}$ を、$\bd_+W$ の側から付いている $n-k$ ハンドルとみることにあたる。芯と余芯、付ける球面とベルト球面が入れ替わる。これを\emph{双対}のハンドル分解という。
+
+\begin{ex}\label{B:ex:double}
+$X$ を境界つきの $n$ 次元多様体とする。2 つの写しを境界で貼った $DX:=X\cup_{\bd X}(-X)$ を、$X$ の\emph{倍}という。$X$ が $k$ ハンドルを $c_k$ 個もてば、$DX$ は、$X$ に、$k$ ハンドルごとの双対の $n-k$ ハンドルを付けたもので、$n-k$ ハンドルの付ける球面は、$h^k$ のベルト球面そのものである。
+\end{ex}
+
+\subsection{ハンドルとホモロジー}\label{B:ss:hom}
+指数の順に並べたハンドル分解をとり、指数 $k$ 以下のハンドルまで付けたものを $W_k$（$W_{-1}=\bd_-W\times[0,1]$）と書く。$k$ ハンドル $h^k_i$ の芯に向きを決め、余芯には、$\text{（芯）}\times\text{（余芯）}$ が $W$ の向きになるように向きを入れる。$h^{k+1}_j$ の付ける球面 $A_j$（芯の境界として向きづける）と、$h^k_i$ のベルト球面 $B_i$ の、$\bd_+W_k$ の中の代数的交点数を $A_j\cdot B_i$ と書く。符号は、$h^k_i$ の境界の部分 $D^k\times S^{n-k-1}$ への射影 $A_j\to D^k$ が、交点の近くで向きを保つとき $+1$ とする。
+
+\begin{prop}\label{B:prop:hom}
+\tP\ $C_k:=\bigoplus_i\Z\,h^k_i$、$\bd h^{k+1}_j:=\sum_i(A_j\cdot B_i)\,h^k_i$ は複体で、$H_k(C_*)\cong H_k(W,\bd_-W;\Z)$ である。とくに、$\chi(W)-\chi(\bd_-W)=\sum_k(-1)^kc_k$（$c_k$ は $k$ ハンドルの個数）。
+\end{prop}
+\begin{proof}
+$W_k$ は、$W_{k-1}$ に芯 $D^k$ を付けたものに変形レトラクトするので、$H_*(W_k,W_{k-1})$ は次数 $k$ だけにあり、芯の類を基底とする $C_k$ である。CW 複体の胞体複体と同じ議論で、$C_*$ は、三つ組 $(W_{k+1},W_k,W_{k-1})$ の連結準同型を微分とする複体で、$H_k(W,\bd_-W)$ を計算する。微分は、芯の境界 $A_j\subset W_k$ の $H_k(W_k,W_{k-1})$ での類である。$A_j$ のうち $h^k_i$ にのる部分を $D^k\times S^{n-k-1}\to D^k\to D^k/S^{k-1}$ で写すと、その写像度は、$0\in D^k$ の逆像、すなわち $A_j\cap B_i$ の点を符号つきで数えたものになる。
+\end{proof}
+
+基本群も読める。$\bd_-W=\emptyset$ で 0 ハンドルが 1 つなら、$W_1$ は円周の 1 点和とホモトピー同値で、$\pi_1(W_1)$ は 1 ハンドルを生成元とする自由群である。2 ハンドルを付けると、付ける円周の表す語が関係式になり、指数 3 以上のハンドルは $\pi_1$ を変えない（van Kampen の定理）。
+
+双対の分解を使うと、$A_j\cdot B_i$ の役割が入れ替わるだけなので、$\bd$ の行列は（符号を除いて）転置になる。よって $H_k(W,\bd_-W)\cong H^{n-k}(W,\bd_+W)$ である。これは Poincaré--Lefschetz 双対で、向きづけられた多様体では、符号も含めて成り立つ\tC。Poincaré 双対は、基礎1・4 では実係数で扱い、ゲージ4 系 4.12 では、同じ考えを Morse 複体で証明した。
+
+\subsection*{§\ref*{B:sec2} のつまずきやすい点}
+\begin{itemize}[leftmargin=1.4em]
+\item 付ける球面とベルト球面を取り違えやすい。付ける球面は、これから付けるハンドルの芯の縁で、ベルト球面は、すでに付いたハンドルの余芯の縁である。
+\item $k$ ハンドルの「$k$」は、付ける円板 $D^k$ の次元で、付ける球面の次元は $k-1$ である。
+\item 代数的な交点数が $\pm1$ でも、幾何的に 1 点で交わるとは限らない。消去の定理に要るのは後者である（問~\ref{pr:B_alg}(c)）。
+\end{itemize}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $k$ ハンドル $D^k\times D^{n-k}$ は、球面 $S^{k-1}\subset\bd X$ とその枠で決まる。4 次元の 2 ハンドルの枠は整数の自由度をもつ。
+\item Morse 関数の指数 $k$ の臨界点 $=$ $k$ ハンドル。指数の順に並べられ、連結なら 0 ハンドルは 1 つでよい。
+\item 付ける球面とベルト球面が 1 点で交われば、$h^k\cup h^{k+1}$ は消える。交点数が $\pm1$ というだけでは足りない。
+\item $\bd h^{k+1}_j=\sum(A_j\cdot B_i)h^k_i$。1 ハンドルが生成元、2 ハンドルが関係式。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_count}
+(a) $S^n$、$S^p\times S^q$（$p,q\ge1$）のハンドル分解を、個数がなるべく少ないように作れ。$X$ と $Y$ のハンドル分解から、$X\times Y$ のハンドル分解を作る方法も述べよ。(b) $n\ge3$ とし、$X$、$Y$ を、0 ハンドルと $n$ ハンドルを 1 つずつもつ閉多様体とする。$X\csum Y$ のハンドル分解を述べ、$\chi(X\csum Y)$ を $\chi(X)$、$\chi(Y)$ で表せ。(c) 閉 4 次元多様体が、1 ハンドルと 3 ハンドルをもたない分解をもつとする。$\pi_1$、$H_*$、$\chi$ について何がいえるか。
+\end{probl}
+\begin{probl}{標準}{B_cpn}
+例~\ref{B:ex:cpn} の $f$ について、$e_j$ のまわりの座標 $w_i=z_i/z_j$（$i\ne j$）で $f$ を書き、臨界点と指数を求めよ。$j$ を $a_0<a_1<\dots<a_m$ に替えても同じである。$\CP^2$ から $e_2$ の近くの球を除いたものは、$\CP^1$ のどのような近傍か。
+\end{probl}
+\begin{probl}{標準}{B_alg}
+(a) $S^1\times D^2$ を 3 次元の 0 ハンドルと 1 ハンドルとみる。$\bd=S^1\times S^1$ の中の曲線 $\pt\times S^1$ と $S^1\times\pt$ に沿って 2 ハンドルを付けると、それぞれ何になるか。(b) $X=D^n\cup h^k$ とし、$h^{k+1}$ を付ける。$A\cdot B=\pm1$ なら、$H_*(X\cup h^{k+1})=H_*(\pt)$ であることを示せ。(c) (b) で、$A$ と $B$ が 3 点で交わる場合を、$n=4$、$k=1$ で図に描け。この場合に、$X\cup h^2$ が単連結であることを示せ。
+\end{probl}
+\begin{probl}{発展}{B_pres}
+有限個の生成元 $x_1,\dots,x_g$ と関係式 $r_1,\dots,r_m$ で表された群 $G$ が与えられたとする。(a) 1 ハンドル $g$ 個と 2 ハンドル $m$ 個を使って、$\pi_1(X)\cong G$ となる境界つき 4 次元多様体 $X$ を作れ。\hint{$\#_gS^1\times S^2$ の中の閉曲線は、少し動かせば埋め込みになる。}(b) 倍 $DX$ について $\pi_1(DX)\cong G$ を示せ。よって、どの有限表示群も、閉 4 次元多様体の基本群になる。(c) 同じ構成で $\chi(DX)$ を求めよ。
+\end{probl}

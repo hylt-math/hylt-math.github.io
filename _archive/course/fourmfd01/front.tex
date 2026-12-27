@@ -1,0 +1,138 @@
+%==================================================
+% 4次元多様体 第1巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：4 次元多様体}\\[6mm]
+{\Large\sffamily 第 1 巻}\\[8mm]
+{\Huge\sffamily\bfseries ハンドル分解と Kirby 計算}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude　／　企画：森}\\[4mm]
+{\large 2026 年 12 月 28 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、図の計算機による照合、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 4 次元多様体を、ハンドルに分けて、整数の書かれた絡み目の図で表し、計算する方法を扱う。前半では、Morse 関数からハンドル分解を作り、図から交叉形式を読み、滑り、消去、ブローダウンの規則を証明する。後半では、境界の 3 次元多様体を手術で調べ、Lickorish--Wallace の定理と Kirby の定理を扱う。最後に、楕円曲面 $E(n)$ を作り、K3 曲面のハンドル分解と交叉形式を、図の中の球面を数えて求める。全 4 巻のシリーズの第 1 巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{ハンドル分解（§\ref{B:sec2}）}Morse 関数からハンドル分解を作り、ホモロジーと基本群を計算し、消せる対を見分けられる。
+\item \komidashi{Kirby 図式（§\ref{C:sec3}）}枠つき絡み目と点つき円の図を読み、交叉形式を絡み数から求められる。
+\item \komidashi{図の計算（§\ref{D:sec4}）}ハンドルの滑り、消去、ブローダウンを使って、2 つの図が同じ多様体を表すことを示せる。
+\item \komidashi{境界と手術（§\ref{E:sec5}）}鉛管の境界を連分数で計算し、Poincaré 球面を 3 通りに表せる。Dehn ねじりを手術で実現できる。
+\item \komidashi{Kirby の定理（§\ref{F:sec6}）}定理の意味と証明の筋道を説明し、$\mu$ 不変量を計算できる。可縮だが $D^4$ でない多様体を作れる。
+\item \komidashi{K3 曲面（§\ref{G:sec7}）}K3 を 22 個の 2 ハンドルで作り、交叉形式 $2(-E_8)\oplus3H$ を求められる。h コボルディズムで 4 次元だけが特別な理由を説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}基礎1 の §2〜§5（多様体、正則値、向き、境界、コホモロジー）と、特異ホモロジー、基本群、被覆空間の初歩（胞体分割、van Kampen の定理、Mayer--Vietoris 列）を使う。ゲージ4 §2.1 の Morse の補題と、ゲージ2 §1 の交叉形式の例と分類を引用する。ゲージ理論そのものは使わない。§\ref{F:ss:mu} では、Rokhlin の定理（指数定理1 定理 4.14）を引用する。前の巻の番号は「ゲージ2 定理 1.3」のように引く。一覧は巻末にある。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 図の計算だけを早く使いたいとき：§\ref{B:ss:handle}、§\ref{B:ss:cancel}、§\ref{C:sec3}、§\ref{D:sec4}。
+\item K3 曲面まで：上の部分に加えて、§\ref{E:ss:int}、§\ref{E:ss:dehn}、§\ref{G:ss:trefoil}〜§\ref{G:ss:en}。
+\item はじめは飛ばしてよい所：定理~\ref{B:thm:morse}(b) の証明、§\ref{E:ss:rat} の有理数の係数、§\ref{F:ss:proof}、補題~\ref{G:lem:section} の証明。
+\end{itemize}
+★の付いた問題（必須問題）は、解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_count}（§\ref{B:sec2}）、問~\ref{pr:C_matrix}・\ref{pr:C_pi1}（§\ref{C:sec3}）、問~\ref{pr:D_chain}・\ref{pr:D_slide}（§\ref{D:sec4}）、問~\ref{pr:E_lens}（§\ref{E:sec5}）、問~\ref{pr:F_empty}（§\ref{F:sec6}）、問~\ref{pr:G_nuc}（§\ref{G:sec7}）である。
+
+\komidashi{3 つの札}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は、標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は、本文中に証明がある。引用した事実を認めたうえでの証明には、そのことを書いた。
+\item \tQ は、出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で、§\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+臨界点とハンドル、並べ替え、消去、ハンドルのホモロジー & 証明（アイソトピー拡張、管状近傍の一意性、円板定理、横断性、角の丸め方、境界つきの Morse 関数の存在は引用） & §\ref{B:sec2} \\
+絡み行列と交叉形式、点つき円 & 証明 & §\ref{C:sec3} \\
+3・4 ハンドルの貼り方が 1 通りであること（Laudenbach--Poénaru） & 引用 & §\ref{C:ss:closed} \\
+滑りの公式、消去、枠 $0$ のメリディアン、ブローダウン & 証明 & §\ref{D:sec4} \\
+手術と $H_1$、有理数の係数、$E_8$ と三葉結び目、Dehn ねじり & 証明 & §\ref{E:sec5} \\
+Lickorish--Wallace の定理 & 証明（写像類群の生成元は引用） & §\ref{E:ss:dehn} \\
+Kirby の定理：移りあう $\Rightarrow$ 微分同相 & 証明 & §\ref{F:ss:thm} \\
+Kirby の定理：逆の向き & 筋道と引用 & §\ref{F:ss:proof} \\
+Fenn--Rourke の形との同値 & 証明 & §\ref{F:ss:fr} \\
+$\mu$ 不変量 & 証明（Rokhlin の定理、Kaplan の定理、Wu の公式は引用） & §\ref{F:ss:mu} \\
+Mazur の定理 & 証明（円周のアイソトピーは引用） & §\ref{F:ss:cork} \\
+$E(n)$ のハンドル分解、K3 の交叉形式 & 証明（写像類群の鎖の関係式、種数 1 のファイバー結び目の分類は引用） & §\ref{G:ss:trefoil}〜§\ref{G:ss:en} \\
+$E(2)$ が K3 曲面であること、$E(1)=\CP^2\csum9\bCP$ & 引用 & §\ref{G:ss:en} \\
+h コボルディズムのハンドルの整理、Freedman の定理 & 引用 & §\ref{G:ss:whitney} \\
+Wall の安定化 & 証明（奇の場合の 1 段は引用） & §\ref{G:ss:whitney} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{\hyokimidashifont 表~\thetable\hskip1em\normalfont この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7 節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：4 次元多様体を図で描く \\
+§\ref{B:sec2} & ハンドル分解：Morse 関数、並べ替え、消去、ホモロジー \\
+§\ref{C:sec3} & 枠つき絡み目と Kirby 図式：枠の数、交叉形式、点つき円、閉多様体 \\
+§\ref{D:sec4} & 滑りと消去：滑りの公式、枠 $0$ のメリディアン、ブローダウン \\
+§\ref{E:sec5} & 境界と手術：$H_1$、レンズ空間、$E_8$、Dehn ねじり、Lickorish--Wallace \\
+§\ref{F:sec6} & Kirby の定理：移動、証明の筋道、Fenn--Rourke、$\mu$ 不変量、可縮な多様体 \\
+§\ref{G:sec7} & 大きい例とまとめ：$E(n)$、K3 曲面、Whitney の技巧、Wall の安定化 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+多様体は、断らない限り、滑らかで、コンパクトで、向きづけられているとする。境界の向きは、外向きの法ベクトルをはじめにおく約束（基礎1 §4.7）による。約束を表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+$\diffeo$ & 向きを保つ微分同相 & 同相とは区別する \\
+ハンドル & $h^k=D^k\times D^{n-k}$、$S^{k-1}\times D^{n-k}$ に沿って付ける & 角は丸める \\
+絡み数 & 交差の符号の和の半分。Hopf 絡み目（複素向き）で $+1$ & $D^4$ の中の交点数に等しい \\
+枠の数 & $n=\lk(K,K')$ & 黒板の枠はひねり数 \\
+$X_L$ & $D^4$ に、枠つき絡み目 $L$ に沿って 2 ハンドルを付けたもの & 4 ハンドルは図に描かない \\
+手術の係数 & $p/q$：$p\mu+q\lambda$ が円板を張る（$\mu\cdot\lambda=1$） & 枠 $n$ は係数 $n$ \\
+レンズ空間 & $L(p,q)$ は、自明な結び目の $-p/q$ 手術 & [GS] に合わせた \\
+全ひねり & 右手系を正とする。$t$ 回で、同じ向きの 2 本の絡み数が $t$ 増える & \\
+Dehn ねじり $\tau_c$ & 右手系。$c$ に向かって右に曲がる & 曲面の枠より $1$ 小さい枠の手術にあたる \\
+$-\CP^2=\bCP$ & 向きを逆にした $\CP^2$ & $\epsilon\CP^2$（$\epsilon=\pm1$）とも書く \\
+$X\csum Y$、$X\bsum Y$ & 連結和、境界連結和 & \\
+$E_8$、$H$ & ゲージ2 例 1.2 の形式。$E_8$ は正定値 & $M_{E_8}$ の交叉形式は $-E_8$ \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+\clearpage
