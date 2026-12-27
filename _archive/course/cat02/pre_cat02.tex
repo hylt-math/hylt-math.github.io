@@ -1,0 +1,88 @@
+\input{pre_course.tex}
+\usepackage{float}
+\setlength{\headheight}{14pt}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\makeatletter\renewcommand{\@pnumwidth}{1.9em}\renewcommand{\@tocrmarg}{2.8em}\makeatother
+\tcbuselibrary{breakable}\tcbset{breakable}
+\AtBeginDocument{\renewcommand{\tablename}{表}}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\newfontfamily\Lat{DejaVu Serif}
+\newcommand{\Cech}{{\Lat \v{C}ech}}
+\renewcommand{\contentsname}{目次}\renewcommand{\figurename}{図}
+% 問題の総数を巻末で aux に書き出し、表紙裏の「全 N 問」に使う
+\newcommand{\kisoprobtotal}{??}
+\makeatletter
+\AtEndDocument{\immediate\write\@auxout{\string\gdef\string\kisoprobtotal{\the\value{probno}}}}
+\makeatother
+\fancyhead[L]{\small 第2巻　モナド・アーベル圏・Kan 拡張}
+% 問題と解答（ラベルつき。問番号は通し番号で、解答は \ref で番号を引く）
+\newenvironment{probl}[2]{\refstepcounter{probno}\label{pr:#2}\par\medskip\noindent\textbf{問~\theprobno}\;\textcolor{red!60!black}{\small[#1]}\;}{\par}
+\newenvironment{soll}[1]{\par\medskip\noindent\textbf{解答~\ref{pr:#1}}\;}{\par}
+\newcommand{\hint}[1]{\;\textcolor{gray!70!black}{\small（ヒント：#1）}}
+\XeTeXinterchartoks\cjkclose 4095={\cjkglue}
+\renewcommand{\tC}{\mbox{\textcolor{blue!55!black}{\textbf{【文献】}}}}
+\renewcommand{\tP}{\mbox{\textcolor{green!45!black}{\textbf{【証明あり】}}}}
+\renewcommand{\tQ}{\mbox{\textcolor{orange!85!black}{\textbf{【要確認】}}}}
+\relpenalty=1500 \binoppenalty=6000
+% ---- 圏論1・2 のマクロ
+\newcommand{\cA}{\mathcal A}\newcommand{\cB}{\mathcal B}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}\newcommand{\cJ}{\mathcal J}\newcommand{\cU}{\mathcal U}\newcommand{\cO}{\mathcal O}
+\newcommand{\sF}{\mathcal F}\newcommand{\sG}{\mathcal G}\newcommand{\sH}{\mathcal H}\newcommand{\sK}{\mathcal K}% 層
+\newcommand{\Univ}{\mathfrak U}% 宇宙
+\newcommand{\kk}{\Bbbk}
+\newcommand{\ct}[1]{\mathsf{#1}}% 圏の名前
+\newcommand{\Set}{\ct{Set}}\newcommand{\Ab}{\ct{Ab}}\newcommand{\Grp}{\ct{Grp}}\newcommand{\Top}{\ct{Top}}\newcommand{\Ring}{\ct{Ring}}\newcommand{\CRing}{\ct{CRing}}
+\newcommand{\Mod}[1]{\ct{Mod}_{#1}}\newcommand{\Vect}{\ct{Vect}}\newcommand{\Mfd}{\ct{Mfd}}\newcommand{\CHaus}{\ct{CHaus}}\newcommand{\Mon}{\ct{CMon}}
+\newcommand{\Bun}{\ct{Bun}}
+\newcommand{\Op}{\ct{Op}}% 開集合の圏
+\newcommand{\PSh}{\ct{PSh}}\newcommand{\Sh}{\ct{Sh}}
+\newcommand{\hTop}{\ct{hCW}}
+\newcommand{\Bg}[1]{\ct{B}#1}% 対象が1つの圏
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Fun}[2]{[#1,#2]}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\yo}{\mathsf y}% 米田の埋め込み
+\newcommand{\el}[1]{\textstyle\int\!#1}% 元の圏
+\DeclareMathOperator{\colim}{colim}
+\newcommand{\Lim}{\varprojlim}\newcommand{\Colim}{\varinjlim}
+\DeclareMathOperator{\eq}{eq}\DeclareMathOperator{\coeq}{coeq}
+\DeclareMathOperator{\Ker}{Ker}\DeclareMathOperator{\Coker}{Coker}\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\Ob}{Ob}\DeclareMathOperator{\Mor}{Mor}\DeclareMathOperator{\dom}{dom}\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Cone}{Cone}\DeclareMathOperator{\Map}{Map}\DeclareMathOperator{\ev}{ev}\DeclareMathOperator{\pr}{pr}\DeclareMathOperator{\sgn}{sgn}
+\renewcommand{\End}{\operatorname{End}}\renewcommand{\Hom}{\operatorname{Hom}}\renewcommand{\ch}{\operatorname{ch}}\renewcommand{\supp}{\operatorname{supp}}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\U}{\mathrm U}\newcommand{\BU}{\mathrm{BU}}\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\To}{\Rightarrow}
+\newcommand{\adj}{\dashv}
+\newcommand{\ot}{\otimes}
+\newcommand{\sh}{^{+}}% 層化
+\newcommand{\cma}[2]{(#1\!\downarrow\!#2)}% コンマ圏
+\newcommand{\simto}{\xrightarrow{\ \sim\ }}
+\newcommand{\Del}{\Delta}
+\newcommand{\Ord}{\ct{Ord}}
+\newcommand{\fp}{f^{\mathrm p}}% 前層の逆像
+\newcommand{\fin}{f^{-1}}
+\newcommand{\Cb}{C_{\mathrm b}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\dd}{\mathrm d}\newcommand{\cL}{\mathcal L}
+\newcommand{\bs}{\boldsymbol}
+% ---- 圏論2 で足したマクロ
+\newcommand{\sE}{\mathcal E}\newcommand{\sI}{\mathcal I}\newcommand{\cS}{\mathcal S}\newcommand{\cK}{\mathcal K}\newcommand{\cW}{\mathcal W}\newcommand{\cG}{\mathcal G}
+\DeclareMathOperator{\Lan}{Lan}\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\Coim}{Coim}\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\Cyl}{Cyl}
+\newcommand{\Alg}[2]{#1^{#2}}% モナド #2 の代数の圏
+\newcommand{\Ch}{\ct{Ch}}% 複体の圏
+\newcommand{\Ho}{\ct K}% ホモトピー圏
+\newcommand{\De}{\ct D}% 導来圏
+\newcommand{\Inj}{\ct{Inj}}
+\newcommand{\Qu}{\mathsf Q}% 局所化の関手
+\newcommand{\bR}{\mathrm R}\newcommand{\bL}{\mathrm L}
+\newcommand{\cHo}{\mathcal H}% コホモロジー層
+\newcommand{\bu}{^{\bullet}}
+\newcommand{\cone}{\mathrm{C}}% 写像錐
+\newcommand{\Desc}{\ct{Desc}}

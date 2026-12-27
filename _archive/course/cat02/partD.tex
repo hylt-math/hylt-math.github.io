@@ -1,0 +1,271 @@
+%==================================================
+% 圏論 第2巻　§4
+%==================================================
+\Needspace*{16\baselineskip}
+\section{Kan 拡張}\label{D:sec4}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 関手 $F:\cC\to\cE$ を、別の関手 $K:\cC\to\cD$ に沿って $\cD$ の上へ延ばす。いちばん小さい延ばし方が左 Kan 拡張、いちばん大きい延ばし方が右 Kan 拡張である。
+\item $\cE$ に余極限が十分あれば、左 Kan 拡張は、「$d$ に $K$ の側から近づくもの」の上の余極限として、点ごとに計算できる。
+\item $K$ が右随伴 $G$ をもつなら、$K$ に沿った左 Kan 拡張は、$G$ を合成するだけでよい。逆に、恒等関手の左 Kan 拡張が $K$ の右随伴になるのは、$K$ がその Kan 拡張を保つときである。
+\item 極限、余極限、随伴、米田の補題、前層への延長は、どれも Kan 拡張の特別な場合である。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{関手を延ばす}\label{D:ss:def}
+有理数の上で決めた関数を実数の上へ、開集合の上で決めた測度をすべての部分集合の上へ、小さい圏の上の関手を前層の圏の上へ延ばす。このような「延ばす」操作を、まとめて扱う。関手 $K:\cC\to\cD$ と $F:\cC\to\cE$ が与えられたとする。$HK=F$ となる $H:\cD\to\cE$ は、あるとは限らず、あっても 1 つとは限らない。そこで、等式の代わりに自然変換で比べ、その中で普遍的なものを選ぶ。
+
+\begin{defn}\label{D:def:kan}
+$F$ の $K$ に沿った\textbf{左 Kan 拡張}とは、関手 $\Lan_KF:\cD\to\cE$ と自然変換 $\eta:F\To(\Lan_KF)K$ の組で、次の普遍性をもつものである：どの $H:\cD\to\cE$ と $\gamma:F\To HK$ にも、$(\sigma K)\,\eta=\gamma$ となる $\sigma:\Lan_KF\To H$ がただ 1 つある。すなわち
+\begin{equation}\label{D:eq:lan}
+\Nat(\Lan_KF,H)\cong\Nat(F,HK),\qquad\sigma\mapsto(\sigma K)\,\eta
+\end{equation}
+が全単射である。$F$ の $K$ に沿った\textbf{右 Kan 拡張}とは、関手 $\Ran_KF:\cD\to\cE$ と $\varepsilon:(\Ran_KF)K\To F$ の組で、
+\begin{equation}\label{D:eq:ran}
+\Nat(H,\Ran_KF)\cong\Nat(HK,F),\qquad\sigma\mapsto\varepsilon\,(\sigma K)
+\end{equation}
+がどの $H$ についても全単射であるものである。
+\end{defn}
+\begin{center}
+\begin{tikzcd}[column sep=large]
+\cC\arrow[rr,"F",""{name=U,below,pos=.5}]\arrow[dr,"K"'] & & \cE\\
+& \cD\arrow[ur,"\Lan_KF"']\arrow[from=U,Rightarrow,shorten <=2pt,shorten >=6pt,"\eta"] &
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=large]
+\cC\arrow[rr,"F",""{name=U,below,pos=.5}]\arrow[dr,"K"'] & & \cE\\
+& \cD\arrow[ur,"\Ran_KF"']\arrow[to=U,Rightarrow,shorten <=6pt,shorten >=2pt,"\varepsilon"'] &
+\end{tikzcd}
+\end{center}
+どちらも、あれば、$\eta$、$\varepsilon$ と両立するただ 1 つの自然同型を除いて一意である（第1巻 命題 3.5(c) と同じ議論）。左と右は双対で、$\Ran_KF$ は、反対圏の間の関手 $K\op,F\op$ についての左 Kan 拡張である。$\cC$ と $\cD$ が小さく、すべての $F$ について Kan 拡張があるとき、\eqref{D:eq:lan} と \eqref{D:eq:ran} は、$K$ を合成する関手 $K^*:\Fun\cD\cE\to\Fun\cC\cE$、$H\mapsto HK$ についての随伴
+\begin{equation}\label{D:eq:triple}
+\Lan_K\ \adj\ K^*\ \adj\ \Ran_K
+\end{equation}
+を表す。
+
+順序集合では、すべてが目に見える。$\cC,\cD,\cE$ が順序集合なら、関手は順序を保つ写像で、自然変換 $F\To H$ があることは、すべての点で $F\le H$ であることである。$\Lan_KF$ は、$F\le HK$ となる $H$ のうち最小のもの、$\Ran_KF$ は、$HK\le F$ となる $H$ のうち最大のもので、上限と下限があれば
+\begin{equation}\label{D:eq:pos}
+(\Lan_KF)(d)=\sup_{K(c)\le d}F(c),\qquad(\Ran_KF)(d)=\inf_{d\le K(c)}F(c)
+\end{equation}
+となる（問~\ref{pr:D_poset}(a)）。
+
+\begin{ex}\label{D:ex:pos}
+(1) $K$ を包含 $\Z\subset\R$ とし、$F:\Z\to\R$、$F(n)=n$ とする。$\Lan_KF(x)=\lfloor x\rfloor$、$\Ran_KF(x)=\lceil x\rceil$ である。$H|_\Z=F$ となる、順序を保つ関数 $H$ は、どれも $\lfloor x\rfloor\le H(x)\le\lceil x\rceil$ をみたす（図~\ref{D:fig:floor}）。
+
+(2) $X=\R^n$ とし、開集合の体積を $m:\Op(X)\to[0,\infty]$ とする。包含 $\Op(X)\to2^X$ に沿った右 Kan 拡張は、$A\mapsto\inf\{m(U):U\supset A\}$、すなわち Lebesgue 外測度である。コンパクト集合の体積の、$2^X$ への左 Kan 拡張は、$A\mapsto\sup\{m(C):C\subset A,\ C\text{ はコンパクト}\}$、すなわち内測度である。外測度が有限な集合については、2 つが一致することと、Lebesgue 可測であることが同値である\tC。
+\end{ex}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95,>={Stealth[length=2mm]}]
+\draw[->] (-0.4,0)--(4.6,0) node[right]{\small $x$};
+\draw[->] (0,-0.4)--(0,4.5);
+\foreach \n in {0,1,2,3}{\draw[very thick,blue!60!black] (\n,\n)--(\n+1,\n);\draw[very thick,red!70!black,densely dashed] (\n,\n+1)--(\n+1,\n+1);
+\draw[thick,blue!60!black,fill=white] (\n+1,\n) circle (1.6pt);\draw[thick,red!70!black,fill=white] (\n,\n+1) circle (1.6pt);}
+\draw[thick,gray] (0,0) .. controls (0.5,0.1) and (0.6,0.9) .. (1,1) .. controls (1.4,1.1) and (1.7,1.3) .. (2,2) .. controls (2.2,2.7) and (2.6,2.9) .. (3,3) .. controls (3.4,3.1) and (3.6,3.5) .. (4,4);
+\foreach \n in {0,1,2,3,4}{\fill (\n,\n) circle (2pt);\draw (\n,-0.06)--(\n,0.06);}
+\node[right,blue!60!black] at (4.3,3) {\small $\Lan_KF=\lfloor x\rfloor$（下側の段）};
+\node[right,red!70!black] at (4.3,4) {\small $\Ran_KF=\lceil x\rceil$（上側の段）};
+\node[right,gray!60!black] at (4.3,2.2) {\small ほかの延長 $H$（間の曲線）};
+\end{tikzpicture}
+\caption{$\Z$ の上の関数 $F(n)=n$（黒い点）を $\R$ の上へ延ばす。左 Kan 拡張は最小の、右 Kan 拡張は最大の延長である。}\label{D:fig:floor}
+\end{figure}
+
+\subsection{点ごとの公式}\label{D:ss:point}
+$d\in\cD$ に対し、$c\in\cC$ と $u:K(c)\to d$ の組 $(c,u)$ を対象、$u'K(f)=u$ となる $f:c\to c'$ を $(c,u)$ から $(c',u')$ への射とする圏を、$\cma Kd$ と書く。\eqref{D:eq:pos} の「$K(c)\le d$ となる $c$」の全体にあたる。双対に、$(c,u:d\to K(c))$ の圏を $\cma dK$ と書く。
+
+\begin{thm}[点ごとの公式]\label{D:thm:point}
+\tP\ どの $d\in\cD$ についても、余極限
+\begin{equation}\label{D:eq:point}
+L(d):=\colim_{(c,u)\in\cma Kd}F(c)
+\end{equation}
+が $\cE$ にあるとする。余錐を $\iota^d_{(c,u)}:F(c)\to L(d)$ と書く。$L$ は、$L(v)\,\iota^d_{(c,u)}=\iota^{d'}_{(c,vu)}$（$v:d\to d'$）によって関手になり、$\eta_c:=\iota^{K(c)}_{(c,1)}$ とおくと、$(L,\eta)$ は左 Kan 拡張 $\Lan_KF$ である。双対に、極限があれば
+\begin{equation}\label{D:eq:pointr}
+(\Ran_KF)(d)=\lim_{(c,u)\in\cma dK}F(c)
+\end{equation}
+である。
+\end{thm}
+\begin{proof}
+$v:d\to d'$ について、$(\iota^{d'}_{(c,vu)})_{(c,u)}$ は、$\cma Kd$ の上の図式の余錐なので、$L(v)$ がただ 1 つ決まり、一意性から $L$ は関手になる。$f:c\to c'$ は、$\cma K{K(c')}$ の射 $(c,K(f))\to(c',1)$ なので
+\[
+\eta_{c'}F(f)=\iota^{K(c')}_{(c',1)}F(f)=\iota^{K(c')}_{(c,K(f))}=L(K(f))\,\iota^{K(c)}_{(c,1)}=L(K(f))\,\eta_c
+\]
+となり、$\eta$ は自然である。また、$\iota^d_{(c,u)}=L(u)\,\eta_c$ である。
+
+$\gamma:F\To HK$ をとる。$\sigma:L\To H$ が $(\sigma K)\eta=\gamma$ をみたすなら
+\begin{equation}\label{D:eq:sigma}
+\sigma_d\,\iota^d_{(c,u)}=\sigma_dL(u)\,\eta_c=H(u)\,\sigma_{K(c)}\eta_c=H(u)\,\gamma_c
+\end{equation}
+なので、$\sigma$ はただ 1 つに決まる。逆に、$(H(u)\gamma_c)_{(c,u)}$ は余錐である。実際、$f:(c,u)\to(c',u')$ について、$H(u')\gamma_{c'}F(f)=H(u')HK(f)\gamma_c=H(u)\gamma_c$ となる。よって \eqref{D:eq:sigma} で $\sigma_d$ を定義できる。$v:d\to d'$ について $\sigma_{d'}L(v)\iota^d_{(c,u)}=\sigma_{d'}\iota^{d'}_{(c,vu)}=H(vu)\gamma_c=H(v)\sigma_d\iota^d_{(c,u)}$ だから、$\sigma$ は自然で、$(c,u)=(c,1)$ とすれば $(\sigma K)\eta=\gamma$ である。
+\end{proof}
+\eqref{D:eq:point} で計算できる Kan 拡張を、\textbf{点ごと}の Kan 拡張という。
+
+\begin{cor}\label{D:cor:exist}
+\tP\ (a) $\cC$ が小さく、$\cE$ が余完備なら、すべての $\Lan_KF$ があり、点ごとである。$\cE$ が完備なら、すべての $\Ran_KF$ があり、点ごとである。
+
+(b) $K$ が充満忠実で、$\Lan_KF$ が点ごとなら、$\eta:F\To(\Lan_KF)K$ は同型である。すなわち、$\Lan_KF$ は、本当に $F$ の延長になっている。右についても同じ。
+\end{cor}
+\begin{proof}
+(a) $\cD$ は局所的に小さいので、$\cma Kd$ は小さい。(b) $K$ が充満忠実なら、どの $u:K(c')\to K(c)$ も、ただ 1 つの $f$ で $K(f)$ と書けるので、$(c,1)$ は $\cma K{K(c)}$ の終対象である。よって余極限は、そこでの値 $F(c)$ で（第1巻 例 4.2(5)）、$\eta_c=\iota_{(c,1)}$ は同型である。
+\end{proof}
+
+\textbf{余極限をほどく。}$\cE$ が余完備のとき、集合 $S$ と $E\in\cE$ に対し、$E$ の $S$ 個のコピーの余積を $S\cdot E$ と書く。$\cma Kd$ の上の余極限を余積と余等化子で書くと（第1巻 定理 4.3）
+\begin{equation}\label{D:eq:coend}
+(\Lan_KF)(d)=\coeq\Bigl(\coprod_{f:c\to c'}\cD(Kc',d)\cdot F(c)\rightrightarrows\coprod_c\cD(Kc,d)\cdot F(c)\Bigr)
+\end{equation}
+となる。2 本の射は、$u'\in\cD(Kc',d)$ の番号のついた $F(c)$ を、番号 $u'K(f)$ の $F(c)$ へ恒等射で移すものと、番号 $u'$ の $F(c')$ へ $F(f)$ で移すものである。$\cE=\Set$ なら、$(\Lan_KF)(d)$ の元は、$u:Kc\to d$ と $x\in F(c)$ の組の類 $[u,x]$ で
+\begin{equation}\label{D:eq:tens}
+[u'K(f),x]=[u',F(f)(x)]
+\end{equation}
+という関係で同一視したものである。これは、右加群と左加群のテンソル積の関係 $mr\ot n=m\ot rn$ と同じ形をしている。左 Kan 拡張は、「$\cD(K-,d)$ と $F$ の、$\cC$ の上のテンソル積」とみることができる。右 Kan 拡張は「$\Hom$」にあたり、$\cE=\Set$ なら、\eqref{D:eq:pointr} の右辺は両立する元の族の集合なので
+\begin{equation}\label{D:eq:hom}
+(\Ran_KF)(d)=\Nat(\cD(d,K-),F)
+\end{equation}
+である。（\eqref{D:eq:coend} の形の余等化子を\textbf{コエンド}といい、$\int^c\cD(Kc,d)\cdot F(c)$ と書く。この巻では記号は使わない。）
+
+\begin{prop}\label{D:prop:ptw}
+\tP\ $(L,\eta)$ を、関手 $L:\cD\to\cE$ と自然変換 $\eta:F\To LK$ の組とする。これが点ごとの左 Kan 拡張であることと、すべての $d\in\cD$、$E\in\cE$ について
+\begin{equation}\label{D:eq:ptw}
+\cE(L(d),E)\to\Nat\bigl(\cD(K-,d),\cE(F-,E)\bigr),\qquad h\mapsto\bigl(u\mapsto h\,L(u)\,\eta_c\bigr)
+\end{equation}
+が全単射であることは、同値である（右辺は、$\cC\op\to\Set$ の関手の間の自然変換の全体）。
+\end{prop}
+\begin{proof}
+右辺の元は、$c$ と $u:Kc\to d$ ごとの射 $h_{(c,u)}:F(c)\to E$ の族で、$h_{(c',u')}F(f)=h_{(c,u'K(f))}$ をみたすもの、すなわち、$\cma Kd$ の上の図式 $(c,u)\mapsto F(c)$ から $E$ への余錐である。よって \eqref{D:eq:ptw} がすべての $E$ について全単射であることは、$(L(u)\eta_c)_{(c,u)}$ が余極限の余錐であることを意味する。このとき、$L(v)\,L(u)\eta_c=L(vu)\eta_c$ なので、$L$ と $\eta$ は、定理~\ref{D:thm:point} の作り方で得られるものに一致する。逆に、定理~\ref{D:thm:point} の余錐は $\iota^d_{(c,u)}=L(u)\eta_c$ であった。
+\end{proof}
+\eqref{D:eq:lan} は関手 $\cD\to\cE$ の間の射についての条件、\eqref{D:eq:ptw} は $\cE$ の射についての条件で、後者のほうが強い。
+
+\begin{ex}[点ごとでない Kan 拡張]\label{D:ex:nonpt}
+$\cC=\ct1$、$\cD=\Bg{(\Z/2)}$、$K$ をただ 1 つの関手とし、$\cE$ を、2 つの対象 $e,y$ と、2 本の射 $r,s:e\rightrightarrows y$（と恒等射）だけからなる圏、$F(*)=e$ とする。関手 $H:\cD\to\cE$ は、$\cE$ の対象と、その上の $\Z/2$ の作用である。$\cE$ の自己射は恒等射だけなので、作用は自明で、$\Nat(\Delta e,H)=\cE(e,H(*))=\Nat(F,HK)$ となる。よって、定数関手 $\Delta e$ と $\eta=1$ は左 Kan 拡張である。しかし、点ごとではない。$E=y$ のとき、\eqref{D:eq:ptw} の左辺は 2 個、右辺 $\Map(\Z/2,\cE(e,y))$ は 4 個の元をもつ。\eqref{D:eq:point} の余極限は $e\sqcup e$ で、これは $\cE$ にない。
+\end{ex}
+このような例は、$\cE$ に余極限が足りないときにだけ起こる。\textbf{以下で使う Kan 拡張は、断らない限り、点ごとである。}
+
+\subsection{随伴との関係}\label{D:ss:adj}
+関手 $S:\cE\to\cE'$ が $(\Lan_KF,\eta)$ を\textbf{保つ}とは、$(S\,\Lan_KF,S\eta)$ が $SF$ の $K$ に沿った左 Kan 拡張であることをいう。$\cE$ からのどんな関手も保つとき、その Kan 拡張は\textbf{絶対的}であるという。
+
+\begin{prop}\label{D:prop:pres}
+\tP\ 左随伴は、左 Kan 拡張を保つ。右随伴は、右 Kan 拡張を保つ。点ごとのものは、点ごとのまま保たれる。
+\end{prop}
+\begin{proof}
+$S\adj R$ とする。$\Nat(S\,\Lan_KF,H)\cong\Nat(\Lan_KF,RH)\cong\Nat(F,RHK)\cong\Nat(SF,HK)$ で、どれも $H$ について自然である。$H=S\,\Lan_KF$、恒等変換の行き先は、単位 $\zeta:1\To RS$ を使うと、順に $\zeta\,\Lan_KF$、$(\zeta(\Lan_KF)K)\,\eta=RS(\eta)\,\zeta F$（$\zeta$ の自然性）、その転置 $S\eta$ である。よって、$H$ についての自然性から、この全単射は $\sigma\mapsto(\sigma K)(S\eta)$ であり、$(S\,\Lan_KF,S\eta)$ は左 Kan 拡張である。左随伴は余極限を保つので（第1巻 定理 5.6）、\eqref{D:eq:point} の形も保たれる。右については双対である。
+\end{proof}
+
+次の定理が、この巻の中心である。
+
+\begin{thm}\label{D:thm:adj}
+\tP\ $K:\cC\to\cD$ を関手とする。
+
+(a) $K$ が右随伴 $G$ をもつとし、$\eta:1\To GK$ を単位とする。このとき、どの関手 $F:\cC\to\cE$ についても、$(FG,\ F\eta)$ は $F$ の $K$ に沿った左 Kan 拡張で、点ごとで、絶対的である。とくに $(G,\eta)=\Lan_K1_\cC$ である。
+
+(b) 逆に、恒等関手の左 Kan 拡張 $(G,\eta)=\Lan_K1_\cC$ があり、$K$ がそれを保つなら、$K\adj G$ で、$\eta$ はその単位である。
+
+したがって、$K$ が右随伴をもつこと、$\Lan_K1_\cC$ があって $K$ がそれを保つこと、$\Lan_K1_\cC$ があって絶対的であることの 3 つは、同値である。
+\end{thm}
+\begin{proof}
+(a) $\varepsilon:KG\To1$ を余単位とする。$\sigma:FG\To H$ に $\gamma:=(\sigma K)(F\eta)$ を、$\gamma:F\To HK$ に $\sigma:=(H\varepsilon)(\gamma G)$ を対応させる。これらが互いに逆であることは、自然性と三角等式から出る。
+\begin{align*}
+(H\varepsilon K)(\gamma GK)(F\eta)&=(H\varepsilon K)(HK\eta)\,\gamma=H(\varepsilon K\cdot K\eta)\,\gamma=\gamma,\\
+(H\varepsilon)(\sigma KG)(F\eta G)&=\sigma\,(FG\varepsilon)(F\eta G)=\sigma\,F(G\varepsilon\cdot\eta G)=\sigma.
+\end{align*}
+よって $(FG,F\eta)$ は左 Kan 拡張である。$S:\cE\to\cE'$ を合成したものは $(SF)G$ で、同じ形をしているから、これは絶対的である。点ごとであることは、$(G(d),\varepsilon_d)$ が $\cma Kd$ の終対象であること（$u:K(c)\to d$ は、ただ 1 つの $g:c\to G(d)$ で $u=\varepsilon_dK(g)$ と書ける。第1巻 定理 5.2 の双対）から分かる。実際、\eqref{D:eq:point} の余極限は、終対象での値 $FG(d)$ で、余錐は $F(g)=FG(u)\,F(\eta_c)$ である（$g=G(u)\eta_c$）。
+
+(b) $K$ が保つので、$(KG,K\eta)$ は $\Lan_KK$ である。$1_K:K\To1_\cD K$ に普遍性を使うと
+\begin{equation}\label{D:eq:tri1}
+(\varepsilon K)(K\eta)=1_K
+\end{equation}
+となる $\varepsilon:KG\To1_\cD$ がただ 1 つある。これは三角等式の一方である。もう一方を示す。$\tau:=(G\varepsilon)(\eta G):G\To G$ とおくと
+\[
+(\tau K)\,\eta=(G\varepsilon K)(\eta GK)\,\eta=(G\varepsilon K)(GK\eta)\,\eta=G(\varepsilon K\cdot K\eta)\,\eta=\eta
+\]
+となる（2 つ目の等号は、$\eta$ の、射 $\eta_c$ についての自然性）。$1_G$ も $(1_GK)\eta=\eta$ をみたすから、$(G,\eta)$ の普遍性の一意性により $\tau=1_G$ である。よって $K\adj G$ である。
+\end{proof}
+(a) は、「延ばす」という難しそうな操作が、右随伴があれば「先に $G$ で $\cC$ に戻してから $F$ を施す」だけで済むことを言っている。§\ref{G:sec7} では、導来関手がこの形で得られる。双対に、$K$ が左随伴 $L$ をもつなら $\Ran_KF=FL$ で、$K$ が左随伴をもつことは、$\Ran_K1_\cC$ があって $K$ がそれを保つことと同値である。
+
+\begin{ex}[保つ、という条件は省けない]\label{D:ex:notpres}
+$\cC=\ct1$ とし、$K:\ct1\to\cD$ を、対象 $d_0\in\cD$ を指す関手とする。$\Lan_K1_{\ct1}$ は、ただ 1 つの関手 $\cD\to\ct1$ で、いつもある。しかし、これが $K$ の右随伴であるとは、$\cD(d_0,d)$ がすべての $d$ で 1 点であること、すなわち $d_0$ が始対象であることを意味する。$d_0$ が始対象でなければ、$K$ は右随伴をもたない。定理~\ref{D:thm:adj}(b) の条件では、$K$ を合成した定数関手 $\Delta d_0:\cD\to\cD$ が $\Lan_KK$ でないことに対応する。たとえば $\cD=\Set$ では、$\Lan_KK(d)=\cD(d_0,d)\cdot d_0$ である。
+\end{ex}
+
+\subsection{極限、随伴、米田の補題を見直す}\label{D:ss:all}
+Mac~Lane の教科書には、「すべての概念は Kan 拡張である」という題の節がある [ML]。第1巻の主な概念について、確かめる。
+
+\begin{thm}\label{D:thm:all}
+\tP\ (a) \textbf{極限と余極限。}$!:\cC\to\ct1$ とする。$\Lan_!F=\colim_\cC F$、$\Ran_!F=\lim_\cC F$ である（一方があれば、もう一方もあり、一致する）。
+
+(b) \textbf{随伴。}$K\adj G$ なら、$G=\Lan_K1$、$K=\Ran_G1$ である。
+
+(c) \textbf{米田の補題。}どの $F:\cC\to\Set$ についても、$\Ran_{1_\cC}F=F$ で、点ごとの公式 \eqref{D:eq:hom} は $F(d)\cong\Nat(\cC(d,-),F)$ である。
+
+(d) \textbf{稠密性定理。}小さい圏 $\cC$ について、$\Lan_\yo\yo=1_{\PSh(\cC)}$ である。
+
+(e) \textbf{前層の圏への延長。}$\cC$ を小さい圏、$\cE$ を余完備な圏、$F:\cC\to\cE$ とする。第1巻 定理 6.8 の随伴 $F_!\adj N_F$（$N_F(E)=\cE(F-,E)$）について
+\begin{equation}\label{D:eq:both}
+F_!=\Lan_\yo F,\qquad N_F=\Lan_F\yo
+\end{equation}
+である。
+\end{thm}
+\begin{proof}
+(a) 関手 $\ct1\to\cE$ は対象 $E$ で、$\Nat(F,E\,!)$ は $F$ から $E$ への余錐の集合である。(b) は定理~\ref{D:thm:adj}(a) とその双対である。(c) $\Ran_{1}F=F$ は \eqref{D:eq:ran} から明らかで、$\cma d{1_\cC}$ は始対象 $(d,1)$ をもつので点ごとである。(d)、(e) $P\in\PSh(\cC)$ について、$\cma\yo P$ の対象は、$c$ と $\yo(c)\to P$、すなわち $x\in P(c)$ の組で、射も含めて、元の圏 $\el P$ に等しい。よって
+\[
+(\Lan_\yo F)(P)=\colim_{(c,x)\in\el P}F(c)=F_!(P)
+\]
+であり、$F=\yo$ のときは、稠密性定理（第1巻 定理 4.16）により $P$ である。最後に、$E\in\cE$ について、$\cma FE$ の対象は $c$ と $u\in\cE(Fc,E)=N_F(E)(c)$ の組なので、$\cma FE=\el{N_F(E)}$ である。よって $(\Lan_F\yo)(E)=\colim_{\el{N_F(E)}}\yo(c)=N_F(E)$ となる。どの場合も、射の上の値は、余錐の番号を $(c,x)$ から $(c,p(x))$ に移すことで決まるので（$p$ は前層の射）、関手としても一致する。
+\end{proof}
+\eqref{D:eq:both} では、随伴の左右の関手が、$F$ と $\yo$ の役割を入れ替えた 2 つの左 Kan 拡張になっている。たとえば、単体的集合の幾何学的実現と、空間の特異単体の集合（第1巻 例 6.9(1)）は、この関係にある。
+
+\begin{prop}\label{D:prop:comp}
+\tP\ $K:\cC\to\cD$、$K':\cD\to\cD'$ とする。$\Lan_KF$ と $\Lan_{K'}(\Lan_KF)$ があれば（点ごとでなくてもよい）、後者は $\Lan_{K'K}F$ である。前の 2 つが点ごとなら、$\Lan_{K'K}F$ も点ごとである。とくに、$\colim_\cD\Lan_KF=\colim_\cC F$ である（一方があれば、もう一方もある）。右についても同じ。
+\end{prop}
+\begin{proof}
+$\Nat(\Lan_{K'}\Lan_KF,H)\cong\Nat(\Lan_KF,HK')\cong\Nat(F,HK'K)$ による。「とくに」は、$K'=\,!$ とし、$\Nat(\Lan_KF,E\,!)\cong\Nat(F,E\,!)$ を見ればよい。
+
+点ごとであることを示す。$L=\Lan_KF$、$L'=\Lan_{K'}L$ とおく。命題~\ref{D:prop:ptw} により、$\cE(L(d),E)\cong\Nat(\cD(K-,d),\cE(F-,E))$ である。\eqref{D:eq:hom} と見比べると、これは、関手 $\cE(L-,E):\cD\op\to\Set$ が、$\cE(F-,E)$ の $K\op$ に沿った右 Kan 拡張であることを言っている。よって、どの $P:\cD\op\to\Set$ についても $\Nat(P,\cE(L-,E))\cong\Nat(PK\op,\cE(F-,E))$ となる。$P=\cD'(K'-,d')$ とすれば
+\[
+\cE(L'(d'),E)\cong\Nat\bigl(\cD'(K'-,d'),\cE(L-,E)\bigr)\cong\Nat\bigl(\cD'(K'K-,d'),\cE(F-,E)\bigr)
+\]
+で、合成は、$L'$ と $F\To LK\To L'K'K$ についての写像 \eqref{D:eq:ptw} である。再び命題~\ref{D:prop:ptw} を使えばよい。
+\end{proof}
+「延ばしてから全体で余極限をとっても、もとの上で余極限をとっても同じ」というこの命題は、写像に沿って測度を押し出しても、全体の測度は変わらないことに似ている。左 Kan 拡張は「ファイバーに沿った和」、右 Kan 拡張は「ファイバーに沿った切断」のようなものである。次の節で、群と層について、この感じ方が正しいことを見る。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+概念 & $K$ & $F$ & 左か右か \\
+\midrule
+余極限 $\colim F$、極限 $\lim F$ & $\cC\to\ct1$ & $F$ & 左、右 \\
+$K$ の右随伴、左随伴 & $K$ & $1_\cC$ & 左、右（$K$ が保つとき） \\
+$F(d)\cong\Nat(\cC(d,-),F)$ & $1_\cC$ & $F:\cC\to\Set$ & 右 \\
+$F_!:\PSh(\cC)\to\cE$、$N_F$ & $\yo$、$F$ & $F$、$\yo$ & 左 \\
+誘導表現、余誘導表現（§\ref{E:ss:grp}） & $\Bg H\to\Bg G$ & 表現 & 左、右 \\
+前層の逆像 $\fp$（§\ref{E:ss:sh}） & $\Op(Y)\op\to\Op(X)\op$ & 前層 & 左 \\
+開集合の基の上の層を延ばす（§\ref{E:ss:sh}） & 基の包含 & 層 & 右 \\
+空間の $K$ 群（§\ref{E:ss:kth}） & 多様体の包含 & 多様体の $K$ 群 & 左 \\
+右導来関手 $\bR F$（§\ref{G:ss:der}） & $\Ho^+(\cA)\to\De^+(\cA)$ & $F$ を項ごとに施す & \textbf{左} \\
+左導来関手 $\bL F$（§\ref{G:ss:der}） & $\Ho^-(\cA)\to\De^-(\cA)$ & $F$ を項ごとに施す & \textbf{右} \\
+\bottomrule
+\end{tabular}
+\caption{この巻に出てくる Kan 拡張。最後の 2 行は、左右が逆になることに注意。}\label{D:tab:kan}
+\end{table}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\Nat(\Lan_KF,H)\cong\Nat(F,HK)$、$\Nat(H,\Ran_KF)\cong\Nat(HK,F)$。$\Lan_K\adj K^*\adj\Ran_K$。
+\item $(\Lan_KF)(d)=\colim_{(c,\,Kc\to d)}F(c)$、$(\Ran_KF)(d)=\lim_{(c,\,d\to Kc)}F(c)$。
+\item $K$ が充満忠実なら、点ごとの Kan 拡張は、本当の延長である。
+\item $K\adj G$ なら $\Lan_KF=FG$。逆に、$\Lan_K1$ が $K$ の右随伴になる $\iff$ $K$ が $\Lan_K1$ を保つ。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★基本}{D_poset}
+(a) $\cC,\cD$ を順序集合、$\cE$ をすべての上限と下限をもつ順序集合とする。\eqref{D:eq:pos} を、\eqref{D:eq:lan} から直接示せ。(b) $a>1$ とし、$F:\Q\to(0,\infty)$、$F(q)=a^q$ とする。$\Q\subset\R$ に沿った左と右の Kan 拡張が一致することを示せ。これは何か。(c) $\cC$ を 2 つの対象 $0,1$ と恒等射だけの圏、$\cD$ を $\{0<1\}$ とし、$K$ を対象の上で恒等とする。$\cE$ が有限の積と余積をもつとき、$F=(A,B)$ の $\Lan_KF$ と $\Ran_KF$ を求めよ。$K$ が充満でないことは、どう現れるか。
+\end{probl}
+\begin{probl}{★標準}{D_square}
+(a) $\cC$ を $1\leftarrow0\to2$、$\cD$ をそれに対象 $3$ を加えた可換な四角（$0\to1\to3$ と $0\to2\to3$ が等しい）とし、$K$ を包含とする。$F:\cC\to\cE$ の $\Lan_KF$ と $\Ran_KF$ を求めよ。(b) $\cC$ を小さい圏、$\cE$ を余完備な圏とし、$K:\cC\to\cD$ が充満忠実なら、$\Lan_K:\Fun\cC\cE\to\Fun\cD\cE$ も充満忠実であることを示せ。(c) (b) で、$H:\cD\to\cE$ が $\Lan_K$ の像（に同型なもの）に入るのは、どのようなときか。(a) の場合に、言葉で述べよ。
+\end{probl}
+\begin{probl}{標準}{D_dense}
+$K:\cC\to\cE$ を、小さい圏からの関手とする。$1_\cE$ と $\eta=1_K$ の組が、点ごとの左 Kan 拡張 $\Lan_KK$ であるとき、$K$ は\textbf{稠密}であるという。(a) $K$ が稠密であることと、$N_K:\cE\to\PSh(\cC)$、$E\mapsto\cE(K-,E)$ が充満忠実であることは同値であることを示せ。\hint{命題~\ref{D:prop:ptw}。}(b) $\Ab$ で、対象が $\Z$ だけの充満部分圏は稠密でないが、対象が $\Z^2$ だけの充満部分圏は稠密であることを示せ。(c) (b) を、「加群は、生成元 2 個の自由加群からの射だけで分かる」という言葉で説明せよ。
+\end{probl}
+\begin{probl}{発展}{D_final}
+$\phi:\cI\to\cJ$ を小さい圏の間の関手とし、値がいつも 1 点の集合である関手 $\cI\op\to\Set$、$\cJ\op\to\Set$ を、どちらも $\ast$ と書く。(a) $(\Lan_{\phi\op}\ast)(j)$ は、圏 $\cma j\phi$ の連結成分の集合であることを示し、$\phi$ が共終であることと $\Lan_{\phi\op}\ast=\ast$ が同値であることを導け。(b) $D:\cJ\to\cE$ から $E$ への余錐の集合を $\Nat(\ast,\cE(D-,E))$ と書いて、第1巻 命題 4.14 を、\eqref{D:eq:lan} から導け。
+\end{probl}

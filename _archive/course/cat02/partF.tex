@@ -1,0 +1,196 @@
+%==================================================
+% 圏論 第2巻　§6
+%==================================================
+\Needspace*{16\baselineskip}
+\section{導来圏の入口}\label{F:sec6}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 導来圏は、複体の圏で、擬同型をむりに同型にした圏である。
+\item 反射的部分圏への反射は、いつも局所化である。これが、局所化を計算する、いちばん簡単な方法になる。
+\item 入射的対象が十分あれば、入射的な複体のホモトピー圏は、下に有界な複体のホモトピー圏の反射的部分圏で、反射は「入射的分解をとる」ことである。そして、反射すると同型になる射が、ちょうど擬同型である。
+\item したがって、下に有界な導来圏は、入射的な複体のホモトピー圏と圏同値である。$\Ext$ は、導来圏の射の集合である。
+\end{enumerate}
+\end{goalbox}
+この節では、$\cA$ をアーベル圏とする。
+
+\subsection{ホモトピーと写像錐}\label{F:ss:cone}
+複体の射 $f,g:X\to Y$ が\textbf{ホモトピック}であるとは、$f-g=dh+hd$ となる射の族 $h^n:X^n\to Y^{n-1}$ があることをいい、$f\simeq g$ と書く。合成と和で保たれるので、$\Ch(\cA)$ の射をホモトピックなもので同一視した加法圏ができる。これを\textbf{ホモトピー圏} $\Ho(\cA)$ という。$f\simeq g$ なら $H^n(f)=H^n(g)$ なので、$H^n$ は $\Ho(\cA)$ からの関手である。$\Ho(\cA)$ で同型になる射を\textbf{ホモトピー同値}、すべての $H^n$ で同型を引き起こす射を\textbf{擬同型}という。$n\ll0$ で $X^n=0$ となる（\textbf{下に有界な}）複体だけを考えたものを、$\Ch^+(\cA)$、$\Ho^+(\cA)$ と書く。上に有界なら $^-$、両方なら $^{\mathrm b}$ をつける。
+
+$X[k]^n:=X^{n+k}$、$d_{X[k]}:=(-1)^kd_X$ とおく。$A\in\cA$ を次数 $0$ に置いた複体を、$A$ と同じ文字で書く。$A[-k]$ は、$A$ を次数 $k$ に置いた複体である（基礎3 §7 と同じ約束）。射 $\varphi:X\to Y$ の\textbf{写像錐} $\cone(\varphi)$ を
+\begin{equation}\label{F:eq:cone}
+\cone(\varphi)^n=X^{n+1}\oplus Y^n,\qquad d(x,y)=(-dx,\ \varphi(x)+dy)
+\end{equation}
+で定める（基礎3 定理 A.11 の証明と同じ符号。元で書いたが、射の行列とみればよい）。
+
+\begin{lem}\label{F:lem:cone}
+\tP\ (a) $0\to Y\to\cone(\varphi)\to X[1]\to0$ は完全で、その長完全列の連結射は $H^{n+1}(\varphi):H^{n+1}(X)\to H^{n+1}(Y)$ である。よって、$\varphi$ が擬同型であることと、$\cone(\varphi)$ が\textbf{非輪状}（すべての $H^n$ が $0$）であることは同値である。
+
+(b) 複体の射 $\cone(\varphi)\to Z$ は、射 $u:Y\to Z$ と、$u\varphi=dh+hd$ となる $h$ の組と、$(x,y)\mapsto h(x)+u(y)$ によって 1 対 1 に対応する。
+
+(c) 短完全列 $0\to X\xrightarrow\varphi Y\xrightarrow\psi Z\to0$ について、$\cone(\varphi)\to Z$、$(x,y)\mapsto\psi(y)$ は擬同型である。
+\end{lem}
+\begin{proof}
+(a) $dx=0$ となる $x\in X^{n+1}$ を $(x,0)$ に持ち上げると、$d(x,0)=(0,\varphi(x))$ である。(b) $d(hx+uy)=h(-dx)+u(\varphi x+dy)$ を、$x$ と $y$ について比べればよい。(c) この射は全射で、核は $(x,\varphi(x'))$ の全体、すなわち $\cone(1_X)$ である。(a) により $\cone(1_X)$ は非輪状なので、長完全列から分かる。
+\end{proof}
+
+擬同型は、ホモトピー同値とは限らない。$\cA=\Ab$ で、$(\Z\xrightarrow2\Z)\to\Z/2$（次数 $-1,0$ の複体から、次数 $0$ の $\Z/2$ へ）は擬同型だが、$\Z/2$ からこの複体への $0$ でない射はないので、ホモトピー同値ではない。基礎3 では、擬同型な層の複体は、逆向きの射がなくても、同じ超コホモロジーをもつことを見た。「擬同型は同型とみなす」という考えを、圏のほうに組み込みたい。
+
+\subsection{局所化}\label{F:ss:loc}
+\begin{defn}\label{F:def:loc}
+圏 $\cC$ の射の族 $W$ について、関手 $\Qu:\cC\to\cC[W^{-1}]$ が $W$ による\textbf{局所化}であるとは、(L1) $w\in W$ なら $\Qu(w)$ は同型で、(L2) どの圏 $\cE$ についても、$\Qu^*:\Fun{\cC[W^{-1}]}{\cE}\to\Fun\cC\cE$ が充満忠実で、その像は（同型を除いて）$W$ の元をすべて同型に移す関手の全体である、の 2 つが成り立つことをいう。
+\end{defn}
+局所化は、圏同値を除いて一意である。$\cC$ が小さければ、$\cC$ の射と、$W$ の元の形式的な逆を並べた列を、明らかな関係で割って作れる。$\cC$ が大きいときは、射の全体が小さい集合でなくなることがある（宇宙を大きくすれば、いつも存在する）。また、列の同値類の形では、いつ 2 つの射が等しいのかが分かりにくい。次の命題は、その困難を避ける。
+
+\begin{prop}\label{F:prop:refl}
+\tP\ 充満忠実な関手 $i:\cD\to\cC$ が左随伴 $\rho:\cC\to\cD$ をもつとし、$W:=\{w:\rho(w)\text{ は同型}\}$ とおく。$\rho$ は、$W$ による局所化である。
+\end{prop}
+\begin{proof}
+(L1) は定義による。$\rho\adj i$ の単位を $\eta$、余単位を $\varepsilon$ とする。$i$ は充満忠実なので $\varepsilon$ は同型で（第1巻 命題 5.8）、三角等式 $\varepsilon\rho\cdot\rho\eta=1$ から、$\rho(\eta_X)$ は同型、すなわち $\eta_X\in W$ である。
+
+$G,G':\cD\to\cE$ とする。定理~\ref{D:thm:adj}(a) により、$G\rho$ の $\rho$ に沿った左 Kan 拡張は、$G\rho i$ で、これは $G\varepsilon$ により $G$ と同型である。この同一視で、$\eta$ にあたる $G\rho\To G\rho$ は $G(\varepsilon\rho\cdot\rho\eta)=1$ なので、\eqref{D:eq:lan} は、$\Nat(G,G')\to\Nat(G\rho,G'\rho)$、$\sigma\mapsto\sigma\rho$ が全単射であること、すなわち $\rho^*$ が充満忠実であることを言っている。$F:\cC\to\cE$ が $W$ の元を同型に移すなら、$\eta_X\in W$ なので、$F\eta:F\to Fi\rho$ は同型で、$F\cong(Fi)\rho$ である。
+\end{proof}
+
+\begin{ex}\label{F:ex:loc}
+(1) 層化 $\PSh(X)\to\Sh(X)$ は、「すべての茎で同型になる射」による局所化である。層とは、茎しか見ないことにした前層である、と言ってもよい。
+
+(2) $\Q\ot-:\Ab\to\Vect_\Q$ は、核と余核が捩れ群である射による局所化である（問~\ref{pr:C_quot}(a)）。
+
+(3) \textbf{ホモトピー圏。}$\Ch(\cA)\to\Ho(\cA)$ は、ホモトピー同値による局所化である。これは反射ではないので、直接示す。円柱 $\Cyl(X)^n=X^n\oplus X^{n+1}\oplus X^n$ に
+\[
+d(x,z,x')=(dx-z,\ -dz,\ dx'+z)
+\]
+を入れると、複体になる。$i_0(x)=(x,0,0)$、$i_1(x')=(0,0,x')$、$p(x,z,x')=x+x'$ は複体の射で、$pi_0=pi_1=1$ である。$H(x,z,x')=(0,x',0)$ とおくと、$(dH+Hd)(x,z,x')=(-x',z,x')=(1-i_0p)(x,z,x')$ なので、$p$ はホモトピー同値である。$g-f=dh+hd$ なら、$(x,z,x')\mapsto f(x)+h(z)+g(x')$ は複体の射 $u:\Cyl(X)\to Y$ で、$ui_0=f$、$ui_1=g$ である。ホモトピー同値を同型に移す関手 $F$ では、$F(i_0)=F(p)^{-1}=F(i_1)$ だから $F(f)=F(g)$ となり、$F$ は $\Ho(\cA)$ を通る。$\Ho(\cA)$ の対象は $\Ch(\cA)$ と同じで、射はその商なので、(L2) が成り立つ。$\Ch^+$ と $\Ho^+$ でも同じである。
+\end{ex}
+
+\begin{defn}\label{F:def:der}
+$\Ch(\cA)$ の、擬同型による局所化を、$\cA$ の\textbf{導来圏} $\De(\cA)$ という。$\Ch^+(\cA)$ について同じことをしたものを $\De^+(\cA)$ と書く。
+\end{defn}
+ホモトピー同値は擬同型だから、例~\ref{F:ex:loc}(3) により、$\De^+(\cA)$ は $\Ho^+(\cA)$ の擬同型による局所化でもある。$H^n$ は、$\De(\cA)$ からの関手になる。
+
+\subsection{入射的な複体}\label{F:ss:inj}
+\begin{lem}\label{F:lem:inj}
+\tP\ $I$ を、入射的対象からなる、下に有界な複体とする。
+
+(a) $Z$ が非輪状な複体なら、どの射 $u:Z\to I$ も $0$ とホモトピックである。
+
+(b) $s:X\to Y$ が擬同型なら、$s^*:\Ho(\cA)(Y,I)\to\Ho(\cA)(X,I)$ は全単射である。
+\end{lem}
+\begin{proof}
+(a) $u^n=dh^n+h^{n+1}d$ となる $h^n:Z^n\to I^{n-1}$ を、$n$ について帰納的に作る。$n$ が小さいところでは $I^{n-1}=0$、$h^n=0$ である。$u^{n-1}=dh^{n-1}+h^nd$ まで作れたとする。
+\[
+(u^n-dh^n)\,d=d\,(u^{n-1}-h^nd)=d\,d\,h^{n-1}=0
+\]
+なので、$u^n-dh^n$ は $Z^n/\im d^{n-1}$ を通る。$Z$ は非輪状だから、$Z^n/\im d^{n-1}\cong\im d^n\subset Z^{n+1}$ である。$I^n$ は入射的なので、この射は $h^{n+1}:Z^{n+1}\to I^n$ に延び、$h^{n+1}d=u^n-dh^n$ となる。
+
+(b) \textbf{単射。}$u:Y\to I$、$us=dh+hd$ とする。補題~\ref{F:lem:cone}(b) により、$(h,u):\cone(s)\to I$ は複体の射で、$\cone(s)$ は非輪状だから、(a) により $0$ とホモトピックである。$Y\to\cone(s)$ を合成すると、$u\simeq0$ となる。
+
+\textbf{全射。}$v:X\to I$ とする。$\cone(s)[-1]$ は、$n$ 次の部分が $X^n\oplus Y^{n-1}$、微分が $(x,y)\mapsto(dx,-s(x)-dy)$ の複体で、非輪状である。$(x,y)\mapsto v(x)$ は、ここから $I$ への複体の射だから、(a) により、$k(x,y)=a(x)+b(y)$ の形のホモトピーで $0$ と結ばれる。$dk+kd$ を $x$ と $y$ について比べると、$db=bd$ と $v=da+ad-bs$ が得られる。よって $-b:Y\to I$ は複体の射で、$(-b)s\simeq v$ である。
+\end{proof}
+
+圏 $\cA$ が\textbf{入射的対象を十分もつ}とは、どの対象も、入射的対象へのモノ射をもつことをいう。$\Ab$、$\Mod R$、$\Sh(X)$ はそうである（第1巻 命題 7.8、問 19）。
+
+\begin{lem}\label{F:lem:res}
+\tP\ $\cA$ が入射的対象を十分もつなら、下に有界なすべての複体 $X$ に、入射的対象からなる下に有界な複体 $I$ と、擬同型 $f:X\to I$ がある。
+\end{lem}
+\begin{proof}
+$X^n=0$（$n<0$）としてよい。$C_X^n:=\Coker(d_X^{n-1})$ とおき、$I$ についても同じように書く。$I^k,f^k$（$k\le n$）を、$k<n$ で $H^k(f)$ が同型、$\bar f^n:C^n_X\to C^n_I$ がモノ射であるように作る。$n=-1$ ではすべて $0$ とする。$n$ まで作れたとし、$\bar f^n$ と $\bar d:C_X^n\to X^{n+1}$ の押し出しを
+\[
+\begin{tikzcd}
+C_X^n\arrow[r,"\bar d"]\arrow[d,"\bar f^n"'] & X^{n+1}\arrow[d,"m"]\\
+C_I^n\arrow[r,"e"'] & P
+\end{tikzcd}
+\]
+とする。モノ射 $P\to I^{n+1}$ で、$I^{n+1}$ が入射的なものをとり、$d_I^n$ を $I^n\to C^n_I\xrightarrow eP\to I^{n+1}$、$f^{n+1}$ を $X^{n+1}\xrightarrow mP\to I^{n+1}$ とする。補題~\ref{C:lem:ab}(d) により $m$ はモノ射である。$P=(C_I^n\oplus X^{n+1})/C_X^n$（$x\in C_X^n$ を $(\bar f^nx,-\bar dx)$ に埋め込む）なので、$e(y)=0$ となる $y$ は、$\bar dx=0$ となる $x$ で $y=\bar f^nx$ と書けるものである。よって
+\[
+H^n(I)=\Ker(C_I^n\to I^{n+1})=\Ker e\cong\Ker\bar d=H^n(X)
+\]
+となる。また、$C_I^{n+1}=I^{n+1}/\im(e)$ は $P/\im(e)\cong X^{n+1}/\im(\bar d)=C_X^{n+1}$ を含むので、$\bar f^{n+1}$ はモノ射である。
+\end{proof}
+$X=A$（次数 $0$）なら、これは入射的分解 $0\to A\to I^0\to I^1\to\cdots$ である。
+
+\subsection{導来圏を計算する}\label{F:ss:dplus}
+\begin{thm}\label{F:thm:dplus}
+\tP\ $\cA$ が入射的対象を十分もつとし、$\Ho^+(\Inj\cA)\subset\Ho^+(\cA)$ を、入射的対象からなる複体の充満部分圏とする。
+
+(a) 包含 $i:\Ho^+(\Inj\cA)\to\Ho^+(\cA)$ は、左随伴 $\rho$ をもつ。$\rho(X)$ は $X$ の入射的分解で、単位 $\eta_X:X\to\rho(X)$ は擬同型である。
+
+(b) $\Ho^+(\cA)$ の射 $f$ について、$\rho(f)$ が同型であることと、$f$ が擬同型であることは同値である。
+
+(c) $\rho$ は $\Ho^+(\cA)$ の擬同型による局所化である。すなわち、$\De^+(\cA)\simeq\Ho^+(\Inj\cA)$ で、
+\begin{equation}\label{F:eq:hom}
+\De^+(\cA)(X,Y)\cong\Ho(\cA)(X,\rho(Y))\cong\Ho(\cA)(\rho(X),\rho(Y))
+\end{equation}
+である。とくに、$\De^+(\cA)$ は局所的に小さい。
+\end{thm}
+\begin{proof}
+(a) $X$ に、補題~\ref{F:lem:res} の擬同型 $\eta_X:X\to\rho(X)$ を選ぶ。$J\in\Ho^+(\Inj\cA)$ について、$\eta_X^*:\Ho(\cA)(\rho(X),J)\to\Ho(\cA)(X,J)$ は、補題~\ref{F:lem:inj}(b) により全単射である。これは、第1巻 定理 5.2(c) の普遍性である。
+
+(b) $\rho(f)\,\eta_X=\eta_Yf$ で、$\eta_X,\eta_Y$ は擬同型なので、$f$ が擬同型であることと $\rho(f)$ が擬同型であることは同値である。$\rho(f)$ が $\Ho$ で同型なら、擬同型である。逆に、$\rho(f):I\to I'$ が擬同型なら、補題~\ref{F:lem:inj}(b) により、すべての $J\in\Ho^+(\Inj\cA)$ について $\rho(f)^*:\Ho(\cA)(I',J)\to\Ho(\cA)(I,J)$ は全単射だから、第1巻 系 3.2(c)（を反対圏に使ったもの）により、$\rho(f)$ は同型である。
+
+(c) (b) と命題~\ref{F:prop:refl} による。\eqref{F:eq:hom} は、$\De^+(\cA)$ の射を $\Ho^+(\Inj\cA)$ の射で計算し、随伴を使ったものである。
+\end{proof}
+教科書では、局所化を、分数の計算（$X\leftarrow X'\to Y$ の形の図式の同値類）で作り、そのあとで上の定理を示すことが多い。反射的部分圏の言葉を使うと、分数は要らない。導来圏は、「前層の代わりに層化を使う」のと同じ意味で、「複体の代わりに、その入射的分解を使う」圏である。
+
+双対に、射影的対象（$\cA\op$ の入射的対象。$\Mod R$ なら自由加群の直和因子）が十分あれば、上に有界な射影的な複体の包含 $\Ho^-(\ct{Proj}\cA)\to\Ho^-(\cA)$ は右随伴をもち、$\De^-(\cA)\simeq\Ho^-(\ct{Proj}\cA)$ である。
+
+\begin{defn}\label{F:def:ext}
+$\cA$ が入射的対象を十分もつとき、$A,B\in\cA$ について
+\[
+\Ext^n_\cA(A,B):=\De^+(\cA)(A,B[n])=H^n\bigl(\cA(A,I\bu)\bigr)\qquad(B\to I\bu\text{ は入射的分解})
+\]
+とおく（$n\in\Z$）。$n<0$ なら $0$、$n=0$ なら $\cA(A,B)$ である。
+\end{defn}
+2 つ目の等号は、\eqref{F:eq:hom} による。$A$ から $I[n]$ への複体の射は、$d\phi=0$ となる $\phi:A\to I^n$ で、ホモトピーは、$A\to I^{n-1}$ から作った $d\psi$ を足すことだからである。$n=0$ の場合から、$\cA\to\De^+(\cA)$ は充満忠実である。導来圏の射の合成は、$\Ext^m(B,C)\times\Ext^n(A,B)\to\Ext^{m+n}(A,C)$ という積を与える。
+
+\begin{ex}\label{F:ex:ext}
+(1) \textbf{射影分解でも計算できる。}$P\to A$ を射影分解とする。補題~\ref{F:lem:inj}(b) は、$X,Y$ の有界性を仮定していないので、$P\to A$ に使えて、$\Ho(\cA)(A,I[n])\cong\Ho(\cA)(P,I[n])$ となる。双対の補題を、上に有界で射影的な $P$ と、擬同型 $B\to I$ に使うと、$\Ho(\cA)(P,B[n])\cong\Ho(\cA)(P,I[n])$ である。よって $\Ext^n(A,B)\cong H^n(\cA(P\bu,B))$ となる。
+
+(2) $\Ab$ では、$0\to\Z\xrightarrow m\Z\to\Z/m\to0$ から、$\Ext^1(\Z/m,B)=B/mB$、$\Ext^n(\Z/m,B)=0$（$n\ge2$）である。
+
+(3) \textbf{層のコホモロジー。}$\cA=\Sh(X)$ のとき、$\Hom(\Z_X,\sF)=\Gamma(X,\sF)$（第1巻 式 (21)）なので、$\Ext^n(\Z_X,\sF)=H^n(\Gamma(X,\sI\bu))$ である。これが基礎3 の $H^n(X,\sF)$ と一致することは、§\ref{G:ss:cech} で示す。
+
+(4) \textbf{Hochschild コホモロジー。}体 $\kk$ の上の代数 $A$ について、$A$ の両側加群を、$A^{\mathrm e}=A\ot A\op$ の加群とみる。$b(a_0\ot\dots\ot a_{n+1})=\sum_{i=0}^n(-1)^ia_0\ot\dots\ot a_ia_{i+1}\ot\dots\ot a_{n+1}$ を微分とする $A^{\ot(n+2)}$（$n\ge0$）の列は、$A$ の自由分解になる（$1$ を左に付け加えることが、右 $A$ 加群としてのホモトピーを与える）。(1) により、$\Ext^n_{A^{\mathrm e}}(A,A)$ は、$n$ 変数の多重線形写像 $A^{\ot n}\to A$ の複体のコホモロジー、すなわち（連続性や微分作用素の条件をつけない）Hochschild コホモロジーである。変形の無限小の部分を分類する $HH^2$（非可換幾何3 §3）は、導来圏の射 $A\to A[2]$ の集合である。
+\end{ex}
+
+\subsection{三角と長完全列}\label{F:ss:tri}
+$\Ho(\cA)$ や $\De(\cA)$ は、アーベル圏ではない。核や短完全列の役割は、写像錐の列
+\begin{equation}\label{F:eq:tri}
+X\xrightarrow{\ \varphi\ }Y\to\cone(\varphi)\to X[1]
+\end{equation}
+が受けもつ。これと同型な列を\textbf{完全三角}という。補題~\ref{F:lem:cone}(c) により、複体の短完全列 $0\to X\to Y\to Z\to0$ は、$\De(\cA)$ で完全三角 $X\to Y\to Z\to X[1]$ を与える。とくに、$\cA$ の短完全列から、$Z\to X[1]$、すなわち $\Ext^1(Z,X)$ の元が決まる。
+
+\begin{prop}\label{F:prop:les}
+\tP\ $\cA$ が入射的対象を十分もつとする。$\De^+(\cA)$ の完全三角 $X\to Y\to Z\to X[1]$ と $W\in\De^+(\cA)$ について
+\[
+\cdots\to\De^+(W,X[n])\to\De^+(W,Y[n])\to\De^+(W,Z[n])\to\De^+(W,X[n+1])\to\cdots
+\]
+は完全である（$\De^+(\cA)(W,X)$ を $\De^+(W,X)$ と略した）。とくに、短完全列 $0\to B'\to B\to B''\to0$ から、$\Ext^n(A,-)$ の長完全列ができる。
+\end{prop}
+\begin{proof}
+複体 $W,X$ について、$\Hom^n(W,X)=\prod_k\cA(W^k,X^{k+n})$、$Dh=dh-(-1)^nhd$ とおくと、これは Abel 群の複体で、$H^n(\Hom\bu(W,X))=\Ho(\cA)(W,X[n])$ である（$Dh=0$ は、$h$ が $X[n]$ への複体の射であること、$D$ の像は、ホモトピーの符号を選べば、$0$ とホモトピックな射の全体である）。
+
+三角は \eqref{F:eq:tri} の形としてよい。$\De^+(\cA)\simeq\Ho^+(\Inj\cA)$ なので、$\varphi$ を、入射的な複体の間の射 $\varphi':I\to J$ で置き換える。$\eta_Y\varphi-\varphi'\eta_X=dk+kd$ となるホモトピー $k$ を選ぶと、$(x,y)\mapsto(\eta_Xx,\ \eta_Yy+kx)$ は複体の射 $\cone(\varphi)\to\cone(\varphi')$ で、長完全列と五項補題により、これは擬同型である。$\cone(\varphi')$ も入射的な複体なので、\eqref{F:eq:hom} により、$\Ho(\cA)(W,-)$ で計算できる。複体の短完全列 $0\to J\to\cone(\varphi')\to I[1]\to0$ は次数ごとに分裂しているから、$\Hom\bu(W,-)$ を施しても完全で、系~\ref{C:cor:les} により長完全列ができる。符号を除いて、その連結射は $\varphi'$ の合成である（補題~\ref{F:lem:cone}(a) と同じ計算）。
+\end{proof}
+$\Ho(\cA)$ と $\De(\cA)$ は、$[1]$ と完全三角について、\textbf{三角圏}の公理をみたす\tC（Verdier）。この巻で使うのは、命題~\ref{F:prop:les} だけである。
+
+複体は、コホモロジー $H^n$ よりも多くの情報をもつ。$H^n(X)\cong H^n(Y)$ がすべての $n$ で成り立っても、$\De^+(\cA)$ で $X\cong Y$ とは限らない（問~\ref{pr:F_split}）。導来圏は、この「つながり方」を捨てずに、擬同型だけを同一視する。
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\cone(\varphi)=X[1]\oplus Y$、$d(x,y)=(-dx,\varphi x+dy)$。$\varphi$ が擬同型 $\iff$ $\cone(\varphi)$ が非輪状。
+\item 反射 $\rho$ は、$\rho$ で同型になる射による局所化である。
+\item $\De^+(\cA)\simeq\Ho^+(\Inj\cA)$、$\De^+(X,Y)=\Ho(X,\rho Y)$。$\Ext^n(A,B)=\De^+(A,B[n])$。
+\item 短完全列から完全三角ができ、完全三角から長完全列ができる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{F:sec6} の問題}
+\begin{probl}{★基本}{F_qis}
+$\cA=\Ab$ とし、$P=(\Z\xrightarrow m\Z)$（次数 $-1,0$、$m\ge2$）、$q:P\to\Z/m$ を自然な射とする。(a) $q$ は擬同型だが、ホモトピー同値でないことを示せ。(b) $\Ho(\Ab)(\Z/m,\Z[1])$ と $\De^+(\Ab)(\Z/m,\Z[1])$ を求めよ。後者の生成元を、$P$ を使って書け。(c) 複体 $X$ について、$1_X\simeq0$ であることと、$X$ が非輪状で、すべての $n$ で $0\to\Ker d^n\to X^n\to\Ker d^{n+1}\to0$ が分裂することは、同値であることを示せ。
+\end{probl}
+\begin{probl}{標準}{F_yoneda}
+$\cA$ が入射的対象を十分もつとする。$0\to B\to E\to A\to0$ の形の短完全列（拡大）を、$A$ と $B$ の上で恒等射を引き起こす同型で同一視した集合を $e(A,B)$ とする。(a) $B\to I$ を入射的対象へのモノ射、$C=I/B$ とする。$\Ext^1(A,B)\cong\Coker\bigl(\cA(A,I)\to\cA(A,C)\bigr)$ を示せ。(b) $\phi:A\to C$ に、引き戻し $I\times_CA$ を対応させて、全単射 $\Ext^1(A,B)\cong e(A,B)$ を作れ。(c) 分裂する拡大は、どの元に対応するか。$X$ を複素多様体、$\cA$ を $\cO_X$ 加群の層の圏とするとき、正則直線束 $L$ の $\cO_X$ による拡大は、どのように分類されるか（この部分では、§\ref{G:ss:cech} の結果も使ってよい）。
+\end{probl}
+\begin{probl}{発展}{F_split}
+(a) $\cA$ が入射的対象を十分もち、すべての $A,B$ で $\Ext^2(A,B)=0$ なら、どの有界な複体 $X$ も、$\De^+(\cA)$ で $\bigoplus_nH^n(X)[-n]$ と同型であることを示せ（$\Ab$ がその例である）。\hint{$B^n=\im d^{n-1}$、$Z^n=\Ker d^n$ とし、$\Ext^1(H^n,X^{n-1})\to\Ext^1(H^n,B^n)$ が全射であることを使う。}(b) $R=\kk[\epsilon]/(\epsilon^2)$、$X=(R\xrightarrow\epsilon R)$（次数 $0,1$）とする。$H^0(X)\cong H^1(X)\cong\kk$ だが、$X$ は $\De^+(\Mod R)$ で $\kk\oplus\kk[-1]$ と同型でないことを示せ（$R$ が入射的な $R$ 加群であることは使ってよい）。
+\end{probl}

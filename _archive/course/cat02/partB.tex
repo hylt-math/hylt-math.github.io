@@ -1,0 +1,198 @@
+%==================================================
+% 圏論 第2巻　§2
+%==================================================
+\Needspace*{16\baselineskip}
+\section{モナド}\label{B:sec2}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 随伴 $F\adj G$ の合成 $T=GF$ には、積にあたる $TT\To T$ と、単位元にあたる $1\To T$ がある。これがモナドである。
+\item モナド $T$ の代数とは、$TA\to A$ という「計算の規則」をもつ対象である。群、加群、環、群の作用は、どれも $\Set$ の上のモナドの代数である。
+\item Beck の定理は、$\cD$ が $GF$ の代数の圏として復元できる条件を与える。
+\item 双対のコモナドに Beck の定理を使うと、層を開被覆の上の層から貼り合わせる定理が出る。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{随伴からモナドへ}\label{B:ss:monad}
+随伴 $F\adj G$（$F:\cC\to\cD$）があるとき、$\cC$ の側だけから、$\cD$ のことがどこまで分かるだろうか。$\cC$ に残るのは、関手 $T=GF:\cC\to\cC$ と、単位 $\eta:1\To T$ と、余単位 $\varepsilon:FG\To1$ から作った
+\[
+\mu:=G\varepsilon F:\ TT=GFGF\To GF=T
+\]
+である。$\Set$ と $\Mod R$ の自由・忘却の随伴では、$T(S)$ は $S$ の元の形式的な線形結合の集合、$\mu$ は「線形結合の線形結合」を展開する写像である。
+
+\begin{defn}\label{B:def:monad}
+圏 $\cC$ の上の\textbf{モナド}とは、関手 $T:\cC\to\cC$ と、自然変換 $\eta:1_\cC\To T$（単位）、$\mu:TT\To T$（積）の組で
+\begin{equation}\label{B:eq:monad}
+\mu\cdot T\mu=\mu\cdot\mu T:TTT\To T,\qquad\mu\cdot T\eta=1_T=\mu\cdot\eta T
+\end{equation}
+をみたすものである。$\cC\op$ の上のモナドを、$\cC$ の上の\textbf{コモナド}という。すなわち、関手 $L:\cC\to\cC$ と、$\varepsilon:L\To1$、$\delta:L\To LL$ で、双対の等式をみたすものである。
+\end{defn}
+
+\begin{prop}\label{B:prop:adjmonad}
+\tP\ $F\adj G$ を随伴とし、$\eta,\varepsilon$ を単位と余単位とする。$(GF,\eta,G\varepsilon F)$ は $\cC$ の上のモナドで、$(FG,\varepsilon,F\eta G)$ は $\cD$ の上のコモナドである。
+\end{prop}
+\begin{proof}
+$\varepsilon$ の自然性を、射 $\varepsilon_B:FGB\to B$ に使うと、$\varepsilon_B\,FG(\varepsilon_B)=\varepsilon_B\,\varepsilon_{FGB}$ である。$B=FA$ とし、$G$ を施すと、\eqref{B:eq:monad} の 1 つ目になる。三角等式 $\varepsilon F\cdot F\eta=1$ に $G$ を施すと $\mu\cdot T\eta=1$ が、$G\varepsilon\cdot\eta G=1$ に $F$ を右から合成すると $\mu\cdot\eta T=1$ が出る。コモナドのほうは双対である。
+\end{proof}
+
+\begin{ex}\label{B:ex:monads}
+(1) \textbf{自由加群。}上で述べた $T(S)=R^{\oplus S}$（の下にある集合）。$\eta$ は $s$ を基底の元に移す。
+
+(2) \textbf{群の作用。}$M$ をモノイドとし、$T(S)=M\times S$、$\eta(s)=(1,s)$、$\mu(m,(n,s))=(mn,s)$ とする。\eqref{B:eq:monad} は、$M$ の結合律と単位律である。
+
+(3) \textbf{自由モノイド。}$T(S)=\coprod_{n\ge0}S^n$ は、$S$ の元の有限列の全体で、$\mu$ は列の列をつないで 1 つの列にする。
+
+(4) \textbf{係数の拡大。}環の準同型 $R\to S$ について、$\Mod R$ の上の $T(M)=S\ot_RM$ は、係数拡大と制限の随伴（第1巻 例 5.3(2)）から決まるモナドである。$\mu$ は $S$ の積 $S\ot_RS\to S$ から決まる。
+
+(5) \textbf{閉包。}順序集合 $P$ を圏とみると、モナドとは、順序を保つ写像 $T:P\to P$ で、$p\le Tp$、$TTp\le Tp$ をみたすもの、すなわち閉包作用素である（等式 \eqref{B:eq:monad} は、射が高々 1 つなので、自動的に成り立つ）。位相空間の部分集合の閉包、ベクトル空間の部分集合の張る空間が、その例である。
+
+(6) \textbf{反射。}反射的部分圏 $G:\cD\subset\cC$（第1巻 定義 5.9）では、余単位が同型なので（同 命題 5.8）、$\mu=G\varepsilon F$ は同型である。層化は、前層の圏の上の、このようなモナドである。
+\end{ex}
+
+\subsection{代数}\label{B:ss:alg}
+\begin{defn}\label{B:def:alg}
+モナド $T$ の\textbf{代数}（$T$ 代数）とは、$A\in\cC$ と射 $a:TA\to A$ の組で
+\begin{equation}\label{B:eq:alg}
+a\,\eta_A=1_A,\qquad a\,T(a)=a\,\mu_A
+\end{equation}
+をみたすものである。代数の射 $(A,a)\to(B,b)$ とは、$f:A\to B$ で $f\,a=b\,T(f)$ となるものである。$T$ 代数の圏を $\Alg\cC T$ と書く。コモナド $L$ の\textbf{余代数}は、射 $A\to LA$ について双対に定める。
+\end{defn}
+例~\ref{B:ex:monads} の (1) では、$a:R^{\oplus S}\to S$ は「線形結合の値」を与える写像である。$x+y:=a(x+y\text{ という形式和})$、$rx:=a(r\cdot x\text{ という形式和})$ とおくと、\eqref{B:eq:alg} の 2 つ目（先に内側を計算しても、展開してから計算しても同じ）から加群の公理が出る。逆に、加群は $a$ を定める。よって $T$ 代数は $R$ 加群である。(2) の代数は $M$ が左から作用する集合、(3) の代数はモノイド、(4) の代数は $S$ 加群、(5) の代数は $Tp=p$ となる元（閉じた元）である。どれも、「自由なもの」を作る操作 $T$ だけから、もとの代数的な構造が復元されている。
+
+\begin{prop}\label{B:prop:em}
+\tP\ 忘却関手 $U^T:\Alg\cC T\to\cC$、$(A,a)\mapsto A$ は、左随伴 $F^T:A\mapsto(TA,\mu_A)$ をもつ。この随伴から決まるモナドは $T$ である。
+\end{prop}
+\begin{proof}
+$(TA,\mu_A)$ が代数であることは \eqref{B:eq:monad} による。$f:A\to B=U^T(B,b)$ に対し、$\tilde f:=b\,T(f):TA\to B$ とおく。$\tilde f\mu_A=b\,\mu_B\,TT(f)=b\,T(b)\,TT(f)=b\,T(\tilde f)$ なので、$\tilde f$ は代数の射である。また、$\tilde f\eta_A=b\,\eta_Bf=f$ である。逆に、代数の射 $g:TA\to B$ は、$g=g\,\mu_A\,T(\eta_A)=b\,T(g)\,T(\eta_A)=b\,T(g\eta_A)$ をみたすから、$g\eta_A$ で決まる。よって $\eta_A:A\to U^TF^TA$ は、第1巻 定理 5.2(c) の普遍性をもつ。余単位は、$1_B$ に対応する $b:(TB,\mu_B)\to(B,b)$ なので、$U^T\varepsilon F^T=\mu$ である。
+\end{proof}
+同じモナドを与える随伴は、ほかにもある。はじめの随伴 $F\adj G$ とは、次の関手でつながる。
+\begin{equation}\label{B:eq:comp}
+K:\cD\to\Alg\cC T,\qquad K(B)=(GB,\ G\varepsilon_B),\qquad K(h)=G(h)
+\end{equation}
+$G\varepsilon_B\,\eta_{GB}=1$ は三角等式、$G\varepsilon_B\,TG\varepsilon_B=G\varepsilon_B\,\mu_{GB}$ は、命題~\ref{B:prop:adjmonad} の証明の等式である。$K$ を\textbf{比較関手}という。$U^TK=G$、$KF=F^T$ が成り立つ。$K$ が圏同値であるとき、$G$ は\textbf{モナド的}であるという。このとき $\cD$ は、$\cC$ の上のモナドから、代数の圏として復元できる。
+
+\begin{prop}[冪等モナドと反射的部分圏]\label{B:prop:idem}
+\tP\ モナド $T$ について、次は同値である。(i) $\mu$ は同型である。(ii) $T\eta=\eta T$。(iii) どの代数 $(A,a)$ でも、$a$ は同型である。
+
+このとき、$U^T$ は、$\eta_A$ が同型である $A$ の全体のなす充満部分圏 $\cD\subset\cC$ への圏の同型を引き起こす。$\cD$ は反射的部分圏で、反射は $T$ である。逆に、反射的部分圏から決まるモナドは、(i) をみたす。
+\end{prop}
+\begin{proof}
+(i)$\Rightarrow$(ii)：$\mu\,T\eta=1=\mu\,\eta T$ なので、どちらも $\mu^{-1}$ に等しい。(ii)$\Rightarrow$(iii)：$\eta_Aa=T(a)\eta_{TA}=T(a)T(\eta_A)=T(a\eta_A)=1$ と $a\eta_A=1$ による。(iii)$\Rightarrow$(i)：$(TA,\mu_A)$ は代数である。
+
+これらが成り立つとする。(iii) により、$A$ が代数の構造 $a$ をもつなら、$\eta_A$ は同型で $a=\eta_A^{-1}$ である。逆に、$\eta_A$ が同型なら、$a:=\eta_A^{-1}$ は、$\mu_AT(\eta_A)=1$ から $\mu_A=T(\eta_A)^{-1}=T(a)$ なので、\eqref{B:eq:alg} をみたす。このような $A,B$ の間の射 $f$ は、$\eta$ の自然性 $\eta_Bf=T(f)\eta_A$ により、いつも代数の射である。よって $U^T$ は $\cD$ への同型で、命題~\ref{B:prop:em} の随伴が、$\cD$ が反射的であることを表す。最後の主張は、例~\ref{B:ex:monads}(6) で見た。
+\end{proof}
+反射的部分圏は、「対象が、追加の構造ではなく、性質で選ばれる」場合のモナドである。層であることは前層の性質だが、加群であることは集合の性質ではない。この違いが、$\mu$ が同型かどうかに現れる。
+
+\subsection{Beck の定理}\label{B:ss:beck}
+$K$ が圏同値になる条件を調べる。鍵は、代数 $(A,a)$ が、自由な代数からの「生成元と関係式」で書けることである。
+
+\begin{lem}\label{B:lem:split}
+\tP\ 射 $f,g:A\rightrightarrows B$、$q:B\to C$ と、逆向きの射 $s:C\to B$、$t:B\to A$ が
+\begin{equation}\label{B:eq:split}
+qf=qg,\qquad qs=1_C,\qquad ft=1_B,\qquad gt=sq
+\end{equation}
+をみたすなら、$q$ は $f,g$ の余等化子である。どんな関手も、これを余等化子に移す。このような図式を\textbf{分裂余等化子}という。
+\end{lem}
+\begin{proof}
+$hf=hg$ なら、$h=hft=hgt=(hs)q$ となる。$h=kq$ なら $k=kqs=hs$ なので、$k$ はただ 1 つである。関手は \eqref{B:eq:split} を保つ。
+\end{proof}
+$T$ 代数 $(A,a)$ について、$f=\mu_A$、$g=T(a):TTA\rightrightarrows TA$、$q=a$、$s=\eta_A$、$t=\eta_{TA}$ は \eqref{B:eq:split} をみたす。$qf=qg$ と $qs=1$ は \eqref{B:eq:alg}、$ft=1$ は \eqref{B:eq:monad}、$gt=sq$ は $\eta$ の自然性である。よって
+\begin{equation}\label{B:eq:canon}
+\begin{tikzcd}
+TTA\arrow[r,shift left,"\mu_A"]\arrow[r,shift right,"T(a)"'] & TA\arrow[r,"a"] & A
+\end{tikzcd}
+\end{equation}
+は、$\cC$ の分裂余等化子である。
+
+$\cD$ の射の組 $f,g:B\rightrightarrows B'$ について、$Gf,Gg$ が、$\cC$ のある分裂余等化子の 2 本の射になるとき、$(f,g)$ は \textbf{$G$ 分裂}であるという。
+
+\begin{thm}[Beck の定理]\label{B:thm:beck}
+\tP\ $F\adj G$、$G:\cD\to\cC$、$T=GF$ とする。比較関手 $K:\cD\to\Alg\cC T$ が圏同値であるための必要十分条件は、次の 2 つである。
+\begin{enumerate}[label=(B\arabic*),leftmargin=2.8em]
+\item $h$ が $\cD$ の射で、$G(h)$ が同型なら、$h$ は同型である。
+\item $\cD$ のどの $G$ 分裂な組 $(f,g)$ も、$\cD$ に余等化子をもち、$G$ はそれを保つ。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+\textbf{必要性。}$U^TK=G$ なので、$K$ が圏同値なら、$U^T$ について示せばよい。(B1) 代数の射 $h:(A,a)\to(B,b)$ が、$\cC$ で逆射 $k$ をもつとする。$k\,b=k\,b\,T(h)T(k)=k\,h\,a\,T(k)=a\,T(k)$ なので、$k$ も代数の射である。(B2) $f,g:(A,a)\rightrightarrows(B,b)$ とし、$q:B\to C$ を $\cC$ での分裂余等化子とする。補題~\ref{B:lem:split} により、$T(q)$ は $T(f),T(g)$ の余等化子である。$q\,b\,T(f)=q\,f\,a=q\,g\,a=q\,b\,T(g)$ だから、$c\,T(q)=q\,b$ となる $c:TC\to C$ がただ 1 つある。
+\[
+c\,\eta_C\,q=c\,T(q)\,\eta_B=q\,b\,\eta_B=q,\qquad c\,T(c)\,TT(q)=c\,T(q)\,T(b)=q\,b\,T(b)=q\,b\,\mu_B=c\,\mu_C\,TT(q)
+\]
+で、$q$ と $TT(q)$ はエピ射だから、$(C,c)$ は代数で、$q$ は代数の射である。代数の射 $h:(B,b)\to(D,d)$ が $hf=hg$ をみたすなら、$h=h'q$ となる $h'$ がただ 1 つあり、$h'c\,T(q)=h'q\,b=h\,b=d\,T(h)=d\,T(h')\,T(q)$ から、$h'$ も代数の射である。よって $q$ は $\Alg\cC T$ での余等化子で、$U^T$ はそれを保つ（余等化子は同型を除いて一意なので、どの余等化子でも同じ）。
+
+\textbf{十分性。}$K$ の左随伴 $L$ を作る。$(A,a)\in\Alg\cC T$ に対し、$\cD$ の 2 本の射
+\begin{equation}\label{B:eq:L}
+\varepsilon_{FA},\ F(a):FGFA\rightrightarrows FA
+\end{equation}
+を考える。$G$ を施すと \eqref{B:eq:canon} の 2 本になるから、$G$ 分裂である。(B2) により、余等化子 $q:FA\to L(A,a)$ がある。$B\in\cD$ について、射 $L(A,a)\to B$ は、$g:FA\to B$ で $g\,\varepsilon_{FA}=g\,F(a)$ となるものである。$g$ の転置を $f=G(g)\eta_A:A\to GB$ とする。$\cD(FGFA,B)\cong\cC(GFA,GB)$ による転置を計算すると、$g\,F(a)$ の転置は $f\,a$、$g\,\varepsilon_{FA}$ の転置は $G(g)$ で、$g=\varepsilon_BF(f)$ だから、$G(g)=G(\varepsilon_B)\,T(f)$ である。よって条件は $f\,a=G(\varepsilon_B)\,T(f)$、すなわち $f$ が代数の射 $(A,a)\to K(B)$ であることである。この全単射は $B$ について自然なので、第1巻 定理 5.2 により、$L$ は関手になり、$L\adj K$ である。
+
+単位が同型であることを見る。$(A,a)\to KL(A,a)$ は、$q$ の転置 $u=G(q)\eta_A:A\to GL(A,a)$ である。(B2) により、$G(q)$ は \eqref{B:eq:canon} の 2 本の余等化子なので、$G(q)=u'a$ となる同型 $u':A\to GL(A,a)$ があり、$u=u'a\,\eta_A=u'$ である。（$\cC$ での逆射は、(B1) の証明で見たように、代数の射である。）余単位 $\bar\varepsilon_B:LK(B)\to B$ については、三角等式 $K(\bar\varepsilon_B)\,\bar\eta_{KB}=1$（$\bar\eta$ は $L\adj K$ の単位）と $\bar\eta$ が同型であることから、$K(\bar\varepsilon_B)$、したがって $G(\bar\varepsilon_B)$ は同型で、(B1) により $\bar\varepsilon_B$ も同型である。よって $K$ は圏同値である。
+\end{proof}
+この証明では、\eqref{B:eq:L} の余等化子で $L$ を作った。これは、「生成元 $A$ の上の自由な対象を、関係式で割る」という、よく知られた作り方である。双対に、左随伴 $F$ については、「$F(h)$ が同型なら $h$ は同型である」ことと、「$F$ 分裂な組が等化子をもち、$F$ がそれを保つ」ことが、$\cC$ がコモナド $FG$ の余代数の圏と圏同値であるための必要十分条件になる。
+
+\begin{ex}\label{B:ex:beck}
+(1) \textbf{代数系。}忘却関手 $U:\Grp\to\Set$ はモナド的である。(B1) は、全単射な準同型が同型であることによる。(B2) $f,g:A\rightrightarrows B$ を準同型とし、$q:B\to C$ を、$\Set$ での分裂余等化子とする。関手 $S\mapsto S\times S$ も分裂余等化子を保つから、$q\times q$ は $f\times f$、$g\times g$ の余等化子である。積 $m_B:B\times B\to B$ は、$q\,m_B(f\times f)=q\,f\,m_A=q\,g\,m_A=q\,m_B(g\times g)$ をみたすので、$C$ の上の積 $m_C$ を、$m_C(q\times q)=q\,m_B$ によって、ただ 1 通りに定める。$q\times q\times q$ などは全射だから、群の公理は $B$ から $C$ に移る。普遍性も同じように分かる。この議論は、演算が有限個の変数をもち、等式で定まる代数系（加群、環、Lie 代数など。忘却関手の左随伴は、自由な対象をとる関手である）すべてに使える。
+
+(2) \textbf{モナド的でない例。}$\Top\to\Set$ は、左随伴（離散位相）をもつが、モナド的ではない。連続な全単射は同相とは限らず、(B1) が成り立たない。対応するモナドは恒等関手で、その代数の圏は $\Set$ である。
+\end{ex}
+
+位相の条件でも、代数系のように振る舞うものがある。
+
+\begin{prop}[Manes]\label{B:prop:chaus}
+\tP\ 忘却関手 $\CHaus\to\Set$ はモナド的である。
+\end{prop}
+\begin{proof}
+左随伴は、離散位相を入れる関手と $\beta$（第1巻 定理 6.7）の合成である。(B1) コンパクト空間から Hausdorff 空間への連続な全単射は同相である。(B2) $f,g:A\rightrightarrows B$ を $\CHaus$ の射、$q:B\to C$ を、$s,t$ をもつ、$\Set$ での分裂余等化子とする。$R=\{(b,b')\in B\times B:q(b)=q(b')\}$ が閉集合であることを示す。
+\[
+A':=\{(x,x')\in A\times A:g(x)=g(x')\}
+\]
+とおく。$(b,b')\in R$ なら、$x=t(b)$、$x'=t(b')$ について、$f(x)=b$、$f(x')=b'$、$g(x)=sq(b)=sq(b')=g(x')$ である。逆に、$(x,x')\in A'$ なら、$qf(x)=qg(x)=qg(x')=qf(x')$ である。よって $R=(f\times f)(A')$ で、$A'$ はコンパクトだから、$R$ はコンパクト、したがって閉である。コンパクト Hausdorff 空間を閉な同値関係で割った商はコンパクト Hausdorff である\tC ので、$C=B/R$ に商位相を入れると $\CHaus$ の対象になる。$hf=hg$ となる連続写像 $h:B\to D$ は、$h=(hs)q$ と書けて、$hs$ は商位相について連続である。よって $q$ は $\CHaus$ での余等化子で、下にある集合は $C$ である。
+\end{proof}
+対応するモナドは、集合 $S$ に $\beta S$（$S$ の上の超フィルターの集合\tC）を対応させる。代数の構造 $\beta A\to A$ は、「どの超フィルターにも極限を 1 つ指定する」ことである。コンパクト Hausdorff 位相は、「無限個の変数をもつ演算」とみれば、代数的な構造になっている。連続関数の環をとる操作で、$\CHaus\op$ が、単位元をもつ可換な $C^*$環の圏と圏同値になること（第1巻 例 2.11、非可換幾何1 定理 2.7）と、よく合う見方である。
+
+\subsection{応用：層の貼り合わせ}\label{B:ss:desc}
+Beck の定理の双対を、層の逆像に使う。$X$ を位相空間、$\cU=\{U_a\}$ を開被覆とし、$Y=\coprod_aU_a$、$p:Y\to X$ を包含から決まる写像とする。$U_{ab}=U_a\cap U_b$ などと書く。$\Sh(Y)=\prod_a\Sh(U_a)$ である。
+
+\begin{defn}\label{B:def:desc}
+層 $\sG_a\in\Sh(U_a)$ の族と、射 $\varphi_{ba}:\sG_a|_{U_{ab}}\to\sG_b|_{U_{ab}}$ の族で
+\begin{equation}\label{B:eq:desc}
+\varphi_{aa}=1,\qquad\varphi_{cb}\,\varphi_{ba}=\varphi_{ca}\quad(U_{abc}\text{ の上で})
+\end{equation}
+をみたすものを、\textbf{降下データ}（貼り合わせのデータ）という。射 $h_a:\sG_a\to\sG_a'$ の族で、$\varphi'_{ba}h_a=h_b\varphi_{ba}$ となるものを射として、降下データの圏 $\Desc(\cU)$ を定める。
+\end{defn}
+\eqref{B:eq:desc} で $c=a$ とすると $\varphi_{ab}\varphi_{ba}=1$ なので、$\varphi_{ba}$ は自動的に同型である。第1巻 命題 2.12 の、ベクトル束の貼り合わせ関数と同じ形をしている。
+
+\begin{thm}\label{B:thm:desc}
+\tP\ $\sF\mapsto(\sF|_{U_a},\ \varphi_{ba}=1)$ は、圏同値 $\Sh(X)\simeq\Desc(\cU)$ である。
+\end{thm}
+\begin{proof}
+随伴 $p^{-1}\adj p_*$（第1巻 定理 7.2）のコモナド $L=p^{-1}p_*$ を考える。$p^{-1}\sF=(\sF|_{U_a})_a$ で、$\sG=(\sG_a)$ と開集合 $V\subset U_a$ について
+\[
+(p_*\sG)(W)=\prod_b\sG_b(W\cap U_b),\qquad(L\sG)_a(V)=\prod_b\sG_b(V\cap U_b)
+\]
+である。余単位 $L\sG\to\sG$ は $b=a$ の成分への射影、$\delta=p^{-1}\eta p_*$ は、$(s_c)_c\mapsto\bigl((s_c|_{V\cap U_{bc}})_c\bigr)_b$ である。
+
+余代数の構造 $\theta:\sG\to L\sG$ は、$V\subset U_a$ について制限と両立する写像 $\sG_a(V)\to\sG_b(V\cap U_b)$ の族、すなわち、射 $\varphi_{ba}:\sG_a|_{U_{ab}}\to\sG_b|_{U_{ab}}$ の族である。$\varepsilon\theta=1$ は $\varphi_{aa}=1$ を意味する。$s\in\sG_a(V)$ について、$L(\theta)\theta(s)$ の $(b,c)$ 成分は $\varphi_{cb}\varphi_{ba}(s|)$、$\delta\theta(s)$ の $(b,c)$ 成分は $\varphi_{ca}(s|)$ なので（どちらも $V\cap U_{bc}$ の上）、$L(\theta)\theta=\delta\theta$ は \eqref{B:eq:desc} の 2 つ目である。余代数の射の条件 $\theta'h=L(h)\theta$ は、成分ごとに見ると $\varphi'_{ba}h_a=h_b\varphi_{ba}$ である。よって $L$ の余代数の圏は $\Desc(\cU)$ で、比較関手 $\sF\mapsto(p^{-1}\sF,\,p^{-1}\eta_\sF)$ は、定理の関手である。
+
+Beck の定理の双対の条件を確かめる。どの点 $x\in X$ も、ある $U_a$ に入るので、$p^{-1}\sF\to p^{-1}\sF'$ が同型なら、$\sF\to\sF'$ は茎で同型、したがって同型である。$\Sh(X)$ には等化子があり、$p^{-1}$ は有限極限を保つ（第1巻 定理 7.2(d)）から、等化子についての条件も成り立つ。
+\end{proof}
+逆の関手は、\eqref{B:eq:L} の双対で、$V$ の上の切断が、$s_a\in\sG_a(V\cap U_a)$ の族で $\varphi_{ba}(s_a)=s_b$ となるものであるような層を作る。手で書けば直接の証明もできるが、ここでは、使った性質が「$p^{-1}$ が完全で、情報を失わない」ことだけだと分かる。だから、環の拡大など、ほかの場面にも同じ証明が使える（問~\ref{pr:B_galois}）。gerbe でねじれた束（gerbe1 §6）は、\eqref{B:eq:desc} の 2 つ目の等式が、$\U(1)$ に値をとる関数の分だけずれたものである。
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 随伴 $F\adj G$ からモナド $GF$ ができる。代数は $a:TA\to A$、$a\eta=1$、$a\,T(a)=a\,\mu$。
+\item $\mu$ が同型であるモナド $=$ 反射的部分圏。
+\item $G$ がモナド的 $\iff$ 同型を判定し、$G$ 分裂な組の余等化子があり、それを保つ。
+\item 開被覆 $p:Y\to X$ の $p^{-1}p_*$ の余代数 $=$ 降下データ。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_state}
+(a) 集合 $T$ を固定し、随伴 $-\times T\adj\Map(T,-)$（$\Set$）から決まるモナド $M(S)=\Map(T,S\times T)$ の、$\eta$ と $\mu$ を書け。(b) 群 $G$ について、$\Set$ の上のコモナド $L(S)=\Map(G,S)$ を、忘却関手 $\Fun{\Bg G}\Set\to\Set$ とその右随伴（第1巻 問 13(b)）から作り、その余代数が $G$ の作用する集合であることを確かめよ。(c) 順序集合の Galois 接続 $f\adj g$（$f:P\to Q$）について、モナド $gf$ の代数は何か。体の拡大 $L/k$ と、中間体、$\Aut(L/k)$ の部分群の間の Galois 接続ではどうなるか。
+\end{probl}
+\begin{probl}{標準}{B_tf}
+捩れのない Abel 群のなす充満部分圏 $\ct{TF}\subset\Ab$ を考える。(a) 包含 $\ct{TF}\to\Ab$ と、忘却関手 $\Ab\to\Set$ は、どちらもモナド的であることを示せ。(b) 合成 $\ct{TF}\to\Set$ は左随伴をもつが、モナド的でないことを示せ。\hint{対応する $\Set$ の上のモナドを求める。}(c) (b) で、Beck の定理の条件のどちらが成り立たないか。
+\end{probl}
+\begin{probl}{標準}{B_galois}
+$R\to S$ を環の準同型とし（$R$、$S$ は可換とする）、$S$ は $R$ 上忠実平坦、すなわち、$S\ot_R-$ は完全で、$S\ot_RM=0$ なら $M=0$ であるとする。(a) $\Mod R$ は、$\Mod S$ の上のコモナド $L(N)=S\ot_RN$（$N$ を $R$ 加群とみる）の余代数の圏と圏同値であることを示せ。(b) $R=\R$、$S=\C$ のとき、余代数は、複素ベクトル空間 $W$ と、反線形な $\sigma:W\to W$ で $\sigma^2=1$ となるものの組であることを示せ。(a) の圏同値は、何を言っているか。
+\end{probl}

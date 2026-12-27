@@ -1,0 +1,136 @@
+%==================================================
+% 圏論 第2巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：圏論}\\[6mm]
+{\Large\sffamily 第 2 巻}\\[8mm]
+{\Huge\sffamily\bfseries モナド・アーベル圏・Kan 拡張}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026 年 12 月 27 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 前提は、圏論 第1巻と、基礎3（層とコホモロジー）である。前半では、モナドと Beck の定理、アーベル圏と図式の補題を扱い、この巻の中心である Kan 拡張に進む。点ごとの公式と、随伴との関係を証明し、第1巻の極限、随伴、米田の補題を、Kan 拡張の特別な場合として見直す。例は、群の表現、層の順像と逆像、$K$ 群からとる。後半では、入射的分解を反射的部分圏への反射とみて導来圏を作り、導来関手を Kan 拡張として構成する。最後に、\Cech{} コホモロジーと導来関手の一致と、局所系の順像について、モノドロミーの条件のもとで $\bR j_*\cL=j_!\cL$ となることを示す。全 2 巻のシリーズの最終巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{モナド（§\ref{B:sec2}）：}随伴からモナドとその代数を作り、Beck の定理で、代数の圏かどうかを判定できる。
+\item \textbf{アーベル圏（§\ref{C:sec3}）：}元のない圏でも、蛇の補題や長完全列を、自分で証明できる。
+\item \textbf{Kan 拡張（§\ref{D:sec4}）：}左と右の Kan 拡張を、点ごとの公式で計算し、極限と随伴をその特別な場合として説明できる。
+\item \textbf{例（§\ref{E:sec5}）：}誘導表現、前層の逆像、$j_!$ と $j_*$、基の上の層の延長を、Kan 拡張として扱える。
+\item \textbf{導来圏（§\ref{F:sec6}）：}擬同型、写像錐、局所化を理解し、$\Ext$ を導来圏の射として計算できる。
+\item \textbf{導来関手（§\ref{G:sec7}）：}$\bR F$ を定義し、非輪状分解、合成、随伴を使って、層のコホモロジーと $\bR j_*$ を計算できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\textbf{前提。}圏論 第1巻の §2〜§5 と §6.4 を使う（命題~\ref{B:prop:chaus} だけは、§6.3 の Stone--\Cech{} コンパクト化も使う）。§\ref{B:ss:desc}、§\ref{C:sec3} の層についての部分、§\ref{E:ss:sh}、§\ref{G:sec7} では、第1巻 §7（層の関手）と、基礎3 §2〜§4、§7、付録（層、\Cech{} コホモロジー、超コホモロジー）を使う。§\ref{E:ss:kth} では、指数定理2 §2・§3（ベクトル束、$K$ 群）を使う。例では、ほかの巻も引くが、知らないものは飛ばしてよい。前の巻の番号は「第1巻 定理 5.2」「基礎3 定理 A.11」のように引く。「第1巻」は、いつも圏論の第1巻を指す。一覧は巻末にある。
+
+\textbf{最短で読むなら。}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \textbf{Kan 拡張まで：}§\ref{D:ss:def}〜§\ref{D:ss:all} と、§\ref{E:ss:grp}・§\ref{E:ss:sh}。
+\item \textbf{導来圏と層のコホモロジー：}§\ref{C:ss:add}〜§\ref{C:ss:cpx}、§\ref{D:ss:def}〜§\ref{D:ss:adj}（定理~\ref{D:thm:adj}(a) が鍵である）、§\ref{F:sec6}、§\ref{G:sec7}。
+\item \textbf{初読で飛ばしてよい：}定理~\ref{B:thm:beck} の証明、命題~\ref{B:prop:chaus}、例~\ref{D:ex:nonpt}、§\ref{E:ss:kth}、§\ref{E:ss:sk}、補題~\ref{F:lem:res} の証明。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_state}（§\ref{B:sec2}）、問~\ref{pr:C_five}（§\ref{C:sec3}）、問~\ref{pr:D_poset}・\ref{pr:D_square}（§\ref{D:sec4}）、問~\ref{pr:E_ind}（§\ref{E:sec5}）、問~\ref{pr:F_qis}（§\ref{F:sec6}）、問~\ref{pr:G_ext}・\ref{pr:G_circ}（§\ref{G:sec7}）である。
+
+\textbf{3 つのタグ。}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\textbf{問題のレベル。}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.7cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+随伴からモナド、代数の圏、冪等モナド $=$ 反射的部分圏 & 証明 & §\ref{B:ss:monad}・\ref{B:ss:alg} \\
+Beck の定理、$\CHaus\to\Set$ がモナド的であること & 証明（閉同値関係による商が Hausdorff であることは引用） & §\ref{B:ss:beck} \\
+層の貼り合わせ（降下） & 証明 & §\ref{B:ss:desc} \\
+$\Sh(X)$ がアーベル圏であること、蛇の補題、長完全列 & 証明 & §\ref{C:sec3} \\
+Freyd--Mitchell の埋め込み、Grothendieck 圏の入射的対象 & 主張だけ引用（使わない） & §\ref{C:ss:cpx} \\
+Kan 拡張の点ごとの公式、随伴との関係、極限・米田・$F_!$ が Kan 拡張であること & 証明 & §\ref{D:sec4} \\
+誘導と余誘導、$\fp$・$j_!$・$j_*$、基の上の層 & 証明 & §\ref{E:ss:grp}・\ref{E:ss:sh} \\
+$K(X)=\colim K(M)$、多様体の上の自然変換の延長 & 証明（束の滑らかな近似は引用） & §\ref{E:ss:kth} \\
+反射は局所化、$\De^+(\cA)\simeq\Ho^+(\Inj\cA)$、$\Ext$ の長完全列 & 証明 & §\ref{F:sec6} \\
+三角圏の公理 & 主張だけ引用（使わない） & §\ref{F:ss:tri} \\
+導来関手の存在、非輪状分解、合成、随伴 & 証明 & §\ref{G:sec7} \\
+\Cech{} 超コホモロジー $=$ $\bR\Gamma$（パラコンパクト） & 証明（基礎3 の定理から） & §\ref{G:ss:cech} \\
+$j_!,\bR j_*,i_*,\bR i^!$ の完全三角、$\bR j_*\cL=j_!\cL$（モノドロミーの条件つき） & 証明 & §\ref{G:ss:comp}・\ref{G:ss:calc} \\
+\midrule
+下に有界でない複体、$\bR f_!\adj f^!$、層のテンソル積の導来関手 & 扱わない（言及だけ） & --- \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{表~\thetable: この巻で証明する範囲。}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\textbf{全 7 節の地図。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：延ばすという問題、「同型とみなす」という問題 \\
+§\ref{B:sec2} & モナド：代数、冪等モナド、Beck の定理、層の貼り合わせ \\
+§\ref{C:sec3} & アーベル圏：足し算、核と余核、細分つきの元、蛇の補題、長完全列 \\
+§\ref{D:sec4} & Kan 拡張：定義、点ごとの公式、随伴との関係、第1巻の見直し \\
+§\ref{E:sec5} & Kan 拡張の例：誘導表現、前層と層、$K$ 群、骨格 \\
+§\ref{F:sec6} & 導来圏の入口：写像錐、局所化、入射的分解、$\Ext$、完全三角 \\
+§\ref{G:sec7} & 導来関手とまとめ：Kan 拡張としての $\bR F$、層のコホモロジー、随伴、$\bR j_*$ の計算 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+第1巻の規約（宇宙 $\Univ$、局所的に小さい圏、$gf$ は「$f$ の次に $g$」、$F\adj G$ の $F$ が左随伴、前層と層の記号）を、そのまま使う。この巻で加える記号と約束を、表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+項目 & 本書の規約 & 注意 \\
+\midrule
+モナド、代数 & $(T,\eta,\mu)$、$a:TA\to A$、$\Alg\cC T$ & $T=GF$、$\mu=G\varepsilon F$ \\
+左 Kan 拡張 & $\eta:F\To(\Lan_KF)K$、$\Nat(\Lan_KF,H)\cong\Nat(F,HK)$ & 断らない限り、点ごと \\
+右 Kan 拡張 & $\varepsilon:(\Ran_KF)K\To F$、$\Nat(H,\Ran_KF)\cong\Nat(HK,F)$ & \\
+コンマ圏 & $\cma Kd$：$(c,\ Kc\to d)$、$\cma dK$：$(c,\ d\to Kc)$ & 左は $\cma Kd$、右は $\cma dK$ \\
+複体 & 微分は次数を $1$ 上げる。$X[k]^n=X^{n+k}$、$d_{X[k]}=(-1)^kd$ & $A[-k]$ は $A$ を次数 $k$ に置く \\
+写像錐 & $\cone(\varphi)^n=X^{n+1}\oplus Y^n$、$d(x,y)=(-dx,\varphi x+dy)$ & 基礎3 付録 A.7 と同じ \\
+圏の記号 & $\Ch(\cA)$、$\Ho(\cA)$、$\De(\cA)$：複体、ホモトピー圏、導来圏 & $^+$ は下に有界、$^-$ は上に有界 \\
+導来関手 & $\bR F$、$\bR^nF=H^n(\bR F)$ & 右導来関手は\textbf{左} Kan 拡張 \\
+コホモロジー & $H^k(X,\sF)=\bR^k\Gamma(X,\sF)$（§\ref{G:ss:cech} から後） & パラコンパクトなら \Cech{} と一致 \\
+モノドロミー & $T$、$T_k$（1 周したときの自己同型） & 向きで $T^{\pm1}$ が変わるが、結果にはよらない \\
+\bottomrule
+\end{tabular}
+\caption{この巻で加える規約。}\label{A:tab:conv}
+\end{table}
+\clearpage

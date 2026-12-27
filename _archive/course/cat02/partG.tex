@@ -1,0 +1,257 @@
+%==================================================
+% 圏論 第2巻　§7
+%==================================================
+\Needspace*{16\baselineskip}
+\section{導来関手とまとめ}\label{G:sec7}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 右導来関手 $\bR F$ は、「擬同型を同型にする関手」に沿った、$F$ の左 Kan 拡張である。定理~\ref{D:thm:adj} により、$\bR F(X)=F(X\text{ の入射的分解})$ となる。
+\item 層のコホモロジーは、大域切断の導来関手である。基礎3 の \Cech{} コホモロジーと、パラコンパクトな空間で一致することを示す。
+\item 完全な左随伴をもつ関手の導来関手は、導来圏でも随伴になる。開集合と閉集合の 6 つの関手は、導来圏で 2 つの完全三角を作る。
+\item 正規交差因子の補集合の局所系 $\cL$ について、どの成分のまわりのモノドロミーも $1$ を固有値にもたなければ、$\bR j_*\cL=j_!\cL$ である。
+\end{enumerate}
+\end{goalbox}
+この節では、$\cA,\cB$ をアーベル圏とし、$\cA$ は入射的対象を十分もつとする。
+
+\subsection{導来関手は Kan 拡張である}\label{G:ss:der}
+$F:\cA\to\cB$ を加法的な関手とする。複体に項ごとに $F$ を施すと、ホモトピーは保たれるので、関手 $F:\Ho^+(\cA)\to\Ho^+(\cB)$ ができる。局所化の関手を $\Qu_\cA:\Ho^+(\cA)\to\De^+(\cA)$、$\Qu_\cB:\Ho^+(\cB)\to\De^+(\cB)$ とする。$F$ が完全でなければ、擬同型を擬同型に移すとは限らず、$\De^+(\cA)$ からの関手にはならない。そこで、$\Qu_\cB F$ を $\Qu_\cA$ に沿って、できるだけよく延ばすことを考える。
+
+\begin{defn}\label{G:def:der}
+$\Qu_\cB F$ の $\Qu_\cA$ に沿った\textbf{左} Kan 拡張 $\bR F:\De^+(\cA)\to\De^+(\cB)$ を、$F$ の\textbf{右導来関手}という。付随する自然変換を $\xi:\Qu_\cB F\To(\bR F)\Qu_\cA$ と書く。$\Ho^-$、$\De^-$ の上で、$\Qu_\cB F$ の $\Qu_\cA$ に沿った\textbf{右} Kan 拡張を、\textbf{左導来関手} $\bL F$ という。
+\end{defn}
+\begin{center}
+\begin{tikzcd}[column sep=huge,row sep=large]
+\Ho^+(\cA)\arrow[r,"F"]\arrow[d,"\Qu_\cA"'] & \Ho^+(\cB)\arrow[d,"\Qu_\cB"]\arrow[dl,Rightarrow,shorten <=8pt,shorten >=8pt,"\xi"']\\
+\De^+(\cA)\arrow[r,"\bR F"'] & \De^+(\cB)
+\end{tikzcd}
+\end{center}
+左右の言葉が逆になるのは、「右導来」が、$F(X)\to\bR F(X)$ という向き（分解を右に延ばすこと）から、「左 Kan 拡張」が、$\eta:F\To(\Lan F)K$ という向き（普遍性が、そこから出ていく射についてのものであること）から、それぞれ名づけられたためである。
+
+\begin{thm}\label{G:thm:der}
+\tP\ $\cA$ が入射的対象を十分もつなら、どの加法的な $F:\cA\to\cB$ にも $\bR F$ があり、
+\begin{equation}\label{G:eq:rf}
+\bR F(X)=F(\rho(X)),\qquad\xi_X=F(\eta_X):F(X)\to F(\rho(X))
+\end{equation}
+である。ここで、$\eta_X:X\to\rho(X)$ は入射的分解である。この Kan 拡張は、点ごとで、絶対的である。
+\end{thm}
+\begin{proof}
+定理~\ref{F:thm:dplus} により、$\Qu_\cA$ は、$\rho:\Ho^+(\cA)\to\Ho^+(\Inj\cA)$ とみてよく、$\rho$ は、包含 $i$ を右随伴にもつ。よって、定理~\ref{D:thm:adj}(a) により、$\Lan_\rho(\Qu_\cB F)=\Qu_\cB F\,i$ で、付随する自然変換は $\Qu_\cB F\eta$ である。
+\end{proof}
+入射的分解をとってから $F$ を施す、という教科書の定義は、ここでは、「右随伴があれば、Kan 拡張は、それを合成するだけでよい」という一般論から出てきた。分解の選び方によらないことも、$X$ についての関手性も、Kan 拡張の一意性に含まれている。射影的対象が十分あるときの $\bL F(X)=F(P)$（$P\to X$ は射影分解）も、双対から同じように得られる。
+
+$\bR^nF(X):=H^n(\bR F(X))$ とおく。$A\in\cA$ と入射的分解 $A\to I\bu$ について、$\bR^nF(A)=H^n(F(I\bu))$ である。$F$ が左完全なら、$0\to F(A)\to F(I^0)\to F(I^1)$ は完全なので、$\bR^0F=F$ となる。$F$ が完全なら、$F$ は擬同型を保ち、$\xi$ は同型、$\bR F$ は項ごとに $F$ を施すだけである。
+
+\begin{prop}\label{G:prop:les}
+\tP\ $\bR F$ は、完全三角を完全三角に移す。とくに、$F$ が左完全なら、短完全列 $0\to A\to B\to C\to0$ から、長完全列
+\[
+0\to F(A)\to F(B)\to F(C)\to\bR^1F(A)\to\bR^1F(B)\to\bR^1F(C)\to\bR^2F(A)\to\cdots
+\]
+ができる。
+\end{prop}
+\begin{proof}
+命題~\ref{F:prop:les} の証明のように、三角は、入射的な複体の間の射 $\varphi':I\to J$ の写像錐の列としてよい。$F$ は加法的なので、$F(\cone(\varphi'))=\cone(F(\varphi'))$ で、$\cone(\varphi')$ は入射的な複体だから、これは $\bR F$ の値である。後半は、補題~\ref{F:lem:cone}(a) の長完全列による。
+\end{proof}
+
+\begin{ex}\label{G:ex:der}
+(1) $\bR^n\cA(A,-)=\Ext^n(A,-)$ である（定義~\ref{F:def:ext}）。
+
+(2) 右 $R$ 加群 $M$ について、$\bL_n(M\ot_R-)=\Tor_n^R(M,-)$ という。$P\to N$ を射影分解とすると、$\Tor_n^R(M,N)=H_n(M\ot_RP)$ である。
+
+(3) 群 $G$ の $\Z$ 上の表現の圏 $\Fun{\Bg G}{\Ab}=\Mod{\Z[G]}$ で、不変元 $M\mapsto M^G=\lim_{\Bg G}M=\Hom_{\Z[G]}(\Z,M)$ の導来関手を、\textbf{群コホモロジー} $H^n(G,M)=\Ext^n_{\Z[G]}(\Z,M)$ という。余不変元 $M_G=\colim_{\Bg G}M=\Z\ot_{\Z[G]}M$ の左導来関手が、群のホモロジー $H_n(G,M)$ である。極限と余極限は Kan 拡張だから、これらは「Kan 拡張の導来関手」、すなわち、2 つの Kan 拡張を続けて行ったものである。
+\end{ex}
+
+入射的分解は、実際の計算では使いにくいことが多い。左完全な $F$ について、$\bR^nF(J)=0$（$n\ge1$）となる $J\in\cA$ を \textbf{$F$ 非輪状}であるという。
+
+\begin{thm}[非輪状分解]\label{G:thm:acyc}
+\tP\ $F$ を左完全とし、$X\to J$ を、下に有界な複体の擬同型で、どの $J^n$ も $F$ 非輪状であるとする。このとき、$\xi_J:F(J)\to\bR F(J)\cong\bR F(X)$ は、$\De^+(\cB)$ の同型である。
+\end{thm}
+\begin{proof}
+$Z:=\cone(\eta_J:J\to\rho(J))$ は、下に有界で非輪状で、どの $Z^n=J^{n+1}\oplus\rho(J)^n$ も $F$ 非輪状である。$B^n:=\im(Z^{n-1}\to Z^n)=\Ker(Z^n\to Z^{n+1})$ とおくと、$0\to B^n\to Z^n\to B^{n+1}\to0$ は完全である。$n$ が小さければ $B^n=0$ である。$B^n$ が $F$ 非輪状なら、長完全列から、$B^{n+1}$ も $F$ 非輪状で、$0\to F(B^n)\to F(Z^n)\to F(B^{n+1})\to0$ は完全である。帰納法により、これがすべての $n$ で成り立つので、$F(Z)=\cone(F(\eta_J))$ は非輪状、すなわち $F(\eta_J)=\xi_J$ は擬同型である。
+\end{proof}
+
+\subsection{層のコホモロジー}\label{G:ss:cech}
+$X$ を位相空間とする。大域切断 $\Gamma(X,-):\Sh(X)\to\Ab$ の導来関手 $\bR\Gamma(X,-)$ を考える。基礎3 では、$H^p(X,\sF)$ を \Cech{} コホモロジーで定義し、導来関手による定義との一致は、引用にとどめた（同巻 §4.4）。ここで、それを証明する。
+
+\begin{lem}\label{G:lem:injsh}
+\tP\ $\sI$ を $\Sh(X)$ の入射的対象とする。
+
+(a) 開集合 $U$ について、$\sI|_U$ は $\Sh(U)$ の入射的対象で、制限 $\sI(X)\to\sI(U)$ は全射である。
+
+(b) どの開被覆 $\cU$ についても、$0\to\sI(X)\to\check C^0(\cU,\sI)\to\check C^1(\cU,\sI)\to\cdots$ は完全である。とくに、$\check H^p(\cU,\sI)=0$（$p\ge1$）である。
+\end{lem}
+\begin{proof}
+(a) $j^{-1}$ は、完全な関手 $j_!$ の右随伴だから、入射的対象を保つ（第1巻 命題 7.8(a)）。$\Z_{U\subset X}=j_!\Z_U\to\Z_X$ はモノ射で（第1巻 式 (22)）、$\Hom(\Z_{U\subset X},\sI)=\sI(U)$（同 問 18(a)）なので、$\sI(X)=\Hom(\Z_X,\sI)\to\sI(U)$ は全射である。
+
+(b) 被覆の番号の集合に全順序を入れ、$\sK_p:=\bigoplus_{i_0<\dots<i_p}\Z_{U_{i_0\cdots i_p}\subset X}$ とおく。番号 $i_k$ を除く包含 $U_{i_0\cdots i_p}\subset U_{i_0\cdots\widehat{i_k}\cdots i_p}$ の交代和で、層の複体 $\cdots\to\sK_1\to\sK_0\to\Z_X\to0$ ができる。$x$ での茎は、集合 $S_x=\{i:x\in U_i\}$ の有限部分集合を単体とする複体の、（$\Z_X$ の項を加えた）鎖複体である。$S_x$ は空でないので、$i\in S_x$ を 1 つ選び、単体の先頭に $i$ を付け加える写像（$i$ を既に含む単体では $0$。順序を直すときに符号をつける）が、恒等写像と $0$ の間のホモトピーになる。よって、この複体は完全である。$\Hom(-,\sI)$ は完全で、$\Hom(\sK_p,\sI)=\prod\sI(U_{i_0\cdots i_p})=\check C^p(\cU,\sI)$ だから（基礎3 の余鎖は交代的なので、$i_0<\dots<i_p$ の成分だけで決まる）、主張が出る。
+\end{proof}
+
+\begin{thm}\label{G:thm:cech}
+\tP\ $X$ をパラコンパクト Hausdorff 空間、$\cK\bu$ を下に有界な層の複体とする。基礎3 の（\Cech{}）超コホモロジーについて、自然に
+\[
+\mathbb H^k(X,\cK\bu)\cong H^k\bigl(\bR\Gamma(X,\cK\bu)\bigr)
+\]
+である。とくに、層 $\sF$ について $H^k(X,\sF)\cong\bR^k\Gamma(X,\sF)$ である。
+\end{thm}
+\begin{proof}
+入射的な複体への擬同型 $\cK\to\sI$ をとる。基礎3 定理 A.11 により、$\mathbb H^k(X,\cK)\cong\mathbb H^k(X,\sI)$ である（$X$ のパラコンパクト性は、ここで使う）。補題~\ref{G:lem:injsh}(b) と、基礎3 定理 7.6(b) により、どの開被覆 $\cU$ についても、$\mathbb H^k(\cU,\sI)\cong H^k(\Gamma(X,\sI))$ である。これは細分と両立するので、極限をとって $\mathbb H^k(X,\sI)\cong H^k(\Gamma(X,\sI))$ となる。$\Gamma(X,\sI)$ は $\bR\Gamma(X,\cK)$ である。射 $\cK\to\cK'$ は、ホモトピーを除いてただ 1 つの射 $\sI\to\sI'$ に延び、ホモトピックな射は $\mathbb H^k$ に同じ写像を引き起こすので、この同型は自然である。
+\end{proof}
+以後、どんな空間 $X$ についても、$H^k(X,\sF):=\bR^k\Gamma(X,\sF)$、$H^k(X,\cK\bu):=H^k(\bR\Gamma(X,\cK\bu))$ と書く。パラコンパクトな空間では、細層は $\Gamma$ 非輪状なので（基礎3 定理 4.7）、de Rham や Dolbeault の定理は、定理~\ref{G:thm:acyc} の場合になる。基礎3 で複体ごとに確かめたことの多くは、$\bR\Gamma$ が関手であることの言い換えである。
+
+\subsection{合成と随伴}\label{G:ss:comp}
+\begin{thm}\label{G:thm:comp}
+\tP\ $F:\cA\to\cB$、$F':\cB\to\cC$ を左完全な関手とし、$\cB$ も入射的対象を十分もつとする。$F$ が、入射的対象を $F'$ 非輪状な対象に移すなら、$\bR(F'F)\cong\bR F'\circ\bR F$ である。
+\end{thm}
+\begin{proof}
+$\bR F(X)=F(\rho(X))$ は、$F'$ 非輪状な対象からなる。定理~\ref{G:thm:acyc} により、$\bR F'(F(\rho(X)))\cong F'F(\rho(X))=\bR(F'F)(X)$ である。
+\end{proof}
+
+\begin{thm}\label{G:thm:adj}
+\tP\ $F:\cA\to\cB$ を完全な関手とし、右随伴 $G:\cB\to\cA$ をもつとする。$\cA,\cB$ は入射的対象を十分もつとする。このとき、項ごとに施した $F:\De^+(\cA)\to\De^+(\cB)$ と $\bR G$ は、随伴 $F\adj\bR G$ である。
+\end{thm}
+\begin{proof}
+$G$ は入射的対象を保つ（第1巻 命題 7.8(a)）ので、$G(\rho(Y))$ は入射的な複体である。\eqref{F:eq:hom} を 2 回使って
+\[
+\De^+(\cB)(F(X),Y)\cong\Ho(\cB)(F(X),\rho(Y))\cong\Ho(\cA)(X,G(\rho(Y)))\cong\De^+(\cA)(X,\bR G(Y))
+\]
+となる。2 つ目は、項ごとの随伴で、ホモトピーも移し合う。どれも自然である（$X$、$Y$ についての自然性は、局所化の (L2) により、$\Ho^+$ の射について見れば足りる）。
+\end{proof}
+$F$ が完全でなくても、左導来関手 $\bL F$ が同じように作れるなら、$\bL F$ と $\bR G$ は随伴になる\tC（[Mal]。導来関手が絶対的な Kan 拡張であることが効く）。この巻で使うのは、$F$ が完全な場合だけである。
+
+連続写像 $f:X\to Y$ について、$\fin$ は完全で、$f_*$ の左随伴だから、$f_*$ は入射的対象を保つ。よって
+\begin{equation}\label{G:eq:leray}
+\fin\adj\bR f_*,\qquad\bR(gf)_*\cong\bR g_*\,\bR f_*,\qquad\bR\Gamma(Y,\bR f_*\sF)\cong\bR\Gamma(X,\sF)
+\end{equation}
+である。最後の式は、$Y\to\pt$ との合成で、「$X$ のコホモロジーは、$f$ のファイバーに沿ってコホモロジーをとってから、$Y$ の上でとればよい」ことを表す（Leray）。
+
+\begin{prop}\label{G:prop:stalk}
+\tP\ $\bR^qf_*\sF$ は、前層 $V\mapsto H^q(f^{-1}(V),\sF)$ の層化である。とくに、$(\bR^qf_*\sF)_y=\colim_{V\ni y}H^q(f^{-1}(V),\sF)$ である。
+\end{prop}
+\begin{proof}
+$\sF\to\sI\bu$ を入射的分解とする。$\bR^qf_*\sF$ は、複体 $f_*\sI\bu$ のコホモロジー層だから、$V\mapsto H^q(\sI\bu(f^{-1}(V)))$ の層化である（余核だけに層化が要る）。補題~\ref{G:lem:injsh}(a) により、$\sI\bu|_{f^{-1}(V)}$ は $\sF|_{f^{-1}(V)}$ の入射的分解なので、これは $H^q(f^{-1}(V),\sF)$ である。
+\end{proof}
+
+\begin{thm}\label{G:thm:six}
+\tP\ $j:U\to X$ を開集合、$i:Z\to X$ をその補集合の包含とする。導来圏で
+\[
+j_!\adj j^{-1}\adj\bR j_*,\qquad i^{-1}\adj i_*\adj\bR i^!
+\]
+であり、$\sG\in\De^+(\Sh(X))$ について、次は完全三角である。
+\begin{gather}
+j_!j^{-1}\sG\to\sG\to i_*i^{-1}\sG\to j_!j^{-1}\sG[1],\label{G:eq:t1}\\
+i_*\bR i^!\sG\to\sG\to\bR j_*j^{-1}\sG\to i_*\bR i^!\sG[1].\label{G:eq:t2}
+\end{gather}
+\end{thm}
+\begin{proof}
+$j_!,j^{-1},i^{-1},i_*$ は完全なので、随伴は、第1巻 定理 7.5(a) と定理~\ref{G:thm:adj} による。\eqref{G:eq:t1} は、第1巻 式 (22) の 1 つ目の短完全列を、項ごとに使ったものである。\eqref{G:eq:t2} を示す。$\sG$ を入射的な複体 $\sI$ としてよい。第1巻 式 (22) の 2 つ目の列に、$0$ を付け加えた
+\[
+0\to i_*i^!\sI^n\to\sI^n\to j_*j^{-1}\sI^n\to0
+\]
+は完全である。実際、$V$ の上の切断では、$\sI^n(V)\to\sI^n(V\cap U)$ で、$\sI^n|_V$ は入射的だから、補題~\ref{G:lem:injsh}(a) により全射である。$j^{-1}\sI$ は入射的な複体なので、$j_*j^{-1}\sI=\bR j_*j^{-1}\sG$、$i^!\sI=\bR i^!\sG$ である。
+\end{proof}
+\eqref{G:eq:t2} に、完全な関手 $i^{-1}$ を施すと、$i^{-1}i_*=1$ なので
+\begin{equation}\label{G:eq:t3}
+\bR i^!\sG\to i^{-1}\sG\xrightarrow{\ \gamma\ }i^{-1}\bR j_*j^{-1}\sG\to\bR i^!\sG[1]
+\end{equation}
+となる。$\gamma$ は、第1巻 式 (23) の、$U$ の部分と $Z$ の部分をつなぐ射の導来版で、$\bR i^!\sG$ は、そのずれを測っている。
+
+\subsection{計算：\texorpdfstring{$\bR j_*\cL=j_!\cL$}{Rj*L=j!L} となる場合}\label{G:ss:calc}
+第1巻 例 7.6 と、一般化幾何4 §7.5 に出てきた式を示す。$D^*=\{z\in\C:0<|z|<r\}$ とし、$\C^m$ の中の開円板の積を多重円板という（$r$ は場合によって変わってよい）。
+
+\begin{lem}\label{G:lem:circ}
+\tP\ $B$ を $\R^m$ と微分同相な多様体、$\cL$ を $D^*\times B$ の上の局所系（有限次元の複素ベクトル空間をファイバーとする）とし、$V$ をファイバー、$T\in\GL(V)$ を、$D^*$ を 1 周したときのモノドロミーとする。
+\[
+H^0(D^*\times B,\cL)=\Ker(T-1),\qquad H^1(D^*\times B,\cL)\cong\Coker(T-1),\qquad H^q(D^*\times B,\cL)=0\ (q\ge2).
+\]
+\end{lem}
+\begin{proof}
+$D^*$ を、2 つの扇形 $S_1,S_2$ で覆う。$S_1\cap S_2$ は、2 つの扇形 $S',S''$ の非交和である。$S_1\times B$、$S_2\times B$、$S'\times B$、$S''\times B$ は、どれも $\R^{m+2}$ と微分同相で、その上で $\cL$ は定数層になる。定数層 $\C$ の、正の次数のコホモロジーは、de Rham の定理（基礎3 定理 5.1）と Poincaré の補題により $0$ である。よって、これは Leray 被覆で（基礎3 定理 3.11）、コホモロジーは
+\[
+V\oplus V\to V\oplus V,\qquad(v_1,v_2)\mapsto(v_2-v_1,\ v_2-Tv_1)
+\]
+という複体で計算できる（$S_1$、$S_2$ の上の自明化を、$S'$ の上で一致するように選ぶと、$S''$ の上では $T$ だけずれる。$T$ と $T^{-1}$ のどちらになるかは向きによるが、$\Ker$ も $\Coker$ も変わらない）。核は $v_1=v_2\in\Ker(T-1)$ である。余核は、$(a,b)\mapsto b-a$ により、$V/(T-1)V$ と同型である。
+\end{proof}
+$D^*$ は円周とホモトピー同値なので、これは、円周の局所系のコホモロジーの計算でもある。次数 $0$ の $\Ker(T-1)=(j_*\cL)_0$ だけを見ていた第1巻 例 7.6(2) に、$\Coker(T-1)$ が加わった。有限次元では、$T-1$ が単射なら全射だから、次の結果になる。
+
+\begin{thm}\label{G:thm:rj}
+\tP\ $X$ を $n$ 次元複素多様体、$D\subset X$ を正規交差因子、$j:U=X\setminus D\to X$ を包含、$\cL$ を $U$ の上の、有限次元の複素ベクトル空間の局所系とする。$p\in D$ のまわりで、$D=\{z_1\cdots z_s=0\}$ となる座標をとり、$\{z_k=0\}$ のまわりを 1 周するモノドロミーを $T_k$ とする（$T_1,\dots,T_s$ は可換である）。
+
+(a) ある $k$ で $T_k-1$ が可逆なら、すべての $q$ で $(\bR^qj_*\cL)_p=0$ である。
+
+(b) すべての $p\in D$ で (a) の条件が成り立つなら、自然な射 $j_!\cL\to\bR j_*\cL$ は、$\De^+(\Sh(X))$ の同型である。
+\end{thm}
+\begin{proof}
+(a) $k=1$ としてよい。$p$ は、$W=\{|z_l|<r\}$ の形の基本近傍系をもち、$W\cap U=(D^*)^s\times B$（$B$ は多重円板）である。命題~\ref{G:prop:stalk} により、$H^q(W\cap U,\cL)=0$ を示せばよい。最初の座標を忘れる射影を
+\[
+\pi:W\cap U=D^*\times W'\to W',\qquad W'=(D^*)^{s-1}\times B
+\]
+とする。$w\in W'$ は、多重円板 $B_w$ の形の基本近傍系をもつので、同じ命題と補題~\ref{G:lem:circ} により
+\[
+(\bR^q\pi_*\cL)_w=\colim_{B_w\ni w}H^q(D^*\times B_w,\cL)=0\qquad(q\ge0)
+\]
+である。ここで、$D^*\times B_w$ の上の $\cL$ のモノドロミーは、$T_1$ と共役である。よって $\bR\pi_*\cL=0$ で、\eqref{G:eq:leray} から $\bR\Gamma(W\cap U,\cL)=\bR\Gamma(W',\bR\pi_*\cL)=0$ となる。
+
+(b) 射は、$j_!\adj j^{-1}$ により、$\cL\to j^{-1}\bR j_*\cL=\cL$ の恒等射に対応するものである。$U$ の点では、両辺の茎は $\cL$ の茎で、射は同型である。$D$ の点では、$j_!\cL$ の茎は $0$、$\bR^qj_*\cL$ の茎も (a) により $0$ である。よって擬同型である。
+\end{proof}
+
+\begin{cor}\label{G:cor:hc}
+\tP\ 定理~\ref{G:thm:rj}(b) の条件のもとで、$H^k(X,j_!\cL)\cong H^k(U,\cL)$ である。$X$ がコンパクトなら、$H^k_c(U,\cL)\cong H^k(U,\cL)$ である。
+\end{cor}
+\begin{proof}
+$\bR\Gamma(X,j_!\cL)\cong\bR\Gamma(X,\bR j_*\cL)\cong\bR\Gamma(U,\cL)$ による。$X$ がコンパクトなら、左辺は、$U$ の台がコンパクトなコホモロジーである\tC。
+\end{proof}
+一般化幾何4 §7.5 で触れた、統合論文の定理 62 の証明で使われている「$D$ の上で $\bR j_*L_U=j_!L_U$ となる」という事実は、階数 1 の場合の定理~\ref{G:thm:rj}(b) である。留数 $r_i$ をもつ対数接続の平坦な切断の局所系では、成分 $D_i$ のまわりのモノドロミーは $e^{\pm2\pi\sqrt{-1}\,r_i}$ だから、$r_i\notin\Z$ が $T-1$ の可逆性にあたる。一般化幾何3 では、階数 1 の場合の系~\ref{G:cor:hc} にあたる結果を、対数 de Rham 複体の茎の計算から導いた（同巻 定理 4.7）。ここでは、複体を選ばずに、局所系だけから導いた。
+
+\subsection{まとめ}\label{G:ss:sum}
+この巻では、第1巻の極限と随伴を、Kan 拡張という 1 つの概念にまとめ、それを使って導来関手を作った。流れを振り返る。
+
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \textbf{定理~\ref{D:thm:adj}：}$K$ が右随伴 $G$ をもてば、$\Lan_KF=FG$。
+\item \textbf{命題~\ref{F:prop:refl}：}（1 から）反射は局所化である。
+\item \textbf{定理~\ref{F:thm:dplus}：}（2 から）入射的分解をとることは反射で、$\De^+(\cA)\simeq\Ho^+(\Inj\cA)$。
+\item \textbf{定理~\ref{G:thm:der}：}（1 と 3 から）$\bR F=\Lan_\Qu(\Qu F)=F\circ(\text{入射的分解})$。
+\item \textbf{定理~\ref{G:thm:adj}：}完全な左随伴をもつ $G$ について、$\bR G$ も右随伴である。
+\end{enumerate}
+層の関手がアーベル圏と導来圏でどう変わるかを、表~\ref{G:tab:sum} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+関手 & 層の圏で & 導来圏で & 備考 \\
+\midrule
+$\fin$、$j^{-1}$、$i^{-1}$、$i_*$、$j_!$ & 完全 & 項ごとに施す & $\bR F=F$ \\
+$f_*$、$j_*$、$\Gamma(X,-)$ & 左完全、右随伴 & $\bR f_*$、$\bR j_*$、$\bR\Gamma$ & $\bR^qf_*$ の茎は、ファイバーの近くのコホモロジー \\
+$i^!$ & 左完全、右随伴 & $\bR i^!$ & $Z$ に台をもつコホモロジー \\
+$\Hom(\sF,-)$ & 左完全 & $\bR\Hom(\sF,-)$ & $\Ext^n$ \\
+$j_!\to j_*$ & モノ射。モノドロミー $\lambda\ne1$ の階数 1 の局所系で同型 & $j_!\to\bR j_*$ も、同じ条件で同型 & 定理~\ref{G:thm:rj} \\
+完全列 (22)（第1巻） & 2 つ目は右端が全射でない & どちらも完全三角 & 定理~\ref{G:thm:six} \\
+\bottomrule
+\end{tabular}
+\caption{層の関手と、その導来関手。}\label{G:tab:sum}
+\end{table}
+
+扱わなかったことも挙げておく。下に有界でない複体の導来圏、三角圏の公理の一般論、テンソル積の導来関手と層のテンソル積、台がコンパクトな順像 $f_!$ と、$\bR f_!$ の右随伴 $f^!$（Verdier 双対性）である。最後のものは、$f$ が開集合の包含 $j$ なら $f^!=j^{-1}$、閉集合の包含 $i$ なら $f^!=\bR i^!$ で、この巻で見た随伴の一般の形になる\tC（[KS2]、[KS1] 第 III 章）。
+
+\begin{keybox}{§7 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\bR F=\Lan_{\Qu}(\Qu F)$、$\bR F(X)=F(\rho X)$。非輪状な分解で計算してよい。
+\item $H^k(X,\sF)=\bR^k\Gamma(X,\sF)$。パラコンパクトなら \Cech{} コホモロジーと一致する。
+\item $\bR(F'F)=\bR F'\,\bR F$（$F$ が入射的対象を $F'$ 非輪状に移すとき）。$F$ が完全で $F\adj G$ なら、$F\adj\bR G$。
+\item $(\bR^qj_*\cL)_0=\Ker(T-1),\ \Coker(T-1),\ 0$（$q=0,1,\ge2$）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{G:sec7} の問題}
+\begin{probl}{★標準}{G_ext}
+$m,l\ge1$ とする。(a) $\Ext^n_\Z(\Z/m,\Z/l)$ と $\Tor_n^\Z(\Z/m,\Z/l)$ を求めよ。(b) $F=\Hom(\Z/m,-):\Ab\to\Ab$ について、$\xi:F\To\bR F$ が $\Z$ と $\Q/\Z$ でどんな射になるかを書け。(c) 一般の加法的な関手 $F:\cA\to\cB$ について、項ごとに施した $F$ が、すべての擬同型を擬同型に移すなら、$F$ は完全であることを示せ。\hint{短完全列 $0\to A\to B\to C\to0$ を、非輪状な複体とみる。}
+\end{probl}
+\begin{probl}{★標準}{G_circ}
+$X=\C$、$U=\C^\times$、$Z=\{0\}$ とし、$\cL$ を、ファイバー $V$、モノドロミー $T$ の $U$ の上の局所系とする。(a) $\bR j_*\cL$ の $0$ での茎と、$H^k(U,\cL)$ を求めよ。基礎3 例 7.14 と合うことを確かめよ。(b) $\bR i^!(j_!\cL)$ を、\eqref{G:eq:t3} を使って求めよ。(c) $\bR i^!\C_X$ のコホモロジーを求めよ。(d) $T=1$、$V=\C$ のとき、$j_*\cL=\C_X$ だが、$\bR j_*\cL$ は $\C_X$ と同型でない。$\C_X\to\bR j_*\C_U\to{?}\to\C_X[1]$ を完全三角にする「$?$」を求めよ。
+\end{probl}
+\begin{probl}{標準}{G_group}
+無限巡回群 $G=\langle t\rangle\cong\Z$ と、$\C[G]=\C[t,t^{-1}]$ 加群 $V$（$t$ の作用を $T$ とする）を考える。(a) $0\to\C[G]\xrightarrow{t-1}\C[G]\to\C\to0$ が完全であることを示し、$H^n(G,V):=\Ext^n_{\C[G]}(\C,V)$ と $H_n(G,V):=\Tor_n^{\C[G]}(\C,V)$ を求めよ。(b) $H^n(G,V)$ を、補題~\ref{G:lem:circ} と比べよ。$H_n(G,V)\cong H^{1-n}(G,V)$ は、円周のどんな性質を表すか。(c) $V$ が有限次元なら、$\sum(-1)^n\dim H^n(G,V)=0$ であることを示せ。
+\end{probl}
+\begin{probl}{発展}{G_euler}
+アーベル圏 $\cA$（同型類の全体は小さいとする）の\textbf{Grothendieck 群} $K_0(\cA)$ を、対象の同型類 $[A]$ を生成元、短完全列 $0\to A\to B\to C\to0$ ごとの $[B]=[A]+[C]$ を関係式とする Abel 群とする。(a) 有界な複体 $X$ について、$\chi(X):=\sum(-1)^n[X^n]=\sum(-1)^n[H^n(X)]$ を示せ。よって、$\chi$ は擬同型で変わらない。(b) 有界な複体の射 $\varphi:X\to Y$ について、$\chi(\cone(\varphi))=\chi(Y)-\chi(X)$ を示せ。(c) $X$ をコンパクト複素多様体、$\cK\bu$ を、正則ベクトル束の層からなる有界な複体で、微分は $\cO$ 線形とは限らない $\C$ 線形の射とする。$H^k(X,\cK^q)$ が有限次元で、$k>\dim X$ では $0$ であること（基礎3 系 5.11、有限次元性は同巻 定理 7.15 と同じく引用）を使って、$\sum(-1)^k\dim H^k(X,\cK\bu)=\sum_q(-1)^q\chi(X,\cK^q)$ を、短完全列 $0\to\cK^{\ge a+1}\to\cK^{\ge a}\to\cK^a[-a]\to0$ をくり返し使って示せ（$\cK^{\ge a}$ は、次数 $a$ 以上の部分だけを残した複体。基礎3 定理 7.15 の証明を、被覆を選ばずに書き直すことになる）。
+\end{probl}
