@@ -1,0 +1,223 @@
+%==================================================
+% 圏論 第1巻　§4
+%==================================================
+\Needspace*{16\baselineskip}
+\section{極限と余極限}\label{D:sec4}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 積、核、引き戻し、逆極限は、どれも「図式の極限」である。和、余核、商、帰納極限は、その双対の余極限である。
+\item 積と等化子があれば、すべての極限が作れる。
+\item $\cC(A,-)$ は極限を保つ。層の条件は、極限の条件である。
+\item フィルター余極限は有限極限と交換する。茎が完全関手になるのは、このためである。
+\item どの前層も、表現可能な前層の余極限である（稠密性定理）。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{定義と例}\label{D:ss:def}
+$\cI$ を小さい圏とする。関手 $D:\cI\to\cC$ を、$\cI$ の形の\textbf{図式}という。$C\in\cC$ から $D$ への\textbf{錐}とは、射の族 $(p_i:C\to D_i)_{i\in\cI}$ で、$\cI$ のすべての射 $u:i\to j$ について $D(u)p_i=p_j$ をみたすものである。値が $C$ の定数関手を $\Delta C:\cI\to\cC$ と書けば、錐は自然変換 $\Delta C\To D$ である。錐の全体
+\begin{equation}\label{D:eq:cone}
+\Cone(C,D)=\Nat(\Delta C,D)
+\end{equation}
+は、$C$ について反変な関手になる。
+
+\begin{defn}\label{D:def:lim}
+関手 $\Cone(-,D):\cC\op\to\Set$ を表現する対象を、$D$ の\textbf{極限}といい、$\lim_\cI D$（または $\lim_iD_i$）と書く。普遍元の錐 $(p_i:\lim D\to D_i)$ を、射影という。双対に、$D$ から $C$ への\textbf{余錐} $(q_i:D_i\to C)$、$q_jD(u)=q_i$ の全体を表現する対象を\textbf{余極限}といい、$\colim_\cI D$ と書く。すなわち
+\begin{equation}\label{D:eq:lim}
+\cC(C,\lim_iD_i)\cong\Cone(C,D),\qquad\cC(\colim_iD_i,C)\cong\Nat(D,\Delta C)
+\end{equation}
+で、どちらも $C$ について自然である。小さい $\cI$ の形の極限がすべてある圏を\textbf{完備}、余極限がすべてある圏を\textbf{余完備}という。
+\end{defn}
+具体的には、極限とは、どの錐 $(f_i:C\to D_i)$ にも $p_if=f_i$ となる $f:C\to\lim D$ がただ 1 つある、という錐のことである。命題~\ref{C:prop:init} により、極限は、あれば、ただ 1 つの同型を除いて一意である。基礎3 で $\varinjlim$ と書いた帰納極限は、余極限の特別な場合（添字が有向集合）である。
+
+\begin{ex}\label{D:ex:lim}
+(1) \textbf{積と余積。}$\cI$ が恒等射しかない圏のとき、極限は積 $\prod_iD_i$、余極限は余積 $\coprod_iD_i$ である。余積は、$\Set$、$\Top$ では非交和、$\Mod R$ では直和、$\Grp$ では自由積、$\CRing$ では $\Z$ 上のテンソル積である。$\cI=\emptyset$ なら、それぞれ終対象と始対象になる。前順序集合では、積は下限、余積は上限である。
+
+(2) \textbf{等化子。}$f,g:A\rightrightarrows B$ の極限を等化子 $\eq(f,g)$、余極限を余等化子 $\coeq(f,g)$ という。$\Mod R$ では、$\eq(f,g)=\Ker(f-g)$、$\coeq(f,g)=\Coker(f-g)$ である。
+
+(3) \textbf{引き戻しと押し出し。}$A\xrightarrow fC\xleftarrow gB$ の極限を引き戻し（ファイバー積）$A\times_CB$、$A\xleftarrow{}C\to B$ の余極限を押し出し $A\sqcup_CB$ という。$\Set$、$\Top$ では $A\times_CB=\{(a,b):f(a)=g(b)\}$（$\Top$ では $A\times B$ の部分空間）である。gerbe の定義に使った $Y^{[2]}=Y\times_MY$ は引き戻しである。$\Mfd$ では、$f,g$ が横断的なら引き戻しがあるが、一般にはない。写像 $f:A\to X$ の余ファイバー $C_f=X\sqcup_ACA$（SW ホモトピー1 定義 2.1）は $\Top$ の押し出しである。
+
+(4) \textbf{群の作用。}$S:\Bg G\to\Set$ の極限は固定点の集合 $S^G$、余極限は軌道の集合 $S/G$ である。$\Bg G\to\Vect_\kk$ なら、不変元の空間と、余不変元の空間 $V/\langle gv-v\rangle$ になる。
+
+(5) \textbf{大域切断。}前層 $\sF:\Op(X)\op\to\Ab$ の極限は、$\Op(X)\op$ に始対象 $X$ があるので、$\sF(X)$ である。一般に、$\cI$ に始対象 $i_0$ があれば $\lim D=D_{i_0}$、終対象があれば $\colim D$ はそこでの値である。
+
+(6) \textbf{茎。}点 $x$ を含む開集合の全体 $\Op_x\subset\Op(X)$ について、$\sF_x=\colim_{U\in\Op_x\op}\sF(U)$ である。
+\end{ex}
+
+$\Set$ では、極限も余極限も具体的に書ける。
+\begin{equation}\label{D:eq:set}
+\lim_iD_i=\Bigl\{(x_i)\in\prod_iD_i:D(u)(x_i)=x_j\ (u:i\to j)\Bigr\},\qquad\colim_iD_i=\Bigl(\coprod_iD_i\Bigr)\Big/\!\sim
+\end{equation}
+$\sim$ は、$x\in D_i$ と $D(u)(x)\in D_j$（$u:i\to j$）を同じとみなすことで生成される同値関係である。どちらも、集合から（への）写像が何であるかを考えれば、すぐ確かめられる。とくに、$\Set$ は完備かつ余完備である。$1$ 点の集合からの錐を考えれば、極限は「両立する元の族」の集合にほかならない。
+
+\subsection{極限の存在}\label{D:ss:ex}
+\begin{thm}\label{D:thm:ex}
+\tP\ $\cC$ に、小さい集合を添字とする積と、2 つの射の等化子があれば、$\cC$ は完備である。有限個の積と等化子があれば、有限な圏（射が有限個の圏）の形の極限がすべてある。双対に、余積と余等化子があれば、余完備である。
+\end{thm}
+\begin{proof}
+$D:\cI\to\cC$ に対し、2 つの射
+\[
+s,t:\prod_{i\in\Ob\cI}D_i\rightrightarrows\prod_{(u:i\to j)\in\Mor\cI}D_j,\qquad\pr_u\,s=D(u)\pr_i,\quad\pr_u\,t=\pr_j
+\]
+をとる。$C$ から $\prod_iD_i$ への射は、射の族 $(f_i:C\to D_i)$ と同じもので、それが $s$ と $t$ を等しくすることは、$D(u)f_i=f_j$ がすべての $u$ で成り立つことである。よって $\cC(C,\eq(s,t))\cong\Cone(C,D)$ が $C$ について自然に成り立つ。$\eq(s,t)$ が極限である。
+\end{proof}
+
+\begin{cor}\label{D:cor:ex}
+\tP\ $\Set$、$\Top$、$\Grp$、$\Ab$、$\Mod R$、$\CRing$ は完備である。$\Set$、$\Top$、$\Ab$、$\Mod R$ は余完備である。
+\end{cor}
+\begin{proof}
+どの圏でも、積は、集合の直積に、成分ごとの演算（$\Top$ では直積の位相）を入れたもの、$f,g:A\rightrightarrows B$ の等化子は、部分集合 $\{a:f(a)=g(a)\}$ に、制限した構造を入れたものである。余積は、$\Top$ では非交和、加群では直和である。余等化子は、$\Top$ では、$f(a)\sim g(a)$ が生成する同値関係による商空間、加群では $\Coker(f-g)$ である。
+\end{proof}
+$\Grp$ と $\CRing$ も余完備である。余等化子は、$f(a)g(a)^{-1}$ が生成する正規部分群や、$f(a)-g(a)$ が生成するイデアルによる商である。余積は手で作ってもよいが、§\ref{F:sec6} の定理からも出る（例~\ref{F:ex:gaft}）。
+
+完備性の定義で、添字の圏を小さいものに限った理由は、次の事実から分かる。
+
+\begin{prop}[Freyd]\label{D:prop:freyd}
+\tP\ 小さい圏 $\cC$ が、すべての小さい集合を添字とする積をもつなら、$\cC$ は前順序集合である。すなわち、$\cC(A,B)$ の元は 1 つ以下である。
+\end{prop}
+\begin{proof}
+$f\ne g:A\to B$ があるとする。$\cC$ の射の全体 $\Mor\cC$ は小さい集合なので、積 $P=\prod_{m\in\Mor\cC}B$ がある。$\cC(A,P)=\cC(A,B)^{\Mor\cC}$ は $\{f,g\}^{\Mor\cC}$ を含むから、濃度は $2^{|\Mor\cC|}$ 以上である。しかし、$\cC(A,P)\subset\Mor\cC$ なので、Cantor の定理に反する。
+\end{proof}
+したがって、$\Set$ のような面白い完備な圏は、必ず大きい。
+
+\begin{prop}\label{D:prop:fun}
+\tP\ $\cC$ を圏、$\cD$ を完備な圏とする。関手圏 $\Fun\cC\cD$ は完備で、極限は値ごとに計算できる。すなわち、$D:\cI\to\Fun\cC\cD$ について $(\lim_iD_i)(C)=\lim_i(D_i(C))$ である。$\cD$ が余完備なら、余極限についても同じことが成り立つ。とくに、前層の圏 $\PSh(\cC)$ は完備かつ余完備である。
+\end{prop}
+\begin{proof}
+各 $C$ について極限 $L(C)=\lim_iD_i(C)$ と射影 $p_{i,C}$ を選ぶ。$c:C\to C'$ に対し、$(D_i(c)p_{i,C})_i$ は $L(C)$ から $(D_i(C'))_i$ への錐なので、$p_{i,C'}L(c)=D_i(c)p_{i,C}$ をみたす $L(c)$ がただ 1 つある。一意性から $L$ は関手になり、$p_i:L\To D_i$ は自然変換で、錐をなす。錐 $(\alpha_i:H\To D_i)$ に対して、各 $C$ で $p_{i,C}\alpha_C=\alpha_{i,C}$ となる $\alpha_C$ がただ 1 つあり、$p_{i,C'}\alpha_{C'}H(c)=\alpha_{i,C'}H(c)=D_i(c)\alpha_{i,C}=p_{i,C'}L(c)\alpha_C$ がすべての $i$ で成り立つので、$\alpha_{C'}H(c)=L(c)\alpha_C$、すなわち $\alpha$ は自然である。余極限については、同じ議論を矢印の向きを逆にして行う。
+\end{proof}
+
+\subsection{極限を保つ関手}\label{D:ss:pres}
+関手 $F:\cC\to\cD$ が $D:\cI\to\cC$ の極限を\textbf{保つ}とは、$(F(p_i):F(\lim D)\to FD_i)$ が $FD$ の極限になることをいう。すべての小さい極限を保つ関手を\textbf{連続}、すべての小さい余極限を保つ関手を\textbf{余連続}という。
+
+\begin{prop}\label{D:prop:rep}
+\tP\ (a) $\cC(A,-):\cC\to\Set$ は、$\cC$ にあるすべての極限を保つ。すなわち、$\cC(A,\lim D_i)\cong\lim\cC(A,D_i)$ である。
+
+(b) $\cC(\colim D_i,A)\cong\lim\cC(D_i,A)$ である。ただし、右辺の極限は $\cI\op$ の上でとる。
+
+(c) $\yo:\cC\to\PSh(\cC)$ は、$\cC$ にあるすべての極限を保つ。
+
+(d) 錐 $(f_i:C\to D_i)$ が極限であることと、すべての $A\in\cC$ について $(\cC(A,C)\to\cC(A,D_i))_i$ が $\Set$ の極限であることは、同値である。
+\end{prop}
+\begin{proof}
+\eqref{D:eq:set} により、$\lim_i\cC(A,D_i)$ は、射の族 $(f_i:A\to D_i)$ で $D(u)f_i=f_j$ をみたすもの、すなわち $\Cone(A,D)$ である。(a) は定義式 \eqref{D:eq:lim} そのもので、(b) はその双対、(d) は「$C$ が $\Cone(-,D)$ を表現する」ことの言い換えである。(c) は、(a) と命題~\ref{D:prop:fun} による。
+\end{proof}
+(d) により、極限についての主張の多くは、$\Set$ での主張に帰着する。一方、$\yo$ は余極限を、ふつう保たない。
+
+\begin{prop}\label{D:prop:inter}
+\tP\ $D:\cI\times\cJ\to\cC$ について、$\lim_i\lim_jD_{ij}$、$\lim_j\lim_iD_{ij}$ が（内側の極限も含めて）あれば、どちらも $\lim_{(i,j)}D_{ij}$ に等しい。余極限どうしも交換する。
+\end{prop}
+\begin{proof}
+命題~\ref{D:prop:rep}(d) により、$\cC=\Set$ としてよい。\eqref{D:eq:set} により、どれも、族 $(x_{ij})$ で、$i$ の方向の射とも $j$ の方向の射とも両立するものの集合である（$\cI\times\cJ$ の射は、2 つの方向の射の合成である）。
+\end{proof}
+極限と余極限は、一般には交換しない。交換する重要な場合が、§\ref{D:ss:filt} のフィルター余極限と有限極限である。
+
+\subsection{層の条件}\label{D:ss:sheaf}
+\begin{ex}\label{D:ex:sheaf}
+$\cC$ を完備な圏とする。関手 $\sF:\Op(X)\op\to\cC$ が（$\cC$ に値をとる）\textbf{層}であるとは、どの開集合 $U$ とその開被覆 $\{U_a\}$ についても
+\begin{equation}\label{D:eq:sheaf}
+\sF(U)\to\prod_a\sF(U_a)\rightrightarrows\prod_{a,b}\sF(U_a\cap U_b)
+\end{equation}
+が等化子であることをいう。2 本の射は、$U_a\cap U_b\subset U_a$ と $U_a\cap U_b\subset U_b$ への制限から作る。$\cC=\Ab$ なら、これは基礎3 の完全列 (5) と同じである。命題~\ref{D:prop:rep}(d) により、$\sF$ が層であることと、すべての $A\in\cC$ について集合の前層 $U\mapsto\cC(A,\sF(U))$ が層であることは同値である。どれかの $U_a$ に含まれる開集合 $V$ の全体を、$\Op(X)$ の充満部分圏とみて $\cU'$ と書くと、層の条件は
+\[
+\sF(U)=\lim_{V\in\cU'^{\,\mathrm{op}}}\sF(V)
+\]
+とも書ける。実際、$\cC=\Set$ としてよく、$\cU'$ の上の両立する族 $(s_V)$ は、重なりで一致する族 $(s_{U_a})_a$ で決まる。逆に、重なりで一致する族 $(s_a)$ からは、$V\subset U_a$ のとき $s_V=s_a|_V$ とおけば、$a$ の選び方によらずに両立する族ができる。$U=\emptyset$ を、開集合を 1 つも使わないで覆うと（空の被覆）、\eqref{D:eq:sheaf} の積はどちらも終対象になるので、$\sF(\emptyset)$ は終対象である。$\Ab$ なら $\sF(\emptyset)=0$ となる。
+
+ベクトル束に対する「層の条件」は、もう 1 段複雑になる。束は、重なりの上で「等しい」のではなく「同型」で、その同型が 3 重の重なりで両立することを要求する（命題~\ref{B:prop:coc}）。集合の代わりに亜群に値をとる層（スタック）の条件がこれで、gerbe もその例である。この巻では扱わない。
+\end{ex}
+
+\subsection{フィルター余極限と共終}\label{D:ss:filt}
+\begin{defn}\label{D:def:filt}
+空でない圏 $\cI$ が\textbf{フィルター圏}であるとは、(F1) どの $i,j$ にも、$i\to k$、$j\to k$ となる $k$ がある、(F2) どの $u,v:i\rightrightarrows j$ にも、$wu=wv$ となる $w:j\to k$ がある、の 2 つが成り立つことをいう。$\cI$ がフィルター圏のとき、$\cI$ の形の余極限を\textbf{フィルター余極限}という。
+\end{defn}
+有向集合（どの 2 元にも上界がある、空でない前順序集合）はフィルター圏である。点 $x$ の近傍の圏の反対 $\Op_x\op$ も、2 つの近傍の共通部分が近傍だから、フィルター圏である。
+
+\begin{lem}\label{D:lem:filt}
+\tP\ $D:\cI\to\Set$ を、フィルター圏の上の図式とする。$x\in D_i$ と $y\in D_j$ が $\colim D$ で等しいことと、ある $u:i\to k$、$v:j\to k$ で $D(u)(x)=D(v)(y)$ となることは、同値である。
+\end{lem}
+\begin{proof}
+後者の関係を $x\approx y$ と書く。\eqref{D:eq:set} の生成元となる関係は $\approx$ に含まれ、$\approx$ が成り立てば $\sim$ が成り立つ。だから、$\approx$ が同値関係であることを示せばよい。推移律だけが問題である。$D(u)(x)=D(v)(y)$（$u:i\to k$、$v:j\to k$）、$D(v')(y)=D(w)(z)$（$v':j\to l$、$w:m\to l$）とする。(F1) で $a:k\to n$、$b:l\to n$ をとり、(F2) で、$av,bv':j\rightrightarrows n$ を等しくする $c:n\to n'$ をとる。$D(cau)(x)=D(cav)(y)=D(cbv')(y)=D(cbw)(z)$ となる。
+\end{proof}
+
+\begin{thm}\label{D:thm:filt}
+\tP\ $\Set$ と $\Mod R$ で、フィルター余極限は有限極限と交換する。すなわち、$\cI$ をフィルター圏、$\cJ$ を有限な圏、$D:\cI\times\cJ\to\Set$（または $\Mod R$）とすると、自然な写像
+\begin{equation}\label{D:eq:filt}
+\colim_i\lim_jD_{ij}\to\lim_j\colim_iD_{ij}
+\end{equation}
+は同型である。
+\end{thm}
+\begin{proof}
+まず $\Set$ で示す。左辺の元は、ある $i$ と、両立する族 $(x_j)_j\in\lim_jD_{ij}$ で代表される。\eqref{D:eq:filt} は、これを類の族 $([x_j])_j$ に移す。
+
+\textbf{全射。}右辺の元 $(\xi_j)_j$ をとる。$\cJ$ の対象は有限個だから、(F1) をくり返して（$\cJ$ が空なら、$\cI$ が空でないことから）、共通の $i$ で $\xi_j=[x_j]$、$x_j\in D_{ij}$ と書ける。$w:j\to j'$ について、$D(w)(x_j)$ と $x_{j'}$ は $\colim_iD_{ij'}$ で等しいので、補題~\ref{D:lem:filt} と (F2) により、ある $i\to i_w$ の先で等しくなる。$\cJ$ の射は有限個なので、すべての $i\to i_w$ の先を合流させる 1 つの $i\to i'$ がある（(F1) で行き先をそろえ、(F2) で $i$ からの射をそろえる）。$x_j$ を $D_{i'j}$ に移すと、両立する族になる。
+
+\textbf{単射。}$(x_j)_j\in\lim_jD_{ij}$ と $(y_j)_j\in\lim_jD_{i'j}$ の像が等しいとする。共通の先に移して $i=i'$ としてよい。各 $j$ について、$x_j$ と $y_j$ は、ある $i\to i_j$ の先で等しくなる（補題と (F2)）。$j$ は有限個だから、1 つの $i\to i''$ の先で、すべての $j$ について等しくなる。
+
+$\Mod R$ では、フィルター余極限の下にある集合が、集合としての余極限と一致することを見ればよい。実際、集合としての余極限 $\colim_iM_i$ に、$[x]+[y]:=[D(u)x+D(v)y]$（$u:i\to k$、$v:j\to k$）、$r[x]:=[rx]$ で演算を入れると、補題~\ref{D:lem:filt} と同じ論法で、これは矛盾なく定まり、加群になる。普遍性も、集合としての普遍性から出る。有限極限も、集合の上で計算できる（系~\ref{D:cor:ex} の証明）ので、\eqref{D:eq:filt} は、全単射な準同型である。
+\end{proof}
+
+\begin{cor}\label{D:cor:exact}
+\tP\ $\Mod R$ のフィルター余極限は完全である。すなわち、完全列 $L_i\to M_i\to N_i$ のフィルター図式の余極限は完全である。とくに、前層の完全列（$U$ ごとに完全な列）から茎をとると、完全列になる。
+\end{cor}
+\begin{proof}
+核は、$M\rightrightarrows N$（与えられた射と $0$）の等化子なので、フィルター余極限と交換する。余核は余極限なので、どんな余極限とも交換する（命題~\ref{D:prop:inter}）。像は、余核への射の核だから、これも交換する。完全性は「像 $=$ 核」のことである。
+\end{proof}
+基礎3 では、$(\Ker\phi)_x=\Ker(\phi_x)$ を手で確かめた（同巻の式 (6)）。上の系は、その理由を取り出したものである。フィルターでない余極限では、核は保たれない。たとえば、$\Z/2$ の作用の余不変元をとる操作は、単射を単射に移すとは限らない（問~\ref{pr:D_group}）。無限の積も、フィルター余極限と交換しない（問~\ref{pr:D_filt}）。
+
+余極限を計算するとき、添字の一部だけを見ればよいことが多い。圏 $\cJ$ が\textbf{連結}であるとは、空でなく、どの 2 つの対象も、向きを問わない射の列 $j_0\to j_1\leftarrow j_2\to\cdots$ で結べることをいう。関手 $\phi:\cI\to\cJ$ と $j\in\cJ$ に対し、$i\in\cI$ と $j\to\phi(i)$ の組を対象とし、これらと両立する $i\to i'$ を射とする圏を $\cma j\phi$ と書く。すべての $j$ について $\cma j\phi$ が連結のとき、$\phi$ は\textbf{共終}であるという。
+
+\begin{prop}\label{D:prop:final}
+\tP\ $\phi:\cI\to\cJ$ が共終なら、$D:\cJ\to\cC$ について、$\colim_\cI D\phi$ と $\colim_\cJ D$ は、一方があればもう一方もあり、自然な射 $\colim_\cI D\phi\to\colim_\cJ D$ は同型である。
+\end{prop}
+\begin{proof}
+$D$ からの余錐 $(q_j:D_j\to C)$ を、$D\phi$ からの余錐 $(q_{\phi(i)})_i$ に制限する写像が、全単射であることを示せばよい（どちらの余極限も、余錐の集合の関手を表現する）。$(r_i:D_{\phi(i)}\to C)$ を $D\phi$ からの余錐とする。$j\in\cJ$ に対し、$\cma j\phi$ の対象 $(i,a:j\to\phi(i))$ をとって、$q_j:=r_i\,D(a)$ とおく。$(i,a)\to(i',a')$ を射 $w:i\to i'$ とすると、$a'=\phi(w)a$ なので、$r_{i'}D(a')=r_{i'}D(\phi(w))D(a)=r_iD(a)$ である。$\cma j\phi$ が連結だから、$q_j$ は $(i,a)$ によらない。$b:j\to j'$ について、$(i,a')\in\cma{j'}\phi$ を使って $q_{j'}D(b)=r_iD(a'b)=q_j$ となり、$(q_j)$ は余錐である。$a=1_{\phi(i)}$ とすれば、制限は $r$ に戻る。余錐の条件から $q_j=q_{\phi(i)}D(a)$ なので、$q$ は $r$ で決まる。
+\end{proof}
+
+\begin{ex}\label{D:ex:final}
+(1) 茎は、$x$ の近傍すべてでなく、基本近傍系（多様体なら、たとえば座標の球）$\cB_x$ だけで計算できる。実際、包含 $\cB_x\op\to\Op_x\op$ は共終である。どの近傍 $U$ にも、$V\subset U$ となる $V\in\cB_x$ があり、そのような $V,V'$ には、$V''\subset V\cap V'$ となる $V''\in\cB_x$ があるからである。
+
+(2) $\check H^p(X,\sF)=\varinjlim_\cU\check H^p(\cU,\sF)$（基礎3 定義 3.8）の添字は、開被覆の全体に、「$\mathcal V$ は $\cU$ の細分である」という前順序を入れた有向集合である。細分の写像 $\tau$ は 1 つに決まらないが、コホモロジーに引き起こす写像は $\tau$ によらない（同 命題 3.7(1)）ので、図式が定まる。被覆を「$X$ の開集合の集合」とみれば、添字は小さい。余鎖のほうは $\tau$ によるので、この前順序集合の上の図式にならない。Leray の定理は、よい被覆が共終にあることを使わずに、1 つの被覆で足りることを言っている。
+\end{ex}
+
+\subsection{前層は表現可能な前層の余極限である}\label{D:ss:dense}
+\begin{thm}[稠密性定理]\label{D:thm:dense}
+\tP\ $\cC$ を小さい圏、$P:\cC\op\to\Set$ を前層とする。元の圏 $\el P$（定義~\ref{C:def:el}）からの関手 $\el P\to\cC$、$(C,x)\mapsto C$ と $\yo$ の合成を図式とすると
+\begin{equation}\label{D:eq:dense}
+P\cong\colim_{(C,x)\in\el P}\yo(C)
+\end{equation}
+である。余錐は、$x\in P(C)=\Nat(\yo(C),P)$ の族である。
+\end{thm}
+\begin{proof}
+$Q$ を前層とする。図式 $(C,x)\mapsto\yo(C)$ から $Q$ への余錐は、米田の補題により、元の族 $(\beta(C,x)\in Q(C))_{(C,x)}$ で、$f:(C,x)\to(C',x')$、すなわち $P(f)(x')=x$ のとき $Q(f)(\beta(C',x'))=\beta(C,x)$ となるものである。これは、写像 $\beta_C:P(C)\to Q(C)$、$x\mapsto\beta(C,x)$ の族で、$Q(f)\beta_{C'}=\beta_CP(f)$ をみたすもの、すなわち自然変換 $P\To Q$ と同じである。この対応は $Q$ について自然だから、$P$ が余極限である。
+\end{proof}
+前層の圏 $\PSh(\cC)$ は、$\cC$ に「余極限を自由に付け加えたもの」とみることができる。これは定理~\ref{F:thm:ext} で正確に述べる。単体的集合を単体の貼り合わせとみること、CW 複体を胞体の貼り合わせとみることと、同じ考え方である。
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 極限 $=$ 錐の関手を表現する対象。積と等化子から作れる。
+\item $\cC(A,\lim D_i)=\lim\cC(A,D_i)$、$\cC(\colim D_i,A)=\lim\cC(D_i,A)$。
+\item 極限どうしは交換する。フィルター余極限と有限極限は、$\Set$ と $\Mod R$ で交換する。
+\item 前層 $=$ 表現可能な前層の余極限（元の圏の上で）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★基本}{D_pull}
+圏 $\cC$ の次の図式で、右の四角は引き戻しとする。
+\[
+\begin{tikzcd}
+A'\arrow[r,"u'"]\arrow[d,"a"'] & B'\arrow[r,"v'"]\arrow[d,"b"] & C'\arrow[d,"c"]\\
+A\arrow[r,"u"'] & B\arrow[r,"v"'] & C
+\end{tikzcd}
+\]
+(a) 左の四角が引き戻しであることと、外側の長方形が引き戻しであることは同値であることを示せ。(b) $c$ がモノ射なら $b$ もモノ射であることを示せ。(c) $f:A\to B$ がモノ射であることと、$A\times_BA$ の 2 つの射影が等しいことは、（$A\times_BA$ があれば）同値であることを示せ。このことから、引き戻しを保つ関手はモノ射を保つことを導け。
+\end{probl}
+\begin{probl}{★標準}{D_filt}
+(a) $\Q$ を、$\Z$ のコピーのフィルター余極限として表せ。(b) $\Q=\varinjlim\Z$ を使って、$H_*(-;\Q)\cong H_*(-;\Z)\ot\Q$（特異ホモロジー）を示せ（$-\ot\Q$ が完全であることも、ここから導け）。(c) 無限個の積が、フィルター余極限と交換しない例を、$\Ab$ であげよ。(d) $X$ を位相空間、$K$ をコンパクトな空間、$X_1\subset X_2\subset\cdots$ を $X$ の開集合の増大列で $\bigcup X_n=X$ となるものとする。$\Top(K,X)=\varinjlim\Top(K,X_n)$ を示せ。
+\end{probl}
+\begin{probl}{標準}{D_group}
+有限個の積をもつ圏 $\cC$（終対象を $\pt$ と書く）の対象 $G$ について、(a) すべての $B$ の $\cC(B,G)$ に、$B$ について自然な群の構造を入れることと、射 $m:G\times G\to G$、$e:\pt\to G$、$i:G\to G$ で群の公理の図式を可換にするものを与えることは、同じであることを示せ。このような $G$ を\textbf{群対象}という。(b) $\Grp$ の群対象は、Abel 群であることを示せ。\hint{$m$ が準同型であることを使う（Eckmann--Hilton の論法）。}(c) $\Z/2$ が作用する $\Z$ 加群の単射で、余不変元をとると単射でなくなるものをあげよ。
+\end{probl}
+\begin{probl}{標準}{D_nerve}
+(a) 集合 $S$ を離散的な空間とみる。$S=\bigcup S_a$ なら、$S$ は図式 $\coprod_{a,b}S_a\cap S_b\rightrightarrows\coprod_aS_a$ の余等化子であることを示せ。(b) 位相空間 $X$ の開被覆 $\{U_a\}$ について、$X$ は $\coprod U_a\cap U_b\rightrightarrows\coprod U_a$ の $\Top$ での余等化子であることを示せ。(c) (b) と命題~\ref{D:prop:rep}(b) から、どの空間 $Y$ についても $U\mapsto\Top(U,Y)$ が $X$ の上の集合の層であることを導け。(d) $\yo:\Op(X)\to\PSh(\Op(X))$ が、$U_1\cup U_2$ という余極限を保たないことを確かめよ。
+\end{probl}

@@ -1,0 +1,178 @@
+%==================================================
+% 圏論 第1巻　§2
+%==================================================
+\Needspace*{16\baselineskip}
+\section{圏・関手・自然変換}\label{B:sec2}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 圏は「対象と射」、関手は「圏から圏への写像」、自然変換は「関手から関手への写像」である。これまでの教材の構成の多くは関手で、「自然な同型」の多くは自然変換である。
+\item 2 つの圏が「同じ」であることは、同型ではなく圏同値で測る。関手が圏同値であることは、充満忠実で本質的に全射であることと同じである。
+\item ベクトル束と貼り合わせ関数、可換な $C^*$環とコンパクト空間の対応は、どちらも圏同値である。
+\item 集合の大きさは、宇宙を 1 つ固定して扱う。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{集合の大きさの約束}\label{B:ss:size}
+「すべての集合の圏」や「すべての群の圏」を考えると、対象の全体は、普通の意味の集合にならない。一方で、極限や随伴の議論では、「添字の全体が集合である」ことが本質的に効く場面がある（命題~\ref{D:prop:freyd}、例~\ref{F:ex:ord}）。そこで、次の約束をする。
+
+\textbf{宇宙}（Grothendieck 宇宙）$\Univ$ とは、集合の集合で、$x\in y\in\Univ$ なら $x\in\Univ$、$\N\in\Univ$ であり、$\Univ$ の中では、対、冪集合、$\Univ$ の元を添字とする $\Univ$ の元の族の和集合をとる操作で外に出ないもののことである。宇宙 $\Univ$ を 1 つ固定し、$\Univ$ の元を\textbf{小さい集合}という（添字の集合や射の集合については、$\Univ$ の元と全単射があれば、小さいとみなす）。群、位相空間、多様体なども、断らない限り、下にある集合が小さいものだけを考える。普通の数学に出てくる $\R$ や $C^\infty(M)$ は、すべて小さい。
+
+宇宙があることは、集合論の普通の公理（ZFC）からは（ZFC が無矛盾なら）証明できず、公理として加える。この約束をした上では、小さい集合の全体 $\Univ$ も（小さくはないが）集合なので、大きい対象の全体についても、集合の言葉がそのまま使える。気になる読者は、「小さい集合」を「集合」、「集合」を「クラス」と読んでもよい。その場合、関手の圏 $\Fun\cC\cD$ は、$\cC$ が小さいときだけ考える。
+
+\begin{defn}\label{B:def:cat}
+\textbf{圏} $\cC$ とは、対象の集合 $\Ob\cC$、対象の組 $A,B$ ごとの\textbf{射}の集合 $\cC(A,B)$（違う組の集合は、交わらないとする）、合成 $\cC(B,C)\times\cC(A,B)\to\cC(A,C)$、$(g,f)\mapsto gf$、恒等射 $1_A\in\cC(A,A)$ からなるもので、結合律 $(hg)f=h(gf)$ と、単位律 $1_Bf=f=f1_A$（$f\in\cC(A,B)$）をみたすものである。$f\in\cC(A,B)$ を $f:A\to B$ と書く。$A=\dom f$ を始点、$B=\cod f$ を終点という。
+
+どの $\cC(A,B)$ も小さい集合である圏を、\textbf{局所的に小さい}という。さらに $\Ob\cC$ も小さい集合であるとき、\textbf{小さい}という。
+\end{defn}
+\textbf{この巻の圏は、断らない限り、局所的に小さいものとする。}小さいとは限らない。
+
+\begin{ex}\label{B:ex:cats}
+(1) 小さい集合と写像の圏 $\Set$、群と準同型の圏 $\Grp$、Abel 群の圏 $\Ab$、環 $R$ の上の左加群の圏 $\Mod R$、体 $\kk$ の上のベクトル空間の圏 $\Vect_\kk$、単位元をもつ環の圏 $\Ring$ と、そのうち可換なものの圏 $\CRing$（準同型は $1$ を $1$ に移す）、位相空間と連続写像の圏 $\Top$、多様体と滑らかな写像の圏 $\Mfd$。どれも、局所的に小さいが、小さくはない。
+
+(2) 射は写像でなくてもよい。CW 複体を対象とし、連続写像のホモトピー類を射とする圏を $\hTop$ と書く。合成が代表元によらないことだけが必要である。
+
+(3) 群 $G$ に対し、対象が $*$ の 1 つだけで、$\Bg G(*,*)=G$、合成は群の積、という圏 $\Bg G$ ができる。逆に、対象が 1 つですべての射が可逆な圏は、群と同じものである。すべての射が可逆な圏を\textbf{亜群}（groupoid）という。多様体 $M$ の点を対象、端点を固定した道のホモトピー類を射とする基本亜群がその例で、Lie 亜群（一般化幾何1 §2.4）は、これに滑らかさを加えたものである。
+
+(4) 前順序集合 $(P,\le)$（反射律と推移律をみたす関係をもつ集合）は、$p\le q$ のとき射 $p\to q$ がただ 1 つ、そうでないとき射がない圏とみなせる。位相空間 $X$ の開集合の全体は、包含関係によって、小さい圏 $\Op(X)$ になる。
+
+(5) 圏 $\cC$ の射の向きをすべて逆にすると、\textbf{反対圏} $\cC\op$ ができる。$\cC\op(A,B)=\cC(B,A)$ である。圏についての定義や定理は、$\cC\op$ に使うと、矢印を逆にした定義や定理になる。これを\textbf{双対}という。2 つの圏 $\cC,\cD$ の\textbf{積} $\cC\times\cD$ は、対象も射も組であるような圏である。
+
+(6) コンパクト Hausdorff 空間 $X$ の上の複素ベクトル束と、その準同型（ファイバーごとに線形な連続写像で、$X$ への射影と可換なもの）の圏を $\Bun(X)$ と書く。階数 $n$ のものと同型だけを射とする亜群を $\Bun_n(X)$ と書く。
+\end{ex}
+
+$f:A\to B$ に対して $gf=1_A$、$fg=1_B$ をみたす $g$ があるとき、$f$ を\textbf{同型}という。このような $g$ はただ 1 つである（$g=g(fg')=(gf)g'=g'$）。$fu=fv$ から $u=v$ が出るとき $f$ を\textbf{モノ射}、$uf=vf$ から $u=v$ が出るとき\textbf{エピ射}という。$\Set$ では、それぞれ単射、全射と同じである（モノ射については 1 点からの写像を、エピ射については 2 点集合 $\{0,1\}$ への写像を考えればよい）。しかし、$\Ring$ の $\Z\to\Q$ は、全射でないエピ射である（$\Q$ からの準同型は $\Z$ の上での値で決まる）。$\Z\to\Q$ はモノ射でもあるが、同型ではない。
+
+\subsection{関手}\label{B:ss:fun}
+\begin{defn}\label{B:def:fun}
+\textbf{関手} $F:\cC\to\cD$ とは、対象 $A$ に対象 $F(A)$ を、射 $f:A\to B$ に射 $F(f):F(A)\to F(B)$ を対応させ、$F(gf)=F(g)F(f)$、$F(1_A)=1_{F(A)}$ をみたすものである。$\cC\op$ からの関手を、$\cC$ からの\textbf{反変関手}ともいう。
+
+写像 $F:\cC(A,B)\to\cD(FA,FB)$ がすべての $A,B$ について単射のとき $F$ は\textbf{忠実}、全射のとき\textbf{充満}、全単射のとき\textbf{充満忠実}であるという。
+\end{defn}
+関手は同型を同型に移す。充満忠実な関手については、逆も成り立つ。
+
+\begin{lem}\label{B:lem:ff}
+\tP\ $F$ が充満忠実なら、$F(f)$ が同型であることと $f$ が同型であることは同値である。とくに、$FA\cong FB$ なら $A\cong B$ である。
+\end{lem}
+\begin{proof}
+$f$ が同型なら $F(f)$ も同型である。逆に、$F(f)$ が同型なら、その逆を $F(g)$ と書く（充満）。$F(gf)=1=F(1)$ と $F(fg)=1=F(1)$ から、忠実性により $gf=1$、$fg=1$ である。後半は、同型 $FA\cong FB$ を、充満性によって $F(f)$ と書けばよい。
+\end{proof}
+
+対象の一部だけをとり、その間の射はすべて残した圏を\textbf{充満部分圏}という。包含は充満忠実である。$\Ab\subset\Grp$ がその例である。
+
+\begin{ex}\label{B:ex:funs}
+(1) $X\mapsto K(X)$ と $X\mapsto H^k(X;\Z)$ は、コンパクト Hausdorff 空間の圏（後者は $\Top$）の反対圏から $\Ab$ への関手である。de Rham コホモロジーは $\Mfd\op\to\Vect_\R$ である。
+
+(2) 位相空間 $X$ の上の\textbf{前層}（Abel 群の）とは、関手 $\sF:\Op(X)\op\to\Ab$ のことである。基礎3 定義 2.1 の「制限の推移性」は、合成を保つことにほかならない（ただし基礎3 では $\sF(\emptyset)=0$ も仮定した。§\ref{G:ss:sh} で補う）。大域切断 $\Gamma(X,-)$ と、点 $x$ の茎 $\sF\mapsto\sF_x$ は、前層の圏から $\Ab$ への関手である。
+
+(3) $\Bg G$ から $\Set$ への関手は、集合 $S=F(*)$ と準同型 $G\to\Aut(S)$、すなわち、左から $G$ が作用する集合である。$\Bg G\to\Vect_\kk$ は、$G$ の線形表現である。$\Bg G$ から $\Bg H$ への関手は、群の準同型 $G\to H$ である。
+
+(4) 群から演算を忘れて集合とみる $\Grp\to\Set$ のような関手を、\textbf{忘却関手}という。忠実だが、充満ではない。
+
+(5) 局所的に小さい圏 $\cC$ の対象 $A$ から、関手 $\cC(A,-):\cC\to\Set$ と、$\cC(-,A):\cC\op\to\Set$ ができる。$f:B\to B'$ に対し、前者は $f_*:u\mapsto fu$、後者は $f^*:u\mapsto uf$ である。
+\end{ex}
+
+\subsection{自然変換}\label{B:ss:nat}
+\begin{defn}\label{B:def:nat}
+$F,G:\cC\to\cD$ を関手とする。\textbf{自然変換} $\alpha:F\To G$ とは、$\cC$ の対象 $A$ ごとの射 $\alpha_A:FA\to GA$ の族で、すべての $f:A\to B$ について
+\begin{equation}\label{B:eq:nat}
+\begin{tikzcd}[column sep=large]
+FA\arrow[r,"\alpha_A"]\arrow[d,"F(f)"'] & GA\arrow[d,"G(f)"]\\
+FB\arrow[r,"\alpha_B"'] & GB
+\end{tikzcd}
+\end{equation}
+が可換であるものである。自然変換の全体を $\Nat(F,G)$ と書く。
+\end{defn}
+関手 $\cC\to\cD$ を対象、自然変換を射とする圏を、\textbf{関手圏}といい、$\Fun\cC\cD$ と書く。合成は $(\beta\alpha)_A=\beta_A\alpha_A$ である。$\cC$ が小さく、$\cD$ が局所的に小さければ、$\Nat(F,G)\subset\prod_A\cD(FA,GA)$ なので、$\Fun\cC\cD$ も局所的に小さい。$\cC$ が小さくないときも $\Fun\cC\cD$ は考えられるが、局所的に小さいとは限らない。
+
+\begin{lem}\label{B:lem:iso}
+\tP\ $\alpha:F\To G$ が $\Fun\cC\cD$ の同型であることと、すべての $\alpha_A$ が $\cD$ の同型であることは、同値である。このとき $\alpha$ を\textbf{自然同型}といい、$F\cong G$ と書く。
+\end{lem}
+\begin{proof}
+逆 $\beta$ があれば $\beta_A$ が $\alpha_A$ の逆である。逆に、すべての $\alpha_A$ が同型なら、$\beta_A:=\alpha_A^{-1}$ とおく。\eqref{B:eq:nat} の $\alpha_BF(f)=G(f)\alpha_A$ に、左から $\alpha_B^{-1}$、右から $\alpha_A^{-1}$ を掛けると $F(f)\beta_A=\beta_BG(f)$ となり、$\beta$ は自然変換である。
+\end{proof}
+
+\begin{ex}\label{B:ex:nats}
+(1) $\kk$ ベクトル空間 $V$ から二重双対への写像 $\ev_V:V\to V^{**}$、$\ev_V(v)(\xi)=\xi(v)$ は、恒等関手から二重双対の関手 $V\mapsto V^{**}$ への自然変換である。有限次元の空間に限れば、自然同型になる。$V$ と $V^*$ も有限次元なら同型だが、同型を 1 つ選ぶには基底や内積が要る。「自然な」という言葉は、この違いを表す。
+
+(2) 可換環 $R$ に群 $\GL_n(R)$ と可逆元の群 $R^\times$ を対応させる関手 $\CRing\to\Grp$ について、行列式は自然変換 $\det:\GL_n\To(-)^\times$ である。
+
+(3) $\Mfd\op\to\Ab$ の関手 $\Omega^k$（$k$ 形式の空間）の間の外微分 $\dd:\Omega^k\To\Omega^{k+1}$ は自然変換である。\eqref{B:eq:nat} は、$\dd$ が引き戻しと可換であることを表す。
+
+(4) Chern 指標 $\ch:K(X)\to H^{\mathrm{even}}(X;\Q)$ は、有限 CW 複体の圏の上の、環に値をとる関手の間の自然変換である。
+
+(5) $\Bg G$ から $\Set$ への 2 つの関手の間の自然変換は、$G$ の作用と可換な写像である。2 つの準同型 $\varphi,\psi:G\to H$ を関手 $\Bg G\to\Bg H$ とみるとき、自然変換 $\varphi\To\psi$ は、$h\varphi(g)=\psi(g)h$（$g\in G$）をみたす $h\in H$ である。
+\end{ex}
+
+関手と自然変換は、「横にも」合成できる。$\alpha:F\To G:\cC\to\cD$ と関手 $H:\cD\to\cE$、$K:\cB\to\cC$ から、自然変換 $H\alpha:HF\To HG$、$(H\alpha)_A=H(\alpha_A)$ と、$\alpha K:FK\To GK$、$(\alpha K)_B=\alpha_{K(B)}$ ができる。$\beta:H\To H'$ があるとき、$\beta$ の自然性から
+\begin{equation}\label{B:eq:inter}
+(\beta G)(H\alpha)=(H'\alpha)(\beta F):HF\To H'G
+\end{equation}
+が成り立つ。この式は、§\ref{E:sec5} の計算で何度も使う。
+
+\subsection{圏同値}\label{B:ss:eqv}
+\begin{defn}\label{B:def:eqv}
+関手 $F:\cC\to\cD$ が\textbf{圏同値}であるとは、関手 $G:\cD\to\cC$ と、自然同型 $GF\cong1_\cC$、$FG\cong1_\cD$ があることをいう。このとき $\cC\simeq\cD$ と書く。
+\end{defn}
+$GF=1$、$FG=1$ を要求すると「圏の同型」になるが、これは強すぎて、ほとんど現れない。対象が等しいことではなく、同型であることを基準にするのが、圏論の見方である。
+
+関手 $F:\cC\to\cD$ が\textbf{本質的に全射}であるとは、どの $D\in\cD$ にも、$FC\cong D$ となる $C\in\cC$ があることをいう。
+
+\begin{thm}\label{B:thm:eqv}
+\tP\ 関手 $F:\cC\to\cD$ が圏同値であるための必要十分条件は、$F$ が充満忠実で、本質的に全射であることである。
+\end{thm}
+\begin{proof}
+\textbf{必要性。}$G$ と $\eta:1\cong GF$、$\varepsilon:FG\cong1$ をとる。$D\cong FGD$ なので、本質的に全射である。$f:A\to B$ について $GF(f)\,\eta_A=\eta_Bf$ なので、$f=\eta_B^{-1}\,GF(f)\,\eta_A$ と書け、$F$ は忠実である。$\varepsilon$ を使えば、$G$ も忠実である。$h:FA\to FB$ に対し、$f:=\eta_B^{-1}\,G(h)\,\eta_A$ とおくと、$GF(f)=\eta_Bf\eta_A^{-1}=G(h)$ だから、$G$ の忠実性により $F(f)=h$ となる。よって $F$ は充満である。
+
+\textbf{十分性。}各 $D\in\cD$ に、対象 $GD\in\cC$ と同型 $\varepsilon_D:FGD\simto D$ を 1 つずつ選ぶ（選択公理を使う）。$h:D\to D'$ に対し、$\varepsilon_{D'}^{-1}\,h\,\varepsilon_D:FGD\to FGD'$ は、充満忠実性により、ただ 1 つの $G(h):GD\to GD'$ を使って $F(G(h))$ と書ける。すなわち
+\[
+\varepsilon_{D'}\,FG(h)=h\,\varepsilon_D
+\]
+である。一意性から $G(h'h)=G(h')G(h)$、$G(1)=1$ となるので、$G$ は関手で、上の式から $\varepsilon:FG\To1$ は自然同型である。$A\in\cC$ に対し、$\varepsilon_{FA}^{-1}:FA\to FGFA$ は、ただ 1 つの $\eta_A:A\to GFA$ を使って $F(\eta_A)$ と書け、補題~\ref{B:lem:ff} により $\eta_A$ は同型である。$f:A\to B$ について
+\[
+F(GF(f)\,\eta_A)=FGF(f)\,\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\,F(f)=F(\eta_Bf)
+\]
+（中央は $\varepsilon$ の自然性）なので、$F$ の忠実性から $GF(f)\eta_A=\eta_Bf$、すなわち $\eta$ は自然である。
+\end{proof}
+
+\begin{ex}\label{B:ex:eqv}
+(1) \textbf{行列。}自然数 $n$ を対象、$m\times n$ 行列を $n\to m$ の射とする圏 $\ct{Mat}_\kk$ から、有限次元ベクトル空間の圏への関手 $n\mapsto\kk^n$ は、圏同値である。線形写像と行列の対応が充満忠実性、基底があることが本質的な全射性である。左の圏の対象は可算個しかない。圏同値な圏は、このように「対象の数」がまったく違ってもよい。
+
+(2) \textbf{Serre--Swan。}コンパクト Hausdorff 空間 $X$ について、$E\mapsto\Gamma(E)$ は、$\Bun(X)$ から有限生成射影 $C(X)$ 加群の圏への圏同値である（非可換幾何1 定理 3.1）。
+
+(3) \textbf{Gelfand--Naimark。}コンパクト Hausdorff 空間の圏を $\CHaus$、単位元をもつ可換な $C^*$環と単位的な $*$ 準同型の圏を $\ct{C^*Alg}^{\mathrm{com}}$ と書く。$X\mapsto C(X)$ は圏同値 $\CHaus\op\simeq\ct{C^*Alg}^{\mathrm{com}}$ である。非可換幾何1 定理 2.7 の (a) が本質的な全射性、(c) が充満忠実性にあたる。
+\end{ex}
+
+\begin{prop}[貼り合わせ関数とベクトル束]\label{B:prop:coc}
+\tP\ $X$ を位相空間、$\cU=\{U_a\}$ をその開被覆とする。対象が、$g_{aa}=1$ と、$U_a\cap U_b\cap U_c$ の上の $g_{ab}g_{bc}=g_{ac}$ をみたす連続写像の族 $g=(g_{ab}:U_a\cap U_b\to\GL_n(\C))$、$g$ から $g'$ への射が、連続写像の族 $h=(h_a:U_a\to\GL_n(\C))$ で
+\begin{equation}\label{B:eq:coc}
+h_a\,g_{ab}=g'_{ab}\,h_b\qquad(U_a\cap U_b\text{ の上で})
+\end{equation}
+をみたすものである亜群を $\ct Z^1(\cU,\GL_n)$ とする。射の合成は、$(h'h)_a=h'_ah_a$ とする。$\ct Z^1(\cU,\GL_n)$ は、各 $U_a$ の上で自明になる階数 $n$ のベクトル束と、その同型のなす亜群 $\Bun_n(X;\cU)$ と圏同値である。
+\end{prop}
+\begin{proof}
+$g$ に対し、指数定理2 補題 2.4 の作り方で、束 $E_g$ と局所自明化 $\varphi_a:E_g|_{U_a}\simto U_a\times\C^n$、$\varphi_a\varphi_b^{-1}(x,c)=(x,g_{ab}(x)c)$ をとる。$h:g\to g'$ に対し、$U_a$ の上で $F(h)=(\varphi'_a)^{-1}h_a\varphi_a$ とおく。\eqref{B:eq:coc} により
+\[
+\varphi_a'\bigl((\varphi_b')^{-1}h_b\varphi_b\bigr)\varphi_a^{-1}=g'_{ab}h_b\,g_{ab}^{-1}=h_a
+\]
+なので、これは重なりの上で一致し、束の同型 $F(h):E_g\to E_{g'}$ を定める（各ファイバーで線形同型な準同型は同型である。指数定理2 補題 2.3(b)）。$F$ が合成を保つことは明らかである。逆に、束の同型 $f:E_g\to E_{g'}$ は、$h_a:=\varphi'_af\varphi_a^{-1}$ という連続写像の族（指数定理2 補題 2.3(a)）と 1 対 1 に対応し、同じ計算で \eqref{B:eq:coc} をみたす。よって $F$ は充満忠実である。$U_a$ の上で自明な束 $E$ は、自明化から $g_{ab}=\varphi_a\varphi_b^{-1}$ を作れば、同じ補題の一意性により $E\cong E_g$ なので、本質的に全射である。定理~\ref{B:thm:eqv} による。
+\end{proof}
+同型類をとると、よく知られた全単射 $\check H^1(\cU;\GL_n)\cong\{\text{各 }U_a\text{ の上で自明な階数 }n\text{ の束}\}/{\cong}$ になる（左辺の $\GL_n$ は、$\GL_n(\C)$ に値をとる連続関数の層の意味）。圏同値は、それに加えて、「束 $E_g$ の自己同型の群は、$h_a=g_{ab}h_bg_{ab}^{-1}$ をみたす $(h_a)$ の群である」という情報も含んでいる。同型類だけを見ると、この情報は失われる。
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 圏は局所的に小さいとする。極限の添字は小さい圏にとる。
+\item 自然変換 $\alpha$ が自然同型 $\iff$ すべての $\alpha_A$ が同型。
+\item 圏同値 $\iff$ 充満忠実かつ本質的に全射（選択公理を使う）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_BG}
+$\varphi,\psi:G\to H$ を群の準同型とし、関手 $\Bg G\to\Bg H$ とみる。(a) 例~\ref{B:ex:nats}(5) を確かめ、$\varphi\cong\psi$ であるための条件を、群の言葉で述べよ。(b) 恒等関手 $1_{\Bg G}$ の自然変換 $1\To1$ の全体は、何か。(c) $\Bg G$ と $\Bg H$ が圏同値であることと、$G$ と $H$ が同型であることは同値であることを示せ。(d) 連結な亜群 $\cC$（どの 2 つの対象の間にも射がある、空でない亜群）は、その 1 つの対象 $x$ の自己同型群 $G=\cC(x,x)$ について、$\Bg G$ と圏同値であることを示せ。
+\end{probl}
+\begin{probl}{基本}{B_mono}
+(a) $gf$ がモノ射なら $f$ はモノ射であることを示し、双対の主張を述べよ。(b) $\Grp$ と $\Top$ のモノ射は単射であることを示せ。(c) Hausdorff 空間の圏で、像が稠密な連続写像はエピ射であることを示せ。(d) $rs=1$ となる $r$ をもつモノ射 $s$（分裂するモノ射）は、どの関手でもモノ射に移ることを示せ。$\Ab$ のモノ射 $2:\Z\to\Z$ が、関手 $-\ot\Z/2$ でモノ射に移らないことを確かめよ。
+\end{probl}
+\begin{probl}{標準}{B_center}
+環 $R$ について、$\Mod R$ の恒等関手の自然変換 $1\To1$ の全体は、$R$ の中心 $Z(R)$ と環として同型であることを示せ。このことから、$\Mod R\simeq\Mod S$ なら $Z(R)\cong Z(S)$ であることを導け（圏同値が準同型の和も保つことは、認めてよい）。とくに、可換環は、加群の圏で決まる。\hint{$\alpha_R(1)$ を考える。$m\in M$ には、$1\mapsto m$ となる $R\to M$ がある。環の構造は、値ごとの和と合成で入れる。}
+\end{probl}

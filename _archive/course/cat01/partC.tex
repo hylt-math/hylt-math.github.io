@@ -1,0 +1,171 @@
+%==================================================
+% 圏論 第1巻　§3
+%==================================================
+\Needspace*{16\baselineskip}
+\section{米田の補題と普遍性}\label{C:sec3}
+\begin{goalbox}{この節の要点}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 対象 $A$ は、ほかの対象から $A$ への射の全体 $\cC(-,A)$ で、同型を除いて決まる（米田の補題）。
+\item 「普遍性をもつもの」とは、ある関手を表現する対象のことである。一意性は、いつも米田の補題から出る。
+\item テンソル積、Grothendieck 群、分類空間は、どれも、ある関手を表現している。
+\item 表現可能な関手の間の自然変換は、1 つの元で決まる。特性類の分類は、この形をしている。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{米田の補題}\label{C:ss:yo}
+\begin{thm}[米田の補題]\label{C:thm:yo}
+\tP\ $\cC$ を局所的に小さい圏、$A\in\cC$ とする。
+
+(a) 関手 $F:\cC\op\to\Set$ について、写像
+\begin{equation}\label{C:eq:yo}
+\Nat(\cC(-,A),F)\to F(A),\qquad\alpha\mapsto\alpha_A(1_A)
+\end{equation}
+は全単射である。逆写像は、$x\in F(A)$ に、$\alpha^x_B(f)=F(f)(x)$（$f:B\to A$）で決まる自然変換 $\alpha^x$ を対応させる。この全単射は、$A$ についても $F$ についても自然である。
+
+(b) 関手 $F:\cC\to\Set$ について、同じ式で、$\Nat(\cC(A,-),F)\cong F(A)$ となる。
+\end{thm}
+\begin{proof}
+(b) は、(a) を $\cC\op$ に使ったものである。(a) を示す。$\alpha:\cC(-,A)\To F$ を自然変換、$x=\alpha_A(1_A)$ とする。$f:B\to A$ についての自然性
+\[
+\begin{tikzcd}[column sep=large]
+\cC(A,A)\arrow[r,"\alpha_A"]\arrow[d,"f^*"'] & F(A)\arrow[d,"F(f)"]\\
+\cC(B,A)\arrow[r,"\alpha_B"'] & F(B)
+\end{tikzcd}
+\]
+に $1_A$ を入れると、$\alpha_B(f)=F(f)(x)$ となる。よって $\alpha=\alpha^x$ で、\eqref{C:eq:yo} は単射である。逆に、$x\in F(A)$ について、$\alpha^x$ は自然である。実際、$u:B'\to B$ について $\alpha^x_{B'}(fu)=F(fu)(x)=F(u)F(f)(x)=F(u)(\alpha^x_B(f))$ となる。$\alpha^x_A(1_A)=x$ だから、\eqref{C:eq:yo} は全射である。
+
+自然性を確かめる。$\theta:F\To G$ について、$(\theta\alpha)_A(1_A)=\theta_A(\alpha_A(1_A))$ である。$a:A'\to A$ が引き起こす $a_*:\cC(-,A')\To\cC(-,A)$ について、$(\alpha a_*)_{A'}(1_{A'})=\alpha_{A'}(a)=F(a)(\alpha_A(1_A))$ である。
+\end{proof}
+証明は短いが、内容は強い。左辺は、すべての対象にわたる写像の族の全体で、集合として小さいかどうかも、すぐには分からない。それが、集合 $F(A)$ と一致する。
+
+$\cC$ から前層の圏 $\PSh(\cC):=\Fun{\cC\op}\Set$ への関手 $\yo:A\mapsto\cC(-,A)$、$a\mapsto a_*$ を、\textbf{米田の埋め込み}という。$\cC$ が小さくないとき、$\PSh(\cC)$ は局所的に小さいとは限らないが、定理~\ref{C:thm:yo} により、$\cC(-,A)$ からの射の全体は小さい。
+
+\begin{cor}\label{C:cor:yo}
+\tP\ (a) $\yo$ は充満忠実である。すなわち、自然変換 $\cC(-,A)\To\cC(-,A')$ は、ただ 1 つの $a:A\to A'$ の合成 $a_*$ である。
+
+(b) $\cC(-,A)\cong\cC(-,A')$ なら $A\cong A'$ である。$\cC(A,-)\cong\cC(A',-)$ でも同じ。
+
+(c) $a:A\to A'$ が同型であることと、すべての $B\in\cC$ で $a_*:\cC(B,A)\to\cC(B,A')$ が全単射であることは、同値である。
+\end{cor}
+\begin{proof}
+(a) \eqref{C:eq:yo} で $F=\cC(-,A')$ とすると、$a\in\cC(A,A')$ に対応する自然変換は $f\mapsto F(f)(a)=af$ である。(b)、(c) は、(a) と補題~\ref{B:lem:ff}、補題~\ref{B:lem:iso} による。
+\end{proof}
+基礎3 では、層の射が同型かどうかを茎で判定した。(c) は、どんな圏でも使える、同じ種類の判定法である。対象 $A$ を「$B$ の形の点」の集合 $\cC(B,A)$ の全体で見ていることになる。
+
+\subsection{表現可能関手と普遍元}\label{C:ss:rep}
+\begin{defn}\label{C:def:rep}
+関手 $F:\cC\to\Set$ が\textbf{表現可能}であるとは、ある対象 $A$ と自然同型 $\alpha:\cC(A,-)\cong F$ があることをいう。$A$（と $\alpha$）は $F$ を\textbf{表現する}という。$\alpha$ に対応する元 $x=\alpha_A(1_A)\in F(A)$ を\textbf{普遍元}という。$F:\cC\op\to\Set$ についても、$\cC(-,A)\cong F$ を使って同じように定める。
+\end{defn}
+定理~\ref{C:thm:yo} により、$(A,x)$ が $F:\cC\to\Set$ を表現するとは
+\begin{equation}\label{C:eq:univ}
+\text{どの }B\in\cC\text{ と }y\in F(B)\text{ にも、}F(f)(x)=y\text{ となる }f:A\to B\text{ がただ 1 つある}
+\end{equation}
+ことである。$F:\cC\op\to\Set$ については、どの $B\in\cC$ と $y\in F(B)$ にも、$F(f)(x)=y$ となる $f:B\to A$ がただ 1 つあることである。これが、「普遍性」とよばれてきたものの一般の形である。
+
+\begin{defn}\label{C:def:el}
+対象 $I$ から、どの対象への射もただ 1 つあるとき、$I$ を\textbf{始対象}という。どの対象からも射がただ 1 つある対象を\textbf{終対象}という。関手 $F:\cC\to\Set$ の\textbf{元の圏} $\el F$ とは、$A\in\cC$ と $x\in F(A)$ の組 $(A,x)$ を対象とし、$F(f)(x)=y$ となる $f:A\to B$ を $(A,x)$ から $(B,y)$ への射とする圏である。$F:\cC\op\to\Set$ については、$F(f)(y)=x$ となる $f:A\to B$ を $(A,x)$ から $(B,y)$ への射とする。
+\end{defn}
+
+\begin{prop}\label{C:prop:init}
+\tP\ (a) 始対象は、あれば、ただ 1 つの同型を除いて一意である。終対象も同じ。
+
+(b) $(A,x)$ が $F:\cC\to\Set$ を表現することと、$(A,x)$ が $\el F$ の始対象であることは同値である。$F:\cC\op\to\Set$ では、終対象になる。
+
+(c) $(A,x)$ と $(A',x')$ が、どちらも $F$ を表現するなら、$x$ を $x'$ に移す同型 $A\cong A'$ がただ 1 つある。
+\end{prop}
+\begin{proof}
+(a) $I,I'$ が始対象なら、$f:I\to I'$ と $g:I'\to I$ がある。$gf$ と $1_I$ は、どちらも $I$ から $I$ への射だから等しい。$fg=1$ も同じである。(b) は \eqref{C:eq:univ} の言い換えで、(c) は (a) と (b) による。
+\end{proof}
+
+\begin{ex}\label{C:ex:rep}
+次の関手は表現可能である。括弧の中は普遍元。
+
+(1) 忘却関手 $\Grp\to\Set$ は $\Z$（元 $1$）で、$\Mod R\to\Set$ は $R$（元 $1$）で、$\CRing\to\Set$ は多項式環 $\Z[t]$（元 $t$）で、$\Top\to\Set$ は 1 点の空間で表現される。
+
+(2) \textbf{テンソル積。}$\kk$ ベクトル空間 $V,W$ を決めると、双線形写像の集合 $\mathrm{Bil}(V,W;U)$ は、$U$ についての関手 $\Vect_\kk\to\Set$ である。これは $V\ot W$ で表現され、普遍元は $(v,w)\mapsto v\ot w$ である。基礎1 §1 の普遍性は、\eqref{C:eq:univ} そのものである。
+
+(3) \textbf{Grothendieck 群。}可換モノイド $M$ に対し、モノイドの準同型の集合 $\Mon(M,A)$ は、Abel 群 $A$ についての関手である。これは $G(M)$ で表現され、普遍元は $m\mapsto m-0$ である（指数定理2 §3.1）。$M=\mathrm{Vect}(X)$ のとき、$G(M)=K(X)$ である。
+
+(4) \textbf{層化。}$X$ の上の前層 $P$ に対し、$\Nat(P,\sF)$ は、層 $\sF$ についての関手である。これは $P\sh$ で表現され、普遍元は $\theta:P\to P\sh$ である（基礎3 定理 2.10）。
+
+(5) \textbf{双対。}Spanier--Whitehead 圏 $\ct{SW}$（SW ホモトピー1 定義 3.1）で、反変関手 $W\mapsto\{W\wedge X,S\}$ は $DX$ で表現され、普遍元は $e:DX\wedge X\to S$ である（同 定義 3.10）。双対が一意であること、$X\mapsto DX$ が関手になることは、この節の一般論から出る。
+\end{ex}
+
+\begin{ex}\label{C:ex:tens}
+米田の補題を使うと、元をとらずに同型を作れる。$\kk$ ベクトル空間について、(2) と、双線形写像 $V\times W\to U$ を $V\to\Hom(W,U)$ とみることから
+\begin{equation}\label{C:eq:cur}
+\Hom(V\ot W,U)\cong\Hom(V,\Hom(W,U))
+\end{equation}
+で、これは $V,W,U$ について自然である。すると、$U$ について自然な同型の列
+\begin{align*}
+\Hom((V_1\ot V_2)\ot V_3,U)&\cong\Hom(V_1\ot V_2,\Hom(V_3,U))\cong\Hom(V_1,\Hom(V_2,\Hom(V_3,U)))\\
+&\cong\Hom(V_1,\Hom(V_2\ot V_3,U))\cong\Hom(V_1\ot(V_2\ot V_3),U)
+\end{align*}
+ができ、系~\ref{C:cor:yo}(b) により、$(V_1\ot V_2)\ot V_3\cong V_1\ot(V_2\ot V_3)$ となる。$U=(V_1\ot V_2)\ot V_3$ とし、左端の $1_U$ の行き先を追うと、射 $V_1\ot(V_2\ot V_3)\to(V_1\ot V_2)\ot V_3$ が得られる。これは、$v_1\ot(v_2\ot v_3)$ を $(v_1\ot v_2)\ot v_3$ に移すものである。
+\end{ex}
+
+表現する対象は、関手の側から見ると、勝手に選べない。$F$ が関手 $\cB\op\times\cC\to\Set$ で、各 $B\in\cB$ について $F(B,-)$ が $(A_B,x_B)$ で表現されるとする。$b:B\to B'$ に対し、$F(b,A_{B'}):F(B',A_{B'})\to F(B,A_{B'})$ による $x_{B'}$ の像を考えると、$x_B$ の普遍性から、射 $A_B\to A_{B'}$ がただ 1 つ決まる。
+
+\begin{prop}\label{C:prop:param}
+\tP\ この対応で、$B\mapsto A_B$ は関手 $\cB\to\cC$ になり、$\cC(A_B,C)\cong F(B,C)$ は $B$ についても自然になる。この 2 つの性質をみたす $B\mapsto A_B$ の射への延ばし方は、ただ 1 つである。
+\end{prop}
+\begin{proof}
+$\alpha^B:\cC(A_B,-)\cong F(B,-)$ を、$x_B$ の定める自然同型とする。$b:B\to B'$ について、合成
+\[
+\cC(A_{B'},-)\xrightarrow{\alpha^{B'}}F(B',-)\xrightarrow{F(b,-)}F(B,-)\xrightarrow{(\alpha^B)^{-1}}\cC(A_B,-)
+\]
+は自然変換だから、系~\ref{C:cor:yo}(a)（$\cC\op$ に使う）により、ただ 1 つの $A_b:A_B\to A_{B'}$ による合成 $(A_b)^*$ に等しい。$1_{A_{B'}}$ の行き先を見ると、これは上で作った射である。$\alpha$ が $B$ について自然であることは、$\alpha^B(A_b)^*=F(b,-)\alpha^{B'}$ がすべての $b$ で成り立つことだから、$A_b$ は、この条件で一意に決まる。$F(b'b,-)=F(b,-)F(b',-)$ と一意性から、$A_{b'b}=A_{b'}A_b$、$A_1=1$ となる。
+\end{proof}
+たとえば、$V\ot W$ は $V,W$ についての関手に、$G(M)$ は $M$ についての関手に、自動的になる。これが随伴関手の最初の形である（§\ref{E:sec5}）。
+
+\subsection{表現可能関手の間の自然変換：特性類}\label{C:ss:char}
+$F=\cC(-,A)$、$G=\cC(-,A')$ の間の自然変換は、$G(A)$ の元と 1 対 1 に対応する（定理~\ref{C:thm:yo}）。$F$ と $G$ がホモトピー論の関手のとき、これは特性類やコホモロジー作用素の分類になる。
+
+次の 2 つの事実を引用する\tC。$X$ は CW 複体とする。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 階数 $n$ の複素ベクトル束の同型類の集合を $\mathrm{Vect}_n(X)$ と書くと、$\mathrm{Vect}_n:\hTop\op\to\Set$ は $\BU(n)$ で表現される。普遍元は、普遍束 $\gamma_n\to\BU(n)$ の類である。とくに、直線束は $\BU(1)=\CP^\infty$ で表現される。
+\item Abel 群 $A$ について、$H^k(-;A):\hTop\op\to\Set$ は Eilenberg--Mac~Lane 空間 $K(A,k)$ で表現される。普遍元を $\iota_k\in H^k(K(A,k);A)$ と書く。
+\end{itemize}
+
+\begin{prop}\label{C:prop:char}
+\tP（上の 2 つの引用から）\ (a) 自然変換 $\mathrm{Vect}_n\To H^k(-;\Z)$、すなわち、階数 $n$ のベクトル束の $k$ 次の\textbf{特性類}は、$c\mapsto c(\gamma_n)$ によって、$H^k(\BU(n);\Z)$ の元と 1 対 1 に対応する。
+
+(b) 集合に値をとる関手としての自然変換 $H^k(-;A)\To H^m(-;A')$ は（準同型とは限らないものも含めて）、$H^m(K(A,k);A')$ の元と 1 対 1 に対応する。
+
+(c) $K(\Z,2)\simeq\CP^\infty$ であり、直線束の同型類は $c_1\in H^2(X;\Z)$ で分類される。
+\end{prop}
+\begin{proof}
+(a)、(b) は、$F$ を表現する対象を $\BU(n)$、$K(A,k)$ として、定理~\ref{C:thm:yo}(a) を使ったものである。(c) $\CP^\infty$ は単連結で、$\C^\infty\setminus\{0\}$ が可縮であることと、ファイバー束 $\C^\times\to\C^\infty\setminus\{0\}\to\CP^\infty$ のホモトピー完全列から、$\pi_2=\Z$、ほかの $\pi_i$ は $0$ である。よって $\CP^\infty$ は $K(\Z,2)$ である。$\mathrm{Vect}_1\cong[-,\CP^\infty]\cong H^2(-;\Z)$ という自然同型は、(a) により、$\gamma_1$ の行き先 $u\in H^2(\CP^\infty;\Z)$ で決まる特性類 $L\mapsto f_L^*u$（$f_L$ は $L$ を分類する写像）である。
+
+$u$ が $H^2(\CP^\infty;\Z)\cong\Z$ の生成元であることを示す。上の同型を $X=\CP^\infty$ で見ると、$f\mapsto f^*u$ は、$[\CP^\infty,\CP^\infty]$ から $H^2(\CP^\infty;\Z)$ への全単射である。$f^*$ は $\Z$ の自己準同型なので整数倍で、$f^*u\in\Z u$ である。これが $\Z$ のすべての元を尽くすから、$u$ は生成元である。$c_1(\gamma_1)$ も生成元なので、$u=\pm c_1(\gamma_1)$ となる。よって $L\mapsto c_1(L)=\pm f_L^*u$ も、$H^2(X;\Z)$ への全単射である。
+\end{proof}
+基礎3 注意 4.8 では、多様体の上の滑らかな直線束について、同じ分類を層の完全列から得た。こちらの証明は、「直線束」と「$H^2$」という 2 つの関手が、同じ空間で表現されることを見ている。多様体 $M$ の上の gerbe が $H^3(M;\Z)$ で分類されること（gerbe1 定理 2.14）も、$K(\Z,3)$ が、射影ユニタリ群 $\mathrm{PU}(H)$（$H$ は可分な無限次元の Hilbert 空間）の分類空間であることと対応している（gerbe1 定理 6.9）。
+
+\begin{rem}[米田の補題の使いどころ]\label{C:rem:use}
+この節の論法は、いつも同じ形をしている。
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em,before=\raggedright]
+\item 作りたいものを、「それへの（あるいは、それからの）射の集合」で言い表す。
+\item 射の集合の間の同型を、自然に作る。
+\item 米田の補題で、対象の間の同型や射に戻す。
+\end{enumerate}
+(ii) の「自然に」を確かめるのを忘れると、(iii) は使えない。対象ごとに全単射があるだけでは、何も言えない。たとえば、$\Top$ のどの対象 $B$ についても、$\Top(B,\R)$ と $\Top(B,\R^2)$ の濃度は等しいが、$\R$ と $\R^2$ は同相ではない（$B\ne\emptyset$ なら $\Top(B,\R)$ は無限集合なので、$\Top(B,\R^2)=\Top(B,\R)^2$ と濃度が等しい。$B=\emptyset$ なら、どちらも 1 点である）。
+\end{rem}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\Nat(\cC(-,A),F)\cong F(A)$、$\alpha\mapsto\alpha_A(1_A)$。
+\item 普遍性 $=$ 関手を表現すること $=$ 元の圏の始対象（反変なら終対象）。だから、ただ 1 つの同型を除いて一意である。
+\item パラメータつきの普遍性からは、関手ができる（命題~\ref{C:prop:param}）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_rep}
+次の関手を表現する対象と普遍元を求めよ。(a) $\CRing\to\Set$、$R\mapsto R^\times$。(b) $\CRing\to\Set$、$R\mapsto\{(x,y)\in R^2:y^2=x^3-x\}$。(c) $\CRing\to\Set$、$R\mapsto\GL_2(R)$。(d) $\Top\op\to\Set$、$X\mapsto\{X\text{ の開集合}\}$。(e) $M$ を $R$ 加群、$N\subset M$ を部分加群とするとき、$\Mod R\to\Set$、$L\mapsto\{f\in\Hom_R(M,L):f|_N=0\}$。(f) 例~\ref{B:ex:nats}(2) の $\det:\GL_2\To(-)^\times$ は、(a) と (c) の表現する環の間の、どんな準同型に対応するか。
+\end{probl}
+\begin{probl}{標準}{C_not}
+(a) 関手 $\CRing\to\Set$、$R\mapsto\{x\in R:x\text{ は冪零}\}$ は、表現可能でないことを示せ。\hint{表現する環 $A$ の普遍元 $x$ は、ある $n$ で $x^n=0$ となる。}(b) $X$ を位相空間とする。$\Op(X)\op\to\Set$ の表現可能関手 $\yo(U)$ を具体的に書き、集合の前層 $\sF$ について $\Nat(\yo(U),\sF)\cong\sF(U)$ を直接確かめよ。$\yo(U)$ は集合の層か。
+\end{probl}
+\begin{probl}{標準}{C_ops}
+(a) 命題~\ref{C:prop:char} を使って、直線束の特性類（値は $H^*(X;\Z)$ の各次数の元）は、$c_1$ の整数係数の単項式 $mc_1^k$ に限ることを示せ。直線束の組 $(L_1,L_2)$ について自然で、$H^{2k}(X;\Z)$ に値をとる類は、どのくらいあるか（$H^*(\CP^\infty\times\CP^\infty;\Z)=\Z[x_1,x_2]$ は使ってよい）。(b) $c_1(L_1\ot L_2)=c_1(L_1)+c_1(L_2)$ を、(a) の考え方で示せ。(c) 自然変換 $H^2(-;\Z)\To H^4(-;\Z)$ をすべて求めよ。そのうち、すべての $X$ で群の準同型になるのはどれか。
+\end{probl}
