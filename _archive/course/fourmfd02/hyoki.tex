@@ -1,0 +1,169 @@
+%==================================================================
+% hyoki.tex  表記と空きの共通設定（全シリーズ共通）
+% 使い方：各巻の pre_XXX.tex の最後で、この hyoki.tex を input する（XeLaTeX、pre_course.tex のあと）。
+% 決まりの説明は 表記の決まり.md。原稿側の点検は hyoki_lint.py、組み上がりの空きの計測は hyoki_measure.py。
+%
+% 1. 語と番号・英数字・数式の間は、どこでも 0.25em（四分アキ）で固定する。原稿で空白を入れても、~ でも、
+%    何も入れなくても同じ幅になる。行をそろえるための伸び縮みは、和文の字間と句読点の後ろが受け持つ。
+% 2. 番号なしの小見出し（\paragraph、\komidashi）は太字ゴシック＋1em の空き。句点・コロンは付けない。
+% 3. 定理・証明・問・解答・図表の見出しも、ピリオドやコロンを付けず、空きで区切る。
+%==================================================================
+\makeatletter
+%------------------------------------------------ 空きの寸法
+\newcommand{\hyoki@aki}{\hskip0.25em\relax}                        % 和文と英数字・数式の間（固定）
+\newcommand{\hyoki@ji}{\hskip0pt plus0.06em minus0.02em\relax}     % 和文の字間（伸び縮みと改行の候補）
+\newcommand{\hyoki@jinb}{\nobreak\hyoki@ji}                        % 同上（改行しない）
+\newcommand{\hyoki@ku}{\hskip0pt plus0.12em minus0.08em\relax}     % 句読点・閉じ括弧の後ろ
+\let\cjkglue\hyoki@ji
+% 欧文の空白（~ と「\ 」を含む）も 0.25em で固定。書体や大きさが変わるたびに em を取り直す
+\newif\ifhyoki@kotei \hyoki@koteitrue
+\AddToHook{selectfont}{\ifhyoki@kotei\spaceskip=0.25em\relax\xspaceskip=0.25em\relax\fi}
+\spaceskip=0.25em\relax \xspaceskip=0.25em\relax
+\frenchspacing
+% 欧文の長い段落（参考文献など）で、空白を伸び縮みさせたいとき
+\newcommand{\obunaki}{\hyoki@koteifalse\spaceskip=0pt\relax\xspaceskip=0pt\relax}
+% 行分割：tolerance が 9999 のままだと emergencystretch が使われず、一部の行だけ字間が大きく開く
+\def\sloppy{\tolerance1500\relax\emergencystretch3em\relax\hfuzz0.5pt\relax\vfuzz\hfuzz}
+% 文中の数式の改行は標準の値（強く止めると、行の字間が開く）
+\relpenalty=500 \binoppenalty=700
+%------------------------------------------------ 文字の組
+% C 和字  N 行頭に来ない和字  O 始め括弧  K 終わり括弧・句読点  M 中黒・コロンなど（前後に自前の空き）
+% S 節記号 §  P 半角の始め括弧  Q 半角の終わり括弧  0 そのほかの英数字  4095 境界
+\newXeTeXintercharclass\hy@C \newXeTeXintercharclass\hy@N \newXeTeXintercharclass\hy@O
+\newXeTeXintercharclass\hy@K \newXeTeXintercharclass\hy@M \newXeTeXintercharclass\hy@S
+\newXeTeXintercharclass\hy@P \newXeTeXintercharclass\hy@Q
+\def\hy@range#1#2#3{\@tempcnta=#1\relax\@whilenum\@tempcnta<#2 \do{\XeTeXcharclass\@tempcnta=#3\relax\advance\@tempcnta by 1 }}
+\hy@range{"2010}{"2028}{0}
+\hy@range{"3000}{"3100}{\hy@C}\hy@range{"3400}{"A000}{\hy@C}\hy@range{"FF00}{"FFF0}{\hy@C}
+\hy@range{"25A0}{"2700}{\hy@M}\hy@range{"2190}{"2200}{\hy@M}
+\def\hy@set#1#2{\@tfor\hy@t:=#2\do{\XeTeXcharclass\expandafter`\hy@t=#1\relax}}
+\hy@set\hy@N{ーぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々}
+\hy@set\hy@O{（「『【〔〈《}
+\hy@set\hy@K{、。，．）」』】〕〉》}
+\hy@set\hy@M{：；！？・…〜～／＝＋→⇒↔}
+\hy@set\hy@S{§}
+\hy@set\hy@P{([}
+\hy@set\hy@Q{)]}
+%------------------------------------------------ 境界（命令・数式・空白）をまたぐときの処理
+% 直前の文字の種類を覚えておき、\emph{...} や色の切り替えをはさんでも空きと改行の候補を同じにする
+\newcount\hy@last  % 0 なし 1 和字 2 英数字 3 句読点・閉じ括弧 4 始め括弧 5 中黒など
+\def\hy@peek#1#2{\def\hy@kind{#1}\def\hy@mathact{#2}\futurelet\hy@next\hy@peekb}
+\def\hy@peekb{\ifx\hy@next\@sptoken\global\hy@last=0
+  \else\ifx\hy@next\ \global\hy@last=0
+  \else\ifx\hy@next$\global\hy@last=0 \hy@mathact
+  \else\ifx\hy@next\(\global\hy@last=0 \hy@mathact
+  \else\global\hy@last=\hy@kind\relax\fi\fi\fi\fi}
+% 句読点の後ろの空白（原稿の改行を含む）は無視する
+\def\hy@peekK{\futurelet\hy@next\hy@peekKb}
+\def\hy@peekKb{\ifx\hy@next\@sptoken\global\hy@last=0 \hyoki@ku\expandafter\ignorespaces
+  \else\ifx\hy@next\unskip\global\hy@last=0 \else\global\hy@last=3 \hyoki@ku\fi\fi}
+% ~ は直前の文字の記憶を消す（この命令は peek の前に展開されるので、\ifx では見分けられない）
+\DeclareRobustCommand{\nobreakspace}{\global\hy@last=0 \leavevmode\nobreak\ }
+\let\hy@footnote\footnote \def\footnote{\unskip\hy@footnote}
+\def\hy@join#1#2#3#4{% 境界の後ろに字が来たとき。#1 和字の後 #2 英数字の後 #3 句読点の後 #4 数式の後
+  \edef\hy@lnt{\the\lastnodetype}%
+  \ifnum\hy@lnt=10 #4\else
+  \ifnum\hy@lnt=9 \hy@joinb{#1}{#2}{#3}\else
+  \ifnum\hy@lnt=12 \hy@joinb{#1}{#2}{#3}\else
+  \ifnum\hy@lnt=0 \hy@joinb{#1}{#2}{#3}\fi\fi\fi\fi\global\hy@last=0 }
+\def\hy@joinb#1#2#3{\ifcase\hy@last\or#1\or#2\or#3\or\or\hyoki@ji\fi}
+\AddToHook{para/begin}{\global\hy@last=0 }
+%------------------------------------------------ 字と字の間
+\def\hy@tk#1#2#3{\XeTeXinterchartoks#1#2={#3}}
+\hy@tk\hy@C\hy@C{\hyoki@ji}   \hy@tk\hy@N\hy@C{\hyoki@ji}
+\hy@tk\hy@C\hy@N{\hyoki@jinb} \hy@tk\hy@N\hy@N{\hyoki@jinb}
+\hy@tk\hy@C\hy@O{\hyoki@ji}   \hy@tk\hy@N\hy@O{\hyoki@ji}
+\hy@tk\hy@K\hy@C{\hyoki@ku}   \hy@tk\hy@K\hy@N{\nobreak\hyoki@ku}
+\hy@tk\hy@M\hy@C{\hyoki@ji}   \hy@tk\hy@M\hy@N{\hyoki@jinb}
+% 約物が続くときは、二分の空きを1つ分詰める
+\hy@tk\hy@K\hy@O{\hskip-0.5em plus0.12em\relax}
+\hy@tk\hy@K\hy@K{\kern-0.5em\relax}
+\hy@tk\hy@O\hy@O{\kern-0.5em\relax}
+\hy@tk\hy@K\hy@M{\kern-0.5em\relax}
+\hy@tk\hy@M\hy@O{\hskip-0.5em\relax}
+% 英数字との間
+\def\hy@pair#1{% #1: 0、P、S（和文側から見て「英数字の始まり」）
+  \hy@tk\hy@C#1{\hyoki@aki}\hy@tk\hy@N#1{\hyoki@aki}\hy@tk\hy@K#1{\hyoki@ku}\hy@tk\hy@M#1{\hyoki@ji}}
+\hy@pair{0 }\hy@pair\hy@P
+\def\hy@pairb#1{% #1: 0、Q（和文側から見て「英数字の終わり」）
+  \hy@tk#1\hy@C{\hyoki@aki}\hy@tk#1\hy@N{\nobreak\hyoki@aki}\hy@tk#1\hy@O{\hyoki@ji}}
+\hy@pairb{0 }\hy@pairb\hy@Q
+% 節記号 §（字の左右の余白が大きいので詰め、番号との間を開けない）
+\def\hy@sk{\kern-0.22em\relax}
+\def\hy@skb{\hbox{}\hy@sk}  % 行頭でも詰まるように（改行の直後の \kern は捨てられるので、空の箱を先に置く）
+\hy@tk\hy@C\hy@S{\hyoki@aki\hy@skb}\hy@tk\hy@N\hy@S{\hyoki@aki\hy@skb}\hy@tk\hy@K\hy@S{\hyoki@ku\hy@skb}
+\hy@tk\hy@M\hy@S{\hyoki@ji\hy@skb}\hy@tk\hy@O\hy@S{\hy@sk}\hy@tk{0 }\hy@S{\hy@sk}\hy@tk\hy@P\hy@S{\hy@sk}\hy@tk\hy@Q\hy@S{\hy@sk}
+\hy@tk\hy@S{0 }{\nobreak\hy@sk}\hy@tk\hy@S\hy@C{\nobreak\hy@sk}
+\hy@tk\hy@S{4095 }{\nobreak\hy@sk\global\hy@last=0 }
+% 境界
+\hy@tk\hy@C{4095 }{\hy@peek1\hyoki@aki}\hy@tk\hy@N{4095 }{\hy@peek1\hyoki@aki}
+\hy@tk{0 }{4095 }{\hy@peek2\relax}\hy@tk\hy@Q{4095 }{\hy@peek2\relax}
+\hy@tk\hy@K{4095 }{\hy@peekK}
+\hy@tk\hy@O{4095 }{\global\hy@last=4 }\hy@tk\hy@P{4095 }{\global\hy@last=4 }
+\hy@tk\hy@M{4095 }{\hy@peek5\hyoki@ji}
+\hy@tk{4095 }\hy@C{\hy@join\hyoki@ji\hyoki@aki\hyoki@ku\hyoki@aki}
+\hy@tk{4095 }\hy@N{\hy@join\hyoki@jinb{\nobreak\hyoki@aki}{\nobreak\hyoki@ku}{\nobreak\hyoki@aki}}
+\hy@tk{4095 }\hy@O{\hy@join\hyoki@ji\hyoki@ji{\hskip-0.5em plus0.12em\relax}\hyoki@ji}
+\hy@tk{4095 }{0 }{\hy@join\hyoki@aki{}\hyoki@ku{}}
+\hy@tk{4095 }\hy@P{\hy@join\hyoki@aki{}\hyoki@ku{}}
+\hy@tk{4095 }\hy@S{\hy@join\hyoki@aki{}\hyoki@ku{}\hy@skb}
+\hy@tk{4095 }\hy@K{\hy@join{}{}{\kern-0.5em\relax}{}}
+%------------------------------------------------ 強調（定義する用語など）：ゴシック
+\newfontfamily\hyokigothic{Noto Sans CJK JP Medium}[BoldFont={Noto Sans CJK JP Bold},Ligatures=TeX]
+\DeclareEmphSequence{\hyokigothic}
+%------------------------------------------------ 本文の書体にない Č と Š：同じ書体の字に ˇ を重ねる（検索は C、S で当たる）
+\newcommand{\hy@caron}[2]{#1\hbox to0pt{\kern#2\raise0.2em\hbox{\special{pdf:literal direct /Span<</ActualText<FEFF>>>BDC}ˇ\special{pdf:literal direct EMC}}\hss}}
+\@ifundefined{Cech}{}{\renewcommand{\Cech}{\hy@caron{C}{-0.6em}ech}}
+\@ifundefined{Severa}{}{\renewcommand{\Severa}{\hy@caron{S}{-0.58em}evera}}
+%------------------------------------------------ 番号なしの小見出し
+\newcommand{\hyokimidashifont}{\global\hy@last=0 \normalfont\sffamily\bfseries\boldmath}
+\titleformat{\section}{\large\sffamily\bfseries\boldmath}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\boldmath}{\thesubsection}{0.8em}{}
+\titleformat{\paragraph}[runin]{\hyokimidashifont}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.6ex plus0.4ex minus0.2ex}{1em}
+% 段落や箇条書きの中の小見出し
+\newcommand{\komidashi}[1]{\leavevmode{\hyokimidashifont #1}\hskip1em\relax\ignorespaces}
+%------------------------------------------------ 定理・証明
+\newtheoremstyle{hyoki}{7pt plus2pt minus1pt}{7pt plus2pt minus1pt}{\normalfont}{0pt}{\hyokimidashifont}{}{0.75em}%
+  {\thmname{#1}\thmnumber{\nobreakspace#2}\thmnote{{\normalfont\unboldmath（#3）\kern-0.5em\relax}}}
+\let\th@definition\th@hyoki  % すでに \newtheorem で定義した環境にも効く
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep\hyokimidashifont#1\hskip0.5em]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
+%------------------------------------------------ 【証明あり】などの札
+\newcommand{\hy@tag}[2]{\leavevmode
+  \ifnum\lastnodetype=9 \hskip0.25em\relax\else\ifnum\lastnodetype=10 \hskip0.25em\relax\else\ifnum\lastnodetype=0 \hskip0.25em\relax\fi\fi\fi
+  \global\hy@last=0 \hbox{\kern-0.4em\textcolor{#1}{\hyokimidashifont【#2】}\kern-0.4em}\futurelet\hy@next\hy@tagb}
+\def\hy@tagb{\ifx\hy@next\@sptoken\else\ifx\hy@next\ \else\ifx\hy@next~\else\ifx\hy@next、\else\ifx\hy@next。\else\ifx\hy@next）\else\ifx\hy@next（\kern-0.08em\relax\else\ifx\hy@next\par\else\hskip0.25em\relax\fi\fi\fi\fi\fi\fi\fi\fi}
+\protected\def\tC{\hy@tag{blue!55!black}{文献}}
+\protected\def\tP{\hy@tag{green!45!black}{証明あり}}
+\protected\def\tQ{\hy@tag{orange!85!black}{要確認}}
+\renewcommand{\src}[1]{\par\noindent{\small\textcolor{blue!55!black}{\hbox{\hyokimidashifont[出典]}\hskip0.5em\relax#1}}\par}
+%------------------------------------------------ 問題と解答
+\newcommand{\hy@prob}[1]{\par\medskip\noindent{\hyokimidashifont 問\nobreakspace\theprobno}\hskip0.5em\relax\textcolor{red!60!black}{\small[#1]}\hskip0.75em\relax}
+\renewenvironment{probl}[2]{\refstepcounter{probno}\label{pr:#2}\hy@prob{#1}\ignorespaces}{\par}
+\renewenvironment{soll}[1]{\par\medskip\noindent{\hyokimidashifont 解答\nobreakspace\ref{pr:#1}}\hskip1em\relax\ignorespaces}{\par}
+\renewcommand{\hint}[1]{{\small\textcolor{gray!70!black}{（ヒント：#1）}}}
+%------------------------------------------------ 箇条書き：1段目は (1)、2段目は (a)
+\setlist[enumerate,1]{label=(\arabic*),ref=(\arabic*)}
+\setlist[enumerate,2]{label=(\alph*),ref=(\alph*)}
+%------------------------------------------------ 目次：節の前の空きを小さく（次のページに数行だけこぼれるのを防ぐ）
+\renewcommand*{\l@section}[2]{\ifnum\c@tocdepth>\z@\addpenalty\@secpenalty\addvspace{0.5em\@plus\p@}%
+  \setlength\@tempdima{1.7em}\begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
+  \leavevmode\sffamily\bfseries\boldmath\advance\leftskip\@tempdima\hskip-\leftskip#1\nobreak\hfil\nobreak\hb@xt@\@pnumwidth{\hss#2}\par\nobreak\endgroup\fi}
+\renewcommand*{\l@subsection}{\@dottedtocline{2}{1.7em}{2.7em}}
+\let\hy@toc\tableofcontents \renewcommand{\tableofcontents}{\begingroup\linespread{1.02}\selectfont\hy@toc\endgroup}
+% 定理などの見出しの直後が箇条書きのときは、見出しだけで1行にする
+\def\hy@listhead{\if@inlabel\ifnum\@listdepth=\z@\leavevmode\par\nobreak\@nobreaktrue\fi\fi}
+\AddToHook{env/enumerate/before}{\hy@listhead}\AddToHook{env/itemize/before}{\hy@listhead}
+%------------------------------------------------ 図表の見出し：「図 3」＋空き＋説明
+\long\def\@makecaption#1#2{\vskip\abovecaptionskip
+  \sbox\@tempboxa{\small{\hyokimidashifont#1}\hskip1em\relax#2}%
+  \ifdim\wd\@tempboxa>\hsize {\small{\hyokimidashifont#1}\hskip1em\relax#2\par}\else
+  \global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}\fi\vskip\belowcaptionskip}
+\newcommand{\hyoumidashi}[1]{\centerline{{\hyokimidashifont 表~\thetable}\hskip1em\relax #1}}  % 枠の中の表
+%------------------------------------------------ 数式の中の \mathbf は、数式と同じ書体の太字（本文の太字ゴシックが混ざるのを防ぐ）
+\AtBeginDocument{\DeclareMathAlphabet{\mathbf}{OT1}{cmr}{bx}{n}}
+%------------------------------------------------ 可換図式の矢印：tikz-cd の標準（文中の → と同じ大きさ）
+% tikzcd では >= や arrow style、線の太さを上書きしない。tikzpicture で複体や可換図式を描くときは [kakan] を使う
+\@ifpackageloaded{tikz-cd}{\tikzset{kakan/.style={-tikzcd to,line width=0.4pt}}}{}
+\makeatother

@@ -1,0 +1,139 @@
+%==================================================
+% 4次元多様体 第2巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：4 次元多様体}\\[6mm]
+{\Large\sffamily 第 2 巻}\\[8mm]
+{\Huge\sffamily\bfseries Freedman の理論}\\[16mm]
+{\large 全 7 節　／　全問に途中式つきの解答}\\[24mm]
+{\large 執筆：Claude　／　企画：森}\\[4mm]
+{\large 2026 年 12 月 29 日（v1）}\\[20mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、絡み目の図の計算機による照合、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+{\small 4 次元多様体の位相的な分類を扱う。中心にあるのは、4 次元の中で円板を埋め込む、Freedman の円板埋め込み定理である。この定理は引用し、証明の要点を、図と例で説明する。そのうえで、この定理から、5 次元の h コボルディズム定理、4 次元の Poincaré 予想、単連結な閉 4 次元位相多様体の分類が出る筋道を、証明とともに追う。最後に、滑らかな世界との違いを調べ、K3 曲面からエキゾチックな $\R^4$ を作る。全 4 巻のシリーズの第 2 巻である。}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{Whitney 円板（§\ref{B:sec2}）}2 つの交点を消すための条件を述べ、円板の枠を計算し、直せる。4 次元だけが難しい理由を説明できる。
+\item \komidashi{円板埋め込み定理（§\ref{C:sec3}）}定理の仮定を確かめ、球面の埋め込みと、連結和の因子 $\SxS$ の分離に使える。
+\item \komidashi{証明の要点（§\ref{D:sec4}）}Casson ハンドルを説明し、その内部が $\R^4$ であることを証明できる。Bing の判定法を使える。
+\item \komidashi{h コボルディズム定理（§\ref{E:sec5}）}定理を円板埋め込み定理から導き、ホモロジー球面を可縮な多様体の境界にできる。
+\item \komidashi{分類（§\ref{F:sec6}）}交叉形式と $\mathrm{ks}$ から、単連結な閉 4 次元位相多様体の同相類を数えられる。
+\item \komidashi{滑らかな世界との違い（§\ref{G:sec7}）}滑らかな構造をもたない多様体を見分け、エキゾチックな $\R^4$ の作り方を説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}第1巻（4次元多様体1）の、ハンドルと消去（§2）、枠つき絡み目と交叉形式（§3）、ホモロジー球面（§5・§6）、h コボルディズム（§7.4）を使う。基本群と van Kampen の定理、ホモロジーと双対性、ホモトピー群の初歩（Hurewicz の定理、Whitehead の定理）も使う。交叉形式の分類と Donaldson の対角化定理はゲージ2 から、10/8 定理は SW ホモトピー2 から引用する。証明の中身は使わない。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 分類の結果だけを使いたいとき：§\ref{F:ss:ks}〜§\ref{F:ss:ex}、§\ref{G:ss:limits}。
+\item h コボルディズム定理の証明まで：§\ref{B:sec2}、§\ref{C:ss:thm}〜§\ref{C:ss:whitney}、§\ref{E:ss:mid}・§\ref{E:ss:hcob}。
+\item はじめは飛ばしてよい所：補題~\ref{B:lem:sign} と補題~\ref{B:lem:twist} の証明、§\ref{D:ss:bing}、定理~\ref{E:thm:contractible} の証明、[Wa2] の考え方（§\ref{F:ss:class}）。
+\end{itemize}
+★の付いた問題（必須問題）は、解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_cubic}・\ref{pr:B_model}（§\ref{B:sec2}）、問~\ref{pr:C_rep}（§\ref{C:sec3}）、問~\ref{pr:D_tower}（§\ref{D:sec4}）、問~\ref{pr:E_k1}・\ref{pr:E_lagr}（§\ref{E:sec5}）、問~\ref{pr:F_count}（§\ref{F:sec6}）、問~\ref{pr:G_list}（§\ref{G:sec7}）である。
+
+\komidashi{3 つの札}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は、標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は、本文中に証明がある。引用した事実を認めたうえでの証明には、そのことを書いた。
+\item \tQ は、出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で、§\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+「証明」とあるものも、右の欄に書いた定理は引用している。
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+自己交点と Euler 数、Whitney の技巧、枠の直し方、指の移動 & 証明（一般の位置、管状近傍の一意性は引用） & §\ref{B:sec2} \\
+円板埋め込み定理 & 引用 & §\ref{C:ss:thm} \\
+補空間を単連結にすること、Whitney 円板の埋め込み、球面の埋め込み、$\SxS$ の分離 & 証明（円板埋め込み定理を引用） & §\ref{C:sec3} \\
+Casson ハンドルの見つけ方（Casson の定理） & 引用。考え方を述べる & §\ref{D:ss:casson} \\
+Casson ハンドルの内部が $\R^4$、$\mathcal W\times\R\diffeo\R^4$ & 証明 & §\ref{D:ss:interior} \\
+Bing の判定法 & 証明 & §\ref{D:ss:bing} \\
+Casson ハンドルが標準的であること & 引用。証明の段取りを述べる & §\ref{D:ss:freedman} \\
+h コボルディズム定理 & 証明（円板埋め込み定理、2・3 ハンドルへの整理を引用） & §\ref{E:ss:hcob} \\
+ホモトピー 4 球面が $S^4$ であること & 滑らかな場合は証明（可縮な多様体の境界になることは引用）。位相的な場合は引用 & §\ref{E:ss:poincare} \\
+ホモロジー球面と可縮な多様体 & 証明（$S^3\times\R$ の特徴づけは引用） & §\ref{E:ss:homsph} \\
+ホモトピー型と交叉形式 & 証明 & §\ref{F:ss:homotopy} \\
+$\mathrm{ks}$ の性質 & 引用 & §\ref{F:ss:ks} \\
+すべての形式の実現 & 証明（$\mathrm{Ro}$ の公式 \eqref{F:eq:char} は引用） & §\ref{F:ss:exist} \\
+分類の一意性 & 滑らかな場合は証明（Wall の定理を引用）。位相的な場合は引用 & §\ref{F:ss:class} \\
+エキゾチックな $\R^4$ & 証明（Casson、Freedman、Donaldson の定理を引用） & §\ref{G:ss:r4} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\centerline{\hyokimidashifont 表~\thetable\hskip1em\normalfont この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7 節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：1 つの問い、位相的と滑らか \\
+§\ref{B:sec2} & Whitney 円板：枠、キンク、境界のひねり、双対球面、指の移動 \\
+§\ref{C:sec3} & 円板埋め込み定理：主張、補空間の基本群、球面の埋め込み、$\SxS$ の分離 \\
+§\ref{D:sec4} & Casson ハンドルと証明の要点：塔、内部、Bing の判定法、証明の段取り \\
+§\ref{E:sec5} & h コボルディズム定理：証明、Poincaré 予想、ホモロジー球面 \\
+§\ref{F:sec6} & 単連結な閉 4 次元多様体の分類：ホモトピー型、$\mathrm{ks}$、存在、一意性、例 \\
+§\ref{G:sec7} & 滑らかな世界との違いとまとめ：10/8、K3、エキゾチックな $\R^4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+多様体は、向きづけられ、連結であるとする。滑らかとは限らないときは、位相多様体と書く。境界の向きは、外向きの法ベクトルをはじめにおく約束による。そのほかの約束を表~\ref{A:tab:conv} にまとめる。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意 \\
+\midrule
+$\diffeo$、$\approx$、$\simeq$ & 微分同相、同相、ホモトピー同値 & はじめの 2 つは向きを保つ \\
+はめ込み & 一般の位置（横断的な 2 重点だけ）にあるもの & 曲面は 2 次元、$M$ は 4 次元 \\
+局所平坦 & 各点のまわりで、対として $(\R^4,\R^2)$ と同相 & 法束をもつ（引用） \\
+$F\cdot F$、$\mu(F)$、$e(F)$ & 自己交点数、2 重点の符号の和、法束の Euler 数 & $F\cdot F=e+2\mu$ \\
+$o(W)$ & Whitney 円板の枠のずれ & $0$ のとき、枠が合っている \\
+幾何的な双対球面 & $S_i$ とだけ、1 点で交わる球面 & 自分の 2 重点はあってよい \\
+$M_S$ & $S$ の近傍を除いた $M\setminus\nu S$ & $\nu S$ は開いた近傍 \\
+$\mathrm{Ro}(\Sigma)$ & Rokhlin 不変量。$\frac18\sigma(N)\bmod2$ & 第1巻の $\mu(\Sigma)$ と同じ \\
+$\mathrm{ks}(X)$ & Kirby--Siebenmann 不変量（$\Z/2$ の値） & 滑らかなら $0$ \\
+$E_8$、$H$ & ゲージ2 例 1.2 の形式。$E_8$ は正定値 & $M_{E_8}$ の交叉形式は $-E_8$ \\
+$|E_8|$ & 交叉形式が $E_8$ の、単連結な閉位相多様体 & $|{-E_8}|=-|E_8|$ \\
+$\mathop{*}\CP^2$ & $\CP^2$ とホモトピー同値で、$\mathrm{ks}=1$ のもの & Chern 多様体ともいう \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+\clearpage
