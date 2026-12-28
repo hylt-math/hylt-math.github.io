@@ -137,7 +137,7 @@
 \protected\def\tC{\hy@tag{blue!55!black}{文献}}
 \protected\def\tP{\hy@tag{green!45!black}{証明あり}}
 \protected\def\tQ{\hy@tag{orange!85!black}{要確認}}
-\renewcommand{\src}[1]{\par\noindent{\small\textcolor{blue!55!black}{{\hyokimidashifont[出典]}\hskip0.5em\relax#1}}\par}
+\renewcommand{\src}[1]{\par\noindent{\small\textcolor{blue!55!black}{\hbox{\hyokimidashifont[出典]}\hskip0.5em\relax#1}}\par}
 %------------------------------------------------ 問題と解答
 \newcommand{\hy@prob}[1]{\par\medskip\noindent{\hyokimidashifont 問\nobreakspace\theprobno}\hskip0.5em\relax\textcolor{red!60!black}{\small[#1]}\hskip0.75em\relax}
 \renewenvironment{probl}[2]{\refstepcounter{probno}\label{pr:#2}\hy@prob{#1}\ignorespaces}{\par}
@@ -153,13 +153,14 @@
 \renewcommand*{\l@subsection}{\@dottedtocline{2}{1.7em}{2.7em}}
 \let\hy@toc\tableofcontents \renewcommand{\tableofcontents}{\begingroup\linespread{1.02}\selectfont\hy@toc\endgroup}
 % 定理などの見出しの直後が箇条書きのときは、見出しだけで1行にする
-\def\hy@listhead{\if@inlabel\ifnum\@listdepth=\z@\leavevmode\par\nobreak\fi\fi}
+\def\hy@listhead{\if@inlabel\ifnum\@listdepth=\z@\leavevmode\par\nobreak\@nobreaktrue\fi\fi}
 \AddToHook{env/enumerate/before}{\hy@listhead}\AddToHook{env/itemize/before}{\hy@listhead}
 %------------------------------------------------ 図表の見出し：「図 3」＋空き＋説明
 \long\def\@makecaption#1#2{\vskip\abovecaptionskip
   \sbox\@tempboxa{\small{\hyokimidashifont#1}\hskip1em\relax#2}%
   \ifdim\wd\@tempboxa>\hsize {\small{\hyokimidashifont#1}\hskip1em\relax#2\par}\else
   \global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}\fi\vskip\belowcaptionskip}
+\newcommand{\hyoumidashi}[1]{\centerline{{\hyokimidashifont 表~\thetable}\hskip1em\relax #1}}  % 枠の中の表
 %------------------------------------------------ 数式の中の \mathbf は、数式と同じ書体の太字（本文の太字ゴシックが混ざるのを防ぐ）
 \AtBeginDocument{\DeclareMathAlphabet{\mathbf}{OT1}{cmr}{bx}{n}}
 %------------------------------------------------ 可換図式の矢印：tikz-cd の標準（文中の → と同じ大きさ）

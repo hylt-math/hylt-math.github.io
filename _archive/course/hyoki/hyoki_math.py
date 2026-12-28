@@ -12,6 +12,7 @@ def math(s):
         for a, b in [(r'\ldots', r'\dots'), (r'\Leftrightarrow', r'\iff'), (r'\tag*{\qedsymbol}', ''), (r'\qed', ''), (r'\square', '')]: x = x.replace(a, b)
         x = re.sub(r'\\(ne|le|ge)q(?![a-z])', r'\\\1', x); x = re.sub(r'\\text\{[^{}]*\}', r'\\text', x)
         x = re.sub(r'\\q?quad|\\[,;! ]|[\s、,.。$]|\\\[|\\\]', '', x)
+        while re.fullmatch(r'\{(?:[^{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*\}', x): x = x[1:-1]  # ${...}$ の括弧
         if x: out.append(x)
     return out
 rev = sys.argv[1]

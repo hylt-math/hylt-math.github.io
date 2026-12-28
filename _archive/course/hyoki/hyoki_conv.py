@@ -105,6 +105,7 @@ def caption(t):  # 体言だけの説明には句点を付けない
     def rep(m):
         b = m.group(2)
         return m.group(1) + (b[:-1] if b.count('。') == 1 and re.search(r'[ァ-ヶー一-龥々）」\ue001]。$', b) else b) + '}'
+    t = re.sub(r'\\centerline\{表~\\thetable: ((?:[^{}]|\{[^{}]*\})*?)。?\}', r'\\hyoumidashi{\1}', t)
     return re.sub(r'(\\caption\{)(' + BR + r')\}', rep, t)
 
 def titles(t):
@@ -119,6 +120,9 @@ def macro(s):  # 数式の中も含めて直す
     s = re.sub(r'\\leq(?![a-zA-Z])', r'\\le', s); s = re.sub(r'\\geq(?![a-zA-Z])', r'\\ge', s)
     return s
 
+def unbrace(s):  # ${...}$ のように全体を括弧で固めた数式も、改行できずに行が開くので外す
+    return re.sub(r'(?<!\\)\$\{((?:[^{}$]|\{(?:[^{}$]|\{(?:[^{}$]|\{[^{}$]*\})*\})*\})*)\}\$', r'$\1$', s)
+
 def unbox(s):  # 長い数式を \mbox で固めると行の字間が開くので外す（改行しにくさは relpenalty で足りる）
     return re.sub(r'\\mbox\{(\$[^$]{18,}\$)\}', r'\1', s)
 
@@ -131,8 +135,23 @@ def bib(s):  # 巻末（文献など英文の多い箇条書き）は左寄せ
     s = re.sub(r'\\begin\{(itemize|description)\}(?!\[)', r'\\begin{\1}[before=\\raggedright]', s)
     return re.sub(r'(\\begin\{(?:itemize|description)\}\[)(?![^\]]*raggedright)([^\]]*)\]', r'\1\2,before=\\raggedright]', s)
 
+def bun_shoumei(s):  # 行の初めの「証明：」
+    return re.sub(r'(?m)^(証明|略証|証明の方針|証明の概略)：', r'\\komidashi{\1}', s)
+
 def qedtag(s):  # 別行立ての式の終わりの □ は、右端に置く
     return re.sub(r'\\q?quad\s*\\(?:qed|square|Box)\s*(?=\\\])', lambda _: '\\tag*{\\qedsymbol}\n', s)
+
+def mokuji(s):  # 「問題の解答」も目次に載せる
+    return re.sub(r'(\\section\*\{問題の解答\})(?!\\phantom|\\addcont)', r'\1\\phantomsection\\addcontentsline{toc}{section}{問題の解答}', s)
+
+def setsumatsu(s):  # 節の終わりは「つまずきやすい点」（箇条書き）→「要点」→「問題」の順
+    T = r'\\subsection\*\{§(?:\d+|\\ref\*?\{[^{}]*\}) ?のつまずきやすい点\}'; H = r'(?:[ \t]*%[^\n]*\n|[ \t]*\\Needspace\*?\{[^\n]*\}[ \t]*\n|[ \t]*\n)*'
+    def ten(m):
+        b = m.group(0)
+        return b.replace(r'\begin{enumerate}', r'\begin{itemize}').replace(r'\end{enumerate}', r'\end{itemize}')
+    s = re.sub(T + H + r'\\begin\{enumerate\}(?:(?!\\(?:begin|end)\{enumerate\}).)*?\\end\{enumerate\}', ten, s, flags=re.S)
+    K = r'((?:[ \t]*(?:%[^\n]*|\\Needspace\*?\{[^\n]*\})\n)*\\begin\{keybox\}\{§(?:\d+|\\ref\*?\{[^{}]*\}) ?の要点[^\n]*\}(?:(?!\\end\{keybox\}).)*?\\end\{keybox\}[ \t]*\n)'
+    return re.sub(K + r'(' + H + T + r'.*?\n)(?=(?:[ \t]*(?:%[^\n]*|\\Needspace\*?\{[^\n]*\}|\\clearpage|)\n)*\\(?:sub)*section)', lambda m: m.group(2).lstrip('\n').rstrip('\n') + '\n\n' + m.group(1), s, flags=re.S)
 
 def shoumei(s):  # 段落の途中で始まり □ で終わる証明は、証明環境にする
     s = re.sub(r'\n*(?:\\noindent)?\\komidashi\{証明\}((?:(?!\\komidashi\{証明\}|\\begin\{proof\}|\n\n\\(?:sub)?section).)*?)\s*\$\\square\$[ ]*\n?', lambda m: '\n\\begin{proof}\n' + m.group(1).strip() + '\n\\end{proof}\n', s, flags=re.S)
@@ -142,7 +161,7 @@ def danraku(s):  # 段落の途中の小見出しは、そこで段落を改め�
     return re.sub(r'。[ ]*\n?(?=\\komidashi\{)', '。\n\n', s)
 
 def convert(s):
-    s = qedtag(shoumei(ragged(unbox(s))))
+    s = qedtag(bun_shoumei(mokuji(setsumatsu(shoumei(ragged(unbox(unbrace(s))))))))
     keep = []
     def hide(m): keep.append(m.group(0)); return '\ue000%d\ue001' % (len(keep) - 1)
     t = PROT.sub(hide, s)
@@ -157,7 +176,7 @@ def convert(s):
     for _ in range(3): t = re.sub('\ue000(\\d+)\ue001', lambda m: keep[int(m.group(1))], t)
     return danraku(t)
 
-SKIP = ('pre_', 'main', 'hyoki', 'template')
+SKIP = ('pre_', 'main_', 'hyoki', 'template')
 def files(d):
     for f in sorted(glob.glob(d + '/*.tex')):
         b = os.path.basename(f)
