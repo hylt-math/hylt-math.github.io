@@ -131,7 +131,8 @@
   \trivlist\item[\hskip\labelsep\hyokimidashifont#1\hskip0.5em]\ignorespaces}{\popQED\endtrivlist\@endpefalse}
 %------------------------------------------------ 【証明あり】などの札
 \newcommand{\hy@tag}[2]{\leavevmode
-  \ifnum\lastnodetype=9 \hskip0.25em\relax\else\ifnum\lastnodetype=10 \hskip0.25em\relax\else\ifnum\lastnodetype=0 \hskip0.25em\relax\fi\fi\fi
+  \ifnum\hy@last=4 \nobreak\else  % （【文献】… のように始め括弧の直後では開けない
+  \ifnum\lastnodetype=9 \hskip0.25em\relax\else\ifnum\lastnodetype=10 \hskip0.25em\relax\else\ifnum\lastnodetype=0 \hskip0.25em\relax\fi\fi\fi\fi
   \global\hy@last=0 \hbox{\kern-0.4em\textcolor{#1}{\hyokimidashifont【#2】}\kern-0.4em}\futurelet\hy@next\hy@tagb}
 \def\hy@tagb{\ifx\hy@next\@sptoken\else\ifx\hy@next\ \else\ifx\hy@next~\else\ifx\hy@next、\else\ifx\hy@next。\else\ifx\hy@next）\else\ifx\hy@next（\kern-0.08em\relax\else\ifx\hy@next\par\else\hskip0.25em\relax\fi\fi\fi\fi\fi\fi\fi\fi}
 \protected\def\tC{\hy@tag{blue!55!black}{文献}}
@@ -155,6 +156,8 @@
 % 定理などの見出しの直後が箇条書きのときは、見出しだけで1行にする
 \def\hy@listhead{\if@inlabel\ifnum\@listdepth=\z@\leavevmode\par\nobreak\@nobreaktrue\fi\fi}
 \AddToHook{env/enumerate/before}{\hy@listhead}\AddToHook{env/itemize/before}{\hy@listhead}
+\widowpenalty\@M \clubpenalty\@M \displaywidowpenalty\@M % 段落の1行だけをページの頭や終わりに残さない
+\@beginparpenalty\@M % 箇条書きの直前（導入の文や見出しの行のあと）では改ページしない
 %------------------------------------------------ 図表の見出し：「図 3」＋空き＋説明
 \long\def\@makecaption#1#2{\vskip\abovecaptionskip
   \sbox\@tempboxa{\small{\hyokimidashifont#1}\hskip1em\relax#2}%

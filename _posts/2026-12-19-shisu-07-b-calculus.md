@@ -8,9 +8,9 @@ series_label: "指数定理 7"
 status: textbook
 tags: [教材, 指数定理, b計算, Mellin変換, 重みつきSobolev空間, 相対指数定理]
 abstract: "境界の近くで退化する b 微分作用素を、重みつき b Sobolev 空間の上で扱う。Mellin 変換と指標族 $$I(P,\\lambda)$$ を使い、$$P:x^\\alpha H_{\\mathrm b}^{k+m}\\to x^\\alpha H_{\\mathrm b}^k$$ が Fredholm であることと重み $$\\alpha$$ が許されることの同値、解の漸近展開、重みを動かしたときの指数の跳びを与える相対指数定理 $$\\operatorname{ind}_\\alpha P-\\operatorname{ind}_\\beta P=\\sum_{-\\beta<\\operatorname{Im}\\lambda<-\\alpha}\\dim\\mathcal F(P,\\lambda)$$ を完全に証明する。Dirac 型作用素では重み $$\\pm\\varepsilon$$ の指数を APS 指数と結ぶ b 版の APS 指数定理を導き、対数接束と点つき Riemann 面の重みつき $$\\bar\\partial$$ を通して統合論文の指数予想の舞台を紹介する。問題23問（★必須9問）と全問の解答つき。"
-pdf: /assets/pdf/shisu-07-v1-2-ja.pdf
-pdf_version: "v1.2"
-updated: 2026-12-26
+pdf: /assets/pdf/shisu-07-v1-3-ja.pdf
+pdf_version: "v1.3"
+updated: 2026-12-29
 ---
 
 企画：森　／　執筆：Claude
@@ -37,6 +37,8 @@ updated: 2026-12-26
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-29：v1.3（表記の統一）。「定理 2.3」のような番号の前後の空きを一定にし、番号のない小見出しから句点を取るなど、全ページの表記をそろえました。言い回しも一部そろえていますが、定理や問題の番号、数学の内容は変わっていません。[前の版（v1.2）]({{ '/assets/pdf/shisu-07-v1-2-ja.pdf' | relative_url }})
 
 - 2026-12-26：v1.2。§1.3、§7.2、§7.4 の統合論文の指数予想の紹介を、統合論文 v1.2 に合わせました。予想 7.13（統合論文の予想 94）を新しい形で書き直し、$$D$$ が滑らかな場合が一般化幾何4 で証明されることと、この巻に足りないものの一覧を改めました。この巻の定理と証明、問題と解答は変わっていません。定理などの番号とページ数は変わっていません。v1.1 の PDF は[こちら]({{ '/assets/pdf/shisu-07-v1-1-ja.pdf' | relative_url }})。
 

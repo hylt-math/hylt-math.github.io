@@ -8,8 +8,9 @@ series_label: "指数定理 6"
 status: textbook
 tags: [教材, 指数定理, APS指数定理, η不変量, スペクトル流]
 abstract: "境界つき多様体の Dirac 型作用素に Atiyah–Patodi–Singer のスペクトル境界条件を課し、APS 指数定理 $$\\operatorname{ind}D^+_{\\mathrm{APS}}=\\int_X\\hat A(X)\\operatorname{ch}(E/S)-\\frac{h+\\eta_A(0)}2$$ を完全に証明する。境界作用素のスペクトルと Sobolev 空間、APS 境界問題の Fredholm 性と円柱端の上の L² 解、η 関数の有理型接続と Bismut–Freed の評価による s=0 での正則性、半円柱の熱核の貼り合わせによる証明、変分公式とスペクトル流、境界つきの符号数定理まで。問題24問（★必須10問）と全問の解答つき。"
-pdf: /assets/pdf/shisu-06-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/shisu-06-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-29
 ---
 
 企画：森　／　執筆：Claude
@@ -36,5 +37,7 @@ pdf_version: "v1"
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-29：v1.1（表記の統一）。「定理 2.3」のような番号の前後の空きを一定にし、番号のない小見出しから句点を取るなど、全ページの表記をそろえました。言い回しも一部そろえていますが、定理や問題の番号、数学の内容は変わっていません。[前の版（v1）]({{ '/assets/pdf/shisu-06-v1-ja.pdf' | relative_url }})
 
 - 2026-12-17：v1 公開（106ページ、問題24問・★10問）。

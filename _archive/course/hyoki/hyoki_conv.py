@@ -160,8 +160,21 @@ def shoumei(s):  # 段落の途中で始まり □ で終わる証明は、証�
 def danraku(s):  # 段落の途中の小見出しは、そこで段落を改める
     return re.sub(r'。[ ]*\n?(?=\\komidashi\{)', '。\n\n', s)
 
+def hinto(s):  # 本文と同じ字の（ヒント：…）は、ほかと同じ小さい灰色の \\hint に
+    k = 0
+    while (i := s.find('（ヒント：', k)) >= 0:
+        d = 0; j = i
+        while j < len(s):
+            d += (s[j] == '（') - (s[j] == '）')
+            if d == 0: break
+            j += 1
+        b = s[i + 5:j]
+        if '\n\n' in b or '\\[' in b: k = i + 5; continue
+        r = '\\hint{' + b.rstrip('。') + '}'; s = s[:i] + r + s[j + 1:]; k = i + len(r)
+    return s
+
 def convert(s):
-    s = qedtag(bun_shoumei(mokuji(setsumatsu(shoumei(ragged(unbox(unbrace(s))))))))
+    s = qedtag(hinto(bun_shoumei(mokuji(setsumatsu(shoumei(ragged(unbox(unbrace(s)))))))))
     keep = []
     def hide(m): keep.append(m.group(0)); return '\ue000%d\ue001' % (len(keep) - 1)
     t = PROT.sub(hide, s)
