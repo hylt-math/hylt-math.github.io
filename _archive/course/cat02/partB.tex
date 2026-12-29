@@ -1,9 +1,9 @@
 %==================================================
 % 圏論 第2巻　§2
 %==================================================
-\Needspace*{16\baselineskip}
+\clearpage
 \section{モナド}\label{B:sec2}
-\begin{goalbox}{この節の要点}
+\begin{goalbox}{この節のねらい}
 \begin{enumerate}[leftmargin=2em,before=\raggedright]
 \item 随伴 $F\adj G$ の合成 $T=GF$ には、積にあたる $TT\To T$ と、単位元にあたる $1\To T$ がある。これがモナドである。
 \item モナド $T$ の代数とは、$TA\to A$ という「計算の規則」をもつ対象である。群、加群、環、群の作用は、どれも $\Set$ の上のモナドの代数である。
@@ -13,62 +13,238 @@
 \end{goalbox}
 
 \subsection{随伴からモナドへ}\label{B:ss:monad}
-随伴 $F\adj G$（$F:\cC\to\cD$）があるとき、$\cC$ の側だけから、$\cD$ のことがどこまで分かるだろうか。$\cC$ に残るのは、関手 $T=GF:\cC\to\cC$ と、単位 $\eta:1\To T$ と、余単位 $\varepsilon:FG\To1$ から作った
+随伴 $F\adj G$（$F:\cC\to\cD$）があるとき、$\cC$ の側だけから、$\cD$ のことがどこまで分かるだろうか。まず、よく知っている場合を見る。
+
+\begin{exbox}{小さい例：1~次結合の 1~次結合は、展開すれば 1~次結合になる}
+集合 $S$ に対し、$S$ の元の整数係数の形式的な 1~次結合の集合を $T(S)$ と書く。$S=\{x,y\}$ なら、$3x+y\in T(S)$ である。$T(T(S))$ の元は「1~次結合の 1~次結合」で、括弧をつけて $2(3x+y)+1(x-y)$ のように書ける。括弧を外す操作が $\mu:TT(S)\to T(S)$、元を 1~つの項とみる操作が $\eta:S\to T(S)$ である。写像 $f:S\to S'$ に対する $T(f)$ は、変数の置き換え $3x+y\mapsto3f(x)+f(y)$ である。
+\begin{zus}
+\begin{zu}{$\mu$：展開する}
+\begin{tikzcd}[column sep=3em]
+2(3x+y)+1(x-y)\arrow[r,mapsto,"\mu"] & 7x+y
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$\eta$：1~つの項とみる}
+\begin{tikzcd}[column sep=3em]
+x\arrow[r,mapsto,"\eta"] & 1\,x
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\end{exbox}
+この $T$ は、自由 Abel 群をとる関手 $F$ と、忘却関手 $G$ の合成 $GF$ である。一般の随伴でも、$\cC$ の側に残るのは、関手 $T=GF:\cC\to\cC$ と、単位 $\eta:1\To T$ と、まん中の $FG$ を余単位 $\varepsilon:FG\To1$ でつぶして作った
 \[
 \mu:=G\varepsilon F:\ TT=GFGF\To GF=T
 \]
-である。$\Set$ と $\Mod R$ の自由・忘却の随伴では、$T(S)$ は $S$ の元の形式的な線形結合の集合、$\mu$ は「線形結合の線形結合」を展開する写像である。
+である。
+\begin{zus}
+\begin{zu}{$\eta:1_\cC\To GF$}
+\begin{tikzcd}[column sep=2.6em]
+\cC\arrow[r,"F"']\arrow[rr,bend left=50,"1_\cC",""{name=nA,below}] & |[alias=X]|\cD\arrow[r,"G"'] & \cC\arrow[from=nA,to=X,Rightarrow,shorten <=2pt,shorten >=1pt,"\eta"]
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\mu=G\varepsilon F$：上の道 $GFGF$ を、下の道 $GF$ へ}
+\begin{tikzcd}[column sep=2.6em]
+\cC\arrow[r,"F"] & \cD\arrow[r,"G"]\arrow[rr,bend right=50,"1_\cD"',""{name=nB,above}] & |[alias=Y]|\cC\arrow[r,"F"]\arrow[to=nB,Rightarrow,shorten <=1pt,shorten >=2pt,"\varepsilon"] & \cD\arrow[r,"G"] & \cC
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 \begin{defn}\label{B:def:monad}
-圏 $\cC$ の上の\textbf{モナド}とは、関手 $T:\cC\to\cC$ と、自然変換 $\eta:1_\cC\To T$（単位）、$\mu:TT\To T$（積）の組で
+圏 $\cC$ の上の\emph{モナド}とは、関手 $T:\cC\to\cC$ と、自然変換 $\eta:1_\cC\To T$（単位）、$\mu:TT\To T$（積）の組で
 \begin{equation}\label{B:eq:monad}
 \mu\cdot T\mu=\mu\cdot\mu T:TTT\To T,\qquad\mu\cdot T\eta=1_T=\mu\cdot\eta T
 \end{equation}
-をみたすものである。$\cC\op$ の上のモナドを、$\cC$ の上の\textbf{コモナド}という。すなわち、関手 $L:\cC\to\cC$ と、$\varepsilon:L\To1$、$\delta:L\To LL$ で、双対の等式をみたすものである。
+をみたすものである。$\cC\op$ の上のモナドを、$\cC$ の上の\emph{コモナド}という。すなわち、関手 $L:\cC\to\cC$ と、$\varepsilon:L\To1$、$\delta:L\To LL$ で、双対の等式をみたすものである。
 \end{defn}
+対象 $A$ ごとに書くと、次の図式である。積の結合律と単位律と同じ形をしている。
+\begin{zus}
+\begin{zu}{結合律：3~重の括弧は、どちらから外しても同じ}
+\begin{tikzcd}[column sep=3.4em]
+TTTA\arrow[r,"T(\mu_A)","\why{内側から外す}"'{yshift=-1pt}]\arrow[d,"\mu_{TA}"']\arrow[dr,phantom,"\com"{yshift=-3pt}] & TTA\arrow[d,"\mu_A"]\\ TTA\arrow[r,"\mu_A"'] & TA
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{単位律：1~項だけの括弧は、外せば元に戻る}
+\begin{tikzcd}[column sep=3em]
+TA\arrow[r,"T(\eta_A)"]\arrow[dr,equal] & TTA\arrow[d,"\mu_A"] & TA\arrow[l,"\eta_{TA}"']\arrow[dl,equal]\\ & TA &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+単位律の左の道は、$3x+y$ を $3(x)+1(y)$ と書いてから展開すること、右の道は $1(3x+y)$ と書いてから展開することである。
 
 \begin{prop}\label{B:prop:adjmonad}
 \tP\ $F\adj G$ を随伴とし、$\eta,\varepsilon$ を単位と余単位とする。$(GF,\eta,G\varepsilon F)$ は $\cC$ の上のモナドで、$(FG,\varepsilon,F\eta G)$ は $\cD$ の上のコモナドである。
 \end{prop}
 \begin{proof}
-$\varepsilon$ の自然性を、射 $\varepsilon_B:FGB\to B$ に使うと、$\varepsilon_B\,FG(\varepsilon_B)=\varepsilon_B\,\varepsilon_{FGB}$ である。$B=FA$ とし、$G$ を施すと、\eqref{B:eq:monad} の 1 つ目になる。三角等式 $\varepsilon F\cdot F\eta=1$ に $G$ を施すと $\mu\cdot T\eta=1$ が、$G\varepsilon\cdot\eta G=1$ に $F$ を右から合成すると $\mu\cdot\eta T=1$ が出る。コモナドのほうは双対である。
+\komidashi{結合律}$\varepsilon$ の自然性の四角を、射 $\varepsilon_B:FGB\to B$ について書き、$B=FA$ として $G$ を施す。
+\begin{zus}
+\begin{zu}{$\varepsilon$ の自然性（$\cD$ の中）}
+\begin{tikzcd}[column sep=3.6em]
+FGFGB\arrow[r,"FG(\varepsilon_B)"]\arrow[d,"\varepsilon_{FGB}"']\arrow[dr,phantom,"\why{自然性}"] & FGB\arrow[d,"\varepsilon_B"]\\ FGB\arrow[r,"\varepsilon_B"'] & B
+\end{tikzcd}
+\end{zu}\quad\zuto{B=FA,\ G}\quad
+\begin{zu}{モナドの結合律（$\cC$ の中）}
+\begin{tikzcd}[column sep=3.6em]
+TTTA\arrow[r,"T(\mu_A)"]\arrow[d,"\mu_{TA}"']\arrow[dr,phantom,"\com"] & TTA\arrow[d,"\mu_A"]\\ TTA\arrow[r,"\mu_A"'] & TA
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\dan{単位律}三角等式の 1~つ目 $\varepsilon_{FA}F(\eta_A)=1$ に $G$ を施すと、左の三角になる。2~つ目 $G(\varepsilon_B)\eta_{GB}=1$ で $B=FA$ とすると、右の三角になる（$\mu_A=G(\varepsilon_{FA})$ である）。
+\begin{zus}
+\begin{tikzcd}[column sep=4.4em,row sep=3.4em]
+TA\arrow[r,"T(\eta_A)"]\arrow[dr,equal,"\why{三角等式に $G$ を施す}"'{pos=0.6}] & TTA\arrow[d,"\mu_A"{pos=0.4}] & TA\arrow[l,"\eta_{TA}"']\arrow[dl,equal,"\why{三角等式で $B=FA$}"{pos=0.6}]\\ & TA &
+\end{tikzcd}
+\end{zus}
+コモナドのほうは双対である。
 \end{proof}
 
 \begin{ex}\label{B:ex:monads}
-(1) \textbf{自由加群。}上で述べた $T(S)=R^{\oplus S}$（の下にある集合）。$\eta$ は $s$ を基底の元に移す。
+(1) \komidashi{自由加群}$T(S)=R^{\oplus S}$（の下にある集合）。$\eta$ は $s$ を基底の元 $[s]$ に移し、$\mu$ は括弧を外す。
 
-(2) \textbf{群の作用。}$M$ をモノイドとし、$T(S)=M\times S$、$\eta(s)=(1,s)$、$\mu(m,(n,s))=(mn,s)$ とする。\eqref{B:eq:monad} は、$M$ の結合律と単位律である。
+(2) \komidashi{群の作用}$M$ をモノイドとし、$T(S)=M\times S$、$\eta(s)=(1,s)$、$\mu(m,(n,s))=(mn,s)$ とする。\eqref{B:eq:monad} は、$M$ の結合律と単位律である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+(l,(m,(n,s)))\arrow[r,mapsto]\arrow[d,mapsto] & (l,(mn,s))\arrow[d,mapsto]\\ (lm,(n,s))\arrow[r,mapsto] & (lmn,s)
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2.2em]
+(m,s)\arrow[r,mapsto]\arrow[dr,equal] & (m,(1,s))\arrow[d,mapsto,"\mu"]\\ & (m,s)
+\end{tikzcd}
+\end{zus}
 
-(3) \textbf{自由モノイド。}$T(S)=\coprod_{n\ge0}S^n$ は、$S$ の元の有限列の全体で、$\mu$ は列の列をつないで 1 つの列にする。
+(3) \komidashi{自由モノイド}$T(S)=\coprod_{n\ge0}S^n$ は、$S$ の元の有限列の全体で、$\mu$ は列の列をつないで 1~つの列にする。たとえば $\mu\bigl((x,y),(\,),(z)\bigr)=(x,y,z)$ である。
 
-(4) \textbf{係数の拡大。}環の準同型 $R\to S$ について、$\Mod R$ の上の $T(M)=S\ot_RM$ は、係数拡大と制限の随伴（第1巻 例 5.3(2)）から決まるモナドである。$\mu$ は $S$ の積 $S\ot_RS\to S$ から決まる。
+(4) \komidashi{係数の拡大}環の準同型 $R\to S$ について、$\Mod R$ の上の $T(M)=S\ot_RM$ は、係数拡大と制限の随伴（第1巻~例~5.3(2)）から決まるモナドである。$\mu$ は $S$ の積 $S\ot_RS\to S$ から決まる。
 
-(5) \textbf{閉包。}順序集合 $P$ を圏とみると、モナドとは、順序を保つ写像 $T:P\to P$ で、$p\le Tp$、$TTp\le Tp$ をみたすもの、すなわち閉包作用素である（等式 \eqref{B:eq:monad} は、射が高々 1 つなので、自動的に成り立つ）。位相空間の部分集合の閉包、ベクトル空間の部分集合の張る空間が、その例である。
+(5) \komidashi{閉包}順序集合 $P$ を圏とみると、モナドとは、順序を保つ写像 $T:P\to P$ で、$p\le Tp$、$TTp\le Tp$ をみたすもの、すなわち閉包作用素である（等式 \eqref{B:eq:monad} は、射が高々 1~つなので、自動的に成り立つ）。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+p\arrow[r,"\eta","\le"'] & Tp & TTp\arrow[l,"\mu"',"\ge"]
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{7.6cm}\small 位相空間の部分集合の閉包、ベクトル空間の部分集合の張る部分空間が、その例である。\end{minipage}
+\end{zus}
 
-(6) \textbf{反射。}反射的部分圏 $G:\cD\subset\cC$（第1巻 定義 5.9）では、余単位が同型なので（同 命題 5.8）、$\mu=G\varepsilon F$ は同型である。層化は、前層の圏の上の、このようなモナドである。
+(6) \komidashi{反射}反射的部分圏 $G:\cD\subset\cC$（第1巻~定義~5.9）では、余単位が同型なので（第1巻~命題~5.8）、$\mu=G\varepsilon F$ は同型である。層化は、前層の圏の上の、このようなモナドである。2 回層化しても、1 回と変わらない。
 \end{ex}
 
 \subsection{代数}\label{B:ss:alg}
+$T(A)$ は「$A$ の元で書いた形式的な式」の集合であった。$A$ が実際に加群なら、式は計算でき、値が $A$ の中に決まる。
 \begin{defn}\label{B:def:alg}
-モナド $T$ の\textbf{代数}（$T$ 代数）とは、$A\in\cC$ と射 $a:TA\to A$ の組で
+モナド $T$ の\emph{代数}（$T$ 代数）とは、$A\in\cC$ と射 $a:TA\to A$ の組で
 \begin{equation}\label{B:eq:alg}
 a\,\eta_A=1_A,\qquad a\,T(a)=a\,\mu_A
 \end{equation}
-をみたすものである。代数の射 $(A,a)\to(B,b)$ とは、$f:A\to B$ で $f\,a=b\,T(f)$ となるものである。$T$ 代数の圏を $\Alg\cC T$ と書く。コモナド $L$ の\textbf{余代数}は、射 $A\to LA$ について双対に定める。
+をみたすものである。代数の射 $(A,a)\to(B,b)$ とは、$f:A\to B$ で $f\,a=b\,T(f)$ となるものである。$T$ 代数の圏を $\Alg\cC T$ と書く。コモナド $L$ の\emph{余代数}は、射 $A\to LA$ について双対に定める。
 \end{defn}
-例~\ref{B:ex:monads} の (1) では、$a:R^{\oplus S}\to S$ は「線形結合の値」を与える写像である。$x+y:=a(x+y\text{ という形式和})$、$rx:=a(r\cdot x\text{ という形式和})$ とおくと、\eqref{B:eq:alg} の 2 つ目（先に内側を計算しても、展開してから計算しても同じ）から加群の公理が出る。逆に、加群は $a$ を定める。よって $T$ 代数は $R$ 加群である。(2) の代数は $M$ が左から作用する集合、(3) の代数はモノイド、(4) の代数は $S$ 加群、(5) の代数は $Tp=p$ となる元（閉じた元）である。どれも、「自由なもの」を作る操作 $T$ だけから、もとの代数的な構造が復元されている。
+\begin{zus}
+\begin{zu}{1~項だけの式の値}
+\begin{tikzcd}[column sep=2.6em]
+A\arrow[r,"\eta_A"]\arrow[dr,equal] & TA\arrow[d,"a"]\\ & A
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{括弧の中を先に計算しても同じ}
+\begin{tikzcd}[column sep=2.8em]
+TTA\arrow[r,"T(a)"]\arrow[d,"\mu_A"'] & TA\arrow[d,"a"]\\ TA\arrow[r,"a"'] & A
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{代数の射}
+\begin{tikzcd}[column sep=2.8em]
+TA\arrow[r,"T(f)"]\arrow[d,"a"'] & TB\arrow[d,"b"]\\ A\arrow[r,"f"'] & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\begin{exbox}{小さい例：$\Z/5$ で、まん中の四角を確かめる}
+$T(S)$ を、$S$ の元の整数係数の形式的な 1~次結合の集合、$A=\Z/5$ とし、$a:T(A)\to A$ を「1~次結合の値を計算する」写像とする。形式的な式と区別するため、$x\in\Z/5$ に対応する項を $[x]$ と書く。
+\begin{zus}
+\begin{tikzcd}[column sep=6em,row sep=2.6em]
+2\bigl(3[1]+[4]\bigr)+1\bigl([2]\bigr)\arrow[r,mapsto,"T(a)","\why{括弧の中を計算}"']\arrow[d,mapsto,"\mu_A"',"\why{括弧を外す}"] & 2[2]+1[2]\arrow[d,mapsto,"a","\why{$2\cdot2+2=6$}"']\\ 6[1]+2[4]+[2]\arrow[r,mapsto,"a","\why{$6+8+2=16$}"'] & 1
+\end{tikzcd}
+\end{zus}
+\end{exbox}
+例~\ref{B:ex:monads} の (1) では、$a:R^{\oplus S}\to S$ は「1~次結合の値」を与える写像である。$x+y:=a([x]+[y])$、$rx:=a(r[x])$ とおくと、\eqref{B:eq:alg} の 2~つ目から加群の公理が出る。たとえば、結合律は次のように出る。
+\[
+(x+y)+z=a\bigl([a([x]+[y])]+[z]\bigr)=a\,T(a)\bigl([[x]+[y]]+[[z]]\bigr)=a\,\mu\bigl([[x]+[y]]+[[z]]\bigr)=a([x]+[y]+[z])
+\]
+（$z=a([z])$ は \eqref{B:eq:alg} の 1~つ目による。）$x+(y+z)$ も、同じ右辺に等しい。逆に、加群は $a$ を定める。よって $T$ 代数は $R$ 加群である。ほかの例も、同じように読める。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+モナド $T$ & $a:TA\to A$ の意味 & $T$ 代数 \\
+\midrule
+(1) $R^{\oplus S}$ & 1~次結合の値 & $R$ 加群 \\
+(2) $M\times S$ & $(m,s)\mapsto ms$ & $M$ が左から作用する集合 \\
+(3) $\coprod S^n$ & 列 $(s_1,\dots,s_n)\mapsto s_1\cdots s_n$ & モノイド \\
+(4) $S\ot_RM$ & $s\ot m\mapsto sm$ & $S$ 加群 \\
+(5) 閉包 & $Tp\le p$ & $Tp=p$ となる元（閉じた元） \\
+\bottomrule
+\end{tabular}
+\end{table}
+どれも、「自由なもの」を作る操作 $T$ だけから、もとの代数的な構造が復元されている。
 
 \begin{prop}\label{B:prop:em}
 \tP\ 忘却関手 $U^T:\Alg\cC T\to\cC$、$(A,a)\mapsto A$ は、左随伴 $F^T:A\mapsto(TA,\mu_A)$ をもつ。この随伴から決まるモナドは $T$ である。
 \end{prop}
+示すことは、$(TA,\mu_A)$ が「自由な代数」であること、すなわち次の普遍性（第1巻~定理~5.2(c)）である。
+\begin{zus}
+\begin{zu}{$\cC$ の中}
+\begin{tikzcd}[column sep=3em]
+A\arrow[r,"\eta_A"]\arrow[dr,"f"'] & TA\arrow[d,"\tilde f"]\\ & B
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Alg\cC T$ の中}
+\begin{tikzcd}
+(TA,\mu_A)\arrow[d,uniq,"\eu{\tilde f}"]\\ (B,b)
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \begin{proof}
-$(TA,\mu_A)$ が代数であることは \eqref{B:eq:monad} による。$f:A\to B=U^T(B,b)$ に対し、$\tilde f:=b\,T(f):TA\to B$ とおく。$\tilde f\mu_A=b\,\mu_B\,TT(f)=b\,T(b)\,TT(f)=b\,T(\tilde f)$ なので、$\tilde f$ は代数の射である。また、$\tilde f\eta_A=b\,\eta_Bf=f$ である。逆に、代数の射 $g:TA\to B$ は、$g=g\,\mu_A\,T(\eta_A)=b\,T(g)\,T(\eta_A)=b\,T(g\eta_A)$ をみたすから、$g\eta_A$ で決まる。よって $\eta_A:A\to U^TF^TA$ は、第1巻 定理 5.2(c) の普遍性をもつ。余単位は、$1_B$ に対応する $b:(TB,\mu_B)\to(B,b)$ なので、$U^T\varepsilon F^T=\mu$ である。
+$(TA,\mu_A)$ が代数であることは \eqref{B:eq:monad} による。
+
+\dan{存在}$f:A\to B$ に対し、「まず $f$ で置き換え、次に $B$ の中で計算する」射 $\tilde f:=b\,T(f):TA\to B$ をとる。
+\begin{zus}
+\begin{zu}{$\tilde f$ は代数の射：外側の長方形}
+\begin{tikzcd}[column sep=4em]
+TTA\arrow[r,"TT(f)"]\arrow[d,"\mu_A"']\arrow[dr,phantom,"\why{$\mu$ の自然性}"] & TTB\arrow[r,"T(b)"]\arrow[d,"\mu_B"]\arrow[dr,phantom,"\why{代数の条件}"] & TB\arrow[d,"b"]\\ TA\arrow[r,"T(f)"'] & TB\arrow[r,"b"'] & B
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$\tilde f\,\eta_A=f$}
+\begin{tikzcd}[column sep=3em]
+A\arrow[r,"f"]\arrow[d,"\eta_A"']\arrow[dr,phantom,"\why{$\eta$ の自然性}"] & B\arrow[d,"\eta_B"]\arrow[dr,equal] & \\ TA\arrow[r,"T(f)"'] & TB\arrow[r,"b"'] & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\dan{一意性}$g:TA\to B$ を代数の射とする。次の図の外側から、$g=b\,T(g\eta_A)$ となり、$g$ は $g\eta_A$ で決まる。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+TA\arrow[r,"T(\eta_A)"]\arrow[dr,equal,"\why{単位律}"'{pos=0.7}] & TTA\arrow[r,"T(g)"]\arrow[d,"\mu_A"]\arrow[dr,phantom,"\why{代数の射}"] & TB\arrow[d,"b"]\\ & TA\arrow[r,"g"'] & B
+\end{tikzcd}
+\end{zus}
+
+\dan{モナド}この随伴の単位は $\eta$、余単位は、$1_B$ に対応する $\widetilde{1_B}=b:(TB,\mu_B)\to(B,b)$ なので、$U^T\varepsilon F^T=\mu$ である。
 \end{proof}
 同じモナドを与える随伴は、ほかにもある。はじめの随伴 $F\adj G$ とは、次の関手でつながる。
 \begin{equation}\label{B:eq:comp}
 K:\cD\to\Alg\cC T,\qquad K(B)=(GB,\ G\varepsilon_B),\qquad K(h)=G(h)
 \end{equation}
-$G\varepsilon_B\,\eta_{GB}=1$ は三角等式、$G\varepsilon_B\,TG\varepsilon_B=G\varepsilon_B\,\mu_{GB}$ は、命題~\ref{B:prop:adjmonad} の証明の等式である。$K$ を\textbf{比較関手}という。$U^TK=G$、$KF=F^T$ が成り立つ。$K$ が圏同値であるとき、$G$ は\textbf{モナド的}であるという。このとき $\cD$ は、$\cC$ の上のモナドから、代数の圏として復元できる。
+$G\varepsilon_B$ が代数の構造であることは、三角等式と、命題~\ref{B:prop:adjmonad} の証明の四角に $G$ を施したものから分かる。
+\begin{zus}
+\begin{zu}{$U^TK=G$、\ $KF=F^T$}
+\begin{tikzcd}[column sep=2.4em,row sep=2.8em]
+\cD\arrow[rr,"K"]\arrow[dr,shift left=3.6pt,"G"] & & \Alg\cC T\arrow[dl,shift left=3.6pt,"U^T"]\\ & \cC\arrow[ul,shift left=3.6pt,"F"]\arrow[ur,shift left=3.6pt,"F^T"] &
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{$G\varepsilon_B$ は代数の構造}
+\begin{tikzcd}[column sep=3em]
+GB\arrow[r,"\eta_{GB}"]\arrow[dr,equal] & TGB\arrow[d,"G\varepsilon_B"]\\ & GB
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=3.4em]
+TTGB\arrow[r,"T(G\varepsilon_B)"]\arrow[d,"\mu_{GB}"'] & TGB\arrow[d,"G\varepsilon_B"]\\ TGB\arrow[r,"G\varepsilon_B"'] & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$K$ を\emph{比較関手}という。$K$ が圏同値であるとき、$G$ は\emph{モナド的}であるという。このとき $\cD$ は、$\cC$ の上のモナドから、代数の圏として復元できる。
 
 \begin{prop}[冪等モナドと反射的部分圏]\label{B:prop:idem}
 \tP\ モナド $T$ について、次は同値である。(i) $\mu$ は同型である。(ii) $T\eta=\eta T$。(iii) どの代数 $(A,a)$ でも、$a$ は同型である。
@@ -76,63 +252,213 @@ $G\varepsilon_B\,\eta_{GB}=1$ は三角等式、$G\varepsilon_B\,TG\varepsilon_B
 このとき、$U^T$ は、$\eta_A$ が同型である $A$ の全体のなす充満部分圏 $\cD\subset\cC$ への圏の同型を引き起こす。$\cD$ は反射的部分圏で、反射は $T$ である。逆に、反射的部分圏から決まるモナドは、(i) をみたす。
 \end{prop}
 \begin{proof}
-(i)$\Rightarrow$(ii)：$\mu\,T\eta=1=\mu\,\eta T$ なので、どちらも $\mu^{-1}$ に等しい。(ii)$\Rightarrow$(iii)：$\eta_Aa=T(a)\eta_{TA}=T(a)T(\eta_A)=T(a\eta_A)=1$ と $a\eta_A=1$ による。(iii)$\Rightarrow$(i)：$(TA,\mu_A)$ は代数である。
+\komidashi{(i)$\Rightarrow$(ii)}単位律により、$T\eta$ も $\eta T$ も、$\mu$ と合成すると $1$ になる。$\mu$ が同型なら、どちらも $\mu^{-1}$ である。
 
-これらが成り立つとする。(iii) により、$A$ が代数の構造 $a$ をもつなら、$\eta_A$ は同型で $a=\eta_A^{-1}$ である。逆に、$\eta_A$ が同型なら、$a:=\eta_A^{-1}$ は、$\mu_AT(\eta_A)=1$ から $\mu_A=T(\eta_A)^{-1}=T(a)$ なので、\eqref{B:eq:alg} をみたす。このような $A,B$ の間の射 $f$ は、$\eta$ の自然性 $\eta_Bf=T(f)\eta_A$ により、いつも代数の射である。よって $U^T$ は $\cD$ への同型で、命題~\ref{B:prop:em} の随伴が、$\cD$ が反射的であることを表す。最後の主張は、例~\ref{B:ex:monads}(6) で見た。
+\dan{(ii)$\Rightarrow$(iii)}$\eta_A$ が $a$ の逆であることを示す。$a\,\eta_A=1$ は代数の条件である。反対の合成は、$\eta$ の自然性の四角で計算する。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+TA\arrow[r,"a"]\arrow[d,"\eta_{TA}=T(\eta_A)"']\arrow[dr,phantom,"\why{$\eta$ の自然性}"] & A\arrow[d,"\eta_A"]\\ TTA\arrow[r,"T(a)"'] & TA
+\end{tikzcd}\qquad\qquad
+\raisebox{0em}{$\eta_A\,a=T(a)\,\eta_{TA}\overset{\text{(ii)}}=T(a)\,T(\eta_A)=T(a\,\eta_A)=1$}
+\end{zus}
+
+\dan{(iii)$\Rightarrow$(i)}$(TA,\mu_A)$ は代数なので、$\mu_A$ は同型である。
+
+\dan{代数の圏は部分圏}(i)〜(iii) が成り立つとする。(iii) により、$A$ が代数の構造 $a$ をもつなら、$\eta_A$ は同型で $a=\eta_A^{-1}$ である。つまり、構造は、あれば 1~つだけである。逆に、$\eta_A$ が同型なら、$a:=\eta_A^{-1}$ は、$\mu_AT(\eta_A)=1$ から $\mu_A=T(\eta_A)^{-1}=T(a)$ なので、\eqref{B:eq:alg} をみたす。このような $A,B$ の間の射 $f$ は、いつも代数の射である。
+\begin{zus}
+\begin{zu}{$\eta$ の自然性}
+\begin{tikzcd}[column sep=3em]
+A\arrow[r,"f"]\arrow[d,"\eta_A"',"\cong"] & B\arrow[d,"\eta_B","\cong"']\\ TA\arrow[r,"T(f)"'] & TB
+\end{tikzcd}
+\end{zu}\quad\zuto{\text{縦を逆に読む}}\quad
+\begin{zu}{代数の射の四角}
+\begin{tikzcd}[column sep=3em]
+TA\arrow[r,"T(f)"]\arrow[d,"a"'] & TB\arrow[d,"b"]\\ A\arrow[r,"f"'] & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
+よって $U^T$ は $\cD$ への同型で、命題~\ref{B:prop:em} の随伴が、$\cD$ が反射的であることを表す。最後の主張は、例~\ref{B:ex:monads}(6) で見た。
 \end{proof}
 反射的部分圏は、「対象が、追加の構造ではなく、性質で選ばれる」場合のモナドである。層であることは前層の性質だが、加群であることは集合の性質ではない。この違いが、$\mu$ が同型かどうかに現れる。
 
 \subsection{Beck の定理}\label{B:ss:beck}
 $K$ が圏同値になる条件を調べる。鍵は、代数 $(A,a)$ が、自由な代数からの「生成元と関係式」で書けることである。
 
+\begin{exbox}{小さい例：どの加群も、自由加群を関係式で割ったもの}
+$R$ 加群 $A$ の元 $x$ ごとに、生成元 $[x]$ を用意する。自由加群 $R^{\oplus A}$ を、「形式的な式 $\sum r_i[x_i]$」と「その値 $x=\sum r_ix_i$ の項 $[x]$」を同一視する関係式で割れば、$A$ に戻る。
+\begin{zus}
+\begin{tikzcd}[column sep=4em]
+R^{\oplus R^{\oplus A}}\arrow[r,shift left=3.6pt,"\why{括弧を外す}"]\arrow[r,shift right=3.6pt,"\why{括弧の中を計算}"'] & R^{\oplus A}\arrow[r,epi,"\why{値}"] & A
+\end{tikzcd}
+\end{zus}
+\end{exbox}
+この図式には、集合の写像としてなら、逆向きの矢印もある。それが、次の補題の仮定である。
+
 \begin{lem}\label{B:lem:split}
 \tP\ 射 $f,g:A\rightrightarrows B$、$q:B\to C$ と、逆向きの射 $s:C\to B$、$t:B\to A$ が
 \begin{equation}\label{B:eq:split}
 qf=qg,\qquad qs=1_C,\qquad ft=1_B,\qquad gt=sq
 \end{equation}
-をみたすなら、$q$ は $f,g$ の余等化子である。どんな関手も、これを余等化子に移す。このような図式を\textbf{分裂余等化子}という。
+をみたすなら、$q$ は $f,g$ の余等化子である。どんな関手も、これを余等化子に移す。このような図式を\emph{分裂余等化子}という。
 \end{lem}
+\begin{zus}
+\begin{zu}{分裂余等化子}
+\begin{tikzcd}[column sep=4.6em]
+A\arrow[r,shift left=3.6pt,"f"]\arrow[r,shift right=3.6pt,"g"'] & B\arrow[r,"q"]\arrow[l,bend left=48,"t"] & C\arrow[l,bend left=48,"s"]
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$gt=sq$：$t$ のあと $g$ と、$q$ のあと $s$ は同じ}
+\begin{tikzcd}[column sep=3em]
+B\arrow[r,"q"]\arrow[d,"t"'] & C\arrow[d,"s"]\\ A\arrow[r,"g"'] & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \begin{proof}
-$hf=hg$ なら、$h=hft=hgt=(hs)q$ となる。$h=kq$ なら $k=kqs=hs$ なので、$k$ はただ 1 つである。関手は \eqref{B:eq:split} を保つ。
+$h:B\to D$ が $hf=hg$ をみたすとする。$C$ から $D$ への射の候補は、$s$ で戻ってから $h$ を施す $hs$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em]
+A\arrow[r,shift left=3.6pt,"f"]\arrow[r,shift right=3.6pt,"g"'] & B\arrow[r,"q"]\arrow[dr,"h"'] & C\arrow[d,uniq,"hs"]\\ & & D
+\end{tikzcd}\qquad\qquad
+\raisebox{0em}{$(hs)q\overset{gt=sq}{=}h\,g\,t\overset{hf=hg}{=}h\,f\,t\overset{ft=1}{=}h$}
+\end{zus}
+逆に、$h=kq$ なら $k=kqs=hs$ なので、$k$ はただ 1~つである。\eqref{B:eq:split} は等式だけからできているので、関手で保たれる。
 \end{proof}
 $T$ 代数 $(A,a)$ について、$f=\mu_A$、$g=T(a):TTA\rightrightarrows TA$、$q=a$、$s=\eta_A$、$t=\eta_{TA}$ は \eqref{B:eq:split} をみたす。$qf=qg$ と $qs=1$ は \eqref{B:eq:alg}、$ft=1$ は \eqref{B:eq:monad}、$gt=sq$ は $\eta$ の自然性である。よって
 \begin{equation}\label{B:eq:canon}
-\begin{tikzcd}
-TTA\arrow[r,shift left,"\mu_A"]\arrow[r,shift right,"T(a)"'] & TA\arrow[r,"a"] & A
+\begin{tikzcd}[column sep=4em]
+TTA\arrow[r,shift left=3.6pt,"\mu_A"]\arrow[r,shift right=3.6pt,"T(a)"'] & TA\arrow[r,"a"]\arrow[l,bend left=48,"\eta_{TA}"] & A\arrow[l,bend left=48,"\eta_A"]
 \end{tikzcd}
 \end{equation}
-は、$\cC$ の分裂余等化子である。
+は、$\cC$ の分裂余等化子である（$\eta_A$ と $\eta_{TA}$ は、代数の射とは限らない）。
 
-$\cD$ の射の組 $f,g:B\rightrightarrows B'$ について、$Gf,Gg$ が、$\cC$ のある分裂余等化子の 2 本の射になるとき、$(f,g)$ は \textbf{$G$ 分裂}であるという。
+$\cD$ の射の組 $f,g:B\rightrightarrows B'$ について、$Gf,Gg$ が、$\cC$ のある分裂余等化子の 2~本の射になるとき、$(f,g)$ は \emph{$G$ 分裂}であるという。
 
 \begin{thm}[Beck の定理]\label{B:thm:beck}
-\tP\ $F\adj G$、$G:\cD\to\cC$、$T=GF$ とする。比較関手 $K:\cD\to\Alg\cC T$ が圏同値であるための必要十分条件は、次の 2 つである。
+\tP\ $F\adj G$、$G:\cD\to\cC$、$T=GF$ とする。比較関手 $K:\cD\to\Alg\cC T$ が圏同値であるための必要十分条件は、次の 2~つである。
 \begin{enumerate}[label=(B\arabic*),leftmargin=2.8em]
 \item $h$ が $\cD$ の射で、$G(h)$ が同型なら、$h$ は同型である。
 \item $\cD$ のどの $G$ 分裂な組 $(f,g)$ も、$\cD$ に余等化子をもち、$G$ はそれを保つ。
 \end{enumerate}
 \end{thm}
+\begin{zus}
+\begin{zu}{(B1) 同型かどうかは、$\cC$ で分かる}
+\begin{tikzcd}[column sep=2.6em,row sep=1.8em]
+\cD\arrow[d,"G"'] &[-1.4em] B\arrow[r,"h"] & B' &[-2.2em] \why{ゆえに、$h$ は同型}\\ \cC & GB\arrow[r,"G(h)","\cong"'] & GB' & \why{$G(h)$ が同型なら}
+\end{tikzcd}
+\end{zu}\quad\ 
+\begin{zu}{(B2) $\cC$ での商が、$\cD$ に持ち上がる}
+\begin{tikzcd}[column sep=2.6em,row sep=1.8em]
+\cD\arrow[d,"G"'] &[-1.4em] B\arrow[r,shift left=3.6pt,"f"]\arrow[r,shift right=3.6pt,"g"'] & B'\arrow[r,some,"\why{余等化子}"] &[0.6em] Q\\ \cC & GB\arrow[r,shift left=3.6pt,"Gf"]\arrow[r,shift right=3.6pt,"Gg"'] & GB'\arrow[r,"\why{分裂}"] & C\cong GQ
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \begin{proof}
-\textbf{必要性。}$U^TK=G$ なので、$K$ が圏同値なら、$U^T$ について示せばよい。(B1) 代数の射 $h:(A,a)\to(B,b)$ が、$\cC$ で逆射 $k$ をもつとする。$k\,b=k\,b\,T(h)T(k)=k\,h\,a\,T(k)=a\,T(k)$ なので、$k$ も代数の射である。(B2) $f,g:(A,a)\rightrightarrows(B,b)$ とし、$q:B\to C$ を $\cC$ での分裂余等化子とする。補題~\ref{B:lem:split} により、$T(q)$ は $T(f),T(g)$ の余等化子である。$q\,b\,T(f)=q\,f\,a=q\,g\,a=q\,b\,T(g)$ だから、$c\,T(q)=q\,b$ となる $c:TC\to C$ がただ 1 つある。
-\[
-c\,\eta_C\,q=c\,T(q)\,\eta_B=q\,b\,\eta_B=q,\qquad c\,T(c)\,TT(q)=c\,T(q)\,T(b)=q\,b\,T(b)=q\,b\,\mu_B=c\,\mu_C\,TT(q)
-\]
-で、$q$ と $TT(q)$ はエピ射だから、$(C,c)$ は代数で、$q$ は代数の射である。代数の射 $h:(B,b)\to(D,d)$ が $hf=hg$ をみたすなら、$h=h'q$ となる $h'$ がただ 1 つあり、$h'c\,T(q)=h'q\,b=h\,b=d\,T(h)=d\,T(h')\,T(q)$ から、$h'$ も代数の射である。よって $q$ は $\Alg\cC T$ での余等化子で、$U^T$ はそれを保つ（余等化子は同型を除いて一意なので、どの余等化子でも同じ）。
+\komidashi{必要性}$U^TK=G$ なので、$K$ が圏同値なら、$G$ の代わりに $U^T$ について示せばよい。
 
-\textbf{十分性。}$K$ の左随伴 $L$ を作る。$(A,a)\in\Alg\cC T$ に対し、$\cD$ の 2 本の射
+\dan{(B1) が必要であること}代数の射 $h:(A,a)\to(B,b)$ が、$\cC$ で逆射 $k$ をもつとする。代数の射の四角の横の 2~本を、逆向きに読む。
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em]
+TA\arrow[r,shift left=3.6pt,"T(h)"]\arrow[d,"a"'] & TB\arrow[d,"b"]\arrow[l,shift left=3.6pt,"T(k)"]\\ A\arrow[r,shift left=3.6pt,"h"] & B\arrow[l,shift left=3.6pt,"k"]
+\end{tikzcd}\qquad\qquad
+\raisebox{0em}{$k\,b=k\,b\,T(h)T(k)=k\,h\,a\,T(k)=a\,T(k)$}
+\end{zus}
+なので、$k$ も代数の射である。
+
+\dan{(B2) が必要であること}$f,g:(A,a)\rightrightarrows(B,b)$ とし、$q:B\to C$ を $\cC$ での分裂余等化子とする。補題~\ref{B:lem:split} により、$T(q)$ は $T(f),T(g)$ の余等化子である。そこで、$C$ の構造 $c$ を、上の段の余等化子の普遍性で作る。
+\begin{zus}
+\begin{tikzcd}[column sep=3.6em]
+TA\arrow[r,shift left=3.6pt,"T(f)"]\arrow[r,shift right=3.6pt,"T(g)"']\arrow[d,"a"'] & TB\arrow[r,"T(q)"]\arrow[d,"b"] & TC\arrow[d,uniq,"\eu c"]\\ A\arrow[r,shift left=3.6pt,"f"]\arrow[r,shift right=3.6pt,"g"'] & B\arrow[r,"q"'] & C
+\end{tikzcd}\qquad\qquad
+\raisebox{0em}{$q\,b\,T(f)=q\,f\,a=q\,g\,a=q\,b\,T(g)$}
+\end{zus}
+$c$ が代数の構造であることは、エピ射 $q$、$TT(q)$ を前につないで確かめる。
+\begin{zus}
+\begin{zu}{$c\,\eta_C=1$：上の段の合成は $1$、$q$ はエピ射}
+\begin{tikzcd}[column sep=3em]
+B\arrow[r,"\eta_B"]\arrow[d,"q"'] & TB\arrow[r,"b"]\arrow[d,"T(q)"] & B\arrow[d,"q"]\\ C\arrow[r,"\eta_C"'] & TC\arrow[r,"c"'] & C
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$c\,T(c)=c\,\mu_C$：上の段が $B$ の条件}
+\begin{tikzcd}[column sep=3.6em]
+TTB\arrow[r,shift left=3.6pt,"T(b)"]\arrow[r,shift right=3.6pt,"\mu_B"']\arrow[d,"TT(q)"'] & TB\arrow[r,"b"]\arrow[d,"T(q)"] & B\arrow[d,"q"]\\ TTC\arrow[r,shift left=3.6pt,"T(c)"]\arrow[r,shift right=3.6pt,"\mu_C"'] & TC\arrow[r,"c"'] & C
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の図では、上の段の 2~つの合成 $b\,T(b)$ と $b\,\mu_B$ が等しい。$T(b)$ は $T(c)$ に、$\mu_B$ は $\mu_C$ に対応するから、$c\,T(c)\,TT(q)=q\,b\,T(b)=q\,b\,\mu_B=c\,\mu_C\,TT(q)$ となる。$TT(q)$ はエピ射だから、$c\,T(c)=c\,\mu_C$ である。よって $(C,c)$ は代数で、$q$ は代数の射である。
+
+普遍性を見る。代数の射 $h:(B,b)\to(D,d)$ が $hf=hg$ をみたすなら、$\cC$ で $h=h'q$ となる $h'$ がただ 1~つある。これが代数の射であることも、エピ射 $T(q)$ を前につないで確かめる。
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em]
+TB\arrow[r,"T(q)"]\arrow[d,"b"'] & TC\arrow[r,"T(h')"]\arrow[d,"c"] & TD\arrow[d,"d"]\\ B\arrow[r,"q"'] & C\arrow[r,uniq,"\eu{h'}"'] & D
+\end{tikzcd}\qquad\qquad
+\raisebox{0em}{$h'c\,T(q)=h'q\,b=h\,b=d\,T(h)=d\,T(h')\,T(q)$}
+\end{zus}
+よって $q$ は $\Alg\cC T$ での余等化子で、$U^T$ はそれを保つ（余等化子は同型を除いて一意なので、どの余等化子でも同じ）。
+
+\dan{十分性}(B1) と (B2) を仮定し、$K$ の左随伴 $L$ を作って、単位と余単位が同型であることを示す。
+
+\Step{1}{$L$ を作る}$(A,a)\in\Alg\cC T$ に対し、「生成元 $A$ の自由な対象 $FA$ を、関係式で割る」。すなわち、$\cD$ の 2~本の射
 \begin{equation}\label{B:eq:L}
 \varepsilon_{FA},\ F(a):FGFA\rightrightarrows FA
 \end{equation}
-を考える。$G$ を施すと \eqref{B:eq:canon} の 2 本になるから、$G$ 分裂である。(B2) により、余等化子 $q:FA\to L(A,a)$ がある。$B\in\cD$ について、射 $L(A,a)\to B$ は、$g:FA\to B$ で $g\,\varepsilon_{FA}=g\,F(a)$ となるものである。$g$ の転置を $f=G(g)\eta_A:A\to GB$ とする。$\cD(FGFA,B)\cong\cC(GFA,GB)$ による転置を計算すると、$g\,F(a)$ の転置は $f\,a$、$g\,\varepsilon_{FA}$ の転置は $G(g)$ で、$g=\varepsilon_BF(f)$ だから、$G(g)=G(\varepsilon_B)\,T(f)$ である。よって条件は $f\,a=G(\varepsilon_B)\,T(f)$、すなわち $f$ が代数の射 $(A,a)\to K(B)$ であることである。この全単射は $B$ について自然なので、第1巻 定理 5.2 により、$L$ は関手になり、$L\adj K$ である。
+の余等化子を $L(A,a)$ とする。$G$ を施すと \eqref{B:eq:canon} の 2~本になるから、これは $G$ 分裂で、余等化子は (B2) によりある。
+\begin{zus}
+\begin{tikzcd}[column sep=3.6em,row sep=2em]
+\why{$\cD$ の中} &[-3em] FGFA\arrow[r,shift left=3.6pt,"\varepsilon_{FA}"]\arrow[r,shift right=3.6pt,"F(a)"'] & FA\arrow[r,"q"] & L(A,a)\\ \why{$\cC$ の中} & TTA\arrow[r,shift left=3.6pt,"\mu_A"]\arrow[r,shift right=3.6pt,"T(a)"'] & TA\arrow[r,"a"] & A
+\end{tikzcd}
+\end{zus}
 
-単位が同型であることを見る。$(A,a)\to KL(A,a)$ は、$q$ の転置 $u=G(q)\eta_A:A\to GL(A,a)$ である。(B2) により、$G(q)$ は \eqref{B:eq:canon} の 2 本の余等化子なので、$G(q)=u'a$ となる同型 $u':A\to GL(A,a)$ があり、$u=u'a\,\eta_A=u'$ である。（$\cC$ での逆射は、(B1) の証明で見たように、代数の射である。）余単位 $\bar\varepsilon_B:LK(B)\to B$ については、三角等式 $K(\bar\varepsilon_B)\,\bar\eta_{KB}=1$（$\bar\eta$ は $L\adj K$ の単位）と $\bar\eta$ が同型であることから、$K(\bar\varepsilon_B)$、したがって $G(\bar\varepsilon_B)$ は同型で、(B1) により $\bar\varepsilon_B$ も同型である。よって $K$ は圏同値である。
+\Step{2}{$L\adj K$}$B\in\cD$ について、射 $L(A,a)\to B$ は、$g:FA\to B$ で $g\,\varepsilon_{FA}=g\,F(a)$ となるものである。$g$ の転置を $f=G(g)\eta_A:A\to GB$ とする。この条件の両辺を、$\cD(FGFA,B)\cong\cC(GFA,GB)$ で転置する。
+\begin{zus}
+\begin{zu}{$\cD$ の中：$g\,\varepsilon_{FA}=g\,F(a)$}
+\begin{tikzcd}[column sep=3.4em]
+FGFA\arrow[r,"F(a)"]\arrow[d,"\varepsilon_{FA}"'] & FA\arrow[d,"g"]\\ FA\arrow[r,"g"'] & B
+\end{tikzcd}
+\end{zu}\quad\zuto{\text{転置}}\quad
+\begin{zu}{$\cC$ の中：$f$ は代数の射}
+\begin{tikzcd}[column sep=3.4em]
+TA\arrow[r,"a"]\arrow[d,"T(f)"'] & A\arrow[d,"f"]\\ TGB\arrow[r,"G(\varepsilon_B)"'] & GB
+\end{tikzcd}
+\end{zu}
+\end{zus}
+実際、上から右の道 $g\,F(a)$ の転置は $f\,a$、左から下の道 $g\,\varepsilon_{FA}$ の転置は $G(g)$ で、$g=\varepsilon_BF(f)$ だから、$G(g)=G(\varepsilon_B)\,T(f)$ である。よって、射 $L(A,a)\to B$ と、代数の射 $f:(A,a)\to K(B)$ は、1~対 1 に対応する。これは $B$ について自然なので、第1巻~定理~5.2 により、$L$ は関手になり、$L\adj K$ である。
+
+\Step{3}{単位は同型}単位 $(A,a)\to KL(A,a)$ は、$q$ の転置 $u=G(q)\eta_A:A\to GL(A,a)$ である。(B2) により、$G(q)$ も、\eqref{B:eq:canon} の $a$ も、同じ 2~本の余等化子である。
+\begin{zus}
+\begin{tikzcd}[column sep=3.6em]
+TTA\arrow[r,shift left=3.6pt,"\mu_A"]\arrow[r,shift right=3.6pt,"T(a)"'] & TA\arrow[r,"a"]\arrow[dr,"G(q)"'] & A\arrow[d,uniq,"u'","\cong"']\arrow[l,bend right=48,"\eta_A"']\\ & & GL(A,a)
+\end{tikzcd}\qquad\qquad
+\raisebox{0em}{$u=G(q)\,\eta_A=u'\,a\,\eta_A=u'$}
+\end{zus}
+よって $u$ は $\cC$ の同型である。その逆射は、(B1) が必要であることの証明で見たように、代数の射なので、$u$ は代数の同型である。
+
+\Step{4}{余単位は同型}$L\adj K$ の単位を $\bar\eta$、余単位を $\bar\varepsilon$ とする。三角等式の 3~つの射のうち 2~つが同型なので、残りの $K(\bar\varepsilon_B)$ も同型である。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+KB\arrow[r,"\bar\eta_{KB}","\cong"']\arrow[dr,equal] & KLKB\arrow[d,"K(\bar\varepsilon_B)"]\\ & KB
+\end{tikzcd}
+\end{zus}
+したがって $G(\bar\varepsilon_B)=U^TK(\bar\varepsilon_B)$ は同型で、(B1) により $\bar\varepsilon_B$ も同型である。よって $K$ は圏同値である。
 \end{proof}
-この証明では、\eqref{B:eq:L} の余等化子で $L$ を作った。これは、「生成元 $A$ の上の自由な対象を、関係式で割る」という、よく知られた作り方である。双対に、左随伴 $F$ については、「$F(h)$ が同型なら $h$ は同型である」ことと、「$F$ 分裂な組が等化子をもち、$F$ がそれを保つ」ことが、$\cC$ がコモナド $FG$ の余代数の圏と圏同値であるための必要十分条件になる。
+\paragraph{双対}矢印の向きを逆にすると、左随伴 $F$ についての判定になる。「$F(h)$ が同型なら $h$ は同型である」ことと、「$F$ 分裂な組が等化子をもち、$F$ がそれを保つ」ことが、$\cC$ がコモナド $FG$ の余代数の圏と圏同値であるための必要十分条件である。§\ref{B:ss:desc} では、これを使う。
 
 \begin{ex}\label{B:ex:beck}
-(1) \textbf{代数系。}忘却関手 $U:\Grp\to\Set$ はモナド的である。(B1) は、全単射な準同型が同型であることによる。(B2) $f,g:A\rightrightarrows B$ を準同型とし、$q:B\to C$ を、$\Set$ での分裂余等化子とする。関手 $S\mapsto S\times S$ も分裂余等化子を保つから、$q\times q$ は $f\times f$、$g\times g$ の余等化子である。積 $m_B:B\times B\to B$ は、$q\,m_B(f\times f)=q\,f\,m_A=q\,g\,m_A=q\,m_B(g\times g)$ をみたすので、$C$ の上の積 $m_C$ を、$m_C(q\times q)=q\,m_B$ によって、ただ 1 通りに定める。$q\times q\times q$ などは全射だから、群の公理は $B$ から $C$ に移る。普遍性も同じように分かる。この議論は、演算が有限個の変数をもち、等式で定まる代数系（加群、環、Lie 代数など。忘却関手の左随伴は、自由な対象をとる関手である）すべてに使える。
+(1) \komidashi{代数系}忘却関手 $U:\Grp\to\Set$ はモナド的である。(B1) は、全単射な準同型が同型であることによる。(B2) $f,g:A\rightrightarrows B$ を準同型とし、$q:B\to C$ を、$\Set$ での分裂余等化子とする。関手 $S\mapsto S\times S$ も分裂余等化子を保つから、$q\times q$ は $f\times f$、$g\times g$ の余等化子である。そこで、$C$ の積 $m_C$ が、上の段の普遍性でただ 1~通りに決まる。
+\begin{zus}
+\begin{tikzcd}[column sep=3.6em]
+A\times A\arrow[r,shift left=3.6pt,"f\times f"]\arrow[r,shift right=3.6pt,"g\times g"']\arrow[d,"m_A"'] & B\times B\arrow[r,"q\times q"]\arrow[d,"m_B"] & C\times C\arrow[d,uniq,"\eu{m_C}"]\\ A\arrow[r,shift left=3.6pt,"f"]\arrow[r,shift right=3.6pt,"g"'] & B\arrow[r,"q"'] & C
+\end{tikzcd}\qquad\quad
+\raisebox{0em}{\small$q\,m_B(f\times f)=q\,f\,m_A=q\,g\,m_A=q\,m_B(g\times g)$}
+\end{zus}
+$q\times q\times q$ などは全射だから、群の公理は $B$ から $C$ に移る。普遍性も同じように分かる。この議論は、演算が有限個の変数をもち、等式で定まる代数系（加群、環、Lie 代数など。忘却関手の左随伴は、自由な対象をとる関手である）すべてに使える。
 
-(2) \textbf{モナド的でない例。}$\Top\to\Set$ は、左随伴（離散位相）をもつが、モナド的ではない。連続な全単射は同相とは限らず、(B1) が成り立たない。対応するモナドは恒等関手で、その代数の圏は $\Set$ である。
+(2) \komidashi{モナド的でない例}$\Top\to\Set$ は、左随伴（離散位相）をもつが、モナド的ではない。連続な全単射は同相とは限らず、(B1) が成り立たない。
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=1.4em]
+\why{$\Top$} &[-2.2em] \R_{\text{離散}}\arrow[r,"\why{恒等写像}"] & \R & \why{同型でない}\\ \why{$\Set$} & \R\arrow[r,equal] & \R & \why{同型}
+\end{tikzcd}
+\end{zus}
+対応するモナドは恒等関手で、その代数の圏は $\Set$ である。位相の情報は、モナドからは復元できない。
 \end{ex}
 
 位相の条件でも、代数系のように振る舞うものがある。
@@ -141,41 +467,136 @@ c\,\eta_C\,q=c\,T(q)\,\eta_B=q\,b\,\eta_B=q,\qquad c\,T(c)\,TT(q)=c\,T(q)\,T(b)=
 \tP\ 忘却関手 $\CHaus\to\Set$ はモナド的である。
 \end{prop}
 \begin{proof}
-左随伴は、離散位相を入れる関手と $\beta$（第1巻 定理 6.7）の合成である。(B1) コンパクト空間から Hausdorff 空間への連続な全単射は同相である。(B2) $f,g:A\rightrightarrows B$ を $\CHaus$ の射、$q:B\to C$ を、$s,t$ をもつ、$\Set$ での分裂余等化子とする。$R=\{(b,b')\in B\times B:q(b)=q(b')\}$ が閉集合であることを示す。
+左随伴は、離散位相を入れる関手と $\beta$（第1巻~定理~6.7）の合成である。
+
+\dan{(B1) を示す}コンパクト空間から Hausdorff 空間への連続な全単射は同相である。
+
+\dan{(B2) を示す}$f,g:A\rightrightarrows B$ を $\CHaus$ の射、$q:B\to C$ を、$s,t$ をもつ、$\Set$ での分裂余等化子とする。$C$ に商位相を入れて、$\CHaus$ の対象にしたい。そのために、同値関係 $R=\{(b,b')\in B\times B:q(b)=q(b')\}$ が閉集合であることを示す。$R$ を、コンパクト集合
 \[
 A':=\{(x,x')\in A\times A:g(x)=g(x')\}
 \]
-とおく。$(b,b')\in R$ なら、$x=t(b)$、$x'=t(b')$ について、$f(x)=b$、$f(x')=b'$、$g(x)=sq(b)=sq(b')=g(x')$ である。逆に、$(x,x')\in A'$ なら、$qf(x)=qg(x)=qg(x')=qf(x')$ である。よって $R=(f\times f)(A')$ で、$A'$ はコンパクトだから、$R$ はコンパクト、したがって閉である。コンパクト Hausdorff 空間を閉な同値関係で割った商はコンパクト Hausdorff である\tC ので、$C=B/R$ に商位相を入れると $\CHaus$ の対象になる。$hf=hg$ となる連続写像 $h:B\to D$ は、$h=(hs)q$ と書けて、$hs$ は商位相について連続である。よって $q$ は $\CHaus$ での余等化子で、下にある集合は $C$ である。
+の像として書く。
+\begin{zus}
+\begin{zu}{$R=(f\times f)(A')$}
+\begin{tikzcd}[column sep=3.4em]
+A'\arrow[r,epi]\arrow[d,mono] & R\arrow[d,mono]\\ A\times A\arrow[r,"f\times f"'] & B\times B
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{minipage}[t]{9cm}\small
+$\subset$：$(b,b')\in R$ なら、$x=t(b)$、$x'=t(b')$ について、$f(x)=b$、$f(x')=b'$、$g(x)=sq(b)=sq(b')=g(x')$ である。\\[4pt]
+$\supset$：$(x,x')\in A'$ なら、$qf(x)=qg(x)=qg(x')=qf(x')$ である。
+\end{minipage}
+\end{zus}
+$A'$ はコンパクトだから、$R$ はコンパクト、したがって閉である。コンパクト Hausdorff 空間を閉な同値関係で割った商はコンパクト Hausdorff である\tC ので、$C=B/R$ に商位相を入れると $\CHaus$ の対象になる。$hf=hg$ となる連続写像 $h:B\to D$ は、補題~\ref{B:lem:split} により $h=(hs)q$ と書けて、$hs$ は商位相について連続である。よって $q$ は $\CHaus$ での余等化子で、下にある集合は $C$ である。
 \end{proof}
-対応するモナドは、集合 $S$ に $\beta S$（$S$ の上の超フィルターの集合\tC）を対応させる。代数の構造 $\beta A\to A$ は、「どの超フィルターにも極限を 1 つ指定する」ことである。コンパクト Hausdorff 位相は、「無限個の変数をもつ演算」とみれば、代数的な構造になっている。連続関数の環をとる操作で、$\CHaus\op$ が、単位元をもつ可換な $C^*$環の圏と圏同値になること（第1巻 例 2.11、非可換幾何1 定理 2.7）と、よく合う見方である。
+対応するモナドは、集合 $S$ に $\beta S$（$S$ の上の超フィルターの集合\tC）を対応させる。代数の構造 $\beta A\to A$ は、「どの超フィルターにも極限を 1~つ指定する」ことである。
+\begin{zus}
+\begin{zu}{$R$ 加群：1~次結合に、値を指定する}
+\begin{tikzcd}[column sep=3em]
+R^{\oplus A}\arrow[r,"a"] & A
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{コンパクト Hausdorff 空間：超フィルターに、極限を指定する}
+\begin{tikzcd}[column sep=3em]
+\beta A\arrow[r,"a"] & A
+\end{tikzcd}
+\end{zu}
+\end{zus}
+コンパクト Hausdorff 位相は、「無限個の変数をもつ演算」とみれば、代数的な構造になっている。連続関数の環をとる操作で、$\CHaus\op$ が、単位元をもつ可換な $C^*$環の圏と圏同値になること（第1巻~例~2.11、非可換幾何1~定理~2.7）と、よく合う見方である。
 
 \subsection{応用：層の貼り合わせ}\label{B:ss:desc}
 Beck の定理の双対を、層の逆像に使う。$X$ を位相空間、$\cU=\{U_a\}$ を開被覆とし、$Y=\coprod_aU_a$、$p:Y\to X$ を包含から決まる写像とする。$U_{ab}=U_a\cap U_b$ などと書く。$\Sh(Y)=\prod_a\Sh(U_a)$ である。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw (0,0) ellipse (1.5 and 0.75);\draw (1.8,0) ellipse (1.5 and 0.75);
+\node at (-0.7,0){$\sG_a$};\node at (2.5,0){$\sG_b$};\node at (0.9,0){$\varphi_{ba}$};
+\node at (-1.1,0.95){$U_a$};\node at (2.9,0.95){$U_b$};\node at (0.9,-1){$U_{ab}$};
+\end{tikzpicture}\qquad\quad
+\begin{minipage}{9.4cm}\small 各 $U_a$ の上に層 $\sG_a$ があり、重なりの上で、$\sG_a$ と $\sG_b$ を同一視する射 $\varphi_{ba}$（$a$ から $b$ へ）があるとき、全体の層にまとめられるか、という問題である。\end{minipage}
+\end{zus}
 
 \begin{defn}\label{B:def:desc}
 層 $\sG_a\in\Sh(U_a)$ の族と、射 $\varphi_{ba}:\sG_a|_{U_{ab}}\to\sG_b|_{U_{ab}}$ の族で
 \begin{equation}\label{B:eq:desc}
 \varphi_{aa}=1,\qquad\varphi_{cb}\,\varphi_{ba}=\varphi_{ca}\quad(U_{abc}\text{ の上で})
 \end{equation}
-をみたすものを、\textbf{降下データ}（貼り合わせのデータ）という。射 $h_a:\sG_a\to\sG_a'$ の族で、$\varphi'_{ba}h_a=h_b\varphi_{ba}$ となるものを射として、降下データの圏 $\Desc(\cU)$ を定める。
+をみたすものを、\emph{降下データ}（貼り合わせのデータ）という。射 $h_a:\sG_a\to\sG_a'$ の族で、$\varphi'_{ba}h_a=h_b\varphi_{ba}$ となるものを射として、降下データの圏 $\Desc(\cU)$ を定める。
 \end{defn}
-\eqref{B:eq:desc} で $c=a$ とすると $\varphi_{ab}\varphi_{ba}=1$ なので、$\varphi_{ba}$ は自動的に同型である。第1巻 命題 2.12 の、ベクトル束の貼り合わせ関数と同じ形をしている。
+\begin{zus}
+\begin{zu}{$U_{abc}$ の上で：$a\to b\to c$ と $a\to c$ は同じ}
+\begin{tikzcd}[column sep=1.8em]
+ & \sG_b\arrow[dr,"\varphi_{cb}"] & \\ \sG_a\arrow[ur,"\varphi_{ba}"]\arrow[rr,"\varphi_{ca}"'] & & \sG_c
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$U_{ab}$ の上で：降下データの射}
+\begin{tikzcd}[column sep=3em]
+\sG_a\arrow[r,"\varphi_{ba}"]\arrow[d,"h_a"'] & \sG_b\arrow[d,"h_b"]\\ \sG'_a\arrow[r,"\varphi'_{ba}"'] & \sG'_b
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\eqref{B:eq:desc} で $c=a$ とすると $\varphi_{ab}\varphi_{ba}=1$ なので、$\varphi_{ba}$ は自動的に同型である。第1巻~命題~2.12 の、ベクトル束の貼り合わせ関数と同じ形をしている。
+
+\begin{exbox}{小さい例：円周の上で、$1$ か $-1$ で貼り合わせる}
+円周 $X$ を 2~つの弧 $U_a,U_b$ で覆うと、$U_{ab}$ は、左右の 2~つの小さい弧に分かれる。$\sG_a$、$\sG_b$ を、値が $\R$ の定数層とする。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw[very thick,blue!60!black] (-15:1.15) arc (-15:195:1.15);\draw[very thick,red!70!black] (165:0.95) arc (165:375:0.95);
+\node[blue!60!black] at (0,1.42){$U_a$};\node[red!70!black] at (0,-0.68){$U_b$};
+\node[left] at (-1.3,0){$\varphi_{ba}=1$};\node[right] at (1.3,0){$\varphi_{ba}=\pm1$};
+\end{tikzpicture}\qquad\quad
+\begin{minipage}{8.6cm}\small\raggedright 右で $+1$ なら、できる層は定数層 $\R$ で、全体の切断は 1~次元。\\[3pt] 右で $-1$ なら、1~周すると符号が変わるので、全体の切断は $0$ だけ。これは、メビウスの帯の、局所的に定数の切断のなす層である。\end{minipage}
+\end{zus}
+同じ $\sG_a,\sG_b$ からでも、貼り合わせ方で、違う層ができる。§\ref{G:ss:calc} では、1~周したときのこのずれ（モノドロミー）が主役になる。
+\end{exbox}
 
 \begin{thm}\label{B:thm:desc}
 \tP\ $\sF\mapsto(\sF|_{U_a},\ \varphi_{ba}=1)$ は、圏同値 $\Sh(X)\simeq\Desc(\cU)$ である。
 \end{thm}
 \begin{proof}
-随伴 $p^{-1}\adj p_*$（第1巻 定理 7.2）のコモナド $L=p^{-1}p_*$ を考える。$p^{-1}\sF=(\sF|_{U_a})_a$ で、$\sG=(\sG_a)$ と開集合 $V\subset U_a$ について
+随伴 $p^{-1}\adj p_*$（第1巻~定理~7.2）のコモナド $L=p^{-1}p_*$ を考え、「$L$ の余代数 $=$ 降下データ」と「Beck の条件」の 2~つを示す。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=2.6em]
+\Sh(X)\arrow[rr,"\why{比較関手}"]\arrow[dr,shift left=3.6pt,"p^{-1}"] & & \why{$L$ の余代数の圏}\arrow[r,equal,"\why{第 1、2~段}"] &[2em] \Desc(\cU)\\ & \Sh(Y)\arrow[ul,shift left=3.6pt,"p_*"]\arrow[loop below,looseness=6,"L=p^{-1}p_*"] & &
+\end{tikzcd}
+\end{zus}
+
+\Step{1}{$L$ を書く}$p^{-1}\sF=(\sF|_{U_a})_a$ で、$\sG=(\sG_a)$ と開集合 $V\subset U_a$ について
 \[
 (p_*\sG)(W)=\prod_b\sG_b(W\cap U_b),\qquad(L\sG)_a(V)=\prod_b\sG_b(V\cap U_b)
 \]
 である。余単位 $L\sG\to\sG$ は $b=a$ の成分への射影、$\delta=p^{-1}\eta p_*$ は、$(s_c)_c\mapsto\bigl((s_c|_{V\cap U_{bc}})_c\bigr)_b$ である。
 
-余代数の構造 $\theta:\sG\to L\sG$ は、$V\subset U_a$ について制限と両立する写像 $\sG_a(V)\to\sG_b(V\cap U_b)$ の族、すなわち、射 $\varphi_{ba}:\sG_a|_{U_{ab}}\to\sG_b|_{U_{ab}}$ の族である。$\varepsilon\theta=1$ は $\varphi_{aa}=1$ を意味する。$s\in\sG_a(V)$ について、$L(\theta)\theta(s)$ の $(b,c)$ 成分は $\varphi_{cb}\varphi_{ba}(s|)$、$\delta\theta(s)$ の $(b,c)$ 成分は $\varphi_{ca}(s|)$ なので（どちらも $V\cap U_{bc}$ の上）、$L(\theta)\theta=\delta\theta$ は \eqref{B:eq:desc} の 2 つ目である。余代数の射の条件 $\theta'h=L(h)\theta$ は、成分ごとに見ると $\varphi'_{ba}h_a=h_b\varphi_{ba}$ である。よって $L$ の余代数の圏は $\Desc(\cU)$ で、比較関手 $\sF\mapsto(p^{-1}\sF,\,p^{-1}\eta_\sF)$ は、定理の関手である。
+\Step{2}{余代数は降下データ}余代数の構造 $\theta:\sG\to L\sG$ は、$V\subset U_a$ について制限と両立する写像 $\sG_a(V)\to\sG_b(V\cap U_b)$ の族、すなわち、射 $\varphi_{ba}:\sG_a|_{U_{ab}}\to\sG_b|_{U_{ab}}$ の族である。余代数の条件を、$s\in\sG_a(V)$ の行き先で見る。
+\begin{zus}
+\begin{zu}{余単位律}
+\begin{tikzcd}[column sep=1.6em]
+\sG\arrow[r,"\theta"]\arrow[dr,equal] & L\sG\arrow[d,"\varepsilon"]\\ & \sG
+\end{tikzcd}\quad
+\begin{tikzcd}[column sep=1.6em]
+s\arrow[r,mapsto] & (\varphi_{ba}s)_b\arrow[d,mapsto]\\ & \varphi_{aa}s
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{余結合律（$(b,c)$ 成分は $V\cap U_{bc}$ の上）}
+\begin{tikzcd}[column sep=1.6em]
+\sG\arrow[r,"\theta"]\arrow[d,"\theta"'] & L\sG\arrow[d,"L(\theta)"]\\ L\sG\arrow[r,"\delta"'] & LL\sG
+\end{tikzcd}\quad
+\begin{tikzcd}[column sep=1.6em]
+s\arrow[r,mapsto]\arrow[d,mapsto] & (\varphi_{ba}s)_b\arrow[d,mapsto]\\ (\varphi_{ca}s)_c\arrow[r,mapsto] & (\varphi_{cb}\varphi_{ba}s)=(\varphi_{ca}s)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+よって、余単位律は $\varphi_{aa}=1$、余結合律は $\varphi_{cb}\varphi_{ba}=\varphi_{ca}$ である。余代数の射の条件 $\theta'h=L(h)\theta$ は、成分ごとに見ると $\varphi'_{ba}h_a=h_b\varphi_{ba}$ である。したがって $L$ の余代数の圏は $\Desc(\cU)$ で、比較関手 $\sF\mapsto(p^{-1}\sF,\,p^{-1}\eta_\sF)$ は、定理の関手である。
 
-Beck の定理の双対の条件を確かめる。どの点 $x\in X$ も、ある $U_a$ に入るので、$p^{-1}\sF\to p^{-1}\sF'$ が同型なら、$\sF\to\sF'$ は茎で同型、したがって同型である。$\Sh(X)$ には等化子があり、$p^{-1}$ は有限極限を保つ（第1巻 定理 7.2(d)）から、等化子についての条件も成り立つ。
+\Step{3}{Beck の条件}どの点 $x\in X$ も、ある $U_a$ に入るので、$p^{-1}\sF\to p^{-1}\sF'$ が同型なら、$\sF\to\sF'$ は茎で同型、したがって同型である。$\Sh(X)$ には等化子があり、$p^{-1}$ は有限極限を保つ（第1巻~定理~7.2(d)）から、等化子についての条件も成り立つ。
 \end{proof}
-逆の関手は、\eqref{B:eq:L} の双対で、$V$ の上の切断が、$s_a\in\sG_a(V\cap U_a)$ の族で $\varphi_{ba}(s_a)=s_b$ となるものであるような層を作る。手で書けば直接の証明もできるが、ここでは、使った性質が「$p^{-1}$ が完全で、情報を失わない」ことだけだと分かる。だから、環の拡大など、ほかの場面にも同じ証明が使える（問~\ref{pr:B_galois}）。gerbe でねじれた束（gerbe1 §6）は、\eqref{B:eq:desc} の 2 つ目の等式が、$\U(1)$ に値をとる関数の分だけずれたものである。
+逆の関手は、\eqref{B:eq:L} の双対の等化子で作る。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+\sF(V)\arrow[r,mono] & \displaystyle\prod_a\sG_a(V\cap U_a)\arrow[r,shift left=3.6pt,"(s_b|)"]\arrow[r,shift right=3.6pt,"(\varphi_{ba}s_a)"'] & \displaystyle\prod_{a,b}\sG_b(V\cap U_{ab})
+\end{tikzcd}\qquad\quad
+\begin{minipage}{5.2cm}\small $V$ の上の切断は、$\varphi_{ba}(s_a)=s_b$ をみたす族 $(s_a)$ である。\end{minipage}
+\end{zus}
+手で書けば直接の証明もできるが、ここでは、使った性質が「$p^{-1}$ が完全で、情報を失わない」ことだけだと分かる。だから、環の拡大など、ほかの場面にも同じ証明が使える（問~\ref{pr:B_galois}）。gerbe でねじれた束（gerbe1~§6）は、\eqref{B:eq:desc} の 2~つ目の等式が、$\U(1)$ に値をとる関数の分だけずれたものである。
 
 \begin{keybox}{§2 の要点}
 \begin{itemize}[leftmargin=1.4em]
@@ -184,11 +605,23 @@ Beck の定理の双対の条件を確かめる。どの点 $x\in X$ も、あ�
 \item $G$ がモナド的 $\iff$ 同型を判定し、$G$ 分裂な組の余等化子があり、それを保つ。
 \item 開被覆 $p:Y\to X$ の $p^{-1}p_*$ の余代数 $=$ 降下データ。
 \end{itemize}
+\begin{zus}
+\begin{zu}{代数の 2~つの条件}
+\begin{tikzcd}[column sep=2.4em]
+A\arrow[r,"\eta_A"]\arrow[dr,equal] & TA\arrow[d,"a"] & TTA\arrow[l,"T(a)"']\arrow[d,"\mu_A"]\\ & A & TA\arrow[l,"a"]
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{代数は、自由な代数の商}
+\begin{tikzcd}[column sep=3em]
+TTA\arrow[r,shift left=3.6pt,"\mu_A"]\arrow[r,shift right=3.6pt,"T(a)"'] & TA\arrow[r,"a"] & A
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \end{keybox}
 
 \subsection*{§\ref*{B:sec2} の問題}
 \begin{probl}{★基本}{B_state}
-(a) 集合 $T$ を固定し、随伴 $-\times T\adj\Map(T,-)$（$\Set$）から決まるモナド $M(S)=\Map(T,S\times T)$ の、$\eta$ と $\mu$ を書け。(b) 群 $G$ について、$\Set$ の上のコモナド $L(S)=\Map(G,S)$ を、忘却関手 $\Fun{\Bg G}\Set\to\Set$ とその右随伴（第1巻 問 13(b)）から作り、その余代数が $G$ の作用する集合であることを確かめよ。(c) 順序集合の Galois 接続 $f\adj g$（$f:P\to Q$）について、モナド $gf$ の代数は何か。体の拡大 $L/k$ と、中間体、$\Aut(L/k)$ の部分群の間の Galois 接続ではどうなるか。
+(a) 集合 $T$ を固定し、随伴 $-\times T\adj\Map(T,-)$（$\Set$）から決まるモナド $M(S)=\Map(T,S\times T)$ の、$\eta$ と $\mu$ を書け。(b) 群 $G$ について、$\Set$ の上のコモナド $L(S)=\Map(G,S)$ を、忘却関手 $\Fun{\Bg G}\Set\to\Set$ とその右随伴（第1巻~問~13(b)）から作り、その余代数が $G$ の作用する集合であることを確かめよ。(c) 順序集合の Galois 接続 $f\adj g$（$f:P\to Q$）について、モナド $gf$ の代数は何か。体の拡大 $L/k$ と、中間体、$\Aut(L/k)$ の部分群の間の Galois 接続ではどうなるか。
 \end{probl}
 \begin{probl}{標準}{B_tf}
 捩れのない Abel 群のなす充満部分圏 $\ct{TF}\subset\Ab$ を考える。(a) 包含 $\ct{TF}\to\Ab$ と、忘却関手 $\Ab\to\Set$ は、どちらもモナド的であることを示せ。(b) 合成 $\ct{TF}\to\Set$ は左随伴をもつが、モナド的でないことを示せ。\hint{対応する $\Set$ の上のモナドを求める。}(c) (b) で、Beck の定理の条件のどちらが成り立たないか。

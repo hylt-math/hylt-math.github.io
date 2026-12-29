@@ -1,9 +1,9 @@
 %==================================================
 % 圏論 第2巻　§3
 %==================================================
-\Needspace*{16\baselineskip}
+\bigskip\Needspace*{20\baselineskip}
 \section{アーベル圏}\label{C:sec3}
-\begin{goalbox}{この節の要点}
+\begin{goalbox}{この節のねらい}
 \begin{enumerate}[leftmargin=2em,before=\raggedright]
 \item 核、余核、完全列の議論に必要な性質は、圏の言葉だけで書ける。それを公理にしたものがアーベル圏である。射の足し算は、和と積が一致することから自動的に決まる。
 \item 層の圏がアーベル圏であることは、「完全な反射をもつ部分圏は、アーベル圏である」という一般論から出る。
@@ -12,36 +12,128 @@
 \end{goalbox}
 
 \subsection{足し算は圏から決まる}\label{C:ss:add}
-圏 $\cA$ が\textbf{零対象} $0$（始対象であり、終対象でもある対象）をもつとする。$0$ を通る射 $A\to0\to B$ を $0$ と書く。さらに、有限個の積と余積があるとする。このとき、成分が $1$ と $0$ である自然な射
+\begin{exbox}{小さい例：足し算を、図式で書く}
+線形写像 $f,g:A\to B$ の和 $f+g$ は、「$x$ を 2 か所に送ってから、足す」写像である。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+A\arrow[r,"{(f,g)}"]\arrow[rr,bend right=26,"f+g"'] & B\oplus B\arrow[r,"\nabla"] & B
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2.6em]
+x\arrow[r,mapsto] & (fx,gx)\arrow[r,mapsto] & fx+gx
+\end{tikzcd}
+\end{zus}
+左の射 $(f,g)$ は、$B\oplus B$ が積であることから、右の射 $\nabla$（それぞれの $B$ で恒等射）は、$B\oplus B$ が余積であることから決まる。つまり、積と余積が一致していれば、足し算は図式だけで書ける。
+\end{exbox}
+圏 $\cA$ が\emph{零対象} $0$（始対象であり、終対象でもある対象）をもつとする。$0$ を通る射 $A\to0\to B$ を $0$ と書く。さらに、有限個の積と余積があるとする。このとき、成分が $1$ と $0$ である自然な射
 \begin{equation}\label{C:eq:bip}
 r:A\sqcup B\to A\times B,\qquad\pr_1r\,i_1=1,\quad\pr_2r\,i_2=1,\quad\pr_1r\,i_2=0,\quad\pr_2r\,i_1=0
 \end{equation}
-がある。これがいつも同型であるとき、両者を同一視して $A\oplus B$ と書き、\textbf{双積}という。$B\oplus B$ への射は 2 つの射の組 $(f,g)$、$B\oplus B$ からの射は組 $[u,v]$ である。
+がある。
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=1.4em]
+A\arrow[dr,"i_1"]\arrow[rrr,bend left=22,"1"] & & & A\\ & A\sqcup B\arrow[r,uniq,"\eu r"] & A\times B\arrow[ur,"\pr_1"]\arrow[dr,"\pr_2"'] & \\ B\arrow[ur,"i_2"']\arrow[rrr,bend right=22,"1"'] & & & B
+\end{tikzcd}\qquad\quad
+\begin{minipage}{5.4cm}\small 左から右へ、同じ番号どうしは $1$、違う番号どうし（$A\to B$、$B\to A$）は $0$ になる射\end{minipage}
+\end{zus}
+これがいつも同型であるとき、両者を同一視して $A\oplus B$ と書き、\emph{双積}という。$B\oplus B$ への射は 2~つの射の組 $(f,g)$、$B\oplus B$ からの射は組 $[u,v]$ である。
 
 \begin{prop}\label{C:prop:add}
 \tP\ $f,g:A\to B$ に対し、$f+g:=[1_B,1_B]\,(f,g)$ とおく。$\cA(A,B)$ は、これを和、$0$ を単位元とする可換モノイドで、合成は両側で和を保つ。
 \end{prop}
 \begin{proof}
-\eqref{C:eq:bip} の $r$ は $A$、$B$ について自然なので、射 $h\oplus h$ は、積の射とみても余積の射とみても同じである。$\nabla=[1,1]:B\oplus B\to B$ と書く。入れ替え $\tau$ について $\nabla\tau=\nabla$、$\tau(f,g)=(g,f)$ だから、$f+g=g+f$ である。$(f+g)+h$ も $f+(g+h)$ も、$[1,1,1]\,(f,g,h)$ に等しい。$(f,0)=i_1f$ と $\nabla i_1=1$ から $f+0=f$ である。$k:A'\to A$ について $(f+g)k=\nabla(fk,gk)=fk+gk$、$h:B\to B'$ について $h\nabla=[h,h]=\nabla(h\oplus h)$ なので、$h(f+g)=\nabla(hf,hg)=hf+hg$ である。
+$\nabla=[1,1]:B\oplus B\to B$ と書く。\eqref{C:eq:bip} の $r$ は $A$、$B$ について自然なので、射 $h\oplus h$ は、積の射とみても余積の射とみても同じである。
+
+\dan{可換律と、$0$ が単位元であること}入れ替え $\tau$ を使うと、左の図の上の道が $g+f$、下の道が $f+g$ になる。
+\begin{zus}
+\begin{zu}{$g+f=f+g$}
+\begin{tikzcd}[column sep=3em,row sep=1.6em]
+ & B\oplus B\arrow[dr,"\nabla"] & \\ A\arrow[ur,"{(g,f)}"]\arrow[dr,"{(f,g)}"'] & & B\\ & B\oplus B\arrow[ur,"\nabla"']\arrow[uu,"\tau"{description}] &
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$f+0=f$}
+\begin{tikzcd}[column sep=3em]
+A\arrow[r,"{(f,0)}"]\arrow[d,"f"'] & B\oplus B\arrow[d,"\nabla"]\\ B\arrow[ur,"i_1"{description}]\arrow[r,equal] & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\dan{結合律}$(f+g)+h$ も $f+(g+h)$ も、$A\xrightarrow{(f,g,h)}B\oplus B\oplus B\xrightarrow{[1,1,1]}B$ に等しい。
+
+\dan{合成}$k:A'\to A$ と $h:B\to B'$ をつなぐ。
+\begin{zus}
+\begin{zu}{$(f+g)k=fk+gk$}
+\begin{tikzcd}[column sep=2.8em]
+A'\arrow[d,"k"']\arrow[dr,"{(fk,gk)}"] & & \\ A\arrow[r,"{(f,g)}"'] & B\oplus B\arrow[r,"\nabla"'] & B
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$h(f+g)=hf+hg$}
+\begin{tikzcd}[column sep=2.8em]
+A\arrow[r,"{(f,g)}"]\arrow[dr,"{(hf,hg)}"'] & B\oplus B\arrow[r,"\nabla"]\arrow[d,"h\oplus h"] & B\arrow[d,"h"]\\ & B'\oplus B'\arrow[r,"\nabla"'] & B'
+\end{tikzcd}
+\end{zu}
+\end{zus}
+左は積の普遍性、右の四角は、どちらの道も $[h,h]$ になること（余積の普遍性）による。
 \end{proof}
-したがって、「射を足せる」ことは、付け加えた構造ではなく、圏の性質である。第1巻 問 3 では、圏同値が射の和も保つことを認めて使った。その理由も、これで分かる。
+したがって、「射を足せる」ことは、付け加えた構造ではなく、圏の性質である。第1巻~問~3 では、圏同値が射の和も保つことを認めて使った。その理由も、これで分かる。
 
 \begin{defn}\label{C:def:add}
-零対象と、有限個の積と余積をもち、\eqref{C:eq:bip} がいつも同型で、命題~\ref{C:prop:add} の可換モノイド $\cA(A,B)$ がすべて Abel 群であるような圏 $\cA$ を、\textbf{加法圏}という。加法圏の間の関手 $F$ が $F(f+g)=F(f)+F(g)$ をみたすとき、\textbf{加法的}であるという。
+零対象と、有限個の積と余積をもち、\eqref{C:eq:bip} がいつも同型で、命題~\ref{C:prop:add} の可換モノイド $\cA(A,B)$ がすべて Abel 群であるような圏 $\cA$ を、\emph{加法圏}という。加法圏の間の関手 $F$ が $F(f+g)=F(f)+F(g)$ をみたすとき、\emph{加法的}であるという。
 \end{defn}
-双積は、$\pr_ai_a=1$、$\pr_1i_2=0$、$\pr_2i_1=0$、$i_1\pr_1+i_2\pr_2=1$ という等式で特徴づけられる。実際、これらの等式があれば、$(f,g)\mapsto i_1f+i_2g$ が $h\mapsto(\pr_1h,\pr_2h)$ の逆になるので積であり、同じように余積でもある。よって、加法的な関手は双積を保つ。逆に、零対象と双積を保つ関手は、和の定義から、加法的である。とくに、加法圏の間の左随伴と右随伴は加法的である。左随伴は余積と始対象を、右随伴は積と終対象を保ち、どちらの場合も $0$ を $0$ に移すから、\eqref{C:eq:bip} の等式も保たれるからである。
+双積は、4~本の射と等式だけで特徴づけられる。
+\begin{zus}
+\begin{tikzcd}[column sep=4em]
+A\arrow[r,shift left=3.6pt,"i_1"] & A\oplus B\arrow[l,shift left=3.6pt,"\pr_1"]\arrow[r,shift left=3.6pt,"\pr_2"] & B\arrow[l,shift left=3.6pt,"i_2"]
+\end{tikzcd}\qquad\qquad
+$\pr_ai_a=1,\ \ \pr_1i_2=0,\ \ \pr_2i_1=0,\ \ i_1\pr_1+i_2\pr_2=1$
+\end{zus}
+実際、これらの等式があれば、$(f,g)\mapsto i_1f+i_2g$ が $h\mapsto(\pr_1h,\pr_2h)$ の逆になるので積であり、同じように余積でもある。よって、加法的な関手は双積を保つ。逆に、零対象と双積を保つ関手は、和の定義から、加法的である。とくに、加法圏の間の左随伴と右随伴は加法的である。左随伴は余積と始対象を、右随伴は積と終対象を保ち、どちらの場合も $0$ を $0$ に移すから、\eqref{C:eq:bip} の等式も保たれるからである。
 
 \subsection{アーベル圏}\label{C:ss:abel}
-加法圏の射 $f:A\to B$ について、$f$ と $0$ の等化子を\textbf{核} $\Ker f\to A$、余等化子を\textbf{余核} $B\to\Coker f$ という。これらがあるとき
+加法圏の射 $f:A\to B$ について、$f$ と $0$ の等化子を\emph{核} $\Ker f\to A$、余等化子を\emph{余核} $B\to\Coker f$ という。
+\begin{zus}
+\begin{zu}{核：$fu=0$ となる $u$ は、$\Ker f$ を通る}
+\begin{tikzcd}[column sep=2.8em]
+T\arrow[d,uniq,"\exists!"']\arrow[dr,"u"]\arrow[drr,bend left=20,"0"] & & \\ \Ker f\arrow[r,mono] & A\arrow[r,"f"'] & B
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{余核：$vf=0$ となる $v$ は、$\Coker f$ を通る}
+\begin{tikzcd}[column sep=2.8em]
+A\arrow[r,"f"]\arrow[drr,bend right=20,"0"'] & B\arrow[r,epi]\arrow[dr,"v"'] & \Coker f\arrow[d,uniq,"\exists!"]\\ & & T
+\end{tikzcd}
+\end{zu}
+\end{zus}
+これらがあるとき
 \[
 \im f:=\Ker(B\to\Coker f),\qquad\Coim f:=\Coker(\Ker f\to A)
 \]
-とおくと、$f$ は、$A\to\Coim f\to\im f\to B$ とただ 1 通りに分解する。
+とおくと、$f$ は、$A\to\Coim f\to\im f\to B$ とただ 1~通りに分解する。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em,row sep=2.2em]
+\Ker f\arrow[r,mono] & A\arrow[r,"f"]\arrow[d,epi] & B\arrow[r,epi] & \Coker f\\ & \Coim f\arrow[r,uniq,"\exists!"'] & \im f\arrow[u,mono] &
+\end{tikzcd}
+\end{zus}
+$\Coim f$ は「$A$ を、$f$ で消える分だけ割ったもの」、$\im f$ は「$B$ の中で、$f$ の値になる部分」である。加群では、この 2~つは同じもので、それが準同型定理である。
 
 \begin{defn}\label{C:def:ab}
-\textbf{アーベル圏}とは、加法圏 $\cA$ で、どの射も核と余核をもち、どの射 $f$ についても $\Coim f\to\im f$ が同型であるものである。
+\emph{アーベル圏}とは、加法圏 $\cA$ で、どの射も核と余核をもち、どの射 $f$ についても $\Coim f\to\im f$ が同型であるものである。
 \end{defn}
-条件は、矢印の向きを逆にしても変わらない。よって、$\cA$ がアーベル圏なら $\cA\op$ もアーベル圏で、証明した主張の双対も成り立つ。$\Mod R$ がアーベル圏であることは、準同型定理 $A/\Ker f\cong\im f$ にほかならない。小さい圏 $\cC$ とアーベル圏 $\cA$ について、関手圏 $\Fun\cC\cA$ も、核と余核が値ごとに計算できるので（第1巻 命題 4.6 の証明と同じ）、アーベル圏である。
+\begin{exbox}{小さい例：同じ射でも、圏が変わると、同型でなくなる}
+$2:\Z\to\Z$ を、Abel 群の圏 $\Ab$ と、捩れのない Abel 群の圏 $\ct{TF}$ で考える。$\ct{TF}$ には $\Z/2$ がないので、余核は $0$ になる。
+\begin{zus}
+\begin{zu}{$\Ab$ の中}
+\begin{tikzcd}[column sep=1.6em,row sep=2em]
+0\arrow[r] & \Z\arrow[r,"2"]\arrow[d,equal] & \Z\arrow[r,epi] & \Z/2\\ & \Coim=\Z\arrow[r,"\cong"'] & \im=2\Z\arrow[u,mono] &
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{$\ct{TF}$ の中}
+\begin{tikzcd}[column sep=1.6em,row sep=2em]
+0\arrow[r] & \Z\arrow[r,"2"]\arrow[d,equal] & \Z\arrow[r] & 0\\ & \Coim=\Z\arrow[r,"2"'] & \im=\Z\arrow[u,equal] &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\ct{TF}$ では、核も余核も $0$ なのに、$\Coim\to\im$ は $2$ 倍で、同型でない。$\ct{TF}$ はアーベル圏ではない。
+\end{exbox}
+条件は、矢印の向きを逆にしても変わらない。よって、$\cA$ がアーベル圏なら $\cA\op$ もアーベル圏で、証明した主張の双対も成り立つ。$\Mod R$ がアーベル圏であることは、準同型定理 $A/\Ker f\cong\im f$ にほかならない。小さい圏 $\cC$ とアーベル圏 $\cA$ について、関手圏 $\Fun\cC\cA$ も、核と余核が値ごとに計算できるので（第1巻~命題~4.6 の証明と同じ）、アーベル圏である。
 
 \begin{lem}\label{C:lem:ab}
 \tP\ アーベル圏で、次が成り立つ。
@@ -50,58 +142,166 @@ r:A\sqcup B\to A\times B,\qquad\pr_1r\,i_1=1,\quad\pr_2r\,i_2=1,\quad\pr_1r\,i_2
 
 (b) どの $f$ も、エピ射 $A\to\im f$ とモノ射 $\im f\to B$ の合成である。モノ射は自分の余核の核、エピ射は自分の核の余核である。
 
-(c) 有限な圏の形の極限と余極限がすべてある。
+(c) 有限な圏を添字とする極限と余極限がすべてある。
 
 (d) エピ射の引き戻しは、エピ射である。モノ射の押し出しは、モノ射である。
 \end{lem}
+\begin{zus}
+\begin{zu}{(b) エピ射とモノ射への分解}
+\begin{tikzcd}[column sep=2.4em]
+A\arrow[rr,"f"]\arrow[dr,epi] & & B\\ & \im f\arrow[ur,mono] &
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{(d) $p$ がエピ射なら、$p'$ もエピ射}
+\begin{tikzcd}[column sep=2.6em]
+P\arrow[r]\arrow[d,epi,"p'"']\arrow[dr,phantom,"\pb"{pos=0.08}] & B\arrow[d,epi,"p"]\\ C'\arrow[r,"c"'] & C
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{(d) $m$ がモノ射なら、$m'$ もモノ射}
+\begin{tikzcd}[column sep=2.6em]
+A\arrow[r]\arrow[d,mono,"m"']\arrow[dr,phantom,"\po"{pos=0.92}] & A'\arrow[d,mono,"m'"]\\ B\arrow[r] & Q
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \begin{proof}
-(a) $fu=fv\iff f(u-v)=0$ なので、前半は核の普遍性による。$\Ker f=0$、$\Coker f=0$ なら、$A=\Coim f\cong\im f=B$ である。(b) $A\to\Coim f$ は余核なのでエピ射、$\im f\to B$ は核なのでモノ射である。$f$ がモノ射なら $A=\Coim f\cong\im f$ である。(c) $f,g$ の等化子は $\Ker(f-g)$ なので、第1巻 定理 4.3 による。
+(a) $fu=fv\iff f(u-v)=0$ なので、前半は核の普遍性による。$\Ker f=0$、$\Coker f=0$ なら、$A=\Coim f\cong\im f=B$ である。(b) $A\to\Coim f$ は余核なのでエピ射、$\im f\to B$ は核なのでモノ射である。$f$ がモノ射なら $A=\Coim f\cong\im f$ である。(c) $f,g$ の等化子は $\Ker(f-g)$ なので、第1巻~定理~4.3 による。
 
-(d) $p:B\to C$ をエピ射、$c:C'\to C$ とし、引き戻しを $P=\Ker\bigl(\phi:=[p,-c]:B\oplus C'\to C\bigr)$、$p':P\to C'$ とする。$\phi i_1=p$ はエピ射だから、$\phi$ もエピ射で、(b) により $\phi$ は $P\to B\oplus C'$ の余核である。$u:C'\to D$ が $up'=0$ をみたすなら、$[0,u]:B\oplus C'\to D$ は $P$ の上で $0$ なので、$[0,u]=v\phi$ と書ける。$vp=v\phi i_1=0$ から $v=0$、よって $u=0$ である。後半は双対である。
+(d) $p:B\to C$ をエピ射、$c:C'\to C$ とし、引き戻しを $P$、$p':P\to C'$ とする。$P$ は「$p(b)=c(x)$ となる組 $(b,x)$」なので、$\phi:=[p,-c]:B\oplus C'\to C$ の核である。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+0\arrow[r] & P\arrow[r,mono]\arrow[dr,"p'"'] & B\oplus C'\arrow[r,epi,"\phi"]\arrow[d,"\pr_2"] & C\arrow[r]\arrow[ddl,uniq,bend left=24,"\eu v"] & 0\\ & & C'\arrow[d,"u"] & & \\[-0.4em] & & D & &
+\end{tikzcd}
+\end{zus}
+$\phi i_1=p$ はエピ射だから、$\phi$ もエピ射で、(b) により $\phi$ は $P\to B\oplus C'$ の余核である。$u:C'\to D$ が $up'=0$ をみたすとする。$u\pr_2=[0,u]:B\oplus C'\to D$ は $P$ の上で $0$ なので、$u\pr_2=v\phi$ と書ける。前に $i_1$ をつなぐと $vp=v\phi i_1=0$、$p$ はエピ射だから $v=0$、よって $u=0$ である。すなわち $\Coker p'=0$ で、$p'$ はエピ射である。後半は双対である。
 \end{proof}
-射の列 $A\xrightarrow fB\xrightarrow gC$ が $gf=0$ をみたし、$\im f\to\Ker g$ が同型であるとき、$B$ で\textbf{完全}であるという。加法的な関手 $F$ は、核を保つとき\textbf{左完全}、余核を保つとき\textbf{右完全}、両方を保つとき\textbf{完全}であるという。完全な関手は、像も、完全列も保つ。右随伴は左完全、左随伴は右完全である（第1巻 定理 5.6）。
+射の列 $A\xrightarrow fB\xrightarrow gC$ が $gf=0$ をみたし、$\im f\to\Ker g$ が同型であるとき、$B$ で\emph{完全}であるという。加法的な関手 $F$ は、核を保つとき\emph{左完全}、余核を保つとき\emph{右完全}、両方を保つとき\emph{完全}であるという。完全な関手は、像も、完全列も保つ。右随伴は左完全、左随伴は右完全である（第1巻~定理~5.6）。
+\begin{zus}
+\begin{zu}{左完全：左側が残る}
+\begin{tikzcd}[column sep=1.6em,row sep=1.2em]
+0\arrow[r] & A\arrow[r] & B\arrow[r] & C\arrow[r] & 0\\ 0\arrow[r] & FA\arrow[r] & FB\arrow[r] & FC &
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{右完全：右側が残る}
+\begin{tikzcd}[column sep=1.6em,row sep=1.2em]
+0\arrow[r] & A\arrow[r] & B\arrow[r] & C\arrow[r] & 0\\ & FA\arrow[r] & FB\arrow[r] & FC\arrow[r] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 \begin{thm}\label{C:thm:lex}
 \tP\ $\cA$ をアーベル圏、$\cD\subset\cA$ を反射的部分圏とし、反射 $L:\cA\to\cD$ は（$\cA$ への関手とみて）左完全であるとする。このとき $\cD$ はアーベル圏で、$L$ は完全である。$\cD$ での核は $\cA$ での核であり、余核は、$\cA$ での余核に $L$ を施したものである。
 \end{thm}
+\begin{zus}
+\begin{tikzcd}[column sep=6em]
+\cA\arrow[r,bend left=16,"L"] & \cD\arrow[l,bend left=16,"\why{包含}"]\arrow[l,phantom,"\why{$\bot$}"]
+\end{tikzcd}\qquad\quad
+\begin{minipage}{8.4cm}\small 例：$\cA$ は前層の圏、$\cD$ は層の圏、$L$ は層化。$L$ はいつも右完全（左随伴）で、仮定は、左完全でもあることである。\end{minipage}
+\end{zus}
 \begin{proof}
-第1巻 定理 5.10 により、$\cD$ の対象の積や核を $\cA$ でとったものは $\cD$ に入り、$\cD$ での積や核になる。$\cA$ での余積や余核に $L$ を施したものが、$\cD$ での余積や余核である。$A,B\in\cD$ の双積は $\cA$ での積なので $\cD$ に入り、$\cD$ は充満部分圏だから、$\cD$ での双積でもある。よって $\cD$ は加法圏である。$L$ は、加法圏の間の左随伴なので加法的で、余核を余核に移す。$\cD$ での核は $\cA$ での核だから、仮定により、$L$ は核を核に移す。
+\komidashi{$\cD$ は加法圏}第1巻~定理~5.10 により、$\cD$ の対象の積や核を $\cA$ でとったものは $\cD$ に入り、$\cD$ での積や核になる。$\cA$ での余積や余核に $L$ を施したものが、$\cD$ での余積や余核である。$A,B\in\cD$ の双積は $\cA$ での積なので $\cD$ に入り、$\cD$ は充満部分圏だから、$\cD$ での双積でもある。よって $\cD$ は加法圏である。$L$ は、加法圏の間の左随伴なので加法的で、余核を余核に移す。$\cD$ での核は $\cA$ での核だから、仮定により、$L$ は核を核に移す。
 
-$f:A\to B$ を $\cD$ の射とする。$\cA$ での像を $I=\im_\cA f$、余核を $C$ とする。$\cA$ での完全列 $0\to I\to B\to C\to0$ と $0\to\Ker f\to A\to I\to0$ に $L$ を施す。$\cD$ の対象では $L$ は恒等関手（と同型）なので、$\cD$ で
-\[
-L(I)=\Ker(B\to L(C))=\im_\cD f,\qquad L(I)=\Coker_\cD(\Ker f\to A)=\Coim_\cD f
-\]
-となる。$\cD$ での $\Coim f\to\im f$ は、この同一視で $L(1_I)=1$ だから、同型である。
+\dan{$\Coim\cong\im$}$f:A\to B$ を $\cD$ の射とする。$\cA$ での像を $I=\im_\cA f$、余核を $C$ とし、$\cA$ での 2~つの短完全列に $L$ を施す。$\cD$ の対象では、$L$ は恒等関手（と同型）である。
+\begin{zus}
+\begin{zu}{$\cA$ の中：$\Ker f\to A\to I$ と $I\to B\to C$}
+\begin{tikzcd}[column sep=1.7em]
+\Ker f\arrow[r,mono] & A\arrow[r,epi] & I\arrow[r,mono] & B\arrow[r,epi] & C
+\end{tikzcd}
+\end{zu}\quad\zutoi{L}\quad
+\begin{zu}{$\cD$ の中：どちらも短完全列のまま}
+\begin{tikzcd}[column sep=1.7em]
+\Ker f\arrow[r,mono] & A\arrow[r,epi] & L(I)\arrow[r,mono] & B\arrow[r,epi] & L(C)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の図の左半分から $L(I)=\Coker_\cD(\Ker f\to A)=\Coim_\cD f$、右半分から $L(I)=\Ker(B\to L(C))=\im_\cD f$ となる。$\cD$ での $\Coim f\to\im f$ は、この同一視で $L(1_I)=1$ だから、同型である。
 \end{proof}
 
 \begin{cor}\label{C:cor:sh}
 \tP\ 位相空間 $X$ の上の Abel 群の層の圏 $\Sh(X)$、体 $\kk$ の上のベクトル空間の層の圏は、アーベル圏である。
 \end{cor}
 \begin{proof}
-$\PSh(X)=\Fun{\Op(X)\op}\Ab$ はアーベル圏で、層化は有限極限を保つ（第1巻 定理 7.1(c)）。ベクトル空間の層でも、同じ証明が使える。
+$\PSh(X)=\Fun{\Op(X)\op}\Ab$ はアーベル圏で、層化は有限極限を保つ（第1巻~定理~7.1(c)）。ベクトル空間の層でも、同じ証明が使える。
 \end{proof}
 余核だけに層化が要るという、基礎3 以来の非対称は、定理~\ref{C:thm:lex} の「余核に $L$ を施す」の部分である。その理由は、包含が右随伴であることだった。
 
 \begin{ex}\label{C:ex:nonab}
-(1) Noether 環 $R$ の上の有限生成加群の圏は、アーベル圏である。複素多様体の上の連接層の圏もアーベル圏である（岡の連接定理による\tC）。非可換な射影空間の「連接層の圏」$\ct{qgr}A$（非可換幾何4 §2）は、有限生成な次数つき加群の圏を、捩れ加群の部分圏で割ったもので、これもアーベル圏である\tC。
+(1) Noether 環 $R$ の上の有限生成加群の圏は、アーベル圏である。複素多様体の上の連接層の圏もアーベル圏である（岡の連接定理による\tC）。非可換な射影空間の「連接層の圏」$\ct{qgr}A$（非可換幾何4~§2）は、有限生成な次数つき加群の圏を、捩れ加群の部分圏で割ったもので、これもアーベル圏である\tC。
 
-(2) 捩れのない Abel 群の圏 $\ct{TF}$ は加法圏で、どの射も核と余核をもつが、アーベル圏ではない。$2:\Z\to\Z$ は、$\ct{TF}$ では、核も余核も $0$ だが（$\Ab$ での余核 $\Z/2$ の反射は $0$）、同型ではない。
+(2) 捩れのない Abel 群の圏 $\ct{TF}$ は加法圏で、どの射も核と余核をもつが、上の「小さい例」で見たように、アーベル圏ではない（$\Ab$ での余核 $\Z/2$ の反射は $0$ である）。
 
-(3) コンパクト Hausdorff 空間 $X$ の上のベクトル束の圏 $\Bun(X)$ は加法圏だが、階数が一定でない射には、核も余核もないことがある。$X=[-1,1]$ の自明な直線束を $E$ とし、$h(x)=\max(x,0)$ 倍の射 $h:E\to E$ を考える。核 $k:K\to E$ があるとする。$\max(-x,0)$ 倍の射 $u\ne0$ は $hu=0$ をみたすので $k$ を通り、$K\ne0$ である。一方、$hk=0$ だから、$x>0$ では $k=0$ である。$x>0$ の部分だけで $0$ でない射 $w:E\to K$ をとると、$kw=0$、$w\ne0$ となって、$k$ がモノ射であることに反する。よって $h$ には核がなく、双対束をとれば、余核もないことが分かる。また、$x$ 倍の射 $E\to E$ は、層の圏では、点 $x=0$ に台をもつ $0$ でない余核をもつが、束の圏では、モノ射かつエピ射だが同型でない。ベクトル束を扱うとき、層の圏や加群の圏へ移るのは、このためである。
+(3) コンパクト Hausdorff 空間 $X$ の上のベクトル束の圏 $\Bun(X)$ は加法圏だが、階数が一定でない射には、核も余核もないことがある。$X=[-1,1]$ の自明な直線束を $E$ とし、$h(x)=\max(x,0)$ 倍の射 $h:E\to E$ を考える。
+\begin{zus}
+\begin{tikzpicture}[gph,scale=0.9]
+\draw[->] (-1.7,0)--(1.8,0) node[right]{$x$};
+\draw[very thick,blue!60!black] (-1.4,0)--(0,0)--(1.2,1.2);\node[blue!60!black,right] at (1.2,1.1){$h$};
+\draw[very thick,red!70!black,densely dashed] (-1.2,1.2)--(0,0)--(1.4,0);\node[red!70!black,left] at (-1.2,1.1){$u$};
+\end{tikzpicture}\qquad\qquad
+\begin{tikzcd}[column sep=2.8em]
+E\arrow[d,uniq,"\exists!"']\arrow[dr,"u"]\arrow[drr,bend left=20,"0"] & & \\ K\arrow[r,"k"'] & E\arrow[r,"h"'] & E
+\end{tikzcd}
+\end{zus}
+核 $k:K\to E$ があるとする。$u(x)=\max(-x,0)$ 倍の射は、$u\ne0$ で $hu=0$ をみたすので $k$ を通り、$K\ne0$ である。一方、$hk=0$ だから、$x>0$ では $k=0$ である。$x>0$ の部分だけで $0$ でない射 $w:E\to K$ をとると、$kw=0$、$w\ne0$ となって、$k$ がモノ射であることに反する。よって $h$ には核がなく、双対束をとれば、余核もないことが分かる。また、$x$ 倍の射 $E\to E$ は、層の圏では、点 $x=0$ に台をもつ $0$ でない余核をもつが、束の圏では、モノ射かつエピ射だが同型でない。ベクトル束を扱うとき、層の圏や加群の圏へ移るのは、このためである。
 
 (4) フィルターつきのベクトル空間 $V=\bigcup_pF^pV$ と、フィルターを保つ線形写像の圏では、同じ空間のフィルターだけを変えた恒等写像が、核も余核も $0$ だが同型ではない。
 \end{ex}
 
 \subsection{元の代わりに、細分つきの元}\label{C:ss:elem}
-加群の図式の補題は、元を追いかけて示す。アーベル圏の対象には元がないが、射 $x:T\to B$ を「$T$ の上の $B$ の元」とみることはできる（第1巻 系 3.2 の見方）。層の全射では、切断は、開被覆を細分すれば持ち上がった。アーベル圏では、エピ射 $p:T'\to T$ が、被覆の細分の役割をする。
+加群の図式の補題は、元を追いかけて示す。アーベル圏の対象には元がないが、射 $x:T\to B$ を「$T$ の上の $B$ の元」とみることはできる（第1巻~系~3.2 の見方）。層の全射では、切断は、開被覆を細分すれば持ち上がった。アーベル圏では、エピ射 $p:T'\to T$ が、被覆の細分の役割をする。
+\begin{zus}
+\begin{zu}{加群}
+\begin{tikzcd}[column sep=2.6em]
+y\arrow[r,mapsto,"f"] & x
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{層：$U$ を $\{U_a\}$ に細分する}
+\begin{tikzcd}[column sep=2.4em]
+\coprod_aU_a\arrow[r,some,two heads]\arrow[d,some,"(s_a)"'] & U\arrow[d,"s"]\\ \sF\arrow[r,epi,"f"'] & \sG
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{アーベル圏：$T$ を $T'$ に細分する}
+\begin{tikzcd}[column sep=2.6em]
+T'\arrow[r,some,two heads,"p"]\arrow[d,some,"y"'] & T\arrow[d,"x"]\\ A\arrow[r,epi,"f"'] & B
+\end{tikzcd}
+\end{zu}
+\end{zus}
 
 \begin{lem}\label{C:lem:elem}
 \tP\ アーベル圏の射 $A\xrightarrow fB\xrightarrow gC$ が $gf=0$ をみたすとする。これが $B$ で完全であるための必要十分条件は、$gx=0$ となるどの $x:T\to B$ にも、エピ射 $p:T'\to T$ と $y:T'\to A$ で、$fy=xp$ となるものがあることである。とくに、$f$ がエピ射であることは、どの $x:T\to B$ にも、エピ射 $p$ と $y$ で $fy=xp$ となるものがあることと同値である。
 \end{lem}
 \begin{proof}
-完全なら、$x$ は $\Ker g=\im f$ を通る。エピ射 $A\to\im f$ を $T\to\im f$ で引き戻せば、補題~\ref{C:lem:ab}(d) により、求める $p,y$ が得られる。逆に、$x$ を $k:\Ker g\to B$ とし、$fy=kp$ とする。$c:B\to\Coker f$ について $ckp=cfy=0$、$p$ はエピ射なので $ck=0$、よって $k$ は $\im f$ を通る。$gf=0$ から $\im f$ は $\Ker g$ に含まれるので、$\im f=\Ker g$ である。後半は $C=0$ とすればよい。
+\komidashi{完全なら、持ち上がる}$gx=0$ なので、$x$ は $\Ker g=\im f$ を通る。エピ射 $A\to\im f$ を引き戻す。
+\begin{zus}
+\begin{zu}{完全 $\Rightarrow$ 持ち上がる}
+\begin{tikzcd}[column sep=2.8em]
+T'\arrow[r,epi,"p"]\arrow[d,"y"']\arrow[dr,phantom,"\pb"{pos=0.08}] & T\arrow[d,uniq]\arrow[dr,"x"] & & \\ A\arrow[r,epi] & \im f\arrow[r,mono] & B\arrow[r,"g"'] & C
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{持ち上がる $\Rightarrow$ 完全}
+\begin{tikzcd}[column sep=2.8em]
+T'\arrow[r,epi,"p"]\arrow[d,"y"'] & \Ker g\arrow[d,mono,"k"]\arrow[dr,"ck=0"] & \\ A\arrow[r,"f"'] & B\arrow[r,epi,"c"'] & \Coker f
+\end{tikzcd}
+\end{zu}
+\end{zus}
+左の四角の $p$ は、補題~\ref{C:lem:ab}(d) によりエピ射で、これが求める $p,y$ である。
+
+\dan{持ち上がるなら、完全}$x$ を $k:\Ker g\to B$ とし、$fy=kp$ とする（右の図）。$c:B\to\Coker f$ について $ckp=cfy=0$、$p$ はエピ射なので $ck=0$、よって $k$ は $\im f$ を通る。$gf=0$ から $\im f$ は $\Ker g$ に含まれるので、$\im f=\Ker g$ である。最後の主張は、$C=0$ とすればよい。
 \end{proof}
-以後、$T$ を細分 $p:T'\to T$ で置き換えることを「\textbf{細分する}」といい、$xp$ も同じ文字 $x$ で書く。細分は有限回くり返してよく（エピ射の合成はエピ射）、細分した後で $x=0$ なら、もとから $x=0$ である。この約束のもとで、加群のときと同じ文章で証明が書ける。違いは、「持ち上げを選ぶ」たびに細分することと、射を作るときに、選び方によらないことから細分の前の射へ戻すことである。
+以後、$T$ を細分 $p:T'\to T$ で置き換えることを「\emph{細分する}」といい、$xp$ も同じ文字 $x$ で書く。細分は有限回くり返してよく（エピ射の合成はエピ射）、細分したあとで $x=0$ なら、もとから $x=0$ である。この約束のもとで、加群のときと同じ文章で証明が書ける。違いは、「持ち上げを選ぶ」たびに細分することと、射を作るときに、選び方によらないことから細分の前の射へ戻すことである。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\toprule
+加群で & アーベル圏で \\
+\midrule
+元 $x\in B$ をとる & 射 $x:T\to B$ をとる \\
+$f$ は全射なので、$f(y)=x$ となる $y$ を選ぶ & \emph{細分して}、$fy=x$ となる $y$ を選ぶ \\
+$g(x)=0$ だから、$x=f(y)$ と書ける & $gx=0$ だから、\emph{細分して} $x=fy$ と書ける \\
+$f$ は単射なので、$f(x)=0$ なら $x=0$ & 同じ（細分は要らない） \\
+\bottomrule
+\end{tabular}
+\end{table}
+証明に出てくる $x\mapsto y$ の図は、加群の圏の元を追う図だと思って読んでよい。
 
 \begin{thm}[蛇の補題]\label{C:thm:snake}
 \tP\ アーベル圏の可換図式
@@ -111,30 +311,131 @@ $\PSh(X)=\Fun{\Op(X)\op}\Ab$ はアーベル圏で、層化は有限極限を保
 0\arrow[r] & A'\arrow[r,"f'"'] & B'\arrow[r,"g'"'] & C' &
 \end{tikzcd}
 \end{equation}
-の 2 つの行が完全なら、自然な完全列
+の 2~つの行が完全なら、自然な完全列
 \[
 \Ker a\to\Ker b\to\Ker c\xrightarrow{\ \partial\ }\Coker a\to\Coker b\to\Coker c
 \]
 がある。$\partial$ は、「$x\in\Ker c$ を $g(y)=x$ と持ち上げ、$b(y)=f'(z)$ と書いて、$z$ の類をとる」写像である。
 \end{thm}
+\begin{zus}
+\begin{zu}{「蛇」：右上の $\Ker c$ から、左下の $\Coker a$ へ}
+\begin{tikzcd}[column sep=2.1em,row sep=1.9em]
+ & \Ker a\arrow[r]\arrow[d,mono] & \Ker b\arrow[r]\arrow[d,mono] & \Ker c\arrow[d,mono] &[1.6em]\\
+ & A\arrow[r,"f"]\arrow[d,"a"'{pos=0.25}] & B\arrow[r,"g"]\arrow[d,"b"'{pos=0.25},""{name=MID,pos=0.55,inner sep=0pt}] & C\arrow[r]\arrow[d,"c"'{pos=0.25}] & 0\\[0.8em]
+0\arrow[r] &[1.6em] A'\arrow[r,"f'"']\arrow[d,epi,"q"'] & B'\arrow[r,"g'"']\arrow[d,epi] & C'\arrow[d,epi] & \\
+ & \Coker a\arrow[r] & \Coker b\arrow[r] & \Coker c &
+\arrow[from=1-4,to=4-2,uniq,rounded corners=7pt,"\eu{\partial}"{above},to path={-- ([xshift=6.5ex]\tikztostart.east) \tikztonodes |- ([yshift=-0.2ex]MID.center) -| ([xshift=-3.6ex]\tikztotarget.west) -- (\tikztotarget)}]
+\end{tikzcd}
+\end{zu}\ 
+\begin{zu}{$\partial$ の道}
+\begin{tikzcd}[column sep=1.4em,row sep=1.9em]
+ & & x\arrow[d,mapsto]\\ & y\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"'] & x\arrow[d,mapsto,"c"]\\[0.8em] z\arrow[r,mapsto,"f'"']\arrow[d,mapsto,"q"'] & b(y)\arrow[r,mapsto,"g'"'] & 0\\ \partial(x) & &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\begin{exbox}{小さい例：$2$ 倍写像で、蛇をたどる}
+2~つの行を $\Z\xrightarrow2\Z\to\Z/2$、縦の射を、どれも $2$ 倍とする。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+0\arrow[r] & \Z\arrow[r,"2"]\arrow[d,"2"'] & \Z\arrow[r]\arrow[d,"2"] & \Z/2\arrow[r]\arrow[d,"2=0"] & 0\\ 0\arrow[r] & \Z\arrow[r,"2"'] & \Z\arrow[r] & \Z/2\arrow[r] & 0
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2em]
+ & y=1\arrow[r,mapsto]\arrow[d,mapsto] & x=1\\ z=1\arrow[r,mapsto] & 2 &
+\end{tikzcd}
+\end{zus}
+縦の核は左から $0,0,\Z/2$、余核はどれも $\Z/2$ である。$x=1$ から始めると、$y=1$、$b(y)=2$、$z=1$ なので、$\partial(1)=1$ となる。完全列は、次のようになる。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+0\arrow[r] & 0\arrow[r] & \Z/2\arrow[r,"\partial","\cong"'] & \Z/2\arrow[r,"0"] & \Z/2\arrow[r,"\cong"] & \Z/2
+\end{tikzcd}
+\end{zus}
+\end{exbox}
 \begin{proof}
-$q:A'\to\Coker a$ とする。
+\Step{1}{$\partial$ の値を決める}$q:A'\to\Coker a$ を商の射とする。$x:T\to\Ker c$ をとる。細分して $gy=x$ となる $y:T\to B$ をとる。$g'by=cgy=0$ だから、$by=f'z$ となる $z:T\to A'$ が（$f'$ はモノ射なので）ただ 1~つある。$qz$ が $y$ の選び方によらないことを見る。別の $y_1,z_1$ をとると（共通の細分の上で考える。2~つのエピ射の引き戻しをとればよい）、差 $y-y_1$ は $g$ で消えるので、細分して $y-y_1=fw$ と書ける。
+\begin{zus}
+\begin{zu}{選んだもの}
+\begin{tikzcd}[column sep=2.2em]
+ & y\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"] & x\arrow[d,mapsto,"c"]\\ z\arrow[r,mapsto,"f'"'] & by\arrow[r,mapsto,"g'"'] & 0
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{2~通りの選び方の差}
+\begin{tikzcd}[column sep=2.2em]
+w\arrow[r,mapsto,"f"]\arrow[d,mapsto,"a"'] & y-y_1\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"] & 0\\ aw=z-z_1\arrow[r,mapsto,"f'"'] & b(y-y_1) &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+右の図で、$f'(z-z_1)=b(y-y_1)=bfw=f'aw$、$f'$ はモノ射なので $z-z_1=aw$、よって $qz=qz_1$ である。
 
-\textbf{$\partial$ を作る。}$x:T\to\Ker c$ をとる。細分して $gy=x$ となる $y:T\to B$ をとる。$g'by=cgy=0$ だから、$by=f'z$ となる $z:T\to A'$ が（$f'$ はモノ射なので）ただ 1 つある。別の $y_1,z_1$ をとると（共通の細分の上で考える。2 つのエピ射の引き戻しをとればよい）、$g(y-y_1)=0$ なので、細分して $y-y_1=fw$ と書け、$f'(z-z_1)=bfw=f'aw$、よって $z-z_1=aw$、$qz=qz_1$ である。$T=\Ker c$、$x=1$ とし、細分を $p:T'\to\Ker c$、$y,z$ をその上の射とする。$n:N\to T'$ を $p$ の核とすると、$yn$ と $0$ は、どちらも $xpn=0$ の持ち上げだから、いま示したことにより、$qzn=0$ である。$p$ は $n$ の余核なので、$\partial p=qz$ となる $\partial:\Ker c\to\Coker a$ がただ 1 つある。一般の $x$ についても、$\partial x=qz$ である（引き戻しで、$x$ の持ち上げの 1 つが $T'$ 上の $y$ から得られるから）。
+\Step{2}{$\partial$ を、細分の前の射にする}$T=\Ker c$、$x=1$ とし、細分を $p:T'\to\Ker c$、$y,z$ をその上の射とする。$n:N\to T'$ を $p$ の核とすると、$yn$ と $0$ は、どちらも $xpn=0$ の持ち上げだから、第 1~段により、$qzn=0$ である。$p$ は $n$ の余核なので、$\partial p=qz$ となる $\partial$ がただ 1~つある。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+N\arrow[r,mono,"n"]\arrow[dr,"0"'] & T'\arrow[r,epi,"p"]\arrow[d,"qz"] & \Ker c\arrow[dl,uniq,"\eu\partial"]\\ & \Coker a &
+\end{tikzcd}
+\end{zus}
+一般の $x$ についても、$\partial x=qz$ である（引き戻しで、$x$ の持ち上げの 1~つが $T'$ 上の $y$ から得られるから）。
 
-\textbf{$\Ker b$ で完全。}合成は $0$ である。$x:T\to\Ker b$、$gx=0$ なら、細分して $x=fw$、$f'aw=bfw=0$ から $aw=0$ で、$w:T\to\Ker a$ である。
+\Step{3}{$\Ker b$ と $\Ker c$ で完全}どちらも、合成が $0$ になることと、$0$ に行くものが左から来ることを示す。
+\begin{zus}
+\begin{zu}{$\Ker b$ で：$x\in\Ker b$、$gx=0$}
+\begin{tikzcd}[column sep=2em]
+w\arrow[r,mapsto,"f"]\arrow[d,mapsto,"a"'] & x\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"] & 0\\ aw=0\arrow[r,mapsto,"f'"'] & 0 &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Ker c$ で：$x\in\Ker c$、$\partial x=0$}
+\begin{tikzcd}[column sep=2em]
+w\arrow[d,mapsto,"a"'] & y\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"] & x\\ z\arrow[r,mapsto,"f'"']\arrow[d,mapsto,"q"'] & by & \\ 0 & &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\Ker b$ では、合成は $0$ である。$x:T\to\Ker b$、$gx=0$ なら、細分して $x=fw$ と書ける。左の図のように $f'aw=bfw=0$ から $aw=0$ で、$w:T\to\Ker a$ である。
 
-\textbf{$\Ker c$ で完全。}$x:T\to\Ker b$ について、$gx$ の持ち上げとして $y=x$ をとれば、$z=0$ なので、$\partial gx=0$ である。$x:T\to\Ker c$、$\partial x=0$ とする。$y,z$ をとると、$qz=0$ なので、細分して $z=aw$ と書ける。$b(y-fw)=f'z-f'aw=0$ だから、$y-fw:T\to\Ker b$ で、$g(y-fw)=x$ である。
+$\Ker c$ では、まず $x:T\to\Ker b$ について、$gx$ の持ち上げとして $y=x$ をとれば、$z=0$ なので、$\partial gx=0$ である。次に、$x:T\to\Ker c$、$\partial x=0$ とする（右の図）。$qz=0$ なので、細分して $z=aw$ と書ける。$y$ を $y-fw$ に取り替えると、$b(y-fw)=f'z-f'aw=0$ だから、$y-fw:T\to\Ker b$ で、$g(y-fw)=x$ である。
 
-\textbf{$\Coker a$ で完全。}$f'z=by$ は $\Coker b$ で $0$ である。$x:T\to\Coker a$ が $\Coker b$ で $0$ になるとする。細分して $x=qz$、さらに細分して $f'z=by$ と書ける。$cgy=g'f'z=0$ だから、$gy:T\to\Ker c$ で、$\partial(gy)=x$ である。
+\Step{4}{$\Coker a$ と $\Coker b$ で完全}下の段では、余核の元を $A'$、$B'$ の元で代表させる。
+\begin{zus}
+\begin{zu}{$\Coker a$ で：$x=qz$ が $\Coker b$ で $0$}
+\begin{tikzcd}[column sep=2em]
+ & y\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"] & gy\arrow[d,mapsto,"c"]\\ z\arrow[r,mapsto,"f'"']\arrow[d,mapsto,"q"'] & f'z=by\arrow[r,mapsto,"g'"']\arrow[d,mapsto] & 0\\ x\arrow[r,mapsto] & 0 &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Coker b$ で：$x$ が $\Coker c$ で $0$}
+\begin{tikzcd}[column sep=2em]
+ & y\arrow[r,mapsto,"g"] & t\arrow[d,mapsto,"c"]\\ z\arrow[r,mapsto,"f'"'] & y'-by & ct=g'y'\arrow[d,mapsto]\\ & & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\Coker a$ では、$f'z=by$ は $\Coker b$ で $0$ だから、合成は $0$ である。$x:T\to\Coker a$ が $\Coker b$ で $0$ になるとする。細分して $x=qz$、さらに細分して $f'z=by$ と書ける（左の図）。$cgy=g'f'z=0$ だから、$gy:T\to\Ker c$ で、$\partial(gy)=x$ である。
 
-\textbf{$\Coker b$ で完全。}合成は $0$ である。$x:T\to\Coker b$ が $\Coker c$ で $0$ になるとする。細分して $x$ を $y':T\to B'$ で代表させると、さらに細分して、$g'y'=ct$、$t=gy$ と書ける。$g'(y'-by)=0$ だから $y'-by=f'z$ で、$x$ は $qz$ の像である。
+$\Coker b$ では、合成は $0$ である。$x:T\to\Coker b$ が $\Coker c$ で $0$ になるとする。細分して $x$ を $y':T\to B'$ で代表させると、さらに細分して、$g'y'=ct$、$t=gy$ と書ける（右の図）。$g'(y'-by)=0$ だから $y'-by=f'z$ で、$x$ は $qz$ の像である。
 
 自然性は、図式の射があるとき、$y,z$ をそのまま移せばよいことから分かる。
 \end{proof}
 
 \subsection{複体と長完全列}\label{C:ss:cpx}
-アーベル圏 $\cA$ の\textbf{複体} $X\bu$ とは、射の列 $\cdots\to X^n\xrightarrow{d^n}X^{n+1}\to\cdots$（$n\in\Z$）で $d^{n+1}d^n=0$ をみたすものである。$\varphi^{n+1}d=d\varphi^n$ をみたす $(\varphi^n)$ を射とする圏を $\Ch(\cA)$ と書く。核も余核も次数ごとにとれるので、$\Ch(\cA)$ はアーベル圏である。$H^n(X):=\Ker d^n/\im d^{n-1}$（$\im d^{n-1}\to\Ker d^n$ の余核）を、$n$ 次の\textbf{コホモロジー}という。$H^n:\Ch(\cA)\to\cA$ は加法的な関手である。$\cA=\Sh(X)$ のとき、これは基礎3 §7 のコホモロジー層 $\cHo^n$ である。
+アーベル圏 $\cA$ の\emph{複体} $X\bu$ とは、射の列 $\cdots\to X^n\xrightarrow{d^n}X^{n+1}\to\cdots$（$n\in\Z$）で $d^{n+1}d^n=0$ をみたすものである。$\varphi^{n+1}d=d\varphi^n$ をみたす $(\varphi^n)$ を射とする圏を $\Ch(\cA)$ と書く。
+\begin{zus}
+\begin{zu}{複体の射}
+\begin{tikzcd}[column sep=2.2em]
+\cdots\arrow[r] & X^{n-1}\arrow[r,"d"]\arrow[d,"\varphi^{n-1}"] & X^n\arrow[r,"d"]\arrow[d,"\varphi^n"] & X^{n+1}\arrow[r]\arrow[d,"\varphi^{n+1}"] & \cdots\\ \cdots\arrow[r] & Y^{n-1}\arrow[r,"d"'] & Y^n\arrow[r,"d"'] & Y^{n+1}\arrow[r] & \cdots
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$H^n=\Ker d^n/\im d^{n-1}$}
+\begin{tikzpicture}[gph]
+\draw (0,0) ellipse (1.75 and 1.05);\draw (0,-0.16) ellipse (1.35 and 0.74);\draw[fill=gray!25] (0,-0.36) ellipse (0.85 and 0.33);
+\node at (0,-0.36){\scriptsize$\im d^{n-1}$};\node at (0,0.2){\scriptsize$\Ker d^n$};\node at (0,0.79){\scriptsize$X^n$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+核も余核も次数ごとにとれるので、$\Ch(\cA)$ はアーベル圏である。$H^n(X):=\Ker d^n/\im d^{n-1}$（$\im d^{n-1}\to\Ker d^n$ の余核）を、$n$ 次の\emph{コホモロジー}という。$H^n:\Ch(\cA)\to\cA$ は加法的な関手である。$\cA=\Sh(X)$ のとき、これは基礎3~§7 のコホモロジー層 $\cHo^n$ である。
+\begin{zus}
+\begin{zu}{小さい例：$X^0=X^1=\Z$、$d^0=2$（ほかは $0$）}
+\begin{tikzcd}[column sep=2.4em]
+0\arrow[r] & \Z\arrow[r,"2"] & \Z\arrow[r] & 0
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{minipage}[t]{8cm}\small\raggedright $H^0=\Ker(2)=0$、$H^1=\Z/2\Z$。複体は、$2$ 倍という射の核と余核を、1~つのものとして持ち運んでいる。\end{minipage}
+\end{zus}
 
 \begin{cor}[長完全列]\label{C:cor:les}
 \tP\ 複体の短完全列 $0\to X\xrightarrow{\varphi}Y\xrightarrow{\psi}Z\to0$ から、自然な長完全列
@@ -143,15 +444,34 @@ $q:A'\to\Coker a$ とする。
 \]
 ができる。$\partial$ は、$\psi(y)=z$、$\varphi(x)=dy$ のとき、$[z]\mapsto[x]$ である。
 \end{cor}
+\begin{zus}
+\begin{zu}{$\partial$ の道：$z$ を持ち上げて、$d$ を施し、$X$ に戻す}
+\begin{tikzcd}[column sep=2.6em]
+X^n\arrow[r,"\varphi"]\arrow[d,"d"'] & Y^n\arrow[r,"\psi"]\arrow[d,"d"] & Z^n\arrow[d,"d"]\\ X^{n+1}\arrow[r,"\varphi"'] & Y^{n+1}\arrow[r,"\psi"'] & Z^{n+1}
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2.6em]
+ & y\arrow[r,mapsto]\arrow[d,mapsto] & z\arrow[d,mapsto]\\ x\arrow[r,mapsto] & dy\arrow[r,mapsto] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \begin{proof}
-蛇の補題を、縦の射を $d^n:X^n\to X^{n+1}$ などとして使う。左端の $\Ker$ の間の射は $\varphi$ がモノ射なのでモノ射、右端の $\Coker$ の間の射は $\psi$ がエピ射なのでエピ射だから、$\Coker d_X^{n}\to\Coker d_Y^{n}\to\Coker d_Z^{n}\to0$ と $0\to\Ker d_X^n\to\Ker d_Y^n\to\Ker d_Z^n$ は完全である。$d^n$ から決まる射 $\Coker d^{n-1}\to\Ker d^{n+1}$ を縦の射として、もう 1 度蛇の補題を使う。この縦の射の核は $H^n$、余核は $H^{n+1}$ である。
+蛇の補題を 2 回使う。1 回目は、縦の射を $d^n:X^n\to X^{n+1}$ などとする。左端の $\Ker$ の間の射は $\varphi$ がモノ射なのでモノ射、右端の $\Coker$ の間の射は $\psi$ がエピ射なのでエピ射だから、次の図のまん中の 2~つの行は、（$n$ をずらして使うと）完全である。2 回目は、$d^n$ から決まる縦の射 $\Coker d^{n-1}\to\Ker d^{n+1}$ について使う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=1.7em]
+ & H^n(X)\arrow[r]\arrow[d,mono] & H^n(Y)\arrow[r]\arrow[d,mono] & H^n(Z)\arrow[d,mono] & \\
+ & \Coker d_X^{n-1}\arrow[r]\arrow[d,"d^n"'] & \Coker d_Y^{n-1}\arrow[r]\arrow[d,"d^n"] & \Coker d_Z^{n-1}\arrow[r]\arrow[d,"d^n"] & 0\\
+0\arrow[r] & \Ker d_X^{n+1}\arrow[r]\arrow[d,epi] & \Ker d_Y^{n+1}\arrow[r]\arrow[d,epi] & \Ker d_Z^{n+1}\arrow[d,epi] & \\
+ & H^{n+1}(X)\arrow[r] & H^{n+1}(Y)\arrow[r] & H^{n+1}(Z) &
+\end{tikzcd}
+\end{zus}
+縦の射の核は $\Ker d^n/\im d^{n-1}=H^n$、余核は $\Ker d^{n+1}/\im d^n=H^{n+1}$ である。よって、蛇の補題の 6 項の完全列が、$H^n$ の行と $H^{n+1}$ の行をつなぐ。
 \end{proof}
 
 \begin{rem}[加群の圏への埋め込み]\label{C:rem:fm}
 小さいアーベル圏は、ある環 $R$ の上の加群の圏 $\Mod R$ に、充満忠実で完全な関手によって埋め込める（Freyd--Mitchell の定理\tC）。したがって、有限個の対象からなる図式についての主張は、加群の圏で元を追って示しても正しい。この定理の証明には、この節の結果よりも多くの準備が要る。ここで使った「細分つきの元」は、それに頼らず、しかも層の切断の扱いと同じ形をしている。
 \end{rem}
 
-無限の操作も使うときは、次の条件を加える。アーベル圏 $\cA$ が、余完備で、フィルター余極限が完全で、生成集合（第1巻 問 18(b)）をもつとき、\textbf{Grothendieck 圏}という。$\Mod R$ と $\Sh(X)$ は、その例である（$\Sh(X)$ のフィルター余極限が完全なことは、茎で見れば $\Ab$ の場合（第1巻 系 4.13）に帰着する）。Grothendieck 圏では、どの対象も入射的対象へのモノ射をもつ\tC（Grothendieck）。$\Mod R$ と $\Sh(X)$ については、第1巻 命題 7.8 と問 19 で証明したので、この巻で使うのはその場合だけである。
+無限の操作も使うときは、次の条件を加える。アーベル圏 $\cA$ が、余完備で、フィルター余極限が完全で、生成集合（第1巻~問~18(b)）をもつとき、\emph{Grothendieck 圏}という。$\Mod R$ と $\Sh(X)$ は、その例である（$\Sh(X)$ のフィルター余極限が完全なことは、茎で見れば $\Ab$ の場合（第1巻~系~4.13）に帰着する）。Grothendieck 圏では、どの対象も入射的対象へのモノ射をもつ\tC（Grothendieck）。$\Mod R$ と $\Sh(X)$ については、第1巻~命題~7.8 と問~19 で証明したので、この巻で使うのはその場合だけである。
 
 \begin{keybox}{§3 の要点}
 \begin{itemize}[leftmargin=1.4em]
@@ -160,6 +480,23 @@ $q:A'\to\Coker a$ とする。
 \item 左完全な反射をもつ部分圏はアーベル圏。余核には反射を施す。$\Sh(X)$ がその例。
 \item 完全 $\iff$ $gx=0$ なら、細分して $x=fy$ と書ける。
 \end{itemize}
+\begin{zus}
+\begin{zu}{射の分解}
+\begin{tikzcd}[column sep=2em]
+A\arrow[rr,"f"]\arrow[d,epi] & & B\\ \Coim f\arrow[rr,"\cong"'] & & \im f\arrow[u,mono]
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{細分つきの元}
+\begin{tikzcd}[column sep=2em]
+T'\arrow[r,some,two heads,"p"]\arrow[d,some,"y"'] & T\arrow[d,"x"]\arrow[dr,"0"] & \\ A\arrow[r,"f"'] & B\arrow[r,"g"'] & C
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\partial(x)=[z]$}
+\begin{tikzcd}[column sep=2em]
+ & y\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"] & x\\ z\arrow[r,mapsto,"f'"'] & by &
+\end{tikzcd}
+\end{zu}
+\end{zus}
 \end{keybox}
 
 \subsection*{§\ref*{C:sec3} の問題}
@@ -167,7 +504,7 @@ $q:A'\to\Coker a$ とする。
 次の圏は、アーベル圏か。そうでなければ、どの条件が成り立たないか。(a) 有限 Abel 群の圏。(b) 自由 Abel 群の圏（$\Ab$ の充満部分圏）。(c) $\CP^1$ の上の正則ベクトル束の圏。$\cO(-1)\to\cO$、$s\mapsto z_0s$ の核と余核を考えよ。(d) 位相 Abel 群と連続な準同型の圏。(e) $\kk[x]$ 加群で、各元が $x$ のある冪で消えるものの圏。
 \end{probl}
 \begin{probl}{★標準}{C_five}
-(a) アーベル圏の可換図式で、2 つの行 $A_1\to A_2\to A_3\to A_4\to A_5$、$B_1\to B_2\to B_3\to B_4\to B_5$ が完全で、縦の射 $h_1,h_2,h_4,h_5$ が同型なら、$h_3$ も同型である（五項補題）ことを、細分つきの元で示せ。(b) 短完全列 $0\to A\to B\to C\to0$ と射 $u:C'\to C$ について、$B'=B\times_CC'$ とすると、$0\to A\to B'\to C'\to0$ が完全であることを示せ。(c) $0\to A\to B\xrightarrow gC\to0$ について、$gs=1$ となる $s:C\to B$ があることと、$B\cong A\oplus C$（$A$ からの射と $C$ への射と両立する同型）であることは同値であることを示せ。
+(a) アーベル圏の可換図式で、2~つの行 $A_1\to A_2\to A_3\to A_4\to A_5$、$B_1\to B_2\to B_3\to B_4\to B_5$ が完全で、縦の射 $h_1,h_2,h_4,h_5$ が同型なら、$h_3$ も同型である（五項補題）ことを、細分つきの元で示せ。(b) 短完全列 $0\to A\to B\to C\to0$ と射 $u:C'\to C$ について、$B'=B\times_CC'$ とすると、$0\to A\to B'\to C'\to0$ が完全であることを示せ。(c) $0\to A\to B\xrightarrow gC\to0$ について、$gs=1$ となる $s:C\to B$ があることと、$B\cong A\oplus C$（$A$ からの射と $C$ への射と両立する同型）であることは同値であることを示せ。
 \end{probl}
 \begin{probl}{標準}{C_quot}
 (a) $\Q$ ベクトル空間の圏を、$\Ab$ の充満部分圏とみる。これが反射的で、反射は完全であることを示し、定理~\ref{C:thm:lex} を確かめよ。$\Ab$ の射 $f$ で、反射すると同型になるものを、核と余核の言葉で特徴づけよ。(b) $\ct{TF}\subset\Ab$ の反射 $A\mapsto A/A_{\mathrm{tors}}$ は、どこで左完全でないか。定理~\ref{C:thm:lex} の証明は、$2:\Z\to\Z$ のどこで崩れるか。(c) 空間 $X$ の閉集合 $Z$ に台をもつ層の圏 $\{\sF\in\Sh(X):\sF|_{X\setminus Z}=0\}$ はアーベル圏で、$\Sh(Z)$ と圏同値であることを示せ。
