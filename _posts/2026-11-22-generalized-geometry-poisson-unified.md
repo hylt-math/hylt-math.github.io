@@ -8,15 +8,15 @@ series_label: "統合論文"
 status: partial
 tags: [一般化複素幾何, 正則Poisson構造, Riemann-Roch, Serre消滅, Kodaira埋め込み, 統合論文]
 abstract: "Part I–V の結果を、Part ごとの並びではなく主題別（Serre 型消滅と双対性、Euler 標数、対数シンプレクティック曲面、トーリックと局所項、一般次元の簡約定理、正則型との比較、Kodaira 型、Riemann–Roch 型公式と指数予想）に書き直した1本の論文。重複を整理し、番号を通し番号にし、状態表と記号表を1つにまとめた。査読を受けていない。"
-pdf: /assets/pdf/generalized-geometry-poisson-unified-v1-6-ja.pdf
-pdf_version: "v1.6"
-updated: 2026-12-27
+pdf: /assets/pdf/generalized-geometry-poisson-unified-v1-7-ja.pdf
+pdf_version: "v1.7"
+updated: 2026-12-30
 ---
 
 調査・執筆：Claude　／　問題設定：森
 
 <div class="remark">
-**英語版 PDF**：[generalized-geometry-poisson-unified-v1-6-en.pdf]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-6-en.pdf' | relative_url }})（日本語版が原本で、英語版は翻訳です）。
+**英語版 PDF**：[generalized-geometry-poisson-unified-v1-7-en.pdf]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-7-en.pdf' | relative_url }})（日本語版が原本で、英語版は翻訳です）。
 本稿は**査読を受けていない研究ノート**で、証明の検査は AI だけによるものです。各主張には【文献】【証明済】【教材で証明】【計算で確認】【予想】【要確認】の区別を付けています。
 **v1.1 をお読みの方へ**：v1.1 の一般次元の簡約定理（定理 59）は、仮定が4次元以上の多くの例で成り立たず、v1.2 で仮定と結論を直しました。曲面の主定理（定理 28）と、一般の $$\sigma$$ のトーリックの定理（定理 44）は変わりません。
 </div>
@@ -80,3 +80,4 @@ updated: 2026-12-27
   1. 観察 89 の後半：2次の埋め込みは、どの3次式についても延びる。既に知られた結果からすぐ出るもので、新しい結果ではない。
   2. 予想 91 の後：退化した3次式の一部では、すべての $$m$$ で成り立つことを足した。滑らかな3次式の $$m\ge3$$ は未解決のまま。
   3. 文献を4件加えた（論文3件と、証明のある教材）。
+- 2026-12-30：v1.7（日本語版・英語版）。$$\mathbb P^2$$ の $$m=3$$ の数値計算（[Part VI]({{ '/2026/11/22/generalized-geometry-poisson-part6/' | relative_url }})）を、Poisson 構造が延びないことの根拠のように書いていたのを直した（§1 の表、予想 91 の後、§11 の 1）。同じ計算は、延びると分かっている3次式でも、初期値によっては解を見落とす。上の 2026-11-22 の項の「見つからない」も、延びない根拠ではない。定理などの主張と番号、ページ数は変わらない。旧版：[v1.6 日本語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-6-ja.pdf' | relative_url }})、[v1.6 英語]({{ '/assets/pdf/generalized-geometry-poisson-unified-v1-6-en.pdf' | relative_url }})。
