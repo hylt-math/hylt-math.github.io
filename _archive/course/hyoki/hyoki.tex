@@ -134,11 +134,13 @@
   \ifnum\hy@last=4 \nobreak\else  % （【文献】… のように始め括弧の直後では開けない
   \ifnum\lastnodetype=9 \hskip0.25em\relax\else\ifnum\lastnodetype=10 \hskip0.25em\relax\else\ifnum\lastnodetype=0 \hskip0.25em\relax\fi\fi\fi\fi
   \global\hy@last=0 \hbox{\kern-0.4em\textcolor{#1}{\hyokimidashifont【#2】}\kern-0.4em}\futurelet\hy@next\hy@tagb}
-\def\hy@tagb{\ifx\hy@next\@sptoken\else\ifx\hy@next\ \else\ifx\hy@next~\else\ifx\hy@next、\else\ifx\hy@next。\else\ifx\hy@next）\else\ifx\hy@next（\kern-0.08em\relax\else\ifx\hy@next\par\else\hskip0.25em\relax\fi\fi\fi\fi\fi\fi\fi\fi}
+\def\hy@tagb{\ifx\hy@next\@sptoken\else\ifx\hy@next\ \else\ifx\hy@next~\else\ifx\hy@next、\else\ifx\hy@next。\else\ifx\hy@next）\else\ifx\hy@next（\kern-0.08em\relax\else\ifx\hy@next\par\else\ifx\hy@next：\nobreak\else\ifx\hy@next；\nobreak\else\hskip0.25em\relax\fi\fi\fi\fi\fi\fi\fi\fi\fi\fi}
 \protected\def\tC{\hy@tag{blue!55!black}{文献}}
 \protected\def\tP{\hy@tag{green!45!black}{証明あり}}
 \protected\def\tQ{\hy@tag{orange!85!black}{要確認}}
-\renewcommand{\src}[1]{\par\noindent{\small\textcolor{blue!55!black}{\hbox{\hyokimidashifont[出典]}\hskip0.5em\relax#1}}\par}
+% 欧文の書誌が続く段落は右端をそろえない（空白が固定なので、そろえると和字の間だけが開く）
+\newcommand{\hidarizoroe}{\rightskip=0pt plus4em\relax}
+\renewcommand{\src}[1]{\par{\noindent\small\hidarizoroe\textcolor{blue!55!black}{\hbox{\hyokimidashifont[出典]}\hskip0.5em\relax#1}\par}}
 %------------------------------------------------ 問題と解答
 \newcommand{\hy@prob}[1]{\par\medskip\noindent{\hyokimidashifont 問\nobreakspace\theprobno}\hskip0.5em\relax\textcolor{red!60!black}{\small[#1]}\hskip0.75em\relax}
 \renewenvironment{probl}[2]{\refstepcounter{probno}\label{pr:#2}\hy@prob{#1}\ignorespaces}{\par}

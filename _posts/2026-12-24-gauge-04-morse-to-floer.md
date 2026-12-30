@@ -8,8 +8,9 @@ series_label: "ゲージ理論 4"
 status: textbook
 tags: [教材, ゲージ理論, Morse 理論, Floer ホモロジー, スペクトル流, Chern–Simons 汎関数, Seiberg–Witten 理論, シンプレクティック幾何]
 abstract: "関数の臨界点と勾配流の軌道からホモロジーを作る Morse 理論を、無限次元の Floer 理論まで進める、シリーズの最終巻。前半では、作用素 $$\\frac{d}{ds}+A(s)$$ の指数がスペクトル流に等しいこと、軌道の空間のコンパクト性と貼り合わせ、$$\\partial^2=0$$、特異ホモロジーとの同型を証明する。後半では、Chern–Simons 汎関数から instanton Floer ホモロジーを、Chern–Simons–Dirac 汎関数から monopole Floer ホモロジーを構成する筋道を示し、$$S^3$$ と Brieskorn 球面の例を計算する。トーラスの Arnold 予想（Conley–Zehnder）は、有限次元近似で完全に証明する。問題24問（★必須8問）と全問の解答つき。"
-pdf: /assets/pdf/gauge-04-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/gauge-04-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-30
 ---
 
 企画：森　／　執筆：Claude
@@ -46,5 +47,7 @@ pdf_version: "v1"
 - 【要確認】：参考文献の章番号や書誌の一部、他書の規約との比較。$$\Sigma(2,3,7)$$ の複体の形と Fintushel–Stern の公式の向きの規約は、原論文と照合していません。
 
 ## 改訂履歴
+
+- 2026-12-30：v1.1（表記の統一）。「定理 2.3」のような番号の前後の空きを一定にし、番号のない小見出しから句点を取るなど、全ページの表記をそろえました。言い回しも一部そろえていますが、定理や問題の番号、数学の内容は変わっていません。[前の版（v1）]({{ '/assets/pdf/gauge-04-v1-ja.pdf' | relative_url }})
 
 - 2026-12-24：v1 公開（81ページ、問題24問・★8問）。

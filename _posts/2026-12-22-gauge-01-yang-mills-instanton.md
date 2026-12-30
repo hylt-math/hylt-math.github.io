@@ -8,8 +8,9 @@ series_label: "ゲージ理論 1"
 status: textbook
 tags: [教材, ゲージ理論, Yang-Mills, instanton, 反自己双対接続, Chern-Simons, Uhlenbeckのコンパクト性]
 abstract: "主束の接続の空間とゲージ群、安定化部分群と可約性、instanton 数と Chern–Simons 形式、写像度の公式 $$\\frac1{24\\pi^2}\\int_{S^3}\\mathrm{tr}((g^{-1}dg)^3)=-\\deg g$$ と $$S^4$$ 上の束の分類を証明する。Yang–Mills 汎関数のエネルギー下限 $$\\mathrm{YM}(A)\\ge8\\pi^2\\lvert k\\rvert$$ と反自己双対（ASD）方程式、Kähler 曲面での言い換え、標準（BPST）instanton・'t Hooft の仮設・ADHM 構成を計算する。後半は 4 次元の Sobolev 空間、球の上の Gaffney の不等式、Uhlenbeck のゲージ固定定理（連続法）、ε 正則性、ASD 接続の除去可能特異点、Uhlenbeck のコンパクト性とエネルギーの量子化、理想 instanton によるコンパクト化までを完全に証明する。問題21問（★必須8問）と全問の解答つき。"
-pdf: /assets/pdf/gauge-01-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/gauge-01-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-30
 ---
 
 企画：森　／　執筆：Claude
@@ -42,5 +43,7 @@ $$|F_{A_n}|^2\,d\mathrm{vol}\to|F_{A_\infty}|^2\,d\mathrm{vol}+8\pi^2\sum_i n_i\
 - 【要確認】：参考文献の章・節番号の一部。
 
 ## 改訂履歴
+
+- 2026-12-30：v1.1（表記の統一）。「定理 2.3」のような番号の前後の空きを一定にし、番号のない小見出しから句点を取るなど、全ページの表記をそろえました。言い回しも一部そろえていますが、定理や問題の番号、数学の内容は変わっていません。[前の版（v1）]({{ '/assets/pdf/gauge-01-v1-ja.pdf' | relative_url }})
 
 - 2026-12-22：v1 公開（104ページ、問題21問・★8問）。
