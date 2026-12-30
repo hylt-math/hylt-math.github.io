@@ -18,7 +18,10 @@ for v in [a for a in sys.argv[1:] if a[0] != '-']:
     if not pdf:
         f = v + '/front.tex'; t = open(f).read()
         t2, n = re.subn(r'20\d\d ?年 ?\d+ ?月 ?\d+ ?日（v[^）]*）', '%d 年 %d 月 %d 日（%s）' % (d.year, d.month, d.day, nv), t, count=1)
-        print(v, ov, '→', nv, '表紙', n); open(f, 'w').write(t2); continue
+        b = v + '/back.tex'; c = open(b).read() if os.path.exists(b) else ''
+        h = re.search(r'section\*\{改訂履歴\}\n\\begin\{itemize\}[^\n]*\n', c)
+        if h and nv + '。表記を統一' not in c: open(b, 'w').write(c[:h.end()] + '\\item %s：%s。表記を統一した。番号と数学の内容は変わらない。\n' % (d, nv) + c[h.end():])
+        print(v, ov, '→', nv, '表紙', n, '巻末の改訂履歴', bool(h)); open(f, 'w').write(t2); continue
     new = re.sub(r'-v[\d-]+-ja\.pdf$', '-%s-ja.pdf' % nv.replace('.', '-'), old)
     src = W + '/' + v + '/' + ('vol01.pdf' if v == 'vol01_v2' else v + '.pdf')
     pages = lambda x: int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', x], capture_output=True, text=True).stdout).group(1))

@@ -9,8 +9,9 @@ series_label: "gerbe 1"
 status: textbook
 tags: [教材, gerbe, Deligne コホモロジー, Dixmier–Douady 類, ホロノミー, Courant 代数, ねじれたベクトル束]
 abstract: "直線束が H²(M;ℤ) を表すように、H³(M;ℤ) を幾何的に表すものが gerbe である。直線束だけを使う bundle gerbe の定義から始め、Dixmier–Douady 類による分類、接続と3形式の曲率、Deligne コホモロジー、閉曲面に沿うホロノミーを、証明をつけて説明する。続いて、束の持ち上げの障害とねじれた Chern 指標を扱い、最後に、一般化幾何の H と B 変換を gerbe の言葉で説明する。問題20問（★必須8問）と全問の解答つき。"
-pdf: /assets/pdf/gerbe-01-v1-ja.pdf
-pdf_version: "v1"
+pdf: /assets/pdf/gerbe-01-v1-1-ja.pdf
+pdf_version: "v1.1"
+updated: 2026-12-30
 ---
 
 企画：森　／　執筆：Claude
@@ -83,5 +84,7 @@ $$
 - 参考文献の題名・掲載誌・年は、公開の目録などと照らし合わせました。引いた主張を公開されている版で確かめたのは、巻末で（*）をつけたものの、そこに書いた範囲だけです。Brylinski の本、Cheeger–Simons、Dixmier–Douady、Giraud、Grothendieck の原典は確かめていません。
 
 ## 改訂履歴
+
+- 2026-12-30：v1.1（表記の統一）。「定理 2.3」のような番号の前後の空きを一定にし、番号のない小見出しから句点を取るなど、全ページの表記をそろえました。言い回しも一部そろえていますが、定理や問題の番号、数学の内容は変わっていません。[前の版（v1）]({{ '/assets/pdf/gerbe-01-v1-ja.pdf' | relative_url }})
 
 - 2026-12-26：v1 公開（46ページ、問題20問・★8問）。
