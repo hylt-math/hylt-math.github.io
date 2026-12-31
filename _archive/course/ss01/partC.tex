@@ -1,0 +1,331 @@
+%==================================================
+% スペクトル系列 第1巻　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{完全対とスペクトル系列}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 長完全列を何本もまとめて、3~つの射がぐるぐる回る 1~つの三角形（完全対）にする。
+\item 完全対から次の完全対を作る操作（導来）をくり返すと、ページ $E_1,E_2,E_3,\dots$ が自動的に出てくる。
+\item $r$ ページ目の微分 $d_r$ は、「右へ、$r-1$ 回上へ、右へ」という階段の道である。フィルトレーションをもつ複体では、元で書ける。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{完全対}\label{C:ss:couple}
+複体 $C$ が、部分複体の減少列 $\cdots\supset F^p\supset F^{p+1}\supset\cdots$ をもつとする。$p$ ごとに、短完全列 $0\to F^{p+1}\to F^p\to\gr^p\to0$ の長完全列がある。ある $p$ の列に出てくる $H(F^{p+1})$ は、隣の列にも出てくるので、列は互いにつながっている。
+\begin{equation}\label{C:eq:unroll}
+\begin{tikzcd}[column sep=2.6em,row sep=2em]
+ & \vdots\arrow[d] & & \vdots\arrow[d] & \\
+\cdots\arrow[r] & H^n(F^{p+1})\arrow[r,"j"]\arrow[d,"i"'] & H^n(\gr^{p+1})\arrow[r,"k"] & H^{n+1}(F^{p+2})\arrow[r,"j"]\arrow[d,"i"'] & \cdots\\
+\cdots\arrow[r] & H^n(F^{p})\arrow[r,"j"]\arrow[d,"i"'] & H^n(\gr^{p})\arrow[r,"k"] & H^{n+1}(F^{p+1})\arrow[r,"j"]\arrow[d,"i"'] & \cdots\\
+\cdots\arrow[r] & H^n(F^{p-1})\arrow[r,"j"]\arrow[d] & H^n(\gr^{p-1})\arrow[r,"k"] & H^{n+1}(F^{p})\arrow[r,"j"]\arrow[d] & \cdots\\
+ & \vdots & & \vdots &
+\end{tikzcd}
+\end{equation}
+$i$ は包含、$j$ は商、$k$ は連結準同型から来る。完全なのは、横の行ではない。\emph{下へ、右へ、右へ}と進む階段の道が、完全列である。
+\begin{zus}
+\begin{zu}{1~本の長完全列は、図の中でこう進む}
+\begin{tikzcd}[column sep=2.4em,row sep=1.7em]
+H^n(F^{p+1})\arrow[d,path,"i"'] & & & \\ H^n(F^p)\arrow[r,path,"j"] & H^n(\gr^p)\arrow[r,path,"k"] & H^{n+1}(F^{p+1})\arrow[d,path,"i"] & \\ & & H^{n+1}(F^p)\arrow[r,path,"j"] & H^{n+1}(\gr^p)\ \cdots
+\end{tikzcd}
+\end{zu}
+\end{zus}
+すべての $H^n(F^p)$ の直和を $D$、すべての $H^n(\gr^p)$ の直和を $E$ とおくと、図 \eqref{C:eq:unroll} は、1~つの三角形に折りたたまれる。
+
+\begin{defn}\label{C:def:couple}
+加群 $D,E$ と、準同型 $i:D\to D$、$j:D\to E$、$k:E\to D$ からなる三角形
+\begin{equation}\label{C:eq:couple}
+\begin{tikzcd}[column sep=1.8em,row sep=2.4em]
+D\arrow[rr,"i"] & & D\arrow[dl,"j"]\\ & E\arrow[ul,"k"] &
+\end{tikzcd}
+\end{equation}
+が、どの頂点でも完全（$\Ker j=\im i$、$\Ker k=\im j$、$\Ker i=\im k$）であるとき、$(D,E,i,j,k)$ を\emph{完全対}という（Massey）。
+\end{defn}
+$d:=jk:E\to E$ とおくと、$kj=0$ だから、$d^2=j(kj)k=0$ である。
+\begin{zus}
+\begin{zu}{$d=jk$：$D$ を 1~度だけ経由して、$E$ に戻る}
+\begin{tikzcd}[column sep=2.6em]
+E\arrow[r,"k"]\arrow[rr,bend left=36,"d"] & D\arrow[r,"j"]\arrow[rr,bend right=36,"0"'] & E\arrow[r,"k"] & D
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\begin{ex}\label{C:ex:couple}
+(1) フィルトレーションをもつ複体から、上のようにできる。この $d$ は、問~\ref{pr:B_triple} の $d_1$ である。
+
+(2) 位相空間の列 $\emptyset=X_{-1}\subset X_0\subset X_1\subset\cdots\subset X$ の、対の完全列をつなぐとできる。§\ref{G:ss:skel} で扱う。この場合、コホモロジーを $K$ 理論などに替えても、完全対ができる。
+
+(3) 捩れのない Abel 群からなる複体 $C$ と素数 $\ell$ について、$0\to C\xrightarrow{\ell}C\to C/\ell\to0$ の長完全列は、はじめから三角形になっている（\emph{Bockstein の完全対}）。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em,row sep=2.2em]
+H(C)\arrow[rr,"\ell"] & & H(C)\arrow[dl,"j"]\\ & H(C/\ell)\arrow[ul,"k"] &
+\end{tikzcd}
+\end{zus}
+\end{ex}
+
+\subsection{導来：次の完全対を作る}\label{C:ss:derive}
+\begin{thm}\label{C:thm:derive}
+\tP\ 完全対 \eqref{C:eq:couple} から、
+\[
+D':=\im i=i(D),\qquad E':=\Ker d/\im d=H(E,d)
+\]
+\[
+i'(y)=i(y),\qquad j'(i(x))=[\,j(x)\,],\qquad k'([e])=k(e)
+\]
+とおくと、$i'$、$j'$、$k'$ は定まり、$(D',E',i',j',k')$ は、また完全対である。これを\emph{導来対}という。
+\end{thm}
+$j'$ だけが変わっている。$j'$ は、\emph{$i$ を 1~回だけ逆にたどってから、$j$ を施す}。
+\begin{zus}
+\begin{zu}{導来対}
+\begin{tikzcd}[column sep=1.4em,row sep=2.2em]
+i(D)\arrow[rr,"i"] & & i(D)\arrow[dl,"j'=\text{「}ji^{-1}\text{」}"]\\ & H(E)\arrow[ul,"k'"] &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$j'$ の道}
+\begin{tikzcd}[column sep=2.4em]
+x\arrow[r,mapsto,"j"]\arrow[d,mapsto,"i"'] & jx\\ y=ix\arrow[ur,uniq,"j'"'] &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+\Step{1}{定まること}$j'$ について、まず $d(jx)=jkjx=0$ なので、$jx$ は類 $[jx]\in E'$ をもつ。次に、$ix=0$ なら $x=ke$ と書けるので、$jx=jke=de$ で、$[jx]=0$ である。よって $[jx]$ は $ix$ だけで決まる。
+\begin{zus}
+\begin{zu}{$ix=0$ のとき}
+\begin{tikzcd}[column sep=2.4em]
+e\arrow[r,mapsto,"k"]\arrow[rr,mapsto,bend left=34,"d"] & x\arrow[r,mapsto,"j"]\arrow[d,mapsto,"i"'] & jx=de\\ & 0 &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$de=0$ のとき、$ke$ は $\im i$ に入る}
+\begin{tikzcd}[column sep=2.4em]
+ & x\arrow[d,mapsto,"i"'] & \\ e\arrow[r,mapsto,"k"] & ke\arrow[r,mapsto,"j"] & de=0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$k'$ について、$de=0$ なら $j(ke)=0$ だから、$ke\in\im i=D'$ である。$e=de_1$ なら、$ke=kjke_1=0$ である。
+
+\Step{2}{合成が $0$ であること}$j'i'(ix)=[j(ix)]=0$、$k'j'(ix)=kjx=0$、$i'k'[e]=ike=0$ である。
+
+\Step{3}{完全であること}3~つの頂点で、$0$ に行く元が、前の射から来ることを示す。
+\begin{zus}
+\begin{zu}{(i) $\Ker i'\subset\im k'$}
+\begin{tikzcd}[column sep=2em]
+e\arrow[r,mapsto,"k"] & y\arrow[d,mapsto,"i"'] & x\arrow[l,mapsto,"i"']\\ & 0 &
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{(ii) $\Ker j'\subset\im i'$}
+\begin{tikzcd}[column sep=2em]
+e\arrow[r,mapsto,"k"] & ke\arrow[r,mapsto,"j"] & jx\\ w\arrow[r,mapsto,"i"'] & x-ke\arrow[r,mapsto,"j"'] & 0
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{(iii) $\Ker k'\subset\im j'$}
+\begin{tikzcd}[column sep=2em]
+x\arrow[r,mapsto,"j"]\arrow[d,mapsto,"i"'] & e\arrow[r,mapsto,"k"] & 0\\ ix\arrow[ur,mapsto,"j'"'] & &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(i) $y=ix\in D'$、$iy=0$ とする。$y=ke$ と書けて、$de=jke=jix=0$ だから、$[e]\in E'$ で、$k'[e]=y$ である。
+
+(ii) $j'(ix)=0$ とする。$jx=de=j(ke)$ と書けるので、$j(x-ke)=0$、よって $x-ke=iw$ である。$ik=0$ だから、$ix=i(iw)=i'(iw)$、$iw\in D'$ である。
+
+(iii) $k'[e]=0$ とする。$ke=0$ なので $e=jx$ と書けて、$[e]=[jx]=j'(ix)$ である。
+\end{proof}
+
+\begin{defn}\label{C:def:ss}
+加群 $E_r$（$r=1,2,3,\dots$）と、$d_rd_r=0$ となる準同型 $d_r:E_r\to E_r$、同型 $E_{r+1}\cong H(E_r,d_r)$ の組を、\emph{スペクトル系列}という。$E_r$ を \emph{$r$ ページ目}、$d_r$ を $r$ ページ目の\emph{微分}という。$r=0$ や $r=2$ から始めることもある。
+\end{defn}
+完全対を $r-1$ 回導来したものを $(D_r,E_r,i_r,j_r,k_r)$ と書き、$d_r=j_rk_r$ とおくと、定理~\ref{C:thm:derive} により、これはスペクトル系列である。
+
+\subsection{\texorpdfstring{$r$}{r} ページ目を、1 度に見る}\label{C:ss:formula}
+$j'$ は $i$ を 1~回逆にたどる。導来を $r-1$ 回くり返せば、$j_r$ は $i$ を $r-1$ 回逆にたどる。
+
+\begin{thm}\label{C:thm:formula}
+\tP\ $Z_r:=k^{-1}(\im i^{r-1})$、$B_r:=j(\Ker i^{r-1})$ とおく（$i^{r-1}$ は $i$ を $r-1$ 回合成したもの）。このとき
+\[
+0=B_1\subset B_2\subset B_3\subset\cdots\subset\im j=\Ker k\subset\cdots\subset Z_3\subset Z_2\subset Z_1=E
+\]
+で、$E_r=Z_r/B_r$、$D_r=\im i^{r-1}$ である。さらに
+\begin{equation}\label{C:eq:dr}
+j_r(i^{r-1}x)=[\,jx\,],\qquad k_r[e]=ke,\qquad d_r[e]=[\,jx\,]\quad(\text{$x$ は }i^{r-1}x=ke\text{ となる元}).
+\end{equation}
+\end{thm}
+\begin{zus}
+\begin{zu}{$d_r$：右へ、$i$ を逆に $r-1$ 回、右へ}
+\begin{tikzcd}[column sep=3em,row sep=1.5em]
+ & x\arrow[r,path,mapsto,"j"]\arrow[d,mapsto,"i"'] & jx\ (=d_r[e])\\ & \cdot\arrow[d,mapsto,"i"'] & \\[-0.6em] & \vdots\arrow[d,mapsto,"i"'] & \\ e\arrow[r,path,mapsto,"k"] & ke\arrow[uuu,path,dashed,bend right=48,"i^{-(r-1)}"'] &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$E$ の中の入れ子：輪が $E_r=Z_r/B_r$}
+\begin{tikzpicture}[gph]
+\draw (0,0) ellipse (2.75 and 1.5);\draw[fill=blue!7] (0,-0.05) ellipse (2.3 and 1.2);\draw[fill=blue!15] (0,-0.1) ellipse (1.85 and 0.92);
+\draw[densely dashed,blue!60!black] (0,-0.14) ellipse (1.45 and 0.68);\draw[fill=white] (0,-0.17) ellipse (1.1 and 0.46);\draw[fill=white] (0,-0.2) ellipse (0.62 and 0.23);
+\node at (0,-0.2){\scriptsize$B_2$};\node at (0.86,-0.17){\scriptsize$B_3$};\node at (1.64,-0.1){\scriptsize$Z_3$};\node at (2.08,-0.05){\scriptsize$Z_2$};\node at (2.53,0){\scriptsize$E$};
+\node[blue!60!black] at (0,0.4){\scriptsize$\Ker k$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\begin{proof}
+$\im i^r\subset\im i^{r-1}$、$\Ker i^{r-1}\subset\Ker i^r$ と、$B_r\subset\im j=\Ker k\subset Z_r$ から、包含の列が出る。残りを $r$ についての帰納法で示す。$r=1$ では明らかである。$r$ で正しいとする。
+
+\dan{$\Ker d_r$}$e\in Z_r$、$ke=i^{r-1}x$ とする。$d_r[e]=0$ は $jx\in B_r=j(\Ker i^{r-1})$ を表す。これは、$x\in\Ker i^{r-1}+\Ker j=\Ker i^{r-1}+\im i$ と同じで、さらに $ke=i^{r-1}x\in\im i^r$ と同じである。よって $\Ker d_r=Z_{r+1}/B_r$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+x=u+iw\ \ (i^{r-1}u=0)\arrow[r,mapsto,"i^{r-1}"] &[1.6em] ke=i^{r}w
+\end{tikzcd}
+\end{zus}
+
+\dan{$\im d_r$}$x$ が $d_r$ の計算に現れるのは、$i^{r-1}x\in\im k=\Ker i$ のとき、すなわち $i^rx=0$ のときである。よって、$\im d_r=j(\Ker i^r)/B_r=B_{r+1}/B_r$ である。
+
+したがって $E_{r+1}=\Ker d_r/\im d_r=Z_{r+1}/B_{r+1}$ である。また、$D_{r+1}=i(D_r)=\im i^r$、$j_{r+1}(i\cdot i^{r-1}x)=[j_r(i^{r-1}x)]=[jx]$、$k_{r+1}[e]=k_r[e]=ke$ なので、\eqref{C:eq:dr} も $r+1$ で成り立つ。
+\end{proof}
+
+\begin{exbox}{小さい例：Bockstein の完全対が、捩れの深さを読む}
+$C=(\Z\xrightarrow{\ell^s}\Z)$（$s\ge1$）とする。$H^1(C)=\Z/\ell^s$、$H^0(C/\ell)=\Z/\ell\cdot e$、$H^1(C/\ell)=\Z/\ell\cdot f$ である。$k(e)$ は、「持ち上げて、微分して、戻す」により、$1\mapsto\ell^s\mapsto\ell^{s-1}$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.3em]
+ & 1\arrow[r,path,mapsto,"j"]\arrow[d,mapsto,"\ell"'] & f\\ & \ell\arrow[d,mapsto,"\ell"'] & \\[-0.7em] & \vdots\arrow[d,mapsto,"\ell"'] & \\ e\arrow[r,path,mapsto,"k"] & \ell^{s-1} &
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{7.4cm}\small $\ell^{s-1}$ から $1$ まで、$\ell$ 倍を $s-1$ 回逆にたどれる。よって $d_1=\dots=d_{s-1}=0$、$d_s(e)=f$ で、$E_{s+1}=0$ となる。\emph{何ページ目で消えるか}が、捩れ $\Z/\ell^s$ の指数 $s$ を教える。\end{minipage}
+\end{zus}
+\end{exbox}
+
+\subsection{次数を入れる：ページの絵}\label{C:ss:page}
+フィルトレーションをもつ複体では、$p$（フィルトレーションの番号）と $n$（複体の次数）の 2~つの番号がある。$n=p+q$ とおいて $q$ を決め、
+\begin{equation}\label{C:eq:index}
+D_1^{p,q}:=H^{p+q}(F^p),\qquad E_1^{p,q}:=H^{p+q}(\gr^p)
+\end{equation}
+とおく。$(p,q)$ をマス目に並べた絵を\emph{ページ}という。全次数 $n=p+q$ が等しい項は、右下がりの斜めの線の上に並ぶ。
+\begin{zus}
+\begin{zu}{$i$、$j$、$k$ の向き}
+\begin{sspage}{2}{2}
+\ent{0}{2}{$\cdot$}\ent{1}{1}{$D_1^{p,q}$}\ent{2}{1}{$\cdot$}\ent{1}{2}{$\cdot$}\ent{0}{1}{$\cdot$}\ent{0}{0}{$\cdot$}\ent{1}{0}{$\cdot$}\ent{2}{0}{$\cdot$}\ent{2}{2}{$\cdot$}
+\draw[->] (e1-1)--(e0-2) node[midway,above right=-2pt]{$i$};\draw[->,uqc] (e1-1)--(e2-1) node[midway,below]{$k$};
+\end{sspage}
+\end{zu}\quad
+\begin{minipage}[t]{8.6cm}\small\raggedright\vspace{4pt}
+$i:D_1^{p,q}\to D_1^{p-1,q+1}$（$n$ は同じで、$p$ が 1~下がる）\\[3pt]
+$j:D_1^{p,q}\to E_1^{p,q}$（動かない）\\[3pt]
+$k:E_1^{p,q}\to D_1^{p+1,q}$（$n$ も $p$ も 1~上がる）\\[5pt]
+$d_r$ は、$k$ のあと、$i$ を $r-1$ 回逆にたどる。だから $p$ は $1+(r-1)=r$ 上がり、$n$ は 1~上がる。\end{minipage}
+\end{zus}
+\begin{equation}\label{C:eq:drdeg}
+d_r:E_r^{p,q}\to E_r^{p+r,\,q-r+1}
+\end{equation}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=0.74cm,y=0.62cm,every node/.style={font=\scriptsize,inner sep=1.5pt},>=tikzcd to]
+\foreach \r/\s in {0/0,1/5.7,2/11.4,3/17.1}{
+ \begin{scope}[xshift=\s*0.72cm]
+ \foreach \x in {0,...,4}{\foreach \y in {0,...,3}{\fill[gray!65] (\x,\y) circle (0.9pt);}}
+ \draw (-0.4,3.5)--(-0.4,-0.4)--(4.5,-0.4);\node at (2,-0.95){$\r$ ページ目};
+ \end{scope}}
+\begin{scope}[xshift=0cm]\foreach \x in {0,...,4}{\foreach \y in {0,1,2}{\draw[->,uqc] (\x,\y+0.14)--(\x,\y+0.86);}}\end{scope}
+\begin{scope}[xshift=5.7*0.72cm]\foreach \x in {0,...,3}{\foreach \y in {0,...,3}{\draw[->,uqc] (\x+0.12,\y)--(\x+0.88,\y);}}\end{scope}
+\begin{scope}[xshift=11.4*0.72cm]\foreach \x in {0,...,2}{\foreach \y in {1,2,3}{\draw[->,uqc] (\x+0.14,\y-0.07)--(\x+1.86,\y-0.93);}}\end{scope}
+\begin{scope}[xshift=17.1*0.72cm]\foreach \x in {0,1}{\foreach \y in {2,3}{\draw[->,uqc] (\x+0.14,\y-0.09)--(\x+2.86,\y-1.91);}}\end{scope}
+\end{tikzpicture}
+\caption{$d_0$、$d_1$、$d_2$、$d_3$。横軸が $p$、縦軸が $q$。ページをめくるたびに、矢印は長く、右下を向く。どの矢印も、全次数 $p+q$ を $1$ だけ上げる。}\label{C:fig:pages}
+\end{figure}
+$0$ ページ目は $E_0^{p,q}:=\gr^pC^{p+q}$、$d_0$ は $d$ が $\gr^p$ に引き起こす微分である。$H(E_0,d_0)=E_1$ なので、$0$ ページ目から始めても、スペクトル系列の条件をみたす。
+
+\begin{rem}[番号の付け方]\label{C:rem:index}
+$q$ は「全次数 $n$ から $p$ を引いた余り」で、それ自体に、はじめから意味があるわけではない。二重複体（§\ref{E:sec5}）では $q$ は縦の次数、ファイバー束（§\ref{G:sec7}）ではファイバーの次数になる。ホモロジーでは、矢印の向きがすべて逆になり、$d^r:E^r_{p,q}\to E^r_{p-r,q+r-1}$ と書く。
+\end{rem}
+
+\subsection{フィルトレーションをもつ複体：元で書く}\label{C:ss:filt}
+完全対の言葉では、$d_r$ は $H(F^p)$ の中で道をたどった。複体の元で直接書くこともできる。$r\ge1$ について
+\[
+Z_r^{p}:=\{x\in F^pC^n:\ dx\in F^{p+r}C^{n+1}\}\qquad(n=p+q)
+\]
+とおく。「ほとんどコサイクルである」元、つまり、微分すると $r$ 段下まで落ちる元の全体である。
+
+\begin{prop}\label{C:prop:zr}
+\tP\ 次の同型があり、$d_r$ は、$d$ が引き起こす写像である。
+\begin{equation}\label{C:eq:zr}
+E_r^{p,q}\cong\frac{Z_r^p}{Z_{r-1}^{p+1}+dZ_{r-1}^{p-r+1}},\qquad d_r[x]=[dx]\in E_r^{p+r,q-r+1}.
+\end{equation}
+\end{prop}
+\begin{zus}
+\begin{zu}{$x$ は $p$ 段目にあり、$dx$ は $r$ 段落ちる}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\foreach \y/\t in {0/{$F^{p+r}$},0.62/{},1.24/{$F^{p+1}$},1.86/{$F^{p}$}}{\draw[gray!60] (0,\y)--(5.4,\y);\node[left] at (0,\y+0.3){\scriptsize\t};}
+\draw[gray!60] (0,2.48)--(5.4,2.48);\node at (0.9,0.95){$\vdots$};
+\node (x) at (1.4,2.16){$x$};\node (y) at (4.1,0.3){$dx$};\draw[->,uqc] (x)--(y) node[midway,above right=-1pt]{$d$};
+\node at (1.4,-0.4){\scriptsize$C^n$};\node at (4.1,-0.4){\scriptsize$C^{n+1}$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{minipage}{7.4cm}\small 割るもの：\\[2pt] $Z_{r-1}^{p+1}$：$x$ を、下の段の元だけ取り替えること\\[2pt] $dZ_{r-1}^{p-r+1}$：$r-1$ 段上から落ちてきたもの（$d_1,\dots,d_{r-1}$ の像）\end{minipage}
+\end{zus}
+\begin{proof}
+$x\in Z_r^p$ に、$\gr^p$ のコサイクルとしての類 $[x]\in E_1^{p,q}$ を対応させる。定理~\ref{C:thm:formula} の $Z_r$、$B_r$（$E_1^{p,q}$ の中の部分）と比べる。
+
+\dan{像は $k^{-1}(\im i^{r-1})$ である}$\gr^p$ のコサイクルを $x\in F^pC^n$（$dx\in F^{p+1}$）で代表させると、$k[x]=[dx]\in H^{n+1}(F^{p+1})$ である。これが $H^{n+1}(F^{p+r})$ から来るとは、$dx=z+dw$（$z\in F^{p+r}$、$w\in F^{p+1}$）と書けることで、このとき $x-w\in Z_r^p$ は、$x$ と同じ類を表す。逆に $x\in Z_r^p$ なら、$[dx]$ は $H^{n+1}(F^{p+r})$ から来る。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.6em]
+\why{$F^p$} & x-w\arrow[dr,mapsto,"d"] & \\ \why{$F^{p+r}$} & & z
+\end{tikzcd}
+\end{zus}
+
+\dan{$B_r$}$j(\Ker i^{r-1})$ は、$F^p$ のコサイクル $x$ で、$F^{p-r+1}$ の中では $x=dw$ となるものの類である。$w\in F^{p-r+1}$、$dw\in F^p$ は、$w\in Z_{r-1}^{p-r+1}$ を表すから、$B_r$ は $dZ_{r-1}^{p-r+1}$ の像である。
+
+\dan{核}$x\in Z_r^p$ の類が $E_1^{p,q}$ で $0$ になるのは、$x=x'+dw'$（$x'\in F^{p+1}$、$w'\in F^p$）と書けるときである。$dx'=dx\in F^{p+r}$ だから $x'\in Z_{r-1}^{p+1}$、また、$w'\in F^p\subset F^{p-r+1}$、$dw'\in F^p$ だから $dw'\in dZ_{r-1}^{p-r+1}$ である。逆の包含も明らかである。
+
+以上から $E_r^{p,q}=Z_r/B_r$ は \eqref{C:eq:zr} の右辺になる。$x\in Z_r^p$ について、$k[x]=[dx]$ は、$dx$ の $H^{n+1}(F^{p+r})$ での類を $i^{r-1}$ で送ったものなので、\eqref{C:eq:dr} により、$d_r[x]=[dx]$ である。
+\end{proof}
+実際に手で計算するときは、階段を 1~段ずつ下りる。$x_0\in F^p$ から始めて、$\gr$ の中で消えたところを、下の段の元で直していく。
+\begin{zus}
+\begin{zu}{$d_3[x_0]$ を求める階段（$d(x_0-x_1-x_2)=z$）}
+\begin{tikzcd}[column sep=2.6em,row sep=1.2em]
+\why{$\gr^p$} & x_0\arrow[dr,path] & & \\ \why{$\gr^{p+1}$} & x_1\arrow[r,path]\arrow[dr,path] & \cdot & \why{（$dx_0$ の先頭を、$dx_1$ で消す）}\\ \why{$\gr^{p+2}$} & x_2\arrow[r,path]\arrow[dr,path] & \cdot & \why{（残りの先頭を、$dx_2$ で消す）}\\ \why{$\gr^{p+3}$} & & z & \why{（残り。これが $d_3[x_0]$）}
+\end{tikzcd}
+\end{zu}
+\end{zus}
+§\ref{B:ss:three} の $d_2$ は、この $r=2$ の場合である。そこでの小さい例を、ページで見直しておく。
+\begin{exbox}{小さい例：$dx=u$、$dy=u+mv$ のページ}
+$x\in\gr^0$、$y,u\in\gr^1$、$v\in\gr^2$ で、次数は $x,y$ が $0$、$u,v$ が $1$ である。$(p,q)$ は、$x$ が $(0,0)$、$y$ が $(1,-1)$、$u$ が $(1,0)$、$v$ が $(2,-1)$ となる。
+\begin{zus}
+\newcommand{\minipg}[1]{\begin{tikzpicture}[x=1.05cm,y=0.72cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]\foreach \x in {0,1,2}{\node[font=\scriptsize,text=whc] at (\x,-1.75){$\x$};}\node[font=\scriptsize,text=whc] at (-0.75,0){$0$};\node[font=\scriptsize,text=whc] at (-0.75,-1){$-1$};\draw (-0.5,0.5)--(-0.5,-1.45)--(2.5,-1.45);#1\end{tikzpicture}}
+\begin{zu}{$0$ ページ目}
+\minipg{\node at (0,0){$x$};\node (y) at (1,-1){$y$};\node (u) at (1,0){$u$};\node at (2,-1){$v$};\draw[->,uqc] (y)--(u);}
+\end{zu}\quad
+\begin{zu}{$1$、$2$ ページ目}
+\minipg{\node (x) at (0,0){$x$};\node at (1,-1){$0$};\node at (1,0){$0$};\node (v) at (2,-1){$v$};\draw[->,uqc] (x)--(v) node[midway,below left=-2pt,font=\scriptsize]{$-m$};}
+\end{zu}\quad
+\begin{zu}{$3$ ページ目以降}
+\minipg{\node at (0,0){$0$};\node at (1,-1){$0$};\node at (1,0){$0$};\node at (2,-1){$\Z/m$};}
+\end{zu}
+\end{zus}
+$d_1$ は $0$ で、$E_1=E_2$ である。$d_2:E_2^{0,0}\to E_2^{2,-1}$ が $-m$ 倍になる。残った $\Z/m$ が、$H^1(C)$ である。
+\end{exbox}
+
+\begin{prop}[自然性]\label{C:prop:nat}
+\tP\ 完全対の射 $(D,E)\to(\bar D,\bar E)$（$i,j,k$ と可換な準同型の組）は、すべてのページの射 $E_r\to\bar E_r$ を引き起こし、$d_r$ と可換である。フィルトレーションを保つ複体の射 $C\to\bar C$（$\varphi(F^p)\subset\bar F^p$）は、完全対の射を引き起こす。
+\end{prop}
+\begin{proof}
+定理~\ref{C:thm:derive} の式から、$D'\to\bar D'$、$E'\to\bar E'$ が定まり、$i',j',k'$ と可換である。これをくり返す。後半は、長完全列の自然性（圏論2~系~3.10）による。
+\end{proof}
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$d_{r+1}$ は $d_r$ から決まらない}$E_{r+1}$ は $(E_r,d_r)$ から決まるが、$d_{r+1}$ は、もとの完全対（$D$ の側）の情報がないと決まらない。ページだけを見て計算を進めるときは、ほかの知識が要る。
+\item \komidashi{$i$ を逆にたどる回数}$d_r$ で $i^{-1}$ が出てくるのは $r$ 回ではなく、$r-1$ 回である。$d_1=jk$ では $0$ 回である。
+\item \komidashi{$E_r$ の元は、部分商の元である}$E_r^{p,q}$ は $E_1^{p,q}$ の部分加群の商で、同じ $(p,q)$ にとどまる。ページをめくるたびに小さくなることはあっても、大きくなることはない。
+\end{itemize}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 完全対 $(D,E,i,j,k)$ から $d=jk$、$D'=\im i$、$E'=H(E,d)$、$j'=\text{「}ji^{-1}\text{」}$。
+\item $E_r=k^{-1}(\im i^{r-1})/j(\Ker i^{r-1})$、$d_r=\text{「}j\,i^{-(r-1)}k\text{」}$。
+\item $E_1^{p,q}=H^{p+q}(\gr^p)$、$d_r:E_r^{p,q}\to E_r^{p+r,q-r+1}$。複体の元では $d_r[x]=[dx]$（$dx\in F^{p+r}$）。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_two}
+フィルトレーションが 2~段 $C=F^0\supset F^1\supset F^2=0$ のとき、(a) $E_1^{p,q}$ が $0$ でないかもしれない列（$p$）はどれか。(b) $d_1$ は、短完全列 $0\to F^1\to C\to C/F^1\to0$ の何か。(c) $r\ge2$ で $d_r=0$ であることを示し、$E_2$ を書け。(d) $E_2$ から $H^n(C)$ についての短完全列を書き、長完全列 \eqref{B:eq:les} と比べよ。
+\end{probl}
+\begin{probl}{★標準}{C_zig}
+$C^0=\Z a\oplus\Z b$、$C^1=\Z c\oplus\Z e$、$da=c$、$db=2c+3e$ とする。$F^0=C$、$F^1$ を $b,c,e$、$F^2=F^3$ を $e$ が生成する部分複体、$F^4=0$ とする。(a) $E_1$ のすべての項と $d_1$ を求めよ。(b) $E_2$、$E_3$ と $d_2$、$d_3$ を求めよ。階段の道を図に描け。(c) $E_4$ を $H(C)$ と比べよ。
+\end{probl}
+\begin{probl}{標準}{C_bock}
+$C$ を、有限生成自由 Abel 群からなる有界な複体とし、素数 $\ell$ についての Bockstein の完全対を考える。(a) $H(C)$ が、$\Z$、$\Z/\ell^s$、$\Z/m$（$m$ は $\ell$ と素）の形の群の直和であることから、$E_r$ の次元（$\Z/\ell$ 上）を、これらの個数で表せ。\hint{$C$ は、$\Z$ と $\Z\xrightarrow{a}\Z$ の形の複体の直和である。} (b) $E_r=E_{r+1}=\cdots$ となる最小の $r$ と、$H(C)$ の $\ell$ 捩れの指数の関係を述べよ。(c) $H(C)$ の階数が $E_\infty$（十分大きい $r$ の $E_r$）の次元に等しいことを示せ。
+\end{probl}

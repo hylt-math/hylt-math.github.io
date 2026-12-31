@@ -1,0 +1,382 @@
+%==================================================
+% スペクトル系列 第1巻　§7
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{Serre のスペクトル系列とまとめ}\label{G:sec7}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item ファイバー束やファイブレーション $F\to E\to B$ について、$B$ と $F$ のコホモロジーから $E$ のコホモロジーを調べるスペクトル系列を、\Cech{} と特異コチェインの二重複体で作る。
+\item 積の構造が入ることを証明する。$d_r$ は積の微分の法則をみたすので、生成元の行き先だけで全体が決まる。
+\item $\CP^n$、$\SU(n)$、球面のループ空間、円周束、$\pi_4(S^3)$ を計算する。
+\item 骨格によるフィルトレーションを、完全対で見直す。これは、どんなコホモロジー理論にも使える形で、第2巻の出発点になる。
+\end{enumerate}
+\end{goalbox}
+この節では、特異コホモロジーを使う。係数は可換環 $R$（$\Z$、体など）とし、書かないことが多い。
+
+\subsection{ファイブレーションの二重複体}\label{G:ss:double}
+連続写像 $\pi:E\to B$ と、$B$ の開被覆 $\cU=\{U_i\}_{i\in I}$ で、次の条件をみたすものを考える。
+\begin{description}[leftmargin=2em,labelindent=0pt,font=\normalfont,before=\raggedright]
+\item[{\komidashi{条件 (S)}}]有限個の交わり $V=U_{i_0}\cap\dots\cap U_{i_p}$ は、空でなければ可縮で、どの $b\in V$ についても、ファイバー $E_b=\pi^{-1}(b)$ の包含 $E_b\to\pi^{-1}(V)$ は、コホモロジーの同型を引き起こす。
+\end{description}
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw (0,0.6) rectangle (6,2.5);\draw (0,0)--(6,0);
+\foreach \a/\b/\c in {0.3/2.5/blue,1.9/4.3/red,3.7/5.8/green!60!black}{\fill[\c!35,opacity=0.35] (\a,0.6) rectangle (\b,2.5);}
+\draw[very thick,blue!60] (0.3,-0.12)--(2.5,-0.12);\draw[very thick,red!60] (1.9,-0.24)--(4.3,-0.24);\draw[very thick,green!50!black!60] (3.7,-0.12)--(5.8,-0.12);
+\draw[thick] (2.2,0.6)--(2.2,2.5);\node[fill=white,inner sep=1pt] at (2.2,1.55){\scriptsize$E_b$};
+\node at (1.1,-0.42){\scriptsize$U_0$};\node at (3.1,-0.5){\scriptsize$U_1$};\node at (5,-0.42){\scriptsize$U_2$};\node[left] at (0,1.5){$E$};\node[left] at (0,0){$B$};
+\draw[->] (6.4,1.5)--(6.4,0.1) node[midway,right]{$\pi$};
+\end{tikzpicture}
+\end{zus}
+次の場合に、そのような被覆がある。
+\begin{itemize}[before=\raggedright]
+\item $B$ が多様体で、$\pi$ がファイバー束のとき。よい被覆をとれば\tC、可縮な $V$ の上で束は自明になり、$\pi^{-1}(V)\approx V\times F$ である。
+\item $B$ が多様体か単体的複体で、$\pi$ が\emph{ファイブレーション}（ホモトピーの持ち上げができる写像）のとき。可縮な $V$ の上では、$E_b\to\pi^{-1}(V)$ はホモトピー同値である\tC。単体的複体では、頂点の開いた星が、よい被覆になる。
+\end{itemize}
+一般の CW 複体 $B$ は、単体的複体とホモトピー同値なので、引き戻しをとれば、やはり下の定理が使える\tC。
+
+交わり $V\supset V'$（空でない）について、制限 $H^q(\pi^{-1}(V))\to H^q(\pi^{-1}(V'))$ は、どちらも $H^q(E_b)$（$b\in V'$）と同型だから、同型である。そこで、$V\mapsto H^q(\pi^{-1}(V))$ を、\emph{ファイバーのコホモロジーの局所系} $\hs^q(F)$ とみなし、
+\[
+H^p(B;\hs^q(F)):=H^p\bigl(\Cc\bu(\cU,\hs^q(F))\bigr)
+\]
+と書く。$B$ が単連結なら、局所系は自明で（1~周しても、ずれない）、値はいつも $H^q(F)$ である。
+
+\begin{lem}\label{G:lem:small}
+\tP\ $E_i:=\pi^{-1}(U_i)$ とし、$S^q_\cU(E)$ を、どれかの $E_i$ に含まれる特異単体の上だけで定義されたコチェインの群とする。次の列は完全である。
+\[
+0\to S^q_\cU(E)\to\prod_iS^q(E_i)\xrightarrow{\ \delta\ }\prod_{i<j}S^q(E_i\cap E_j)\xrightarrow{\ \delta\ }\cdots
+\]
+また、制限 $S\bu(E)\to S\bu_\cU(E)$ は擬同型である\tC（小さい単体の定理）。
+\end{lem}
+\begin{proof}
+チェインの列 $\cdots\to\bigoplus_{i<j}S_q(E_i\cap E_j)\to\bigoplus_iS_q(E_i)\to S_q^\cU(E)\to0$ に $\Hom(-,R)$ を施したものである。チェインの列は、特異単体 $\sigma$ ごとに分かれる。$\sigma$ の部分は、集合 $I_\sigma=\{i:\sigma\subset E_i\}\ne\emptyset$ を頂点とする（すべての有限部分集合を単体とする）複体の、添加つきの鎖複体である。
+\begin{zus}
+\begin{zu}{$I_\sigma=\{0,1,2\}$ のとき}
+\begin{tikzcd}[column sep=2em]
+0\arrow[r] & \Z\,[012]\arrow[r] & \Z\,[01]\oplus\Z\,[02]\oplus\Z\,[12]\arrow[r] & \Z\,[0]\oplus\Z\,[1]\oplus\Z\,[2]\arrow[r] & \Z\,\sigma\arrow[r] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$i\in I_\sigma$ を 1~つ選び、先頭に $i$ を付け加える写像が、恒等写像と $0$ の間のホモトピーになる（圏論2~補題~7.6(b) の証明と同じ）。ホモトピーは $\Hom(-,R)$ で保たれるので、主張の列も完全である。
+\end{proof}
+
+\begin{thm}[Serre]\label{G:thm:serre}
+\tP\ 条件 (S) のもとで、第 1 象限のスペクトル系列
+\[
+E_2^{p,q}=H^p\bigl(B;\hs^q(F)\bigr)\Longrightarrow H^{p+q}(E)
+\]
+がある。$B$ が単連結なら、$E_2^{p,q}=H^p(B;H^q(F))$（ふつうの、$H^q(F)$ 係数のコホモロジー）である。
+\end{thm}
+\begin{proof}
+二重複体 $K^{p,q}:=\Cc^p(\cU,S^q)=\prod_{i_0<\dots<i_p}S^q(\pi^{-1}(U_{i_0\cdots i_p}))$ を考える。
+
+\dan{横を先に}補題~\ref{G:lem:small} により、行は $p\ge1$ で完全で、$p=0$ の核は $S^q_\cU(E)$ である。よって $H^n(\Tot K)\cong H^n(S\bu_\cU(E))\cong H^n(E)$ である。
+
+\dan{縦を先に}積はコホモロジーと交換するので、$E_1^{p,q}=\prod H^q(\pi^{-1}(U_{i_0\cdots i_p}))=\Cc^p(\cU,\hs^q(F))$ で、$d_1$ は \Cech{} の微分である。よって $E_2^{p,q}=H^p(B;\hs^q(F))$ となる。
+\begin{zus}
+\begin{tikzcd}[column sep=4em,row sep=1em]
+ & \why{横を先に（小さい単体）}\ \ H^n(E)\\ \Cc^p(\cU,S^q)\arrow[ur]\arrow[dr] & \\ & \why{縦を先に（可縮なので、ファイバーだけ）}\ \ H^p(B;\hs^q(F))
+\end{tikzcd}
+\end{zus}
+
+\dan{ふつうのコホモロジーとの一致}係数の加群を $M$ とし、$\pi=\id:B\to B$ に、同じ議論を使う。$V$ は可縮なので $H^q(V;M)=0$（$q\ge1$）で、$q=0$ の行 $\Cc\bu(\cU,M)$ だけが残る。よって $H^p(\Cc\bu(\cU,M))\cong H^p(B;M)$ である。$\hs^q(F)$ が定数 $M=H^q(F)$ なら、$E_2^{p,q}=H^p(B;H^q(F))$ となる。
+\end{proof}
+証明の最後の段落は、特異コホモロジーが、よい被覆の \Cech{} コホモロジーに等しいことの証明にもなっている。
+
+\begin{prop}[端の射]\label{G:prop:edge}
+\tP\ $F$ と $B$ が弧状連結なら、$\pi^*:H^n(B)\to H^n(E)$ は下の端の射 $E_2^{n,0}\to H^n(E)$ に、ファイバーへの制限 $H^n(E)\to H^n(F)$ は左の端の射 $H^n(E)\to E_2^{0,n}\subset H^n(F)$ に等しい。
+\end{prop}
+\begin{proof}
+写像の図式
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+E_b\arrow[r]\arrow[d] & E\arrow[r,"\pi"]\arrow[d,"\pi"] & B\arrow[d,equal]\\ \{b\}\arrow[r] & B\arrow[r,equal] & B
+\end{tikzcd}
+\end{zus}
+は、被覆と両立するので（$b$ の上では、$b$ を含む $U_i$ だけを使う）、二重複体の射とスペクトル系列の射を引き起こす。右の四角からは、$\id_B$ のスペクトル系列（$q=0$ の行だけ）から $\pi$ のものへの射が出る。$F$ は連結で $H^0(F)=R$ なので、$q=0$ の行では同型で、下の端の射が $\pi^*$ であることが分かる。左の四角からは、$\pi$ のものから $E_b\to\{b\}$ のもの（$p=0$ の列だけ）への射が出て、$E_2^{0,n}\to H^n(E_b)$ は包含だから、左の端の射が制限であることが分かる。
+\end{proof}
+
+\subsection{積の構造}\label{G:ss:mult}
+\begin{prop}\label{G:prop:alg}
+\tP\ フィルトレーションをもつ複体 $C$ に、結合的な積 $C^m\ot C^n\to C^{m+n}$ があり、$D(xy)=(Dx)y+(-1)^mx(Dy)$（$x\in C^m$）、$F^p\cdot F^{p'}\subset F^{p+p'}$ をみたすとする。このとき、どのページにも積 $E_r^{p,q}\ot E_r^{p',q'}\to E_r^{p+p',q+q'}$ が入り、
+\begin{equation}\label{G:eq:leib}
+d_r(xy)=(d_rx)\,y+(-1)^{p+q}x\,(d_ry)
+\end{equation}
+が成り立つ。$E_{r+1}$ の積は、$E_r$ の積から引き起こされる。フィルトレーションが次数ごとに有限なら、$E_\infty$ の積は、$H(C)$ の積から引き起こされるものに等しい。
+\end{prop}
+\begin{proof}
+命題~\ref{C:prop:zr} の $Z_r^p$ を使う。$x\in Z_r^p$、$y\in Z_r^{p'}$ なら、$D(xy)=(Dx)y\pm x(Dy)\in F^{p+p'+r}$ なので、$xy\in Z_r^{p+p'}$ である。割るほうについて調べる。$y\in Z_r^{p'}$ とする。
+
+$x\in Z_{r-1}^{p+1}$ なら、$xy\in F^{p+p'+1}$、$D(xy)\in F^{p+p'+r}$ だから、$xy\in Z_{r-1}^{p+p'+1}$ である。
+
+$x=Dw$、$w\in Z_{r-1}^{p-r+1}$ なら、$xy=D(wy)\mp w(Dy)$ である。$wy\in F^{p+p'-r+1}$ で、$w(Dy)\in F^{p-r+1+p'+r}=F^{p+p'+1}$、$D(w(Dy))=x(Dy)\in F^{p+p'+r}$ なので、$w(Dy)\in Z_{r-1}^{p+p'+1}$、$D(wy)\in dZ_{r-1}^{p+p'-r+1}$ である。よって $xy$ は、割るほうに入る。$y$ についても同じなので、$E_r$ に積が定まる。$d_r[x]=[Dx]$ だから、\eqref{G:eq:leib} は $D$ の法則から出る。残りの主張は、どれも同じ元 $xy$ の類をとっているだけである。
+\end{proof}
+
+\begin{thm}\label{G:thm:mult}
+\tP\ 定理~\ref{G:thm:serre} のスペクトル系列には積が入り、\eqref{G:eq:leib} をみたす。$E_2$ の積は、$x\in H^p(B;\hs^q(F))$、$y\in H^{p'}(B;\hs^{q'}(F))$ について、カップ積 $x\cup y$（係数にも、ファイバーのカップ積を使う）の $(-1)^{qp'}$ 倍で、$E_\infty$ の積は、$H^*(E)$ のカップ積から来る。
+
+とくに、$B$ が単連結で、$H^*(F)$ が各次数で有限階数の自由加群なら、$E_2=H^*(B)\ot H^*(F)$（次数つき環のテンソル積）である。
+\end{thm}
+\begin{proof}
+$K^{p,q}$ の元 $x$、$K^{p',q'}$ の元 $y$ の積を、
+\begin{equation}\label{G:eq:prod}
+(xy)_{i_0\cdots i_{p+p'}}:=(-1)^{qp'}\,x_{i_0\cdots i_p}\cup y_{i_p\cdots i_{p+p'}}\qquad(\text{共通部分に制限してから})
+\end{equation}
+とおく。$x\mathbin{\tilde\cup}y$ を、符号を付けないものとすると、$\delta(x\mathbin{\tilde\cup}y)=\delta x\mathbin{\tilde\cup}y+(-1)^px\mathbin{\tilde\cup}\delta y$、$d(x\mathbin{\tilde\cup}y)=dx\mathbin{\tilde\cup}y+(-1)^qx\mathbin{\tilde\cup}dy$ である。$D=\delta+(-1)^pd$ について
+\begin{align*}
+D(xy)&=(-1)^{qp'}\bigl(\delta x\mathbin{\tilde\cup}y+(-1)^px\mathbin{\tilde\cup}\delta y\bigr)+(-1)^{qp'+p+p'}\bigl(dx\mathbin{\tilde\cup}y+(-1)^qx\mathbin{\tilde\cup}dy\bigr),\\
+(Dx)y&=(-1)^{qp'}\delta x\mathbin{\tilde\cup}y+(-1)^{p+(q+1)p'}dx\mathbin{\tilde\cup}y,\\
+(-1)^{p+q}x(Dy)&=(-1)^{p+q+q(p'+1)}x\mathbin{\tilde\cup}\delta y+(-1)^{p+q+p'+qp'}x\mathbin{\tilde\cup}dy
+\end{align*}
+なので、$D(xy)=(Dx)y+(-1)^{p+q}x(Dy)$ である。結合律も成り立ち、列の番号 $p$ は足し算になる。よって命題~\ref{G:prop:alg} が使える。$E_1=\Cc\bu(\cU,\hs^*(F))$ の積は \eqref{G:eq:prod} から来るので、$E_2$ の積は主張のとおりである。$S\bu_\cU(E)\to\Tot(K)$（$p=0$ への包含）は積を保つので、収束先の積は $H^*(E)$ のカップ積である。
+
+最後の主張は、$H^p(B;H^q(F))=H^p(B)\ot H^q(F)$ と、$(b\ot f)(b'\ot f')=(-1)^{qp'}bb'\ot ff'$ による。
+\end{proof}
+$b\in E_2^{p,0}$ については $d_rb=0$ なので、$d_r(b\cdot f)=\pm b\cdot d_rf$ である。つまり、\emph{左端の列の $d_r$ が分かれば、残りの列の $d_r$ も分かる}。
+\begin{zus}
+\begin{sspage}[x=1.7cm]{4}{2}
+\foreach \x in {1,3}{\foreach \y in {0,1,2}{\ent{\x}{\y}{}}}
+\ent{0}{0}{$1$}\ent{2}{0}{$b$}\ent{4}{0}{$b^2$}\ent{0}{1}{$f$}\ent{2}{1}{$bf$}\ent{4}{1}{$b^2f$}\ent{0}{2}{$f^2$}\ent{2}{2}{$bf^2$}\ent{4}{2}{$b^2f^2$}
+\draw[->,uqc] (e0-1)--(e2-0) node[midway,above right=-2pt,font=\scriptsize]{$df$};\draw[->,uqc,densely dashed] (e2-1)--(e4-0) node[midway,above right=-2pt,font=\scriptsize]{$b\,df$};\draw[->,uqc,densely dashed] (e0-2)--(e2-1) node[midway,above right=-2pt,font=\scriptsize]{$2f\,df$};
+\end{sspage}\quad
+\begin{minipage}{4.4cm}\small $f$ の行き先 1~つから、破線の矢印が全部決まる（$f$ の次数が偶数の場合の形）。\end{minipage}
+\end{zus}
+
+\subsection{計算例}\label{G:ss:ex}
+\begin{ex}[$\CP^n$ の環]\label{G:ex:cpn}
+$S^1\to S^{2n+1}\to\CP^n$ を考える。$\CP^n$ は単連結である。$H^*(S^1)=\Z1\oplus\Z x$ なので、$q=0,1$ の 2~行しかない。$k<2n+1$ では $H^k(S^{2n+1})=0$（$k\ge1$）なので、$d_2$ で打ち消し合わなければならない。
+\begin{zus}
+\begin{zu}{$n=2$（$S^1\to S^5\to\CP^2$）}
+\begin{sspage}[x=1.55cm]{4}{1}
+\ent{0}{0}{$1$}\ent{1}{0}{$0$}\ent{2}{0}{$y$}\ent{3}{0}{$0$}\ent{4}{0}{$y^2$}\ent{0}{1}{$x$}\ent{1}{1}{$0$}\ent{2}{1}{$yx$}\ent{3}{1}{$0$}\ent{4}{1}{$y^2x$}\draw[->,uqc] (e0-1)--(e2-0);\draw[->,uqc] (e2-1)--(e4-0);\cell[orange!18]{4}{1}\cell[orange!18]{0}{0}
+\end{sspage}
+\end{zu}\quad
+\begin{minipage}{4.6cm}\small 残るのは $1$ と $y^nx$ だけで、$H^0(S^{2n+1})$ と $H^{2n+1}(S^{2n+1})$ になる。\end{minipage}
+\end{zus}
+$y:=d_2x\in H^2(\CP^n)$ とおく。$\eqref{D:eq:rows}$ により、$d_2:H^{k}(\CP^n)\cdot x\to H^{k+2}(\CP^n)$、$bx\mapsto\pm by$ は、$0\le k\le2n-2$ で同型である（$k=-1$ とみれば、$H^1(\CP^n)=0$ も分かる）。よって $H^{2k}(\CP^n)=\Z y^k$（$k\le n$）、奇数次は $0$ で、
+\[
+H^*(\CP^n;\Z)=\Z[y]/(y^{n+1})
+\]
+となる。環の構造が、交叉の計算をしなくても、「$S^{2n+1}$ のコホモロジーがほとんど $0$ である」ことだけから決まった。
+\end{ex}
+
+\begin{ex}[球面束の Gysin の完全列]\label{G:ex:gysin}
+$S^m\to E\to B$（$m\ge1$）で、$\hs^m(S^m)$ が自明な局所系であるとする（\emph{向きづけられた}球面束）。$x\in E_2^{0,m}=H^m(S^m)$ を生成元とし、$e:=d_{m+1}x\in H^{m+1}(B)$ を \emph{Euler 類}という。積の法則から $d_{m+1}(bx)=\pm b\cup e$ なので、\eqref{D:eq:rows} は次の形になる。
+\begin{equation}\label{G:eq:gysin}
+\cdots\to H^n(B)\xrightarrow{\pi^*}H^n(E)\to H^{n-m}(B)\xrightarrow{\ \cup e\ }H^{n+1}(B)\xrightarrow{\pi^*}H^{n+1}(E)\to\cdots
+\end{equation}
+\end{ex}
+
+\begin{exbox}{小さい例：$S^2$ の上の円周束}
+$S^1\to E\to S^2$ で、$e=k\,s$（$s$ は $H^2(S^2)$ の生成元、$k\in\Z$）とする。
+\begin{zus}
+\begin{zu}{$E_2$}
+\begin{sspage}{2}{1}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$0$}\ent{2}{0}{$\Z s$}\ent{0}{1}{$\Z x$}\ent{1}{1}{$0$}\ent{2}{1}{$\Z sx$}\dar[uqc]{0}{1}{2}{$k$}
+\end{sspage}
+\end{zu}\qquad\quad
+\begin{zu}{$E_3=E_\infty$（$k\ne0$）}
+\begin{sspage}{2}{1}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$0$}\ent{2}{0}{$\Z/k$}\ent{0}{1}{$0$}\ent{1}{1}{$0$}\ent{2}{1}{$\Z$}
+\end{sspage}
+\end{zu}
+\end{zus}
+$k=0$ なら $S^2\times S^1$、$k=\pm1$ なら $S^3$、一般には $H^2(E)=\Z/k$ のレンズ空間 $L(k,1)$ である。束のねじれ $k$ が、$d_2$ の倍率になっている。
+\end{exbox}
+
+\begin{ex}[$\SU(n)$]\label{G:ex:su}
+$\SU(n)$ は $S^{2n-1}\subset\C^n$ に推移的に作用し、1~点の固定部分群は $\SU(n-1)$ なので、$\SU(n-1)\to\SU(n)\to S^{2n-1}$ というファイバー束がある。$n\ge2$ について
+\[
+H^*(\SU(n);\Z)=\Lambda[x_3,x_5,\dots,x_{2n-1}]\qquad(\deg x_k=k)
+\]
+であることを、帰納法で示す。$\SU(2)=S^3$ では正しい。$n-1$ で正しいとすると、$E_2=\Lambda[x_3,\dots,x_{2n-3}]\ot(\Z\oplus\Z s)$、$\deg s=2n-1$ で、$0$ でない列は $p=0,2n-1$ だけである。
+\begin{zus}
+\begin{zu}{$n=3$：$S^3\to\SU(3)\to S^5$}
+\begin{tikzpicture}[x=0.92cm,y=0.62cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \x in {0,...,5}{\node[font=\scriptsize,text=whc] at (\x,-0.85){$\x$};}\foreach \y in {0,...,3}{\node[font=\scriptsize,text=whc] at (-0.8,\y){$\y$};}
+\draw (-0.5,3.6)--(-0.5,-0.5)--(5.7,-0.5);\node (a) at (0,3){$x_3$};\node at (0,0){$1$};\node (b) at (5,0){$s$};\node at (5,3){$sx_3$};
+\draw[->,densely dotted,gray] (a)--(5,-1) node[pos=.6,above right=-2pt,font=\scriptsize]{$d_5$ は届かない};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$d_r$ が $0$ でない可能性があるのは $r=2n-1$ だけで、$q$ を $2n-2$ 下げる。生成元 $x_3,\dots,x_{2n-3}$ の次数は $2n-2$ より小さいので、行き先は $0$ である。積の法則により、$d_{2n-1}=0$ で、$E_2=E_\infty$ となる。どの項も自由なので、拡大の問題はなく、$H^*(\SU(n))$ は自由 Abel 群である。$x_k$ を $H^k(\SU(n))$ の元に持ち上げ、$x_{2n-1}$ を $s$ の像とする。奇数次の元の 2~乗は $2x^2=0$ をみたし、捩れがないので $x^2=0$ である。よって環の準同型 $\Lambda[x_3,\dots,x_{2n-1}]\to H^*(\SU(n))$ があり、$E_\infty$ の上で基底を基底に移すので、同型である。
+\end{ex}
+
+\begin{ex}[球面のループ空間]\label{G:ex:loop}
+$n\ge2$ とし、$PS^n$ を、基点から出る道の空間、$\Omega S^n$ を、基点を通るループの空間とする。終点をとる写像 $PS^n\to S^n$ は、ファイバーが $\Omega S^n$ のファイブレーションで、$PS^n$ は可縮である。全空間が分かっていて、ファイバーを求める問題である。列は $p=0,n$ だけなので、\eqref{D:eq:cols} により、$d_n$ は（全次数 $0$ の $\Z$ を除いて）同型である。
+\[
+d_n:H^q(\Omega S^n)\xrightarrow{\ \cong\ }H^{q-n+1}(\Omega S^n)\cdot s\qquad(q\ge1)
+\]
+\begin{zus}
+\begin{zu}{$n=3$：$2$ 段ずつ上へ、同型が連なる}
+\begin{tikzpicture}[x=1.25cm,y=0.58cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \x in {0,...,3}{\node[font=\scriptsize,text=whc] at (\x,-0.9){$\x$};}\foreach \y in {0,...,6}{\node[font=\scriptsize,text=whc] at (-0.75,\y){$\y$};}
+\draw (-0.5,6.6)--(-0.5,-0.5)--(3.8,-0.5);
+\node (a0) at (0,0){$1$};\node (a1) at (0,2){$x_1$};\node (a2) at (0,4){$x_2$};\node (a3) at (0,6){$x_3$};\node (b0) at (3,0){$s$};\node (b1) at (3,2){$x_1s$};\node (b2) at (3,4){$x_2s$};\node at (3,6){$x_3s$};
+\draw[->,uqc] (a1)--(b0);\draw[->,uqc] (a2)--(b1);\draw[->,uqc] (a3)--(b2);
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{minipage}{7.2cm}\small $H^q(\Omega S^n)$ は、$q=k(n-1)$ で $\Z x_k$、ほかは $0$。生成元 $x_k$ を、$d_nx_k=x_{k-1}s$（$x_0=1$）となるように選ぶ。\end{minipage}
+\end{zus}
+積を調べる。$n$ を奇数とすると、$x_1$ の次数 $n-1$ は偶数である。$x_1^k=k!\,x_k$ を帰納法で示す。
+\[
+d_n(x_1^k)=k\,x_1^{k-1}d_nx_1=k\,(k-1)!\,x_{k-1}s=d_n(k!\,x_k)
+\]
+で、$d_n$ は単射だからである。つまり $x_k$ は「$x_1^k/k!$」で、$H^*(\Omega S^n)$ は多項式環ではなく、\emph{分割冪}の環になる。$n$ が偶数の場合は、問~\ref{pr:G_loop} で扱う。
+\end{ex}
+
+\begin{ex}[ねじれた係数：Klein の壺]\label{G:ex:klein}
+Klein の壺 $E$ は、$S^1$ の上の $S^1$ 束で、底を 1~周するとファイバーが裏返る。$\hs^1(F)$ は、モノドロミー $T=-1$ の局所系 $\Z_-$ である。圏論2~補題~7.12 と同じ計算で、$H^0(S^1;\Z_-)=\Ker(T-1)=0$、$H^1(S^1;\Z_-)=\Coker(T-1)=\Z/2$ となる。
+\begin{zus}
+\begin{zu}{トーラス（$T=1$）}
+\begin{sspage}{1}{1}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$\Z$}\ent{0}{1}{$\Z$}\ent{1}{1}{$\Z$}
+\end{sspage}
+\end{zu}\qquad\quad
+\begin{zu}{Klein の壺（$T=-1$）}
+\begin{sspage}{1}{1}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$\Z$}\ent{0}{1}{$0$}\ent{1}{1}{$\Z/2$}
+\end{sspage}
+\end{zu}\qquad
+\begin{minipage}{5.4cm}\small 列が $p=0,1$ だけなので、$d_r=0$（$r\ge2$）。\\[3pt] $H^0=\Z$、$H^1=\Z$、$H^2=\Z/2$。\end{minipage}
+\end{zus}
+\end{ex}
+
+\subsection{\texorpdfstring{$\pi_4(S^3)=\Z/2$}{π4(S3)=Z/2}}\label{G:ss:pi4}
+スペクトル系列は、ホモトピー群の計算にも使える（Serre）。$\pi_3(S^3)=\Z$ を取り除いた空間を作り、そのコホモロジーから、次のホモトピー群を読み取る。
+
+$K(\Z,n)$ を、$\pi_n=\Z$ だけをもつ空間とする。$K(\Z,2)=\CP^\infty$、$\Omega K(\Z,3)\simeq K(\Z,2)$ である\tC。$H^3(S^3)$ の生成元が定める写像 $g:S^3\to K(\Z,3)$ のホモトピーファイバーを $X$ とする。$X$ は、道のファイブレーションの引き戻しである。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=2em]
+K(\Z,2)\arrow[r,equal]\arrow[d] & K(\Z,2)\arrow[d]\\ X\arrow[r]\arrow[d]\arrow[dr,phantom,"\pb"{pos=0.08}] & PK(\Z,3)\simeq\pt\arrow[d]\\ S^3\arrow[r,"g"] & K(\Z,3)
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{7.6cm}\small ホモトピー群の長完全列から、$g_*:\pi_3(S^3)\cong\pi_3(K(\Z,3))$ なので、$\pi_i(X)=0$（$i\le3$）、$\pi_i(X)\cong\pi_i(S^3)$（$i\ge4$）である。Hurewicz の定理\tC から、$\pi_4(S^3)\cong\pi_4(X)\cong H_4(X)$ となる。\end{minipage}
+\end{zus}
+
+\begin{thm}\label{G:thm:pi4}
+\tP\ $\pi_4(S^3)\cong\Z/2$ である（上に挙げたホモトピー論の事実は引用する）。
+\end{thm}
+\begin{proof}
+左の列 $\CP^\infty\to X\to S^3$ のスペクトル系列を使う。$H^*(\CP^\infty)=\Z[u]$、$\deg u=2$ で、列は $p=0,3$ だけなので、$E_2=E_3$、$d_3$ だけが働く。
+\begin{zus}
+\begin{zu}{$d_3(u^k)=k\,u^{k-1}s$}
+\begin{tikzpicture}[x=1.35cm,y=0.58cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \x in {0,...,3}{\node[font=\scriptsize,text=whc] at (\x,-0.9){$\x$};}\foreach \y in {0,...,6}{\node[font=\scriptsize,text=whc] at (-0.75,\y){$\y$};}
+\draw (-0.5,6.6)--(-0.5,-0.5)--(3.9,-0.5);
+\node (a0) at (0,0){$1$};\node (a1) at (0,2){$u$};\node (a2) at (0,4){$u^2$};\node (a3) at (0,6){$u^3$};\node (b0) at (3,0){$s$};\node (b1) at (3,2){$us$};\node (b2) at (3,4){$u^2s$};\node at (3,6){$u^3s$};
+\draw[->,uqc] (a1)--(b0) node[pos=.4,above right=-2pt,font=\scriptsize]{$1$};\draw[->,uqc] (a2)--(b1) node[pos=.4,above right=-2pt,font=\scriptsize]{$2$};\draw[->,uqc] (a3)--(b2) node[pos=.4,above right=-2pt,font=\scriptsize]{$3$};
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{$E_4=E_\infty$}
+\begin{tikzpicture}[x=1.35cm,y=0.58cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \x in {0,...,3}{\node[font=\scriptsize,text=whc] at (\x,-0.9){$\x$};}\foreach \y in {0,...,6}{\node[font=\scriptsize,text=whc] at (-0.75,\y){$\y$};}
+\draw (-0.5,6.6)--(-0.5,-0.5)--(3.9,-0.5);
+\node at (0,0){$\Z$};\node at (0,2){$0$};\node at (0,4){$0$};\node at (0,6){$0$};\node at (3,0){$0$};\node[fill=blue!12] at (3,2){$\Z/2$};\node at (3,4){$\Z/3$};\node at (3,6){$\Z/4$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$X$ は $3$ 連結なので、$H^2(X)=H^3(X)=0$ である。よって $d_3:\Z u\to\Z s$ は同型で、$s$ の符号を選んで $d_3u=s$ としてよい。積の法則から $d_3(u^k)=k\,u^{k-1}s$ となり、$k\ge1$ で単射、余核は $\Z/k$ である。したがって
+\[
+H^4(X)=0,\qquad H^5(X)=\Z/2,\qquad H^6(X)=0,\qquad H^7(X)=\Z/3
+\]
+である。$H_*(X)$ は各次数で有限生成なので\tC、普遍係数の公式（問~\ref{pr:E_uct}）により、$H^4(X)=0$ から $H_4(X)$ は有限群、$H^5(X)$ の捩れ部分 $\Z/2$ は $\Ext^1(H_4(X),\Z)\cong H_4(X)$ である。よって $\pi_4(S^3)\cong H_4(X)\cong\Z/2$ となる。
+\end{proof}
+$\Z/2$ を生んだのは、$u^2$ の微分の係数 $2$、つまり積の法則である。$S^3\to S^2$（Hopf）はファイバーが $S^1$ なので、$\pi_4(S^2)\cong\pi_4(S^3)=\Z/2$ も分かる。
+
+\subsection{骨格のフィルトレーション：どんなコホモロジー理論にも}\label{G:ss:skel}
+定理~\ref{G:thm:serre} は、コチェインの複体を使って作った。一方、完全対なら、コチェインがなくても、空間の対の完全列さえあればよい。$X$ を有限次元の CW 複体、$X_p$ をその $p$ 骨格とし、$h^*$ を、対の長完全列などをもつ「コホモロジー理論」（特異コホモロジー、$K$ 理論など）とする。三つ組 $X_{p-1}\subset X_p\subset X$ の長完全列
+\begin{zus}
+\begin{tikzcd}[column sep=1.8em]
+\cdots\arrow[r] & h^n(X,X_p)\arrow[r,"i"] & h^n(X,X_{p-1})\arrow[r,"j"] & h^n(X_p,X_{p-1})\arrow[r,"k"] & h^{n+1}(X,X_p)\arrow[r] & \cdots
+\end{tikzcd}
+\end{zus}
+を、$p$ についてつなぐと、完全対になる。
+\begin{zus}
+\begin{tikzcd}[column sep=0.6em,row sep=2.6em]
+D_1^{p+1,q-1}=h^{p+q}(X,X_p)\arrow[rr,"i"] & & D_1^{p,q}=h^{p+q}(X,X_{p-1})\arrow[dl,"j"]\\ & E_1^{p,q}=h^{p+q}(X_p,X_{p-1})\arrow[ul,"k","{[+1]}"'] &
+\end{tikzcd}
+\end{zus}
+$X_p/X_{p-1}$ は $p$ 次元球面の束（1~点で貼り合わせたもの）なので、
+\[E_1^{p,q}=\prod_{p\text{ 胞体}}h^{p+q}(D^p,S^{p-1})=\prod_{p\text{ 胞体}}h^q(\pt)
+\]
+となる。つまり、$E_1$ は、係数を $h^q(\pt)$ とする胞体のコチェインの群である。
+\begin{zus}
+\begin{zu}{ふつうのコホモロジー：1~行だけ}
+\begin{tikzpicture}[x=0.8cm,y=0.5cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \y in {-2,...,2}{\node[font=\scriptsize,text=whc] at (-0.85,\y){$\y$};}
+\draw (-0.5,2.6)--(-0.5,-2.6);\draw[gray!50] (-0.5,-2.6)--(4.5,-2.6);\foreach \x in {0,...,4}{\node at (\x,0){$\ast$};\foreach \y in {-2,-1,1,2}{\node[text=gray!60] at (\x,\y){$\cdot$};}}
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$K$ 理論：$q$ が偶数の行が全部残る}
+\begin{tikzpicture}[x=0.8cm,y=0.5cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \y in {-2,...,2}{\node[font=\scriptsize,text=whc] at (-0.85,\y){$\y$};}
+\draw (-0.5,2.6)--(-0.5,-2.6);\draw[gray!50] (-0.5,-2.6)--(4.5,-2.6);\foreach \x in {0,...,4}{\foreach \y in {-2,0,2}{\node at (\x,\y){$\ast$};}\foreach \y in {-1,1}{\node[text=gray!60] at (\x,\y){$\cdot$};}}
+\draw[->,uqc] (0.1,1.85)--(2.9,0.15) node[midway,above right=-2pt,font=\scriptsize]{$d_3$};\draw[->,uqc] (1.1,-0.15)--(3.9,-1.85);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+
+\begin{prop}\label{G:prop:cell}
+\tP\ $h=$ 特異コホモロジー（係数 $M$）のとき、このスペクトル系列は $E_2$ で退化し、$H^n(X;M)$ は、複体 $E_1^{\bullet,0}$（胞体のコチェイン複体）のコホモロジーに等しい。
+\end{prop}
+\begin{proof}
+$q\ne0$ なら $H^q(\pt;M)=0$ なので、$q=0$ の行だけが残り、$r\ge2$ の $d_r$ は $0$ である。$X$ は有限次元なので、$p$ が大きければ $D_1^{p,q}=h^{p+q}(X,X)=0$、$p\le0$ なら $D_1^{p,q}=h^{p+q}(X)$ である。定理~\ref{D:thm:conv} の証明は、完全対のこの性質しか使っていないから、$E_\infty$ は $h^*(X)$ の切れ端で、各次数に 1~つしかない。よって $H^n(X;M)\cong E_2^{n,0}$ である。
+\end{proof}
+一般の $h$ では、何行も残り、$d_2,d_3,\dots$ が、その理論に固有の情報をもつ。これが Atiyah--Hirzebruch のスペクトル系列で、第2巻の主題である。$E\to B$ のほうも、$B$ の骨格の逆像 $\pi^{-1}(B_p)$ でフィルトレーションを入れると、定理~\ref{G:thm:serre} と同じ $E_2$ をもつスペクトル系列になる（Serre のもとの方法に近い）\tC。
+
+\subsection{まとめ}\label{G:ss:sum}
+この巻の流れを振り返る。長完全列をつなぐと完全対になり、くり返し導来すると、ページが次々に出てきた。ページの最後は、求めるコホモロジーの切れ端である。そして、ほとんどの例は、1~つの二重複体を、縦と横の 2~通りに見ることで得られた。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=2em]
+\why{長完全列}\arrow[r,"\why{つなぐ}"] & \why{完全対}\arrow[r,"\why{導来}"] & E_1,E_2,E_3,\dots\arrow[r,"\why{収束}"] & \gr H(C)\arrow[r,some,"\why{拡大}"] & H(C)\\ \why{フィルトレーション}\arrow[u] & \why{二重複体}\arrow[l]\arrow[ur,"\why{2~通り}"'] & & &
+\end{tikzcd}
+\end{zus}
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+微分を決める手がかり & 使った所 & 考え方 \\
+\midrule
+位置（行き先が $0$） & $\CP^n$ の Hodge 数、$\SU(n)$ & 絵を描くだけで分かる \\
+収束先が分かっている & Hopf 束、$\CP^n$、$\Omega S^n$、$\Z/4$ & 消えるべきものを消す \\
+積の法則 & $\CP^n$ の環、$\Omega S^n$、$\pi_4(S^3)$ & 生成元の行き先から全部決まる \\
+自然性 & 端の射、比較定理 & 簡単な場合から移す \\
+もとの複体をたどる & §\ref{B:ss:three}、問~\ref{pr:C_zig}、\ref{pr:E_tor} & 階段を下りる \\
+\bottomrule
+\end{tabular}
+\caption{$d_r$ を決める方法}\label{G:tab:how}
+\end{table}
+
+\komidashi{この先で使うもの}第2巻では、一般コホモロジーを公理から始め、§\ref{G:ss:skel} の完全対から Atiyah--Hirzebruch のスペクトル系列を作る。そこで要るのは、完全対（§\ref{C:sec3}）、収束（§\ref{D:sec4}。無限次元の場合に補う）、積の法則（§\ref{G:ss:mult}）である。層の側では、Grothendieck と Leray のスペクトル系列（§\ref{F:ss:groth}・\ref{F:ss:leray}）と Gysin の完全列（例~\ref{F:ex:gysin}）が、導来圏の関手の計算の道具になる。
+
+\subsection*{§\ref*{G:sec7} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$B$ が単連結でないとき}$E_2$ の係数は、ねじれた局所系かもしれない。$\pi_1(B)$ の、$H^*(F)$ への作用を確かめる。
+\item \komidashi{$E_\infty$ の積と、$H^*(E)$ の積}$E_\infty$ で $xy=0$ でも、$H^*(E)$ では、もっと下（$p$ が大きいほう）の項に積が隠れていることがある。
+\item \komidashi{$H^p(B;H^q(F))$ と $H^p(B)\ot H^q(F)$}$H^q(F)$ が自由（で有限階数）なら等しいが、捩れがあると $\Tor$ の項が加わる。
+\end{itemize}
+
+\begin{keybox}{§7 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $E_2^{p,q}=H^p(B;\hs^q(F))\Rightarrow H^{p+q}(E)$。二重複体 $\Cc^p(\cU,S^q)$ を、縦を先に見たもの。
+\item $d_r(xy)=(d_rx)y+(-1)^{p+q}x(d_ry)$。
+\item 下の端は $\pi^*$、左の端はファイバーへの制限。
+\item 球面束は 2~行で Gysin、底が球面なら 2~列で Wang。
+\item 完全対 $D=h(X,X_{p-1})$、$E=h(X_p,X_{p-1})$ は、どのコホモロジー理論でも作れる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{G:sec7} の問題}
+\begin{probl}{★基本}{G_hp}
+四元数射影空間 $\mathbb{HP}^n$ について、$S^3\to S^{4n+3}\to\mathbb{HP}^n$ というファイバー束がある。(a) $n=2$ の $E_2$ のページを描き、どの $d_r$ が働くかを答えよ。(b) $H^*(\mathbb{HP}^n;\Z)$ を、環として求めよ。（$\mathbb{HP}^n$ が単連結であることは使ってよい。）
+\end{probl}
+\begin{probl}{標準}{G_torus}
+$A\in\mathrm{SL}_2(\Z)$ とし、$E_A$ を、$T^2\times[0,1]$ の両端を $A$ で貼り合わせた、$S^1$ の上の $T^2$ 束とする。(a) $E_2^{p,q}$ を、$H^1(T^2)=\Z^2$ への $A$ の作用 $T$（$A$ の転置またはその逆）で表し、$H^n(E_A;\Z)$ を求めよ。(b) $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$、$A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$、$A=-I$ のときの $H^1$、$H^2$ を計算せよ。
+\end{probl}
+\begin{probl}{標準}{G_loop}
+$n\ge2$ を偶数とし、例~\ref{G:ex:loop} の $x_k\in H^{k(n-1)}(\Omega S^n)$ を考える。(a) $x_1^2=0$ を示せ。(b) $x_1x_{2k}=x_{2k+1}$ を示せ。(c) $x_2^k=k!\,x_{2k}$ を示せ。(d) $H^*(\Omega S^n;\Q)$ を、多項式環と外積代数で書け。
+\end{probl}
+\begin{probl}{発展}{G_kz3}
+道のファイブレーション $K(\Z,2)=\CP^\infty\to PK(\Z,3)\to K(\Z,3)$ を使って、$n\le8$ の $H^n(K(\Z,3);\Z)$ を求めよ。(a) $\iota:=d_3u\in H^3$ とおき、$H^1=H^2=0$、$H^3=\Z\iota$ を示せ。(b) $H^4=H^5=0$、$H^6=\Z/2\cdot\iota^2$ を示せ。(c) $H^7=0$、$H^8\cong\Z/3$ を示せ。
+\end{probl}

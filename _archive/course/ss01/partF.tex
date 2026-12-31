@@ -1,0 +1,366 @@
+%==================================================
+% スペクトル系列 第1巻　§6
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{層のスペクトル系列}\label{F:sec6}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 複体を、入射的対象の二重複体に置き換える（Cartan--Eilenberg 分解）。すると、導来関手の値が、2~つのスペクトル系列で計算できる。
+\item 基礎3~§7.5 で主張だけを使った、超コホモロジーの 2~つのスペクトル系列と、低い次数の完全列を証明する。
+\item 合成関手の導来関手を分解する Grothendieck のスペクトル系列から、Leray のスペクトル系列を導き、多様体から因子を除いた空間などで使う。
+\item \Cech{} コホモロジーと、導来関手としての層のコホモロジーのずれを、スペクトル系列で測る。
+\end{enumerate}
+\end{goalbox}
+この節では、$\cA$、$\cB$、$\cC$ を、入射的対象を十分もつアーベル圏とする（$\Sh(X)$、$\Mod R$ など）。元を追うときは、細分つきの元（圏論2~§3.3）とみなす。複体は、次数 $0$ 以上のものを考える（下に有界なら、番号をずらせばよい）。
+
+\subsection{複体の分解を、二重複体で作る}\label{F:ss:ce}
+\begin{lem}[馬蹄の補題]\label{F:lem:horse}
+\tP\ $0\to A\to B\to C\to0$ を短完全列、$A\to I\bu$、$C\to J\bu$ を入射的分解とする。このとき、$B$ の入射的分解 $B\to I\bu\oplus J\bu$（次数ごとの直和）で、次の図式を可換にするものがある。
+\end{lem}
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.6em]
+0\arrow[r] & A\arrow[r]\arrow[d] & I^0\arrow[r]\arrow[d,"i_1"] & I^1\arrow[r]\arrow[d,"i_1"] & \cdots\\
+0\arrow[r] & B\arrow[r,some]\arrow[d] & I^0\oplus J^0\arrow[r,some]\arrow[d,"\pr_2"] & I^1\oplus J^1\arrow[r,some]\arrow[d,"\pr_2"] & \cdots\\
+0\arrow[r] & C\arrow[r] & J^0\arrow[r] & J^1\arrow[r] & \cdots
+\end{tikzcd}\qquad
+\begin{minipage}{4.2cm}\small 上と下の行（馬蹄の 2~本の足）が与えられ、まん中を埋める。\end{minipage}
+\end{zus}
+\begin{proof}
+$I^0$ は入射的なので、$A\to I^0$ は $u:B\to I^0$ に延びる。$v:B\to C\to J^0$ と合わせて、$(u,v):B\to I^0\oplus J^0$ を作る。
+\begin{zus}
+\begin{zu}{$u$ は $I^0$ の入射性から}
+\begin{tikzcd}[column sep=2.4em]
+A\arrow[r,mono]\arrow[d] & B\arrow[dl,some,"u"]\\ I^0 &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{蛇の補題で、余核の列も短完全列になる}
+\begin{tikzcd}[column sep=2em,row sep=1.5em]
+0\arrow[r] & A\arrow[r]\arrow[d,mono] & B\arrow[r]\arrow[d,"{(u,v)}"] & C\arrow[r]\arrow[d,mono] & 0\\ 0\arrow[r] & I^0\arrow[r]\arrow[d,epi] & I^0\oplus J^0\arrow[r]\arrow[d,epi] & J^0\arrow[r]\arrow[d,epi] & 0\\ 0\arrow[r] & A_1\arrow[r] & B_1\arrow[r] & C_1\arrow[r] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+蛇の補題により、まん中の縦の射の核は $0$ で、余核 $A_1,B_1,C_1$ は短完全列になる。$A_1\to I^1$、$C_1\to J^1$ は単射だから、同じことをくり返せばよい。
+\end{proof}
+
+\begin{prop}[Cartan--Eilenberg 分解]\label{F:prop:ce}
+\tP\ 複体 $K\bu$ に対して、入射的対象からなる第 1 象限の二重複体 $I^{p,q}$ と、射 $K^q\to I^{0,q}$ で、次をみたすものがある。
+\begin{enumerate}[before=\raggedright]
+\item どの $q$ についても、行 $0\to K^q\to I^{0,q}\to I^{1,q}\to\cdots$ は完全である。
+\item 縦のコホモロジーをとった列 $H^q(K)\to H^q_{d''}(I^{0,\bullet})\to H^q_{d''}(I^{1,\bullet})\to\cdots$ は、$H^q(K)$ の入射的分解である。
+\item 加法的な関手 $F$ について、$H^q_{d''}(F(I^{p,\bullet}))=F\bigl(H^q_{d''}(I^{p,\bullet})\bigr)$ である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+$Z^q$、$B^q$、$H^q$ を、$K^q$ の中のコサイクル、像、コホモロジーとする。$K$ は、2~種類の短完全列に切り分けられる。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em]
+0\arrow[r] & B^q\arrow[r] & Z^q\arrow[r] & H^q\arrow[r] & 0
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=1.6em]
+0\arrow[r] & Z^q\arrow[r] & K^q\arrow[r,"d"] & B^{q+1}\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+すべての $q$ で、$B^q$ と $H^q$ の入射的分解 $B^{\bullet,q}$、$H^{\bullet,q}$ を選ぶ。補題~\ref{F:lem:horse} を左の列に使って $Z^q$ の分解 $Z^{\bullet,q}$ を、次に右の列に使って $K^q$ の分解 $I^{\bullet,q}$ を作る。縦の微分は、合成
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+I^{p,q}\arrow[r,epi]\arrow[rrr,bend left=24,"d''"] & B^{p,q+1}\arrow[r,mono] & Z^{p,q+1}\arrow[r,mono] & I^{p,q+1}
+\end{tikzcd}
+\end{zus}
+とする。横の微分とは可換で、$K$ の微分とも両立する。作り方から、$d''$ の核は $Z^{p,q}$、像は $B^{p,q+1}$、コホモロジーは $H^{p,q}$ なので、(1) と (2) が成り立つ。短完全列 $0\to B^{p,q}\to Z^{p,q}\to H^{p,q}\to0$ と $0\to Z^{p,q}\to I^{p,q}\to B^{p,q+1}\to0$ は、馬蹄の補題の作り方から直和に分かれている。加法的な関手は直和を保つので、(3) が成り立つ。
+\end{proof}
+
+\subsection{超コホモロジーの 2 つのスペクトル系列}\label{F:ss:hyper}
+\begin{thm}\label{F:thm:hyper}
+\tP\ $F:\cA\to\cB$ を左完全な関手、$K\bu$ を $\cA$ の複体とする。$\bR^nF(K):=H^n(\bR F(K))$ に収束する、第 1 象限の 2~つのスペクトル系列がある。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{横を先に（項ごとのコホモロジーから）}
+\begin{equation}\label{F:eq:one}
+{}''E_1^{q,p}=\bR^pF(K^q),\qquad{}''E_2^{q,p}=H^q\bigl(\bR^pF(K\bu)\bigr)\Longrightarrow\bR^{p+q}F(K).
+\end{equation}
+\item \komidashi{縦を先に（コホモロジーの項から）}
+\begin{equation}\label{F:eq:two}
+{}'E_2^{p,q}=\bR^pF\bigl(H^q(K\bu)\bigr)\Longrightarrow\bR^{p+q}F(K).
+\end{equation}
+\end{itemize}
+\end{thm}
+\begin{proof}
+命題~\ref{F:prop:ce} の $I^{p,q}$ をとる。行が完全なので、定理~\ref{E:thm:stair}(a) により $K\to\Tot(I)$ は擬同型で、$\Tot(I)$ は入射的対象からなるから、$\bR F(K)=F(\Tot I)=\Tot(F(I))$ である。二重複体 $F(I^{p,q})$ に、定理~\ref{E:thm:two} を使う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.2em]
+ & H^p_{d'}(F(I^{\bullet,q}))=\bR^pF(K^q)\arrow[r,"\why{次に縦}"] & H^q\bigl(\bR^pF(K\bu)\bigr)\\ F(I^{p,q})\arrow[ur,"\why{横を先に}"]\arrow[dr,"\why{縦を先に}"'] & & \\ & H^q_{d''}(F(I^{p,\bullet}))=F(H^{p,q})\arrow[r,"\why{次に横}"'] & \bR^pF(H^q(K))
+\end{tikzcd}
+\end{zus}
+横を先に見ると、$I^{\bullet,q}$ は $K^q$ の入射的分解だから、上の行になる。縦を先に見ると、命題~\ref{F:prop:ce}(3) により $F(H^{p,q})$ で、$H^{\bullet,q}$ は $H^q(K)$ の入射的分解だから、下の行になる。
+\end{proof}
+
+\komidashi{基礎3~§7.5 の 2 つのスペクトル系列}$X$ をパラコンパクト Hausdorff 空間（多様体など）、$F=\Gamma(X,-)$、$K\bu=\cK\bu$ を層の複体とする。圏論2~定理~7.7 により、基礎3 の超コホモロジー $\bH^n(X,\cK\bu)$ は $\bR^n\Gamma(X,\cK\bu)$ に等しい。よって、定理~\ref{F:thm:hyper} は、基礎3 が主張だけを述べた (I) と (II) の証明になっている。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+基礎3 & 項 & この巻 & フィルトレーションの番号 \\
+\midrule
+(I) & $E_1^{a,b}=H^a(X,\cK^b)\Rightarrow\bH^{a+b}$ & 横を先に、\eqref{F:eq:one} & $b$（複体の次数） \\
+(II) & $E_2^{a,b}=H^a(X,\cHo^b(\cK\bu))\Rightarrow\bH^{a+b}$ & 縦を先に、\eqref{F:eq:two} & $a$（層のコホモロジーの次数） \\
+\bottomrule
+\end{tabular}
+\caption{基礎3~§7.5 との対応。どちらも $a=p$、$b=q$ である。(I) の $d_r$ は、$b$ を $r$ 増やし、$a$ を $r-1$ 減らす。}\label{F:tab:k3}
+\end{table}
+
+\begin{cor}\label{F:cor:k3}
+\tP\ $X$、$\cK\bu$ は上のとおりとする。
+
+(a) 次は完全である（基礎3~§7.5 で引用した、低い次数の完全列）。
+\[
+\begin{gathered}
+0\to H^1(\Gamma(X,\cK\bu))\to\bH^1(X,\cK\bu)\to\Ker\bigl(H^1(X,\cK^0)\to H^1(X,\cK^1)\bigr)\\
+\xrightarrow{\ d_2\ }H^2(\Gamma(X,\cK\bu))\to\bH^2(X,\cK\bu)
+\end{gathered}
+\]
+
+(b) すべての $H^a(X,\cK^b)$ が有限次元で、$\cK\bu$ が有界なら、$\dim\bH^n\le\sum_{a+b=n}\dim H^a(X,\cK^b)$ で、すべての $n$ で等号が成り立つことと、(I) が $E_1$ で退化することは同値である。
+\end{cor}
+\begin{proof}
+(a) \eqref{F:eq:one} の $2$ ページ目は、$p=0$（フィルトレーションの番号でないほう）の項が $H^q(\Gamma(X,\cK\bu))$ である。定理~\ref{D:thm:five} の $E_2^{1,0}$、$E_2^{0,1}$、$E_2^{2,0}$ は、それぞれ $H^1(\Gamma(\cK\bu))$、$\Ker(H^1(\cK^0)\to H^1(\cK^1))$、$H^2(\Gamma(\cK\bu))$ である。
+\begin{zus}
+\begin{sspage}[x=4.0cm,y=0.95cm]{2}{1}
+\anti{1}\ent{0}{0}{$H^0(\Gamma(\cK\bu))$}\ent{1}{0}{$H^1(\Gamma(\cK\bu))$}\ent{2}{0}{$H^2(\Gamma(\cK\bu))$}\ent{0}{1}{$\Ker(H^1(\cK^0)\to H^1(\cK^1))$}\ent{1}{1}{$\cdots$}\ent{2}{1}{$\cdots$}
+\draw[->,uqc] (e0-1)--(e2-0) node[midway,above right=-2pt,font=\scriptsize]{$d_2$};
+\end{sspage}
+\end{zus}
+（横軸が $b=q$、縦軸が $a=p$ である。）
+
+(b) ページをめくるごとに次元は減り、$d_r\ne0$ があれば、その分だけ真に減る。\eqref{D:eq:dim} による。
+\end{proof}
+
+\begin{exbox}{小さい例：位置だけで退化する}
+$X=\CP^n$、$\cK\bu=\Om\bu_X$（正則 de Rham 複体）とすると、$H^a(\CP^n,\Om^b)$ は $a=b\le n$ で $\C$、ほかは $0$ である\tC。
+\begin{zus}
+\begin{zu}{$E_1^{a,b}$（$n=2$。横軸が $b$、縦軸が $a$）}
+\begin{sspage}{2}{2}
+\ent{0}{0}{$\C$}\ent{1}{1}{$\C$}\ent{2}{2}{$\C$}\ent{0}{1}{$0$}\ent{0}{2}{$0$}\ent{1}{0}{$0$}\ent{1}{2}{$0$}\ent{2}{0}{$0$}\ent{2}{1}{$0$}
+\end{sspage}
+\end{zu}\qquad
+\begin{minipage}{7cm}\small $0$ でない項は、どれも全次数が偶数である。$d_r$ は全次数を $1$ 上げるので、すべて $0$ になる。よって $H^k(\CP^n,\C)$ は、$k=0,2,\dots,2n$ で $\C$、ほかは $0$ である。\end{minipage}
+\end{zus}
+\end{exbox}
+\noindent コンパクト Kähler 多様体では、$\Om\bu_X$ についての (I)（Frölicher のスペクトル系列）は、位置の理由ではなく、調和形式の理論によって $E_1$ で退化する（三種の神器2~§4.4）。そこで引用していたスペクトル系列の一般論も、この節の結果で証明されたことになる。
+
+\subsection{合成関手：Grothendieck のスペクトル系列}\label{F:ss:groth}
+\begin{thm}[Grothendieck]\label{F:thm:groth}
+\tP\ $F:\cA\to\cB$、$G:\cB\to\cC$ を左完全な関手とし、$F$ は入射的対象を $G$ 非輪状な対象に移すとする。$A\in\cA$ について、第 1 象限のスペクトル系列
+\[
+E_2^{p,q}=\bR^pG\bigl(\bR^qF(A)\bigr)\Longrightarrow\bR^{p+q}(GF)(A)
+\]
+があり、低い次数の完全列は次のようになる。
+\[
+0\to\bR^1G(F(A))\to\bR^1(GF)(A)\to G(\bR^1F(A))\xrightarrow{d_2}\bR^2G(F(A))\to\bR^2(GF)(A).
+\]
+\end{thm}
+\begin{proof}
+$A\to I\bu$ を入射的分解とし、$\cB$ の複体 $K\bu:=F(I\bu)$ と関手 $G$ に、定理~\ref{F:thm:hyper} を使う。
+\begin{zus}
+\begin{zu}{横を先に：$G$ 非輪状なので、$p=0$ だけ}
+\begin{tikzcd}[column sep=1em,row sep=0.9em]
+\bR^pG(F(I^q))=0\ \ (p\ge1)\\ \bR^{n}G(K)=H^n(GF(I\bu))=\bR^n(GF)(A)
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{縦を先に：$H^q(K)=\bR^qF(A)$}
+\begin{tikzcd}[column sep=1em,row sep=0.9em]
+{}'E_2^{p,q}=\bR^pG\bigl(H^q(F(I\bu))\bigr)\\ \phantom{{}'E_2^{p,q}}=\bR^pG(\bR^qF(A))
+\end{tikzcd}
+\end{zu}
+\end{zus}
+横を先に見れば、収束先が $\bR^n(GF)(A)$ であることが分かり、縦を先に見れば、主張の $E_2$ になる。後半は定理~\ref{D:thm:five} である。
+\end{proof}
+圏論2~定理~7.8 の $\bR(GF)=\bR G\circ\bR F$ と、同じ仮定である。導来圏の等式を、コホモロジーの群のレベルに下ろすと、等式ではなく、スペクトル系列になる。$\bR F(A)$ を、そのコホモロジー $\bR^qF(A)$ にばらばらにしたときに失われる「つながり」を、$d_2,d_3,\dots$ が受けもっている。
+\begin{zus}
+\begin{tikzcd}[column sep=4em,row sep=1.8em]
+\De^+(\cA)\arrow[r,"\bR F"]\arrow[rr,bend left=26,"\bR(GF)"] & \De^+(\cB)\arrow[r,"\bR G"]\arrow[d,"\why{$H^q$ をとる}"'] & \De^+(\cC)\arrow[d,"\why{$H^{n}$ をとる}"]\\ & \bR^qF(A)\arrow[r,Rightarrow,"\why{スペクトル系列}"] & \bR^n(GF)(A)
+\end{tikzcd}
+\end{zus}
+
+\begin{ex}[群の拡大：Lyndon--Hochschild--Serre]\label{F:ex:lhs}
+$N$ を群 $G$ の正規部分群、$M$ を $\Z[G]$ 加群とする。$M^G=(M^N)^{G/N}$ だから、不変元をとる関手は合成である。
+\begin{zus}
+\begin{tikzcd}[column sep=3.6em]
+\Mod{\Z[G]}\arrow[r,"(-)^N"]\arrow[rr,bend right=22,"(-)^G"'] & \Mod{\Z[G/N]}\arrow[r,"(-)^{G/N}"] & \Ab
+\end{tikzcd}
+\end{zus}
+$(-)^N$ は、$G/N$ の表現を $G$ の表現とみる完全な関手の右随伴なので、入射的対象を保つ（圏論1~命題~7.8(a)）。また、入射的な $\Z[G]$ 加群は、$\Z[N]$ 加群としても入射的である（制限は、完全な関手 $\Z[G]\ot_{\Z[N]}-$ の右随伴だから）ので、$\bR^q(-)^N(M)=H^q(N;M)$ である。よって
+\begin{equation}\label{F:eq:lhs}
+E_2^{p,q}=H^p\bigl(G/N;H^q(N;M)\bigr)\Longrightarrow H^{p+q}(G;M)
+\end{equation}
+となる。$G=\Z/4$、$N=\Z/2$ の場合を、問~\ref{pr:F_lhs} で計算する。
+\end{ex}
+
+\subsection{Leray のスペクトル系列}\label{F:ss:leray}
+\begin{thm}[Leray]\label{F:thm:leray}
+\tP\ $f:X\to Y$ を連続写像、$\sF$ を $X$ の上の層とする。第 1 象限のスペクトル系列
+\[
+E_2^{p,q}=H^p(Y,\bR^qf_*\sF)\Longrightarrow H^{p+q}(X,\sF)
+\]
+がある。
+\end{thm}
+\begin{proof}
+$\Gamma(X,\sF)=\Gamma(Y,f_*\sF)$ で、$f_*$ は完全な関手 $f^{-1}$ の右随伴だから、入射的対象を保つ。定理~\ref{F:thm:groth} を、$F=f_*$、$G=\Gamma(Y,-)$ に使う。
+\end{proof}
+$\bR^qf_*\sF$ は、$V\mapsto H^q(f^{-1}(V),\sF)$ の層化である（圏論2~命題~7.10）。「$Y$ の小さい開集合の上で、$X$ のコホモロジーを先に計算し、それを $Y$ の上でつなぎ合わせる」と読む。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw (0,0.6) rectangle (4.6,2.4);\foreach \x in {0.5,1.0,...,4.1}{\draw[gray!55] (\x,0.6)--(\x,2.4);}
+\fill[blue!20,opacity=0.6] (1.6,0.6) rectangle (2.6,2.4);\draw[thick,blue!60!black] (1.6,0)--(2.6,0);
+\draw[->] (4.0,0.5)--(4.0,0.12) node[midway,right]{$f$};\draw (0,0)--(4.6,0);\node[left] at (0,1.5){$X$};\node[left] at (0,0){$Y$};
+\node[blue!60!black] at (2.1,-0.28){$V$};\node[fill=white,inner sep=1pt] at (2.1,1.5){\scriptsize$f^{-1}(V)$};
+\end{tikzpicture}\qquad
+\begin{minipage}{6.8cm}\small $q$：$f^{-1}(V)$ の、ファイバーの方向のコホモロジー\\[3pt] $p$：$Y$ の方向のコホモロジー\\[3pt] $f^{-1}(V)$ のコホモロジーが $V$ によらず一定なら、$\bR^qf_*\sF$ は局所定数層になる。\end{minipage}
+\end{zus}
+
+\begin{ex}[因子を除く：Gysin の完全列]\label{F:ex:gysin}
+$X$ を複素多様体、$D\subset X$ を滑らかな因子（余次元 1 の閉部分多様体）、$j:U=X\setminus D\to X$ を包含とする。$\bR^qj_*\C_U$ の茎を調べる。$x\in U$ では、$q=0$ のときの $\C$ だけである。$x\in D$ の近くでは、$U$ は（穴あき円板）$\times$（多重円板）の形なので、圏論2~補題~7.12（$T=1$ の場合）により、$q=0,1$ で $\C$、$q\ge2$ で $0$ である。
+
+$q=0$ では $j_*\C_U=\C_X$ である。$q=1$ では、$D$ の局所的な方程式 $z=0$ をとると、$\dd z/z$ の類が茎の基底になる。方程式を $z'=uz$（$u\ne0$）に替えても、$\dd z'/z'=\dd z/z+\dd u/u$ で、$\dd u/u=\dd\log u$ は局所的に完全だから、類は変わらない。よって $\bR^1j_*\C_U\cong i_*\C_D$（$i:D\to X$ は包含）である。
+\begin{zus}
+\begin{zu}{$E_2^{p,q}=H^p(X,\bR^qj_*\C_U)$}
+\begin{sspage}[x=1.55cm]{4}{1}
+\foreach \x in {0,...,4}{\cell[blue!9]{\x}{0}\cell[orange!16]{\x}{1}\ent{\x}{0}{$H^{\x}(X)$}\ent{\x}{1}{$H^{\x}(D)$}}\foreach \x/\y in {0/2,1/3,2/4}{\draw[->,uqc] (e\x-1)--(e\y-0);}
+\end{sspage}
+\end{zu}
+\end{zus}
+$2$ 行しかないので、命題~\ref{D:prop:rows} により、長完全列（\emph{Gysin の完全列}）が出る。
+\begin{equation}\label{F:eq:gysin}
+\cdots\to H^n(X)\to H^n(U)\xrightarrow{\ \mathrm{res}\ }H^{n-1}(D)\xrightarrow{\ d_2\ }H^{n+1}(X)\to H^{n+1}(U)\to\cdots
+\end{equation}
+$\mathrm{res}$ は、$U$ の類を $D$ のまわりの小さい円に沿って積分する射（留数）である。$d_2$ は、$1\in H^0(D)$ を、（定数倍を除いて）$D$ の決めるコホモロジー類 $c_1(\cO(D))$ に送る\tC。
+\end{ex}
+
+\begin{exbox}{小さい例：$\CP^n$ を、無限遠の超平面で切る}
+$X=\CP^n$、$D=\CP^{n-1}$ とすると、$U=\C^n$ は可縮である。\eqref{F:eq:gysin} の $H^k(U)$ は $k\ge1$ で $0$ なので、$d_2:H^{k-1}(\CP^{n-1})\to H^{k+1}(\CP^n)$ は $k\ge1$ で同型である。
+\begin{zus}
+\begin{zu}{$n=2$：$d_2$ が全部を打ち消し、$H^0$ だけが残る}
+\begin{sspage}{4}{1}
+\ent{0}{0}{$\C$}\ent{1}{0}{$0$}\ent{2}{0}{$\C$}\ent{3}{0}{$0$}\ent{4}{0}{$\C$}\ent{0}{1}{$\C$}\ent{1}{1}{$0$}\ent{2}{1}{$\C$}\ent{3}{1}{$0$}\ent{4}{1}{$0$}\draw[->,uqc] (e0-1)--(e2-0);\draw[->,uqc] (e2-1)--(e4-0);
+\end{sspage}
+\end{zu}
+\end{zus}
+$H^1(\CP^n)$ は、$H^{-1}(D)=0$ と $H^1(U)=0$ にはさまれるので $0$ である。こうして、$\CP^n$ のコホモロジーが、$\CP^{n-1}$ のものから帰納的に決まる。
+\end{exbox}
+
+\begin{ex}\label{F:ex:leray2}
+(1) \komidashi{被覆・閉集合の包含}有限枚の被覆 $f:X\to Y$ や、閉集合の包含 $f=i$ では、$f_*$ は完全なので、$\bR^qf_*=0$（$q\ge1$）で、1~行だけになる。よって $H^n(X,\sF)\cong H^n(Y,f_*\sF)$ である。
+
+(2) \komidashi{ファイバー束}$f:X\to Y$ が、多様体の、ファイバー $M$ の束なら、$V$ が可縮なとき $f^{-1}(V)\cong V\times M$ なので、$\bR^qf_*\C_X$ は、ファイバーが $H^q(M;\C)$ の局所定数層である。$Y$ が単連結なら定数層で、$E_2^{p,q}=H^p(Y;H^q(M))$ となる。§\ref{G:sec7} では、整数係数で、積の構造も含めて扱う。
+\end{ex}
+
+\subsection{\texorpdfstring{\Cech{}}{Čech} コホモロジーとのずれ}\label{F:ss:cech}
+$\cU=\{U_i\}$ を空間 $X$ の開被覆、$\sF$ を層とする。前層 $V\mapsto H^q(V,\sF)$ を $\hs^q(\sF)$ と書く。
+
+\begin{thm}\label{F:thm:cech}
+\tP\ どんな空間 $X$ とその開被覆 $\cU$ についても、第 1 象限のスペクトル系列
+\[
+E_1^{p,q}=\Cc^p(\cU,\hs^q(\sF)),\qquad E_2^{p,q}=\cH^p(\cU,\hs^q(\sF))\Longrightarrow H^{p+q}(X,\sF)
+\]
+がある。
+\end{thm}
+\begin{proof}
+$\sF\to\sI\bu$ を入射的分解とし、$K^{p,q}=\Cc^p(\cU,\sI^q)$ とする。圏論2~補題~7.6(b) により、行は $p\ge1$ で完全で、$p=0$ の核は $\sI^q(X)$ である。よって、横を先に見ると $H^n(\Tot K)=H^n(\Gamma(X,\sI\bu))=H^n(X,\sF)$ となる。縦を先に見ると、$\Cc^p(\cU,\sI\bu)=\prod\sI\bu(U_{i_0\cdots i_p})$ で、$\sI\bu|_V$ は $\sF|_V$ の入射的分解だから（同 (a)）、縦のコホモロジーは $\prod H^q(U_{i_0\cdots i_p},\sF)=\Cc^p(\cU,\hs^q(\sF))$ である。
+\end{proof}
+\begin{zus}
+\begin{zu}{下の行が \Cech{} コホモロジー、上の行がずれ}
+\begin{sspage}[x=2.15cm]{2}{2}
+\cell[blue!9]{0}{0}\cell[blue!9]{1}{0}\cell[blue!9]{2}{0}
+\ent{0}{0}{$\cH^0(\cU,\sF)$}\ent{1}{0}{$\cH^1(\cU,\sF)$}\ent{2}{0}{$\cH^2(\cU,\sF)$}
+\ent{0}{1}{$\cH^0(\cU,\hs^1)$}\ent{1}{1}{$\cH^1(\cU,\hs^1)$}\ent{2}{1}{$\cH^2(\cU,\hs^1)$}\ent{0}{2}{$\cH^0(\cU,\hs^2)$}\ent{1}{2}{$\cH^1(\cU,\hs^2)$}\ent{2}{2}{$\cH^2(\cU,\hs^2)$}
+\draw[->,uqc] (e0-1)--(e2-0);\draw[->,uqc] (e0-2)--(e2-1);
+\end{sspage}
+\end{zu}
+\end{zus}
+
+\begin{cor}\label{F:cor:cech}
+\tP\ (a)（Leray の定理）$q\ge1$ で $H^q(U_{i_0\cdots i_p},\sF)=0$ が、すべての交わりで成り立てば、$\cH^n(\cU,\sF)\cong H^n(X,\sF)$ である。
+
+(b) $\cU=\{U,V\}$ なら、Mayer--Vietoris の完全列 $\cdots\to H^n(X,\sF)\to H^n(U,\sF)\oplus H^n(V,\sF)\to H^n(U\cap V,\sF)\to H^{n+1}(X,\sF)\to\cdots$ が出る。
+
+(c) どんな空間でも、被覆の細分についての極限 $\cH^n(X,\sF)$ について、$\cH^1(X,\sF)\cong H^1(X,\sF)$ であり、$\cH^2(X,\sF)\to H^2(X,\sF)$ は単射である。
+\end{cor}
+\begin{proof}
+(a) $q=0$ の行だけが残る。
+
+(b) $E_1$ の列は $p=0,1$ だけなので、問~\ref{pr:C_two} と同じように、長完全列になる（$d_1$ が、制限の差 $H^q(U)\oplus H^q(V)\to H^q(U\cap V)$ である）。
+
+(c) 低い次数の完全列は
+\begin{zus}
+\begin{tikzcd}[column sep=1.2em]
+0\arrow[r] & \cH^1(\cU,\sF)\arrow[r] & H^1(X,\sF)\arrow[r] & \cH^0(\cU,\hs^1(\sF))\arrow[r,"d_2"] & \cH^2(\cU,\sF)\arrow[r] & H^2(X,\sF)
+\end{tikzcd}
+\end{zus}
+である。細分は、$E_2$ と収束先の間の射を引き起こし、フィルター余極限は完全なので、極限をとっても完全である。$\cH^0(\cU,\hs^1)\subset\prod_iH^1(U_i,\sF)$ の元は、極限で $0$ になる。$U_i$ の上の類は、各点のまわりの小さい開集合に制限すると $0$ になるから（圏論2~命題~7.10 で $f=\id$ とすると、$\hs^1(\sF)$ の層化は $\bR^1\id(\sF)=0$ である）、$\cU$ を十分細かくすればよい。よって、3~つ目の項が消えて、主張が出る。
+\end{proof}
+(a) は、基礎3~定理~3.11（次数についての帰納法で証明した）の別証明である。こちらは、パラコンパクト性などの仮定も要らない。(b) は、例~\ref{B:ex:mv} の Mayer--Vietoris の完全列を、層のコホモロジーで導き直したものである。
+
+\begin{exbox}{小さい例：「よくない」被覆でも計算できる}
+$S^2$ を、北極を除いた $U$ と、南極を除いた $V$ で覆う。$U\cap V$ は円周とホモトピー同値なので、$H^1(U\cap V)\ne0$ で、これは定数層 $\Z$ の Leray 被覆ではない。$E_1^{0,q}=H^q(U)\oplus H^q(V)$、$E_1^{1,q}=H^q(U\cap V)$ である。
+\begin{zus}
+\begin{zu}{$E_1$}
+\begin{sspage}{1}{1}
+\ent{0}{0}{$\Z^2$}\ent{1}{0}{$\Z$}\ent{0}{1}{$0$}\ent{1}{1}{$\Z$}\draw[->,uqc] (e0-0)--(e1-0);
+\end{sspage}
+\end{zu}\qquad\quad
+\begin{zu}{$E_2=E_\infty$}
+\begin{sspage}{1}{1}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$0$}\ent{0}{1}{$0$}\ent{1}{1}{$\Z$}
+\end{sspage}
+\end{zu}\qquad
+\begin{minipage}{5.6cm}\small \Cech{} コホモロジー（$q=0$ の行）だけを見ると、$H^2$ を見落とす。$H^2(S^2)=\Z$ は、$(1,1)$、つまり「交わりの上の $H^1$」から来ている。\end{minipage}
+\end{zus}
+\end{exbox}
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\toprule
+名前 & $E_2$（または $E_1$） & 収束先 & もとの二重複体 \\
+\midrule
+超コホモロジー (I) & $E_1$：$H^p(X,\cK^q)$ & $\bH^{p+q}(X,\cK\bu)$ & $\Gamma(X,I^{p,q})$、横を先に \\
+超コホモロジー (II) & $H^p(X,\cHo^q(\cK\bu))$ & $\bH^{p+q}(X,\cK\bu)$ & 同じ、縦を先に \\
+Grothendieck & $\bR^pG(\bR^qF(A))$ & $\bR^{p+q}(GF)(A)$ & $F(I\bu)$ の CE 分解に $G$ \\
+Leray & $H^p(Y,\bR^qf_*\sF)$ & $H^{p+q}(X,\sF)$ & 同上（$F=f_*$） \\
+Lyndon--Hochschild--Serre & $H^p(G/N;H^q(N;M))$ & $H^{p+q}(G;M)$ & 同上（$F=(-)^N$） \\
+\Cech{} から導来関手へ & $\cH^p(\cU,\hs^q(\sF))$ & $H^{p+q}(X,\sF)$ & $\Cc^p(\cU,\sI^q)$ \\
+Cartan--Leray & $H^p(G;H^q(X))$ & $H^{p+q}(X/G)$ & $\Hom_G(P_p,C^q(X))$ \\
+\bottomrule
+\end{tabular}
+\caption{§5・§6 のスペクトル系列。どれも、1~つの二重複体を 2~通りに見たものである（CE は Cartan--Eilenberg の略）。}\label{F:tab:list}
+\end{table}
+
+\subsection*{§\ref*{F:sec6} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$\bR^qf_*\sF$ の茎と、ファイバーのコホモロジー}茎は、ファイバーの\emph{近く}のコホモロジーの極限である。ファイバー $f^{-1}(y)$ そのもののコホモロジーと一致するのは、束や固有写像など、よい場合だけである。例~\ref{F:ex:gysin} の $j$ では、$y\in D$ のファイバーは空なのに、茎は $0$ でない。
+\item \komidashi{$\bR^qf_*$ が定数層とは限らない}ファイバー束でも、1~周するとファイバーのコホモロジーがねじれることがある。$E_2$ は、ねじれた係数のコホモロジーになる。
+\item \komidashi{$\bR G$ に入れるのは複体}$\bR(GF)(A)=\bR G(\bR F(A))$ の右辺を、$\bigoplus\bR^pG(\bR^qF(A))$ に置き換えてはいけない。
+\end{itemize}
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 馬蹄の補題 $\Rightarrow$ Cartan--Eilenberg 分解 $\Rightarrow$ 超コホモロジーの 2~つのスペクトル系列。
+\item $E_2^{p,q}=\bR^pG(\bR^qF(A))\Rightarrow\bR^{p+q}(GF)(A)$（$F$ が入射的対象を $G$ 非輪状に移すとき）。
+\item $E_2^{p,q}=H^p(Y,\bR^qf_*\sF)\Rightarrow H^{p+q}(X,\sF)$。
+\item 滑らかな因子 $D$ の補集合：$\cdots\to H^n(X)\to H^n(U)\to H^{n-1}(D)\to H^{n+1}(X)\to\cdots$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{F:sec6} の問題}
+\begin{probl}{★標準}{F_gysin}
+係数は $\C$ とする。(a) $X$ を種数 $g$ のコンパクト Riemann 面、$D$ を $m\ge1$ 個の点、$U=X\setminus D$ とする。\eqref{F:eq:gysin} から $H^n(U)$ の次元を求めよ（$H^2(U)=0$ は使ってよい）。$D$ の各点のまわりの留数 $r_1,\dots,r_m$ がみたすべき条件を、$d_2$ の言葉で述べよ。(b) $X=\CP^2$、$D$ を滑らかな $d$ 次曲線（種数 $g$）とするとき、$H^n(U)$ の次元を求めよ（$H^4(U)=0$ と、$c_1(\cO(D))\ne0$ は使ってよい）。
+\end{probl}
+\begin{probl}{基本}{F_edge}
+$f:X\to Y$、$\sF$ を $X$ の上の層とする。(a) Leray のスペクトル系列の低い次数の完全列を書け。(b) $f_*\sF$ の $H^1$ が、$\sF$ の $H^1$ に単射で入ることを、\Cech{} コサイクルの言葉で説明せよ。(c) $q\ge1$ で $\bR^qf_*\sF=0$ なら、$H^n(Y,f_*\sF)\cong H^n(X,\sF)$ であることを示せ。
+\end{probl}
+\begin{probl}{標準}{F_lhs}
+$G=\Z/4$、$N=\Z/2$、$G/N=\Z/2$ とし、\eqref{F:eq:lhs} を $M=\Z$（自明な作用）で考える。$H^i(\Z/m;\Z)$ は、$i=0$ で $\Z$、$i\ge2$ が偶数なら $\Z/m$、奇数なら $0$ である。(a) $0\le p\le6$、$0\le q\le4$ の $E_2^{p,q}$ を書け。(b) $H^3(\Z/4;\Z)=0$ から、$d_3:E_3^{1,2}\to E_3^{4,0}$ を決めよ。(c) $H^2$ と $H^4$ の切れ端を求め、$\Z/4$ がどう切り分けられているかを述べよ。(d) $G=\Z/2\times\Z/2$、$N$ を片方の因子とした場合と、$E_2$ は同じか。違いはどこに現れるか。
+\end{probl}
+\begin{probl}{発展}{F_c2}
+$X=\C^2\setminus\{0\}$ とする。被覆 $U_1=\{z\ne0\}$、$U_2=\{w\ne0\}$ は、$\cO_X$ の Leray 被覆である（認めてよい）。(a) $H^1(X,\cO)$ の元が、$\sum_{a,b\ge1}c_{ab}z^{-a}w^{-b}$（$U_1\cap U_2$ で収束する級数）でただ 1~通りに表されることを示せ。$H^q(X,\cO)=0$（$q\ge2$）も示せ。(b) 正則 de Rham 複体 $\Om\bu_X$ についてのスペクトル系列 (I) の $E_1$ を書き、$E_2$ を求めよ。(c) $H^n(X;\C)$ を求め、$X$ が $S^3$ とホモトピー同値であることと比べよ。
+\end{probl}

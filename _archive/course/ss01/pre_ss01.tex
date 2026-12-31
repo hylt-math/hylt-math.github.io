@@ -1,0 +1,176 @@
+\input{pre_course.tex}
+\usepackage{float}
+\setlength{\headheight}{14pt}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\makeatletter\renewcommand{\@pnumwidth}{1.9em}\renewcommand{\@tocrmarg}{2.8em}\makeatother
+\tcbuselibrary{breakable}\tcbset{breakable}
+\AtBeginDocument{\renewcommand{\tablename}{表}}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\newfontfamily\Lat{DejaVu Serif}
+\newcommand{\Cech}{{\Lat \v{C}ech}}
+\renewcommand{\contentsname}{目次}\renewcommand{\figurename}{図}
+% 問題の総数を巻末で aux に書き出し、表紙裏の「全 N 問」に使う
+\newcommand{\kisoprobtotal}{??}
+\makeatletter
+\AtEndDocument{\immediate\write\@auxout{\string\gdef\string\kisoprobtotal{\the\value{probno}}}}
+\makeatother
+\fancyhead[L]{\small 第1巻　スペクトル系列}
+% 問題と解答（ラベルつき。問番号は通し番号で、解答は \ref で番号を引く）
+\newenvironment{probl}[2]{\refstepcounter{probno}\label{pr:#2}\par\medskip\noindent\textbf{問~\theprobno}\;\textcolor{red!60!black}{\small[#1]}\;}{\par}
+\newenvironment{soll}[1]{\par\medskip\noindent\textbf{解答~\ref{pr:#1}}\;}{\par}
+\newcommand{\hint}[1]{\;\textcolor{gray!70!black}{\small（ヒント：#1）}}
+\XeTeXinterchartoks\cjkclose 4095={\cjkglue}
+\renewcommand{\tC}{\mbox{\textcolor{blue!55!black}{\textbf{【文献】}}}}
+\renewcommand{\tP}{\mbox{\textcolor{green!45!black}{\textbf{【証明あり】}}}}
+\renewcommand{\tQ}{\mbox{\textcolor{orange!85!black}{\textbf{【要確認】}}}}
+\relpenalty=1500 \binoppenalty=6000
+% ---- 圏論1・2 のマクロ
+\newcommand{\cA}{\mathcal A}\newcommand{\cB}{\mathcal B}\newcommand{\cC}{\mathcal C}\newcommand{\cD}{\mathcal D}\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}\newcommand{\cJ}{\mathcal J}\newcommand{\cU}{\mathcal U}\newcommand{\cO}{\mathcal O}
+\newcommand{\sF}{\mathcal F}\newcommand{\sG}{\mathcal G}\newcommand{\sH}{\mathcal H}\newcommand{\sK}{\mathcal K}% 層
+\newcommand{\Univ}{\mathfrak U}% 宇宙
+\newcommand{\kk}{\Bbbk}
+\newcommand{\ct}[1]{\mathsf{#1}}% 圏の名前
+\newcommand{\Set}{\ct{Set}}\newcommand{\Ab}{\ct{Ab}}\newcommand{\Grp}{\ct{Grp}}\newcommand{\Top}{\ct{Top}}\newcommand{\Ring}{\ct{Ring}}\newcommand{\CRing}{\ct{CRing}}
+\newcommand{\Mod}[1]{\ct{Mod}_{#1}}\newcommand{\Vect}{\ct{Vect}}\newcommand{\Mfd}{\ct{Mfd}}\newcommand{\CHaus}{\ct{CHaus}}\newcommand{\Mon}{\ct{CMon}}
+\newcommand{\Bun}{\ct{Bun}}
+\newcommand{\Op}{\ct{Op}}% 開集合の圏
+\newcommand{\PSh}{\ct{PSh}}\newcommand{\Sh}{\ct{Sh}}
+\newcommand{\hTop}{\ct{hCW}}
+\newcommand{\Bg}[1]{\ct{B}#1}% 対象が1つの圏
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\op}{^{\mathrm{op}}}
+\newcommand{\Fun}[2]{[#1,#2]}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\yo}{\mathsf y}% 米田の埋め込み
+\newcommand{\el}[1]{{\mathchoice{\textstyle\int}{\textstyle\int}{\scriptstyle\int}{\scriptscriptstyle\int}}\!#1}% 元の圏
+\DeclareMathOperator{\colim}{colim}
+\newcommand{\Lim}{\varprojlim}\newcommand{\Colim}{\varinjlim}
+\DeclareMathOperator{\eq}{eq}\DeclareMathOperator{\coeq}{coeq}
+\DeclareMathOperator{\Ker}{Ker}\DeclareMathOperator{\Coker}{Coker}\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Aut}{Aut}\DeclareMathOperator{\Ob}{Ob}\DeclareMathOperator{\Mor}{Mor}\DeclareMathOperator{\dom}{dom}\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\Cone}{Cone}\DeclareMathOperator{\Map}{Map}\DeclareMathOperator{\ev}{ev}\DeclareMathOperator{\pr}{pr}\DeclareMathOperator{\sgn}{sgn}
+\renewcommand{\End}{\operatorname{End}}\renewcommand{\Hom}{\operatorname{Hom}}\renewcommand{\ch}{\operatorname{ch}}\renewcommand{\supp}{\operatorname{supp}}
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\U}{\mathrm U}\newcommand{\BU}{\mathrm{BU}}\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\To}{\Rightarrow}
+\newcommand{\adj}{\dashv}
+\newcommand{\ot}{\otimes}
+\newcommand{\sh}{^{+}}% 層化
+\newcommand{\cma}[2]{(#1\mskip1mu{\downarrow}\mskip1mu#2)}% コンマ圏
+\newcommand{\simto}{\xrightarrow{\ \sim\ }}
+\newcommand{\Del}{\Delta}
+\newcommand{\Ord}{\ct{Ord}}
+\newcommand{\fp}{f^{\mathrm p}}% 前層の逆像
+\newcommand{\fin}{f^{-1}}
+\newcommand{\Cb}{C_{\mathrm b}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\dd}{\mathrm d}\newcommand{\cL}{\mathcal L}
+\newcommand{\bs}{\boldsymbol}
+% ---- 圏論2 で足したマクロ
+\newcommand{\sE}{\mathcal E}\newcommand{\sI}{\mathcal I}\newcommand{\cS}{\mathcal S}\newcommand{\cK}{\mathcal K}\newcommand{\cW}{\mathcal W}\newcommand{\cG}{\mathcal G}
+\DeclareMathOperator{\Lan}{Lan}\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\Coim}{Coim}\DeclareMathOperator{\Ext}{Ext}\DeclareMathOperator{\Tor}{Tor}\DeclareMathOperator{\Cyl}{Cyl}
+\newcommand{\Alg}[2]{#1^{#2}}% モナド #2 の代数の圏
+\newcommand{\Ch}{\ct{Ch}}% 複体の圏
+\newcommand{\Ho}{\ct K}% ホモトピー圏
+\newcommand{\De}{\ct D}% 導来圏
+\newcommand{\Inj}{\ct{Inj}}
+\newcommand{\Qu}{\mathsf Q}% 局所化の関手
+\newcommand{\bR}{\mathrm R}\newcommand{\bL}{\mathrm L}
+\newcommand{\cHo}{\mathcal H}% コホモロジー層
+\newcommand{\bu}{^{\bullet}}
+\newcommand{\cone}{\mathrm{C}}% 写像錐
+\newcommand{\Desc}{\ct{Desc}}
+% ---- 図式（v2 で追加）
+\usetikzlibrary{decorations.pathreplacing,backgrounds}
+\definecolor{uqc}{RGB}{20,70,190}\definecolor{smc}{RGB}{200,95,0}\definecolor{whc}{gray}{0.38}
+% 線の太さと矢じりは tikz-cd の標準のまま使う。区別は色と線の種類だけで付ける
+\tikzcdset{
+  uniq/.style={dashed,color=uqc},% ただ1つ存在する射
+  some/.style={densely dotted,color=smc},% 存在する射（1つとは限らない）
+  mono/.style={hook},mono'/.style={hook'},epi/.style={two heads},
+  nt/.style={Rightarrow,shorten <=3pt,shorten >=3pt},% 2-セル（自然変換）
+  diagrams={column sep=2.8em,row sep=2.5em},
+  every label/.append style={font=\small}}
+% ⇒ と ＝ の 2 本の線を、白抜きではなく、2 本の線として描く（低い解像度の表示で片方が消えたり、太さが違って見えたりしない）
+\usetikzlibrary{decorations}
+\makeatletter
+\pgfdeclaredecoration{heikou}{init}{%
+  \state{init}[width=0pt,next state=seg]{\pgfpathmoveto{\pgfpoint{0pt}{\pgfdecorationsegmentamplitude}}}
+  \state{seg}[width=1.5pt]{\pgfpathlineto{\pgfpoint{1.5pt}{\pgfdecorationsegmentamplitude}}}
+  \state{final}{\pgfpathlineto{\pgfpoint{\pgfdecoratedremainingdistance}{\pgfdecorationsegmentamplitude}}}}
+\def\dblpre{0pt}\def\dblpost{0pt}
+\tikzcdset{
+  twoline/.style={/tikz/postaction={/tikz/solid,/tikz/double=none,/tikz/arrows=-,/tikz/draw,/tikz/line width=rule_thickness,/tikz/decorate,
+      /tikz/decoration={heikou,amplitude=#1,post=moveto,post length={\dimexpr\dblpost+\pgf@shorten@end@additional\relax},pre=moveto,pre length={\dimexpr\dblpre+\pgf@shorten@start@additional\relax}}}},
+  double line/.code={\tikzset{double equal sign distance,double=none,double=white,dash pattern=on 0pt off 9999pt}\tikzcdset{twoline=1.03pt,twoline=-1.03pt}},
+  Rightarrow/.code={\def\dblpost{2pt}\tikzcdset{double line}\pgfsetarrows{tikzcd implies cap-tikzcd implies}},
+  Leftrightarrow/.code={\def\dblpost{2pt}\def\dblpre{2pt}\tikzcdset{double line}\pgfsetarrows{tikzcd implies-tikzcd implies}},
+  equal/.code={\tikzcdset{double line}\pgfsetarrows{tikzcd implies cap-tikzcd implies cap}}}
+\makeatother
+\newcommand{\why}[1]{\text{\normalfont\scriptsize\sffamily\textcolor{whc}{#1}}}% 四角や三角がなぜ可換か
+\newcommand{\com}{\textcolor{whc}{\circlearrowright}}% 可換
+\newcommand{\eu}[1]{\exists!\,#1}
+\newcommand{\pb}{\text{\Large$\lrcorner$}}% 引き戻しの印
+\newcommand{\po}{\text{\Large$\ulcorner$}}% 押し出しの印
+% 見出しつきの図式。\begin{zu}{見出し} … \end{zu} を横に並べる
+\newsavebox{\zubox}
+\newenvironment{zu}[1]{\def\zutitle{#1}\begin{lrbox}{\zubox}$\displaystyle}{$\end{lrbox}\begin{tabular}[t]{@{}c@{}}{\footnotesize\sffamily\zutitle}\\[5pt]\usebox{\zubox}\end{tabular}}
+\makeatletter
+\newenvironment{zus}{\par\nobreak\vskip-10pt\nobreak\@beginparpenalty=10000\relax\begin{center}\lineskiplimit=8pt\lineskip=14pt\relax}{\end{center}\smallskip}% 図の前で改ページしない。折り返したときは段の間を空ける
+\makeatother
+\newcommand{\zuto}[1]{\raisebox{-6.4ex}{$\xrightarrow{\ \ #1\ \ }$}}% 見出しつきの図式の間の矢印
+\newcommand{\zutoi}[1]{\raisebox{-3.9ex}{$\xrightarrow{\ \ #1\ \ }$}}% 同じ。1 行だけの図式の間
+\newcommand{\dan}[1]{\par\smallskip\noindent\komidashi{#1}}% 証明の中の小見出し
+\newcommand{\Step}[2]{\par\smallskip\noindent\komidashi{第 #1 段（#2）}}% 証明の段
+% 小さい例（番号なし）
+\newtcolorbox{exbox}[1]{colback=green!4!white,colframe=green!35!black,title={#1},fonttitle=\sffamily\bfseries,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,unbreakable}
+% 有向グラフの圏 {V ⇉ E}
+\newcommand{\Gr}{\ct{G}}\newcommand{\gV}{\mathrm V}\newcommand{\gE}{\mathrm E}
+\tikzset{gph/.style={baseline=(current bounding box.center),>={Computer Modern Rightarrow},every node/.style={font=\small}},vx/.style={circle,fill=black,inner sep=1.3pt}}
+
+% ---- スペクトル系列で足したマクロ
+\DeclareMathOperator{\Tot}{Tot}\DeclareMathOperator{\gr}{gr}\DeclareMathOperator{\coker}{Coker}
+\newcommand{\bH}{\mathbb H}% 超コホモロジー
+\newcommand{\Cc}{\check C}\newcommand{\cH}{\check H}% Čech
+\newcommand{\Fil}{F}
+\newcommand{\RP}{\mathbb{RP}}\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\hs}{\mathcal H}% 前層・局所系 V↦H^q(...)
+\newcommand{\Om}{\Omega}
+\newcommand{\dI}{d'}\newcommand{\dII}{d''}
+% ページの絵：\begin{sspage}{pの最大}{qの最大} \ent{p}{q}{中身} \dar{p}{q}{r}{ラベル} \anti{n} \end{sspage}
+\newcommand{\sspx}{1.32}\newcommand{\sspy}{0.8}
+\newenvironment{sspage}[3][]{\def\ssP{#2}\def\ssQ{#3}%
+ \begin{tikzpicture}[baseline=(current bounding box.center),x=\sspx cm,y=\sspy cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to,#1]
+ \begin{scope}[on background layer]
+ \foreach \x in {0,...,\ssP}{\draw[gray!35,line width=0.3pt] (\x+0.5,-0.5)--(\x+0.5,\ssQ+0.5);}
+ \foreach \y in {0,...,\ssQ}{\draw[gray!35,line width=0.3pt] (-0.5,\y+0.5)--(\ssP+0.5,\y+0.5);}
+ \draw[line width=0.5pt] (-0.5,\ssQ+0.62)--(-0.5,-0.5)--(\ssP+0.62,-0.5);
+ \end{scope}
+ \foreach \x in {0,...,\ssP}{\node[font=\scriptsize,text=whc] at (\x,-0.78){$\x$};}
+ \foreach \y in {0,...,\ssQ}{\node[font=\scriptsize,text=whc] at (-0.5-0.19/\sspx*1.32,\y){$\y$};}
+ \node[font=\small] at (\ssP+0.72,-0.78){$p$};\node[font=\small] at (-0.5-0.19/\sspx*1.32,\ssQ+0.78){$q$};}
+ {\end{tikzpicture}}
+\newcommand{\ent}[4][]{\node[#1] (e#2-#3) at (#2,#3){#4};}
+\newcommand{\dar}[5][]{\pgfmathtruncatemacro{\tp}{#2+#4}\pgfmathtruncatemacro{\tq}{#3-#4+1}%
+ \draw[->,line width=0.4pt,#1] (e#2-#3)--(e\tp-\tq) node[midway,above right=-2pt,font=\scriptsize]{#5};}
+\newcommand{\anti}[2][blue!9]{\begin{scope}[on background layer]\pgfmathtruncatemacro{\nn}{#2}\foreach \x in {0,...,\nn}{\pgfmathtruncatemacro{\y}{\nn-\x}%
+ \ifnum\x>\ssP\else\ifnum\y>\ssQ\else\fill[#1] (\x-0.5,\y-0.5) rectangle (\x+0.5,\y+0.5);\fi\fi}\end{scope}}
+\newcommand{\cell}[3][orange!16]{\begin{scope}[on background layer]\fill[#1] (#2-0.5,#3-0.5) rectangle (#2+0.5,#3+0.5);\end{scope}}
+\tikzset{gone/.style={text=gray!65}}% 消える項
+\tikzcdset{path/.style={color=uqc}}% 追っている道
+\newcommand{\F}{\mathbb F}
+
+\tcbset{before={\par\Needspace{11\baselineskip}\addvspace{9pt plus 2pt minus 1pt}\noindent},after={\par\addvspace{9pt plus 2pt minus 1pt}}}
+% 表記と空きの共通設定（この行は最後に置く）
+\input{hyoki.tex}
+% 小見出しなど、ゴシックの中の Č
+\makeatletter
+\let\Cech@min\Cech
+\DeclareRobustCommand{\Cech}{\begingroup\edef\x{\sfdefault}\ifx\f@family\x C\hbox to0pt{\kern-0.45em\raise0.3em\hbox{\special{pdf:literal direct /Span<</ActualText<FEFF>>>BDC}ˇ\special{pdf:literal direct EMC}}\hss}ech\else\Cech@min\fi\endgroup}
+\makeatother

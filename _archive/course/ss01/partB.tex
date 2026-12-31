@@ -1,0 +1,256 @@
+%==================================================
+% スペクトル系列 第1巻　§2
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{図式追跡の復習}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 蛇の補題と長完全列を、「どの道をたどるか」に絞って思い出す。証明は圏論2 で済んでいる。
+\item 2~本の長完全列のはしごで、3~つに 1~つの縦の射が同型なら、1~本の長完全列にまとまることを示す。Mayer--Vietoris の完全列は、その例である。
+\item 複体を 3~段に切り分けたとき、長完全列だけでは足りないことを見て、はじめての $d_2$ を手で作る。
+\end{enumerate}
+\end{goalbox}
+この巻では、環 $R$ の上の加群（$R=\Z$ なら Abel 群）の圏で、元を追う。アーベル圏でも、「全射なので持ち上げる」を「細分して持ち上げる」に読み替えれば、同じ証明が通る（圏論2~§3.3）。§\ref{F:sec6} の層の圏では、その読み替えを使う。
+
+\subsection{蛇と長完全列}\label{B:ss:snake}
+圏論2~定理~3.9（蛇の補題）は、2~つの完全な行をつなぐ射 $\partial:\Ker c\to\Coker a$ を作り、6~項の完全列を与える。
+\begin{zus}
+\begin{zu}{行が完全な可換図式}
+\begin{tikzcd}[column sep=2.2em]
+ & A\arrow[r,"f"]\arrow[d,"a"'] & B\arrow[r,"g"]\arrow[d,"b"] & C\arrow[r]\arrow[d,"c"] & 0\\ 0\arrow[r] & A'\arrow[r,"f'"'] & B'\arrow[r,"g'"'] & C' &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\partial$ の道：左へ、下へ、左へ}
+\begin{tikzcd}[column sep=2.2em]
+ & y\arrow[r,mapsto,"g"]\arrow[d,mapsto,"b"'] & x\arrow[d,mapsto,"c"]\\ z\arrow[r,mapsto,"f'"'] & by\arrow[r,mapsto] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\[
+\Ker a\to\Ker b\to\Ker c\xrightarrow{\ \partial\ }\Coker a\to\Coker b\to\Coker c,\qquad\partial(x)=[z].
+\]
+複体の短完全列 $0\to A\bu\to B\bu\to C\bu\to0$ に使うと、長完全列（圏論2~系~3.10）になる。
+\begin{equation}\label{B:eq:les}
+\cdots\to H^n(A)\to H^n(B)\to H^n(C)\xrightarrow{\ \partial\ }H^{n+1}(A)\to H^{n+1}(B)\to\cdots
+\end{equation}
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.8em]
+H^n(A)\arrow[r] & H^n(B)\arrow[r] & H^n(C)\arrow[dll,rounded corners=7pt,"\partial"{pos=1.02,above},to path={-- ([xshift=3ex]\tikztostart.east) |- ($(\tikztostart.south)!0.5!(\tikztotarget.north)$) \tikztonodes -| ([xshift=-3ex]\tikztotarget.west) -- (\tikztotarget)}]\\
+H^{n+1}(A)\arrow[r] & H^{n+1}(B)\arrow[r] & H^{n+1}(C)
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2em,row sep=1.8em]
+ & y\arrow[r,mapsto]\arrow[d,mapsto,"d"'] & x\\ z\arrow[r,mapsto] & dy &
+\end{tikzcd}
+\end{zus}
+$\partial$ は、$x$ を $B$ に持ち上げ、$d$ を施し、$A$ に戻す射である。\emph{持ち上げて、微分して、戻す}。この 3~拍子が、この巻を通してくり返される。
+
+\begin{exbox}{小さい例：$4$ 倍写像の複体を $2$ で割る}
+$C=(\Z\xrightarrow{4}\Z)$（次数 $0$、$1$）とし、$0\to C\xrightarrow2C\to C/2\to0$ を考える。$C/2$ の微分は $0$ である。
+\begin{zus}
+\begin{zu}{複体の短完全列}
+\begin{tikzcd}[column sep=2.2em]
+\Z\arrow[r,"2"]\arrow[d,"4"'] & \Z\arrow[r]\arrow[d,"4"] & \Z/2\arrow[d,"0"]\\ \Z\arrow[r,"2"'] & \Z\arrow[r] & \Z/2
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\partial(1)=2$}
+\begin{tikzcd}[column sep=2.2em]
+ & 1\arrow[r,mapsto]\arrow[d,mapsto] & 1\\ 2\arrow[r,mapsto] & 4 &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$H^0(C)=0$、$H^1(C)=\Z/4$ なので、長完全列は次のようになる。$\partial$ の像 $\{0,2\}$ は、$2$ 倍写像の核である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em]
+0\arrow[r] & \Z/2\arrow[r,"\partial"] & \Z/4\arrow[r,"2"] & \Z/4\arrow[r] & \Z/2\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+\end{exbox}
+
+長完全列は\emph{自然}である。短完全列の射は、長完全列の射、つまり縦の射が 3~本ずつくり返す「はしご」を引き起こす。縦の 3~本のうち 2~本が同型なら、五項補題（圏論2~問~5(a)）により、残りの 1~本も同型である。では、1~本だけが同型なら、何が言えるか。
+
+\subsection{はしごから、1 本の完全列へ}\label{B:ss:bw}
+\begin{prop}[Barratt--Whitehead の補題]\label{B:prop:bw}
+\tP\ 行が完全な可換図式
+\begin{equation}\label{B:eq:ladder}
+\begin{tikzcd}[column sep=2.4em]
+\cdots\arrow[r] & C^n\arrow[r,"h"]\arrow[d,"\gamma"',"\cong"] & A^n\arrow[r,"f"]\arrow[d,"\alpha"] & B^n\arrow[r,"g"]\arrow[d,"\beta"] & C^{n+1}\arrow[r]\arrow[d,"\gamma"',"\cong"] & \cdots\\
+\cdots\arrow[r] & C'^n\arrow[r,"h'"'] & A'^n\arrow[r,"f'"'] & B'^n\arrow[r,"g'"'] & C'^{n+1}\arrow[r] & \cdots
+\end{tikzcd}
+\end{equation}
+で、どの $\gamma$ も同型なら、次は完全である。
+\[
+\cdots\to A^n\xrightarrow{(\alpha,f)}A'^n\oplus B^n\xrightarrow{\ f'-\beta\ }B'^n\xrightarrow{\ \Delta\ }A^{n+1}\to\cdots,\qquad\Delta=h\gamma^{-1}g'.
+\]
+\end{prop}
+\begin{zus}
+\begin{zu}{$\Delta$ の道：右へ、上へ、右へ}
+\begin{tikzcd}[column sep=2.4em]
+ & C^{n+1}\arrow[r,path,"h"] & A^{n+1}\\ B'^n\arrow[r,path,"g'"'] & C'^{n+1}\arrow[u,path,"\gamma^{-1}"] &
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{まん中の四角だけが残る}
+\begin{tikzcd}[column sep=2.4em]
+A^n\arrow[r,"f"]\arrow[d,"\alpha"'] & B^n\arrow[d,"\beta"]\\ A'^n\arrow[r,"f'"'] & B'^n
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+続く 2~つの射の合成が $0$ になることは、\eqref{B:eq:ladder} の可換性と行の完全性から分かる。まず $f'\alpha-\beta f=0$ である。次に、$g'\beta=\gamma g$、$\alpha h=h'\gamma$ から
+\[
+\Delta(f'a'-\beta b)=h\gamma^{-1}g'f'a'-hgb=0,\qquad\alpha\Delta=h'g'=0,\qquad f\Delta=fh\gamma^{-1}g'=0
+\]
+である。逆に、$0$ に行く元が左から来ることを、3~か所で示す。
+
+\dan{$A'^n\oplus B^n$ で}$f'a'=\beta b$ とする。
+\begin{zus}
+\begin{zu}{(i) $b$ は $A^n$ から来る}
+\begin{tikzcd}[column sep=2.2em]
+a\arrow[r,mapsto,"f"] & b\arrow[r,mapsto,"g"]\arrow[d,mapsto,"\beta"'] & gb=0\arrow[d,mapsto,"\gamma"]\\ a'\arrow[r,mapsto,"f'"'] & \beta b\arrow[r,mapsto,"g'"'] & 0
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{(ii) ずれ $a'-\alpha a$ は $C^n$ から来る}
+\begin{tikzcd}[column sep=2.2em]
+c\arrow[r,mapsto,"h"]\arrow[d,mapsto,"\gamma"'] & hc\arrow[d,mapsto,"\alpha"] & \\ c'\arrow[r,mapsto,"h'"'] & a'-\alpha a\arrow[r,mapsto,"f'"'] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(i) $\gamma gb=g'\beta b=g'f'a'=0$ で、$\gamma$ は単射だから、$gb=0$、よって $b=fa$ と書ける。(ii) $f'(a'-\alpha a)=\beta b-\beta fa=0$ なので、$a'-\alpha a=h'c'$、$c'=\gamma c$ と書ける。$a_1:=a+hc$ とおくと、$\alpha a_1=\alpha a+h'\gamma c=a'$、$fa_1=fa=b$ である。
+
+\dan{$B'^n$ で}$\Delta b'=0$ とする。
+\begin{zus}
+\begin{zu}{(i) $\gamma^{-1}g'b'$ は $B^n$ から来る}
+\begin{tikzcd}[column sep=2.2em]
+b\arrow[r,mapsto,"g"] & \gamma^{-1}g'b'\arrow[r,mapsto,"h"]\arrow[d,mapsto,"\gamma"] & 0\\ b'\arrow[r,mapsto,"g'"'] & g'b' &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{(ii) ずれ $b'-\beta b$ は $A'^n$ から来る}
+\begin{tikzcd}[column sep=2.2em]
+a'\arrow[r,mapsto,"f'"'] & b'-\beta b\arrow[r,mapsto,"g'"'] & g'b'-\gamma gb=0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+したがって $b'=f'a'+\beta b=(f'-\beta)(a',-b)$ である。
+
+\dan{$A^{n+1}$ で}$\alpha a=0$、$fa=0$ とする。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+ & c\arrow[r,mapsto,"h"]\arrow[d,mapsto,"\gamma"'] & a\arrow[r,mapsto,"f"]\arrow[d,mapsto,"\alpha"] & 0\\ b'\arrow[r,mapsto,"g'"'] & \gamma c\arrow[r,mapsto,"h'"'] & 0 &
+\end{tikzcd}
+\end{zus}
+$fa=0$ から $a=hc$ と書ける。$h'\gamma c=\alpha a=0$ なので、$\gamma c=g'b'$ と書けて、$a=h\gamma^{-1}g'b'=\Delta b'$ である。
+\end{proof}
+
+\begin{ex}[Mayer--Vietoris の完全列]\label{B:ex:mv}
+位相空間 $X$ の開集合 $U,V$ が $X=U\cup V$ をみたすとする。空間の対 $(X,V)$、$(U,U\cap V)$ の特異コホモロジーの長完全列を、制限でつなぐ。切除の同型 $H^n(X,V)\cong H^n(U,U\cap V)$\tC が、3~本に 1~本の同型である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em]
+\cdots\arrow[r] & H^n(X,V)\arrow[r]\arrow[d,"\cong"'] & H^n(X)\arrow[r]\arrow[d] & H^n(V)\arrow[r]\arrow[d] & H^{n+1}(X,V)\arrow[r]\arrow[d,"\cong"] & \cdots\\ \cdots\arrow[r] & H^n(U,U\cap V)\arrow[r] & H^n(U)\arrow[r] & H^n(U\cap V)\arrow[r] & H^{n+1}(U,U\cap V)\arrow[r] & \cdots
+\end{tikzcd}
+\end{zus}
+命題~\ref{B:prop:bw} から、次の長完全列が出る。
+\begin{equation}\label{B:eq:mv}
+\cdots\to H^n(X)\to H^n(U)\oplus H^n(V)\to H^n(U\cap V)\xrightarrow{\ \Delta\ }H^{n+1}(X)\to\cdots
+\end{equation}
+§\ref{E:sec5} では、$X$ を何枚もの開集合で覆ったときに、これがスペクトル系列になることを見る。
+\end{ex}
+
+\subsection{3 段に切り分ける：はじめての \texorpdfstring{$d_2$}{d2}}\label{B:ss:three}
+長完全列は、複体を部分複体 $A$ と商 $C$ の 2~段に切り分け、$H(A)$ と $H(C)$ から $H(B)$ を調べる道具だった。もっと細かく切り分けたらどうなるか。複体 $C\bu$ に、部分複体の列
+\[
+C=F^0\supset F^1\supset F^2\supset F^3=0
+\]
+があるとする。$\gr^p:=F^p/F^{p+1}$ とおく（$\gr^2=F^2$）。$H^n(\gr^0)$、$H^n(\gr^1)$、$H^n(\gr^2)$ は分かっているとして、$H^n(C)$ を知りたい。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!6] (0,0) rectangle (5.4,2.4);\draw[fill=blue!14] (0,0) rectangle (5.4,1.6);\draw[fill=blue!26] (0,0) rectangle (5.4,0.8);
+\node at (2.7,2.0){$\gr^0=F^0/F^1$};\node at (2.7,1.2){$\gr^1=F^1/F^2$};\node at (2.7,0.4){$\gr^2=F^2$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (-0.15,0)--(-0.15,2.4) node[midway,left=5pt]{$F^0=C$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (5.55,0)--(5.55,1.6) node[midway,right=5pt]{$F^1$};
+\end{tikzpicture}\qquad
+\begin{minipage}{6.4cm}\small 微分 $d$ は、各段の中で動くか、下の段（$F$ の番号が大きいほう）へ落ちる。上の段へは戻らない。\end{minipage}
+\end{zus}
+
+$x\in H^n(\gr^0)$ が $H^n(C)$ の元から来るかを調べる。$x$ を $x_0\in C^n$ で代表させると、$dx_0\in F^1$ である。
+\begin{description}[leftmargin=2em,labelindent=0pt,font=\normalfont,before=\raggedright]
+\item[{\komidashi{第 1 の障害}}]$dx_0$ を $\gr^1$ で見た類 $d_1x:=[dx_0]\in H^{n+1}(\gr^1)$。これが $0$ でなければ、$x$ は持ち上がらない。
+\item[{\komidashi{第 2 の障害}}]$d_1x=0$ なら、$dx_0=dx_1+z$（$x_1\in F^1$、$z\in F^2$）と書ける。$x_0$ を $x_0-x_1$ に取り替えると、$d(x_0-x_1)=z$ となり、微分は $F^2$ まで落ちた。$z$ の類 $[z]\in H^{n+1}(\gr^2)$ が、次の障害である。
+\end{description}
+\begin{zus}
+\begin{zu}{階段：$x_0$ から $z$ まで}
+\begin{tikzcd}[column sep=3em,row sep=1.5em]
+\why{$\gr^0$} & x_0\arrow[r,mapsto,"d"] & dx_0\arrow[d,equal,"\why{$\gr^1$ で一致}"] & \\ \why{$\gr^1$} & x_1\arrow[r,mapsto,"d"] & dx_1\ (+z)\arrow[d,"\why{ずれ}"] & \\ \why{$\gr^2$} & & z &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+ただし、$x_1$ の選び方は 1~通りではない。$x_1$ を $x_1+y$（$y\in F^1$、$dy\in F^2$）に替えると、$z$ は $z-dy$ に変わる。このような $y$ は $H^n(\gr^1)$ の元を表し、$[dy]=d_1[y]$ である。よって、意味があるのは、商
+\begin{equation}\label{B:eq:d2}
+d_2x:=[z]\in H^{n+1}(\gr^2)\big/d_1H^n(\gr^1)
+\end{equation}
+の元である。
+
+\begin{prop}\label{B:prop:three}
+\tP\ $x\in H^n(\gr^0)$ が、$H^n(C)\to H^n(\gr^0)$ の像に入るための必要十分条件は、$d_1x=0$ かつ $d_2x=0$ である。
+\end{prop}
+\begin{proof}
+$d_2x$ が代表元 $x_0$ によらないことを見る。$x_0$ の取り替えは、$x_0+u+dw$（$u\in F^1$）である。このとき $x_1$ を $x_1+u$ に取り替えれば、$z$ は変わらない。$x_1$ の取り替えについては、上で見た。
+
+$x$ が $H^n(C)$ から来るなら、$dx_0=0$ となる代表元 $x_0$ がある。$x_1=0$、$z=0$ ととれるので、$d_1x=0$、$d_2x=0$ である。
+
+逆に、$d_1x=0$、$d_2x=0$ とする。$d_2x=0$ は、$z=dy+dz'$（$y\in F^1$、$dy\in F^2$、$z'\in F^2$）と書けることを表す。
+\begin{zus}
+\begin{tikzcd}[column sep=1.3em,row sep=1.6em]
+x_0\arrow[d,mapsto,"d"'] & -\ x_1\arrow[d,mapsto,"d"'] & -\ y\arrow[d,mapsto,"d"'] & -\ z'\arrow[d,mapsto,"d"'] &[1em] \why{（$F^0$、$F^1$、$F^1$、$F^2$ の元）}\\ dx_1+z & -\ dx_1 & -\ dy & -\ dz' & =\ 0
+\end{tikzcd}
+\end{zus}
+$x_0-x_1-y-z'$ は $C$ のコサイクルで、$\gr^0$ では $x_0$ に等しい。
+\end{proof}
+
+\begin{exbox}{小さい例：$d_2$ が $0$ でない、いちばん小さい複体}
+$m\ge1$ とする。$C^0=\Z x\oplus\Z y$、$C^1=\Z u\oplus\Z v$、$dx=u$、$dy=u+mv$ とし、$F^1$ を $y,u,v$、$F^2$ を $v$ が生成する部分複体とする。
+\begin{zus}
+\begin{zu}{矢印が $d$（数字は係数）}
+\begin{tikzcd}[column sep=3.4em,row sep=1.1em]
+\why{$\gr^0$} & x\arrow[dr,"1"] & \\ \why{$\gr^1$} & y\arrow[r,"1"']\arrow[dr,"m"'] & u\\ \why{$\gr^2$} & & v
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$x$ からの階段}
+\begin{tikzcd}[column sep=2em,row sep=1.1em]
+x\arrow[r,path] & u & \\ & y\arrow[u,path]\arrow[r,path] & mv
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$H(\gr^0)=\Z x$、$H(\gr^2)=\Z v$ である。$\gr^1$ では $dy=u$ なので $H(\gr^1)=0$ で、$d_1=0$ となる。それでも、$d(x-y)=-mv$ だから $d_2x=-m[v]$ である。実際、$H^0(C)=0$、$H^1(C)=\Z/m$ で、$x$ は（$m$ 倍しても）持ち上がらない。\emph{$\gr^1$ のコホモロジーが $0$ でも、$\gr^1$ は $x$ から $v$ への踏み段として働いている}。
+\end{exbox}
+段がもっと多ければ、障害は $d_1,d_2,d_3,\dots$ と続く。$d_r$ は、$d_1,\dots,d_{r-1}$ をくぐり抜けた元にだけ定まり、値は、$d_1,\dots,d_{r-1}$ の像で割ったものになる。$d_1$ の核と像をとった残りの上に $d_2$ があり、その核と像をとった残りの上に $d_3$ がある。この入れ子を、手作業ではなく、1~つの仕組みで作り出すのが、次の節の完全対である。
+
+\subsection*{§\ref*{B:sec2} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$\partial$ の値は類である}$z$ そのものは $y$ の選び方で変わる。変わらないのは、$H^{n+1}(A)$ での類だけである。
+\item \komidashi{$d_2$ は、どこでも定まっているわけではない}$d_2x$ が意味をもつのは $d_1x=0$ のときだけで、値も商の元である。
+\item \komidashi{命題~\ref{B:prop:bw} の符号}まん中の射は $f'-\beta$ で、$f'+\beta$ ではない。どちらか一方の符号を変えておかないと、合成が $0$ にならない。
+\end{itemize}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\partial$ は「持ち上げて、微分して、戻す」。
+\item はしごの 3~本に 1~本が同型なら、残りの四角から、1~本の長完全列ができる。
+\item 3~段に切り分けると、障害は $d_1x\in H(\gr^1)$ と $d_2x\in H(\gr^2)/\im d_1$ の 2~段階になる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_triple}
+複体の列 $A\subset B\subset C$ について、(a) $0\to B/A\to C/A\to C/B\to0$ の長完全列（三つ組の完全列）を書け。(b) その連結準同型 $H^n(C/B)\to H^{n+1}(B/A)$ は、$0\to B\to C\to C/B\to0$ の連結準同型 $H^n(C/B)\to H^{n+1}(B)$ と、商写像 $H^{n+1}(B)\to H^{n+1}(B/A)$ の合成に等しいことを、元を追って示せ。(c) §\ref{B:ss:three} の $d_1:H^n(\gr^0)\to H^{n+1}(\gr^1)$ を、この形で書け。
+\end{probl}
+\begin{probl}{標準}{B_nine}
+可換図式で、3~つの列がどれも短完全列であるとする。
+\begin{zus}
+\begin{tikzcd}[column sep=1.8em,row sep=1.3em]
+A'\arrow[r]\arrow[d] & B'\arrow[r]\arrow[d] & C'\arrow[d]\\ A\arrow[r]\arrow[d] & B\arrow[r]\arrow[d] & C\arrow[d]\\ A''\arrow[r] & B''\arrow[r] & C''
+\end{tikzcd}
+\end{zus}
+(a) どの行も、続く 2~つの射の合成が $0$ であるとする。3~つの行（両端に $0$ を付ける）のうち 2~つが完全なら、残りの 1~つも完全であることを、各行を複体とみて示せ（$3\times3$ の補題）。(b) 上と下の行が完全でも、まん中の行の合成が $0$ であることを仮定しなければ、まん中の行は完全とは限らないことを、例で示せ。\hint{(b) $A=\Z$、$C=\Z$、$B=\Z^2$ で、合成 $A\to C$ を $0$ でないようにする。}
+\end{probl}
+\begin{probl}{標準}{B_sphere}
+(a) \eqref{B:eq:mv} を使って、$n\ge1$ のとき、球面 $S^n$ の $H^k(S^n;\Z)$ を求めよ。(b) $X=U\cup V$ で、$U$、$V$、$U\cap V$ の整数係数コホモロジーがすべて有限生成で、有限個の次数を除いて $0$ なら、$\chi(X)=\chi(U)+\chi(V)-\chi(U\cap V)$ であることを示せ（$\chi$ は階数の交代和）。
+\end{probl}

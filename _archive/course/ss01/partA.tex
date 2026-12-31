@@ -1,0 +1,114 @@
+%==================================================
+% スペクトル系列 第1巻　§1
+%==================================================
+\section{主題と地図}\label{A:sec1}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 短完全列は、大きなものを 2~つの部品に分ける。部品が 3~つ以上になったとき、部品のコホモロジーから全体のコホモロジーを組み立てる道具が、スペクトル系列である。
+\item その計算は、マス目の絵（ページ）をめくる作業になる。ページの見方を、証明より先に知っておく。
+\item 7~節のつながりと、主な定理の形を眺める。
+\end{enumerate}
+\end{goalbox}
+この節は見取り図である。用語の定義は後の節にあるので、いまは絵の形だけを追えばよい。
+
+\subsection{部品が 2 つのとき、3 つのとき}\label{A:ss:parts}
+複体 $B$ が、部分複体 $A$ と商 $C$ に分かれているとする。長完全列は、$A$ と $C$ のコホモロジーをつなぐ射 $\partial$ を教えてくれる。$\partial$ で打ち消し合った残りが、$H(B)$ の部品である。
+\begin{zus}
+\begin{zu}{部品 2~つ：$\partial$ で打ち消し合う}
+\begin{tikzcd}[column sep=2.4em,row sep=1.3em]
+H^n(C)\arrow[dr,path,"\partial"] & \\ & H^{n+1}(A)
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{部品 3~つ：隣どうしと、1~つ飛ばし}
+\begin{tikzcd}[column sep=3em,row sep=1.3em]
+H^n(\text{1~段目})\arrow[dr,path,"d_1"]\arrow[ddr,smc,bend right=30,"d_2"'] & \\ & H^{n+1}(\text{2~段目})\\ & H^{n+1}(\text{3~段目})
+\end{tikzcd}
+\end{zu}
+\end{zus}
+部品が 3~つになると、隣どうしの打ち消し合い $d_1$ のほかに、1~つ飛ばした打ち消し合い $d_2$ が起こる。$d_2$ は、$d_1$ をくぐり抜けたものの間だけで働く。部品がもっと多ければ、$d_3$、$d_4$ と続く。順番に打ち消していって、最後まで残ったものが、全体のコホモロジーの部品になる。これがスペクトル系列である。
+
+\subsection{ページをめくる}\label{A:ss:page}
+打ち消し合いを、マス目の絵に描く。横軸を $p$、縦軸を $q$ とし、$(p,q)$ のマスに $E_r^{p,q}$ という群を書いたものを、\emph{$r$ ページ目}という。$r$ ページ目の矢印 $d_r$ は、右へ $r$、下へ $r-1$ 進む。矢印の核と像で割ったものが、次のページの同じマスに入る。
+\begin{zus}
+\begin{zu}{$2$ ページ目}
+\begin{sspage}{3}{2}
+\ent{0}{0}{$\ast$}\ent{1}{0}{$\ast$}\ent{2}{0}{$\ast$}\ent{3}{0}{$\ast$}\ent{0}{1}{$\ast$}\ent{1}{1}{$\ast$}\ent{2}{1}{$\ast$}\ent{3}{1}{$\ast$}\ent{0}{2}{$\ast$}\ent{1}{2}{$\ast$}\ent{2}{2}{$\ast$}\ent{3}{2}{$\ast$}
+\foreach \x/\y in {0/2,1/3}{\draw[->,uqc] (e\x-1)--(e\y-0);\draw[->,uqc] (e\x-2)--(e\y-1);}
+\end{sspage}
+\end{zu}\quad\raisebox{-6ex}{$\xrightarrow{\ \Ker/\im\ }$}\quad
+\begin{zu}{$3$ ページ目}
+\begin{sspage}{3}{2}
+\ent{0}{0}{$\ast$}\ent{1}{0}{$\ast$}\ent{2}{0}{$\ast$}\ent{3}{0}{$\ast$}\ent{0}{1}{$\ast$}\ent{1}{1}{$\ast$}\ent{2}{1}{$\ast$}\ent{3}{1}{$\ast$}\ent{0}{2}{$\ast$}\ent{1}{2}{$\ast$}\ent{2}{2}{$\ast$}\ent{3}{2}{$\ast$}
+\draw[->,uqc] (e0-2)--(e3-0);
+\end{sspage}
+\end{zu}
+\end{zus}
+矢印は、どれも $p+q$ を $1$ だけ増やす。ページをめくるたびに矢印は長くなり、やがて絵の外へ出て、何も起こらなくなる。そのときの群 $E_\infty^{p,q}$ のうち、$p+q=n$ のものを集めると、求めたい $H^n$ の切れ端がそろう。
+\begin{exbox}{小さい例：$S^3$ のコホモロジーから、$d_2$ が分かる}
+球面 $S^3$ は、$S^2$ の各点の上に円周 $S^1$ を立てた形をしている（Hopf ファイバー束）。$2$ ページ目には、$S^2$ の方向（$p$）と $S^1$ の方向（$q$）のコホモロジーを並べる。
+\begin{zus}
+\begin{zu}{$2$ ページ目}
+\begin{sspage}{2}{1}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$0$}\ent{2}{0}{$\Z$}\ent{0}{1}{$\Z$}\ent{1}{1}{$0$}\ent{2}{1}{$\Z$}\draw[->,uqc] (e0-1)--(e2-0) node[midway,above right=-2pt,font=\scriptsize]{$d_2$};
+\end{sspage}
+\end{zu}\qquad
+\begin{minipage}{7.6cm}\small もし $d_2=0$ なら、$H^1=H^2=\Z$ となり、$S^2\times S^1$ のコホモロジーになる。$S^3$ では $H^1=H^2=0$ なので、$d_2$ は同型である。$d_2$ は、円周の束が\emph{どれだけねじれているか}を測っている。\end{minipage}
+\end{zus}
+\end{exbox}
+
+\subsection{2 通りに数える}\label{A:ss:count}
+部品への分け方は、1~つとは限らない。縦横に並んだ二重複体は、縦に切っても、横に切ってもよい。同じ全体を 2~通りに分けて、片方が簡単になれば、もう片方について何かが分かる。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\foreach \x in {0,...,3}{\foreach \y in {0,...,2}{\fill (\x*0.7,\y*0.6) circle (1.2pt);}}
+\foreach \x in {0,...,3}{\draw[uqc,rounded corners=4pt] (\x*0.7-0.18,-0.2) rectangle (\x*0.7+0.18,1.4);}
+\node[uqc] at (1.05,-0.55){\small 縦に切る};
+\node at (3.6,0.6){$\Longrightarrow$};\node at (5.2,0.6){\small 同じ $H^n(\Tot)$};\node at (6.85,0.6){$\Longleftarrow$};
+\begin{scope}[xshift=8.4cm]
+\foreach \x in {0,...,3}{\foreach \y in {0,...,2}{\fill (\x*0.7,\y*0.6) circle (1.2pt);}}
+\foreach \y in {0,...,2}{\draw[smc,rounded corners=4pt] (-0.2,\y*0.6-0.18) rectangle (2.3,\y*0.6+0.18);}
+\node[smc] at (1.05,-0.55){\small 横に切る};
+\end{scope}
+\end{tikzpicture}
+\end{zus}
+蛇の補題、五項補題、de Rham の定理、$\Tor$ の対称性は、どれもこの方法で証明できる（§\ref{E:sec5}）。
+
+\subsection{主な定理と節の関係}\label{A:ss:main}
+\komidashi{完全対とその導来（定理~\ref{C:thm:derive}・\ref{C:thm:formula}）}長完全列をつないだ三角形から、次の三角形を作る。$d_r$ は、$i$ を $r-1$ 回逆にたどる道になる。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em,row sep=2em]
+D\arrow[rr,"i"] & & D\arrow[dl,"j"]\\ & E\arrow[ul,"k"] &
+\end{tikzcd}\quad\raisebox{0.2em}{$\xrightarrow{\ \text{導来}\ }$}\quad
+\begin{tikzcd}[column sep=1.4em,row sep=2em]
+i(D)\arrow[rr] & & i(D)\arrow[dl]\\ & H(E)\arrow[ul] &
+\end{tikzcd}\quad\raisebox{0.2em}{$\xrightarrow{\ \text{導来}\ }$}\quad$\cdots$
+\end{zus}
+
+\komidashi{収束定理（定理~\ref{D:thm:conv}）}$E_\infty^{p,q}$ は、$H^{p+q}$ のフィルトレーションの切れ端である。
+
+\komidashi{二重複体の 2~つのスペクトル系列（定理~\ref{E:thm:two}）}縦を先に見るか、横を先に見るか。
+
+\komidashi{超コホモロジー、Grothendieck、Leray（定理~\ref{F:thm:hyper}・\ref{F:thm:groth}・\ref{F:thm:leray}）}基礎3~§7.5 で主張だけを使った 2~つのスペクトル系列を、ここで証明する。Leray のスペクトル系列は、写像 $f:X\to Y$ に沿って、コホモロジーを 2~段階で計算する。
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=1.4em]
+X\arrow[d,"f"] & \why{ファイバーに沿って}\ \bR^qf_*\sF\arrow[d,mapsto]\\ Y & \why{$Y$ の上で}\ H^p(Y,\bR^qf_*\sF)\Longrightarrow H^{p+q}(X,\sF)
+\end{tikzcd}
+\end{zus}
+
+\komidashi{Serre のスペクトル系列と積（定理~\ref{G:thm:serre}・\ref{G:thm:mult}）、$\pi_4(S^3)=\Z/2$（定理~\ref{G:thm:pi4}）}ファイバー束 $F\to E\to B$ の 3~つの空間のコホモロジーを結びつける。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=9mm},>=tikzcd to]
+\node[box] (s2) at (0,0) {§2 図式追跡、\\はじめての $d_2$};
+\node[box,very thick] (s3) at (4.2,0) {§3 完全対};
+\node[box,very thick] (s4) at (8.2,0) {§4 収束、\\5~項、2~行、2~列};
+\node[box] (s5) at (12.3,0) {§5 二重複体};
+\node[box] (s6) at (8.2,-2.1) {§6 層：超コホモロジー、\\Leray};
+\node[box] (s7) at (12.8,-2.1) {§7 Serre、積、\\骨格};
+\draw[->] (s2)--(s3);\draw[->] (s3)--(s4);\draw[->] (s4)--(s5);\draw[->] (s5)--(s6);\draw[->] (s5)--(s7);\draw[->,densely dashed] (s3)|-(4.2,-3.4)-|(s7);
+\end{tikzpicture}
+\caption{節の関係。§6 と §7 は、互いに独立に読める。破線は、§7.5 の骨格のフィルトレーションが、二重複体ではなく、完全対を直接使うことを表す。}\label{A:fig:map}
+\end{figure}
+
+スペクトル系列は、Leray が 1946~年に発表した層のコホモロジーの研究に始まる [Le]。その着想は、第 2 次世界大戦中の捕虜収容所での研究にさかのぼる [Mi]。Koszul が代数的な形を取り出し [Ko]、Serre が 1951~年の論文で、ファイバー空間のホモロジーとホモトピー群の計算に使った [Se]。完全対は Massey による [Ma]。合成関手のスペクトル系列は、Grothendieck の 1957~年の論文にある [Gr]。どの定理も標準的な結果で、証明の組み立てと図、文章、例の選び方、問題は、この教材のために書き起こしたものである。

@@ -1,0 +1,256 @@
+%==================================================
+% スペクトル系列 第1巻　§4
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{収束と、低い次数の読み方}\label{D:sec4}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item ページをめくり続けた最後の項 $E_\infty$ は、求めたい $H(C)$ を切り分けた一切れ一切れである。これが収束である。
+\item $E_\infty$ から $H(C)$ に戻るときに残る不定さ（拡大の問題）を、例で知る。
+\item 計算でいちばんよく使う形、5~項の完全列、2~行の場合、2~列の場合の長完全列、比較定理を証明する。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{最後のページは何を表すか}\label{D:ss:conv}
+この節では、複体 $C$ のフィルトレーションが、次数ごとに有限であるとする。つまり、どの $n$ についても、$F^sC^n=C^n$、$F^tC^n=0$ となる整数 $s<t$ がある。このとき、$(p,q)$ を決めると、$r$ が十分大きければ、$d_r$ の行き先も、$d_r$ の来る元も $0$ の場所になる。よって $E_r^{p,q}=E_{r+1}^{p,q}=\cdots$ で、この値を $E_\infty^{p,q}$ と書く。
+\begin{zus}
+\begin{zu}{$E_r^{1,2}$ に出入りする矢印は、やがて枠の外に出る}
+\begin{sspage}{5}{4}
+\ent{1}{2}{$E^{1,2}$}\ent{3}{1}{$\cdot$}\ent{4}{0}{$\cdot$}\ent{0}{2}{$\cdot$}\ent{2}{2}{$\cdot$}
+\node (z) at (5,-1.3){};\node (w) at (-1.25,3.05){};\node (v) at (-2.2,4.0){};
+\draw[->] (e1-2)--(e2-2) node[pos=.6,above,font=\scriptsize]{$d_1$};\draw[->] (e1-2)--(e3-1) node[pos=.7,above,font=\scriptsize]{$d_2$};\draw[->] (e1-2)--(e4-0) node[pos=.75,above right=-2pt,font=\scriptsize]{$d_3$};\draw[->,densely dotted] (e1-2)--(z) node[pos=.8,left,font=\scriptsize]{$d_4$};
+\draw[->] (e0-2)--(e1-2);\draw[->,densely dotted] (w)--(e1-2) node[pos=.3,above right=-2pt,font=\scriptsize]{$d_2$};
+\end{sspage}
+\end{zu}
+\end{zus}
+一方、$H^n(C)$ にもフィルトレーションが入る。「$F^p$ のコサイクルで代表できる類」の全体
+\begin{equation}\label{D:eq:fil}
+F^pH^n(C):=\im\bigl(H^n(F^p)\to H^n(C)\bigr)
+\end{equation}
+である。$H^n(C)=F^sH^n\supset F^{s+1}H^n\supset\cdots\supset F^tH^n=0$ となる。
+
+\begin{thm}[収束定理]\label{D:thm:conv}
+\tP\ $C$ のフィルトレーションが次数ごとに有限なら、自然な同型
+\[
+E_\infty^{p,q}\cong F^pH^{p+q}(C)\big/F^{p+1}H^{p+q}(C)
+\]
+がある。このことを、$E_r^{p,q}\Longrightarrow H^{p+q}(C)$ と書き、スペクトル系列は $H(C)$ に\emph{収束する}という。
+\end{thm}
+\begin{proof}
+$n=p+q$ とする。定理~\ref{C:thm:formula} の $Z_r$、$B_r$ を、$r$ が十分大きいところで見る。
+
+\dan{$Z_\infty$}$H^{n+1}(F^{p+r})\to H^{n+1}(F^{p+1})$ は、$r$ が大きいと $F^{p+r}C^{n+1}=0$ なので $0$ である。よって $Z_\infty=k^{-1}(0)=\Ker k=\im j$ である。
+
+\dan{$B_\infty$}$r$ が大きいと、$H^n(F^p)\to H^n(F^{p-r+1})$ は、$H^n(F^p)\to H^n(C)$ と同じ核をもつ（$F^{p-r+1}$ が、次数 $n-1$、$n$ で $C$ に一致するから）。この射を $\pi_p$ と書くと、$B_\infty=j(\Ker\pi_p)$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em,row sep=2.2em]
+H^n(F^{p+1})\arrow[r,"i"]\arrow[d,epi,"\pi_{p+1}"'] & H^n(F^p)\arrow[r,"j"]\arrow[d,epi,"\pi_p"] & \im j=Z_\infty\arrow[r]\arrow[d,uniq,epi,"\exists!"] & 0\\
+F^{p+1}H^n\arrow[r,mono] & F^pH^n\arrow[r] & F^pH^n/F^{p+1}H^n\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+2~つの行は完全で、左の四角は可換である。よって右の射がただ 1~つ定まり、$\pi_p$ が全射だから、これも全射である。核は、$jx$ で、$\pi_px\in F^{p+1}H^n$ となるものである。このとき $\pi_px=\pi_p(iy)$ と書けるので、$x-iy\in\Ker\pi_p$、$jx=j(x-iy)\in B_\infty$ である。逆に、$B_\infty=j(\Ker\pi_p)$ は $0$ に行く。よって $Z_\infty/B_\infty\cong F^pH^n/F^{p+1}H^n$ である。
+\end{proof}
+つまり、全次数 $n$ の斜めの線の上に並んだ $E_\infty$ の項は、$H^n(C)$ を薄く切ったものである。左上の項が商、右下の項が部分になる。
+\begin{zus}
+\begin{zu}{$n=2$ の斜めの線}
+\begin{sspage}{2}{2}
+\anti{2}\ent{0}{2}{$E_\infty^{0,2}$}\ent{1}{1}{$E_\infty^{1,1}$}\ent{2}{0}{$E_\infty^{2,0}$}
+\end{sspage}
+\end{zu}\qquad\quad
+\begin{zu}{$H^2$ の切り分け}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!5] (0,0) rectangle (3.4,2.4);\draw[fill=blue!12] (0,0) rectangle (3.4,1.6);\draw[fill=blue!24] (0,0) rectangle (3.4,0.8);
+\node at (1.7,2.0){$E_\infty^{0,2}$};\node at (1.7,1.2){$E_\infty^{1,1}$};\node at (1.7,0.4){$E_\infty^{2,0}$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (3.5,0)--(3.5,1.6) node[midway,right=5pt]{$F^1H^2$};\node[right] at (3.55,2.1){$H^2=F^0H^2$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (-0.1,0)--(-0.1,0.8) node[midway,left=5pt]{$F^2H^2$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\[
+0\to E_\infty^{2,0}\to F^1H^2\to E_\infty^{1,1}\to0,\qquad0\to F^1H^2\to H^2\to E_\infty^{0,2}\to0 .
+\]
+
+ある $r$ から先の $d$ がすべて $0$ のとき、スペクトル系列は $E_r$ で\emph{退化}するという。このとき $E_r=E_\infty$ である。
+
+\begin{exbox}{小さい例：答えから、微分を決める}
+$S^1\to S^3\to S^2$（Hopf ファイバー束）には、$E_2^{p,q}=H^p(S^2;H^q(S^1))\Longrightarrow H^{p+q}(S^3)$ というスペクトル系列がある（§\ref{G:sec7}）。$0$ でない項は 4~つの $\Z$ だけである。
+\begin{zus}
+\begin{zu}{$2$ ページ目}
+\begin{sspage}{2}{1}
+\anti{1}\ent{0}{0}{$\Z$}\ent{1}{0}{$0$}\ent{2}{0}{$\Z$}\ent{0}{1}{$\Z$}\ent{1}{1}{$0$}\ent{2}{1}{$\Z$}\dar[uqc]{0}{1}{2}{$d_2$}
+\end{sspage}
+\end{zu}\qquad\quad
+\begin{zu}{$3$ ページ目 $=E_\infty$}
+\begin{sspage}{2}{1}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$0$}\ent{2}{0}{$0$}\ent{0}{1}{$0$}\ent{1}{1}{$0$}\ent{2}{1}{$\Z$}
+\end{sspage}
+\end{zu}
+\end{zus}
+$H^1(S^3)=0$ なので、$E^{0,1}$ は消えなければならない。機会は $d_2$ だけだから、$d_2$ は単射である。$H^2(S^3)=0$ なので、$E^{2,0}$ も消えなければならず、$d_2$ は全射でもある。よって $d_2$ は同型で、残った $E^{0,0}$ と $E^{2,1}$ が、$H^0(S^3)$ と $H^3(S^3)$ になる。微分の中身を知らなくても、答えの一部から、微分が決まってしまう。
+\end{exbox}
+
+\begin{rem}[有限でないとき]\label{D:rem:inf}
+有限でないフィルトレーションでは、$E_\infty$ が $H(C)$ を決めるとは限らない。たとえば $\Z$ を次数 $0$ においた複体に、$F^p=2^p\Z$（$p\ge0$）を入れると、$E_1^{p,-p}=\Z/2$ で、すべての $d_r$ は $0$ である。$\Z$ を $2$ 進整数の群 $\Z_2$ に替えても、同じ $E_1$ になる。この巻では、有限の場合だけを使う。有限でない場合は、第2巻で必要になったときに扱う。
+\end{rem}
+
+\subsection{切れ端から、もとの群へ}\label{D:ss:ext}
+体の上のベクトル空間なら、切れ端の次元を足せばよい。
+\begin{equation}\label{D:eq:dim}
+\dim H^n(C)=\sum_{p+q=n}\dim E_\infty^{p,q}\le\sum_{p+q=n}\dim E_r^{p,q}.
+\end{equation}
+Abel 群では、切れ端が分かっても、群は 1~つに決まらない。これを\emph{拡大の問題}という。
+\begin{zus}
+\begin{zu}{切れ端はどちらも $\Z/2$ と $\Z/2$}
+\begin{tikzcd}[column sep=2em,row sep=0.7em]
+0\arrow[r] & \Z/2\arrow[r,"2"] & \Z/4\arrow[r] & \Z/2\arrow[r] & 0\\ 0\arrow[r] & \Z/2\arrow[r,"i_1"] & \Z/2\oplus\Z/2\arrow[r,"\pr_2"] & \Z/2\arrow[r] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+商にあたる項が自由 Abel 群なら、短完全列は分裂するので、この問題は起こらない。
+
+ページをめくるたびに項は減っていくが、変わらない量がある。
+\begin{prop}\label{D:prop:euler}
+\tP\ ある $r$ について、$E_r^{p,q}$ が体の上の有限次元のベクトル空間で、有限個を除いて $0$ なら、
+\[
+\sum_{p,q}(-1)^{p+q}\dim E_r^{p,q}=\sum_{p,q}(-1)^{p+q}\dim E_{r+1}^{p,q}=\cdots=\sum_n(-1)^n\dim H^n(C).
+\]
+\end{prop}
+\begin{proof}
+$(E_r,d_r)$ を、全次数 $n=p+q$ で見ると、有限次元の複体である。複体の次元の交代和は、コホモロジーの次元の交代和に等しい（圏論2~問~20(a)）。最後は \eqref{D:eq:dim} による。
+\end{proof}
+
+\subsection{端の射と、5 項の完全列}\label{D:ss:five}
+$p<0$ または $q<0$ で $E_r^{p,q}=0$ のとき、スペクトル系列は\emph{第 1 象限}にあるという。ここから先は、$r\ge2$ から見る。
+
+下の端 $q=0$ の項からは、矢印が出ない（行き先の $q$ が負になる）。入ってくるだけなので、$E_{r+1}^{p,0}$ は $E_r^{p,0}$ の商である。左の端 $p=0$ の項には、矢印が入らない。出ていくだけなので、$E_{r+1}^{0,q}$ は $E_r^{0,q}$ の部分である。こうして、$H^n$ との間に、2~つの\emph{端の射}ができる。
+\begin{zus}
+\begin{zu}{下の端：商になっていき、$H^n$ の部分になる}
+\begin{tikzcd}[column sep=1.5em]
+E_2^{n,0}\arrow[r,epi]\arrow[rrr,bend left=30,uqc] & \cdots\arrow[r,epi] & E_\infty^{n,0}\arrow[r,mono] & H^n
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{左の端：$H^n$ の商になり、部分になっていく}
+\begin{tikzcd}[column sep=1.5em]
+H^n\arrow[r,epi]\arrow[rrr,bend left=30,uqc] & E_\infty^{0,n}\arrow[r,mono] & \cdots\arrow[r,mono] & E_2^{0,n}
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\begin{thm}[低い次数の 5 項完全列]\label{D:thm:five}
+\tP\ 第 1 象限にあり、$E_2^{p,q}\Longrightarrow H^{p+q}$ なら、次は完全である。
+\begin{equation}\label{D:eq:five}
+0\to E_2^{1,0}\to H^1\to E_2^{0,1}\xrightarrow{\ d_2\ }E_2^{2,0}\to H^2 .
+\end{equation}
+\end{thm}
+\begin{zus}
+\begin{zu}{5~項は、左下のすみにある}
+\begin{sspage}{3}{2}
+\anti{1}\ent{0}{0}{$\cdot$}\ent{1}{0}{$E_2^{1,0}$}\ent{2}{0}{$E_2^{2,0}$}\ent{0}{1}{$E_2^{0,1}$}\ent{1}{1}{$\cdot$}\ent{0}{2}{$\cdot$}\ent{3}{0}{$\cdot$}\ent{2}{1}{$\cdot$}\dar[uqc]{0}{1}{2}{$d_2$}
+\end{sspage}
+\end{zu}\qquad
+\begin{zu}{つなぎ方}
+\begin{tikzcd}[column sep=0.6em,row sep=1.2em]
+ & & & E_\infty^{0,1}\arrow[dr,mono] & & & & E_\infty^{2,0}\arrow[dr,mono] & \\ E_2^{1,0}\arrow[r,equal] & E_\infty^{1,0}\arrow[r,mono] & H^1\arrow[ur,epi]\arrow[rr] & & E_2^{0,1}\arrow[rr,"d_2"'] & & E_2^{2,0}\arrow[ur,epi]\arrow[rr] & & H^2
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+$E^{1,0}$ には、$r\ge2$ の矢印は出入りしないから、$E_\infty^{1,0}=E_2^{1,0}$ である。$E^{0,1}$ から出るのは $d_2$ だけ、$E^{2,0}$ に入るのも $d_2$ だけなので（$d_r$ の来る元の $p$ は $2-r\ge0$ でなければならない）、
+\[
+E_\infty^{0,1}=\Ker(d_2:E_2^{0,1}\to E_2^{2,0}),\qquad E_\infty^{2,0}=\Coker(d_2:E_2^{0,1}\to E_2^{2,0})
+\]
+である。定理~\ref{D:thm:conv} の $0\to E_\infty^{1,0}\to H^1\to E_\infty^{0,1}\to0$ と $E_\infty^{2,0}\subset H^2$ を、右の図のようにつなげばよい。
+\end{proof}
+5~項の次は、$\Ker(H^2\to E_2^{0,2})\to E_2^{1,1}\xrightarrow{d_2}E_2^{3,0}$ と続く（問~\ref{pr:D_seven}）。
+
+\subsection{2 行だけ、2 列だけの場合}\label{D:ss:two}
+$0$ でない行や列が 2~つだけなら、$0$ でない微分は 1~種類しかなく、スペクトル系列は 1~本の長完全列に戻る。
+
+\begin{prop}[2 行の場合]\label{D:prop:rows}
+\tP\ $m\ge1$ とし、第 1 象限の $E_2^{p,q}\Longrightarrow H^{p+q}$ が、$q=0,m$ 以外で $0$ なら、次は完全である。
+\begin{equation}\label{D:eq:rows}
+\cdots\to H^{n}\to E_2^{n-m,m}\xrightarrow{d_{m+1}}E_2^{n+1,0}\to H^{n+1}\to E_2^{n-m+1,m}\xrightarrow{d_{m+1}}\cdots
+\end{equation}
+\end{prop}
+\begin{prop}[2 列の場合]\label{D:prop:cols}
+\tP\ $m\ge2$ とし、$p=0,m$ 以外で $0$ なら、次は完全である。
+\begin{equation}\label{D:eq:cols}
+\cdots\to H^{n}\to E_2^{0,n}\xrightarrow{d_{m}}E_2^{m,n-m+1}\to H^{n+1}\to E_2^{0,n+1}\xrightarrow{d_{m}}\cdots
+\end{equation}
+\end{prop}
+\begin{zus}
+\begin{zu}{2~行：$d_{m+1}$ だけが、$m$ 行目から $0$ 行目へ届く}
+\begin{sspage}{4}{2}
+\cell[blue!9]{0}{0}\cell[blue!9]{1}{0}\cell[blue!9]{2}{0}\cell[blue!9]{3}{0}\cell[blue!9]{4}{0}\cell[blue!9]{0}{2}\cell[blue!9]{1}{2}\cell[blue!9]{2}{2}\cell[blue!9]{3}{2}\cell[blue!9]{4}{2}
+\foreach \x in {0,...,4}{\ent{\x}{0}{$\ast$}\ent{\x}{2}{$\ast$}\ent{\x}{1}{$0$}}\draw[->,uqc] (e0-2)--(e3-0);\draw[->,uqc] (e1-2)--(e4-0);
+\end{sspage}
+\end{zu}\qquad
+\begin{zu}{2~列：$d_m$ だけが届く}
+\begin{sspage}{3}{3}
+\foreach \y in {0,...,3}{\cell[blue!9]{0}{\y}\cell[blue!9]{3}{\y}\ent{0}{\y}{$\ast$}\ent{3}{\y}{$\ast$}\ent{1}{\y}{$0$}\ent{2}{\y}{$0$}}\draw[->,uqc] (e0-3)--(e3-1);\draw[->,uqc] (e0-2)--(e3-0);
+\end{sspage}
+\end{zu}
+\end{zus}
+\begin{proof}
+2~行の場合を示す。$d_{m+1}$ だけが $0$ でない可能性があるので、$E_\infty^{p,0}=\Coker(d_{m+1}:E_2^{p-m-1,m}\to E_2^{p,0})$、$E_\infty^{p,m}=\Ker(d_{m+1}:E_2^{p,m}\to E_2^{p+m+1,0})$ である。全次数 $n$ の斜めの線には 2~項しかないから、定理~\ref{D:thm:conv} は、短完全列 $0\to E_\infty^{n,0}\to H^n\to E_\infty^{n-m,m}\to0$ になる。これをつなぐ。
+\begin{zus}
+\begin{tikzcd}[column sep=0.75em,row sep=1.3em]
+ & E_\infty^{n,0}\arrow[dr,mono] & & & & E_\infty^{n+1,0}\arrow[dr,mono] & & \\ E_2^{n,0}\arrow[ur,epi]\arrow[rr] & & H^n\arrow[rr]\arrow[dr,epi] & & E_2^{n-m,m}\arrow[rr,"d_{m+1}"] & & \ E_2^{n+1,0}\ \cdots\arrow[ul,epi,crossing over] \\ & & & E_\infty^{n-m,m}\arrow[ur,mono] & & & &
+\end{tikzcd}
+\end{zus}
+$E_2^{n-m,m}\to E_2^{n+1,0}$ の核が $E_\infty^{n-m,m}$、余核が $E_\infty^{n+1,0}\subset H^{n+1}$ なので、どこでも完全である。
+
+2~列の場合も同じで、短完全列 $0\to E_\infty^{m,n-m}\to H^n\to E_\infty^{0,n}\to0$ と、$E_\infty^{0,n}=\Ker d_m$、$E_\infty^{m,n-m}=\Coker(d_m:E_2^{0,n-1}\to E_2^{m,n-m})$ をつなぐ。
+\end{proof}
+2~行の場合は Gysin の完全列、2~列の場合は Wang の完全列という名前で、§\ref{F:sec6}・§\ref{G:sec7} にくり返し現れる。
+
+\subsection{比べる}\label{D:ss:comp}
+\begin{thm}[比較定理]\label{D:thm:comp}
+\tP\ 次数ごとに有限なフィルトレーションをもつ複体の射 $\varphi:C\to\bar C$（$\varphi(F^p)\subset\bar F^p$）が、ある $r$ で同型 $E_r\cong\bar E_r$ を引き起こすなら、$\varphi_*:H^n(C)\to H^n(\bar C)$ はすべて同型である。
+\end{thm}
+\begin{proof}
+$\varphi$ は $d_r$ と可換だから（命題~\ref{C:prop:nat}）、$E_{r+1}\cong\bar E_{r+1}$、以下同様に $E_\infty\cong\bar E_\infty$ である。定理~\ref{D:thm:conv} の同型は自然なので、$p$ が大きいほうから、次のはしごに五項補題を使う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em]
+0\arrow[r] & F^{p+1}H^n(C)\arrow[r]\arrow[d,"\cong\ \why{帰納法}"'] & F^pH^n(C)\arrow[r]\arrow[d] & E_\infty^{p,n-p}\arrow[r]\arrow[d,"\cong"] & 0\\ 0\arrow[r] & F^{p+1}H^n(\bar C)\arrow[r] & F^pH^n(\bar C)\arrow[r] & \bar E_\infty^{p,n-p}\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+有限回で $F^p=C$ に達し、$H^n(C)\cong H^n(\bar C)$ となる。
+\end{proof}
+ページを 1~つも計算しなくても、「どこかのページで同型」とさえ分かれば、答えも同型になる。射があることが大切で、$E_r$ と $\bar E_r$ がただ同型な群であるだけでは、結論は出ない（$\Z/4$ と $\Z/2\oplus\Z/2$ を思い出そう）。
+
+\subsection*{§\ref*{D:sec4} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{部分と商の向き}$H^n$ の部分になるのは、$p$ が大きい項（右下）である。左上の $E_\infty^{0,n}$ は商である。
+\item \komidashi{$\Longrightarrow$ は同型ではない}$E_2^{p,q}\Longrightarrow H^{p+q}$ は、「$d_2,d_3,\dots$ で削った残りが、$H^{p+q}$ の切れ端になる」という意味である。
+\item \komidashi{$d_r$ が $0$ になる理由}位置の理由（行き先か来る元が $0$）で消える場合と、値が $0$ になる場合がある。前者は絵だけで分かる。後者には理由が要る。
+\end{itemize}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 次数ごとに有限なら、$E_\infty^{p,q}\cong F^pH^{p+q}/F^{p+1}H^{p+q}$。
+\item $0\to E_2^{1,0}\to H^1\to E_2^{0,1}\xrightarrow{d_2}E_2^{2,0}\to H^2$（第 1 象限）。
+\item 2~行、2~列なら長完全列に戻る。
+\item フィルトレーションを保つ射が、あるページで同型なら、$H$ でも同型。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{基本}{D_rank}
+体の上の第 1 象限のスペクトル系列で、$E_2^{p,q}$ の次元が次の表のとおりとする（書いていないところは $0$）。(a) $0$ でないかもしれない $d_r$（$r\ge2$）をすべて挙げよ。(b) $\dim H^n$ としてありうる値の組をすべて求めよ。(c) $\sum(-1)^n\dim H^n$ が、どの場合も等しいことを確かめよ。
+\begin{zus}
+\begin{sspage}{3}{2}
+\ent{0}{0}{$1$}\ent{1}{0}{$0$}\ent{2}{0}{$1$}\ent{3}{0}{$1$}\ent{0}{1}{$1$}\ent{1}{1}{$0$}\ent{2}{1}{$0$}\ent{3}{1}{$0$}\ent{0}{2}{$1$}\ent{1}{2}{$0$}\ent{2}{2}{$0$}\ent{3}{2}{$0$}
+\end{sspage}
+\end{zus}
+\end{probl}
+\begin{probl}{★標準}{D_seven}
+第 1 象限の $E_2^{p,q}\Longrightarrow H^{p+q}$ について、$H^2_{\mathrm{t}}:=\Ker(H^2\to E_2^{0,2})$ とおく。(a) 5~項完全列が
+\[
+0\to E_2^{1,0}\to H^1\to E_2^{0,1}\xrightarrow{\ d_2\ }E_2^{2,0}\to H^2_{\mathrm{t}}\to E_2^{1,1}\xrightarrow{\ d_2\ }E_2^{3,0}
+\]
+と 7~項に延びることを示せ。どの項に、どの $d_r$ が出入りするかを、ページの絵で確かめること。(b) 右に $\to H^3$ を付け足すと、$E_2^{3,0}$ で完全か。
+\end{probl}
+\begin{probl}{標準}{D_ext}
+(a) $E_\infty^{p,q}$ が、全次数 $n$ の線の上で $E_\infty^{0,n}=\Z/2$、$E_\infty^{n,0}=\Z$ だけのとき、$H^n$ としてありうる群をすべて求めよ。(b) $E_\infty^{0,n}=\Z$、$E_\infty^{n,0}=\Z/2$ なら、どうなるか。(c) 整数係数のスペクトル系列で $H^n$ の形が決まらないとき、$\Z/2$ 係数のスペクトル系列も使うと、(a) の候補を区別できることがある。(a) の候補それぞれについて、$H^n\ot\Z/2$ を求めよ。
+\end{probl}

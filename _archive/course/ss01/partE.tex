@@ -1,0 +1,260 @@
+%==================================================
+% スペクトル系列 第1巻　§5
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{二重複体}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 二重複体には、縦を先に見るか、横を先に見るかで、2~つのスペクトル系列がある。どちらも同じ全複体のコホモロジーに収束する。
+\item 片方が簡単につぶれるとき、もう片方が、答えの分かったスペクトル系列になる。この「2~通りに数える」やり方が、ほとんどの応用のもとになる。
+\item 蛇の補題、$\Tor$ の対称性、\Cech{} と de Rham の比較、群が自由に作用する空間のコホモロジーを、同じ絵で扱う。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{二重複体と全複体}\label{E:ss:double}
+\begin{defn}\label{E:def:double}
+加群 $K^{p,q}$ と、横の微分 $d':K^{p,q}\to K^{p+1,q}$、縦の微分 $d'':K^{p,q}\to K^{p,q+1}$ で、$d'd'=0$、$d''d''=0$、$d'd''=d''d'$ をみたすものを\emph{二重複体}という。
+\[
+\Tot^n(K):=\bigoplus_{p+q=n}K^{p,q},\qquad D:=d'+(-1)^pd''\quad(K^{p,q}\text{ の上で})
+\]
+を、その\emph{全複体}という。
+\end{defn}
+\begin{zus}
+\begin{zu}{どの四角も可換（色の付いた線が $\Tot^2$）}
+\begin{tikzcd}[column sep=2em,row sep=1.7em]
+\vdots & \vdots & \vdots & \\
+|[fill=blue!10,rounded corners=2pt]|K^{0,2}\arrow[r,"d'"]\arrow[u] & K^{1,2}\arrow[r]\arrow[u] & K^{2,2}\arrow[r]\arrow[u] & \cdots\\
+K^{0,1}\arrow[r,"d'"]\arrow[u,"d''"] & |[fill=blue!10,rounded corners=2pt]|K^{1,1}\arrow[r]\arrow[u] & K^{2,1}\arrow[r]\arrow[u] & \cdots\\
+K^{0,0}\arrow[r,"d'"]\arrow[u,"d''"] & K^{1,0}\arrow[r]\arrow[u] & |[fill=blue!10,rounded corners=2pt]|K^{2,0}\arrow[r]\arrow[u] & \cdots
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{$D^2=0$：2~つの道が、逆の符号で現れる}
+\begin{tikzcd}[column sep=2.2em,row sep=2.2em]
+(-1)^pd''x\arrow[r,"d'"] & (-1)^pd'd''x+(-1)^{p+1}d''d'x\\ x\arrow[u,"(-1)^pd''"]\arrow[r,"d'"'] & d'x\arrow[u,"(-1)^{p+1}d''"']
+\end{tikzcd}
+\end{zu}
+\end{zus}
+この巻で使う二重複体は、どれも、全次数 $n$ の線の上に、$0$ でない $K^{p,q}$ が有限個しかない。
+
+\begin{rem}[基礎3 の符号]\label{E:rem:sign}
+基礎3 の全複体は、$D_{\text{基礎3}}=d''+(-1)^{q+1}d'$（$d'=\delta$）である。$\varepsilon(x)=(-1)^{p(q+1)}x$（$x\in K^{p,q}$）とおくと、$D\varepsilon=\varepsilon D_{\text{基礎3}}$ となるので、2~つの約束は同型な複体を与える。符号の違いで、コホモロジーやスペクトル系列の項は変わらない。
+\end{rem}
+
+\subsection{2 つのスペクトル系列}\label{E:ss:two}
+全複体を、列の番号 $p$ で切るか、行の番号 $q$ で切るかで、2~つのフィルトレーションがある。
+\begin{equation}\label{E:eq:fil}
+{}'F^s\Tot^n:=\bigoplus_{p\ge s}K^{p,n-p},\qquad{}''F^s\Tot^n:=\bigoplus_{q\ge s}K^{n-q,q}.
+\end{equation}
+\begin{zus}
+\begin{zu}{${}'F^2$：右のほうの列}
+\begin{sspage}{3}{2}
+\foreach \x in {2,3}{\foreach \y in {0,1,2}{\cell[blue!12]{\x}{\y}}}\foreach \x in {0,...,3}{\foreach \y in {0,...,2}{\ent{\x}{\y}{$\cdot$}}}
+\end{sspage}
+\end{zu}\qquad\qquad
+\begin{zu}{${}''F^1$：上のほうの行}
+\begin{sspage}{3}{2}
+\foreach \x in {0,...,3}{\foreach \y in {1,2}{\cell[orange!16]{\x}{\y}}}\foreach \x in {0,...,3}{\foreach \y in {0,...,2}{\ent{\x}{\y}{$\cdot$}}}
+\end{sspage}
+\end{zu}
+\end{zus}
+
+\begin{thm}\label{E:thm:two}
+\tP\ 全次数ごとに有限な二重複体 $K$ について、2~つのスペクトル系列があり、どちらも $H^{p+q}(\Tot K)$ に収束する。
+
+\dan{縦を先に}${}'E_0^{p,q}=K^{p,q}$、${}'E_1^{p,q}=H^q(K^{p,\bullet},d'')$、$d_1$ は $d'$ が引き起こす射で、${}'E_2^{p,q}=H^p_{d'}\bigl(H^q_{d''}(K)\bigr)$ である。
+
+\dan{横を先に}${}''E_1^{q,p}=H^p(K^{\bullet,q},d')$、$d_1$ は（符号を除いて）$d''$ が引き起こす射で、${}''E_2^{q,p}=H^q_{d''}\bigl(H^p_{d'}(K)\bigr)$ である。フィルトレーションの番号が $q$ なので、$q$ を先に書いた。
+\end{thm}
+\begin{zus}
+\begin{zu}{縦を先に：$d_r$ は右へ $r$、下へ $r-1$}
+\begin{sspage}{3}{3}
+\foreach \x in {0,...,3}{\foreach \y in {0,...,3}{\ent{\x}{\y}{$\cdot$}}}
+\draw[->,uqc] (0,2)--(0,3) node[midway,left=-1pt,font=\scriptsize]{$d_0$};\draw[->,uqc] (0,2)--(1,2) node[midway,above,font=\scriptsize]{$d_1$};\draw[->,uqc] (0,2)--(2,1) node[pos=.8,above right=-2pt,font=\scriptsize]{$d_2$};\draw[->,uqc] (0,2)--(3,0) node[pos=.86,above right=-2pt,font=\scriptsize]{$d_3$};
+\end{sspage}
+\end{zu}\qquad\qquad
+\begin{zu}{横を先に：$d_r$ は上へ $r$、左へ $r-1$}
+\begin{sspage}{3}{3}
+\foreach \x in {0,...,3}{\foreach \y in {0,...,3}{\ent{\x}{\y}{$\cdot$}}}
+\draw[->,smc] (2,0)--(3,0) node[midway,below,font=\scriptsize]{$d_0$};\draw[->,smc] (2,0)--(2,1) node[midway,right=-1pt,font=\scriptsize]{$d_1$};\draw[->,smc] (2,0)--(1,2) node[pos=.8,right=1pt,font=\scriptsize]{$d_2$};\draw[->,smc] (2,0)--(0,3) node[pos=.86,left=1pt,font=\scriptsize]{$d_3$};
+\end{sspage}
+\end{zu}
+\end{zus}
+\begin{proof}
+${}'F^p/{}'F^{p+1}$ は、第 $p$ 列 $K^{p,\bullet}$ で、$D$ はその上で $(-1)^pd''$ になる（$d'$ は右の列へ出てしまう）。符号は核と像を変えないので、${}'E_1^{p,q}=H^q(K^{p,\bullet},d'')$ である。$x\in K^{p,q}$、$d''x=0$ なら $Dx=d'x$ なので、命題~\ref{C:prop:zr} により $d_1[x]=[d'x]$ である。横を先に見る場合も、列と行を入れ替えて同じである。収束は、定理~\ref{D:thm:conv} による。
+\end{proof}
+
+$d_2$ は、二重複体の中の階段として見える。$x\in K^{p,q}$ が ${}'E_2$ の元を表すとは、$d''x=0$ で、しかも $d'x$ が $d''$ の像に入ることである。
+\begin{zus}
+\begin{zu}{縦を先に見たときの $d_2[x]=[d'y]$}
+\begin{tikzcd}[column sep=3em,row sep=2em]
+0 & & \\ x\arrow[u,mapsto,"d''"]\arrow[r,path,mapsto,"d'"] & d'x=d''y & \\ & y\arrow[u,path,mapsto,"d''"']\arrow[r,path,mapsto,"d'"'] & d'y
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{minipage}{6.6cm}\small $x\mapsto d'x$、これを $d''$ で下に戻して $y$、もう一度 $d'$。\\[4pt] 実際、$D(x\mp y)=\mp d'y$ となるように、$y$ の符号を選べる（$D$ の中の $(-1)^p$ の分）。符号は約束によるので、以下では、必要なとき以外は「符号を除いて」と書く。\end{minipage}
+\end{zus}
+$d_3$ なら、$d'y$ がまた $d''z$ と書けるときに、$d'z$ へ進む。スペクトル系列の微分は、\emph{右、下、右、下、右}と進む階段である。
+
+\subsection{片方がつぶれるとき}\label{E:ss:collapse}
+\begin{thm}[階段の補題]\label{E:thm:stair}
+\tP\ $K$ を第 1 象限の二重複体とする。
+
+(a) どの行も $p\ge1$ で完全（$H^p_{d'}(K^{\bullet,q})=0$）なら、$A^q:=\Ker(d':K^{0,q}\to K^{1,q})$ とおくと、包含 $A\bu\to\Tot(K)$ は同型 $H^n(A\bu)\cong H^n(\Tot K)$ を引き起こす。
+
+(b) どの列も $q\ge1$ で完全なら、$B^p:=\Ker(d'':K^{p,0}\to K^{p,1})$ について、同じように $H^n(B\bu)\cong H^n(\Tot K)$ である。
+
+(c) 両方が成り立てば、$H^n(A\bu)\cong H^n(B\bu)$ である。
+\end{thm}
+\begin{zus}
+\begin{zu}{左の列 $A$ と下の行 $B$ を付け足した図}
+\begin{tikzcd}[column sep=2em,row sep=1.6em]
+|[fill=blue!10,rounded corners=2pt]|A^2\arrow[r,mono] & K^{0,2}\arrow[r] & K^{1,2}\arrow[r] & K^{2,2}\\
+|[fill=blue!10,rounded corners=2pt]|A^1\arrow[r,mono]\arrow[u] & K^{0,1}\arrow[r]\arrow[u] & K^{1,1}\arrow[r]\arrow[u] & K^{2,1}\arrow[u]\\
+|[fill=blue!10,rounded corners=2pt]|A^0\arrow[r,mono]\arrow[u] & K^{0,0}\arrow[r]\arrow[u] & K^{1,0}\arrow[r]\arrow[u] & K^{2,0}\arrow[u]\\
+ & |[fill=orange!16,rounded corners=2pt]|B^0\arrow[r]\arrow[u,mono] & |[fill=orange!16,rounded corners=2pt]|B^1\arrow[r]\arrow[u,mono] & |[fill=orange!16,rounded corners=2pt]|B^2\arrow[u,mono]
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{$H^2(A)\ni[a]\leftrightarrow[b]\in H^2(B)$}
+\begin{tikzcd}[column sep=1.7em,row sep=1.5em]
+a\arrow[r,path,mapsto] & \cdot & & \\ & x\arrow[u,path,mapsto]\arrow[r,path,mapsto] & \cdot & \\ & & y\arrow[u,path,mapsto]\arrow[r,path,mapsto] & \cdot\\ & & & b\arrow[u,path,mapsto]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+(a) 横を先に見る。${}''E_1^{q,p}$ は、$p\ge1$ で $0$、$p=0$ で $A^q$ である。$d_1$ は $A\bu$ の微分なので、${}''E_2^{q,0}=H^q(A\bu)$ で、ほかは $0$ である。残った項は 1~列だけだから、$r\ge2$ の $d_r$ はすべて $0$ で、各 $n$ について切れ端は 1~つしかなく、$H^n(\Tot K)\cong{}''E_\infty^{n,0}=H^n(A\bu)$ である。この同型は、$A^n\subset K^{0,n}={}''F^n\Tot^n$ の包含が引き起こすものである。(b) は縦と横を入れ替えればよい。(c) は (a) と (b) をつなぐ。
+\end{proof}
+右の図は、(c) の同型を元で書いたものである（符号を除く）。$a$ から始めて、右へ、下へ、と階段を下りると、$b$ に着く。基礎3~補題~5.5 の「階段の補題」は、この定理の $K^{p,q}=\Cc^p(\cU,\mathcal A^q)$ の場合である。
+
+\begin{ex}\label{E:ex:stair}
+(1) \komidashi{de Rham の定理}多様体 $M$ の開被覆 $\cU$ で、有限個の交わりが、空でなければ可縮（$\R^n$ と微分同相）であるもの（よい被覆）をとり、$K^{p,q}=\Cc^p(\cU,\mathcal A^q)$ とする。行は 1 の分割により、列は Poincaré の補題により完全である。$A^q=\mathcal A^q(M)$、$B^p=\Cc^p(\cU,\R)$ だから、$H^n_{\mathrm{dR}}(M)\cong\cH^n(\cU,\R)$ となる（基礎3~§5.3）。
+
+(2) \komidashi{$\Tor$ の対称性}$P_\bullet\to M$、$Q_\bullet\to N$ を射影分解とし、$P_p\ot Q_q$ を並べる（矢印は、左と下を向く。$K^{-p,-q}=P_p\ot Q_q$ とおけば、定理が使える）。$Q_q$ は平坦なので、行 $P_\bullet\ot Q_q$ は $M\ot Q_q$ の分解であり、同じように、列は $P_p\ot N$ の分解である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.8em,row sep=1.5em]
+|[fill=blue!10,rounded corners=2pt]|M\ot Q_1\arrow[d] & P_0\ot Q_1\arrow[l,epi]\arrow[d] & P_1\ot Q_1\arrow[l]\arrow[d] & P_2\ot Q_1\arrow[l]\arrow[d]\\
+|[fill=blue!10,rounded corners=2pt]|M\ot Q_0 & P_0\ot Q_0\arrow[l,epi]\arrow[d,epi] & P_1\ot Q_0\arrow[l]\arrow[d,epi] & P_2\ot Q_0\arrow[l]\arrow[d,epi]\\
+ & |[fill=orange!16,rounded corners=2pt]|P_0\ot N & |[fill=orange!16,rounded corners=2pt]|P_1\ot N\arrow[l] & |[fill=orange!16,rounded corners=2pt]|P_2\ot N\arrow[l]
+\end{tikzcd}
+\end{zus}
+よって $H_n(M\ot Q_\bullet)\cong H_n(P_\bullet\ot N)$ である。$\Tor_n(M,N)$ は、$M$ と $N$ のどちらを分解しても同じになる。
+\end{ex}
+
+\begin{ex}[蛇の補題を、ページで見る]\label{E:ex:snake}
+2~つの短完全列をつなぐ図式を、2~行 3~列の二重複体とみる（$p=0,1,2$、$q=0,1$、ほかは $0$）。
+\begin{zus}
+\begin{zu}{二重複体}
+\begin{tikzcd}[column sep=2em,row sep=1.9em]
+A'\arrow[r,mono] & B'\arrow[r,epi] & C'\\ A\arrow[r,mono]\arrow[u,"a"] & B\arrow[r,epi]\arrow[u,"b"] & C\arrow[u,"c"]
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{縦を先に：$1$ ページ目}
+\begin{sspage}[x=1.6cm]{2}{1}
+\ent{0}{0}{$\Ker a$}\ent{1}{0}{$\Ker b$}\ent{2}{0}{$\Ker c$}\ent{0}{1}{$\Coker a$}\ent{1}{1}{$\Coker b$}\ent{2}{1}{$\Coker c$}
+\draw[->,uqc] (e0-0)--(e1-0);\draw[->,uqc] (e1-0)--(e2-0);\draw[->,uqc] (e0-1)--(e1-1);\draw[->,uqc] (e1-1)--(e2-1);
+\end{sspage}
+\end{zu}\qquad
+\begin{zu}{$2$ ページ目}
+\begin{sspage}{2}{1}
+\ent{0}{0}{$0$}\ent{1}{0}{$0$}\ent{2}{0}{$\ast$}\ent{0}{1}{$\ast$}\ent{1}{1}{$0$}\ent{2}{1}{$0$}\draw[->,uqc] (e0-1)--(e2-0) node[midway,above right=-2pt,font=\scriptsize]{$d_2\ \cong$};
+\end{sspage}
+\end{zu}
+\end{zus}
+横を先に見ると、行が完全なので、${}''E_1=0$、よって $H(\Tot)=0$ である。したがって、縦を先に見たほうも、最後には全部消えなければならない。$2$ ページ目で矢印が出入りするのは、$d_2:E_2^{0,1}\to E_2^{2,0}$ だけなので、ほかの 4~項ははじめから $0$ で、$d_2$ は同型である。言い換えると
+\[
+\Ker(\Coker a\to\Coker b)\xrightarrow[\ d_2\ ]{\cong}\Coker(\Ker b\to\Ker c)
+\]
+である。この逆をたどる $\Ker c\to\Coker(\Ker b\to\Ker c)\cong\Ker(\Coker a\to\Coker b)\subset\Coker a$ が、（符号を除いて）蛇の補題の $\partial$ で、6~項の完全性は、4~つの $0$ とこの同型にほかならない。
+\end{ex}
+
+\subsection{群が自由に作用する空間}\label{E:ss:group}
+群 $G$ が空間 $X$ に作用し、$X\to X/G$ が被覆になっている（どの点にも、$gV\cap V=\emptyset$（$g\ne1$）となる近傍 $V$ がある）とする。$X/G$ のコホモロジーを、$X$ のコホモロジーと、群のコホモロジー（圏論2~例~7.4(3)）から調べる。
+
+\begin{thm}[Cartan--Leray]\label{E:thm:cl}
+\tP\ 上の状況で、第 1 象限のスペクトル系列
+\[
+E_2^{p,q}=H^p\bigl(G;H^q(X;\Z)\bigr)\Longrightarrow H^{p+q}(X/G;\Z)
+\]
+がある。係数を、環 $R$ に替えてもよい。
+\end{thm}
+\begin{proof}
+$P_\bullet\to\Z$ を、$\Z[G]$ 加群としての自由分解、$C^q(X)=\Hom(C_q(X),\Z)$ を特異コチェインの群とし、$K^{p,q}:=\Hom_{\Z[G]}(P_p,C^q(X))$ とおく。
+
+\dan{横を先に}$C_q(X)$ の基底は特異単体 $\sigma:\Delta^q\to X$ で、$G$ はそれを自由に並べ替える。軌道ごとに 1~つ選べば、$C^q(X)\cong\prod_{\text{軌道}}\Map(G,\Z)$ となる。$\Hom_{\Z[G]}(P_p,\Map(G,\Z))=\Hom_\Z(P_p,\Z)$ なので（$1\in G$ での値をとる）、行は、複体 $\Hom_\Z(P_\bullet,\Z)$ の積である。$P_\bullet\to\Z\to0$ は、自由 Abel 群の、右端のある完全列だから、$\Z$ 加群としては分裂し、$\Hom_\Z(-,\Z)$ を施しても完全である。よって、行は $p\ge1$ で完全で、$p=0$ の核は
+\[
+\Hom_{\Z[G]}(\Z,C^q(X))=C^q(X)^G=C^q(X/G)
+\]
+である。最後の等号は、$X/G$ の特異単体が $X$ に持ち上がり、持ち上げの全体が 1~つの軌道になることによる。定理~\ref{E:thm:stair}(a) により、$H^n(\Tot K)\cong H^n(X/G)$ である。
+
+\dan{縦を先に}$P_p$ は自由なので、$\Hom_{\Z[G]}(P_p,-)$ は完全で、$H^q_{d''}=\Hom_{\Z[G]}(P_p,H^q(X))$ である。よって ${}'E_2^{p,q}=H^p(G;H^q(X))$ となる。
+\end{proof}
+\begin{zus}
+\begin{tikzcd}[column sep=5em,row sep=1em]
+ & \why{横を先に}\quad H^n(X/G)\\ K^{p,q}=\Hom_G(P_p,C^q(X))\arrow[ur]\arrow[dr] & \\ & \why{縦を先に}\quad H^p(G;H^q(X))\Longrightarrow H^{p+q}(\Tot K)
+\end{tikzcd}
+\end{zus}
+$X$ が可縮なら、$q=0$ の行だけが残って $H^n(X/G)\cong H^n(G;\Z)$ となる。群のコホモロジーは、可縮な空間を $G$ で割った空間のコホモロジーである。
+
+\begin{cor}\label{E:cor:sphere}
+\tP\ 有限群 $G$ が、球面 $S^n$（$n\ge1$）に自由に作用し、$H^n(S^n;\Z)$ には自明に作用するとする。このとき、$i\ge1$ で $H^i(G;\Z)\cong H^{i+n+1}(G;\Z)$ である。すなわち、$G$ のコホモロジーは周期 $n+1$ をもつ。
+\end{cor}
+\begin{zus}
+\begin{sspage}[x=1.4cm]{6}{2}
+\foreach \x in {0,...,6}{\cell[blue!9]{\x}{0}\cell[blue!9]{\x}{2}\ent{\x}{1}{$0$}\ent{\x}{0}{$H^{\x}(G)$}\ent{\x}{2}{$H^{\x}(G)$}}
+\foreach \x/\y in {0/3,1/4,2/5,3/6}{\draw[->,uqc] (e\x-2)--(e\y-0);}
+\end{sspage}\quad
+\begin{minipage}{3.2cm}\small $n$ 行目に、同じ行がもう 1~つある（図は $n=2$ の形で描いた）。\end{minipage}
+\end{zus}
+\begin{proof}
+$0$ でない行は $q=0,n$ の 2~つで、どちらも $H^p(G;\Z)$ である。\eqref{D:eq:rows} により
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em]
+H^{i+n}(S^n/G)\arrow[r] & H^i(G;\Z)\arrow[r,"d_{n+1}"] & H^{i+n+1}(G;\Z)\arrow[r] & H^{i+n+1}(S^n/G)
+\end{tikzcd}
+\end{zus}
+は完全である。$S^n/G$ は $n$ 次元多様体なので、$n$ より大きい次数のコホモロジーは $0$ である\tC。$i\ge1$ なら両端が $0$ なので、$d_{n+1}$ は同型である。
+\end{proof}
+たとえば、巡回群 $\Z/m$ は、$S^{2k-1}\subset\C^k$ に $1$ の $m$ 乗根をかけて自由に作用する。群のコホモロジー $H^i(\Z/m;\Z)=\Z,0,\Z/m,0,\Z/m,\dots$ は周期 $2$ をもつので、つじつまが合う。一方、$(\Z/2)^2$ のコホモロジーは周期をもたないので、どんな球面にも自由に作用できない（問~\ref{pr:E_sphere}）。
+
+\subsection*{§\ref*{E:sec5} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{2~つのスペクトル系列は別物である}${}'E_r$ と ${}''E_r$ は、同じ $H^n(\Tot)$ に収束するが、$E_2$ も、$H^n$ に入るフィルトレーションも、一般には違う。
+\item \komidashi{「縦を先に」の $d_1$ は横向き}先に縦のコホモロジーをとるので、次に働くのは横の微分である。
+\item \komidashi{有限性}全次数ごとに有限でないと、$\Tot$ を直和でとるか積でとるかで結果が変わり、片方のスペクトル系列は収束しないことがある。
+\end{itemize}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item ${}'E_2=H_{d'}H_{d''}$（縦を先に）、${}''E_2=H_{d''}H_{d'}$（横を先に）。どちらも $H(\Tot)$ に収束する。
+\item 行が（左端を除いて）完全なら、$\Tot$ は左の列と同じコホモロジーをもつ。
+\item 使い方：片方をつぶして答えの形を決め、もう片方で調べる。
+\end{itemize}
+\begin{zus}
+\begin{zu}{$d_2$}
+\begin{tikzcd}[column sep=1.6em,row sep=1.3em]
+x\arrow[r,path] & \cdot & \\ & y\arrow[u,path]\arrow[r,path] & \cdot
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$d_3$}
+\begin{tikzcd}[column sep=1.6em,row sep=1.3em]
+x\arrow[r,path] & \cdot & & \\ & y\arrow[u,path]\arrow[r,path] & \cdot & \\ & & z\arrow[u,path]\arrow[r,path] & \cdot
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★基本}{E_five}
+五項補題を、二重複体で示せ。行 $A_1\to\dots\to A_5$ を $q=0$、$B_1\to\dots\to B_5$ を $q=1$ におき（$p=1,\dots,5$）、縦の射を $h_p$ とする。どちらの行も $p=2,3,4$ で完全で、$h_1,h_2,h_4,h_5$ は同型とする。(a) 縦を先に見て、$H^3(\Tot)$ と $H^4(\Tot)$ を求めよ。(b) 横を先に見て、$H^n(\Tot)=0$ となる $n$ を挙げよ。(c) $h_3$ が同型であることを示せ。(d) $h_1$ が全射、$h_5$ が単射という、もっと弱い仮定で足りることを確かめよ。
+\end{probl}
+\begin{probl}{標準}{E_tor}
+$a,b\ge1$ とし、$P=(\Z\xrightarrow a\Z)$、$Q=(\Z\xrightarrow b\Z)$ を $\Z/a$、$\Z/b$ の自由分解とする。(a) $P\ot Q$ を $2\times2$ の図に描き、$H_n(\Z/a\ot Q)$ と $H_n(P\ot\Z/b)$ を求めよ。(b) $H_1(\Z/a\ot Q)\cong H_1(P\ot\Z/b)$ を、階段をたどって、生成元で書け。
+\end{probl}
+\begin{probl}{★標準}{E_sphere}
+(a) $\Z/2$ が $S^n$ に対蹠写像で作用するとき、$\F_2=\Z/2$ 係数のスペクトル系列から、$H^k(\RP^n;\F_2)$ を求めよ（$H^i(\Z/2;\F_2)=\F_2$（$i\ge0$）は、$\Z[\Z/2]$ の周期 $2$ の分解から分かる）。(b) $\Z/m$ が $S^{2k-1}$ に自由に作用した商（レンズ空間）$L$ の $H^i(L;\Z)$ を、$0\le i\le2k-1$ で求めよ。(c) $(\Z/2)^2$ は、どんな $S^n$（$n\ge1$）にも自由に作用できないことを示せ。\hint{$\F_2$ 係数で考える。$H^i((\Z/2)^2;\F_2)$ の次元は $i+1$ である。}
+\end{probl}
+\begin{probl}{発展}{E_uct}
+$C_\bullet$ を、自由 Abel 群からなる、次数 $0$ 以上のチェイン複体、$M$ を Abel 群とし、$0\to M\to I^0\to I^1\to0$ を入射的分解とする。$K^{p,q}=\Hom(C_q,I^p)$ とおく。(a) 横を先に見て、$H^n(\Tot K)=H^n(\Hom(C_\bullet,M))$ を示せ。(b) 縦を先に見て、${}'E_2^{0,q}=\Hom(H_q(C),M)$、${}'E_2^{1,q}=\Ext^1(H_q(C),M)$ を示せ。(c) 普遍係数の短完全列
+\[
+0\to\Ext^1(H_{n-1}(C),M)\to H^n(\Hom(C_\bullet,M))\to\Hom(H_n(C),M)\to0
+\]
+を導け。
+\end{probl}
