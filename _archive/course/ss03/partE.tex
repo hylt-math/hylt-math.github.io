@@ -1,0 +1,211 @@
+%==================================================
+% スペクトル系列 第3巻　§5
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{最小分解を手で作る}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 生成元をいちばん少なく選んだ分解では、生成元がそのまま $\Ext$ の基底になる。
+\item $\Ft$ の最小分解を、幹 $3$ まで手で作る。Adem の関係式の 1~つ 1~つが、生成元になる。
+\item $0<t-s<s$ では $\Ext_\cA^{s,t}(\Ft)=0$ であることを示し、$\pis_1$、$\pis_2$、$\pis_3$ の $2$ 成分を求める。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{最小分解}\label{E:ss:min}
+\begin{defn}\label{E:def:min}
+左 $\cA$ 加群 $M$ の自由分解 $P_\bullet\to M$ で、$\partial P_{s+1}\subset\bar\cA P_s$（どの $s\ge0$ でも）となるものを、\emph{最小分解}という。
+\end{defn}
+\begin{prop}\label{E:prop:min}
+\tP\ $M$ が各次数で有限次元で、下に有界なら、最小分解がある。最小分解では、$\Ext_\cA^{s,t}(M)$ の次元は、$P_s$ の $t$ 次の生成元の個数である。
+\end{prop}
+\begin{proof}
+$P_0$ の生成元を、$M/\bar\cA M$ の基底に対応させて選ぶと、$P_0\to M$ は全射で（次数についての帰納法）、核は $\bar\cA P_0$ に入る。核について、同じことをくり返す。最小分解では、$f\in\Hom_\cA(P_s,\Sus^t\Ft)$ について $f\partial(P_{s+1})\subset f(\bar\cA P_s)=\bar\cA f(P_s)=0$ なので、$\Hom(\partial)=0$ で、$\Ext_\cA^{s,t}(M)=\Hom_\cA(P_s,\Sus^t\Ft)$ となる。
+\end{proof}
+生成元 $g$ に対応する $\Ext$ の元（$g$ で $1$、ほかの生成元で $0$）を、$g^\vee$ と書く。
+\begin{prop}\label{E:prop:s1}
+\tP\ $\Ext_\cA^{1,t}(\Ft)$ の基底は、$h_j$（$t=2^j$、$j\ge0$）である。
+\end{prop}
+\begin{proof}
+$P_0=\cA$ で、$\cA\to\Ft$ の核は $\bar\cA$ である。$P_1$ の生成元は、$\bar\cA/\bar\cA\bar\cA$ の基底、つまり $\Sq^{2^j}$（命題~\ref{B:prop:ind}）に対応する。$\partial g_j=\Sq^{2^j}$ なので、補題~\ref{D:lem:read} により $g_j^\vee=1\cdot h_j=h_j$ である。
+\end{proof}
+\begin{zus}
+\begin{zu}{$s=1$ の行：$h_j$ は幹 $2^j-1$ にある}
+\begin{tikzpicture}[x=0.62cm,y=0.7cm,every node/.style={font=\scriptsize,inner sep=1.5pt}]
+\draw[gray!40] (-0.4,1)--(16,1);\draw (-0.4,0.4)--(16,0.4);\foreach \x in {0,...,15}{\node[text=whc] at (\x,0.05){$\x$};}
+\foreach \x/\l in {0/0,1/1,3/2,7/3,15/4}{\node[adot] at (\x,1){};\node at (\x,1.42){$h_{\l}$};}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+
+\subsection{幹 3 までの手計算}\label{E:ss:hand}
+$t-s\le3$、$s\le3$ の範囲で、$\Ft$ の最小分解を作る。必要なのは $t\le6$ である。$g$ の添字は、$h_j$ の添字を並べたものにする。
+\begin{equation}\label{E:eq:res}
+\begin{aligned}
+P_1:&\quad\partial g_0=\Sq^1,\quad\partial g_1=\Sq^2,\quad\partial g_2=\Sq^4\\
+P_2:&\quad\partial g_{00}=\Sq^1g_0,\quad\partial g_{11}=\Sq^2g_1+\Sq^3g_0,\quad\partial g_{02}=\Sq^1g_2+\Sq^2\Sq^1g_1+\Sq^4g_0\\
+P_3:&\quad\partial g_{000}=\Sq^1g_{00},\quad\partial g_{111}=\Sq^2g_{11}+\Sq^1g_{02}+\Sq^4g_{00}
+\end{aligned}
+\end{equation}
+次数は、$g_{00}$ が $2$、$g_{11}$ が $4$、$g_{02}$ が $5$、$g_{000}$ が $3$、$g_{111}$ が $6$ である。
+\begin{zus}
+\begin{zu}{$P_1$ の生成元は $\cA$ の生成元、$P_2$ の生成元は関係式、$P_3$ の生成元は、関係式の間の関係式}
+\begin{tikzpicture}[gph,>=tikzcd to,x=3.1cm,y=1.55cm,every node/.style={font=\small,inner sep=3pt},lb/.style={font=\scriptsize,fill=white,inner sep=1pt}]
+\node at (0,2.55){$P_3$};\node at (1,2.55){$P_2$};\node at (2,2.55){$P_1$};\node at (3,2.55){$P_0=\cA$};
+\node (a) at (0,2){$g_{000}$};\node (b) at (0,0){$g_{111}$};
+\node (c) at (1,2){$g_{00}$};\node (d) at (1,1){$g_{11}$};\node (e) at (1,0){$g_{02}$};
+\node (f) at (2,2){$g_0$};\node (g) at (2,1){$g_1$};\node (h) at (2,0){$g_2$};\node (o) at (3,2){$1$};
+\draw[->,uqc] (a)--(c) node[lb,midway]{$\Sq^1$};
+\draw[->,uqc] (b)--(e) node[lb,midway]{$\Sq^1$};\draw[->,smc] (b)--(d) node[lb,pos=.55]{$\Sq^2$};\draw[->,khgreen] (b)--(c) node[lb,pos=.62]{$\Sq^4$};
+\draw[->,uqc] (c)--(f) node[lb,midway]{$\Sq^1$};
+\draw[->,smc] (d)--(g) node[lb,pos=.3]{$\Sq^2$};\draw[->,gray] (d)--(f) node[lb,pos=.3]{$\Sq^3$};
+\draw[->,uqc] (e)--(h) node[lb,midway]{$\Sq^1$};\draw[->,gray] (e)--(g) node[lb,pos=.52]{$\Sq^2\Sq^1$};\draw[->,khgreen] (e)--(f) node[lb,pos=.78]{$\Sq^4$};
+\draw[->,uqc] (f)--(o) node[lb,midway]{$\Sq^1$};\draw[->,smc] (g)--(o) node[lb,midway]{$\Sq^2$};\draw[->,khgreen] (h)--(o) node[lb,midway]{$\Sq^4$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$P_2$ の 3~つの生成元は、$\Sq^1\Sq^1=0$、$\Sq^2\Sq^2=\Sq^3\Sq^1$、$\Sq^1\Sq^4+\Sq^2\Sq^1\Sq^2+\Sq^4\Sq^1=0$（問~\ref{pr:B_adem}(c)）を表す。$\partial\partial g_{111}=0$ は、次の計算である。
+\begin{align*}
+\Sq^2\partial g_{11}&=\Sq^2\Sq^2g_1+\Sq^2\Sq^3g_0=\Sq^3\Sq^1g_1+(\Sq^5+\Sq^4\Sq^1)g_0,\\
+\Sq^1\partial g_{02}&=\Sq^1\Sq^1g_2+\Sq^3\Sq^1g_1+\Sq^5g_0=\Sq^3\Sq^1g_1+\Sq^5g_0,\\
+\Sq^4\partial g_{00}&=\Sq^4\Sq^1g_0 .
+\end{align*}
+3~つを足すと $0$ になる。
+\begin{prop}\label{E:prop:hand}
+\tP\ \eqref{E:eq:res} は、$t-s\le3$、$1\le s\le3$ の範囲で、$\Ft$ の最小分解である。
+\end{prop}
+\begin{proof}
+次数 $t$ ごとに、$\partial$ の階数を数える。$P_{s+1}\to\Ker(\partial:P_s\to P_{s-1})$ が $t$ 次で全射なら、新しい生成元は要らない。
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.5cm}>{\linespread{1.35}\selectfont\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+$t$ & $P_1$ の基底と、核の次元 & $P_2$ の元の行き先（下線は、$\Ker(P_1\to P_0)$ の基底になる） & $P_2$ の核と $P_3$\\
+\midrule
+$1$ & $g_0$。核 $0$ & なし & $0$\\
+$2$ & $\Sq^1g_0$、$g_1$。核 $1$ & $g_{00}\mapsto\underline{\Sq^1g_0}$ & $0$\\
+$3$ & $\Sq^2g_0$、$\Sq^1g_1$。核 $0$ & $\Sq^1g_{00}\mapsto0$ & $\Sq^1g_{00}=\partial g_{000}$\\
+$4$ & $\Sq^3g_0$、$\Sq^2\Sq^1g_0$、$\Sq^2g_1$、$g_2$。核 $2$ & $\Sq^2g_{00}\mapsto\underline{\Sq^2\Sq^1g_0}$、$g_{11}\mapsto\underline{\Sq^2g_1+\Sq^3g_0}$ & $0$\\
+$5$ & $\Sq^4g_0$、$\Sq^3\Sq^1g_0$、$\Sq^3g_1$、$\Sq^2\Sq^1g_1$、$\Sq^1g_2$。核 $3$ & $\Sq^3g_{00}\mapsto\underline{\Sq^3\Sq^1g_0}$、$\Sq^2\Sq^1g_{00}\mapsto0$、$\Sq^1g_{11}\mapsto\underline{\Sq^3g_1}$、$g_{02}\mapsto\underline{\Sq^1g_2+\Sq^2\Sq^1g_1+\Sq^4g_0}$ & $\Sq^2\Sq^1g_{00}=\partial(\Sq^2g_{000})$\\
+$6$ & $\Sq^5g_0$、$\Sq^4\Sq^1g_0$、$\Sq^4g_1$、$\Sq^3\Sq^1g_1$、$\Sq^2g_2$。核 $2$ & $\Sq^4g_{00}\mapsto\underline{\Sq^4\Sq^1g_0}$、$\Sq^3\Sq^1g_{00}\mapsto0$、$\Sq^2g_{11}\mapsto\underline{\Sq^3\Sq^1g_1+(\Sq^5+\Sq^4\Sq^1)g_0}$、$\Sq^1g_{02}\mapsto\Sq^3\Sq^1g_1+\Sq^5g_0$ & $\Sq^3\Sq^1g_{00}=\partial(\Sq^3g_{000})$ と $\partial g_{111}$\\
+\bottomrule
+\end{tabular}
+\caption{次数ごとの追跡。$P_1\to\bar\cA$ は全射なので、核の次元は $\dim P_1-\dim\cA^t$ である。}\label{E:tab:trace}
+\end{table}
+どの $t$ でも、下線の元の個数は、左の列の核の次元と等しく、1~次独立なので、$P_2\to\Ker(P_1\to P_0)$ は全射である。$P_2$ の核の次元は、$\dim P_2$ から下線の個数を引いたもので、右の列の元がその基底になる。$\partial$ の係数はどれも $\bar\cA$ に入るので、最小である。
+\end{proof}
+線を読む。補題~\ref{D:lem:read} により、$\partial g'$ の中の $\Sq^1g$、$\Sq^2g$、$\Sq^4g$ が、$h_0$、$h_1$、$h_2$ 倍を表す。
+\begin{cor}\label{E:cor:prod}
+\tP\ $g_{00}^\vee=h_0^2$、$g_{11}^\vee=h_1^2$、$g_{02}^\vee=h_2h_0=h_0h_2$、$g_{000}^\vee=h_0^3$ で、
+\begin{equation}\label{E:eq:rel}
+h_0h_1=0,\qquad h_1^3=h_0^2h_2=g_{111}^\vee\ne0
+\end{equation}
+である（積は左から順に掛ける。たとえば $h_0^2h_2=(h_0\cdot h_0)\cdot h_2$）。$g_{02}^\vee\cdot h_0=g_{111}^\vee$ でもある。
+\end{cor}
+\begin{zus}
+\begin{zu}{$t-s\le3$、$s\le3$ の図}
+\begin{achart}[x=1.35cm,y=0.95cm]{3}{3}
+\tow{0}{0}{3}\pd{a}{1}{1}\pd{b}{2}{2}\pd{c}{3}{3}\pd{d}{3}{2}\pd{e}{3}{1}\ho{t0-0}{a}\ho{a}{b}\ho{b}{c}\hz{e}{d}\hz{d}{c}\hw{t0-0}{e}\hw{t0-1}{d}\hw{t0-2}{c}
+\pl{t0-0}{below right}{1}\pl{t0-1}{left}{h_0}\pl{t0-2}{left}{h_0^2}\pl{a}{below right}{h_1}\pl{b}{below right}{h_1^2}\pl{e}{right=2pt}{h_2}\pl{d}{right=2pt}{h_0h_2}\pl{c}{right=2pt}{h_1^3=h_0^2h_2}
+\end{achart}
+\end{zu}\qquad
+\begin{yoko}{5.2cm}
+$\partial g_{111}$ には、$\Sq^2g_{11}$、$\Sq^1g_{02}$、$\Sq^4g_{00}$ の 3~本の矢印があった。だから、$g_{111}^\vee$ には、緑、黒、橙の 3~本の線が集まる。\end{yoko}
+\end{zus}
+
+\subsection{消滅する範囲}\label{E:ss:van}
+$s$ が大きいところは、手計算では尽くせない。$\cAo$ 加群としての自由性を使って、まとめて $0$ であることを示す。
+\begin{prop}\label{E:prop:van}
+\tP\ (1) 左 $\cA$ 加群 $M$ が、各次数で有限次元、$M^i=0$（$i<m$）で、$\cAo$ 加群として自由なら、$t<m+2s$ で $\Ext_\cA^{s,t}(M)=0$ である。
+
+(2) $0<t-s<s$ なら $\Ext_\cA^{s,t}(\Ft)=0$ である。$t-s=0$ では、$\Ext_\cA^{s,s}(\Ft)=\Ft\cdot h_0^s$ である。
+\end{prop}
+\begin{proof}
+\dan{(1)}$s$ についての帰納法による。$s=0$ は明らかである。$s\ge1$ とする。
+
+はじめに、$M=H^*(\Mt)$（$0$ 次と $1$ 次の 2~点を $\Sq^1$ で結んだもの、$m=0$）の場合を見る。$\cA\to H^*(\Mt)$ の核 $M_1$ は、補題~\ref{B:lem:free}(1)・\ref{B:lem:margolis} により $\cAo$ の上で自由で、いちばん下は $\Sq^2$ の $2$ 次である。$\Ext_\cA^{s-1,t}(M_1)\to\Ext_\cA^{s,t}(H^*(\Mt))$ は全射なので、帰納法の仮定から、$t<2+2(s-1)=2s$ で $0$ である。
+\begin{zus}
+\begin{zu}{$M_1\subset\cA$：$1$ と $\Sq^1$ を除いた残り}
+\begin{tikzpicture}[gph,>=tikzcd to,x=1.5cm,y=0.75cm]
+\foreach \n/\x/\y/\t in {a/0/0/{1},b/1/0/{\Sq^1},c/2/0/{\Sq^2},d/3/0/{\Sq^3},e/3/-1/{\Sq^2\Sq^1},f/4/-1/{\Sq^3\Sq^1},g/4/0/{\Sq^4},h/5/0/{\Sq^5}}{\node (\n) at (\x,\y){$\t$};}
+\draw[->,uqc] (a)--(b);\draw[->,uqc] (c)--(d);\draw[->,uqc] (e)--(f);\draw[->,uqc] (g)--(h);\draw[gray,densely dashed] (1.5,0.6)--(1.5,-1.4);\node[font=\scriptsize,text=whc] at (0.5,-1){$\cAo$};\node[font=\scriptsize,text=whc] at (5.3,-1){$M_1$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+一般の $M$ では、下から 1~段ずつはがす。$M$ の $\cAo$ 上の基底のうち、$m$ 次のもの（$M^m$ の基底）以外が生成する部分を $M'$ とする。$M'$ は $m+1$ 次以上にあり、$m+2$ 次以上では $M$ に一致するので、部分 $\cA$ 加群である。$M/M'$ は、$\Sus^mH^*(\Mt)$ の有限個の直和である。よって $\Ext_\cA^{s,t}(M/M')$ は $t<m+2s$ で $0$ で、
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+\Ext_\cA^{s,t}(M/M')\arrow[r] & \Ext_\cA^{s,t}(M)\arrow[r] & \Ext_\cA^{s,t}(M')
+\end{tikzcd}
+\end{zus}
+から、$\Ext_\cA^{s,t}(M)\to\Ext_\cA^{s,t}(M')$ は単射である。$M'$ について同じことをくり返すと、いちばん下の次数が $t$ を超えたところで、右辺は $0$ になる（補題~\ref{C:lem:low}）。
+
+\dan{(2)}$0\to M\to\cA\qq\cAo\to\Ft\to0$ を考える。$M$ は、$\cA\qq\cAo$ の正の次数の部分で、補題~\ref{B:lem:free}(1) により $\cAo$ の上で自由、いちばん下は $\Sq^2$ の $2$ 次である。$\Ext_\cA^{s,t}(\cA\qq\cAo)$ は、幹 $0$ の塔だけである（問~\ref{pr:C_hz}）。長完全列 \eqref{C:eq:les} から、幹 $n\ge1$ では
+\[
+\Ext_\cA^{s-1,t}(M)\cong\Ext_\cA^{s,t}(\Ft)\qquad(t-s=n\ge1)
+\]
+となり、左辺は (1) により $t<2+2(s-1)=2s$ で $0$ である。幹 $0$ では、$\Ext_\cA^{s,s}(\Ft)\cong\Ext_\cA^{s,s}(\cA\qq\cAo)=\Ft$ で（$M$ の側は、補題~\ref{C:lem:low} により幹 $2$ 以上だけだから）、右辺の生成元は $h_0^s$ の像なので（$\cA\qq\cAo$ の分解 $\Sus^s\cA$ の $\partial$ は $\Sq^1$ を掛ける）、$h_0^s\ne0$ である。
+\end{proof}
+\begin{zus}
+\begin{zu}{灰色の所は $0$。残るのは、下の三角形と、左の塔だけ}
+\begin{achart}[x=0.8cm,y=0.5cm]{7}{6}
+\begin{scope}[on background layer]\fill[gray!22] (0.35,1.35)--(0.65,1.65)--(5.4,6.4)--(0.35,6.4)--cycle;\end{scope}
+\tow{0}{0}{5}\pd{a}{1}{1}\pd{b}{2}{2}\pd{c}{3}{3}\pd{d}{3}{2}\pd{e}{3}{1}\ho{t0-0}{a}\ho{a}{b}\ho{b}{c}\hz{e}{d}\hz{d}{c}\node at (5.6,2){？};
+\end{achart}
+\end{zu}\qquad
+\begin{yoko}{6cm}
+$s\le t-s$ の範囲だけを計算すればよい。幹 $n\le3$ では $s\le3$ で十分で、\eqref{E:eq:res} の計算で全部である。\end{yoko}
+\end{zus}
+
+\subsection{\texorpdfstring{$\pi_1,\pi_2,\pi_3$}{π1, π2, π3} の 2 成分}\label{E:ss:pi123}
+\begin{thm}\label{E:thm:pi123}
+\tP\ $2$ 成分について、
+\[
+\pis_0\cp=\Zt,\qquad\pis_1\cp=\Z/2\cdot\eta,\qquad\pis_2\cp=\Z/2\cdot\eta^2,\qquad\pis_3\cp=\Z/8\cdot\nu
+\]
+で、$\pis_3\cp$ の中で $\eta^3=4\nu$ が成り立つ。
+\end{thm}
+\begin{proof}
+幹 $0$ から $3$ までの $E_2$ は、上の図のとおりである。微分を調べる。
+\begin{zus}
+\begin{achart}[x=1.2cm,y=0.72cm]{4}{4}
+\tow{0}{0}{3}\pd{a}{1}{1}\pd{b}{2}{2}\pd{c}{3}{3}\pd{d}{3}{2}\pd{e}{3}{1}\ho{t0-0}{a}\ho{a}{b}\ho{b}{c}\hz{e}{d}\hz{d}{c}
+\draw[->,uqc,densely dotted] (a)--(0.08,2.95);\node[uqc] at (0.72,2.2){？};\draw[->,uqc,densely dotted] (4,0)--(3.08,1.95);\draw[->,uqc,densely dotted] (4,1)--(3.08,2.95);\node[uqc] at (4.1,1.6){？};\node[text=gray] at (4.18,0.12){$0$};\node[text=gray] at (4.18,1.12){$0$};
+\end{achart}\qquad
+\begin{yoko}{6cm}
+$h_1$ から塔への矢印は、$h_1$ が $\eta$ を表す永久サイクルなので、$0$。\\[4pt] 幹 $4$ から幹 $3$ に来る矢印は、$s\le1$ から出る。$\Ext_\cA^{0,4}=\Ext_\cA^{1,5}=0$ なので、ない。\end{yoko}
+\end{zus}
+幹 $0$：行き先の幹 $-1$ に点はなく、幹 $1$ の点は永久サイクル $h_1$ だけなので、$h_0^i$ はどれも残る。$h_0^i$ は $2^i\in\pis_0$ を表すので、$2^i$ は $\pis_0\cp$ で $0$ でない。補題~\ref{D:lem:tower} により $\pis_0\cp$ は $1$ が生成し、無限群なので、$\Zt$ である。
+
+幹 $1$：$h_1$ は永久サイクルで（系~\ref{D:cor:hj}）、幹 $2$ からの $d_r$ の行き先は $s\ge2+r\ge4$ なので、$h_1$ は残る。幹 $2$：$h_1^2$ は $\eta^2$ を表す永久サイクルである。幹 $3$ からの $d_r$ の行き先は $s\ge3$ なので、残る。幹 $3$：行き先は幹 $2$ の $s\ge3$ なので、すべて永久サイクルである。幹 $4$ からの $d_r$ の行き先で $s\le3$ のものは、出どころが $s\le1$ である。$\Ext_\cA^{0,4}(\Ft)=0$、$\Ext_\cA^{1,5}(\Ft)=0$（命題~\ref{E:prop:s1}）なので、$0$ である。よって 3~点とも残る。$s\ge4$ には点がない（命題~\ref{E:prop:van}(2)）。
+
+$\nu$ は $h_2$、$2\nu$ は $h_0h_2$、$4\nu$ は $h_0^2h_2$ で表される（定理~\ref{D:thm:mult}。積の順序は、$h_2h_0=h_0h_2$、$h_2h_0\cdot h_0=g_{02}^\vee\cdot h_0=g_{111}^\vee$ と系~\ref{E:cor:prod} による）。よって $\pis_3\cp$ は $\nu$ が生成し、位数は $2^3$ である。$\eta^3$ は $h_1^3=h_0^2h_2$ で表されるので、$\eta^3-4\nu\in F^4=0$（$2$ 成分で）である。
+\end{proof}
+第1巻で、積の法則から求めた $\pi_4(S^3)=\Z/2$ は、$\pis_1$ と同じ群である（$\pi_4(S^3)\to\pis_1$ は同型。SW ホモトピー1~系~2.5）。$\pis_3=\Z/24$ のうち、$\Z/8$ の部分がここで決まった。$\eta^3=12\nu$（SW ホモトピー1~§2 の表）は、$2$ 成分では $\eta^3=4\nu$ と同じことである（$8\nu=0$ だから）。
+
+\subsection*{§\ref*{E:sec5} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{最小分解の次元}生成元の個数が $\Ext$ の次元になるのは、最小分解のときだけである。
+\item \komidashi{係数の読み方}$\partial g_{11}$ の $\Sq^3g_0$ は、$h_j$ 倍を表さない。$\Sq^{2^j}g$ の形の項だけを読む。
+\item \komidashi{$h_1^3$ と $h_0^2h_2$}$\cA$ の中の 1~つの関係式の関係式が、$\eta^3=4\nu$ という、球面の間の写像の関係式になった。
+\end{itemize}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 最小分解の $P_s$ の $t$ 次の生成元が、$\Ext^{s,t}$ の基底。$P_1$ は $\Sq^{2^j}$、$P_2$ は Adem の関係式。
+\item $\Ext^{1,t}_\cA(\Ft)$ は $h_j$（$t=2^j$）。$h_0h_1=0$、$h_1^3=h_0^2h_2$。
+\item $0<t-s<s$ で $\Ext_\cA^{s,t}(\Ft)=0$。
+\item $2$ 成分は、$\pis_1=\Z/2$、$\pis_2=\Z/2$、$\pis_3=\Z/8$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★標準}{E_moore}
+$\Mt$ の $H^*$ は $\cAo$（$0$ 次と $1$ 次の 2~点）である。(a) 最小分解を、幹 $2$ まで作れ。\hint{$P_1$ の生成元は $\Sq^2$ と $\Sq^2\Sq^1$（$t=3$）と $\Sq^4$ に対応する。$\Sq^2\Sq^2=\Sq^1\Sq^2\Sq^1$ を使う。} (b) $\Ext$ の図を、$h_0$ 倍と $h_1$ 倍の線を入れて、幹 $2$ まで描け。(c) $\pi_2(\Mt)\cong\Z/4$ を示せ。$2:\Mt\to\Mt$ は $0$ か。
+\end{probl}
+\begin{probl}{★基本}{E_read}
+\eqref{E:eq:res} だけを見て答えよ。(a) $h_1h_2$ が $0$ であることを示せ（$t=6$、$s=2$）。(b) $\Ext_\cA^{2,6}(\Ft)=0$ から、$\pis_4$ の $2$ 成分について何が分かるか。(c) $h_0h_1=0$ は $2\eta=0$ を意味するか。$\pis_1$ の図から判断せよ。
+\end{probl}
+\begin{probl}{標準}{E_ceta}
+$C_\eta=S^0\cup_\eta e^2$ とする。(a) 短完全列 $0\to\Sus^2\Ft\to H^*(C_\eta)\to\Ft\to0$ の $\delta$ が $h_1$ 倍であることを使って、幹 $3$ までの $E_2$ を図に描け。(b) $\pi_n(C_\eta)$（$n\le3$）の $2$ 成分を求めよ。(c) $\pi_2(C_\eta)\to\pi_2(S^2)=\Z$ の像を求め、図の上で説明せよ。
+\end{probl}

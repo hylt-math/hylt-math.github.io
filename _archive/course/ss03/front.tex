@@ -1,0 +1,142 @@
+%==================================================
+% スペクトル系列 第3巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：スペクトル系列とコホモロジー論}\\[6mm]
+{\Large\sffamily 第 3~巻}\\[8mm]
+{\Huge\sffamily\bfseries Adams スペクトル系列}\\[16mm]
+{\large 全 7~節　／　図式で説明する版　／　全問に途中式つきの解答}\\[22mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2026~年 12~月 31~日（v1）}\\[18mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+\begin{minipage}{\linewidth}\small 球面の間の安定な写像を、$\Ft$ 係数のコホモロジーに作用する Steenrod 平方の絵から計算する巻である。はじめに、Adem の関係式を、$4$~乗の対称性から証明し、Steenrod 代数 $\cA$ を作る。次に、スペクトラムを Eilenberg--MacLane スペクトラムで覆っていく塔に、第1巻の完全対を使い、$E_2=\Ext_\cA$ となる Adams スペクトル系列を作って、収束を証明する。後半は、図を手で描く計算である。最小分解、$K$ 理論のスペクトラム $\ku$ と $\ko$ の図を求め、球面と $\ko$ の差から、$\pis_n$（$n\le7$）の $2$ に関する部分を、$\pis_3$ の $\Z/8$、$\pis_7$ の $\Z/16$ まで証明する。前提は、第1巻と第2巻~§6 である。スペクトラムについては、使う事実を表にまとめて引用する。\end{minipage}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{Steenrod 代数（§\ref{B:sec2}）}Adem の関係式を証明し、$\Sq^a\Sq^b$ を許容単項式に書き換えられる。コホモロジーを、$\Sq^1$、$\Sq^2$、$\Sq^4$ の矢印の絵に描ける。
+\item \komidashi{Adams 分解（§\ref{C:sec3}）}コホモロジーで見えない写像を、段に分けて測る塔を作り、$E_2=\Ext_\cA$ を示せる。
+\item \komidashi{収束と線（§\ref{D:sec4}）}図の点と線を、ホモトピー群の元と、$2$、$\eta$、$\nu$、$\sigma$ の合成に翻訳できる。
+\item \komidashi{最小分解（§\ref{E:sec5}）}Adem の関係式から、$\Ext$ の低い次数を手で計算できる。
+\item \komidashi{$\ku$ と $\ko$（§\ref{F:sec6}）}小さい部分代数の上の $\Ext$ を全部求め、周期 $8$ のくり返しを、加群の絵から説明できる。
+\item \komidashi{球面（§\ref{G:sec7}）}$\ko$ との差を数えて、$\pis_n$（$n\le7$）の $2$ 成分を求められる。はじめて $0$ でなくなる微分 $d_2(h_4)$ の理由を説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}第1巻~§3・§4（完全対、収束）と、第2巻~§6（Steenrod 平方）を、全体で使う。§\ref{B:ss:four} では、第2巻~§6 の作り方（補題~6.3、定理~6.5）まで戻る。$\Ext$ と長完全列は、圏論2~§6 の範囲である。スペクトラムの圏については、表~\ref{C:tab:stable} の事実だけを使う。$K$ 理論（指数定理2、SW ホモトピー1~§4）は、§\ref{F:sec6} の動機と比較に使うだけで、証明には使わない。
+
+\komidashi{図式で読む}図式、加群の絵、$\Ext$ の図を先に見せてから、式と証明に進む。描き方の約束は、§\ref{A:sec1} の前の「図式の読み方」にある。はじめは、緑の枠の「小さい例」と図だけを追ってもよい。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{$\pis_3$ の $\Z/8$ を早く見たいとき}定理~\ref{B:thm:adem} の主張、§\ref{B:ss:gen}、§\ref{C:ss:ext}〜§\ref{C:ss:E2}、定理~\ref{D:thm:conv}・\ref{D:thm:mult} の主張、§\ref{E:sec5}。
+\item \komidashi{図式追跡を楽しみたいとき}命題~\ref{B:prop:sym}、補題~\ref{D:lem:null}、定理~\ref{D:thm:mult}、命題~\ref{F:prop:per}、§\ref{G:ss:shift}・§\ref{G:ss:E2}。
+\item \komidashi{初読で飛ばしてよい}§\ref{B:ss:four} の証明、定理~\ref{B:thm:basis} の証明、命題~\ref{E:prop:van} の証明、§\ref{G:ss:more}。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_adem}・\ref{pr:B_mod}（§\ref{B:sec2}）、問~\ref{pr:C_hz}（§\ref{C:sec3}）、問~\ref{pr:D_filt}（§\ref{D:sec4}）、問~\ref{pr:E_moore}・\ref{pr:E_read}（§\ref{E:sec5}）、問~\ref{pr:F_moore}（§\ref{F:sec6}）、問~\ref{pr:G_three}（§\ref{G:sec7}）である。
+
+\komidashi{3~つのタグ}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.9cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+Adem の関係式 & 証明（第2巻では引用した） & 定理~\ref{B:thm:adem} \\
+$\cA$ が $\Sq^i$ で生成されること & 引用（Serre） & 定理~\ref{B:thm:basis} \\
+許容単項式が $\cA$ の基底になること & 上の事実を認めて証明 & 定理~\ref{B:thm:basis} \\
+$\cA$ が $\cAi$、$\Ei$ の上で自由であること & 引用（Milnor--Moore）。$\cAo$ の上では証明 & 補題~\ref{B:lem:free} \\
+安定ホモトピー圏の事実 & 引用 & 表~\ref{C:tab:stable} \\
+$E_2=\Ext_\cA$、自然性 & 証明 & §\ref{C:ss:E2}・§\ref{C:ss:nat} \\
+$2$ 進完備化への収束 & 証明 & 定理~\ref{D:thm:conv} \\
+$h_j$ 倍が $2,\eta,\nu,\sigma$ の合成を表すこと & 証明 & 定理~\ref{D:thm:mult} \\
+一般の積と、微分の積の公式 & 引用（本文の証明では使わない） & 注意~\ref{D:rem:leib} \\
+$0<t-s<s$ での消滅 & 証明 & 命題~\ref{E:prop:van} \\
+$H^*(\ku)$、$H^*(\ko)$ & 引用（Adams、Stong） & 定理~\ref{F:thm:coh} \\
+$\Ext_{\Ei}(\Ft)$、$\Ext_{\cAi}(\Ft)$、$\pi_*(\ku)$ と $\pi_*(\ko)$ の $2$ 成分 & 上の事実を認めて証明 & §\ref{F:sec6} \\
+$\Ext_\cA(\Ft)$（$t-s\le7$）、$\pis_n$（$n\le7$）の $2$ 成分 & 証明（$\pis_n$ の有限性、$H^*(\ko)$、$\sigma$ などの存在は引用） & 定理~\ref{G:thm:E2}・\ref{G:thm:pi} \\
+\midrule
+$\Ext_\cA(\Ft)$（$8\le t-s\le15$） & 計算機による計算と引用 & 図~\ref{G:fig:chart} \\
+$\pis_n$（$8\le n\le13$）の $2$ 成分、$d_2(h_4)=h_0h_3^2$ & 図~\ref{G:fig:chart} を認めて証明 & §\ref{G:ss:more} \\
+$3$、$5$ に関する部分、$d_3$、$d_2(h_j)$（$j\ge5$） & 引用 & §\ref{G:ss:pi}・§\ref{G:ss:more} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\hyoumidashi{この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7~節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：見えない写像の跡、図の読み方 \\
+§\ref{B:sec2} & Steenrod 代数：$4$~乗の対称性、Adem の関係式、許容単項式、加群の絵 \\
+§\ref{C:sec3} & Adams 分解と完全対：塔、自由分解、$E_2=\Ext_\cA$ \\
+§\ref{D:sec4} & 収束と、線の意味：$2$ 進完備化、はしごの図式、塔の読み方 \\
+§\ref{E:sec5} & 最小分解を手で作る：関係式の関係式、消滅する範囲、$\pis_1,\pis_2,\pis_3$ \\
+§\ref{F:sec6} & $K$ 理論の図：$\ku$ の格子、$\ko$ の 4~枚の絵 \\
+§\ref{G:sec7} & 球面と $\ko$ の差、まとめ：$\Z/8$ と $\Z/16$、最初の微分 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\linespread{0.96}\selectfont\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+番号の付け方と符号の約束を表~\ref{A:tab:conv} にまとめる。いまは読まずに、必要になったら戻ればよい。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意\\
+\midrule
+$H^*(X)$ & $\Ft=\Z/2$ 係数。空間は被約 & 整数係数は $H^*(X;\Z)$ と書く \\
+スペクトラム & $\pi_n(X)=[S^n,X]$、$\pi_n(\bS)=\pis_n$ & 表~\ref{C:tab:stable} \\
+加群 & とくに断らなければ左 $\cA$ 加群で、写像は次数を保つ & $\Sus^tM$ は、$t$ だけ次数を上げたもの \\
+$\Ext$ & $\Ext_\cA^{s,t}(M):=\Ext_\cA^s(M,\Sus^t\Ft)$ & 第2 変数の $\Ft$ を省く \\
+図の座標 & 横軸が幹 $n=t-s$、縦軸が $s$ & $h_j$ は $(2^j-1,1)$ \\
+ページ & $d_r:E_r^{s,t}\to E_r^{s+r,t+r-1}$ & 左へ $1$、上へ $r$ \\
+フィルトレーション & $F^s\pi_n(X)=\im(\pi_n(X_s)\to\pi_n(X))$ & $s$ が大きいほど小さい \\
+積 & $a\cdot h_j$ と書き、先に $\alpha$、次に $x$ を行う合成 $x\alpha$（$S^{n+k}\xrightarrow\alpha S^n\xrightarrow xX$）に対応 & 右から掛ける \\
+$2$ 成分 & $A\cp=A\ot\Zt$、$\Zt$ は $2$ 進整数の環 & $(\Z/2^k)\cp=\Z/2^k$、奇数位数の群は $0$ \\
+$\sigma$ & $\pis_7$ の元 & 第2巻の懸垂同型の $\sigma$ とは別 \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+\clearpage
+\input{yomikata.tex}
+\clearpage

@@ -1,0 +1,358 @@
+%==================================================
+% スペクトル系列 第3巻　§2
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{Steenrod 代数}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\Sq^a\Sq^b$ を書き換える Adem の関係式を、$4$~乗の対称性から証明する。
+\item 安定な作用素の全体は、$\Sq^i$ が生成する環 $\cA$ である。基底は、番号が $2$ 倍以上の速さで減っていく単項式である。
+\item コホモロジーを「$\Sq^i$ の矢印でつながった点の絵」とみる。$\cA$ の生成元は $\Sq^1,\Sq^2,\Sq^4,\Sq^8,\dots$ だけで足りる。
+\end{enumerate}
+\end{goalbox}
+この巻では、とくに断らなければ $H^*(X)$ は $\Ft=\Z/2$ 係数の（空間については被約な）コホモロジーを表す。
+
+\subsection{4 乗を、入れ替えごと見る}\label{B:ss:four}
+第2巻~§6 では、$x\in H^n(X)$ の $2$~乗を、$2$~つの因子の入れ替えごと見て、
+\begin{equation}\label{B:eq:P}
+P_t(x)=\sum_it^{\,n-i}\,\Sq^i(x)\in H^{2n}(\RP^\infty_+\wedge X)=\bigl(\Ft[t]\ot H^*(X)\bigr)^{2n}
+\end{equation}
+を作った。$P_t(xy)=P_t(x)P_t(y)$ で、$P_t$ は和を保つ（同~定理~6.5）。$P$ を 2~回続けると、変数が 2~つ現れる。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+x\arrow[r,mapsto,"P_t"] & P_t(x)\arrow[r,mapsto,"P_s"] & P_s\bigl(P_t(x)\bigr)\in H^{4n}\bigl(\RP^\infty_+\wedge\RP^\infty_+\wedge X\bigr)
+\end{tikzcd}
+\end{zus}
+$P_sP_t(x)$ は、$x$ の $4$~つの積を、$2$~つずつの入れ替えごと見たものである。因子を $2$ 行 $2$ 列に並べると、$s$ は行の入れ替え、$t$ は列の入れ替えにあたる。
+\begin{zus}
+\begin{zu}{$4$~つの因子}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\foreach \x/\y/\n in {0/0.9/1,1.2/0.9/2,0/0/3,1.2/0/4}{\node (p\n) at (\x,\y){$x$};\node[font=\tiny,text=whc] at (\x+0.2,\y-0.2){$\n$};}
+\draw[<->,uqc] (-0.4,0.95) to[bend right=40] node[left,font=\scriptsize]{$s$} (-0.4,-0.05);\draw[<->,smc] (0.05,1.25) to[bend left=35] node[above,font=\scriptsize]{$t$} (1.15,1.25);
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$2$ と $3$ を入れ替えると、行と列が入れ替わる}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\foreach \x/\y/\n in {0/0.9/1,1.2/0.9/3,0/0/2,1.2/0/4}{\node (p\n) at (\x,\y){$x$};\node[font=\tiny,text=whc] at (\x+0.2,\y-0.2){$\n$};}
+\draw[<->,smc] (-0.4,0.95) to[bend right=40] node[left,font=\scriptsize]{$t$} (-0.4,-0.05);\draw[<->,uqc] (0.05,1.25) to[bend left=35] node[above,font=\scriptsize]{$s$} (1.15,1.25);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+どの因子も同じ $x$ なので、$s$ と $t$ を入れ替えても、答えは変わらないはずである。これを証明する。
+
+有限群 $G$ が $\{1,\dots,m\}$ に作用しているとし、$EG$ を、$G$ が自由に、胞体的に作用する可縮な CW 複体、$BG=EG/G$ とする。基点つきの CW 複体 $X$ について
+\[
+D_G(X):=EG\times_G(X\wedge\dots\wedge X)\big/BG\qquad(X\text{ は }m\text{ 個})
+\]
+とおく（$BG=EG\times_G\{\pt\}$ を $1$~点につぶす）。$m=2$、$G=\{\pm1\}$ のときが、第2巻の $D(X)$ である。$K_n=K(\Z/2,n)$、$\iota_n\in H^n(K_n)$ を普遍元とする。
+\begin{lem}\label{B:lem:DG}
+\tP\ $n\ge1$ とする。ファイバーへの制限 $H^{mn}(D_G(K_n))\to H^{mn}(K_n^{\wedge m})=\Ft\cdot\iota_n^{\wedge m}$ は同型である。
+\end{lem}
+\begin{proof}
+第2巻~補題~6.3 と同じ議論である。$Y=K_n^{\wedge m}$ とおく。$K_n$ は $S^n$ に $n+1$ 次元以上の胞体を貼ったものなので、$H^b(Y)=0$（$b<mn$）、$H^{mn}(Y)=\Ft$ である。$EG$ の骨格で $D_G(K_n)$ を切ると、$E_1^{a,b}$ は、$EG$ の $a$ 次元の胞体の軌道ごとに $H^b(Y)$ を並べたものになる。
+\begin{zus}
+\begin{zu}{$b<mn$ の行は $0$}
+\begin{tikzpicture}[x=2.5cm,y=0.6cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \x in {0,1,2}{\node[font=\scriptsize,text=whc] at (\x,-0.4){$\x$};}\node at (2.7,-0.4){$a$};\node[font=\scriptsize,text=whc] at (-0.7,1){$mn$};\node at (-0.7,1.8){$b$};
+\draw (-0.5,1.9)--(-0.5,0)--(2.6,0);
+\node (a) at (0,1){$\prod\Ft$};\node (b) at (1,1){$\prod\Ft$};\node (c) at (2,1){$\prod\Ft$};\foreach \x in {0,1,2}{\node[text=gray!60] at (\x,0.35){$0$};}
+\draw[->,uqc] (a)--(b) node[midway,above,font=\scriptsize]{$d_1$};\draw[->,uqc] (b)--(c) node[midway,above,font=\scriptsize]{$d_1$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{6.4cm}
+$G$ は $H^{mn}(Y)=\Ft$ に自明に作用するので、$b=mn$ の行は、$BG$ の胞体のコチェインの複体である。\\[4pt] だから $E_2^{0,mn}=H^0(BG;\Ft)=\Ft$。\end{yoko}
+\end{zus}
+全次数 $mn$ の項は $E_2^{0,mn}$ だけで、ここから出る $d_r$（$r\ge2$）の行き先は、$b<mn$ なので $0$ である。よって $H^{mn}(D_G(K_n))=E_2^{0,mn}=\Ft$ で、ファイバーへの制限は同型である。
+\end{proof}
+この補題は、$H^{mn}(D_G(K_n))$ の元が、\emph{ファイバーへの制限だけで決まる}ことをいう。$\iota_n^{\wedge m}$ に制限される元を $\Gamma_G$ と書く。
+
+\begin{prop}\label{B:prop:sym}
+\tP\ $x\in H^n(X)$（$n\ge1$）について、$P_s(P_t(x))$ は、$s$ と $t$ の入れ替えで変わらない。
+\end{prop}
+\begin{proof}
+$\Sigma_4$ を $4$~つの因子の置換の群とし、次の部分群をとる。$W$ は、行の組を行の組に移す置換の全体（位数 $8$）、$V=\{\pm1\}\times\{\pm1\}\subset W$ は、行の入れ替え $(13)(24)$ と列の入れ替え $(12)(34)$ が生成する群である。
+
+\Step{1}{$P_sP_t(x)$ は $\Gamma_{\Sigma_4}$ から来る}$W$ は $S^\infty\times S^\infty\times S^\infty$ に、「行の入れ替え」と「各行の中の入れ替え」として作用する。$EW:=E\Sigma_4\times(S^\infty)^3$ とおくと、2~つの射影がある。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.5em]
+ & & D_{\Sigma_4}(X)\\ BV_+\wedge X\arrow[r,"j"] & D_W(X)\arrow[ur]\arrow[dr] & \\ & & D(D(X))
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=1.6em,row sep=1.5em]
+ & {[e;x,x,x,x]}\\ {[e;a,b,b;x,x,x,x]}\arrow[ur,mapsto]\arrow[dr,mapsto] & \\ & {[a;[b;x,x],[b;x,x]]}
+\end{tikzcd}
+\end{zus}
+$j$ は、$EV=E\Sigma_4\times S^\infty\times S^\infty\ni(e,a,b)\mapsto(e;a,b,b)$ と、対角線 $X\to X^{\wedge4}$ から作る。下の道の合成は、$P_t$ の対角線のあとに $P_s$ の対角線を続けたものなので、$X=K_n$ の場合に、下の道に沿って $D(\Gamma_n)^*\Gamma_{2n}$ を引き戻すと、$P_s(P_t(\iota_n))$ になる。$D(\Gamma_n)^*\Gamma_{2n}$ も $\Gamma_{\Sigma_4}$ も、$D_W(K_n)$ に引き戻すと、ファイバーで $\iota_n^{\wedge4}$ に制限される元になるので、補題~\ref{B:lem:DG}（$G=W$）により等しい。よって $P_sP_t(\iota_n)$ は、上の道に沿った $\Gamma_{\Sigma_4}$ の引き戻しである。$x$ で引き戻せば、一般の $x$ でも同じである。
+\begin{zus}
+\begin{zu}{2~つの元を、$D_W(K_n)$ で比べる（$H^{4n}$ をとったもの）}
+\begin{tikzcd}[column sep=1.6em,row sep=1.6em]
+H^{4n}(D_{\Sigma_4}(K_n))\arrow[r] & H^{4n}(D_W(K_n))\arrow[d,"\cong"',"\why{補題~\ref{B:lem:DG}}"] & H^{4n}(D(K_{2n}))\arrow[l]\\ & H^{4n}(K_n^{\wedge4}) &
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=2.2em,row sep=1.8em]
+\Gamma_{\Sigma_4}\arrow[r,mapsto] & \cdot\arrow[d,mapsto] & \Gamma_{2n}\arrow[l,mapsto]\\ & \iota_n^{\wedge4} &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\Step{2}{入れ替え}$c=(23)\in\Sigma_4$ とおく。$cVc^{-1}=V$ で、$c$ による共役は、行の入れ替えと列の入れ替えを取り替える。$e\mapsto ce$ は、写像 $\kappa:E\Sigma_4/V\to E\Sigma_4/V$ を引き起こす。上の道は $([e,a,b],x)\mapsto[e;x,x,x,x]$ で、$a$ と $b$ を忘れる射影 $BV=EV/V\to E\Sigma_4/V$ を通る。$EV$ も $E\Sigma_4$ も可縮で、$V$ が自由に作用するので、この射影はホモトピー同値である。そこで $BV$ を $E\Sigma_4/V$ に取り替え、$\varphi:([e],x)\mapsto[e;x,x,x,x]$ を考えると、
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.6em]
+(E\Sigma_4/V)_+\wedge X\arrow[r,"\kappa\wedge1"]\arrow[dr,"\varphi"'] & (E\Sigma_4/V)_+\wedge X\arrow[d,"\varphi"]\\ & D_{\Sigma_4}(X)
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=2em,row sep=1.6em]
+{([e],x)}\arrow[r,mapsto]\arrow[dr,mapsto] & {([ce],x)}\arrow[d,mapsto]\\ & {[ce;x,x,x,x]=[e;x,x,x,x]}
+\end{tikzcd}
+\end{zus}
+は可換である。最後の等号は、$c$ で割って $x$ を並べ替えても、同じ $x$ が並ぶだけだからである。$\kappa^*$ は、$H^1(BV)=\Hom(V,\Ft)$ の生成元 $s$ と $t$ を入れ替える。よって、$\varphi$ から来る $P_sP_t(x)$ は、$s$ と $t$ の入れ替えで変わらない。
+\end{proof}
+
+\subsection{Adem の関係式}\label{B:ss:adem}
+\begin{thm}[Adem の関係式]\label{B:thm:adem}
+\tP\ $0<a<2b$ のとき、
+\begin{equation}\label{B:eq:adem}
+\Sq^a\Sq^b=\sum_{j=0}^{\lfloor a/2\rfloor}\binom{b-1-j}{a-2j}\Sq^{a+b-j}\Sq^j .
+\end{equation}
+\end{thm}
+\begin{proof}
+$x\in H^n(X)$、$n\ge1$ として、命題~\ref{B:prop:sym} の対称性を、係数で書く（$n=0$ は最後に見る）。
+
+\Step{1}{展開}$P_s(t)=st+t^2=t(s+t)$ なので（第2巻~例~6.6）、\eqref{B:eq:P} から
+\[
+P_s(P_t(x))=\sum_i\bigl(t(s+t)\bigr)^{n-i}P_s(\Sq^ix)=\sum_{i,j}\bigl(t(s+t)\bigr)^{n-i}s^{\,n+i-j}\,\Sq^j\Sq^ix
+\]
+である。$(st(s+t))^n$ は対称なので、これで割った
+\[
+\Phi(s,t)=\sum_{i,j}\frac{s^{\,i-j}}{(t(s+t))^i}\,\Sq^j\Sq^ix
+\]
+も、$s$ と $t$ について対称である。$i+j=m$ の項だけを取り出し、一方の変数を $1$ とおくと、$u:=t+t^2$ として、$\Phi(1,t)=\Phi(t,1)$ は
+\begin{equation}\label{B:eq:BM}
+\sum_iu^{-i}\,\Sq^{m-i}\Sq^ix=\sum_i\frac{t^{\,2i-m}}{(1+t)^i}\,\Sq^{m-i}\Sq^ix
+\end{equation}
+となる。$t$ の Laurent 級数の等式である。
+
+\Step{2}{留数をとる}$t$ の Laurent 級数 $f$ の、$t^{-1}$ の係数を $\operatorname{Res}f$ と書く。$\Ft$ 係数では
+\[
+\operatorname{Res}\,(t+t^2)^k=\begin{cases}1&(k=-1)\\0&(k\ne-1)\end{cases}
+\]
+である。$k\ge0$ では明らかである。$k=-l<0$ のとき、$t^{-l}(1+t)^{-l}$ の $t^{-1}$ の係数は $\binom{-l}{l-1}=\pm\binom{2l-2}{l-1}$ で、$\binom{2m}m=2\binom{2m-1}{m-1}$ は $m\ge1$ で偶数だから、$l=1$ のときだけ $1$ になる。
+\begin{zus}
+\begin{zu}{\eqref{B:eq:BM} に $u^{b-1}$ を掛けて、$t^{-1}$ の係数を読む}
+\begin{tikzcd}[column sep=3em,row sep=1.2em]
+\sum_iu^{b-1-i}\,\Sq^{m-i}\Sq^ix\arrow[r,equal]\arrow[d,mapsto,"\operatorname{Res}"'] & \sum_jt^{\,2j-m+b-1}(1+t)^{b-1-j}\,\Sq^{m-j}\Sq^jx\arrow[d,mapsto,"\operatorname{Res}"]\\ \Sq^{m-b}\Sq^bx & \sum_j\tbinom{b-1-j}{m-b-2j}\Sq^{m-j}\Sq^jx
+\end{tikzcd}
+\end{zu}
+\end{zus}
+左は $i=b$ の項だけが残る。右は、$(1+t)^{b-1-j}$ の $t^{m-b-2j}$ の係数である。$m=a+b$ とおけば \eqref{B:eq:adem} になる。$2j\le a<2b$ なので $b-1-j\ge0$ で、ふつうの二項係数である。$n=0$ の $x$ では、$b>0$ だから左辺も、$j=0$ の項の $\Sq^{a+b}x$ も $0$ である。
+\end{proof}
+第2巻~(31) で引用した式が、これで証明できた。よく使う形を並べる。
+\begin{equation}\label{B:eq:list}
+\begin{gathered}
+\Sq^1\Sq^{2k}=\Sq^{2k+1},\qquad\Sq^1\Sq^{2k+1}=0,\qquad\Sq^2\Sq^2=\Sq^3\Sq^1,\qquad\Sq^3\Sq^2=0,\\
+\Sq^2\Sq^3=\Sq^5+\Sq^4\Sq^1,\qquad\Sq^3\Sq^3=\Sq^5\Sq^1,\qquad\Sq^2\Sq^4=\Sq^6+\Sq^5\Sq^1,\\
+\Sq^4\Sq^4=\Sq^7\Sq^1+\Sq^6\Sq^2 .
+\end{gathered}
+\end{equation}
+\begin{exbox}{小さい例：$\Sq^2\Sq^2=\Sq^3\Sq^1$ を、$t_1t_2$ で確かめる}
+$\RP^\infty\times\RP^\infty$ の $t_1t_2$ では、全平方が環の準同型なので、$\Sq^1(t_1t_2)=t_1^2t_2+t_1t_2^2$、$\Sq^2(t_1t_2)=t_1^2t_2^2$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.4em]
+t_1t_2\arrow[r,mapsto,"\Sq^2"]\arrow[d,mapsto,"\Sq^1"'] & t_1^2t_2^2\arrow[r,mapsto,"\Sq^2"] & t_1^4t_2^2+t_1^2t_2^4\arrow[d,equal]\\ t_1^2t_2+t_1t_2^2\arrow[rr,mapsto,"\Sq^3"] & & t_1^4t_2^2+t_1^2t_2^4
+\end{tikzcd}
+\end{zus}
+$t_1^2t_2^2=(t_1t_2)^2$ では、$\Sq^2$ は $(\Sq^1(t_1t_2))^2$ になる。どちらの道も、同じ元に着く。
+\end{exbox}
+
+\subsection{Steenrod 代数とその基底}\label{B:ss:basis}
+\begin{defn}\label{B:def:A}
+$\Ft$ 係数の安定なコホモロジー作用素の全体を、次数で分けて並べた環 $\cA=\bigoplus_{k\ge0}\cA^k$ を、$\mathrm{mod}~2$ の \emph{Steenrod 代数}という。積は合成である。どの空間 $X$ についても、$H^*(X)$ は左 $\cA$ 加群である。
+\end{defn}
+第2巻~系~3.3 により、$\cA^k$ は、$n$ を大きくしたときの $H^{n+k}(K_n)$（$n>k$ なら、Freudenthal の懸垂定理\tC により $n$ によらない）と同じものである。$I=(i_1,\dots,i_l)$ について $\Sq^I:=\Sq^{i_1}\cdots\Sq^{i_l}$ とおき、
+\[
+i_1\ge2i_2,\quad i_2\ge2i_3,\quad\dots,\quad i_{l-1}\ge2i_l,\qquad i_l\ge1
+\]
+のとき、$I$ や $\Sq^I$ は\emph{許容}であるという。$I=\emptyset$（$\Sq^\emptyset=1$）も許容とする。
+\begin{thm}\label{B:thm:basis}
+$\cA$ は $\Sq^i$（$i\ge1$）で生成され\tC、関係式は Adem の関係式で尽くされる。許容単項式 $\Sq^I$ の全体は、$\cA$ の基底である。
+\end{thm}
+\begin{proof}
+生成されることは、$H^*(K_n)$ の計算（Serre）による\tC。これを認めて、残りを証明する。
+
+\dan{許容単項式で書けること}\tP\ $i_k<2i_{k+1}$ となる所があれば、\eqref{B:eq:adem} で書き換える。$\Sq^{i_k}\Sq^{i_{k+1}}$ は、$\Sq^{i_k+i_{k+1}-j}\Sq^j$（$j\le i_k/2$）の和になる。このとき $\sum_kk\,i_k$ は、少なくとも $i_{k+1}-j>0$ だけ小さくなる。$0$ 以上の整数なので、書き換えは有限回で終わる。
+
+\dan{1 次独立であること}\tP\ $w=t_1t_2\cdots t_N\in H^N((\RP^\infty)^N)$ に作用させる。$\Sq^i(t^{2^k})$ は、$i=0$ で $t^{2^k}$、$i=2^k$ で $t^{2^{k+1}}$、ほかは $0$ なので、$\Sq^Iw$ は、$t_1^{2^{e_1}}\cdots t_N^{2^{e_N}}$ の形の単項式の和になる。この単項式の\emph{型}を $(m_1,m_2,\dots)$、$m_k$ は指数が $2^k$ の変数の個数、とする。型は、番号の大きい $m_k$ から順に比べて、大小を決める。
+\begin{zus}
+\begin{zu}{$\Sq^4\Sq^2$ を $t_1t_2t_3$ に：まず 2~つ、次に、その 2~つを 2~倍に}
+\begin{tikzcd}[column sep=2.8em]
+t_1t_2t_3\arrow[r,mapsto,"\Sq^2"] & t_1^2t_2^2t_3+\cdots\arrow[r,mapsto,"\Sq^4"] & t_1^4t_2^4t_3+\cdots
+\end{tikzcd}
+\end{zu}\qquad
+\begin{yoko}{5cm}
+型は $(0,2)$。\\ $r_1=4-2\cdot2=0$、$r_2=2$。\end{yoko}
+\end{zus}
+$I=(i_1,\dots,i_l)$ が許容なら、$\Sq^Iw$ の中でいちばん大きい型は $(r_1,\dots,r_l)$、$r_k:=i_k-2i_{k+1}\ge0$（$i_{l+1}=0$）で、その型の単項式は、どれもちょうど 1~回現れることを、$l$ についての帰納法で示す（$N\ge\sum i_k$ とする）。指数が $2^l$ になる変数は、$l$ 回とも $2$ 倍にされるしかないので、最初の $\Sq^{i_l}$ で $t\mapsto t^2$ とされる $i_l$ 個の中にある。だから、いちばん大きい型では $m_l=i_l$ で、その $i_l$ 個の変数が、$\Sq^{i_k}$ の次数のうち $2^{l-k}i_l$ を使う。残りの変数には、$I'=(i_1-2^{l-1}i_l,\dots,i_{l-1}-2i_l)$ が作用する。$I'$ も（終わりに $0$ が並べば、それを除くと）許容で、$r_k$（$k<l$）は変わらないから、帰納法の仮定が使える。
+
+$(r_1,\dots,r_l)$ から $I$ は復元できるので、許容な $I$ が違えば、いちばん大きい型も違う。よって、次数が $N$ 以下の許容単項式を $w$ に作用させたものは、1~次独立である。
+
+\dan{関係式}Adem の関係式だけで許容単項式に書き換えられ、許容単項式は 1~次独立なので、ほかの関係式はない。
+\end{proof}
+\begin{rem}[Serre の計算]\label{B:rem:serre}
+$H^*(K_n)$ は、道のファイブレーション $K_n\to\pt\to K_{n+1}$ の Serre のスペクトル系列（第1巻~§7）で、$n$ の順に求める。左の列の元 $\Sq^J\iota_n$ は、下の行の $\Sq^J\iota_{n+1}$ に $d_r$ で送られる。$\Sq^J$ と連結準同型が可換だからである。左の列に、この形で送られる元の組があって、その中の異なる元の積の全体が左の列の基底になる（下の図では $t,t^2,t^4,\dots$）とき、下の行は、行き先の元が生成する多項式環になる、というのが Borel の定理\tC である。
+\begin{zus}
+\begin{zu}{$n=1$：$t,\ t^2=\Sq^1t,\ t^4=\Sq^2\Sq^1t,\dots$ から $H^*(K_2)$ へ}
+\begin{tikzpicture}[x=1.5cm,y=0.5cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\draw (-0.6,4.6)--(-0.6,-0.55)--(5.9,-0.55);\foreach \x in {0,2,3,5}{\node[font=\scriptsize,text=whc] at (\x,-0.95){$\x$};}\foreach \y in {0,1,2,4}{\node[font=\scriptsize,text=whc] at (-0.85,\y){$\y$};}
+\node at (0,0){$1$};\node (a) at (0,1){$t$};\node (b) at (0,2){$t^2$};\node (c) at (0,4){$t^4$};\node (d) at (2,0){$\iota_2$};\node (e) at (3,0){$\Sq^1\iota_2$};\node (f) at (5,0){$\Sq^2\Sq^1\iota_2$};
+\draw[->,uqc] (a)--(d);\draw[->,uqc] (b)--(e);\draw[->,uqc] (c)--(f);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\end{rem}
+低い次数の基底は、次のとおりである。
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cc>{\raggedright\arraybackslash}p{4.6cm}@{\qquad}cc>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+$k$ & $\dim$ & 許容単項式 & $k$ & $\dim$ & 許容単項式\\
+\midrule
+$0$ & $1$ & $1$ & $5$ & $2$ & $\Sq^5$、$\Sq^4\Sq^1$\\
+$1$ & $1$ & $\Sq^1$ & $6$ & $3$ & $\Sq^6$、$\Sq^5\Sq^1$、$\Sq^4\Sq^2$\\
+$2$ & $1$ & $\Sq^2$ & $7$ & $4$ & $\Sq^7$、$\Sq^6\Sq^1$、$\Sq^5\Sq^2$、$\Sq^4\Sq^2\Sq^1$\\
+$3$ & $2$ & $\Sq^3$、$\Sq^2\Sq^1$ & $8$ & $4$ & $\Sq^8$、$\Sq^7\Sq^1$、$\Sq^6\Sq^2$、$\Sq^5\Sq^2\Sq^1$\\
+$4$ & $2$ & $\Sq^4$、$\Sq^3\Sq^1$ & $9$ & $5$ & $\Sq^9$、$\Sq^8\Sq^1$、$\Sq^7\Sq^2$、$\Sq^6\Sq^3$、$\Sq^6\Sq^2\Sq^1$\\
+\bottomrule
+\end{tabular}
+\caption{$\cA$ の基底（$9$ 次まで）}\label{B:tab:basis}
+\end{table}
+
+\subsection{生成元は 2 の冪だけ}\label{B:ss:gen}
+$\bar\cA:=\bigoplus_{k>0}\cA^k$ とおく。$\bar\cA\cdot\bar\cA$ に入る元、つまり、正の次数の元の積の和で書ける元を\emph{分解可能}であるという。
+\begin{prop}\label{B:prop:ind}
+\tP\ $n$ が $2$ の冪でなければ、$\Sq^n$ は分解可能である。$\Sq^{2^j}$ は分解可能でない。よって、$\cA$ は $\Sq^1,\Sq^2,\Sq^4,\Sq^8,\dots$ で生成され、$\bar\cA/\bar\cA\bar\cA$ の基底は $\Sq^{2^j}$（$j\ge0$）である。
+\end{prop}
+\begin{proof}
+$n=a+2^k$、$0<a<2^k$ と書く。\eqref{B:eq:adem} の $b=2^k$ の場合に、$j=0$ の項の係数は $\binom{2^k-1}a$ で、これは奇数である（$(1+t)^{2^k-1}=(1+t^{2^k})/(1+t)=1+t+\dots+t^{2^k-1}$）。よって $\Sq^n=\Sq^a\Sq^{2^k}+\sum_{j\ge1}(\cdots)\Sq^{n-j}\Sq^j$ は分解可能である。
+
+$\Sq^{2^j}$ を、$t^{2^j}\in H^*(\RP^\infty)$ に作用させる。
+\begin{zus}
+\begin{tikzpicture}[gph,>=tikzcd to,x=1.15cm]
+\foreach \n in {4,...,8}{\node[celdot] (c\n) at (\n,0){};\node[font=\scriptsize] at (\n,-0.32){$t^{\n}$};}
+\draw[->,khgreen] (c4) to[bend left=35] node[above,font=\scriptsize]{$\Sq^4$} (c8);\draw[densely dotted,gray] (4.15,-0.75)--(7.4,-0.75);\node[font=\scriptsize,text=whc] at (5.8,-1.05){$\Sq^1$、$\Sq^2$、$\Sq^3$ は $t^4$ を $0$ にする};
+\end{tikzpicture}
+\end{zus}
+$\Sq^i(t^{2^j})=\binom{2^j}it^{2^j+i}$ は、$0<i<2^j$ で $0$、$i=2^j$ で $t^{2^{j+1}}\ne0$ である。もし $\Sq^{2^j}=\sum a_kb_k$（$a_k,b_k\in\bar\cA$）なら、$b_k$ は次数が $2^j$ より小さい $\Sq^i$ の積の和なので、$b_k(t^{2^j})=0$ となり、矛盾する。最後の主張は、$\cA$ が $\Sq^n$ で生成されることから出る。
+\end{proof}
+たとえば $\Sq^3=\Sq^1\Sq^2$、$\Sq^5=\Sq^1\Sq^4$、$\Sq^6=\Sq^2\Sq^4+\Sq^1\Sq^4\Sq^1$、$\Sq^7=\Sq^3\Sq^4$ である。だから、加群の絵には、$\Sq^1$、$\Sq^2$、$\Sq^4$、…の矢印だけを描けばよい。
+\begin{zus}
+\begin{zu}{$H^*(\Sus\CP^4)$}
+\begin{modp}\mo{a}{0}{0}{$3$}\mo{b}{0}{2}{$5$}\mo{c}{0}{4}{$7$}\mo{d}{0}{6}{$9$}\sqb{a}{b}\sqb{c}{d}\sqd[left=48]{b}{d}\end{modp}
+\end{zu}\qquad\quad
+\begin{zu}{$H^*(\RP^4)$}
+\begin{modp}\mo{a}{0}{1}{$1$}\mo{b}{0}{2}{$2$}\mo{c}{0}{3}{$3$}\mo{d}{0}{4}{$4$}\sqa{a}{b}\sqa{c}{d}\sqb{b}{d}\end{modp}
+\end{zu}\qquad\quad
+\begin{zu}{$H^*(\Mt)$}
+\begin{modp}\mo{a}{0}{0}{$0$}\mo{b}{0}{1}{$1$}\sqa{a}{b}\end{modp}
+\end{zu}\qquad\quad
+\begin{yoko}{4.2cm}
+青が $\Sq^1$、橙が $\Sq^2$、緑が $\Sq^4$。\\[3pt] $\Mt$ は、$2:S^0\to S^0$ の余ファイバーである（\emph{Moore スペクトラム}）。\end{yoko}
+\end{zus}
+
+\subsection{小さい部分代数}\label{B:ss:sub}
+$\cA$ の部分代数を 3~つ使う。
+\begin{equation}\label{B:eq:sub}
+\begin{gathered}\cAo:=\langle\Sq^1\rangle,\qquad\cAi:=\langle\Sq^1,\Sq^2\rangle,\qquad\Ei:=\langle Q_0,Q_1\rangle\\ (Q_0:=\Sq^1,\quad Q_1:=\Sq^3+\Sq^2\Sq^1)\end{gathered}
+\end{equation}
+\begin{lem}\label{B:lem:sub}
+\tP\ (1) $Q_0$、$Q_1$ は、積について $Q_i(xy)=Q_i(x)y+xQ_i(y)$ をみたし、$Q_0t=t^2$、$Q_1t=t^4$（$t\in H^1(\RP^\infty)$）である。よって $Q_0^2=Q_1^2=0$、$Q_0Q_1=Q_1Q_0$ で、$\Ei$ は $1,Q_0,Q_1,Q_0Q_1$ を基底とする $4$ 次元の環である。
+
+(2) $\cAi$ は $8$ 次元で、次数ごとの次元は $1,1,1,2,1,1,1$（$0$ 次から $6$ 次）である。
+\end{lem}
+\begin{proof}
+(1) $\Sq^1(xy)=\Sq^1(x)y+x\Sq^1(y)$ は Cartan の公式である。$Q_1$ について、Cartan の公式で $\Sq^3(xy)$ と $\Sq^2\Sq^1(xy)$ を展開すると、
+\begin{align*}
+\Sq^3(xy)&=\Sq^3x\cdot y+\Sq^2x\cdot\Sq^1y+\Sq^1x\cdot\Sq^2y+x\cdot\Sq^3y,\\
+\Sq^2\Sq^1(xy)&=\Sq^2\Sq^1x\cdot y+\Sq^1\Sq^1x\cdot\Sq^1y+\Sq^1x\cdot\Sq^2y\\
+&\quad+\Sq^2x\cdot\Sq^1y+\Sq^1x\cdot\Sq^1\Sq^1y+x\cdot\Sq^2\Sq^1y
+\end{align*}
+で、$\Sq^1\Sq^1=0$ だから、和をとると、両側の項だけが残る。$Q_1t=\Sq^2(t^2)=t^4$ である。$Q_i^2$ と $Q_0Q_1+Q_1Q_0$ も同じ形の公式をみたし（$\Ft$ 係数なので、混ざった項が打ち消し合う）、$t$ の上で $0$ なので、$t_1\cdots t_N$ の上で $0$ である。定理~\ref{B:thm:basis} の証明から、$\cA$ の元は $t_1\cdots t_N$（$N$ は大きい）への作用で決まるので、これらは $0$ である。$Q_0Q_1=\Sq^3\Sq^1$ となるので（$\Sq^1\Sq^3=0$、$\Sq^1\Sq^2\Sq^1=\Sq^3\Sq^1$）、$4$~つの元は 1~次独立である。
+
+(2) $\Sq^1$ と $\Sq^2$ を左から順に掛けていくと、次の図のようになり、$6$ 次で止まる。
+\begin{zus}
+\begin{zu}{$\cAi$：左から掛ける}
+\begin{modp}[y=0.78cm]
+\mo{a}{0}{0}{$1$}\mo{b}{0}{1}{$\Sq^1$}\mor{c}{1.6}{2}{$\Sq^2$}\mo{d}{0}{3}{$\Sq^2\Sq^1$}\mor{e}{1.6}{3}{$\Sq^3$}\mo{f}{0}{4}{$\Sq^3\Sq^1$}\mor{g}{1.6}{5}{$\Sq^5+\Sq^4\Sq^1$}\mor{h}{1.6}{6}{$\Sq^5\Sq^1$}
+\sqa{a}{b}\sqa{c}{e}\sqa{d}{f}\sqa{g}{h}
+\draw[->,smc] (a) to[bend right=18] (c);\draw[->,smc] (b) to[bend right=45] (d);\draw[->,smc] (c) to[bend right=8] (f);\draw[->,smc] (e) to[bend right=45] (g);\draw[->,smc] (f) to[bend left=18] (h);
+\end{modp}
+\end{zu}\qquad\qquad
+\begin{yoko}{7.6cm}
+\eqref{B:eq:list} の式で計算する。$\Sq^1$ を掛けるほうは、$\Sq^1\Sq^{2k}=\Sq^{2k+1}$ と $\Sq^1\Sq^{2k+1}=0$ から分かる。\\[4pt] $\Sq^2\cdot\Sq^2=\Sq^3\Sq^1$\\ $\Sq^2\cdot\Sq^3=\Sq^5+\Sq^4\Sq^1$\\ $\Sq^2\cdot\Sq^2\Sq^1=\Sq^3\Sq^1\Sq^1=0$\\ $\Sq^2\cdot\Sq^3\Sq^1=(\Sq^5+\Sq^4\Sq^1)\Sq^1=\Sq^5\Sq^1$\\ $\Sq^2\cdot(\Sq^5+\Sq^4\Sq^1)=\Sq^2\Sq^2\Sq^3=\Sq^3\Sq^1\Sq^3=0$\\ $\Sq^2\cdot\Sq^5\Sq^1=\Sq^2\Sq^2\Sq^3\Sq^1=0$\end{yoko}
+\end{zus}
+\end{proof}
+
+\paragraph{商と自由性}部分代数 $B\subset\cA$ について、$\bar B$ を正の次数の部分とし、左 $\cA$ 加群
+\[
+\cA\qq B:=\cA/\cA\bar B=\cA\ot_B\Ft
+\]
+を考える。$\cA\qq\cAo=\cA/\cA\Sq^1$ などである。
+\begin{lem}\label{B:lem:free}
+(1) \tP\ $\cA$ は、左 $\cAo$ 加群としても、右 $\cAo$ 加群としても自由である。$\cA\qq\cAo$ の正の次数の部分は、左 $\cAo$ 加群として自由である。
+
+(2) \tC\ $\cA$ は、右 $\cAi$ 加群、右 $\Ei$ 加群として自由である（Milnor--Moore）。
+\end{lem}
+\begin{proof}
+(1) $\cAo$ は $1,\Sq^1$ を基底とするので、基底を「$x$ と、$x$ に $\Sq^1$ を掛けたもの」の組に分ければよい。
+\begin{zus}
+\begin{zu}{左から：$\Sq^1\Sq^{2k}=\Sq^{2k+1}$}
+\begin{modp}\mo{a}{0}{0}{$\Sq^{2k}\Sq^{I'}$}\mo{b}{0}{1.4}{$\Sq^{2k+1}\Sq^{I'}$}\draw[->,uqc] (a)--(b) node[midway,right,font=\scriptsize]{$\Sq^1\cdot$};\end{modp}
+\end{zu}\qquad\qquad
+\begin{zu}{右から：$\Sq^I$ の終わりに付ける}
+\begin{modp}\mo{a}{0}{0}{$\Sq^{I}$}\mo{b}{0}{1.4}{$\Sq^{I}\Sq^1$}\draw[->,uqc] (a)--(b) node[midway,right,font=\scriptsize]{$\cdot\Sq^1$};\node[font=\scriptsize] at (2.2,0.7){$i_l\ge2$ または $I=\emptyset$};\end{modp}
+\end{zu}
+\end{zus}
+左からは、先頭が偶数 $2k$（$k\ge0$。$\Sq^0=1$、$I'=\emptyset$ を含む）の許容単項式と、先頭を $1$ 増やしたものが組になる。先頭が奇数 $2k+1$ のとき、$2k+1\ge2i_2$ は $2k\ge2i_2$ と同じなので、組は過不足なくできる。右からは、終わりが $2$ 以上の許容単項式（と $1$）と、その終わりに $\Sq^1$ を付けたものが組になる。$\cA\qq\cAo$ の基底は、終わりが $2$ 以上の許容単項式と $1$ である。そのうち正の次数のものは、左からの組がそのまま残る（$l=1$ では $\Sq^{2k}$ と $\Sq^{2k+1}$、$k\ge1$）。
+\end{proof}
+\begin{zus}
+\begin{zu}{$\cA\qq\cAo$ の低い次数：正の次数では、青い矢印で 2~つずつ組になる}
+\begin{tikzpicture}[gph,>=tikzcd to,x=1.65cm,y=0.8cm]
+\foreach \n/\x/\y/\t in {a/0/0/{1},b/2/0/{\Sq^2},c/3/0/{\Sq^3},d/4/0/{\Sq^4},e/5/0/{\Sq^5},f/6/0/{\Sq^6},g/7/0/{\Sq^7},h/6/-1/{\Sq^4\Sq^2},i/7/-1/{\Sq^5\Sq^2}}{\node (\n) at (\x,\y){$\t$};}
+\foreach \x in {0,...,7}{\node[font=\scriptsize,text=whc] at (\x,0.75){$\x$};}
+\draw[->,uqc] (b)--(c);\draw[->,uqc] (d)--(e);\draw[->,uqc] (f)--(g);\draw[->,uqc] (h)--(i);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\begin{lem}\label{B:lem:margolis}
+\tP\ 左 $\cAo$ 加群 $M$ が自由であることと、$\Ker(\Sq^1:M\to M)=\im(\Sq^1:M\to M)$ であることは、同じである。とくに、$0\to M'\to M\to M''\to0$ が完全で、2~つが自由なら、残りの 1~つも自由である。
+\end{lem}
+\begin{proof}
+自由なら、明らかに等しい。逆に等しいとし、$M$ の中で $\im\Sq^1$ の補空間 $V$ をとる。$\Ker\Sq^1=\im\Sq^1$ だから、$\Sq^1:V\to\im\Sq^1$ は同型で、$M=V\oplus\Sq^1V$ である。後半は、$\Sq^1$ を微分とみたときのホモロジー $\Ker\Sq^1/\im\Sq^1$ の長完全列による。
+\end{proof}
+
+\subsection*{§\ref*{B:sec2} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$\Sq^a\Sq^b$ を書き換えるのは $a<2b$ のときだけ}$\Sq^4\Sq^2$ や $\Sq^2\Sq^1$ は許容で、これ以上は変わらない。
+\item \komidashi{左から掛ける}$\cAi$ の絵で、$\Sq^2\Sq^1$ に左から $\Sq^2$ を掛けると $0$ だが、右から $\Sq^2$ を掛けると $\Sq^2\Sq^1\Sq^2=\Sq^2\Sq^3\ne0$ である。
+\item \komidashi{$\cA$ の関係式と、空間の上の関係式}$\Sq^i(x)=0$（$i>\deg x$）は、$H^*(X)$ という加群の性質で、$\cA$ の中で $\Sq^i=0$ なのではない。スペクトラムのコホモロジーでは、この性質は成り立たない。
+\end{itemize}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $P_sP_t(x)$ は $s$ と $t$ について対称。留数をとると、Adem の関係式になる。
+\item $\cA$ の基底は、許容な $\Sq^I$（$i_k\ge2i_{k+1}$）。生成元は $\Sq^1,\Sq^2,\Sq^4,\Sq^8,\dots$。
+\item $\cAo$（$2$ 次元）、$\Ei$（$4$ 次元）、$\cAi$（$8$ 次元）。$\cA\qq B=\cA/\cA\bar B$。
+\item $\cA\qq\cAo$ の正の次数の部分は、$\cAo$ の上で自由。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_adem}
+(a) \eqref{B:eq:adem} から、$\Sq^3\Sq^2$、$\Sq^2\Sq^6$、$\Sq^4\Sq^3$ を許容単項式で書け。(b) $\Sq^9$、$\Sq^{10}$ が分解可能であることを、式で示せ。(c) $\Sq^1\Sq^4+\Sq^2\Sq^1\Sq^2+\Sq^4\Sq^1=0$ を確かめよ。
+\end{probl}
+\begin{probl}{★標準}{B_mod}
+(a) $H^*(\RP^6/\RP^2)$ を、$\Sq^1$、$\Sq^2$、$\Sq^4$ の矢印の絵に描け。(b) 点が $0$、$1$、$3$ 次に 1~つずつあり、$\Sq^1:0\to1$、$\Sq^2:1\to3$ がどちらも $0$ でない左 $\cA$ 加群は存在するか。(c) 点が $0$、$2$、$4$ 次に 1~つずつあり、$\Sq^2:0\to2$、$\Sq^2:2\to4$ がどちらも $0$ でないものはどうか。\hint{\eqref{B:eq:list} の $\Sq^2\Sq^2$ を使う。}
+\end{probl}
+\begin{probl}{標準}{B_q}
+(a) $H^*(\RP^\infty)=\Ft[t]$ で、$Q_0(t^n)$ と $Q_1(t^n)$ を求めよ。(b) $H^*(\RP^\infty)$（$n\ge1$ の部分）で、$\Ker Q_0/\im Q_0$ と $\Ker Q_1/\im Q_1$ を求めよ。(c) $H^*(X)$ が偶数次だけなら、$\Ei$ は自明に作用することを示せ。
+\end{probl}
+\begin{probl}{発展}{B_hopf}
+$f:S^{2n-1}\to S^n$（$n\ge1$）の余ファイバー $C_f=S^n\cup_fe^{2n}$ で、$x\in H^n(C_f)$ の $2$~乗が $0$ でないとする（Hopf 不変量が奇数）。(a) $n$ が $2$ の冪であることを示せ（第2巻~問~17(a) で引用した事実の証明になる）。(b) $f$ は、分解可能でない $\Sq^n$ で見つかる写像である。$n=1,2,4,8$ の例を挙げよ。(c) $f$ の代わりに、$S^{m+k-1}\to S^m$（$k\ge1$、$m$ は大きい）の余ファイバーで $\Sq^k\ne0$ となる $k$ についても、同じ結論を示せ。
+\end{probl}

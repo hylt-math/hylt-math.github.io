@@ -1,0 +1,253 @@
+%==================================================
+% スペクトル系列 第3巻　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{Adams 分解と完全対}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\HF$ をいくつか並べたスペクトラムへの写像で、コホモロジーを全部覆い、残りをまた覆う。これをくり返した塔を Adams 分解という。
+\item 塔のコホモロジーをとると、$H^*(X)$ の自由分解になる。
+\item 塔のホモトピー群をとると完全対になり、その $E_2$ は $\Ext_\cA$ である。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{安定ホモトピー圏の約束}\label{C:ss:stable}
+この巻では、スペクトラムの間の射（安定な写像）の圏を使う。構成には立ち入らず、次の表の事実を、約束として使う\tC（SW ホモトピー1~注意~3.7、[Ad3]）。
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{14.2cm}@{}}
+\toprule
+ & 約束\\
+\midrule
+(S1) & 射の集合 $[X,Y]$ は Abel 群で、懸垂 $\Sus$ には逆 $\Sus^{-1}$ がある。基点つきの CW 複体 $X$ は、スペクトラムとみなせる（同じ記号で書く）。有限 CW 複体では $[X,Y]=\varinjlim_k[\Sus^kX,\Sus^kY]$。$\pi_n(X):=[S^n,X]$（$n\in\Z$）。球面 $S^0$ を $\bS$ とも書く。$\pi_n(\bS)=\pis_n$\\
+(S2) & 射 $f:X\to Y$ には余ファイバー列 $X\xrightarrow fY\to C_f\to\Sus X$ があり、$[W,-]$ でも $[-,W]$ でも長完全列になる。可換な四角は、余ファイバーの間の射に延びる。$f=0$ なら $C_f\simeq Y\vee\Sus X$ である。$\pi_*(X)=0$ なら $X=0$ である（したがって、$\pi_*$ の上で同型な射は同型である）\\
+(S3) & Abel 群 $A$ の Eilenberg--MacLane スペクトラム $\mathrm HA$ がある。$[X,\Sus^n\mathrm HA]=H^n(X;A)$、$\pi_0(\mathrm HA)=A$、ほかのホモトピー群は $0$\\
+(S4) & 十分小さい $n$ で $\pi_n(X)=0$ となり、どの $n$ でも $\pi_n(X)$ が有限生成である $X$ を、\emph{有限型}という。このとき $H^n(X)$ は有限次元で、$n$ が小さいとき $0$ である。$\bS$、有限 CW 複体、$\HF$、$\HZ$ は有限型である。余ファイバー列の 2~つが有限型なら、残りも有限型である\\
+(S5) & どの $n$ でも $n_i=n$ となる $i$ が有限個で、小さい $n$ ではないとする。$K=\bigvee_i\Sus^{n_i}\HF$ について、$[X,K]=\prod_iH^{n_i}(X)$（$X$ は有限型）、$\pi_n(K)=\bigoplus_{n_i=n}\Ft$、$H^*(K)=\bigoplus_i\cA\,\iota_i$（$\deg\iota_i=n_i$ の自由加群）\\
+(S6) & $\pi_i$（$i\le n$）で同型な射 $X\to\tau_{\le n}X$ で、$\pi_i(\tau_{\le n}X)=0$（$i>n$）となるものがある。$\pi_i(X)=0$（$i<m$）なら、射 $X\to\Sus^m\mathrm H\pi_m(X)$ で、$\pi_m$ の上で恒等射となるものがある\\
+\bottomrule
+\end{tabular}
+\caption{安定ホモトピー圏の約束}\label{C:tab:stable}
+\end{table}
+(S1) の $\pis_n$（$n>0$）が有限群であること（Serre）も使う。(S5) の最後は、$H^*(\HF)=\cA$（定義~\ref{B:def:A}）、つまり $\cA^k=[\HF,\Sus^k\HF]$ のことである。$X\to\Sus^n\HF$ に $\Sus^n\HF\to\Sus^{n+k}\HF$ を合成することで、スペクトラムの $H^*(X)$ も左 $\cA$ 加群になり、射の引き起こす写像は $\cA$ 加群の準同型になる。このような $K$ を、この巻では\emph{自由な}スペクトラムと呼ぶ。空間のときと違って、余ファイバー列は、そのままファイバー列でもある。
+\begin{zus}
+\begin{zu}{どこから始めても、3~つおきに懸垂された列}
+\begin{tikzcd}[column sep=1.9em]
+\cdots\arrow[r] & \Sus^{-1}C_f\arrow[r] & X\arrow[r,"f"] & Y\arrow[r] & C_f\arrow[r] & \Sus X\arrow[r,"\Sus f"] & \Sus Y\arrow[r] & \cdots
+\end{tikzcd}
+\end{zu}
+\end{zus}
+
+\subsection{見えない写像と、加群の拡大}\label{C:ss:ext}
+$f:X\to Y$ が、$H^*$ で $0$ になるとする。余ファイバー列のコホモロジーの長完全列は、短完全列
+\begin{equation}\label{C:eq:cof}
+\begin{tikzcd}[column sep=2.2em]
+0\arrow[r] & H^*(\Sus X)\arrow[r] & H^*(C_f)\arrow[r] & H^*(Y)\arrow[r] & 0
+\end{tikzcd}
+\end{equation}
+に切れる。これは左 $\cA$ 加群の拡大なので、$\Ext^1_\cA(H^*(Y),H^*(\Sus X))$ の元を定める。$f=0$ なら $C_f\simeq Y\vee\Sus X$ で、拡大は分裂する。つまり、\emph{拡大が分裂しなければ、$f\ne0$ である}。
+\begin{ex}\label{C:ex:hopf}
+$2$、$\eta$、$\nu$、$\sigma$ を、$S^0$ への安定な写像とみる（それぞれ $\pis_0$、$\pis_1$、$\pis_3$、$\pis_7$ の元）。余ファイバー $C=S^0\cup e^{2^j}$（$j=0,1,2,3$）では $\Sq^{2^j}\ne0$ なので（$j=0$ では $\RP^2=S^1\cup_2e^2$ の $\Sq^1t=t^2$、ほかは第2巻~命題~6.7 のあとの例）、拡大
+\begin{zus}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\node at (-2.2,0.6){$0\to\Sus^{2^j}\Ft\to$};\node[celdot] (a) at (0,0){};\node[celdot] (b) at (0,1.2){};\node[font=\scriptsize,left=1pt] at (a){$0$};\node[font=\scriptsize,left=1pt] at (b){$2^j$};\draw[->,khgreen] (a) to[bend right=35] node[right,font=\scriptsize]{$\Sq^{2^j}$} (b);\node at (2.3,0.6){$\to\Ft\to0$};
+\end{tikzpicture}
+\end{zus}
+は分裂しない。この拡大の類を
+\begin{equation}\label{C:eq:hj}
+h_j\in\Ext_\cA^1(\Ft,\Sus^{2^j}\Ft)\qquad(j\ge0)
+\end{equation}
+と書く。加群の拡大としては、どの $j$ でも作れる（$\Sq^{2^j}$ は分解可能でないので、$\cA/\bar\cA\bar\cA$ から作ればよい）。それが写像から来るかどうかは、別の問題である。
+\end{ex}
+
+\subsection{Adams 分解}\label{C:ss:res}
+$X$ を有限型とする。$H^*(X)$ の左 $\cA$ 加群としての生成元 $x_i\in H^{n_i}(X)$ を、各次数に有限個ずつ選ぶ。(S5) により、$x_i$ を並べた射
+\[
+j_0:X\longrightarrow K_0:=\bigvee_i\Sus^{n_i}\HF,\qquad j_0^*(\iota_i)=x_i
+\]
+があり、$j_0^*$ は全射である。$X_1$ を $j_0$ のファイバー（$X_1\to X\xrightarrow{j_0}K_0\to\Sus X_1$ が余ファイバー列）とし、$X_1$ について同じことをくり返す。
+\begin{defn}\label{C:def:res}
+$X_0=X$ から始まる次の形の塔で、どの $K_s$ も自由なスペクトラムで、$X_{s+1}\xrightarrow{i}X_s\xrightarrow{j_s}K_s\xrightarrow{k}\Sus X_{s+1}$ が余ファイバー列、$j_s^*:H^*(K_s)\to H^*(X_s)$ が全射であるものを、$X$ の \emph{Adams 分解}という。
+\begin{equation}\label{C:eq:tower}
+\begin{tikzcd}[column sep=2.8em,row sep=2em]
+X=X_0\arrow[d,"j_0"'] & X_1\arrow[l,"i"']\arrow[d,"j_1"'] & X_2\arrow[l,"i"']\arrow[d,"j_2"'] & X_3\arrow[l,"i"']\arrow[d,"j_3"'] & \cdots\arrow[l]\\ K_0\arrow[ur,dashed,"k"'] & K_1\arrow[ur,dashed,"k"'] & K_2\arrow[ur,dashed,"k"'] & K_3 &
+\end{tikzcd}
+\end{equation}
+破線は $K_s\to\Sus X_{s+1}$ を表す（この図式だけの約束）。
+\end{defn}
+$j_s^*$ が全射なので、$j_s\circ i=0$ と合わせて、$i:X_{s+1}\to X_s$ は \emph{$H^*$ で $0$} である。$X_s\to X$ は、$H^*$ で見えない写像を $s$ 回続けたものになる。
+
+第1巻~§7.4 で $\pi_4(S^3)$ を求めたとき、$S^3\to K(\Z,3)$ のファイバーをとって、いちばん下のホモトピー群を取り除いた。Adams 分解は、これを、$\Ft$ 係数のコホモロジー全体について行うものである。
+
+\begin{prop}\label{C:prop:res}
+\tP\ $P_s:=H^*(\Sus^sK_s)$ とおき、$\partial:P_{s+1}\to P_s$ を、$K_s\xrightarrow k\Sus X_{s+1}\xrightarrow{j_{s+1}}\Sus K_{s+1}$ の引き起こす写像とする。このとき
+\[
+0\longleftarrow H^*(X)\xleftarrow{\ j_0^*\ }P_0\xleftarrow{\ \partial\ }P_1\xleftarrow{\ \partial\ }P_2\longleftarrow\cdots
+\]
+は、$H^*(X)$ の自由 $\cA$ 加群による分解である。逆に、各次数で有限次元で下に有界な自由分解は、どれも Adams 分解から得られる。
+\end{prop}
+\begin{zus}
+\begin{zu}{短完全列をつなぐ}
+\begin{tikzcd}[column sep=2.1em,row sep=1.5em]
+0 & H^*(X)\arrow[l] & P_0\arrow[l,epi,"j_0^*"'] & & P_1\arrow[ll,"\partial"']\arrow[dl,epi,"j_1^*"] & & P_2\arrow[ll,"\partial"']\arrow[dl,epi,"j_2^*"] & \cdots\arrow[l]\\
+ & & & H^*(\Sus X_1)\arrow[ul,mono',"k^*"] & & H^*(\Sus^2X_2)\arrow[ul,mono',"k^*"] & &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+$j_s^*$ が全射なので、余ファイバー列の長完全列は、短完全列
+\begin{equation}\label{C:eq:ses}
+\begin{tikzcd}[column sep=2.4em]
+0\arrow[r] & H^*(\Sus X_{s+1})\arrow[r,"k^*"] & H^*(K_s)\arrow[r,"j_s^*"] & H^*(X_s)\arrow[r] & 0
+\end{tikzcd}
+\end{equation}
+に切れる。$\Sus^s$ で次数をそろえてつなぐと、$\im\partial=\im k^*=\Ker j_s^*$、$\Ker(\partial:P_{s+1}\to P_s)=\Ker j_{s+1}^*$（$k^*$ が単射だから）なので、列は完全である。
+
+逆に、自由分解 $P_\bullet\to H^*(X)$ が与えられたとき、$P_0$ の生成元の行き先を $x_i$ として $K_0$ と $j_0$ を作ると、$H^*(\Sus X_1)=\Ker(P_0\to H^*(X))$ である。$P_1$ はこの加群に全射で行くので、その生成元の行き先を使って $j_1$ を作る。これをくり返せばよい。
+\end{proof}
+
+\begin{exbox}{小さい例：$\HZ$ の Adams 分解}
+$2:\HZ\to\HZ$ の余ファイバーは $\HF$ である。$\HZ\to\HF$ は $H^0$ の生成元を表す。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.7em]
+\HZ\arrow[d] & \HZ\arrow[l,"2"']\arrow[d] & \HZ\arrow[l,"2"']\arrow[d] & \cdots\arrow[l]\\ \HF & \HF & \HF &
+\end{tikzcd}
+\end{zus}
+$2$ は $H^*(\HZ)$ を $0$ にするので、$H^*(\HF)=\cA\to H^*(\HZ)$ は全射である。核は $H^*(\Sus\HZ)$ で、これも生成元は 1~つである。その行き先は、合成 $\HF\to\Sus\HZ\to\Sus\HF$、つまり $\Sq^1$（Bockstein 準同型）である。よって $H^*(\HZ)=\cA/\cA\Sq^1=\cA\qq\cAo$ である。
+
+この塔のコホモロジーは、$\cA\qq\cAo\leftarrow\cA\xleftarrow{\cdot\Sq^1}\Sus\cA\xleftarrow{\cdot\Sq^1}\Sus^2\cA\leftarrow\cdots$ という分解になる（問~\ref{pr:C_hz}）。
+\end{exbox}
+
+\subsection{\texorpdfstring{$E_2$ は Ext}{E2 は Ext}}\label{C:ss:E2}
+塔 \eqref{C:eq:tower} に $\pi_*$ を施すと、余ファイバー列の長完全列がつながって、完全対になる。
+\begin{equation}\label{C:eq:couple}
+D_1^{s,t}:=\pi_{t-s}(X_s),\qquad E_1^{s,t}:=\pi_{t-s}(K_s)
+\end{equation}
+\begin{zus}
+\begin{zu}{完全対}
+\begin{tikzcd}[column sep=1.4em,row sep=2.2em]
+\pi_*(X_{s+1})\arrow[rr,"i"] & & \pi_*(X_s)\arrow[dl,"j"]\\ & \pi_*(K_s)\arrow[ul,"k"] &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$d_r$ の道：$k$、$i^{-(r-1)}$、$j$}
+\begin{tikzcd}[column sep=2.4em,row sep=1.3em]
+\pi_n(K_s)\arrow[r,path,"k"] & \pi_{n-1}(X_{s+1}) & \\ & \pi_{n-1}(X_{s+r})\arrow[u,"i^{r-1}"]\arrow[r,path,"j"'] & \pi_{n-1}(K_{s+r})
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$t$ は、$\pi_{t-s}(K_s)=\pi_t(\Sus^sK_s)$ となる番号である。$i$ は $s$ を $1$ 下げ、$t-s$ を変えない。$k$ は $s$ を $1$ 上げ、$t-s$ を $1$ 下げる。よって
+\begin{equation}\label{C:eq:dr}
+d_r:E_r^{s,t}\to E_r^{s+r,\,t+r-1}
+\end{equation}
+である。横軸を $n=t-s$、縦軸を $s$ とした図では、$d_r$ は\emph{左へ $1$、上へ $r$} 進む。$n=t-s$ を\emph{幹}という。
+\begin{zus}
+\begin{zu}{$d_2$、$d_3$、$d_4$ の向き}
+\begin{achart}[x=0.8cm,y=0.5cm]{3}{5}
+\pd{a}{3}{0}\pd{b}{2}{2}\pd{c}{2}{3}\pd{d}{2}{4}\dfl{a}{b}\dfl{a}{c}\dfl{a}{d}\node[uqc] at (2.05,1.35){$d_2$};\node[uqc] at (3.05,2.4){$d_4$};
+\end{achart}
+\end{zu}\qquad
+\begin{yoko}{7cm}
+行き先の幹は 1~つ左である。だから、幹 $n$ の点が消えるかどうかは、幹 $n+1$ と $n-1$ の列だけで決まる。\end{yoko}
+\end{zus}
+
+左 $\cA$ 加群 $M$ について、$\Ext_\cA^{s,t}(M):=\Ext_\cA^s(M,\Sus^t\Ft)$ と略す。$\Sus^t\Ft$ は、$t$ 次に $1$ 次元だけある加群である。$\Hom_\cA(P,\Sus^t\Ft)$ は、$P$ から $\Sus^t\Ft$ への、次数を保つ準同型の全体である。
+\begin{thm}\label{C:thm:E2}
+\tP\ $X$ を有限型とする。Adams 分解の完全対のスペクトル系列は
+\[
+E_2^{s,t}\cong\Ext_\cA^{s,t}\bigl(H^*(X)\bigr)
+\]
+をみたす。これを、$X$ の \emph{Adams スペクトル系列}という。
+\end{thm}
+\begin{proof}
+自由なスペクトラム $K=\bigvee\Sus^{n_i}\HF$ について、写像
+\[
+\pi_t(K)\to\Hom_\cA(H^*(K),\Sus^t\Ft),\qquad f\mapsto f^*
+\]
+は同型である。右辺は、生成元 $\iota_i$ のうち $n_i=t$ のものの行き先を決めることだから、$\bigoplus_{n_i=t}\Ft$ で、左辺と同じである（$\pi_{n_i}(\Sus^{n_i}\HF)$ の生成元 $S^{n_i}\to\Sus^{n_i}\HF$ は、$\iota_i$ を $S^{n_i}$ の生成元に移す）。よって $E_1^{s,t}=\Hom_\cA(P_s,\Sus^t\Ft)$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em,row sep=1.8em]
+\pi_t(\Sus^sK_s)\arrow[r,"d_1=jk"]\arrow[d,"\cong"'] & \pi_t(\Sus^{s+1}K_{s+1})\arrow[d,"\cong"]\\ \Hom_\cA(P_s,\Sus^t\Ft)\arrow[r,"\Hom(\partial)"] & \Hom_\cA(P_{s+1},\Sus^t\Ft)
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=2.4em,row sep=1.8em]
+f\arrow[r,mapsto]\arrow[d,mapsto] & (j_{s+1}k)f\arrow[d,mapsto]\\ f^*\arrow[r,mapsto] & f^*\partial
+\end{tikzcd}
+\end{zus}
+$\partial$ は $j_{s+1}k$ の引き起こす写像だったので、四角は可換である。下の行は、自由分解 $P_\bullet\to H^*(X)$ に $\Hom_\cA(-,\Sus^t\Ft)$ を施したものなので、そのコホモロジー $E_2$ は $\Ext_\cA$ である。
+\end{proof}
+\begin{ex}\label{C:ex:hz}
+$X=\HZ$ では、$P_s=\Sus^s\cA$ で、$\partial$ は $\Sq^1$ を掛けるので、$\Hom(\partial)=0$ である。よって $E_2^{s,s}=\Ft$、ほかは $0$ で、幹 $0$ の塔だけになる。
+\begin{zus}
+\begin{zu}{$\HZ$}
+\begin{achart}[x=0.8cm,y=0.5cm]{2}{4}\tow{0}{0}{3}\end{achart}
+\end{zu}\qquad\qquad
+\begin{zu}{$\HF$}
+\begin{achart}[x=0.8cm,y=0.5cm]{2}{4}\pd{a}{0}{0}\end{achart}
+\end{zu}\qquad\qquad
+\begin{zu}{$\mathrm H(\Z/4)$：$d_2$ がある（問~\ref{pr:C_z4}）}
+\begin{achart}[x=0.8cm,y=0.5cm]{2}{4}\tow{0}{0}{3}\tow{1}{0}{3}\dfl{t1-0}{t0-2}\dfl{t1-1}{t0-3}\end{achart}
+\end{zu}
+\end{zus}
+\end{ex}
+
+\subsection{自然性と、短完全列}\label{C:ss:nat}
+\begin{prop}\label{C:prop:nat}
+\tP\ 有限型のスペクトラムの射 $f:X\to Y$ は、Adams 分解の間の射に延び、$E_r(X)\to E_r(Y)$ を引き起こす。$r\ge2$ では、延ばし方によらない。$E_2$ の上では、$f^*:H^*(Y)\to H^*(X)$ の引き起こす $\Ext_\cA^{s,t}(H^*(X))\to\Ext_\cA^{s,t}(H^*(Y))$ である。とくに、$E_r$（$r\ge2$）は Adams 分解の選び方によらない。
+\end{prop}
+\begin{proof}
+$X_s$、$K_s$ と $Y_s$、$L_s$ を、2~つの分解とする。$f_s:X_s\to Y_s$ があるとき、$X_s\to Y_s\to L_s$ は、$L_s$ が自由なので、$H^*(X_s)$ の元の組である。$j_s^*:H^*(K_s)\to H^*(X_s)$ は全射なので、この元は $H^*(K_s)$ から来る。つまり、$K_s\to L_s$ があって、図の真ん中の四角が可換になる。(S2) により、ファイバーの射 $f_{s+1}$ に延びる。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em,row sep=1.8em]
+X_{s+1}\arrow[r]\arrow[d,some,"f_{s+1}"'] & X_s\arrow[r,"j_s"]\arrow[d,"f_s"'] & K_s\arrow[r,"k"]\arrow[d,some] & \Sus X_{s+1}\arrow[d,some]\\ Y_{s+1}\arrow[r] & Y_s\arrow[r,"j_s"] & L_s\arrow[r,"k"] & \Sus Y_{s+1}
+\end{tikzcd}
+\end{zus}
+完全対の射になるので、第1巻~命題~3.8 により、すべての $E_r$ の射が得られる。コホモロジーをとると、自由分解の間の、$f^*$ の上の鎖写像になる。このような鎖写像はホモトピーを除いて 1~つなので（圏論2~§6 の、入射分解についての議論の矢印を逆にしたもの）、$E_2$ の上の射は $f^*$ だけで決まる。$E_r$（$r>2$）の上の射は、$E_2$ の上の射から決まる。$f=\id$ とすれば、最後の主張になる。
+\end{proof}
+
+代数の計算では、加群の短完全列を使う。$0\to M'\to M\to M''\to0$ が左 $\cA$ 加群の短完全列なら、長完全列
+\begin{equation}\label{C:eq:les}
+\begin{tikzcd}[column sep=1.2em]
+\cdots\arrow[r] & \Ext_\cA^{s-1,t}(M')\arrow[r,"\delta"] & \Ext_\cA^{s,t}(M'')\arrow[r] & \Ext_\cA^{s,t}(M)\arrow[r] & \Ext_\cA^{s,t}(M')\arrow[r,"\delta"] & \Ext_\cA^{s+1,t}(M'')\arrow[r] & \cdots
+\end{tikzcd}
+\end{equation}
+がある。図の上では、$\delta$ は\emph{左へ $1$、上へ $1$} 進む。
+\begin{lem}\label{C:lem:low}
+\tP\ $M$ が各次数で有限次元で、$M^i=0$（$i<m$）なら、$t-s<m$ で $\Ext_\cA^{s,t}(M)=0$ である。
+\end{lem}
+\begin{proof}
+$s$ についての帰納法による。$P_0\to M$ を、生成元が $m$ 次以上の自由加群からの全射で、$m$ 次では同型なものとする。核 $M_1$ は $m+1$ 次以上にある。$s=0$ では、$\Hom_\cA(M,\Sus^t\Ft)=0$（$t<m$）である。$s\ge1$ では $\Ext^{s-1,t}_\cA(M_1)\to\Ext^{s,t}_\cA(M)$ が全射で、左辺は $t-(s-1)<m+1$ で $0$ である。
+\end{proof}
+\begin{zus}
+\begin{zu}{(\ref*{C:eq:les}) の使い方：$M''$ の図と $M'$ の図を重ね、$\delta$ でつながる 2~点を消すと、$M$ の図になる}
+\begin{achart}[x=0.95cm,y=0.55cm]{4}{3}
+\pd{a}{1}{1}\pd{b}{2}{2}\pd{e}{0}{0}\node[adot,smc] (c) at (2,0){};\node[adot,smc] (d) at (3,1){};\node[adot,smc] (f) at (4,0){};
+\draw[->,uqc] (c)--(a) node[midway,above right=-2pt]{$\delta$};\draw[->,uqc] (d)--(b) node[midway,above right=-2pt]{$\delta$};
+\end{achart}
+\end{zu}\qquad
+\begin{yoko}{5.4cm}
+黒が $M''$、橙が $M'$ の点。この例では、$\delta$ で 2~組が消え、$(0,0)$ と $(4,0)$ の点だけが残る。\end{yoko}
+\end{zus}
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$t$ と $t-s$}$\Ext^{s,t}$ の $t$ は加群の次数、図の横軸は $t-s$ である。$h_j\in\Ext^{1,2^j}$ は、幹 $2^j-1$ にある。
+\item \komidashi{矢印の向き}$X\mapsto H^*(X)$ は反変だが、$\Ext_\cA(-,\Sus^t\Ft)$ も反変なので、$E_r(X)$ は $X$ について共変である。
+\item \komidashi{塔は左へ行くほど浅い}$X_s\to X$ の像が、深さが $s$ 以上の元である。$K_s$ は、$s$ 段目の切れ端を測る。
+\end{itemize}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 有限型の $X$ を、$X_{s+1}\to X_s\to K_s$（$K_s$ は $\HF$ の懸垂の和、$j_s^*$ は全射）で覆っていく。
+\item $P_s=H^*(\Sus^sK_s)$ は $H^*(X)$ の自由分解で、$E_1^{s,t}=\Hom_\cA(P_s,\Sus^t\Ft)$。
+\item $E_2^{s,t}=\Ext_\cA^{s,t}(H^*(X))$。$d_r$ は、幹を $1$ 下げ、$s$ を $r$ 上げる。
+\item 加群の短完全列は、2~つの図を重ねて $\delta$ で消すことにあたる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_hz}
+(a) $\cA\xleftarrow{\cdot\Sq^1}\Sus\cA\xleftarrow{\cdot\Sq^1}\Sus^2\cA\leftarrow\cdots$ が、$\cA\qq\cAo$ の自由分解であることを、補題~\ref{B:lem:free}(1) から示せ。(b) $\Ext_\cA^{s,t}(\cA\qq\cAo)$ を求めよ。(c) $\HZ$ の塔で、$\pi_0(X_s)\to\pi_0(\HZ)=\Z$ の像を求め、図の点と対応させよ。
+\end{probl}
+\begin{probl}{標準}{C_z4}
+$X=\mathrm H(\Z/4)$ とする。余ファイバー列 $\HZ\xrightarrow4\HZ\to\mathrm H(\Z/4)$ がある。(a) $H^*(X)\cong\cA\qq\cAo\oplus\Sus(\cA\qq\cAo)$ を示せ（加群の拡大が分裂することもいえ）。(b) $E_2$ を図に描け。(c) $\pi_*(X)$ が分かっていることから、$d_2$ を決めよ。$\mathrm H(\Z/2^k)$（$k\ge2$）ではどうなるか。\hint{(c) では、定理~\ref{D:thm:conv} の収束を先に使ってよい。}
+\end{probl}
