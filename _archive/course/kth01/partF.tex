@@ -1,0 +1,414 @@
+%==================================================
+% 図式で計算する K 理論　§6
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{実 K 理論 KO と周期 8}\label{F:sec6}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 空間に「裏返し」を付けて、$K$ と $\KO$ を 1~つの枠に入れる。§\ref{D:sec4} の流れ図は、裏返しを付けてもそのまま動く。
+\item 複素平面を実軸で切ると、$\KO$ と $K$ を結ぶ、$\eta$ の完全列が出る。
+\item この完全列を上から順にたどると、$\KO^{-n}(\pt)$ が $\Z,\Z/2,\Z/2,0,\Z,0,0,0,\Z$ と求まる。$\eta^3=0$ を使う図式追跡で、周期 $8$ を証明する。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{実の束と複素の束}\label{F:ss:cr}
+$X$ の上の実ベクトル束の差の群を $\KO(X)$ とする。$\KOt(X)$、$\KO(X,A)$ と、$\KO^{-n}(X):=\KOt(\Sus^n(X_+))$ も、§\ref{B:sec2} と同じように定める。§\ref{C:sec3} の完全列も、同じ証明で成り立つ（$\GL_N(\R)$ が連結でないことだけは注意が要る。補題~\ref{F:lem:real} の証明で扱う）。貼り合わせの関数は $\GL_N(\R)$ に値をとる。
+\begin{exbox}{小さい例：$\KOt(S^1)$ と $\KOt(S^2)$}
+$\GL_N(\R)$ は、行列式の符号で 2~つに分かれるので、$\KOt(S^1)=\Z/2$ で、生成元は $\mu-1$（$\mu$ は Möbius の帯）である。$N\ge3$ では、ループ $S^1\to\SOr(N)$ のホモトピー類は $\Z/2$ で、平面の $1$~回転が生成元である\tC。よって $\KOt(S^2)=\Z/2$ で、$\ell$ を実の階数 $2$ の束とみたもの $\ell_\R$ について、$\ell_\R-2$ が生成元になる。
+\end{exbox}
+実の束と複素の束の間を、2~つの操作で行き来する。
+\begin{zus}
+\begin{tikzcd}[column sep=6em]
+\KO(X)\arrow[r,bend left=16,"c:\ E\,\mapsto\,E\ot_\R\C"] & K(X)\arrow[l,bend left=16,"r:\ \text{\scriptsize 複素構造を忘れる}"]
+\end{tikzcd}\qquad
+$rc=2,\qquad cr(x)=x+\bar x$
+\end{zus}
+$\bar x$ は、複素共役の束の類である。$E\ot\C=E\oplus iE$ から $rc=2$、$F\ot_\R\C\cong F\oplus\bar F$ から $cr(x)=x+\bar x$ となる。$\bar\ell=\ell^{-1}$ なので $\bar\beta=-\beta$、したがって $\overline{\beta^m}=(-1)^m\beta^m$ である。$c$ は環の準同型で、$r(c(a)x)=a\,r(x)$ が成り立つ。
+
+\subsection{裏返しのついた空間}\label{F:ss:real}
+$\tau^2=\id$ をみたす同相写像 $\tau:Y\to Y$ のついた空間 $(Y,\tau)$ を考える。$\tau$ を\emph{裏返し}と呼ぶことにする。その上の\emph{実構造つきの束}とは、複素ベクトル束 $E\to Y$ と、$E_y$ を $E_{\tau y}$ に反線形に移し、$2$~回で元に戻る写像 $\tau_E$ の組である。
+\begin{zus}
+\begin{zu}{実構造つきの束}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw (-2.1,0)--(2.1,0);\node[bul] at (-1.6,0){};\node[bul] at (1.6,0){};\node[font=\scriptsize] at (-1.6,-0.27){$\tau y$};\node[font=\scriptsize] at (1.6,-0.27){$y$};
+\draw[uqc] (1.6,0.12)--(1.6,1);\draw[uqc] (-1.6,0.12)--(-1.6,1);\node[uqc,font=\scriptsize] at (1.95,0.75){$E_y$};\node[uqc,font=\scriptsize] at (-2.02,0.75){$E_{\tau y}$};\draw[<->,smc] (1.45,0.5)--(-1.45,0.5) node[midway,above,font=\scriptsize]{$\tau_E(iv)=-i\,\tau_E(v)$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$\Rr pq=\R^p\times\R^q$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw[gray!60] (-1.2,0)--(1.2,0);\draw[gray!60] (0,-0.75)--(0,0.75);\draw[<->,smc] (0.5,0.55) to[bend left=25] (0.5,-0.55);\node[font=\scriptsize] at (-0.8,0.6){$\R^p$：$-1$ 倍};\node[font=\scriptsize,anchor=west] at (1.25,0){$\R^q$：動かない};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+コンパクトな $Y$ の上の、この束の差の群を $\KR(Y)$ と書く（Atiyah の Real $K$ 理論）。局所コンパクトな $Y$ では、$\infty$ を動かさないように裏返しを $Y^+$ に延ばし、$\infty$ への制限 $\KR(Y^+)\to\KR(\{\infty\})$ の核を $\KRc(Y)$ と書く。よく使う空間は、次の 3~つである。
+\begin{itemize}[before=\raggedright]
+\item $\Rr pq$：はじめの $p$ 個の座標を $-1$ 倍し、残りの $q$ 個は動かさない。$\Rr11$ は、複素共役のついた $\C$ である（虚軸が $\R^p$、実軸が $\R^q$）。
+\item $S^{1,0}=\{1,-1\}$：$\Rr10$ の中の単位球面で、2~点が入れ替わる。
+\item 裏返しのない空間 $X$：$\tau=\id$ とする。
+\end{itemize}
+\begin{lem}\label{F:lem:real}
+\tP\ (1) 裏返しのない $X$ では、$\KR(X)=\KO(X)$ である。(2) 裏返しのついた局所コンパクト Hausdorff 空間 $Y$ について、$\{1\}\subset S^{1,0}$ の上だけを見て裏返しを忘れると、$\KRc(Y\times S^{1,0})=\Kc(Y)$ となる。(3) $\KRc$ についても、ホモトピー不変性、三つ組による表示、積、開集合の零延長、閉集合 $A\subset Y$ についての完全列
+\begin{equation}\label{F:eq:lesR}
+\begin{tikzcd}[column sep=1.5em]
+\cdots\arrow[r] & \KRc(Y\times\Rr01)\arrow[r] & \KRc(A\times\Rr01)\arrow[r,"\delta"] & \KRc(Y\setminus A)\arrow[r,"\text{\scriptsize 零延長}"] & \KRc(Y)\arrow[r,"\text{\scriptsize 制限}"] & \KRc(A)
+\end{tikzcd}
+\end{equation}
+が、$K$ の場合と同じ形で成り立つ（$A$ は裏返しで保たれるもの）。
+\end{lem}
+\begin{proof}
+(1) 各ファイバーで $\tau_E$ は反線形な対合なので、動かないベクトルの全体 $E^\tau$ は実ベクトル束で、$E=E^\tau\ot\C$ である。逆に、実の束 $F$ には、$F\ot\C$ の複素共役がある。
+
+(2) まず、裏返しのないコンパクトな $X$ とする。$1$ の上の束 $F$ を任意に選ぶと、$-1$ の上の束は $\bar F$ で、$\tau_E$ は恒等写像（反線形とみる）に決まる。
+\begin{zus}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw (0,0)--(1.6,0);\draw (3,0)--(4.6,0);\node[font=\scriptsize] at (0.8,-0.28){$X\times\{1\}$};\node[font=\scriptsize] at (3.8,-0.28){$X\times\{-1\}$};\node[uqc] at (0.8,0.45){$F$};\node[uqc] at (3.8,0.45){$\bar F$};\draw[<->,smc] (1.2,0.45)--(3.4,0.45) node[midway,above,font=\scriptsize]{$\tau_E$};
+\end{tikzpicture}
+\end{zus}
+$X$ に裏返し $\tau$ があるときは、$\bar F$ を $\overline{\tau^*F}$ に替えればよい。局所コンパクトな $Y$ では、$Y^+\times S^{1,0}$ から $\{\infty\}\times S^{1,0}$ への制限の核が、$\KRc(Y\times S^{1,0})$ である（射影 $Y^+\to\{\infty\}$ があるので、(3) の完全列が分裂する）。これは、$K(Y^+)\to K(\{\infty\})$ の核 $\Kc(Y)$ に等しい。
+
+(3) 指数定理2~§2・§3 の証明が使う材料は、切断、1~の分割、Hermite 計量、補束と射影である。どれも、裏返しで移したものとの平均をとれば、裏返しと両立するものに取り替えられる。切断 $s$ は $\frac12(s+\tau_Es\tau)$ に、束の間の準同型、1~の分割、計量も同じように平均する。$A$ の上の両立する切断や同型を延長してから平均しても、$A$ の上の値は変わらず、$A$ の近くで同型であることも保たれる。コンパクトな $Y$ の上の束 $E$ を張る切断 $s_1,\dots,s_N$ について、$\tau_E$ で動かない切断 $\frac12(s_i+\tau_Es_i\tau)$、$\frac1{2i}(s_i-\tau_Es_i\tau)$ を並べると、$E$ は、自明な束 $Y\times\C^{2N}$（標準の複素共役）の商になり、平均した計量で、直和因子になる。錐や懸垂の $[0,1]$ の方向は裏返しで動かないので、縮めるホモトピーも裏返しと両立する。
+
+注意が要るのは、$\GL_N(\C)$ が連結であること（同~補題~2.17）を使う所である。裏返しと両立する定数行列は $\GL_N(\R)$ の元で、$\GL_N(\R)$ は連結でない。もとの証明で連結性は、商への降下（同~補題~3.8）と、三つ組の類が $0$ になる条件（同~定理~3.25）で、2~つの自明化の差が定数行列 $g$ であるときに使われている。しかし、自明化を $g$ で取り替えても、ファイバーの同一視は同じなので、商の上の束は変わらない。三つ組 $(\C^N,\C^N,g)$ も、$g$ が全体に延びる同型なので $0$ である。だから、連結でなくてもよい。これで、延長、商への降下、三つ組、完全列の議論が、すべて裏返しつきで動く。裏返しのない $\KO$ でも同じである。
+\end{proof}
+(1) と $\Rr0q$ の定義から、裏返しのない $X$ では $\KRc(X\times\Rr0q)=\KO^{-q}(X)$ である。
+
+\subsection{(1,1) 周期性：流れ図を、裏返しつきで見直す}\label{F:ss:oneone}
+$\beta=[\C,\C,z]$ は、複素共役と両立する（$\overline{zv}=\bar z\bar v$）ので、$\KRc(\Rr11)$ の元である。
+\begin{thm}[Atiyah]\label{F:thm:oneone}
+\tP\ 裏返しのついた局所コンパクト Hausdorff 空間 $Y$ について、$\KRc(Y)\to\KRc(Y\times\Rr11)$、$a\mapsto a\cdot\beta$ は同型である。
+\end{thm}
+\begin{proof}
+コンパクトな $X$（裏返し $\tau$ つき）と、$S^2=\CP^1$（裏返しは $z\mapsto\bar z$）について、$(a,b)\mapsto a+b(\ell-1)$ が同型 $\KR(X)\oplus\KR(X)\cong\KR(X\times S^2)$ であることを示せばよい。そのあと、$X=Y^+$ とし、裏返しで動かない点 $\infty\in S^2$、$\infty\in Y^+$ への制限の核をとると、主張が出る（指数定理2~系~4.36 と同じ）。図~\ref{D:fig:flow} の流れを、段ごとに点検する。貼り合わせの関数には、
+\begin{equation}\label{F:eq:fsym}
+f(\tau x,\bar z)=\tau_E\,f(x,z)\,\tau_E^{-1}
+\end{equation}
+という条件が付く。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{11.3cm}@{}}
+\toprule
+段（指数定理2~§4） & 裏返しと両立する理由\\
+\midrule
+束は $f$ で表せる & 円板 $|z|\le1$、$|z|\ge1$ は $z\mapsto\bar z$ で保たれ、中心への縮小 $z\mapsto tz$ も $z\mapsto\bar z$ と可換である。中心の上では $\bar z=z$ なので、$X$ の上の実構造つきの束が残る。\\
+(1) Fourier 係数 & $\tau_Ea_k(x)\tau_E^{-1}=\dfrac1{2\pi}\displaystyle\int_0^{2\pi}f(\tau x,e^{-i\theta})\,e^{+ik\theta}\,d\theta=a_k(\tau x)$。平均をとった部分和も条件 \eqref{F:eq:fsym} をみたす。\\
+(2) $z^m$ 倍 & $\overline{z^m}=\bar z^m$。$\ell$ は、複素共役のついた実構造つきの束である。\eqref{B:eq:ell} の回転 $R_t$ は実の行列なので、$(\ell-1)^2=0$ も成り立つ。\\
+(3) 1~次式にする & 行列 \eqref{D:eq:lin} の成分は、$b_k(x)$、$z$、$1$ だけである。基本変形をつなぐ道も、実の $t$ の式である。\\
+(4) 射影 $Q$ & $\tau_EQ(x)\tau_E^{-1}=\dfrac{1}{-2\pi i}\displaystyle\oint(a(\tau x)\bar z+b(\tau x))^{-1}a(\tau x)\,d\bar z=Q(\tau x)$。$z\mapsto\bar z$ で円の向きが逆になり、$-1$ が打ち消される。\\
+逆写像であること & $V_\pm$ が裏返しと両立するので、$(m,n)$ によらないこと、2~つの合成が恒等写像であることの証明は、変わらない（ホモトピーは、どれも上の形の式である）。\\
+\bottomrule
+\end{tabular}
+\end{center}
+よって、$[V,az+b]\cong(V_+\ot\ell)\oplus V_-$ は、実構造つきの束の同型で、逆写像が得られる。
+\end{proof}
+この定理により、$\KRc(X\times\Rr pq)$ は、差 $p-q$ だけで決まる。
+\begin{zus}
+\begin{zu}{$\KRc(X\times\Rr pq)=\KO^{p-q}(X)$}
+\begin{tikzpicture}[gph,x=1.15cm,y=0.72cm,>=tikzcd to]
+\foreach \p in {0,...,4}{\foreach \q in {0,...,3}{\pgfmathtruncatemacro{\d}{\p-\q}\node[font=\scriptsize,inner sep=1.5pt] (n\p\q) at (\p,\q){$\KO^{\d}$};}}
+\foreach \p/\pp in {0/1,1/2,2/3,3/4}{\foreach \q/\qq in {0/1,1/2,2/3}{\draw[->,khgreen] (n\p\q)--(n\pp\qq);}}
+\draw[->] (-0.6,-0.6)--(4.6,-0.6) node[right,font=\scriptsize]{$p$};\draw[->] (-0.6,-0.6)--(-0.6,3.5) node[above,font=\scriptsize]{$q$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{6cm}
+緑の矢印が $\beta$ 倍で、どれも同型である。\\[4pt] 裏返しのない $X$ と、すべての整数 $n$ について、$\KO^n(X):=\KRc(X\times\Rr pq)$（$p-q=n$）と定める。$n\le0$ では、前の定義と同じである。\end{yoko}
+\end{zus}
+対と、基点つきの空間では、$\KO^n(X,A):=\KRc((X\setminus A)\times\Rr pq)$、$\KOt^n(X):=\KO^n(X,\pt)$ とおく。正の $n$ についても $\KO^n(X)$ が定まり、完全列 \eqref{F:eq:lesR} が、左右どちらへも続く。同じように、$\KRc(X\times S^{1,0}\times\Rr pq)=\Kc(X\times\R^{p+q})=K^{p-q}(X)$ である。
+
+\subsection{実軸で切る：\texorpdfstring{$\eta$}{η} の完全列}\label{F:ss:eta}
+$\beta\in\KRc(\Rr11)$ を、実軸 $\Rr01\subset\Rr11$ に制限した元を
+\[
+\eta:=\beta|_{\Rr01}=[\R,\R,t]\in\KRc(\Rr01)=\KO^{-1}(\pt)=\KOt(S^1)
+\]
+とする。$t$ を掛ける写像は、$t>0$ と $t<0$ で符号が違う。だから、$t=\pm\infty$ をつなぐと、裏返しが 1~回入る。
+\begin{zus}
+\begin{zu}{$\beta$：$z$ 倍}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!6] (-1.5,-0.9) rectangle (1.5,0.9);\foreach \a in {0,45,...,315}{\draw[->,uqc] (\a:0.45)--+(\a:0.26);}\draw[khred,line width=0.7pt] (-1.5,0)--(1.5,0);\node[khred,font=\scriptsize] at (1.05,0.2){実軸};
+\end{tikzpicture}
+\end{zu}\quad\zuto{\text{制限}}\quad
+\begin{zu}{$t$ 倍}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw[khred,line width=0.7pt] (-1.5,0)--(1.5,0);\foreach \x in {0.5,1.0}{\draw[->,uqc] (\x,0.08)--(\x,0.5);\draw[->,uqc] (-\x,-0.08)--(-\x,-0.5);}\node[bul] at (0,0){};
+\end{tikzpicture}
+\end{zu}\quad\zuto{\text{両端をつなぐ}}\quad
+\begin{zu}{$\eta=\mu-1$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!7] (0,0) rectangle (1.9,0.8);\draw (0,0)--(1.9,0) (0,0.8)--(1.9,0.8);\draw[->,khred] (0,0.1)--(0,0.7);\draw[->,khred] (1.9,0.7)--(1.9,0.1);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\emph{Bott 類の実軸での切り口が、Möbius の帯}である。$2\eta=0$ である（§\ref{A:ss:add} の絵）。
+
+\begin{thm}[$\eta$ の完全列]\label{F:thm:eta}
+\tP\ 裏返しのない $X$ と、すべての整数 $n$ について、次の列は完全で、写像について自然である。
+\begin{equation}\label{F:eq:eta}
+\begin{tikzcd}[column sep=1.75em]
+\cdots\arrow[r] & \KO^{n+1}(X)\arrow[r,"\eta"] & \KO^n(X)\arrow[r,"c"] & K^n(X)\arrow[r,"\delta"] & \KO^{n+2}(X)\arrow[r,"\eta"] & \KO^{n+1}(X)\arrow[r] & \cdots
+\end{tikzcd}
+\end{equation}
+$\delta$ は、$x\in K^{n+2}(X)$ について $\delta(\beta x)=r(x)$ をみたす。すべての射は、$\KO^*(X)$ の元の積と（符号を除いて）両立し、$a\in\KO^m(X)$、$k\in K^n(X)$ について $\delta(c(a)k)=\pm a\,\delta(k)$ である。
+\end{thm}
+\begin{proof}
+直線 $\Rr10$ から、原点を取り除く。$Y=X\times\Rr pq$ として、$Y\times\Rr10$ の中の閉集合 $Y\times\{0\}$ に、\eqref{F:eq:lesR} を使う。残った部分は、入れ替わる 2~本の半直線なので、$S^{1,0}\times\Rr01$ である。
+\begin{zus}
+\begin{zu}{$\Rr10=\{0\}\cup(\text{2~本の半直線})$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw[uqc] (-2,0)--(-0.12,0);\draw[uqc] (0.12,0)--(2,0);\node[bul,khred] at (0,0){};\draw[<->,smc] (1.1,0.12) to[bend right=50] (-1.1,0.12);\node[smc,font=\scriptsize] at (0,0.85){裏返し};\node[khred,font=\scriptsize] at (0,-0.28){$0$};\node[uqc,font=\scriptsize] at (1.2,-0.25){$s>0$};\node[uqc,font=\scriptsize] at (-1.2,-0.25){$s<0$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{tikzcd}[column sep=0.9em,row sep=1.3em]
+\KRc(Y\times\Rr01)\arrow[r]\arrow[d,equal] & \KRc(Y\times S^{1,0}\times\Rr01)\arrow[r]\arrow[d,equal] & \KRc(Y\times\Rr10)\arrow[r]\arrow[d,equal] & \KRc(Y)\arrow[d,equal]\\ \KO^{m}(X) & K^{m}(X) & \KO^{m+2}(X) & \KO^{m+1}(X)
+\end{tikzcd}
+\end{zus}
+$m=p-q-1$ である。$\Rr11$ を掛けて $p,q$ を増やせるので、どの $m$ でもこの列が使え、続く $m$ の列とつながって、長い列になる。3~種類の射を調べる。
+
+\Step{1}{$\KO^{m+2}\to\KO^{m+1}$ は $\eta$ 倍}$q\ge1$ とし、$Y=Y'\times\Rr01$ と書く。$Y\times\Rr10=Y'\times\Rr11$ なので、定理~\ref{F:thm:oneone} により、どの元も $a\beta$（$a\in\KRc(Y')$）と書ける。$\Rr10$ の座標を $0$ にすることは、$\Rr11$ を実軸に制限することだから、$a\beta\mapsto a\cdot\beta|_{\Rr01}=a\eta$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=4em,row sep=1.7em]
+\KRc(Y'\times\Rr11)\arrow[r,"\text{\scriptsize 実軸に制限}"] & \KRc(Y'\times\Rr01)\\ \KRc(Y')\arrow[u,"\beta","\cong"']\arrow[ur,"\eta"'] &
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=3em,row sep=1.7em]
+a\beta\arrow[r,mapsto] & a\eta\\ a\arrow[u,mapsto]\arrow[ur,mapsto] &
+\end{tikzcd}
+\end{zus}
+
+\Step{2}{$\KO^m\to K^m$ は $c$}半直線 $[0,\infty)$（裏返しなし）と比べる。$|s|:\Rr10\to[0,\infty)$ は、裏返しと両立し、コンパクト集合の逆像はコンパクトで、$0$ だけを $0$ に移す。
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=1.7em]
+\KRc(Y\times\{0\}\times\Rr01)\arrow[r,"\delta'","\cong"']\arrow[d,equal] & \KRc(Y\times(0,\infty))\arrow[d,"|s|^*"]\arrow[r] & \KRc(Y\times[0,\infty))=0\\ \KRc(Y\times\{0\}\times\Rr01)\arrow[r] & \KRc(Y\times S^{1,0}\times(0,\infty)) &
+\end{tikzcd}
+\end{zus}
+上の行で、$[0,\infty)^+$ は、$\infty$ を動かさずに $\infty$ へ縮むので、$\delta'$ は同型で、$(0,\infty)=\Rr01$ とみれば、符号を除いて恒等写像である。よって下の射は、$|s|^*$、つまり $S^{1,0}\to\pt$ による引き戻しである。補題~\ref{F:lem:real}(2) の同一視（$1\in S^{1,0}$ の上だけを見る）では、実構造を忘れる写像になる。実の束 $F$ なら $F\ot\C$ に移るので、これが $c$ である（すべての次数で、実構造を忘れる写像を $c$ と書く）。残った符号は、核と像を変えないので、除いてよい。
+
+\Step{3}{$\delta(\beta x)=r(x)$}$\delta$ は、開集合 $\{s\ne0\}\subset\Rr10$ の零延長である。$\Rr01$ をもう 1~つ掛けて、$\C=\Rr11$（$s$ が虚部）の中で見ると、開集合は、上半平面と下半平面である。$x=[F]$（$F$ は $X$ の上の複素ベクトル束）とする。$\beta x\in\Kc(X\times\{\text{上半平面}\})$ は、$i$ に台をもつ三つ組 $[F,F,z-i]$ で表される。これに対応する実構造つきの三つ組は、下半平面に、その裏返しである $[\bar F,\bar F,z+i]$ を加えたものである。零延長は、$\C$ 全体の三つ組
+\[
+\bigl[F\oplus\bar F,\ F\oplus\bar F,\ (z-i)\oplus(z+i)\bigr]
+\]
+に等しい（補題~\ref{B:lem:split} の裏返しつきのもの。$i$ のまわりでは $z+i$ が、$-i$ のまわりでは $z-i$ が同型なので、台は $\pm i$ の 2~点で、それぞれ 1~つの成分だけが効く）。$i$ を $ti$ に替えて、$t$ を $1$ から $0$ へ動かす。
+\begin{zus}
+\begin{zu}{$t=1$：$\delta(\beta x)$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!6] (-1.5,-0.95) rectangle (1.5,0.95);\draw[gray!70] (-1.5,0)--(1.5,0);\node[bul,khred] at (0,0.55){};\node[bul,khred] at (0,-0.55){};\node[font=\scriptsize] at (0.5,0.6){$i$：$F$};\node[font=\scriptsize] at (0.6,-0.6){$-i$：$\bar F$};\draw[<->,smc] (-0.15,0.5) to[bend right=40] (-0.15,-0.5);
+\end{tikzpicture}
+\end{zu}\quad\zuto{t\to0}\quad
+\begin{zu}{$t=0$：$\beta\cdot r(x)$}
+\begin{tikzpicture}[gph]
+\fill[blue!6] (-1.5,-0.95) rectangle (1.5,0.95);\draw[gray!70] (-1.5,0)--(1.5,0);\node[bul,khred] at (0,0){};\node[font=\scriptsize] at (0.6,0.28){$F\oplus\bar F$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$(z-ti)\oplus(z+ti)$ は、原点を中心とする半径 $1$ の円板の外で、いつも同型で、裏返し（2~つの成分を入れ替える）と両立する。だから類は変わらない。$t=0$ では $z$ 倍なので、$[F\oplus\bar F]\cdot\beta$ である。$F\oplus\bar F$ と、成分を入れ替える実構造の組は、補題~\ref{F:lem:real}(1) で、実の束 $F_\R=r(F)$ に対応する（動かないベクトルは $(v,\bar v)$）。よって、$\KRc(X\times\Rr11)\cong\KO(X)$ のもとで $\delta(\beta x)=r(x)$ である。一般の次数では、$X$ を $(X\times\Rr pq)^+$ に替え、基点での核をとればよい（空間に裏返しがあるときは、$\bar F$ を $\overline{\tau^*F}$ と読み替える。すべての次数で、$F\mapsto F\oplus\overline{\tau^*F}$ を $r$ と書く）。
+
+積との両立は、制限と零延長が、$X$ から引き戻した元の積と両立することによる。\eqref{F:eq:eta} の自然性は、\eqref{F:eq:lesR} の自然性による。
+\end{proof}
+この証明は、裏返しのない局所コンパクト空間 $X$ でも、$\KO^n(X)$ を $\KRc(X\times\Rr pq)$（$p-q=n$）、$K^n(X)$ を $\Kc(X\times\R^{p+q})$ と読めば、そのまま通る。$X\setminus A$ や、基点を除いた空間に使えば、対や、被約な群 $\KOt^n$、$\Kt^n$ についても、$\eta$ の完全列が成り立つ。
+
+重なっていた 2~つの台を、$i$ と $-i$ に分ける。上半平面だけを見れば $K$ で、全体を裏返しごと見れば $\KO$ である。
+
+\subsection{係数を、はしごで求める}\label{F:ss:coef}
+$X=\pt$ とし、$\KO^{-n}:=\KO^{-n}(\pt)$ と略す。$K^{-2m}=\Z\beta^m$、$K^{-2m-1}=0$ である。\eqref{F:eq:eta} は
+\begin{equation}\label{F:eq:etapt}
+\begin{tikzcd}[column sep=2em]
+K^{-n-1}\arrow[r,"\delta"] & \KO^{-n+1}\arrow[r,"\eta"] & \ask{\KO^{-n}}\arrow[r,"c"] & K^{-n}\arrow[r,"\delta"] & \KO^{-n+2}\arrow[r,"\eta"] & \KO^{-n+1}
+\end{tikzcd}
+\end{equation}
+で、左どなりの $\KO^{-n+1}$、$\KO^{-n+2}$ が分かれば、次の $\KO^{-n}$ が分かる。出発点は $\KO^0=\Z$、$c(1)=1$ である。
+\begin{thm}\label{F:thm:coef}
+\tP\ $\KO^{-n}$ は次のとおりである。$\eta^3=0$、$c(\alpha)=2\beta^2$、$c(\bh)=\beta^4$、$\alpha^2=4\bh$ が成り立つ。
+\begin{center}\small
+\begin{tabular}{@{}l*{9}{>{\centering\arraybackslash}p{1.05cm}}@{}}
+\toprule
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+\midrule
+$\KO^{-n}$ & $\Z$ & $\Z/2$ & $\Z/2$ & $0$ & $\Z$ & $0$ & $0$ & $0$ & $\Z$\\
+生成元 & $1$ & $\eta$ & $\eta^2$ & & $\alpha$ & & & & $\bh$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{thm}
+\begin{proof}
+$n$ を 1~つずつ進める。外から入れる情報は、$\delta(\beta^{m+1})=r(\beta^m)$ と、$r(1)=2$、$r(\beta)=\ell_\R-2\ne0$（§\ref{F:ss:cr} の例）、$cr(\beta^2)=2\beta^2$ だけである。
+
+\Step{1}{$n=1,2$}$\delta(\beta)=r(1)=2$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.9em,row sep=0.7em]
+K^{-2}=\Z\beta\arrow[r,"2",tba] & \KO^0=\Z\arrow[r,"\eta"] & \ask{\KO^{-1}}\arrow[r] & K^{-1}=0 & \\
+K^{-3}=0\arrow[r] & \KO^{-1}=\Z/2\,\eta\arrow[r,"\eta"] & \ask{\KO^{-2}}\arrow[r,"c"] & K^{-2}=\Z\beta\arrow[r,"2",tba] & \KO^0=\Z
+\end{tikzcd}
+\end{zus}
+1~行目から $\KO^{-1}=\Z/2\cdot\eta$ である。2~行目では、最後の $2$ 倍が単射なので $c=0$ で、$\KO^{-2}=\Z/2\cdot\eta^2$ となる。
+
+\Step{2}{$n=3$}$\delta(\beta^2)=r(\beta)\ne0$ で、$\KO^{-2}=\Z/2$ だから、$r(\beta)=\eta^2$ で、$\delta$ は全射である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.9em]
+K^{-4}=\Z\beta^2\arrow[r,"\delta",epi,tba] & \KO^{-2}=\Z/2\,\eta^2\arrow[r,"\eta"] & \ask{\KO^{-3}}\arrow[r] & K^{-3}=0
+\end{tikzcd}
+\end{zus}
+よって $\KO^{-3}=0$ で、とくに $\eta^3=0$ である。
+
+\Step{3}{$n=4$}$\KO^{-3}=0$ なので $c$ は単射で、像は $\delta:\Z\beta^2\to\Z/2$ の核、$2\Z\beta^2$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.9em]
+\KO^{-3}=0\arrow[r] & \ask{\KO^{-4}}\arrow[r,"c",mono] & K^{-4}=\Z\beta^2\arrow[r,"\delta",epi] & \KO^{-2}=\Z/2
+\end{tikzcd}
+\end{zus}
+よって $\KO^{-4}=\Z\alpha$、$c(\alpha)=2\beta^2$ となる。
+
+\Step{4}{$n=5,6,7$}$\delta(\beta^3)=r(\beta^2)$ で、$c\,r(\beta^2)=\beta^2+\overline{\beta^2}=2\beta^2=c(\alpha)$ である。$c$ は $\KO^{-4}$ で単射だから $r(\beta^2)=\alpha$ で、$\delta:K^{-6}\to\KO^{-4}$ は同型である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.9em,row sep=0.7em]
+K^{-6}=\Z\beta^3\arrow[r,"\delta","\cong"',tba] & \KO^{-4}=\Z\alpha\arrow[r,"\eta"] & \ask{\KO^{-5}}\arrow[r] & K^{-5}=0 & \Longrightarrow\ \KO^{-5}=0\\
+\KO^{-5}=0\arrow[r] & \ask{\KO^{-6}}\arrow[r,"c"] & K^{-6}=\Z\beta^3\arrow[r,"\delta","\cong"'] & \KO^{-4} & \Longrightarrow\ \KO^{-6}=0\\
+\KO^{-6}=0\arrow[r] & \ask{\KO^{-7}}\arrow[r] & K^{-7}=0 & & \Longrightarrow\ \KO^{-7}=0
+\end{tikzcd}
+\end{zus}
+
+\Step{5}{$n=8$}$\KO^{-7}=0$、$\KO^{-6}=0$ にはさまれて、$c:\KO^{-8}\to K^{-8}=\Z\beta^4$ は同型である。$c(\bh)=\beta^4$ となる元を $\bh$ とする。$c(\alpha^2)=4\beta^4=c(4\bh)$ から $\alpha^2=4\bh$ である。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=tikzcd to,x=1.42cm,y=1.15cm,every node/.style={font=\small}]
+\foreach \n in {0,...,8}{\node[font=\scriptsize,text=whc] at (\n,0.75){$\n$};}
+\node[font=\scriptsize,text=whc] at (-0.95,0.75){$n$};\node at (-0.95,0){$\KO^{-n}$};\node at (-0.95,-1.2){$K^{-n}$};\node at (-0.95,-2.4){$\KO^{-n+2}$};
+\foreach \n/\t in {0/\Z,1/{\Z/2},2/{\Z/2},3/0,4/\Z,5/0,6/0,7/0,8/\Z}{\node (a\n) at (\n,0){$\t$};}
+\foreach \n/\t in {0/\Z,1/0,2/\Z,3/0,4/\Z,5/0,6/\Z,7/0,8/\Z}{\node (b\n) at (\n,-1.2){$\t$};}
+\foreach \n/\t in {2/\Z,3/{\Z/2},4/{\Z/2},5/0,6/\Z,7/0,8/0}{\node (d\n) at (\n,-2.4){$\t$};}
+\draw[->,zuc] (a0)--(b0) node[midway,left,font=\scriptsize]{$1$};\draw[->,zuc] (a2)--(b2) node[midway,left,font=\scriptsize]{$0$};\draw[->,zuc] (a4)--(b4) node[midway,left,font=\scriptsize]{$2$};\draw[->,zuc] (a8)--(b8) node[midway,left,font=\scriptsize]{$1$};
+\draw[->,bac] (b2)--(d2) node[midway,left,font=\scriptsize]{$2$};\draw[->,bac] (b4)--(d4) node[midway,left,font=\scriptsize]{全射};\draw[->,bac] (b6)--(d6) node[midway,left,font=\scriptsize]{$1$};
+\draw[->] (a0)--(a1) node[midway,above,font=\scriptsize]{$\eta$};\draw[->] (a1)--(a2) node[midway,above,font=\scriptsize]{$\eta$};
+\end{tikzpicture}
+\caption{係数のはしご。縦が $c$（青緑）と $\delta$（紫）、横が $\eta$ 倍である。$\delta$ を束で決めると、残りは図で決まる。}\label{F:fig:ladder}
+\end{figure}
+\futari{$\delta$ の値を入れたあとの、$\KO^{-n}$ の全部の群と、$c$ の値。}{$\delta$ の値。$r(1)=2$、$r(\beta)=\ell_\R-2\ne0$、$cr(\beta^2)=2\beta^2$ の 3~つから出る。}
+
+\subsection{周期 8：\texorpdfstring{$\eta$}{η} で 3 回降りる}\label{F:ss:eight}
+$\bh\in\KO^{-8}(\pt)$ を掛ける写像を考える。$K$ の側では $c(\bh)=\beta^4$ 倍なので、Bott 周期性により同型である。
+\begin{equation}\label{F:eq:ladder}
+\begin{tikzcd}[column sep=2.1em,row sep=2.1em]
+\KO^{n+1}(X)\arrow[r,"\eta"]\arrow[d,"\bh"] & \KO^n(X)\arrow[r,"c"]\arrow[d,"\bh"] & K^n(X)\arrow[r,"\delta"]\arrow[d,"\beta^4","\cong"'] & \KO^{n+2}(X)\arrow[r,"\eta"]\arrow[d,"\bh"] & \KO^{n+1}(X)\arrow[d,"\bh"]\\
+\KO^{n-7}(X)\arrow[r,"\eta"] & \KO^{n-8}(X)\arrow[r,"c"] & K^{n-8}(X)\arrow[r,"\delta"] & \KO^{n-6}(X)\arrow[r,"\eta"] & \KO^{n-7}(X)
+\end{tikzcd}
+\end{equation}
+すべての四角形は可換である（$\bh$ の次数は偶数なので、定理~\ref{F:thm:eta} の符号は出ない）。同型と分かっている縦の射は、3~本に 1~本だけなので、五項補題は使えない。代わりに、$\eta^3=0$ を使う。
+\begin{thm}[$\KO$ の周期性]\label{F:thm:eight}
+\tP\ コンパクト Hausdorff 空間 $X$ と、すべての整数 $n$ について、$\bh$ 倍 $\KO^n(X)\to\KO^{n-8}(X)$ は同型である。
+\end{thm}
+\begin{proof}
+\Step{1}{単射：$1$ 段の降り方}$x\in\KO^n(X)$、$\bh x=0$ とする。\emph{$x=\eta x_1$、$\bh x_1=0$ となる $x_1\in\KO^{n+1}(X)$ がある}ことを示す。
+\begin{zus}
+\begin{zu}{(i) $K$ へ逃がす}
+\begin{tikzcd}[column sep=1.6em,row sep=1.6em]
+x_0\arrow[r,mapsto,"\eta"] & x\arrow[r,mapsto,"c"]\arrow[d,mapsto] & c(x)=0\arrow[d,mapsto]\\ & 0\arrow[r,mapsto] & \beta^4c(x)=0
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{(ii) $x_0$ を直す}
+\begin{tikzcd}[column sep=1.6em,row sep=1.6em]
+k'\arrow[r,mapsto,"\delta"]\arrow[d,mapsto] & \delta k'\arrow[d,mapsto] & & \\ \beta^4k'\arrow[r,mapsto,"\delta"] & \bh x_0\arrow[r,mapsto,"\eta"] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(i) $\beta^4c(x)=c(\bh x)=0$ で、$\beta^4$ 倍は単射だから、$c(x)=0$ である。よって、$x=\eta x_0$ となる $x_0$ がある。(ii) $\eta(\bh x_0)=\bh x=0$ なので、$\bh x_0$ は $\delta$ の像に入る。$K$ の元はどれも $\beta^4k'$ と書けるので、$\bh x_0=\delta(\beta^4k')=\bh\,\delta(k')$ である。$x_1:=x_0-\delta(k')$ とおくと、$\bh x_1=0$ で、$\eta\delta=0$ から $\eta x_1=\eta x_0=x$ である。
+
+\Step{2}{単射：$3$ 回降りる}$x_1$ に第 1~段を使い、もう 1~度くり返す。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+x_3\arrow[r,mapsto,"\eta"] & x_2\arrow[r,mapsto,"\eta"] & x_1\arrow[r,mapsto,"\eta"] & x
+\end{tikzcd}\qquad $x=\eta^3x_3=0$
+\end{zus}
+$\eta^3=0$（定理~\ref{F:thm:coef}）なので $x=0$ である。すべての $n$ で、$\bh$ 倍は単射である。
+
+\Step{3}{全射：$1$ 段の降り方}$y\in\KO^{n-8}(X)$ とする。\emph{$y=\bh x+\eta y_1$ となる $x\in\KO^n(X)$、$y_1\in\KO^{n-7}(X)$ がある}ことを示す。
+\begin{zus}
+\begin{zu}{(i) $K$ で割る}
+\begin{tikzcd}[column sep=1.6em,row sep=1.6em]
+ & k'\arrow[r,mapsto,"\delta"]\arrow[d,mapsto] & \delta k'\arrow[d,mapsto]\\ y\arrow[r,mapsto,"c"] & c(y)=\beta^4k'\arrow[r,mapsto,"\delta"] & 0
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{(ii) 持ち上げて、ずれを見る}
+\begin{tikzcd}[column sep=1.6em,row sep=1.6em]
+ & x\arrow[r,mapsto,"c"]\arrow[d,mapsto] & k'\arrow[d,mapsto]\\ y_1\arrow[r,mapsto,"\eta"] & y-\bh x\arrow[r,mapsto,"c"] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(i) $c(y)=\beta^4k'$ と書く。$\bh\,\delta(k')=\delta(c(y))=0$ で、第 2~段により $\bh$ 倍は単射だから、$\delta(k')=0$ である。(ii) よって $k'=c(x)$ となる $x\in\KO^n(X)$ がある。$c(y-\bh x)=\beta^4k'-\beta^4c(x)=0$ なので、$y-\bh x=\eta y_1$ と書ける。
+
+\Step{4}{全射：$3$ 回降りる}$y_1$、$y_2$ にくり返す。
+\[
+y=\bh x+\eta y_1=\bh x+\eta(\bh x'+\eta y_2)=\bh(x+\eta x'+\eta^2x'')+\eta^3y_3=\bh(x+\eta x'+\eta^2x'')
+\]
+となり、$y$ は $\bh$ 倍の像に入る。
+\end{proof}
+$K$ の周期性に、「$\eta$ で降りられるのは $2$ 回まで」という事実を足すと、$\KO$ の周期性が出る。はじめの証明 [At2] も $\eta^3=0$ を使うが、$K$ のほかに、$\Rr20$、$\Rr40$ などの中の球面も調べる。この巻の証明は、ホモトピー論で「$\eta$ はべき零」という形でよく使われる議論を、空間の完全列だけで書いたものである。
+
+証明に使ったのは $\eta$ の完全列だけなので、対や、被約な群でも、$\bh$ 倍は同型である。これで、対の長完全列は、$24$ 項の輪に閉じる。$\KOt^0(S^n)=\KO^{-n}$ なので、定理~\ref{F:thm:coef} の表が、球面の表でもある。
+
+\subsection{計算の例}\label{F:ss:ex}
+\begin{exbox}[breakable]{計算 7：$\KO(\CP^2)$}
+$\CP^2=S^2\cup D^4$ である。$\KO$ でも、命題~\ref{E:prop:cell} の列が使える。両端は、$\KOt^{-1}(S^2)=\KO^{-3}=0$ と $\KOt^1(S^4)=\KO^{-3}=0$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em]
+0\arrow[r] & \KOt(S^4)=\Z\alpha\arrow[r,"q^*"] & \ask{\KOt(\CP^2)}\arrow[r] & \KOt(S^2)=\Z/2\,\eta^2\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+図だけでは、$\Z$ か $\Z\oplus\Z/2$ か決まらない（表~\ref{C:tab:shape} の下から 1~行目）。$\omega:=r(x)=\ell_\R-2$（$x=\ell-1$）をとる。$S^2$ への制限は $r(\beta)=\eta^2$ で、右の群の生成元の持ち上げである。$2\omega$ は $S^4$ から来る元 $q^*(s\alpha)$（$s\in\Z$）である。$c$ で複素化して $s$ を求める。
+\[
+c(\omega)=x+\bar x=(\ell-1)+(\ell^{-1}-1)=\frac{x^2}{1+x}=x^2,\qquad c(q^*\alpha)=2\beta^2\text{ の引き戻し}=2x^2
+\]
+なので、$2x^2=2sx^2$、$s=1$ である。よって $2\omega=q^*\alpha$ で、$\KOt(\CP^2)=\Z\omega$ となる。
+\futari{$0\to\Z\to\KOt(\CP^2)\to\Z/2\to0$。}{$2\omega=q^*\alpha$ なので、$\KOt(\CP^2)=\Z$、生成元は $\ell_\R-2$。}
+\end{exbox}
+\begin{exbox}[breakable]{計算 8：閉曲面の $\KO$}
+$F$ を連結な閉曲面、$b=\dim H^1(F;\Ft)$ とする。$F$ は、$b$ 個の円の 1~点和に、多角形を貼ったものである（計算~3）。貼る写像は、どの円も偶数回（$0$ 回か $2$ 回）まわるので、$\KOt^{-1}(S^1)=\Z/2$、$\KOt^0(S^1)=\Z/2$ への射は、どちらも $0$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.9em,row sep=0.9em]
+\KOt^{-1}(\bigvee S^1)\arrow[r,"0",zua] & \KOt(S^2)\arrow[r] & \ask{\KOt(F)}\arrow[r] & \KOt(\bigvee S^1)\arrow[r,"0",zua] & \KOt^1(S^2)\\ (\Z/2)^b & \Z/2 & & (\Z/2)^b & \Z/2
+\end{tikzcd}
+\end{zus}
+よって、位数は $2^{b+1}$ である。拡大を、直線束で決める。$a\in H^1(F;\Ft)$ に対応する実直線束を $\xi_a$ とすると、$\xi_a-1$ は、右の群の元の持ち上げである。$2(\xi_a-1)$ は $\KOt(S^2)$ から来る元で、それが $0$ かどうかは、$2$ 次の Stiefel--Whitney 類 $w_2$ で分かる\tC。$\KOt(S^2)=\Z/2$ の生成元 $\ell_\R-2$ は $w_2\ne0$ で、円の 1~点和をつぶす写像 $F\to S^2$ は、$H^2(-;\Ft)$ の同型を引き起こすからである。$w(\xi_a\oplus\xi_a)=(1+a)^2=1+a^2$ なので、
+\[
+2(\xi_a-1)\ne0\iff a^2\ne0\in H^2(F;\Ft)
+\]
+である。閉曲面のカップ積はよく知られていて\tC、$F_g$ では、どの $a$ でも $a^2=0$ なので、すべての元の $2$ 倍が $0$ である。$N_h$ では、$H^1$ の基底 $a_1,\dots,a_h$ を、$a_i^2\ne0$、$a_ia_j=0$（$i\ne j$）となるようにとれる。$u_i:=\xi_{a_i}-1$ とおくと、$2u_i$ は、どれも $\KOt(S^2)$ から来る $0$ でない元で等しい。そこで、$u_1$ の位数は $4$、$u_i-u_1$（$i\ge2$）は $2$ 倍すると $0$ になり、位数 $2^{h+1}$ と合わせて、下の表の群になる。
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$F$ & $S^2$ と種数 $g$ の $F_g$ & $\RP^2$ & $N_h$\\
+\midrule
+$\KOt(F)$ & $(\Z/2)^{2g+1}$ & $\Z/4$ & $\Z/4\oplus(\Z/2)^{h-1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\futari{位数 $2^{b+1}$。}{$a^2\ne0$ となる $a$ があるとき（向きづけできないとき）だけ、$\Z/4$ が現れる。}
+\end{exbox}
+
+\subsection*{§\ref*{F:sec6} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$\Rr pq$ の順番}この巻では、$p$ が、$-1$ 倍される座標の個数である（Atiyah の論文と同じ）。逆の順番で書く本もある。
+\item \komidashi{$c$ は単射とは限らない}$c(\eta)=0$、$c(\eta^2)=0$ である。複素化で消える分が、$\eta$ の像である。
+\item \komidashi{$\alpha$ は $\beta^2$ ではない}$c(\alpha)=2\beta^2$ で、$\beta^2$ は実の束からは来ない。
+\end{itemize}
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 裏返しのついた空間の $\KR$ は、$\KO$ と $K$ を両方含む。流れ図は、$z\mapsto\bar z$ と両立する。
+\item $\beta$ の実軸での切り口が $\eta=\mu-1$。原点を抜くと、$\KO^{n+1}\xrightarrow\eta\KO^n\xrightarrow cK^n\xrightarrow\delta\KO^{n+2}$ が完全で、$\delta(\beta x)=r(x)$。
+\item 係数は $\Z,\Z/2,\Z/2,0,\Z,0,0,0$ のくり返し。$\bh$ 倍が同型であることは、$\eta^3=0$ を使って、3~回降りて示す。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{F:sec6} の問題}
+\begin{probl}{★標準}{F_ladder}
+(a) \eqref{F:eq:etapt} の列で、$n=9$、$10$ の $\KO^{-n}$ を、周期性を使わずに求め、生成元を $\bh$ と $\eta$ で書け。(b) $\KO^1(\pt)=0$、$\KO^2(\pt)=0$、$\KO^3(\pt)=0$、$\KO^4(\pt)=\Z$ であることを、周期性から確かめ、\eqref{F:eq:etapt} の $n=0$ の部分が完全であることを見よ。(c) $\eta\alpha=0$ である理由を述べよ。
+\end{probl}
+\begin{probl}{標準}{F_zero}
+有限 CW 対 $(X,A)$ について、次を示せ。(a) すべての $n$ で $K^n(X,A)=0$ なら、すべての $n$ で $\KO^n(X,A)=0$ である。(b) 写像 $f:X\to X'$ が $K^*$ の同型を引き起こすなら、$\KO^*$ の同型も引き起こす。\hint{(a) では $\eta$ 倍が同型になる。(b) では写像錐を考える。}
+\end{probl}
+\begin{probl}{標準}{F_cp3}
+$\omega=\ell_\R-2$ とする。(a) $\KOt(\CP^3)\cong\Z$ を、$\CP^3=\CP^2\cup D^6$ から示せ。(b) $\KOt(\CP^4)\cong\Z^2$ で、$\omega$、$\omega^2$ が基底になることを示せ。
+\end{probl}
+\begin{probl}{基本}{F_torus}
+$X\times S^1$ について、$\KO^n(X\times S^1)\cong\KO^n(X)\oplus\KO^{n-1}(X)$ が成り立つ。(a) 理由を述べよ。(b) $\KO^0(T^2)$、$\KO^0(T^3)$ を求め、$T^2$ では計算~8 と合うことを確かめよ。
+\end{probl}
+\begin{probl}{発展}{F_half}
+アーベル群 $G$ について $G[\frac12]:=G\ot\Z[\frac12]$ とおく。$\Z[\frac12]$ を掛けても完全列は完全である。(a) $c:\KO^n(X)[\frac12]\to K^n(X)[\frac12]$ は単射で、像は、複素共役で変わらない元の全体であることを示せ（$K^n$ の複素共役は、$n=0$ のとき $x\mapsto\bar x$ とする。$n=0$ だけを示せばよい）。(b) $\KOt^0(L^5(3))$ を求めよ。
+\end{probl}

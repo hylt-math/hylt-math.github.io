@@ -1,0 +1,181 @@
+%==================================================
+% 図式で計算する K 理論　§4
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{Bott 周期性と 6 項の輪}\label{D:sec4}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $X\times S^2$ の上の束は、貼り合わせの関数を簡単にしていくと、$X$ の上の 2~つの束に分かれる。これが Bott 周期性である。
+\item 左へ無限に続く完全列が、6~項の輪に閉じる。
+\item 輪の読み方と、Euler 標数による検算を身につける。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{主張}\label{D:ss:state}
+\begin{thm}[Bott 周期性]\label{D:thm:bott}
+\tC\ $X$ をコンパクト Hausdorff 空間、$Y$ を局所コンパクト Hausdorff 空間とする。
+\begin{enumerate}[before=\raggedright]
+\item $K(X)\oplus K(X)\to K(X\times S^2)$、$(a,b)\mapsto a+b\cdot(\ell-1)$ は同型である。
+\item $\Kc(Y)\to\Kc(Y\times\C)$、$a\mapsto a\cdot\beta$ は同型である。
+\end{enumerate}
+よって、$\beta$ を掛ける写像は、同型 $K^{-n}(X,A)\cong K^{-n-2}(X,A)$ を与える（指数定理2~定理~4.1、系~4.36）。
+\end{thm}
+「$\C$ を掛けても変わらない」という定理である。$\R$ を掛けることは懸垂をとることだから、\emph{懸垂を 2~回とると元に戻る}。
+
+\subsection{貼り合わせの関数を、簡単にしていく}\label{D:ss:flow}
+証明の細部は指数定理2~§4 にある。ここでは、流れを絵で追う。§\ref{F:sec6} で、同じ流れに「裏返し」を付けて使うので、どんな操作をするかを覚えておきたい。
+
+$X\times S^2$ の上の束は、$X$ の上の束 $E$ と、各点 $(x,z)$（$|z|=1$）での自己同型 $f(x,z)$ で決まる。$z$ について簡単な形に変えていく。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=tikzcd to,every node/.style={font=\small},bx/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,minimum height=1.25cm}]
+\node[bx] (a) at (0,0){連続な関数\\ $f(x,z)$};
+\node[bx] (b) at (4.1,0){Laurent 多項式\\ $\sum_{|k|\le m}a_k(x)z^k$};
+\node[bx] (c) at (8.4,0){多項式\\ $\sum_{0\le k\le n}b_k(x)z^k$};
+\node[bx] (d) at (8.4,-2.4){1~次式\\ $a(x)z+b(x)$};
+\node[bx,fill=zuc!7] (e) at (2.4,-2.4){2~つの束に分かれる\\ $V_+\ot\ell\ \oplus\ V_-$};
+\draw[->] (a)--(b) node[midway,above,font=\scriptsize]{(1) 近似};\draw[->] (b)--(c) node[midway,above,font=\scriptsize]{(2) $z^m$ 倍};
+\draw[->] (c)--(d) node[midway,right,font=\scriptsize]{(3) 行列を大きくする};\draw[->] (d)--(e) node[midway,above,font=\scriptsize]{(4) 円の内と外に分ける};
+\end{tikzpicture}
+\caption{貼り合わせの関数の変形}\label{D:fig:flow}
+\end{figure}
+\begin{enumerate}[leftmargin=2.2em,before=\raggedright]
+\item \komidashi{近似}$f$ の $z$ についての Fourier 係数 $a_k(x)=\frac1{2\pi}\int_0^{2\pi}f(x,e^{i\theta})e^{-ik\theta}\,d\theta$ を使い、平均をとった部分和で $f$ を一様に近似する（同~定理~4.14）。近い関数はホモトピックなので、束は変わらない。
+\item \komidashi{$z^m$ 倍}$z^m$ を掛けて多項式にする。束は $\ell^m$ 倍に変わるが、$\ell$ は可逆なので、あとで戻せる。
+\item \komidashi{行列を大きくする}$n$ 次の多項式を、$(n+1)$ 個の成分を使って 1~次式にする。$n=2$ なら、
+\begin{equation}\label{D:eq:lin}
+\begin{pmatrix}b_0+b_1z+b_2z^2&&\\&1&\\&&1\end{pmatrix}\ \longleftrightarrow\ \begin{pmatrix}b_0&b_1&b_2\\-z&1&0\\0&-z&1\end{pmatrix}
+\end{equation}
+である。右の行列に行と列の基本変形をすると、左になる。基本変形は、恒等写像と連続につながるので、束は、自明な部分が増えるだけである。
+\item \komidashi{内と外に分ける}$az+b$ が $|z|=1$ で可逆なとき、「$az+b$ が可逆でなくなる $z$」は、円の内側か外側にある。(3) で大きくした束 $E^{\oplus(n+1)}$ を $V$ と書くと、それに応じて $V=V_+\oplus V_-$ と分かれ、
+\begin{equation}\label{D:eq:Vpm}
+[V,az+b]\cong(V_+\ot\ell)\oplus V_-
+\end{equation}
+となる（同~定理~4.23）。$V_+$ は、射影 $Q=\frac1{2\pi i}\oint_{|z|=1}(az+b)^{-1}a\,dz$ の像である。
+\end{enumerate}
+
+\begin{exbox}{小さい例：$z-A$ の固有値}
+$A$ を定数の行列で、絶対値が $1$ の固有値をもたないものとする。$X$ が 1~点で、$f(z)=z-A$ の場合である。$V_+$ は、$|\lambda|<1$ の固有値の（広義）固有空間、$V_-$ は $|\lambda|>1$ の側である。
+\begin{zus}
+\begin{zu}{$A$ の固有値}
+\begin{tikzpicture}[gph]
+\draw[uqc] (0,0) circle (0.8);\node[uqc,font=\scriptsize] at (-1.12,0.7){$|z|=1$};\node[bul,khred] at (0.25,0.3){};\node[bul,khred] at (-0.3,-0.2){};\node[bul,khgreen] at (1.35,0.25){};
+\end{tikzpicture}
+\end{zu}\quad\zuto{}\quad
+\begin{zu}{内側は $0$ に、外側は遠くに}
+\begin{tikzpicture}[gph]
+\draw[uqc] (0,0) circle (0.8);\node[bul,khred] at (0.05,0.05){};\node[bul,khred] at (-0.08,-0.04){};\node[bul,khgreen] at (2,0.25){};\draw[->,khgreen,densely dotted] (2.05,0.25)--(2.6,0.32);
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{6.1cm}
+内側の固有値を $0$ まで動かすと、その成分は $z$ になり、$\ell$ を 1~つ与える。外側の固有値を遠くへ動かすと、その成分は定数 $-\lambda$ とみなせて、自明になる。\end{yoko}
+\end{zus}
+この絵では、$[\C^3,z-A]=2\ell+1$ である。\emph{円の内側にある固有値の個数}が、束のねじれを数える。
+\end{exbox}
+こうして、任意の束 $[E,f]$ から $(V_+,V_-)$ が決まる。(3) で足した自明な部分を引き、(2) の $\ell^m$ 倍を戻すと、$\ell^{-m}=1-m(\ell-1)$ なので、
+\[
+[E,f]=[E]+\bigl([V_+]-m[E]\bigr)\cdot(\ell-1)
+\]
+となる。$V_+$ は $m$ のとり方で変わるが、$[V_+]-m[E]$ は途中の選び方（$m$ や $n$）によらない。組 $([E],\,[V_+]-m[E])$ を対応させる写像 $K(X\times S^2)\to K(X)\oplus K(X)$ が、定理~\ref{D:thm:bott}(1) の写像の逆である。選び方によらないことの証明が、指数定理2~§4 の後半である。
+
+\subsection{列が、輪に閉じる}\label{D:ss:hex}
+$K^1(X):=K^{-1}(X)$ とおく。$\beta$ 倍で $K^{-2}$ を $K^0$ と同一視すると、長完全列 \eqref{C:eq:les} は、6~項ごとに同じものをくり返す。
+\begin{zus}
+\begin{zu}{らせん}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\foreach \y/\n in {0/{0},-1.05/{-1},-2.1/{-2},-3.15/{-3}}{\node (a\n) at (0,\y){$K^{\n}(X,A)$};\node (b\n) at (2.15,\y){$K^{\n}(X)$};\node (c\n) at (4.1,\y){$K^{\n}(A)$};\draw[->] (a\n)--(b\n);\draw[->] (b\n)--(c\n);}
+\foreach \u/\v in {-1/0,-2/-1,-3/-2}{\draw[->,uqc] ([xshift=-2pt]c\u.north) to[out=165,in=-15] node[midway,above=-1pt,font=\scriptsize]{$\delta$} ([xshift=2pt]a\v.south);}
+\draw[<->,khgreen] (4.95,0) to[bend left=40] node[pos=.28,right,font=\scriptsize]{$\beta$} (4.95,-2.1);\draw[<->,khgreen] (5.75,-1.05) to[bend left=40] node[right,font=\scriptsize]{$\beta$} (5.75,-3.15);\draw[khgreen!50,line width=0.3pt,densely dotted] (c-1.east)--(5.7,-1.05) (c-3.east)--(5.7,-3.15);
+\end{tikzpicture}
+\end{zu}\quad
+\begin{zu}{6~項の輪}
+\begin{tikzcd}[column sep=1.7em,row sep=2.4em]
+K^0(X,A)\arrow[r,"q^*"] & K^0(X)\arrow[r,"i^*"] & K^0(A)\arrow[d,"\delta"]\\ K^1(A)\arrow[u,"\delta"] & K^1(X)\arrow[l,"i^*"] & K^1(X,A)\arrow[l,"q^*"]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{thm}[6~項完全列]\label{D:thm:six}
+\tC\ 閉集合 $A\subset X$ について、上の右の輪は、どこでも完全で、写像について自然である（指数定理2~定理~5.4）。
+\end{thm}
+以下、$K^n$ の $n$ は $2$ で割った余りで考える。$\Kt^n(\Sus X)=\Kt^{n-1}(X)=\Kt^{n+1}(X)$ である。$\Kt^0(S^0)=\Z$、$\Kt^1(S^0)=0$ から始めて、球面の値がすぐに出る。
+\begin{center}\small
+\begin{tabular}{@{}l*{4}{>{\centering\arraybackslash}p{2.3cm}}@{}}
+\toprule
+ & $\Kt^0(S^{2m})$ & $\Kt^1(S^{2m})$ & $\Kt^0(S^{2m-1})$ & $\Kt^1(S^{2m-1})$\\
+\midrule
+群 & $\Z$ & $0$ & $0$ & $\Z$\\
+生成元 & $\beta^m$ & & & 懸垂して $\beta^m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{lem}\label{D:lem:deg}
+\tC\ 写像度 $d$ の写像 $S^n\to S^n$（$n\ge1$）は、$\Kt^*(S^n)$ に $d$ 倍として働く（スペクトル系列2~系~2.6）。
+\end{lem}
+$K$ 理論に限らず、どの一般コホモロジーでも同じである。§\ref{G:sec7} では、$\KO$ で使う。
+
+\subsection{輪の読み方}\label{D:ss:read}
+輪の中に $0$ があると、そこで輪が切れて、短い列になる。よく出る型は 3~つである。
+\begin{zus}
+\begin{zu}{(1) $\delta$ が 2~つとも $0$}
+\begin{tikzcd}[column sep=1.3em,row sep=1.8em]
+\cdot\arrow[r,mono] & \cdot\arrow[r,epi] & \cdot\arrow[d,"0",gray]\\ \cdot\arrow[u,"0",gray] & \cdot\arrow[l,epi] & \cdot\arrow[l,mono']
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{(2) $K^1$ の側に $0$ が並ぶ}
+\begin{tikzcd}[column sep=1.3em,row sep=1.8em]
+\cdot\arrow[r,mono] & \cdot\arrow[r] & \cdot\arrow[d,epi]\\ 0\arrow[u] & 0\arrow[l] & \cdot\arrow[l]
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{(3) 1~つの射だけが問題になる}
+\begin{tikzcd}[column sep=1.3em,row sep=1.8em]
+\Z\arrow[r] & \ask{\cdot}\arrow[r] & \Z\arrow[d]\\ \Z\arrow[u,"?",zua] & \ask{\cdot}\arrow[l] & 0\arrow[l]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(1) は、2~本の短完全列に分かれる。(2) は、4~項の完全列になる。(3) では、$?$ が $d$ 倍なら、$d\ne0$ のとき、上は $0\to\Z/d\to\ask{\cdot}\to\Z\to0$、下は $\ask{\cdot}=0$ となる。
+
+どの型でも、次の量で検算できる。有限生成アーベル群 $G$ の階数（自由な部分の階数）を $\rk G$ と書く。
+\begin{prop}\label{D:prop:euler}
+\tP\ $X$ を有限 CW 複体とする。$K^0(X)$、$K^1(X)$ は有限生成で、
+\[
+\rk K^0(X)-\rk K^1(X)=\chi(X)=\sum_n(-1)^n(n\text{ 次元の胞体の個数})
+\]
+である。
+\end{prop}
+\begin{proof}
+$\chi_K(X):=\rk K^0(X)-\rk K^1(X)$、$\chi_K(X,A)$ も同様におく。胞体を 1~つずつ貼って $X$ を作る。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+A\arrow[r,mono] & X=A\cup_\varphi D^n\arrow[r] & X/A=S^n
+\end{tikzcd}
+\end{zus}
+6~項の輪は完全なので、階数を交互に足すと $0$ になる。輪に沿って並べると、
+\[
+\rk K^0(X,A)-\rk K^0(X)+\rk K^0(A)-\rk K^1(X,A)+\rk K^1(X)-\rk K^1(A)=0
+\]
+で、$\chi_K(X)=\chi_K(A)+\chi_K(X,A)$ である。$K^*(X,A)=\Kt^*(S^n)$ なので、$\chi_K(X,A)=(-1)^n$ となる。空集合から始めれば、主張が出る（$n=0$ では $K^*(X)=K^*(A)\oplus K^*(\pt)$）。有限生成であることも、\eqref{C:eq:short} から、同じ帰納法で分かる。
+\end{proof}
+この式で見つかるのは、$K^0$ と $K^1$ の片方での数え落としや、輪のたどり間違いである。捩れは見えない。また、証明で使ったのは完全性だけなので、上の (3) の $?$ のような射の値を取り違えても、そのあと輪を正しくたどれば、式は合ってしまう。射の値は、別に確かめる。
+
+\subsection*{§\ref*{D:sec4} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{輪の向き}上の段は左から右、下の段は右から左である。$\delta$ は、右では下へ、左では上へ行く。
+\item \komidashi{$K^1(X)$ と $\Kt^1(X)$}$K^1(\pt)=0$ なので、同じ群である。$K^0$ と $\Kt^0$ は $\Z$ だけ違う。
+\item \komidashi{$\ell$ の指数の符号}$\CP^1$ の点の直線をそのままファイバーにしたものが $\ell$ で、$c_1(\ell)$ の積分は $-1$ である。超平面束 $H=\ell^{-1}$ を使う本では、$\beta=1-H$ となる。
+\end{itemize}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 貼り合わせの関数は、近似、$z^m$ 倍、行列を大きくする操作で、$az+b$ まで簡単になる。円の内と外で、束が 2~つに分かれる。
+\item 長完全列は、6~項の輪に閉じる。球面では、$\Kt^0(S^{2m})=\Z$、$\Kt^1(S^{2m-1})=\Z$、ほかは $0$。
+\item 計算のあとは、$\rk K^0-\rk K^1=\chi$ で検算する。ただし、捩れと、射の値の間違いは見つからない。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★標準}{D_lin}
+$X$ を 1~点とする。次の貼り合わせの関数の束を、$K(S^2)$ の中で $a+b(\ell-1)$ の形に書け。(a) $z-A$、$A=\begin{pmatrix}0&2\\2&0\end{pmatrix}$。(b) $z-A$、$A=\begin{pmatrix}\frac12&5\\0&3\end{pmatrix}$。(c) $z^2-\frac14$。この場合は、\eqref{D:eq:lin} の右の行列も書き、可逆でない $z$ が円の内側に 2~つあることを確かめよ。
+\end{probl}
+\begin{probl}{標準}{D_euler}
+(a) $S^2$ と $S^1$ の 1~点和を $X$ とする。$K^0(X)$、$K^1(X)$ を求め、命題~\ref{D:prop:euler} で検算せよ。(b) ある人が、$\chi(X)=1$ の有限 CW 複体 $X$ について、$K^0(X)=\Z\oplus\Z/2$、$K^1(X)=\Z$ と計算した。どこかに誤りがあると分かる理由を述べよ。(c) 向きづけられた奇数次元の閉多様体では、$K^0$ と $K^1$ の階数が等しいことを示せ。
+\end{probl}

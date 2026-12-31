@@ -1,0 +1,204 @@
+%==================================================
+% 図式で計算する K 理論　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{完全列を作る}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item「貼って、錐を立てて、つぶす」をくり返すと、空間の列が懸垂を回りながら続く。$K$ をとると長完全列になる。
+\item 連結準同型 $\delta$ は、$A$ の上の行列値の関数を、貼り合わせの関数とみて束を作る操作である。
+\item 完全列から群が決まる形と、決まらない形を見分ける。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{3 項の完全列}\label{C:ss:three}
+$A\subset X$ を空でない閉集合とする。列の出発点は、次の 1~行である。
+\begin{equation}\label{C:eq:three}
+\begin{tikzcd}[column sep=2.8em]
+\Kt(X/A)\arrow[r,"q^*"] & \Kt(X)\arrow[r,"i^*"] & \Kt(A)
+\end{tikzcd}
+\end{equation}
+$i:A\to X$ は包含、$q:X\to X/A$ は $A$ をつぶす写像である。真ん中で完全である理由は、絵で分かる。$X$ の上の束 $E$ が、（自明な束を足したあとで）$A$ の上で自明なら、自明化を 1~つ選んで $A$ の上のファイバーをそろえ、$X/A$ の上の束に落とせる。逆に、$X/A$ から来た束は、$A$ の上では 1~点の上の束と同じなので、自明である（指数定理2~命題~3.7）。
+
+左の $q^*$ は単射とは限らず、右の $i^*$ は全射とは限らない。両側に何が続くかを、空間の側で調べる。
+
+\subsection{錐を立てて、つぶす}\label{C:ss:puppe}
+可縮な閉集合 $C$ をつぶしても、$\Kt$ は変わらない（同~補題~3.8）。だから、$X/A$ の代わりに、$A$ の上に錐 $\Cn A$ を立てた空間 $X\cup\Cn A$ を使ってよい。すると、次の空間が見えてくる。
+\begin{zus}
+\begin{zu}{(1) $A\subset X$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (0,0) ellipse (1 and 0.36);\draw[khred,line width=0.7pt] (-0.45,0) -- (0.45,0);\node[font=\scriptsize] at (0.68,-0.02){$X$};\node[khred,font=\scriptsize] at (0,-0.18){$A$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{zu}{(2) $X\cup\Cn A$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (0,0) ellipse (1 and 0.36);\draw[fill=khred!10] (-0.45,0)--(0,0.95)--(0.45,0)--cycle;\draw[khred,line width=0.7pt] (-0.45,0) -- (0.45,0);\node[font=\scriptsize] at (0,0.32){$\Cn A$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{zu}{(3) $X$ をつぶすと $\Sus A$}
+\begin{tikzpicture}[gph]
+\draw[fill=khred!10] (0,0) .. controls (-0.75,0.4) and (-0.4,0.75) .. (0,0.95) .. controls (0.4,0.75) and (0.75,0.4) .. (0,0);\node[bul,uqc] at (0,0){};\node[font=\scriptsize] at (0,0.5){$\Sus A$};\node[uqc,font=\scriptsize] at (0.35,-0.12){$X$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{zu}{(4) $X$ の上にも錐を立てる}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!14] (-1,0)--(0,-1.05)--(1,0)--cycle;\draw[fill=blue!7] (0,0) ellipse (1 and 0.3);\draw[fill=khred!10] (-0.45,0)--(0,0.95)--(0.45,0)--cycle;\node[font=\scriptsize] at (0,0.32){$\Cn A$};\node[font=\scriptsize] at (0,-0.6){$\Cn X$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{zu}{(5) (2) をつぶすと $\Sus X$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!14] (0,0) .. controls (-1.5,0.15) and (-0.9,-0.75) .. (0,-1.05) .. controls (0.9,-0.75) and (1.5,0.15) .. (0,0);\node[bul,khred] at (0,0){};\node[font=\scriptsize] at (0,-0.55){$\Sus X$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+(2) の空間の中では、$X$ は閉集合である。だから、(2) と $X$ に、3~項の完全列 \eqref{C:eq:three} をもう 1~度使える。商は (3) の $\Sus A$ になる。次に、(4) と (2) に使うと、(4) の中の (2) をつぶした商は、(5) の $\Sus X$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.7em,row sep=1.7em]
+A\arrow[r,"i"] & X\arrow[r] & X\cup\Cn A\arrow[r]\arrow[d,"\simeq"'] & X\cup\Cn A\cup\Cn X\arrow[d,"\simeq"]\arrow[r] & \cdots\\
+ & & X/A & \Sus A\arrow[r,"-\Sus i"'] & \Sus X
+\end{tikzcd}\qquad
+\begin{yokoc}{5.6cm}
+上の行の続く 3~つは、どれも「部分空間、空間、商」の形をしている（商の代わりに、錐を立てた空間を使う）。縦の矢印は、錐をつぶす写像である。\end{yokoc}
+\end{zus}
+くり返すと、$A,X,X/A$ の懸垂が 3~つおきに現れ、$\Kt$ をとると、完全列が左へどこまでも続く。
+\begin{thm}[長完全列]\label{C:thm:les}
+\tC\ 閉集合 $A\subset X$ について、次の列は完全で、対の写像について自然である（指数定理2~定理~3.12）。
+\begin{equation}\label{C:eq:les}
+\begin{tikzcd}[column sep=1.45em]
+\cdots\arrow[r] & K^{-1}(X,A)\arrow[r,"q^*"] & K^{-1}(X)\arrow[r,"i^*"] & K^{-1}(A)\arrow[r,"\delta"] & K^0(X,A)\arrow[r,"q^*"] & K^0(X)\arrow[r,"i^*"] & K^0(A)
+\end{tikzcd}
+\end{equation}
+\end{thm}
+基点つきの空間では、$K$ を $\Kt$ に替えた列も完全である。一般コホモロジーの完全列としての扱いは、スペクトル系列2~§2 にある。
+\begin{rem}
+符号の選び方は、本によって違う。核と像は符号によらないので、この巻では、$\delta$ の符号は、必要な所（§\ref{F:sec6}）でだけ気にする。
+\end{rem}
+
+\subsection{\texorpdfstring{$\delta$}{δ} は、貼り合わせ}\label{C:ss:delta}
+$K^{-1}(A)$ の元は、関数 $g:A\to\GL_N(\C)$ である。$K^0(X,A)$ の元は、$X\cup\Cn A$ の上の束の差である。$\delta$ は、この 2~つを、最も素直な方法でつなぐ。
+\begin{prop}\label{C:prop:delta}
+\tP\ $g:A\to\GL_N(\C)$ について、$X$ の上の自明な束と、$\Cn A$ の上の自明な束を、$A$ の上で $g$ で貼った束を $E(g)$ とする（$X$ の側の $v$ を、錐の側の $g(y)v$ と同一視する）。このとき、$\delta[g]=\pm\bigl([E(g)]-N\bigr)\in\Kt(X\cup\Cn A)\cong K^0(X,A)$ である（符号は、$g$ によらない）。
+\end{prop}
+\begin{proof}
+$\delta$ は、(2) から (3) への、$X$ をつぶす写像 $l:X\cup\Cn A\to SA$ による引き戻しである（基点つきの懸垂と、§\ref{B:ss:clutch} の懸垂 $SA$ は、$\Kt$ では区別しなくてよい。同~補題~3.10）。
+\begin{zus}
+\begin{zu}{$X\cup\Cn A$：$E(g)$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (0,0) ellipse (1.25 and 0.42);\draw[fill=khred!10] (-0.5,0)--(0,1.1)--(0.5,0)--cycle;\draw[khred,line width=0.7pt] (-0.5,0)--(0.5,0);\node[font=\scriptsize] at (0,0.4){$\C^N$};\node[font=\scriptsize] at (0.88,0){$\C^N$};\node[khred,font=\scriptsize] at (0,-0.2){$g$};
+\end{tikzpicture}
+\end{zu}\quad\zuto{l}\quad
+\begin{zu}{$SA$：$E_g$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (-0.5,0)--(0,-0.75)--(0.5,0)--cycle;\draw[fill=khred!10] (-0.5,0)--(0,1.1)--(0.5,0)--cycle;\draw[khred,line width=0.7pt] (-0.5,0)--(0.5,0);\node[font=\scriptsize] at (0,0.4){$\C^N$};\node[font=\scriptsize] at (0,-0.25){$\C^N$};\node[khred,font=\scriptsize] at (0.7,0){$g$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{5.4cm}
+$A$ を、$\Cn A$ の高さ $\frac12$ の所まで押し上げて考える。そこから下は、$X$ に細い筒を足しただけである。\end{yoko}
+\end{zus}
+$K^{-1}(A)\ni[g]$ は、$SA$ の上の束 $E_g$ の類 $[E_g]-N$ である。$E_g$ は、高さ $\frac12$ の $A$ の上で $g$ を使って貼られている。引き戻し $l^*E_g$ は、$X$ と下半分の筒 $[0,\frac12]\times A$ を合わせた部分で自明、$\Cn A$ の上半分で自明で、高さ $\frac12$ の $A$ の上で $g$ で貼られている。筒を $A$ に押しつぶす写像 $X\cup\Cn A\to X\cup\Cn A$ は恒等写像とホモトピックで、これで $E(g)$ を引き戻すと $l^*E_g$ になる。よって $l^*E_g\cong E(g)$ である。
+\end{proof}
+$\delta[g]=0$ となるのは、$g$ が（大きい $N$ で、ホモトピーを除いて）$X$ の全体に延びるときである。延びれば、$X$ の上の自明化を取り直して、貼り合わせを消せるからである。これが、$K^{-1}(A)$ での完全性の意味である。
+\begin{exbox}{小さい例：$(D^2,S^1)$ と $\beta$}
+$g=z:S^1\to\GL_1(\C)$ は、$D^2$ の上の $0$ にならない関数には延びない。$D^2\cup\Cn S^1=S^2$ の上に貼ってできる束は $\ell$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.3em,row sep=1.4em]
+K^{-1}(D^2)=0\arrow[r] & K^{-1}(S^1)=\Z\arrow[r,"\delta","\cong"'] & K^0(D^2,S^1)\arrow[r,"0"] & K^0(D^2)\arrow[r,"\cong"] & K^0(S^1)\\ & {[z]}\arrow[r,mapsto] & \pm(\ell-1)=\pm\beta & &
+\end{tikzcd}
+\end{zus}
+\end{exbox}
+
+\subsection{三つ組の組みひも}\label{C:ss:braid}
+$B\subset A\subset X$ のとき、対 $(X,A)$、$(X,B)$、$(A,B)$ の完全列は、1~つの図に編める。
+\begin{equation}\label{C:eq:braid}
+\begin{tikzcd}[column sep=0.15em,row sep=1.9em]
+ & K^n(X)\arrow[rr,bend left=32,ka]\arrow[dr,kb] & & K^n(B)\arrow[rr,bend left=32,kc]\arrow[dr,ka] & & K^{n+1}(A,B)\arrow[dr,kc] & \\
+K^n(X,B)\arrow[ur,ka]\arrow[dr,kd] & & K^n(A)\arrow[ur,kc]\arrow[dr,kb] & & K^{n+1}(X,B)\arrow[ur,kd]\arrow[dr,ka] & & K^{n+1}(A)\\
+ & K^n(A,B)\arrow[ur,kc]\arrow[rr,bend right=32,kd] & & K^{n+1}(X,A)\arrow[ur,kd]\arrow[rr,bend right=32,kb] & & K^{n+1}(X)\arrow[ur,kb] &
+\end{tikzcd}
+\end{equation}
+青が $(X,B)$、橙が $(X,A)$、緑が $(A,B)$ の列、赤の破線が 4~本目の\emph{三つ組の列}である。3~本が完全であることと、$K^*(B,B)=0$ から、4~本目も完全だと分かる（スペクトル系列2~命題~2.3 で、図式追跡で示した）。
+
+\subsection{列から決まる形、決まらない形}\label{C:ss:shape}
+完全列から群を読むときの型を、まとめておく。$P\xrightarrow{u}Q\to\ask{G}\to R\xrightarrow{v}S$ が完全なら、
+\begin{equation}\label{C:eq:short}
+\begin{tikzcd}[column sep=2.4em]
+0\arrow[r] & \Coker u\arrow[r] & \ask{G}\arrow[r] & \Ker v\arrow[r] & 0
+\end{tikzcd}
+\end{equation}
+も完全である。だから、\zz{両どなりの射 $u$、$v$ を知ること}が、図の仕事である。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+$0\to C\to G\to D\to0$ & $G$ & 理由\\
+\midrule
+$D$ が自由加群（$\Z^r$ など） & $C\oplus D$ に決まる & $D$ の基底を持ち上げればよい \\
+$C$、$D$ の位数が互いに素 & $C\oplus D$ に決まる & 素数ごとの成分に分かれる \\
+戻る射 $G\to C$ か $D\to G$（もとの射との合成が恒等写像）がある & $C\oplus D$ に決まる & 射の像と核に分ける \\
+$C=\Z/2$、$D=\Z/2$ & $\Z/4$ か $(\Z/2)^2$ & 決まらない。$D$ の元を持ち上げて $2$ 倍する \\
+$C=\Z$、$D=\Z/k$ & $\Z\oplus\Z/d$（$d$ は $k$ の約数） & 決まらない。同じく $k$ 倍を調べる \\
+\bottomrule
+\end{tabular}
+\caption{短完全列から、真ん中の群が決まるか。}\label{C:tab:shape}
+\end{table}
+下の 2~行の形になったとき、\bb{束の掛け算}が要る。$D$ の生成元を束で持ち上げ、その何倍かを、束の関係式で計算する。
+
+\begin{prop}[レトラクト]\label{C:prop:split}
+\tP\ $r:X\to A$ で $r|_A=\id$ となるものがあれば、$\delta=0$ で、$K^{-n}(X)\cong K^{-n}(A)\oplus K^{-n}(X,A)$ である。
+\end{prop}
+\begin{proof}
+$i^*r^*=\id$ なので、$i^*$ は全射である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+K^{-n-1}(A)\arrow[r,"0"] & K^{-n}(X,A)\arrow[r,"q^*"] & K^{-n}(X)\arrow[r,"i^*"'] & K^{-n}(A)\arrow[l,bend right=34,uqc,"r^*"'] \arrow[r,"0"] & K^{-n+1}(X,A)
+\end{tikzcd}
+\end{zus}
+完全性から、両端の $\delta$ は $0$ で、短完全列が $r^*$ で分裂する（$n=0$ のとき、列は $K^0(A)$ で終わる）。
+\end{proof}
+たとえば、$X\times S^1\to X$ は、$X\times\{1\}$ へのレトラクトである。$X\times S^1$ で $X\times\{1\}$ をつぶすと $\Sus(X_+)$ になるので、
+\begin{equation}\label{C:eq:S1}
+K^{-n}(X\times S^1)\cong K^{-n}(X)\oplus K^{-n-1}(X)
+\end{equation}
+である。1~点和では $\Kt^{-n}(X\vee Y)=\Kt^{-n}(X)\oplus\Kt^{-n}(Y)$ となる。
+
+\begin{exbox}{小さい例：球面の $m$ 個の点を 1~点に集める}
+$S^2$ の $m$ 個の点の集合を $A$ とし、$X=S^2/A$ とする。$S^2$ から点を引き寄せてできる空間で、$S^2$ に $m-1$ 本の輪を付けたものとホモトピー同値である。完全列だけで $\Kt(X)=K(S^2,A)$ を求める。
+\begin{zus}
+\begin{zu}{$m=3$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (0,0) circle (0.72);\foreach \a in {50,0,-50}{\node[bul,khred] at (\a:0.72){};}\draw[densely dashed,khred] (50:0.72) to[bend left=40] (1.5,0);\draw[densely dashed,khred] (0:0.72)--(1.5,0);\draw[densely dashed,khred] (-50:0.72) to[bend right=40] (1.5,0);\node[bul] at (1.5,0){};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{tikzcd}[column sep=1.5em,row sep=1.1em]
+K^{-1}(S^2)\arrow[r] & K^{-1}(A)\arrow[r] & \ask{K^0(S^2,A)}\arrow[r] & K^0(S^2)\arrow[r,"\text{\scriptsize 階数}",zua] & K^0(A)\\ 0 & 0 & & \Z\oplus\Z\beta & \Z^m
+\end{tikzcd}
+\end{zus}
+階数の写像の像は、対角線の $\Z$、核は $\Z\beta$ である。よって $\Kt(X)=\Z$ である。もう 1~段左では、$K^{-1}(X,\pt)$ を $\Kt(\Sus X)$ とみて、$\Kt^{-1}(X)=\Z^{m-1}$ となる（問~\ref{pr:C_pts}）。
+\end{exbox}
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{群だけ見て射を決めない}$\Z\to\Z$ の射は、$0$ のことも、$2$ 倍のことも、同型のこともある。胞体の貼り方や、束の階数から決める。
+\item \komidashi{「短完全列だから直和」ではない}左の群が何であっても直和になるのは、右の群が自由なときである。
+\item \komidashi{左へ進むと次数が下がる}$K^{-1}(A)\to K^0(X,A)$ のように、$\delta$ は次数を $1$ 上げる。
+\end{itemize}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $A\to X\to X/A\to\Sus A\to\Sus X\to\cdots$ に $\Kt$ をとると、長完全列になる。
+\item $\delta[g]$ は、$g$ で貼った束と、自明な束との差。$g$ が $X$ に延びれば $0$。
+\item 図は $\Coker u$ と $\Ker v$ を決める。拡大の形は、束の掛け算で決める。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_pts}
+$X=S^2/A$（$A$ は $m$ 個の点、$m\ge1$）とする。(a) \eqref{C:eq:les} を左へ延ばして、$\Kt^{-1}(X)=\Z^{m-1}$ を示せ。$K^{-1}(S^2)=0$ と $K^{-2}(A)\cong K^0(A)$ などの周期性は、§\ref{D:sec4} のものを使ってよい。(b) $X\simeq S^2\vee S^1\vee\dots\vee S^1$（円は $m-1$ 個）を使って、答えを確かめよ。
+\end{probl}
+\begin{probl}{標準}{C_braid}
+図 \eqref{C:eq:braid} を使って、次を示せ。$K^n(X,B)$ の元 $x$ が、$K^n(A,B)$ で $0$ になるなら、$x$ は $K^n(X,A)$ から来る。追跡の道を、図に描き込むこと。
+\end{probl}
+\begin{probl}{基本}{C_shape}
+(a) $0\to\Z\to G\to\Z/6\to0$ が完全なとき、$G$ としてありうる群をすべて挙げよ。(b) $0\to\Z/4\to G\to\Z/2\to0$ ではどうか。(c) $\Z\xrightarrow{6}\Z\to G\to\Z^2\xrightarrow{(2,\,-3)}\Z$ が完全なとき、$G$ を求めよ。
+\end{probl}

@@ -1,0 +1,178 @@
+%==================================================
+% 図式で計算する K 理論　§2
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{束を貼って K 群へ}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 球面や懸垂の上の束は、2~枚の自明な束を赤道で貼って作る。貼り合わせの関数のホモトピー類が、束を決める。
+\item $K(X)$、$\Kt(X)$、$K(X,A)$、$K^{-n}(X)$ の意味を絵で復習する。
+\item $\Kc(\C)$ の元 $\beta$ を、「原点でだけ同型でなくなる準同型」として見る。
+\end{enumerate}
+\end{goalbox}
+空間は、とくに断らなければ、コンパクト Hausdorff 空間とする。束とだけいえば、複素ベクトル束を指す。
+
+\subsection{貼り合わせの絵}\label{B:ss:clutch}
+空間 $Y$ の（基点を考えない）懸垂 $SY$ は、$Y$ の上の 2~つの錐を、底の $Y$ で貼ったものである。錐は可縮なので、その上の束は自明である。だから、$SY$ の上の束は、$Y$ の上の貼り合わせの関数 $g:Y\to\GL_N(\C)$ だけで決まる。できた束を $E_g$ と書く。
+\begin{zus}
+\begin{zu}{$SY$ の上の束 $E_g$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!8] (-1.5,0)--(0,1.25)--(1.5,0)--cycle;\fill[orange!12] (-1.5,0)--(0,-1.25)--(1.5,0)--cycle;
+\draw (-1.5,0)--(0,1.25)--(1.5,0)--(0,-1.25)--cycle;\draw[khred] (-1.5,0)--(1.5,0);
+\node at (0,0.45){$C_+$};\node at (0,-0.45){$C_-$};\node[khred] at (1.75,0){$Y$};
+\node[anchor=west] (p) at (2.6,0.7){$C_+\times\C^N\ni(y,g(y)v)$};\node[anchor=west] (q) at (2.6,-0.7){$C_-\times\C^N\ni(y,v)$};\draw[->,khred] ([xshift=14mm]q.north west)--([xshift=14mm]p.south west) node[midway,right,font=\scriptsize]{$g(y)$ で貼る};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{5.2cm}
+$g$ を連続に動かしても、$E_g$ の同型類は変わらない。\\[4pt] $[Y,\GL_N(\C)]\ \cong\ \{SY$ の上の階数 $N$ の束$\}$\\[4pt]（指数定理2~命題~3.11 の前の段落）\end{yoko}
+\end{zus}
+$Y=S^{k-1}$ なら、$SY=S^k$ である。$k=1,2$ を見ておく。
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$S^1$}$Y$ は 2~点である。$\GL_N(\C)$ は連結なので、どの束も自明である。
+\item \komidashi{$S^2$}$Y=S^1$ である。$g:S^1\to\GL_N(\C)$ は、$\det g$ の回転数だけで決まる（指数定理2~命題~2.21）。よって、束は階数と回転数で決まる。
+\end{itemize}
+$S^2=\C\cup\{\infty\}=\CP^1$ とみて、$|z|\le1$ の側を $C_-$ とする。貼り合わせの関数が $z$ の直線束を $\ell$ と書く。これは、$\CP^1$ の点である直線を、そのままファイバーとする束 $\mathcal O(-1)$ である（同~補題~4.6）。$z^k$ の直線束は $\ell^{\,k}=\ell^{\ot k}$ である。
+
+\begin{prop}\label{B:prop:rot}
+\tP\ $g,h:Y\to\GL_N(\C)$ とすると、$g\oplus h$ と $gh\oplus1$ はホモトピックで、$E_g\oplus E_h\cong E_{gh}\oplus\C^N$ である。
+\end{prop}
+\begin{proof}
+2~つの成分の入れ替えは、回転 $R_t$（$0\le t\le1$、$90^\circ$ まで回す）で恒等写像とつながる。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+\begin{pmatrix}g&0\\0&h\end{pmatrix}\arrow[r,equal,"\why{$t=0$}"] & \begin{pmatrix}g&0\\0&1\end{pmatrix}R_t^{-1}\begin{pmatrix}1&0\\0&h\end{pmatrix}R_t\arrow[r,equal,"\why{$t=1$}"] & \begin{pmatrix}g&0\\0&1\end{pmatrix}\begin{pmatrix}h&0\\0&1\end{pmatrix}=\begin{pmatrix}gh&0\\0&1\end{pmatrix}
+\end{tikzcd}
+\end{zus}
+$R_t=\begin{pmatrix}\cos(\pi t/2)&-\sin(\pi t/2)\\ \sin(\pi t/2)&\cos(\pi t/2)\end{pmatrix}$（各成分は $N$ 次の単位行列の倍）である。どの $t$ でも可逆なので、ホモトピーになる。
+\end{proof}
+「2~つのねじれは、1~つの成分に集められる」という絵である。$g=h=z$ とすると $\ell\oplus\ell\cong\ell^2\oplus\C$ で、$K$ 群では
+\begin{equation}\label{B:eq:ell}
+\ell^2+1=2\ell,\qquad\text{つまり}\qquad(\ell-1)^2=0
+\end{equation}
+となる。
+
+\subsection{足し引きする群}\label{B:ss:K}
+$X$ の上の束の同型類は、直和で足せる。引き算もできるように、差 $[E]-[F]$ を形式的に加えた群が $K(X)$ である。
+\[
+K(X)\text{ の中で }[E]=[F]\iff E\oplus\C^N\cong F\oplus\C^N\ \text{となる }N\text{ がある}
+\]
+である（指数定理2~命題~3.2）。テンソル積で環になり、写像 $f:X\to Y$ は $f^*:K(Y)\to K(X)$ を引き起こし、ホモトピックな写像は同じ $f^*$ を与える。基点 $x_0$ への制限の核を $\Kt(X)$ とし、\emph{被約な} $K$ 群という。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+0\arrow[r] & \Kt(X)\arrow[r] & K(X)\arrow[r,"\text{\scriptsize 基点での階数}"'] &[3em] K(\pt)=\Z\arrow[r]\arrow[l,bend right=30,"\text{\scriptsize 自明な束}"'] & 0
+\end{tikzcd}
+\end{zus}
+だから $K(X)=\Z\oplus\Kt(X)$ である。$X$ が連結なら、$\Kt(X)$ は、束のねじれだけを取り出した群である。
+\begin{exbox}{小さい例：$S^1$ と $S^2$}
+$\Kt(S^1)=0$ である。$S^2$ では、階数と回転数が束を決めるので、
+\[
+K(S^2)=\Z\cdot1\oplus\Z\cdot(\ell-1),\qquad(\ell-1)^2=0
+\]
+である（指数定理2~系~4.33）。$x=\ell-1$ とおくと、$\ell^{\,k}=(1+x)^k=1+kx$ で、回転数 $k$ がそのまま $x$ の係数になる。
+\end{exbox}
+
+\subsection{つぶす、ずらす}\label{B:ss:rel}
+閉集合 $A\subset X$ について、$A$ を 1~点につぶした空間 $X/A$ を使い、
+\[
+K(X,A):=\Kt(X/A)
+\]
+とおく。$A=\emptyset$ のときは、$X/\emptyset$ を、$X$ に離れた基点を付けた $X_+$ とするので、$K(X,\emptyset)=K(X)$ である。$X/A$ の上の束は、「$X$ の上の束 $E$ と、$A$ の上での自明化 $E|_A\cong A\times\C^N$」の組と同じである。
+\begin{zus}
+\begin{zu}{$A$ の上では自明化が選んである}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!6] (0,0) .. controls (0.2,0.9) and (1.7,1.1) .. (2.6,0.6) .. controls (3.1,0.2) and (2.7,-0.7) .. (1.7,-0.6) .. controls (0.8,-0.5) and (0,-0.7) .. (0,0);
+\draw[fill=gray!35] (2.05,0.12) ellipse (0.42 and 0.3);\node at (2.05,0.12){$A$};\node at (0.9,0.2){$X$};
+\end{tikzpicture}
+\end{zu}\quad\zuto{A\text{ をつぶす}}\quad
+\begin{zu}{$X/A$ の上の束}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!6] (0,0) .. controls (0.2,0.9) and (1.4,0.9) .. (2.1,0.1) .. controls (1.5,-0.6) and (0,-0.7) .. (0,0);\node[bul] at (2.1,0.1){};\node at (0.9,0.15){$X/A$};\node[font=\scriptsize] at (2.5,0.1){基点};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+
+基点つきの懸垂を $\Sus X=S^1\wedge X$ と書き、$n\ge0$ について
+\[
+\Kt^{-n}(X):=\Kt(\Sus^nX),\qquad K^{-n}(X,A):=\Kt(\Sus^n(X/A)),\qquad K^{-n}(X):=K^{-n}(X,\emptyset)
+\]
+とおく。上つきの数字が 1~つ減るごとに、懸垂を 1~回とる。$n=1$ は、貼り合わせの絵から
+\begin{equation}\label{B:eq:K1}
+K^{-1}(X)=\Colim_N\,[X,\GL_N(\C)]
+\end{equation}
+となる（指数定理2~命題~3.11）。\emph{$K^0$ の元は束、$K^{-1}$ の元は行列に値をとる関数}と覚えておくとよい。和は、直和でも、行列の積でも同じである（命題~\ref{B:prop:rot}）。たとえば $K^{-1}(S^1)=\Z$ で、$\det$ の回転数を数える。
+
+\subsection{同型でなくなる所を見る}\label{B:ss:supp}
+局所コンパクト Hausdorff 空間 $Y$ では、1~点コンパクト化 $Y^+$ を使って、\emph{コンパクト台の $K$ 群}を $\Kc(Y):=\Kt(Y^+)$、$\Kc^{-n}(Y):=\Kc(Y\times\R^n)$ とする。$(Y\times\R)^+=\Sus(Y^+)$ なので、「$\R$ を掛ける」ことと「懸垂をとる」ことは同じである。$U=X\setminus A$ が開集合なら $\Kc(U)=K(X,A)$ である。開集合の包含 $U\subset Y$ は、外側をつぶす写像 $Y^+\to U^+$ により、$\Kc(U)\to\Kc(Y)$ を引き起こす。これを\emph{零延長}という。
+
+$\Kc(Y)$ の元は、$Y$ の上の束の準同型 $\sigma:E_0\to E_1$ で、あるコンパクト集合の外で同型になるものから作れる。これを\emph{三つ組}と呼び、類を $[E_0,E_1,\sigma]$ と書く（指数定理2~§3.7）。「$E_0$ と $E_1$ の差で、$\sigma$ が同型の所では打ち消し合っているもの」である。$\sigma$ が同型でない点の集合を、三つ組の\emph{台}という。
+\begin{zus}
+\begin{zu}{$\beta=[\C,\C,z]\in\Kc(\C)$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!6] (-1.5,-1) rectangle (1.5,1);\draw[gray!60] (-1.5,0)--(1.5,0) (0,-1)--(0,1);\node[bul,khred] at (0,0){};\node[khred,font=\scriptsize] at (0.38,-0.22){台};\foreach \a in {0,45,...,315}{\draw[->,uqc] (\a:0.62)--+(\a:0.26);}
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{8.6cm}
+点 $z$ の上で、「$z$ を掛ける」という準同型 $\C\to\C$ を考える。原点でだけ同型でない。原点のまわりを 1~周すると、$z$ も 1~回転する。\\[5pt] $\C^+=S^2$ とみると $\beta=\ell-1$ で、$\Kc(\C)=\Z\beta$ である（指数定理2~命題~3.28）。\end{yoko}
+\end{zus}
+三つ組について、次のことを使う（同~系~3.27）。動かす間じゅう、決まった 1~つのコンパクト集合の外で同型であるように $\sigma$ を連続に動かしても、類は変わらない（台が無限遠に逃げる動かし方は許さない）。$\sigma$ がいたる所で同型なら、類は $0$ である。
+
+\begin{lem}\label{B:lem:split}
+\tP\ 三つ組 $(E_0,E_1,\sigma)$ の台が、交わらない開集合 $U_1$、$U_2$ の中のコンパクト集合 $T_1$、$T_2$ に分かれているとする。このとき、$[E_0,E_1,\sigma]$ は、$U_i$ への制限 $[E_0|_{U_i},E_1|_{U_i},\sigma|_{U_i}]\in\Kc(U_i)$ を零延長したものの和である。
+\end{lem}
+\begin{proof}
+$U=U_1\sqcup U_2$ とし、$T_1\sqcup T_2$ を含む開集合 $V$ を、閉包 $\overline V$ が $U$ の中のコンパクト集合になるようにとる。三つ組の類は、$\overline V$ に制限して $K(\overline V,\partial V)$ の元を作り、外側をつぶす写像 $Y^+\to\overline V/\partial V$ で引き戻したものである（指数定理2~§3.7）。この写像は $Y^+\to U^+\to\overline V/\partial V$ と分かれるので、類は、$U$ に制限した三つ組の類の零延長に等しい。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+\Kc(U_1)\oplus\Kc(U_2)\arrow[r,"\cong"] & \Kc(U_1\sqcup U_2)\arrow[r,"\text{\scriptsize 零延長}"] & \Kc(Y)
+\end{tikzcd}\qquad
+\begin{tikzpicture}[gph]
+\draw[gray!70] (-0.2,-0.75) rectangle (3.4,0.75);\draw[fill=blue!9] (0.7,0) circle (0.5);\draw[fill=orange!15] (2.4,0) circle (0.5);\fill[khred] (0.7,0) circle (2.4pt);\fill[khred] (2.4,0) circle (2.4pt);\node[font=\scriptsize] at (0.7,-0.28){$T_1$};\node[font=\scriptsize] at (2.4,-0.28){$T_2$};\node[font=\scriptsize] at (0.05,0.45){$U_1$};\node[font=\scriptsize] at (3.1,0.45){$U_2$};
+\end{tikzpicture}
+\end{zus}
+$U^+=U_1^+\vee U_2^+$ なので、$\Kc(U)=\Kc(U_1)\oplus\Kc(U_2)$ で、成分は $U_1^+$、$U_2^+$ への制限である（指数定理2~命題~3.14）。$U$ の上の三つ組の類の成分は、三つ組を $U_i$ に制限したものの類である。逆に、2~つの成分から元を作るには、それぞれを $U$ に零延長して足せばよい。
+\end{proof}
+\begin{exbox}{小さい例：$[\C,\C,z^2]=2\beta$}
+$z^2$ の台は原点である。$z^2$ を $z^2-t$（$0\le t\le1$）と動かすと、台は $\pm\sqrt t$ の 2~点に分かれる。$t=1$ で補題~\ref{B:lem:split} を使う。
+\begin{zus}
+\begin{zu}{$z^2$}
+\begin{tikzpicture}[gph]
+\draw[gray!60] (-1.1,0)--(1.1,0) (0,-0.6)--(0,0.6);\node[bul,khred] at (0,0){};\node[font=\scriptsize] at (0.3,-0.25){$2$~重};
+\end{tikzpicture}
+\end{zu}\quad\zuto{t}\quad
+\begin{zu}{$z^2-1$}
+\begin{tikzpicture}[gph]
+\draw[gray!60] (-1.1,0)--(1.1,0) (0,-0.6)--(0,0.6);\node[bul,khred] at (0.65,0){};\node[bul,khred] at (-0.65,0){};\node[font=\scriptsize] at (0.65,-0.25){$1$};\node[font=\scriptsize] at (-0.65,-0.25){$-1$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{6.3cm}
+$1$ の近くでは $z^2-1=(z-1)(z+1)$ で、$z+1$ は $0$ にならず、定数 $2$ まで動かせる。だから $z-1$ と同じ類で、零点を原点へずらすと $\beta$ になる。$-1$ の近くも同じで、和は $2\beta$ である。\end{yoko}
+\end{zus}
+貼り合わせの関数 $z^2$ の束 $\ell^2$ について、$\ell^2-1=2(\ell-1)$ であることを、別の絵で見たことになる。
+\end{exbox}
+重なった台を、$t$ を動かしてばらす。この見方は、§\ref{F:sec6} で、$\delta$ という射の正体を知るために使う。
+
+\subsection*{§\ref*{B:sec2} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$[E]=[F]$ は同型ではない}自明な束を足したあとで同型になる、という意味である。
+\item \komidashi{$K(X,A)$ は $K(X)$ の部分群ではない}$X/A$ の束の群で、$A$ の上の自明化の選び方も見ている。$K(X,A)\to K(X)$ は単射とは限らない。
+\item \komidashi{三つ組の $\sigma$ は、束の間の写像の代表}類が見ているのは、台のまわりでの $\sigma$ のねじれである。
+\end{itemize}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $SY$ の上の束は、$Y\to\GL_N(\C)$ のホモトピー類で決まる。$K^{-1}(Y)$ は、そのような関数の群である。
+\item $K(S^2)=\Z\oplus\Z(\ell-1)$、$(\ell-1)^2=0$。$\ell$ は貼り合わせの関数が $z$ の束。
+\item $\beta=[\C,\C,z]=\ell-1$ は、原点でだけ同型でない三つ組。台は、連続に動かして、ばらしてよい。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_ring}
+$x=\ell-1\in K(S^2)$ とする。(a) $(2\ell-1)^3$、$\ell^{-1}$、$\ell^{\,5}-\ell^{\,2}$ を $1$ と $x$ で表せ。(b) $\ell\oplus\ell^{\,-1}$ が自明な束であることを、命題~\ref{B:prop:rot} の行列で示せ。(c) $S^2$ の上の階数 $2$ の束で、$[E]=2+3x$ となるものを 2~通り書き、それらが同型であることを確かめよ。
+\end{probl}
+\begin{probl}{標準}{B_trip}
+$\Kc(\C)=\Z\beta$ の中で、次の三つ組の類を求めよ。(a) $[\C,\C,z(z-1)(z+2)]$。(b) $[\C,\C,\bar z]$。(c) $[\C,\C,|z|^2-1]$。(d) $\Bigl[\C^2,\C^2,\begin{pmatrix}z&1\\0&z\end{pmatrix}\Bigr]$。\hint{(b) は $z\bar z=|z|^2$ と、命題~\ref{B:prop:rot} の回転を使う。}
+\end{probl}
+\begin{probl}{標準}{B_k1}
+(a) $K^{-1}(S^1)=\Z$ の生成元を、関数として書け。(b) $z\mapsto z^d$ が $K^{-1}(S^1)$ に引き起こす写像を求めよ。(c) 2~点からなる空間 $Y$ について、$\Kt(SY)$ と $K^{-1}(Y)$ を求め、\eqref{B:eq:K1} と合うことを確かめよ。
+\end{probl}

@@ -1,0 +1,138 @@
+%==================================================
+% 図式で計算する K 理論　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{26mm}
+{\large\sffamily 教材}\\[10mm]
+{\Huge\sffamily\bfseries 図式で計算する $K$ 理論}\\[16mm]
+{\large 全 7~節　／　図式で説明する版　／　全問に途中式つきの解答}\\[22mm]
+{\large 執筆：Claude\ ／\ 企画：森}\\[4mm]
+{\large 2027~年 1~月 1~日（v1）}\\[18mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+\begin{minipage}{\linewidth}\small ベクトル束の $K$ 群を、自分の手で計算できるようになるための巻である。完全列の図をたどって候補を絞り、最後に束の掛け算で決める。前半では、貼り合わせ、完全列、Bott 周期性を絵で復習し、球面、射影空間、Grassmann 多様体、閉曲面、トーラス、レンズ空間を計算する。後半では、同じ絵に「裏返し」を付けて実 $K$ 理論 $\KO$ に進み、$\KO$ と $K$ を結ぶ $\eta$ の完全列から、係数の表と周期 $8$ を導く。最後に $\KO(\RP^n)$ を計算し、接束が自明な実射影空間と、球面の上の線形なベクトル場の本数を決める。Bott 周期性などの基本定理は、指数定理2 から引用する。\end{minipage}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{束と $K$ 群（§\ref{B:sec2}）}$K$ 群の元を、貼り合わせの関数や、同型でなくなる所の絵として見られる。
+\item \komidashi{完全列（§\ref{C:sec3}・§\ref{D:sec4}）}空間の部品から 6~項の輪を書き、群が決まる形と決まらない形を見分けられる。
+\item \komidashi{計算（§\ref{E:sec5}）}空間を見て道具を選び、$\RP^n$、レンズ空間、閉曲面、Grassmann 多様体などの $K$ 群を計算できる。
+\item \komidashi{$\KO$（§\ref{F:sec6}）}$\KO$ と $K$ を結ぶ完全列を使って、$\KO$ の係数を求め、周期 $8$ を図式追跡で証明できる。
+\item \komidashi{使い方（§\ref{G:sec7}）}$\KO(\RP^n)$ を計算し、束が自明かどうかの問題に使える。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}ベクトル束と、指数定理2~§2〜§6 の主張（Bott 周期性、6~項完全列、Thom 同型、射影束の定理）を使う。証明まで読んでいなくてよい。CW 複体と写像度の初歩、群・環・加群の完全列も使う。スペクトル系列の知識は要らない。図式追跡に慣れていなければ、圏論2~§3 か、スペクトル系列1~§2 が参考になる。
+
+\komidashi{図式で読む}空間の絵と完全列を先に見せてから、式と証明に進む。描き方の約束は、§\ref{A:sec1} の前の「図式の読み方」にある。はじめは、緑の枠の例と、2~色の枠だけを追ってもよい。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{すぐに計算したいとき}§\ref{A:ss:two}、§\ref{C:ss:shape}、§\ref{D:ss:hex}・§\ref{D:ss:read}、§\ref{E:sec5}。
+\item \komidashi{図式追跡を楽しみたいとき}§\ref{F:ss:eta}〜§\ref{F:ss:eight}。$\KO^{-n}$ の表と周期 $8$ が、1~本の完全列から出る。
+\item \komidashi{初読で飛ばしてよい}命題~\ref{E:prop:gr} の証明、補題~\ref{F:lem:real} と定理~\ref{F:thm:oneone} の証明。
+\end{itemize}
+★の付いた問題（必須問題）は解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_ring}（§\ref{B:sec2}）、問~\ref{pr:C_pts}（§\ref{C:sec3}）、問~\ref{pr:D_lin}（§\ref{D:sec4}）、問~\ref{pr:E_moore}・\ref{pr:E_lens}（§\ref{E:sec5}）、問~\ref{pr:F_ladder}（§\ref{F:sec6}）、問~\ref{pr:G_ko}・\ref{pr:G_vf}（§\ref{G:sec7}）である。
+
+\komidashi{3~つのタグ}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は標準的な結果や、ほかの文献・ほかの巻の結果で、本文では証明しない。
+\item \tP は本文中に証明がある。
+\item \tQ は出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で §\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+長完全列、6~項完全列、Bott 周期性（複素） & 引用（指数定理2）。流れは絵で説明 & §\ref{C:sec3}・§\ref{D:sec4} \\
+$\delta$ が貼り合わせであること & 証明 & 命題~\ref{C:prop:delta} \\
+$\rk K^0-\rk K^1=\chi$ & 証明 & 命題~\ref{D:prop:euler} \\
+Thom 同型、射影束の定理、Mayer--Vietoris & 引用（指数定理2） & §\ref{E:sec5} \\
+§\ref{E:sec5} の空間の $K$ 群 & 上の事実を認めて証明 & §\ref{E:sec5} \\
+$K^0(\Gra_2(\C^4))$ の環 & 証明（Schubert 胞体は引用） & 命題~\ref{E:prop:gr} \\
+$\KR$ の $(1,1)$ 周期性 & 指数定理2~§4 の証明が、裏返しと両立することを、段ごとに確かめる & 定理~\ref{F:thm:oneone} \\
+$\eta$ の完全列、$\delta(\beta x)=r(x)$ & 証明 & 定理~\ref{F:thm:eta} \\
+$\KO^{-n}(\pt)$ & 証明（$\pi_1(\SOr(N))=\Z/2$ は引用） & 定理~\ref{F:thm:coef} \\
+$\KO$ の周期 $8$ & 証明 & 定理~\ref{F:thm:eight} \\
+$\KO(\CP^2)$、閉曲面の $\KO$ & 証明（閉曲面のカップ積、Stiefel--Whitney 類の性質は引用） & §\ref{F:ss:ex} \\
+$\KOt(\RP^n)=\Z/2^{f(n)}$ & 証明 & 定理~\ref{G:thm:korp} \\
+接束が自明な $\RP^n$、線形なベクトル場の本数 & 証明（八元数の性質は引用） & 定理~\ref{G:thm:par}・\ref{G:thm:vf} \\
+連続なベクトル場の本数 & 引用（Adams） & §\ref{G:ss:vf} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\hyoumidashi{この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7~節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：束の足し引き、図で絞って束で決める \\
+§\ref{B:sec2} & 束を貼って $K$ 群へ：貼り合わせの関数、つぶす、台をばらす \\
+§\ref{C:sec3} & 完全列を作る：錐を立ててつぶす、$\delta$ の意味、決まる形と決まらない形 \\
+§\ref{D:sec4} & Bott 周期性と 6~項の輪：流れ図、輪の読み方、Euler 標数の検算 \\
+§\ref{E:sec5} & 計算：道具の選び方、$\CP^n$、Grassmann 多様体、閉曲面、レンズ空間、$\RP^n$ \\
+§\ref{F:sec6} & 実 $K$ 理論：裏返し、$\eta$ の完全列、係数のはしご、周期 $8$ \\
+§\ref{G:sec7} & $\KO(\RP^n)$ と使い方：階段、接束、線形なベクトル場 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\linespread{0.96}\selectfont\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+記号と符号の約束を表~\ref{A:tab:conv} にまとめる。いまは読まずに、必要になったら戻ればよい。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{5.0cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意\\
+\midrule
+空間 & コンパクト Hausdorff 空間。$\Kc$、$\KRc$ では局所コンパクト & 胞体を貼る計算では有限 CW 複体 \\
+束 & とくに断らなければ、複素ベクトル束 & 実のものは「実ベクトル束」 \\
+$\ell$ & $\CP^n$ の点である直線を、そのままファイバーとする束 $\mathcal O(-1)$ & 超平面束は $\ell^{-1}$ \\
+$x$、$\beta$ & $x=\ell-1$、$S^2$ では $\beta=x=[\C,\C,z]$ & 指数定理2 と同じ \\
+貼り合わせ & $|z|\le1$ の側の $v$ を、$|z|\ge1$ の側の $f(z)v$ と同一視 & $\ell$ の関数は $z$ \\
+次数 & $K^{-n}(X)=\Kt(\Sus^n(X_+))$、$\KO$ も同じ & $\delta$ は次数を $1$ 上げる \\
+$K^1$ & $K^1:=K^{-1}$、添字は $2$ で割った余り & $\Kt^1(X)=K^1(X)$ \\
+$\delta$ の符号 & 完全性だけを使うときは、気にしない & 定理~\ref{F:thm:eta} では $\delta(\beta x)=r(x)$ \\
+$\Rr pq$ & はじめの $p$ 個の座標を $-1$ 倍する裏返し & $\Rr11=\C$（複素共役） \\
+$f(n)$ & $1\le i\le n$、$i\equiv0,1,2,4\pmod8$ となる $i$ の個数 & §\ref{G:sec7} だけで使う \\
+$\Z/k$ & $\Z/k\Z$。$\Ft=\Z/2$ は係数の体として書くとき & $\Z^n$ は直和 \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+\clearpage
+\input{yomikata.tex}
+\clearpage

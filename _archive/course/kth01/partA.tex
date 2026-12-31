@@ -1,0 +1,122 @@
+%==================================================
+% 図式で計算する K 理論　§1
+%==================================================
+\section{主題と地図}\label{A:sec1}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $K$ 群は、ベクトル束を足したり引いたりした群である。何が見えて、何が見えないかを、小さい例で眺める。
+\item 計算は 2~段で進む。完全列の図で候補を絞り、最後に束の掛け算で決める。
+\item 7~節のつながりと、この巻で計算する空間を一覧にする。
+\end{enumerate}
+\end{goalbox}
+この節は見取り図である。定義は §\ref{B:sec2} から始めるので、いまは絵の形だけを追えばよい。
+
+\subsection{束を足し引きする}\label{A:ss:add}
+円周の上の実直線束には、ねじれのないものと、Möbius の帯 $\mu$ がある。$\mu$ は自明でない。ところが、$\mu$ を 2~枚重ねた $\mu\oplus\mu$ は自明になる。
+\begin{zus}
+\begin{zu}{$\mu$：$1$~周すると裏返る}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!7] (0,0) rectangle (3,0.9);\draw (0,0)--(3,0) (0,0.9)--(3,0.9);\draw[->,khred] (0,0.1)--(0,0.8);\draw[->,khred] (3,0.8)--(3,0.1);\draw[densely dashed,gray] (0,0.45)--(3,0.45);
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$\mu\oplus\mu$：$180^\circ$ の回転は、$0^\circ$ へ連続に戻せる}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\foreach \x/\a in {0/0,1.5/45,3/90,4.5/135,6/180}{\draw[gray!60] (\x,0) circle (0.5);\draw[->,khred] (\x,0)--+(\a:0.5);\draw[->,uqc] (\x,0)--+({\a+90}:0.5);}
+\foreach \x in {0.75,2.25,3.75,5.25}{\node at (\x,0){$\cdot$};}
+\node[font=\scriptsize] at (0,-0.75){始まり};\node[font=\scriptsize] at (6,-0.75){終わり};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$\mu\oplus\mu$ の貼り合わせは、平面の $180^\circ$ の回転である。平面の回転は、角度を少しずつ減らして恒等写像に戻せる。直線の裏返しは、直線の中では戻せない。
+
+束どうしの差まで考えて、和と差のできる群にしたものが $K$ 群である。実ベクトル束からは $\KO(X)$、複素ベクトル束からは $K(X)$ ができる。いまの例は、$\KO(S^1)$ の中で
+\[
+\mu-1\ne0,\qquad 2(\mu-1)=0
+\]
+ということである。複素ベクトル束では、$\mu$ を複素化したものも、直線の中の回転 $e^{i\theta}$ で戻せるので、自明になる。$K$ 群と $\KO$ 群では、見えるものが違う。
+
+\subsection{図で絞り、束で決める}\label{A:ss:two}
+空間 $X$ の $K$ 群は、$X$ を小さい部品に分け、部品の $K$ 群を完全列でつないで計算する。部品の間の射が分かれば、図をたどるだけで答えが出ることが多い。
+
+\begin{exbox}{小さい例：$\RP^2$ と $\RP^4$}
+$\RP^2$ は、円周 $S^1$ に、円板 $D^2$ の縁を 2~重に巻きつけて貼った空間である。$S^1$、$S^2$ の $K$ 群は、階数の分を除くと、どれも $\Z$ か $0$ で、2~重に巻くことが「$2$ 倍」として列に現れる。
+\begin{zus}
+\begin{zu}{空間}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!9] (0,0) circle (0.85);\draw[->,khred] (0.85,0) arc (0:176:0.85);\draw[->,khred] (-0.85,0) arc (180:356:0.85);
+\node at (0,0){$D^2$};\draw[->] (1.15,0)--(1.95,0) node[midway,above,font=\scriptsize]{$2$~重};\draw[->,khred] (3.35,0) arc (0:354:0.6);\node at (2.75,0){$S^1$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{完全列}
+\begin{tikzcd}[column sep=1.7em]
+K^1(S^1)=\Z\arrow[r,"2",zua] & \Kt(S^2)=\Z\arrow[r] & \ask{\Kt(\RP^2)}\arrow[r] & \Kt(S^1)=0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\Kt(X)$ は、$K(X)$ から階数の分の $\Z$ を除いた群である。上の列から $\Kt(\RP^2)=\Z/2$ と決まる。図だけで済む例である。
+
+$\RP^4$ では、同じやり方で、位数が $4$ であることまで分かる。しかし、$\Z/4$ なのか $\Z/2\oplus\Z/2$ なのかは、列からは決まらない。ここで束を使う。$\RP^4$ の自明でない実直線束の複素化を $L$、$x:=L-1$ とすると、
+\[
+L^2=1\quad\Longrightarrow\quad(1+x)^2=1\quad\Longrightarrow\quad x^2=-2x
+\]
+である。$x^2\ne0$ であることが分かれば、$2x\ne0$ で、群は $\Z/4$ に決まる。
+\futari{$\Kt(\RP^4)$ の位数は $4$ である。}{$x^2=-2x\ne0$ なので、$x$ の位数は $4$。よって $\Z/4$ である。}
+\end{exbox}
+この巻では、計算のたびに、上のような 2~色の枠で、\zz{図で決まった所}と\bb{束で決めた所}を分けて書く。図の中でも、図の側から決まる射を\zz{青緑}で、これから求める群を\ask{\text{橙の背景}}で示す。
+
+\subsection{この巻の道筋}\label{A:ss:map}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=tikzcd to,every node/.style={font=\small},bx/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=3.55cm,minimum height=1.15cm}]
+\node[bx] (b) at (0,0){§\ref{B:sec2}\\ 貼り合わせと $K$ 群};
+\node[bx] (c) at (4.9,0){§\ref{C:sec3}\\ 完全列を作る};
+\node[bx] (d) at (9.8,0){§\ref{D:sec4}\\ Bott 周期性と 6~項の輪};
+\node[bx,fill=zuc!7] (e) at (9.8,-2.2){§\ref{E:sec5}\\ 計算};
+\node[bx,fill=bac!7] (f) at (4.9,-2.2){§\ref{F:sec6}\\ 実 $K$ 理論と周期 $8$};
+\node[bx,fill=bac!7] (g) at (0,-2.2){§\ref{G:sec7}\\ $\KO(\RP^n)$ と使い方};
+\draw[->] (b)--(c);\draw[->] (c)--(d);\draw[->] (d)--(e);\draw[->] (d) to[bend left=0] node[pos=.45,above left=-2pt,font=\scriptsize]{裏返しをつける} (f);\draw[->] (f)--(g);\draw[->] (e) to[bend left=24] node[below,font=\scriptsize]{$K(\RP^n)$ と比べる} (g);
+\end{tikzpicture}
+\caption{7~節のつながり。}\label{A:fig:map}
+\end{figure}
+§\ref{B:sec2}〜§\ref{D:sec4} の理論は、指数定理2 で証明してある。この巻では、絵で復習し、計算に使う形にまとめる。§\ref{E:sec5} が前半の山で、道具の選び方から始めて、9~種類の空間を計算する。§\ref{F:sec6} では、同じ絵に「裏返し」を付けて、実ベクトル束の $\KO$ 群を調べる。周期 $8$ は、
+\[
+\begin{tikzcd}[column sep=2.6em]
+\cdots\arrow[r] & \KO^{n+1}(X)\arrow[r,"\eta"] & \KO^n(X)\arrow[r,"c"] & K^n(X)\arrow[r,"\delta"] & \KO^{n+2}(X)\arrow[r,"\eta"] & \cdots
+\end{tikzcd}
+\]
+という 1~本の完全列を、3~回たどることで証明する。§\ref{G:sec7} では、$\KO(\RP^n)$ を求めて、球面の上に、1~次独立で線形な接ベクトル場が何本作れるかを決める。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+空間 & $K^0$ & $K^1$ & 場所\\
+\midrule
+球面 $S^{2m}$、$S^{2m-1}$ & $\Z^2$、$\Z$ & $0$、$\Z$ & §\ref{D:ss:hex}\\
+Moore 空間 $S^{2m-1}\cup_kD^{2m}$ & $\Z\oplus\Z/k$ & $0$ & §\ref{E:ss:cell}\\
+$\CP^n$、$\Gra_2(\C^4)$ & $\Z^{n+1}$、$\Z^6$ & $0$、$0$ & §\ref{E:ss:even}\\
+種数 $g$ の閉曲面 & $\Z^2$ & $\Z^{2g}$ & §\ref{E:ss:surf}\\
+Möbius の帯を $h$ 枚もつ閉曲面 & $\Z\oplus\Z/2$ & $\Z^{h-1}$ & §\ref{E:ss:surf}\\
+トーラス $T^n$ & $\Z^{2^{n-1}}$ & $\Z^{2^{n-1}}$ & §\ref{E:ss:torus}\\
+$3$ 次元のレンズ空間 $L(p,q)$（$p\ge1$） & $\Z\oplus\Z/p$ & $\Z$ & §\ref{E:ss:mv}\\
+レンズ空間 $L^{2m-1}(k)$ & $\Z\oplus(\text{位数 }k^{m-1})$ & $\Z$ & §\ref{E:ss:lens}\\
+$\RP^{2m}$、$\RP^{2m+1}$ & $\Z\oplus\Z/2^m$ & $0$、$\Z$ & §\ref{E:ss:rpn}\\
+\midrule
+空間 & \multicolumn{2}{l}{$\KO^0$} & 場所\\
+\midrule
+球面 $S^n$（$n\ge1$） & \multicolumn{2}{>{\raggedright\arraybackslash}p{7.3cm}}{$\Z\oplus A_n$、$A_n=\Z/2,\Z/2,0,\Z,0,0,0,\Z$（周期 $8$）} & §\ref{F:ss:coef}・§\ref{F:ss:eight}\\
+$\CP^2$、閉曲面 & \multicolumn{2}{l}{$\Z^2$、本文} & §\ref{F:ss:ex}\\
+$\RP^n$ & \multicolumn{2}{>{\raggedright\arraybackslash}p{7.3cm}}{$\Z\oplus\Z/2^{f(n)}$、$f(n)$ は $1\le i\le n$、$i\equiv0,1,2,4\pmod 8$ の個数} & §\ref{G:ss:korp}\\
+\bottomrule
+\end{tabular}
+\caption{この巻で計算する空間}\label{A:tab:spaces}
+\end{table}
+
+\begin{keybox}{§1 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $K$ 群は、束の和と差の群である。$\KO$ は実ベクトル束、$K$ は複素ベクトル束を使う。
+\item 空間を部品に分け、完全列で候補を絞る。群の形が決まらないときは、束の掛け算を使う。
+\item 山場は、§\ref{E:sec5} の計算と、§\ref{F:sec6} の周期 $8$、§\ref{G:sec7} の $\KO(\RP^n)$ である。
+\end{itemize}
+\end{keybox}

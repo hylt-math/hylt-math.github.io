@@ -1,0 +1,388 @@
+%==================================================
+% 図式で計算する K 理論　§5
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{計算}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 空間を見て、どの道具から試すかを決められる。
+\item 胞体を貼る、2~つに切る、ベクトル束の球面束とみる、という 3~つの切り口で、$K$ 群を計算する。
+\item 図で決まった所と、束で決めた所を、毎回分けて書く。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{どの道具から試すか}\label{E:ss:tools}
+計算は、道具を 1~つ選んで、次の 4~段で進める。道具の選び方は、図~\ref{E:fig:tools} にまとめた。
+\begin{enumerate}[leftmargin=2.2em,before=\raggedright]
+\item 分かっている群を、輪に書き込む。
+\item 残った射を、写像度か、束の階数か、束の式で決める。
+\item $\Coker$ と $\Ker$ をとり、短完全列 \eqref{C:eq:short} を書く。拡大が決まらなければ（表~\ref{C:tab:shape}）、束の掛け算で決める。
+\item $\rk K^0-\rk K^1=\chi$ で検算する（命題~\ref{D:prop:euler}）。
+\end{enumerate}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=tikzcd to,every node/.style={font=\footnotesize},q/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=5.0cm,fill=gray!5},a/.style={draw,align=left,inner sep=4pt,text width=6.4cm,fill=zuc!7}]
+\node[q] (q1) at (0,0){胞体は、偶数次元だけか};
+\node[q] (q2) at (0,-1.75){$S^1$ との積か、1~点でない部分空間へのレトラクトがあるか};
+\node[q] (q3) at (0,-3.6){複素ベクトル束の球面束か};
+\node[q] (q4) at (0,-5.35){$K$ 群の分かる 2~つの部分に切れるか};
+\node[q] (q5) at (0,-7.1){どれでもない};
+\node[a] (a1) at (8,0){矢印は全部 $0$。胞体の個数だけの $\Z$（§\ref{E:ss:even}）};
+\node[a] (a2) at (8,-1.75){列が分裂する（§\ref{E:ss:torus}）};
+\node[a] (a3) at (8,-3.6){Thom 同型の輪。$1-[E]$ 倍などの核と余核（§\ref{E:ss:lens}）};
+\node[a] (a4) at (8,-5.35){Mayer--Vietoris の輪。制限の行列の核と余核（§\ref{E:ss:mv}）};
+\node[a] (a5) at (8,-7.1){胞体を 1~つずつ貼る。貼る写像の写像度を読む（§\ref{E:ss:cell}・§\ref{E:ss:surf}・§\ref{E:ss:rpn}）};
+\foreach \i in {1,...,4}{\draw[->] (q\i)--(a\i) node[midway,above,font=\scriptsize]{はい};}\draw[->] (q5)--(a5);
+\foreach \i/\j in {1/2,2/3,3/4,4/5}{\draw[->] (q\i)--(q\j) node[midway,right,font=\scriptsize]{いいえ};}
+\end{tikzpicture}
+\caption{道具の選び方。上から順に試す。}\label{E:fig:tools}
+\end{figure}
+
+\subsection{胞体を 1 つ貼る}\label{E:ss:cell}
+$\varphi:S^{n-1}\to A$（$n\ge1$）で $n$ 次元の胞体を貼った空間を $X=A\cup_\varphi D^n$ とする。$X/A=S^n$ である。
+\begin{prop}\label{E:prop:cell}
+\tP\ $\varphi$ が基点を保つとき、次の輪は完全である。$\delta$ は、懸垂の同一視 $\Kt^{j}(S^{n-1})=\Kt^{j+1}(S^n)$ のもとで、$\pm\varphi^*$ に等しい。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=2em]
+\Kt^0(S^n)\arrow[r] & \ask{\Kt^0(X)}\arrow[r] & \Kt^0(A)\arrow[d,"\varphi^*",zua]\\ \Kt^1(A)\arrow[u,"\varphi^*",zua] & \ask{\Kt^1(X)}\arrow[l] & \Kt^1(S^n)\arrow[l]
+\end{tikzcd}
+\end{zus}
+\end{prop}
+\begin{proof}
+対の写像 $(D^n,S^{n-1})\to(X,A)$ で、$\delta$ の自然性を使う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em,row sep=1.8em]
+\Kt^j(A)\arrow[r,"\delta"]\arrow[d,"\varphi^*"'] & K^{j+1}(X,A)\arrow[d,equal]\\ \Kt^j(S^{n-1})\arrow[r,"\delta","\cong"'] & K^{j+1}(D^n,S^{n-1})
+\end{tikzcd}
+\end{zus}
+$D^n$ は可縮なので、下の $\delta$ は同型で、懸垂の同一視と符号を除いて等しい。右の縦が等号なのは、$X/A=D^n/S^{n-1}$ だからである。
+\end{proof}
+\begin{exbox}{小さい例：Moore 空間}
+$S^{2m-1}$ に、写像度 $k\ge1$ の写像で $D^{2m}$ を貼った空間を $M$ とする（$m=1$、$k=2$ なら $\RP^2$）。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=2em]
+\Kt^0(S^{2m})=\Z\arrow[r] & \ask{\Kt^0(M)}\arrow[r] & \Kt^0(S^{2m-1})=0\arrow[d]\\ \Kt^1(S^{2m-1})=\Z\arrow[u,"k",zua] & \ask{\Kt^1(M)}\arrow[l] & \Kt^1(S^{2m})=0\arrow[l]
+\end{tikzcd}
+\end{zus}
+$k$ 倍は単射で、余核は $\Z/k$ である。よって $\Kt^0(M)=\Z/k$、$\Kt^1(M)=0$ となる。
+\futari{$\Kt^0(M)=\Z/k$、$\Kt^1(M)=0$。}{要らない。}
+\end{exbox}
+貼る胞体の次元の偶奇で、輪のどちら側の射が問題になるかが決まる。偶数次元の胞体は左の $\varphi^*:\Kt^1(A)\to\Z$、奇数次元の胞体は右の $\varphi^*:\Kt^0(A)\to\Z$ である。
+
+\subsection{偶数次元の胞体だけの空間}\label{E:ss:even}
+\begin{prop}\label{E:prop:even}
+\tP\ $X$ が、偶数次元の胞体だけをもつ有限 CW 複体なら、$K^1(X)=0$ で、$K^0(X)$ は、胞体の個数を階数とする自由アーベル群である。
+\end{prop}
+\begin{proof}
+胞体を次元の低い順に貼る。$A$ で主張が成り立てば、$K^1(A)=0$ なので、輪の左の射は $0$ である。右では $\Kt^1(S^{2m})=0$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=1.8em]
+\Z\arrow[r,mono] & \ask{K^0(X)}\arrow[r,epi] & K^0(A)=\Z^r\arrow[d]\\ 0\arrow[u] & \ask{K^1(X)}\arrow[l] & 0\arrow[l]
+\end{tikzcd}
+\end{zus}
+右の群は自由なので、$K^0(X)=\Z\oplus\Z^r$ である。
+\end{proof}
+群はすぐに決まる。環の構造は、束で決める。
+
+\begin{exbox}{計算 1：$\CP^n$}
+胞体は、$0,2,\dots,2n$ 次元に 1~つずつなので、$K^0(\CP^n)=\Z^{n+1}$、$K^1(\CP^n)=0$ である。$\ell$ を、直線をそのままファイバーにする束とし、$x=\ell-1$ とおくと、$1,x,\dots,x^n$ が基底になり、$x^{n+1}=0$ である（指数定理2~定理~5.29。そこで使う $\ell^{-1}-1$ とは $x=-\ell(\ell^{-1}-1)$ の関係で、$\ell$ は可逆なので、どちらで書いても同じである）。
+\begin{zus}
+\begin{zu}{$x^k$ は、$2k$ 次元の胞体から始まる}
+\begin{tikzpicture}[gph,x=1.35cm,y=0.5cm]
+\foreach \i/\d in {0/0,1/2,2/4,3/6,4/8}{\draw[fill=blue!7] (\i-0.42,-0.4) rectangle (\i+0.42,0.4);\node[font=\scriptsize] at (\i,0){$e^{\d}$};}
+\foreach \i/\t in {0/1,1/x,2/{x^2},3/{x^3},4/{x^4}}{\draw[uqc] (\i-0.42,1.1+0.62*\i)--(4.42,1.1+0.62*\i);\draw[uqc] (\i-0.42,0.98+0.62*\i)--(\i-0.42,1.22+0.62*\i);\node[uqc,font=\scriptsize,anchor=east] at (\i-0.46,1.1+0.62*\i){$\t$};}
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{6cm}
+$\CP^{k-1}$ では $k$ 乗が $0$ なので、$x^k$ は、$2k-2$ 次元の骨格の上で $0$ になる。$2k$ 次元の胞体の上では、$\beta^k$（生成元）である。\end{yoko}
+\end{zus}
+胞体の上で $\beta^k$ になる理由も、三つ組で見える。$\CP^k$ の点は直線で、直線の上のベクトル $v=(v_0,\dots,v_k)$ の座標を読む射 $v_i:\ell\to\C$ がある。$x=[\ell,\C,v_i]$ を $i=1,\dots,k$ について掛けると、台は $v_1=\dots=v_k=0$ の 1~点になり、そのまわりでは $v_i/v_0$ を座標とする $\C^k$ の $\beta^k$ である。
+\futari{$K^0=\Z^{n+1}$、$K^1=0$。}{$K^0(\CP^n)=\Z[x]/(x^{n+1})$。}
+\end{exbox}
+
+\paragraph{計算 2：Grassmann 多様体 $\Gra_2(\C^4)$}
+$\C^4$ の中の $2$ 次元部分空間の全体を $G=\Gra_2(\C^4)$ とする。$G$ は、部分空間の「傾き方」で、$6$~つの胞体に分かれる（Schubert 胞体\tC）。$2\times4$ 行列の階段の形で、$\ast$ は $\C$ の中を自由に動く。
+\begin{zus}
+{\small$\begin{array}{c@{\quad}c@{\quad}c@{\quad}c@{\quad}c@{\quad}c}
+\begin{pmatrix}1&0&0&0\\0&1&0&0\end{pmatrix} & \begin{pmatrix}1&0&0&0\\0&\ast&1&0\end{pmatrix} & \begin{pmatrix}\ast&1&0&0\\ \ast&0&1&0\end{pmatrix} & \begin{pmatrix}1&0&0&0\\0&\ast&\ast&1\end{pmatrix} & \begin{pmatrix}\ast&1&0&0\\ \ast&0&\ast&1\end{pmatrix} & \begin{pmatrix}\ast&\ast&1&0\\ \ast&\ast&0&1\end{pmatrix}\\[8pt] 0 & 2 & 4 & 4 & 6 & 8\end{array}$}
+\end{zus}
+下の数字は、胞体の実次元である。よって、命題~\ref{E:prop:even} により $K^0(G)=\Z^6$、$K^1(G)=0$ である。
+
+環を調べる。$S$ を、$G$ の各点である部分空間をそのままファイバーにする階数 $2$ の束、$Q=\C^4/S$ とし、$a=[S]$、$b=[\Lambda^2S]$ とおく。
+\begin{prop}\label{E:prop:gr}
+\tP\ $K^0(\Gra_2(\C^4))=\Z[a,b]/(q_3,q_4)$ で、$1,a,a^2,b,ab,a^2b$ が基底である。ここで $q_i$ は、$(1+t)^4/(1+at+bt^2)$ の $t^i$ の係数で、関係式は、次と同値である。
+\begin{equation}\label{E:eq:gr}
+a^3=4a^2+2ab-6a-4b+4,\qquad b^2=a^2b-4ab+6b-1 .
+\end{equation}
+\end{prop}
+\begin{proof}
+\Step{1}{関係式}束 $E$ について $\lambda_t(E)=\sum_i[\Lambda^iE]t^i$ とおくと、$\lambda_t(E\oplus F)=\lambda_t(E)\lambda_t(F)$ である。$S\oplus Q\cong\C^4$ なので $\lambda_t(Q)=(1+t)^4/(1+at+bt^2)$ である。$Q$ は階数 $2$ だから、$t^3$ と $t^4$ の係数は $0$ である。$q_3=0$ を整理すると 1~つ目の式になり、$q_4=0$ に 1~つ目の式を代入すると 2~つ目の式になる。
+
+\Step{2}{$a$、$b$ が生成すること}$S$ の中の直線を選んだ組 $(\text{直線}\subset\text{部分空間})$ の空間を $P$ とする。$P$ は 2~通りに見える。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em,row sep=1.8em]
+ & P=\{l\subset V\subset\C^4\}\arrow[dl,"l"']\arrow[dr,"V"] & \\ \CP^3 & & G
+\end{tikzcd}\qquad
+\begin{yokoc}{7.8cm}
+左は、$\C^4/l$ の直線を選ぶ射影束。右は、$S$ の直線を選ぶ射影束 $P(S)$。\\[4pt] $L$ を直線 $l$ の束、$M=S/L$ とすると、$P$ の上で $a=L+M$、$b=LM$。\end{yokoc}
+\end{zus}
+射影束の定理（指数定理2~定理~5.30）を左に使うと、$K(P)$ は、$L$ と $M$ で環として生成される（$L^{-1}$、$M^{-1}$ も、$L$、$M$ の多項式で書ける）。右に使うと、$K(P)=K(G)\oplus K(G)L$ で、$L^2=aL-b$ である。$R\subset K(G)$ を、$a$ と $b$ が生成する部分環とする。$M=a-L$ なので、$L$ と $M$ の多項式は、すべて $R\oplus RL$ に入る。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.5em]
+R\oplus RL\arrow[r,equal,"\why{$L,M$ が生成}"]\arrow[d,mono] & K(P)\arrow[d,equal]\\ K(G)\oplus K(G)L\arrow[r,equal] & K(P)
+\end{tikzcd}
+\end{zus}
+よって $R=K(G)$ である。
+
+\Step{3}{関係式が足りていること}$\Z[a,b]/(q_3,q_4)$ が、$6$~つの元 $1,a,a^2,b,ab,a^2b$ で張られることを示す。$a$ の重さを $1$、$b$ の重さを $2$ とし、重さの低い項を無視すると、\eqref{E:eq:gr} は $a^3\equiv2ab$、$b^2\equiv a^2b$ である。重さ $3$ は $ab$ で、重さ $4$ は $a^2b$ で張られる（$a^4\equiv2a^2b$）。重さ $5$ では、$a^3b\equiv2ab^2$ と $ab^2\equiv a^3b$ から $a^3b\equiv0$、$ab^2\equiv0$ で、$a^5\equiv2a^3b\equiv0$ である。重さ $6$ 以上の単項式は、重さ $5$ のものか $b^3$ の倍数で、$b^3\equiv a^2b^2=a\cdot ab^2\equiv0$ である。よって、重さ $5$ 以上の単項式は、低い重さのものの和に書き直せて、$6$~つの元が残る。
+
+$\Z[a,b]/(q_3,q_4)\to K^0(G)=\Z^6$ は、第 2~段により全射である。左は $6$~つの元で張られるので、$\Z^6\to\Z[a,b]/(q_3,q_4)\to\Z^6$ は全射、したがって同型で、どちらの射も同型である。
+\end{proof}
+\futari{$K^0(\Gra_2(\C^4))=\Z^6$、$K^1=0$。}{$a=[S]$、$b=[\Lambda^2S]$ が環を生成し、関係式は \eqref{E:eq:gr}。}
+
+\subsection{閉曲面}\label{E:ss:surf}
+連結な閉曲面は、円の 1~点和に、多角形を 1~枚貼ったものである（分類定理\tC）。
+\begin{zus}
+\begin{zu}{種数 $1$：$aba^{-1}b^{-1}$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!7] (0,0) rectangle (1.4,1.4);\draw[->,khred] (0,0)--(1.4,0) node[midway,below]{$a$};\draw[->,khred] (0,1.4)--(1.4,1.4) node[midway,above]{$a$};\draw[->,uqc] (0,0)--(0,1.4) node[midway,left]{$b$};\draw[->,uqc] (1.4,0)--(1.4,1.4) node[midway,right]{$b$};
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{Klein の壺：$a_1a_1a_2a_2$}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\fill[blue!7] (0,0) rectangle (1.4,1.4);\draw[->,khred] (0,0)--(1.4,0) node[midway,below]{$a_1$};\draw[->,khred] (1.4,0)--(1.4,1.4) node[midway,right]{$a_1$};\draw[->,uqc] (1.4,1.4)--(0,1.4) node[midway,above]{$a_2$};\draw[->,uqc] (0,1.4)--(0,0) node[midway,left]{$a_2$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{5.4cm}
+縁を 1~周する写像 $\varphi$ が、各円を差し引き何回まわるかを数える。\\[4pt] 左：$a$ も $b$ も $0$ 回。右：$a_1$、$a_2$ を $2$ 回ずつ。\end{yoko}
+\end{zus}
+\begin{exbox}[breakable]{計算 3：閉曲面}
+$\varphi^*:\Kt^1(S^1\vee\dots\vee S^1)=\Z^r\to\Kt^1(S^1)=\Z$ は、各円をまわる回数を並べた行ベクトルである（$K^1$ の元は関数で、$\det$ の回転数で決まるから）。
+\begin{zus}
+\begin{zu}{種数 $g$ の向きづけられた曲面 $F_g$}
+\begin{tikzcd}[column sep=1.5em,row sep=1.8em]
+\Z\arrow[r,mono] & \ask{\Kt^0}\arrow[r] & 0\arrow[d]\\ \Z^{2g}\arrow[u,"0",zua] & \ask{\Kt^1}\arrow[l] & 0\arrow[l]
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$a_1^2a_2^2\cdots a_h^2$ で貼った曲面 $N_h$}
+\begin{tikzcd}[column sep=1.5em,row sep=1.8em]
+\Z\arrow[r] & \ask{\Kt^0}\arrow[r] & 0\arrow[d]\\ \Z^h\arrow[u,"{(2,\dots,2)}",zua] & \ask{\Kt^1}\arrow[l] & 0\arrow[l]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$F_g$：$\Kt^0=\Z$、$\Kt^1=\Z^{2g}$。$N_h$：$\Kt^0=\Z/2$、$\Kt^1=\Ker=\Z^{h-1}$。検算は $\chi(F_g)=2-2g$、$\chi(N_h)=1-(h-1)=2-h$ で、合っている。
+\futari{両方の群。}{要らない。$N_h$ の $\Z/2$ は、$c_1\in H^2(N_h;\Z)=\Z/2$ が $0$ でない直線束と、自明な束との差である。}
+\end{exbox}
+
+\subsection{円周を掛ける：トーラス}\label{E:ss:torus}
+\eqref{C:eq:S1} により $K^j(X\times S^1)=K^j(X)\oplus K^{j-1}(X)$ である。$K^0$ と $K^1$ を並べて、くり返す。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.5em]
+\pt & S^1 & T^2 & T^3 & T^n\\[-1.2em]
+K^0=\Z\arrow[r]\arrow[dr] & \Z\arrow[r]\arrow[dr] & \Z^2\arrow[r]\arrow[dr] & \Z^4\arrow[r,"\cdots" description,draw=none] & \Z^{2^{n-1}}\\ K^1=0\arrow[r]\arrow[ur] & \Z\arrow[r]\arrow[ur] & \Z^2\arrow[r]\arrow[ur] & \Z^4\arrow[r,"\cdots" description,draw=none] & \Z^{2^{n-1}}
+\end{tikzcd}
+\end{zus}
+横の矢印が $K^j(X)$、斜めの矢印が $K^{j-1}(X)$ の分である。1~つ右の群は、入ってくる 2~つの群の和になる。
+\futari{$K^0(T^n)=K^1(T^n)=\Z^{2^{n-1}}$（$n\ge1$）。}{環としては、$n$ 個の円への射影で $K^1(S^1)$ の生成元を引き戻した $u_1,\dots,u_n\in K^1(T^n)$ の外積代数になる\tC。}
+
+\subsection{2 つに切る：3 次元のレンズ空間}\label{E:ss:mv}
+$X=A\cup B$（$A$、$B$ は閉集合）のとき、$C=A\cap B$ として、次の輪は完全である（Mayer--Vietoris。指数定理2~命題~5.19）。
+\begin{equation}\label{E:eq:mv}
+\begin{tikzcd}[column sep=2.2em,row sep=2em]
+\ask{K^0(X)}\arrow[r] & K^0(A)\oplus K^0(B)\arrow[r,"-"] & K^0(C)\arrow[d,"\Delta"]\\ K^1(C)\arrow[u,"\Delta"] & K^1(A)\oplus K^1(B)\arrow[l,"-"] & \ask{K^1(X)}\arrow[l]
+\end{tikzcd}
+\end{equation}
+「$-$」は、$C$ への制限の差である。
+
+互いに素な整数 $p\ge0$、$q$ をとる。ドーナツの中身 $V=S^1\times D^2$ を 2~つ用意し、縁のトーラスどうしを貼る。貼り方は、「2~つ目の円板の縁 $\{*\}\times\partial D^2$ を、1~つ目の縁の、どの曲線に貼るか」で決まる。1~つ目の円板の縁の方向に $q$ 回、芯の方向に $p$ 回まわる曲線に貼ったものが、\emph{レンズ空間} $L(p,q)$ である。$p=1$ なら $S^3$、$p=0$、$q=1$ なら $S^1\times S^2$ である。
+\begin{zus}
+\begin{zu}{$V_1$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (0,0) ellipse (1.25 and 0.7);\draw[fill=white] (-0.45,0.03) to[bend right=35] (0.45,0.03) to[bend right=30] (-0.45,0.03);\draw[khred] (0,-0.13) to[bend left=30] (0,-0.7);\draw[khred,densely dashed] (0,-0.13) to[bend right=30] (0,-0.7);\node[khred,font=\scriptsize] at (0.3,-0.92){円板の縁 $m_1$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{zu}{縁のトーラス $C$ の上の 2~つの曲線（$p=3$、$q=1$）}
+\begin{tikzpicture}[gph,x=0.62cm,y=0.62cm]
+\draw[fill=gray!8] (0,0) rectangle (3,3);\draw[khred] (0,0)--(3,0) node[midway,below,font=\scriptsize]{$m_1$};\draw[khred] (0,3)--(3,3);
+\foreach \i in {0,1,2}{\draw[khgreen] (\i,0)--(\i+1,3);}\node[khgreen,font=\scriptsize] at (3.5,1.6){$m_2$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{zu}{$V_2$}
+\begin{tikzpicture}[gph]
+\draw[fill=orange!10] (0,0) ellipse (1.25 and 0.7);\draw[fill=white] (-0.45,0.03) to[bend right=35] (0.45,0.03) to[bend right=30] (-0.45,0.03);\draw[khgreen] (0,-0.13) to[bend left=30] (0,-0.7);\draw[khgreen,densely dashed] (0,-0.13) to[bend right=30] (0,-0.7);\node[khgreen,font=\scriptsize] at (0.3,-0.92){円板の縁 $m_2$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\begin{exbox}[breakable]{計算 4：$L(p,q)$}
+$K^1(T^2)=\Z^2$ の元は、$T^2$ の上の行列値の関数で、2~つの曲線の上での回転数で決まる。つまり $K^1(T^2)=\Hom(\pi_1(T^2),\Z)$ である（$\det$ の回転数をとる射は全射で、両辺とも $\Z^2$ なので同型）。$V_i\simeq S^1$ から来る元は、$m_i$ の上での回転数が $0$ のもので、$\Z\cdot u_i$ と書ける。$m_1=(1,0)$、$m_2=(q,p)$ とすると、$u_1=(0,1)$、$u_2=(-p,q)$ である（$u_i$ と $m_i$ の内積が $0$）。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=2.2em]
+\ask{K^0(L)}\arrow[r] & \Z\oplus\Z\arrow[r,"{(1,-1)}","\text{\scriptsize 階数の差}"'] & \Z\oplus\Z\arrow[d]\\ \Z^2\arrow[u] & \Z\oplus\Z\arrow[l,"{(u_1,\,-u_2)}"',zua] & \ask{K^1(L)}\arrow[l]
+\end{tikzcd}\qquad
+\begin{yokoc}{5.6cm}
+$\det(u_1,-u_2)=\pm p$ なので、$p\ge1$ なら、下の行列の核は $0$、余核は、位数 $p$ の群である。$u_1=(0,1)$ で割ると、$\Z/p$ が残る。\end{yokoc}
+\end{zus}
+右上の $K^0(T^2)=\Z\oplus\Z$ は、階数と、$\Kt^0(T^2)=\Z$ である。階数の差の写像の像は 1~つ目の $\Z$ で、余核は $\Z$、核は対角線の $\Z$ である。よって、$p\ge1$ なら、
+\[
+K^1(L(p,q))=\Z,\qquad 0\to\Z/p\to K^0(L(p,q))\to\Z\to0
+\]
+で、$K^0(L(p,q))=\Z\oplus\Z/p$ となる。
+\futari{$K^0=\Z\oplus\Z/p$、$K^1=\Z$。右の群が $\Z$ なので、拡大も決まる。}{要らない。}
+\end{exbox}
+答えは $q$ によらない。$L(5,1)$ と $L(5,2)$ はホモトピー同値でないことが知られているが\tC、$K$ 群では区別できない。
+
+\subsection{球面束の輪：高い次元のレンズ空間}\label{E:ss:lens}
+$E\to X$ を、計量つきの複素ベクトル束、$D(E)$、$S(E)$ をその球体束と球面束とする。対 $(D(E),S(E))$ の輪で、$K^*(D(E))=K^*(X)$、Thom 同型 $K^*(X)\cong K^*(D(E),S(E))$（指数定理2~定理~6.5）を使うと、次の輪になる。
+\begin{equation}\label{E:eq:gysin}
+\begin{tikzcd}[column sep=2.4em,row sep=2em]
+K^0(X)\arrow[r,"e(E)"] & K^0(X)\arrow[r] & \ask{K^0(S(E))}\arrow[d]\\ \ask{K^1(S(E))}\arrow[u] & K^1(X)\arrow[l] & K^1(X)\arrow[l,"e(E)"']
+\end{tikzcd}\qquad e(E):=\sum_i(-1)^i[\Lambda^iE]
+\end{equation}
+$e(E)$ と書いた矢印は、$e(E)$ を掛ける写像である（Thom 類を零切断に制限すると $e(E)$ になる。同~命題~6.4。下の段は、上の段を $X\times S^1$ に使えば出る）。直線束なら $e(E)=1-[E]$ である。
+
+$k\ge2$、$m\ge1$ とし、$\Z/k$ を、$1$ の $k$ 乗根を掛けることで $S^{2m-1}\subset\C^m$ に作用させる。商 $L^{2m-1}(k)=S^{2m-1}/(\Z/k)$ も\emph{レンズ空間}と呼ぶ（$m=2$ なら $L(k,1)$、$k=2$ なら $\RP^{2m-1}$）。これは、球面束として見える。$\ell\to\CP^{m-1}$ の球面束は $S^{2m-1}$ で、$v\mapsto v^{\ot k}$ は $k$ 乗根の違いだけを忘れるので、
+\begin{zus}
+\begin{tikzcd}[column sep=5em,row sep=1.5em]
+S(\ell)=S^{2m-1}\arrow[r,"v\,\mapsto\,v^{\ot k}"]\arrow[d] & S(\ell^{\,k})=L^{2m-1}(k)\arrow[d]\\ \CP^{m-1}\arrow[r,equal] & \CP^{m-1}
+\end{tikzcd}
+\end{zus}
+である。
+\begin{thm}\label{E:thm:lens}
+\tP\ $x=\ell-1$ とすると、
+\[
+K^0(L^{2m-1}(k))=\Z[x]\big/\bigl(x^m,\,(1+x)^k-1\bigr),\qquad K^1(L^{2m-1}(k))=\Z
+\]
+で、$\Kt^0(L^{2m-1}(k))$ の位数は $k^{m-1}$ である。
+\end{thm}
+\begin{proof}
+$K^1(\CP^{m-1})=0$ なので、輪は、4~項の完全列になる。
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+0\arrow[r] & \ask{K^1(L)}\arrow[r] & \Z[x]/(x^m)\arrow[r,"1-(1+x)^k",tba] &[2.6em] \Z[x]/(x^m)\arrow[r] & \ask{K^0(L)}\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+$K^0(\CP^{m-1})\to K^0(L)$ は環の準同型なので、$K^0(L)$ は、主張の商環である。$h:=(1+x)^k-1=kx+\cdots$ 倍を、基底 $1,x,\dots,x^{m-1}$ で行列に書くと、次の形になる。
+\begin{zus}
+\begin{zu}{$h$ 倍の行列（$m=4$）}
+\begin{pmatrix}0&0&0&0\\k&0&0&0\\ \ast&k&0&0\\ \ast&\ast&k&0\end{pmatrix}
+\end{zu}\qquad
+\begin{yoko}{8.6cm}
+最後の列が $0$ なので、核は $\Z x^{m-1}$ である。最初の行が $0$ なので、余核には $\Z\cdot1$ が残る。残りの $(m-1)$ 次の三角行列の対角成分は、どれも $k$ なので、余核のほかの部分の位数は $k^{m-1}$ である。\end{yoko}
+\end{zus}
+\end{proof}
+\begin{exbox}{計算 5：$L^5(3)$ と $L^7(3)$}
+$m=3$ では $x^3=0$、$3x+3x^2+x^3=0$ である。$x$ を掛けると $3x^2=0$、これを戻すと $3x=0$ となる。位数は $9$ なので、$\Kt^0(L^5(3))=\Z/3\,x\oplus\Z/3\,x^2$ である。
+
+$m=4$ では $x^4=0$ で、$x^2$ 倍、$x$ 倍、$1$ 倍の順に関係式を見る。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=0.9em]
+x^2\cdot h=3x^3=0\arrow[r] & x\cdot h=3x^2+3x^3=0\arrow[r] & h=3x+3x^2+x^3=0\\ 3x^3=0\arrow[u,equal] & 3x^2=0\arrow[u,equal] & x^3=-3x\arrow[u,equal]
+\end{tikzcd}
+\end{zus}
+よって、$x$ の位数は $9$、$x^2$ の位数は $3$、$x^3=-3x$ で、位数 $27$ と合わせて $\Kt^0(L^7(3))=\Z/9\oplus\Z/3$ である。
+\futari{$K^1$ が $e(\ell^{\,k})$ 倍の核、$K^0$ が余核であること。}{$e(\ell^{\,k})=1-(1+x)^k$ から、位数 $k^{m-1}$ と $K^1=\Z$。関係式 $x^m=0$、$(1+x)^k=1$ から、群の形。}
+\end{exbox}
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}c*{4}{>{\raggedright\arraybackslash}p{3.3cm}}@{}}
+\toprule
+$k$ & $L^3(k)$ & $L^5(k)$ & $L^7(k)$ & $L^9(k)$\\
+\midrule
+$2$ & $\Z/2$ & $\Z/4$ & $\Z/8$ & $\Z/16$\\
+$3$ & $\Z/3$ & $(\Z/3)^2$ & $\Z/9\oplus\Z/3$ & $(\Z/9)^2$\\
+$4$ & $\Z/4$ & $\Z/8\oplus\Z/2$ & $\Z/16\oplus(\Z/2)^2$ & $\Z/32\oplus\Z/4\oplus\Z/2$\\
+$5$ & $\Z/5$ & $(\Z/5)^2$ & $(\Z/5)^3$ & $(\Z/5)^4$\\
+$6$ & $\Z/6$ & $\Z/12\oplus\Z/3$ & $\Z/72\oplus\Z/3$ & $\Z/144\oplus\Z/9$\\
+\bottomrule
+\end{tabular}
+\caption{$\Kt^0(L^{2m-1}(k))$。定理~\ref{E:thm:lens} の行列を、プログラムで単因子の形に直した。$k=2$ の行と、$k=3$ の $L^7$ までは、本文の手計算と合う。}\label{E:tab:lens}
+\end{table}
+
+\subsection{実射影空間}\label{E:ss:rpn}
+$\xi$ を、$\RP^n$ の点である直線をそのままファイバーにする実直線束、$L=\xi\ot\C$ をその複素化とし、$\nu:=L-1\in\Kt^0(\RP^n)$ とおく。$\xi\ot\xi$ は自明なので、$L^2=1$ で、
+\begin{equation}\label{E:eq:nu}
+\nu^2=-2\nu,\qquad \nu^{j}=(-2)^{j-1}\nu .
+\end{equation}
+\begin{thm}\label{E:thm:rpn}
+\tP\ $m\ge0$ とする。$\Kt^0(\RP^{2m})\cong\Kt^0(\RP^{2m+1})\cong\Z/2^m$ で、$\nu$ が生成元である。$K^1(\RP^{2m})=0$、$K^1(\RP^{2m+1})=\Z$ である。
+\end{thm}
+\begin{proof}
+\Step{1}{奇数次元}$\RP^{2m+1}=L^{2m+1}(2)$ である。$\ell$ を $\CP^m$ から引き戻すと、$v\in S^{2m+1}$ の代表する点の上で $\C v=\R v\ot\C$ なので、$L$ になる。定理~\ref{E:thm:lens}（$m$ を $m+1$ に替えたもの）により、$\Kt^0$ の位数は $2^m$ で、$\nu$ の多項式で生成される。\eqref{E:eq:nu} により、$\nu$ だけで生成されるので、巡回群 $\Z/2^m$ である。
+
+\Step{2}{偶数次元の $K^1$}$m\ge1$ とする。$\RP^{2m}$ は、$\RP^{2m-1}$ に、二重の被覆 $\pi:S^{2m-1}\to\RP^{2m-1}$ で $D^{2m}$ を貼ったものである。さらに $\RP^{2m-1}$ の下の骨格をつぶす写像 $p:\RP^{2m-1}\to S^{2m-1}$ を合成する。
+\begin{zus}
+\begin{zu}{$p\pi$ の写像度}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw[fill=blue!7] (0,0) circle (0.7);\draw[khred] (-0.7,0) to[bend right=22] (0.7,0);\draw[khred,densely dashed] (-0.7,0) to[bend left=22] (0.7,0);\node[font=\scriptsize] at (0,0.42){$+$};\node[font=\scriptsize] at (0,-0.45){$+$};\draw[->] (1.1,0)--(1.9,0) node[midway,above,font=\scriptsize]{$\pi$};\draw[fill=blue!7] (2.3,-0.15) arc (180:0:0.6) to[bend left=22] (2.3,-0.15);\draw[->] (3.8,0)--(4.6,0) node[midway,above,font=\scriptsize]{$p$};\draw[fill=blue!7] (5.4,0) circle (0.5);\node[bul,khred] at (5.4,-0.5){};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{tikzcd}[column sep=1.4em,row sep=1.5em]
+0\arrow[r] & \ask{K^1(\RP^{2m})}\arrow[r] & K^1(\RP^{2m-1})=\Z\arrow[r,"\pi^*"] & \Kt^1(S^{2m-1})=\Z\\ & & \Kt^1(S^{2m-1})=\Z\arrow[u,"p^*"]\arrow[ur,"2"',zua] &
+\end{tikzcd}
+\end{zus}
+2~つの半球は、対蹠写像（写像度 $(-1)^{2m}=1$）で入れ替わるので、同じ向きで $S^{2m-1}$ を覆い、$p\pi$ の写像度は $2$ である。よって $\pi^*\ne0$ で、$\Z\to\Z$ だから単射になり、$K^1(\RP^{2m})=0$ である。
+
+\Step{3}{偶数次元の $K^0$}$\chi(\RP^{2m})=1$ で、第 2~段により $K^1(\RP^{2m})=0$ なので（$m=0$ では 1~点）、命題~\ref{D:prop:euler} により $\Kt^0(\RP^{2m})$ は有限群である。$\RP^{2m+1}=\RP^{2m}\cup D^{2m+1}$ の輪の上半分は
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+\Kt^0(S^{2m+1})=0\arrow[r] & \Kt^0(\RP^{2m+1})=\Z/2^m\arrow[r] & \ask{\Kt^0(\RP^{2m})}\arrow[r,"0",zua] & \Kt^1(S^{2m+1})=\Z
+\end{tikzcd}
+\end{zus}
+である。有限群から $\Z$ への準同型は $0$ なので、真ん中の射は同型である。
+\end{proof}
+\begin{exbox}{計算 6：$\RP^n$ の階段}
+胞体を 1~つずつ足していくと、偶数次元の胞体ごとに、位数が $2$ 倍になる。第 2~段の図の $p^*$ は同型で（$K^1(\RP^{2m-2})=0$ で、$\Kt^0(\RP^{2m-2})$ は有限群だから）、$\pi^*$ は $\pm2$ 倍となり、その余核 $\Z/2$ が、$2m$ 次元の胞体の分として加わるからである。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1.38cm,y=0.62cm]
+\foreach \n/\h in {1/0,2/1,3/1,4/2,5/2,6/3,7/3,8/4}{\draw[gray!40] (\n-0.5,0) rectangle (\n+0.5,4.3);\node[font=\scriptsize,text=whc] at (\n,-0.35){$\n$};\ifnum\h>0\foreach \k in {1,...,\h}{\fill[blue!12] (\n-0.42,\k-0.95) rectangle (\n+0.42,\k-0.05);}\fi}
+\foreach \n/\h in {2/1,4/2,6/3,8/4}{\fill[orange!35] (\n-0.42,\h-0.95) rectangle (\n+0.42,\h-0.05);}
+\foreach \n/\g in {1/0,2/{\Z/2},3/{\Z/2},4/{\Z/4},5/{\Z/4},6/{\Z/8},7/{\Z/8},8/{\Z/16}}{\node[font=\scriptsize] at (\n,4.65){$\g$};}
+\node[font=\scriptsize] at (0,-0.35){$n$};\node[font=\scriptsize] at (-0.15,4.65){$\Kt^0(\RP^n)$};
+\end{tikzpicture}
+\end{zus}
+橙が、新しく増えた $\Z/2$ である。積み木 1~つが $\Z/2$ で、下から上へ、$\nu$、$2\nu$、$4\nu$、… が積まれている。
+\futari{位数 $2^m$、$K^1$。}{$\nu^2=-2\nu$ から、積み木が 1~本の巡回群につながる。}
+\end{exbox}
+スペクトル系列2~命題~5.4 では、同じ結果を Atiyah--Hirzebruch のページで求めた。§\ref{G:sec7} では、この階段の実 $K$ 理論版を作る。
+
+\subsection*{§\ref*{E:sec5} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{貼る写像の写像度}$\RP^n$ の胞体は、$n$ が偶数なら $2$ 倍、奇数なら $0$ 倍で効く。貼る写像そのものは被覆で、写像度は、つぶす写像を合成して数える。
+\item \komidashi{Mayer--Vietoris の行列}$K^1(C)$ への射は、曲線の上での回転数で書くと、整数の行列になる。
+\item \komidashi{位数が同じでも、群の形は違う}$\Kt^0(L^9(2))=\Z/16$ と $\Kt^0(L^5(4))=\Z/8\oplus\Z/2$ は、どちらも位数が $16$ である。
+\end{itemize}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 道具は、偶数次元の胞体、分裂、球面束、2~つに切る、胞体を貼る、の順に試す。
+\item 図が $\Coker$ と $\Ker$ を決める。レンズ空間と $\RP^n$ では、$(1+x)^k=1$ が群の形を決める。
+\item $\Kt^0(\RP^{2m})=\Kt^0(\RP^{2m+1})=\Z/2^m$、生成元は $\nu=L-1$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★基本}{E_moore}
+(a) $M=S^{2m-1}\cup_kD^{2m}$ の懸垂 $\Sus M$ の $\Kt^0$、$\Kt^1$ を求めよ。(b) 有限生成アーベル群 $G_0$、$G_1$ が与えられたとき、$\Kt^0(X)\cong G_0$、$\Kt^1(X)\cong G_1$ となる有限 CW 複体 $X$ を作れ。(c) $\Kt^0(X)=\Z/12\oplus\Z$、$\Kt^1(X)=\Z/5$ となる $X$ を 1~つ挙げよ。
+\end{probl}
+\begin{probl}{標準}{E_klein}
+Klein の壺は、Möbius の帯を 2~枚、縁の円で貼ったものである。\eqref{E:eq:mv} を使って $K^0$、$K^1$ を求め、計算~3 の $N_2$ と比べよ。
+\end{probl}
+\begin{probl}{★標準}{E_lens}
+(a) $\Kt^0(L^5(4))$ が $\Z/8\oplus\Z/2$ であることを、$x^3=0$、$(1+x)^4=1$ から手で計算して示せ。(b) $p$ を素数とし、$m\le p$ とする。$\Kt^0(L^{2m-1}(p))\cong(\Z/p)^{m-1}$ を示せ。(c) $m=p+1$ では、$\Kt^0$ に位数 $p^2$ の元があることを示せ。
+\end{probl}
+\begin{probl}{標準}{E_ring}
+$W$ を、$S^2$ の上の束 $\ell\oplus\C$ の射影束とする。(a) $S^2\times S^2$ と $W$ の $K^0$、$K^1$ が、群としては同型であることを示せ。(b) 射影束の定理から $K^0(W)=K^0(S^2)[M]/\bigl((M-1)(M-\ell)\bigr)$ である。$x=\ell-1$、$y=M-1$ として、$x^2$、$xy$、$y^2$ を求めよ。(c) $S^2\times S^2$ では、$\Kt^0$ のどの元の $2$ 乗も、$\Kt^0$ のある元の $2$ 倍になることを示し、2~つの空間がホモトピー同値でないことを示せ。
+\end{probl}
+\begin{probl}{標準}{E_wang}
+同相写像 $f:F\to F$ について、$F\times[0,1]$ の両端を $(y,1)\sim(f(y),0)$ で貼った空間を $M_f$ とする。(a) 次の輪が完全であることを、対 $(M_f,F)$ の輪から導け。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=1.7em]
+\ask{K^0(M_f)}\arrow[r] & K^0(F)\arrow[r,"1-f^*"] & K^0(F)\arrow[d]\\ K^1(F)\arrow[u] & K^1(F)\arrow[l,"1-f^*"] & \ask{K^1(M_f)}\arrow[l]
+\end{tikzcd}
+\end{zus}
+(b) $F=T^2$ で、$f$ が行列 $-1$ の引き起こす写像のとき、$K^*(M_f)$ を求めよ。(c) $f$ が行列 $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ の引き起こす写像のときはどうか。
+\end{probl}
+\begin{probl}{発展}{E_smash}
+$M=\RP^2$ とする。(a) $M\wedge M$ について、$S^1\wedge M\to M\wedge M\to S^2\wedge M$ から来る輪を書き、$\Kt^0(M\wedge M)\cong\Kt^1(M\wedge M)\cong\Z/2$ を示せ。(b) $K^0(\RP^2\times\RP^2)$ と $K^1(\RP^2\times\RP^2)$ を求めよ。(c) $K^1$ に $0$ でない元が現れることは、$K^0(\RP^2)\ot K^0(\RP^2)$ からは見えない。どこから来たかを、(a) の輪の上で説明せよ。
+\end{probl}
