@@ -1,0 +1,273 @@
+%==================================================
+% スペクトル系列 第2巻　§6
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{コホモロジー作用素と Steenrod 平方}\label{F:sec6}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item コホモロジー作用素は、Eilenberg--MacLane 空間のコホモロジーの元と同じものである。Bockstein 準同型は、そのいちばん簡単な例である。
+\item カップ積の 2~乗 $x^2$ を、$2$~つの因子の入れ替えまで含めて見直すと、$x^2$ の手前に隠れていた元 $\Sq^i(x)$ が現れる。基本的な性質を、この作り方から証明する。
+\item 懸垂すると積は消えるが、$\Sq^i$ は消えない。これを使って、球面の間の写像が $0$ でないことを示す。
+\end{enumerate}
+\end{goalbox}
+この節では、$H^*(X)$ と書いたら $\Ft=\Z/2$ 係数の特異コホモロジーを表す。空間は CW 複体とし、有限とは限らない。
+
+\subsection{作用素は、普遍元の行き先}\label{F:ss:op}
+\begin{defn}\label{F:def:op}
+自然な写像 $\theta:H^n(X;A)\to H^m(X;B)$ を、型 $(A,n;B,m)$ の\emph{コホモロジー作用素}という。すべての $n$ についての作用素の族 $\theta_n:\Hr^n(X;A)\to\Hr^{n+i}(X;B)$ が、懸垂同型と可換（$\theta_{n+1}\sigma=\sigma\theta_n$）なとき、次数 $i$ の\emph{安定な}作用素という。
+\end{defn}
+系~\ref{C:cor:yoneda} により、型 $(A,n;B,m)$ の作用素は、$H^m(K(A,n);B)$ の元と 1~対~1 に対応する。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em]
+X\arrow[r,"f"] & K(A,n)\arrow[r,"\theta"] & K(B,m)
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2.2em]
+x=f^*\iota_n & \iota_n\arrow[l,mapsto]\arrow[r,mapsto] & \theta(\iota_n)
+\end{tikzcd}
+\end{zus}
+安定な作用素は、必ず準同型である。$\Sus X$ からの写像の和は、懸垂の座標でとれるから、$\theta_{n+1}$ は $\Hr^{n+1}(\Sus X;A)$ の和を保つ（補題~\ref{B:lem:add} と同じ図）。それを $\sigma$ で $\Hr^n(X;A)$ に戻せばよい。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+\Hr^n(X;A)\arrow[r,"\theta_n"]\arrow[d,"\sigma"',"\cong"] & \Hr^{n+i}(X;B)\arrow[d,"\sigma","\cong"']\\ \Hr^{n+1}(\Sus X;A)\arrow[r,"\theta_{n+1}"] & \Hr^{n+i+1}(\Sus X;B)
+\end{tikzcd}
+\end{zus}
+
+\begin{ex}[Bockstein 準同型]\label{F:ex:bock}
+係数の短完全列 $0\to\Z\xrightarrow2\Z\xrightarrow\rho\Z/2\to0$ の長完全列の連結準同型 $\beta_\Z:H^n(X;\Z/2)\to H^{n+1}(X;\Z)$ と、$\bar\beta:=\rho\beta_\Z$ は、（符号を除いて）安定な作用素である。$\bar\beta$ は、$0\to\Z/2\to\Z/4\to\Z/2\to0$ の連結準同型でもある。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em]
+\cdots\arrow[r] & H^n(X;\Z)\arrow[r,"2"] & H^n(X;\Z)\arrow[r,"\rho"] & H^n(X;\Z/2)\arrow[r,"\beta_\Z"]\arrow[dr,"\bar\beta"'] & H^{n+1}(X;\Z)\arrow[r,"2"]\arrow[d,"\rho"] & \cdots\\ & & & & H^{n+1}(X;\Z/2) &
+\end{tikzcd}
+\end{zus}
+$\RP^\infty$ では、$t\in H^1(\RP^\infty)$ を生成元とすると $\bar\beta t=t^2$ である。$H^2(\RP^\infty;\Z)=\Z/2\cdot u$ で、$\beta_\Z t=u$、$\rho u=t^2$ だからである。$\beta_\Z$ の像の元は、$2$ 倍すると $0$ になる。
+\end{ex}
+
+\subsection{2 乗を、入れ替えごと見る}\label{F:ss:D2}
+$x\in H^n(X)$ の 2~乗 $x^2=\Delta^*(x\times x)$ を考える。$x\times x\in H^{2n}(X\times X)$ は、$2$~つの因子の入れ替え $\tau$ で変わらない。「変わらない」という事実を、もっとていねいに使う。$S^\infty$（可縮で、$\pm1$ が自由に作用する）を掛けて、$\tau$ で割る。
+
+$X$ を基点つきの CW 複体とし、
+\[
+D(X):=S^\infty\times_{\pm1}(X\wedge X)\big/\RP^\infty
+\]
+とおく。$-1$ は、$S^\infty$ には対蹠写像で、$X\wedge X$ には $\tau$ で作用する。$\RP^\infty=S^\infty\times_{\pm1}\{\pt\}$ を $1$~点につぶす。$f:X\to Y$ には $[s,x,x']\mapsto[s,f(x),f(x')]$ が対応し、ホモトピー $f_t$ には $[s,x,x']\mapsto[s,f_t(x),f_t(x')]$ が対応する。だから、$D$ は、基点つきの写像とホモトピーについて関手である（積の位相は、CW 複体になるように、コンパクト生成のものをとる）。
+\begin{zus}
+\begin{zu}{$X\wedge X$ をファイバーとする束と、対角線}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw[fill=blue!7] (0,0) .. controls (1.5,0.35) and (3.5,-0.35) .. (5,0)--(5,1.7) .. controls (3.5,1.35) and (1.5,2.05) .. (0,1.7)--cycle;
+\draw[khred] (0,0.85) .. controls (1.5,1.2) and (3.5,0.5) .. (5,0.85);\node[khred,font=\scriptsize] at (3.05,1.12){対角線 $\RP^\infty\times X$};
+\draw[thick] (1.6,0.17)--(1.6,1.87);\node[font=\scriptsize,fill=white,inner sep=1pt] at (1.6,1.5){$X\wedge X$};
+\draw (0,-0.7) .. controls (1.5,-0.35) and (3.5,-1.05) .. (5,-0.7);\node at (5.55,-0.7){$\RP^\infty$};\node at (5.6,0.9){$D(X)$};\draw[->] (2.5,-0.1)--(2.5,-0.6);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+2~つの写像がある。
+\begin{equation}\label{F:eq:ij}
+\begin{tikzcd}[column sep=2.6em]
+X\wedge X\arrow[r,"i"] & D(X) & \RP^\infty_+\wedge X\arrow[l,"j"'],\qquad i(x,y)=[s_0,x,y],\quad j([s],x)=[s,x,x]
+\end{tikzcd}
+\end{equation}
+$i$ はファイバーの包含、$j$ は対角線である。$1$~点 $[s_0]\in\RP^\infty$ の上では、$j$ は $X\to X\wedge X$（対角写像）に $i$ を合成したものになる。
+
+\begin{lem}\label{F:lem:bottom}
+\tP\ $Y$ を、$\pm1$ が胞体的に作用する基点つき CW 複体（基点は動かない）とし、$\Hr^b(Y)=0$（$b<m$）とする。このとき、$W:=S^\infty\times_{\pm1}Y/\RP^\infty$ について、$\Hr^b(W)=0$（$b<m$）で、ファイバーへの制限は同型 $\Hr^m(W)\cong\Hr^m(Y)^{\tau}$（$\tau$ で変わらない元の全体）である。
+\end{lem}
+\begin{proof}
+$S^\infty$ の骨格 $S^a$ で $W$ を切る。$W_a:=S^a\times_{\pm1}Y/\RP^a$、$W_{-1}:=\pt$ とする。$S^a$ は、$S^{a-1}$ に $2$~枚の円板 $D^a$、$-D^a$ を貼ったもので、$-1$ がこの $2$~枚を入れ替えるので、$W_a/W_{a-1}=(D^a/S^{a-1})\wedge Y=\Sus^aY$ である。§\ref{D:ss:couple} と同じように、対 $(W_a,W_{a-1})$ の完全対からスペクトル系列
+\[
+E_1^{a,b}=\Hr^{a+b}(\Sus^aY)=\Hr^b(Y)\Longrightarrow\Hr^{a+b}(W)
+\]
+を作る（第 1 象限にある。$\Hr^n(W_a)$ は $a>n$ で変わらないので、命題~\ref{B:prop:milnor} により $\Hr^n(W)=\Hr^n(W_a)$ となり、$W$ が無限でも収束する）。
+\begin{zus}
+\begin{zu}{$b<m$ の行は $0$。いちばん下の行の左端が残る}
+\begin{tikzpicture}[x=2.6cm,y=0.62cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \x in {0,1,2}{\node[font=\scriptsize,text=whc] at (\x,-0.9){$\x$};}\node at (2.75,-0.9){$a$};\node[font=\scriptsize,text=whc] at (-0.75,2){$m$};\node[font=\scriptsize,text=whc] at (-0.85,1){$m-1$};\node at (-0.7,3.3){$b$};
+\draw (-0.5,3.3)--(-0.5,-0.5)--(2.7,-0.5);
+\node (a) at (0,2){$\Hr^m(Y)$};\node (b) at (1,2){$\Hr^m(Y)$};\node (c) at (2,2){$\Hr^m(Y)$};\foreach \x in {0,1,2}{\node[text=gray!60] at (\x,1){$0$};\node[text=gray!60] at (\x,0){$0$};\node at (\x,3){$\ast$};}
+\draw[->,uqc] (a)--(b) node[midway,above,font=\scriptsize]{$1+\tau^*$};\draw[->,uqc] (b)--(c) node[midway,above,font=\scriptsize]{$1+\tau^*$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$d_1$ は $1+\tau^*$ である。$D^{a+1}$ の境界 $S^a$ は、$D^a$ と $-D^a$ からなり、$-D^a$ を $D^a$ に移すときに $\tau$ が働くからである（$\Ft$ 係数なので、符号は気にしなくてよい）。よって $\Hr^b(W)=0$（$b<m$）で、$\Hr^m(W)=E_\infty^{0,m}=E_2^{0,m}=\Ker(1+\tau^*)$ となる。左の端の射は、$W_0=Y$ への制限である。
+\end{proof}
+
+$K_n:=K(\Z/2,n)$、$\iota_n\in\Hr^n(K_n)=\Ft$ とおく（$n\ge1$）。$K_n$ は、$S^n$ に $n+1$ 次元以上の胞体を貼って作れるので、$K_n\wedge K_n$ は $S^{2n}$ に $2n+1$ 次元以上の胞体を貼ったものである。よって $\Hr^b(K_n\wedge K_n)=0$（$b<2n$）、$\Hr^{2n}(K_n\wedge K_n)=\Ft\cdot\iota_n\wedge\iota_n$ である。補題~\ref{F:lem:bottom} により、
+\begin{equation}\label{F:eq:gamma}
+i^*\Gamma_n=\iota_n\wedge\iota_n\quad\text{となる}\quad\Gamma_n\in\Hr^{2n}(D(K_n))\quad\text{が、ただ 1~つある。}
+\end{equation}
+$x\in\Hr^n(X)$ を写像 $x:X\to K_n$ とみて、$D(x)^*\Gamma_n\in\Hr^{2n}(D(X))$ を作り、対角線 $j$ に制限する。$\Hr^*(\RP^\infty_+\wedge X)=\Ft[t]\ot\Hr^*(X)$ だから、その結果を $t$ の冪で展開できる。
+\begin{defn}[Steenrod 平方]\label{F:def:Sq}
+$x\in\Hr^n(X)$（$n\ge1$）について、
+\begin{equation}\label{F:eq:Sq}
+P(x):=j^*D(x)^*\Gamma_n=\sum_{i}t^{\,n-i}\ot\Sq^i(x),\qquad\Sq^i(x)\in\Hr^{n+i}(X)
+\end{equation}
+によって $\Sq^i$ を定める。$n=0$ では、$\Sq^0=\id$、$\Sq^i=0$（$i\ne0$）と約束する。基点を決めていない空間 $X$ の $H^n(X)$ には、$H^n(X)=\Hr^n(X_+)$ として使う。
+\end{defn}
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.8em]
+X\wedge X\arrow[r,"i"]\arrow[d,"x\wedge x"'] & D(X)\arrow[d,"D(x)"] & \RP^\infty_+\wedge X\arrow[l,"j"']\\ K_n\wedge K_n\arrow[r,"i"] & D(K_n) &
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2.6em,row sep=1.8em]
+x\wedge x & D(x)^*\Gamma_n\arrow[l,mapsto,"i^*"']\arrow[r,mapsto,"j^*"] & \textstyle\sum t^{n-i}\ot\Sq^i(x)\\ \iota_n\wedge\iota_n\arrow[u,mapsto] & \Gamma_n\arrow[l,mapsto,"i^*"']\arrow[u,mapsto] &
+\end{tikzcd}
+\end{zus}
+$1$~点の上（$t=0$）では $x^2$ が見える。$\RP^\infty$ の方向に動かしたときの変化が、$\Sq^i(x)$（$i<n$）である。
+
+\subsection{基本的な性質}\label{F:ss:prop}
+\begin{thm}\label{F:thm:Sq}
+\tP\ $\Sq^i:\Hr^n(X)\to\Hr^{n+i}(X)$ は自然で、次をみたす（$n\ge0$）。
+\begin{enumerate}[before=\raggedright]
+\item $i<0$ と $i>n$ では $\Sq^i(x)=0$、$\Sq^n(x)=x^2$（$x\in\Hr^n(X)$）。
+\item \komidashi{Cartan の公式}$\Sq^k(x\wedge y)=\sum_{i+j=k}\Sq^i(x)\wedge\Sq^j(y)$。よって、カップ積についても $\Sq^k(xy)=\sum_{i+j=k}\Sq^i(x)\,\Sq^j(y)$。
+\item $\Sq^i$ は安定な作用素である。したがって準同型である。
+\item $\Sq^0=\id$、$\Sq^1=\bar\beta$。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+まず $n\ge1$ とし、$n=0$ は最後に見る。
+
+\dan{自然性と (1)}$D$ と $j$ は関手的なので、$\Sq^i$ は自然である。$i>n$ では $t$ の負の冪になるので、項がない。$i<0$ では、$\Sq^i$ は $\Hr^{n+i}(K_n)=0$ の元に対応するので、$0$ である。$1$~点 $[s_0]\in\RP^\infty$ に制限すると、$j$ は対角写像と $i$ の合成になり、\eqref{F:eq:gamma} から $\Sq^n(x)=\Delta^*(x\wedge x)=x^2$ である。
+
+\dan{(2)}$x\in\Hr^m(X)$、$y\in\Hr^n(Y)$ とする。因子を並べ替える写像
+\[
+\delta:D(X\wedge Y)\to D(X)\wedge D(Y),\qquad[s;x,y,x',y']\mapsto[s;x,x']\wedge[s;y,y']
+\]
+を使う。$x=\iota_m$、$y=\iota_n$ の場合に、$\delta^*(\Gamma_m\wedge\Gamma_n)$ と $D(\iota_m\wedge\iota_n)^*\Gamma_{m+n}$ を比べる。どちらも、$\Hr^{2(m+n)}(D(K_m\wedge K_n))$ の元で、ファイバーに制限すると $\iota_m\wedge\iota_n\wedge\iota_m\wedge\iota_n$ になる。
+\begin{zus}
+\begin{tikzcd}[column sep=2em,row sep=1.7em]
+\Hr^{2(m+n)}(D(K_m)\wedge D(K_n))\arrow[r,"\delta^*"] & \Hr^{2(m+n)}(D(K_m\wedge K_n))\arrow[d,mono,"i^*\ \why{補題 \ref*{F:lem:bottom}}"] & \Hr^{2(m+n)}(D(K_{m+n}))\arrow[l,"D(\iota_m\wedge\iota_n)^*"']\\ & \Hr^{2(m+n)}(K_m\wedge K_n\wedge K_m\wedge K_n) &
+\end{tikzcd}
+\end{zus}
+$K_m\wedge K_n$ は $S^{m+n}$ に高い次元の胞体を貼ったものなので、補題~\ref{F:lem:bottom} により $i^*$ は単射で、2~つは等しい。$x$、$y$ で引き戻しても等しいので、$D(x\wedge y)^*\Gamma_{m+n}=\delta^*(D(x)^*\Gamma_m\wedge D(y)^*\Gamma_n)$ である。対角線の上では、
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+\RP^\infty_+\wedge X\wedge Y\arrow[r,"j"]\arrow[d,"\Delta_{\RP^\infty}"'] & D(X\wedge Y)\arrow[d,"\delta"]\\ (\RP^\infty_+\wedge X)\wedge(\RP^\infty_+\wedge Y)\arrow[r,"j\wedge j"] & D(X)\wedge D(Y)
+\end{tikzcd}
+\end{zus}
+が可換なので、$P(x\wedge y)=P(x)P(y)$（$\Ft[t]$ の中で $t$ の冪を掛ける）となる。$t^{m+n-k}$ の係数を比べると、主張になる。カップ積の公式は、基点を付け足した $X_+$ について、対角写像 $X_+\to X_+\wedge X_+$ で引き戻せばよい。
+
+\dan{$S^1$ の生成元 $s$ の $\Sq^i(s)$}$X=S^1$、$x=s\in\Hr^1(S^1)$ とする。$S^1\wedge S^1=(\R^2)^+$（$1$~点コンパクト化）で、$\tau$ は座標の入れ替えである。座標を $a+b$、$a-b$ に取り替えると、$\tau$ は第 1~座標を保ち、第 2~座標の符号を変える。よって $D(S^1)=\Sus\Th(\ell)$ で、$\ell$ は $\RP^\infty$ の上の自明でない実直線束、$\Th(\ell)$ はその Thom 空間である。対角線 $a=b$ は、第 2~座標が $0$ のところだから、$j$ は、零切断 $z:\RP^\infty_+\to\Th(\ell)$ の懸垂である。
+\begin{zus}
+\begin{zu}{$S^1\wedge S^1$ の対角線}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw[->] (-1.1,0)--(1.15,0) node[right]{$a$};\draw[->] (0,-1.05)--(0,1.15) node[above]{$b$};\draw[khred,thick] (-0.95,-0.95)--(0.95,0.95);\draw[uqc,<->] (-0.55,0.55)--(0.55,-0.55);\node[khred,font=\scriptsize] at (1.35,0.95){$a=b$};\node[uqc,font=\scriptsize] at (-0.95,0.65){$\tau$};
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$\RP^N\subset\RP^{N+1}=\Th(\ell)$}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (0,0) ellipse (1.7 and 0.85);\draw[khred,thick] (-1.7,0) .. controls (-0.8,-0.35) and (0.8,-0.35) .. (1.7,0);\fill (0,0.55) circle (1.5pt);\node[font=\scriptsize] at (0.45,0.55){$\infty$};\foreach \x in {-1.1,-0.55,0,0.55,1.1}{\draw[gray] (0,0.55)--(\x,-0.25);}\node[khred,font=\scriptsize] at (0,-0.62){零切断 $\RP^N$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$\RP^N$ の上では、$\Th(\ell)=\RP^{N+1}$ で、零切断は $\RP^N\subset\RP^{N+1}$ である（$\RP^{N+1}$ から $1$~点を除くと、$\RP^N$ の上の直線束 $\ell$ になる）。$\Hr^1(\Th(\ell))=\Ft$ の生成元は $\RP^{N+1}$ の $t$ なので、$z^*$ で $t$ に行く。$D(s)^*\Gamma_1$ は、ファイバーで $0$ でないので、$\Hr^2(\Sus\Th(\ell))=\Ft$ の生成元である。よって $P(s)=t\ot s$、つまり
+\begin{equation}\label{F:eq:SqS1}
+\Sq^0(s)=s,\qquad\Sq^i(s)=0\quad(i\ne0)
+\end{equation}
+である。
+
+\dan{(3)}$\sigma(x)=s\wedge x$ なので（式 \eqref{C:eq:s}）、(2) と \eqref{F:eq:SqS1} から $\Sq^i(\sigma x)=\Sq^0(s)\wedge\Sq^i(x)=\sigma\,\Sq^i(x)$ である。（$n=0$ の元 $x$ は、$X\to S^0$ による $1\in\Hr^0(S^0)$ の引き戻しなので、$\sigma x$ は $s$ の引き戻しで、\eqref{F:eq:SqS1} から $\Sq^i(\sigma x)=\sigma\,\Sq^i(x)$ である。）安定な作用素は準同型だった。
+
+\dan{(4)}$\Sq^0$ は、$\Hr^n(K_n)=\Ft\cdot\iota_n$ の元 $\Sq^0(\iota_n)$ で決まる。$S^n\subset K_n$ に制限すると、(3) と \eqref{F:eq:SqS1} から $\Sq^0(s^n)=s^n\ne0$ なので、$\Sq^0(\iota_n)=\iota_n$ である。
+
+$\Sq^1(\iota_n)\in H^{n+1}(K_n)$ を考える。$K_n$ は、$n\ge2$ なら $S^n\cup_2e^{n+1}$ に $n+2$ 次元以上の胞体を、$n=1$ なら $\RP^2$ に $3$ 次元以上の胞体を貼ったものなので、$H^{n+1}(K_n)$ は高々 $1$~次元である。$\Sq^1$ も $\bar\beta$ も安定で（$\Ft$ 係数なので、符号は関係ない）、$t\in H^1(\RP^2)$ について、$\Sq^1(t)=t^2\ne0$、$\bar\beta t=t^2\ne0$ である。よって、$\Sus^{n-1}\RP^2$ の上でどちらも $0$ でなく、$\Sq^1(\iota_n)=\bar\beta(\iota_n)$ は、$H^{n+1}(K_n)$ のただ 1~つの $0$ でない元である。
+
+\dan{$n=0$ のとき}$H^0$ の元は、成分ごとに $0$ か $1$ である。(1) は $x^2=x$ から、(2) は成分ごとに見れば、分かる。$\bar\beta$ は、$1$~点から引き戻した元の上で $0$ なので、$H^0$ の上で $0$ である。
+\end{proof}
+$\Sq^i$ どうしの合成には関係がある。\emph{Adem の関係式}\tC という。低い次数では
+\begin{equation}\label{F:eq:adem}
+\Sq^1\Sq^1=0,\qquad\Sq^1\Sq^2=\Sq^3,\qquad\Sq^2\Sq^2=\Sq^3\Sq^1,\qquad\Sq^3\Sq^3=\Sq^5\Sq^1
+\end{equation}
+である。$\Sq^1\Sq^1=\rho\beta_\Z\rho\beta_\Z=0$ は、長完全列の $\beta_\Z\rho=0$ からも分かる。\eqref{F:eq:adem} のほかの式は、この巻の定理や命題の証明では使わない。$\Sq^1\Sq^2=\Sq^3$ を、$\SqZ$ という名前の説明（§\ref{F:ss:sqz}）と、問~\ref{pr:F_z4}(c)・\ref{pr:F_pow} で使うだけである。
+
+\subsection{計算する}\label{F:ss:calc}
+$\Sq:=\sum_i\Sq^i$（\emph{全平方}）とおくと、Cartan の公式は、$\Sq(xy)=\Sq(x)\Sq(y)$、つまり\emph{全平方が環の準同型である}ことを表す。
+\begin{ex}\label{F:ex:rp}
+(1) $H^*(\RP^\infty)=\Ft[t]$ では、$\Sq(t)=t+t^2=t(1+t)$ なので、
+\begin{equation}\label{F:eq:binom}
+\Sq(t^n)=t^n(1+t)^n,\qquad\Sq^i(t^n)=\tbinom nit^{n+i}
+\end{equation}
+である。(2) $H^*(\CP^\infty)=\Ft[y]$、$\deg y=2$ では、$\Sq^1(y)\in H^3=0$、$\Sq^2(y)=y^2$ なので、$\Sq(y)=y+y^2$、$\Sq^{2i}(y^n)=\binom niy^{n+i}$ である。
+\begin{zus}
+\begin{zu}{$H^*(\RP^\infty)$：短い矢印が $\Sq^1$、長い矢印が $\Sq^2$}
+\begin{tikzpicture}[gph,>=tikzcd to,x=1.35cm]
+\foreach \n in {1,...,8}{\node[celdot] (c\n) at (\n,0){};\node[font=\scriptsize] at (\n,-0.32){$t^{\n}$};}
+\foreach \a/\b in {1/2,3/4,5/6,7/8}{\draw[->,uqc] (c\a)--(c\b);}
+\draw[->,smc] (c2) to[bend left=42] (c4);\draw[->,smc] (c3) to[bend left=42] (c5);\draw[->,smc] (c6) to[bend left=42] (c8);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\end{ex}
+この絵は、$\RP^\infty$ の胞体が、どうつながっているかを表している。$\Sq^1$ は写像度 $2$ の写像で、$\Sq^2$ は次に見るように $\eta$ でつながっていることを表す。
+
+\subsection{懸垂しても消えない}\label{F:ss:det}
+$\Sus X$ では、次数が正の元どうしのカップ積はすべて $0$ である（$\Sus X$ は、可縮な 2~つの部分の和だから）。だから、カップ積では、$\Sus\CP^2$ と $S^3\vee S^5$ を区別できない。$\Sq^i$ は安定なので、区別できる。
+\begin{prop}\label{F:prop:det}
+\tP\ $f:S^{n+k-1}\to S^n$（$k\ge1$）の余ファイバー $C_f=S^n\cup_fe^{n+k}$ で、$\Sq^k:H^n(C_f)\to H^{n+k}(C_f)$ が $0$ でないなら、$f$ をどれだけ懸垂しても、定値写像とホモトピックにならない。
+\end{prop}
+\begin{proof}
+$C_{\Sus^mf}=\Sus^mC_f$ なので、$\Sq^k\ne0$ は懸垂しても変わらない。$\Sus^mf$ が定値写像とホモトピックなら、$C_{\Sus^mf}\simeq S^{n+m}\vee S^{n+k+m}$ で、$H^{n+m}$ の元は、つぶす写像 $r:C_{\Sus^mf}\to S^{n+m}$ によって $S^{n+m}$ から来る。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+H^{n+m}(S^{n+m})\arrow[r,"\Sq^k"]\arrow[d,"r^*"',"\cong"] & H^{n+m+k}(S^{n+m})=0\arrow[d]\\ H^{n+m}(C)\arrow[r,"\Sq^k"] & H^{n+m+k}(C)
+\end{tikzcd}
+\end{zus}
+自然性から $\Sq^k=0$ となり、矛盾する。
+\end{proof}
+\begin{exbox}{小さい例：$\eta$ と、$\pi_{n+1}(S^n)$}
+$\CP^2=S^2\cup_\eta e^4$ で $\Sq^2(y)=y^2\ne0$ なので、$\Sus^{n-2}\eta\in\pi_{n+1}(S^n)$ は $0$ でない。第1巻~定理~7.11 の $\pi_4(S^3)=\Z/2$ の生成元は、$\Sus\eta$ である。
+\begin{zus}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\node[celdot] (a) at (0,0){};\node[celdot] (b) at (0,1.1){};\draw[->,smc] (a) to[bend right=35] node[right,font=\scriptsize]{$\Sq^2$} (b);\node[font=\scriptsize] at (-0.35,0){$2$};\node[font=\scriptsize] at (-0.35,1.1){$4$};\node at (0.1,-0.5){$\CP^2$};
+\draw[->] (1.3,0.5)--(2.3,0.5) node[midway,above]{$\Sus$};
+\begin{scope}[xshift=3.3cm]\node[celdot] (a) at (0,0){};\node[celdot] (b) at (0,1.1){};\draw[->,smc] (a) to[bend right=35] node[right,font=\scriptsize]{$\Sq^2$} (b);\node[font=\scriptsize] at (-0.35,0){$3$};\node[font=\scriptsize] at (-0.35,1.1){$5$};\node at (0.1,-0.5){$\Sus\CP^2$};\end{scope}
+\node at (5.2,0.5){$\not\simeq$};
+\begin{scope}[xshift=6.7cm]\node[celdot] at (0,0){};\node[celdot] at (0,1.1){};\node[font=\scriptsize] at (-0.35,0){$3$};\node[font=\scriptsize] at (-0.35,1.1){$5$};\node at (0.1,-0.5){$S^3\vee S^5$};\end{scope}
+\end{tikzpicture}
+\end{zus}
+同じように、$\HP^2$ の $\Sq^4$ から $\nu:S^7\to S^4$、八元数の射影平面の $\Sq^8$ から $\sigma:S^{15}\to S^8$（懸垂同型の $\sigma$ とは別のもの）が、安定に $0$ でないことが分かる。
+\end{exbox}
+
+\subsection{整数係数の持ち上げ \texorpdfstring{$\SqZ$}{Sq3Z}}\label{F:ss:sqz}
+\begin{defn}\label{F:def:SqZ}
+$\SqZ:=\beta_\Z\circ\Sq^2\circ\rho:H^p(X;\Z)\to H^{p+3}(X;\Z)$ とおく。
+\end{defn}
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em]
+H^p(X;\Z)\arrow[r,"\SqZ"]\arrow[d,"\rho"'] & H^{p+3}(X;\Z)\arrow[r,"\rho"] & H^{p+3}(X;\Z/2)\\ H^p(X;\Z/2)\arrow[r,"\Sq^2"] & H^{p+2}(X;\Z/2)\arrow[u,"\beta_\Z"']\arrow[ur,"\Sq^1"'] &
+\end{tikzcd}
+\end{zus}
+$\rho\,\SqZ=\Sq^1\Sq^2\rho=\Sq^3\rho$ なので（最後の等号は \eqref{F:eq:adem}）、$\SqZ$ は $\Sq^3$ の整数係数への持ち上げである。$\beta_\Z$ の像に入るので、$2\,\SqZ=0$ である。
+\begin{equation}\label{F:eq:SqZ0}
+\SqZ(a)=0\iff\Sq^2(\rho a)\text{ が、整数係数の元の像である}
+\end{equation}
+ことも、長完全列から分かる。次の節で、これが $K$ 理論の $d_3$ であることを示す。
+
+\subsection*{§\ref*{F:sec6} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$\Sq^i$ は次数を $i$ 上げる}「平方」という名前だが、次数が $2$ 倍になるのは、$\Sq^n:H^n\to H^{2n}$ のときだけである。
+\item \komidashi{$\Sq^i(x^2)$}$\Sq^i$ は準同型なので $\Sq^i(x+y)=\Sq^i(x)+\Sq^i(y)$ だが、積については Cartan の公式を使う。$\Sq^1(x^2)=2x\Sq^1(x)=0$ である。
+\item \komidashi{$\bar\beta$ と $\beta_\Z$}$\Sq^1=\bar\beta$ は $\Z/2$ 係数の元、$\beta_\Z$ は整数係数の元を与える。$\bar\beta x=0$ でも $\beta_\Z x\ne0$ のことがある（$\beta_\Z x$ が $2$ で割り切れるとき）。
+\end{itemize}
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 作用素 $H^n(-;A)\to H^m(-;B)$ は、$H^m(K(A,n);B)$ の元。安定なら準同型。
+\item $P(x)=\sum t^{n-i}\ot\Sq^i(x)$。対角線の上で、2~乗を $\RP^\infty$ の方向に展開したもの。
+\item $\Sq^0=\id$、$\Sq^1=\bar\beta$、$\Sq^n(x)=x^2$（$\deg x=n$）、$\Sq(xy)=\Sq(x)\Sq(y)$。
+\item $\Sq^i(t^n)=\binom nit^{n+i}$、$\Sq^{2i}(y^n)=\binom niy^{n+i}$。
+\item $\SqZ=\beta_\Z\Sq^2\rho$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{F:sec6} の問題}
+\begin{probl}{★基本}{F_sq}
+(a) $H^*(\RP^\infty)$ で、$\Sq^1$、$\Sq^2$、$\Sq^3$、$\Sq^4$ の $t^5$、$t^6$、$t^7$ での値を求めよ。(b) $\RP^4/\RP^2$ は $S^3\vee S^4$ とホモトピー同値か。(c) $\RP^5/\RP^2$ について、$\Sq^1$ と $\Sq^2$ をすべて求め、例~\ref{F:ex:rp} のような絵に描け。
+\end{probl}
+\begin{probl}{★標準}{F_cp}
+$\CP^{n+1}/\CP^{n-1}$ は、$S^{2n}$ に $e^{2n+2}$ を貼ったものである。(a) $\Sq^2:H^{2n}\to H^{2n+2}$ を求めよ。(b) $n$ が奇数のとき、$\CP^{n+1}/\CP^{n-1}\not\simeq S^{2n}\vee S^{2n+2}$ を示せ。(c) $n\ge2$ が偶数のときはどうか。\hint{$\pi_{2n+1}(S^{2n})=\Z/2$ と、その生成元の余ファイバーを使う。}
+\end{probl}
+\begin{probl}{標準}{F_z4}
+(a) $x\in H^n(X;\Z/2)$ について、$\Sq^1(x)=0$ であることと、$x$ が $H^n(X;\Z/4)$ から来ることは同じであることを示せ。(b) $\Sq^1(x)=0$ だが、$x$ が $H^n(X;\Z)$ から来ない例を挙げよ。(c) $\SqZ(a)\ne0$ だが $\Sq^3(\rho a)=0$ となるための条件を、長完全列を使って書け。そのような例を 1~つ作れ（補題~\ref{G:lem:X} を読んだあとでよい）。
+\end{probl}
+\begin{probl}{発展}{F_pow}
+$H^*(X)=\Ft[x]/(x^3)$、$\deg x=n\ge1$ とする（$\RP^2$、$\CP^2$、$\HP^2$ など）。(a) $n$ が $2$ の冪でなければ、$\Sq^n$ は、$\Sq^i$（$0<i<n$）の合成の和で書ける\tC（Adem の関係式による）。これを使って、$n$ が $2$ の冪であることを示せ。(b) \eqref{F:eq:adem} を使って、$n=3$ の場合を直接示せ。(c) $f:S^{2n-1}\to S^n$ の余ファイバーで $x^2\ne0$ となる $f$（Hopf 不変量が奇数の写像）があるなら、$n$ について何が言えるか。
+\end{probl}

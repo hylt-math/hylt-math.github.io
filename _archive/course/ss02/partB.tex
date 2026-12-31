@@ -1,0 +1,377 @@
+%==================================================
+% スペクトル系列 第2巻　§2
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{一般コホモロジー：公理と図式追跡}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 特異コホモロジーの性質のうち、「点のコホモロジーが次数 $0$ だけにある」こと以外を公理にする。これをみたすものが、一般コホモロジーである。
+\item 三つ組の完全列、Mayer--Vietoris の完全列、懸垂同型は、公理だけから、図式追跡で出てくる。三つ組の完全列は、4~本の列を編んだ\emph{組みひも図式}で示す。
+\item 自然変換が点の上で同型なら、すべての有限 CW 複体の上で同型である（比較定理）。無限の CW 複体では、極限からのずれ $\limone$ が現れる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{公理}\label{B:ss:ax}
+空間の対 $(X,A)$ は、とくに断らなければ、有限 CW 複体 $X$ と部分複体 $A$ の組とし、\emph{有限 CW 対}という。写像 $f:(X,A)\to(Y,B)$ は、$f(A)\subset B$ となる連続写像である。
+
+\begin{defn}\label{B:def:theory}
+各整数 $n$ について、有限 CW 対に Abel 群を対応させる反変関手 $(X,A)\mapsto h^n(X,A)$ と、自然な準同型 $\delta:h^n(A)\to h^{n+1}(X,A)$ があり（$h^n(X):=h^n(X,\emptyset)$ と書く）、次をみたすとき、$h^*$ を\emph{一般コホモロジー}という。
+\begin{description}[leftmargin=2em,labelindent=0pt,font=\normalfont,before=\raggedright]
+\item[{\komidashi{(H1) ホモトピー}}]ホモトピックな写像 $(X,A)\to(Y,B)$ は、同じ準同型を引き起こす。
+\item[{\komidashi{(H2) 完全列}}]次の列は完全である。
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+\cdots\arrow[r] & h^n(X,A)\arrow[r] & h^n(X)\arrow[r] & h^n(A)\arrow[r,"\delta"] & h^{n+1}(X,A)\arrow[r] & \cdots
+\end{tikzcd}
+\end{zus}
+\item[{\komidashi{(H3) 切除}}]$X$ が 2~つの部分複体 $A$、$B$ の和なら、制限 $h^n(X,A)\to h^n(B,A\cap B)$ は同型である。
+\end{description}
+$h^*(\pt)$ を\emph{係数}という。
+\end{defn}
+\begin{zus}
+\begin{zu}{切除：$A$ の外側だけを見る}
+\begin{tikzpicture}[gph]
+\begin{scope}
+\draw[fill=gray!20] (0,0) circle (0.95);\draw[fill=blue!12] (1.25,0) circle (0.95);\begin{scope}\clip (0,0) circle (0.95);\fill[gray!35] (1.25,0) circle (0.95);\end{scope}\draw (0,0) circle (0.95);\draw (1.25,0) circle (0.95);
+\node at (-0.35,0){$A$};\node at (1.6,0){$B$};\node at (0.62,-1.25){$h^n(X,A)$};
+\end{scope}
+\node at (3.1,0){$\cong$};
+\begin{scope}[xshift=3.7cm]
+\draw[fill=blue!12] (1.25,0) circle (0.95);\begin{scope}\clip (1.25,0) circle (0.95);\fill[gray!35] (0,0) circle (0.95);\draw (0,0) circle (0.95);\end{scope}\draw (1.25,0) circle (0.95);
+\node at (1.6,0){$B$};\node at (1.25,-1.25){$h^n(B,A\cap B)$};
+\end{scope}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+特異コホモロジー $H^*(-;M)$ は、もちろんこれをみたす。$H^*(-;M)$ だけがもつ性質は、「$n\ne0$ なら $H^n(\pt;M)=0$」という\emph{次元公理}である。それを外すと、係数が何行にも広がった理論が入ってくる。
+\begin{zus}
+\begin{zu}{特異コホモロジーの係数}
+\begin{tikzpicture}[x=1cm,y=0.42cm,every node/.style={font=\small,inner sep=2pt}]
+\foreach \y/\t in {3/{0},2/{0},1/{0},0/{M},-1/{0},-2/{0},-3/{0},-4/{0}}{\node[text=whc,font=\scriptsize] at (0,\y){$\y$};\node at (1,\y){$\t$};}
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$K$ 理論の係数}
+\begin{tikzpicture}[x=1cm,y=0.42cm,every node/.style={font=\small,inner sep=2pt}]
+\foreach \y/\t in {3/{0},2/{\Z},1/{0},0/{\Z},-1/{0},-2/{\Z},-3/{0},-4/{\Z}}{\node[text=whc,font=\scriptsize] at (0,\y){$\y$};\node at (1,\y){$\t$};}
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{複素コボルディズムの係数}
+\begin{tikzpicture}[x=1cm,y=0.42cm,every node/.style={font=\small,inner sep=2pt}]
+\foreach \y/\t in {3/{0},2/{0},1/{0},0/{\Z},-1/{0},-2/{\Z},-3/{0},-4/{\Z^2}}{\node[text=whc,font=\scriptsize] at (0,\y){$\y$};\node at (1,\y){$\t$};}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+
+\begin{ex}[$K$ 理論]\label{B:ex:K}
+指数定理2 の $K$ 群は、コンパクト Hausdorff 空間の対に対して定義されていて、周期性写像 $K^n(X,A)\cong K^{n-2}(X,A)$ をもつ（指数定理2~系~4.36、定義~5.2）。これを使って、すべての整数 $n$ に $K^n$ を広げる。(H1) は指数定理2~命題~3.3、(H2) は定理~3.12 と定理~5.4、(H3) は、$K^n(X,A)$ が商空間 $X/A$ だけで決まること（$A\cup B=X$ なら $X/A=B/(A\cap B)$）から分かる。係数は $K^{2k}(\pt)=\Z$、$K^{2k+1}(\pt)=0$ である。ほかの例は §\ref{C:sec3} で挙げる。
+\end{ex}
+
+公理からすぐに分かることを、3~つ挙げる。
+\begin{enumerate}[before=\raggedright]
+\item $h^n(X,X)=0$ である。$(X,X)$ の完全列で、$h^n(X)\to h^n(X)$ が恒等写像だからである。とくに $h^n(\emptyset)=0$ である。
+\item $h^n(X\sqcup Y)\cong h^n(X)\oplus h^n(Y)$ である。(H3) により $h^n(X\sqcup Y,Y)\cong h^n(X)$ で、$(X\sqcup Y,Y)$ の完全列は、包含 $X\to X\sqcup Y$ への制限によって分裂する。
+\item $A\ne\emptyset$ なら $h^n(X,A)\cong h^n(X/A,\pt)$ である（$\pt=A/A$）。$A$ の上に錐 $\Cn A$ を立てた空間を間におく。
+\end{enumerate}
+\begin{zus}
+\begin{tikzpicture}[gph]
+\begin{scope}
+\draw[fill=blue!10] (0,0) ellipse (1.15 and 0.42);\draw[fill=gray!45] (0,0) ellipse (0.45 and 0.15);\node at (0,-0.75){$(X,A)$};\node at (0.78,0){\scriptsize$X$};\node at (0,0.0){\scriptsize$A$};
+\end{scope}
+\node at (2.0,0.1){$\xrightarrow{\ \text{(H3)}\ }$};
+\begin{scope}[xshift=4cm]
+\draw[fill=blue!10] (0,0) ellipse (1.15 and 0.42);\draw[fill=gray!30] (-0.45,0)--(0,1.05)--(0.45,0) arc (0:-180:0.45 and 0.15);\draw[densely dotted] (0.45,0) arc (0:180:0.45 and 0.15);\node at (0,-0.75){$(X\cup\Cn A,\ \Cn A)$};
+\end{scope}
+\node at (6.05,0.1){$\xrightarrow{\ \text{(H1)}\ }$};
+\begin{scope}[xshift=8cm]
+\draw[fill=blue!10] (-1.15,0) .. controls (-0.9,-0.5) and (-0.3,-0.45) .. (0,-0.42) .. controls (0.3,-0.45) and (0.9,-0.5) .. (1.15,0) .. controls (0.9,0.35) and (0.35,0.35) .. (0,0.05) .. controls (-0.35,0.35) and (-0.9,0.35) .. (-1.15,0);\fill (0,0.05) circle (1.3pt);\node at (0,-0.75){$(X/A,\pt)$};
+\end{scope}
+\end{tikzpicture}
+\end{zus}
+左の同型は切除である。右では、錐をつぶす写像 $X\cup\Cn A\to X/A$ と $\Cn A\to\pt$ がどちらもホモトピー同値なので\tC、2~つの対の完全列のはしごに五項補題（圏論2~問~5(a)）を使えばよい。
+
+\subsection{三つ組の完全列：4 本の列を編む}\label{B:ss:braid}
+$A\subset B\subset X$ を部分複体の列とする。対の完全列は 3~本ある。$(B,A)$、$(X,A)$、$(X,B)$ の列である。この 3~本から、4~本目の列
+\begin{equation}\label{B:eq:triple}
+\begin{tikzcd}[column sep=2em]
+\cdots\arrow[r] & h^n(X,B)\arrow[r] & h^n(X,A)\arrow[r] & h^n(B,A)\arrow[r,"\delta"] & h^{n+1}(X,B)\arrow[r] & \cdots
+\end{tikzcd}
+\end{equation}
+の完全性が出る。ここで $\delta$ は、合成 $h^n(B,A)\to h^n(B)\xrightarrow{\delta}h^{n+1}(X,B)$ である。4~本を、次のように編む。
+\begin{equation}\label{B:eq:braid}
+\begin{tikzcd}[column sep=0.9em,row sep=2.6em]
+ & h^n(X)\arrow[dr,kb]\arrow[rr,ka,bend left=30] & & h^n(A)\arrow[dr,ka]\arrow[rr,kc,bend left=30] & & h^{n+1}(B,A)\arrow[dr,kc] & \\
+h^n(X,A)\arrow[ur,ka]\arrow[dr,kd] & & h^n(B)\arrow[ur,kc]\arrow[dr,kb] & & h^{n+1}(X,A)\arrow[ur,kd]\arrow[dr,ka] & & h^{n+1}(B)\\
+ & h^n(B,A)\arrow[ur,kc]\arrow[rr,kd,bend right=30] & & h^{n+1}(X,B)\arrow[ur,kd]\arrow[rr,kb,bend right=30] & & h^{n+1}(X)\arrow[ur,kb] &
+\end{tikzcd}
+\end{equation}
+青が $(X,A)$、橙が $(X,B)$、緑が $(B,A)$ の列で、赤の破線が三つ組の列である。どの三角形も四角形も可換である（$h^n$ の関手性と、$\delta$ の自然性）。どの群も、ちょうど 2~本の列に入っている。
+
+\begin{prop}[三つ組の完全列]\label{B:prop:triple}
+\tP\ 列 \eqref{B:eq:triple} は完全で、三つ組の写像について自然である。
+\end{prop}
+\begin{proof}
+\dan{続く 2~つの合成が $0$}$h^n(X,B)\to h^n(X,A)\to h^n(B,A)$ は $h^n(B,B)=0$ を通る。残りの 2~つは、図 \eqref{B:eq:braid} の赤の道を、別の色の道で置き換えると、$1$~本の完全列の中の続く 2~歩が現れる。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em,row sep=1.8em]
+h^n(X,A)\arrow[r,kd]\arrow[d,ka] & h^n(B,A)\arrow[r,kd]\arrow[d,kc] & h^{n+1}(X,B)\\ h^n(X)\arrow[r,kb] & h^n(B)\arrow[ur,kb]
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=1.6em,row sep=1.8em]
+h^n(B,A)\arrow[r,kd]\arrow[d,kc] & h^{n+1}(X,B)\arrow[r,kd] & h^{n+1}(X,A)\\ h^n(B)\arrow[ur,kb]\arrow[r,kc] & h^n(A)\arrow[ur,ka] &
+\end{tikzcd}
+\end{zus}
+上は橙の 2~歩、下は緑の 2~歩なので、$0$ である。
+
+あとは、$0$ に行く元が左から来ることを、3~か所で示す。どれも、「隣の列に逃がして戻り、ずれを直す」という同じ手順である。
+
+\dan{$h^n(X,A)$ で}$x\in h^n(X,A)$ が $h^n(B,A)$ で $0$ になるとする。
+\begin{zus}
+\begin{zu}{(i) $h^n(X)$ に逃がす}
+\begin{tikzcd}[column sep=1.8em,row sep=1.6em]
+y\arrow[dr,mapsto,kb] & & \\ & x'\arrow[dr,mapsto,kb] & \\ x\arrow[ur,mapsto,ka]\arrow[dr,mapsto,kd] & & 0\\ & 0\arrow[ur,mapsto,kc] &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{(ii) ずれ $x-\bar y$ を直す}
+\begin{tikzcd}[column sep=1.8em,row sep=1.6em]
+b\arrow[r,mapsto,kc]\arrow[d,mapsto,kb] & a\arrow[r,mapsto,kc]\arrow[d,mapsto,ka] & 0\\ \delta b\arrow[r,mapsto,kd] & x-\bar y\arrow[r,mapsto,ka] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(i) $x$ の $h^n(X)$ での像を $x'$ とする。$x'$ は $h^n(B)$ で $0$ になるから、$h^n(X,B)$ の元 $y$ から来る。(ii) $y$ の $h^n(X,A)$ での像を $\bar y$ とする。$x-\bar y$ は $h^n(X)$ で $0$ になるので、$h^{n-1}(A)$ の元 $a$ から来る。$x$ も $\bar y$ も $h^n(B,A)$ で $0$ になるので、$a$ は $h^n(B,A)$ で $0$ になり、$h^{n-1}(B)$ の元 $b$ から来る。よって $x-\bar y$ は、$\delta b\in h^n(X,B)$ の像で、$x$ は $y+\delta b$ の像である。
+
+\dan{$h^n(B,A)$ で}$z\in h^n(B,A)$ が $h^{n+1}(X,B)$ で $0$ になるとする。
+\begin{zus}
+\begin{zu}{(i) $h^n(B)$ に逃がす}
+\begin{tikzcd}[column sep=1.8em,row sep=1.6em]
+w\arrow[r,mapsto,ka] & x\arrow[r,mapsto,ka]\arrow[d,mapsto,kb] & 0\\ z\arrow[r,mapsto,kc]\arrow[dr,mapsto,kd] & z'\arrow[r,mapsto,kc]\arrow[d,mapsto,kb] & 0\arrow[u,equal]\\ & 0 &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{(ii) ずれ $z-\bar w$ を直す}
+\begin{tikzcd}[column sep=1.8em,row sep=1.6em]
+a\arrow[r,mapsto,ka]\arrow[dr,mapsto,kc] & \delta a\arrow[d,mapsto,kd] & \\ & z-\bar w\arrow[r,mapsto,kc] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(i) $z$ の $h^n(B)$ での像 $z'$ は、$h^{n+1}(X,B)$ で $0$ になるから、$h^n(X)$ の元 $x$ から来る。$x$ は $h^n(A)$ で $0$ になる（$z'$ がそうだから）ので、$h^n(X,A)$ の元 $w$ から来る。(ii) $w$ の $h^n(B,A)$ での像を $\bar w$ とすると、$z-\bar w$ は $h^n(B)$ で $0$ になり、$h^{n-1}(A)$ の元 $a$ から来る。その道は $h^n(X,A)$ を通るので、$z$ は $w+\delta a$ の像である。
+
+\dan{$h^{n+1}(X,B)$ で}$y\in h^{n+1}(X,B)$ が $h^{n+1}(X,A)$ で $0$ になるとする。
+\begin{zus}
+\begin{zu}{(i) $h^n(B)$、$h^n(A)$ に逃がす}
+\begin{tikzcd}[column sep=1.8em,row sep=1.6em]
+x\arrow[r,mapsto,ka] & a\arrow[dr,mapsto,ka] & \\ b\arrow[ur,mapsto,kc]\arrow[dr,mapsto,kb] & & 0\\ & y\arrow[ur,mapsto,kd] &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{(ii) $b$ を $b-x|_B$ に取り替える}
+\begin{tikzcd}[column sep=1.8em,row sep=1.6em]
+z\arrow[r,mapsto,kc]\arrow[dr,mapsto,kd] & b-x|_B\arrow[r,mapsto,kc]\arrow[d,mapsto,kb] & 0\\ & y &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+(i) $y$ は $h^{n+1}(X)$ でも $0$ になるので、$h^n(B)$ の元 $b$ から来る。$b$ の $h^n(A)$ での像 $a$ は、$h^{n+1}(X,A)$ で $0$ になるから、$h^n(X)$ の元 $x$ から来る。(ii) $b-x|_B$ は $h^n(A)$ で $0$ になり、$h^{n+1}(X,B)$ では、やはり $y$ に行く。よって $h^n(B,A)$ の元 $z$ から来て、$z$ は $y$ に行く。
+
+自然性は、対の完全列の自然性による。
+\end{proof}
+$A=\pt$（基点）なら、\eqref{B:eq:triple} は、あとで使う被約コホモロジーの完全列になる。§\ref{D:sec4} の完全対は、骨格の三つ組 $X_{p-1}\subset X_p\subset X$ のこの列をつないだものである。
+
+\subsection{Mayer--Vietoris の完全列}\label{B:ss:mv}
+\begin{prop}\label{B:prop:mv}
+\tP\ $X$ が 2~つの部分複体 $U$、$V$ の和なら、次の完全列がある。
+\begin{equation}\label{B:eq:mv}
+\cdots\to h^n(X)\to h^n(U)\oplus h^n(V)\xrightarrow{\ (u,v)\mapsto u-v\ }h^n(U\cap V)\xrightarrow{\ \Delta\ }h^{n+1}(X)\to\cdots
+\end{equation}
+\end{prop}
+\begin{proof}
+対 $(X,V)$ の列から、対 $(U,U\cap V)$ の列への制限を考える。切除により、3~本に 1~本の縦の射が同型である。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em]
+\cdots\arrow[r] & h^n(X,V)\arrow[r]\arrow[d,"\cong"',"\ \text{\scriptsize (H3)}"] & h^n(X)\arrow[r]\arrow[d] & h^n(V)\arrow[r]\arrow[d] & h^{n+1}(X,V)\arrow[r]\arrow[d,"\cong"] & \cdots\\ \cdots\arrow[r] & h^n(U,U\cap V)\arrow[r] & h^n(U)\arrow[r] & h^n(U\cap V)\arrow[r] & h^{n+1}(U,U\cap V)\arrow[r] & \cdots
+\end{tikzcd}
+\end{zus}
+第1巻~命題~2.1（Barratt--Whitehead の補題）を使えばよい。
+\end{proof}
+第1巻~例~2.2 と、図式も証明も同じである。特異コホモロジーに固有のことは、何も使っていなかった。
+
+\subsection{被約コホモロジーと懸垂}\label{B:ss:susp}
+基点 $\pt\in X$（$0$ 胞体とする）を選び、$\hr^n(X):=h^n(X,\pt)$ とおく。これを\emph{被約コホモロジー}という。$X\to\pt$ により $h^n(X)\to h^n(\pt)$ は分裂するので、
+\begin{equation}\label{B:eq:red}
+h^n(X)\cong\hr^n(X)\oplus h^n(\pt),\qquad\hr^n(X)=\Ker\bigl(h^n(X)\to h^n(\pt)\bigr)
+\end{equation}
+である。$h^n(X,A)\cong\hr^n(X/A)$ と、三つ組 $\pt\in A\subset X$ の列から、被約な完全列
+\begin{equation}\label{B:eq:redles}
+\begin{tikzcd}[column sep=2em]
+\cdots\arrow[r] & \hr^n(X/A)\arrow[r] & \hr^n(X)\arrow[r] & \hr^n(A)\arrow[r,"\delta"] & \hr^{n+1}(X/A)\arrow[r] & \cdots
+\end{tikzcd}
+\end{equation}
+が得られる。$X=\Cn A$（$A$ の錐。基点の上の線分はつぶしておく）とすると、$\Cn A$ は可縮なので $\hr^*(\Cn A)=0$ である。$\Cn A/A$ は懸垂 $\Sus A$ だから、
+\begin{equation}\label{B:eq:sus}
+\sigma:=\delta:\ \hr^n(A)\xrightarrow{\ \cong\ }\hr^{n+1}(\Sus A)
+\end{equation}
+となる。これを\emph{懸垂同型}という。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\begin{scope}
+\draw[fill=gray!45] (0,0) ellipse (0.7 and 0.2);\node at (0,-0.6){$A$};
+\end{scope}
+\node at (1.55,0.1){$\subset$};
+\begin{scope}[xshift=3.1cm]
+\draw[fill=blue!10] (-0.7,0)--(0,1.05)--(0.7,0) arc (0:-180:0.7 and 0.2);\draw[densely dotted] (0.7,0) arc (0:180:0.7 and 0.2);\node at (0,-0.6){$\Cn A\simeq\pt$};
+\end{scope}
+\node at (4.95,0.1){$\longrightarrow$};
+\begin{scope}[xshift=6.9cm]
+\draw[fill=blue!10] (0,1.05) .. controls (-1,0.6) and (-1,0) .. (0,-0.3) .. controls (1,0) and (1,0.6) .. (0,1.05);\draw (-0.73,0.42) arc (180:360:0.73 and 0.17);\draw[densely dotted] (-0.73,0.42) arc (180:0:0.73 and 0.17);\node at (0,-0.6){$\Cn A/A=\Sus A$};
+\end{scope}
+\end{tikzpicture}
+\end{zus}
+$S^k=\Sus^kS^0$、$\hr^n(S^0)=h^n(\pt)$ なので、球面の値は、係数をずらしただけである。
+\begin{equation}\label{B:eq:sph}
+\sigma^k:h^{n-k}(\pt)\xrightarrow{\ \cong\ }\hr^n(S^k),\qquad h^n(D^k,S^{k-1})\cong\hr^n(D^k/S^{k-1})\cong h^{n-k}(\pt)
+\end{equation}
+逆に、$\hr^n$ だけがあれば $h^n(X,A):=\hr^n(X/A)$（$X/\emptyset$ は、$X$ に離れた基点を付けたもの $X_+$ とする）と定めて、もとに戻せる（$\delta$ の作り方は、下の図のあとで述べる）。だから、一般コホモロジーは、\emph{ホモトピー不変で、余ファイバー列を完全列に移し、懸垂同型をもつ関手の列 $\hr^n$} といっても同じである。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=1.4em]
+A\arrow[r,"f"] & X\arrow[r] & C_f\arrow[r] & \Sus A\arrow[r,"\Sus f"] & \Sus X\arrow[r] & \cdots\\ \hr^n(A) & \hr^n(X)\arrow[l,"f^*"'] & \hr^n(C_f)\arrow[l] & \hr^{n-1}(A)\arrow[l] & \hr^{n-1}(X)\arrow[l,"f^*"'] & \cdots\arrow[l]
+\end{tikzcd}
+\end{zus}
+ここで $C_f=X\cup_f\Cn A$ は、写像 $f$ の余ファイバー（写像錐）である（SW ホモトピー1~命題~2.3）。下の段の $\hr^{n-1}(A)\to\hr^n(C_f)$ は、$X$ をつぶす写像 $c:C_f\to\Sus A$ を使った $c^*\sigma$ である。
+
+\komidashi{符号}$f$ が包含 $A\subset X$ なら、$C_f\simeq X/A$ である。このとき $c^*\sigma$ は、\eqref{B:eq:redles} の $\delta$ と\emph{符号だけ}違い、$c^*\sigma=-\delta$ となる。実際、$W:=C_f$ とおくと、$W/A=X/A\vee\Sus A$ なので、$a\in\hr^{n-1}(A)$ の、対 $(W,A)$ についての $\delta a$ は、$X/A$ の側の成分 $\delta a$ と、$\Sus A$ の側の成分 $\sigma a$ の和になる。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em,row sep=2.2em]
+\hr^{n-1}(A)\arrow[r,"\delta"]\arrow[dr,"{(\delta,\,\sigma)}"'] & \hr^n(W/A)\arrow[r]\arrow[d,"\cong"] & \hr^n(W)\\ & \hr^n(X/A)\oplus\hr^n(\Sus A)\arrow[ur,"(u{,}v)\mapsto u+c^*v"'] &
+\end{tikzcd}
+\end{zus}
+上の段の合成は、完全列の続く 2~歩なので $0$ である。よって $\delta a+c^*\sigma a=0$ となる（$\hr^n(X/A)\cong\hr^n(W)$ とみた）。符号は核と像を変えないので、完全性を使うだけなら気にしなくてよい。$\hr^n$ から $h^n(X,A)$ を作るときは、$\delta:=-c^*\sigma$ とおけばよい。
+
+\begin{exbox}{小さい例：$h^*(S^1\times S^1)$ と $h^*(\CP^2)$ を、公理だけで}
+トーラス $T$ の $1$ 骨格は $S^1\vee S^1$ で、$T/(S^1\vee S^1)=S^2$ である。2~つの円への制限は、射影 $T\to S^1$ を使って分裂するので、$\hr^n(T)\to\hr^n(S^1\vee S^1)$ は全射で、完全列は短くなる。
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+0\arrow[r] & h^{n-2}(\pt)\arrow[r] & \hr^n(T)\arrow[r] & h^{n-1}(\pt)^2\arrow[r]\arrow[l,bend right=36,"\text{射影}"'] & 0
+\end{tikzcd}
+\end{zus}
+よって、$h^n(T)\cong h^n(\pt)\oplus h^{n-1}(\pt)^2\oplus h^{n-2}(\pt)$ である。どの理論でも、胞体ごとに係数が 1~つずつ並ぶ。
+
+$\CP^2=S^2\cup_\eta e^4$ ではどうか。$\delta:\hr^n(S^2)=h^{n-2}(\pt)\to\hr^{n+1}(S^4)=h^{n-3}(\pt)$ が残る。この $\delta$ は次数を $1$ 下げるので、特異コホモロジーでも $K$ 理論でも、位置の理由で $0$ である。ほかの理論では $0$ と限らない（問~\ref{pr:E_or}）。
+\end{exbox}
+
+\subsection{写像の和と、写像度}\label{B:ss:deg}
+$\Sus Y$ からの写像 $f,g:\Sus Y\to Z$ は、赤道をつぶす写像 $\nabla:\Sus Y\to\Sus Y\vee\Sus Y$ を使って足せる。$f+g:=(f\vee g)\circ\nabla$ である。
+\begin{zus}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\begin{scope}
+\draw[fill=blue!10] (0,1) .. controls (-1,0.6) and (-1,-0.6) .. (0,-1) .. controls (1,-0.6) and (1,0.6) .. (0,1);\draw (-0.75,0) arc (180:360:0.75 and 0.16);\draw[densely dotted] (-0.75,0) arc (180:0:0.75 and 0.16);\node at (0,-1.35){$\Sus Y$};
+\end{scope}
+\draw[->] (1.2,0)--(2.4,0) node[midway,above]{$\nabla$};
+\begin{scope}[xshift=3.5cm]
+\draw[fill=blue!10] (0,1) .. controls (-0.75,0.8) and (-0.75,0.2) .. (0,0) .. controls (0.75,0.2) and (0.75,0.8) .. (0,1);\draw[fill=orange!15] (0,0) .. controls (-0.75,-0.2) and (-0.75,-0.8) .. (0,-1) .. controls (0.75,-0.8) and (0.75,-0.2) .. (0,0);\node at (0,-1.35){$\Sus Y\vee\Sus Y$};
+\end{scope}
+\draw[->] (4.4,0.55)--(6.2,0.1) node[midway,above]{$f$};\draw[->] (4.4,-0.55)--(6.2,-0.1) node[midway,below]{$g$};
+\node at (6.6,0){$Z$};
+\end{tikzpicture}
+\end{zus}
+
+\begin{lem}\label{B:lem:add}
+\tP\ $(f+g)^*=f^*+g^*:\hr^n(Z)\to\hr^n(\Sus Y)$ である。
+\end{lem}
+\begin{proof}
+2~つの成分への制限により、$\hr^n(\Sus Y\vee\Sus Y)\cong\hr^n(\Sus Y)\oplus\hr^n(\Sus Y)$ である（逆の対応は $(a,b)\mapsto q_1^*a+q_2^*b$、$q_i$ は第 $i$ 成分だけを残す写像）。$q_i\nabla$ は恒等写像にホモトピックなので、$\nabla^*(a,b)=a+b$ となる。
+\begin{zus}
+\begin{tikzcd}[column sep=3.6em]
+\hr^n(Z)\arrow[r,"{(f^*,g^*)}"]\arrow[rr,bend right=24,"(f+g)^*"'] & \hr^n(\Sus Y)\oplus\hr^n(\Sus Y)\arrow[r,"\nabla^*=\text{ 和}"] & \hr^n(\Sus Y)
+\end{tikzcd}
+\end{zus}
+合成は、一方では $(f+g)^*$、もう一方では $f^*+g^*$ である。
+\end{proof}
+\begin{cor}\label{B:cor:deg}
+\tP\ $p\ge1$ とする。写像度 $k$ の写像 $f:S^p\to S^p$ は、どの理論でも、$\hr^n(S^p)\cong h^{n-p}(\pt)$ の上に $k$ 倍として働く。
+\end{cor}
+\begin{proof}
+$\pi_p(S^p)=\Z$ は $\id$ で生成され\tC、$S^p$ は弧状連結なので、$f$ は（基点を保たないかもしれないが）$k\cdot\id$ とホモトピックである。$S^p=\Sus S^{p-1}$ に補題~\ref{B:lem:add} を使えばよい。定値写像は $0$ を引き起こすので、$\id+(-\id)\simeq\ast$ から $(-\id)^*=-1$ となり、$k\le0$ でも成り立つ。
+\end{proof}
+$S^p$ から自分への写像について、特異コホモロジーで知っていることは、すべての理論で成り立つ。§\ref{D:sec4} で、どの理論でも $E_1$ ページの微分が同じ行列になるのは、このためである。一方、$S^{p+1}\to S^p$ のように次元の違う球面の間の写像は、理論によって違う働きをする。
+
+\subsection{比較定理}\label{B:ss:comp}
+一般コホモロジーの\emph{自然変換} $T:h^*\to k^*$ とは、自然な準同型 $T:h^n(X,A)\to k^n(X,A)$ の族で、$\delta$ と可換なものをいう。
+\begin{thm}[比較定理]\label{B:thm:comp}
+\tP\ 自然変換 $T:h^*\to k^*$ が、すべての $n$ で $h^n(\pt)\cong k^n(\pt)$ を引き起こすなら、すべての有限 CW 対 $(X,A)$ とすべての $n$ で、$T:h^n(X,A)\to k^n(X,A)$ は同型である。
+\end{thm}
+\begin{proof}
+$h^n(X,A)=\hr^n(X/A)$ なので、被約コホモロジー $\hr^n(X)$ について、$X$ の胞体の個数による帰納法で示す。$T$ は $\delta$ と、したがって $\sigma$ と可換だから、球面 $S^k$ では同型である。$X=\pt$ なら、どちらも $0$ である。そうでなければ、基点のほかの胞体のうち、次元が最大のもの $e^k$ を 1~つ選ぶ。$X$ は、部分複体 $X'$ に $e^k$ を付けたものである。$k\ge1$ なら、$X/X'=S^k$ で、次のはしごに五項補題を使う。
+\begin{zus}
+\begin{tikzcd}[column sep=1.8em]
+\hr^{n-1}(X')\arrow[r]\arrow[d,"\cong"',"\ \why{帰納法}"] & \hr^n(S^k)\arrow[r]\arrow[d,"\cong"',"\ \why{球面}"] & \hr^n(X)\arrow[r]\arrow[d,uqc,"T"] & \hr^n(X')\arrow[r]\arrow[d,"\cong"',"\ \why{帰納法}"] & \hr^{n+1}(S^k)\arrow[d,"\cong"',"\ \why{球面}"]\\ \tilde k^{n-1}(X')\arrow[r] & \tilde k^n(S^k)\arrow[r] & \tilde k^n(X)\arrow[r] & \tilde k^n(X')\arrow[r] & \tilde k^{n+1}(S^k)
+\end{tikzcd}
+\end{zus}
+$k=0$ なら、$X=X'\sqcup\pt$ で、直和の成分が 1~つ増えるだけである。
+\end{proof}
+自然変換があることが大切で、係数がただ同型なだけでは、何も言えない。2~つの理論を比べたければ、まず自然変換を作る。§\ref{D:ss:rat} では、この定理と同じ考えを、スペクトル系列の側で使う。
+
+\subsection{無限の CW 複体と \texorpdfstring{$\limone$}{lim1}}\label{B:ss:milnor}
+$\CP^\infty$ のような無限の CW 複体も扱いたい。そのときは、$h^*$ をすべての CW 対の上の関手とし、(H1)〜(H3) に、次を加える。
+\begin{description}[leftmargin=2em,labelindent=0pt,font=\normalfont,before=\raggedright]
+\item[{\komidashi{(H4) 加法性}}]無限個の非交和について、$h^n(\bigsqcup_iX_i)\cong\prod_ih^n(X_i)$（制限による）。
+\end{description}
+$X$ が部分複体の列 $X_0\subset X_1\subset X_2\subset\cdots$ の和のとき、$h^n(X)$ は $\Lim h^n(X_k)$ と等しいだろうか。Abel 群の列 $\cdots\to G_2\to G_1\to G_0$ について
+\[
+\Phi:\prod_kG_k\to\prod_kG_k,\qquad(g_k)\mapsto(g_k-g_{k+1}|_k)
+\]
+（$g|_k$ は $G_k$ での像）を考えると、$\Ker\Phi=\Lim G_k$ である。余核を $\limone G_k:=\Coker\Phi$ と書く。
+\begin{prop}[Milnor の完全列]\label{B:prop:milnor}
+\tP\ (H4) をみたす理論について、次の完全列がある。
+\begin{equation}\label{B:eq:milnor}
+0\to\limone h^{n-1}(X_k)\to h^n(X)\to\Lim h^n(X_k)\to0
+\end{equation}
+\end{prop}
+\begin{proof}
+$X_k\times[k,k+1]$ を順につないだ\emph{望遠鏡} $T=\bigcup_kX_k\times[k,k+1]\subset X\times[0,\infty)$ を考える。射影 $T\to X$ はホモトピー同値である\tC。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1.25cm,y=0.8cm]
+\foreach \k/\h/\c in {0/0.35/blue!12,1/0.6/orange!16,2/0.85/blue!12,3/1.1/orange!16}{\draw[fill=\c] (\k,-\h) rectangle (\k+1,\h);\node at (\k+0.5,0){\scriptsize$X_{\k}$};}
+\foreach \k/\h in {1/0.35,2/0.6,3/0.85}{\draw[khred,densely dashed] (\k,-\h)--(\k,\h);}
+\node at (4.4,0){$\cdots$};\foreach \k in {0,...,4}{\node[font=\scriptsize,text=whc] at (\k,-1.4){$\k$};}
+\node[text=blue!60!black] at (6.3,0.55){\small $U$：$k$ が偶数の部分};\node[text=smc] at (6.3,0){\small $V$：$k$ が奇数の部分};\node[text=khred] at (6.55,-0.55){\small $U\cap V=\bigsqcup X_k\times\{k+1\}$};
+\end{tikzpicture}
+\end{zus}
+$k$ が偶数の部分の和を $U$、奇数の部分の和を $V$ とする。(H4) により $h^n(U)\oplus h^n(V)=\prod_kh^n(X_k)$、$h^n(U\cap V)=\prod_kh^n(X_k)$ で、$X_k\times\{k+1\}$ は、$X_k\times[k,k+1]$ の右端と、$X_{k+1}\times[k+1,k+2]$ の左端にある。命題~\ref{B:prop:mv} の証明は、無限の CW 複体でもそのまま通る。その写像 $u-v$ は、第 $k$ 成分では、$k$ が偶数なら $g_k-g_{k+1}|_k$、奇数ならその $-1$ 倍になる。つまり、成分ごとの符号を除いて $\Phi$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+P^{n-1}\arrow[r,"\Phi"] & P^{n-1}\arrow[r]\arrow[dr,epi] & h^n(X)\arrow[r]\arrow[dr,epi] & P^n\arrow[r,"\Phi"] & P^n\\ & & \Coker\Phi=\limone h^{n-1}(X_k)\arrow[u,mono] & \Ker\Phi=\Lim h^n(X_k)\arrow[u,mono]
+\end{tikzcd}
+\end{zus}
+ここで $P^n:=\prod_kh^n(X_k)$ と書いた。この長い完全列を、核と余核で切ればよい。
+\end{proof}
+$G_{k+1}\to G_k$ がすべて全射なら、$g_0,g_1,\dots$ を順に選んで方程式 $\Phi(g)=c$ が解けるので、$\limone G_k=0$ である。§\ref{E:ss:cpn} の $h^*(\CP^\infty)$ はこの場合である。
+
+\subsection*{§\ref*{B:sec2} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{対の理論と被約の理論}$h^n(X)$ と $\hr^n(X)$ は、$h^n(\pt)$ の分だけ違う。特異コホモロジーでは $n=0$ だけの違いだが、$K$ 理論では、すべての偶数 $n$ で違う。
+\item \komidashi{次元より上も $0$ とは限らない}$X$ が $d$ 次元でも、$n>d$ で $h^n(X)=0$ とはいえない（$K$ 理論を思い出そう）。
+\item \komidashi{$h^n(S^k)$ と写像}球面の値は、どの理論でも係数だけで決まる。理論の個性は、次元の違う球面の間の写像に現れる。
+\item \komidashi{$h^*(\pt)$ が同じでも、理論は同じとは限らない}比較定理には、自然変換が要る。
+\end{itemize}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 公理は、ホモトピー、対の完全列、切除。$h^*(\pt)$ を係数という。
+\item 三つ組の完全列は、組みひも図式の 4~本目の列である。
+\item $\hr^n(A)\cong\hr^{n+1}(\Sus A)$、$\hr^n(S^k)\cong h^{n-k}(\pt)$。写像度 $k$ の写像は $k$ 倍。
+\item 点で同型な自然変換は、有限 CW 複体の上でいつも同型。
+\item $0\to\limone h^{n-1}(X_k)\to h^n(X)\to\Lim h^n(X_k)\to0$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_circle}
+$h^*$ を一般コホモロジー、$X$ を有限 CW 複体とする。(a) $X\times S^1\supset X\times\{1\}$ の対の完全列を使って、$h^n(X\times S^1)\cong h^n(X)\oplus h^{n-1}(X)$ を示せ。どの射が完全列を分裂させるか。\hint{$(X\times S^1)/(X\times\{1\})=\Sus(X_+)$。} (b) $h^n(T^3)$（$T^3=S^1\times S^1\times S^1$）を、$h^*(\pt)$ で表せ。(c) $K^0(T^3)$ と $K^1(T^3)$ の階数を求めよ。
+\end{probl}
+\begin{probl}{★標準}{B_rel}
+$A$、$B$ を $X$ の部分複体とする。三つ組 $(X,A\cup B,A)$ の列から三つ組 $(X,B,A\cap B)$ の列への、制限による射を考える。(a) はしごを描き、どの縦の射が同型かを言え。(b) 次の完全列（相対的な Mayer--Vietoris の完全列）を導け。
+\[
+\cdots\to h^n(X,A\cup B)\to h^n(X,A)\oplus h^n(X,B)\to h^n(X,A\cap B)\to h^{n+1}(X,A\cup B)\to\cdots
+\]
+\end{probl}
+\begin{probl}{標準}{B_tensor}
+$h^*$ を一般コホモロジーとする。(a) $h^*(-)\ot\Q$ は、一般コホモロジーであることを示せ。(b) $h^*(-)\ot\Z/2$ は、一般コホモロジーとは限らないことを、$h=H^*(-;\Z)$ と、写像度 $2$ の写像 $S^1\to S^1$ の余ファイバーで示せ。(c) $h^n(\pt)=0$（すべての $n$）なら、すべての有限 CW 対で $h^n(X,A)=0$ であることを示せ。
+\end{probl}
+\begin{probl}{発展}{B_tel}
+写像度 $2$ の写像 $S^1\to S^1\to S^1\to\cdots$ を、$S^1\times[k,k+1]$ の右端を次の左端に $2$ 倍写像で貼ってつないだ空間（望遠鏡）を $T$ とする。(a) 命題~\ref{B:prop:milnor} の証明をまねて、$H^2(T;\Z)\cong\limone(\cdots\xrightarrow2\Z\xrightarrow2\Z)$、$H^1(T;\Z)=0$ を示せ。(b) この $\limone$ が $\Z_2/\Z$（$\Z_2$ は $2$ 進整数の群）と同型であることを示せ。\hint{$(c_k)\mapsto\sum_k2^kc_k$ を考える。} (c) $H_1(T)=\Z[1/2]$ である。$\Ext^1(\Z[1/2],\Z)$ について、何が分かるか。
+\end{probl}

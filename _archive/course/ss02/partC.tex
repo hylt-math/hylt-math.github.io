@@ -1,0 +1,209 @@
+%==================================================
+% スペクトル系列 第2巻　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{一般コホモロジーはどこから来るか}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 一般コホモロジーは、空間 $E_n$ への写像のホモトピー類 $[X,E_n]$ として得られる。懸垂同型は、$E_n\simeq\Omega E_{n+1}$ という関係になる。
+\item 特異コホモロジー、$K$ 理論、安定コホモトピー、コボルディズムの係数を並べて比べる。
+\item 積をもつ理論の約束をまとめる。積と $\delta$ の関係は、§\ref{E:sec5} の積の法則のもとになる。
+\end{enumerate}
+\end{goalbox}
+この節の前半は、SW ホモトピー1~§3 の復習を、米田の補題（圏論1~§3）の言葉で言い直したものである。
+
+\subsection{写像のホモトピー類として}\label{C:ss:spec}
+基点つきの CW 複体とホモトピー同値な空間の列 $E_n$（$n\in\Z$）と、弱ホモトピー同値 $E_n\to\Omega E_{n+1}$ の組を、\emph{$\Omega$ スペクトラム}という（$n<0$ では $E_n:=\Omega^{-n}E_0$ とおけばよいので、$n\ge0$ だけで決まる）。$[X,Y]$ を、基点を保つ写像のホモトピー類の集合とする。
+\begin{prop}\label{C:prop:spec}
+\tP\ $\Omega$ スペクトラム $E$ について、$\tilde E^n(X):=[X,E_n]$ は、すべての基点つき CW 複体の上の（被約な、(H4) をみたす）一般コホモロジーである。係数は $E^n(\pt)=[S^0,E_n]=\pi_0(E_n)$ で、$k\ge\max(0,-n)$ について $\pi_k(E_{n+k})$ に等しい。
+\end{prop}
+\begin{proof}
+懸垂同型は、「懸垂からの写像は、ループの空間への写像と同じ」という随伴 $\Sus\adj\Omega$ から出る。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+\tilde E^{n+1}(\Sus X)=[\Sus X,E_{n+1}]\arrow[r,"\cong","\Sus\adj\Omega"'] & {[X,\Omega E_{n+1}]} & {[X,E_n]}=\tilde E^n(X)\arrow[l,"\cong"',"\text{仮定}"]
+\end{tikzcd}
+\end{zus}
+$[X,E_n]\cong[\Sus^2X,E_{n+2}]$ は、懸垂の座標を使った和で Abel 群になる。どの座標で足しても同じ和になるので、懸垂同型も $f^*$ も準同型である。余ファイバー列 $A\xrightarrow fX\to C_f$ について $[C_f,E_n]\to[X,E_n]\to[A,E_n]$ が完全なのは、「$g:X\to E_n$ が $C_f$ に延びること」と「$gf$ が定値写像とホモトピックなこと」が同じだからである。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+A\arrow[r,"f"]\arrow[dr,"gf\simeq\ast"'] & X\arrow[r]\arrow[d,"g"] & C_f=X\cup\Cn A\arrow[dl,some]\\ & E_n &
+\end{tikzcd}
+\end{zus}
+続きは、$X\to C_f\to\Sus A$ などに同じことを使う（SW ホモトピー1~命題~2.3・3.5）。(H4) は、非交和からの写像が、写像の組であることによる。
+\end{proof}
+
+逆も成り立つ。
+\begin{thm}[Brown の表現定理]\label{C:thm:brown}
+\tC\ (H1)〜(H4) をみたす一般コホモロジー $h^*$ には、$\Omega$ スペクトラム $E$ と自然な同型 $\hr^n(X)\cong[X,E_n]$ がある。
+\end{thm}
+$\id_{E_n}$ に対応する元 $\iota_n\in\hr^n(E_n)$ を\emph{普遍元}という。どの元 $x\in\hr^n(X)$ も、ただ 1~つのホモトピー類 $f:X\to E_n$ による引き戻し $x=f^*\iota_n$ である。米田の補題（圏論1~§3）から、次が分かる。
+\begin{cor}\label{C:cor:yoneda}
+\tP\ $h^*$、$k^*$ を (H1)〜(H4) をみたす理論とし、$\hr^n(X)\cong[X,E_n]$ とする。すべての基点つき CW 複体 $X$ について自然な（準同型とは限らない）写像 $\theta:\hr^n(X)\to\tilde k^m(X)$ は、元 $\theta(\iota_n)\in\tilde k^m(E_n)$ と 1~対~1 に対応する。
+\end{cor}
+$E_n$ はふつう無限の CW 複体なので、有限 CW 複体の上だけで自然な写像には、このままでは使えない。
+\begin{zus}
+\begin{zu}{どの $x$ も $\iota_n$ から来る}
+\begin{tikzcd}[column sep=2.6em]
+\hr^n(E_n)\arrow[r,"\theta"]\arrow[d,"f^*"'] & \tilde k^m(E_n)\arrow[d,"f^*"]\\ \hr^n(X)\arrow[r,"\theta"'] & \tilde k^m(X)
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{だから $\theta(x)=f^*\theta(\iota_n)$}
+\begin{tikzcd}[column sep=2.6em]
+\iota_n\arrow[r,mapsto]\arrow[d,mapsto] & \theta(\iota_n)\arrow[d,mapsto]\\ x\arrow[r,mapsto] & \theta(x)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+「自然な操作をすべて見つける」という問題が、「1~つの空間 $E_n$ のコホモロジーを計算する」という問題に変わる。§\ref{F:sec6} の出発点である。
+
+\subsection{例と、係数の表}\label{C:ss:ex}
+\begin{ex}\label{C:ex:list}
+(1) \emph{特異コホモロジー} $H^*(-;A)$。$E_n=K(A,n)$（$\pi_n=A$ で、ほかのホモトピー群が $0$ の空間）である。$K(\Z,1)=S^1$、$K(\Z,2)=\CP^\infty$、$K(\Z/2,1)=\RP^\infty$。
+
+(2) \emph{$K$ 理論}。$E_{2n}=\Z\times\BU$、$E_{2n+1}=\U$ である（SW ホモトピー1~例~3.4(3)）。例~\ref{B:ex:K} の $K^n$ を、すべての CW 複体の上に広げたものになる。
+
+(3) \emph{安定コホモトピー} $\pisu^n(X)=\varinjlim_k[\Sus^kX,S^{n+k}]$（有限複体の上の理論）。係数は $\pisu^{-k}(\pt)=\pis_k$（球面の安定ホモトピー群）で、$\pis_0=\Z$、$\pis_k=0$（$k<0$）、$k>0$ では有限群である（Serre\tC）。$\pis_1=\Z/2$ は Hopf の写像 $\eta:S^3\to S^2$ で生成される（SW ホモトピー1~定理~2.12）。
+
+(4) \emph{複素コボルディズム} $\MU^*$。階数 $n$ の普遍複素ベクトル束の Thom 空間 $\MU(n)$（単位円板の束の中で、境界の球面の束を $1$~点につぶした空間）から作る。有限複体の上では
+\[
+\widetilde{\MU}{}^{k}(X)=\varinjlim_n[\Sus^{2n-k}X,\MU(n)],\qquad\MU^*(\pt)=\Z[a_1,a_2,a_3,\dots],\quad\deg a_i=-2i
+\]
+である（係数の計算は Milnor、Novikov\tC）。
+\end{ex}
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l*{8}{>{\centering\arraybackslash}p{1.12cm}}@{}}
+\toprule
+次数 $q$ & $1$ & $0$ & $-1$ & $-2$ & $-3$ & $-4$ & $-5$ & $-6$\\
+\midrule
+$H^q(\pt;\Z)$ & $0$ & $\Z$ & $0$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+$K^q(\pt)$ & $0$ & $\Z$ & $0$ & $\Z$ & $0$ & $\Z$ & $0$ & $\Z$\\
+$\MU^q(\pt)$ & $0$ & $\Z$ & $0$ & $\Z$ & $0$ & $\Z^2$ & $0$ & $\Z^3$\\
+$\pisu^q(\pt)$ & $0$ & $\Z$ & $\Z/2$ & $\Z/2$ & $\Z/24$ & $0$ & $0$ & $\Z/2$\\
+\bottomrule
+\end{tabular}
+\caption{係数の比較（$\pis_2$ から先は【文献】）。$K$ 理論だけは、正の次数にも偶数ごとに $\Z$ が並ぶ。}\label{C:tab:coef}
+\end{table}
+
+\subsection{多様体で測る：ボルディズム}\label{C:ss:bord}
+\emph{一般ホモロジー} $h_*$ は、一般コホモロジーの矢印をすべて逆にしたものである。共変関手 $h_n(X,A)$ と、$\partial:h_n(X,A)\to h_{n-1}(A)$ があり、ホモトピー不変性、対の完全列、切除（$h_n(B,A\cap B)\cong h_n(X,A)$）をみたす。§\ref{B:sec2} の図式追跡は、どれもそのまま通る。例の中でいちばん目に見えるのが、\emph{ボルディズム}である。
+
+$X$ を空間とする。多様体は滑らかなものとする。向きづけられた（空でもよい）$n$ 次元閉多様体 $M$ と、連続写像 $f:M\to X$ の組 $(M,f)$ を考える。$(M,f)$ と $(M',f')$ が\emph{ボルダント}であるとは、向きづけられた $n+1$ 次元コンパクト多様体 $W$ と写像 $F:W\to X$ で、$\partial W=M\sqcup(-M')$、$F|_{\partial W}=f\sqcup f'$ となるものがあることをいう。
+\begin{zus}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\draw[fill=blue!8] (0,0.9) .. controls (1.2,0.9) and (1.6,0.35) .. (3,0.35) -- (3,-0.35) .. controls (1.6,-0.35) and (1.2,-0.9) .. (0,-0.9) -- (0,-0.3) .. controls (0.8,-0.25) and (0.8,0.25) .. (0,0.3) -- cycle;
+\draw[fill=gray!25] (0,0.6) ellipse (0.13 and 0.3);\draw[fill=gray!25] (0,-0.6) ellipse (0.13 and 0.3);\draw[fill=gray!25] (3,0) ellipse (0.14 and 0.35);
+\node at (-0.45,0){$M$};\node at (3.5,0){$M'$};\node at (1.6,0){$W$};
+\draw[->] (4.1,0)--(5.6,0) node[midway,above]{$F$};
+\draw[fill=orange!10] (6.9,0) ellipse (1.05 and 0.75);\node at (6.9,0){$X$};
+\end{tikzpicture}
+\end{zus}
+同値類の全体は、非交和を和として Abel 群 $\OSO_n(X)$ になる。対 $(X,A)$ については、境界つきの多様体で、境界が $A$ に入るもの $(M,\partial M)\to(X,A)$ を使い、$\partial[M,f]=[\partial M,f|_{\partial M}]$ とする。このとき、$(M,f)$ が $0$ であるとは、$n+1$ 次元の $W$ と $F:W\to X$ で、$M$ が $\partial W$ の一部、$F|_M=f$ で、$\partial W$ の残りの部分が $A$ に入るものがあることをいう。
+\begin{zus}
+\begin{zu}{$\OSO_n(X)\to\OSO_n(X,A)$ で $0$ なら、$A$ から来る}
+\begin{tikzpicture}[gph]
+\draw[fill=gray!18] (3.1,-0.95) rectangle (5.1,0.95);\node at (4.75,-0.65){$A$};\draw (-0.9,-0.95) rectangle (5.1,0.95);\node at (-0.55,-0.65){$X$};
+\draw[fill=blue!10] (0.3,0.6) .. controls (1.5,0.6) and (2.6,0.45) .. (3.8,0.45) -- (3.8,-0.45) .. controls (2.6,-0.45) and (1.5,-0.6) .. (0.3,-0.6);\draw[fill=gray!30] (0.3,0) ellipse (0.2 and 0.6);\draw[fill=gray!45] (3.8,0) ellipse (0.16 and 0.45);
+\node at (-0.2,0.3){$M$};\node at (1.9,0){$W$};\node at (4.25,0.25){$M'$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+この図のように、完全列は「$M$ を $A$ の中に押し込めるか」という問題になる。
+\begin{thm}[Conner--Floyd]\label{C:thm:cf}
+\tC\ $\OSO_*$ は一般ホモロジーである。係数 $\OSO_n:=\OSO_n(\pt)$ は、低い次数では
+\begin{center}\small
+\begin{tabular}{@{}l*{8}{>{\centering\arraybackslash}p{1.1cm}}@{}}
+\toprule
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+$\OSO_n$ & $\Z$ & $0$ & $0$ & $0$ & $\Z$ & $\Z/2$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+である（$\OSO_4$ は $\CP^2$ で生成され、同型は符号数で与えられる）。
+\end{thm}
+$\OSO_1=0$ は円が円板の境界であること、$\OSO_2=0$ は向きづけられた閉曲面がハンドル体の境界であることを表す。$[M,f]$ に、基本類の像 $f_*[M]\in H_n(X;\Z)$ を対応させると、一般ホモロジーの自然変換
+\begin{equation}\label{C:eq:mu}
+\mu:\OSO_n(X)\to H_n(X;\Z),\qquad\mu[M,f]=f_*[M]
+\end{equation}
+になる。\emph{どのホモロジー類も、多様体で表せるか}。これは $\mu$ が全射か、という問題で、§\ref{D:ss:hom} でスペクトル系列を使って調べる。
+
+\subsection{積をもつ理論}\label{C:ss:mult}
+\begin{defn}\label{C:def:mult}
+一般コホモロジー $h^*$ が\emph{乗法的}であるとは、外積
+\[
+\times:h^m(X,A)\ot h^n(Y,B)\to h^{m+n}(X\times Y,\ A\times Y\cup X\times B)
+\]
+と単位 $1\in h^0(\pt)$ が与えられ、次をみたすことをいう。
+\begin{enumerate}[before=\raggedright]
+\item 自然で、結合的で、$1$ は単位元である。座標の入れ替え $\tau:X\times Y\to Y\times X$ について、$\tau^*(y\times x)=(-1)^{mn}x\times y$ である。
+\item $\delta$ と両立する。$a\in h^m(A)$、$y\in h^n(Y,B)$ について $\delta(a\times y)=(\delta a)\times y$ である。左辺の $\delta$ は、$W:=A\times Y\cup X\times B$ とおいたときの、
+\begin{equation}\label{C:eq:delta}
+\begin{tikzcd}[column sep=2.2em]
+h^{m+n}(A\times Y,A\times B) & h^{m+n}(W,X\times B)\arrow[l,"\cong"',"\text{\scriptsize (H3)}"]\arrow[r,"\delta"] & h^{m+n+1}(X\times Y,W)
+\end{tikzcd}
+\end{equation}
+という、三つ組の $\delta$ である。
+\end{enumerate}
+\end{defn}
+(1) の符号から、第 2~の変数については、$x\in h^m(X,A)$、$b\in h^n(B)$ のとき
+\begin{equation}\label{C:eq:delta2}
+\delta(x\times b)=(-1)^m\,x\times\delta b
+\end{equation}
+となる。左辺の $\delta$ は、\eqref{C:eq:delta} で 2~つの辺の役割を入れ替えた、三つ組 $A\times Y\subset W\subset X\times Y$ の $\delta$ である。符号は、入れ替えを 2~回使うことから出る。
+\[
+\delta(x\times b)=(-1)^{mn}\tau^*\bigl(\delta(b\times x)\bigr)=(-1)^{mn}\tau^*(\delta b\times x)=(-1)^{mn+m(n+1)}x\times\delta b
+\]
+\begin{zus}
+\begin{zu}{$X\times Y$ の境界は、左右の辺と上下の辺}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!7] (0,0) rectangle (3,1.5);\draw[khgreen] (0,0)--(0,1.5) (3,0)--(3,1.5);\draw[smc,dashed] (0,0)--(3,0) (0,1.5)--(3,1.5);
+\node at (1.5,0.75){$X\times Y$};\node[khgreen] at (-0.62,0.75){$A\times Y$};\node[khgreen] at (3.62,0.75){$A\times Y$};\node[smc] at (1.5,-0.3){$X\times B$};\node[smc] at (1.5,1.8){$X\times B$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{7cm}
+緑の辺の上の元 $a\times y$ は、橙の辺の上では $0$ なので、境界全体の元とみなせる。それを内側へ $\delta$ で移すと、$(\delta a)\times y$ になる。\end{yoko}
+\end{zus}
+対角写像 $X\to X\times X$ で引き戻せば、$h^*(X)$ は次数つき可換環になり、$h^*(X,A)$ は $h^*(X)$ 上の加群になる。$X\to\pt$ により、$h^*(X)$ は係数環 $h^*(\pt)$ の上の環でもある。懸垂同型は、$s:=\sigma(1)\in\hr^1(S^1)$ を使って
+\begin{equation}\label{C:eq:s}
+\sigma(x)=s\times x\in\hr^{n+1}(S^1\wedge X)\qquad(x\in\hr^n(X))
+\end{equation}
+と書ける（(2) を、対 $(\Cn S^0,S^0)$ と $(X,\pt)$、$a=1\in\hr^0(S^0)\subset h^0(S^0)$ に使う。商写像 $\Cn S^0\times X\to\Cn X$ で比べると、$\delta(1\times x)$ が $\sigma(x)$ にあたる）。$s^k:=s\times\dots\times s\in\hr^k(S^k)$ とおくと、$\hr^*(S^k)$ は $h^*(\pt)$ の上の自由加群で、$s^k$ が基底である。
+\begin{ex}\label{C:ex:mult}
+(1) 環 $R$ を係数とする特異コホモロジー。(2) $K$ 理論。係数環は
+\begin{equation}\label{C:eq:Kpt}
+K^*(\pt)=\Z[\beta,\beta^{-1}],\qquad\beta\in K^{-2}(\pt)=\Kt^0(S^2),\quad\deg\beta=-2
+\end{equation}
+である\tC（積は、指数定理2~§5 の外積から作る。負の次数だけなら、指数定理2~命題~5.1・系~5.10 から分かる）。この巻では、$H$ を $\CP^1=S^2$ の上の、$c_1(H)$ の積分が $1$ となる直線束とし、$\beta=H-1$ と選ぶ（$S^2=S^1\wedge S^1$ は、$s^2$ の積分が $1$ になる向きで $\CP^1$ とみる）。$\beta$ を掛けることが、周期性 $K^n(X)\cong K^{n-2}(X)$ である。(3) $\pisu^*$（積は写像の smash 積）と $\MU^*$（ベクトル束の直和が引き起こす $\MU(m)\wedge\MU(n)\to\MU(m+n)$）。
+\end{ex}
+乗法的な理論の自然変換で、積と単位を保つものを\emph{乗法的な自然変換}という。\emph{Chern 指標}
+\begin{equation}\label{C:eq:ch}
+\ch:K^n(X)\to\bigoplus_iH^{n+2i}(X;\Q)=:H\Q[\beta^{\pm1}]^n(X)
+\end{equation}
+は、その例である（指数定理2~§7。右辺は、$H^*(X;\Q)$ の係数に $\beta^{\pm1}$ を付け加えた理論で、$\ch$ は $\beta$ を $\beta$ に移す。$\beta\in\Kt^0(S^2)$ について $\ch(\beta)=e^{c_1(H)}-1=c_1(H)$ が $S^2$ の生成元であることが、この約束と合っている）。
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{係数の次数の向き}$h^{q}(\pt)$ は、$q$ が負のところに、ホモトピー群 $\pi_{-q}$ として並ぶことが多い。$h_n(\pt)=h^{-n}(\pt)$ と読み替える。
+\item \komidashi{$\beta$ の 2~つの顔}$\beta$ は、$K^{-2}(\pt)$ の元とみると次数 $-2$ の係数、$\Kt^0(S^2)$ の元とみると $S^2$ の上の束の差 $H-1$ である。この 2~つは、懸垂同型 $K^{-2}(\pt)\cong\Kt^0(S^2)$ でつながっている。
+\item \komidashi{自然な写像と自然変換}系~\ref{C:cor:yoneda} の $\theta$ は、1~つの $n$ だけの、準同型とは限らない写像である。$x\mapsto x^2$ も含まれる。$\delta$ と可換な自然変換は、もっと限られる。
+\end{itemize}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\hr^n(X)=[X,E_n]$、$E_n\simeq\Omega E_{n+1}$。自然な写像 $\hr^n\to\tilde k^m$ は、$\tilde k^m(E_n)$ の元。
+\item $K^*(\pt)=\Z[\beta^{\pm1}]$、$\deg\beta=-2$。$\MU^*(\pt)$ は、負の偶数次に広がる多項式環。
+\item $\OSO_n(X)$ は、多様体から $X$ への写像を、ボルディズムで割ったもの。$\mu[M,f]=f_*[M]$。
+\item $\delta(a\times y)=(\delta a)\times y$、$\delta(x\times b)=(-1)^{|x|}x\times\delta b$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_yon}
+(a) 懸垂同型 $\Hr^n(X;A)\cong\Hr^{n+1}(\Sus X;A)$ と米田の補題だけから、写像 $K(A,n)\to\Omega K(A,n+1)$ を作り、$X=S^k$ を入れて、弱ホモトピー同値であることを確かめよ。(b) $K(\Z,2)=\CP^\infty$、$H^*(\CP^\infty;\Z)=\Z[y]$ を使って、自然な写像 $H^2(X;\Z)\to H^{m}(X;\Z)$ をすべて求めよ。(c) そのうち、いつも準同型になるのはどれか。
+\end{probl}
+\begin{probl}{標準}{C_split}
+(a) $h^*$ を乗法的な理論、$X$ を有限 CW 複体とする。$\sigma(x)=s\times x$ を使って、$h^*(X\times S^k)$ を、$h^*(X)$ 上の環として求めよ（$k\ge1$）。(b) $[M,f]\in\OSO_n(X)$ で、$X$ が連結なら、$\OSO_n(X)\cong\OSO_n\oplus\widetilde{\Omega}{}^{\SO}_n(X)$ である。第 1~成分は何か。$\mu$ の核に必ず入る元を挙げよ（$n=4$）。
+\end{probl}

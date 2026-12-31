@@ -1,0 +1,309 @@
+%==================================================
+% スペクトル系列 第2巻　§4
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{Atiyah--Hirzebruch のスペクトル系列}\label{D:sec4}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 骨格の三つ組の完全列をつなぐと、どの一般コホモロジーからもスペクトル系列 $E_2^{p,q}=H^p(X;h^q(\pt))\Longrightarrow h^{p+q}(X)$ が得られる。
+\item $d_r$ は、「$p$ 骨格の上の元を、$r-1$ 段先の骨格まで延ばしたとき、次の段で起こる障害」である。
+\item $\Q$ を掛けると、すべての $d_r$ が消える。だから $d_r$ の像は、いつも捩れ元からなる。
+\item ホモロジー版を使って、$5$ 次元以下の整数係数のホモロジー類が、どれも多様体で表せることを示す。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{骨格の完全対}\label{D:ss:couple}
+$X$ を有限 CW 複体、$X_p$ をその $p$ 骨格とする（$p<0$ では $X_p=\emptyset$、$p\ge\dim X$ では $X_p=X$）。三つ組 $X_{p-1}\subset X_p\subset X$ の完全列（命題~\ref{B:prop:triple}）を、$p$ について並べる。
+\begin{equation}\label{D:eq:unroll}
+\begin{tikzcd}[column sep=2.4em,row sep=1.9em]
+\vdots\arrow[d] & & \vdots\arrow[d] \\
+h^n(X,X_p)\arrow[r,"j"]\arrow[d,"i"'] & h^n(X_{p+1},X_p)\arrow[r,"k"] & h^{n+1}(X,X_{p+1})\arrow[d,"i"] \\
+h^n(X,X_{p-1})\arrow[r,"j"]\arrow[d,"i"'] & h^n(X_p,X_{p-1})\arrow[r,"k"] & h^{n+1}(X,X_{p})\arrow[d,"i"]\\
+h^n(X,X_{p-2})\arrow[r,"j"]\arrow[d] & h^n(X_{p-1},X_{p-2})\arrow[r,"k"] & h^{n+1}(X,X_{p-1})\arrow[d] \\
+\vdots & & \vdots
+\end{tikzcd}
+\end{equation}
+下へ、右へ、右へと進む階段が、完全列である。第1巻~§3 と同じ形なので、
+\begin{equation}\label{D:eq:DE}
+D_1^{p,q}:=h^{p+q}(X,X_{p-1}),\qquad E_1^{p,q}:=h^{p+q}(X_p,X_{p-1})
+\end{equation}
+は完全対になり、スペクトル系列ができる（第1巻~§7.5）。第1巻と違うのは、コチェインの複体がどこにもないことである。空間の対の完全列だけから、ページが出てくる。
+
+\begin{lem}\label{D:lem:conv}
+\tP\ このスペクトル系列は $h^*(X)$ に収束する。すなわち、$r>\dim X$ なら $E_r=E_\infty$ で、
+\begin{equation}\label{D:eq:fil}
+F^ph^n(X):=\Ker\bigl(h^n(X)\to h^n(X_{p-1})\bigr)=\im\bigl(h^n(X,X_{p-1})\to h^n(X)\bigr)
+\end{equation}
+とおくと、$E_\infty^{p,q}\cong F^ph^{p+q}(X)/F^{p+1}h^{p+q}(X)$ である。
+\end{lem}
+\begin{proof}
+\eqref{D:eq:fil} の 2~つの表し方は、対 $(X,X_{p-1})$ の完全列により等しい。$d=\dim X$ とする。$p>d$ なら $D_1^{p,q}=h^{p+q}(X,X)=0$、$p\le0$ なら $D_1^{p,q}=h^{p+q}(X)$ で、$0\le p\le d$ 以外では $E_1^{p,q}=0$ である。$d_r$ は $p$ を $r$ だけ増やすので、$r>d$ なら $0$ である。第1巻~定理~3.5 の $E_r=Z_r/B_r$ を、$r$ が大きいところで見る。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=2.1em]
+D_1^{p+1,q-1}\arrow[r,"i"]\arrow[d,epi,"\pi_{p+1}"'] & D_1^{p,q}\arrow[r,"j"]\arrow[d,epi,"\pi_p"] & \im j=\Ker k=Z_\infty\arrow[r]\arrow[d,uniq,epi,"\exists!"] & 0\\
+F^{p+1}h^n(X)\arrow[r,mono] & F^ph^n(X)\arrow[r] & F^ph^n(X)/F^{p+1}h^n(X)\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+$\im i^{r-1}$ は、$p$ の大きい $D$（$=0$）の像だから $Z_\infty=k^{-1}(0)$ である。$\Ker i^{r-1}$ は、$\pi_p:D_1^{p,q}\to D_1^{0,p+q}=h^n(X)$ の核だから $B_\infty=j(\Ker\pi_p)$ である。右の縦の射の核は $B_\infty$ になる（第1巻~定理~4.1 の証明の後半と同じ追跡）。
+\end{proof}
+$F^ph^n(X)$ は、「$p-1$ 骨格の上で消える元」の全体である。$x\in F^ph^n(X)$ の、$E_\infty^{p,n-p}$ での類を、$x$ の\emph{先頭の項}と呼ぶ。$x$ を $h^n(X,X_{p-1})$ に持ち上げて、$p$ 胞体の上に制限したものである。
+
+\subsection{\texorpdfstring{$E_1$ と $d_1$}{E1 と d1}：どの理論でも同じ行列}\label{D:ss:d1}
+$p$ 胞体を $e^p_\alpha$、その特性写像を $\Phi_\alpha:(D^p,S^{p-1})\to(X_p,X_{p-1})$ とする。$X_p/X_{p-1}$ は球面 $S^p_\alpha$ の 1~点和なので、\eqref{B:eq:sph} により
+\begin{equation}\label{D:eq:E1}
+E_1^{p,q}\cong\bigoplus_\alpha\hr^{p+q}(S^p_\alpha)\xrightarrow[\ \sigma^{-p}\ ]{\cong}\bigoplus_\alpha h^q(\pt)=C^p\bigl(X;h^q(\pt)\bigr)
+\end{equation}
+となる。右辺は、$h^q(\pt)$ を係数とする胞体のコチェインの群である。
+\begin{prop}\label{D:prop:d1}
+\tP\ \eqref{D:eq:E1} の同型で、$d_1:E_1^{p,q}\to E_1^{p+1,q}$ は、胞体のコチェイン複体の微分に等しい。よって $E_2^{p,q}\cong H^p(X;h^q(\pt))$ である。
+\end{prop}
+\begin{proof}
+$d_1=jk$ は、三つ組 $(X_{p+1},X_p,X_{p-1})$ の $\delta$、つまり合成 $h^n(X_p,X_{p-1})\to h^n(X_p)\xrightarrow{\delta}h^{n+1}(X_{p+1},X_p)$ である（$\delta$ の自然性）。$p\ge1$ とし、$e_\gamma^{p+1}$ の接着写像を $\varphi_\gamma:S^p\to X_p$ とする。$\alpha$ 成分から $\gamma$ 成分への射を、次の図で追う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em]
+\hr^n(S^p_\alpha)\arrow[r,"q_\alpha^*"]\arrow[dr,path,"(q_\alpha\varphi_\gamma)^*"'] & h^n(X_p,X_{p-1})\arrow[r]\arrow[d,"\varphi_\gamma^*"]\arrow[rr,bend left=22,"d_1"] & h^n(X_p)\arrow[r,"\delta"]\arrow[d,"\varphi_\gamma^*"] & h^{n+1}(X_{p+1},X_p)\arrow[d,"\Phi_\gamma^*"]\\ & \hr^n(S^p)\arrow[r] & h^n(S^p)\arrow[r,"\delta"] & h^{n+1}(D^{p+1},S^p)
+\end{tikzcd}
+\end{zus}
+$q_\alpha:X_p\to X_p/X_{p-1}\to S^p_\alpha$ は、$e_\alpha^p$ 以外をつぶす写像である。$\varphi_\gamma$ は $S^p$ の基点を $X_{p-1}$ に移すとは限らないが、$p\ge1$ なので、その行き先は $X_p$ の中の道で $X_{p-1}$ の点とつながる。だから、$h^n(X_p,X_{p-1})$ から $h^n(S^p)$ に来た元は、基点の上で $0$ になり、$\hr^n(S^p)$ に入る。下の行の合成は、懸垂同型 $\sigma$ である。$q_\alpha\varphi_\gamma:S^p\to S^p_\alpha$ は球面から球面への写像で（$S^p_\alpha$ は弧状連結なので、基点を保つ写像とホモトピックである）、系~\ref{B:cor:deg} により、写像度 $[\gamma:\alpha]\in\Z$ を掛ける写像を引き起こす。これは、理論 $h$ によらない。$h=H^*(-;\Z)$ のとき、行列 $([\gamma:\alpha])$ が胞体のコチェイン複体の微分の定義だったから、一般の $h$ では、それを $h^q(\pt)$ 係数で使ったものになる。
+
+$p=0$ では、$1$ 胞体の両端 $S^0=\{0,1\}\to X_0$ について、$\delta:h^n(S^0)\to h^{n+1}(D^1,S^0)$ は、$D^1$ に延びる元 $(a,a)$ を $0$ に、$(0,a)$ を $\sigma(a)$ に移すので、$(a_0,a_1)\mapsto\sigma(a_1-a_0)$ である。これも特異コホモロジーと同じ式である。
+\end{proof}
+
+\begin{thm}[Atiyah--Hirzebruch のスペクトル系列]\label{D:thm:ahss}
+\tP\ $h^*$ を一般コホモロジー、$X$ を有限 CW 複体とする。
+\[
+E_2^{p,q}=H^p\bigl(X;h^q(\pt)\bigr)\Longrightarrow h^{p+q}(X)
+\]
+というスペクトル系列があり、次が成り立つ。
+\begin{enumerate}[before=\raggedright]
+\item 連続写像 $f:X\to Y$ は、$E_2$ から先のページの射を引き起こし、$E_2$ では $f^*:H^p(Y;h^q(\pt))\to H^p(X;h^q(\pt))$ に等しい。
+\item 自然変換 $T:h^*\to k^*$ は、ページの射を引き起こし、$E_2$ では、係数の準同型 $T:h^q(\pt)\to k^q(\pt)$ が引き起こすものに等しい。
+\item 懸垂同型 $\sigma$ は、被約なスペクトル系列の同型 $\tilde E_r^{p,q}(X)\cong\tilde E_r^{p+1,q}(\Sus X)$ を引き起こし、$d_r\sigma=-\sigma d_r$ である。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+前半は、補題~\ref{D:lem:conv} と命題~\ref{D:prop:d1} による。
+
+(1) $f$ を胞体的な写像 $f(X_p)\subset Y_p$ に取り替える\tC。これは完全対の射を引き起こすので、ページの射が出る（第1巻~命題~3.8）。$E_1$ の射は、球面 $S^p$ の間の写像度の行列で決まるので、どの理論でも胞体のコチェインの $f^*$ である。よって $E_2$ では胞体のコホモロジーの $f^*$ で、$f$ のホモトピー類だけで決まる。$E_3$ から先は、$E_2$ の部分商の間の射なので、やはり $f$ のホモトピー類だけで決まる。
+
+(2) $T$ は $\delta$ と可換だから、完全対の射を引き起こす。$E_1$ では、$\sigma$ と可換なことから、係数ごとの $T$ である。
+
+(3) 基点 $\pt$ を $0$ 胞体に選び、$X_{-1}$ の代わりに $\pt$ を使うと、$\hr^*(X)$ に収束する被約なものになる。$\Sus X$ の胞体は、基点と、$X$ の胞体 $e^p$（基点以外）ごとの $e^{p+1}$ で、$(\Sus X)_{p+1}=\Sus X_p$ である。$\sigma$ は自然なので、$i$、$j$ と可換である。$\delta$ とは、懸垂の座標と錐の座標の順番が入れ替わる分だけ、符号 $-1$ を付けて可換である（座標の入れ替え $S^1\wedge S^1\to S^1\wedge S^1$ の写像度は $-1$ で、補題~\ref{B:lem:add} により $-1$ 倍として働く）。$d_r$ は $k=\delta$ を 1~回、$i$ の逆を $r-1$ 回、$j$ を 1~回使って作られるので、$d_r\sigma=-\sigma d_r$ となる。
+\end{proof}
+(1) から、$E_2$ 以降のページは、$X$ の胞体への分け方によらない。
+
+\begin{zus}
+\begin{zu}{$K$ 理論：$q$ が偶数の行に、同じ $H^p(X;\Z)$ が並ぶ}
+\begin{npage}[y=0.62cm]{4}{-4}{2}
+\foreach \y in {-4,-2,0,2}{\foreach \x in {0,...,4}{\ent{\x}{\y}{$H^{\x}$}}}
+\foreach \y in {-3,-1,1}{\foreach \x in {0,...,4}{\ent[text=gray!60]{\x}{\y}{$0$}}}
+\draw[->,uqc] (e0-2)--(e3-0) node[pos=.45,above right=-2pt,font=\scriptsize]{$d_3$};\draw[->,uqc] (e1-2)--(e4-0);\draw[->,uqc] (e0-0)--(e3--2);\draw[->,uqc] (e1-0)--(e4--2);\draw[->,uqc] (e0--2)--(e3--4);\draw[->,uqc] (e1--2)--(e4--4);
+\end{npage}
+\end{zu}\qquad
+\begin{yoko}{6.4cm}
+奇数の行が $0$ なので、$d_2=d_4=\dots=0$ で、$E_2=E_3$。はじめて働けるのは $d_3$ である。\\[5pt] どの偶数の行も同じ形で、$\beta$ を掛けると 2~段下へ移る。\end{yoko}
+\end{zus}
+
+\begin{exbox}{小さい例：レンズ空間 $L=S^3/(\Z/k)$ の $K$ 群}
+$H^0=\Z$、$H^1=0$、$H^2=\Z/k$、$H^3=\Z$ である。$d_3:H^0\to H^3$ だけが、$0$ でない可能性がある。しかし、すぐあとの命題~\ref{D:prop:col0} により、左端の列から出る $d_r$ は、いつも $0$ である。
+\begin{zus}
+\begin{zu}{$E_2=E_\infty$（$q=0,-1,-2$ の行）}
+\begin{npage}{3}{-2}{0}
+\cell[blue!9]{0}{0}\cell[blue!9]{2}{-2}\cell[orange!16]{3}{-2}
+\ent{0}{0}{$\Z$}\ent{1}{0}{$0$}\ent{2}{0}{$\Z/k$}\ent{3}{0}{$\Z$}\foreach \x in {0,...,3}{\ent[text=gray!60]{\x}{-1}{$0$}}\ent{0}{-2}{$\Z$}\ent{1}{-2}{$0$}\ent{2}{-2}{$\Z/k$}\ent{3}{-2}{$\Z$}
+\end{npage}
+\end{zu}\qquad
+\begin{yoko}{5.9cm}
+青が全次数 $0$、橙が全次数 $1$。\\[4pt] $K^0(L)\cong\Z\oplus\Z/k$、$K^1(L)\cong\Z$。\\[4pt]（$K^0$ の拡大は、商が $\Z$ なので分裂する。）\end{yoko}
+\end{zus}
+\end{exbox}
+
+\begin{prop}\label{D:prop:col0}
+\tP\ $X$ を空でない連結な有限 CW 複体とする。$p=0$ の列の元 $E_2^{0,q}=h^q(\pt)$ は、どの $d_r$ でも $0$ に行く。
+\end{prop}
+\begin{proof}
+$c:X\to\pt$ が引き起こす射は、$E_2^{0,q}$ で同型である。$\pt$ のスペクトル系列には $p=0$ の列しかなく、$d_r=0$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+E_r^{0,q}(\pt)\arrow[r,"0"]\arrow[d,"c^*"',"\cong"] & E_r^{r,q-r+1}(\pt)=0\arrow[d]\\ E_r^{0,q}(X)\arrow[r,"d_r"] & E_r^{r,q-r+1}(X)
+\end{tikzcd}
+\end{zus}
+$E_r^{0,q}(X)$ が $h^q(\pt)$ のままなら $d_r=0$ で、次のページでも $h^q(\pt)$ のままである。
+\end{proof}
+この証明の方法、\emph{簡単な空間から自然性で移す}は、くり返し使う。
+
+\subsection{\texorpdfstring{$d_r$}{dr} は、延長の障害}\label{D:ss:ext}
+完全対の $d_r$ は、「$k$ のあと、$i$ を $r-1$ 回逆にたどって、$j$」だった。骨格の言葉では、もっと分かりやすくなる。
+\begin{prop}\label{D:prop:ext}
+\tP\ $x\in E_1^{p,q}=h^n(X_p,X_{p-1})$（$n=p+q$）とする。$x$ が $E_r$ まで生き残る（$d_1,\dots,d_{r-1}$ で $0$ になる）ことは、$x$ が $\tilde x\in h^n(X_{p+r-1},X_{p-1})$ に延びることと同じである。このとき
+\[
+d_r[x]=[\,\delta\tilde x\,],\qquad\delta:h^n(X_{p+r-1},X_{p-1})\to h^{n+1}(X_{p+r},X_{p+r-1})
+\]
+である（$\delta$ は、三つ組 $X_{p-1}\subset X_{p+r-1}\subset X_{p+r}$ のもの）。
+\end{prop}
+\begin{zus}
+\begin{zu}{$x$ を、右へ 1~段ずつ延ばす}
+\begin{tikzpicture}[gph,>=tikzcd to]
+\foreach \x/\w/\t in {0/1.3/{$X_{p-1}$},1.3/1.2/{$X_p$},2.5/1.2/{$X_{p+1}$},3.7/0.8/{$\cdots$},4.5/1.5/{$X_{p+r-1}$},6.0/1.5/{$X_{p+r}$}}{\draw (\x,0) rectangle (\x+\w,0.8);\node[font=\scriptsize] at (\x+\w/2,-0.25){\t};}
+\fill[gray!30] (0,0) rectangle (1.3,0.8);\fill[blue!30] (1.3,0) rectangle (2.5,0.8);\fill[blue!12] (2.5,0) rectangle (6.0,0.8);\fill[khred!15] (6,0) rectangle (7.5,0.8);
+\draw (0,0) rectangle (7.5,0.8);\foreach \x in {1.3,2.5,3.7,4.5,6}{\draw (\x,0)--(\x,0.8);}
+\node at (0.65,0.4){$0$};\node at (1.9,0.4){$x$};\node at (4.2,0.4){$\tilde x$};\node[khred] at (6.75,0.4){$\delta\tilde x$};
+\draw[->,uqc] (1.9,0.95) .. controls (2.4,1.35) and (3.6,1.35) .. (4.2,0.95) node[midway,above,font=\scriptsize]{延ばす};\draw[->,khred] (5.3,0.95) .. controls (5.7,1.3) and (6.3,1.3) .. (6.75,0.95) node[midway,above,font=\scriptsize]{次の段の障害};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\begin{proof}
+$kx=\delta x\in h^{n+1}(X,X_p)$ が $\im i^{r-1}$ に入るとは、$h^{n+1}(X,X_{p+r-1})$ から来ることである。三つ組 $(X,X_{p+r-1},X_p)$ の列により、これは、$\delta x$ の $h^{n+1}(X_{p+r-1},X_p)$ での像が $0$ であることと同じである。この像は、三つ組 $(X_{p+r-1},X_p,X_{p-1})$ の $\delta$ による $x$ の像だから、$0$ であることは、$x$ が $h^n(X_{p+r-1},X_{p-1})$ に延びることと同じである。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=1.9em]
+\tilde x\in h^n(X_{p+r-1},X_{p-1})\arrow[r,"\tilde k=\delta"]\arrow[d,"\text{\scriptsize 制限}"'] & h^{n+1}(X,X_{p+r-1})\arrow[r,"j"]\arrow[d,"i^{r-1}"] & h^{n+1}(X_{p+r},X_{p+r-1})\\ x\in h^n(X_p,X_{p-1})\arrow[r,"k=\delta"]\arrow[dr,"\delta"'] & h^{n+1}(X,X_p)\arrow[d] & \\ & h^{n+1}(X_{p+r-1},X_p) &
+\end{tikzcd}
+\end{zus}
+延長 $\tilde x$ があれば、$\tilde k\tilde x\in h^{n+1}(X,X_{p+r-1})$ は、$i^{r-1}$ で $kx$ に行く（$\delta$ の自然性）。よって $d_r[x]=[j\tilde k\tilde x]$ で、$j\tilde k$ は、主張の $\delta$ である。
+\end{proof}
+$\tilde x$ の選び方には自由があり、その分だけ $\delta\tilde x$ は変わる。変わる分は、$d_1,\dots,d_{r-1}$ の像に入っている。$K$ 理論で $n=0$ なら、$\tilde x$ は「$p-1$ 骨格の上で自明にした束の差」で、$d_r$ は「次の胞体の上へ束を延ばせるか」という問いである。§\ref{G:ss:d3} の計算では、この命題をそのまま使う。
+
+\subsection{有理数を掛けると、すべて退化する}\label{D:ss:rat}
+\begin{thm}\label{D:thm:rat}
+\tP\ $X$ を有限 CW 複体、$h^*$ を一般コホモロジーとする。スペクトル系列に $\Q$ を掛けると、すべての $d_r\ot\Q$（$r\ge2$）は $0$ である。よって、$d_r$ の像の元はどれも捩れ元（有限位数の元）で、
+\begin{equation}\label{D:eq:rat}
+\dim_\Q h^n(X)\ot\Q=\sum_{p}\dim_\Q H^p(X;\Q)\ot h^{n-p}(\pt)
+\end{equation}
+である。
+\end{thm}
+証明の考え方は、安定コホモトピー $\pisu^*$ を物差しにすることである。$\pisu^*$ のページは、$\Q$ を掛けると 1~行しか残らないので、動きようがない。$h$ のページは、その 1~行のコピーを縦に並べたものになる。
+\begin{zus}
+\begin{zu}{$\pisu^*\ot\Q$：1~行だけ}
+\begin{npage}[x=0.75cm,y=0.5cm]{4}{-3}{2}
+\foreach \x in {0,...,4}{\ent{\x}{0}{$\ast$}\foreach \y in {-3,-2,-1,1,2}{\ent[text=gray!55]{\x}{\y}{$0$}}}
+\end{npage}
+\end{zu}\quad$\xrightarrow{\ \ \theta_a\ \ }$\quad
+\begin{zu}{$h^*\ot\Q$：$a\in h^{-2}(\pt)$ の行に移る}
+\begin{npage}[x=0.75cm,y=0.5cm]{4}{-3}{2}
+\foreach \x in {0,...,4}{\foreach \y in {-3,-1,0,1,2}{\ent[text=gray!75]{\x}{\y}{$\cdot$}}\ent[text=uqc]{\x}{-2}{$\ast a$}}
+\end{npage}
+\end{zu}
+\end{zus}
+\begin{proof}
+\Step{1}{自然変換 $\theta_a$}$a\in h^q(\pt)$ を選ぶ。$f:\Sus^kX\to S^{n+k}$ で表される元 $[f]\in\pisu^n(X)$（$X$ は基点つき）に、
+\[
+\theta_a[f]:=\sigma^{-k}f^*(\sigma^{n+k}a)\in\hr^{n+q}(X)
+\]
+\[
+\begin{tikzcd}[column sep=2em]
+h^q(\pt)\arrow[r,"\sigma^{n+k}"] & \hr^{n+k+q}(S^{n+k})\arrow[r,"f^*"] & \hr^{n+k+q}(\Sus^kX)\arrow[r,"\sigma^{-k}"] & \hr^{n+q}(X)
+\end{tikzcd}
+\]
+を対応させる。$f$ を $\Sus f$ に替えても変わらず、補題~\ref{B:lem:add} により準同型で、写像について自然で、懸垂と可換である。完全列の $\delta$ は、懸垂同型と写像 $X/A\simeq X\cup\Cn A\to\Sus A$ から（符号を除いて、どの理論でも同じ式で）作られるので、$\theta_a$ は $\delta$ とも可換である。よって $\theta_a:\pisu^*\to h^{*+q}$ は自然変換で、$\pisu^0(\pt)=\Z$ の $1$ を $a$ に移す。
+
+\Step{2}{ページの射}定理~\ref{D:thm:ahss}(2) により、$\theta_a$ は $\pisu^*$ のページから $h^*$ のページへの、$q$ だけ縦にずれた射を引き起こす。$0$ 行目から出る $E_2$ の射は
+\[
+H^p(X;\Z)\to H^p(X;h^q(\pt)),\qquad x\mapsto x\cdot a
+\]
+である。
+
+\Step{3}{物差しの側は動かない}$\pisu^{q'}(\pt)$ は、$q'\ne0$ では有限群なので（例~\ref{C:ex:list}(3)）、$\pisu^*$ のページに $\Q$ を掛けると、$0$ 行目だけが残り、$r\ge2$ の $d_r\ot\Q$ は $0$ である（$\Q$ を掛けても完全列は完全なので、$E_{r+1}\ot\Q=H(E_r\ot\Q)$ である）。
+
+\Step{4}{$h$ の側}$r$ についての帰納法で、$d_2\ot\Q=\dots=d_{r-1}\ot\Q=0$、よって $E_r\ot\Q=E_2\ot\Q$ とする。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em]
+x\in E_r^{p,0}(\pisu)\ot\Q\arrow[r,"d_r=0"]\arrow[d,"\theta_a"'] & 0\arrow[d]\\ x\cdot a\in E_r^{p,q}(h)\ot\Q\arrow[r,"d_r"] & E_r^{p+r,q-r+1}(h)\ot\Q
+\end{tikzcd}
+\end{zus}
+この図から $d_r(x\cdot a)=0$ である。$H^p(X;h^q(\pt))\ot\Q=H^p(X;\Z)\ot h^q(\pt)\ot\Q$ は（$X$ は有限）、$x\cdot a$ の形の元で張られるので、$d_r\ot\Q=0$ である。
+
+したがって $E_\infty\ot\Q=E_2\ot\Q$ で、切れ端の次元を足すと \eqref{D:eq:rat} になる。
+\end{proof}
+\begin{cor}\label{D:cor:tf}
+\tP\ $H^*(X;\Z)$ と $h^*(\pt)$ に捩れがなければ、スペクトル系列は $E_2$ で退化し、$h^*(X)$ にも捩れがない。
+\end{cor}
+\begin{proof}
+$E_2^{p,q}=H^p(X;\Z)\ot h^q(\pt)$ は捩れをもたない（$H^p(X;\Z)$ は有限階数の自由群）。$d_2$ の像は捩れ元からなるので $0$ で、$E_3=E_2$ となる。これをくり返す。$h^n(X)$ は、捩れのない切れ端を積み重ねたものなので、捩れがない。
+\end{proof}
+$K$ 理論と $\MU^*$ の係数には捩れがない。だから、複素旗多様体、複素 Grassmann 多様体、$\SU(n)$、向きづけられた閉曲面、トーラスのように、整数係数のコホモロジーに捩れがない空間では、$K^*(X)$ と $\MU^*(X)$ は、群としてはすぐに分かる。\emph{面白いことは、捩れのところで起こる}。
+
+\begin{rem}\label{D:rem:ch}
+$K$ 理論では、\eqref{D:eq:rat} の同型は、Chern 指標 \eqref{C:eq:ch} で具体的に与えられる（指数定理2~定理~7.31）。定理~\ref{D:thm:ahss}(2) を $T=\ch$ に使うと、$E_2$ では包含 $\Z\subset\Q$ が引き起こす射 $H^p(X;\Z)\to H^p(X;\Q)$ になる。よって、$x\in F^{2k}K^0(X)$ の先頭の項が $a\in H^{2k}(X;\Z)$（の類）なら、
+\begin{equation}\label{D:eq:chlead}
+\ch(x)=a_\Q+(\text{次数が }2k\text{ より大きい項})
+\end{equation}
+である（$a_\Q$ は有理係数での像。$H^*(X;\Q)$ の側では $d_r=0$ なので、先頭の項は、$2k$ 次の成分そのものである）。
+\end{rem}
+
+\subsection{ホモロジー版：多様体で表せる類}\label{D:ss:hom}
+一般ホモロジー $h_*$ でも、骨格の三つ組の完全列をつなげば、矢印が逆になったスペクトル系列
+\begin{equation}\label{D:eq:hom}
+E^2_{p,q}=H_p\bigl(X;h_q(\pt)\bigr)\Longrightarrow h_{p+q}(X),\qquad d^r:E^r_{p,q}\to E^r_{p-r,q+r-1}
+\end{equation}
+が得られる。証明は、矢印をすべて逆にするだけでよい。$F_ph_n(X)=\im(h_n(X_p)\to h_n(X))$ で、$E^\infty_{p,q}=F_ph_{p+q}/F_{p-1}h_{p+q}$ である。$h_q(\pt)=0$（$q<0$）なら、下の端の射
+\[
+h_n(X)\twoheadrightarrow E^\infty_{n,0}\subset E^2_{n,0}=H_n(X;h_0(\pt))
+\]
+がある。
+
+\begin{thm}\label{D:thm:steenrod}
+\tP\ $X$ を CW 複体、$n\le5$ とする。どの $z\in H_n(X;\Z)$ も、向きづけられた $n$ 次元閉多様体 $M$ と写像 $f:M\to X$ により、$z=f_*[M]$ と書ける（定理~\ref{C:thm:cf} の $\OSO_q$ の表は引用する）。
+\end{thm}
+\begin{proof}
+$z$ は有限部分複体のホモロジー類から来るので、$X$ は有限で、（成分ごとに考えて）連結としてよい。自然変換 $\mu:\OSO_*\to H_*(-;\Z)$ を、ページで見る。$\mu$ は $\OSO_0(\pt)=\Z$ で同型で、$H_*(-;\Z)$ のページは $q=0$ の行だけだから、
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+\OSO_n(X)\arrow[r,epi]\arrow[d,"\mu"'] & E^\infty_{n,0}\arrow[r,mono]\arrow[d] & E^2_{n,0}=H_n(X;\Z)\arrow[d,equal]\\ H_n(X;\Z)\arrow[r,equal] & H_n(X;\Z)\arrow[r,equal] & H_n(X;\Z)
+\end{tikzcd}
+\end{zus}
+となり、$\im\mu=E^\infty_{n,0}$ である。つまり、$z$ が多様体で表せることは、$d^2z=d^3z=\dots=0$ と同じである。
+\begin{zus}
+\begin{zu}{$n=5$：働けるのは $d^5$ だけ}
+\begin{tikzpicture}[x=1.15cm,y=0.6cm,every node/.style={font=\small,inner sep=2pt},>=tikzcd to]
+\foreach \x in {0,...,6}{\node[font=\scriptsize,text=whc] at (\x,-0.9){$\x$};}\foreach \y in {0,...,5}{\node[font=\scriptsize,text=whc] at (-0.8,\y){$\y$};}
+\draw (-0.5,5.6)--(-0.5,-0.5)--(6.7,-0.5);
+\foreach \x in {0,...,6}{\node (a\x) at (\x,0){$H_\x$};\foreach \y in {1,2,3}{\node[text=gray!60] at (\x,\y){$0$};}\node (b\x) at (\x,4){$H_\x$};\node at (\x,5){$\ast$};}
+\draw[->,uqc] (a5)--(b0) node[pos=.5,above right=-2pt,font=\scriptsize]{$d^5$};\draw[->,uqc,densely dotted] (a6)--(b1) node[pos=.55,above right=-2pt,font=\scriptsize]{$d^5$};
+\end{tikzpicture}
+\end{zu}\quad
+\begin{yoko}{5cm}
+$q=1,2,3$ の行は $0$、$q=4$ の行は $\OSO_4=\Z$。\\[4pt] $p=0$ の列に入る $d^r$ は、$X\to\pt$ との比較から $0$。\end{yoko}
+\end{zus}
+$d^r:E^r_{n,0}\to E^r_{n-r,r-1}$ の行き先が $0$ でないには、$r-1\ge4$ が要る。$n\le5$ なら $n-r\le0$ なので、残る可能性は $n=r=5$ の $d^5:E^5_{5,0}\to E^5_{0,4}$ だけである。$p=0$ の列に入る $d^r$ は、命題~\ref{D:prop:col0} の証明の矢印を逆にして、$X\to\pt$ と比べると $0$ である（$E^r_{0,q}(X)\to E^r_{0,q}(\pt)$ が同型で、$\pt$ の側では $E^r_{r,*}=0$ だから）。
+\end{proof}
+$n=6$ でも正しく、$n=7$ では正しくない（Thom\tC）。$\Z/2$ 係数のホモロジー類は、向きを考えない多様体で、いつでも表せる（Thom\tC）。
+
+\begin{rem}[無限の CW 複体]\label{D:rem:inf}
+$h^*$ が (H4) をみたすとする。$X$ が無限次元のときは、有限次元の骨格 $X_k$ の上で計算して、$k\to\infty$ とする。命題~\ref{B:prop:milnor} により、$h^n(X)$ と $\Lim h^n(X_k)$ のずれは $\limone h^{n-1}(X_k)$ である。この巻で使う無限の例（$\CP^\infty$ など）では、どれも $\limone=0$ である。
+\end{rem}
+
+\subsection*{§\ref*{D:sec4} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$q$ は負にもなる}第1巻の例はほとんど第 1 象限だったが、$h^q(\pt)$ は負の $q$ に並ぶ。それでも、$p$ が $0\le p\le\dim X$ に限られるので、収束の問題は起こらない。
+\item \komidashi{全次数 $n$ の線}$K^0(X)$ の切れ端は、$(0,0)$、$(2,-2)$、$(4,-4)$、…と、右下がりの線の上に並ぶ。$H^0$、$H^2$、$H^4$、…である。
+\item \komidashi{$E_2$ は $h$ の係数しか見ない}$E_2$ ページは、$h^*(\pt)$ が同じならどの理論でも同じである。理論の違いは、$d_r$ と拡大に現れる。
+\item \komidashi{先頭の項は、類である}$E_\infty^{p,q}$ は、$H^p(X;h^q(\pt))$ の部分を、入ってくる $d_r$ の像で割ったものである。
+\end{itemize}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $D_1=h(X,X_{p-1})$、$E_1=h(X_p,X_{p-1})=C^p(X;h^q(\pt))$、$d_1$ は写像度の行列。
+\item $E_2^{p,q}=H^p(X;h^q(\pt))\Rightarrow h^{p+q}(X)$。$F^ph^n$ は、$p-1$ 骨格の上で消える元。
+\item $d_r[x]=[\delta\tilde x]$。$\tilde x$ は、$x$ を $p+r-1$ 骨格まで延ばしたもの。
+\item $d_r\ot\Q=0$。捩れがなければ退化する。
+\item $5$ 次元以下の整数係数のホモロジー類は、多様体で表せる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{基本}{D_surface}
+(a) 種数 $g$ の向きづけられた閉曲面 $\Sigma_g$ と、Klein の壺 $B$ について、$K^0$ と $K^1$ を求めよ。ページの絵も描け。（$H^*(B;\Z)$ は、$\Z$、$\Z$、$\Z/2$ である。） (b) 有限 CW 複体 $X$ について、$\operatorname{rank}K^0(X)-\operatorname{rank}K^1(X)=\chi(X)$ を示せ。
+\end{probl}
+\begin{probl}{★標準}{D_moore}
+$k\ge2$、$M=S^1\cup_ke^2$（写像度 $k$ の写像の余ファイバー）とし、$h^*$ を一般コホモロジーとする。(a) Abel 群 $A$ について $H^p(M;A)$ を求め、被約なスペクトル系列の $E_2$ のページを描け。なぜ $E_2=E_\infty$ か。(b) 短完全列
+\[
+0\to h^{n-2}(\pt)/k\to\hr^n(M)\to\Ker\bigl(h^{n-1}(\pt)\xrightarrow{k}h^{n-1}(\pt)\bigr)\to0
+\]
+を導き、余ファイバーの完全列から直接出したものと比べよ。(c) $K$ 理論と $\pisu^*$ について、$\Kt^0(M)$、$\Kt^1(M)$、$\tilde\pi_{\mathrm s}^0(M)$（$k=2$）の位数を求めよ。
+\end{probl}
+\begin{probl}{標準}{D_bord}
+$X$ を連結な有限 CW 複体とする。(a) $n\le3$ で $\mu:\OSO_n(X)\to H_n(X;\Z)$ が同型であることを示せ。(b) $\OSO_4(X)\cong H_4(X;\Z)\oplus\Z$ を示し、$\Z$ の成分への射影を、多様体の言葉で書け。(c) $H_3(T^4;\Z)$ の元を、$T^4$ の部分多様体で表せ。
+\end{probl}
+\begin{probl}{標準}{D_ext}
+$\eta:S^3\to S^2$ を Hopf の写像、$X=\CP^2=S^2\cup_\eta e^4$ とする。(a) 安定コホモトピー $\pisu^*$ のスペクトル系列で、$d_2:E_2^{2,0}=H^2(X;\Z)\to E_2^{4,-1}=H^4(X;\pis_1)=\Z/2$ を、命題~\ref{D:prop:ext} を使って求めよ。(b) $K$ 理論では、同じ場所の $d_2$ は $0$ である。どこが違うか。
+\end{probl}
