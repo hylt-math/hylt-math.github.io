@@ -1,5 +1,6 @@
 ---
 layout: post
+date: 2027-01-02 08:45:00 +0900
 title: "Newlander–Nirenberg の定理：3つの証明"
 short_title: "Newlander–Nirenberg の定理"
 series: "教材：幾何学を支える定理"
