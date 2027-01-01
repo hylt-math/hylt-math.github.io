@@ -1,7 +1,7 @@
 ---
 layout: post
 date: 2027-01-01 09:30:00 +0900
-title: "教材 図式で計算する K 理論 第1巻　図式で計算する K 理論"
+title: "教材 図式で計算する K 理論 第1巻"
 short_title: "図式で計算する K 理論 第1巻"
 series: "教材：図式で計算する K 理論"
 series_order: 1
