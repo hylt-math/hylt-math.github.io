@@ -1,0 +1,280 @@
+%==================================================
+% 幾何学を支える定理：NN　§3 Malgrange
+%==================================================
+\clearpage
+\section{\texorpdfstring{\cMa{Malgrange}}{Malgrange}：よい座標を選んで、実解析的にする}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $J$ が実解析的なら、複素化して葉をたどるだけで、定理が示せる。
+\item 座標の選び方の自由度を使って、$\sum_b\pa_b\varphi_{\bar b}=0$ の形にそろえる（ゲージ固定）。
+\item このとき $\varphi$ は楕円型の方程式をみたし、実解析的になる。だから、はじめの場合に帰着する。
+\end{enumerate}
+\end{goalbox}
+\begin{zus}
+\begin{tikzcd}[column sep=3.9em,row sep=1.5em]
+\text{滑らかな }J\arrow[r,ma,"\text{座標 }H","\why{§\ref{C:ss:gauge}}"'] & \varphi'\text{：ゲージ固定ずみ}\arrow[r,ma,"\text{楕円型}","\why{§\ref{C:ss:ell}・§\ref{C:ss:ana}}"'] & \varphi'\text{：実解析的}\arrow[r,ma,"\text{複素化と葉}","\why{§\ref{C:ss:real}}"'] & \zeta^1,\dots,\zeta^n
+\end{tikzcd}
+\end{zus}
+
+\subsection{実解析的な場合：複素化して葉をたどる}\label{C:ss:real}
+\begin{prop}\label{C:prop:real}
+\tP\ $\varphi$ が $z=0$ の近くで実解析的で、$|\varphi|<1$、$\dbar\varphi=\frac12[\varphi,\varphi]$ とする。このとき、$0$ の近くの実解析的な $J$ 正則な関数 $\zeta^1,\dots,\zeta^n$ で、$(\pa_j\zeta^a)$ が $0$ で可逆なものがある。
+\end{prop}
+\komidashi{考え方}$\Zb_k=\pa_{\bar k}-\varphi^j{}_{\bar k}\pa_j$ は複素係数なので、$X$ の中に積分曲線をもたない。そこで、$z$ と $\bar z$ を別々の複素変数とみて、$\bar z$ を $w$ と書き、$\C^{2n}$ に移る。$\C^{2n}$ の中では、ふつうの正則なベクトル場になり、積分曲線がたどれる。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[->] (-0.3,0)--(5.6,0) node[right]{$z$};\draw[->] (0,-0.3)--(0,3.6) node[above]{$w$};
+\foreach \a in {0.5,1.25,2,2.75,3.5,4.25}{\draw[uqc] plot[domain=0:3.2,samples=30] ({\a+0.11*\x*\x-0.03*\a*\x},{\x});\node[bul,uqc] at (\a,0){};}
+\draw[khred] (0,0)--(3.5,3.5);\node[khred,right] at (3.5,3.5){$w=\bar z$（もとの $X$）};
+\node[below] at (2,-0.05){$a$};\node[uqc,anchor=west,lab] at (5.2,2.9){葉 $\{(g(a,w),w)\}$};
+\draw[->,uqc] (2,0)--(2.0,0.55);
+\node[bul] at (2.575,2.575){};\draw[densely dashed,gray] (2.575,2.575)--(0,2.575);\node[left,lab] at (0,2.575){$w$};
+\node[lab,anchor=north west,fill=white,inner sep=1pt] at (2.64,2.5){$(z,w)$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{4.6cm}
+横軸の点 $a$ から出る葉が、$\C^{2n}$ を埋める。点 $(z,w)$ に、その葉の出発点 $a=f(z,w)$ を対応させると、$f$ は葉の上で一定である。$f$ を赤い線の上に制限したものが $\zeta$ である。\end{yokoc}
+\caption{複素化した空間の葉。赤い線は、実際には実 $2n$ 次元の部分空間である。}\label{C:fig:leaf}
+\end{figure}
+\begin{proof}
+\Step{1}{複素化}$\varphi^j{}_{\bar k}$ の冪級数で $\bar z$ を $w$ に替えると、$\C^{2n}$ の $0$ の近くの正則関数 $\varphi^j{}_k(z,w)$ ができる。$\varphi_k:=\varphi^j{}_k(z,w)\,\pa_{z^j}$ とおく。方程式
+\begin{equation}\label{C:eq:int}
+\pa_{w^k}\varphi_l-\pa_{w^l}\varphi_k-[\varphi_k,\varphi_l]=0
+\end{equation}
+の左辺の係数は正則関数で、$w=\bar z$ の上で $0$ である。$F(z,\bar z)=\sum F_{\alpha\beta}z^\alpha\bar z^\beta=0$ なら係数 $F_{\alpha\beta}$ はすべて $0$ だから、\eqref{C:eq:int} は $(z,w)$ の関数として成り立つ。
+
+\Step{2}{放射線に沿って解く}小さい $a,w\in\C^n$ について、$t\in[0,1]$ の常微分方程式
+\begin{equation}\label{C:eq:ray}
+\frac{\dd}{\dd t}\gamma^j(t)=-w^l\varphi^j{}_l\bigl(\gamma(t),tw\bigr),\qquad\gamma(0)=a
+\end{equation}
+を解き、$\gamma(t)=\gamma(t;a,w)$、$g(a,w):=\gamma(1;a,w)$ とおく。右辺の大きさは $|w|$ の定数倍以下なので、$a,w$ が小さければ、解は $t=1$ まで $0$ の近くにとどまる。$\gamma$ は $a,w$ について滑らかである（基礎1~定理~1.16。助変数 $w$ と時間 $t$ は、微分が $0$ と $1$ の未知関数として加える）。しかも正則である。実際、\eqref{C:eq:ray} の右辺は $\gamma,w$ について正則なので、両辺に $\pa_{\bar a^i}$ や $\pa_{\bar w^i}$ を施すと、$\pa_{\bar a^i}\gamma$、$\pa_{\bar w^i}\gamma$ は斉次の線形方程式 $\dot y^j=-w^l(\pa_m\varphi^j{}_l)\,y^m$ の解で、$t=0$ で $0$ だから、いつも $0$ である。また、$s\mapsto\gamma(ts;a,w)$ は、$w$ を $tw$ に替えた \eqref{C:eq:ray} をみたすので、$\gamma(t;a,w)=g(a,tw)$ である。ほしいのは、$w$ のどの向きの微分についても
+\begin{equation}\label{C:eq:leaf}
+\pa_{w^k}g(a,w)=-\varphi_k\bigl(g(a,w),w\bigr)
+\end{equation}
+となることである。放射線の向き、すなわち $w^k$ をかけて $k$ について足した式は、$\gamma(t)=g(a,tw)$ を $t=1$ で微分すれば出る。ほかの向きには、可積分性を使う。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[->] (0,0)--(4.5,0) node[right]{$w$ の空間};
+\draw[uqc] (0,0)--(3.2,1.1);\draw[uqc] (0,0)--(3.35,0.55);\draw[uqc] (0,0)--(3.0,1.6);
+\node[bul] at (0,0){};\node[left] at (0,0){$0$};\node[bul] at (3.2,1.1){};
+\draw[->,khred] (3.2,1.1)--(2.95,1.95);\node[khred,right] at (3.1,1.75){$\pa_{w^k}$};
+\node[lab,uqc] at (1.2,1.5){放射線：式 \eqref{C:eq:ray}};
+\end{tikzpicture}\qquad
+\begin{yokoc}{6.8cm}
+となりの放射線どうしのずれ方が、赤い向きの微分を決める。ずれ方を $t$ について追うと、$t=0$ で $0$ の、線形の方程式の解になる。\end{yokoc}
+\end{zus}
+
+\Step{3}{ほかの向きの微分}$E_k(t):=\pa_{w^k}\gamma(t)+t\,\varphi_k(\gamma(t),tw)$ とおく。$t=1$ で $0$ になることが \eqref{C:eq:leaf} である。$\gamma(0)=a$ は $w$ によらないので、$E_k(0)=0$ である。$t$ で微分して、$\varphi$ などの値は $(\gamma(t),tw)$ でとると、
+\begin{align*}
+\frac{\dd}{\dd t}\pa_{w^k}\gamma&=-\varphi_k-w^l\bigl(\pa_j\varphi_l\cdot\pa_{w^k}\gamma^j+t\,\pa_{w^k}\varphi_l\bigr),\\
+\frac{\dd}{\dd t}\bigl(t\varphi_k\bigr)&=\varphi_k+t\bigl(-\pa_j\varphi_k\cdot w^l\varphi^j{}_l+w^l\pa_{w^l}\varphi_k\bigr)
+\end{align*}
+である。$\pa_{w^k}\gamma^j=E_k^j-t\varphi^j{}_k$ を代入して足すと、
+\begin{equation}\label{C:eq:E}
+\frac{\dd}{\dd t}E_k=-w^l\,\pa_j\varphi_l\,E_k^j-t\,w^l\underbrace{\bigl(\pa_{w^k}\varphi_l-\pa_{w^l}\varphi_k-[\varphi_k,\varphi_l]\bigr)}_{=\,0\ \text{（式 \eqref{C:eq:int}）}}
+\end{equation}
+となる（$[\varphi_k,\varphi_l]=\varphi^j{}_k\pa_j\varphi_l-\varphi^j{}_l\pa_j\varphi_k$）。\NJ\ 残りは $E_k$ の斉次の線形方程式で、$E_k(0)=0$ だから、$E_k=0$ である。
+
+\Step{4}{葉の出発点}$g(a,0)=a$ だから、$(a,w)\mapsto(g(a,w),w)$ は $0$ の近くで双正則である。逆写像を $(z,w)\mapsto(f(z,w),w)$ と書く。$f(g(a,w),w)=a$ を $w^k$ で微分して、\eqref{C:eq:leaf} を使うと、
+\[
+\pa_{w^k}f-\varphi^j{}_k\,\pa_{z^j}f=0
+\]
+となる。$\zeta^a(z):=f^a(z,\bar z)$ とおくと、$\pa_{\bar k}\zeta^a=(\pa_{w^k}f^a)(z,\bar z)$、$\pa_j\zeta^a=(\pa_{z^j}f^a)(z,\bar z)$ だから、$\Zb_k\zeta^a=0$ である。$f(z,0)=z$ から、$(\pa_j\zeta^a)$ は $0$ で単位行列である。
+\end{proof}
+\begin{exbox}{小さい例：問~\ref*{pr:A_phi} の $\varphi$}
+$\varphi=\bar z^2\,\dd\bar z^1\otimes\pa_1+\bar z^1\,\dd\bar z^2\otimes\pa_1$ では、\eqref{C:eq:ray} は $\dot\gamma^1=-2t\,w^1w^2$、$\dot\gamma^2=0$ となる。解いて、$g=(a^1-w^1w^2,\,a^2)$、逆に解いて $f=(z^1+w^1w^2,\,z^2)$、$w=\bar z$ を代入して $\zeta^1=z^1+\bar z^1\bar z^2$、$\zeta^2=z^2$ となる。
+\end{exbox}
+\begin{rem}
+\eqref{C:eq:int} は、$\C^{2n}$ の正則なベクトル場 $\pa_{w^k}-\varphi_k$ が互いに可換だという式で、上の証明は正則な Frobenius の定理の証明である。実の場合（基礎1~定理~3.32）と同じしくみだが、放射線を使うと、逆関数定理と常微分方程式だけで済む。
+\end{rem}
+
+\subsection{ゲージ固定：座標を選ぶ}\label{C:ss:gauge}
+滑らかなだけの $J$ では、複素化ができない。そこで、座標を取り替えて $\varphi$ を実解析的にすることを考える。座標の取り替えは $n$ 個の関数の自由度をもつので、$n$ 本の条件を課せる。選ぶ条件は
+\begin{equation}\label{C:eq:gauge}
+\sum_b\pa_b\,\varphi^a{}_{\bar b}=0\qquad(a=1,\dots,n)
+\end{equation}
+である。$\vth\varphi:=-\sum_b\pa_b\varphi_{\bar b}$ と書くと、$\vth$ は（定数倍を除いて）$\dbar$ の形式的随伴 $\dbar^*$ なので、条件は $\dbar^*\varphi=0$ の型である。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[gray!50,fill=blue!3] (-0.3,-0.2) rectangle (6.4,3.4);
+\foreach \X in {0.5,1.6,2.7,3.8,4.9}{\draw[gray!70] plot[variable=\t,domain=0:3.2,samples=20] ({\X+0.25*sin(57*\t)},{\t});}
+\draw[uqc] (-0.1,1.55) .. controls (2,1.35) and (4,1.8) .. (6.2,1.6);\node[uqc,anchor=west] at (6.5,1.6){$\vth\varphi=0$};
+\node[bul,khred] at (3.93,0.55){};\node[khred,right] at (4.0,0.5){$\varphi$};
+\draw[->,khred] (4.02,0.72) .. controls (4.12,1.1) .. (4.1,1.5);\node[bul,uqc] at (4.05,1.63){};\node[uqc,above right] at (4.05,1.62){$\varphi'$};
+\node[lab,khred,anchor=west,fill=blue!3,inner sep=1pt] at (4.2,1.1){座標 $H$ で動かす};
+\end{tikzpicture}\qquad
+\begin{yokoc}{4.3cm}
+灰色の線の 1~本が、同じ $J$ を違う座標で表した $\varphi$ の全体である。どの線も、標準形の近くでは、青い切り口とほぼ直角に交わる。だから、線に沿って動けば、切り口に着く。\end{yokoc}
+\caption{ゲージ固定の模式図}\label{C:fig:slice}
+\end{figure}
+\begin{prop}[よい座標]\label{C:prop:gauge}
+\tP\ $k\ge3$ を整数、$0<\alpha<1$ とする。$\varphi$ を $0$ の近くで滑らかで、$\varphi(0)=0$ とする（可積分性は仮定しない）。$\varepsilon>0$ が（$k$ に応じて）十分小さければ、$\varphi_\varepsilon$ について、微分同相 $H:\bar B\to\bar B$ で、$H$、$H^{-1}$ が $C^{k+1,\alpha}$ 級、新しいずれ $\varphi'$ が $\ho k{\bar B}$ に入り、\eqref{C:eq:gauge} をみたすものがある。$\varepsilon\to0$ のとき、$\nr{\varphi'}_{\ho k{\bar B}}\to0$ である。
+\end{prop}
+\begin{proof}
+\Step{1}{方程式}$H=z+h$、$h|_{\pa B}=0$ とおく。\eqref{A:eq:error} により、$\varphi'\circ H$ は行列で
+\begin{equation}\label{C:eq:F}
+\varphi'\circ H=F(\varphi,h):=\bigl(\varphi-\dbar h+(\pa h)\varphi\bigr)\bigl(1+\Zb\bar h\bigr)^{-1}
+\end{equation}
+と書ける。ここで $(\pa h)\varphi=(\pa_jh^a\,\varphi^j{}_{\bar k})$、$\Zb\bar h=(\Zb_k\bar h^b)$ である。$w=H(z)$ の微分は、$(\pa_{w^b}u)\circ H$ が、$u\circ H$ の 1~階微分の 1~次結合で、係数は $H$ の Jacobi 行列の逆行列から決まる。よって、\eqref{C:eq:gauge} の左辺に $H$ を合成したもの
+\[
+\Psi(\varphi,h)^a:=\Bigl(\sum_b\pa_{w^b}\varphi'^a{}_{\bar b}\Bigr)\circ H
+\]
+は、$\varphi,\pa\varphi,\pa h,\pa^2h$（と共役）の有理式で、$\varphi=0$、$h=0$ の近くで分母は $0$ にならない。逆に、$\Psi(\varphi,h)=0$ で $H$ が微分同相なら、\eqref{C:eq:F} で決まる $\varphi'$ は、補題~\ref{A:lem:change} により $J$ の新しいずれで、\eqref{C:eq:gauge} をみたす。
+
+\Step{2}{線形部分}$\varphi=0$ とすると、$F(0,h)=-\dbar h+O(h^2)$ だから、
+\[
+\Psi(0,h)=-\sum_b\pa_b\pa_{\bar b}h+O(h^2)=-\tfrac14\Delta h+O(h^2)
+\]
+である。だから、写像
+\[
+\Psi:\ho k{\bar B}\times\{h\in\ho{k+1}{\bar B}:h|_{\pa B}=0\}\to\ho{k-1}{\bar B}
+\]
+は $(0,0)$ の近くで $C^1$ 級である。$\ho{k-1}{\bar B}$ は積で閉じていて、積は連続であり、$0$ から離れた関数の逆数もその中で $C^1$ 級に（実は実解析的に）決まるからである。$\Psi(0,0)=0$ で、$(0,0)$ での $h$ についての微分は $-\frac14\Delta$ である。これは、(S1) の $k$ を $k-1$ として、同型である。
+
+\Step{3}{陰関数定理}(S3) により、$\nr\varphi_{\ho k{\bar B}}$ が小さければ、$\Psi(\varphi,h)=0$ となる小さい $h$ がとれ、$\varphi\to0$ で $h\to0$ となる。補題~\ref{A:lem:scale} により、$\varepsilon$ を小さくすれば、$\varphi_\varepsilon$ はこの範囲に入る。
+
+\Step{4}{$H$ は微分同相}$h$ を小さくして、$|\dd h|\le\frac12$ としてよい。$h$ を $B$ の外で $0$ と延ばすと、$\R^{2n}$ の上で Lipschitz 定数 $\frac12$ 以下なので、$H=1+h$ は $\R^{2n}$ の同相写像で、$B$ の外では恒等写像である。よって $\bar B$ を $\bar B$ に写す。$\bar B$ の上で $\dd H=1+\dd h$ は可逆なので、逆関数定理により $H^{-1}$ は $B$ で $C^1$ 級で、$\dd(H^{-1})=(\dd H)^{-1}\circ H^{-1}$ となる。右辺は $\bar B$ まで連続に延びるから、$H^{-1}$ は縁まで $C^1$ 級である。この式の右辺に、分かった滑らかさを入れることをくり返すと、$H^{-1}$ も $\bar B$ で $C^{k+1,\alpha}$ 級で、そのノルムは、$\varepsilon$ が小さいとき $\varepsilon$ によらない定数で抑えられる。よって$\varphi'=F(\varphi_\varepsilon,h)\circ H^{-1}$ は $\ho k{\bar B}$ に入り、ノルムは $\varepsilon\to0$ で $0$ に近づく。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[mabox] (a) at (0,0){座標を $h$ だけ動かす\\$\varphi\to\varphi-\dbar h+\cdots$};
+\node[mabox] (b) at (5.0,0){条件 $\vth\varphi'=0$ は\\$\frac14\Delta h=-\vth\varphi+\cdots$};
+\node[mabox] (c) at (10.0,0){球の Dirichlet 問題で\\$h$ が決まる};
+\draw[->,uqc] (a)--(b);\draw[->,uqc] (b)--(c);
+\end{tikzpicture}
+\end{zus}
+ゲージ理論で、接続を Coulomb ゲージ $\dd^*A=0$ にそろえるときと、同じ計算である。ゲージ変換が座標の取り替えに、$\dd$ が $\dbar$ に替わっている。
+
+\subsection{ゲージ固定すると、楕円型になる}\label{C:ss:ell}
+$\dbar\varphi=\frac12[\varphi,\varphi]$ だけでは、方程式は楕円型でない。座標を好きに替えた分だけ、滑らかでない解も作れるからである。ゲージ条件が、この自由度を止める。
+\begin{zus}
+\begin{tikzcd}[column sep=4.6em,row sep=1.5em]
+ & \varphi\arrow[dl,ma,"\vth"']\arrow[dr,"\dbar",color=khred] & \\
+\vth\varphi=0 & & \dbar\varphi=\frac12[\varphi,\varphi]\\[-0.8em]
+\why{ゲージ条件} & & \why{可積分性}
+\end{tikzcd}\qquad
+\begin{yokoc}{6.0cm}
+$(\vth,\dbar)$ の組は楕円型である。実際、$\vth\dbar+\dbar\vth=-\frac14\Delta$ となる。\end{yokoc}
+\end{zus}
+\begin{prop}\label{C:prop:ell}
+\tP\ $C^2$ 級の $\varphi$ が、$\dbar\varphi=\frac12[\varphi,\varphi]$ と \eqref{C:eq:gauge} をみたすなら、
+\begin{equation}\label{C:eq:ell}
+\tfrac14\Delta\varphi_{\bar l}-\sum_k\varphi^i{}_{\bar k}\,\pa_k\pa_i\varphi_{\bar l}+\sum_k\pa_k\varphi^i{}_{\bar l}\,\pa_i\varphi_{\bar k}=0\qquad(l=1,\dots,n)
+\end{equation}
+が成り立つ（$\varphi_{\bar l}$ の微分は、成分 $\varphi^j{}_{\bar l}$ ごとの微分である）。$|\varphi|$ が小さければ、これは楕円型である。
+\end{prop}
+\begin{proof}
+\NJ\ $\pa_{\bar k}\varphi_{\bar l}-\pa_{\bar l}\varphi_{\bar k}-\varphi^i{}_{\bar k}\pa_i\varphi_{\bar l}+\varphi^i{}_{\bar l}\pa_i\varphi_{\bar k}=0$ に $\pa_k$ を施して、$k$ について和をとる。項ごとに見ると、
+\begin{align*}
+\sum_k\pa_k\pa_{\bar k}\varphi_{\bar l}&=\tfrac14\Delta\varphi_{\bar l},&
+\sum_k\pa_k\pa_{\bar l}\varphi_{\bar k}&=\pa_{\bar l}\Bigl(\cMa{\sum_k\pa_k\varphi_{\bar k}}\Bigr)=0,\\
+\sum_k\pa_k\bigl(\varphi^i{}_{\bar k}\pa_i\varphi_{\bar l}\bigr)&=\Bigl(\cMa{\sum_k\pa_k\varphi^i{}_{\bar k}}\Bigr)\pa_i\varphi_{\bar l}+\sum_k\varphi^i{}_{\bar k}\pa_k\pa_i\varphi_{\bar l},&&\\
+\sum_k\pa_k\bigl(\varphi^i{}_{\bar l}\pa_i\varphi_{\bar k}\bigr)&=\sum_k\pa_k\varphi^i{}_{\bar l}\,\pa_i\varphi_{\bar k}+\varphi^i{}_{\bar l}\pa_i\Bigl(\cMa{\sum_k\pa_k\varphi_{\bar k}}\Bigr)&&
+\end{align*}
+で、青い所はゲージ条件で $0$ である。残りを集めると \eqref{C:eq:ell} になる。2~階の部分は、どの成分にも同じ作用素 $\frac14\Delta-\sum_k\varphi^i{}_{\bar k}\pa_k\pa_i$ がかかっていて、$\varphi$ が小さければ $\frac14\Delta$ に近いので、楕円型である。
+\end{proof}
+
+\subsection{解は実解析的：ずらして示す}\label{C:ss:ana}
+\eqref{C:eq:ell} は、$\varphi$ とその微分の多項式で、\emph{座標 $x$ が係数にじかに現れない}。だから、解を平行移動したものも解である。この対称性と、実解析的な陰関数定理から、解の実解析性が出る。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\foreach \X/\s in {0/0,5.3/1}{
+\draw[gray!70] (\X,0) circle (1.6);\draw[densely dashed,gray] (\X,0) circle (0.75);
+\begin{scope}\clip (\X,0) circle (1.6);
+\foreach \a in {-1.5,-1.2,...,1.6}{\draw[uqc!70] plot[domain=-1.6:1.6,samples=45] ({\X+\a+\s*0.42*exp(-((\a*\a+\x*\x)/0.95)^2)},{\x});}
+\end{scope}}
+\draw[->] (2.0,0)--(3.3,0) node[midway,above]{$\theta_a$};
+\draw[->,khred] (5.1,0)--(5.7,0);\node[khred,above] at (5.4,0.02){$a$};
+\node[labg] at (0,-1.9){$\bar B$ の目盛り};\node[labg] at (5.3,-1.9){中だけ $a$ ずらす};
+\end{tikzpicture}\qquad
+\begin{yokoc}{4.6cm}
+$\theta_a(x)=x+\eta(x)\,a$ は、点線の円の中では $a$ だけの平行移動、縁の近くでは恒等写像である。縁の値を変えずに、解 $u$ を $u\circ\theta_a$ に動かせる。\end{yokoc}
+\caption{境界の値を保って、中をずらす}\label{C:fig:slide}
+\end{figure}
+\begin{prop}\label{C:prop:ana}
+\tP\ 定数 $c_0>0$（$n,\alpha$ だけで決まる）があって、$u=(u^j{}_{\bar l})\in\ho3{\bar B}$ が \eqref{C:eq:ell} をみたし、$\nr u_{\ho2{\bar B}}\le c_0$ なら、$u$ は $|x|<\frac12$ で実解析的である。
+\end{prop}
+\begin{proof}
+\eqref{C:eq:ell} の左辺を $\mathcal F(u)$ と書く。$\mathcal F$ は $u$ と 2~階までの微分の多項式である。$E:=\{v\in\ho2{\bar B}:v|_{\pa B}=0\}$ とおく。
+
+\Step{1}{線形化は同型}$\mathcal F$ の $u$ での微分は、$\dd\mathcal F_u(v)=\frac14\Delta v+R_uv$ で、$R_u:E\to\ho0{\bar B}$ のノルムは $C\nr u_{\ho2{\bar B}}$ 以下である（$R_u$ の係数は $u$ とその 2~階までの微分である）。(S1) により $\frac14\Delta$ は同型だから、$c_0$ を小さくとれば、$\dd\mathcal F_u:E\to\ho0{\bar B}$ も同型である。
+
+\Step{2}{ずらした方程式}$\eta\in C^\infty_c(B)$ を、$|x|\le\frac12$ の上で $\eta=1$ となるようにとる。小さい $a\in\R^{2n}$ について、$\theta_a(x):=x+\eta(x)a$ は $\bar B$ の微分同相である。
+\[
+\mathcal F_a(v):=\mathcal F(v\circ\theta_a^{-1})\circ\theta_a
+\]
+とおく。$\theta_a$ の Jacobi 行列 $1+a\otimes\dd\eta$ の逆行列を $M$ とすると、連鎖律から
+\[
+\bigl(\pa_{x^i}(v\circ\theta_a^{-1})\bigr)\circ\theta_a=\sum_mM^m{}_i\,\pa_{x^m}v,\qquad M^m{}_i=\delta^m{}_i-\frac{a^m\,\pa_{x^i}\eta}{1+\langle a,\dd\eta\rangle},\quad\langle a,\dd\eta\rangle:=\sum_ma^m\pa_{x^m}\eta
+\]
+となる。2~階の微分は、この操作を 2~回くり返したもので、$M$ とその 1~階微分、$v$ の 2~階までの微分の多項式である。$(1+\langle a,\dd\eta\rangle)^{-1}=\sum_p(-\langle a,\dd\eta\rangle)^p$ は、$a$ が小さければ $\ho1{\bar B}$ で収束する $a$ の冪級数だから、$M$ は $a$ の実解析的な関数である。$\mathcal F$ は多項式なので、$(a,v)\mapsto\mathcal F_a(u+v)$ は、$(0,0)$ の近くで $\R^{2n}\times E$ から $\ho0{\bar B}$ への実解析的な写像である。$(0,0)$ での値は $0$、$v$ についての微分は $\dd\mathcal F_u$ で、同型である。
+
+\Step{3}{解の一意性}(S3) により、小さい $a$ に対して、$\mathcal F_a(u+v(a))=0$ となる小さい $v(a)\in E$ がただ 1~つあり、$a\mapsto v(a)\in E$ は実解析的である。一方、$v=u\circ\theta_a-u$ は、縁の近くで $0$ だから $E$ に入り、$\mathcal F_a(u\circ\theta_a)=\mathcal F(u)\circ\theta_a=0$ をみたす。$u$ の 3~階までの微分は $\bar B$ で一様連続だから、$a\to0$ のとき $u\circ\theta_a-u$ は $C^3(\bar B)$ で、したがって $\ho2{\bar B}$ で $0$ に近づく。よって、小さい $a$ について $v(a)=u\circ\theta_a-u$ である。
+
+\Step{4}{1~点での値}$|x|<\frac12$ の点 $x$ での値をとると、$\theta_a(x)=x+a$ だから、
+\[
+u(x+a)=u(x)+v(a)(x)
+\]
+となる。$v\mapsto v(x)$ は $E$ の上の連続な線形写像だから、右辺は $a$ の実解析的な関数である。よって $u$ は $x$ の近くで実解析的である。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[mabox] (a) at (0,0){方程式が\\平行移動で不変};\node[mabox] (b) at (4.1,0){$a$ を助変数とする\\実解析的な方程式};\node[mabox] (c) at (8.5,0){解 $v(a)$ は $a$ の\\実解析的な関数};\node[mabox] (d) at (12.6,0){$u(x+a)$ が\\$a$ で冪級数};
+\draw[->,uqc] (a)--(b);\draw[->,uqc] (b)--(c);\draw[->,uqc] (c)--(d);
+\end{tikzpicture}
+\end{zus}
+\src{助変数を使って解の実解析性を示す方法は、Angenent [An] などで使われている。一般の非線形楕円型方程式の解の実解析性は、Morrey などによる定理である\tC。ここでは、座標が係数に現れないことを使って、短い証明を書いた。}
+
+\subsection{証明の完成}\label{C:ss:end}
+\begin{proof}[定理~\ref{A:thm:NN} の証明（Malgrange）]
+1~点 $p$ のまわりで、§\ref{A:ss:phi} の座標をとる。整数 $k\ge3$ を 1~つ決める。命題~\ref{C:prop:gauge} により、小さい $\varepsilon$ をとって、$\varphi_\varepsilon$ をゲージ固定ずみの $\varphi'\in\ho k{\bar B}$ に移す $H$ をとる。可積分性は座標によらないので（注意~\ref{A:rem:fin}）、$\varphi'$ も $\dbar\varphi'=\frac12[\varphi',\varphi']$ をみたす。$\varepsilon$ を小さくして $\nr{\varphi'}_{\ho2{\bar B}}\le c_0$ としておく。命題~\ref{C:prop:ell} により $\varphi'$ は \eqref{C:eq:ell} をみたすので、命題~\ref{C:prop:ana} が使え、$\varphi'$ は $|w|<\frac12$ で実解析的である。
+
+$H(0)$ は、$h$ が小さいので $|w|<\frac12$ に入る。$H(0)$ を原点に平行移動して命題~\ref{C:prop:real} を使うと、$H(0)$ の近くの実解析的な $J$ 正則な関数 $f^1,\dots,f^n$ で、$\dd f^a$ が 1~次独立なものがある（命題~\ref{C:prop:real} は、原点でずれが $0$ であることを仮定していない）。$\zeta^a:=f^a\circ H$ は、$p$ の近くの $C^{k+1,\alpha}$ 級の座標で、$J$ は標準形である。
+
+$k$ と $p$ は任意だったので（$k$ を替えると $\varepsilon$ と $H$ は変わるが、それでよい）、補題~\ref{A:lem:smooth} の仮定が $X$ の上でみたされ、$\zeta^a$ は $C^\infty$ 級である。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[box] (j) at (0,0){滑らかな $\varphi$};
+\node[mabox] (g) at (3.7,0){ゲージ条件\\$\vth\varphi'=0$};
+\node[njbox] (n) at (3.7,-1.8){$\dbar\varphi'=\frac12[\varphi',\varphi']$};
+\node[mabox] (e) at (7.8,0){楕円型 \eqref{C:eq:ell}\\$\Rightarrow\varphi'$ は実解析的};
+\node[mabox] (f) at (11.9,0){複素化した\\葉 $(g(a,w),w)$};
+\node[box] (z) at (11.9,-1.8){$\zeta=f\circ H$};
+\draw[->,uqc] (j)--node[above,lab]{$H$}(g);\draw[->,uqc] (g)--(e);\draw[->,uqc] (e)--(f);\draw[->,uqc] (f)--(z);
+\draw[->,khred] (n)-|(e);\draw[->,khred] (n.south)--++(0,-0.35)-|(9.9,-0.65)--(f.south west);
+\end{tikzpicture}
+\caption{Malgrange の証明の流れ。$N_J=0$（赤）は、楕円型にする所と、葉を作る所の 2~回使う。}\label{C:fig:flow}
+\end{figure}
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{ゲージ固定だけでは、実解析的にならない}命題~\ref{C:prop:gauge} は、可積分でない $J$ にも使える。$n\ge2$ では、$\dbar\varphi=\frac12[\varphi,\varphi]$ と合わせて、はじめて楕円型になる。
+\item \komidashi{$w$ は 2~つの意味で使う}§\ref{C:ss:real} の $w$ は $\bar z$ を独立にした変数、§\ref{C:ss:gauge} の $w$ は新しい座標 $H(z)$ である。
+\item \komidashi{$C^{3,\alpha}$ がいる理由}Hölder 空間では、$a\mapsto u\circ\theta_a$ が $\ho2{\bar B}$ の中で連続とは限らない。1~階余分に滑らかなら、連続になる。
+\end{itemize}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $\varphi$ が実解析的なら、$\bar z$ を独立な変数 $w$ に替え、葉の出発点を読む関数 $f(z,w)$ を作って、$\zeta=f(z,\bar z)$ とする。
+\item 座標の自由度で $\sum_b\pa_b\varphi_{\bar b}=0$ にできる。$h$ の方程式は、線形部分が $\frac14\Delta$ になる。
+\item ゲージ条件と可積分性を合わせると、$\varphi$ の 2~階の楕円型方程式になり、解は実解析的である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_leaf}
+$n=1$、$\mu=c\,\bar z$（$c$ は定数）とする。(a) \eqref{C:eq:ray} を解いて、$g(a,w)$ と $f(z,w)$ を求めよ。(b) $\zeta$ を求め、命題~\ref{B:prop:mal} の結果と比べよ。(c) $n=2$ で、$\varphi^1{}_{\bar1}=\bar z^2$、ほかが $0$ のとき、\eqref{C:eq:ray} を解いて $g$ を作り、\eqref{C:eq:leaf} が破れることを確かめよ。
+\end{probl}
+\begin{probl}{★標準}{C_gauge}
+(a) $(0,1)$ 形式 $u=u_{\bar k}\dd\bar z^k$ について、$\vth u=-\sum_k\pa_ku_{\bar k}$ とおく。$n=2$ で、$\vth\dbar u+\dbar\vth u=-\frac14\Delta u$ を成分で確かめよ。ただし、$(0,2)$ 形式 $v\,\dd\bar z^1\wedge\dd\bar z^2$ に対して $\vth(v\,\dd\bar z^1\wedge\dd\bar z^2)=-\pa_1v\,\dd\bar z^2+\pa_2v\,\dd\bar z^1$ とする。(b) $\varphi=\dbar h$（$h$ はベクトル値の関数）がゲージ条件をみたすのは、$h$ がどのような関数のときか。(c) (b) で、$h$ が $B$ の縁で $0$ なら、$\varphi=0$ であることを示せ。図~\ref{C:fig:slice} の言葉で説明せよ。
+\end{probl}
+\begin{probl}{標準}{C_harm}
+命題~\ref{C:prop:ana} の方法で、$\bar B$ の近傍で滑らかな調和関数が、$|x|<\frac12$ で実解析的であることを示せ。このとき、ノルムの小ささの仮定が要らないのはなぜか。
+\end{probl}
+\begin{probl}{発展}{C_nonell}
+$n\ge2$ とする。(a) $\varphi=\dbar h$ は、$h$ が滑らかでなくても $\dbar\varphi=0$ をみたす。このことから、線形化した方程式 $\dbar\varphi=0$ だけでは、解の滑らかさが出ないことを説明せよ。(b) $\dbar:\cA^{0,1}\to\cA^{0,2}$ の主シンボルは、$\xi\ne0$ で、$(0,1)$ 形式 $u$ に $\xi^{0,1}\wedge u$ を対応させる（定数倍を除く）。核の次元を求めよ。(c) $(\vth,\dbar)$ の主シンボルが単射であることを示せ。
+\end{probl}

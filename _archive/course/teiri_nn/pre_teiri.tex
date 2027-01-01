@@ -1,0 +1,77 @@
+\input{pre_course.tex}
+\usepackage{float}
+\setlength{\headheight}{14pt}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.8}
+\makeatletter\renewcommand{\@pnumwidth}{1.9em}\renewcommand{\@tocrmarg}{2.8em}\makeatother
+\tcbuselibrary{breakable}\tcbset{breakable}
+\AtBeginDocument{\renewcommand{\tablename}{表}}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathreplacing,decorations.pathmorphing,backgrounds}
+\newfontfamily\Lat{DejaVu Serif}
+\newcommand{\Cech}{{\Lat \v{C}ech}}
+\renewcommand{\contentsname}{目次}\renewcommand{\figurename}{図}
+% 問題の総数を巻末で aux に書き出し、表紙裏の「全 N 問」に使う
+\newcommand{\kisoprobtotal}{??}
+\makeatletter
+\AtEndDocument{\immediate\write\@auxout{\string\gdef\string\kisoprobtotal{\the\value{probno}}}}
+\makeatother
+\fancyhead[R]{\small Newlander--Nirenberg の定理}
+\fancyhead[L]{\small\leftmark}
+\renewcommand{\sectionmark}[1]{\markboth{§\thesection　#1}{}}
+% 問題と解答（ラベルつき。問番号は通し番号で、解答は \ref で番号を引く）
+\newenvironment{probl}[2]{\refstepcounter{probno}\label{pr:#2}\par\medskip\noindent\textbf{問~\theprobno}\;\textcolor{red!60!black}{\small[#1]}\;}{\par}
+\newenvironment{soll}[1]{\par\medskip\noindent\textbf{解答~\ref{pr:#1}}\;}{\par}
+\newcommand{\hint}[1]{\;\textcolor{gray!70!black}{\small（ヒント：#1）}}
+\XeTeXinterchartoks\cjkclose 4095={\cjkglue}
+\relpenalty=1500 \binoppenalty=6000
+% ---- マクロ
+\newcommand{\dd}{\mathrm d}
+\newcommand{\pa}{\partial}
+\newcommand{\cA}{\mathcal A}\newcommand{\cO}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\DeclareMathOperator{\Ker}{Ker}\DeclareMathOperator{\im}{Im}\DeclareMathOperator{\Dom}{Dom}\DeclareMathOperator{\dist}{dist}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\supp}{\operatorname{supp}}\renewcommand{\End}{\operatorname{End}}
+\newcommand{\Zb}{\bar Z}% T^{0,1}_J の枠
+\newcommand{\vth}{\vartheta}% 形式的随伴（定数倍を除く）
+\newcommand{\Nw}{\mathcal N}% Newton ポテンシャル
+\newcommand{\Tc}{\mathcal T}% 1変数の Cauchy 変換
+\newcommand{\lam}{\lambda}
+\newcommand{\Lev}{\Lambda}% Levi 行列
+\newcommand{\Hi}{\mathcal H}% 重みつき Hilbert 空間
+\newcommand{\nr}[1]{\lVert#1\rVert}
+\newcommand{\ab}[1]{\lvert#1\rvert}
+\newcommand{\ho}[2]{C^{#1,\alpha}(#2)}
+\newcommand{\simto}{\xrightarrow{\ \sim\ }}
+\definecolor{uqc}{RGB}{20,70,190}\definecolor{smc}{RGB}{200,95,0}\definecolor{whc}{gray}{0.38}
+\definecolor{khgreen}{RGB}{0,120,60}\definecolor{khred}{RGB}{185,20,60}
+% 3つの道の色：Malgrange＝青、Webster＝橙、Hörmander＝緑
+\newcommand{\cMa}[1]{\textcolor{uqc}{#1}}\newcommand{\cWe}[1]{\textcolor{smc}{#1}}\newcommand{\cHo}[1]{\textcolor{khgreen}{#1}}
+\tikzcdset{ma/.style={color=uqc},we/.style={color=smc},hoe/.style={color=khgreen},bad/.style={color=khred,densely dashed},
+  mono/.style={hook},diagrams={column sep=2.8em,row sep=2.5em},every label/.append style={font=\small}}
+\newcommand{\why}[1]{\text{\normalfont\scriptsize\sffamily\textcolor{whc}{#1}}}
+% N_J=0 を使う所の印
+\newcommand{\NJ}{\mbox{\setlength{\fboxsep}{1.6pt}\colorbox{khred!14}{\small\sffamily\textcolor{khred!80!black}{$N_J=0$ を使う}}}}
+% 見出しつきの図式を横に並べる
+\newsavebox{\zubox}
+\newenvironment{zu}[1]{\def\zutitle{#1}\begin{lrbox}{\zubox}$\displaystyle}{$\end{lrbox}\begin{tabular}[t]{@{}c@{}}{\footnotesize\sffamily\zutitle}\\[5pt]\usebox{\zubox}\end{tabular}}
+\makeatletter
+\newenvironment{zus}{\par\nobreak\vskip-10pt\nobreak\@beginparpenalty=10000\relax\begin{center}\lineskiplimit=8pt\lineskip=14pt\relax}{\end{center}\smallskip}
+\makeatother
+\newenvironment{yoko}[1]{\begin{minipage}[t]{#1}\small\raggedright\vspace{20pt}}{\end{minipage}}
+\newenvironment{yokoc}[1]{\begin{minipage}[c]{#1}\lineskiplimit=0pt\lineskip=1pt\small\raggedright}{\end{minipage}}
+\newcommand{\zuto}[1]{\raisebox{-6.4ex}{$\xrightarrow{\ \ #1\ \ }$}}
+\newcommand{\Step}[2]{\par\smallskip\noindent\komidashi{第 #1 段（#2）}}
+\newcommand{\dan}[1]{\par\smallskip\noindent\komidashi{#1}}
+\newtcolorbox{exbox}[2][unbreakable]{colback=green!4!white,colframe=green!35!black,title={#2},fonttitle=\sffamily\bfseries,boxrule=0.5pt,left=5pt,right=5pt,top=3pt,bottom=3pt,#1}
+\tikzset{gph/.style={execute at begin picture={\lineskiplimit=0pt\lineskip=1pt},baseline=(current bounding box.center),>=tikzcd to,every node/.style={font=\small}},
+  box/.style={draw=gray!60!black,rounded corners=2pt,inner sep=4pt,align=center,font=\small,fill=white},
+  mabox/.style={box,draw=uqc,fill=uqc!6},webox/.style={box,draw=smc,fill=smc!7},hobox/.style={box,draw=khgreen,fill=khgreen!6},
+  njbox/.style={box,draw=khred,fill=khred!7},
+  bul/.style={circle,fill=black,inner sep=1.3pt},lab/.style={font=\scriptsize},labg/.style={font=\scriptsize,text=whc}}
+\tcbset{before={\par\Needspace{11\baselineskip}\addvspace{9pt plus 2pt minus 1pt}\noindent},after={\par\addvspace{9pt plus 2pt minus 1pt}}}
+% 表記と空きの共通設定（この行は最後に置く）
+\input{hyoki.tex}

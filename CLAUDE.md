@@ -77,6 +77,7 @@ series_label: "Part II"    # 一覧のバッジ
 
 - **巻を公開する**：`_posts/` に記事を足し、`_data/course.yml` のその巻の行を `status: published` にして `url:`（記事の URL、前後の `/` まで正確に）を書く。ホーム・教材・記事を探すの3ページに自動で出る。PDF のボタンは、`url:` が一致した記事の `pdf:` から付く。着手したら `status: writing`。
 - **シリーズを足す**：`_data/course.yml` に1件足す（`key` `series` `name` `short` `summary` `prereq` `volumes`）。`short` はホームに出る短い説明（30字くらいまで）。`_config.yml` には書かない。ホームには、1巻目が公開されると出る。並び順は `course.yml` の順。前提関係の図（`_archive/course/deps.dot` → `assets/img/course-deps.png`）も直す。
+- **番号を付けないシリーズ**（「幾何学を支える定理」、1つの定理につき1冊）：`course.yml` のシリーズに `unit: "冊"` を書き、`volumes` の行に `vol` を書かない。一覧には「○冊」と出る。記事の題と `short_title` は定理の名前にし、`series_label` は書かない。`series_order` は並び順のためだけに書く（表示されない）。
 - **研究のシリーズを足す**：`_config.yml` の `series_info` に書く（`name` `summary` `rest_label`）。`series_order: 0` の記事がホームの大きい枠に出て、ほかはたたまれる。
 - どのシリーズにも入らない記事は、ホームの「研究」の下の「そのほかの研究ノート」にたたんで出る（タグ「お知らせ」の記事は出ない）。
 - 最初の計画で作った巻は `series: "教材（旧版）"`（消さずに残す）。原稿・計画は `_archive/course/`（PLAN_v3.md）。

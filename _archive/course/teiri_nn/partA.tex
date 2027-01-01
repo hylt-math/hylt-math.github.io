@@ -1,0 +1,276 @@
+%==================================================
+% 幾何学を支える定理：NN　§1
+%==================================================
+\clearpage
+\section{何を示すか}\label{A:sec1}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 定理を「$J$ 正則な関数を $n$ 個見つける」問題に言い換える。
+\item $J$ を、標準の複素構造からのずれ $\varphi$ で表す。$N_J=0$ は $\dbar\varphi=\frac12[\varphi,\varphi]$ になる。
+\item 正則な関数が足りない例を見てから、3~つの道の地図を描く。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{正則な関数を \texorpdfstring{$n$}{n} 個見つける}\label{A:ss:find}
+$X$ を実 $2n$ 次元の多様体、$J$ をその上の滑らかな概複素構造とする。目標は次の定理である。
+\begin{thm}[Newlander--Nirenberg]\label{A:thm:NN}
+$N_J=0$ ならば、$X$ の各点の近くに、$J$ が標準形になる座標がある。すなわち、複素数値の滑らかな関数 $\zeta^1,\dots,\zeta^n$ で、$(\zeta^1,\dots,\zeta^n)$ が $\C^n$ の開集合への微分同相を与え、$\dd\zeta^j\circ J=i\,\dd\zeta^j$ となるものがある。
+\end{thm}
+$\dd f\circ J=i\,\dd f$ となる関数 $f$ を\emph{$J$ 正則}という。$T^{0,1}$ は $J$ の固有値 $-i$ の部分だから、これは、$T^{0,1}$ の方向の微分がすべて $0$ ということである。
+\begin{zus}
+\begin{zu}{$X$ の上：曲がった網の目}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[gray!50,fill=blue!4] (0,0) circle (1.45);
+\begin{scope}\clip (0,0) circle (1.45);
+\foreach \a in {-1.2,-0.8,...,1.3}{\draw[uqc!70] plot[domain=-1.6:1.6,samples=25] ({\a+0.22*\x*\x-0.1*\a*\x},{\x+0.15*\a*\a});
+\draw[smc!80] plot[domain=-1.9:1.9,samples=25] ({\x+0.22*\a*\a-0.1*\a*\x},{\a+0.15*\x*\x});}
+\end{scope}
+\node[bul] at (0,0){};
+\end{tikzpicture}
+\end{zu}\quad\zuto{\zeta}\quad
+\begin{zu}{$\C^n$ の上：まっすぐな網の目}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[gray!50,fill=blue!4] (0,0) circle (1.45);
+\begin{scope}\clip (0,0) circle (1.45);
+\foreach \a in {-1.2,-0.8,...,1.3}{\draw[uqc!70] (\a,-1.6)--(\a,1.6);\draw[smc!80] (-1.6,\a)--(1.6,\a);}
+\end{scope}
+\node[bul] at (0,0){};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{5.2cm}
+$J$ は接空間の $90^\circ$ の回し方である。$J$ が一斉に標準の回し方になるような網の目を引きたい。網の目の 1~本ずつが、関数 $\Re\zeta^j$、$\Im\zeta^j$ の等高線になる。\end{yoko}
+\end{zus}
+
+\begin{prop}[関数が $n$ 個あればよい]\label{A:prop:nfun}
+\tP\ $p\in X$ の近くの $C^1$ 級の $J$ 正則な関数 $\zeta^1,\dots,\zeta^n$ について、$p$ での微分 $\dd\zeta^1,\dots,\dd\zeta^n$ が $\C$ 上 1~次独立なら、$(\zeta^1,\dots,\zeta^n)$ は $p$ の近くの $C^1$ 級の座標で、$J$ は標準形になる。2~組のこのような座標の間の変換は、双正則である。
+\end{prop}
+\begin{proof}
+$\dd\zeta^j$ は $\Lambda^{1,0}$ の元で、$\Lambda^{1,0}$ は複素 $n$ 次元だから、$p$ で基底になる。$\dd\bar\zeta^j$ は $\Lambda^{0,1}$ の基底になり、$2n$ 個合わせて $T^*_{\C}X$ の基底になる。よって実 Jacobi 行列は可逆で、逆関数定理により座標になる。この座標で $\dd\zeta^j\circ J=i\,\dd\zeta^j$ だから、$J$ は標準形である。
+
+もう 1~組を $\eta^j$ とすると、$\eta\circ\zeta^{-1}$ は $C^1$ 級で、その微分は標準の複素構造と可換である。すなわち Cauchy--Riemann 方程式をみたすので、正則である。逆も同じである。
+\end{proof}
+座標変換が正則だから、各点の近くで座標が作れれば、それらを貼り合わせて $X$ の複素構造ができる。また、$J$ から決まる座標の集まりは 1~通りなので、複素構造は $J$ だけで決まる。以下では、\emph{1~点の近くで、$J$ 正則な関数を $n$ 個作ること}だけを考える。
+
+次の補題は、滑らかさの心配を減らす。§\ref{C:sec3} と §\ref{D:sec4} では、有限回だけ微分できる座標が先に手に入るからである。
+\begin{lem}[つなぎ合わせ]\label{A:lem:smooth}
+\tP\ $U\subset X$ を開集合とする。どの $p\in U$ とどの整数 $k\ge1$ についても、$p$ の近く（$k$ によって変わってよい）に $C^k$ 級で $J$ が標準形になる座標があるとする。このとき、$U$ の上の $C^1$ 級の $J$ 正則な関数は、すべて $C^\infty$ 級である。
+\end{lem}
+\begin{proof}
+$f$ を $J$ 正則な関数とする。$p$ と $k$ を 1~つ決め、$C^k$ 級の座標 $\eta$ をとる。$f\circ\eta^{-1}$ は $C^1$ 級で Cauchy--Riemann 方程式をみたすので正則、とくに滑らかである。$f=(f\circ\eta^{-1})\circ\eta$ は、$p$ の近くで $C^k$ 級である。$p$ と $k$ は任意だから、$f$ は $C^\infty$ 級である。
+\end{proof}
+
+\subsection{ずれ \texorpdfstring{$\varphi$}{φ} で表す}\label{A:ss:phi}
+1~点 $p$ のまわりの実座標を、$p=0$ で $J(0)$ が $\C^n$ の標準の複素構造 $J_0$ になるように、実線形に取り替えておく。座標を $z^1,\dots,z^n$ とする。$0$ の近くでは、$T^{0,1}_J$ は標準の $T^{0,1}_0=\langle\pa_{\bar1},\dots,\pa_{\bar n}\rangle$ に近いので、そのグラフとして書ける。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[->] (-0.4,0)--(4.4,0) node[right]{$T^{0,1}_0=\langle\pa_{\bar k}\rangle$};\draw[->] (0,-1.5)--(0,1.0) node[above]{$T^{1,0}_0=\langle\pa_j\rangle$};
+\draw[uqc] (-0.5,0.16)--(4.2,-1.34) node[right,uqc]{$T^{0,1}_J$};
+\draw[->] (0,0)--(2.5,0);\node[above] at (2.5,0){$\pa_{\bar k}$};
+\draw[->,khred] (2.5,0)--(2.5,-0.8);\node[khred,right] at (2.5,-0.34){$-\varphi_{\bar k}$};
+\draw[->,uqc] (0,0)--(2.5,-0.8);\node[uqc,below] at (1.5,-0.62){$\Zb_k$};
+\end{tikzpicture}\quad
+\begin{yokoc}{6.3cm}
+$T^{0,1}_J$ は、$\pa_{\bar k}$ の先を $-\varphi_{\bar k}$ だけずらした $\Zb_k$ で張られる。$\varphi=0$ なら標準の複素構造である。この図は複素ベクトル空間の図で、$T_{\C}X$ の中に描いてある。\end{yokoc}
+\end{zus}
+\begin{equation}\label{A:eq:Zb}
+\Zb_k=\pa_{\bar k}-\varphi^j{}_{\bar k}\,\pa_j\quad(k=1,\dots,n),\qquad\varphi(0)=0 .
+\end{equation}
+
+\begin{lem}\label{A:lem:phi}
+\tP\ 行列 $\varphi=(\varphi^j{}_{\bar k})$ の作用素ノルムが各点で $1$ より小さいとする。
+\begin{enumerate}
+\item $E:=\langle\Zb_1,\dots,\Zb_n\rangle$ は $E\cap\bar E=0$ をみたし、$E=T^{0,1}_J$ となる概複素構造 $J$ をただ 1~つ定める。
+\item $J$ の $(1,0)$ 形式は、$\theta^j:=\dd z^j+\varphi^j{}_{\bar k}\,\dd\bar z^k$ で張られる。
+\item $f$ が $J$ 正則であることは、$\pa_{\bar k}f=\varphi^j{}_{\bar k}\,\pa_jf$（$k=1,\dots,n$）と同値である。このとき $\dd f=(\pa_jf)\,\theta^j$ である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) $v=a^k\Zb_k\in\bar E$ とする。$v$ の $\pa_{\bar k}$ 成分は $a$、$\pa_j$ 成分は $-\varphi a$ である。$\bar E$ の元 $b^kZ_k$ では、$\pa_j$ 成分が $b$、$\pa_{\bar k}$ 成分が $-\bar\varphi b$ である。比べると $b=-\varphi a$、$a=-\bar\varphi b=\bar\varphi\varphi a$ で、$|a|\le|\varphi|^2|a|$ から $a=0$ となる。次元から $T_{\C}X=E\oplus\bar E$ で、$E$ の上で $-i$、$\bar E$ の上で $+i$ とする $J$ は、共役と可換なので実の概複素構造である。
+
+(2) $\theta^j(\Zb_k)=-\varphi^j{}_{\bar k}+\varphi^j{}_{\bar k}=0$ で、$\theta^1,\dots,\theta^n$ は 1~次独立である。
+
+(3) $\Zb_kf=0$ を書き直しただけである。$\dd f=\pa_jf\,\dd z^j+\pa_{\bar k}f\,\dd\bar z^k$ に代入すると、最後の式が出る。
+\end{proof}
+(3) から、命題~\ref{A:prop:nfun} の条件は、行列 $(\pa_j\zeta^a)$ が $0$ で可逆であることと同じである。
+
+\subsection{可積分性の言い換え}\label{A:ss:equiv}
+\begin{prop}\label{A:prop:equiv}
+\tP\ $|\varphi|<1$ とする。次の条件は同値である。
+\begin{enumerate}[label=(\alph*)]
+\item $N_J=0$。
+\item $T^{0,1}_J$ は括弧で閉じる。
+\item $[\Zb_k,\Zb_l]=0$（すべての $k,l$）。
+\item $\dbar\varphi=\frac12[\varphi,\varphi]$。成分で書くと、$\pa_{\bar k}\varphi_{\bar l}-\pa_{\bar l}\varphi_{\bar k}=[\varphi_{\bar k},\varphi_{\bar l}]$（すべての $k,l$）。
+\item 関数 $f$ に $(\Zb_kf)_k$ を、組 $(g_k)_k$ に $(\Zb_kg_l-\Zb_lg_k)_{k<l}$ を対応させると、続けた合成は $0$ である（$\dbar_J{}^2=0$）。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a)$\iff$(b) は基礎2~命題~3.19 である。(c)$\Rightarrow$(b) は、枠の括弧が $0$ だから明らかである。計算すると
+\begin{equation}\label{A:eq:bracket}
+[\Zb_k,\Zb_l]=-\bigl(\pa_{\bar k}\varphi^j{}_{\bar l}-\pa_{\bar l}\varphi^j{}_{\bar k}\bigr)\pa_j+[\varphi_{\bar k},\varphi_{\bar l}]
+\end{equation}
+で、右辺には $\pa_j$ の成分しかない。だから (c)$\iff$(d) である。
+
+\komidashi{(b)$\Rightarrow$(c)}$T^{0,1}_J$ は $T^{0,1}_0$ の上のグラフだから、$T^{1,0}_0$ と $0$ だけで交わる。(b) なら $[\Zb_k,\Zb_l]$ は両方に入るので、$0$ である。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw (-0.6,0)--(3.6,0) node[right]{$T^{0,1}_0$};\draw (0,-1.1)--(0,0.9) node[above]{$T^{1,0}_0$};
+\draw[uqc] (-0.6,0.18)--(3.4,-1.02) node[right,uqc]{$T^{0,1}_J$};
+\node[bul,khred] at (0,0){};\node[khred,above left] at (0,0){$[\Zb_k,\Zb_l]$};
+\end{tikzpicture}\quad
+\begin{yokoc}{6.6cm}
+括弧は、縦の線の上にある（式~\eqref{A:eq:bracket}）。包合的なら青い線の上にもある。2~本の線の交わりは $0$ だけである。\end{yokoc}
+\end{zus}
+
+\komidashi{(c)$\iff$(e)}合成は $f\mapsto(\Zb_k\Zb_lf-\Zb_l\Zb_kf)_{k<l}=([\Zb_k,\Zb_l]f)_{k<l}$ で、すべての $f$ について $0$ になることは、ベクトル場 $[\Zb_k,\Zb_l]$ が $0$ になることと同じである。
+
+なお、基礎2~命題~3.19 では、$(0,1)$ 形式 $\beta$ に対して $\dbar_J\beta:=(\dd\beta)^{0,2}$ とおいた。$g_k=\beta(\Zb_k)$ とおくと、その成分は $(\dd\beta)(\Zb_k,\Zb_l)=\Zb_kg_l-\Zb_lg_k-\beta([\Zb_k,\Zb_l])$ である。(c) が成り立てば最後の項は消え、(e) の式と一致する。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[njbox] (a) at (0,0){$N_J=0$};
+\node[box] (b) at (4.1,1.15){$[T^{0,1}_J,T^{0,1}_J]\subset T^{0,1}_J$\\[-1pt]{\scriptsize 幾何：葉が作れる形}};
+\node[box] (d) at (9.3,1.15){$\dbar\varphi=\frac12[\varphi,\varphi]$\\[-1pt]{\scriptsize 方程式：ずれがみたす条件}};
+\node[box] (e) at (4.1,-1.15){$\dbar_J{}^2=0$\\[-1pt]{\scriptsize 複体：解ける右辺の条件}};
+\node[box] (c) at (9.3,-1.15){$[\Zb_k,\Zb_l]=0$\\[-1pt]{\scriptsize 可換な枠}};
+\draw[<->] (a)--(b);\draw[<->] (b)--(c);\draw[<->] (c)--(d);\draw[<->] (c)--(e);
+\node[labg,anchor=north] at (4.1,-1.75){\cHo{§5 で使う}};\node[labg,anchor=south] at (9.3,1.75){\cMa{§3}、\cWe{§4 で使う}};\node[labg,anchor=south] at (4.1,1.75){\cMa{§3 で使う}};
+\end{tikzpicture}
+\caption{可積分性の 5~つの顔}\label{A:fig:equiv}
+\end{figure}
+
+\begin{rem}[滑らかさが有限のとき]\label{A:rem:fin}
+(c)$\iff$(d) は、$\varphi$ が $C^1$ 級なら意味をもち、そのまま成り立つ。§\ref{C:sec3} では、$C^{3,\alpha}$ 級の $\varphi$ にも使う。$C^2$ 級以上の座標変換は、$C^1$ 級のベクトル場の括弧を保つので、(d) は座標を替えても成り立つ。
+\end{rem}
+
+\subsection{座標のとれない例}\label{A:ss:bad}
+$n=2$ とする。$J$ 正則な関数は、$T^{0,1}_J$ のベクトル場で消えるだけでなく、それらの括弧でも消える（$f$ が $C^1$ 級で 2~回微分できないときは、超関数の意味で計算すればよい）。括弧が新しい方向を生むと、関数の自由度が減る。
+\begin{ex}[1~個しかない]\label{A:ex:one}
+基礎2~問~11 の $J$ は、$\Zb_1=\pa_{\bar1}$、$\Zb_2=\pa_{\bar2}+\bar z^1\pa_1$ で定まる（$\varphi^1{}_{\bar2}=-\bar z^1$、ほかは $0$）。$[\Zb_1,\Zb_2]=\pa_1$ は $0$ でない。$f$ が $J$ 正則なら、$\pa_{\bar1}f=0$、$\pa_1f=[\Zb_1,\Zb_2]f=0$ で、残りの式から $\pa_{\bar2}f=0$ となる。よって $f$ は $z^2$ だけの正則関数である。独立な $J$ 正則な関数は $1$~個しかなく、座標には足りない。
+\end{ex}
+\begin{ex}[定数しかない]\label{A:ex:zero}
+$\Zb_1=\pa_{\bar1}$、$\Zb_2=\pa_{\bar2}+\bar z^1\pa_1+\frac12(\bar z^1)^2\pa_2$ とする。$[\Zb_1,\Zb_2]=\pa_1+\bar z^1\pa_2$ で、もう 1~度 $\Zb_1$ と括弧をとると $\pa_2$ になる。$f$ が $J$ 正則なら $\pa_{\bar1}f=\pa_2f=0$、したがって $\pa_1f=0$、$\pa_{\bar2}f=0$ となり、$f$ は定数である（問~\ref{pr:A_ex}）。
+\end{ex}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\foreach \x/\t/\s in {0/{可積分：$2$ 個}/{どの点も区別できる},5/{例~\ref{A:ex:one}：$1$ 個}/{$z^2$ が同じ点は区別できない},10/{例~\ref{A:ex:zero}：$0$ 個}/{どの点も区別できない}}{
+\draw[gray!60] (\x-1.5,-1.1) rectangle (\x+1.5,1.1);\node[font=\small\sffamily] at (\x,1.5){\t};\node[labg] at (\x,-1.45){\s};}
+\foreach \a in {-1.2,-0.8,...,1.3}{\draw[uqc!80] (\a,-1.1)--(\a,1.1);}\foreach \a in {-0.9,-0.5,...,1}{\draw[smc!80] (-1.5,\a)--(1.5,\a);}
+\foreach \a in {-0.9,-0.5,...,1}{\draw[smc!80] (3.5,\a)--(6.5,\a);}
+\fill[gray!18] (8.5,-1.1) rectangle (11.5,1.1);
+\end{tikzpicture}
+\caption{$J$ 正則な関数で区別できる点。$n=2$ の模式図で、横が $z^1$、縦が $z^2$ の方向である。}\label{A:fig:bad}
+\end{figure}
+$N_J=0$ は、括弧が新しい方向を生まないという条件である。定理は、生まなければ必ず $n$ 個あるという。実解析的なら Frobenius の定理に近い議論で示せるが（§\ref{C:ss:real}）、滑らかなだけの $J$ では、方程式 $\Zb_kf=0$ を解く工夫が要る。
+
+\subsection{座標を替える、拡大する}\label{A:ss:change}
+3~つの証明で共通に使う、2~つの操作を用意する。
+\begin{lem}[座標の取り替え]\label{A:lem:change}
+\tP\ $w=H(z)$ を微分同相とし、$J$ を $w$ の座標で表したずれを $\varphi'$ とする（$|\varphi'|<1$ とする）。このとき
+\begin{equation}\label{A:eq:change}
+\Zb_kH^a=-\bigl(\varphi'^a{}_{\bar b}\circ H\bigr)\,\Zb_k\bar H^b .
+\end{equation}
+とくに $H=z+h$ なら
+\begin{equation}\label{A:eq:error}
+\bigl(\varphi'^a{}_{\bar b}\circ H\bigr)\bigl(\delta^b{}_k+\Zb_k\bar h^b\bigr)=\underbrace{\varphi^a{}_{\bar k}-\pa_{\bar k}h^a}_{\text{1~次}}+\underbrace{\varphi^j{}_{\bar k}\,\pa_jh^a}_{\text{2~次}} .
+\end{equation}
+\end{lem}
+\begin{proof}
+$\dd H(\Zb_k)=(\Zb_k\bar H^b)\,\pa_{\bar b}+(\Zb_kH^a)\,\pa_a$ は、$w$ の座標での $T^{0,1}_J$ に入る。$T^{0,1}_J$ の元 $c^b(\pa_{\bar b}-\varphi'^a{}_{\bar b}\pa_a)$ は、$\pa_{\bar b}$ 成分 $c^b$ が決まれば、$\pa_a$ 成分が $-\varphi'^a{}_{\bar b}c^b$ に決まる。これが \eqref{A:eq:change} である。$\Zb_kz^a=-\varphi^a{}_{\bar k}$、$\Zb_k\bar z^b=\delta^b{}_k$ を代入すると \eqref{A:eq:error} になる。
+
+逆に、行列 $(\Zb_k\bar H^b)_{b,k}$ が各点で可逆なら、$\dd H(T^{0,1}_J)$ は $\langle\pa_{\bar b}\rangle$ の上のグラフである。このとき、$\varphi'$ がとれて、\eqref{A:eq:change} で決まる。$\varphi$ と、$h$ の 1~階微分が小さければ、この条件はみたされ、$|\varphi'|<1$ にもなる。
+\end{proof}
+\begin{zus}
+\begin{tikzcd}[column sep=6.5em,row sep=1.6em]
+(z,\ \varphi)\arrow[r,"w\,=\,z+h(z)"] & (w,\ \varphi')\\[-1.2em]
+\text{ずれ }\varphi\arrow[r,mapsto,"\why{1~次まで}"] & \varphi-\dbar h
+\end{tikzcd}\qquad
+\begin{yokoc}{6.6cm}
+座標を $h$ だけ動かすと、ずれから $\dbar h$ が引ける。残りは $\varphi$ と $h$ の積である。ずれを消すには、$\dbar h=\varphi$ を解けばよさそうに見える。\end{yokoc}
+\end{zus}
+
+\begin{lem}[拡大]\label{A:lem:scale}
+\tP\ $0<\varepsilon\le1$ とする。座標 $z=\varepsilon z'$ に替えると、ずれは $\varphi_\varepsilon(z'):=\varphi(\varepsilon z')$ になる。$\varphi(0)=0$ なら、$|z'|\le2\sqrt n$ の上の $\varphi_\varepsilon$ の $C^m$ ノルムは、どの $m$ についても $C_m\varepsilon$ 以下である（$\varepsilon$ が小さいとき）。
+\end{lem}
+\begin{proof}
+$\pa_{\bar k}$ と $\pa_j$ は、どちらも $\varepsilon^{-1}$ 倍になるので、$\Zb_k$ の形は変わらない。$|\varphi(\varepsilon z')|\le C\varepsilon|z'|$ で、$m$ 階の微分には $\varepsilon^m\le\varepsilon$（$m\ge1$）が付く。$C^{m,\alpha}$ ノルムは $C^{m+1}$ ノルムの定数倍で抑えられるので、Hölder ノルムについても同じである。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[gray!60] (0,0) circle (1.25);\begin{scope}\clip (0,0) circle (1.25);
+\foreach \a in {-1.2,-0.8,...,1.3}{\draw[uqc!60] plot[domain=-1.4:1.4,samples=20] ({\a+0.35*\x*\x},{\x});\draw[smc!70] plot[domain=-1.5:1.9,samples=20] ({\x},{\a+0.3*\x*\x});}\end{scope}
+\draw[khred] (0,0) circle (0.27);
+\draw[khred,densely dashed] (0.05,0.27)--(4.6,1.25) (0.05,-0.27)--(4.6,-1.25);
+\draw[khred] (4.6,0) circle (1.25);\begin{scope}\clip (4.6,0) circle (1.25);
+\foreach \a in {-1.2,-0.8,...,1.3}{\draw[uqc!60] plot[domain=-1.4:1.4,samples=20] ({4.6+\a+0.06*\x*\x},{\x});\draw[smc!70] plot[domain=-1.4:1.4,samples=20] ({4.6+\x},{\a+0.05*\x*\x});}\end{scope}
+\node[labg] at (0,-1.55){$\varphi$};\node[labg] at (4.6,-1.55){$\varphi_\varepsilon$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{6.2cm}
+$0$ のまわりを拡大すると、$J$ は標準形に近づく。だから、3~つの証明のどれでも、\emph{決まった大きさの領域の上で、$\varphi$ はいくらでも小さい}と仮定してよい。\end{yokoc}
+\end{zus}
+
+\subsection{3~つの道の地図}\label{A:ss:map}
+解きたい式は $\Zb_k\zeta=0$ である。3~つの道は、何を動かすかが違う。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=0.98cm,y=1cm]
+\node[box] (s) at (0,0){$J$、$N_J=0$\\[-1pt]{\scriptsize 拡大して $\varphi$ を小さくする}};
+\node[mabox] (m1) at (4.9,2.1){座標を選んで\\$\sum_b\pa_b\varphi'_{\bar b}=0$};
+\node[mabox] (m2) at (9.5,2.1){$\varphi'$ は楕円型の方程式の解\\だから実解析的};
+\node[webox] (w1) at (4.9,0){座標を $h=P\varphi$ だけ直す\\$\varphi\to\varphi'$、大きさは 2~乗};
+\node[webox] (w2) at (9.5,0){くり返すと\\$\varphi\to0$};
+\node[hobox] (h1) at (4.9,-2.1){重みつきの評価\\$\nr f^2\le2\nr{T^*f}^2+\nr{Sf}^2$};
+\node[hobox] (h2) at (9.5,-2.1){$\Zb_ku^j=\Zb_kz^j$ の\\小さい解 $u^j$};
+\node[box] (e) at (12.9,0){$\zeta^1,\dots,\zeta^n$};
+\draw[->,uqc] (s.north)|-(m1);\draw[->,uqc] (m1)--(m2);\draw[->,uqc] (m2.east)-|(e.north);
+\draw[->,smc] (s)--(w1);\draw[->,smc] (w1)--(w2);\draw[->,smc] (w2)--(e);
+\draw[->,khgreen] (s.south)|-(h1);\draw[->,khgreen] (h1)--(h2);\draw[->,khgreen] (h2.east)-|(e.south);
+\draw[->,smc] (w1.south east) .. controls +(0.1,-0.55) and +(-0.1,-0.55) .. (w1.south west);
+\node[lab,uqc,anchor=west] at (12.95,1.2){葉をたどる};\node[lab,khgreen,anchor=west] at (12.95,-1.2){$z^j-u^j$};
+\end{tikzpicture}
+\caption{3~つの道}\label{A:fig:map}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+ & \cMa{Malgrange（§\ref{C:sec3}）} & \cWe{Webster（§\ref{D:sec4}）} & \cHo{Hörmander（§\ref{E:sec5}）} \\
+\midrule
+動かすもの & 座標（1~回だけ） & 座標（無限回） & 何も動かさない \\
+解く方程式 & 非線形の楕円型 & $\dbar h=\varphi$ を近似的に & $\dbar_Ju=g$（線形） \\
+要の 1~か所 & ゲージ固定で楕円型 & 誤差が 2~乗で小さくなる & 強擬凸性から来る正の項 \\
+関数空間 & Hölder 空間 & Hölder 空間、縮む領域 & 重みつき $L^2$ 空間 \\
+\bottomrule
+\end{tabular}
+\caption{3~つの道の違い}\label{A:tab:three}
+\end{table}
+
+\subsection*{§\ref*{A:sec1} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$\varphi$ の符号}$\Zb_k=\pa_{\bar k}+\varphi_{\bar k}$ とおく本では、方程式が $\dbar\varphi+\frac12[\varphi,\varphi]=0$ になる。
+\item \komidashi{$\Zb_k$ は勝手な枠ではない}$T^{0,1}_J$ の一般の枠では、包合的でも括弧は $0$ にならない。$\pa_{\bar k}$ の係数を $\delta$ にそろえた枠だから、$0$ になる。
+\item \komidashi{$\dbar h=\varphi$ は、そのままでは解けない}$\dbar\varphi=\frac12[\varphi,\varphi]$ は一般に $0$ でない。この食い違いの扱い方が、3~つの道で違う。
+\end{itemize}
+
+\begin{keybox}{§1 の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 1~点の近くで、$\Zb_k\zeta=0$ の解を $n$ 個作れば、定理が示せる。
+\item $N_J=0\iff[\Zb_k,\Zb_l]=0\iff\dbar\varphi=\frac12[\varphi,\varphi]\iff\dbar_J{}^2=0$。
+\item 座標を $h$ だけ動かすと、$\varphi$ は $\varphi-\dbar h$ と、2~次の誤差になる。
+\item 拡大すれば、$\varphi$ はいくらでも小さくできる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{A:sec1} の問題}
+\begin{probl}{★基本}{A_phi}
+$n=2$ とする。(a) $\varphi=\bar z^2\,\dd\bar z^1\otimes\pa_1+\bar z^1\,\dd\bar z^2\otimes\pa_1$ が可積分であることを、命題~\ref{A:prop:equiv}(d) で確かめよ。(b) $\zeta^1=z^1+\bar z^1\bar z^2$、$\zeta^2=z^2$ が $J$ 正則であることを確かめよ。(c) $\varphi=\bar z^2\,\dd\bar z^1\otimes\pa_1$ は可積分か。
+\end{probl}
+\begin{probl}{★標準}{A_ex}
+例~\ref{A:ex:zero} の $J$ について、(a) $0$ の近くで $|\varphi|<1$ であること、(b) $[\Zb_1,\Zb_2]$ と $[\Zb_1,[\Zb_1,\Zb_2]]$ の値、(c) $J$ 正則な関数が $0$ の近くで定数だけであることを示せ。
+\end{probl}
+\begin{probl}{標準}{A_make}
+(a) $0$ の近くの滑らかな関数 $\zeta^a=z^a+p^a$（$p^a$ とその 1~階微分は $0$ で $0$）を座標とする複素構造のずれは、行列で $\varphi=(1+\pa p)^{-1}\dbar p$ であることを示せ。ただし $\pa p=(\pa_jp^a)$、$\dbar p=(\pa_{\bar k}p^a)$ である。(b) $n=1$、$p=c|z|^2$ のとき、$\varphi$ を求めよ。(c) $t$ を小さい実数とし、$p$ を $tp$ に替える。$\varphi$ の $t$ についての 1~次の項 $\varphi_1$ は $\dbar\varphi_1=0$ をみたすことを、(a) の式と、$\dbar\varphi=\frac12[\varphi,\varphi]$ の両方から説明せよ。
+\end{probl}

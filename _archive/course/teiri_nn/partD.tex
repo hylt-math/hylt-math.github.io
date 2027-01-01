@@ -1,0 +1,321 @@
+%==================================================
+% 幾何学を支える定理：NN　§4 Webster
+%==================================================
+\clearpage
+\section{\texorpdfstring{\cWe{Webster}}{Webster}：座標を少しずつ直す、速い反復}\label{D:sec4}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $\dbar\varphi$ が 2~次の小ささなら、$\varphi$ は「ほとんど」$\dbar h$ の形に書ける。これを、ホモトピー公式で正確に言う。
+\item 座標を $h$ だけ直すと、ずれは 2~乗の大きさになる。代わりに、領域が少し縮む。
+\item 縮む量の合計を有限に抑えながら、反復を収束させる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{1~歩のしくみ}\label{D:ss:idea}
+$H=z+h$ と座標を直すと、\eqref{A:eq:error} により、新しいずれは $\varphi-\dbar h$ と、積 $(\pa h)\varphi$ からなる。$\dbar h=\varphi$ が解ければ、残りは 2~次である。$n\ge2$ では、$\dbar\varphi\ne0$ なので、ちょうどには解けない。ところが、\NJ\ $\dbar\varphi=\frac12[\varphi,\varphi]$ は、すでに 2~次の小ささである。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[->] (-0.4,0)--(6.3,0) node[right]{$\im\dbar=\Ker\dbar$};
+\draw[khred] plot[domain=0:5.6,samples=30] ({\x},{0.055*\x*\x});\node[khred,right] at (5.6,1.75){可積分な $\varphi$ の全体};
+\node[bul] at (0,0){};\node[below] at (0,0){$0$};
+\node[bul,khred] at (4,0.88){};\node[above left] at (4,0.88){$\varphi$};
+\draw[->,smc] (4,0.8)--(4,0.06);\node[smc,right,lab] at (4.05,0.45){$Q\dbar\varphi$（2~次）};\node[bul,smc] at (4,0){};\node[smc,below] at (4,-0.02){$\dbar P\varphi$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{5.2cm}
+可積分な $\varphi$ の全体は、$0$ で $\Ker\dbar$ に接する曲がった集合である。だから、$\varphi$ から $\Ker\dbar$ までの距離は、$|\varphi|^2$ くらいしかない。\end{yokoc}
+\caption{$\dbar\varphi=\frac12[\varphi,\varphi]$ の意味}\label{D:fig:tangent}
+\end{figure}
+そこで、$\dbar\varphi=0$ でなくても使える公式
+\begin{equation}\label{D:eq:hom}
+\varphi=\dbar P\varphi+Q\,\dbar\varphi
+\end{equation}
+を作り、$h:=P\varphi$ とする。残りは $Q\dbar\varphi=Q(\frac12[\varphi,\varphi])$ となり、2~次である。
+\begin{zus}
+\begin{tikzcd}[column sep=5em]
+\cA^{0,0}\arrow[r,shift left=0.7ex,"\dbar"] & \cA^{0,1}\arrow[r,shift left=0.7ex,"\dbar"]\arrow[l,we,shift left=0.7ex,"P"] & \cA^{0,2}\arrow[l,we,shift left=0.7ex,"Q"]
+\end{tikzcd}\qquad
+\begin{yokoc}{6.0cm}
+$P$、$Q$ は $\dbar$ と逆向きに進み、どちらも\emph{ちょうど 1~階だけ滑らかにする}ように作る。これが、反復を閉じる鍵になる。\end{yokoc}
+\end{zus}
+
+\subsection{コンパクトな台をもつ形式の公式}\label{D:ss:K}
+$\Delta$ の基本解との合成積 $\Nw$（引用 (S2)）を使う。$(0,q)$ 形式には、成分ごとに作用させる。$\iota_{\bar k}$ を $\pa_{\bar k}$ との縮約とし、
+\begin{equation}\label{D:eq:K}
+\vth u:=-\sum_k\pa_k\,\iota_{\bar k}u,\qquad Ku:=-4\,\vth\,\Nw u=4\sum_k\pa_k\,\iota_{\bar k}\Nw u
+\end{equation}
+とおく（$\pa_k$ は成分の微分）。$K$ は $(0,q)$ 形式を $(0,q-1)$ 形式に移す。$\varphi=\varphi^j\otimes\pa_j$ や $[\varphi,\varphi]$ のようなベクトル値の形式には、$K$ も、あとで作る $P_0$、$P$、$Q$ も、$\pa_j$ の係数ごとに作用させる。$\dbar$ も係数ごとの作用素なので、以下の公式は、そのままベクトル値の形式の公式になる。
+\begin{prop}\label{D:prop:K}
+\tP\ $u$ を、コンパクトな台をもつ滑らかな $(0,q)$ 形式（$q\ge1$）とすると、$\C^n$ の上で
+\begin{equation}\label{D:eq:BMK}
+\dbar Ku+K\dbar u=u
+\end{equation}
+である。また、台が $\{|z|\le R\}$ に入る $u$ について、$\nr{Ku}_{C^{k+1,\alpha}(|z|\le R)}\le C\nr u_{C^{k,\alpha}}$（$k\ge0$）である。$n=1$ では、$K(g\,\dd\bar z)=\Tc g$ である。
+\end{prop}
+\begin{proof}
+$\dbar u=\sum_l\dd\bar z^l\wedge\pa_{\bar l}u$ で、$\iota_{\bar k}(\dd\bar z^l\wedge u)+\dd\bar z^l\wedge\iota_{\bar k}u=\delta^l{}_ku$ だから、
+\[
+\dbar\vth u+\vth\dbar u=-\sum_{k,l}\pa_k\pa_{\bar l}\bigl(\dd\bar z^l\wedge\iota_{\bar k}u+\iota_{\bar k}(\dd\bar z^l\wedge u)\bigr)=-\sum_k\pa_k\pa_{\bar k}u=-\tfrac14\Delta u
+\]
+である。$\Nw$ は、コンパクトな台をもつ滑らかな関数の上で微分と交換し、$\Delta\Nw u=u$ だから、\eqref{D:eq:BMK} が出る。評価は、(S2) で 2~階上がり、$\vth$ で 1~階下がるからである。$(0,1)$ 形式の成分 $u_{\bar k}$ については、$Ku=4\sum_k\pa_k\Nw u_{\bar k}$ である。$n=1$ では、基本解 $\frac1{2\pi}\log|z|$ について $4\pa_z\frac1{2\pi}\log|z|=\frac1{\pi z}$ となり、\eqref{B:eq:T} の核になる。
+\end{proof}
+$K$ の核は、$|z-\zeta|^{-(2n-1)}$ の大きさの特異性をもつ、$\Delta$ の基本解の 1~階微分である。
+
+\subsection{切り落とすと、縁だけに誤差が出る}\label{D:ss:cut}
+$\varphi$ は多重円板 $D_r$ の上にしかない。$D_r$ の中で $1$、縁の近くで $0$ になる関数 $\chi$ をかけて、$\chi\varphi$ に \eqref{D:eq:BMK} を使う。$\dbar(\chi\varphi)=\chi\dbar\varphi+\dbar\chi\wedge\varphi$ だから、$\chi=1$ の所では
+\begin{equation}\label{D:eq:cut}
+\varphi=\dbar K(\chi\varphi)+K(\chi\,\dbar\varphi)+\underbrace{K(\dbar\chi\wedge\varphi)}_{=:\,e}
+\end{equation}
+となる。最後の $e$ が、切り落としの誤差である。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\fill[khred!18] (-1.7,-1.7) rectangle (1.7,1.7);\fill[white] (-1.3,-1.3) rectangle (1.3,1.3);\fill[smc!10] (-0.9,-0.9) rectangle (0.9,0.9);
+\draw (-1.7,-1.7) rectangle (1.7,1.7);\draw[densely dashed] (-1.3,-1.3) rectangle (1.3,1.3);\draw (-0.9,-0.9) rectangle (0.9,0.9);
+\node[khred,lab] at (0,1.5){$\dbar\chi\ne0$};\node[lab] at (0,-0.55){$e$ は滑らか};
+\node[bul] at (0.2,0.1){};\draw[->,khred] (1.48,0.9)--(0.3,0.16);\node[lab,anchor=west] at (1.85,1.5){$D_r$};\node[lab,anchor=west] at (1.85,0.5){$D_{r(1-2\sigma/3)}$};\draw[gray] (1.85,0.5)--(0.9,0.5);
+\end{tikzpicture}\qquad
+\begin{yokoc}{6.6cm}
+$e$ のもとになる $\dbar\chi\wedge\varphi$ は、赤い縁にしかない。$K$ の核は、離れた点の間では滑らかなので、内側での $e$ は、\emph{$\varphi$ の大きさだけで、何階の微分でも抑えられる}。代わりに、縁までの距離 $\sigma$ の負の冪がかかる。\end{yokoc}
+\end{zus}
+$e$ はとても滑らかだから、何階か微分を失う公式を $e$ に使っても困らない。そのような公式を、次に作る。
+
+\subsection{1~方向ずつつぶす公式}\label{D:ss:P0}
+1~変数の Cauchy 変換 $\Tc$ を、第 $j$ 座標の方向に使う。$0<\rho'<\rho$ とし、$|t|\le\rho'$ の近くで $\chi_0(t)=1$、台が $|t|<\rho$ に入る $\chi_0$ をとって、$\bar D_\rho$ の上の関数 $f$ に対し
+\[
+\Tc_jf:=\text{（}\chi_0(z^j)f\text{ を }z^j\text{ の関数とみた Cauchy 変換）}
+\]
+とおく。$|z^j|\le\rho'$ では $\pa_{\bar j}\Tc_jf=f$ で、$i\ne j$ なら $\pa_{\bar i}$ と $\Tc_j$ は交換する。$(0,q)$ 形式 $u$ について、
+\[
+S_ju:=\Tc_j(\iota_{\bar j}u),\qquad \Pi_ju:=\bigl(u\text{ の、}\dd\bar z^j\text{ を含まない部分}\bigr)\text{ の係数 }f\text{ を }f-\Tc_j\pa_{\bar j}f\text{ に替えたもの}
+\]
+とおく。
+\begin{prop}\label{D:prop:P0}
+\tP\ $|z^j|\le\rho'$ の所で、$1=\dbar S_j+S_j\dbar+\Pi_j$、$\Pi_j\dbar=\dbar\Pi_j$ である。$P_0:=S_1+\Pi_1S_2+\dots+\Pi_1\cdots\Pi_{n-1}S_n$ とおくと、$q\ge1$ の形式 $e$ について、$D_{\rho'}$ の上で
+\begin{equation}\label{D:eq:P0}
+e=\dbar P_0e+P_0\dbar e
+\end{equation}
+である。また、整数 $m\ge0$ について、$\nr{P_0e}_{C^m(D_{\rho'})}\le C_m(\rho-\rho')^{-s_m}\nr e_{C^{m+n}(D_\rho)}$ である（$\frac14\le\rho\le1$。$C_m,s_m$ は $n,m$ だけで決まる）。
+\end{prop}
+\begin{proof}
+\Step{1}{1~方向}$\dbar=\sum_i\dd\bar z^i\wedge\pa_{\bar i}$ のうち、$i\ne j$ の項は $S_j$ と反交換する（$\dd\bar z^i\wedge$ と $\iota_{\bar j}$ は反交換、$\pa_{\bar i}$ と $\Tc_j$ は交換）。$i=j$ の項だけが残る。$u=\dd\bar z^j\wedge v$（$v$ は $\dd\bar z^j$ を含まない）なら、$\dd\bar z^j\wedge\pa_{\bar j}\Tc_jv=u$ である。$u$ が $\dd\bar z^j$ を含まないなら、$S_j(\dd\bar z^j\wedge\pa_{\bar j}u)=\Tc_j\pa_{\bar j}u=u-\Pi_ju$ である。合わせて $1=\dbar S_j+S_j\dbar+\Pi_j$ となる。両側から $\dbar$ をかけて比べると、$\dbar\Pi_j=\dbar-\dbar S_j\dbar=\Pi_j\dbar$ である。
+
+\Step{2}{順につなぐ}$1=\dbar S_1+S_1\dbar+\Pi_1$ の最後の $\Pi_1$ の後ろに、$1=\dbar S_2+S_2\dbar+\Pi_2$ を差し込むと、$\Pi_1$ と $\dbar$ が交換するので
+\[
+1=\dbar(S_1+\Pi_1S_2)+(S_1+\Pi_1S_2)\dbar+\Pi_1\Pi_2
+\]
+となる。くり返すと、最後に $\Pi_1\cdots\Pi_n$ が残る。これは、どの $\dd\bar z^j$ を含む項も消すので、$q\ge1$ の形式の上では $0$ である。
+
+\Step{3}{領域}$S_j$、$\Pi_j$ は、ほかの座標の値を変えずに、$z^j$ の円板 $|z^j|<\rho$ の全体の値を使う。$1=\dbar S_2+S_2\dbar+\Pi_2$ は、$|z^2|\le\rho'$ なら、$z^1$ が円板 $|z^1|<\rho$ のどこにあっても成り立つので、$\Pi_1$ をその前に施せる。同様に進めると、\eqref{D:eq:P0} は $D_{\rho'}$ の上で成り立つ。
+
+\Step{4}{評価}$\chi_0$ は、$m$ 階の微分が $C_m(\rho-\rho')^{-m}$ 以下となるようにとる。$\Tc_jf$ は、$z^j$ についてはどこでも定義され、ほかの座標は動かさないので、$D_\rho$ の上の関数である。だから、途中の評価は、すべて $D_\rho$ の上でしてよい。$\Tc_jf$ の微分は、核でなく $\chi_0f$ にかけられる。$|\Tc g|\le2\sup|g|$（$g$ の台が単位円板に入るとき。$\int_{|\zeta|<1}|\zeta-z|^{-1}\dd A\le2\pi$ による）だから、$\Tc_j$ は $C^m$ ノルムを $C_m(\rho-\rho')^{-m}$ 倍以下にする。$\Pi_jf=f-\Tc_j\pa_{\bar j}f$ は、$\Tc_j$ の前に $\pa_{\bar j}$ を 1~回含むので、$C^{m+1}$ ノルムで $C^m$ ノルムを抑える。$P_0$ の各項には、$\Pi$ が多くて $n-1$ 個あるので、失う微分は $n-1$ 階以下である。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=0.95cm,y=0.95cm]
+\foreach \X/\a/\b in {0/1.2/1.2,3.6/0/1.2,7.2/0/0}{
+\ifdim\a pt>0pt\ifdim\b pt>0pt\fill[smc!12] (\X,0) rectangle (\X+1.2,1.2);\fi\fi}
+\draw (0,0) rectangle (1.2,1.2);\foreach \p in {(0,0),(1.2,0),(0,1.2),(1.2,1.2)}{\node[bul] at \p{};}
+\node[lab,below] at (0.6,-0.05){$\dd\bar z^1$};\node[lab,left] at (0,0.6){$\dd\bar z^2$};
+\draw[->,smc] (1.7,0.6)--(3.1,0.6) node[midway,above]{$S_1$};
+\draw (3.6,0)--(3.6,1.2);\node[bul] at (3.6,0){};\node[bul] at (3.6,1.2){};\node[lab,right] at (3.6,0.6){$\dd\bar z^2$};
+\draw[->,smc] (4.6,0.6)--(6.7,0.6) node[midway,above]{$\Pi_1S_2$};\node[bul] at (7.2,0.6){};
+\node[labg] at (0.6,-0.75){2~方向};\node[labg] at (3.6,-0.75){$z^1$ について正則};\node[labg] at (7.2,-0.75){正則関数};
+\end{tikzpicture}\qquad
+\begin{yokoc}{5.0cm}
+$n=2$ の場合。$\dd\bar z^1$ の方向、$\dd\bar z^2$ の方向の順に、立方体の複体をつぶす。$\Pi_j$ は、$z^j$ について正則な部分への射影である。\end{yokoc}
+\end{zus}
+
+\subsection{ホモトピー公式}\label{D:ss:hom}
+$\alpha\in(0,1)$ を固定し、$\nr u_{k,r}$ を $\ho k{\bar D_r}$ のノルムとする。
+\begin{prop}[縮む領域の上のホモトピー公式]\label{D:prop:hom}
+\tP\ $\frac12\le r\le1$、$0<\sigma\le\frac14$ とする。線形作用素 $P,Q$ があって、$\bar D_r$ の上の滑らかな $(0,1)$ 形式 $\varphi$ について、$\bar D_{r(1-\sigma)}$ の上で
+\[
+\varphi=\dbar P\varphi+Q\,\dbar\varphi
+\]
+が成り立つ。$P\varphi$、$Q\dbar\varphi$ は滑らかで、各整数 $k\ge0$ について、$r,\sigma,\varphi$ によらない $C$ と $s$ があり、
+\begin{equation}\label{D:eq:PQ}
+\nr{P\varphi}_{k+1,r(1-\sigma)}\le C\sigma^{-s}\nr\varphi_{k,r},\qquad \nr{Q\psi}_{k+1,r(1-\sigma)}\le C\sigma^{-s}\nr\psi_{k,r}
+\end{equation}
+となる（$\psi$ は滑らかな $(0,2)$ 形式）。
+\end{prop}
+\begin{proof}
+$\chi$ を、$D_{r(1-\sigma/3)}$ の近くで $1$、台が $D_r$ に入り、$m$ 階の微分が $C_m\sigma^{-m}$ 以下のものとする。$\rho=r(1-\frac23\sigma)$、$\rho'=r(1-\sigma)$ として $P_0$ をとり、
+\begin{equation}\label{D:eq:defPQ}
+P\varphi:=K(\chi\varphi)+P_0K(\dbar\chi\wedge\varphi),\qquad Q\psi:=K(\chi\psi)+P_0K(\dbar\chi\wedge\psi)
+\end{equation}
+とおく。
+
+\komidashi{公式}$e=K(\dbar\chi\wedge\varphi)$ に \eqref{D:eq:BMK} を使うと、$\chi=1$ の所では
+\[
+\dbar e=\dbar\chi\wedge\varphi-K\bigl(\dbar(\dbar\chi\wedge\varphi)\bigr)=K(\dbar\chi\wedge\dbar\varphi)
+\]
+である。$\dbar e$ の式は、$\bar D_\rho$ の近くで成り立つので、$P_0$ をかけてよい。\eqref{D:eq:cut} に $e=\dbar P_0e+P_0\dbar e$ を代入すると、$\bar D_{\rho'}$ の上で
+\[
+\varphi=\dbar\bigl(K(\chi\varphi)+P_0e\bigr)+K(\chi\dbar\varphi)+P_0K(\dbar\chi\wedge\dbar\varphi)=\dbar P\varphi+Q\dbar\varphi .
+\]
+
+\komidashi{評価}$\chi\varphi$ は、$D_r$ の外で $0$ と延ばす。台は $|z|\le\sqrt n$ に入る。$K(\chi\varphi)$ は、命題~\ref{D:prop:K} により、$C\nr{\chi\varphi}_{C^{k,\alpha}}\le C\sigma^{-k-1}\nr\varphi_{k,r}$ で抑えられる。$D_\rho$ の点と $\dbar\chi$ の台の距離は $\frac13r\sigma\ge\frac16\sigma$ 以上である。$K$ の核の $m$ 階の微分は、距離 $d$ の所で $C_md^{-(2n-1)-m}$ 以下だから、
+$|\dbar\chi|\le C\sigma^{-1}$ と合わせて
+\[
+\nr e_{C^m(D_\rho)}\le C_m\sigma^{-2n-m}\sup|\varphi|
+\]
+となる。命題~\ref{D:prop:P0} により、$\nr{P_0e}_{C^{k+2}(D_{\rho'})}\le C\sigma^{-s}\nr e_{C^{k+2+n}(D_\rho)}\le C\sigma^{-s'}\sup|\varphi|$ で、凸な領域では $C^{k+2}$ ノルムは $C^{k+1,\alpha}$ ノルムを抑える。$Q$ も同じで、$\varphi$ を $\psi$ に、形式の次数を 1~つ上に替えればよい（$K(\dbar\chi\wedge\psi)$ は $(0,2)$ 形式、$P_0$ をかけると $(0,1)$ 形式である）。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[box] (a) at (0,0){$\varphi$};\node[webox] (b) at (4.0,0.85){$K(\chi\varphi)$\\[-1pt]{\scriptsize ちょうど 1~階上がる}};\node[webox] (c) at (4.0,-0.85){$e=K(\dbar\chi\wedge\varphi)$\\[-1pt]{\scriptsize 内側で、いくらでも滑らか}};
+\node[webox] (d) at (8.6,-0.85){$P_0e$\\[-1pt]{\scriptsize $n$ 階失っても困らない}};\node[box] (e) at (12.2,0){$P\varphi$};
+\draw[->,smc] (a)--(b);\draw[->,smc] (a)--(c);\draw[->,smc] (c)--(d);\draw[->,smc] (b)--(e);\draw[->,smc] (d)--(e);
+\end{tikzpicture}
+\end{zus}
+
+\subsection{1~歩の評価}\label{D:ss:step}
+座標の取り替えでは、関数の合成が出てくる。先に、合成でノルムがどれだけ増えるかを見ておく。$\ho m{\bar D_\rho}$ のノルムは、$m$ 階以下の微分の最大値と、$m$ 階の微分の $\alpha$ 次 Hölder 定数を足したものとする。$\frac12\le\rho\le1$ なら、$\rho$ によらない $C$ で $\nr{uv}_{m,\rho}\le C\nr u_{m,\rho}\nr v_{m,\rho}$ となる。
+\begin{lem}[合成の評価]\label{D:lem:comp}
+\tP\ $\frac12\le\rho,\rho_1\le1$、$m\ge0$ とし、$G=z+g$ を、$\bar D_\rho$ を $\bar D_{\rho_1}$ に写す滑らかな写像、$u$ を $\bar D_{\rho_1}$ の上の滑らかな関数とする。次の $C$ は $n,m,\alpha$ と、(1) では $M$ だけで決まる。
+\begin{enumerate}
+\item $|\dd G|\le M$ で、$m\ge1$ ならさらに $\nr{\dd G}_{m-1,\rho}\le M$ とする。このとき $\nr{u\circ G}_{m,\rho}\le C\nr u_{m,\rho_1}$ である。
+\item $\nr g_{m+1,\rho}\le1$ なら、$\nr{u\circ G}_{m,\rho}\le(1+C\nr g_{m+1,\rho})\,\nr u_{m,\rho_1}$ である。
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(1) $\bar D_\rho$ は凸だから、$|G(x)-G(y)|\le M|x-y|$ である。よって、$u\circ G$ の Hölder 定数は、$u$ のものの $M^\alpha$ 倍以下で、$m=0$ の場合が出る。$m\ge1$ では、$\dd(u\circ G)=(\dd u\circ G)\,\dd G$ の右辺に、$m-1$ の場合と積の評価を使う。
+
+(2) $m$ 階以下の微分 $\pa^\beta$ について、合成関数の微分の公式は
+\[
+\pa^\beta(u\circ G)=(\pa^\beta u)\circ G+\bigl(\text{$(\pa^\gamma u)\circ G$ と、$g$ の微分 1~個以上との積の和}\bigr),\qquad|\gamma|\le|\beta|
+\]
+の形である。$g$ の微分は 1~階以上 $m$ 階以下なので、後ろの和の $C^{0,\alpha}$ ノルムは、(1) により $C\nr g_{m+1,\rho}\nr u_{m,\rho_1}$ 以下である。$(\pa^\beta u)\circ G$ の最大値は、$\pa^\beta u$ の最大値以下、Hölder 定数は $(1+C\nr g_{m+1,\rho})^\alpha$ 倍以下である。
+\end{proof}
+\begin{prop}\label{D:prop:step}
+\tP\ 整数 $k\ge1$ を固定する。$r,\sigma,\varphi$ によらない定数 $C_*\ge1$、$s\ge1$ があって、次が成り立つ。$\frac12\le r\le1$、$0<\sigma\le\frac18$、$\varphi$ は $\bar D_r$ の上の滑らかで可積分なずれ、$\delta:=\nr\varphi_{k,r}$ で、$C_*\sigma^{-s}\delta\le1$ とする。$h:=P\varphi$、$H:=z+h$、$r':=r(1-2\sigma)$ とおく。このとき、
+\begin{enumerate}
+\item $H$ は $\bar D_{r(1-\sigma)}$ の上で単射で、像は $\bar D_{r'}$ を含む。逆写像を $\bar D_{r'}$ に制限した $G=z+g$ は、$\bar D_{r'}$ を $D_r$ の中に写し、$\nr g_{k+1,r'}\le C_*\sigma^{-s}\delta$ である。
+\item $J$ を座標 $w=H(z)$ で表したずれ $\varphi'$ は、$\bar D_{r'}$ の上で滑らかで、
+\begin{equation}\label{D:eq:quad}
+\nr{\varphi'}_{k,r'}\le C_*\sigma^{-s}\,\delta^2 .
+\end{equation}
+\end{enumerate}
+\end{prop}
+\begin{proof}
+\Step{1}{座標になる}この証明の $C$ は、$n,k,\alpha$ だけで決まり、$C_*$ によらない。\eqref{D:eq:PQ} により、$\nr h_{k+1,r(1-\sigma)}\le C_0\sigma^{-s_0}\delta$ となる $C_0$、$s_0$ がある。小さい定数 $c>0$ を 1~つ決め、$s\ge s_0+1$、$C_*\ge C_0/c$ とすると、仮定 $C_*\sigma^{-s}\delta\le1$ から
+\[
+\nr h_{k+1,r(1-\sigma)}\le C_0\,\sigma\cdot\sigma^{-s}\delta\le c\,\sigma
+\]
+となる。$c$ は $n,k,\alpha$ だけで決まり、$|h|\le\frac\sigma8$、$|\dd h|\le\frac12$ と、下の逆行列の評価が成り立つように選ぶ。$\delta\le1/C_*$ だから、$C_*$ が大きければ $|\varphi|<1$ でもある。$\bar D_{r(1-\sigma)}$ は凸なので、$|h(z)-h(z')|\le\frac12|z-z'|$ で、$H$ は単射である。$w\in\bar D_{r'}$ について、$z\mapsto w-h(z)$ は、$\bar D_{r(1-3\sigma/2)}$ をそれ自身に写す縮小写像で（成分ごとに $|w^j-h^j|\le r(1-2\sigma)+\frac\sigma8\le r(1-\frac32\sigma)$）、不動点が $G(w)$ である。$1+\dd h$ は可逆だから、逆関数定理により $G$ は滑らかである。
+
+$g$ の評価を出す。$g=-h\circ G$ だから、$|g|$ の最大値は $|h|$ の最大値以下である。微分は
+\[
+\dd G=(1+\dd h)^{-1}\circ G,\qquad \dd g=\dd G-1=-\bigl((1+\dd h)^{-1}\,\dd h\bigr)\circ G
+\]
+である。$\nr{\dd h}_{k,r(1-\sigma)}$ が小さいので、$\nr{(1+\dd h)^{-1}}_{k,r(1-\sigma)}\le C$ である（Neumann 級数）。まず $|\dd G|\le2$ で、第 1~式と補題~\ref{D:lem:comp}(1) を $m=0,1,\dots,k$ の順に使うと、$\nr{\dd G}_{m,r'}\le C$ が $m=k$ まで出る。すると第 2~式から、$\nr{\dd g}_{k,r'}\le C\nr h_{k+1,r(1-\sigma)}\le C\sigma^{-s}\delta$ となる。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw (-1.6,-1.2) rectangle (1.6,1.2);\draw[densely dashed] (-1.35,-0.98) rectangle (1.35,0.98);\node[lab,anchor=south] at (0,1.22){$D_r$：$\varphi$ がある};
+\draw[smc] plot[smooth cycle,tension=0.25] coordinates {(-1.12,-0.72)(0,-0.8)(1.1,-0.74)(1.16,0)(1.1,0.75)(0,0.72)(-1.1,0.78)(-1.06,0)};\node[smc,lab] at (0,0){$G(D_{r'})$};
+\draw[->,smc] (4.1,0)--(1.9,0) node[midway,above]{$G$};
+\draw[smc] (4.5,-0.8) rectangle (6.9,0.8);\node[lab,anchor=south] at (5.7,0.82){$D_{r'}$：$\varphi'$ がある};
+\end{tikzpicture}
+\end{zus}
+
+\Step{2}{新しいずれ}$\nr{\Zb\bar h}_{k,r(1-\sigma)}\le C\nr h_{k+1,r(1-\sigma)}$ は小さいので、行列 $1+\Zb\bar h$ は可逆で、逆行列の $\ho k{\bar D_{r(1-\sigma)}}$ ノルムは $C$ 以下である。$1+\Zb\bar h$ は、$\dd H(\Zb_k)$ の $\pa_{\bar b}$ 成分の行列だから、$T^{0,1}_J$ は $w$ の座標でもグラフになり、$\varphi'$ が定まる。\eqref{A:eq:error} に、$\varphi-\dbar h=Q\dbar\varphi$ と \NJ\ $\dbar\varphi=\frac12[\varphi,\varphi]$ を入れると、行列で
+\begin{equation}\label{D:eq:newphi}
+\varphi'\circ H=\Bigl(Q\bigl(\tfrac12[\varphi,\varphi]\bigr)+(\pa h)\varphi\Bigr)\bigl(1+\Zb\bar h\bigr)^{-1}
+\end{equation}
+となる。$\nr{[\varphi,\varphi]}_{k-1,r}\le C\delta^2$ だから（$\varphi$ の 1~階微分が入るので、$k-1$ 階で測る）、$\nr{Q(\frac12[\varphi,\varphi])}_{k,r(1-\sigma)}\le C\sigma^{-s}\delta^2$ である。$\nr{(\pa h)\varphi}_{k,r(1-\sigma)}\le C\nr h_{k+1,r(1-\sigma)}\delta\le C\sigma^{-s}\delta^2$ である。逆行列をかけ、右から $G$ を合成しても、補題~\ref{D:lem:comp}(1) により、$C^{k,\alpha}$ ノルムは定数倍しか増えない。これで $\nr{\varphi'}_{k,r'}\le C\sigma^{-s}\delta^2$ が出る。最後に、$C_*$ を、ここまでに出た定数 $C$ より大きくとり直す。$\nr{\varphi'}_{k,r'}\le\delta$ でもあるので、$|\varphi'|<1$ である。可積分性は座標によらないので、$\varphi'$ も可積分で、次の 1~歩を始められる。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\foreach \y/\t in {0/{$k-1$},1/{$k$},2/{$k+1$}}{\draw[gray!45] (-0.6,\y)--(11.2,\y);\node[labg,anchor=east] at (-0.7,\y){\t};}
+\node[labg,anchor=east] at (-0.7,2.6){滑らかさ};
+\node[bul] (p) at (0.6,1){};\node[above] at (0.6,1.05){$\varphi$};
+\node[bul,smc] (h) at (3,2){};\node[above,smc] at (3,2.05){$h=P\varphi$};
+\node[bul,smc] (dh) at (5.4,1){};\node[above right] at (5.3,1.0){$(\pa h)\varphi$};
+\node[bul,khred] (b) at (3,0){};\node[below,khred] at (3,-0.05){$\frac12[\varphi,\varphi]$};
+\node[bul] (n) at (9.4,1){};\node[above] at (9.4,1.05){$\varphi'$};
+\draw[->,smc] (p)--(h) node[midway,above left,lab]{$+1$};\draw[->,smc] (h)--(dh) node[midway,above right,lab]{$-1$};
+\draw[->,khred] (p)--(b) node[midway,below left,lab]{$-1$};\draw[->,smc] (b)--(5.3,0.93);\node[lab,smc] at (4.5,0.25){$Q$：$+1$};
+\draw[->] (dh)--(n);
+\end{tikzpicture}
+\caption{微分の帳簿。$\varphi$ と $\varphi'$ の滑らかさは、同じ $k$ である。$P$ と $Q$ が 1~階をちょうど取り戻すので、くり返しても滑らかさは減らない。}\label{D:fig:book}
+\end{figure}
+滑らかさが減らないので、途中で関数を平滑化する必要がない。毎回縮むのは、領域だけである。
+
+\subsection{反復と、証明の完成}\label{D:ss:iter}
+\begin{thm}[Webster の方法]\label{D:thm:web}
+\tP\ 整数 $k\ge1$ について、次をみたす $\varepsilon_0>0$ がある。$\varphi$ が $\bar D_1$ の上の滑らかで可積分なずれで、$\nr\varphi_{k,1}\le\varepsilon_0$ なら、$0$ の近くに、$J$ が標準形になる $C^{k+1,\alpha}$ 級の座標がある。
+\end{thm}
+\begin{proof}
+\Step{1}{数の選び方}$\sigma_i:=2^{-i-5}$、$r_0:=1$、$r_{i+1}:=r_i(1-2\sigma_i)$ とおく。$\prod(1-2\sigma_i)\ge1-2\sum\sigma_i=\frac78$ だから、$r_i\ge\frac78$ である。命題~\ref{D:prop:step} の $C_*$、$s$ について、$\varepsilon_0$ を、$2^{8s}C_*\varepsilon_0\le1$ となるようにとる。$\varphi_0:=\varphi$ から始めて、$\varphi_{i+1}:=(\varphi_i)'$ とする。$\delta_i:=\nr{\varphi_i}_{k,r_i}$ について、
+\begin{equation}\label{D:eq:delta}
+\delta_i\le\varepsilon_0\,4^{-si}
+\end{equation}
+を帰納法で示す。$i=0$ は仮定である。\eqref{D:eq:delta} が $i$ で成り立てば、$C_*\sigma_i^{-s}\delta_i\le C_*2^{5s}2^{si}\,\varepsilon_04^{-si}\le1$ だから、命題~\ref{D:prop:step} が使えて、
+\[
+\delta_{i+1}\le C_*2^{5s}2^{si}\,\delta_i^2\le\bigl(C_*2^{5s}2^{si}\,\varepsilon_0\,4^{-si}\bigr)\,\varepsilon_04^{-si}\le\bigl(C_*2^{7s}\varepsilon_0\bigr)\,\varepsilon_04^{-s(i+1)}\le\varepsilon_04^{-s(i+1)}
+\]
+となる。（実際には、$\delta_i$ はずっと速く $0$ に近づく。問~\ref{pr:D_rate}。）
+\begin{zus}
+\begin{tikzpicture}[gph,x=1.25cm,y=1.25cm]
+\draw (-1,-1) rectangle (1,1);\draw[smc!90] (-0.9,-0.9) rectangle (0.9,0.9);\draw[smc!90] (-0.85,-0.85) rectangle (0.85,0.85);\draw[smc!90] (-0.825,-0.825) rectangle (0.825,0.825);\fill[smc!18] (-0.8,-0.8) rectangle (0.8,0.8);
+\node[lab] at (0,0){極限の領域};\node[lab,anchor=west] at (1.05,0.95){$D_{r_0}$};\node[lab,anchor=west] at (1.05,0.6){$D_{r_1}$};\draw[gray] (1.05,0.6)--(0.9,0.6);
+\end{tikzpicture}\qquad
+\begin{tabular}[c]{@{}c|cccc@{}}
+$i$ & $0$ & $1$ & $2$ & $\cdots$\\\hline
+縮む割合 $2\sigma_i$ & $2^{-4}$ & $2^{-5}$ & $2^{-6}$ & 合計は $\frac18$\\
+損の倍率 $\sigma_i^{-s}$ & $2^{5s}$ & $2^{6s}$ & $2^{7s}$ & 等比で増える\\
+ずれ $\delta_i$ & $\delta_0$ & $\sim\delta_0^2$ & $\sim\delta_0^4$ & 2~重の指数で減る
+\end{tabular}
+\end{zus}
+
+\Step{2}{合成の収束}$G_i=z+g_i:\bar D_{r_{i+1}}\to D_{r_i}$ を、$i$ 回目の逆写像とし、$\Phi_i:=G_0\circ G_1\circ\dots\circ G_i:\bar D_{r_{i+1}}\to D_1$ とおく。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+D_{r_0} & D_{r_1}\arrow[l,we,"G_0"'] & D_{r_2}\arrow[l,we,"G_1"'] & \cdots\arrow[l,we,"G_2"'] & D_{r_{i+1}}\arrow[l,we,"G_i"']\arrow[llll,bend right=34,start anchor=north,end anchor=north,we,"\Phi_i"'{pos=0.5}]\\[-1.2em]
+\varphi_0 & \varphi_1 & \varphi_2 & \cdots & \varphi_{i+1}\to0
+\end{tikzcd}
+\end{zus}
+$\gamma_i:=\nr{g_i}_{k+1,r_{i+1}}\le C_*\sigma_i^{-s}\delta_i\le C_*2^{5s}\varepsilon_0\,2^{-si}$ は、$1$ 以下で、和が収束する。$\Phi_i=\Phi_{i-1}\circ G_i$ だから、$\dd\Phi_i=(\dd\Phi_{i-1}\circ G_i)(1+\dd g_i)$ である。右辺の第 1~因子のノルムは、補題~\ref{D:lem:comp}(2) により、$\dd\Phi_{i-1}$ のノルムの $1+C\gamma_i$ 倍以下である。よって、$N_i:=\nr{\dd\Phi_i}_{k,r_{i+1}}$ は $N_i\le(1+C\gamma_i)N_{i-1}$ をみたす（$C$ は取り直す）。$\prod(1+C\gamma_i)\le e^{C\sum\gamma_i}$ だから、$N_i$ は $i$ によらない定数で抑えられる。また、$k+1\ge2$ だから $\Phi_{i-1}$ の $C^2$ ノルムも抑えられていて、
+\[
+\nr{\Phi_i-\Phi_{i-1}}_{C^1(\bar D_{7/8})}\le C\nr{\Phi_{i-1}}_{C^2}\,\nr{g_i}_{C^1}\le C\gamma_i
+\]
+だから、$\Phi_i$ は $C^1$ 級で収束する。極限を $\Phi:\bar D_{7/8}\to\bar D_1$ とする。$C^{k+1,\alpha}$ ノルムが一様に有界なので、$k+1$ 階以下の微分は、部分列をとれば一様に収束し（Ascoli--Arzelà の定理）、$k+1$ 階の微分の Hölder 定数も極限で保たれる。よって $\Phi$ も $C^{k+1,\alpha}$ 級である。$\nr{\Phi-\id}_{C^1}\le C\sum\gamma_i$ は $\varepsilon_0$ の定数倍以下だから、$\varepsilon_0$ をさらに小さくとれば、$|\Phi(z)-z|\le\frac14$、$|\dd\Phi-1|\le\frac14$ となる。$\Phi$ は単射で $\dd\Phi$ は可逆だから、像への微分同相である。$z\mapsto z-\Phi(z)$ は $\bar D_{1/2}$ の縮小写像で、不動点では $\Phi(z)=0$ となる。だから、像は $0$ の近傍を含む。
+
+\Step{3}{極限の複素構造}$\Phi_i$ は、ずれ $\varphi_{i+1}$ の構造を $J$ に移す。すなわち、$\dd\Phi_i(\pa_{\bar k}-(\varphi_{i+1})^j{}_{\bar k}\pa_j)$ は、$J$ の $T^{0,1}$ に入る。$i\to\infty$ で、$\varphi_{i+1}\to0$、$\dd\Phi_i\to\dd\Phi$ だから、$\dd\Phi(\pa_{\bar k})$ も $J$ の $T^{0,1}$ に入る（$T^{0,1}_J$ は閉じた部分束である）。$\dd\Phi$ は可逆なので、$\dd\Phi(\pa_{\bar1}),\dots,\dd\Phi(\pa_{\bar n})$ は $T^{0,1}_J$ の基底である。よって、$\zeta:=\Phi^{-1}$ は $T^{0,1}_J$ を標準の $T^{0,1}_0$ に移し、求める座標である。
+\end{proof}
+\begin{proof}[定理~\ref{A:thm:NN} の証明（Webster）]
+どの点 $p$ とどの整数 $k\ge1$ についても、$p$ のまわりの座標を拡大すれば（補題~\ref{A:lem:scale}）、$\nr{\varphi_\varepsilon}_{k,1}\le\varepsilon_0$ となる。定理~\ref{D:thm:web} により、$p$ の近くに $C^{k+1,\alpha}$ 級の座標がある。補題~\ref{A:lem:smooth} により、その座標は $C^\infty$ 級である。
+\end{proof}
+\begin{rem}[滑らかさが有限の $J$]\label{D:rem:fin}
+証明で、$\varphi$ のノルムは $C^{k,\alpha}$ しか使っていない。Webster [We] は、非整数の $r>1$ について、$C^r$ 級の可積分な $J$ が $C^{r+1}$ 級の座標をもつことを示した\tC（[Go] の序文による）。
+\end{rem}
+
+\subsection*{§\ref*{D:sec4} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{$P\varphi$ は $\dbar h=\varphi$ の解ではない}$\dbar\varphi\ne0$ だから、解はない。食い違い $Q\dbar\varphi$ が 2~次だから、許される。
+\item \komidashi{$\sigma^{-s}$ は悪いが、負けない}$\sigma_i^{-s}$ は等比数列の速さで増える。$\delta_i$ は 2~乗ずつ減るので、もっと速い。
+\item \komidashi{領域の縮み方}$\sum\sigma_i$ が収束するように、縮め方を毎回半分にする。同じ割合で縮めると、領域が $0$ になる。
+\item \komidashi{$[\varphi,\varphi]$ の微分}括弧で 1~階を失うが、$Q$ が取り戻す。$P$ だけでなく、$Q$ にも 1~階上がる評価が要る。
+\end{itemize}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $\varphi=\dbar P\varphi+Q\dbar\varphi$ とし、$h=P\varphi$ だけ座標を動かす。残りは、$Q(\frac12[\varphi,\varphi])+(\pa h)\varphi$ で、2~次である。
+\item $P,Q$ は、少し内側の領域で、ちょうど 1~階上がる。縁の誤差は、とても滑らかなので、微分を失う公式で処理できる。
+\item $\delta_{i+1}\le C\sigma_i^{-s}\delta_i^2$ で、$\sum\sigma_i<\infty$ となるように縮めれば、反復は収束する。平滑化は要らない。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★標準}{D_one}
+$n=1$、$\mu=\varepsilon z$（$\varepsilon>0$ は小さい）とする。$h$ として、$\pa_{\bar z}h=\mu$ の解 $h=\varepsilon|z|^2$ を使う。(a) $\mu'\circ H$ を \eqref{B:eq:quad} で求めよ。(b) $|z|\le1$ での $|\mu|$ と $|\mu'\circ H|$ の最大値を比べよ。(c) $h$ の代わりに、$h$ に正則関数を足したものを使うと、何が変わるか。
+\end{probl}
+\begin{probl}{標準}{D_P0}
+$n=2$ とする。$\Tc_j$ の代わりに、$\bar z$ の多項式の上の形式的な逆 $\Tc_j(\bar z^j)^m=\frac{(\bar z^j)^{m+1}}{m+1}$ を使う。(a) $e=\bar z^2\,\dd\bar z^1+\bar z^1\,\dd\bar z^2$ について、$P_0e$ を計算し、$\dbar P_0e=e$ を確かめよ。(b) $e=\bar z^2\,\dd\bar z^1$ について、$P_0e$、$\dbar e$、$P_0\dbar e$ を計算し、\eqref{D:eq:P0} を確かめよ。
+\end{probl}
+\begin{probl}{標準}{D_rate}
+$\delta_{i+1}\le A\,2^{si}\delta_i^2$（$A\ge1$）とする。(a) $\theta_i:=A\,2^{s(i+1)}\delta_i$ とおくと、$\theta_{i+1}\le\theta_i^2$ であることを示せ。(b) $\theta_0<1$ なら、$\delta_i\le\theta_0^{2^i}$ であることを示せ。(c) 誤差が $\delta_{i+1}\le A2^{si}\delta_i$（1~次）だったら、この議論はどこで止まるか。
+\end{probl}
+\begin{probl}{発展}{D_nonint}
+可積分でない $\varphi$ に、同じ反復を 1~歩だけ行う。(a) \eqref{D:eq:newphi} の代わりに、何が成り立つか。(b) 例~\ref{A:ex:one} の $\varphi$ を拡大した $\varphi_\varepsilon$ について、$Q\dbar\varphi_\varepsilon$ の大きさが $\varepsilon$ の 1~次であることを、$Q\dbar\varphi=\varphi-\dbar P\varphi$ を使って説明せよ。
+\end{probl}

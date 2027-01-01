@@ -1,0 +1,337 @@
+%==================================================
+% 幾何学を支える定理：NN　§5 Hörmander
+%==================================================
+\clearpage
+\section{\texorpdfstring{\cHo{Hörmander}}{Hörmander}：重みをつけて、線形の方程式を解く}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 座標を動かさず、$\zeta^j=z^j-u^j$ とおいて、$\dbar_Ju^j=\dbar_Jz^j$ の小さい解を探す。
+\item 球の縁で急に落ちる重みを使うと、縁での条件を考えずに、不等式から解の存在が出る。
+\item 正の項は、球の\emph{強擬凸性}、すなわち $|z|^2$ の複素 2~階微分が正であることから来る。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{線形の問題に直す}\label{E:ss:lin}
+拡大して、$J$ は閉じた単位球 $\bar B\subset\C^n$ の近くで $\varphi_\varepsilon$ で表されるとする（補題~\ref{A:lem:scale}）。$\varepsilon$ は、あとで小さくとる。この節の定数 $C$ は $\varepsilon$ によらない。$\varphi_\varepsilon$ の各階の微分は、$\bar B$ の上で $C\varepsilon$ 以下である（$C$ は階数による）。以下、$\varphi_\varepsilon$ を $\varphi$ と書き、$\Zb_k$ もこの $\varphi$ で作る。関数 $u$、関数の組 $g=(g_1,\dots,g_n)$ に対し
+\begin{equation}\label{E:eq:TS}
+Tu:=(\Zb_1u,\dots,\Zb_nu),\qquad Sg:=(\Zb_kg_l-\Zb_lg_k)_{k<l}
+\end{equation}
+とおく。\NJ\ 命題~\ref{A:prop:equiv}(e) により、$ST=0$ である。
+
+求めるのは $T\zeta=0$ の解である。標準の座標 $z^j$ は、少しだけ失敗している。その失敗 $g^{(j)}:=Tz^j=(-\varphi^j{}_{\bar k})_k$ は、$\varepsilon$ の大きさである。
+\begin{zus}
+\begin{tikzcd}[column sep=4.4em,row sep=1.9em]
+z^j\arrow[r,"T"]\arrow[d,dotted,-] & g^{(j)}\arrow[r,"S"] & 0\\
+u^j\arrow[ur,hoe,"T"'] & & 
+\end{tikzcd}\qquad
+\begin{yokoc}{7.0cm}
+$Sg^{(j)}=STz^j=0$ だから、$Tu^j=g^{(j)}$ は解ける形をしている。$u^j$ が、値も 1~階微分も小さければ、$\zeta^j:=z^j-u^j$ は $T\zeta^j=0$ をみたし、座標になる。\end{yokoc}
+\end{zus}
+だから、示すことは 2~つである。
+\begin{enumerate}[leftmargin=2.4em]
+\item \komidashi{解く}$Sg=0$ なら、$Tu=g$ の解で、$L^2$ の意味で $g$ と同じくらい小さいものがある（§\ref{E:ss:weight}〜§\ref{E:ss:solve}）。
+\item \komidashi{強める}$L^2$ で小さければ、内側では $C^1$ でも小さい（§\ref{E:ss:int}）。
+\end{enumerate}
+
+\subsection{縁で急に落ちる重み}\label{E:ss:weight}
+$\rho:=1-|z|^2$ とおく。$\rho$ は $B$ で正、縁で $0$ である。定数 $t:=16$ を固定し、$\lam:=t/\rho$ とする。3~つの Hilbert 空間を使う。
+\begin{equation}\label{E:eq:H}
+\nr u_1^2=\int_B|u|^2\rho^{-4}e^{-\lam},\qquad \nr f_2^2=\int_B\sum_k|f_k|^2\rho^{-2}e^{-\lam},\qquad \nr h_3^2=\int_B\sum_{k<l}|h_{kl}|^2e^{-\lam}
+\end{equation}
+で定まる $L^2$ 空間を、$\Hi_1$、$\Hi_2$、$\Hi_3$ とする（積分は Lebesgue 測度による）。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=2.6cm,y=1.9cm]
+\draw[->] (-1.15,0)--(1.2,0) node[right]{$|z|$};\draw[gray,densely dashed] (-1,0)--(-1,1.1) (1,0)--(1,1.1);\node[below,lab] at (1,0){縁};\node[below,lab] at (-1,0){縁};
+\draw[khgreen] plot coordinates {(-0.985,0.000) (-0.985,0.000) (-0.984,0.000) (-0.982,0.000) (-0.980,0.000) (-0.977,0.000) (-0.973,0.000) (-0.969,0.000) (-0.963,0.000) (-0.958,0.000) (-0.951,0.000) (-0.944,0.000) (-0.937,0.001) (-0.929,0.002) (-0.920,0.004) (-0.910,0.008) (-0.900,0.014) (-0.889,0.023) (-0.878,0.035) (-0.866,0.050) (-0.853,0.069) (-0.840,0.091) (-0.826,0.117) (-0.812,0.145) (-0.797,0.176) (-0.781,0.208) (-0.765,0.243) (-0.749,0.279) (-0.732,0.315) (-0.714,0.352) (-0.697,0.390) (-0.678,0.427) (-0.659,0.464) (-0.640,0.500) (-0.620,0.536) (-0.600,0.570) (-0.579,0.604) (-0.558,0.636) (-0.536,0.668) (-0.515,0.697) (-0.492,0.726) (-0.470,0.753) (-0.447,0.779) (-0.424,0.803) (-0.401,0.826) (-0.377,0.847) (-0.353,0.867) (-0.329,0.886) (-0.304,0.903) (-0.280,0.919) (-0.255,0.933) (-0.230,0.946) (-0.205,0.957) (-0.180,0.967) (-0.154,0.976) (-0.129,0.983) (-0.103,0.989) (-0.077,0.994) (-0.052,0.997) (-0.026,0.999) (0.000,1.000) (0.026,0.999) (0.052,0.997) (0.077,0.994) (0.103,0.989) (0.129,0.983) (0.154,0.976) (0.180,0.967) (0.205,0.957) (0.230,0.946) (0.255,0.933) (0.280,0.919) (0.304,0.903) (0.329,0.886) (0.353,0.867) (0.377,0.847) (0.401,0.826) (0.424,0.803) (0.447,0.779) (0.470,0.753) (0.492,0.726) (0.515,0.697) (0.536,0.668) (0.558,0.636) (0.579,0.604) (0.600,0.570) (0.620,0.536) (0.640,0.500) (0.659,0.464) (0.678,0.427) (0.697,0.390) (0.714,0.352) (0.732,0.315) (0.749,0.279) (0.765,0.243) (0.781,0.208) (0.797,0.176) (0.812,0.145) (0.826,0.117) (0.840,0.091) (0.853,0.069) (0.866,0.050) (0.878,0.035) (0.889,0.023) (0.900,0.014) (0.910,0.008) (0.920,0.004) (0.929,0.002) (0.937,0.001) (0.944,0.000) (0.951,0.000) (0.958,0.000) (0.963,0.000) (0.969,0.000) (0.973,0.000) (0.977,0.000) (0.980,0.000) (0.982,0.000) (0.984,0.000) (0.985,0.000) (0.985,0.000)};
+\draw[khgreen,densely dashed] plot coordinates {(-0.985,0.000) (-0.985,0.000) (-0.984,0.000) (-0.982,0.000) (-0.980,0.000) (-0.977,0.000) (-0.973,0.000) (-0.969,0.000) (-0.963,0.000) (-0.958,0.002) (-0.951,0.005) (-0.944,0.015) (-0.937,0.035) (-0.929,0.069) (-0.920,0.119) (-0.910,0.186) (-0.900,0.266) (-0.889,0.356) (-0.878,0.451) (-0.866,0.544) (-0.853,0.633) (-0.840,0.714) (-0.826,0.786) (-0.812,0.846) (-0.797,0.896) (-0.781,0.934) (-0.765,0.963) (-0.749,0.982) (-0.732,0.994) (-0.714,1.000) (-0.697,0.999) (-0.678,0.994) (-0.659,0.986) (-0.640,0.974) (-0.620,0.960) (-0.600,0.945) (-0.579,0.929) (-0.558,0.912) (-0.536,0.894) (-0.515,0.877) (-0.492,0.860) (-0.470,0.843) (-0.447,0.827) (-0.424,0.811) (-0.401,0.796) (-0.377,0.782) (-0.353,0.769) (-0.329,0.757) (-0.304,0.745) (-0.280,0.735) (-0.255,0.725) (-0.230,0.716) (-0.205,0.709) (-0.180,0.702) (-0.154,0.696) (-0.129,0.691) (-0.103,0.687) (-0.077,0.684) (-0.052,0.681) (-0.026,0.680) (0.000,0.680) (0.026,0.680) (0.052,0.681) (0.077,0.684) (0.103,0.687) (0.129,0.691) (0.154,0.696) (0.180,0.702) (0.205,0.709) (0.230,0.716) (0.255,0.725) (0.280,0.735) (0.304,0.745) (0.329,0.757) (0.353,0.769) (0.377,0.782) (0.401,0.796) (0.424,0.811) (0.447,0.827) (0.470,0.843) (0.492,0.860) (0.515,0.877) (0.536,0.894) (0.558,0.912) (0.579,0.929) (0.600,0.945) (0.620,0.960) (0.640,0.974) (0.659,0.986) (0.678,0.994) (0.697,0.999) (0.714,1.000) (0.732,0.994) (0.749,0.982) (0.765,0.963) (0.781,0.934) (0.797,0.896) (0.812,0.846) (0.826,0.786) (0.840,0.714) (0.853,0.633) (0.866,0.544) (0.878,0.451) (0.889,0.356) (0.900,0.266) (0.910,0.186) (0.920,0.119) (0.929,0.069) (0.937,0.035) (0.944,0.015) (0.951,0.005) (0.958,0.002) (0.963,0.000) (0.969,0.000) (0.973,0.000) (0.977,0.000) (0.980,0.000) (0.982,0.000) (0.984,0.000) (0.985,0.000) (0.985,0.000)};
+\draw[khgreen,densely dotted,line width=0.6pt] plot coordinates {(-0.985,0.000) (-0.985,0.000) (-0.984,0.000) (-0.982,0.000) (-0.980,0.000) (-0.977,0.000) (-0.973,0.000) (-0.969,0.001) (-0.963,0.007) (-0.958,0.025) (-0.951,0.069) (-0.944,0.150) (-0.937,0.269) (-0.929,0.418) (-0.920,0.577) (-0.910,0.726) (-0.900,0.849) (-0.889,0.936) (-0.878,0.985) (-0.866,1.000) (-0.853,0.986) (-0.840,0.950) (-0.826,0.900) (-0.812,0.840) (-0.797,0.776) (-0.781,0.711) (-0.765,0.648) (-0.749,0.589) (-0.732,0.533) (-0.714,0.482) (-0.697,0.435) (-0.678,0.393) (-0.659,0.356) (-0.640,0.322) (-0.620,0.292) (-0.600,0.266) (-0.579,0.243) (-0.558,0.222) (-0.536,0.204) (-0.515,0.187) (-0.492,0.173) (-0.470,0.160) (-0.447,0.149) (-0.424,0.139) (-0.401,0.130) (-0.377,0.123) (-0.353,0.116) (-0.329,0.110) (-0.304,0.105) (-0.280,0.100) (-0.255,0.096) (-0.230,0.092) (-0.205,0.089) (-0.180,0.087) (-0.154,0.084) (-0.129,0.082) (-0.103,0.081) (-0.077,0.080) (-0.052,0.079) (-0.026,0.079) (0.000,0.078) (0.026,0.079) (0.052,0.079) (0.077,0.080) (0.103,0.081) (0.129,0.082) (0.154,0.084) (0.180,0.087) (0.205,0.089) (0.230,0.092) (0.255,0.096) (0.280,0.100) (0.304,0.105) (0.329,0.110) (0.353,0.116) (0.377,0.123) (0.401,0.130) (0.424,0.139) (0.447,0.149) (0.470,0.160) (0.492,0.173) (0.515,0.187) (0.536,0.204) (0.558,0.222) (0.579,0.243) (0.600,0.266) (0.620,0.292) (0.640,0.322) (0.659,0.356) (0.678,0.393) (0.697,0.435) (0.714,0.482) (0.732,0.533) (0.749,0.589) (0.765,0.648) (0.781,0.711) (0.797,0.776) (0.812,0.840) (0.826,0.900) (0.840,0.950) (0.853,0.986) (0.866,1.000) (0.878,0.985) (0.889,0.936) (0.900,0.849) (0.910,0.726) (0.920,0.577) (0.929,0.418) (0.937,0.269) (0.944,0.150) (0.951,0.069) (0.958,0.025) (0.963,0.007) (0.969,0.001) (0.973,0.000) (0.977,0.000) (0.980,0.000) (0.982,0.000) (0.984,0.000) (0.985,0.000) (0.985,0.000)};
+\node[lab,anchor=south] at (0,1.02){$e^{-\lam}$};\node[lab,anchor=north] at (0,0.62){$\rho^{-2}e^{-\lam}$};\node[lab,anchor=south] at (0,0.1){$\rho^{-4}e^{-\lam}$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{6.0cm}
+実線が $\Hi_3$、破線が $\Hi_2$、点線が $\Hi_1$ の重み。どれも縁で $0$ に落ちるので、縁で値が大きくなる $u$ も許される。$\rho^{-2}$ ずつの差は、縁で切り落とすときに使う。\end{yokoc}
+\caption{3~つの重み。見やすいように $t=1$ で描き、高さは最大値でそろえた。$t=16$ では、どれも中心で最大になる。}\label{E:fig:weight}
+\end{figure}
+\begin{zus}
+\begin{tikzcd}[column sep=5em]
+\Hi_1\arrow[r,shift left=0.7ex,"T"] & \Hi_2\arrow[r,shift left=0.7ex,"S"]\arrow[l,hoe,shift left=0.7ex,"T^*"] & \Hi_3\\[-1.5em]
+\why{$\rho^{-4}$} & \why{$\rho^{-2}$} & \why{$1$}
+\end{tikzcd}
+\end{zus}
+$T$ の定義域を、$u\in\Hi_1$ で、超関数の意味の $Tu$ が $\Hi_2$ に入るもの全体とする。$S$ も同様である。この $T$、$S$ について、次の 2~つが成り立つ。
+\begin{itemize}[before=\raggedright]
+\item \komidashi{稠密に定義された閉作用素である}定義域は、コンパクトな台の滑らかな関数を含むので稠密である。$\Hi_i$ で収束すれば、$B$ の中のコンパクト集合の上の $L^2$ でも収束し、超関数としても収束する。超関数の微分は収束と交換するので、閉作用素である。
+\item \komidashi{$ST=0$ である}$u\in\Dom T$ なら、超関数としても $\Zb_k\Zb_lu=\Zb_l\Zb_ku$ なので、$Tu\in\Dom S$、$STu=0$ である。
+\end{itemize}
+$T^*$ を Hilbert 空間の随伴とする。
+
+\komidashi{$T^*$ の式}$Z_k$ を $\Zb_k$ の共役、$a_k:=\sum_j\pa_{\bar j}\overline{\varphi^j{}_{\bar k}}$ とする。$v\in C^\infty_c(B)$ と、$B$ の上の局所的に 2~乗可積分な $u$ について、部分積分により（$u$ の微分は超関数の意味でとる）
+\begin{equation}\label{E:eq:delta}
+\int(\Zb_ku)\,\bar v\,e^{-\lam}=-\int u\,\overline{\delta_kv}\,e^{-\lam},\qquad \delta_kv:=Z_kv-(Z_k\lam)v-a_kv
+\end{equation}
+である。実際、$\Zb_k=\pa_{\bar k}-\varphi^j{}_{\bar k}\pa_j$ の微分を移すと、$-u$ にかかるのは
+\[
+\pa_{\bar k}(\bar ve^{-\lam})-\pa_j(\varphi^j{}_{\bar k}\bar ve^{-\lam})=\bigl(\Zb_k\bar v-(\Zb_k\lam)\bar v-(\pa_j\varphi^j{}_{\bar k})\bar v\bigr)e^{-\lam}
+\]
+で、$\lam$ は実数値だから、括弧の中は $\delta_kv$ の共役である。
+
+$f\in C^\infty_c(B)^n$、$u\in\Dom T$ とする。\eqref{E:eq:delta} を $v=\rho^{-2}f_k$ に使い、$\Hi_1$ の重みを入れて書くと、
+\[
+(Tu,f)_2=\sum_k\int(\Zb_ku)\,\overline{\rho^{-2}f_k}\,e^{-\lam}=-\sum_k\int u\,\overline{\rho^4\delta_k(\rho^{-2}f_k)}\,\rho^{-4}e^{-\lam}
+\]
+となる。よって $f\in\Dom T^*$ である。$\delta_k(\rho^{-2}f_k)=\rho^{-2}\delta_kf_k-2\rho^{-3}(Z_k\rho)f_k$ だから、
+\begin{equation}\label{E:eq:Tstar}
+T^*f=-\rho^4\sum_k\delta_k(\rho^{-2}f_k)=-\rho^2\sum_k\delta_kf_k+2\rho\sum_k(Z_k\rho)f_k
+\end{equation}
+となる。
+
+\subsection{基本の等式}\label{E:ss:basic}
+\begin{prop}\label{E:prop:basic}
+\tP\ $\lam$ を $B$ の上の滑らかな実数値関数とし、$\nr\cdot_\lam$、$(\cdot,\cdot)_\lam$ を、重み $e^{-\lam}$ の $L^2$ ノルムと内積とする。$f\in C^\infty_c(B)^n$ について、
+\begin{equation}\label{E:eq:basic}
+\Bigl\lVert\sum_k\delta_kf_k\Bigr\rVert_\lam^2+\nr{Sf}_\lam^2=\sum_{k,l}\nr{\Zb_kf_l}_\lam^2+\sum_{k,l}\bigl([\delta_l,\Zb_k]f_l,\,f_k\bigr)_\lam .
+\end{equation}
+\end{prop}
+\begin{proof}
+$Sf$ の大きさを展開すると
+\[
+\nr{Sf}_\lam^2=\tfrac12\sum_{k,l}\nr{\Zb_kf_l-\Zb_lf_k}_\lam^2=\sum_{k,l}\nr{\Zb_kf_l}_\lam^2-\sum_{k,l}(\Zb_kf_l,\Zb_lf_k)_\lam
+\]
+である（最後の和は、$k,l$ を入れ替えると共役になるので、実数である）。\eqref{E:eq:delta} は $(\Zb_ku,v)_\lam=-(u,\delta_kv)_\lam$ と書ける。これで、左の因子に微分を集めると
+\[
+(\delta_lf_l,\delta_kf_k)_\lam=-(\Zb_k\delta_lf_l,f_k)_\lam,\qquad(\Zb_kf_l,\Zb_lf_k)_\lam=-(\delta_l\Zb_kf_l,f_k)_\lam
+\]
+となる。左の式を $k,l$ について足すと $\nr{\sum\delta_kf_k}_\lam^2$ で、右の式を引いたものと合わせると、交換子 $[\delta_l,\Zb_k]=\delta_l\Zb_k-\Zb_k\delta_l$ が残る。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[hobox] (a) at (0,0.75){$\nr{\sum\delta_kf_k}^2$\\[-1pt]{\scriptsize $T^*$ の大きさ}};\node[hobox] (b) at (0,-0.75){$\nr{Sf}^2$};
+\node[hobox] (c) at (6.2,0.75){$\sum\nr{\Zb_kf_l}^2$\\[-1pt]{\scriptsize $0$ 以上}};\node[hobox] (d) at (6.2,-0.75){交換子 $[\delta_l,\Zb_k]$\\[-1pt]{\scriptsize $\lam$ の 2~階微分が出る}};
+\node at (3.1,0){$=$};\node at (0,0){$+$};\node at (6.2,0){$+$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{4.4cm}
+2~通りの順番で部分積分した差が、交換子になる。$n=1$（$Sf=0$）、$\varphi=0$、$\lam=|z|^2$ とすると、\eqref{B:eq:model} である。\end{yokoc}
+\end{zus}
+この等式に、$N_J=0$ は使っていない。
+
+\komidashi{交換子の中身}$Z_1,\dots,Z_n,\Zb_1,\dots,\Zb_n$ は、$T_{\C}B$ の枠である。$\varphi=0$ なら互いに可換だから、
+\begin{equation}\label{E:eq:cd}
+[Z_l,\Zb_k]=c^j{}_{lk}\,\Zb_j+d^j{}_{lk}\,Z_j,\qquad |c|,\ |d|,\ |\dd d|\le C\varepsilon
+\end{equation}
+と書ける。関数をかける作用素 $h$ について $[h,\Zb_k]=-(\Zb_kh)$ だから、$\delta_l$ の式から $[\delta_l,\Zb_k]=[Z_l,\Zb_k]+(\Zb_kZ_l\lam)+(\Zb_ka_l)$ で、$Z_jf_l=\delta_jf_l+(Z_j\lam)f_l+a_jf_l$ を代入すると、
+\begin{equation}\label{E:eq:comm}
+[\delta_l,\Zb_k]f_l=\Lev_{lk}(\lam)\,f_l+\underbrace{c^j{}_{lk}\,\Zb_jf_l+d^j{}_{lk}\,\delta_jf_l+\bigl(\Zb_ka_l+d^j{}_{lk}a_j\bigr)f_l}_{\text{小さい項}},\quad \Lev_{lk}(\lam):=\Zb_kZ_l\lam+d^j{}_{lk}Z_j\lam
+\end{equation}
+となる（$l$ については和をとらない）。$\Lev(\lam)$ を $\lam$ の\emph{Levi 行列}という。$\varphi=0$ なら、$\Lev_{lk}(\lam)=\pa_l\pa_{\bar k}\lam$ である。
+
+\begin{lem}[重みの正の項]\label{E:lem:levi}
+\tP\ $\varepsilon$ が小さければ、$\lam=t/\rho$ について、各点で
+\[
+\Re\sum_{k,l}\Lev_{lk}(\lam)\,f_l\bar f_k\ \ge\ \tfrac34\,t\,\rho^{-2}\,|f|^2 .
+\]
+\end{lem}
+\begin{proof}
+$s:=|z|^2$、$\chi(s):=t/(1-s)$ とすると、$\lam=\chi(s)$、$\chi'=t\rho^{-2}>0$、$\chi''=2t\rho^{-3}>0$ である。$Z_l\chi(s)=\chi'Z_ls$、$\Zb_kZ_l\chi(s)=\chi'\,\Zb_kZ_ls+\chi''\,(\Zb_ks)(Z_ls)$ で、$s$ は実数値なので $\Zb_ks=\overline{Z_ks}$ である。よって、
+\[
+\sum_{k,l}\Lev_{lk}(\chi(s))f_l\bar f_k=\chi'(s)\sum_{k,l}\Lev_{lk}(s)f_l\bar f_k+\chi''(s)\Bigl|\sum_l(Z_ls)f_l\Bigr|^2
+\]
+となる。第 2~項は $0$ 以上である。$\varphi=0$ のとき $\Lev_{lk}(s)=\pa_l\pa_{\bar k}|z|^2=\delta_{lk}$ だから、一般には $\Lev_{lk}(s)=\delta_{lk}+O(\varepsilon)$ である（誤差は $\bar B$ の上で一様で、$t$ によらない）。$\varepsilon$ を小さくすれば、第 1~項の実部は $\frac34\chi'|f|^2$ 以上になる。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[gray!60,fill=khgreen!5] (0,0) circle (1.5);\draw[khgreen!60] (0,0) circle (0.5);\draw[khgreen!60] (0,0) circle (0.95);\draw[khgreen!60] (0,0) circle (1.25);\draw[khgreen!60] (0,0) circle (1.4);
+\node[bul] at (1.06,1.06){};\draw[->] (1.06,1.06)--(1.56,1.56);\node[lab,right] at (1.56,1.56){縁に向かう向き：$\chi'+|z|^2\chi''$};\draw[->] (1.06,1.06)--(1.56,0.56);\node[lab,right] at (1.56,0.5){縁に沿う向き：$\chi'$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{5.2cm}
+緑の円は $\lam$ の等高線である。縁に沿う複素の向きにも、正の値 $\chi'$ が残る。これが、球の縁が強擬凸だということである（$\varphi=0$ の場合の値）。\end{yokoc}
+\end{zus}
+
+\subsection{評価}\label{E:ss:est}
+\begin{prop}\label{E:prop:est}
+\tP\ $\varepsilon_0>0$ があって、$\varepsilon\le\varepsilon_0$ なら、すべての $f\in C^\infty_c(B)^n$ について
+\begin{equation}\label{E:eq:est}
+\nr f_2^2\le2\,\nr{T^*f}_1^2+\nr{Sf}_3^2 .
+\end{equation}
+\end{prop}
+\begin{proof}
+\Step{1}{小さい項}$\Hi_3$ の重みは $e^{-\lam}$ だから、$\nr\cdot_3=\nr\cdot_\lam$ である。\eqref{E:eq:basic} に \eqref{E:eq:comm} を入れて、実部をとる。$c$ の項は $C\varepsilon\nr{\Zb f}_\lam\nr f_\lam$ 以下である（$\nr{\Zb f}_\lam^2:=\sum_{k,l}\nr{\Zb_kf_l}_\lam^2$）。$d$ の項は、\eqref{E:eq:delta} で微分を移すと
+\[
+\bigl(d^j{}_{lk}\,\delta_jf_l,\,f_k\bigr)_\lam=-\bigl(f_l,\ \Zb_j(\overline{d^j{}_{lk}}f_k)\bigr)_\lam
+\]
+となり、やはり $C\varepsilon(\nr{\Zb f}_\lam\nr f_\lam+\nr f_\lam^2)$ 以下である。残りの項は $C\varepsilon\nr f_\lam^2$ 以下である。$2ab\le a^2+b^2$ により、小さい項は合わせて $\frac12\nr{\Zb f}_\lam^2+C\varepsilon\nr f_\lam^2$ で抑えられる（$\varepsilon\le1$）。これらの $C$ は、$c$、$d$、$a_k$ だけから決まり、$t$ にもよらない。\eqref{E:eq:basic} の右辺の $\nr{\Zb f}_\lam^2$ の半分は余るので、捨てる。補題~\ref{E:lem:levi} と合わせて、
+\begin{equation}\label{E:eq:A}
+\Bigl\lVert\sum_k\delta_kf_k\Bigr\rVert_\lam^2+\nr{Sf}_3^2\ \ge\ \int_B\bigl(\tfrac34t\rho^{-2}-C\varepsilon\bigr)|f|^2e^{-\lam} .
+\end{equation}
+
+\Step{2}{$T^*$ に直す}\eqref{E:eq:Tstar} から $\sum_k\delta_kf_k=-\rho^{-2}T^*f+2\rho^{-1}\sum_k(Z_k\rho)f_k$ である。$Z_k\rho=-\bar z^k+O(\varepsilon)$ だから、$\sum_k|Z_k\rho|^2\le\frac98$ としてよい。$|x+y|^2\le2|x|^2+2|y|^2$ により、
+\[
+\Bigl\lVert\sum_k\delta_kf_k\Bigr\rVert_\lam^2\le2\int_B\rho^{-4}|T^*f|^2e^{-\lam}+8\cdot\tfrac98\int_B\rho^{-2}|f|^2e^{-\lam}=2\nr{T^*f}_1^2+9\nr f_2^2
+\]
+となる。\eqref{E:eq:A} と合わせ、$\rho\le1$ を使うと、
+\[
+2\nr{T^*f}_1^2+\nr{Sf}_3^2\ge\bigl(\tfrac34t-C\varepsilon-9\bigr)\nr f_2^2 .
+\]
+$t=16$ だから、右辺の係数は $3-C\varepsilon$ で、$\varepsilon$ が小さければ $1$ 以上である。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=0.62cm,y=1cm]
+\fill[khgreen!30] (0,0) rectangle (12,0.5);\fill[khred!25] (0,-0.6) rectangle (9,-0.1);\fill[khred!45] (9,-0.6) rectangle (9.5,-0.1);\fill[khgreen!60] (9.5,-0.6) rectangle (12,-0.1);
+\node[lab] at (6,0.25){重みの 2~階微分：$\frac34t=12$};\node[lab] at (4.5,-0.35){$\rho^{-2}$ の重みの差：$9$};\node[lab,anchor=north] at (9.25,-0.65){$C\varepsilon$};\node[lab,anchor=north] at (11,-0.65){残り $\ge1$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{5.4cm}
+$\nr f_2^2$ の係数の収支。重みを強く（$t$ を大きく）すれば、正の項はいくらでも大きくできる。\end{yokoc}
+\end{zus}
+
+\subsection{縁の近くの近似}\label{E:ss:dense}
+\eqref{E:eq:est} は、コンパクトな台の $f$ についてしか示していない。解の存在には、$T^*$ と $S$ の定義域に入るすべての $f$ が要る。その橋渡しが、次の命題である。$n=1$ のときは $S=0$ なので要らなかった（命題~\ref{B:prop:hor}）。
+\begin{lem}[Friedrichs]\label{E:lem:fri}
+\tP\ $L=\sum_ia^i\pa_i+b$ を、$\R^N$ の開集合 $U$ の上の、滑らかな係数の 1~階の作用素とする。$v\in L^2$ の台が $U$ のコンパクト集合であるとし、$v_\nu:=v*j_{1/\nu}$（$j_{1/\nu}$ は台の半径 $1/\nu$ の軟化子）とおく。このとき、$L^2$ で
+\[
+v_\nu\to v,\qquad R_\nu v:=L(v*j_{1/\nu})-(Lv)*j_{1/\nu}\to0
+\]
+である（$Lv$ は超関数の意味）。とくに、$Lv\in L^2$ なら、$L^2$ で $Lv_\nu\to Lv$ である。
+\end{lem}
+\begin{proof}
+$v_\nu\to v$ と、$Lv\in L^2$ のときの $(Lv)*j_{1/\nu}\to Lv$ は、軟化子の基本の性質である。$R_\nu v\to0$ を示す。$v$ の台より少し大きいコンパクト集合 $K'\subset U$ をとり、台が $K'$ に入る $L^2$ の関数だけを考える。$v$ が滑らかなら、$L(v*j_{1/\nu})$ も $(Lv)*j_{1/\nu}$ も $Lv$ に近づくので、$R_\nu v\to0$ である。$\nr{R_\nu v}_{L^2}\le C\nr v_{L^2}$（$C$ は $\nu$ によらない）が分かれば、台が $K'$ に入る滑らかな $v'$ で $v$ を近似して、$\limsup\nr{R_\nu v}\le C\nr{v-v'}$ となり、一般の $v$ でも $R_\nu v\to0$ である。
+
+そこで、$R_\nu v$ の大きさを調べる。$(Lv)*j_{1/\nu}$ の微分を部分積分で $a^i(y)\,j_{1/\nu}(x-y)$ に移すと、$b$ の項を除いて
+\[
+R_\nu v(x)=\int\Bigl(\sum_i\bigl(a^i(x)-a^i(y)\bigr)(\pa_ij_{1/\nu})(x-y)+\sum_i(\pa_ia^i)(y)\,j_{1/\nu}(x-y)\Bigr)v(y)\,\dd y
+\]
+である。$|a^i(x)-a^i(y)|\le C|x-y|$ で、$|x|\,|\pa_ij_{1/\nu}(x)|$ の積分は $\nu$ によらない（$j_{1/\nu}(x)=\nu^Nj_1(\nu x)$ だから）。よって Young の不等式により、$\nr{R_\nu v}_{L^2}\le C\nr v_{L^2}$ となる。$b$ の項も同様に有界である。
+\end{proof}
+\begin{prop}[稠密性]\label{E:prop:dense}
+\tP\ $f\in\Dom T^*\cap\Dom S$ に対し、$f_\nu\in C^\infty_c(B)^n$ で、$f_\nu\to f$（$\Hi_2$）、$T^*f_\nu\to T^*f$（$\Hi_1$）、$Sf_\nu\to Sf$（$\Hi_3$）となるものがある。したがって、\eqref{E:eq:est} は、すべての $f\in\Dom T^*\cap\Dom S$ について成り立つ。
+\end{prop}
+\begin{proof}
+\Step{1}{縁を切り落とす}$\rho\ge\frac2\nu$ で $\eta_\nu=1$、$\rho\le\frac1\nu$ で $\eta_\nu=0$ となる $\eta_\nu\in C^\infty_c(B)$、$0\le\eta_\nu\le1$、$|\dd\eta_\nu|\le C\nu$ をとる。$\dd\eta_\nu$ の台では $\frac1\nu\le\rho\le\frac2\nu$ なので、$|\dd\eta_\nu|\le2C\rho^{-1}$ である。$\eta_\nu f$ も、$\Dom T^*\cap\Dom S$ に入り、
+\begin{align*}
+S(\eta_\nu f)-\eta_\nu Sf&=\bigl((\Zb_k\eta_\nu)f_l-(\Zb_l\eta_\nu)f_k\bigr)_{k<l},\\
+T^*(\eta_\nu f)-\eta_\nu T^*f&=-\rho^2\sum_k(Z_k\eta_\nu)f_k
+\end{align*}
+である。第 1~式は積の微分である。第 2~式を確かめる。$u\in\Dom T$ なら、$\eta_\nu u\in\Dom T$、$T(\eta_\nu u)=\eta_\nu Tu+(u\,\Zb_k\eta_\nu)_k$ なので、
+\begin{align*}
+(Tu,\eta_\nu f)_2=(\eta_\nu Tu,f)_2&=(T(\eta_\nu u),f)_2-\sum_k\int u\,(\Zb_k\eta_\nu)\bar f_k\,\rho^{-2}e^{-\lam}\\
+&=\Bigl(u,\ \eta_\nu T^*f-\rho^2\sum_k(Z_k\eta_\nu)f_k\Bigr)_1
+\end{align*}
+となる（$\rho^{-2}=\rho^2\cdot\rho^{-4}$ と、$\eta_\nu$ が実数値であることを使った）。はじめの 2~つの式の右辺のノルムの 2~乗は、どちらも
+\begin{equation}\label{E:eq:edge}
+C\int_B|\dd\eta_\nu|^2|f|^2e^{-\lam}\le C'\int_{1/\nu\le\rho\le2/\nu}\rho^{-2}|f|^2e^{-\lam}
+\end{equation}
+以下である（第 2~式では、$\Hi_1$ の $\rho^{-4}$ と、$(\rho^2)^2$ が打ち消し合う）。右辺は、$\nr f_2^2<\infty$ の、縁の近くの部分だから、$\nu\to\infty$ で $0$ に近づく。$\eta_\nu f\to f$、$\eta_\nu Sf\to Sf$、$\eta_\nu T^*f\to T^*f$ は、優収束定理による。よって、$S(\eta_\nu f)\to Sf$、$T^*(\eta_\nu f)\to T^*f$ である。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[->] (0,0)--(6.6,0) node[right]{$|z|$};\draw[khgreen] (0,1)--(3.6,1) .. controls (4.2,1) and (4.2,0) .. (4.9,0);\node[khgreen,above] at (1.8,1){$\eta_\nu$};
+\draw[gray,densely dashed] (6,0)--(6,1.3);\node[lab,above] at (6,1.25){縁 $\rho=0$};\draw[gray!60] (3.6,0)--(3.6,1) (4.9,0)--(4.9,0.4);\node[lab,below] at (3.6,0){$\rho=\frac2\nu$};\node[lab,below] at (4.9,0){$\rho=\frac1\nu$};
+\node[khred,lab] at (4.3,-0.85){傾き $\sim\rho^{-1}$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{5.6cm}
+傾きの 2~乗 $\rho^{-2}$ を、重みの差が引き受ける。$\Hi_1,\Hi_2,\Hi_3$ の重みを $\rho^{-2}$ ずつ変えたのは、このためである。\end{yokoc}
+\end{zus}
+
+\Step{2}{軟化する}第 1~段により、$f$ の台はコンパクトとしてよい。台の近くで重みは上下から正の定数で抑えられるので、3~つのノルムは普通の $L^2$ ノルムと同値である。$C^\infty_c(B)$ の $u$ についての $(u,T^*f)_1=(Tu,f)_2$ から、$T^*f$ は、\eqref{E:eq:Tstar} の右辺の微分を超関数の意味でとったものである。だから、$Sf$ と $T^*f$ の成分は、どれも $\sum_kL_kf_k$（$L_k$ は滑らかな係数の、1~階以下の作用素）の形をしている。$f_\nu:=(f_k*j_{1/\nu})_k$ とおくと、
+\[
+\sum_kL_k(f_k*j_{1/\nu})-\Bigl(\sum_kL_kf_k\Bigr)*j_{1/\nu}=\sum_k\bigl(L_k(f_k*j_{1/\nu})-(L_kf_k)*j_{1/\nu}\bigr)
+\]
+である。各 $L_kf_k$ が $L^2$ に入るかどうかは分からないが、補題~\ref{E:lem:fri} により、右辺の各項は、$f_k\in L^2$ だけから $0$ に近づく。$\sum_kL_kf_k$ は $L^2$ に入るので、左辺の第 2~項は $\sum_kL_kf_k$ に近づく。よって $Sf_\nu\to Sf$、$T^*f_\nu\to T^*f$、$f_\nu\to f$ である。
+
+はじめの $f$ については、各 $\nu$ で $\eta_\nu f$ を十分小さい幅で軟化したものを、$f_\nu$ にとればよい。\eqref{E:eq:est} は $f_\nu$ について成り立つので、極限をとると $f$ についても成り立つ。
+\end{proof}
+
+\subsection{方程式を解く}\label{E:ss:solve}
+\begin{prop}\label{E:prop:solve}
+\tP\ $\varepsilon\le\varepsilon_0$ とする。$g\in\Hi_2$、$Sg=0$ なら、$Tu=g$、$\nr u_1^2\le2\nr g_2^2$ となる $u\in\Hi_1$ がある。
+\end{prop}
+\begin{proof}
+$f\in\Dom T^*$ とする。$\Ker S$ は $\Hi_2$ の閉部分空間なので、$f=f'+f''$、$f'\in\Ker S$、$f''\perp\Ker S$ と分ける。$ST=0$ から $\im T\subset\Ker S$ で、$f''\perp\im T$、すなわち $f''\in\Dom T^*$、$T^*f''=0$ となる。よって $f'\in\Dom T^*\cap\Dom S$、$T^*f'=T^*f$、$Sf'=0$ である。$g\in\Ker S$ だから、\eqref{E:eq:est} により
+\[
+|(f,g)_2|=|(f',g)_2|\le\nr{f'}_2\nr g_2\le\sqrt2\,\nr{T^*f'}_1\nr g_2=\sqrt2\,\nr{T^*f}_1\nr g_2
+\]
+となる。$T^*f=0$ なら $(f,g)_2=0$ なので、$T^*f\mapsto(f,g)_2$ は、$\im T^*\subset\Hi_1$ の上の線形汎関数として意味をもち、ノルムは $\sqrt2\nr g_2$ 以下である。$\im T^*$ の閉包に延ばして Riesz の表現定理を使うと、$\nr u_1\le\sqrt2\nr g_2$ で、すべての $f\in\Dom T^*$ について $(T^*f,u)_1=(f,g)_2$ となる $u$ がある。$T$ は閉作用素で $T^{**}=T$ だから、$u\in\Dom T$、$Tu=g$ である（$f\in C^\infty_c(B)^n$ だけを見ても、\eqref{E:eq:delta} から、超関数の意味で $\Zb_ku=g_k$ となることが分かる）。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[->] (-0.3,0)--(5.2,0) node[right]{$\Ker S\supset\im T$};\draw[->] (0,-0.3)--(0,2.3) node[above]{$(\Ker S)^\perp$：$T^*=0$};
+\draw[->] (0,0)--(3.4,1.6);\node[right] at (3.4,1.65){$f$（$f\in\Dom T^*$）};\draw[->,khgreen] (0,0)--(3.4,0);\node[khgreen,below] at (3.3,0){$f'$};\draw[->,khred] (3.4,0)--(3.4,1.5);\node[khred,right] at (3.4,0.75){$f''$};
+\draw[->] (0,0)--(1.9,0);\node[below] at (1.8,0){$g$};
+\end{tikzpicture}\qquad
+\begin{yokoc}{5.4cm}
+$g$ は横軸の上にあるので、$f$ の横の成分 $f'$ しか見えない。$f$ の台がコンパクトでも、$f'$ の台は、一般には縁まで届く。だから、稠密性が要る。\end{yokoc}
+\end{zus}
+
+\subsection{\texorpdfstring{$L^2$}{L2} から \texorpdfstring{$C^1$}{C1} へ、証明の完成}\label{E:ss:int}
+球の半径を変えて、$B_R=\{|z|<R\}$ と書く。
+\begin{prop}[内部評価]\label{E:prop:int}
+\tP\ $\varepsilon$ が小さいとする。$u\in L^2(B_{1/2})$ が、超関数の意味で $Tu=g$、$g$ は $\bar B_{1/2}$ の近くで滑らかとする。このとき $u$ は $B_{1/2}$ で滑らかで、整数 $m\ge1$ と $\varepsilon$ によらない $C_m$ について
+\begin{equation}\label{E:eq:int}
+\nr u_{H^m(B_{1/4})}\le C_m\bigl(\nr u_{L^2(B_{1/2})}+\nr g_{H^{m-1}(B_{1/2})}\bigr)
+\end{equation}
+が成り立つ。また、$\nr u_{C^1(B_{1/4})}$ は、$m=n+2$ とした右辺の定数倍以下である。$\varepsilon$ をどこまで小さくするかは、$m$ によらない。
+\end{prop}
+\begin{proof}
+\Step{1}{1~階}$v\in L^2$ の台が $B$ のコンパクト集合で、$Tv\in L^2$ なら、$v\in H^1$、$\nr{\dd v}_{L^2}\le4\nr{Tv}_{L^2}$ であることを示す。$v$ が滑らかなら、部分積分により
+\[
+\sum_k\nr{\pa_{\bar k}v}_{L^2}^2=-\Bigl(\sum_k\pa_k\pa_{\bar k}v,\,v\Bigr)_{L^2}=\tfrac14\nr{\dd v}_{L^2}^2
+\]
+である。$\Zb_kv=\pa_{\bar k}v-\varphi^j{}_{\bar k}\pa_jv$ だから、$\frac12\nr{\dd v}\le\nr{Tv}+C\varepsilon\nr{\dd v}$ で、$C\varepsilon\le\frac14$ なら主張が出る。一般の $v$ では、補題~\ref{E:lem:fri} の $v_\nu$ に使うと、$\nr{\dd v_\nu}\le4\nr{Tv_\nu}\to4\nr{Tv}$ である。$\dd v_\nu$ は有界だから、$\dd v\in L^2$ で、同じ評価が成り立つ。
+
+\Step{2}{高い階}$0<r<\frac12$ とし、$r<\dots<R_2<R_1<R_0=\frac12$ となる列をとる。$u\in H^m(B_{R_m})$ まで分かったとする（$m=0$ は仮定である）。$B_{R_{m+1}}$ で $1$、台が $B_{R_m}$ に入る $\eta$ をとり、$|\beta|=m$ の微分について $v:=\pa^\beta(\eta u)\in L^2$ とおくと、
+\[
+\Zb_kv=\pa^\beta\bigl(\eta g_k+(\Zb_k\eta)u\bigr)-[\pa^\beta,\Zb_k](\eta u)
+\]
+で、交換子 $[\pa^\beta,\Zb_k]=-[\pa^\beta,\varphi^j{}_{\bar k}\pa_j]$ は $\eta u$ の $m$ 階以下の微分しか含まない。右辺は $L^2$ に入るので、第 1~段により $v\in H^1$、よって $u\in H^{m+1}(B_{R_{m+1}})$ で、
+\[
+\nr u_{H^{m+1}(B_{R_{m+1}})}\le C\bigl(\nr u_{H^m(B_{R_m})}+\nr g_{H^m(B_{1/2})}\bigr)
+\]
+となる。$C$ は $m$ と $\eta$ によるが、$\varepsilon$ にはよらない。これをくり返すと、\eqref{E:eq:int} が、$B_{1/4}$ を $B_r$ に替えた形で、すべての $r<\frac12$ と $m\ge1$ について出る。$m$ も $r$ も任意なので、$u$ は $B_{1/2}$ で滑らかである。
+
+\Step{3}{$C^1$ ノルム}$B_{1/4}$ で $1$、台が $B_{3/8}$ に入る $\eta$ をとる。$\eta u$ を実 $2n$ 次元のトーラスの上の関数とみて、Sobolev の埋め込み（基礎4~定理~2.8。$m>n+1$ なら $H^m\subset C^1$）を使うと、$\nr u_{C^1(B_{1/4})}\le C\nr{\eta u}_{H^{n+2}}\le C\nr u_{H^{n+2}(B_{3/8})}$ となる。右辺は、第 2~段の $r=\frac38$、$m=n+2$ の場合で抑えられる。
+\end{proof}
+\begin{proof}[定理~\ref{A:thm:NN} の証明（Hörmander）]
+$\varepsilon\le\varepsilon_0$ とし、命題~\ref{E:prop:int} が使えるように小さくしておく。$g^{(j)}:=Tz^j=(-\varphi^j{}_{\bar k})_k$ とおく。$\rho^{-4}e^{-\lam}$ と $\rho^{-2}e^{-\lam}$ は $B$ で有界だから、$z^j\in\Dom T$ で、$\nr{g^{(j)}}_2\le C\varepsilon$ である。\NJ\ $Sg^{(j)}=STz^j=0$ だから、命題~\ref{E:prop:solve} により、$Tu^j=g^{(j)}$、$\nr{u^j}_1\le C\varepsilon$ となる $u^j$ がある。$B_{1/2}$ の上では、$\rho\ge\frac34$ なので $\rho^{-4}e^{-\lam}\ge e^{-4t/3}$ で、$\nr{u^j}_{L^2(B_{1/2})}\le C\varepsilon$ である。$g^{(j)}$ の各階の微分も $C\varepsilon$ 以下なので、命題~\ref{E:prop:int} により、$u^j$ は $B_{1/2}$ で滑らかで、$\nr{u^j}_{C^1(B_{1/4})}\le C\varepsilon$ となる。
+
+$\zeta^j:=z^j-u^j$ とおくと、$T\zeta^j=0$ で、$(\pa_i\zeta^j)=(\delta^j{}_i)+O(\varepsilon)$ である。$\varepsilon$ を小さくとれば、これは $0$ で可逆である。命題~\ref{A:prop:nfun} により、$\zeta^1,\dots,\zeta^n$ は $0$ の近くの座標で、$J$ は標準形である。$u^j$ が滑らかだから、$\zeta^j$ も滑らかである。拡大 $z=\varepsilon z'$ を戻せば、もとの座標の $0$ の近くでも、$J$ が標準形になる座標である。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[hobox] (a) at (0,0){強擬凸\\$\Lev(|z|^2)>0$};\node[hobox] (b) at (3.5,0){評価 \eqref{E:eq:est}\\{\scriptsize $C^\infty_c$ の $f$}};\node[hobox] (c) at (7.1,0){評価 \eqref{E:eq:est}\\{\scriptsize 定義域のすべての $f$}};\node[hobox] (d) at (10.9,0){$Tu=g$ が解ける\\{\scriptsize $L^2$ で小さい}};\node[hobox] (e) at (10.9,-1.9){$C^1$ で小さい\\{\scriptsize $\zeta^j=z^j-u^j$}};
+\node[njbox] (n) at (7.1,-1.9){$ST=0$};
+\draw[->,khgreen] (a)--(b);\draw[->,khgreen] (b)--node[above,lab]{稠密性}(c);\draw[->,khgreen] (c)--(d);\draw[->,khgreen] (d)--node[right,lab]{内部評価}(e);\draw[->,khred] (n)--(d);
+\end{tikzpicture}
+\caption{Hörmander の証明の流れ。$N_J=0$ は、$Tu=g$ を解く所で、$ST=0$ として使う。}\label{E:fig:flow}
+\end{figure}
+\begin{rem}
+Hörmander の方法 [Hö1, Hö2] では、一般の擬凸な領域で、3~つの重み $e^{-(\lam-2\psi)}$、$e^{-(\lam-\psi)}$、$e^{-\lam}$ を使う\tC\tQ。$\psi$ は、切り落としの関数の微分が $|\dbar\eta_\nu|^2\le e^\psi$（定数倍を除く）となるように選ぶ。ここでは、球に合わせて、$\psi=2\log\frac1\rho$、$\lam=\frac{16}\rho$ と具体的に選んだ。
+\end{rem}
+
+\subsection*{§\ref*{E:sec5} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{縁の条件はどこへ行ったか}重みが縁で急に落ちるので、$u$ にも $f$ にも、縁での条件を課さない。代わりに、$u$ は縁の近くで大きくなるかもしれない。使うのは、内側の $B_{1/4}$ だけである。
+\item \komidashi{$t$ と $\varepsilon$ の順番}$t=16$、評価が成り立つための $\varepsilon_0$、最後の $\varepsilon$ の順に決める。評価の証明では、正の項と差し引く項の大小だけで $t$ が決まり、$\varepsilon$ はあとから小さくできる。最後に重みつきのノルムを普通のノルムに直すとき、$e^{4t/3}$ のような、$t$ による定数がかかる。$t$ は固定してあるので、$\varepsilon$ を小さくすれば困らない。
+\item \komidashi{$d^j{}_{lk}Z_j\lam$ を忘れない}$Z_j\lam$ は縁で大きいので、「小さい項」に入れてはいけない。Levi 行列に含めておくと、$\chi'$ の項にまとまる。
+\end{itemize}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $Tu=g$ の可解性は、$\nr f\le C\nr{T^*f}$（$Sf=0$ のとき）という不等式に言い換えられる。
+\item 部分積分の交換子から、重みの複素 2~階微分が正の項として現れる。
+\item 縁で急に落ちる重みを、$\rho^{-2}$ ずつ変えて使うと、切り落としの誤差が消え、縁の条件が要らない。
+\item 失敗 $g^{(j)}=Tz^j$ が $\varepsilon$ の大きさなら、直す量 $u^j$ も $C^1$ で $\varepsilon$ の大きさである。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★標準}{E_levi}
+$\varphi=0$、$\lam=\chi(|z|^2)$ とする。(a) $\pa_l\pa_{\bar k}\lam$ を計算し、行列の固有値が $\chi'$（$n-1$ 重）と $\chi'+|z|^2\chi''$ であることを示せ。(b) $\lam=t/\rho$ のときの固有値を、$\rho$ で表せ。(c) $n\ge2$、$\lam=m\log\frac1\rho$（$m>0$）のときの固有値を求め、命題~\ref{E:prop:est} の証明の第 2~段が、この重みでは通らない理由を説明せよ。
+\end{probl}
+\begin{probl}{標準}{E_adj}
+$n=1$、$\varphi=0$ とする。(a) \eqref{E:eq:Tstar} の $T^*f$ を、$z$、$\rho$、$t$ を使って書け。(b) $n=1$、$\varphi=0$ で \eqref{E:eq:basic} を、$[\delta_1,\pa_{\bar1}]$ を計算して書き下せ。
+\end{probl}
+\begin{probl}{発展}{E_shell}
+$n=2$、$D=\{\frac12<|z|<1\}\subset\C^2$、$J$ は標準とし、
+\[
+g=\frac{\bar z^2\,\dd\bar z^1-\bar z^1\,\dd\bar z^2}{|z|^4}
+\]
+とおく。(a) $z^2\ne0$ では、$g=\dbar\Bigl(\dfrac{\bar z^1}{z^2|z|^2}\Bigr)$ であることを示し、$D$ の上で $\dbar g=0$ であることを導け。(b) $D$ の上の滑らかな関数 $v$ で、$\dbar v=g$ となるものがないことを、Hartogs の延長定理（基礎2~定理~2.13）を使って示せ。(c) この節の証明のうち、$D$ で通らないのはどこか。
+\end{probl}

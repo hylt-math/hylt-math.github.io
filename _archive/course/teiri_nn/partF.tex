@@ -1,0 +1,193 @@
+%==================================================
+% 幾何学を支える定理：NN　§6
+%==================================================
+\clearpage
+\section{3~つの証明を比べる}\label{F:sec6}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $N_J=0$ が、それぞれの証明のどこで働くかを並べる。
+\item 正則ベクトル束の版を、同じ 3~つの見方で読み直し、§\ref{D:sec4} の公式で証明する。
+\item 平滑化が要る問題と、要らない問題の違いを、微分の帳簿で見分ける。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{\texorpdfstring{$N_J=0$}{NJ=0} の使い所}\label{F:ss:table}
+可積分でない $J$ に対して、それぞれの証明を進めてみると、止まる場所が分かる。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[mabox] (m1) at (0,2){座標を選ぶ};\node[mabox] (m2) at (4,2){楕円型にする};\node[mabox] (m3) at (8,2){葉をたどる};
+\node[webox] (w1) at (0,0){$h=P\varphi$};\node[webox] (w2) at (4,0){$\varphi-\dbar h$ は 2~次};\node[webox] (w3) at (8,0){くり返す};
+\node[hobox] (h1) at (0,-2){評価};\node[hobox] (h2) at (4,-2){$Tu^j=Tz^j$\\を解く};\node[hobox] (h3) at (8,-2){$z^j-u^j$};
+\foreach \a/\b/\c in {m1/m2/uqc,m2/m3/uqc,w1/w2/smc,w2/w3/smc,h1/h2/khgreen,h2/h3/khgreen}{\draw[->,\c] (\a)--(\b);}
+\foreach \n in {m2,m3,w2,h2}{\node[circle,fill=khred,inner sep=2pt] at ([shift={(0,2pt)}]\n.north){};}
+\node[lab,khred,anchor=west] at (9.9,2){2~回使う};\node[lab,khred,anchor=west] at (9.9,0){毎回使う};\node[lab,khred,anchor=west] at (9.9,-2){解く所で使う};
+\end{tikzpicture}
+\caption{$N_J=0$ を使う所（赤い丸）}\label{F:fig:nj}
+\end{figure}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+ & \cMa{Malgrange} & \cWe{Webster} & \cHo{Hörmander} \\
+\midrule
+$N_J=0$ の形 & $\dbar\varphi=\frac12[\varphi,\varphi]$ と、葉が合うこと & $\dbar\varphi$ が $\varphi$ の 2~次の大きさ & $ST=0$ \\
+$N_J\ne0$ なら & ゲージ固定はできる。$\dbar\varphi-\frac12[\varphi,\varphi]$ の微分が残り、$\varphi$ だけの方程式にならない & 誤差に $Q\dbar\varphi$ が 1~次で残り、反復が進まない & 評価は成り立つ。$Tz^j\in\Ker S$ と $\im T\subset\Ker S$ が成り立たず、解く所で止まる \\
+引用した一般論 & Dirichlet 問題、陰関数定理 & Newton ポテンシャル & Sobolev の埋め込み \\
+手間のかかる所 & 実解析性 & $P$、$Q$ の評価 & 縁の近くの近似 \\
+強み & 計算が短い。$\varphi$ の方程式が見える & $J$ と座標の滑らかさの関係が鋭い。構成的 & 線形だけで済む。大域的な問題にも使える \\
+\bottomrule
+\end{tabular}
+\caption{3~つの証明の比較}\label{F:tab:comp}
+\end{table}
+大域的な問題とは、たとえば、強擬凸な領域や、正の直線束をもつコンパクトな多様体の上で $\dbar u=g$ を解くことである。重みに曲率の役をさせる技法は、消滅定理や埋め込み定理でも使われる（三種の神器2・3）。
+
+\subsection{滑らかさの得失と、ほかの 2~つの証明}\label{F:ss:reg}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{9.3cm}@{}}
+\toprule
+文献 & $J$ の滑らかさと結論 \\
+\midrule
+Newlander--Nirenberg（1957）[NN] & 高い階の滑らかさを仮定する \\
+Nijenhuis--Woolf（1963）[NW]、Malgrange [Ma] & $C^{1+\varepsilon}$ 級の $J$ でよい（$\varepsilon>0$） \\
+Webster（1989）[We] & 非整数の $r>1$ について、$J$ が $C^r$ 級なら、座標は $C^{r+1}$ 級 \\
+Hill--Taylor [HT] & $J\in C^r\cap H^{s,p}$、$r+s>1$、$sp>2n$ でよい。$N_J$ は超関数の意味で考える \\
+\bottomrule
+\end{tabular}
+\caption{$J$ の滑らかさの仮定\tC。1~行目、2~行目、4~行目は [HT]、3~行目は [Go] の記述による。}\label{F:tab:reg}
+\end{table}
+この冊子では、$J$ を $C^\infty$ 級とした。§\ref{D:sec4} の証明は、$C^{k,\alpha}$ ノルム（$k\ge1$）しか使わないので、近似を工夫すれば、有限の滑らかさでも通る形をしている。
+
+\komidashi{原論文の証明}Newlander--Nirenberg は、座標を未知関数とする非線形の方程式を、1~変数の Cauchy 核を各方向に使って積分方程式に直し、反復で解いた\tC\tQ。§\ref{D:ss:P0} の $P_0$ のように、方向ごとに $\Tc_j$ をかける形では、ほかの方向の微分が余分に要る。高い階の滑らかさを仮定したのは、このためと考えられる\tQ。Webster の方法では、全方向に 1~階上がる核を使うので、損は領域の縮みだけになる。
+
+\komidashi{Kohn の証明}Kohn [Ko] は、強擬凸な領域で、\emph{縁での条件をつけた} $\dbar$ の方程式（$\dbar$-Neumann 問題）を、縁まで滑らかに解いた。その応用として、定理~\ref{A:thm:NN} の別の証明が出る\tC。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[box] (k) at (0,0){Kohn\\[-1pt]{\scriptsize 縁に条件をおき、縁まで滑らかに解く}};
+\node[hobox] (h) at (7.4,0){Hörmander\\[-1pt]{\scriptsize 重みを縁で落とし、内側だけを見る}};
+\draw[->] (k)--node[above,lab]{縁の解析を避ける}(h);
+\node[labg] at (0,-0.85){縁での滑らかさは $\frac12$ 階しか上がらない};\node[labg] at (7.4,-0.85){縁の近くの $u$ は制御しない};
+\end{tikzpicture}
+\end{zus}
+どちらも出発点は、\eqref{E:eq:basic} の形の等式である。局所的な座標だけがほしいなら、縁の情報は要らない。Hörmander の方法が軽いのは、そのためである。
+
+\subsection{正則ベクトル束の版}\label{F:ss:bundle}
+ベクトル束 $E$ の $\dbar$ 作用素 $D$ は、$D^2=0$ なら、正則構造から来る（基礎2~定理~5.15）。局所枠で $De=e\,\alpha$ と書くと、$\alpha$ は $(0,1)$ 形式の $m\times m$ 行列で（$m$ は $E$ の階数。$r$ は多重円板の半径に使う）、条件は $\dbar\alpha+\alpha\wedge\alpha=0$ である。枠を $e'=eg$ に替えると、
+\begin{equation}\label{F:eq:gauge}
+\alpha'=g^{-1}\alpha g+g^{-1}\dbar g
+\end{equation}
+となる。$\alpha'=0$ となる $g$ が、正則枠を与える。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & 複素構造 & 正則ベクトル束 \\
+\midrule
+ずれ & $\varphi$（$T^{1,0}$ 値の $(0,1)$ 形式） & $\alpha$（$\End E$ 値の $(0,1)$ 形式） \\
+可積分性 & $\dbar\varphi=\frac12[\varphi,\varphi]$ & $\dbar\alpha=-\alpha\wedge\alpha$ \\
+動かすもの & 座標 $H=z+h$ & 枠 $g=1+p$ \\
+1~次の変化 & $\varphi\to\varphi-\dbar h$ & $\alpha\to\alpha+\dbar p$ \\
+2~次の誤差 & $(\pa h)\varphi$：$h$ の微分が入る & $\alpha p$：微分が入らない \\
+合成 & 写像の合成。領域がずれる & 行列の積。点は動かない \\
+\bottomrule
+\end{tabular}
+\caption{2~つの問題の対応}\label{F:tab:dict}
+\end{table}
+束の方がやさしい。微分が現れず、点も動かないからである。§\ref{D:sec4} の公式を使うと、証明は 1~頁で済む。基礎2 の付録（定理~A.2）とは別の証明である。
+\begin{thm}[局所正則枠]\label{F:thm:bundle}
+\tP\ $\alpha$ を、$0\in\C^n$ の近くの滑らかな $(0,1)$ 形式の $m\times m$ 行列で、$\dbar\alpha+\alpha\wedge\alpha=0$ とする。$0$ の近くに、滑らかな $g$ で、値が $\GL(m,\C)$ に入り、$\dbar g+\alpha g=0$ となるものがある。
+\end{thm}
+\begin{proof}
+\Step{1}{1~歩}命題~\ref{D:prop:hom} の $P,Q$ を、行列の成分ごとに使う。$p:=-P\alpha$、$g:=1+p$ とおくと、\eqref{F:eq:gauge} から
+\[
+g\,\alpha'=\alpha+\alpha p+\dbar p=\underbrace{\alpha-\dbar P\alpha}_{=\,Q\dbar\alpha}-\alpha\,P\alpha=-Q(\alpha\wedge\alpha)-\alpha\,P\alpha
+\]
+である。整数 $k\ge1$ を固定し、$\delta:=\nr\alpha_{k,r}$ とする（ノルムや $C^{k,\alpha}$ の添字の $\alpha$ は Hölder の指数で、行列 $\alpha$ とは別である）。$\nr p_{k+1,r(1-\sigma)}\le C\sigma^{-s}\delta$ が小さければ $g$ は可逆で、$g^{-1}$ のノルムも抑えられる。$\nr{\alpha\wedge\alpha}_{k,r}\le C\delta^2$ だから、$\nr{\alpha'}_{k,r(1-\sigma)}\le C\sigma^{-s}\delta^2$ となる。$\alpha'$ も $\dbar\alpha'+\alpha'\wedge\alpha'=0$ をみたす（枠を替えても、$D^2=0$ は変わらない）。
+
+\Step{2}{反復}拡大 $z=\varepsilon z'$ で、$\alpha$ は $\alpha_\varepsilon(z')=\varepsilon\,\alpha(\varepsilon z')$ になり、ノルムは $C\varepsilon$ 以下である。定理~\ref{D:thm:web} の証明の第 1~段と同じ $\sigma_i$、$r_i$ を使い、$\alpha_0=\alpha_\varepsilon$ から $\alpha_i$、$p_i$ を作る。第 1~段の評価は \eqref{D:eq:quad} と同じ形なので、同じ帰納法で、$\nr{\alpha_0}_{k,1}\le\varepsilon_0$ なら
+\[
+\nr{\alpha_i}_{k,r_i}\le\varepsilon_0\,4^{-si},\qquad \nr{p_i}_{k+1,r_{i+1}}\le C\varepsilon_0\,2^{-si}
+\]
+となる。積 $g_{(i)}:=(1+p_0)(1+p_1)\cdots(1+p_i)$ のノルムは $i$ によらず抑えられ、$g_{(i)}-g_{(i-1)}=g_{(i-1)}p_i$ だから、$g_{(i)}$ は $\ho{k+1}{\bar D_{1/2}}$ で収束する。極限 $g$ は、$g-1$ が $\varepsilon_0$ の定数倍以下なので、$\varepsilon_0$ が小さければ可逆である。枠の取り替えを続けた式
+\[
+g_{(i)}\,\alpha_{i+1}=\alpha_0\,g_{(i)}+\dbar g_{(i)}
+\]
+で $i\to\infty$ とすると、$\dbar g+\alpha_\varepsilon g=0$ となる。もとの座標に戻した $g(z/\varepsilon)$ は、$\dbar g+\alpha g=0$ をみたす。
+
+\Step{3}{滑らかさ}第 2~段は、$0$ の代わりにどの点のまわりでも使えるので、どの点の近くでも、どの $k$ についても、値が可逆な $C^{k+1,\alpha}$ 級の解がある。$g$ を、第 2~段で $k=1$ として作った解とする。2~つの解 $g,\tilde g$ について、$\dbar(g^{-1}\tilde g)=-g^{-1}(\dbar g)g^{-1}\tilde g+g^{-1}\dbar\tilde g=g^{-1}\alpha\tilde g-g^{-1}\alpha\tilde g=0$ だから、$a:=g^{-1}\tilde g$ は正則で、$g=\tilde g\,a^{-1}$ は $\tilde g$ と同じ $C^{k+1,\alpha}$ 級である。点と $k$ は任意だから、$g$ は $C^\infty$ 級である。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[mabox] (m) at (0,0){Malgrange\\{\scriptsize $\vth\alpha'=0$ にすると楕円型}\\{\scriptsize $\Rightarrow$ 実解析的 $\Rightarrow$ 平行な枠}};
+\node[webox] (w) at (5,0){Webster\\{\scriptsize $g=1-P\alpha$ をくり返す}\\{\scriptsize （上の証明）}};
+\node[hobox] (h) at (10,0){Hörmander\\{\scriptsize $D$ に重みつき評価}\\{\scriptsize $Du_a=De_a$、枠は $e_a-u_a$}};
+\end{tikzpicture}
+\end{zus}
+ほかの 2~つの道も、束の版に直せる。また、$E$ の全空間に概複素構造を入れて、定理~\ref{A:thm:NN} から束の版を導くこともできる（問~\ref{pr:F_total}）。
+
+\subsection{平滑化の要る問題との違い}\label{F:ss:nm}
+反復で座標を直す証明は、ほかの局所標準形の定理にもある。Poisson 構造の線形化（Conn、一般化幾何1~定理~5.7）や、一般化複素構造の局所標準形（Bailey、一般化幾何2~定理~6.8）である。Conn と Bailey の証明では、毎回、関数を滑らかにする作用素（平滑化、Nash--Moser の方法）を使う\tC。違いは、逆作用素が何階上がるかにある。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=0.72cm]
+\node[font=\small\sffamily] at (2.3,3.3){この冊子：逆作用素が 1~階上がる};
+\foreach \y/\t in {0/{$k-2$},1/{$k-1$},2/{$k$}}{\draw[gray!40] (-0.3,\y)--(4.9,\y);\node[labg,anchor=east] at (-0.35,\y){\t};}
+\foreach \x in {0,1.5,3}{\draw[->,smc] (\x,2)--(\x+0.75,2.75);\draw[->,smc] (\x+0.75,2.75)--(\x+1.5,2.05);\node[bul] at (\x,2){};}\node[bul] at (4.5,2){};
+\begin{scope}[xshift=7.4cm]
+\node[font=\small\sffamily] at (2.3,3.3){逆作用素が $0$~階しか上がらない};
+\foreach \y/\t in {0/{$k-2$},1/{$k-1$},2/{$k$}}{\draw[gray!40] (-0.3,\y)--(4.9,\y);\node[labg,anchor=east] at (-0.35,\y){\t};}
+\foreach \x/\y in {0/2,1.5/1}{\draw[->,smc] (\x,\y)--(\x+0.75,\y);\draw[->,khred] (\x+0.75,\y)--(\x+1.5,\y-0.95);\node[bul] at (\x,\y){};}\node[bul] at (3,0){};
+\draw[->,khgreen,densely dashed] (3,0) .. controls (3.4,1.6) .. (3.0,1.95);\node[lab,khgreen,anchor=west] at (3.4,1.2){平滑化で戻す};
+\end{scope}
+\end{tikzpicture}
+\caption{微分の帳簿の比較。座標を $h$ だけ動かすと、$h$ の 1~階微分が現れて、1~階下がる。}\label{F:fig:nm}
+\end{figure}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{この冊子の場合}$\dbar$ は楕円型なので、$P,Q$ は 1~階上がる。座標の変換で失う 1~階と、ちょうど釣り合う。
+\item \komidashi{釣り合わない場合}Bailey [Ba] の逆作用素の評価は、同じ階数どうしのものである。毎回、微分を失うので、Nash の平滑化作用素を各段に入れて補うと、そこに書かれている。Poisson 構造の線形化では、複体が楕円型でないので、全方向に上がる逆作用素は期待できない。
+\end{itemize}
+平滑化を入れると、平滑化による誤差も、毎回評価することになる。2~乗の小ささが、微分の損と平滑化の誤差の両方に勝つように、数を選ぶ。
+
+\subsection{この冊子のまとめ}\label{F:ss:sum}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[njbox] (n) at (0,0){$N_J=0$\\[-1pt]{\scriptsize $\dbar\varphi=\frac12[\varphi,\varphi]$}};
+\node[mabox] (m) at (4.9,1.5){自由度を使い切って、楕円型にする};
+\node[webox] (w) at (4.9,0){誤差を 2~乗にして、くり返す};
+\node[hobox] (h) at (4.9,-1.5){正の項を作って、線形に解く};
+\node[box] (z) at (10.2,0){正則な座標\\$\zeta^1,\dots,\zeta^n$};
+\draw[->,uqc] (n)--(m.west);\draw[->,smc] (n)--(w);\draw[->,khgreen] (n)--(h.west);
+\draw[->,uqc] (m.east)--(z);\draw[->,smc] (w)--(z);\draw[->,khgreen] (h.east)--(z);
+\end{tikzpicture}
+\end{zus}
+3~つの証明に共通するのは、$\dbar$ が楕円型であることと、$N_J=0$ が $\dbar^2=0$ の言い換えであることである。前者が滑らかさを、後者が方程式の両立を受けもつ。違うのは、非線形の部分の扱い方である。\cMa{Malgrange} は座標を 1~回選んで片づけ、\cWe{Webster} は少しずつ消し、\cHo{Hörmander} は $J$ を係数に入れて、線形のまま扱う。
+
+\subsection*{§\ref*{F:sec6} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{速い反復と平滑化は別の技法}速い反復は誤差を 2~乗にする技法、平滑化は微分の損を埋める技法である。§\ref{D:sec4} は前者だけを使う。
+\item \komidashi{束の版は、単独でも示せる}定理~\ref{F:thm:bundle} は、座標が標準の $\C^n$ の上の定理で、定理~\ref{A:thm:NN} を使わずに示した。問~\ref{pr:F_total} のように、定理~\ref{A:thm:NN} から導く道は、別の証明である。
+\item \komidashi{符号}$\dbar\varphi=+\frac12[\varphi,\varphi]$ と $\dbar\alpha=-\alpha\wedge\alpha$ の符号の違いは、$\Zb_k=\pa_{\bar k}-\varphi_{\bar k}$、$D=\dbar+\alpha$ という約束の違いによる。
+\end{itemize}
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $N_J=0$ の働き方：\cMa{Malgrange} は 2~回、\cWe{Webster} は毎回、\cHo{Hörmander} は $ST=0$ の形で、方程式を解く所に使う。
+\item 正則枠の存在は、$\dbar\alpha=-\alpha\wedge\alpha$ と $g=1-P\alpha$ の反復で示せる。
+\item 逆作用素が 1~階上がるなら、平滑化は要らない。上がらないなら、平滑化で補う。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{F:sec6} の問題}
+\begin{probl}{★標準}{F_bundle}
+$n=2$、階数 $m=2$、$\alpha=\begin{pmatrix}0&\beta\\0&0\end{pmatrix}$、$\beta=\bar z^2\,\dd\bar z^1+\bar z^1\,\dd\bar z^2$ とする。(a) $\dbar\alpha+\alpha\wedge\alpha=0$ を確かめよ。(b) $\dbar g+\alpha g=0$ となる $g$ を求めよ。(c) 定理~\ref{F:thm:bundle} の証明の 1~歩で、$P\beta=\bar z^1\bar z^2$ ととれたとすると、$\alpha'$ は何か。
+\end{probl}
+\begin{probl}{標準}{F_loss}
+誤差が $\delta_{i+1}^{(k)}\le A\,\delta_i^{(k+1)}\delta_i^{(k)}$（$\delta^{(k)}$ は $C^k$ ノルムでの大きさ）という形の反復を考える。(a) $\delta_i^{(0)}$ を、$\delta_0^{(k)}$ たちで抑えるには、何階の微分が要るか。(b) $\delta_0^{(k)}\le M_k$ で、$M_k$ が $k$ とともにいくらでも大きくなるとき、反復の収束が言えない理由を説明せよ。(c) 誤差が $A\,(\delta_i^{(k)})^2$ なら、なぜ困らないか。
+\end{probl}
+\begin{probl}{発展}{F_total}
+$E=U\times\C^m$（$U\subset\C^n$、ファイバーの座標 $v^a$）の上に、$\Zb_k:=\pa_{\bar k}-(\alpha_{\bar k}v)^a\pa_{v^a}$ と $\pa_{\bar v^a}$ で張られる $T^{0,1}$ をもつ概複素構造 $J_\alpha$ を入れる（$\alpha=\alpha_{\bar k}\dd\bar z^k$）。(a) $[\Zb_k,\Zb_l]$ を計算し、$J_\alpha$ が可積分であることと $\dbar\alpha+\alpha\wedge\alpha=0$ が同値であることを示せ。(b) 定理~\ref{A:thm:NN} を $J_\alpha$ に使って、定理~\ref{F:thm:bundle} を導け。\hint{$v=0$ で $0$ になる $J_\alpha$ 正則な関数 $f^1,\dots,f^m$ を作り、$v=0$ での $v$ の 1~次の項を見る}
+\end{probl}

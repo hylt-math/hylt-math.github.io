@@ -1,0 +1,172 @@
+%==================================================
+% 幾何学を支える定理：NN　§2
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{実 2~次元で、3~つの道を試す}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 実 2~次元の $J$ は、小さな楕円の場である。楕円が丸く見える座標（等温座標）を作るのが、定理の中身になる。
+\item \cWe{Webster}、\cMa{Malgrange}、\cHo{Hörmander} の考え方を、1~変数の式で、それぞれ 1~か所ずつ体験する。
+\item 高い次元で何が増えるかを、表にまとめる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{楕円の場と等温座標}\label{B:ss:ell}
+$n=1$ では、ずれは 1~つの関数 $\mu$ で、$\varphi=\mu\,\dd\bar z\otimes\pa_z$、$\Zb=\pa_{\bar z}-\mu\,\pa_z$ である。括弧 $[\Zb,\Zb]$ は $0$ だから、可積分性は自動的に成り立つ。解きたい式は、\emph{Beltrami 方程式}
+\begin{equation}\label{B:eq:bel}
+\pa_{\bar z}\zeta=\mu\,\pa_z\zeta,\qquad|\mu|<1
+\end{equation}
+である。$\zeta$ が解なら、補題~\ref{A:lem:phi}(3) により $\dd\zeta=(\pa_z\zeta)(\dd z+\mu\,\dd\bar z)$ で、
+\begin{equation}\label{B:eq:metric}
+|\dd\zeta|^2=|\pa_z\zeta|^2\,\bigl|\dd z+\mu\,\dd\bar z\bigr|^2
+\end{equation}
+となる。各点で $|\dd z+\mu\,\dd\bar z|=$ 一定となる接ベクトルは、楕円をなす。$\zeta$ は、この楕円をどれも円に写す座標である。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.62cm,y=1.62cm,line width=0.4pt]
+\begin{scope}\clip (-1.75,-1.75) rectangle (1.75,1.75);
+\foreach \a in {-1.6,-1.2,...,1.7}{\draw[uqc] (\a,-1.9)--(\a,1.9);\draw[smc] (-1.9,\a)--(1.9,\a);}
+\input{fig/iso_ell0.tex}\end{scope}
+\node[font=\small\sffamily] at (0,2.0){$z$ のまっすぐな網の目};
+\begin{scope}[xshift=7.1cm]\begin{scope}\clip (-1.75,-1.75) rectangle (1.75,1.75);
+\input{fig/iso_fig.tex}
+\input{fig/iso_ell.tex}\end{scope}
+\node[font=\small\sffamily] at (0,2.0){$\Re\zeta$、$\Im\zeta$ の等高線};\end{scope}
+\end{tikzpicture}
+\caption{楕円の場と等温座標。$\mu=0.62\,e^{0.6i}(1+\frac z2)\,e^{-1.3|z-0.15|^2}$ について、\eqref{B:eq:bel} を数値で解いた。どちらも $z$ 平面の絵である。左では、楕円は網の目に合わない。右では、どの楕円も、曲がった網の目にぴったり収まる。}\label{B:fig:iso}
+\end{figure}
+
+\subsection{道具：1~変数の Cauchy 変換}\label{B:ss:cauchy}
+コンパクトな台をもつ関数 $g$ に対し
+\begin{equation}\label{B:eq:T}
+(\Tc g)(z):=-\frac1\pi\int_{\C}\frac{g(\zeta)}{\zeta-z}\,\dd A(\zeta)
+\end{equation}
+とおくと、$\pa_{\bar z}(\Tc g)=g$ である（$g$ が滑らかなときは、基礎2~定理~4.10）。$\Tc g$ は $g$ と $\frac1{\pi z}$ の合成積で、$\frac1{\pi z}=4\pa_z\bigl(\frac1{2\pi}\log|z|\bigr)$ だから、$\Tc=4\pa_z\Nw$ である。(S2) により、$g\in C^{k,\alpha}$ なら、$\Nw$ で 2~階上がり、$\pa_z$ で 1~階下がって、$\Tc g$ は $g$ より 1~階だけ滑らかになる。このときも $\pa_{\bar z}\Tc g=\Delta\Nw g=g$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=5.2em]
+g\in C^{k,\alpha}\arrow[r,we,shift left=0.7ex,"\Tc\ \ (\text{$+1$ 階})"] & h\in C^{k+1,\alpha}\arrow[l,shift left=0.7ex,"\pa_{\bar z}\ \ (\text{$-1$ 階})"]
+\end{tikzcd}\qquad
+\begin{yokoc}{6.2cm}
+$\pa_{\bar z}$ で失う 1~階を、$\Tc$ がちょうど取り戻す。これは $\pa_{\bar z}$ が楕円型であることの現れである。\end{yokoc}
+\end{zus}
+
+\subsection{\texorpdfstring{\cWe{Webster の道}}{Webster の道}：ずれを 2~乗に}\label{B:ss:web}
+$\mu$ は、考えている点の近くだけを残して切り落とし、台をコンパクトにしておく。座標を $H(z)=z+h(z)$ に替える。$h:=\Tc\mu$ とすると $\pa_{\bar z}h=\mu$ だから、\eqref{A:eq:error} の 1~次の項が消えて
+\begin{equation}\label{B:eq:quad}
+\mu'\circ H=\frac{\mu\,\pa_zh}{1+\Zb\bar h}
+\end{equation}
+となる。$h$ の 1~階微分は $\mu$ と同じくらい小さい（Hölder ノルムで比べる）ので、$H$ は座標の取り替えになり、新しいずれ $\mu'$ は $\mu$ の 2~乗くらいに小さい。これをくり返す。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1.7cm,y=0.17cm]
+\draw[gray!40] (0,0)--(5.4,0);\foreach \y in {0,-5,-10,-15}{\draw[gray!25] (0,\y)--(5.4,\y);}
+\draw[->] (0,2)--(0,-20);\node[labg,anchor=east] at (-0.05,0){$1$};\node[labg,anchor=east] at (-0.05,-5){$10^{-5}$};\node[labg,anchor=east] at (-0.05,-10){$10^{-10}$};\node[labg,anchor=east] at (-0.05,-15){$10^{-15}$};
+\draw[smc] plot[mark=*,mark size=1.4pt] coordinates {(0.3,-0.159)(1.3,-0.942)(2.3,-2.071)(3.3,-4.264)(4.3,-8.581)(5.3,-17.18)};
+\node[lab,anchor=south west] at (0.3,-0.1){$6.9\times10^{-1}$};\node[lab,anchor=south west] at (1.3,-0.9){$1.1\times10^{-1}$};\node[lab,anchor=south west] at (2.3,-2){$8.5\times10^{-3}$};
+\node[lab,anchor=south west] at (3.3,-4.2){$5.4\times10^{-5}$};\node[lab,anchor=south west] at (4.3,-8.4){$2.6\times10^{-9}$};\node[lab,anchor=east] at (5.2,-17.2){$6.6\times10^{-18}$};
+\node[labg] at (2.7,-19.6){反復の回数（左から $0,1,\dots,5$~回）};
+\end{tikzpicture}
+\caption{図~\ref{B:fig:iso} の $\mu$ から始めたときの、ずれの最大値。毎回、小数点の下の桁数がほぼ 2~倍になる（計算機による）。}\label{B:fig:dec}
+\end{figure}
+$H$ を次々に合成した極限が、等温座標を与える。収束の証明は、次元によらない形で §\ref{D:sec4} で行う。実 2~次元で楽なのは、$\pa_{\bar z}h=\mu$ が\emph{いつでも解ける}ことである。
+
+\subsection{\texorpdfstring{\cMa{Malgrange の道}}{Malgrange の道}：よい座標では、解が書き下せる}\label{B:ss:mal}
+$\mu$ を消そうとする代わりに、$\mu$ が簡単な形になる座標を選ぶ。条件は
+\begin{equation}\label{B:eq:gauge}
+\pa_w\mu'=0
+\end{equation}
+である。これは、$\mu'$ の複素共役が $w$ の正則関数だということで、$\mu'$ は自動的に実解析的になる。
+\begin{prop}\label{B:prop:mal}
+\tP\ 座標 $w$ で $\mu'=\overline{b(w)}$（$b$ は円板の上の正則関数、$|b|<1$）とする。$G$ を $b$ の原始関数とすると、$\zeta:=w+\overline{G(w)}$ は等温座標である。
+\end{prop}
+\begin{proof}
+$\pa_w\zeta=1$、$\pa_{\bar w}\zeta=\overline{b(w)}=\mu'=\mu'\,\pa_w\zeta$ だから、\eqref{B:eq:bel} をみたす。$\dd\zeta=\dd w+\bar b\,\dd\bar w$ で、$|b|<1$ だから、実 Jacobi 行列式 $1-|b|^2$ は正である。また、$w_1\ne w_2$ なら、円板の中の線分に沿って $b$ を積分して $|G(w_1)-G(w_2)|<|w_1-w_2|$ となるので、$\zeta(w_1)\ne\zeta(w_2)$ である。よって $\zeta$ は円板の上で単射で、座標になる。
+\end{proof}
+\begin{zus}
+\begin{tikzcd}[column sep=4.6em]
+\mu\arrow[r,ma,"\why{座標 $w$ を選ぶ}"] & \mu'=\overline{b(w)}\arrow[r,ma,"\why{$b$ を積分する}"] & \zeta=w+\overline{G(w)}
+\end{tikzcd}
+\end{zus}
+難しい仕事は、座標を選ぶ 1~回だけに集まる。そのような $w$ があることは、§\ref{C:ss:gauge} で、次元によらない形で示す。高い次元では、解を書き下す代わりに、葉をたどる。
+
+\subsection{\texorpdfstring{\cHo{Hörmander の道}}{Hörmander の道}：線形の方程式を、評価から解く}\label{B:ss:hor}
+$J$ も座標も動かさない。$\zeta=z-u$ とおくと、解くべき式は $\Zb u=\Zb z=-\mu$ で、$u$ についての線形の方程式である。解があることを、\emph{随伴の側の不等式}から導く。まず $\mu=0$ の場合の模型で、しくみを見る。
+\begin{prop}[模型]\label{B:prop:hor}
+\tP\ $D\subset\C$ を有界な開集合とし、$\nr f^2:=\int_D|f|^2e^{-|z|^2}\dd A$ とする。$\nr g<\infty$ となる $g$ に対して、$\pa_{\bar z}u=g$（超関数の意味）、$\nr u\le\nr g$ となる $u$ がある。
+\end{prop}
+\begin{proof}
+重み $e^{-|z|^2}$ のついた内積を $(\cdot,\cdot)$ と書く。$\delta f:=\pa_zf-\bar zf$ とおくと、$f\in C^\infty_c(D)$ について $(\pa_{\bar z}u,f)=-(u,\delta f)$ である。交換子は
+\[
+\delta\,\pa_{\bar z}f-\pa_{\bar z}\,\delta f=-\bar z\,\pa_{\bar z}f+\pa_{\bar z}(\bar zf)=f
+\]
+だから、
+\begin{equation}\label{B:eq:model}
+\nr{\delta f}^2=-(\pa_{\bar z}\delta f,f)=-(\delta\pa_{\bar z}f,f)+(f,f)=\nr{\pa_{\bar z}f}^2+\nr f^2\ \ge\ \nr f^2
+\end{equation}
+となる。$\delta f\mapsto-(f,g)$ は、$\{\delta f:f\in C^\infty_c(D)\}$ の上の線形汎関数として意味をもち（$\delta f=0$ なら $f=0$ だから）、大きさは $\nr f\nr g\le\nr g\nr{\delta f}$ で抑えられる。閉包に延ばして Riesz の表現定理を使うと、$\nr u\le\nr g$ で、$(\delta f,u)=-(f,g)$ がすべての $f$ について成り立つ $u$ がある。共役をとると $-(u,\delta f)=(g,f)$ で、$\bar f\,e^{-|z|^2}$ は $C^\infty_c(D)$ の全体を動くから、これは超関数の意味で $\pa_{\bar z}u=g$ ということである。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\node[hobox] (a) at (0,0){重み $e^{-|z|^2}$};\node[hobox] (b) at (3.6,0){交換子 $[\delta,\pa_{\bar z}]=1$};\node[hobox] (c) at (7.4,0){$\nr f\le\nr{\delta f}$};\node[hobox] (d) at (11,0){$\pa_{\bar z}u=g$ が解ける};
+\draw[->,khgreen] (a)--(b);\draw[->,khgreen] (b)--(c);\draw[->,khgreen] (c)--(d);
+\node[labg] at (1.75,-0.62){2~階微分が正};\node[labg] at (9.1,-0.62){Riesz};
+\end{tikzpicture}
+\end{zus}
+正の項は、重みの関数 $|z|^2$ の 2~階微分 $\pa_z\pa_{\bar z}|z|^2=1$ から出る。$\mu$ が小さければ、少し誤差の項が付くだけで、同じ議論が通る（§\ref{E:sec5}）。$u$ が、値だけでなく 1~階微分も小さければ、$\zeta=z-u$ の微分は $\dd z$ に近く、$\zeta$ は座標になる。
+
+\subsection{高い次元で、何が増えるか}\label{B:ss:more}
+\begin{zus}
+\begin{zu}{$n=1$}
+\begin{tikzcd}[column sep=2.6em]
+\cA^{0,0}\arrow[r,"\dbar_J"] & \cA^{0,1}\arrow[r] & 0
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$n\ge2$}
+\begin{tikzcd}[column sep=2.6em]
+\cA^{0,0}\arrow[r,"\dbar_J"] & \cA^{0,1}\arrow[r,"\dbar_J",color=khred] & \cA^{0,2}\arrow[r] & \cdots
+\end{tikzcd}
+\end{zu}
+\end{zus}
+増えるのは、赤い矢印 1~本である。$n=1$ では、右辺がどんな $g$ でも、$\dbar_Ju=g$ は 1~点の近くで解ける。$N_J=0$ で $n\ge2$ のときは、$\dbar_J{}^2=0$ だから、$\dbar_Jg=0$ でなければ解けない。未知関数は 1~つなのに、式が $n$ 本あるからである。解きたい右辺は $g=\dbar_Jz^j$ の形なので、$N_J=0$ なら、ちょうどこの条件をみたす。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{7.0cm}@{}}
+\toprule
+ & $n=1$ & $n\ge2$ で増えること \\
+\midrule
+\cWe{Webster} & $\dbar h=\varphi$ がいつでも解ける & $\dbar\varphi=\frac12[\varphi,\varphi]$ は $0$ でない。\emph{2~次の小ささの食い違い}を許すホモトピー公式を作る \\
+\cMa{Malgrange} & ゲージ条件だけで $\mu'$ が決まる & ゲージ条件と $\dbar\varphi=\frac12[\varphi,\varphi]$ を組み合わせて、はじめて楕円型になる \\
+\cHo{Hörmander} & 不等式は、コンパクトな台の $f$ だけで足りる & $\dbar_Jf=0$ の部分だけを取り出すので、$f$ の台が縁に届く。\emph{縁の近くの近似}が要る \\
+\bottomrule
+\end{tabular}
+\caption{実 2~次元と、高い次元の違い}\label{B:tab:more}
+\end{table}
+
+\subsection*{§\ref*{B:sec2} のつまずきやすい点}
+\begin{itemize}[before=\raggedright]
+\item \komidashi{楕円の長い向き}$|\dd z+\mu\,\dd\bar z|$ が小さい向きに、楕円は長くなる。$\mu$ の偏角の半分の向きではなく、それと直交する向きである。
+\item \komidashi{$\mu'$ と $\mu$ は、違う点で比べる}\eqref{B:eq:quad} の左辺は、$H(z)$ での値である。
+\item \komidashi{評価から解へ}命題~\ref{B:prop:hor} の証明で、解 $u$ は式で書かれない。不等式 $\nr f\le\nr{\delta f}$ が、存在と大きさの両方を与える。
+\end{itemize}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item 実 2~次元では、$N_J=0$ は自動的に成り立ち、定理は等温座標の存在になる。
+\item \cWe{Webster}：$h=\Tc\mu$ だけ動かすと、ずれは 2~乗の大きさになる。
+\item \cMa{Malgrange}：$\pa_w\mu'=0$ となる座標では、$\zeta=w+\overline{G(w)}$ と書き下せる。
+\item \cHo{Hörmander}：重みの 2~階微分が正なので、随伴の側の不等式が成り立ち、線形の方程式が解ける。
+\item $n\ge2$ で増えるのは、$\cA^{0,1}\to\cA^{0,2}$ である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_ell}
+(a) 定数 $\mu$（$|\mu|<1$）について、$|v+\mu\bar v|=1$ となる $v\in\C$ の楕円の、2~つの半軸の長さと向きを求めよ。(b) $\zeta=z+\mu\bar z$ が \eqref{B:eq:bel} の解で、$\C$ の線形同型であることを確かめよ。(c) $\mu=\frac12$ のとき、楕円と、$\Re\zeta$、$\Im\zeta$ の等高線を図に描け。
+\end{probl}
+\begin{probl}{標準}{B_wbar}
+命題~\ref{B:prop:mal} で $\mu'=\frac12\bar w$（$|w|<1$）とする。(a) $\zeta$ を求めよ。(b) $\zeta$ が $|w|<1$ で単射であることを示せ。(c) 円 $|w|=r$ の像はどのような曲線か。
+\end{probl}
+\begin{probl}{標準}{B_power}
+$p>-1$ とし、$\zeta=z|z|^p$ とする。(a) $z\ne0$ で $\mu=\pa_{\bar z}\zeta/\pa_z\zeta$ を求め、$|\mu|$ が定数で $1$ より小さいことを示せ。(b) $\mu$ は $z=0$ で連続か。(c) $p$ が $0$ でも正の偶数でもないとき、$\zeta$ の $z=0$ での滑らかさはどうなるか。$J$ の滑らかさの仮定が落とせないことと結び付けて説明せよ。
+\end{probl}
