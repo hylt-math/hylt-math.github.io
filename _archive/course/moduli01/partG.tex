@@ -1,0 +1,166 @@
+%==================================================
+% 図で学ぶモジュライ空間 第1巻　§7
+%==================================================
+\clearpage
+\section{超ケーラー商：3 つの方程式で切る}\label{G:sec7}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 四元数の空間には、シンプレクティック形式が 3 つある。モーメント写像も 3 つになり、$S^1$ の作用なら、$\R^3$ への写像になる。
+\item 3 つの方程式を一緒に解いて割ると、同じ種類の空間に戻る（超ケーラー商）。
+\item いちばん小さい例を、$\R^3$ の中の 2 点と、その上の円周という絵で読む。特異点の「解消」と「変形」が、同じ 1 つの空間の、2 つの見え方であることが分かる。
+\item 微分方程式（ASD 接続）の解の空間が、この作り方で、行列の空間から得られることを見て、巻を終える。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{四元数と、\texorpdfstring{$\R^3$}{R3} への写像}\label{G:ss:H}
+四元数の空間 $\HH=\C^2\ni(z,w)$ には、$I^2=J^2=K^2=-1$、$IJ=K$ をみたす 3 つの複素構造がある。それぞれに、シンプレクティック形式 $\omega_I$、$\omega_J$、$\omega_K$ がある（$\omega_I(X,Y)=g(IX,Y)$ など）。$I$ を普通の複素構造、$J(z,w)=(-\bar w,\bar z)$ とすると
+\[
+\omega_I=\tfrac i2(\dd z\wedge\dd\bar z+\dd w\wedge\dd\bar w),\qquad\omega_J+i\omega_K=\dd z\wedge\dd w
+\]
+である。$S^1$ を $e^{i\theta}\cdot(z,w)=(e^{i\theta}z,e^{-i\theta}w)$ と作用させると、3 つとも保たれる。$X=(iz,-iw)$ から計算すると、3 つのモーメント写像は
+\begin{equation}\label{G:eq:mu}
+\mu_I=\tfrac12(|z|^2-|w|^2),\qquad\mu_J+i\mu_K=-izw
+\end{equation}
+となる。まとめて $\mu=(\mu_I,\mu_J,\mu_K):\HH\to\R^3$ と書く。
+\Fig{hopf3}{$\mu:\HH\to\R^3$ の絵。$\R^3$ の各点の上に、円周が 1 本ある。原点の上だけは 1 点である。円周の大きさは、$\sqrt{|x|}$ に比例する。}{G:fig:hopf3}
+\begin{prop}\label{G:prop:hopf}
+\tP\ $|\mu(q)|=\frac12|q|^2$ である。$\mu$ は全射で、どの逆像も $S^1$ の軌道 1 つである。$\mu(q)=x$ の円周の長さは $2\pi\sqrt{2|x|}$ である。
+\end{prop}
+\begin{proof}
+$\frac14(|z|^2-|w|^2)^2+|z|^2|w|^2=\frac14(|z|^2+|w|^2)^2$ である。$x$ が与えられると、$|z|^2-|w|^2$ と $|z|^2+|w|^2=2|x|$ から $|z|$、$|w|$ が決まり、$zw$ から偏角の和が決まる。残る自由度は $S^1$ だけである。長さは $|X|=|q|=\sqrt{2|x|}$ から出る。
+\end{proof}
+半径 $\rho$ の球面 $|x|=\rho$ の上では、これは Hopf ファイバー $S^3\to S^2$（図~\ref{D:fig:hopf}）にほかならない。つまり、$\HH$ は、Hopf ファイバーを、原点から外へ向かって並べたものである。
+
+\subsection{3 つの方程式を一緒に解く}\label{G:ss:HK}
+\begin{defn}\label{G:def:HK}
+Riemann 多様体 $(M,g)$ が、$IJ=K$ をみたす 3 つの複素構造 $I,J,K$ をもち、$g$ がどれについても Kähler 計量であるとき、\emph{超ケーラー多様体}という。$G$ が $g,I,J,K$ を保って作用し、$\omega_I,\omega_J,\omega_K$ のモーメント写像 $\mu_I,\mu_J,\mu_K$ があるとき、$\mu=(\mu_I,\mu_J,\mu_K):M\to\g^*\otimes\R^3$ を\emph{超ケーラーモーメント写像}という。
+\end{defn}
+\begin{thm}[Hitchin--Karlhede--Lindström--{\Lat Ro\v{c}ek}]\label{G:thm:HKLR}
+\tP\ コンパクトな群 $G$ が、上のように作用し、$c\in\g^*\otimes\R^3$ は $G$ で動かない元で、$G$ は $\mu^{-1}(c)$ に自由に作用するとする。このとき
+\[
+M\hq_{\!c}\,G:=\mu^{-1}(c)/G
+\]
+は、$\dim M-4\dim G$ 次元の超ケーラー多様体である。
+\end{thm}
+\begin{proof}
+$X=X_\xi$ とし、$\mu_\C=\mu_J+i\mu_K$ とおく。$\omega_J(X,IY)=g(JX,IY)=-g(IJX,Y)=-\omega_K(X,Y)$、同じようにして $\omega_K(X,IY)=\omega_J(X,Y)$ なので
+\[
+\dd\mu_{\C,\xi}(IY)=-\omega_J(X,IY)-i\omega_K(X,IY)=\omega_K(X,Y)-i\omega_J(X,Y)=i\,\dd\mu_{\C,\xi}(Y)
+\]
+となる。すなわち、$\mu_\C$ は、$I$ について正則な関数である。$X_\xi$、$IX_\xi$、$JX_\xi$、$KX_\xi$ は互いに直交する（たとえば $g(X_\xi,IX_\eta)=-\omega_I(X_\xi,X_\eta)=\dd\mu_{I,\xi}(X_\eta)=0$。最後は、$\mu_I$ が軌道の上で一定だから）。よって $c$ は正則値で、$N=\mu_\C^{-1}(c_\C)$ は、$\mu^{-1}(c)$ の近くで $(M,I)$ の複素部分多様体、したがって Kähler 多様体である。$\mu^{-1}(c)/G$ は、$N$ の、$\mu_I$ による Kähler 商だから、$I$ と $\omega_I$ の決める Kähler 構造をもつ（一般化幾何5 §7.1）。
+
+$J$ と $K$ から始めても同じである。どの場合も、商の計量は、$\mathcal S=\{X_\xi,IX_\xi,JX_\xi,KX_\xi\}^\perp$ への $g$ の制限で、商の $I,J,K$ は、$\mathcal S$ への制限だから、$IJ=K$ も成り立つ。
+\end{proof}
+方程式が 3 つで $3\dim G$ 次元、割って $\dim G$ 次元、合わせて $4\dim G$ 次元だけ下がる。証明の中で、3 つの方程式は、\emph{正則な方程式 $\mu_\C=c_\C$ と、実の方程式 $\mu_I=c_I$} に分かれた。実の方程式は、§\ref{E:sec5} により、安定性に置き換えられる。
+
+\subsection{2 点と線分：いちばん小さい例}\label{G:ss:EH}
+$\HH^2\ni(q_1,q_2)$ に、$S^1$ を、両方の成分に \eqref{G:eq:mu} と同じ重みで作用させる。$c\in\R^3$、$c\ne0$ とし、$Y_c=\HH^2\hq_{\!c}\,S^1$ とする。$\mu(q_1)+\mu(q_2)=c$ の解を $S^1$ で割った、4 次元の多様体である。
+
+$q_1$ だけを回す $S^1$ の作用が残っていて、そのモーメント写像は $x=\mu(q_1)\in\R^3$ である。$x$ を決めると、$\mu(q_1)=x$、$\mu(q_2)=c-x$ だから、命題~\ref{G:prop:hopf} により、$q_1$ と $q_2$ は、それぞれ円周の上を動く。$S^1$ で割ると、円周が 1 本残る。ただし、$x=0$ では $q_1=0$、$x=c$ では $q_2=0$ となり、1 点になる。
+\Fig{eh}{$Y_c$ の絵。$\R^3$ の各点の上に円周があり、$0$ と $c$ の上だけは 1 点である。線分の上の円周を集めると、両端がつぶれた円周の列、つまり球面 $S$（赤）ができる。}{G:fig:eh}
+\begin{thm}[江口・Hanson 空間]\label{G:thm:EH}
+\tP\ $c=(c_I,0,0)$、$c_I>0$ とする。$(Y_c,I)$ は、$\CP^1$ の余接束 $T^*\CP^1$ と、複素多様体として同型である。$0$ と $c$ を結ぶ線分の上の球面 $S$ は零切断で、$\omega_I$ についての面積は $2\pi c_I$、$S\cdot S=-2$ である。
+\end{thm}
+\begin{proof}
+$q_i=(z_i,w_i)$ とする。方程式は $z_1w_1+z_2w_2=0$ と $\frac12(|z|^2-|w|^2)=c_I$ である。$S^1$ の重みは、$z$ について $1$、$w$ について $-1$ だから、定理~\ref{E:thm:torus} により、実の方程式は $z\ne0$ に置き換えられる。よって
+\[
+Y_c=\{(z,w):z\ne0,\ z\cdot w=0\}/\C^\times
+\]
+である。$[z]\in\CP^1$ が決まり、$w$ は、直線 $[z]$ で $0$ になる $\C^2$ の上の 1 次形式で、$z$ と逆の重みをもつ。これは、$T^*_{[z]}\CP^1=\Hom(\C^2/[z],[z])$ の元 $u\mapsto(w\cdot u)z$ と同じである。$w=0$ が零切断で、そこでは $x=(\frac12|z_1|^2,0,0)$ が、$0$ から $c$ まで動く。面積は例~\ref{D:ex:CPn} と同じで、自己交点数は $\deg T^*\CP^1=-2$ である。
+\end{proof}
+$c$ の方向を変えると、同じ空間が、別の顔を見せる。$Y_c$ の点に、$\C^\times$ で不変な行列 $B=(z_iw_j)$ を対応させる。$c_\C:=c_J+ic_K$ とすると、\eqref{G:eq:mu} から $\operatorname{tr}B=ic_\C$、階数は $1$ 以下なので $\det B=0$ である。$B$ からトレースの部分を引くと、3 つの成分の 2 次式になる。
+\Fig{resdef}{3 つの場合の、実数の絵。左：$c=0$。商は $\C^2/\{\pm1\}$ で、錐 $x^2+y^2+z^2=0$ の形をしている（$z$ を $iz$ に替えれば、絵の式になる）。中：$c_\C=0$、$c_I\ne0$。頂点が、錐の中にある、頂点を通る直線の全体（$\CP^1$）に取り替わる。右：$c_\C\ne0$。方程式が変わり、とがった点がなくなる。}{G:fig:resdef}
+真ん中は、特異点の\emph{解消}、右は\emph{変形}と呼ばれる。複素曲面としては違うものだが（真ん中は $\CP^1$ を含み、右は含まない）、どちらも同じ $Y_c$ の絵で、$c$ の向きだけが違う。実は、$c$ の向きは、回転で変えられる。$a+bI+b'J+b''K$（$a^2+b^2+b'^2+b''^2=1$）の全体は、群 $\SU(2)$ と同型で、$\HH^2$ に等長に作用し、$S^1$ の作用と可換で、$I,J,K$ を互いに回す。このとき $\mu$ は、$\R^3$ の回転で変わる。だから、$|c|$ が同じ $Y_c$ は、複素構造を回せば、すべて同じ空間である。
+\begin{figure}[H]
+\centering
+\begin{minipage}{7.75cm}\centering\fig{twistor}\end{minipage}\hfill
+\begin{minipage}{7.25cm}\small
+\komidashi{複素構造の球面}$a^2+b^2+e^2=1$ なら、$aI+bJ+eK$ も複素構造である。だから、1 つの超ケーラー多様体は、球面だけの複素構造をもつ。
+
+$c=(c_I,0,0)$ のとき、$S$ が複素曲線になるのは、球面の 2 点 $\pm I$ だけである。ほかの複素構造から見ると、$Y_c$ は、方程式 $x^2+y^2+z^2=\varepsilon$ の、$\CP^1$ を含まない曲面に見える。
+
+$S$ の上の積分は $\int_S(\omega_I,\omega_J,\omega_K)=2\pi c$ である。$S$ が複素曲線になる複素構造は、$c$ の向きにある。
+\end{minipage}
+\caption{1 つの多様体の、いろいろな複素構造}\label{G:fig:twistor}
+\end{figure}
+
+\subsection{点を増やす：球面の鎖}\label{G:ss:An}
+$\R^3$ の中に、相異なる点 $p_0,p_1,\dots,p_n$ をとる。$\mu(q_k)=x-p_k$（$k=0,\dots,n$）をみたす $(x,q_0,\dots,q_n)\in\R^3\times\HH^{n+1}$ の全体を、$T^n=\{(e^{i\theta_0},\dots,e^{i\theta_n}):\sum\theta_k=0\}$ で割る。$x$ を消去すれば、$\HH^{n+1}$ の超ケーラー商であることが分かる。できる 4 次元の空間を $Y(p_0,\dots,p_n)$ と書く。前と同じ理由で、$x$ の上には円周が 1 本あり、$p_0,\dots,p_n$ の上でだけ 1 点につぶれる。
+\Fig{chain}{$n=3$ の場合。隣の点を結ぶ線分の上に、球面が 1 つずつできる。隣どうしの球面は、1 点で交わる。右は、球面を丸、交わりを線で表した図である。}{G:fig:chain}
+線分 $p_{k-1}p_k$ の上の球面を $S_k$ とする（線分の途中に、ほかの $p_j$ がないとする）。近くだけを見れば、2 点の場合と同じなので、$S_k\cdot S_k=-2$ である。$p_0,\dots,p_n$ が 1 点に集まると、$n$ 個の球面が全部つぶれて、特異点 $\C^2/\Z_{n+1}$ ができる（問~\ref{pr:G_Zn}）。計量は、Gibbons と Hawking が、$\frac1{|x-p_k|}$ の和を使って書いたものである\tC。
+
+\begin{rem}[壁の大きさが違う]\label{G:rem:codim}
+§\ref{D:sec4} では、$c$ が壁を越えると、商の形が変わった。超ケーラー商では、$Y_c$ の形が変わるのは、$c=0$、つまり 2 点がぶつかるときだけである。
+\Fig{codim}{直線の上では、$0$ をよけて通れない。空間の中では、よけて通れる。だから、$c\ne0$ の $Y_c$ は、どれも微分同相である。}{G:fig:codim}
+解消と変形が同じ多様体だったのは、$c_I$ の軸の上の点から、軸の外の点へ、$0$ をよけて動けたからである。
+\end{rem}
+
+\subsection{微分方程式の解が、行列の方程式の解になる}\label{G:ss:ADHM}
+最初の例、ばねの方程式に戻ろう。解の空間は無限次元の関数空間の中にあったが、実際には $\C^2$ で、モジュライ空間は、その有限次元の商だった。同じことが、もっと深い形で、ゲージ理論でも起こる。
+
+$\R^4$ の上の $\SU(N)$ の反自己双対接続で、instanton 数が $k$ のものを、無限遠での枠（ゲージ）を決めて分類する。Atiyah--Drinfeld--Hitchin--Manin の定理によると、そのモジュライ空間は、次のデータの空間である\tC（$N=2$ の場合の構成は、ゲージ1 §4.4）。$B_1,B_2$ は $k\times k$ 行列、$P$ は $k\times N$ 行列、$Q$ は $N\times k$ 行列で
+\begin{equation}\label{G:eq:adhm}
+\begin{aligned}
+&[B_1,B_2]+PQ=0,\\
+&[B_1,B_1^*]+[B_2,B_2^*]+PP^*-Q^*Q=0
+\end{aligned}
+\end{equation}
+をみたし、$\U(k)$ が自由に作用する点だけを考えて、$\U(k)$ で割る。データの空間は四元数のベクトル空間で、\eqref{G:eq:adhm} の上の式は $\mu_\C=0$、下の式は $\mu_I=0$ である。つまり、\emph{ASD 接続のモジュライ空間は、行列の空間の超ケーラー商}である。次元は
+\[
+(4k^2+4kN)-4k^2=4kN
+\]
+で、指数定理から計算した次元と合う。
+\begin{ex}[$k=1$、$N=2$]\label{G:ex:inst}
+$B_1,B_2$ は複素数で、方程式に出てこない。これは instanton の中心 $\in\C^2=\R^4$ である。残りの $(P,Q)\in\C^2\times\C^2=\HH^2$ は $PQ=0$、$|P|=|Q|$ をみたし、$\U(1)$ で割ると、$Y_c$ で $c=0$ としたもの、つまり、錐 $\C^2/\{\pm1\}$ になる。自由でない頂点は除く。
+\Fig{inst}{錐の中の点と、instanton のエネルギー密度。頂点に近いほど、狭い所に集中する。頂点は、1 点に縮みきった極限にあたる。高さの比は、見やすいように縮めてある。}{G:fig:inst}
+頂点からの距離が、instanton の幅 $\lambda$ に比例する。頂点からの向き $S^3/\{\pm1\}=\SO(3)$ は、枠の回し方である。ゲージ1 で見た 5 個の径数（中心と幅）に、枠の 3 個を足して、$8=4kN$ 個になる。
+\end{ex}
+
+\subsection{この巻のまとめ}\label{G:ss:sum}
+この巻の例を、1 つの表に並べる。どれも、\emph{方程式で切って、対称性で割る}という、同じ作り方をしている。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}m{3.3cm}>{\raggedright\arraybackslash}m{3.1cm}>{\raggedright\arraybackslash}m{2.6cm}>{\raggedright\arraybackslash}m{3.4cm}m{2.1cm}@{}}
+\toprule
+集めるもの & \textcolor{lev}{方程式} & \textcolor{orb}{対称性} & \textcolor{quo}{モジュライ空間} & 図 \\
+\midrule
+ばねの運動 & エネルギー $=E$ & 時間のずれ $S^1$ & $S^2$ & 図~\ref{A:fig:ellsph} \\
+平面の三角形 & 大きさ $=1$ & 回転 $S^1$ & $S^2$ & 図~\ref{A:fig:trisph} \\
+$\C^{n+1}$ の直線 & $\frac12|z|^2=c$ & $S^1$ & $\CP^n$ & 図~\ref{D:fig:slices} \\
+$S^2\times S^2\times S^2$ の点 & 高さの和 $=c$ & 回転 $S^1$ & $\CP^2$ と、その 3 点ブローアップ & 図~\ref{D:fig:cube} \\
+空間の四角形 & $\sum r_ix_i=0$ & 回転 $\SO(3)$ & $S^2$ & 図~\ref{F:fig:quadsph} \\
+空間の五角形 & $\sum r_ix_i=0$ & 回転 $\SO(3)$ & $\CP^2$ と、その 4 点ブローアップ & 図~\ref{F:fig:penta} \\
+四元数の組 & $\mu(q_1)+\mu(q_2)=c$ & $S^1$ & $T^*\CP^1$ & 図~\ref{G:fig:eh} \\
+ASD 接続 & $F_A^+=0$、または \eqref{G:eq:adhm} & 無限遠で $1$ のゲージ変換、または $\U(k)$ & $4kN$ 次元の超ケーラー多様体 & 図~\ref{G:fig:inst} \\
+\bottomrule
+\end{tabular}
+\caption{方程式で切って、対称性で割る}\label{G:tab:sum}
+\end{table}
+モジュライ空間の形を調べるときに、見た所は 4 つだった。
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{次元}方程式の数と、群の次元を引く。シンプレクティック商なら $2\dim G$、超ケーラー商なら $4\dim G$ だけ下がる。
+\item \komidashi{とがった点}対称性の大きい点で、商はとがる。方程式の解の空間がとがるのも、同じ点である（系~\ref{C:cor:reg}）。
+\item \komidashi{壁}方程式の定数を動かすと、形が変わる所がある。1 点が $\CP^1$ に取り替わるのが、いちばん簡単な変化である。
+\item \komidashi{2 つの顔}方程式を解いて小さい群で割る見方と、安定なものを選んで大きい群で割る見方が、同じ空間を与える。
+\end{enumerate}
+
+\begin{keybox}{§\ref*{G:sec7} の要点}
+\begin{itemize}[leftmargin=1.4em,before=\raggedright]
+\item 四元数では、モーメント写像が 3 つ。$S^1$ なら、$\HH\to\R^3$ で、各点の上に円周がある。
+\item 超ケーラー商は、次元が $4\dim G$ だけ下がり、超ケーラー多様体になる。
+\item 2 点の例 $Y_c$ は $T^*\CP^1$。線分の上に、自己交点数 $-2$ の球面がある。
+\item 特異点の解消と変形は、同じ多様体の、違う複素構造である。壁は余次元 3 で、よけて通れる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{G:sec7} の問題}
+\begin{probl}{標準}{G_check}
+(a) \eqref{G:eq:mu} を、$\iota_X\omega=-\dd\mu$ から確かめよ。(b) 命題~\ref{G:prop:hopf} を使って、$\HH$ の平らな計量を、$x\in\R^3$ と円周方向の座標で $g=V|\dd x|^2+V^{-1}\eta^2$、$V=\frac1{2|x|}$ と書けることを示せ（$\eta$ は $\eta(X)=1$ で、円周に直交する方向で $0$ になる 1 次形式）。\hint{$\dd\mu_I(IX)$ などを計算する}
+\end{probl}
+\begin{probl}{★標準}{G_tri}
+$\R^3$ の 3 点 $p_0,p_1,p_2$ が三角形をなすとする。$Y=Y(p_0,p_1,p_2)$ の 3 つの線分 $p_0p_1$、$p_1p_2$、$p_0p_2$ の上の球面を $S_1$、$S_2$、$S_3$ とする。(a) $\int_{S_1}(\omega_I,\omega_J,\omega_K)=2\pi(p_1-p_0)$ であることを使い、（向きをうまく決めると）ホモロジーの中で $S_3=S_1+S_2$ となることを説明せよ。(b) $S_3\cdot S_3=-2$ を、(a) と交点数から確かめよ。(c) $p_1$ が線分 $p_0p_2$ の上に来ると、$S_3$ はどうなるか。絵を描け。
+\end{probl}
+\begin{probl}{発展}{G_Zn}
+$p_0=\dots=p_n=0$ のとき、$Y(0,\dots,0)=\C^2/\Z_{n+1}$ であることを、次のように示せ。(a) $\mu(q_0)=\dots=\mu(q_n)$ なら、$T^n$ の作用で、$q_0=q_1=\dots=q_n$ にそろえられる。(b) 残っている $T^n$ の元は $\Z_{n+1}$ をなす。$n=1$ の場合を、図~\ref{G:fig:resdef} 左の錐と比べよ。
+\end{probl}

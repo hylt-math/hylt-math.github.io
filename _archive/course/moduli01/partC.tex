@@ -1,0 +1,144 @@
+%==================================================
+% 図で学ぶモジュライ空間 第1巻　§3
+%==================================================
+\clearpage
+\section{モーメント写像：対称性を測る関数}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item シンプレクティック多様体の上の関数は、等高線に沿う流れを作る。逆に、面積を保つ対称性は、たいてい関数から作れる。それがモーメント写像である。
+\item 球面の回転では、モーメント写像は高さである。高さの差は面積を測る。
+\item トーラスが作用するとき、モーメント写像の像は多角形になる。多角形を、多様体の絵として読めるようにする。
+\item モーメント写像の微分と、軌道の方向の関係を、1 枚の絵にまとめる。商をとるときの鍵になる。
+\end{enumerate}
+\end{goalbox}
+シンプレクティック多様体 $(M,\omega)$ とは、閉じた非退化な 2 形式 $\omega$ をもつ多様体である。2 次元なら、$\omega$ は（向きを込めた）面積を測る。$\C^n$ では、いつも $\omega=\sum_j\dd x_j\wedge\dd y_j$ を使う。
+
+\subsection{関数は、等高線に沿う流れを作る}\label{C:ss:flow}
+関数 $H:M\to\R$ に対し、$\iota_{X_H}\omega=-\dd H$ で決まるベクトル場 $X_H$ を、$H$ の\emph{Hamilton ベクトル場}という。$X_HH=-\omega(X_H,X_H)=0$ なので、流れは $H$ の等高線に沿う。平面では $X_H=(-H_y,H_x)$ で、これは、$H$ が最も増える向き（勾配）を、左へ $90^\circ$ 回したものである。
+\Fig{ham}{$H$ の等高線（橙）と、流れの向き（青）。振り子の図では、横軸が角度 $q$、縦軸が速さ $p$ で、$\omega=\dd p\wedge\dd q$ とした。この図では、$\omega$ の向きが $(q,p)$ 平面の普通の向きと逆なので、流れは、勾配を右へ回したものになる。赤い線は、真上に限りなく近づく運動を表す。}{C:fig:ham}
+等高線が混んでいる所ほど、流れは速い。$H=\frac12|z|^2$ の流れは、どの円の上でも同じ角速度で回る。ばねのエネルギーは、まさにこの形だった。
+
+球面 $S^2\subset\R^3$ には、円柱座標 $(z,\varphi)$ を使って $\omega=\dd z\wedge\dd\varphi$ を入れる。これは、大きさが普通の面積と等しい 2 形式である（符号は、球の内側から見て左回りを正とする。そうすると、$\CP^1$ の複素構造の向きと合う）。縦の軸のまわりの回転 $X=\partial_\varphi$ について、$\iota_X\omega=-\dd z$ だから、回転を作る関数は高さ $z$ である。
+\begin{figure}[H]
+\centering
+\begin{minipage}{7.3cm}\centering\fig{archi}\end{minipage}\hfill
+\begin{minipage}{7.7cm}\small
+\komidashi{高さが面積を測る}球面を、ぴったり入る円柱に、横向きにまっすぐ投影する。$\omega=\dd z\wedge\dd\varphi$ という式は、この投影が面積を変えないことを言っている（Archimedes）。
+
+図の 5 本の帯は、高さの幅が同じなので、面積も同じである。高さの差が $h$ の帯の面積は $2\pi h$ で、帯の位置によらない。球面全体では $2\pi\cdot2=4\pi$ になる。
+\end{minipage}
+\caption{球面の回転と高さ。縞模様の帯は、どれも面積が等しい。}\label{C:fig:archi}
+\end{figure}
+\begin{prop}\label{C:prop:area}
+\tP\ $S^1=\R/2\pi\Z$ が $(M,\omega)$ に作用し、関数 $\mu$ がその流れを作るとする。$p$ から $q$ への道 $\gamma$ を回して作った面 $\{e^{i\theta}\gamma(s)\}$ の上の $\omega$ の積分は、$2\pi(\mu(q)-\mu(p))$ である。
+\end{prop}
+\begin{proof}
+作用は $\omega$ を保つので、積分は $\int_0^{2\pi}\!\int\omega(\dot\gamma,X)\,\dd s\,\dd\theta=2\pi\int\dd\mu(\dot\gamma)\,\dd s=2\pi(\mu(q)-\mu(p))$ となる。$\omega(\dot\gamma,X)=-\iota_X\omega(\dot\gamma)=\dd\mu(\dot\gamma)$ を使った。
+\end{proof}
+
+\subsection{モーメント写像}\label{C:ss:mu}
+Lie 群 $G$ が $M$ に作用しているとき、$\xi\in\g$ の作るベクトル場を $X_\xi(p)=\frac{\dd}{\dd t}\big|_0\exp(t\xi)p$ と書く。
+\begin{defn}\label{C:def:mu}
+写像 $\mu:M\to\g^*$ が次の 2 つをみたすとき、\emph{モーメント写像}という。$\mu_\xi=\ip\mu\xi$ とおく。
+\begin{enumerate}[leftmargin=3em,label=(M\arabic*)]
+\item $\mu_\xi$ は $X_\xi$ の流れを作る。すなわち $\iota_{X_\xi}\omega=-\dd\mu_\xi$。
+\item $\mu$ は $G$ の作用と合う。すなわち $\mu(gp)=\Ad_g^*\mu(p)$。ここで $\ip{\Ad_g^*\alpha}\xi=\ip\alpha{\Ad_{g^{-1}}\xi}$ である。$G$ が可換なら、$\mu$ が $G$ 不変であることを意味する。
+\end{enumerate}
+\end{defn}
+$\g$ の元 1 つごとに関数が 1 つあるので、$\mu$ は $\dim G$ 個の関数の組である。$S^1$ なら関数 1 つ、トーラス $T^k$ なら $k$ 個の関数、回転群 $\SO(3)$ なら $\R^3$ への写像になる（$\so(3)=\R^3$ とみなす）。$G$ が可換なら、$\mu$ に定数を足してもよい。$\mu$ がないこともある。たとえば、$\R^2/\Z^2$（$\omega=\dd x\wedge\dd y$）の横への平行移動では、$\iota_X\omega=\dd y$ で、$y$ はトーラスの上の関数ではない。一般化幾何5 §5.1 とは、$X_\xi$ の向きを逆に決めたので、$\mu$ の符号も逆になっている。
+
+\begin{ex}\label{C:ex:list}
+この巻で使うモーメント写像を並べる。どれも、(M1) を直接計算して確かめられる。
+\begin{enumerate}[leftmargin=2em]
+\item $\C^n$ に $S^1$ が $e^{i\theta}\cdot z=(e^{iw_1\theta}z_1,\dots,e^{iw_n\theta}z_n)$ と作用するとき（$w_j\in\Z$ を\emph{重み}という）、$\mu(z)=\frac12\sum_jw_j|z_j|^2$ である。
+\item もっと一般に、$\U(n)$ の部分群 $K$ が $\C^n$ に作用するとき、$\mu_\xi(v)=-\frac i2v^*\xi v$ である。
+\item $\SO(3)$ が $S^2$ を回すとき、$\mu(x)=x$、すなわち、包含写像 $S^2\subset\R^3$ そのものである。$\xi\in\R^3$ を軸とする回転には、$\xi$ 方向の高さ $x\cdot\xi$ が対応する。
+\item $\SO(3)$ が、$\R^3$ の中の粒子の位置 $q$ と運動量 $p$ の空間 $\R^6$（$\omega=\sum\dd p_i\wedge\dd q_i$）に、両方を同時に回して作用するとき、$\mu(q,p)=q\times p$ である。これは\emph{角運動量}である。実際、$X_\xi=(\xi\times q,\xi\times p)$ だから、$\iota_{X_\xi}\omega=(\xi\times p)\cdot\dd q-(\xi\times q)\cdot\dd p=-\dd\bigl(\xi\cdot(q\times p)\bigr)$ となる。
+\end{enumerate}
+\end{ex}
+\begin{figure}[H]
+\centering
+\begin{minipage}{6.2cm}\centering\fig{angmom}\end{minipage}\hfill
+\begin{minipage}{8.6cm}\small
+\komidashi{角運動量}$q$ と $p$ を一緒に回せば、$q\times p$ も同じだけ回る。これが条件 (M2) である。「モーメント」という名前は、この例から来ている。
+
+中心力で動く粒子では、$q\times p$ は時間によらない。そのため、粒子は $q\times p$ に垂直な 1 枚の平面の中を動く。一般に、群の作用で変わらない関数 $H$ の流れに沿って、$\mu$ は変わらない（Noether の定理）。$X_H\mu_\xi=\omega(X_H,X_\xi)=-X_\xi H=0$ だからである。
+\end{minipage}
+\caption{角運動量は、回転のモーメント写像である。}\label{C:fig:ang}
+\end{figure}
+
+\subsection{多角形は、多様体の絵である}\label{C:ss:poly}
+$\CP^2$ に、$T^2$ を $(e^{i\theta_1},e^{i\theta_2})\cdot[z_0:z_1:z_2]=[z_0:e^{i\theta_1}z_1:e^{i\theta_2}z_2]$ と作用させる。シンプレクティック形式は、直線の面積が $2\pi c$ になるように決める（作り方は §\ref{D:ss:MW} で見る）。モーメント写像は
+\begin{equation}\label{C:eq:cp2}
+\mu([z])=\frac{c}{|z|^2}\bigl(|z_1|^2,\,|z_2|^2\bigr)
+\end{equation}
+で、像は三角形 $\{x_1,x_2\ge0,\ x_1+x_2\le c\}$ である。三角形の 1 点を決めることは、$|z_0|:|z_1|:|z_2|$ を決めることで、残るのは偏角だけである。
+\Fig{cp2tori}{$\CP^2$ を、三角形の上のトーラスの集まりとみた絵。トーラスの 2 方向の半径は $|z_1|$ と $|z_2|$ に比例する。下の辺に近づくと $z_2$ の方向が、左の辺に近づくと $z_1$ の方向がつぶれて、円周になる。斜めの辺（$z_0=0$）では、2 方向を同時に同じだけ回す方向がつぶれる。頂点では 1 点になる。}{C:fig:cp2}
+三角形の 1 つの辺の上には、円周が並んでいる。両端の頂点で円周がつぶれるので、辺の上にあるのは球面で、ここでは $\CP^2$ の直線 $\{z_i=0\}$ である。\emph{辺は球面、頂点は 2 つの球面の交点}と読める。命題~\ref{C:prop:area} から、辺の長さ（格子を単位にして測る）の $2\pi$ 倍が、球面の面積である。
+\Fig{polys}{よく出てくる多角形。辺の数は、トーラスの作用で自分自身に移る球面の数、頂点の数は、動かない点の数（$=$ Euler 数）である。}{C:fig:polys}
+
+\begin{thm}[Atiyah、Guillemin--Sternberg]\label{C:thm:AGS}
+\tC\ コンパクトで連結なシンプレクティック多様体に、トーラス $T^k$ が、モーメント写像 $\mu$ をもって作用しているとする。$\mu$ の像は、$T^k$ の作用で動かない点の像の凸包である。とくに、凸多面体である。また、$\mu$ のどの逆像も連結である。
+\end{thm}
+\begin{ex}[Hermite 行列の対角成分]\label{C:ex:schur}
+固有値が $3,1,0$ の $3\times3$ Hermite 行列の全体は、6 次元のシンプレクティック多様体である（$\U(3)$ の余随伴軌道）。対角行列の群 $T^3$ が、共役で作用し、モーメント写像は、行列に対角成分を対応させる写像になる。動かない点は対角行列で、$3,1,0$ の並べ方 $6$ 通りである。だから、対角成分の全体は、$6$ 点の凸包、つまり六角形である（Schur--Horn の定理）。
+\begin{figure}[H]
+\centering
+\begin{minipage}{6.6cm}\centering\fig{schurhorn}\end{minipage}\hfill
+\begin{minipage}{7.7cm}\small
+\komidashi{濃さの読み方}固有値 $(3,1,0)$ の行列を、ランダムに 300 万個作り、対角成分の位置に点を打った。濃い所ほど、点が多い。
+
+中の黒い 3 本の線は、作用の安定化群が大きくなる点の像で、\emph{壁}と呼ばれる。壁で区切られた領域の中では、濃さは 1 次関数で変わり、壁を越えると傾きが変わる。真ん中の三角形の中では一定である。この規則は、§\ref{D:ss:DH} の定理の現れである。
+\end{minipage}
+\caption{Hermite 行列の対角成分の分布}\label{C:fig:schur}
+\end{figure}
+\end{ex}
+$M$ は連結で、$\dim M=2k$ とする。$T^k$ が、効果的に、モーメント写像をもって作用しているとき、$M$ を\emph{トーリック}多様体という。このとき、多面体には、もう 1 つの条件が付く。
+\Fig{corners}{頂点での条件。頂点から出る辺の方向を、格子の最小の矢印で表す。左は格子の基底になる。右は、赤い格子点に届かない。右の角の上では、空間は $\C^2/\Z_2$ の形をしていて、なめらかでない。}{C:fig:corner}
+\begin{thm}[Delzant]\label{C:thm:delzant}
+\tC\ コンパクトなトーリック多様体は、モーメント写像の像の多面体で決まる（平行移動を除く）。現れる多面体は、どの頂点でも、ちょうど $k$ 本の辺が出て、その方向が格子 $\Z^k$ の基底になるものである。
+\end{thm}
+この定理により、\emph{多角形を描けば、多様体を描いたことになる}。§\ref{D:sec4} と §\ref{F:sec6} では、この事実をくり返し使う。
+
+\subsection{軌道の方向と、\texorpdfstring{$\mu$}{μ} の増える方向}\label{C:ss:tangent}
+モーメント写像の微分を、1 点の接空間の上で調べる。$T_pGp=\{X_\xi(p)\}$ を軌道の接空間、$W^\omega=\{Y:\omega(Y,W)=0\}$ とする。
+\begin{lem}\label{C:lem:dmu}
+\tP\ (a) $\ker\dd\mu_p=(T_pGp)^\omega$。(b) $\dd\mu_p$ の像は、安定化群の Lie 代数 $\g_p$ の上で $0$ になる $\g^*$ の元の全体である。(c) $\mu(p)=0$ なら、$T_pGp\subset\ker\dd\mu_p$ で、$\omega$ は軌道の上で $0$ になる。
+\end{lem}
+\begin{proof}
+(a) $\dd\mu_\xi(Y)=-\omega(X_\xi,Y)$ である。(b) $\xi\in\g_p$ なら $X_\xi(p)=0$ なので、$\ip{\dd\mu_p(Y)}\xi=0$ である。次元も合う。$\omega$ は非退化なので、(a) から $\dd\mu_p$ の階数は $\dim T_pGp=\dim\g-\dim\g_p$ に等しい。(c) $0\in\g^*$ は $G$ で動かないので、(M2) から、軌道は $\mu^{-1}(0)$ に含まれる。よって $T_pGp\subset\ker\dd\mu_p=(T_pGp)^\omega$ である。
+\end{proof}
+\Fig{tangent}{$\mu(p)=0$ の点の接空間。$\omega$ と合う複素構造 $J$ を 1 つとって描いた。橙の面が $\mu$ の変わらない方向で、軌道の方向 $X_\xi$（青）を含む。$J$ で $90^\circ$ 回した $JX_\xi$ が、$\mu$ の変わる方向である。$\dd\mu_\xi(-JX_\xi)=|X_\xi|^2$ なので、$-JX_\xi$（緑）の向きに増える。$X_\xi$ と $JX_\xi$ を除いて残る $\mathcal S$ が、次の節で、商の接空間になる。}{C:fig:tangent}
+\begin{cor}\label{C:cor:reg}
+\tP\ $c\in\g^*$ が $\mu$ の正則値であることと、$\mu^{-1}(c)$ のどの点でも安定化群が離散的であることは、同値である。
+\end{cor}
+補題~\ref{C:lem:dmu}(b) から、すぐに出る。つまり、\emph{方程式 $\mu=c$ が正則でなくなる所と、連続な対称性が残る所は、同じ}である。
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \komidashi{勾配と混ぜない}$H$ の勾配の流れは等高線を横切る。Hamilton ベクトル場の流れは等高線に沿う。2 つは $J$ で $90^\circ$ だけ違う。
+\item \komidashi{多角形は多様体そのものではない}三角形の内部の点の上には、トーラスが 1 枚まるごとある。$\CP^2$ は 4 次元、三角形は 2 次元である。
+\item \komidashi{定数の自由度}$G$ が可換なら、$\mu$ は定数を足しても変わらずモーメント写像である。次の節では、この定数（$\mu=c$ の $c$）を動かす。
+\end{itemize}
+\begin{keybox}{§\ref*{C:sec3} の要点}
+\begin{itemize}[leftmargin=1.4em,before=\raggedright]
+\item $\iota_{X_\xi}\omega=-\dd\mu_\xi$。$\mu$ の等高線に沿って、群の作用が流れる。
+\item $\C^n$ では $\frac12\sum w_j|z_j|^2$、球面では高さ、力学では角運動量。
+\item トーラスの作用では、$\mu$ の像は凸多面体。辺は球面で、面積は辺の長さの $2\pi$ 倍。
+\item $\mu$ が変わらない方向は、軌道の方向に $\omega$ で直交する方向である。$\mu$ の正則値の上では、安定化群は離散的である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_check}
+(a) 例~\ref{C:ex:list}(1) と (3) で、(M1) を確かめよ。(b) 例~\ref{C:ex:list}(2) を示し、$K=\U(n)$ 全体のとき、$\mu(v)$ を Hermite 行列とみると $\frac12vv^*$ になることを説明せよ（$\ip A\xi=-i\operatorname{tr}(A\xi)$ とみなす）。
+\end{probl}
+\begin{probl}{標準}{C_osc}
+ばねの解の空間 $\C^2\ni(u,v)$ に、標準のシンプレクティック形式を入れ、$\U(2)$ を作用させる。(a) 問~\ref{pr:C_check}(b) の $\frac12\binom uv(\bar u,\bar v)$ を、単位行列の方向と、それに直交する方向に分けよ。(b) 単位行列の方向がエネルギー、残りの 3 つの成分が、命題~\ref{A:prop:osc} の球面の座標になることを示せ。(c) 角運動量 $L$ の流れは、楕円をどう動かすか。図~\ref{A:fig:ellsph} の球面の上の動きで答えよ。
+\end{probl}
+\begin{probl}{★標準}{C_trap}
+$0<a<b$ とし、頂点が $(0,0),(b,0),(b-a,a),(0,a)$ の台形を $\Delta$ とする。(a) Delzant の条件を、4 つの頂点で確かめよ。(b) 4 つの辺の上の球面の面積を求めよ。(c) $\CP^2$ の三角形から、$\Delta$ がどのように作れるかを絵で示せ。(d) $a\to b$ のとき、どの球面がつぶれるか。
+\end{probl}
+\begin{probl}{発展}{C_schur2}
+固有値が $\lambda_1>\lambda_2$ の $2\times2$ Hermite 行列の全体が、半径 $\frac12(\lambda_1-\lambda_2)$ の球面になることを示せ。対角成分の分布（図~\ref{C:fig:schur} の $2\times2$ 版）は、区間の上で一様である。これを、図~\ref{C:fig:archi} を使って説明せよ。
+\end{probl}

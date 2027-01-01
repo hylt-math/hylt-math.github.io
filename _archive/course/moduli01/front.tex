@@ -1,0 +1,164 @@
+%==================================================
+% 図で学ぶモジュライ空間 第1巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{4mm}
+{\large\sffamily 教材：図で学ぶモジュライ空間}\\[6mm]
+{\Large\sffamily 第 1 巻}\\[8mm]
+{\huge\sffamily\bfseries 商とモーメント写像}\\[10mm]
+\fig[0.85]{ellsph}\\[5mm]
+{\large 全 7 節　／　図で読む　／　全問に途中式つきの解答}\\[7mm]
+{\large 執筆：Claude　／　企画：森}\\[4mm]
+{\large 2027 年 1 月 2 日（v1）}\\[6mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、計算例と図の、プログラムによる別の方法での照合を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+\begin{minipage}{\linewidth}\small 図形や方程式の解を全部集め、同じとみなすものを 1 つにまとめると、新しい図形ができる。これがモジュライ空間である。この巻では、有限次元の例で、この図形を実際に描く。道具は 2 つで、群で割ることと、対称性を測る関数（モーメント写像）の等高面で切ることである。切り口の高さを変えると、商が曲線でふくらんだり、つぶれたりする。ブローアップが、絵の中で起こるのを見る。同じ商が、複素の群で、安定な点だけを割ったものにもなる（Kempf--Ness の定理）。例として、空間の多角形のモジュライ空間を描き切り、最後に、3 つの方程式で切る超ケーラー商へ進む。どの節も、図から始める。\end{minipage}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{商の形（§\ref{A:sec1}・§\ref{B:sec2}）}群で割った空間の、とがった点や縁を、安定化群から読み取れる。Hausdorff でない商が生じるわけを説明できる。
+\item \komidashi{モーメント写像（§\ref{C:sec3}）}対称性から関数を作り、トーリック多様体を多角形で描ける。多角形の辺の長さから、球面の面積を読める。
+\item \komidashi{切って割る（§\ref{D:sec4}）}多面体を切って、シンプレクティック商を描ける。切る高さを変えたときの面積と形の変化を、計算できる。
+\item \komidashi{安定性（§\ref{E:sec5}）}重みの矢印から、安定な点を見分けられる。シンプレクティック商と、複素の群の商が一致するわけを、凸関数の絵で説明できる。
+\item \komidashi{多角形の空間（§\ref{F:sec6}）}空間の四角形と五角形のモジュライ空間を求め、辺の長さを変えたときの変化を、ブローアップとして読める。
+\item \komidashi{超ケーラー商（§\ref{G:sec7}）}$\R^3$ の点と線分の絵から、4 次元の空間と、その中の球面を読める。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}多様体、微分形式、Lie 群の作用の基本（基礎1 の程度）と、シンプレクティック形式、Kähler 形式の定義を使う。シンプレクティック商が再びシンプレクティック多様体になること（Marsden--Weinstein の定理）は、一般化幾何5 §6 で証明したので、ここでは引用する。ブローアップと射影空間の上の直線束は、三種の神器2 §7 にあるが、必要なことは §\ref{D:ss:blow} で描き直す。ゲージ理論を知らなくても、§\ref{G:ss:ADHM} のほかは読める。
+
+\komidashi{図で読む}図を先に見て、本文は、その読み方として読んでほしい。描き方の約束は、§\ref{A:sec1} の前の「図の読み方」にある。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{ブローアップが起こる所まで}§\ref{A:ss:spring}、§\ref{B:ss:orbit}、§\ref{C:ss:flow}〜§\ref{C:ss:poly}、§\ref{D:ss:MW}・§\ref{D:ss:cut}、§\ref{D:ss:blow}・§\ref{D:ss:wall}。
+\item \komidashi{安定性と、多角形の空間まで}上に加えて、§\ref{C:ss:tangent}、§\ref{E:ss:cross}〜§\ref{E:ss:same}、§\ref{F:ss:poly}〜§\ref{F:ss:pent}。
+\item \komidashi{はじめは飛ばしてよい}定理~\ref{B:thm:slice}、定理~\ref{D:thm:DH}、定理~\ref{F:thm:stable}、定理~\ref{G:thm:HKLR} の証明、§\ref{B:ss:family}、§\ref{F:ss:ten}。
+\end{itemize}
+★の付いた問題（必須問題）は、解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_spindle}（§\ref{B:sec2}）、問~\ref{pr:C_check}・\ref{pr:C_trap}（§\ref{C:sec3}）、問~\ref{pr:D_cube}・\ref{pr:D_m2}（§\ref{D:sec4}）、問~\ref{pr:E_conj}（§\ref{E:sec5}）、問~\ref{pr:F_stab}（§\ref{F:sec6}）、問~\ref{pr:G_tri}（§\ref{G:sec7}）である。
+
+\komidashi{3 つの札}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は、標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は、本文中に証明がある。引用した事実を認めたうえでの証明には、そのことを書いた。
+\item \tQ は、出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で、§\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+「証明」とあるものも、右に書いた事実は引用している。
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+ばねの解の空間が $S^2$、三角形の形の空間が $S^2$ & 証明 & §\ref{A:sec1} \\
+コンパクト群の商の Hausdorff 性、スライス定理 & 証明 & §\ref{B:ss:haus}・§\ref{B:ss:slice} \\
+ねじれた族が積にならないこと & 証明 & §\ref{B:ss:family} \\
+モーメント写像の例、軌道の方向と $\dd\mu$ & 証明（例の一部は問~\ref{pr:C_check}。$\CP^2$ と行列の例は式だけ） & §\ref{C:sec3} \\
+像が凸多面体になること、Delzant の定理 & 引用。例を計算 & §\ref{C:ss:poly} \\
+シンプレクティック商（Marsden--Weinstein） & 一般化幾何5 の結果 & §\ref{D:ss:MW} \\
+多面体の切り口が商の多面体になること & 証明（凸性定理を引用） & §\ref{D:ss:cut} \\
+面積と体積の変化（Duistermaat--Heckman） & 証明 & §\ref{D:ss:DH} \\
+重み $(1,1,-1)$ の壁越えがブローアップ & 証明 & §\ref{D:ss:wall} \\
+トーラスの場合の安定性の判定 & 証明 & §\ref{E:ss:torus} \\
+Kempf--Ness の定理、Hilbert--Mumford の判定法 & 線形な表現の場合を証明 & §\ref{E:ss:KN} \\
+射影多様体の商の一致 & 引用。自由な場合の考え方を説明 & §\ref{E:ss:same} \\
+点の配置の安定性、多角形との対応 & 証明 & §\ref{F:ss:stable} \\
+四角形の空間が球面、五角形の空間の多角形 & 証明（五角形は Delzant の定理を引用） & §\ref{F:ss:quad}・§\ref{F:ss:pent} \\
+$r_5$ を変えると $\CP^2$ が 4 点でブローアップ & 証明（定理~\ref{E:thm:GIT} と同じ型の対応を使う） & §\ref{F:ss:pent} \\
+超ケーラー商、江口・Hanson 空間 & 証明 & §\ref{G:ss:HK}・§\ref{G:ss:EH} \\
+Gibbons--Hawking の計量の式 & 引用 & §\ref{G:ss:An} \\
+ADHM の対応 & 引用。方程式の次元と $k=1$ を計算 & §\ref{G:ss:ADHM} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\hyoumidashi{この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7 節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：ばねの運動、三角形の形、角と縁のできるわけ \\
+§\ref{B:sec2} & 群で割る：軌道、スライス、特異点、Hausdorff でない商、族 \\
+§\ref{C:sec3} & モーメント写像：流れ、多角形、行列の対角成分、軌道の方向 \\
+§\ref{D:sec4} & シンプレクティック商と壁越え：立方体のコマ送り、面積、ブローアップ \\
+§\ref{E:sec5} & 安定性：重みの矢印、Kempf--Ness の定理、2 つの商の一致 \\
+§\ref{F:sec6} & 点の配置と多角形：四角形の球面、五角形と 4 点のブローアップ、10 本の曲線 \\
+§\ref{G:sec7} & 超ケーラー商：2 点と線分、球面の鎖、ADHM の方程式 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+\enlargethispage{2\baselineskip}
+{\setcounter{tocdepth}{2}\small
+\linespread{0.9}\selectfont\tableofcontents}
+\clearpage
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+多様体と写像は滑らかとする。約束を表~\ref{A:tab:conv} にまとめる。いまは読まずに、必要になったら戻ればよい。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意 \\
+\midrule
+$X_\xi$ & $\xi\in\g$ の作る速度ベクトル $\left.\frac{\dd}{\dd t}\right|_0\exp(t\xi)p$ & 一般化幾何5 とは符号が逆 \\
+モーメント写像 & $\iota_{X_\xi}\omega=-\dd\mu_\xi$、$\mu(gp)=\Ad_g^*\mu(p)$（$\Ad_g^*$ は $\Ad_{g^{-1}}$ の転置） & 前の行と合わせて、$\mu$ の符号も逆 \\
+$\omega$ と $g$ & $\omega(a,b)=g(Ja,b)$ & $\C$ では $\omega=\dd x\wedge\dd y$ \\
+$S^2$ の面積 & $\omega=\dd z\wedge\dd\varphi$、全体で $4\pi$ & 球の\emph{内側}から見て左回りが正 \\
+$S^1$、$T^k$ & $\R/2\pi\Z$、その $k$ 個の積 & 多角形の辺の長さの $2\pi$ 倍が面積 \\
+$\C^n$ への重み $w_j$ & $e^{i\theta}$ は $z_j$ を $e^{iw_j\theta}$ 倍する & $\mu=\frac12\sum w_j|z_j|^2$ \\
+$M\sq_{\!c}\,G$ & $\mu^{-1}(c)/G$ & シンプレクティック商 \\
+$M\hq_{\!c}\,G$ & 3 つの方程式で切った商 & 超ケーラー商 \\
+$G_p$、$Gp$ & $p$ の安定化群、$p$ の軌道 & \\
+$K$、$G$（§\ref{E:sec5}） & $K$ はコンパクト群、$G=K_\C$ は複素の群 & $K=\U(n)$ なら $G=\mathrm{GL}_n(\C)$ \\
+ブローアップ & 前の巻の「爆発」と同じ & $E$ は例外曲線 \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+
+%--------------------------------------------------
+\section*{図の読み方}\phantomsection\addcontentsline{toc}{section}{図の読み方}
+%--------------------------------------------------
+この巻の図は、同じ色を、できるだけ同じ意味に使う。白黒で印刷しても読めるように、線の種類も変えてある。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[orbl] (0,0) circle (.55 and .2);\draw[orbl,ar] (.55,0)--(.55,.05);\node[below=8pt,align=center] at (0,-.1){青：\\軌道、対称性};
+\begin{scope}[xshift=3.3cm]\draw[levl] (-.7,-.15)--(.7,.15);\node[below=8pt,align=center] at (0,-.1){橙：\\方程式 $\mu=c$};\end{scope}
+\begin{scope}[xshift=6.6cm]\draw[quol,fill=quo!12] (-.6,-.15)--(.6,-.15)--(0,.45)--cycle;\node[below=8pt,align=center] at (0,-.1){緑：\\割ったあとの空間};\end{scope}
+\begin{scope}[xshift=10.1cm]\draw[badl,dashed] (-.7,.1)--(.2,.1);\fill[bad] (.6,.1) circle (2pt);\node[below=8pt,align=center] at (0,-.1){赤：特異点、\\例外曲線、不安定な点};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{左から右へ}図の中の黒い矢印は、多くの場合、群で割ること（軌道を 1 点にすること）を表す。
+\item \komidashi{多角形}トーリック多様体を表す。中の点の上にはトーラスが、辺の上の点の上には、1 次元低いトーラスが乗っている。辺は球面、頂点は動かない点である。
+\item \komidashi{コマ送り}横に並んだ図は、$c$ や辺の長さを少しずつ変えたものである。形が変わる瞬間（壁）の図には、赤い印を付けた。
+\item \komidashi{正確さ}曲線、曲面、多角形は、式から計算して描いた。構造だけを示す模式図は、巻末に一覧を書いた。
+\end{enumerate}
+\clearpage

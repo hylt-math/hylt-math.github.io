@@ -1,0 +1,121 @@
+%==================================================
+% 図で学ぶモジュライ空間 第1巻　§2
+%==================================================
+\clearpage
+\section{群で割る：軌道、スライス、特異点}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 群で割るとは、軌道を 1 点につぶすことである。円錐、区間、トーラスなどの商を、絵で作る。
+\item 群がコンパクトでないと、商の点どうしが分離できなくなることがある。コンパクトなら、だいじょうぶである。
+\item スライス定理を証明する。商は、軌道に垂直な小さい円板を、安定化群で割った形をしている。
+\item 対称性を忘れて点だけを並べると、失われる情報がある。ねじれた族の絵で確かめる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{軌道を 1 点につぶす}\label{B:ss:orbit}
+Lie 群 $G$ が多様体 $M$ に滑らかに作用しているとする。点 $p$ の\emph{軌道}を $Gp=\{gp:g\in G\}$、\emph{安定化群}を $G_p=\{g\in G:gp=p\}$ と書く。軌道の全体に商位相を入れたものを $M/G$ と書き、\emph{商}あるいは\emph{軌道空間}という。$\pi:M\to M/G$ を射影とする。
+\Fig{rot}{回転で割る。青い円周が 1 つの軌道で、商の 1 点になる。赤い点は動かない点で、商の端になる。}{B:fig:rot}
+商の点は、軌道を区別する量で表せばよい。平面では半径 $|z|$、球面では高さ $z$ がその量である。動かない点では、軌道が円周でなく 1 点なので、商に端ができる。
+\Fig{cones}{有限群 $\Z_n$（$360^\circ/n$ の回転）で割る。緑の扇形だけを取り出し、2 本の縁を貼り合わせると、円錐になる。青い $n$ 個の点が 1 つの軌道である。}{B:fig:cones}
+円錐の頂点は、回転で動かない点である。頂点のまわりの角は $2\pi/n$ しかない。頂点の外では、距離まで込めて、普通の平面と同じ形をしている。
+\Fig[0.85]{torus}{平行移動の群 $\Z^2$ で割る。どの点も動くので、商にとがった点はない。}{B:fig:torus}
+
+\subsection{割ってはいけない商}\label{B:ss:haus}
+$\R$ が $\R^2\setminus\{0\}$ に $t\cdot(x,y)=(e^tx,e^{-t}y)$ と作用する場合を見る。
+\Fig[0.85]{hyp}{双曲線の軌道と、その商。$xy$ が小さい軌道は、横軸のすぐ近くも、縦軸のすぐ近くも通る。商の 2 つの赤い点の近傍どうしは、どんなに小さくとっても、交わってしまう。}{B:fig:hyp}
+どの軌道も $\R^2\setminus\{0\}$ の閉集合で、動かない点もない。それでも、商は Hausdorff でなく、点列の極限が 1 つに決まらない。原因は、横軸の近くの点 $(1,\varepsilon)$ が、群で遠くまで運ばれて、縦軸の近くの点 $(\varepsilon,1)$ に着くことである。群がコンパクトなら、こういう遠出はできない。
+
+\begin{prop}\label{B:prop:haus}
+\tP\ $G$ がコンパクトなら、$M/G$ は Hausdorff である。
+\end{prop}
+\begin{proof}
+射影 $\pi$ は開写像なので（$U$ が開なら $\pi^{-1}(\pi(U))=\bigcup_ggU$ も開）、$R=\{(p,gp)\}\subset M\times M$ が閉集合であることを示せばよい。$p_n\to p$、$g_np_n\to q$ とする。$G$ はコンパクトなので、部分列をとって $g_n\to g$ としてよい。すると $q=gp$ で、$(p,q)\in R$ である。
+\end{proof}
+この巻の前半では、コンパクトな群だけで割る。コンパクトでない群で割るには、割ってよい点を選び出す必要がある。それが §\ref{E:sec5} の安定性である。
+
+\subsection{スライス：軌道に垂直な円板}\label{B:ss:slice}
+商の小さい部分の形を決めよう。軌道に垂直な円板 $S$ を 1 枚とり、\emph{スライス}と呼ぶ。近くの軌道は、スライスを突き抜ける。何回突き抜けるかを見る。
+\begin{figure}[H]
+\centering
+\begin{minipage}{7.4cm}\centering\fig[0.8]{tube1}\\{\footnotesize 安定化群が自明な場合}\end{minipage}\hfill
+\begin{minipage}{7.4cm}\centering\fig[0.8]{tube3}\\{\footnotesize 真ん中の軌道の安定化群が $\Z_3$ の場合}\end{minipage}
+\caption{真ん中の軌道と、近くの軌道。左では、近くの軌道は、スライスと 1 回ずつ交わる。右では、近くの軌道は、真ん中の軌道（赤）に沿って 3 周してから閉じるので、1 つの軌道がスライスと 3 回交わる。その 3 点は、$\Z_3$ の回転で移り合う。}\label{B:fig:tube}
+\end{figure}
+左では、スライスがそのまま商の一部になる。右では、スライスを $\Z_3$ で割ったもの、つまり円錐が、商の一部になる。次の定理は、いつでもこうなることを言う。
+
+\begin{thm}[スライス定理]\label{B:thm:slice}
+\tP\ $G$ をコンパクトとし、$p\in M$、$H=G_p$ とする。$M$ に $G$ 不変な計量を入れ、$N_p=(T_pGp)^\perp\subset T_pM$、$S=\{s\in N_p:|s|<\varepsilon\}$ とおく。$\varepsilon$ が十分小さいとき
+\[
+G\times_HS\longrightarrow M,\qquad[g,s]\longmapsto g\exp_p(s)
+\]
+は、軌道 $Gp$ の $G$ 不変な開近傍への微分同相である。ここで $G\times_HS$ は、$(gh,s)$ と $(g,h_*s)$（$h\in H$）を同一視したものである。
+\end{thm}
+\begin{proof}
+勝手な計量を $G$ の上で平均すれば、$G$ 不変な計量ができる。$H$ は $p$ を動かさず計量を保つので、$T_pM$ に直交変換で作用し、$T_pGp$ と $N_p$ を保つ。$h\exp_p(s)=\exp_p(h_*s)$ だから、写像 $\Phi$ は定義できて、$G$ の作用と可換である。
+
+$[e,0]$ での $\Phi$ の微分は、$T_pGp\oplus N_p\to T_pM$ の同型である。$G$ の作用と可換なので、$\Phi$ は、$\varepsilon$ が小さければ、すべての点で局所的に微分同相である。単射であることを示す。単射になる $\varepsilon$ がないとすると、$[g_n,s_n]\ne[g_n',s_n']$ で、同じ点に移り、$s_n,s_n'\to0$ となる列がある。$g_n'^{-1}$ を掛けて $g_n'=e$ としてよい。コンパクト性により、部分列をとって $g_n\to g$ とする。極限で $gp=p$ なので $g\in H$ である。$[g_n,s_n]=[g_ng^{-1},g_*s_n]$ だから、$[g_n,s_n]$ も $[e,s_n']$ も $[e,0]$ に近づく。これは、$\Phi$ が $[e,0]$ の近くで単射であることに反する。
+\end{proof}
+\begin{cor}\label{B:cor:quot}
+\tP\ $G$ をコンパクトとする。$M/G$ は、軌道 $Gp$ の近くで $S/G_p$ と同相である。とくに
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $G$ の作用が自由（$G_p$ がすべて自明）なら、$M/G$ は $\dim M-\dim G$ 次元の多様体で、$M\to M/G$ は主 $G$ 束である。
+\item $G_p$ がすべて有限群なら、$M/G$ は、どの点の近くでも $\R^k/\Gamma$（$\Gamma$ は線形に作用する有限群）の形をしている。このような空間を\emph{軌道体}という。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+$(G\times_HS)/G=S/H$ だからである。(a) では、$S$ がそのまま商の座標になる。座標の取り替えは、滑らかな写像 $S\to M\to G\times S'\to S'$ である。(b) は、定理の言い換えである。
+\end{proof}
+
+\begin{ex}[重み $(p,q)$ の商]\label{B:ex:spindle}
+$p,q$ を互いに素な正の整数とし、$S^3=\{|z_1|^2+|z_2|^2=1\}$ に、$S^1$ を $e^{it}\cdot(z_1,z_2)=(e^{ipt}z_1,e^{iqt}z_2)$ と作用させる。$z_2=0$ の軌道では安定化群が $\Z_p$、$z_1=0$ の軌道では $\Z_q$、ほかでは自明である。だから、商は、角 $2\pi/p$ と $2\pi/q$ の、2 つのとがった点をもつ球面になる。
+\Fig{spindle}{$S^3$ を重み $(p,q)$ の $S^1$ で割った商。$S^3$ の丸い計量から決まる距離で、正確に描いた。上の端が $z_2=0$、下の端が $z_1=0$ の軌道である。}{B:fig:spindle}
+$z_1=\cos\theta\,e^{ia}$、$z_2=\sin\theta\,e^{ib}$ とすると、$\theta$ が上の端からの距離になる。$\theta$ を決めると、$(a,b)$ のトーラスの面積は $4\pi^2\cos\theta\sin\theta$、軌道の長さは $2\pi\sqrt{p^2\cos^2\theta+q^2\sin^2\theta}$ である。トーラスを軌道で割った円周の長さは、面積を軌道の長さで割ったもので、商の計量は
+\begin{equation}\label{B:eq:spindle}
+\dd\theta^2+h(\theta)^2\dd\psi^2,\qquad h(\theta)=\frac{\cos\theta\sin\theta}{\sqrt{p^2\cos^2\theta+q^2\sin^2\theta}}\qquad(0\le\psi\le2\pi)
+\end{equation}
+となる。$\theta\to0$ で $h\approx\theta/p$ なので、上の端のまわりの角は、確かに $2\pi/p$ である。$p=q=1$ なら $h=\frac12\sin2\theta$ で、半径 $\frac12$ の球面になる。
+\end{ex}
+
+\subsection{対称性を忘れると失われるもの}\label{B:ss:family}
+商 $M/G$ の点は、安定化群の情報をもっていない。これは、図形の\emph{族}を考えると問題になる。空間 $B$ の上の図形 $X$ の族とは、$B$ の各点に、$X$ と同じ形の図形を 1 つずつ、連続的においたものである。
+\begin{figure}[H]
+\centering
+\begin{minipage}{7.2cm}\centering\fig[0.82]{ring0}\\{\footnotesize まっすぐな族}\end{minipage}\hfill
+\begin{minipage}{7.2cm}\centering\fig[0.82]{ring1}\\{\footnotesize 1 周で $120^\circ$ ねじった族}\end{minipage}
+\caption{円周の上の、正三角形の族。どの断面も、大きさまで同じ正三角形である。左では、3 つの頂点が、3 本の別の曲線をたどる（青、緑、橙）。右では、3 つの頂点が 1 本につながり、3 周で戻る。}\label{B:fig:ring}
+\end{figure}
+三角形のモジュライ空間の側から見ると、どちらの族も、円周から「正三角形」という 1 点への定値写像でしかない。それでも、2 つの族は同じでない。
+
+\begin{prop}\label{B:prop:twist}
+\tP\ 図形 $X$ の自己同型群 $\Gamma$ が離散群で、$\gamma\in\Gamma$、$\gamma\ne1$ とする。円周の上の族 $E_\gamma=X\times[0,1]/(x,1)\sim(\gamma x,0)$ は、どのファイバーも $X$ と同型だが、積 $X\times S^1$ とは、円周の上の族として同型でない。
+\end{prop}
+\begin{proof}
+族の同型 $X\times S^1\to E_\gamma$（円周の各点の上の図形を、同じ点の上の図形に移す）があれば、$t\in[0,1]$ ごとに自己同型 $\varphi_t\in\Gamma$ が連続的に決まり、貼り合わせの条件は $\varphi_0=\gamma\varphi_1$ である。$\Gamma$ は離散なので $\varphi_t$ は一定で、$\gamma=1$ となる。
+\end{proof}
+自己同型のない図形だけを集めれば、この問題は起こらない。そのときは、よい状況では、モジュライ空間の上に、各点 $[X]$ に図形 $X$ 自身をおいた\emph{普遍族}があり、どんな族も、モジュライ空間への写像で引き戻して得られる（問~\ref{pr:B_univ} で、頂点に名前の付いた三角形について確かめる）。商のとがった点には、その対称性の群 $\Gamma$ を書き添えておくとよい。
+
+\subsection*{§\ref*{B:sec2} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \komidashi{とがって見えるのは距離の話}$\R^2/\Z_n$ は、位相空間としては平面と同じである。とがっているのは、距離や滑らかな構造を、$\R^2$ から引き継いで考えるからである。
+\item \komidashi{近くの軌道の方が長い}図~\ref{B:fig:tube} 右で特別なのは、真ん中の短い軌道の方である。
+\item \komidashi{軌道が閉集合でも足りない}図~\ref{B:fig:hyp} がその例である。
+\end{itemize}
+\begin{keybox}{§\ref*{B:sec2} の要点}
+\begin{itemize}[leftmargin=1.4em,before=\raggedright]
+\item 商は、軌道を 1 点につぶしたもの。コンパクトな群なら Hausdorff である。
+\item 軌道 $Gp$ の近くで、$M/G$ は $S/G_p$（スライスを安定化群で割ったもの）と同じ形。
+\item 作用が自由なら多様体、安定化群が有限なら軌道体になる。
+\item 対称性のある図形は、ねじれた族を作る。点の集まりだけでは、それが見えない。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★標準}{B_spindle}
+例~\ref{B:ex:spindle} の商 $S^3/S^1$（重み $(p,q)$）について答えよ。(a) 安定化群が、$z_2=0$ で $\Z_p$、$z_1=0$ で $\Z_q$、ほかで自明になることを示せ。(b) 回転面の計量 $\dd\theta^2+h^2\dd\psi^2$ の曲率は $K=-h''/h$ である。$\int K\,\dd A=2\pi\bigl(\frac1p+\frac1q\bigr)$ を示せ。(c) $p=2$、$q=3$ のとき、$|z_1|=|z_2|$ の上の 1 つの軌道は、$S^3$ の中でどんな結び目か。立体射影した絵を描け。
+\end{probl}
+\begin{probl}{標準}{B_sphere}
+$\Z_2$ が球面 $S^2$ に、(a) 対心点への写像 $x\mapsto-x$、(b) 縦の軸のまわりの $180^\circ$ の回転、(c) 赤道についての折り返し、で作用するとき、商はそれぞれどんな空間か。動かない点と、商のとがった点・縁との関係を述べよ。
+\end{probl}
+\begin{probl}{発展}{B_univ}
+名前の付いた頂点をもつ、つぶれていない三角形を、平面の回転と平行移動（合同変換）で分類する。$N\subset\C^3$ を、一直線上にない 3 点の組の全体、$G$ を、回転と平行移動のなす群とする。(a) $G$ は $N$ に自由に作用し、$U=N/G$ は 3 次元の多様体であることを示せ。(b) $\mathcal X=(N\times\C)/G$（対角的な作用）は、$U$ の上の平面の族で、3 つの切断をもつことを示せ。(c) 空間 $B$ の上の三角形の族（向きのついた Euclid 平面の束と、各点で一直線上にない 3 つの切断）は、どれも、ただ 1 つの写像 $B\to U$ で $\mathcal X$ を引き戻したものであることを説明せよ。
+\end{probl}

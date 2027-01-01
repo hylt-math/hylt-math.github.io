@@ -1,0 +1,172 @@
+%==================================================
+% 図で学ぶモジュライ空間 第1巻　§5
+%==================================================
+\clearpage
+\section{安定性：複素の群で割る}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 前の節の商は、複素数の群 $\C^\times$ の軌道の空間でもある。ただし、方程式 $\mu=c$ に出会わない軌道は、捨てなければならない。
+\item 軌道の上の 1 つの凸関数を見れば、出会うかどうかが分かる。底があれば出会い、なければ出会わない。
+\item トーラスの場合は、重みの矢印の絵だけで判定できる。一般の場合の Kempf--Ness の定理も証明する。
+\item 壁越えを、「安定な点の取り替え」として見直す。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{方程式に出会う軌道、出会わない軌道}\label{E:ss:cross}
+$S^1$ が $\C^n$ に線形に作用していれば、$e^{i\theta}$ を $0$ でない複素数 $\lambda$ に替えて、$\C^\times$ の作用に拡げられる。偏角の方向が $S^1$、大きさの方向が、新しく加わった方向である。この方向は、図~\ref{C:fig:tangent} の $JX_\xi$、つまり、$\mu$ が変わる方向である。だから、軌道に沿って大きさを変えていけば、$\mu=c$ に 1 回だけ出会いそうである。
+\Fig{cross}{$\C^2$ への $\C^\times$ の作用を、実数の部分だけ描いた。左：原点を除くどの軌道（半直線）も、$\mu=c$ と 1 回出会う。右：双曲線の軌道は $\mu=0$ と出会う（2 つの枝は、同じ複素の軌道の一部）。軸の上の赤い軌道は出会わない。}{E:fig:cross}
+左の絵は
+\[
+\mu^{-1}(c)/S^1=(\C^2\setminus\{0\})/\C^\times=\CP^1
+\]
+を表している。方程式を使わなくても、\emph{よい点だけを選んで、複素の群で割れば、同じ商ができる}。右の絵では、赤い軌道が出会わない。図~\ref{B:fig:hyp} で、商を Hausdorff でなくしていたのは、ちょうどこの 2 本の軸だった。
+
+どの軌道が出会うのかを、軌道の上の関数で判定しよう。$v\in\C^2$ に対し、$F_v(s)=\frac14|e^s\cdot v|^2$ とおく。
+\Fig{orbits}{重み $(1,-1)$ の 2 種類の軌道。高さを $s=\log|\lambda|$、半径を $|\lambda\cdot v|$ として描いた。左：くびれ（橙）が、$\mu=0$ の上の $S^1$ の軌道である。右：下へ行くほど細くなり、軌道の外の点 $0$ に近づく。くびれはない。}{E:fig:orbits}
+$F_v'(s)=\mu(e^s\cdot v)$ なので、$F_v$ の底は、$\mu=0$ との交わりである。$\mu=c$ との交わりを調べるには、$F_v$ を $F_v(s)-cs$ に替えればよい。
+
+\subsection{トーラス：重みの矢印で判定する}\label{E:ss:torus}
+$T=T^k$ が $\C^N$ に、重み $w_1,\dots,w_N\in\Z^k\subset\R^k$ で作用しているとする。$(t\cdot z)_j=e^{i\ip{w_j}\theta}z_j$ で、$\mu(z)=\frac12\sum_j|z_j|^2w_j\in\R^k$ である。複素化した群 $T_\C=(\C^\times)^k$ の元を $e^{s+i\theta}$ と書く。$v\in\C^N$ と $c\in\R^k$ に対し
+\begin{equation}\label{E:eq:F}
+F_v(s)=\tfrac14\sum_j|v_j|^2e^{2\ip{w_j}s}-\ip cs\qquad(s\in\R^k),\qquad\operatorname{grad}F_v(s)=\mu(e^s\cdot v)-c
+\end{equation}
+とおく。$F_v$ は凸関数である。$v_j\ne0$ となる $j$ だけについて、矢印 $w_j$ の張る錐を $\sigma_v=\{\sum a_jw_j:a_j\ge0\}$ とする。
+\Fig{weights}{3 つの矢印 $w_1,w_2,w_3$ の錐 $\sigma_v$ と、$c$ の位置（上）。下は、対応する $F_v$ の等高線で、矢印は下る向きである。$c$ が錐の内部にあるときだけ、底がある。}{E:fig:weights}
+\begin{thm}\label{E:thm:torus}
+\tP\ (a) 軌道 $T_\C v$ が $\mu^{-1}(c)$ に出会うことと、$c$ が $\sigma_v$ の相対内部（すべての $a_j$ を正にとれる点の集合）にあることは、同値である。出会うとき、交わりは $T$ の軌道 1 つである。(b) $F_v$ が下に有界であることと、$c\in\sigma_v$ は、同値である。
+\end{thm}
+証明には、凸関数についての次の事実を使う。あとで、もっと一般の群にも使う。
+\begin{lem}\label{E:lem:ray}
+\tP\ $f:\R^k\to\R$ を凸関数とする。どの単位ベクトル $\xi$ についても、$t\to\infty$ で $f(t\xi)\to+\infty$ なら、$f$ は固有写像で、最小値をとる。
+\end{lem}
+\begin{proof}
+$f(0)=0$ としてよい。各 $\xi$ について、$f(t\xi)>1$ となる $t$ がある。この不等式は、$\xi$ の近くでも成り立つ。単位ベクトルの全体は球面でコンパクトだから、ある $t_0$ があって、どの $\xi$ についても、$f(t\xi)>1$ となる $t\le t_0$ がある。半直線の上で $f$ は凸で、$f(0)=0$ なので、$T\ge t$ では $f(T\xi)\ge\frac Ttf(t\xi)>T/t_0$ となる。
+\end{proof}
+\Fig{convex}{左：凸関数の底が 2 点あれば、間はずっと平らである。右：どの向きにも登っていくなら、一様に登っていく。}{E:fig:convex}
+\begin{proof}[定理~\ref{E:thm:torus} の証明]
+(a) $\mu(e^s\cdot v)=c$ なら、$c=\frac12\sum|v_j|^2e^{2\ip{w_j}s}w_j$ で、係数はすべて正である。逆に、$c=\sum a_jw_j$、$a_j>0$ とする。$v_j\ne0$ となる $w_j$ の張る部分空間を $V$ とする。$F_v$ は、$V$ に直交する方向には一定なので、$V$ の上で考える。単位ベクトル $\xi\in V$ をとる。ある $\ip{w_j}\xi$ が正なら、$F_v(t\xi)$ は指数関数の速さで $+\infty$ に行く。すべての $\ip{w_j}\xi\le0$ なら、$w_j$ は $V$ を張るので、どれかは負で、$-\ip c\xi=-\sum a_j\ip{w_j}\xi>0$ だから、やはり $+\infty$ に行く。補題~\ref{E:lem:ray} により底があり、そこで $\mu=c$ である。$F_v$ の 2 階微分は $\sum|v_j|^2e^{2\ip{w_j}s}\ip{w_j}\cdot^2$ で、$V$ の上で正定値だから、底は 1 点である。$V$ に直交する $s$ は $v$ を動かさないので、交わりは $T$ の軌道 1 つになる。
+
+(b) $c=\sum a_jw_j$、$a_j\ge0$ なら、$F_v=\sum_j\bigl(\frac14|v_j|^2e^{2u_j}-a_ju_j\bigr)$（$u_j=\ip{w_j}s$）で、各項は下に有界である。$c\notin\sigma_v$ なら、錐と $c$ を分ける $\xi$、すなわち、すべての $j$ で $\ip{w_j}\xi\le0$、$\ip c\xi>0$ となる $\xi$ がある。このとき $F_v(t\xi)\to-\infty$ である。
+\end{proof}
+そこで、点 $v$ に次の名前を付ける。$c$ は決めておく。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+名前 & 矢印の絵 & $F_v$ & 軌道 \\
+\midrule
+\emph{安定} & $c$ が $k$ 次元の錐 $\sigma_v$ の内部 & 底が 1 点 & $\mu=c$ に出会う。安定化群は有限 \\
+\emph{多安定} & $c$ が $\sigma_v$ の相対内部 & 底がある & $\mu=c$ に出会う \\
+\emph{半安定} & $c\in\sigma_v$ & 下に有界 & 閉包が $\mu=c$ に出会う \\
+\emph{不安定} & $c\notin\sigma_v$ & 下に有界でない & 閉包も出会わない \\
+\bottomrule
+\end{tabular}
+\end{center}
+半安定と不安定の、軌道の欄は、次のように分かる。$c$ を内部に含む $\sigma_v$ の面をとり、その面で $\ip{w_j}\xi=0$、残りの $w_j$ で $\ip{w_j}\xi<0$ となる $\xi$ を選ぶ。$e^{t\xi}v$ は、$t\to\infty$ で、面の上の成分だけを残した点に近づき、その点の軌道は $\mu=c$ に出会う。逆に、閉包の点では、$0$ でない成分が減るだけなので、錐は $\sigma_v$ に含まれる。
+\begin{ex}[壁越えを読み直す]\label{E:ex:wall}
+重み $(1,1,-1)$ の $\C^\times$ が $\C^3\ni(x_1,x_2,y)$ に作用する場合を見る。矢印は直線の上にあり、$x_1$ と $x_2$ が右、$y$ が左を向く。$c>0$ が錐に入るのは、$x\ne0$ のときである。$c<0$ なら、$y\ne0$ のときである。よって
+\[
+\C^3\sq_{\!c}\,S^1=\{x\ne0\}/\C^\times\ (c>0),\qquad\C^3\sq_{\!c}\,S^1=\{y\ne0\}/\C^\times\ (c<0)
+\]
+となる。$x\ne0$ と $y\ne0$ が両方成り立つ点は、どちらにも入る。壁を、$c<0$ から $c>0$ へ越えるときに起こるのは、$\{x=0\}$ の点（商では 1 点）を捨てて、$\{y=0\}$ の点（商では $\CP^1$）を入れることである。\emph{$c$ を動かすことは、安定な点の選び方を変えること}である。
+\end{ex}
+
+\subsection{一般の群：Kempf--Ness の定理}\label{E:ss:KN}
+$K\subset\U(N)$ をコンパクトで連結な群とし、$G=K_\C\subset\GL(N,\C)$ を、その複素化とする。$K=\U(n)$ なら $G=\GL(n,\C)$、$K=\SU(2)$ なら $G=\SL(2,\C)$ である。どの $g\in G$ も、$g=ke^A$（$k\in K$、$A\in i\kf$ は Hermite 行列）と、ただ 1 通りに書ける。モーメント写像は、例~\ref{C:ex:list}(2) の $\mu_\xi(v)=-\frac i2v^*\xi v$ である。$F_v(g)=\frac14|gv|^2$ とおく。$A=-i\xi$ とすると
+\begin{equation}\label{E:eq:KNd}
+\frac{\dd}{\dd t}\Big|_0F_v(e^{tA}g)=\mu_\xi(gv),\qquad F_v(e^{tA}g)=\frac14\sum_\lambda e^{2\lambda t}|(gv)_\lambda|^2
+\end{equation}
+となる。$(gv)_\lambda$ は、$A$ の固有値 $\lambda$ の成分である。右の式から、$F_v$ は $t$ の凸関数である。
+
+\begin{thm}[Kempf--Ness]\label{E:thm:KN}
+\tP\ $v\in\C^N$ とする。
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item $\mu(gv)=0$ であることと、$gv$ が、軌道 $Gv$ の中で長さが最小の点であることは、同値である。
+\item $Gv\cap\mu^{-1}(0)$ は、空でなければ、$K$ の軌道 1 つである。
+\item $Gv$ が $\mu^{-1}(0)$ に出会うことと、$Gv$ が $\C^N$ の閉集合であることは、同値である。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(a) 最小なら、\eqref{E:eq:KNd} の微分はすべて $0$ だから、$\mu(gv)=0$ である。逆に $\mu(gv)=0$ とする。軌道のほかの点は、$K$ の元を除いて $e^Agv$ と書ける。$t\mapsto|e^{tA}gv|^2$ は凸で、$t=0$ での微分が $0$ だから、$t=1$ での値は $|gv|^2$ 以上である。
+
+(b) $\mu(v)=\mu(gv)=0$、$g=ke^A$ とする。$|e^{tA}v|^2$ は、$t=0$ と $t=1$ の両方で最小値をとる凸関数なので、その間で一定である（図~\ref{E:fig:convex} 左）。\eqref{E:eq:KNd} の右の式から、$\lambda\ne0$ の成分はすべて $0$ で、$Av=0$ となる。よって $gv=kv$ である。
+
+(c) $Gv$ が閉じていれば、長さが最小の点があり、(a) により $\mu=0$ である。逆を示す。$\mu(v)=0$ としてよい。$g_nv\to w$ とし、$w\in Gv$ を示す。$H$ を $v$ の安定化群とする。$g_n$ を $g_nh$（$h\in H$）に替えても $g_nv$ は変わらないので、$g_n=k_ne^{A_n}$ の $|A_n|$ が最小になるように選んでおく（$|A|^2=\operatorname{tr}A^2$ とする）。$|A_n|$ が有界なら、部分列の極限をとって $w\in Gv$ となる。
+
+$|A_n|=t_n\to\infty$ と仮定する。$A_n=t_nU_n$ とし、部分列をとって $U_n\to U$（$|U|=1$）とする。$|e^{tU_n}v|^2$ は凸で、$\mu(v)=0$ から $t=0$ で微分が $0$ なので、$t\ge0$ で増加する。$t=t_n$ での値 $|g_nv|^2$ は有界だから、$0\le t\le t_n$ で、$n$ によらない上界がある。極限をとると、$|e^{tU}v|^2$ は、すべての $t\ge0$ で有界である。\eqref{E:eq:KNd} の右の式から、正の固有値の成分はなく、$t=0$ での微分が $0$ であることから、負の固有値の成分もない。よって $Uv=0$、$e^{sU}\in H$ である。
+
+$G$ の上の関数 $d(g)=|A|$（$g=ke^A$）は、対称空間 $K\backslash G$ での、基点からの距離である。この空間の距離は、$G$ の右からの作用で不変で、$t\mapsto Ke^{tA}$ は最短の測地線である\tC。$s>0$ を 1 つ決めると
+\[
+d(g_ne^{-sU})=\operatorname{dist}(Ke^{sU},Ke^{t_nU_n})\le\operatorname{dist}(Ke^{sU},Ke^{sU_n})+(t_n-s)
+\]
+で、右辺の第 1 項は $0$ に近づくから、$n$ が大きければ $d(g_ne^{-sU})<t_n$ となる。これは $|A_n|$ の選び方に反する。
+\end{proof}
+(c) の証明を絵で言うと、次のようになる。軌道の中を遠くへ行っても長さが伸びないなら、その向きは $v$ を動かしていない。動かしていない分を戻せば、遠くへ行く必要はなかった。
+
+\begin{defn}\label{E:def:stable}
+$G$ が $\C^N$ に線形に作用するとき、$v\ne0$ は、$0$ が軌道の閉包に入らないなら\emph{半安定}、軌道が閉じているなら\emph{多安定}、軌道が閉じていて安定化群が有限なら\emph{安定}という。半安定でない $v$ を\emph{不安定}という。
+\end{defn}
+これは、射影空間の点 $[v]$ を割るときの言葉である。§\ref{E:ss:torus} の表は、$\C^N$ の点を、$c$ を決めて割るときの言葉だった。$c=0$ のとき、安定と多安定の意味は、$v\ne0$ なら両方で同じだが、半安定の意味は違う。表では、$c=0$ なら、すべての点が半安定である。
+\begin{cor}\label{E:cor:quot}
+\tP\ $\mu^{-1}(0)/K$ は、閉じた $G$ の軌道の全体と、1 対 1 に対応する。
+\end{cor}
+どの方向に行っても長さが伸びることは、向きごとに調べられる。
+\begin{prop}[Hilbert--Mumford の判定法]\label{E:prop:HM}
+\tP\ $v$ が安定であることと、どの $A\in i\kf$、$A\ne0$ についても、$v$ が $A$ の正の固有値の成分をもつことは、同値である。
+\end{prop}
+\begin{proof}
+後者は、$t\to\infty$ で $|e^{tA}v|\to\infty$ となることと同じである。ある $A$ について正の固有値の成分がないとする。$e^{tA}v$ は、固有値 $0$ の成分 $v_0$ に収束する。軌道が閉じているなら $v_0\in Gv$ で、$v_0$ の安定化群は $\{e^{tA}\}$ を含むので、有限でない。逆に、どの $A$ でも長さが $\infty$ に行くなら、補題~\ref{E:lem:ray} の証明が、$\R^k$ を $i\kf$、半直線を $t\mapsto e^{tA}$ に替えて、そのまま使える。したがって、$\{g:|gv|\le C\}$ は $K\backslash G$ の中でコンパクトで、最小点がある。定理~\ref{E:thm:KN} により軌道は閉じている。安定化群 $H$ は、コンパクトな複素 Lie 群で、行列の群だから、有限である。
+\end{proof}
+
+\subsection{2 つの商が一致する}\label{E:ss:same}
+射影空間の中の多様体 $X\subset\CP^{N-1}$ に $G$ が作用するときは、点 $[v]\in X$ の安定性を、$v\in\C^N$ の安定性で決める。$X$ のモーメント写像は $\mu([v])=\mu(v)/|v|^2$（の定数倍）である。トーラスの場合に、$0$ でない値 $c$ で割るときは、$\C^N$ のスカラー倍の $S^1$ も一緒に考えて、重みを $(w_j,1)$、値を $(c,1)$ とすればよい。錐の条件は、「$c$ が、$v_j\ne0$ となる $w_j$ の\emph{凸包}に入る」という条件に変わる。
+\begin{figure}[H]
+\centering
+\begin{minipage}{6.2cm}\centering\fig{gitsph}\end{minipage}\hfill
+\begin{minipage}{8.6cm}\small
+\komidashi{最も小さい例}$\C^\times$ が、$\CP^1=S^2$ に $[z_0:z_1]\mapsto[\lambda z_0:\lambda^{-1}z_1]$ と作用する。$S^1$ の作用は回転、$\mu$ は高さである（$\lambda=-1$ は何も動かさないので、群は $\{\pm1\}$ で割って考える）。軌道は 3 つしかない。北極、南極、残り全部である。
+
+残り全部の軌道は、赤道 $\mu=0$ に出会う。だから
+\[
+\mu^{-1}(0)/S^1=\{\text{安定な点}\}/\C^\times=\text{1 点}
+\]
+である。青い矢印は、$|\mu|^2$ が最も速く減る向きの流れである。安定な点は赤道に流れ着くが、2 つの極は動けない。
+
+2 つの極も入れて $\C^\times$ で割ると、3 点からなる、Hausdorff でない空間になる。
+\end{minipage}
+\caption{球面を $\C^\times$ で割る。}\label{E:fig:sph}
+\end{figure}
+\begin{thm}[Kempf--Ness、Guillemin--Sternberg、Kirwan]\label{E:thm:GIT}
+\tC\ $X\subset\CP^{N-1}$ を射影多様体とし、$K$ が $\mu^{-1}(0)$ に自由に作用するとする。安定な点の全体 $X^{\mathrm s}$ は $X$ の開集合で、
+\[
+\mu^{-1}(0)/K\longrightarrow X^{\mathrm s}/G
+\]
+は複素多様体の同型である。左辺の複素構造は、Kähler 商の複素構造である。
+\end{thm}
+左は\emph{方程式を解いて、コンパクトな群で割る}作り方、右は\emph{よい点を選んで、複素の群で割る}作り方である。左からはシンプレクティック形式や計量が、右からは複素構造や代数の道具が得られる。1 つの空間の、2 つの顔である。
+
+\subsection*{§\ref*{E:sec5} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \komidashi{安定性は、点だけでは決まらない}$c$（射影多様体なら、埋め込み方）を替えると、安定な点の集合も変わる。例~\ref{E:ex:wall} の $c>0$ と $c<0$ を比べるとよい。
+\item \komidashi{半安定と多安定}重み $(1,-1)$ で、3 つめの座標に重み $0$ を足すと、$v=(1,0,1)$ の軌道は閉じていないが、$0$ には近づかない。$(0,0,1)$ に近づく。これが、半安定だが多安定でない点である。
+\item \komidashi{凸なのは測地線に沿って}$F_v$ が凸なのは、$t\mapsto e^{tA}g$ に沿ってである。$G$ の中の勝手な直線に沿ってではない。
+\end{itemize}
+\begin{keybox}{§\ref*{E:sec5} の要点}
+\begin{itemize}[leftmargin=1.4em,before=\raggedright]
+\item 複素の軌道に沿って動くと、$\mu$ が変わる。$F_v$ の傾きが $\mu$ で、底が $\mu=c$ との交わりである。
+\item トーラスなら、$c$ が錐 $\sigma_v$ の中にあるかどうかで決まる。
+\item $\mu^{-1}(0)/K=\{\text{閉じた軌道}\}$（Kempf--Ness）。
+\item どの向きにも登る関数には、底がある。この形の議論を、次の節でも使う。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★標準}{E_conj}
+$K=\U(n)$ が、$n\times n$ 行列の空間に、共役 $A\mapsto gAg^{-1}$ で作用する。(a) $\mu(A)=0$ であることと、$AA^*=A^*A$（正規行列）は同値であることを示せ。(b) 閉じた $\GL(n,\C)$ の軌道は、対角化できる行列の軌道であることを示せ。(c) $n=2$、$A=\begin{pmatrix}a&1\\0&a\end{pmatrix}$ について、$g=\operatorname{diag}(e^{s},e^{-s})$ のときの $|gAg^{-1}|^2$ のグラフを描き、底がないことを見よ。(d) 商はどんな空間か。
+\end{probl}
+\begin{probl}{標準}{E_hirz}
+$T^2$ が $\C^4$ に、重み $w_1=w_2=(1,0)$、$w_3=(0,1)$、$w_4=(-1,1)$ で作用する。(a) 矢印の絵を描き、半安定な点があるような $c$ の全体を求めよ。(b) その中は、壁で 2 つの部屋に分かれる。それぞれの部屋で、安定な点の集合を書け。(c) 一方の商が $\CP^2$、もう一方が、$\CP^2$ を 1 点でブローアップしたものであることを説明せよ。
+\end{probl}
+\begin{probl}{標準}{E_proj}
+$\C^\times$ が $\CP^2$ に $[z_0:z_1:z_2]\mapsto[z_0:\lambda z_1:\lambda^2z_2]$ と作用する。$\mu=(|z_1|^2+2|z_2|^2)/|z|^2$ とする。(a) 三角形の上に、$\mu=c$ の線と、$\C^\times$ の軌道の像を描け。(b) $0<c<1$ と $1<c<2$ で、安定な点の集合を求めよ。(c) どちらの場合も商は球面である。とがった点はどこにあるか。
+\end{probl}
