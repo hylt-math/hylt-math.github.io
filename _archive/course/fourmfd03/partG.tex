@@ -1,0 +1,328 @@
+%==================================================
+% 4次元多様体 第3巻　§7
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{4 次元へ：\texorpdfstring{$d$}{d} 不変量とその応用}\label{G:sec7}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item コボルディズムは、$\HFm$ の間の射と、次数のずれを与える。塔の上の端 $d(Y,\fs)$ を比べると、負定値の 4 次元多様体についての不等式が出る。
+\item この不等式から、Donaldson の対角化定理、ホモロジー同境の不変量、円板を張る結び目の条件を導く。
+\item レンズ空間の $d$ を計算し、有理ホモロジー球体を境界づけるかを調べる。
+\item 鉛管の図から、根の形を描いて $\HFm$ を計算する。§\ref{F:sec6} の答えと比べる。
+\item 位相的には円板を張るが、滑らかには張らない結び目を見つけ、エキゾチックな $\R^4$ を作る。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{塔の上の端を比べる}\label{G:ss:d}
+この節では、$Y$ は有理ホモロジー球面とする。$\HFm(Y,\fs)=\tow_{(d)}\oplus\HFred(Y,\fs)$ の塔の上の端の次数、すなわち、$U$ のどんなべきを掛けても $0$ にならない斉次な元の次数の最大値を、$d(Y,\fs)\in\Q$ とする（\emph{$d$ 不変量}、補正項）。次数の絶対的な値は、次の定理で決まる。
+\begin{thm}[Ozsváth--Szabó]\label{G:thm:cob}
+\tC\ $W$ を、$Y_0$ から $Y_1$ への連結なコボルディズム、$\ft$ をその spin$^c$ 構造、$\fs_i=\ft|_{Y_i}$ とする。$\tow$ 加群の射
+\[
+F_{W,\ft}:\HFm(Y_0,\fs_0)\to\HFm(Y_1,\fs_1)
+\]
+が定まる（$\HFi$、$\HFp$ でも定まり、長完全列と可換である）。次が成り立つ。
+\begin{enumerate}[before=\raggedright]
+\item 次数を $\dfrac{c_1(\ft)^2-2\chi(W)-3\sigma(W)}4$ だけ動かす。次数は、この式と、$S^3$ での値（注意~\ref{C:rem:norm}）から決まる。
+\item $b_1(W)=0$ で、$W$ の交叉形式が負定値なら、$\HFi$ の上の $F_{W,\ft}$ は同型である。
+\end{enumerate}
+\end{thm}
+\src{射の構成は [OS10]、次数と負定値の場合は [OS4]。射がとり方によらず決まることは [Ze]。}
+\begin{thm}\label{G:thm:ineq}
+\tP（定理~\ref{G:thm:cob} を認めて）$X$ を、$b_1(X)=0$ で、交叉形式が負定値の、滑らかなコンパクト 4 次元多様体とし、$\bd X=Y$ は有理ホモロジー球面とする。$X$ のすべての spin$^c$ 構造 $\ft$ について
+\begin{equation}\label{G:eq:ineq}
+c_1(\ft)^2+b_2(X)\le4\,d(Y,\ft|_Y)
+\end{equation}
+である。
+\end{thm}
+\begin{proof}
+$X$ から球を除いた $W$ を、$S^3$ から $Y$ へのコボルディズムとみる。$X$ では $b_1=b_3=0$ なので $\chi(W)=\chi(X)-1=b_2(X)$、また $\sigma(W)=-b_2(X)$ で、次数のずれは $\frac14(c_1(\ft)^2+b_2(X))$ である。
+\begin{zus}
+\begin{tikzpicture}[y=.55cm]
+\foreach \k in {0,...,4}{\node[gen] at (0,-\k){};}\draw (0,0)--(0,-4);\draw[densely dotted,line width=.8pt] (0,-4.2)--(0,-5);\node[labs,above] at (0,0.1){$1$};\node[labs,whc,anchor=east] at (-.25,0){$0$};\node[labs] at (0,-5.6){$\HFm(S^3)$};
+\foreach \k in {-2,...,4}{\node[gen] at (4.2,-\k){};}\draw (4.2,2)--(4.2,-4);\draw[densely dotted,line width=.8pt] (4.2,-4.2)--(4.2,-5);\node[labs,whc,anchor=west] at (4.45,2){$d(Y,\ft|_Y)$};\node[labs,whc,anchor=west] at (4.45,1){$\frac14(c_1(\ft)^2+b_2(X))$};\node[labs] at (4.2,-5.6){$\HFm(Y,\ft|_Y)$ の塔};
+\draw[->,>=tikzcd to,uqc,line width=.7pt] (.2,0)--(4.0,.95) node[midway,above,labs,sloped]{$F_{W,\ft}$};\draw[->,>=tikzcd to,uqc!50,line width=.5pt] (.2,-1)--(4.0,-.05);\draw[->,>=tikzcd to,uqc!50,line width=.5pt] (.2,-2)--(4.0,-1.05);
+\end{tikzpicture}
+\end{zus}
+$1\in\HFm(S^3)$ は、$\HFi(S^3)$ で $0$ でない。次の図式は可換で、(2) により下の射は同型なので、$F_{W,\ft}(1)$ の $\HFi(Y)$ での像も $0$ でない。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+\HFm(S^3)\arrow[r,"F_{W,\ft}"]\arrow[d] & \HFm(Y,\ft|_Y)\arrow[d]\\ \HFi(S^3)\arrow[r,"\cong"] & \HFi(Y,\ft|_Y)
+\end{tikzcd}
+\end{zus}
+よって $F_{W,\ft}(1)$ は、$U$ のべきで消えない元で、次数は $\frac14(c_1(\ft)^2+b_2(X))$ である。$d$ はそのような元の次数の最大値なので、不等式が出る。
+\end{proof}
+$Y_0$ から $Y_1$ への、$b_1=0$ で負定値のコボルディズム $W$ についても、同じ証明で
+\begin{equation}\label{G:eq:ineq2}
+4\,d(Y_0,\ft|_{Y_0})+c_1(\ft)^2+b_2(W)\le4\,d(Y_1,\ft|_{Y_1})
+\end{equation}
+となる（$Y_0$ の塔の上の端の元を送る）。
+\begin{cor}[Donaldson の対角化定理、$b_1=0$ の場合]\label{G:cor:don}
+\tP（定理~\ref{G:thm:cob} と Elkies の定理を認めて）滑らかな閉 4 次元多様体 $X$ の交叉形式が負定値で $b_1(X)=0$ なら、交叉形式は（ねじれを除いた $H_2$ の上で）$n\langle-1\rangle$ と同型である。
+\end{cor}
+\begin{proof}
+$X$ から球を除くと、境界は $S^3$ で $d(S^3)=0$ なので、すべての $\ft$ で $c_1(\ft)^2+b_2(X)\le0$ である。$\ft$ を動かすと、$c_1(\ft)$ は、ねじれを除いた $H^2(X)$ の、すべての特性元を動く。Elkies の定理（ゲージ3 定理 7.2）により、負定値のユニモジュラー格子で、すべての特性元 $c$ が $c^2\le-b_2$ をみたすものは、$n\langle-1\rangle$ だけである。
+\end{proof}
+
+\begin{ex}[Poincaré 球面]\label{G:ex:e8}
+$\Sigma(2,3,5)=\bd M_{E_8}$ では、$M_{E_8}$ の形式は偶なので、$c_1(\ft)=0$ の $\ft$ がある。\eqref{G:eq:ineq} は $0+8\le4d$、すなわち $d\ge2$ である。例~\ref{F:ex:lm} の計算では、ちょうど $d=2$ で、等号が成り立つ。$M_{E_8}$ は、Poincaré 球面を境界とする偶の負定値多様体として、$b_1=0$ のままでは、これ以上大きくできないのである。$\Sigma(2,3,7)$ では $d=0$ なので、$\Sigma(2,3,7)$ を境界とし、$b_1=0$、$b_2>0$ で、偶の負定値の形式をもつスピン多様体はない。
+\end{ex}
+
+\subsection{ホモロジー同境と、円板を張る結び目}\label{G:ss:slice}
+整係数ホモロジー球面 $Y_0$、$Y_1$ が\emph{ホモロジー同境}であるとは、$H_*(W,Y_i;\Z)=0$ となる滑らかなコボルディズム $W$ で結ばれることである。
+\begin{prop}\label{G:prop:hcob}
+\tP（定理~\ref{G:thm:cob} を認めて）ホモロジー同境な $Y_0$、$Y_1$ について、$d(Y_0)=d(Y_1)$ である。とくに、整係数ホモロジー球面 $Y$ が、$H_*(Z;\Z)=H_*(\pt)$ となる滑らかな $Z$ の境界なら、$d(Y)=0$ である。
+\end{prop}
+\begin{proof}
+$b_2(W)=0$、$c_1=0$ なので、\eqref{G:eq:ineq2} から $d(Y_0)\le d(Y_1)$ である。$W$ の向きを逆にした $-W$ は、$Y_1$ から $Y_0$ へのコボルディズムで、やはり $b_1=b_2=0$ だから、同じ不等式から $d(Y_1)\le d(Y_0)$ である。$Z$ から球を除いたものは、$S^3$ から $Y$ へのホモロジー同境を与えるので、後半が出る。
+\end{proof}
+$d(\Sigma(2,3,5))=2$ と加法性（命題~\ref{D:prop:sum}）から、$\Sigma(2,3,5)$ を何個連結和しても、滑らかな可縮な多様体の境界にはならない。第2巻 定理 5.7 では、どのホモロジー球面も、可縮な\emph{位相}多様体の境界になることを見た。$d$ は、位相的には見えない、滑らかな世界の量である。
+
+\begin{prop}\label{G:prop:dv}
+\tP（定理~\ref{F:thm:cone} を認めて）すべての結び目 $K\subset S^3$ について、$d(S^3_{+1}(K))=-2V_0(K)$ である。
+\end{prop}
+\begin{proof}
+$g\le1$ のときは、$\As0$ だけが残るので明らかである（$g=0$ でも、$s\ge1$ の $\As s$ と $\Bs s$、$s\le-1$ の $\As s$ と $\Bs{s+1}$ が消える）。$g\ge2$ では、命題~\ref{F:prop:trunc} の箱を使う。$\As s$ の塔の生成元を $t_s$（$M=-2V_s$）とする。$\As s$ は $\Bs s$ より 1 つ多く、$U$ を可逆にすると $D_1$ は全射になる。よって、$D_1$ の余核は有限で、塔は $D_1$ の核から出る。有限な部分は $v_s$、$h_s$ で $0$ に移る（$\tow$ にはねじれがない）ので、$U$ のべきで消えない斉次な元は、有限な部分を除いて、$\sum_sU^{k_s}t_s$（$k_s\ge0$）の形で、すべての $\Bs s$ で打ち消しあう、すなわち
+\[
+k_s+V_s=k_{s-1}+H_{s-1}
+\]
+をみたすものである。
+\begin{zus}
+\begin{tikzpicture}[x=2.2cm,y=1.3cm,>=tikzcd to]
+\foreach \s/\l in {-2/{-2},-1/{-1},0/0,1/1,2/2}{\node[draw,inner sep=3pt,font=\small] (a\s) at (\s,1){$t_{\l}$};}
+\foreach \s/\l in {-1/{-1},0/0,1/1,2/2}{\node[draw,rounded corners=3pt,inner sep=3pt,font=\small] (b\s) at (\s-.5,0){$\Bs{\l}$};}
+\foreach \s in {-1,0,1,2}{\draw[->,khgreen] (a\s)--(b\s) node[midway,right=1pt,labs]{$V$};}
+\foreach \s/\t in {-2/-1,-1/0,0/1,1/2}{\draw[->,smc] (a\s)--(b\t) node[midway,left=1pt,labs]{$H$};}
+\end{tikzpicture}
+\end{zus}
+$s\ge1$ では $H_{s-1}=V_{s-1}+s-1\ge V_s$ なので $k_s\ge k_{s-1}$、$s\le0$ では、$H_{s-1}=V_{1-s}\le V_{-s}\le V_{-s}-s=V_s$ なので $k_{s-1}\ge k_s$ である。よって $k_s$ は $s=0$ で最小で、$k_0=0$ とできる。$\As0$ の次数のずれは $0$ だから、塔の上の端は、$t_0$ の次数 $-2V_0$ である。
+\end{proof}
+
+結び目 $K\subset S^3$ が、$D^4$ の中の滑らかに埋め込まれた円板の縁になるとき、$K$ は\emph{（滑らかに）スライス}であるという。
+\begin{thm}\label{G:thm:slice}
+\tP（定理~\ref{F:thm:cone}・\ref{G:thm:cob} を認めて）$K$ がスライスなら、$V_0(K)=V_0(\overline K)=0$ である。
+\end{thm}
+\begin{proof}
+$D^4$ に、枠 $+1$ で $K$ に沿って 2 ハンドルを付けた $X_1(K)$ を考える。$\bd X_1(K)=S^3_{+1}(K)$ である。スライス円板 $\Delta$ と、ハンドルの芯を合わせた球面 $S$ は、滑らかに埋め込まれ、$S\cdot S=1$ である。
+\begin{zus}
+\begin{zu}{$X_1(K)\supset S$}
+\begin{tikzpicture}[scale=.9]
+\draw[fill=gray!8] (0,0) ellipse (1.7 and .95);\draw[fill=gray!8] (-.9,.72) .. controls (-1,2.1) and (1,2.1) .. (.9,.72) -- (.5,.9) .. controls (.5,1.6) and (-.5,1.6) .. (-.5,.9) -- cycle;
+\draw[khred,line width=.9pt] (-.7,.82) .. controls (-.75,1.85) and (.75,1.85) .. (.7,.82) .. controls (.6,-.3) and (-.6,-.3) .. (-.7,.82);\node[labs,khred] at (0,-.3){$\Delta$};\node[labs,khred] at (1.25,1.5){芯};\node[labs] at (-1.2,-.1){$D^4$};
+\end{tikzpicture}
+\end{zu}\quad\zuto{S\text{ の近傍を球に替える}}\quad
+\begin{zu}{$Z$：$H_*(Z)=H_*(\pt)$}
+\begin{tikzpicture}[scale=.9]
+\draw[fill=gray!8] (0,.35) ellipse (1.6 and 1.15);\draw[fill=blue!9] (0,.45) circle (.5);\node[labs] at (0,.45){$D^4$};\node[labs] at (0,-1.15){$\bd Z=S^3_{+1}(K)$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$S$ の近傍は、Euler 数 $1$ の円板束で、境界は $S^3$ である。これを除いて球でふさぐ（ブローダウンする）と、$X_1(K)=Z\csum\CP^2$ となる $Z$ ができる。$H_2(X_1(K))=\Z$ は $S$ で生成されるので、$H_*(Z)=H_*(\pt)$ である。$\bd Z=S^3_{+1}(K)$ だから、命題~\ref{G:prop:hcob} により $d(S^3_{+1}(K))=0$ で、命題~\ref{G:prop:dv} から $V_0(K)=0$ である。$\overline K$ もスライスなので、同じことが成り立つ。
+\end{proof}
+右手系の三葉結び目をはじめ、正のトーラス結び目は $V_0\ge1$ なので（問~\ref{pr:G_slice}）、スライスではない。その鏡像もスライスではない。これは、結び目の符号数などでも分かる。$V_0$ の本当の力は、古典的な不変量がすべて $0$ のときに現れる（§\ref{G:ss:exotic}）。スライスでない程度についても、$K$ が $D^4$ の中の種数 $g_4$ の曲面を張るとき
+\[
+V_0(K)\le\Bigl\lceil\frac{g_4(K)}2\Bigr\rceil,\qquad|\tau(K)|\le g_4(K)
+\]
+という不等式がある\tC（Rasmussen、Ozsváth--Szabó）。$\tau(T_{p,q})=\frac12(p-1)(q-1)$ だから、2 つ目の不等式は、トーラス結び目の $g_4$ についての Milnor の予想（Kronheimer--Mrowka の定理）の別証明を与える。
+
+\subsection{レンズ空間と有理ホモロジー球体}\label{G:ss:lens}
+レンズ空間の $\HFm$ は、どれも $\tow^p$ である。違いは、$p$ 個の塔の高さにある。$L(p,1)$ は、Euler 数 $-p$ の円板束 $D(-p)$ の境界である。$D(-p)$ の spin$^c$ 構造は、$k=\langle c_1,[S^2]\rangle$、$k\equiv p\pmod2$ で決まり、$c_1^2=-k^2/p$ なので、\eqref{G:eq:ineq} は
+\[
+\frac14\Bigl(1-\frac{k^2}p\Bigr)\le d(L(p,1),\fs_k)
+\]
+となる。$k$ と $k+2p$ は、境界で同じ spin$^c$ 構造を与える。
+\begin{prop}\label{G:prop:lens}
+\tC\ $L(p,1)$ では、$|k|\le p$ のとき、上の不等式で等号が成り立つ。一般の $L(p,q)$ では、$\frac pq=[a_1,\dots,a_l]$ の鎖の鉛管 $X$ について、$d(L(p,q),\fs)=\max\frac14(c_1(\ft)^2+b_2(X))$（$\ft|_Y=\fs$ となる $\ft$ についての最大値）である。
+\end{prop}
+\src{[OS9] 系 1.5。[OS4] には、$d(L(p,q),i)$ を、連分数にそって計算する再帰公式もある。$p\le11$ のすべての場合に、2 つの方法の答えが一致することを、プログラムで確かめた。}
+\begin{zus}
+\begin{zu}{$L(4,1)$ の 4 つの塔}
+\begin{tikzpicture}[y=.9cm,x=1.15cm]
+\foreach \x/\y/\l in {0/.25/{k=0},1/0/{k=2},2/0/{k=-2},3/-.75/{k=4}}{\node[gen] at (\x,\y){};\draw (\x,\y)--(\x,-1.5);\draw[densely dotted,line width=.8pt] (\x,-1.55)--(\x,-1.95);\node[labs] at (\x,-2.25){$\l$};}
+\draw[gray!60,line width=.3pt] (-.5,0)--(3.5,0);\node[labs,whc,anchor=east] at (-.55,0){$0$};\node[labs,above right] at (0,.25){$\frac14$};\node[labs,above right] at (3,-.75){$-\frac34$};\node[labs,above right] at (1,0){$0$};\node[labs,above right] at (2,0){$0$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yokoc}{8.2cm}\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l|l@{}}
+$Y$ & $d(Y,\fs)$ の値\\\hline
+$L(2,1)$ & $\frac14,\ -\frac14$\\
+$L(3,1)$ & $\frac16,\ \frac16,\ -\frac12$\\
+$L(4,1)$ & $\frac14,\ 0,\ 0,\ -\frac34$\\
+$L(9,1)$ & $\frac29,\frac29,\ 0,0,\ -\frac49,-\frac49,\ -\frac{10}9,-\frac{10}9,\ -2$\\
+$L(9,2)$ & $\frac49,\frac49,\ 0,0,0,\ -\frac29,-\frac29,\ -\frac89,-\frac89$
+\end{tabular}
+\end{yokoc}
+\end{zus}
+
+$H_*(B;\Q)=H_*(\pt;\Q)$ となる滑らかなコンパクト 4 次元多様体 $B$ を、\emph{有理ホモロジー球体}という。負の自己交点数の球面がつながったものの近傍を、有理ホモロジー球体に取り替える手術（有理ブローダウン）で使われる。
+\begin{prop}\label{G:prop:qball}
+\tP（定理~\ref{G:thm:cob} を認めて）$Y=\bd B$ なら、$|H_1(Y)|=m^2$ で、$Y$ の spin$^c$ 構造のうち、少なくとも $m$ 個で $d=0$ である。
+\end{prop}
+\begin{proof}
+有理係数では $H^2(B)=0$ なので、$H^2(B;\Z)$ は有限群である。$(B,Y)$ の完全列
+\[
+H^2(B,Y)\to H^2(B)\xrightarrow{r}H^2(Y)\to H^3(B,Y)\to H^3(B)
+\]
+で、$H^2(B,Y)\cong H_2(B)$、$H^3(B,Y)\cong H_1(B)$、$H^3(B)\cong H_1(B,Y)$ であり、ねじれ部分の普遍係数定理から $|H^2(B)|=|H_1(B)|$（$H_2(B;\Q)=0$）、$|H^3(B)|=|H_2(B)|$ である。列の左には $H^1(Y)=0$、右には $H^3(Y)=\Z\to H^4(B,Y)=\Z$（単射）が続くので、$r$ の像の位数は $m:=|H_1(B)|/|H_2(B)|$、余核の位数も $m$ で、$|H^2(Y)|=m^2$ である。$B$ の spin$^c$ 構造の制限は、$r$ の像の平行移動なので $m$ 個ある。$c_1^2=0$、$b_2=0$ だから、$B$ と $-B$ に \eqref{G:eq:ineq} を使うと、$0\le d$、$0\le-d$ である。
+\end{proof}
+$L(4,1)$ では、ちょうど $2$ 個の $d$ が $0$ である。実際、$\CP^2$ の中の 2 次曲線（自己交点数 $4$ の球面）の近傍を除いた残りは有理ホモロジー球体で、境界は $L(4,1)$ である。$L(9,1)$ では $|H_1|=3^2$ だが、$d=0$ は $2$ 個しかない。よって、$L(9,1)$ は有理ホモロジー球体の境界にならない。$L(9,2)$ では 3 個あり、実際に境界になる\tC。位数だけでは分からない違いが、塔の高さに現れる。
+
+\subsection{鉛管と、根の形}\label{G:ss:root}
+Seifert ホモロジー球面 $\Sigma(p,q,r)$ は、星形の鉛管の境界である。中央の枠を $e_0<0$、枝を $\frac{\alpha_i}{\omega_i}=[a_{i1},a_{i2},\dots]$（枠は $-a_{ij}$）とし、交叉形式は負定値とする。数列
+\begin{equation}\label{G:eq:tau}
+\tau(0)=0,\qquad\tau(n+1)-\tau(n)=1-e_0n-\sum_i\Bigl\lceil\frac{n\,\omega_i}{\alpha_i}\Bigr\rceil
+\end{equation}
+を作る。$n$ が大きい所では、$\tau$ は減らない。
+\begin{thm}[Ozsváth--Szabó、Némethi]\label{G:thm:root}
+\tC\ $Y$ を、このような鉛管 $X$ の境界で、整係数ホモロジー球面とする。$\HFm(Y)$ は、生成元 $v_0,v_1,\dots$ と、隣りあうものの間の関係式
+\[
+U^{m_n-\tau(n)}v_n=U^{m_n-\tau(n+1)}v_{n+1},\qquad m_n=\max(\tau(n),\tau(n+1))
+\]
+で表される $\tow$ 加群である。$v_n$ の次数は $\frac14(c^2+b_2(X))-2\tau(n)$ で、$c$ は、各頂点の球面 $S$ の上で $-S\cdot S-2$ の値をとる特性元である。
+\end{thm}
+\src{[OS9] 定理 1.2、[Ne] 定理 8.3・§11。文献では、$\HFp(-Y)$ について述べられている。}
+$\tau$ のグラフの\emph{谷}が、根の葉（上の端）になり、\emph{峠}の高さで、隣の葉とつながる。$\tau$ が小さいほど、次数は高い。
+\begin{ex}[$\Sigma(2,3,7)$]\label{G:ex:237}
+$e_0=-1$、$\frac{\alpha_i}{\omega_i}=2,3,7$ である。$\tau(n+1)-\tau(n)=1+n-\lceil\frac n2\rceil-\lceil\frac n3\rceil-\lceil\frac n7\rceil$ を順に計算する。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l|ccccccccc@{}}
+$n$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\\hline
+$\tau(n+1)-\tau(n)$ & $1$ & $-1$ & $0$ & $0$ & $0$ & $0$ & $1$ & $0$ & $0$\\
+$\tau(n)$ & $0$ & $1$ & $0$ & $0$ & $0$ & $0$ & $0$ & $1$ & $1$
+\end{tabular}
+\end{center}
+$n\ge2$ では、差は負にならない（差は、$n$ が $42$ 増えると $1$ 増えるので、$2\le n\le43$ で確かめればよい）。だから、このあとに谷はない。
+\begin{zus}
+\begin{zu}{$\tau$ のグラフ（上下を逆に描く）}
+\begin{tikzpicture}[x=.62cm,y=.85cm]
+\draw[gray!40,line width=.3pt] (-.4,0)--(8.6,0);\draw[gray!40,line width=.3pt] (-.4,-1)--(8.6,-1);\node[labs,whc,anchor=east] at (-.5,0){$\tau=0$};\node[labs,whc,anchor=east] at (-.5,-1){$1$};
+\draw[line width=.7pt] (0,0)--(1,-1)--(2,0)--(6,0)--(7,-1)--(8,-1)--(8.5,-1);
+\foreach \x/\y in {0/0,1/-1,2/0,3/0,4/0,5/0,6/0,7/-1,8/-1}{\node[gen] at (\x,\y){};}
+\node[labs,khred,above] at (0,.05){谷};\node[labs,khred,above] at (4,.05){谷};\node[labs,khred,below] at (1,-1.05){峠};
+\end{tikzpicture}
+\end{zu}\quad\zuto{\text{平らな所をまとめる}}\quad
+\begin{zu}{根}
+\lfig[1]{root237}
+\end{zu}
+\end{zus}
+$c$ の値は、枠 $-1,-2,-3,-7$ の球面の上で $-1,0,1,5$ で、$c^2=-4$、$b_2=4$ から、$v_0$ の次数は $0$ である。よって $\HFm(\Sigma(2,3,7))=\tow\{v_0,v_2\}/U(v_0-v_2)=\tow_{(0)}\oplus\F_{(0)}$ となり、例~\ref{F:ex:rm}・\ref{F:ex:eight} と一致する。三葉結び目の図、8 の字結び目の図、鉛管の図の 3 つから、同じ答えが出た。
+\end{ex}
+ほかの例を並べる。
+\begin{zus}
+\begin{zu}{$\Sigma(2,3,5)$}
+\lfig[1]{root235}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Sigma(2,3,11)$}
+\lfig[1]{root2311}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Sigma(2,3,13)$}
+\lfig[1]{root2313}
+\end{zu}\qquad\qquad
+\begin{yoko}{4.3cm}$\Sigma(2,3,11)$ では $d=2$ である。Rokhlin 不変量は $0$ なので（SW ホモトピー3 の表）、Rokhlin の定理では、滑らかな可縮な多様体の境界にならないことが分からない。$d$ なら分かる。\end{yoko}
+\end{zus}
+§\ref{F:sec6} の写像錐から計算した $S^3_{\pm1}$ の $\HFm$ と、この方法を比べると、$T_{2,3}$、$T_{2,5}$、$T_{3,4}$、$T_{2,7}$、$T_{3,5}$ とその鏡像に沿う $-1$ 手術と、$\eight$ に沿う $+1$ 手術の、合わせて 11 個の例で、有限な部分の次数まで一致した（プログラムによる）。
+
+\subsection{位相的な円板と、エキゾチックな \texorpdfstring{$\R^4$}{R4}}\label{G:ss:exotic}
+$D$ を、$\Trh$ の、ひねりのない Whitehead 二重（正の留め金）とする。三葉結び目に沿って 2 本の線を平行に走らせ、1 か所で引っかけて閉じた結び目である。$\Delta_D=1$ なので、Freedman の定理により、$D$ は $D^4$ の中の\emph{局所平坦な}円板を張る（第2巻 注意 7.4）。
+\begin{thm}[Hedden、Hedden--Kim--Livingston]\label{G:thm:hkl}
+\tC\ $\CFK(D)$ は、$\CFK(\Trh)\oplus\mathcal A$ とホモトピー同値である。$\mathcal A$ は、$V=1$ としても、$U=1$ としても、ホモロジーが $0$ になる。
+\end{thm}
+\src{[HKL] 命題 6.1。もとになる $\HFKh(D)$ の計算は [He]。}
+\begin{cor}\label{G:cor:wh}
+\tP（定理~\ref{F:thm:cone}・\ref{G:thm:cob}・\ref{G:thm:hkl} を認めて）$D$ は、位相的にはスライスだが、滑らかにはスライスではない。$S^3_{+1}(D)$ は、可縮な位相多様体の境界だが、ホモロジーが点と同じ滑らかな多様体の境界にはならない。
+\end{cor}
+\begin{proof}
+$\mathcal A$ の $A=0$ の部分で $W$ を可逆にしたものは、$\mathcal A$ で $V=1$ とし、$U$ を可逆にしたものと同じなので、ホモロジーは $0$ である。だから、$\mathcal A$ の部分は塔を含まない。塔の生成元の次数は $\Trh$ と同じで、命題~\ref{F:prop:v}(a) から $V_0(D)=V_0(\Trh)=1$ である。定理~\ref{G:thm:slice} により、$D$ は滑らかにはスライスではない。$d(S^3_{+1}(D))=-2$ なので、命題~\ref{G:prop:hcob} により、後半の滑らかな側の主張が出る。位相的な側は、第2巻 定理 5.7 である。
+\end{proof}
+$D$ の符号数や Alexander 多項式は、自明な結び目と同じである。$S^3_{+1}(D)$ の Rokhlin 不変量も $0$ である。
+
+\begin{thm}\label{G:thm:exotic}
+\tP（引用は証明の中で示す）$K$ が、位相的にスライスで、滑らかにはスライスでない結び目なら、$\R^4$ と同相で、微分同相でない滑らかな多様体 $R_K$ で、$X_0(K)$ を滑らかに含むものがある。ここで $X_0(K)$ は、$D^4$ に、枠 $0$ で $K$ に沿って 2 ハンドルを付けたものである。
+\end{thm}
+\begin{proof}
+\komidashi{第 1 段（$X_0(K)$ を、$\R^4$ に位相的に埋め込む）}$S^4=D^4_0\cup_{S^3}D^4_1$ とし、$K\subset S^3$ とみる。$K$ は位相的にスライスなので（鏡像も同じ）、$D^4_1$ の中に、$K$ を縁とする局所平坦な円板 $\Delta$ がある。$\Delta$ の管状近傍 $\nu(\Delta)\cong\Delta\times D^2$（局所平坦なら、ある\tC。[FQ]）は、$D_0^4$ に付いた 2 ハンドルで、枠は、円板に沿って延びるものだから $0$ である。よって $D_0^4\cup\nu(\Delta)\approx X_0(K)$ である。$S^4$ から、この外の 1 点を除いて、$X_0(K)\subset\R^4$ を得る。
+\begin{zus}
+\begin{tikzpicture}[scale=1]
+\draw[fill=gray!7] (0,0) circle (1.55);\draw[line width=.7pt,fill=blue!9] (-1.55,0) arc[start angle=180,end angle=360,radius=1.55] -- cycle;
+\draw[fill=blue!18] (-.75,0) .. controls (-.75,1.15) and (.75,1.15) .. (.75,0) -- (.45,0) .. controls (.45,.75) and (-.45,.75) .. (-.45,0) -- cycle;
+\draw[khred,line width=.9pt] (-.6,0) .. controls (-.6,.95) and (.6,.95) .. (.6,0);\node[gen,khred] at (-.6,0){};\node[gen,khred] at (.6,0){};
+\node[labs] at (0,-.7){$D^4_0$};\node[labs] at (-1.02,.75){$D_1^4$};\node[labs,khred] at (0,1.02){$\Delta$};\node[labs,khred] at (-.6,-.25){$K$};\draw (.55,1.2) node[circle,draw,fill=white,inner sep=1pt]{};\node[labs,anchor=west] at (.68,1.62){除く点};
+\end{tikzpicture}\qquad
+\begin{yokoc}{8cm}薄い青の $D_0^4$ と、濃い青の $\nu(\Delta)$ を合わせたものが $X_0(K)$ である。\end{yokoc}
+\end{zus}
+
+\komidashi{第 2 段（外側を滑らかにする）}$C:=\R^4\setminus\interior X_0(K)$ は、コンパクトでない連結な位相多様体で、境界には、$X_0(K)$ の滑らかな構造から来る構造がある。コンパクトでない連結な 4 次元多様体には、滑らかな構造が入り\tC（Quinn、[FQ]。第2巻 定理 5.7 の証明でも使った）、境界の構造を延ばすようにとれる\tC\tQ（[FQ]。この証明の筋道は [Ow] の §1 に、短く書かれている）。$X_0(K)$ と貼り合わせて、$\R^4$ と同相な滑らかな多様体 $R_K$ ができる。$X_0(K)$ は、その中に滑らかに入っている。
+
+\komidashi{第 3 段（$R_K$ は $\R^4$ と微分同相でない）}$R_K\diffeo\R^4$ とすると、$X_0(K)$ は $\R^4\subset S^4$ に滑らかに埋め込まれる。$X_0(K)=D'\cup h$（$D'$ は 0 ハンドル、$h$ は 2 ハンドル）とする。滑らかに埋め込まれた球 $D'$ は、アイソトピーで標準的な位置に直せる\tC（円板定理）ので、$S^4\setminus\interior D'$ は $D^4$ と微分同相である。$h$ の芯は、この $D^4$ の中の滑らかな円板で、縁は $\bd D'$ の中の $K$、外側の球から見れば $K$ の鏡像である。よって $\overline K$、したがって $K$ がスライスになり、仮定に反する。
+\end{proof}
+$K=D$ とすれば、エキゾチックな $\R^4$ が得られる。第2巻 定理 7.3 では、K3 曲面と Donaldson の定理から作った。ここでは、三葉結び目の小さい図 $\bd b=Ua+Vc$ から出る、$V_0=1$ という数が、滑らかな構造の違いを見つけている。
+
+\subsection{閉じた 4 次元多様体}\label{G:ss:closed}
+最後に、閉 4 次元多様体 $X$ の不変量との関係を、絵で見ておく。$b_+(X)\ge2$ とし、有理ホモロジー球面 $N$ で、$X=X_1\cup_NX_2$、$b_+(X_i)\ge1$ と分けられるとする。両側から球を除き、$X_1$ を $S^3$ から $N$ へ、$X_2$ を $N$ から $S^3$ へのコボルディズムとみる。$b_+>0$ のコボルディズムは、$\HFi$ の上では $0$ を与える\tC。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=2em]
+\HFm(S^3)\arrow[r,"F_{X_1}"]\arrow[dr,some] & \HFm(N)\arrow[r] & \HFi(N)\\
+& \HFred(N)\arrow[u,mono]\arrow[dr,some] & \\
+\HFi(N)\arrow[r] & \HFp(N)\arrow[u,epi]\arrow[r,"F_{X_2}"'] & \HFp(S^3)
+\end{tikzcd}
+\end{zus}
+$\HFred(N)$ は、$\HFm(N)\to\HFi(N)$ の核であり、$\HFp(N)$ を $\HFi(N)$ の像で割った商でもある（長完全列の連結準同型による同一視で、次数は $1$ ずれる）。$F_{X_1}$ の像は核に入り、$F_{X_2}$ は商を通る。点線の 2 つの射を合成した $\HFm(S^3)\to\HFp(S^3)$ から、数 $\Phi_{X,\ft}\in\F$ を読み取ったものが、Ozsváth--Szabó の 4 次元不変量である\tC（[OS10]）。Seiberg--Witten 不変量と同じように、シンプレクティック多様体で $0$ でないことなどが知られている\tC。
+\begin{prop}\label{G:prop:van}
+\tP（上の構成と、$\Phi_{X,\ft}$ が $N$ のとり方によらないことを認めて）$X$ が、L 空間 $N$（たとえば $S^3$、レンズ空間、$\Sigma(2,3,5)$）で、$b_+(X_i)\ge1$ の 2 つに分けられるなら、すべての $\ft$ について $\Phi_{X,\ft}=0$ である。
+\end{prop}
+\begin{proof}
+$H^1(N)=0$ なので、Mayer--Vietoris の列から、$H^2(X)\to H^2(X_1)\oplus H^2(X_2)$ は単射である。よって $\ft$ は 2 つの制限で決まり、$\Phi_{X,\ft}$ は、上の図の合成そのものである。L 空間では $\HFred(N)=0$ だから、合成は $0$ である。
+\end{proof}
+ゲージ4 定理 6.17 のあとで述べた、正のスカラー曲率をもつ $N$ についての消滅と、同じ形の議論である。L 空間は、それより広い。
+
+\subsection{まとめ}\label{G:ss:sum}
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+図 & 読み取るもの & 分かること \\
+\midrule
+曲線と二角形（§\ref{C:sec3}） & $\HFm$、$\HFh$ & $S^3$、$S^1\times S^2$、レンズ空間の計算 \\
+点と矢印（§\ref{E:sec5}） & $\CFK(K)$ & 種数、$\tau$、Alexander 多項式 \\
+箱のジグザグ（§\ref{F:ss:cone}） & $\HFm(S^3_n(K))$ & $\Sigma(2,3,5)$、$\Sigma(2,3,7)$ などの計算 \\
+釘とゴムひも（§\ref{F:ss:peg}） & $\dim\HFh(S^3_{p/q}(K))$ & どの手術が L 空間になるか \\
+根（§\ref{G:ss:root}） & $\HFm(\Sigma(p,q,r))$ & $d$ と $\HFred$ \\
+塔の高さ（§\ref{G:ss:d}） & $d(Y,\fs)$ & 負定値の $X$ の制限、スライスでない結び目、エキゾチックな $\R^4$ \\
+\bottomrule
+\end{tabular}
+\caption{この巻で使った図と、そこから分かること}\label{G:tab:sum}
+\end{table}
+位相的な世界では、どのホモロジー球面も可縮な多様体の境界になり、$\Delta_K=1$ の結び目は円板を張る。滑らかな世界では、塔の高さ $d$ と $V_0$ が、それを妨げる。第2巻の最後の表（滑らかな世界と位相的な世界の違い）に、この巻で、境界のある多様体と結び目についての計算できる道具が加わった。
+
+\subsection*{§\ref*{G:sec7} のつまずきやすい点}
+\begin{itemize}[leftmargin=1.4em]
+\item 不等式 \eqref{G:eq:ineq} は、$X$ が負定値のときだけ成り立つ。正定値なら、$-X$ と $-Y$ に使う。
+\item $d(Y)=0$ でも、$Y$ が可縮な滑らかな多様体の境界になるとは限らない。$d$ は必要条件を与えるだけである。たとえば $\Sigma(2,3,7)$ は $d=0$ だが、Rokhlin 不変量が $1$ なので、境界にならない。
+\item \eqref{G:eq:tau} の $\tau$ は数列で、§\ref{E:ss:read} の結び目の $\tau(K)$ とは別のものである。
+\end{itemize}
+
+\begin{keybox}{§7 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 負定値の $X$、$\bd X=Y$ について、$c_1(\ft)^2+b_2(X)\le4d(Y,\ft|_Y)$。
+\item $d$ は、ホモロジー同境の不変量で、加法的。$d(S^3_{+1}(K))=-2V_0(K)$。$K$ がスライスなら $V_0(K)=0$。
+\item $L(p,1)$ の $d$ は $\frac14(1-\frac{k^2}p)$（$|k|\le p$、$k\equiv p\pmod2$）。有理ホモロジー球体を境界づけるなら、$m^2$ 個のうち $m$ 個以上が $0$。
+\item 鉛管の数列 $\tau(n)$ の谷と峠から、$\HFm$ の根が描ける。
+\item $\Trh$ の Whitehead 二重は、位相的にはスライスで、滑らかにはそうでない。そこから、エキゾチックな $\R^4$ ができる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{G:sec7} の問題}
+\begin{probl}{★標準}{G_lens}
+(a) $L(5,1)$ の 5 つの $d$ を求め、$L(5,1)$ が有理ホモロジー球体の境界にならないことを、2 通りの方法で示せ。(b) $L(4,1)$ の 4 つの $d$ の表を、$k$ の値から確かめよ。(c) $L(16,1)$ は、有理ホモロジー球体の境界になるか。(d) $L(p,1)$ が有理ホモロジー球体の境界になるような $p>1$ は、$4$ だけであることを示せ。
+\end{probl}
+\begin{probl}{標準}{G_root}
+(a) $\Sigma(2,3,13)$ では、$e_0=-1$、$\frac{\alpha_i}{\omega_i}=2,3,\frac{13}2$ である。$n\le13$ の範囲で $\tau(n)$ を計算し、根の図を確かめよ（$v_0$ の次数は $0$ である）。(b) $\HFm(\Sigma(2,3,13))$ を直和の形で書き、$\dim\HFh$ を求めよ。(c) $\Sigma(2,3,11)$（$e_0=-2$、$\frac{\alpha_i}{\omega_i}=2,\frac32,\frac{11}9$）について、$b_2$ と $v_0$ の次数を求めよ。$d=2$ を確かめ、$\Sigma(2,3,11)$ がどんな滑らかな多様体の境界にならないかを述べよ。
+\end{probl}
+\begin{probl}{標準}{G_def}
+整係数ホモロジー球面 $Y$ が、滑らかな単連結の $X$ の境界であるとする。(a) $X$ の形式が偶で負定値なら、$b_2(X)\le4d(Y)$ であることを示せ。(b) $Y=\Sigma(2,3,5)$ で、$X$ の形式が偶で負定値なら、$b_2(X)=8$ であることを示せ（偶のユニモジュラー形式の符号数は $8$ で割れる。$b_2=0$ も除け）。(c) $S^3_{+1}(\Trh)$ は、負定値の偶の形式をもつ単連結な多様体の境界にならないことを示せ。
+\end{probl}
+\begin{probl}{発展}{G_slice}
+(a) 正のトーラス結び目 $T_{p,q}$（$p,q\ge2$）について $V_0\ge1$ を、命題~\ref{F:prop:stair} から示し、スライスでないことを結論せよ。(b) $\eight$ では $V_0(\eight)=V_0(\overline{\eight})=0$ である。この結果から、$\eight$ がスライスかどうかについて何がいえるか。$\eight$ がスライスでないことは、$\Delta(T)=f(T)f(T^{-1})$ という、スライス結び目の必要条件（Fox--Milnor）から示せることを確かめよ。(c) 定理~\ref{G:thm:exotic} の証明の第 3 段で、$K$ が滑らかにスライスなら、どこで議論が止まるかを説明せよ。
+\end{probl}

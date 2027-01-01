@@ -1,0 +1,258 @@
+%==================================================
+% 4次元多様体 第3巻　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{二角形を数える：種数 1 の計算}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item トーラスの上の 2 本の曲線の交点を生成元、二角形を微分とする複体を作る。$\bd^2=0$ の理由を、絵で理解する。
+\item 基点を通る回数を $U$ で記録して、$\HFm$、$\HFi$、$\HFp$、$\HFh$ の 4 つの版を作る。
+\item 生成元を 2 つずつ消す計算のしかた（消去補題）を身につける。
+\item $S^3$、$S^1\times S^2$、レンズ空間の Floer ホモロジーを計算する。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{二角形}\label{C:ss:bigon}
+この節では、$\Sigma$ をトーラス、$\alpha$、$\beta$ を、どちらも 1 点に縮まない単純閉曲線とする。
+\begin{defn}\label{C:def:bigon}
+$D$ を、2 つの角をもつ円板とする。$x,y\in\alpha\cap\beta$ について、$x$ から $y$ への\emph{二角形}とは、向きを保つはめ込み $u:D\to\Sigma$ で、次をみたすものである（$D$ の微分同相だけ違うものは、同じとみなす）。$D$ の縁を反時計回りに 1 周すると、$x$ から $\alpha$ の上を通って $y$ へ行き、$y$ から $\beta$ の上を通って $x$ へ戻る。2 つの角は、どちらも出っぱった（$180^\circ$ より小さい）角である。
+\end{defn}
+\begin{zus}
+\begin{zu}{$D$}
+\begin{tikzpicture}[scale=1]
+\fill[nfill] (0,-1) .. controls (.95,-.5) and (.95,.5) .. (0,1) .. controls (-.95,.5) and (-.95,-.5) .. (0,-1);
+\draw[al,->,>=tikzcd to] (0,-1) .. controls (.95,-.5) and (.95,.5) .. (0.03,.97);\draw[be,->,>=tikzcd to] (0,1) .. controls (-.95,.5) and (-.95,-.5) .. (-.03,-.97);
+\node[gen] at (0,-1){};\node[gen] at (0,1){};\node[labs,below=2pt] at (0,-1){$x$};\node[labs,above=2pt] at (0,1){$y$};\node[labs,alc] at (.98,0){$\alpha$};\node[labs,bec] at (-.98,0){$\beta$};
+\end{tikzpicture}
+\end{zu}\qquad\quad\zuto{u}\quad
+\begin{zu}{上の側の二角形}
+\begin{tikzpicture}[scale=1]
+\fill[nfill] (0,0) arc[start angle=180,end angle=0,x radius=1,y radius=.95];\draw[al] (-.6,0)--(2.6,0);\draw[be] (0,-.6)--(0,0) arc[start angle=180,end angle=0,x radius=1,y radius=.95]--(2,-.6);
+\node[gen] at (0,0){};\node[gen] at (2,0){};\node[labs,below left] at (0,0){$x$};\node[labs,below right] at (2,0){$y$};
+\draw[->,>=tikzcd to,alc] (.7,.14)--(1.3,.14);
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{下の側の二角形}
+\begin{tikzpicture}[scale=1]
+\fill[nfill] (0,0) arc[start angle=180,end angle=360,x radius=1,y radius=.95];\draw[al] (-.6,0)--(2.6,0);\draw[be] (0,.6)--(0,0) arc[start angle=180,end angle=360,x radius=1,y radius=.95]--(2,.6);
+\node[gen] at (0,0){};\node[gen] at (2,0){};\node[labs,above left] at (0,0){$y$};\node[labs,above right] at (2,0){$x$};
+\draw[->,>=tikzcd to,alc] (1.3,-.14)--(.7,-.14);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+水平な $\alpha$ の\emph{上}にある二角形は、左の交点から右の交点へ、\emph{下}にある二角形は、右から左へ向かう。
+
+\paragraph{なぜ二角形か}$\Sigma$ に複素構造を入れる。Floer 理論では、$x$ から $y$ への、正則な帯
+\[
+u:\R\times[0,1]\to\Sigma,\qquad u(\cdot,0)\in\alpha,\quad u(\cdot,1)\in\beta,\quad s\to-\infty\text{ で }x,\ s\to+\infty\text{ で }y
+\]
+を、$s$ 方向の平行移動で割って数える（ゲージ4 §7.3）。複素座標は $s+it$ なので、帯の縁を反時計回りに回ると、下の縁 $t=0$ の上を $s$ の増える向きに、つまり $\alpha$ の上を $x$ から $y$ へ進む。帯は、2 点を除いた閉じた円板と、正則に同型である。$\Sigma$ は複素 1 次元なので、正則な帯は、分岐点を除いて、向きを保つはめ込みである。帯の族の次元は、分岐点がなく 2 つの角が出っぱっているとき $1$（平行移動の分）で、内部の分岐点 1 つにつき $2$、縁の上の分岐点 1 つにつき $1$、角が $180^\circ$ 広がるごとに $1$ だけ増える\tC（[dSRS]）。よって、平行移動だけを自由度にもつ帯には、分岐点がなく、2 つの角が出っぱっている。これが二角形である。逆に、二角形 $u:D\to\Sigma$ があると、$\Sigma$ の複素構造を $D$ に引き戻して、Riemann の写像定理を使えば、$D$ は帯と同型で、その同型は平行移動を除いて 1 通りである。よって、\emph{二角形 1 つが、正則な帯の類 1 つにあたる}。方程式を解く代わりに、絵を見ればよい。
+
+\paragraph{平面にほどく}二角形は単連結なので、普遍被覆 $\R^2\to\Sigma$ に持ち上がる。$\alpha$ の持ち上げ $\tilde\alpha$ を 1 本とり、水平な直線に直す。二角形は、$\tilde\alpha$ と、$\beta$ の 1 本の持ち上げ $\tilde\beta$ の間にある。$\tilde\beta$ は、平面の中の、自分と交わらない曲線である。
+
+\subsection{鎖複体}\label{C:ss:complex}
+曲線の上にない基点 $w$ を選ぶ。二角形 $u$ が $w$ を覆う回数を $n_w(u)$ と書く。平面では、$w$ のすべての持ち上げを描いて、中に入った個数を数えればよい。
+\begin{defn}\label{C:def:cf}
+$\CFm(\Sigma,\alpha,\beta,w)$ を、$\alpha\cap\beta$ を基底とする自由 $\tow$ 加群とし
+\[
+\bd x=\sum_{y}\ \sum_{u:\,x\to y}U^{n_w(u)}\,y
+\]
+とおく（$u$ は、$x$ から $y$ への二角形を動く）。
+\end{defn}
+\begin{prop}\label{C:prop:d2}
+\tC\ $\alpha\cap\beta\ne\emptyset$ で、二角形が有限個なら、$\bd^2=0$ である。
+\end{prop}
+\src{V.~de Silva, J.~W.~Robbin, D.~A.~Salamon, Combinatorial Floer homology [dSRS]。$\alpha$ と $\beta$ がアイソトピックでない場合を、基点なしで扱っている。$w$ を通る回数は、下の説明のように、切り方によらない。アイソトピックな場合（例~\ref{C:ex:s1s2}）は、定理~\ref{D:thm:inv} に含まれる。}
+理由は絵で分かる。$\bd^2x$ の $z$ の係数は、二角形 $x\to y$ と $y\to z$ の組の個数である。2 つの二角形を、$y$ で接する辺に沿って貼ると、\emph{角の 1 つが $270^\circ$ にへこんだ}円板ができる。へこんだ角からは、2 方向に切り込みを入れられる。
+\begin{zus}
+\begin{zu}{へこんだ円板 $x\to z$}
+\begin{tikzpicture}[scale=.95,rounded corners=5pt]
+\fill[nfill] (0,0)--(0,1.7)--(3.3,1.7)--(3.3,-1.1)--(2,-1.1)--(2,0);
+\draw[al] (-.5,0)--(3.8,0);\draw[be] (0,-.5)--(0,1.7)--(3.3,1.7)--(3.3,-1.1)--(2,-1.1)--(2,.95)--(1,.95)--(1,-.6);
+\foreach \x/\y/\l/\a in {0/0/x/below left,2/0/z/below left,1/0/y/below left,3.3/0/y'/below right}{\node[gen] at (\x,\y){};\node[labs,\a] at (\x,\y){$\l$};}
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$\alpha$ に沿って切る：$x\to y'\to z$}
+\begin{tikzpicture}[scale=.95,rounded corners=5pt]
+\fill[blue!14] (0,0)--(0,1.7)--(3.3,1.7)--(3.3,0);\fill[orange!30] (3.3,0)--(3.3,-1.1)--(2,-1.1)--(2,0);
+\draw[al] (-.5,0)--(3.8,0);\draw[be] (0,-.5)--(0,1.7)--(3.3,1.7)--(3.3,-1.1)--(2,-1.1)--(2,0);
+\foreach \x/\y/\l/\a in {0/0/x/below left,2/0/z/below left,3.3/0/y'/below right}{\node[gen] at (\x,\y){};\node[labs,\a] at (\x,\y){$\l$};}
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$\beta$ に沿って切る：$x\to y\to z$}
+\begin{tikzpicture}[scale=.95,rounded corners=5pt]
+\fill[blue!14] (0,0)--(0,1.7)--(3.3,1.7)--(3.3,-1.1)--(2,-1.1)--(2,.95)--(1,.95)--(1,0);\fill[orange!30] (1,0)--(1,.95)--(2,.95)--(2,0);
+\draw[al] (-.5,0)--(3.8,0);\draw[be] (0,-.5)--(0,1.7)--(3.3,1.7)--(3.3,-1.1)--(2,-1.1)--(2,.95)--(1,.95)--(1,-.6);
+\foreach \x/\y/\l/\a in {0/0/x/below left,2/0/z/below left,1/0/y/below left}{\node[gen] at (\x,\y){};\node[labs,\a] at (\x,\y){$\l$};}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+切り方は、$\alpha$ に沿うものと、$\beta$ に沿うものの、ちょうど 2 通りである。どちらも同じ円板を切ったものなので、$w$ を通る回数の合計は等しい。よって、$z$ の係数は $2U^{n}=0$ の和になる。切り込みの深さを変えると、正則な円板の 1 次元の族ができ、その両端がこの 2 通りの分解である。これは、有限次元の Morse 理論で、2 回折れた軌道が 2 つずつ組になること（ゲージ4 定理 4.9 の前後）と同じ仕組みである。
+
+\begin{ex}[3 点の図]\label{C:ex:three}
+§\ref{A:ss:three} の絵で、基点を $w$ だけにする。二角形は 2 つあり、平面の中で、ほかの交点の組には二角形がない。
+\begin{zus}
+\lfig[.95]{tre_w}\qquad\qquad
+\begin{tikzcd}[row sep=1.3em,column sep=2.2em]
+& b\arrow[dl,"U"',har]\arrow[dr,"1"]\\ a & & c
+\end{tikzcd}\qquad\qquad
+$\bd b=Ua+c$
+\end{zus}
+$c=Ua+\bd b$ なので、ホモロジーは $\tow$ で、生成元は $a$ の類である。$\alpha$ と $\beta$ は、動かせば 1 回だけ交わるようにできるので、$Y=S^3$ である。交点が $1$ つの図からも $\tow$ が得られ、答えは一致する。
+\end{ex}
+
+\subsection{消去補題}\label{C:ss:cancel}
+例の中の $b$ と $c$ のように、係数 $1$ の矢印で結ばれた 2 つの生成元は、まとめて消せる。
+\begin{lem}[消去補題]\label{C:lem:cancel}
+\tP\ $R$ を、$\F$ を含む可換環、$C$ を、有限個の基底をもつ自由 $R$ 加群の複体とする。基底の元 $x,y$ について、$\bd x=y+\cdots$（$y$ の係数が $1$）なら、$C$ は、$x,y$ を除いた残りの基底をもつ複体 $C'$ とホモトピー同値である。$C'$ の微分は、$C$ の微分に、ジグザグ $p\to y\leftarrow x\to q$ の寄与を足したもの、つまり
+\[
+\bd'p=\bd p+(\bd p\text{ の }y\text{ の係数})\cdot(\bd x-y)\qquad(x,y\text{ の項は除く})
+\]
+である。
+\end{lem}
+\begin{proof}
+$y$ の代わりに $\bd x$ を基底に使う。$p$（$\ne x,y$）の微分が $y$ を係数 $r$ で含むとき、$p$ を $p':=p+rx$ に取り替えると、$\bd p'=\bd p+r\,\bd x$ から $y$ の項が消える。新しい基底 $x,\bd x,p',\dots$ で、$x$ と $\bd x$ の張る部分は部分複体で、$\bd p'$ の中に $\bd x$ は現れない。$\bd^2=0$ から、$\bd p'$ の中に $x$ も現れない（現れれば、$\bd^2p'$ に $\bd x$ が残る）。よって $C$ は、$R\langle x,\bd x\rangle$ と、$p'$ の張る部分複体の直和である。前者は可縮なので、後者とホモトピー同値である。$\bd p'$ の中の $q$ の係数は、$\bd p$ の $q$ の係数に、$r\cdot(\bd x\text{ の }q\text{ の係数})$ を足したものである。
+\end{proof}
+\begin{zus}
+\begin{zu}{消す前}
+\begin{tikzcd}[row sep=1.6em,column sep=3em]
+p\arrow[r]\arrow[dr,"r"'] & q\\ x\arrow[r,"1"',path]\arrow[ur,"s" near start] & y
+\end{tikzcd}
+\end{zu}\qquad\zutoi{x,y\text{ を消す}}\qquad
+\begin{zu}{消した後}
+\begin{tikzcd}[row sep=1.6em,column sep=3em]
+p\arrow[r,shift left=.6ex]\arrow[r,shift right=.6ex,"rs"',path] & q
+\end{tikzcd}
+\end{zu}
+\end{zus}
+曲線を動かすと、小さい二角形が 1 つできて、交点が 2 つ増えることがある。増えた 2 点は係数 $1$ の矢印で結ばれるので、消去補題で消せる。残った複体が、もとの複体と一致することを確かめれば、アイソトピーで変わらないことが分かる\tC（[dSRS]。基点を通らないように動かす）。
+
+\subsection{次数と、4 つの版}\label{C:ss:versions}
+二角形 $u:x\to y$ があるとき
+\begin{equation}\label{C:eq:gr}
+M(x)-M(y)=1-2n_w(u),\qquad M(Ux)=M(x)-2
+\end{equation}
+となるように、次数 $M$（\emph{Maslov 次数}）を決める。$Y$ が有理ホモロジー球面なら、同じ $\tilde\beta$ の上の交点の間で、矛盾なく決まる\tC（§\ref{D:ss:thm}）。$\bd$ は次数を $1$ 下げる。ほどいた曲線 $\tilde\beta$ に沿って、$\tilde\alpha$ との次の交点へ進むと、間の弧は $\tilde\alpha$ の片側にあり、いつも二角形を 1 つ囲む。だから、\emph{$\tilde\beta$ に沿って 1 歩ずつ進むだけで、その上のすべての交点の次数の差が分かる}。
+
+\begin{ex}\label{C:ex:grading}
+例~\ref{C:ex:three} では、$b\to c$ から $M(b)-M(c)=1$、$b\to a$ から $M(b)-M(a)=1-2=-1$ である。残る生成元 $a$ の次数を $0$ とすると、$M(a)=0$、$M(b)=-1$、$M(c)=-2$ である。
+\end{ex}
+
+$\CFm$ から、3 つの複体を作る。
+\[
+\CFi:=\CFm\ot_{\tow}\F[U,U^{-1}],\qquad \CFp:=\CFi/\CFm,\qquad \CFh:=\CFm/U\CFm .
+\]
+それぞれのホモロジーを $\HFi$、$\HFp$、$\HFh$ と書く。$\CFh$ では、$w$ を通らない二角形だけを数える。$S^3$ では
+\begin{zus}
+\begin{zu}{$\HFm=\tow$}
+\begin{tikzpicture}[y=0.5cm]
+\foreach \k in {0,1,2}{\node[gen] at (0,-\k){};}\draw (0,0)--(0,-2);\draw[densely dotted,line width=.8pt] (0,-2.2)--(0,-3);
+\node[labs,whc,anchor=east] at (-.2,0){$0$};\node[labs,whc,anchor=east] at (-.2,-1){$-2$};
+\end{tikzpicture}
+\end{zu}\quad\zuto{}\quad
+\begin{zu}{$\HFi=\F[U,U^{-1}]$}
+\begin{tikzpicture}[y=0.5cm]
+\foreach \k in {-2,...,2}{\node[gen] at (0,-\k){};}\draw (0,2)--(0,-2);\draw[densely dotted,line width=.8pt] (0,-2.2)--(0,-3);\draw[densely dotted,line width=.8pt] (0,2.2)--(0,3);
+\node[labs,whc,anchor=east] at (-.2,0){$0$};\node[labs,whc,anchor=east] at (-.2,1){$2$};
+\end{tikzpicture}
+\end{zu}\quad\zuto{}\quad
+\begin{zu}{$\HFp=\F[U,U^{-1}]/\tow$}
+\begin{tikzpicture}[y=0.5cm]
+\foreach \k in {-1,-2}{\node[gen] at (0,-\k){};}\draw (0,1)--(0,2);\draw[densely dotted,line width=.8pt] (0,2.2)--(0,3);\path (0,-3)--(0,-2);
+\node[labs,whc,anchor=east] at (-.2,1){$2$};\node[labs,whc,anchor=east] at (-.2,2){$4$};
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{$\HFh=\F$}
+\begin{tikzpicture}[y=0.5cm]
+\node[gen] at (0,0){};\node[labs,whc,anchor=east] at (-.2,0){$0$};\path (0,-3)--(0,3);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+となる。下へ続く塔が $\HFm$、上へ続く塔が $\HFp$ である。
+\begin{rem}[次数の約束]\label{C:rem:norm}
+この巻では、$\HFm(S^3)$ の生成元の次数を $0$ とする。$\HFh(S^3)$ の生成元と同じ次数なので、計算しやすい。Ozsváth--Szabó の論文では、$\HFm(S^3)$ の一番上が $-2$、$\HFp(S^3)$ の一番下が $0$ である。この巻の $\HFm$、$\HFi$、$\HFp$ の次数は、論文の次数より $2$ 大きく、$\HFh$ の次数は論文と同じである。
+\end{rem}
+短完全列 $0\to\CFm\to\CFi\to\CFp\to0$ と $0\to\CFm\xrightarrow{U}\CFm\to\CFh\to0$ から、2 つの長完全列が出る。2 つ目を使うと、$\HFh$ は $\HFm$ から計算できる。
+\begin{prop}\label{C:prop:hat}
+\tP\ $H$ を、次数つきの有限生成 $\tow$ 加群とすると、$H\cong\bigoplus_{i=1}^{r}\tow_{(d_i)}\oplus\bigoplus_{j=1}^{t}(\tow/U^{k_j})_{(e_j)}$ と、順序を除いて 1 通りに分かれる（添字は、生成元の次数）。$\HFm\cong H$ なら、$\dim\HFh=r+2t$ である。
+\end{prop}
+\begin{proof}
+$\tow$ は単項イデアル整域で、斉次な（1 つの次数だけをもつ）元の生成するイデアルは、$0$ か $U^k$ の生成するものである。次数を保って基底を取り替えれば、有限生成加群の構造定理の証明がそのまま使える。完全列
+\[
+\HFm\xrightarrow{U}\HFm\to\HFh\to\HFm\xrightarrow{U}\HFm
+\]
+から、$\dim\HFh=\dim\Coker U+\dim\Ker U$ である。$\tow$ は $1+0$、$\tow/U^k$ は $1+1$ を寄与する。
+\end{proof}
+\begin{zus}
+\begin{zu}{$\tow$：上の端だけ}
+\begin{tikzpicture}[y=0.5cm]
+\foreach \k in {0,1,2}{\node[gen] at (0,-\k){};}\draw (0,0)--(0,-2);\draw[densely dotted,line width=.8pt] (0,-2.2)--(0,-3);\draw[khred] (0,0) circle(3.4pt);
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$\tow/U^3$：上の端と下の端}
+\begin{tikzpicture}[y=0.5cm]
+\foreach \k in {0,1,2}{\node[gen] at (0,-\k){};}\draw (0,0)--(0,-2);\draw[khred] (0,0) circle(3.4pt);\draw[khred] (0,-2) circle(3.4pt);\path (0,-3)--(0,-2);
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{yoko}{6.4cm}赤い丸が、$\HFh$ の基底にあたる所である。$U$ の像に入らない上の端と、$U$ で消える下の端を数える。\end{yoko}
+\end{zus}
+
+\subsection{\texorpdfstring{$S^1\times S^2$}{S1×S2} とレンズ空間}\label{C:ss:ex}
+\begin{ex}[$S^1\times S^2$]\label{C:ex:s1s2}
+$\alpha$ と $\beta$ が平行なら、交点がない。生成元のない図からは $0$ しか出ないが、これは正しい答えではない。$\beta$ を波打たせて、2 点 $x,y$ で交わるようにする。ほどくと、次のようになる。
+\begin{zus}
+\begin{tikzpicture}[scale=1]
+\foreach \s in {0,4}{\fill[nfill] (\s,0) arc[start angle=180,end angle=0,x radius=1,y radius=.75];\fill[blue!14] (\s+2,0) arc[start angle=180,end angle=360,x radius=1,y radius=.75];
+\draw[be] (\s,0) arc[start angle=180,end angle=0,x radius=1,y radius=.75] arc[start angle=180,end angle=360,x radius=1,y radius=.75];
+\node[gen] at (\s,0){};\node[gen] at (\s+2,0){};\node[labs,above left] at (\s,0){$x$};\node[labs,above right] at (\s+2,0){$y$};\node[wpt] at (\s+1,-.55){};\node[labs,anchor=west] at (\s+1.05,-.55){$w$};
+\node[labs] at (\s+1,.35){$u_1$};\node[labs] at (\s+3,-.35){$u_2$};}
+\draw[al] (-.6,0)--(8.6,0);\node[gen] at (8,0){};\node[labs,above right] at (8,0){$x$};
+\end{tikzpicture}
+\end{zus}
+$x$ から $y$ へ、二角形が 2 つある。どちらも $w$ を通らないので、$\bd x=2y=0$ である。よって
+\[
+\HFm(S^1\times S^2)=\tow\oplus\tow,\qquad \HFh(S^1\times S^2)=\F\oplus\F
+\]
+で、2 つの塔の次数の差は $1$ である。$b_1(Y)>0$ のときは、このように、$\alpha$ と $\beta$ を十分に巻きつけて交わらせておく必要がある。この条件を、図式の\emph{許容性}という（§\ref{D:ss:thm}）。
+\end{ex}
+
+\begin{ex}[レンズ空間]\label{C:ex:lens}
+例~\ref{B:ex:genus1} の $L(p,q)$ の図では、$\tilde\alpha$ も $\tilde\beta$ も直線なので、1 回しか交わらない。だから、二角形は 1 つもない。$\bd=0$ で
+\[
+\HFm(L(p,q))=\bigoplus_{\fs}\HFm(L(p,q),\fs),\qquad\HFm(L(p,q),\fs)\cong\tow\quad(p\text{ 個の spin}^c\text{ 構造すべてで})
+\]
+である。$\HFh(L(p,q))=\F^p$ で、次元は $|H_1|$ に等しい。
+\end{ex}
+レンズ空間どうしの違いは、加群の形だけからは見えない。違いは、生成元の次数を、有理数の値に決めたとき、はじめて現れる（§\ref{G:ss:lens}）。
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[leftmargin=1.4em]
+\item 矢印の向きは、縁を反時計回りに回るとき、$\alpha$ の上を進む向きで決まる。$\alpha$ の上の側と下の側で、左右が逆になる。
+\item 二角形の中に、別の交点や曲線の一部があってもよい。2 つの角が出っぱっていて、縁が正しく並んでいれば、数える。
+\item $\HFm$ の塔が無限に続くのは、解析の都合ではない。$\HFh$ では見えない情報（塔の上の端の次数、塔につながる有限な部分）が、$\HFm$ には残っている。
+\end{itemize}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 種数 $1$ の図では、正則な円板は二角形で、平面にほどいて数えられる。$\bd x=\sum U^{n_w}y$。
+\item $\bd^2=0$ は、へこんだ円板の 2 通りの切り方から出る。
+\item 係数 $1$ の矢印で結ばれた組は、ジグザグの寄与を足して、消せる。
+\item $\HFm$ は $\tow$ と $\tow/U^k$ の直和。$\dim\HFh=$（塔の個数）$+2$（有限な部分の個数）。
+\item $\HFm(S^3)=\tow$、$\HFm(S^1\times S^2)=\tow^2$、$\HFm(L(p,q))=\tow^p$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_five}
+次の図は、$S^3$ を表す、交点が 5 つの図である。
+\begin{zus}
+\lfig[.9]{five_s3}
+\end{zus}
+(a) 二角形をすべて見つけ、$\bd$ を書け（6 つある。$p_0\to p_3$、$p_4\to p_1$ の二角形も探せ）。(b) $p_0$ の次数を $0$ として、ほかの次数を求めよ。(c) $\HFm$ と $\HFh$ を計算し、$S^3$ の答えと合うことを確かめよ。
+\end{probl}
+\begin{probl}{★標準}{C_cancel}
+$\tow$ 上の複体で、基底 $x_1,x_2,y_1,y_2$、微分 $\bd x_1=Uy_1+y_2$、$\bd x_2=U^2y_2$、$\bd y_i=0$ をもつものを考える。(a) 消去補題で $x_1,y_2$ を消し、残った複体の微分を求めよ。(b) ホモロジーを求めよ。(c) 次数を、$y_1$ の次数を $0$ として決めよ。(d) $U=0$ としたときのホモロジーの次元を、命題~\ref{C:prop:hat} と比べよ。
+\end{probl}
+\begin{probl}{標準}{C_adm}
+例~\ref{C:ex:s1s2} の図で、基点 $w$ を二角形 $u_1$ の中に移す。(a) $\bd x$ を書き、ホモロジーが $\tow/(1+U)$ になることを示せ。(b) この加群で $U$ は可逆であることを示し、$S^1\times S^2$ の正しい答えと違うことを説明せよ。(c) 2 つの二角形の差 $u_1-u_2$ を、$\Sigma$ の上の領域とみると、縁は $\alpha$ と $\beta$ の 1 周ずつである。基点の位置と、この領域の関係が、(a) の原因であることを述べよ。
+\end{probl}

@@ -1,0 +1,143 @@
+%==================================================
+% 4次元多様体 第3巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：4 次元多様体}\\[6mm]
+{\Large\sffamily 第 3 巻}\\[8mm]
+{\Huge\sffamily\bfseries Heegaard Floer ホモロジー}\\[16mm]
+{\large 全 7 節　／　図を数えて計算する　／　全問に途中式つきの解答}\\[22mm]
+{\large 執筆：Claude　／　企画：森}\\[4mm]
+{\large 2027 年 1 月 1 日（v1）}\\[18mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、計算例の、プログラムによる別の方法での照合、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+\begin{minipage}{\linewidth}\small 曲面の上に 2 種類の曲線を描き、その間の二角形を数えると、3 次元多様体の不変量ができる。この巻では、この Heegaard Floer ホモロジーを、自分の手で計算できるようになることを目指す。前半では、$S^3$ やレンズ空間、三葉結び目や 8 の字結び目の複体を、絵から読み取る。後半では、結び目に沿う手術の Floer ホモロジーを、箱をつないだ図で計算し、Poincaré 球面 $\Sigma(2,3,5)$ と $\Sigma(2,3,7)$ の答えを求める。最後に、3 次元の答えを使って、4 次元多様体の交叉形式や、円板を張る結び目を調べ、エキゾチックな $\R^4$ を作る。解析による基本定理は引用する。全 4 巻のシリーズの第 3 巻である。\end{minipage}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{Heegaard 図式（§\ref{B:sec2}）}3 次元多様体と結び目を、曲面の上の曲線と基点で表し、$H_1$ と生成元を読み取れる。
+\item \komidashi{二角形を数える（§\ref{C:sec3}・§\ref{D:sec4}）}ほどいた絵の上で微分を求め、$\HFm$ と $\HFh$ を計算できる。種数が高いときの考え方を説明できる。
+\item \komidashi{結び目の複体（§\ref{E:sec5}）}三葉結び目、8 の字結び目、トーラス結び目の複体を、点と矢印の図で描ける。
+\item \komidashi{手術（§\ref{F:sec6}）}$\pm1$ 手術の $\HFm$ を、次数も含めて計算できる。
+\item \komidashi{4 次元への応用（§\ref{G:sec7}）}$d$ 不変量で、負定値の多様体を制限し、円板を張らない結び目を見つけられる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}第1巻（4次元多様体1）の、ハンドル分解（§2）、枠つき絡み目（§3）、手術とレンズ空間（§5）を使う。ホモロジーと双対性、$\tow$ のような 1 変数の多項式環の上の加群、鎖複体のホモロジーも使う。複素関数論は、Riemann の写像定理を、二角形を数える理由の説明で使うだけである。Floer 理論や Seiberg--Witten 理論の知識は、仮定しない。§\ref{G:sec7} の応用で、第2巻（ホモロジー球面、スライス結び目）と、ゲージ3 の Elkies の定理を引用する。
+
+\komidashi{図で読む}絵を先に見せて、式はあとから書く。描き方の約束は、§\ref{A:sec1} の前の「図の読み方」にある。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{すぐに計算したいとき}§\ref{A:ss:three}、§\ref{C:ss:bigon}〜§\ref{C:ss:versions}、§\ref{E:ss:trefoil}〜§\ref{E:ss:stair}、§\ref{F:ss:as}、§\ref{F:ss:cone}・§\ref{F:ss:ex}。
+\item \komidashi{4 次元への応用まで}上に加えて、§\ref{D:ss:shape}、§\ref{G:ss:d}・§\ref{G:ss:slice}、§\ref{G:ss:exotic}。
+\item \komidashi{はじめは飛ばしてよい}補題~\ref{D:lem:sym} と命題~\ref{D:prop:rect} の証明、§\ref{E:ss:grid}、命題~\ref{F:prop:trunc}・\ref{G:prop:dv} の証明、§\ref{G:ss:closed}。
+\end{itemize}
+★の付いた問題（必須問題）は、解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_lens}（§\ref{B:sec2}）、問~\ref{pr:C_five}・\ref{pr:C_cancel}（§\ref{C:sec3}）、問~\ref{pr:D_index}（§\ref{D:sec4}）、問~\ref{pr:E_t25}（§\ref{E:sec5}）、問~\ref{pr:F_v}・\ref{pr:F_cone}（§\ref{F:sec6}）、問~\ref{pr:G_lens}（§\ref{G:sec7}）である。
+
+\komidashi{3 つの札}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は、標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は、本文中に証明がある。引用した事実を認めたうえでの証明には、そのことを書いた。
+\item \tQ は、出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で、§\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+「証明」とあるものも、右の欄に書いた定理は引用している。
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+Heegaard 図式の存在、$H_1$、$\epsilon(\xx,\yy)$ & 証明（図式の変形の定理は引用） & §\ref{B:sec2} \\
+種数 $1$ での $\bd^2=0$ & 引用。理由を絵で説明 & §\ref{C:ss:complex} \\
+消去補題、$\HFh$ の次元 & 証明 & §\ref{C:sec3} \\
+$\Sym^g(\Sigma)$ が多様体、四角形を 1 回数えること & 証明（横断性は引用） & §\ref{D:sec4} \\
+$\HFm(Y,\fs)$ が不変量、次数の存在、$\HFi$ の形 & 引用 & §\ref{D:ss:thm} \\
+$-Y$、連結和での $d$ & 証明（複体の公式を引用） & §\ref{D:ss:dual} \\
+$\CFK(K)$ が不変量、種数、L 空間結び目、交代結び目 & 引用。例は図から計算 & §\ref{E:sec5} \\
+格子図の $\bd^2=0$ & 証明（$\HFKh$ との関係は引用） & §\ref{E:ss:grid} \\
+$V_s$ の性質、階段の $V_s$ & 証明 & §\ref{F:ss:as} \\
+大きい手術、写像錐、完全三角形、釘とゴムひも & 引用 & §\ref{F:sec6} \\
+$\pm1$ 手術の計算 & 証明（写像錐の公式を引用） & §\ref{F:ss:ex} \\
+負定値の不等式、対角化定理、ホモロジー同境 & 証明（コボルディズムの射、Elkies の定理を引用） & §\ref{G:ss:d}・§\ref{G:ss:slice} \\
+$d(S^3_{+1}(K))=-2V_0$、スライスなら $V_0=0$ & 証明（同上） & §\ref{G:ss:slice} \\
+レンズ空間の $d$、鉛管と根の定理 & 引用。例を計算 & §\ref{G:ss:lens}・§\ref{G:ss:root} \\
+有理ホモロジー球体の条件 & 証明（コボルディズムの射を引用） & §\ref{G:ss:lens} \\
+エキゾチックな $\R^4$ & 証明（Whitehead 二重の複体、Freedman、Quinn の定理を引用） & §\ref{G:ss:exotic} \\
+閉 4 次元多様体の不変量 & 引用。考え方を絵で示す & §\ref{G:ss:closed} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\hyoumidashi{この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7 節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：1 枚の絵を 3 通りに読む \\
+§\ref{B:sec2} & Heegaard 図式：曲線、基点と結び目、手術の図、生成元 \\
+§\ref{C:sec3} & 二角形を数える：$\bd^2=0$、消去補題、4 つの版、$S^3$ とレンズ空間 \\
+§\ref{D:sec4} & 種数が高いとき：対称積、領域と次元、四角形、基本定理 \\
+§\ref{E:sec5} & 結び目の複体：三葉、8 の字、階段、交代結び目、格子図 \\
+§\ref{F:sec6} & 手術を図で計算する：$V_s$、写像錐、$\pm1$ 手術、釘とゴムひも \\
+§\ref{G:sec7} & 4 次元へ：$d$ 不変量、スライス、レンズ空間、根、エキゾチックな $\R^4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\linespread{0.96}\selectfont\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+多様体は、滑らかで、向きづけられ、連結であるとする。係数は、とくに断らなければ $\F=\Z/2$ である。約束を表~\ref{A:tab:conv} にまとめる。いまは読まずに、必要になったら戻ればよい。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意 \\
+\midrule
+$\Sigma$ の向き & $\Sigma=\bd H_\alpha=-\bd H_\beta$ & [OS1] と同じ \\
+$x\to y$ の二角形 & 縁を反時計回りに、$x\to(\alpha)\to y\to(\beta)\to x$ & [OS1] と同じ \\
+$\HFm(S^3)$ の次数 & 上の端が $0$ & 文献の多くでは $-2$ \\
+$\tow_{(d)}$、$(\tow/U^k)_{(e)}$ & 生成元の次数が $d$、$e$ & $U$ は次数を $2$ 下げる \\
+$\F_{(e)}$ & $(\tow/U)_{(e)}$ & 1 次元 \\
+$A$、$M$ & Alexander 次数、Maslov 次数 & $A(U)=-1$、$A(V)=1$ \\
+$\Trh$、$\Tlh$ & 右手系、左手系の三葉結び目 & $\overline K$ は $K$ の鏡像 \\
+$S^3_{p/q}(K)$ & $K$ に沿う係数 $p/q$ の手術 & 第1巻 §5.2 \\
+$L(p,q)$ & 自明な結び目の $-p/q$ 手術 & 第1巻と同じ。[OS4] とは向きが逆 \\
+$\Sigma(p,q,r)$ & 特異点 $x^p+y^q+z^r=0$ のまわりの境界 & $\Sigma(2,3,5)=\bd M_{E_8}$ \\
+$d(Y,\fs)$ & $\HFm(Y,\fs)$ の塔の上の端の次数 & 文献の $d$ と同じ値 \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+\clearpage
+\input{yomikata.tex}
+\clearpage

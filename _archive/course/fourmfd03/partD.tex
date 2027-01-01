@@ -1,0 +1,190 @@
+%==================================================
+% 4次元多様体 第3巻　§4
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{種数が高いとき：対称積と四角形}\label{D:sec4}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 種数 $g$ の図では、$g$ 個の交点の組を、対称積 $\Sym^g(\Sigma)$ の 1 点とみる。円板は、$\Sigma$ の上の領域として描ける。
+\item 領域の角と Euler 標数だけから、円板の族の次元 $\mu$ を計算する。数えるのは $\mu=1$ のものである。
+\item 二角形の次に簡単な四角形は、いつも 1 回と数える。
+\item Heegaard Floer ホモロジーの基本定理を引用し、加群としての形、向きを逆にしたとき、連結和のときを調べる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{\texorpdfstring{$g$}{g} 個の点を、1 点とみる}\label{D:ss:sym}
+$\Sigma$ の上の、順序のない $g$ 個の点（重なってもよい）の全体を $\Sym^g(\Sigma)=\Sigma^g/S_g$ と書く。
+\begin{lem}\label{D:lem:sym}
+\tP\ $\Sigma$ に複素構造を入れると、$\Sym^g(\Sigma)$ は複素 $g$ 次元の滑らかな多様体になる。
+\end{lem}
+\begin{proof}
+点の重なり方ごとに見ればよいので、$\Sym^g(\C)$ が $\C^g$ と同一視できることを示す。$\{z_1,\dots,z_g\}$ に、多項式 $\prod(t-z_i)=t^g-\sigma_1t^{g-1}+\cdots\pm\sigma_g$ の係数 $(\sigma_1,\dots,\sigma_g)$ を対応させる。代数学の基本定理により全単射で、根は係数について連続なので、同相である。別の座標 $w=\phi(z)$ を使うと、$\prod(t-\phi(z_i))$ の係数は $z_i$ の対称な正則関数で、$\sigma_i$ の正則関数になる。だから、座標の取り替えは正則である。
+\end{proof}
+$\Ta:=\alpha_1\times\dots\times\alpha_g$ と $\Tb:=\beta_1\times\dots\times\beta_g$ は、$\alpha_i$ どうし、$\beta_j$ どうしが交わらないので、$\Sym^g(\Sigma)$ の中の $g$ 次元のトーラスである。$\Ta\cap\Tb$ の点は、どの $\alpha_i$、$\beta_j$ の上にも 1 点ずつある $g$ 個の点の組、すなわち定義~\ref{B:def:gen} の生成元である。$g=1$ の $\alpha$、$\beta$ の代わりに、$\Ta$、$\Tb$ を使って、同じことをする。
+\begin{defn}\label{D:def:disc}
+$\xx,\yy\in\Ta\cap\Tb$ とする。$\xx$ から $\yy$ への\emph{円板}とは、写像 $\phi:\R\times[0,1]\to\Sym^g(\Sigma)$ で、$\phi(s,0)\in\Ta$、$\phi(s,1)\in\Tb$ をみたし、$s\to-\infty$ で $\xx$、$s\to\infty$ で $\yy$ に近づくものである。その（この条件を保つ）ホモトピー類の全体を $\pi_2(\xx,\yy)$ と書く。
+\end{defn}
+円板の縁をたどると、$\alpha$ の上の道で $\xx$ から $\yy$ へ、$\beta$ の上の道で戻る。$\phi$ は、$\Sigma$ の中の $g$ 個の点の動きなので、縁の作る閉曲線は $\Sigma$ の中で（$\bal$、$\bbe$ を除いて）$0$ になる。よって、$\pi_2(\xx,\yy)\ne\emptyset$ なら $\epsilon(\xx,\yy)=0$ である。
+
+\paragraph{円板を、曲面の上に描く}$\Sym^g(\Sigma)$ への写像は、円板の各点に $g$ 個の点を対応させる。写像が正則なら、これは、円板の $g$ 重の分岐被覆 $S\to D$ と、写像 $S\to\Sigma$ の組と同じである。$g=2$ の例を 2 つ描く。
+\begin{zus}
+\begin{zu}{二角形と、動かない点：$S=D\sqcup D$}
+\begin{tikzpicture}[scale=1]
+\fill[nfill] (0,0) arc[start angle=180,end angle=0,x radius=.9,y radius=.8];\draw[al] (-.5,0)--(2.3,0);\draw[be] (0,-.5)--(0,0) arc[start angle=180,end angle=0,x radius=.9,y radius=.8]--(1.8,-.5);
+\node[gen] at (0,0){};\node[gen] at (1.8,0){};\node[labs,below left] at (0,0){$x_1$};\node[labs,below right] at (1.8,0){$y_1$};
+\begin{scope}[xshift=3.6cm]\draw[al] (-.5,0)--(.7,0);\draw[be] (.1,-.5)--(.1,.8);\node[gen] at (.1,0){};\node[labs,above right] at (.1,0){$x_2=y_2$};\end{scope}
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{四角形：$S$ は、1 点で分岐する 2 重被覆}
+\begin{tikzpicture}[scale=1]
+\fill[nfill] (0,0) rectangle (2.2,1.2);\draw[al] (-.4,0)--(2.6,0);\draw[al] (-.4,1.2)--(2.6,1.2);\draw[be] (0,-.4)--(0,1.6);\draw[be] (2.2,-.4)--(2.2,1.6);
+\foreach \x/\y/\l/\a in {0/0/x_1/below left,2.2/1.2/x_2/above right,2.2/0/y_1/below right,0/1.2/y_2/above left}{\node[gen] at (\x,\y){};\node[labs,\a] at (\x,\y){$\l$};}
+\node[font=\small,khred] at (1.1,.6){$\times$};
+\draw[->,>=tikzcd to,alc] (.8,.16)--(1.4,.16);\draw[->,>=tikzcd to,alc] (1.4,1.04)--(.8,1.04);
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+右の四角形では、向かい合う角 $x_1,x_2$ から、同時に 2 つの点が出発し、$\alpha$ の辺の上を進んで、$y_1,y_2$ に着く。途中で 2 つの点が重なる所が、分岐点（赤い $\times$）である。四角形の縁を反時計回りに回ると、$\alpha$ の辺の上を、$\xx$ の点から $\yy$ の点へ進む。
+
+\subsection{領域と、次元の公式}\label{D:ss:index}
+$\Sigma\setminus(\bal\cup\bbe)$ の連結成分を $D_1,\dots,D_m$ とする。円板 $\phi$ が $D_i$ の点を覆う回数を $n_i$ とすると、$\phi$ の\emph{領域} $D(\phi)=\sum n_iD_i$ が決まる。$n_w(\phi)$ は、基点 $w$ のある成分の係数である。$\phi$ が正則なら、被覆の回数は負にならないので、すべての $n_i\ge0$ である。この簡単な条件だけで、多くの円板が除ける。
+
+領域の図から、$\phi$ の属する族の次元が計算できる。角のある面 $D_i$ の \emph{Euler 測度}を
+\[
+e(D_i):=\chi(D_i)-\frac14\#\{\text{出っぱった角}\}+\frac14\#\{\text{へこんだ角}\}
+\]
+とし、$e(D(\phi))=\sum n_ie(D_i)$ とおく。交点 $x$ のまわりには 4 つの角がある。4 つの係数の平均を $n_x(D)$ とし、$n_\xx(D):=\sum_in_{x_i}(D)$ とする。
+\begin{thm}[Lipshitz]\label{D:thm:index}
+\tC\ $\phi$ の Maslov 指数（正則な円板の空間の、予想される次元）は
+\[
+\mu(\phi)=e(D(\phi))+n_\xx(D(\phi))+n_\yy(D(\phi))
+\]
+である。
+\end{thm}
+\src{R.~Lipshitz, A cylindrical reformulation of Heegaard Floer homology [Li]。$\mu$ と指数定理の関係は、ゲージ4 §3。}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+形 & $e$ & $n_\xx$ & $n_\yy$ & $\mu$ & \\
+\midrule
+二角形 & $1-\frac24=\frac12$ & $\frac14$ & $\frac14$ & $1$ & 数える\\
+四角形 & $1-\frac44=0$ & $\frac24$ & $\frac24$ & $1$ & 数える\\
+六角形（$g=3$、角は $\xx,\yy$ が交互） & $1-\frac64=-\frac12$ & $\frac34$ & $\frac34$ & $1$ & 数える\\
+へこんだ角が 1 つの二角形（§\ref{C:ss:complex}） & $1-\frac14+\frac14=1$ & $\frac14$ & $\frac34$ & $2$ & $\bd^2=0$ に使う\\
+中に $\xx$、$\yy$ の共通の点を含む四角形 & $0$ & $\frac24+1$ & $\frac24+1$ & $3$ & 数えない\\
+\bottomrule
+\end{tabular}
+\end{center}
+数えるのは、$\mu=1$ の類である。平行移動の分を割ると $0$ 次元になり、有限個の点が残る。表の最後の行から、四角形を数えるのは、中に $\xx$ の点がない、\emph{空の}ときだけであることが分かる。
+
+\begin{prop}\label{D:prop:rect}
+\tP\ 領域が、埋め込まれた空の四角形である類は、平行移動を除いて、ちょうど 1 つの正則な円板をもつ（対称積の複素構造は、$\Sigma$ の複素構造から決まるものとする）。
+\end{prop}
+\begin{proof}
+四角形は空なので、ほかの $g-2$ 個の点のまわりで領域の係数は $0$ である。正則な写像は、定値でなければ点のまわりを覆うので、これらの点は動かない。よって $g=2$ としてよい。正則な円板は、正則な 2 重分岐被覆 $\pi:S\to D$ と、領域の上への正則な写像 $S\to\Sigma$ の組である。領域の係数は四角形 $R$ の中で $1$、外で $0$ なので、後者は $R$ の上への次数 $1$ の正則な写像、すなわち同型で、$S=R$ である。$R$ から $D$（2 つの点 $\pm i$ を除いた円板）への 2 重の正則な被覆で、$x_1,x_2$ を $-i$ に、$y_1,y_2$ を $i$ に移し、$\alpha$ の辺を右の縁に、$\beta$ の辺を左の縁に移すものを数えればよい。
+
+四角形 $R$ は、ある長さの比のふつうの長方形に、角を角に移して正則に同型である。被覆の変換は、$x_1$ と $x_2$、$y_1$ と $y_2$ を入れ替える正則な対合なので、長方形の $180^\circ$ の回転に限る。逆に、この回転で割ると、中心で分岐する円板が得られ、縁の上の 2 点を $\pm i$ に移す同型は、平行移動を除いて 1 つである。$\alpha$ の辺は右の縁に移る。よって、円板はちょうど 1 つである。
+\end{proof}
+複素構造を少し動かして一般のものにしても、この 1 つが法 $2$ で $1$ 回と数えられること（横断性）は引用する\tC（[Li]・[SW]）。同じことは、角が $\xx,\yy$ の点に交互になる、埋め込まれた空の六角形や $2n$ 角形でも成り立つ。領域を上半平面に移し、$\xx$ の角を $p_i$、$\yy$ の角を $q_i$ とする。$D$ も、$-i$ が $0$、$i$ が $\infty$ になるように上半平面に移すと、求める $n$ 重の被覆は、$p_i$ を零点、$q_i$ を極とする $c\prod(t-p_i)/\prod(t-q_i)$（$c$ は実数。$\infty$ が角のときは、その因子を除く）である。$p_i$ と $q_i$ が交互に並ぶので、符号の正しい $c$ でたしかに上半平面を上半平面に移し、$c$ を正の数倍する自由度が、平行移動にあたる。
+
+どの図式も、曲線をアイソトピーとハンドルの滑りで動かすと、$w$ を含まない領域がすべて二角形と四角形になるようにできる（Sarkar--Wang [SW]）\tC。その図では、$\HFh(Y)$ は、空の二角形と四角形を数えるだけで計算できる。
+
+\subsection{基本定理}\label{D:ss:thm}
+基点 $w$ を選ぶ。$\xx$ から $\yy$ への $\mu(\phi)=1$ の類 $\phi$ について、一般の（概）複素構造での正則な円板の個数を、平行移動で割って法 $2$ で数えたものを $\#\phi\in\F$ とし
+\[
+\CFm(\Sigma,\bal,\bbe,w)=\bigoplus_{\xx\in\Ta\cap\Tb}\tow\,\xx,\qquad
+\bd\xx=\sum_{\yy}\ \sum_{\phi\in\pi_2(\xx,\yy),\ \mu(\phi)=1}\#\phi\cdot U^{n_w(\phi)}\,\yy
+\]
+とおく。$\CFi$、$\CFp$、$\CFh$ は、§\ref{C:ss:versions} と同じように作る。\eqref{B:eq:spinc} と、$\pi_2(\xx,\yy)\ne\emptyset\Rightarrow\epsilon(\xx,\yy)=0$ から、複体は spin$^c$ 構造ごとの直和になる。$b_1(Y)>0$ のときは、和が有限になるように、図式に\emph{許容性}の条件（$n_w=0$ で、縁が $\bal$、$\bbe$ の整数倍である、$0$ でない領域は、正の係数と負の係数をどちらももつ、など）を付ける。$b_1(Y)=0$ なら、条件は要らない。
+\begin{thm}[Ozsváth--Szabó]\label{D:thm:inv}
+\tC\ $\bd^2=0$ である。複体 $\CFm(\Sigma,\bal,\bbe,w)$ の、$\tow$ 加群の複体としてのホモトピー型は、複素構造、定理~\ref{B:thm:rs} の変形（図式の選び方）、基点によらない。よって、$\HFm(Y,\fs)$、$\HFi(Y,\fs)$、$\HFp(Y,\fs)$、$\HFh(Y,\fs)$ は、$(Y,\fs)$ の不変量である。
+\end{thm}
+\src{[OS1]・[OS2]。図式の変形が定める同型が、選び方によらないこと（自然性）は、Juhász--Thurston--Zemke [JTZ]。}
+\begin{thm}[Ozsváth--Szabó]\label{D:thm:inf}
+\tC\ $Y$ を有理ホモロジー球面とする。すべての $\fs$ について、$\HFm(Y,\fs)$ は有限生成 $\tow$ 加群で、$\HFi(Y,\fs)\cong\F[U,U^{-1}]$ である。$\bd$ が次数を $1$、$U$ が $2$ 下げるような、$\Q$ の値の次数 $M$ が定まり、$S^3$ では注意~\ref{C:rem:norm} の次数になる。
+\end{thm}
+\src{[OS2]。$\Q$ の値の次数は [OS4]・[OS10]。}
+相対的な次数は、$\phi\in\pi_2(\xx,\yy)$ について $M(\xx)-M(\yy)=\mu(\phi)-2n_w(\phi)$ で決まる。二角形では \eqref{C:eq:gr} である。絶対的な値の決め方は §\ref{G:ss:d} で述べる。
+
+\subsection{有理ホモロジー球面での形}\label{D:ss:shape}
+命題~\ref{C:prop:hat} と定理~\ref{D:thm:inf} を合わせると、有理ホモロジー球面では
+\begin{equation}\label{D:eq:shape}
+\HFm(Y,\fs)\ \cong\ \tow_{(d)}\ \oplus\ \HFred(Y,\fs),\qquad \HFred(Y,\fs)=\bigoplus_j(\tow/U^{k_j})_{(e_j)}
+\end{equation}
+となる。塔がちょうど 1 つと、有限次元の部分である。
+\begin{zus}
+\begin{tikzpicture}[y=.5cm]
+\foreach \k in {0,...,4}{\node[gen] at (0,-\k){};}\draw (0,0)--(0,-4);\draw[densely dotted,line width=.8pt] (0,-4.2)--(0,-5);\node[labs,whc,anchor=east] at (-.25,0){$d$};
+\foreach \k in {1,2}{\node[gen] at (1.3,-\k){};}\draw (1.3,-1)--(1.3,-2);\node[labs,whc,anchor=west] at (1.5,-1){$e_1$};
+\node[gen] at (2.6,-3){};\node[labs,whc,anchor=west] at (2.8,-3){$e_2$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (1,-4.1)--(3.2,-4.1) node[midway,below=5pt,labs]{$\HFred$};\node[labs,below] at (0,-5.1){塔};
+\end{tikzpicture}\qquad\qquad
+\begin{yokoc}{8cm}塔の上の端の次数 $d=d(Y,\fs)$ と、有限な部分 $\HFred$ が、$Y$ の情報である。$\HFi$ は塔だけを、$\HFh$ は塔と有限な部分の、上下の端を見ている。\end{yokoc}
+\end{zus}
+\begin{cor}\label{D:cor:rank}
+\tP（定理~\ref{D:thm:inf} を認めて）有理ホモロジー球面 $Y$ について、$\chi(\HFh(Y,\fs))=\pm1$ である。とくに $\dim\HFh(Y)\ge|H_1(Y;\Z)|$ である。
+\end{cor}
+\begin{proof}
+$\tow$ は単項イデアル整域なので、斉次な基底を取り替えると、$\CFm(Y,\fs)$ は、$\bd a=0$ の形の $\tow a$ と、$\bd x=U^ky$ となる組の直和になる。$k=0$ の組は、補題~\ref{C:lem:cancel} で消せる。\eqref{D:eq:shape} から、残る $a$ は 1 つである。$\tow a$ は、$\HFh$ に次数 $d$ の $\F$ を 1 つ与える。$k\ge1$ の組 $x,y$ は、$\HFh$ に 2 つの元を与え、$M(x)-M(y)=1-2k$ は奇数なので、Euler 標数では打ち消しあう。よって $\chi=\pm1$ で、$\HFh(Y,\fs)\ne0$ である。spin$^c$ 構造は $|H_1(Y)|$ 個ある。
+\end{proof}
+\begin{defn}\label{D:def:lspace}
+$\dim\HFh(Y)=|H_1(Y;\Z)|$ となる有理ホモロジー球面 $Y$ を、\emph{L 空間}という。すべての $\fs$ で $\HFred(Y,\fs)=0$、すなわち $\HFm(Y,\fs)\cong\tow$ であることと同じである。
+\end{defn}
+レンズ空間は L 空間である（例~\ref{C:ex:lens}）。名前はここから来ている。正のスカラー曲率の計量をもつ有理ホモロジー球面も L 空間である\tC（ゲージ4 定理 6.13 と、§\ref{A:ss:gauge} の同型から出る）。
+
+\subsection{向きを逆にする、つなげる}\label{D:ss:dual}
+$-Y$ は、$\Sigma$ の向きを逆にした図式で表せる。同じ絵を裏から見るので、円板の向きが逆になり、$\xx\to\yy$ の矢印が $\yy\to\xx$ になる。
+\begin{zus}
+\begin{zu}{$Y$}
+\begin{tikzcd}[row sep=1.3em,column sep=1.8em]
+& b\arrow[dl,"U"']\arrow[dr,"1"]\\ a & & c
+\end{tikzcd}
+\end{zu}\qquad\quad\zuto{\text{裏から見る}}\qquad\quad
+\begin{zu}{$-Y$}
+\begin{tikzcd}[row sep=1.3em,column sep=1.8em]
+& b^*\\ a^*\arrow[ur,"U"] & & c^*\arrow[ul,"1"']
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{prop}\label{D:prop:dual}
+\tP（\tC\ $\CFm(-Y,\fs)\cong\Hom_{\tow}(\CFm(Y,\fs),\tow)$ と、次数の符号が変わること [OS2]・[OS4] を認めて）\eqref{D:eq:shape} の $(Y,\fs)$ について
+\[
+\HFm(-Y,\fs)\cong\tow_{(-d)}\oplus\bigoplus_j(\tow/U^{k_j})_{(2k_j-1-e_j)}
+\]
+である。とくに $d(-Y,\fs)=-d(Y,\fs)$ である。
+\end{prop}
+\begin{proof}
+系~\ref{D:cor:rank} の証明のように、$\CFm(Y,\fs)$ は、$\tow a$ と、$\bd x_j=U^{k_j}y_j$（$k_j\ge1$）の組の直和とホモトピー同値である。$M(a)=d$、$M(y_j)=e_j$、$M(x_j)=e_j-2k_j+1$ である。双対の複体では、次数の符号が変わり、$\bd y_j^*=U^{k_j}x_j^*$ となる。有限な部分は $x_j^*$ が生成し、その次数は $2k_j-1-e_j$ である。
+\end{proof}
+\begin{prop}\label{D:prop:sum}
+\tP（\tC\ $\CFm(Y_1\csum Y_2,\fs_1\csum\fs_2)\simeq\CFm(Y_1,\fs_1)\ot_{\tow}\CFm(Y_2,\fs_2)$ [OS2] を認めて）有理ホモロジー球面について、$d(Y_1\csum Y_2,\fs_1\csum\fs_2)=d(Y_1,\fs_1)+d(Y_2,\fs_2)$ である。
+\end{prop}
+\begin{proof}
+どちらの複体も、$\tow a_i$ と、$\bd x=U^ky$ の形の組の直和とホモトピー同値である。テンソル積で、塔は $a_1\ot a_2$ だけから出て、その次数は $d(Y_1)+d(Y_2)$ である。ほかの項は、$U$ のべきで消えるホモロジーしか与えない。
+\end{proof}
+連結和の図式は、2 つの図式を、基点の所でつないだものである。$\Sigma_1$ の上の円板と $\Sigma_2$ の上の円板は、別々に動くので、複体がテンソル積になる。
+
+\subsection*{§\ref*{D:sec4} のつまずきやすい点}
+\begin{itemize}[leftmargin=1.4em]
+\item 円板 $\phi$ は $\Sym^g(\Sigma)$ の中にあり、$\Sigma$ の上に描いているのは、その影（領域）である。円環のように、円板でない領域では、影の形だけからは個数が決まらないことがある（問~\ref{pr:D_index}(b)）。
+\item $n_x(D)$ は、交点のまわりの 4 つの係数の\emph{平均}である。角が 1 つだけなら $\frac14$、全部覆っていれば $1$ になる。
+\item $d(Y,\fs)$ は、ホモロジー球面では偶数になるが、一般には有理数である。
+\end{itemize}
+
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 生成元は $\Ta\cap\Tb\subset\Sym^g(\Sigma)$ の点。円板は、$\Sigma$ の上の領域で表す。$\mu=e+n_\xx+n_\yy$。
+\item 空の四角形は、ちょうど 1 回数える。
+\item 有理ホモロジー球面では $\HFm(Y,\fs)=\tow_{(d)}\oplus\HFred$。$\dim\HFh(Y)\ge|H_1(Y)|$ で、等号が L 空間。
+\item $-Y$ では矢印が逆になり、$d$ の符号が変わる。連結和はテンソル積で、$d$ は加法的。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★標準}{D_index}
+定理~\ref{D:thm:index} を使って、次の領域の $\mu$ を求めよ。どれも係数は $1$ とする。(a) 中に、$\xx$ と $\yy$ の共通の点 $x_2=y_2$ を 1 つ含む二角形。(b) 円環で、外側の縁に 2 つの出っぱった角 $x_1,y_1$ をもち、内側の縁は 1 本の $\alpha_2$ で、その上に $x_2=y_2$ があるもの。(c) $2$ つの離れた二角形の和 $x_1\to y_1$、$x_2\to y_2$。(d) (c) で $\mu=2$ であることは、$\bd^2=0$ の中で、どんな 2 通りの分解に対応するか。
+\end{probl}
+\begin{probl}{標準}{D_sum}
+$\HFm(Y)=\tow_{(0)}\oplus\F_{(0)}$ となるホモロジー球面 $Y$ がある（§\ref{F:sec6} の $\Sigma(2,3,7)$）。(a) $\HFm(-Y)$ を書け。(b) $\tow a\oplus(\bd x=Uy)$ の形の複体を使って、$\HFm(Y\csum Y)$ を計算せよ。(c) $\dim\HFh(Y\csum Y)=(\dim\HFh(Y))^2$ を確かめよ。(d) $\HFm(Y\csum(-Y))$ の塔の次数を求めよ。
+\end{probl}
