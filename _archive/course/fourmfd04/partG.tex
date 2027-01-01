@@ -1,0 +1,256 @@
+%==================================================
+% 4次元多様体 第4巻　§7
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{同じ位相、違う滑らかさ}\label{G:sec7}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item Seiberg--Witten 不変量の基本類を、爆発、複素曲面、連結和について数える規則にまとめる。
+\item $E(3)$、$Y\csum\bCP$、$5\CP^2\csum29\bCP$ が、同相だが、どの 2 つも微分同相でないことを示す。
+\item トーラスの近傍を結び目の補空間で置き換える「結び目手術」で、K3 曲面と同相な多様体を無限個作る。Alexander 多項式から基本類を読む。
+\item シンプレクティックでない例を見つけ、3 つの世界の境目を確かめる。シリーズ全体をまとめる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{基本類を数える規則}\label{G:ss:rules}
+$X$ を、$b_1=0$、$b_+\ge2$ の閉 4 次元多様体とする。Seiberg--Witten 不変量は、spin$^c$ 構造 $\fs$ ごとに整数 $\SW_X(\fs)$ を与え、$0$ でない $\fs$ の $c_1(\fs)$ を\emph{基本類}という。以下の $X$ では $H^2(X;\Z)$ に捩れがないので、$\fs$ は $c_1(\fs)$ で決まる。基本類の集合は、向きを保つ微分同相で移りあう（ゲージ3 定理 5.7）。そこで、不変量を 1 つの Laurent 多項式にまとめる。
+\[
+\SW_X:=\sum_{\fs}\SW_X(\fs)\,e^{c_1(\fs)} .
+\]
+$e^{c}$ は、$e^{c}e^{c'}=e^{c+c'}$ をみたす記号である。全体の符号は決めない。使う規則を並べる。番号は、ゲージ3 のものである。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+$X$ & $\SW_X$ & 出典\\
+\midrule
+(R1) $X_1\csum X_2$、どちらも $b_+\ge1$ & $0$ & 定理 5.23（引用）\\
+(R2) $X'\csum\bCP$ & $\SW_{X'}\cdot(e^{E}+e^{-E})$ & 定理 5.24（引用。下の注）\\
+(R3) 極小一般型曲面 & $e^{K}\pm e^{-K}$ & 定理 6.23（証明）\\
+(R4) $E(n)$（$n\ge2$） & $(t-t^{-1})^{n-2}$、$t=e^{f}$、$f=\PD(F)$ & 定理 6.26（引用）\\
+(R5) シンプレクティック & $e^{K}$、$e^{-K}$ の係数は $\pm1$。ほかの基本類 $\kappa$ では $|\kappa\cdot[\omega]|<K\cdot[\omega]$ & 定理 6.12（証明）\\
+\bottomrule
+\end{tabular}
+\caption{基本類の規則}\label{G:tab:rules}
+\end{table}
+(R2) は、$X'$ の基本類 $\kappa$ がすべて $\kappa^2=2\chi+3\sigma$ をみたすとき（次元 $d(\fs)=0$ のとき）に、この形になる。この巻で (R2) を使う $X'$ では、(R3)・(R4) と定理~\ref{G:thm:fs} の基本類を見れば分かるように、いつも成り立つ。この条件がなくても、$X'\csum\bCP$ に基本類があれば、$X'$ にも基本類 $\kappa$ があり、$\kappa\pm E$ はどちらも $X'\csum\bCP$ の基本類である（同じ定理）。(R5) は、ゲージ3 の記号では $\kappa=2E-K$ で、$0\le E\cdot[\omega]\le K\cdot[\omega]$ を書き直したものである。
+
+\begin{exbox}{小さい例：基本類の図}
+\vspace*{2mm}
+\begin{zus}
+\begin{zu}{$E(3)$：$t-t^{-1}$}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+\draw[gray!60] (-1.9,0)--(1.9,0);\node[labs,whc] at (2.15,0){$f$};\foreach \x/\l in {-1/{-f},1/{f}}{\node[circle,fill=alc,inner sep=1.8pt] at (\x,0){};\node[labs,below=2pt] at (\x,0){$\l$};}\node[gen,inner sep=.7pt,whc] at (0,0){};\node[labs,below=2pt,whc] at (0,0){$0$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$Y\csum\bCP$：$(e^{K}\pm e^{-K})(e^E+e^{-E})$}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+\draw[gray!60] (-1.7,0)--(1.7,0) (0,-1.5)--(0,1.5);\node[labs,whc] at (2.0,0){$K_Y$};\node[labs,whc] at (0.25,1.5){$E$};\foreach \x in {-1,1}{\foreach \y in {-1,1}{\node[circle,fill=alc,inner sep=1.8pt] at (\x,\y){};}}
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$E(4)$：$(t-t^{-1})^2$}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+\draw[gray!60] (-2.6,0)--(2.6,0);\node[labs,whc] at (2.85,0){$f$};\foreach \x/\l/\n in {-2/{-2f}/1,0/0/{-2},2/{2f}/1}{\node[circle,fill=alc,inner sep=1.8pt] at (\x,0){};\node[labs,below=2pt] at (\x,0){$\l$};\node[labs,above=2pt,alc] at (\x,0){$\n$};}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\end{exbox}
+
+\subsection{3 つの滑らかな構造}\label{G:ss:three}
+\begin{thm}\label{G:thm:three}
+\tP（(R1)・(R2)・(R4) の引用を認めて）$E(3)=\Xf3{18}$、$\Xf5{10}=Y\csum\bCP$、$5\CP^2\csum29\bCP$ は、どの 2 つも同相で、どの 2 つも（向きを考えなくても）微分同相でない。
+\end{thm}
+\begin{proof}
+\komidashi{同相であること}3 つとも単連結で（命題~\ref{E:prop:pi1}）、$\chi=36$、$\sigma=-24$、すなわち $b_+=5$、$b_-=29$ である（表~\ref{D:tab:X}）。$E(3)$ の切断は $S^2=-3$、$\Xf5{10}$ の切断は $S^2=-1$ なので、交叉形式はどちらも奇である。不定値で奇なユニモジュラー形式は、階数と符号数で決まるので（ゲージ2 定理 1.3）、3 つの交叉形式は同型で、第2巻 定理 6.6(a) により同相である。
+
+\komidashi{微分同相でないこと}基本類の個数を数える。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $E(3)$ は、(R4) から $t-t^{-1}$ で、基本類は $\pm f$ の $2$ 個である。$f\ne0$ は $f\cdot S=1$ から分かる。
+\item $Y$ は、$b_+=5$ の極小一般型曲面なので（命題~\ref{D:prop:names}(c)）、(R3) から基本類は $\pm K_Y$ の 2 個である。$K_Y^2=1=2\chi(Y)+3\sigma(Y)$（$\chi(Y)=35$、$\sigma(Y)=-23$）なので、(R2) により、$Y\csum\bCP$ の基本類は $\pm K_Y\pm E$ の $4$ 個である。
+\item $5\CP^2\csum29\bCP=\CP^2\csum(4\CP^2\csum29\bCP)$ は、(R1) により、基本類をもたない。
+\end{itemize}
+$2,4,0$ はすべて違うので、向きを保つ微分同相はない。$\sigma=-24\ne0$ なので、向きを逆にする微分同相もない。
+\end{proof}
+3 つの違いを、曲線の列の側から見直しておく。$E(3)$ は種数 $1$、$\Xf5{10}$ は種数 $2$ の Lefschetz ファイバー空間だった。$5\CP^2\csum29\bCP$ は、(R1) と (R5) により、シンプレクティック構造をもたない。よって、基点のあるペンシルも、$[F]\ne0$ となる Lefschetz ファイバー空間の構造ももたない。曲線の列では表せない多様体である。
+
+同じ方法で、表~\ref{D:tab:X} のほかの曲面も調べられる。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llc@{}}
+\toprule
+同相な多様体 & & 基本類の個数\\
+\midrule
+$\Xf66=\mathrm{K3}\csum2\bCP$ と $3\CP^2\csum21\bCP$ & $(\chi,\sigma)=(26,-18)$ & $4$ と $0$\\
+$\Xf5{20}$ と $D_{10}$ & $(76,-48)$ & $2$ と $2$\\
+$\Xf88=D_8\csum2\bCP$ と $7\CP^2\csum39\bCP$ & $(48,-32)$ & $8$ と $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$\Xf5{20}$ と $D_{10}$ は、どちらも $\chi=76$、$\sigma=-48$ で偶なので、同相である。どちらも極小一般型で、$K$ は原始的な類の $2$ 倍、$K^2=8$ だから、基本類からは区別できない。実際、この 2 つは、複素構造の変形で移りあい、微分同相である\tC（Horikawa [Ho]。[Ev] の解説で確かめた。$\CP^2$ を、4 次の有理正規曲線の上の錐へ退化させると、$D_{10}$ が、$\Xf5{20}$ の自己交点数 $-2$ の切断をつぶしたものになる）。種数 $2$ の曲線の列 $(c_1,c_2,c_3,c_4)^{20}$ は、$\CP^2$ の 10 次曲線に沿う 2 重被覆を表していたのである。
+
+\begin{rem}[Horikawa 曲面]\label{G:rem:hor}
+$K^2=2p_g-4$ の極小一般型曲面を、\emph{Horikawa 曲面}という。$\Xf5{10k}$（$k\ge2$）はその例である。$\Xf5{30}$ と、$\CP^1\times\CP^1$ の類 $6a+12b$ の曲線に沿う 2 重被覆 $Z_{3,6}$（問~\ref{pr:B_double}）は、どちらも $\chi=116$、$\sigma=-72$ で奇なので同相だが、複素構造の変形では移りあわない\tC（Horikawa。[Au]）。Seiberg--Witten 不変量では区別できない。微分同相かどうかは長く分からなかったが、2026 年 12 月に、微分同相であるという査読前の論文が出た（Akhmedov--Katzarkov [AKa]。内容は確かめていない\tQ）。正しければ、曲線の列 $(c_1,c_2,c_3,c_4)^{30}$ と、$c_5$ も使う別の列が、同じ 4 次元多様体を表すことになる。
+\end{rem}
+
+\subsection{結び目手術：ファイバーを取り替える}\label{G:ss:knot}
+$T\subset X$ を、$T^2=0$ のトーラスとし、近傍を $T\times D^2$ とする。$K\subset S^3$ を結び目、$E_K=S^3\setminus\nu K$ を補空間、$\mu$、$\lambda$ をメリディアンとロンジチュードとする。$E_K$ のホモロジーは $S^1\times D^2$ と同じで、$\lambda$ は $E_K$ の中の曲面（Seifert 曲面）の縁である。そこで、$T\times D^2=S^1\times(S^1\times D^2)$ の代わりに、$S^1\times E_K$ を入れる。
+\begin{defn}\label{G:def:knot}
+$X_K:=(X\setminus T\times D^2)\cup(S^1\times E_K)$ を、$X$ の\emph{結び目手術}という。境界の $3$ 次元トーラスは、$\lambda$ が $\pt\times\bd D^2$ に、$S^1\times\mu$ が $T$ に重なるように、向きに合わせて貼る。$S^1\times\mu$ と $T$ の重ね方は 1 通りではないが、下の 2 つの定理は、どの重ね方でも成り立つ。
+\end{defn}
+\begin{zus}
+\begin{zu}{$X$：ファイバー $T$ の近く}
+\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\draw[line width=.8pt] (0,0) ellipse (1.9 and 1.15);\fill[uqc!12] (0.9,0) circle (0.55);\draw[uqc,line width=.8pt] (0.9,0) circle (0.55);\node[labs,anchor=west] at (1.55,-0.95){$T\times D^2$};\foreach \x/\y in {-1.3/0.1,-0.9/-0.5,-0.8/0.5,-0.3/0,-0.2/-0.75}{\node[circle,fill=alc,inner sep=1.2pt] at (\x,\y){};}
+\end{tikzpicture}
+\end{zu}
+\zuto{}
+\begin{zu}{$X_K$}
+\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\draw[line width=.8pt] (0,0) ellipse (1.9 and 1.15);\fill[smc!15] (0.9,0) circle (0.55);\draw[smc,line width=.8pt] (0.9,0) circle (0.55);\node[labs,anchor=west] at (1.55,-0.95){$S^1\times E_K$};\foreach \x/\y in {-1.3/0.1,-0.9/-0.5,-0.8/0.5,-0.3/0,-0.2/-0.75}{\node[circle,fill=alc,inner sep=1.2pt] at (\x,\y){};}
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$D^2$ の代わりに、Seifert 曲面が入る}
+\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\fill[uqc!12] (0,0) ellipse (0.8 and 0.3);\draw[uqc,line width=.8pt] (0,0) ellipse (0.8 and 0.3);\node[labs] at (0,-0.6){$D^2$};
+\node at (1.5,0){$\to$};
+\begin{scope}[xshift=3.3cm]\fill[smc!15] (-0.8,0) .. controls (-0.9,1.5) and (0.9,1.5) .. (0.8,0) arc[start angle=0,end angle=-180,x radius=0.8,y radius=0.3];
+\draw[smc,line width=.8pt] (-0.8,0) .. controls (-0.9,1.5) and (0.9,1.5) .. (0.8,0);\draw[smc,line width=.8pt] (0,0) ellipse (0.8 and 0.3);
+\draw[smc] (-0.25,0.72) .. controls (-0.12,0.58) and (0.12,0.58) .. (0.25,0.72);\draw[smc] (-0.18,0.67) .. controls (-0.08,0.8) and (0.08,0.8) .. (0.18,0.67);\node[labs] at (0,-0.6){縁は $\lambda$};\end{scope}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+
+\begin{thm}\label{G:thm:homeo}
+\tP\ $n\ge1$、$T$ を $E(n)$ の滑らかなファイバーとする。どの結び目 $K$ についても、$E(n)_K$ は $E(n)$ と同相である。
+\end{thm}
+\begin{proof}
+\komidashi{単連結}$E(n)\setminus T\times D^2$ は、円板の上の、単語 $(c_1,c_2)^{6n}$ の Lefschetz ファイバー空間なので、$\pi_1=\pi_1(T^2)/\langle\!\langle c_1,c_2\rangle\!\rangle=1$ である。van Kampen の定理から、$\pi_1(E(n)_K)$ は、$\pi_1(S^1\times E_K)=\Z\times\pi_1(E_K)$ を、境界のトーラスから来る元 $S^1$、$\mu$、$\lambda$ で割ったものである。$\pi_1(E_K)$ は、$\mu$ を $1$ とすると自明になる（$E_K$ に $\mu$ に沿って 2 ハンドルを付けると、球を除いた $S^3$ になる）。よって単連結である。
+
+\komidashi{$\chi$ と $\sigma$}$\chi(S^1\times E_K)=0=\chi(T\times D^2)$ なので、$\chi$ は変わらない。$H_2(S^1\times E_K)=\Z$ は、境界の上のトーラス $S^1\times\mu$ で生成され、これは自分自身から離せるので、$S^1\times E_K$ の符号数は $0$ である。よって、Novikov の加法性から $\sigma$ も変わらない。
+
+\komidashi{偶奇}切断 $S$ から円板 $\pt\times D^2$ を除き、代わりに $\pt\times(\text{Seifert 曲面})$ を貼った閉曲面を $S_K$ とする。円板でも Seifert 曲面でも、法束は、$S^1$ 因子の方向と、ずらす方向（$\mu$ の方向）とで自明になり、縁では同じ自明化なので、$S_K^2=S^2=-n$ である。$n$ が奇数なら、$E(n)_K$ の交叉形式は奇で、$E(n)$ と同じである。$n$ が偶数とする。$E(n)$ はスピンで、$E(n)\setminus T\times D^2$ は単連結だから、スピン構造はただ 1 つである。それを境界のトーラスに制限したものが、$S^1\times E_K$ に延びることを示せばよい。境界のスピン構造が $T\times D^2$ に延びる条件は、$\lambda=\bd D^2$ の上で、円板に延びる方のスピン構造になることである。$\lambda$ は Seifert 曲面の縁でもあり、縁が 1 つの曲面のスピン構造は、縁では、いつも円板に延びる方になる。$S^1\times E_K$ のスピン構造は、$S^1$ と $\mu$ の上では自由に選べるので、条件は同じである。よって $E(n)_K$ もスピンである。
+
+以上から、交叉形式の階数、符号数、偶奇が一致し、$n=1$ でも不定値なので、交叉形式は同型で、第2巻 定理 6.6(a) により同相である。
+\end{proof}
+滑らかな構造は、結び目を覚えている。$\Delta_K(t)$ を、対称で $\Delta_K(1)=1$ となる Alexander 多項式とする。
+\begin{thm}[Fintushel--Stern]\label{G:thm:fs}
+\tC\ $X$ を、$b_+\ge2$ の単連結な閉 4 次元多様体、$T\subset X$ を、補空間が単連結なトーラスとする。さらに、$T$ は、$X$ の中に埋め込まれた、円板の上の単語 $(c_1,c_2)$ のトーラスのファイバー空間の、滑らかなファイバーであるとする（とくに $T^2=0$）。$E(n)$ の滑らかなファイバーは、この条件をみたす。$f=\PD[T]$ として
+\[
+\SW_{X_K}=\SW_X\cdot\Delta_K(e^{2f})
+\]
+である。
+\end{thm}
+\src{[FS] 定理 1.5。}
+K3 曲面では $\SW=1$ なので、$\SW_{\mathrm{K3}_K}=\Delta_K(t^2)$（$t=e^f$）である。Alexander 多項式そのものが、滑らかな構造の不変量になる。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$K$ & $\Delta_K(t)$ & $\SW_{\mathrm{K3}_K}$ & 基本類\\
+\midrule
+自明 & $1$ & $1$ & $0$\\
+三葉結び目 & $t-1+t^{-1}$ & $t^2-1+t^{-2}$ & $0,\pm2f$\\
+8 の字結び目 & $-t+3-t^{-1}$ & $-t^2+3-t^{-2}$ & $0,\pm2f$\\
+$T_{2,5}$ & $t^2-t+1-t^{-1}+t^{-2}$ & $t^4-t^2+1-t^{-2}+t^{-4}$ & $0,\pm2f,\pm4f$\\
+$5_2$ & $2t-3+2t^{-1}$ & $2t^2-3+2t^{-2}$ & $0,\pm2f$\\
+\bottomrule
+\end{tabular}
+\caption{結び目手術で作った、K3 曲面と同相な多様体}\label{G:tab:knots}
+\end{table}
+
+\begin{cor}\label{G:cor:inf}
+\tP（定理~\ref{G:thm:fs}・\ref{F:thm:sum} を認めて）K3 曲面と同相で、どの 2 つも微分同相でない多様体が、無限個ある。そのうち無限個は、シンプレクティックである。
+\end{cor}
+\begin{proof}
+$K_h=T_{2,2h+1}$（$h\ge0$）とする。$\Delta_{K_h}(t)=\sum_{j=-h}^h(-1)^{h-j}t^j$ は、$2h+1$ 個の $0$ でない項をもつ。よって $\mathrm{K3}_{K_h}$ の基本類は $2h+1$ 個で、$h$ ごとに違う。$\sigma\ne0$ なので、向きを逆にする微分同相もない。
+
+$K_h$ は、補空間が $S^1$ の上の曲面束になる結び目（\emph{ファイバー結び目}）である。$0$ 枠の手術 $M_{K_h}$ は、$S^1$ の上の、種数 $h$ の閉曲面の束で、$S^1\times M_{K_h}$ は $T^2$ の上の曲面束である。手術で入れたソリッドトーラスの芯を $\mu'$ とすると、$\mu'$ は $\mu$ と平行で、$S^1\times\mu'$ は切断である。よって、定理~\ref{F:thm:gompf} により、$S^1\times\mu'$ がシンプレクティックなトーラスになる形式がある。K3 曲面のファイバー $T$ も、Kähler 形式についてシンプレクティックで、形式を定数倍すれば、2 つのトーラスの面積はそろう。自己交点数はどちらも $0$ である。$S^1\times\mu'$ の近傍を除くと $S^1\times E_{K_h}$ が残り、$\mathrm{K3}_{K_h}=\mathrm{K3}\csum_{T=S^1\times\mu'}(S^1\times M_{K_h})$ だから、定理~\ref{F:thm:sum} により、シンプレクティックである。
+\end{proof}
+
+\komidashi{対数変換}$T\times D^2$ を除いて、別の貼り方で $T\times D^2$ を入れ直す操作を、\emph{対数変換}という。新しい $\bd D^2$ が、もとの $\bd D^2$ の $p$ 倍に $T$ の中の曲線を足したものに重なるとき、$p$ を重複度という。複素曲面では、$p$ 重のファイバーを作る操作で、単連結で相対的に極小な楕円曲面は、微分同相を除いて、$E(n)$ の 2 本までのファイバーに、互いに素な重複度 $p,q\ge1$ の対数変換を施したもの $E(n)_{p,q}$ で尽きる\tC（[BHPV]、[FrM]\tQ）。$f=pq\,f_0$ となる類 $f_0$ があり、$n\ge2$ のとき、$t=e^{f_0}$ として
+\begin{equation}\label{G:eq:log}
+\SW_{E(n)_{p,q}}=\frac{(t^{pq}-t^{-pq})^{n}}{(t^{p}-t^{-p})(t^{q}-t^{-q})}
+\end{equation}
+である\tC（重複度 $p$ の対数変換で、$\SW$ に $\frac{t^{pq}-t^{-pq}}{t^q-t^{-q}}$ が掛かる。[FS2]）。たとえば $\SW_{E(2)_{3,1}}=t^2+1+t^{-2}$ である。$E(2)_{p,q}$（$p,q$ は互いに素な奇数）も、K3 曲面と同相である。
+
+\subsection{3 つの世界の境目}\label{G:ss:border}
+図~\ref{A:fig:worlds} の境目を、単連結で、K3 曲面と同相な多様体の中で確かめる。
+\begin{prop}\label{G:prop:border}
+(a) \tP（定理~\ref{G:thm:fs} を認めて）$\mathrm{K3}_{5_2}$ は、K3 曲面と同じ向きについて、シンプレクティック構造をもたない。一般に、$\Delta_K$ の最高次の係数が $\pm1$ でなければ、$\mathrm{K3}_K$ はシンプレクティックでない。
+
+(b) \tP（定理~\ref{G:thm:fs}・\ref{F:thm:sum}、式 \eqref{G:eq:log} と、K3 曲面と同相な複素曲面が $E(2)_{p,q}$（$p,q$ は互いに素な奇数）だけであること\tC、[BHPV]\tQ を認めて）$K$ を三葉結び目とする。$\mathrm{K3}_K$ はシンプレクティックだが、どの複素曲面とも（向きを保って）微分同相でない。
+\end{prop}
+\begin{proof}
+(a) シンプレクティック形式 $\omega$ があるとし、標準類を $K_\omega$ と書く。$\Delta_K(t)$ の最高次を $d$、その係数を $a_d$ とする。$a_d\ne\pm1$ なら $d\ge1$ である。基本類は $2jf$（$|j|\le d$）の形で、$\Delta_K$ は対称で $\Delta_K(1)=1$ だから、定数項は奇数であり、$0$ も基本類である。(R5) から、$\pm K_\omega$ は基本類で、ほかの基本類 $\kappa$ では $|\kappa\cdot[\omega]|<K_\omega\cdot[\omega]$ である。$\pm K_\omega$ と違う基本類があるので、$K_\omega\cdot[\omega]>0$、したがって $f\cdot[\omega]\ne0$ である。積の絶対値が最大になるのは $\pm2df$ だから、$K_\omega=\pm2df$ である。(R5) から、その係数は $a_d=\pm1$ である。$5_2$ では $a_1=2$ なので、矛盾する。
+
+(b) シンプレクティックであることは、系~\ref{G:cor:inf}（$h=1$）で示した。$E(2)_{p,q}$ の不変量 \eqref{G:eq:log} は、$\frac{t^{pq}-t^{-pq}}{t^p-t^{-p}}=t^{p(q-1)}+t^{p(q-3)}+\dots+t^{-p(q-1)}$ の形の 2 つの式の積で、係数はすべて $0$ 以上である。一方、$\SW_{\mathrm{K3}_K}=t^2-1+t^{-2}$ では、符号の違う係数が混ざっている。微分同相による違いは、類の置き換えと、全体の符号だけなので、一致しない。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[every node/.style={font=\small}]
+\draw[rounded corners=6pt,fill=gray!6] (0,0) rectangle (13.6,3.7);
+\draw[rounded corners=6pt,fill=blue!6] (0.3,0.3) rectangle (9.4,3.0);
+\draw[rounded corners=6pt,fill=orange!12] (0.6,0.6) rectangle (4.9,2.3);
+\node[anchor=north west] at (0.15,3.62) {K3 曲面と同相な、滑らかな多様体};
+\node[anchor=north west] at (0.45,2.92) {シンプレクティック};
+\node[anchor=north west] at (0.75,2.22) {複素曲面};
+\node[align=left,anchor=west] at (0.9,1.2) {$\mathrm{K3}$、$E(2)_{p,q}$\\（$p,q$ は奇数）};
+\node[align=left,anchor=west] at (5.1,1.5) {$\mathrm{K3}_K$、$K$ は三葉結び目：\\ $t^2-1+t^{-2}$};
+\node[align=left,anchor=west] at (9.6,1.5) {$\mathrm{K3}_{5_2}$：\\ $2t^2-3+2t^{-2}$};
+\end{tikzpicture}
+\caption{1 つの位相多様体の上の、3 つの世界}\label{G:fig:k3}
+\end{figure}
+
+\subsection{シリーズのまとめ}\label{G:ss:sum}
+4 つの巻で使った道具を、「何を見分けるか」で並べる。
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{3.5cm}@{}}
+\toprule
+& 表し方 & 分かること & 届かないこと\\
+\midrule
+第1巻 & 枠つき絡み目。滑りと消去で変形する & 交叉形式、微分同相を\emph{作る}こと & 微分同相で\emph{ない}こと\\
+第2巻 & 交叉形式と $\mathrm{ks}$ & 単連結な閉多様体の同相型 & 滑らかな構造\\
+第3巻 & 曲面の上の曲線と二角形 & 境界つきの多様体の制限、スライスでない結び目 & 閉多様体の分類\\
+第4巻 & 曲線の列（Lefschetz ファイバー空間） & シンプレクティックな多様体の全体。基本類と合わせて、同相だが微分同相でない組 & シンプレクティックでない多様体\\
+\bottomrule
+\end{tabular}
+\caption{4 つの巻の道具}\label{G:tab:series}
+\end{table}
+同じ K3 曲面が、第1巻では枠つき絡み目、第2巻では $2(-E_8)\oplus3H$、この巻では単語 $(c_1,c_2)^{12}$ として現れた。どの姿でも、計算できるものが違う。
+
+分かっていないことも多い。$b_+=1$ の単連結な多様体では、$\CP^2\csum2\bCP$ と同相で微分同相でない多様体が知られている\tC（[AP]）。もっと小さい $\SxS$ と $\CP^2\csum\bCP$ については、例を作ったという査読前の論文（[AP2]、2010 年）があるが、正しいかどうかは確かめていない\tQ。同じ例を目指す 2026 年の論文 [Wu] は、まだ完成していないと書いている。$\CP^2$ では、調べた範囲では、例は見つかっていない。$S^4$ については、そのような多様体がないことが、滑らかな Poincaré 予想である。シンプレクティックでない多様体も含めて、どの閉 4 次元多様体も、曲面の上の 3 組の曲線で表せることは知られている（Gay と Kirby の三分割\tC、[GK]）。その 3 組の曲線から基本類を手軽に読み取る方法は、調べた範囲では見つかっていない\tQ。
+
+\subsection*{§\ref*{G:sec7} のつまずきやすい点}
+\begin{itemize}[leftmargin=1.4em]
+\item 基本類の個数が違えば微分同相でない。個数が同じでも、微分同相とは限らない。係数や、類の自己交点数も比べる。
+\item (R2) の $\csum\bCP$ は、基本類の個数を $2$ 倍にする。$0$ にするのは、両側とも $b_+\ge1$ の連結和である。
+\item 定理~\ref{G:thm:fs} の変数は $e^{2f}$ である。$\Delta_K(t)$ の $t$ に、ファイバーの類の $2$ 倍が入る。
+\item $\mathrm{K3}_K$ の微分同相型は、$K$ で決まるが、$\Delta_K=1$ の結び目では、この不変量は K3 曲面と同じになる。
+\end{itemize}
+
+\begin{keybox}{§7 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 爆発で基本類は $\kappa\pm E$ に分かれる。極小一般型なら $\pm K$ だけ。$E(n)$ では $(t-t^{-1})^{n-2}$。両側 $b_+\ge1$ の連結和では $0$。
+\item $E(3)$、$Y\csum\bCP$、$5\CP^2\csum29\bCP$：基本類が $2,4,0$ 個。同相だが微分同相でない。
+\item 結び目手術：$\SW_{\mathrm{K3}_K}=\Delta_K(t^2)$。同相型は変わらない。
+\item $\Delta_K$ の最高次の係数が $\pm1$ でなければ、シンプレクティックでない。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{G:sec7} の問題}
+\begin{probl}{★標準}{G_knot}
+(a) 三葉結び目 $K$ と 8 の字結び目 $K'$ について、$\mathrm{K3}_K$ と $\mathrm{K3}_{K'}$ は微分同相でないことを示せ。(b) $E(3)_K$（$K$ は三葉結び目）の $\SW$ を展開し、基本類と係数を求めよ。$E(3)$ と微分同相でないことを確かめよ。(c) $\Delta_K=3t-5+3t^{-1}$ の結び目について、$E(n)_K$（$n\ge2$）がシンプレクティックでないことを示せ。
+\end{probl}
+\begin{probl}{標準}{G_d8}
+$E(4)\csum\bCP$、$D_8\csum3\bCP$、$7\CP^2\csum40\bCP$ について、(a) 3 つが同相であることを示せ。(b) それぞれの基本類の個数を求め、どの 2 つも微分同相でないことを示せ。(c) $E(4)_K\csum\bCP$（$K$ は 8 の字結び目）は、このどれかと微分同相か。
+\end{probl}
+\begin{probl}{標準}{G_min}
+(a) $Y$ は、$5\CP^2\csum28\bCP$ と同相だが、微分同相でないことを示せ。(b) $Y$ は、どんな滑らかな閉多様体 $W$ についても、$W\csum\bCP$ と（向きを保って）微分同相でないことを、基本類から示せ。\hint{$W\csum\bCP$ の基本類は $\kappa\pm E$ の形で現れる。$K_Y^2=1$ を使う。}(c) $E(3)$ は、どの 2 つの基本類の差も、自己交点数が $-4$ にならないことから、$W\csum\bCP$ の形でないことを示せ。
+\end{probl}
+\begin{probl}{発展}{G_sum}
+(a) $T_{2,3}$ の鏡像 $\overline{T}_{2,3}$ について、$\mathrm{K3}_{T_{2,3}}$ と $\mathrm{K3}_{\overline T_{2,3}}$ は、$\SW$ で区別できるか。(b) $K\csum K'$ の Alexander 多項式は積である。$(\mathrm{K3}_K)_{K'}$（平行なファイバーで 2 回手術する）の $\SW$ と $\mathrm{K3}_{K\csum K'}$ の $\SW$ を比べよ。(c) 基本類がちょうど $0$ だけで、係数が $\pm1$ の $\mathrm{K3}_K$ を与える、自明でない結び目の例を挙げよ。これは何を意味するか。
+\end{probl}

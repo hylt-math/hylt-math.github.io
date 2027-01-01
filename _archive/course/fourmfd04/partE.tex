@@ -1,0 +1,287 @@
+%==================================================
+% 4次元多様体 第4巻　§5
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{曲線の列で計算する}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 曲線の列を書き換えても、4 次元多様体が変わらない規則（Hurwitz の変形）を、弧の絵で理解し、使えるようになる。
+\item 曲線の列から $\pi_1$ を計算し、$\Xf mN$ が単連結であることを示す。
+\item 平行な円周の間に張った球面を格子状に並べ、交叉形式を絵の規則で書く。$E_8$ が $2\times4$ の格子に現れる。
+\item トーラスの特異ファイバーのまとまりを、短い単語で表す（Kodaira の分類）。単語をつなぐことが、ファイバー和にあたる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{Hurwitz の変形}\label{E:ss:hur}
+向きを保つ微分同相 $\varphi:F\to F$ と円周 $c$ について
+\begin{equation}\label{E:eq:conj}
+\varphi\,\tau_c\,\varphi^{-1}=\tau_{\varphi(c)}
+\end{equation}
+である（$c$ の近傍を $\varphi$ で写して考えればよい）。弧 $\gamma_i,\gamma_{i+1}$ の一方を、もう一方の臨界値の外側へ回すと、つぶれる円周の列が変わる。
+\begin{zus}
+\begin{tikzpicture}[scale=0.95,baseline=(current bounding box.center)]
+\begin{scope}
+\fill[gray!8] (0,0) ellipse (1.9 and 1.15);\node[gen] at (-1.3,0){};\node[labs,left] at (-1.33,0){$*$};
+\node[circle,fill=alc,inner sep=1.5pt] (p) at (0.9,-0.5){};\node[circle,fill=bec,inner sep=1.5pt] (q) at (0.9,0.5){};
+\draw[al] (-1.3,0) to[bend right=12] (p);\draw[be] (-1.3,0) to[bend left=12] (q);
+\node[labs,alc] at (0.1,-0.62){$c$};\node[labs,bec] at (0.1,0.62){$d$};\node[labs] at (0,-1.45){$(c,d)$};
+\end{scope}
+\node at (2.55,0){$\to$};
+\begin{scope}[xshift=5.1cm]
+\fill[gray!8] (0,0) ellipse (1.9 and 1.15);\node[gen] at (-1.3,0){};\node[labs,left] at (-1.33,0){$*$};
+\node[circle,fill=alc,inner sep=1.5pt] (p) at (0.9,-0.5){};\node[circle,fill=bec,inner sep=1.5pt] (q) at (0.9,0.5){};
+\draw[be] (-1.3,0) to[bend left=12] (q);\draw[al] (-1.3,0) .. controls (-0.8,0.95) and (0.6,1.05) .. (1.2,0.75) .. controls (1.55,0.5) and (1.45,-0.2) .. (p);
+\node[labs,bec] at (0.15,0.22){$d$};\node[labs,alc] at (-0.55,0.9){$\tau_d(c)$};\node[labs] at (0,-1.45){$(d,\ \tau_d(c))$};
+\end{scope}
+\end{tikzpicture}
+\end{zus}
+\begin{prop}[Hurwitz の変形]\label{E:prop:hur}
+\tP\ 曲線の列の、隣りあう 2 つを
+\[
+(\dots,c,d,\dots)\ \longrightarrow\ (\dots,d,\tau_d(c),\dots),\qquad(\dots,c,d,\dots)\ \longrightarrow\ (\dots,\tau_c^{-1}(d),c,\dots)
+\]
+と替えても、また、列の全体に同じ $\varphi\in\Mcg(F)$ を施しても、$F$ をファイバーとする円板の上の Lefschetz ファイバー空間は変わらない。底が $S^2$ のときは、先頭の文字を末尾へ移してもよい。
+\end{prop}
+\begin{proof}
+はじめの変形は、上の絵のように、$c$ の弧を、$d$ の臨界値の向こう側へ回したものである。新しい弧は、$d$ の弧に沿って進み、臨界値のまわりを 1 周して戻り、$c$ の弧を進むのと同じなので、つぶれる円周は、$\tau_d^{\pm1}(c)$ である。符号は、全体のモノドロミーが変わらないことから決まる：$\tau_{\tau_d(c)}\tau_d=\tau_d\tau_c\tau_d^{-1}\tau_d=\tau_d\tau_c$。2 つ目は逆の変形である。$\varphi$ を施すことは、$f^{-1}(*)$ と $F$ の同一視を替えることにあたる。底が $S^2$ のときは、先頭の $c_1$ を、1 つ目の変形で末尾まで動かすと、$\tau_{c_n}\cdots\tau_{c_2}(c_1)=\tau_{c_1}^{-1}(c_1)=c_1$ になる。
+\end{proof}
+$g\ge2$ のとき、$S^2$ の上の Lefschetz ファイバー空間の同型類は、この変形で移りあう列の類と、1 対 1 に対応する\tC（[Ka]、[Ma]）。この巻では、変形で多様体が変わらないことだけを使う。
+
+$c\cap d=\emptyset$ なら $\tau_d(c)=c$ なので、変形は入れ替えである。1 点で交わるときは、次の関係が要になる。
+\begin{lem}[3 つ組の関係]\label{E:lem:braid}
+\tP\ $a,b\subset F$ が 1 点で横断的に交わるなら、$\tau_a\tau_b(a)=b$ である。したがって $\tau_a\tau_b\tau_a=\tau_b\tau_a\tau_b$ で、列 $(a,b,a)$ と $(b,a,b)$ は、Hurwitz の変形で移りあう。
+\end{lem}
+\begin{proof}
+$a\cup b$ の近傍は、穴あきトーラスである。右手系のねじりを絵で追う。
+\begin{zus}
+\begin{tikzpicture}[scale=1.15]
+\foreach \k in {0,1,2}{\begin{scope}[xshift=3.6*\k cm]\draw[gray!70] (0,0) rectangle (1.6,1.6);\end{scope}}
+\draw[al] (0,0.8)--(1.6,0.8);\node[labs,alc] at (0.35,0.97){$a$};\draw[be,line width=.5pt] (0.8,0)--(0.8,1.6);\node[labs,bec] at (0.97,0.25){$b$};
+\draw[->,>=tikzcd to] (2.1,0.8)--(3.1,0.8) node[midway,above,labs]{$\tau_b$};
+\begin{scope}[xshift=3.6cm]
+\draw[al] (0,0.8) .. controls (0.5,0.8) and (0.62,0.7) .. (0.68,0);\draw[al] (0.68,1.6) .. controls (0.75,0.95) and (1.1,0.8) .. (1.6,0.8);
+\draw[alc!45,line width=.5pt] (0,0.72)--(1.6,0.72);\node[labs,alc] at (0.3,1.0){$\tau_b(a)$};\node[labs,alc!60] at (1.3,0.57){$a$};
+\end{scope}
+\draw[->,>=tikzcd to] (5.7,0.8)--(6.7,0.8) node[midway,above,labs]{$\tau_a$};
+\begin{scope}[xshift=7.2cm]
+\draw[be] (0.8,0)--(0.8,1.6);\node[labs,bec] at (1.0,0.35){$b$};
+\end{scope}
+\end{tikzpicture}
+\end{zus}
+$\tau_b(a)$ は、$a$ に沿って進み、$b$ の所で右へ曲がって $b$ を 1 周し、また $a$ に沿う曲線で、傾きが $-1$ の円周である。$a$ とは 1 点で交わるので、$\tau_a$ を施すと、そこで右へ曲がって $a$ を 1 周する分が加わり、$a$ の方向の進みが打ち消されて、$b$ だけが残る。ホモロジーでも、$\tau_c(x)=x+(c\cdot x)c$ と $a\cdot b=1$ から
+\[
+a\ \xmapsto{\ \tau_b\ }\ a-b\ \xmapsto{\ \tau_a\ }\ (a)-(b+a)=-b
+\]
+である（穴あきトーラスの円周は、向きを除いて、ホモロジー類で決まる）。よって $\tau_{b}=(\tau_a\tau_b)\tau_a(\tau_a\tau_b)^{-1}$、すなわち $\tau_b\tau_a\tau_b=\tau_a\tau_b\tau_a$ である。列については
+\[
+(a,b,a)\to(b,\tau_b(a),a)\to(b,a,\tau_a\tau_b(a))=(b,a,b)
+\]
+と変形すればよい。
+\end{proof}
+
+\begin{ex}[$\Xf4{4n}=E(n)$]\label{E:ex:aab}
+$\Xf4{4n}$ の単語は、$(c_2,c_1,c_3)$ の $4n$ 回のくり返しである。$c_1$ と $c_3$ は、トーラスから 2 つの円環を切り出し、その 1 つずつに、切断 $S_1$、$S_2$ の点が入る。$S_2$ の穴をふさいで、$S_1$ の穴だけを残した $\Fo$ の中では、$c_1$ と $c_3$ はアイソトピックである。$a=c_1=c_3$、$b=c_2$ と書くと、単語は
+\[
+(baa)^{4n}\ \sim\ (aba)^{4n}=\bigl((aba)(aba)\bigr)^{2n}\ \sim\ \bigl((aba)(bab)\bigr)^{2n}=(ab)^{6n}
+\]
+となる。はじめの $\sim$ は先頭の文字を末尾へ移すこと（$\Fo$ の上でも、全体の積 $\delta^n$ がどの円周も動かさないので、できる）、2 番目は補題~\ref{E:lem:braid} である。どちらも自己交点数 $-n$ の切断をもつので、$\Xf4{4n}\diffeo\Xf3{6n}=E(n)$ である。これで、命題~\ref{D:prop:names}(a) の残りが示された。$n=1$ なら、$D_4\csum2\bCP\diffeo E(1)$ である。
+\end{ex}
+
+\begin{lem}\label{E:lem:cox}
+\tP\ 鎖 $c_1,\dots,c_{m-1}$ の列 $(A,B)$、$(B,A)$、$(c_1,c_2,\dots,c_{m-1})$ は、Hurwitz の変形と、全体に同じ $\varphi$ を施すことで移りあう。したがって、$\Vf mN$ は、単語 $(c_1,c_2,\dots,c_{m-1})^N$ でも表せる。
+\end{lem}
+\begin{proof}
+$(x,W)$ を、先頭が $x$ の列とする。2 つ目の変形で $x$ を末尾へ動かすと、$(\tau_x^{-1}(W),x)=\tau_x^{-1}(W,x)$ となる。つまり、先頭の文字を末尾へ移すことは、全体に $\tau_x^{-1}$ を施すことと組み合わせれば、いつでもできる。交わらない文字は入れ替えられる。入れ替えを除けば、鎖の列は、各 $i$ について $c_i$ と $c_{i+1}$ のどちらが前にあるかだけで決まる。$c_i$ が前にあるとき、$c_1,\dots,c_i$ は、ほかの文字とは $c_i$ と $c_{i+1}$ のほかは交わらないので、互いの前後を変えずに、まとめて先頭へ寄せられる。これを 1 文字ずつ末尾へ移すと、$c_i$ と $c_{i+1}$ の前後だけが入れ替わる。$c_{i+1}$ が前にあるときは、$c_{i+1},\dots,c_{m-1}$ について同じことをすればよい。よって、どの列も移りあう。同じ列を $N$ 回くり返した単語では、まず各回の中で入れ替えをして $(U,W)^N$ の形にする（$U$ は移したい文字のまとまり）。先頭の $U$ だけを末尾へ移せば、全体に同じ $\varphi$ を施すことを除いて $(W,U)^N$ になる。これをくり返せばよい。
+\end{proof}
+
+\subsection{$\pi_1$ とハンドルの個数}\label{E:ss:pi}
+\begin{prop}\label{E:prop:pi1}
+\tP\ $f:X\to S^2$ を、切断をもつ Lefschetz ファイバー空間、$(c_1,\dots,c_n)$ をその曲線の列とすると
+\[
+\pi_1(X)\cong\pi_1(F)/\langle\!\langle c_1,\dots,c_n\rangle\!\rangle,\qquad H_1(X;\Z)\cong H_1(F;\Z)/\langle[c_1],\dots,[c_n]\rangle
+\]
+である。とくに、$\Xf mN$ はどれも単連結である。
+\end{prop}
+\begin{proof}
+$Z=F\times D^2\cup h_{c_1}\cup\dots\cup h_{c_n}$ の $\pi_1$ は、右辺の群である。$X$ は、$Z$ に $F\times D^2$ を貼ったもので、これは 2 ハンドル 1 つ、3 ハンドル $2g$ 個、4 ハンドル 1 つにあたる。2 ハンドルは、切断の縁 $\pt\times\bd D^2$ に付く。この円周は、$Z$ の中の切断（円板）の縁なので、$\pi_1(Z)$ ですでに $1$ である。$H_1$ は Abel 化である。
+
+$\Xf mN$ では、列に $c_1,\dots,c_{2g}$ が含まれる。$c_1\cup\dots\cup c_{2g}$ の近傍は、$F$ から円板を 1 つ除いたもので、円周が順に 1 点で接した形に縮む。よって $\pi_1(F)$ は $c_1,\dots,c_{2g}$（に弧を足したもの）で生成され、商は自明である。
+\end{proof}
+
+\begin{ex}[2 重被覆 $D_{2k}$ の単連結性]\label{E:ex:dbl}
+$D_{2k}\csum2\bCP\diffeo\Xf{2k}{2k}$（命題~\ref{D:prop:names}(b)）なので、$D_{2k}$ は単連結である。次数 $2k$ の滑らかな曲線はどれも、滑らかな曲線の族でつながるので、$D_{2k}$ の微分同相型は、曲線のとり方によらない（§\ref{B:ss:hyp} の $S_d$ と同じ理由）。$D_6$ と $S_4$ は、どちらも単連結で $K=0$ なので K3 曲面で、K3 曲面はすべて互いに微分同相である\tC（Kodaira。[BHPV] 第 VIII 章\tQ）。
+\end{ex}
+
+\subsection{球面の格子}\label{E:ss:grid}
+$\Vf mN$ を、円板 $|x|\le R$（$R>1$）の上に制限し、ファイバーも $|y|$ の大きい所で切って、コンパクトにしたものを、同じ記号で書く。単語は $(c_1,c_2,\dots,c_{m-1})^N$ とする。$c_i$ の $j$ 回目と $j+1$ 回目は、平行な円周である。第1巻 §7.2 と同じように、2 つの円周を円環で結び、両端を 2 ハンドルの芯でふさいで、球面 $S_{i,j}$ を作る（$1\le i\le m-1$、$1\le j\le N-1$）。
+
+\begin{thm}\label{E:thm:grid}
+\tP\ $\Vf mN$ は、0 ハンドル 1 つと 2 ハンドル $(m-1)(N-1)$ 個からなり、$S_{i,j}$ は $H_2(\Vf mN;\Z)$ の基底である。向きを適当に選ぶと、$S_{i,j}^2=-2$ で、ほかの交点数は
+\[
+S_{i,j}\cdot S_{i,j+1}=1,\qquad S_{i,j}\cdot S_{i+1,j}=1,\qquad S_{i,j+1}\cdot S_{i+1,j}=-1
+\]
+のほかはすべて $0$ である。
+\end{thm}
+\begin{zus}
+\begin{zu}{$\Vf44$ の 9 個の球面}\lfig[0.95]{grid44}\end{zu}\qquad
+\begin{yokoc}{8.3cm}
+横に $j$、縦に $i$ を並べる。どの球面も、自己交点数は $-2$ である。実線で結ばれた 2 つの交点数は $+1$、破線（右上と左下）は $-1$、結ばれていないものは $0$ である。
+
+右上と左下だけが結ばれ、左上と右下は結ばれない。
+\end{yokoc}
+\end{zus}
+\begin{proof}
+$\Fo$ は、円板に帯を $m-1$ 本、隣どうしがかみ合うように付けたもので、$c_i$ は $i$ 番目の帯だけを 1 回通る。$\Fo\times D^2$ の 1 ハンドル $m-1$ 個は、1 回目の $c_1,\dots,c_{m-1}$ の 2 ハンドルと消える（第1巻 命題 4.2）。残りは $(m-1)(N-1)$ 個である。$H_2$ は、$\sum x_{i,j}[c_i]=0\in H_1(\Fo)$ をみたす $x\in\Z^{(m-1)N}$ の全体で（第1巻 定理 7.2 の証明と同じ）、$[c_i]$ は 1 次独立なので、文字ごとに和が $0$、すなわち $S_{i,j}$ の全体が基底である。
+
+自己交点数と、$S_{i,j}\cdot S_{i,j+1}=1$ は、第1巻 定理 7.2 の証明のとおりである。$|i-i'|\ge2$ なら円周が交わらない。$i$ と $i+1$ では、芯は共有せず、$c_i\cap c_{i+1}$ は 1 点なので、円環の交点数は、$D^2$ の中の 2 本の弦が交わるかどうかで決まる。$c_i$ の $j$ 回目の位置を $(j,i)$ の辞書式の順番で表す。$S_{i,j}$ の弦は $(j,i)$ と $(j+1,i)$ を結ぶ。$S_{i+1,j'}$ の弦の端 $(j',i+1)$、$(j'+1,i+1)$ が、これと互い違いになるのは、$j'=j$ のとき
+\[
+(j,i)<(j,i+1)<(j+1,i)<(j+1,i+1)
+\]
+と、$j'=j-1$ のとき
+\[
+(j-1,i+1)<(j,i)<(j,i+1)<(j+1,i)
+\]
+だけである。2 つの場合で、弦の交わる符号は逆である。したがって、$S_{i,j}\cdot S_{i+1,j}=\pm1$、$S_{i,j}\cdot S_{i+1,j-1}=\mp1$ で、符号 $\pm$ は $i,j$ によらない。必要なら $i$ が偶数の $S_{i,j}$ の向きをすべて逆にすると、$+1$ と $-1$ になる。
+\end{proof}
+
+\begin{exbox}{小さい例：$E_8$ が 2 通りに現れる}
+\vspace*{2mm}
+\begin{zus}
+\begin{zu}{$\Vf35$：$2\times4$}\lfig[0.95]{grid35}\end{zu}\qquad\qquad
+\begin{zu}{$\Vf53$：$4\times2$}\lfig[0.9]{grid53}\end{zu}
+\end{zus}
+$-Q$ の行列を、$S_{1,1},\dots,S_{1,4},S_{2,1},\dots,S_{2,4}$ の順に並べると、左上の小行列式は
+\[
+2,\ 3,\ 4,\ 5,\ 6,\ 4,\ 2,\ 1
+\]
+である。すべて正で最後が $1$ なので、正定値、偶、ユニモジュラーで、階数 $8$ だから $E_8$ である。$\Vf35$ はトーラスを並べたもの（単語 $(c_1,c_2)^5$）、$\Vf53$ は種数 $2$ の曲面を並べたもの（単語 $(c_1,c_2,c_3,c_4)^3$）だが、格子は縦と横を入れ替えただけで、同じ形式になる。
+\end{exbox}
+実際、$\Vf mN\diffeo\Vf Nm$ である。$P_m(y)$ の低い次数の項を $0$ へ縮めていくと、$\Vf mN$ は、特異点 $w^2=y^m-x^N$ を少し動かして滑らかにしたもの（\emph{Milnor ファイバー}）になり、$x$ と $y$ の役割は対等だからである\tC（[Mi]）。境界は、Brieskorn 多様体 $\Sigma(2,m,N)$ である。第1巻の $M_n$ は、穴あきトーラスの上の単語 $(a,b)^{6n-1}$ なので、$\Vf3{6n-1}$ と同じものである。第1巻 §7.3 で引用した「$M_n$ は Milnor ファイバーである」ことが、定理~\ref{D:thm:word} から直接分かる。
+
+\komidashi{符号数を格子点で数える}$Q_{\Vf mN}$ の符号は、$1\le i\le N-1$、$1\le j\le m-1$ の格子点を数えても求まる。$q=\frac iN+\frac jm$ として
+\begin{equation}\label{E:eq:bries}
+b_+=\#\{q<\tfrac12\ \text{または}\ q>\tfrac32\},\qquad b_-=\#\{\tfrac12<q<\tfrac32\},\qquad b_0=\#\{q=\tfrac12,\tfrac32\}
+\end{equation}
+である\tC（Brieskorn の公式、[Br]）。
+\begin{zus}
+\begin{zu}{$\Vf35$：$(b_+,b_-)=(0,8)$}\lfig[0.9]{mil35}\end{zu}\qquad\qquad
+\begin{zu}{$\Vf37$：$(b_+,b_-)=(2,10)$}\lfig[0.9]{mil37}\end{zu}
+\end{zus}
+赤が $b_+$、灰色が $b_-$ である。左下の三角形の赤い点は、正則 2 形式（定理~\ref{D:thm:dots}）に、右上の赤い点は、その複素共役にあたる。$b_+=2p_g+1$ の $2p_g$ が、この 2 つの三角形で、残りの $1$ は、閉じるときに加わる $F$ と切断の分である。
+
+\subsection{トーラスの特異ファイバー：短い単語}\label{E:ss:kodaira}
+$F=T^2$ とし、$a=c_1$、$b=c_2$ とする。いくつかの結節点のファイバーを、1 つの臨界値に集めると、もっと複雑な特異ファイバーになる。Kodaira は、相対的に極小な、トーラスの正則なファイバー空間の特異ファイバーを、重複ファイバーを除いて、次のように分類した\tC（[BHPV] 第 V 章）。単語と、モノドロミーの行列を付けて並べる。行列は $H_1(T^2)=\Z a\oplus\Z b$ の上のもので
+\[
+\tau_a=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad\tau_b=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad\tau_b\tau_a=\begin{pmatrix}1&1\\-1&0\end{pmatrix}
+\]
+である（第1巻 問 13）。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lllclll@{}}
+\toprule
+型 & 単語 & $\chi=$ 長さ & 行列の位数 & ファイバーの形 & 格子 & $\Vf3N$\\
+\midrule
+$I_n$ & $a^n$ & $n$ & $\infty$ & 球面 $n$ 個の輪 & $A_{n-1}$ &\\
+$II$ & $ab$ & $2$ & $6$ & 尖点をもつ球面 & $0$ & $N=1$\\
+$III$ & $aba$ & $3$ & $4$ & 接する 2 つの球面 & $A_1$ &\\
+$IV$ & $(ab)^2$ & $4$ & $3$ & 1 点で交わる 3 つの球面 & $A_2$ & $N=2$\\
+$I_0^*$ & $(ab)^3$ & $6$ & $2$（$-1$ 倍） & $\tilde D_4$ & $D_4$ & $N=3$\\
+$IV^*$ & $(ab)^4$ & $8$ & $3$ & $\tilde E_6$ & $E_6$ & $N=4$\\
+$III^*$ & $(ab)^4a$ & $9$ & $4$ & $\tilde E_7$ & $E_7$ &\\
+$II^*$ & $(ab)^5$ & $10$ & $6$ & $\tilde E_8$ & $E_8$ & $N=5$\\
+\bottomrule
+\end{tabular}
+\caption{Kodaira の特異ファイバーと単語。$I_n$ で、$n=1$ は結節点をもつ球面である。ほかに、$I_n$ と $-1$ 倍を組み合わせた $I_n^*$（単語 $(ab)^3a^n$）がある。}\label{E:tab:kod}
+\end{table}
+「$\tilde E_8$」などは、自己交点数 $-2$ の球面を、次の図のようにつないだものである。数字は重複度で、どの球面 $C$ についても $F\cdot C=0$、すなわち、$2\times(\text{自分の数})=(\text{隣の数の和})$ となっている。
+\begin{zus}
+\begin{zu}{$I_0^*$}
+\begin{tikzpicture}[scale=0.75,every node/.style={font=\scriptsize},nd/.style={circle,draw,fill=white,inner sep=1.6pt},baseline=(current bounding box.center)]
+\draw (-1,0)--(1,0) (0,-1)--(0,1);\node[nd] at (0,0){$2$};\foreach \x/\y in {1/0,-1/0,0/1}{\node[nd] at (\x,\y){$1$};}\node[nd,draw=uqc,fill=uqc!12] at (0,-1){$1$};
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{$IV^*$}
+\begin{tikzpicture}[scale=0.75,every node/.style={font=\scriptsize},nd/.style={circle,draw,fill=white,inner sep=1.6pt},baseline=(current bounding box.center)]
+\draw (-2,0)--(2,0) (0,0)--(0,-2);\foreach \x/\n in {-2/1,-1/2,0/3,1/2,2/1}{\node[nd] at (\x,0){$\n$};}\node[nd] at (0,-1){$2$};\node[nd,draw=uqc,fill=uqc!12] at (0,-2){$1$};
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{$II^*$}
+\begin{tikzpicture}[scale=0.75,every node/.style={font=\scriptsize},nd/.style={circle,draw,fill=white,inner sep=1.6pt},baseline=(current bounding box.center)]
+\draw (0,0)--(7,0) (2,0)--(2,-1);\foreach \x/\n in {0/2,1/4,2/6,3/5,4/4,5/3,6/2}{\node[nd] at (\x,0){$\n$};}\node[nd,draw=uqc,fill=uqc!12] at (7,0){$1$};\node[nd] at (2,-1){$3$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+切断が通る球面（重複度 $1$ の青い丸）を除くと、残りが $D_4$、$E_6$、$E_8$ の図になり、これが表の「格子」である。
+
+\begin{prop}\label{E:prop:cusp}
+\tP\ $1\le N\le5$ とする。$w^2=P_3(y)-x^N$ を、$y=s^{-2}\eta$、$w=s^{-3}\omega$、$x=1/s$ で $s=0$ まで延ばすと、$s=0$ のまわりのモノドロミーは、$E(1)$ の単語 $(ab)^6$ から $(ab)^N$ を除いた残り、$(ab)^{6-N}$ のものである。とくに、$(ab)^N$ と $(ab)^{6-N}$ の部分を合わせて、$E(1)$ になる。
+\end{prop}
+\begin{proof}
+$\omega^2=4\eta^3-3s^4\eta-s^{6-N}$ である。$E(1)$ の単語の、はじめの $N$ 組と残りの $6-N$ 組を、底の球面の 2 つの円板に分ける。はじめの円板の上は $\Vf3N$ を閉じたもので、境界のモノドロミーは $(\tau_b\tau_a)^N$ である。反対側からみたモノドロミーは、その逆 $(\tau_b\tau_a)^{-N}=(\tau_b\tau_a)^{6-N}$ である。小さい円板 $|s|\le r$ の上で、右辺を $4\eta^3-3\lambda\eta-s^{6-N}$ と書き、$\lambda$ を $s^4$ から小さい数 $\delta>0$ まで、線分に沿って動かす。$\eta$ の多項式としての臨界値は $\pm\lambda^{3/2}-s^{6-N}$ で、$|s|=r$ では、$|\lambda|^{3/2}\le\max(r^6,\delta^{3/2})<r^{6-N}$ なので $0$ にならない。よって、境界 $|s|=r$ の上の曲線はずっと滑らかで、境界の束は変わらない。$4\eta^3-3\delta\eta-s^{6-N}$ は、$\eta$、$\omega$、$s$ の目盛りを取り替えると $\Vf3{6-N}$ の式になり、$(ab)^{6-N}$ の単語そのものが現れる。
+\end{proof}
+$N\le4$ では、$\omega^2=4\eta^3-3s^4\eta-s^{6-N}$ の表す曲面は、原点に特異点をもつ。これを解消したものが、表~\ref{E:tab:kod} の特異ファイバーの近傍で、証明のように式を少し動かして滑らかにしたものと微分同相である\tC（Brieskorn の同時特異点解消）。
+
+$(ab)^5$ と $(ab)^1$ に分けるのが、$E(1)=\{II^*\text{ の近く}\}\cup\{II\text{ の近く}\}$ で、第1巻の $E(1)=M_1\cup N(1)$ は、この分け方にあたる（核 $N(1)$ は、尖点をもつファイバーと切断の近傍である）。
+
+\subsection{単語をつなぐ：ファイバー和}\label{E:ss:sum}
+$f_i:X_i\to S^2$（$i=1,2$）を、同じ種数の Lefschetz ファイバー空間とする。滑らかなファイバーの近傍 $F\times D^2$ をそれぞれから除き、残りを、境界 $F\times S^1$ の、$S^1$ の向きを逆にする微分同相で貼ったものを\emph{ファイバー和} $X_1\csum_FX_2$ という。ファイバーの同一視 $\varphi$ を選ぶ自由がある。底は、$S^2$ と $S^2$ の連結和で、また $S^2$ である。
+\begin{zus}
+\begin{tikzpicture}[scale=0.85]
+\draw[line width=.7pt] (0,0) ellipse (1.5 and 0.75);\foreach \x/\y in {-1/0.1,-0.6/-0.3,-0.5/0.3,-0.1/0}{\node[circle,fill=alc,inner sep=1.2pt] at (\x,\y){};}\draw[uqc,densely dashed] (0.85,0) circle (0.3);
+\node[labs] at (0,-1.05){$(c_1,\dots,c_n)$};
+\node at (2.05,0){$+$};
+\begin{scope}[xshift=4.1cm]\draw[line width=.7pt] (0,0) ellipse (1.5 and 0.75);\foreach \x/\y in {1/0.1,0.6/-0.3,0.5/0.3}{\node[circle,fill=bec,inner sep=1.2pt] at (\x,\y){};}\draw[uqc,densely dashed] (-0.6,0) circle (0.3);\node[labs] at (0,-1.05){$(d_1,\dots,d_{n'})$};\end{scope}
+\draw[->,>=tikzcd to] (6.0,0)--(6.9,0);
+\begin{scope}[xshift=9.6cm]\draw[line width=.7pt] (0,0) ellipse (2.4 and 0.75);\draw[uqc,densely dashed] (0,0.75) arc[start angle=90,end angle=270,x radius=0.15,y radius=0.75];\draw[uqc] (0,-0.75) arc[start angle=-90,end angle=90,x radius=0.15,y radius=0.75];
+\foreach \x/\y in {-1.8/0.1,-1.4/-0.3,-1.3/0.3,-0.7/0}{\node[circle,fill=alc,inner sep=1.2pt] at (\x,\y){};}\foreach \x/\y in {1.7/0.1,1.2/-0.3,1.0/0.3}{\node[circle,fill=bec,inner sep=1.2pt] at (\x,\y){};}
+\node[labs] at (0,-1.05){$(c_1,\dots,c_n,\varphi(d_1),\dots,\varphi(d_{n'}))$};\end{scope}
+\end{tikzpicture}
+\end{zus}
+単語は、そのままつながる。したがって
+\begin{equation}\label{E:eq:sum}
+\chi(X_1\csum_FX_2)=\chi(X_1)+\chi(X_2)+4g-4,\qquad\sigma(X_1\csum_FX_2)=\sigma(X_1)+\sigma(X_2)
+\end{equation}
+である（$\sigma$ は、Novikov の加法性\tC による）。$\Xf mN$ の単語は、短い単語のくり返しなので、$\Xf m{kN_0}$ は、$\Xf m{N_0}$ の $k$ 個のファイバー和である。とくに $E(n)=E(1)\csum_F\cdots\csum_FE(1)$ である。
+
+\begin{exbox}{小さい例：$\Xf5{20}=\Xf5{10}\csum_F\Xf5{10}$}
+$\chi=36+36+4=76$、$\sigma=-24-24=-48$ で、表~\ref{D:tab:X} と合う。$\Xf5{10}$ は $Y\csum\bCP$ で極小でないが、ファイバー和 $\Xf5{20}$ は、$K=4F+2S$、$S^2=-2$ である。$K\cdot S=4-4=0$ で、$S$ と違う既約な曲線 $C$ では $F\cdot C\ge0$、$S\cdot C\ge0$ だから、$K$ は nef で、$K^2=8>0$ なので、極小一般型曲面である。$K$ は $2$ で割り切れるので、交叉形式は偶で、$6(-E_8)\oplus13H$ である。自己交点数 $-1$ の切断が 2 つつながって、$-2$ の切断になり、$(-1)$ 球面がなくなる。
+\end{exbox}
+
+\komidashi{1 本あたりの符号数}$F$ を分けない円周だけからなり、どの円周も $w\mapsto-w$ の対合で保たれるような列では、円周 1 本あたりの符号数への寄与は $-\frac{g+1}{2g+1}$ である\tC（$g=1$ は松本、一般には遠藤 [En]）。この巻の例では、$g=1,2,3$ で $-\frac23,-\frac35,-\frac47$ となり
+\[
+12n\cdot\bigl(-\tfrac23\bigr)=-8n,\qquad30\cdot\bigl(-\tfrac35\bigr)=-18,\qquad40\cdot\bigl(-\tfrac35\bigr)=-24,\qquad56\cdot\bigl(-\tfrac47\bigr)=-32
+\]
+で、表~\ref{D:tab:X} とすべて合う。
+
+\subsection*{§\ref*{E:sec5} のつまずきやすい点}
+\begin{itemize}[leftmargin=1.4em]
+\item Hurwitz の変形は、単なる入れ替えではない。動かさない方の円周でねじる。入れ替えになるのは、2 つが交わらないときだけである。
+\item 球面の格子で結ばれるのは、右上と左下の対だけである。左上と右下を結ぶと、形式が変わってしまう。
+\item ファイバー和の $\chi$ は、単純な和ではない。$F\times D^2$ を 2 つ除くので、$-2\chi(F)=4g-4$ が加わる。
+\item Kodaira の表の「格子」には、切断が通る成分と $F$ の類が入っていない。
+\end{itemize}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $(c,d)\to(d,\tau_d(c))$。1 点で交わるなら $(a,b,a)\sim(b,a,b)$。底が $S^2$ なら先頭を末尾へ移せる。
+\item 切断があれば $\pi_1(X)=\pi_1(F)/\langle\!\langle c_i\rangle\!\rangle$。$\Xf mN$ は単連結。
+\item $\Vf mN$ の交叉形式：$(m-1)\times(N-1)$ の格子。自分 $-2$、横と縦 $+1$、右上と左下 $-1$。$\Vf35$ は $-E_8$。
+\item $II,IV,I_0^*,IV^*,II^*$ は $(ab)^N$（$N=1,\dots,5$）。$(ab)^6$ で閉じて $E(1)$。
+\item ファイバー和は単語の連結。$\chi$ は $4g-4$ だけ余分に増え、$\sigma$ は加法的。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★標準}{E_grid}
+(a) $\Vf33$ の $2\times2$ の格子を描き、交叉形式の $4\times4$ 行列を書いて、行列式を求めよ。(b) $S_{1,2}$ と交点数が $1$ で、互いに直交する、自己交点数 $-2$ の類を 3 つ見つけ、$Q_{\Vf33}\cong-D_4$ を示せ。\hint{$S_{1,1}$、$S_{2,2}$、$S_{2,1}-S_{1,2}$。}(c) 式 \eqref{E:eq:bries} で、$\Vf33$ と $\Vf44$ の $(b_+,b_0,b_-)$ を求めよ。$\Vf44$ で $b_0>0$ であることは、境界について何を意味するか。
+\end{probl}
+\begin{probl}{標準}{E_hur}
+$a,b\subset T^2$ とする。(a) 隣りあう 2 つの変形だけを使って（全体に $\varphi$ を施さずに）、列 $(a,b,a,b,a,b)$ を $(b,a,b,a,b,a)$ に変えよ。$(a,b,a,b)$ と $(b,a,b,a)$ では、同じことができないことを、全体のモノドロミーの行列から示せ。(b) $(a,b,a,b,a,b)$ を $(a,a,a,x,y,z)$ の形に変え、$x,y,z$ のホモロジー類を求めよ。\hint{$(b,a)\to(a,\tau_a(b))$。}(c) (b) から、$I_0^*$ のファイバーは、$I_3$ と 3 本の結節点のファイバーに分けられることを説明せよ。
+\end{probl}
+\begin{probl}{標準}{E_pi}
+種数 $2$ の曲面 $F$ の鎖 $c_1,\dots,c_5$ について、(a) 円板の上の、曲線の列が $(c_1,c_3)$ の Lefschetz ファイバー空間の $H_1$ と、境界の $H_1$ を求めよ。(b) 列が $(c_1,c_2,c_3)$ のときはどうか。(c) 底が $S^2$ の種数 $g$ の Lefschetz ファイバー空間が切断をもち、単連結なら、特異ファイバーの円周は $2g$ 本以上あることを示せ。
+\end{probl}
+\begin{probl}{発展}{E_kod}
+(a) $(\tau_b\tau_a)^N$（$N=1,\dots,5$）の行列を求め、表~\ref{E:tab:kod} の位数を確かめよ。(b) $aba$ と $(ab)^4a$ の行列が、互いに逆であることを確かめよ。(c) $E(1)$ の特異ファイバーを、$III^*$ と $III$ の 2 つだけにできる（位相的な）理由を、単語で説明せよ。(d) $E(2)$ の単語 $(ab)^{12}$ を、$I_0^*$ の単語 4 つに分けよ。この 4 本の特異ファイバーに含まれて、切断と交わらない球面は、全部で何個か。
+\end{probl}

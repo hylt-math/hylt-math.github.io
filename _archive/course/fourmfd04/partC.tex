@@ -1,0 +1,230 @@
+%==================================================
+% 4次元多様体 第4巻　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{つぶれる円周と Lefschetz ファイバー空間}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $z_1z_2=t$ の絵を描き、$t\to0$ で円周が 1 本つぶれること、$t$ が $0$ のまわりを 1 周すると右手系の Dehn ねじりが起こることを、座標で確かめる。
+\item つぶれる円周は、ページの枠より $1$ 小さい枠の 2 ハンドルになる。
+\item Lefschetz ファイバー空間を定義し、つぶれるファイバーの本数と $\chi$ の関係を求める。
+\item 曲線のペンシルから、爆発でファイバー空間を作る。2 次曲線では 3 本、3 次曲線では 12 本のファイバーがつぶれる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{$z_1z_2=t$ の絵}\label{C:ss:node}
+$\C^2$ の上の関数 $f(z_1,z_2)=z_1z_2$ を考える。$z_1=u_1+iu_2$、$z_2=u_1-iu_2$ とおけば $f=u_1^2+u_2^2$ なので、これは、複素関数のいちばん簡単な（非退化な）臨界点である。$|z_1|,|z_2|\le1$ の範囲で、ファイバー $F_t=\{z_1z_2=t\}$（$|t|<1$）を見る。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $t\ne0$ のとき、$z_2=t/z_1$ なので、$F_t$ は円環 $\{|t|\le|z_1|\le1\}$ である。真ん中の円周 $c_t=\{|z_1|=|z_2|=\sqrt{|t|}\}$ を\emph{消滅サイクル}、あるいは「つぶれる円周」と呼ぶ。
+\item $t=0$ のとき、$F_0$ は 2 枚の円板 $\{z_2=0\}$、$\{z_1=0\}$ が 1 点で交わったものである。この交点を\emph{結節点}という。
+\end{itemize}
+\begin{zus}
+\begin{zu}{$F_t$（$t\ne0$）}
+\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\draw[line width=.9pt] (-1.9,0.9) .. controls (-1.2,0.55) and (-0.6,0.42) .. (0,0.4) .. controls (0.6,0.42) and (1.2,0.55) .. (1.9,0.9);
+\draw[line width=.9pt] (-1.9,-0.9) .. controls (-1.2,-0.55) and (-0.6,-0.42) .. (0,-0.4) .. controls (0.6,-0.42) and (1.2,-0.55) .. (1.9,-0.9);
+\draw[line width=.9pt] (-1.9,0) ellipse (0.25 and 0.9);\draw[line width=.9pt] (1.9,-0.9) arc[start angle=-90,end angle=90,x radius=0.25,y radius=0.9];\draw[densely dashed] (1.9,0.9) arc[start angle=90,end angle=270,x radius=0.25,y radius=0.9];
+\draw[al] (0,-0.4) arc[start angle=-90,end angle=90,x radius=0.12,y radius=0.4];\draw[al,densely dashed] (0,0.4) arc[start angle=90,end angle=270,x radius=0.12,y radius=0.4];
+\node[labs,alc] at (0,0.62){$c_t$};\node[labs] at (-1.9,-1.15){$|z_1|=1$};\node[labs] at (1.9,-1.15){$|z_2|=1$};
+\end{tikzpicture}
+\end{zu}
+\zuto{t\to0}
+\begin{zu}{$F_0$}
+\begin{tikzpicture}[scale=0.85,baseline=(current bounding box.center)]
+\draw[line width=.9pt] (-1.9,0.9)--(0,0)--(-1.9,-0.9);\draw[line width=.9pt] (1.9,0.9)--(0,0)--(1.9,-0.9);
+\draw[line width=.9pt] (-1.9,0) ellipse (0.25 and 0.9);\draw[line width=.9pt] (1.9,-0.9) arc[start angle=-90,end angle=90,x radius=0.25,y radius=0.9];\draw[densely dashed] (1.9,0.9) arc[start angle=90,end angle=270,x radius=0.25,y radius=0.9];
+\node[circle,fill=alc,inner sep=1.5pt] at (0,0){};\node[labs] at (-1.9,-1.15){$z_2=0$};\node[labs] at (1.9,-1.15){$z_1=0$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$t$ を 1 周させる}
+\begin{tikzpicture}[scale=0.8,baseline=(current bounding box.center)]
+\fill[gray!10] (0,0) circle (1.0);\draw[gray!60] (0,0) circle (1.0);
+\node[circle,fill=alc,inner sep=1.4pt] at (0,0){};\node[gen] at (0.62,0){};
+\draw[->,>=tikzcd to,line width=.6pt] (0.62,0) arc[start angle=0,end angle=345,radius=0.62];
+\node[labs] at (0.84,0.04){$\epsilon$};\node[labs] at (0,-1.2){$t$ 平面};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+
+\begin{prop}\label{C:prop:node}
+\tP\ $t$ が $\epsilon>0$ から出発して、$0$ のまわりを反時計回りに 1 周するとき、ファイバー $F_t$ を、両端の近くでは動かさずに追うと、$F_\epsilon$ の微分同相 $\tau_{c}$、すなわち $c=c_\epsilon$ に沿う右手系の Dehn ねじりになる。
+\end{prop}
+\begin{proof}
+$F_t$ の点を $z_1=e^{s+i\alpha}$（$\log|t|\le s\le0$）で表す。$|z_1|$ が $1$ に近い端では $z_1$ を、$|z_2|$ が $1$ に近い端では $z_2=t/z_1$ を、動かさないことにする。$t=\epsilon e^{i\theta}$ のとき、$z_2$ を止めると、$z_1=t/z_2$ の偏角は $\theta$ だけ増える。よって、$s=0$ の近くで $0$、$s=\log\epsilon$ の近くで $1$ となる減少関数 $\beta(s)$ をとり
+\[
+F_\epsilon\to F_{\epsilon e^{i\theta}},\qquad (s,\alpha)\mapsto(s,\alpha+\theta\beta(s))
+\]
+とすれば、両端を動かさない同一視ができる。$\theta=2\pi$ で $F_\epsilon$ に戻り、微分同相 $(s,\alpha)\mapsto(s,\alpha+2\pi\beta(s))$ が残る。
+
+手系を見る。$F_\epsilon$ の向きは、複素座標 $\log z_1=s+i\alpha$ の向き、すなわち $(s,\alpha)$ の向きである。$|z_1|=1$ の端から $c$ に向かって歩くと、進む向きは $-\bd_s$ で、その右手の向きは $+\bd_\alpha$ である。像の道では、進むにつれて $\alpha$ が $0$ から $2\pi$ だけ増える。すなわち、右に曲がって 1 周する。これが右手系である（第1巻 §5.4）。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[scale=0.9]
+\foreach \i in {0,1,2,3}{\begin{scope}[xshift=3.9*\i cm]
+\fill[gray!10] (0,0) rectangle (2.9,1.5);\draw[line width=.7pt] (0,0)--(0,1.5) (2.9,0)--(2.9,1.5);\draw[densely dashed,gray] (0,0)--(2.9,0) (0,1.5)--(2.9,1.5);
+\draw[al] (1.45,0)--(1.45,1.5);\end{scope}}
+\draw[uqc,line width=1pt] (0,0.5)--(2.9,0.5);
+\draw[uqc,line width=1pt] (3.9,0.5)--(4.7,0.5) .. controls (5.3,0.5) and (5.4,0.1) .. (5.5,0.0);\draw[uqc,line width=1pt] (5.5,1.5) .. controls (5.55,1.35) and (5.8,1.25) .. (6.0,1.25)--(6.8,1.25);
+\draw[uqc,line width=1pt] (7.8,0.5)--(8.6,0.5) .. controls (9.1,0.5) and (9.15,0.15) .. (9.2,0.0);\draw[uqc,line width=1pt] (9.2,1.5) .. controls (9.35,1.0) and (9.5,0.9) .. (9.9,0.9)--(10.7,0.9);
+\draw[uqc,line width=1pt] (11.7,0.5)--(12.5,0.5) .. controls (12.95,0.5) and (13.0,0.2) .. (13.07,0.0);\draw[uqc,line width=1pt] (13.07,1.5) .. controls (13.2,0.8) and (13.3,0.5) .. (13.8,0.5)--(14.6,0.5);
+\foreach \i/\t in {0/{$\theta=0$},1/{$\theta=\pi$},2/{$\theta=\frac{3}{2}\pi$},3/{$\theta=2\pi$}}{\node[labs] at (3.9*\i+1.45,-0.3){\t};}
+\node[labs,alc] at (1.45,1.7){$c$};\node[labs] at (-0.15,1.72){$|z_1|=1$};\node[labs] at (2.95,1.72){$|z_2|=1$};
+\end{tikzpicture}
+\end{zus}
+\begin{center}\small 円環を切り開いた絵（上下の破線を同一視する）。左端を止めて追うと、右へ進む青い線が、右（下）へ曲がっていき、1 周すると 1 回まわる。\end{center}
+
+\begin{prop}\label{C:prop:handle}
+\tP\ $f:X\to D^2$ を、向きづけられたコンパクトな 4 次元多様体から円板への滑らかな写像で、$\bd D^2$ に近い所では曲面 $F$ をファイバーとする束、内部には、上の模型の形の臨界点が 1 つだけあるものとする。つぶれる円周を $c\subset F$ とすると
+\[
+X\diffeo F\times D^2\cup h_c
+\]
+である。$h_c$ は、$c\times\pt\subset F\times\bd D^2$ に沿って、ページ $F\times\pt$ の枠より $1$ 小さい枠で付けた 2 ハンドルである。
+\end{prop}
+\begin{proof}
+臨界点の近くで $f=u_1^2+u_2^2$ とする。$u_j=x_j+iy_j$ とおくと、$\operatorname{Re}f=x_1^2+x_2^2-y_1^2-y_2^2$ は、指数 $2$ の臨界点を 1 つもつ。$\{\operatorname{Re}f\le-\epsilon\}$ の上では $f$ は束なので $F\times D^2$ であり、$\{\operatorname{Re}f\le\epsilon\}$ が $X$ に当たるから、$X$ は、$F\times D^2$ に 2 ハンドルを 1 つ付けたものである。芯は $\{x=0,|y|^2\le\epsilon\}$ で、その縁 $\{iy:|y|^2=\epsilon\}$ は、ファイバー $f=-\epsilon$ の中のつぶれる円周である。
+
+枠を見る。2 ハンドルの枠は、芯の全体に延びる、法方向の定ベクトル $\bd_{x_1},\bd_{x_2}$ である。一方、縁の点 $i\sqrt\epsilon(\cos\phi,\sin\phi)$ で、ファイバー $u_1^2+u_2^2=-\epsilon$ の接空間は、複素ベクトル $(-\sin\phi,\cos\phi)$ で張られる。円周の接ベクトルは、その $i$ 倍なので、ファイバーの中の法ベクトルは、実ベクトル $(-\sin\phi,\cos\phi)$、すなわち $-\sin\phi\,\bd_{x_1}+\cos\phi\,\bd_{x_2}$ である。$\phi$ が 1 周すると、これは定ベクトルの枠に対してちょうど 1 回転する。よって、2 つの枠の差は $\pm1$ である。差が $+1$ なら、第1巻 補題 5.8(a) により、境界の束の貼り合わせは $\tau_c^{-1}$ になるはずだが、命題~\ref{C:prop:node} では $\tau_c$ であった。縁を止めた円環の上では、$\tau_c$ と $\tau_c^{-1}$ は違う写像類である。よって、2 ハンドルの枠は、ページの枠より $1$ 小さい。
+\end{proof}
+複素座標の向きを使ったことに注意する。$X$ の向きを逆にした模型では、左手系のねじりと、$1$ 大きい枠が出る。
+
+\subsection{Lefschetz ファイバー空間}\label{C:ss:lf}
+\begin{defn}\label{C:def:lf}
+$X$ を向きづけられたコンパクト 4 次元多様体、$\mathcal B$ を向きづけられたコンパクト曲面とする。滑らかな全射 $f:X\to\mathcal B$ が\emph{Lefschetz ファイバー空間}であるとは、次が成り立つことをいう。
+\begin{enumerate}
+\item 臨界点は有限個で、どの臨界点 $p$ と $f(p)$ の近くにも、向きに合う複素座標があって、$f=z_1z_2$ と書ける。
+\item 臨界点を通らないファイバーは、種数 $g$ の連結な閉曲面 $F$ である（$\bd X=f^{-1}(\bd\mathcal B)$ とする）。
+\end{enumerate}
+臨界点を通るファイバーを\emph{特異ファイバー}という。同じファイバーの上に臨界点がいくつかあってもよい。切断 $s:\mathcal B\to X$（$f\circ s=\id$）の像も切断と呼ぶ。
+\end{defn}
+境界つきの曲面 $\Fo$ がファイバーになる場合も考える。そのときは、$f$ が $\bd\Fo\times\mathcal B$ の近くで積であるとする。
+
+底が円板 $D^2$ のときを考える。中に、臨界値でない点 $*$ をとり、$*$ から各臨界値へ、互いに交わらない弧 $\gamma_1,\dots,\gamma_n$ を引く。番号は、$*$ から出る順に反時計回りに付ける。$\gamma_i$ に沿って動くとつぶれる円周を、$F=f^{-1}(*)$ の中で $c_i$ とする。
+\begin{zus}
+\begin{tikzpicture}[scale=0.95,baseline=(current bounding box.center)]
+\fill[gray!8] (0,0) circle (1.7);\draw[gray!60] (0,0) circle (1.7);
+\fill[uqc!15] (-0.9,0) circle (0.35);\draw[uqc] (-0.9,0) circle (0.35);\node[gen] at (-0.9,0){};\node[labs] at (-1.12,-0.02){$*$};
+\foreach \x/\y/\n/\b in {0.1/-1.15/1/-15,0.85/-0.5/2/-8,0.95/0.4/3/8,0.15/1.1/4/15}{\draw[line width=.7pt] (-0.9,0) to[bend right=\b] (\x,\y);\node[circle,fill=alc,inner sep=1.4pt] at (\x,\y){};\node[labs] at ({\x+0.25},{\y}){$\gamma_{\n}$};}
+\end{tikzpicture}
+\qquad$\leadsto$\qquad
+\begin{yokoc}{8.6cm}
+$X\diffeo F\times D^2\cup h_{c_1}\cup h_{c_2}\cup\dots\cup h_{c_n}$
+
+青い円板の上が $F\times D^2$ である。$h_{c_i}$ は、弧 $\gamma_i$ が青い円板から出る角度 $\theta_i$ のページの上の $c_i$ に、ページの枠より $1$ 小さい枠で付く。
+
+$\bd X$ は、$F$ をファイバーとする $S^1$ の上の束で、反時計回りの貼り合わせ（モノドロミー）は
+\[
+\tau_{c_n}\cdots\tau_{c_2}\tau_{c_1}
+\]
+である（$\tau_{c_1}$ が先）。
+\end{yokoc}
+\end{zus}
+これは、命題~\ref{C:prop:handle} を $n$ 回使い、境界には第1巻 補題 5.8(a) を使ったものである。列 $(c_1,\dots,c_n)$ を、この巻では\emph{曲線の列}、あるいは\emph{単語}と呼ぶ。1 本の特異ファイバーに臨界点がいくつかあるときは、つぶれる円周は互いに交わらないので、同じページの上で一度に付ければよく、順番はどうでもよい。
+
+底が $S^2$ のときは、臨界値をすべて含む円板の上の部分 $Z=F\times D^2\cup h_{c_1}\cup\dots\cup h_{c_n}$ に、$F\times D^2$ を貼る。$f$ は外側の円板の上で積だから、$\bd Z$ も積で
+\begin{equation}\label{C:eq:one}
+\tau_{c_n}\cdots\tau_{c_1}=1\in\Mcg(F)
+\end{equation}
+である。$\Mcg(F)$ は、向きを保つ微分同相の、アイソトピー類のなす群（\emph{写像類群}）である。
+
+\begin{prop}\label{C:prop:chi}
+\tP\ $f:X\to\mathcal B$ を、種数 $g$ の Lefschetz ファイバー空間とし、臨界点の個数を $n$ とする。$\chi(X)=\chi(\mathcal B)(2-2g)+n$ である。とくに $\mathcal B=S^2$ なら $\chi(X)=4-4g+n$ である。
+\end{prop}
+\begin{proof}
+臨界値の小さい近傍の外では束なので $\chi$ は積になる。臨界点 1 つは、2 ハンドル 1 つなので、$\chi$ を $1$ 増やす。
+\end{proof}
+
+\subsection{ペンシルと爆発}\label{C:ss:pencil}
+$X$ を射影曲面、$C_0,C_\infty\subset X$ を、同じ正則直線束 $L$ の切断 $s_0,s_\infty$ の零点とし、$C_0^2=b$ 個の点 $p_1,\dots,p_b$ で横断的に交わるとする。曲線の族
+\[
+C_{[\lambda:\mu]}=\{\lambda s_0+\mu s_\infty=0\},\qquad[\lambda:\mu]\in\CP^1
+\]
+を\emph{ペンシル}、$p_i$ を\emph{基点}という。基点でない点を通る $C_{[\lambda:\mu]}$ は 1 つだけで、基点は、すべての曲線が通る。基点の近くでは、$(s_0,s_\infty)$ が座標になり、曲線は原点を通る直線の族である。そこで、基点をすべて爆発すると、曲線が離れて
+\[
+f=[s_\infty:-s_0]:\ X\csum b\,\bCP\to\CP^1
+\]
+が定義できる。例外曲線 $E_1,\dots,E_b$ は、自己交点数 $-1$ の切断になる。
+\begin{zus}
+\begin{tikzpicture}[scale=0.9]
+\begin{scope}\foreach \a in {0,30,60,90,120,150}{\draw[line width=.7pt] (\a:1.1)--(\a+180:1.1);}\node[gen,inner sep=2pt] at (0,0){};\node[labs] at (0.42,-0.14){$p_i$};\node[labs] at (0,-1.45){基点の近く};\end{scope}
+\draw[->,>=tikzcd to,uqc] (3.0,0)--(1.9,0) node[midway,above,labs]{$\pi$};
+\begin{scope}[xshift=5cm]\foreach \x in {-1.25,-0.75,-0.25,0.25,0.75,1.25}{\draw[line width=.7pt] (\x,-1)--(\x,1);}\draw[alc,line width=1pt] (-1.5,0)--(1.5,0);\node[labs,alc] at (1.75,0.0){$E_i$};\node[labs] at (0,-1.45){爆発したあと};
+\draw[->,>=tikzcd to,uqc] (2.3,0)--(3.3,0) node[midway,above,labs]{$f$};\node[labs,anchor=west] at (3.4,0){$\CP^1$（通る方向の全体）};\end{scope}
+\end{tikzpicture}
+\end{zus}
+すべての特異な曲線が、滑らかな点のほかには結節点だけをもつとき、\emph{Lefschetz ペンシル}という。このとき $f$ は Lefschetz ファイバー空間である。滑らかなファイバーが連結であることは、次のように分かる。結節点の近くでは、円環も、$1$ 点で交わる 2 枚の円板も連結なので、ファイバーの連結成分の個数は変わらない。よって、連結成分の全体は $\CP^1$ の被覆になり、$\CP^1$ は単連結で、全空間は連結だから、成分は 1 つである。射影曲面 $X\subset\CP^n$ では、一般の超平面のペンシルによる切り口が、いつも Lefschetz ペンシルになる\tC（[GH] 第 4 章\tQ）。
+
+命題~\ref{C:prop:chi} から、滑らかな曲線の種数を $g$ として、結節点の総数は
+\begin{equation}\label{C:eq:count}
+n=\chi(X)+b-(4-4g)
+\end{equation}
+である。
+
+\begin{ex}[2 次曲線：3 本]\label{C:ex:conic}
+4 点 $(\pm1,\pm1)$ を通る 2 次曲線は $\lambda(x^2-1)+\mu(y^2-1)=0$ と書ける。$b=4$、$g=0$ なので $n=3+4-4=3$ である。実際、特異なものは、4 点を 2 本の直線で結ぶ仕方の 3 通りである。
+\begin{zus}
+\begin{zu}{4 点を通る 2 次曲線}
+\lfig[0.95]{conics}
+\end{zu}\qquad
+\begin{zu}{爆発したあと：$\CP^2\csum4\bCP\to\CP^1$}
+\begin{tikzpicture}[scale=0.95,baseline=(current bounding box.center)]
+\draw[gray!60] (-0.3,-2.0)--(6.6,-2.0);\node[labs] at (6.9,-2.0){$\CP^1$};
+\foreach \x in {0.2,2.0,4.2,6.0}{\draw[gray!75,line width=.7pt] (\x,0) ellipse (0.22 and 1.35);}
+\foreach \x/\c in {1.1/alc,3.1/bec,5.1/khgreen}{\draw[\c,line width=1pt] (\x,0.68) ellipse (0.2 and 0.66);\draw[\c,line width=1pt] (\x,-0.68) ellipse (0.2 and 0.66);\node[circle,fill=\c,inner sep=1.3pt] at (\x,-2.0){};\node[labs,\c] at (\x+0.52,0.75){$-1$};\node[labs,\c] at (\x+0.52,-0.75){$-1$};}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+直線は $4$ 点のうち 2 点を通るので、爆発すると、自己交点数は $1-2=-1$ になる。特異ファイバーは、1 点で交わる 2 つの球面で、どちらも $(-1)$ 曲線である。各組から 1 本ずつつぶすと、$S^2$ の上の $S^2$ 束になり、$\chi=7-3=4$ と合う。
+\end{ex}
+
+\begin{ex}[3 次曲線：12 本]\label{C:ex:cubic}
+一般の 2 つの 3 次曲線は 9 点で交わり、$g=1$ である。$n=3+9-0=12$ 本の曲線が、1 つの結節点をもつ（例~\ref{B:ex:nodal} の形）。$\CP^2\csum9\bCP\to\CP^1$ は、12 本の特異ファイバーをもつトーラスのファイバー空間である。$9$ 本の例外曲線が、自己交点数 $-1$ の切断になる。
+\end{ex}
+一般に、次数 $d$ の曲線のペンシルでは、$b=d^2$、$2g-2=d^2-3d$ から、$n=3+d^2-2(3d-d^2)=3(d-1)^2$ である。
+
+\subsection{割れるファイバー}\label{C:ss:split}
+つぶれる円周 $c\subset F$ には、2 種類ある。
+\begin{zus}
+\begin{zu}{$c$ が $F$ を分けない}
+\begin{tikzpicture}[scale=0.72,baseline=(current bounding box.center)]
+\input{fig/surf1n.tex}
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$c$ が $F$ を 2 つに分ける}
+\begin{tikzpicture}[scale=0.62,baseline=(current bounding box.center)]
+\input{fig/surf2s.tex}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{分けない}特異ファイバーは、種数 $g-1$ の曲面の 2 点をくっつけたもので、既約である。
+\item \komidashi{分ける}特異ファイバーは、種数 $h$ の曲面 $F'$ と、種数 $g-h$ の曲面 $F''$ が、1 点で交わったものである。$F'+F''$ はほかのファイバーとホモロガスで、$F'$ と離れたファイバーがあるから $0=F'\cdot(F'+F'')=F'^2+1$、よって $F'^2=F''^2=-1$ である。
+\end{itemize}
+とくに、$c$ が $F$ の中で円板を張るなら、$F'$ は $(-1)$ の球面で、つぶせば（第1巻 §4.4 のブローダウン）、特異ファイバーが 1 本減る。そのような球面がファイバーに含まれないとき、ファイバー空間は\emph{相対的に極小}であるという。
+
+\subsection*{§\ref*{C:sec3} のつまずきやすい点}
+\begin{itemize}[leftmargin=1.4em]
+\item つぶれる円周は、弧 $\gamma_i$ のとり方によって変わる。同じ臨界値でも、違う道を通れば、違う円周になる。
+\item モノドロミーの積の順番に注意する。単語 $(c_1,c_2)$ の積は $\tau_{c_2}\tau_{c_1}$（$\tau_{c_1}$ が先）である。
+\item「枠 $-1$」は、ページの枠から測った値である。図の枠の数と同じとは限らない。
+\item ペンシルの曲線は基点で交わるので、そのままではファイバーにならない。爆発してはじめてファイバー空間になる。
+\end{itemize}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $z_1z_2=t$：$t\to0$ で円周 $c$ がつぶれる。$t$ の 1 周 $=$ 右手系の Dehn ねじり $\tau_c$。
+\item $X=F\times D^2\cup h_{c_1}\cup\dots\cup h_{c_n}$、枠はページの枠より $1$ 小さい。底が $S^2$ なら $\tau_{c_n}\cdots\tau_{c_1}=1$。
+\item $\chi(X)=4-4g+n$。ペンシルでは $n=\chi(X)+b-(4-4g)$。
+\item 2 次曲線 3 本、3 次曲線 12 本、$d$ 次曲線 $3(d-1)^2$ 本。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★標準}{C_pencil}
+(a) $\CP^2$ の 4 次曲線のペンシルについて、$b$、$g$、$n$ を求め、全空間の $\chi$ を 2 通りに計算せよ。(b) 4 次曲面 $S_4\subset\CP^3$ を、1 つの直線を含む平面の族で切る。この直線が $S_4$ と 4 点で横断的に交わり、族が Lefschetz ペンシルになるとき、ファイバーの種数と特異ファイバーの本数を求めよ。(c) $\SxS$ の中の、類 $a+b$ の曲線のペンシル（双曲面の平面切り口）について、同じことをせよ。特異な曲線はどんな形か。
+\end{probl}
+\begin{probl}{標準}{C_local}
+(a) $f=z_1z_2$ で、$t$ を $0$ のまわりに $k$ 周させると、モノドロミーは $\tau_c^k$ である。$\{z_1z_2=x^k\}\subset\C^3$ は、$k\ge2$ のとき、原点で滑らかでない。$k$ 個の Lefschetz 型の臨界点をもつ滑らかな多様体 $\{z_1z_2=x^k-\epsilon\}$ に替えると、境界のモノドロミーが変わらないことを確かめよ。(b) $\{z_1z_2=x^k-\epsilon\}$ の中に、自己交点数 $-2$ の球面が $k-1$ 個、鎖になって並んでいることを、第1巻 定理 7.2 の球面の作り方で示せ。
+\end{probl}
+\begin{probl}{標準}{C_fiber}
+種数 $g\ge2$ の Lefschetz ファイバー空間 $f:X\to S^2$ の特異ファイバーが、種数 $h$ と $g-h$ の 2 つに割れているとする。(a) $F'$ と $F''$ について、添加公式から $K\cdot F'=2h-1$ を求めよ（$X$ は複素曲面で、$f$ は正則とする）。(b) $h=0$ のとき、$F'$ は $(-1)$ 曲線であることを確かめよ。(c) $X$ が極小で、$g=2$ のとき、割れるファイバーの形は 1 通りであることを示せ。
+\end{probl}

@@ -1,0 +1,142 @@
+%==================================================
+% 4次元多様体 第4巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{18mm}
+{\large\sffamily 教材：4 次元多様体}\\[6mm]
+{\Large\sffamily 第 4 巻}\\[8mm]
+{\huge\sffamily\bfseries 複素曲面・シンプレクティック・\\[3mm] Lefschetz ファイバー空間}\\[14mm]
+{\large 全 7 節　／　式から曲線の列を読む　／　全問に途中式つきの解答}\\[20mm]
+{\large 執筆：Claude　／　企画：森}\\[4mm]
+{\large 2027 年 1 月 2 日（v1）}\\[16mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、計算例の、プログラムによる別の方法での照合、表記の点検を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+\begin{minipage}{\linewidth}\small 4 次元多様体を、曲面が並んだものと見ると、曲面の上の曲線の列で表せる。この巻では、$w^2=P_m(y)-x^N$ という 1 つの族の式から、この列を絵で読み取り、オイラー数、符号数、交叉形式を、本数と格子点を数えて求める。K3 曲面も、一般型の曲面も、この族の中に現れる。次に、曲線の列で表せる多様体が、シンプレクティック多様体とほぼ同じであることを見る。最後に、Seiberg--Witten 不変量と合わせて、同相だが微分同相でない 3 つの多様体と、K3 曲面と同相な無限個の多様体を作る。Donaldson の定理や、結び目手術の公式は引用する。全 4 巻のシリーズの最終巻である。\end{minipage}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{複素曲面を数で見る（§\ref{B:sec2}）}次数 $d$ の曲面や 2 重被覆の $\chi$、$\sigma$、$K^2$ を計算し、同相型を答えられる。
+\item \komidashi{つぶれる円周（§\ref{C:sec3}）}$z_1z_2=t$ の絵から、Dehn ねじりと 2 ハンドルを読み取れる。ペンシルの特異な曲線の本数を数えられる。
+\item \komidashi{式から曲線の列へ（§\ref{D:sec4}・§\ref{E:sec5}）}$w^2=P_m(y)-x^N$ の曲線の列を書き、正則 2 形式を格子点で、交叉形式を球面の格子で求められる。
+\item \komidashi{シンプレクティック形式（§\ref{F:sec6}）}ファイバー空間の上にシンプレクティック形式を作れる。添加公式で、種数と自己交点数を計算できる。
+\item \komidashi{滑らかな構造の区別（§\ref{G:sec7}）}基本類を数えて、同相だが微分同相でない組を見つけられる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}第1巻（4次元多様体1）のハンドル分解、枠つき絡み目、Dehn ねじりと $E(n)$（§7）を、くり返し使う。三種の神器2・3 からは、Hodge 理論と、ブローアップ、標準束、添加公式を使う。§\ref{F:sec6}・§\ref{G:sec7} では、ゲージ3 の、シンプレクティック多様体の定義と Seiberg--Witten 不変量の性質を使う（必要なことは表~\ref{G:tab:rules} にまとめた）。第2巻からは、単連結な閉多様体の同相型が、交叉形式で決まることだけを、ゲージ2 からは、交叉形式の分類と対角化定理だけを使う。第3巻は、問題の解答で例を 1 つ引くだけである。
+
+\komidashi{図で読む}絵を先に見せて、式はあとから書く。描き方の約束は、§\ref{A:sec1} の前の「図の読み方」にある。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{式から曲線の列を読む}§\ref{A:ss:one}、§\ref{C:ss:node}・§\ref{C:ss:lf}、§\ref{D:ss:hyper}〜§\ref{D:ss:word}、§\ref{D:ss:dots}。
+\item \komidashi{同相だが微分同相でない組まで}上に加えて、§\ref{B:ss:num}・§\ref{B:ss:blow}、§\ref{D:ss:close}・§\ref{D:ss:names}、§\ref{E:ss:pi}、§\ref{G:ss:rules}・§\ref{G:ss:three}。
+\item \komidashi{はじめは飛ばしてよい}系~\ref{D:cor:rel} の後半の証明、補題~\ref{E:lem:cox}、定理~\ref{E:thm:grid} と定理~\ref{F:thm:gompf} の証明、§\ref{E:ss:kodaira}。
+\end{itemize}
+★の付いた問題（必須問題）は、解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_hyper}・\ref{pr:B_double}（§\ref{B:sec2}）、問~\ref{pr:C_pencil}（§\ref{C:sec3}）、問~\ref{pr:D_word}・\ref{pr:D_dots}（§\ref{D:sec4}）、問~\ref{pr:E_grid}（§\ref{E:sec5}）、問~\ref{pr:F_adj}（§\ref{F:sec6}）、問~\ref{pr:G_knot}（§\ref{G:sec7}）である。
+
+\komidashi{3 つの札}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は、標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は、本文中に証明がある。引用した事実を認めたうえでの証明には、そのことを書いた。
+\item \tQ は、出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用、\textcolor{red!60!black}{[発展]} は本文の先に進むもの。問題は全 \kisoprobtotal{} 問で、§\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+「証明」とあるものも、右の欄に書いた定理は引用している。
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+$\chi$ と $p_g$ から $\sigma$、$K^2$、同相型 & 証明（三種の神器2・3、ゲージ2、第2巻の結果を使う） & §\ref{B:ss:num} \\
+$S_d$、2 重被覆の数 & 証明（$S_d$ の単連結性は引用） & §\ref{B:ss:hyp}・§\ref{B:ss:double} \\
+複素曲面の分類、Noether と BMY の不等式 & 引用 & §\ref{B:ss:class} \\
+モノドロミーは右手系の Dehn ねじり、枠は $-1$ & 証明 & §\ref{C:ss:node} \\
+一般の超平面の切り口は Lefschetz ペンシル & 引用。例は直接計算 & §\ref{C:ss:pencil} \\
+$w^2=P_m(y)-x^N$ の曲線の列、写像類群の関係式 & 証明 & §\ref{D:ss:word}・§\ref{D:ss:close} \\
+正則 2 形式の基底、標準類 & 証明 & §\ref{D:ss:dots} \\
+$\Xf3{6n}$ と第1巻の $E(n)$ が同じこと & 証明（$\Diff(\Fo,\bd\Fo)$ の可縮性を引用） & §\ref{D:ss:names} \\
+Hurwitz の変形、$\pi_1$、交叉形式の格子 & 証明 & §\ref{E:ss:hur}〜§\ref{E:ss:grid} \\
+Kodaira の特異ファイバー、Brieskorn の公式 & 引用。表と例を計算 & §\ref{E:ss:grid}・§\ref{E:ss:kodaira} \\
+添加公式、ファイバー空間の上のシンプレクティック形式 & 証明 & §\ref{F:ss:adj}・§\ref{F:ss:gompf} \\
+Donaldson のペンシル、シンプレクティック和 & 引用。考え方を絵で説明 & §\ref{F:ss:don}・§\ref{F:ss:sum} \\
+Seiberg--Witten 不変量の規則 & ゲージ3 の結果（一部はそこでも引用） & §\ref{G:ss:rules} \\
+同相だが微分同相でない 3 つの多様体 & 証明（連結和、爆発、$E(n)$ の公式を引用） & §\ref{G:ss:three} \\
+結び目手術で同相型が変わらないこと & 証明 & §\ref{G:ss:knot} \\
+結び目手術の $\SW$ の公式 & 引用。例を計算 & §\ref{G:ss:knot} \\
+シンプレクティックでない例、複素曲面でない例 & 証明（上の公式と、楕円曲面の分類を引用） & §\ref{G:ss:border} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\hyoumidashi{この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7 節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：1 つの式を、曲線の列として読む \\
+§\ref{B:sec2} & 複素曲面を数で見る：爆発、$\CP^3$ の中の曲面、2 重被覆、曲面の地図 \\
+§\ref{C:sec3} & つぶれる円周と Lefschetz ファイバー空間：$z_1z_2=t$、ペンシル \\
+§\ref{D:sec4} & 式から曲線の列を読む：Chebyshev の多項式、格子点、名前のついた曲面 \\
+§\ref{E:sec5} & 曲線の列で計算する：Hurwitz の変形、球面の格子、Kodaira の表、ファイバー和 \\
+§\ref{F:sec6} & シンプレクティック多様体：添加公式、形式の構成、Donaldson の定理 \\
+§\ref{G:sec7} & 同じ位相、違う滑らかさ：基本類、結び目手術、3 つの世界の境目 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{12\baselineskip}
+{\setcounter{tocdepth}{2}
+\linespread{0.96}\selectfont\tableofcontents}
+\bigskip
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+多様体は、滑らかで、向きづけられ、連結であるとする。ホモロジーの係数は、とくに断らなければ $\Z$ である。約束を表~\ref{A:tab:conv} にまとめる。いまは読まずに、必要になったら戻ればよい。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意 \\
+\midrule
+$\tau_c$ & 右手系の Dehn ねじり（$c$ に近づいたら右へ曲がる） & 第1巻 §5.4 と同じ \\
+ホモロジーの上の $\tau_c$ & $x\mapsto x+(c\cdot x)c$、$a\cdot b=1$、$c_i\cdot c_{i+1}=1$ & 第1巻 問 13 と同じ \\
+単語 $(c_1,\dots,c_n)$ & 弧を反時計回りに並べた順の、つぶれる円周の列 & 積は $\tau_{c_n}\cdots\tau_{c_1}$（$\tau_{c_1}$ が先） \\
+$A$、$B$ & 奇数番の $c_i$ の全体、偶数番の $c_i$ の全体 & 図では $A$ が赤、$B$ が青 \\
+$\homeo$、$\diffeo$ & 同相、微分同相（向きを保つ） & \\
+$K$ & 標準類 $-c_1(TX)$。結び目も $K$ と書くが、文脈で区別する & \\
+K3 曲面 & $E(2)$ と微分同相な 4 次元多様体 & $\sigma=-16$ の向き \\
+$\SW_X$ & 不変量を並べた Laurent 多項式。全体の符号は決めない & 表~\ref{G:tab:rules} \\
+$E_8$、$D_4$、$A_n$ & 正定値の格子。曲面の中では $-E_8$ などになる & \\
+$\CP^2\csum n\bCP$ & $\CP^2$ を $n$ 点で爆発したもの & 爆発の例外曲線は $E^2=-1$ \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+\clearpage
+\input{yomikata.tex}
+\clearpage
