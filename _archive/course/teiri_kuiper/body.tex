@@ -1,0 +1,234 @@
+%==================================================
+% 幾何学を支える定理　Kuiper の定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}無限次元の Hilbert 空間のユニタリ群が、作用素ノルムの位相で可縮であることを証明する。仕組みは、「無限個の $1$ の中で、作用素とその逆を打ち消し合わせる」という 1~枚の図（図~\ref{f:swindle}）である。やさしい強位相の場合との違いと、仮定を変えると崩れる例も入れる。
+
+\komidashi{前提}Hilbert 空間と有界作用素の初歩、ホモトピー、単体複体。
+
+\komidashi{引用するもの}距離空間の上の 1 の分割、正の可逆な作用素の $-1/2$ 乗がノルムで連続に決まること\tC。§\ref{s:cut} の例では、有限次元のユニタリ群の基本群と、Fredholm 指数の連続性も使う\tC。§\ref{s:use} の例では、ほかにも引用するものがあり、その場所に\tC を付ける。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+$\Hi$ を、$\R$ または $\C$ の上の、無限次元で可分な Hilbert 空間とする。$\Bo(\Hi)$ を有界作用素の全体、$\GL(\Hi)$ を逆も有界なものの全体、$\U(\Hi)$ を内積を保つ可逆な作用素の全体とし（$\R$ の上では直交群）、どれにも作用素ノルム $\nr T=\sup_{\nr\xi=1}\nr{T\xi}$ の位相を入れる。
+
+\section{定理と、証明の中心になる図}\label{s:main}
+\begin{thm}[Kuiper]\label{t:main}
+\tP\ $\GL(\Hi)$ と $\U(\Hi)$ は、作用素ノルムの位相で可縮である。
+\end{thm}
+有限次元では成り立たない。$\U(n)$ の閉曲線 $z\mapsto\diag(z,1,\dots,1)$（$|z|=1$）は、行列式が $z$ なので縮まない。$\U(\Hi)$ では、同じ閉曲線 $\diag(z,1,1,1,\dots)$ が縮む。余っている無限個の $1$ を使うからである。
+
+\begin{lem}[$1\oplus1$ から $u\oplus u^{-1}$ へ]\label{l:rot}
+\tP\ $E$ を Hilbert 空間（有限次元でもよい）、$u\in\GL(E)$ とする。$E\oplus E$ の上で
+\[
+R_\theta:=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix},\qquad
+\rho_\theta(u):=\begin{pmatrix}u&0\\0&1\end{pmatrix}R_\theta\begin{pmatrix}u^{-1}&0\\0&1\end{pmatrix}R_\theta^{-1}\qquad\bigl(0\le\theta\le\tfrac\pi2\bigr)
+\]
+とおくと、$\rho_0(u)=1\oplus1$、$\rho_{\pi/2}(u)=u\oplus u^{-1}$ で、$\rho_\theta(u)\in\GL(E\oplus E)$ である。$\nr{u}$、$\nr{u^{-1}}$、$\nr{v}$、$\nr{v^{-1}}\le C$ なら、$C$ だけで決まる定数 $C'$ によって
+\begin{equation}\label{e:unif}
+\nr{\rho_\theta(u)-\rho_{\theta'}(v)}\le C'\bigl(\nr{u-v}+\nr{u^{-1}-v^{-1}}+|\theta-\theta'|\bigr)
+\end{equation}
+となる。
+\end{lem}
+\begin{proof}
+$R_{\pi/2}$ は 2~つの成分を（符号を除いて）入れ替えるので、$R_{\pi/2}(u^{-1}\oplus1)R_{\pi/2}^{-1}=1\oplus u^{-1}$ である。\eqref{e:unif} は、4~つの因子を 1~つずつ取り替えて比べればよい。
+\end{proof}
+
+直交する部分空間の和 $\bigoplus_iE_i$ の上のブロック対角な作用素 $\bigoplus_iT_i$ のノルムは $\sup_i\nr{T_i}$ である。だから、\emph{無限個のブロックを同時に動かすとき、全体がノルムで連続になるのは、どのブロックも同じ速さの範囲で動くときである}。\eqref{e:unif} は、そのための式である。$\lt$ を、$2$ 乗の和が有限な数列の空間とし、$E\otimes\lt=E\oplus E\oplus E\oplus\cdots$ と書く。
+\begin{prop}[無限個の $1$ に吸わせる]\label{p:swindle}
+\tP\ $E$ を、$0$ でない Hilbert 空間（有限次元でもよい）とする。写像
+\[
+\GL(E)\longrightarrow\GL(E\otimes\lt),\qquad h\longmapsto h\oplus1\oplus1\oplus1\oplus\cdots
+\]
+は、定値写像 $h\mapsto1$ とホモトピックである。
+\end{prop}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/swindle.tex}
+\end{tikzpicture}
+\caption{ブロック対角な作用素の、対角線に並ぶ成分。角括弧でくくった 2~つずつを、補題~\ref{l:rot} の回転で同時に動かす。区切り方を 1~つずらすと、どの $h$ にも打ち消す相手ができる。有限個しかないと、右端で 1~つ余る。}\label{f:swindle}
+\end{figure}
+\begin{proof}
+図~\ref{f:swindle} の上の矢印では、$1\oplus1$ を $\rho_\theta(h^{-1})$（$\theta$ は $0$ から $\pi/2$ へ）で $h^{-1}\oplus h$ にする。下の矢印では、$h\oplus h^{-1}$ を $\rho_\theta(h)$（$\theta$ は $\pi/2$ から $0$ へ）で $1\oplus1$ にする。$h$ を 1~つの元の近くで動かすとき、$\nr h$ と $\nr{h^{-1}}$ は有界で、$h\mapsto h^{-1}$ は連続である。どのブロックも同じ式で動くので、\eqref{e:unif} により、全体は $(h,\theta)$ についてノルムで連続である。
+\end{proof}
+$E=\C$、$h=z$ とすれば、初めの閉曲線 $\diag(z,1,1,\dots)$ が縮む。$E$ が有限次元なら、$\U(n)$ のどの球面も、$\U(\Hi)$ の中では縮む。残るのは、$\GL(\Hi)$ の一般の球面を $h\oplus1\oplus1\oplus\cdots$ の形に直すことである。
+
+\section{無限次元の部分空間の上で、恒等写像にする}\label{s:reduce}
+\begin{prop}\label{p:reduce}
+\tP\ $X$ を有限な単体複体（の実現）、$f:X\to\GL(\Hi)$ を連続写像とする。直交分解 $\Hi=\Hi'\oplus\Hi_1$（どちらも無限次元）と連続写像 $h:X\to\GL(\Hi_1)$ があって、$f$ は $\GL(\Hi)$ の中で $x\mapsto1_{\Hi'}\oplus h(x)$ とホモトピックである。
+\end{prop}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/matrices.tex}
+\end{tikzpicture}
+\caption{証明の流れ。$\Hi=\Hi'\oplus\Hi_1$ についての行列で、白い所の成分は $0$ である。}\label{f:mat}
+\end{figure}
+\begin{proof}
+\komidashi{第 1 段（有限次元の範囲に直す）}$\nr{S-T}<\nr{T^{-1}}^{-1}$ なら $S=T(1+T^{-1}(S-T))$ は可逆である。$X$ はコンパクトなので、$\varepsilon:=\min_x\nr{f(x)^{-1}}^{-1}>0$ である。$X$ を細かく分割して、同じ単体の上では $f$ の値の差が $\varepsilon/2$ より小さいとしてよい。頂点で $f$ と一致し、各単体の上で 1 次（重心座標について）の写像を $f_1$ とする。$\nr{f_1(x)-f(x)}<\varepsilon/2$ なので、$f$ と $f_1$ は線分で結べる。$f_1(x)$ はどれも、頂点での値が張る\emph{有限次元}の部分空間 $V\subset\Bo(\Hi)$ に入る。また、$\delta:=\varepsilon/2$ とおくと、$\nr{f_1(x)\xi}\ge\delta\nr\xi$ である。
+
+\komidashi{第 2 段（互いに直交する小部屋）}単位ベクトル $a_i$、$a_i'$ と有限次元の部分空間 $A_i$（$i=1,2,\dots$）を、次のように順に選ぶ。
+\begin{equation}\label{e:rooms}
+A_i:=\mathrm{span}\bigl(a_i,\ Va_i,\ a_i'\bigr),\qquad a_i'\perp a_i,\ a_i'\perp Va_i,\qquad A_i\perp A_j\ (i\ne j).
+\end{equation}
+$A_1,\dots,A_{i-1}$ が決まったとき、$a_i$ についての条件は、$a_i\perp A_j$ と、$Va_i\perp A_j$、すなわち $a_i\perp T^*A_j$（$T\in V$）である。$V$ も $A_j$ も有限次元なので、$a_i$ が直交すべきベクトルは有限次元の部分空間を張る。$\Hi$ は無限次元だから、$a_i$ は必ず選べる。次に、$a_i'$ を $a_i$、$Va_i$、$A_1,\dots,A_{i-1}$ と直交するように選ぶ。こうすると、\emph{$x$ をどう動かしても、$f_1(x)a_i$ は部屋 $A_i$ から出ない}。
+
+\komidashi{第 3 段（部屋ごとに回す）}$u_i(x):=f_1(x)a_i/\nr{f_1(x)a_i}$ とおく。直交する単位ベクトル $p,q$ の張る平面で、$p$ を $q$ の向きに $\theta$ だけ回し、平面の直交補空間を動かさない等長作用素を $R_\theta(p,q)$ と書く。部屋 $A_i$ の中で、$\theta$ を $0$ から $\pi/2$ まで動かして、まず $R_\theta(u_i(x),a_i')$ で $u_i(x)$ を $a_i'$ に運び、続けて $R_\theta(a_i',a_i)$ で $a_i'$ を $a_i$ に運ぶ。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/rooms.tex}
+\end{tikzpicture}
+\end{center}
+これをすべての部屋で同時に行い、$\bigoplus_iA_i$ の直交補空間では何もしない。$p^*$ で内積 $\xi\mapsto\ip\xi p$ を表すと
+\[
+R_\theta(p,q)=1+(\cos\theta-1)(pp^*+qq^*)+\sin\theta\,(qp^*-pq^*)
+\]
+なので、$p$、$\theta$ を動かしたときのノルムの変化は、部屋の次元によらない定数で抑えられる。$\nr{u_i(x)-u_i(y)}\le\frac2\delta\nr{f_1(x)-f_1(y)}$ の右辺も $i$ によらない。2 回目の回転は $x$ によらない。だから、全体はノルムで連続なホモトピーである。これを $f_1$ の左から掛けたものの終点を $g$ とすると
+\[
+g(x)a_i=\lambda_i(x)a_i,\qquad \lambda_i(x)=\nr{f_1(x)a_i},\quad \delta\le\lambda_i(x)\le\max_x\nr{f_1(x)}
+\]
+である。中継点 $a_i'$ をおくのは、$u_i(x)$ から $a_i$ へ直接回すと、$u_i(x)=-a_i$ の所で回す向きが決まらないからである。
+
+\komidashi{第 4 段（掃き出す）}$\Hi'$ を $a_1,a_2,\dots$ が張る閉部分空間、$\Hi_1$ をその直交補空間とする。$a_i'\in\Hi_1$ なので、$\Hi_1$ も無限次元である。$\Hi'$ の上では $a_i\mapsto\bigl((1-s)+s\lambda_i(x)^{-1}\bigr)a_i$、$\Hi_1$ の上では恒等写像となる作用素 $D_s(x)$（$0\le s\le1$）を右から掛けると、$g$ は
+\[
+g(x)D_1(x)=\begin{pmatrix}1&b(x)\\0&h(x)\end{pmatrix}
+\]
+になる。$\lambda_i$ は $i$ について一様に連続で $\delta$ 以上なので、これもノルムで連続である。左辺を $G$ と書く。$G$ は可逆で、$\Hi'$ の上で恒等写像である。$h(x)\xi=0$ なら $G\xi\in\Hi'$、よって $G(G\xi)=G\xi$、$G\xi=\xi$ で、$\xi\in\Hi'\cap\Hi_1=0$ となる。$\eta\in\Hi_1$ に対して $\eta=G\zeta$ と書けば、$\zeta$ の $\Hi_1$ 成分 $\zeta_1$ について $h(x)\zeta_1=\eta$ である。だから $h(x)$ は可逆である。最後に、$b$ を $sb$ に替えて $s$ を $1$ から $0$ にする。対角のブロックが可逆なので、途中も可逆である。
+\end{proof}
+
+\begin{cor}\label{c:weak}
+\tP\ 有限な単体複体から $\GL(\Hi)$ への連続写像は、すべて定値写像とホモトピックである。とくに、どの連続写像 $S^n\to\GL(\Hi)$（$n\ge0$）も $D^{n+1}$ に延びる。
+\end{cor}
+\begin{proof}
+命題~\ref{p:reduce} の $h$ をとる。$\Hi'$ と $\Hi_1$ は、ともに無限次元で可分なので、$\Hi'\cong\Hi_1\oplus\Hi_1\oplus\cdots$ と同一視できる。すると $1_{\Hi'}\oplus h$ は $h\oplus1\oplus1\oplus\cdots$ で、命題~\ref{p:swindle}（$E=\Hi_1$）により $1$ に縮む。
+\end{proof}
+
+\section{球面が縮むことから、全体が縮むことへ}\label{s:whole}
+系~\ref{c:weak} は、コンパクトなものを 1~つずつ縮める。$\GL(\Hi)$ は局所コンパクトでないので、全体を 1 度に縮めるには、もう 1~段要る。$\GL(\Hi)$ が Banach 空間 $\Bo(\Hi)$ の開集合であることを使う。
+\begin{prop}\label{p:open}
+\tP\ $O$ をノルム空間 $B$ の空でない開集合とする。どの連続写像 $S^n\to O$（$n\ge0$）も $D^{n+1}$ に延びるなら、$O$ は可縮である。
+\end{prop}
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/balls.tex}
+\end{tikzpicture}
+\end{center}
+\begin{proof}
+$x\in O$ に対し、$x$ から $B\setminus O$ までの距離（$O=B$ なら $\infty$）と $1$ の小さいほうの $\frac14$ を $r(x)$ とする。球 $B(x,r(x))$ で $O$ を覆い、この被覆に従う局所有限な 1 の分割 $\{\varphi_i\}$ をとる。$\varphi_i$ の台は $B(x_i,r_i)$、$r_i=r(x_i)$ に入るとする。
+
+$i$ を頂点とし、$\varphi_{i_0},\dots,\varphi_{i_k}$ がどれも正になる点があるときに $\{i_0,\dots,i_k\}$ を単体とする単体複体を $N$ とする。写像
+\[
+\begin{tikzcd}[column sep=3.2em]
+O\arrow[r,"p"] & {|N|}\arrow[r,"q"] & O
+\end{tikzcd}\qquad
+p(y)=\sum_i\varphi_i(y)\cdot i,\qquad q\Bigl(\sum_it_i\cdot i\Bigr)=\sum_it_ix_i
+\]
+を考える。$q$ の値が $O$ に入ることを確かめる。単体 $\sigma$ に対し、$\varphi_i(y)>0$（$i\in\sigma$）となる $y$ をとり、$\sigma$ の中で $r_i$ が最大の頂点を $m$ とする。$|x_i-x_m|\le|x_i-y|+|y-x_m|<r_i+r_m\le2r_m$ なので、$x_i$（$i\in\sigma$）も $y$ も、球 $B(x_m,2r_m)$ に入る。この球は凸で、$O$ に含まれる。だから、$q$ は $\sigma$ を $O$ の中に移す。また、$y$ と $q(p(y))$ を結ぶ線分も、$\sigma=\{i:\varphi_i(y)>0\}$ についての同じ球に入るので、$O$ の中にある。よって
+\[
+\id_O\simeq q\circ p .
+\]
+$|N|$ には CW 複体の位相を入れる。各点の近くで $0$ でない $\varphi_i$ は有限個なので、$p$ はその近くを有限な部分複体に移し、連続である。$q$ は各単体の上で 1 次なので、連続である。$q$ を定値写像につなぐホモトピー $|N|\times[0,1]\to O$ は、両端を決めて、$|N|$ の胞体の次元の低い順に延ばせば作れる。胞体 $e^n$ の上で要るのは、$\pa(e^n\times[0,1])\cong S^n$ の上の写像を $e^n\times[0,1]\cong D^{n+1}$ に延ばすことだけだからである。したがって $\id_O\simeq q\circ p\simeq\text{（定値写像）}\circ p$ で、$O$ は可縮である。
+\end{proof}
+\begin{proof}[定理~\ref{t:main} の証明]
+$\GL(\Hi)$ は $\Bo(\Hi)$ の開集合なので、系~\ref{c:weak} と命題~\ref{p:open} から可縮である。$T\in\GL(\Hi)$ に対し、$r(T):=T(T^*T)^{-1/2}$ はユニタリで（極分解）、$r:\GL(\Hi)\to\U(\Hi)$ は連続、$\U(\Hi)$ の上では恒等写像である。$\GL(\Hi)$ を 1~点に縮めるホモトピー $c_t$ があるので、$r\circ c_t$ を $\U(\Hi)$ に制限すれば、$\U(\Hi)$ も縮む。
+\end{proof}
+
+\section{強位相では、すぐに縮むのに}\label{s:strong}
+$\U(\Hi)$ には、各ベクトルの行き先だけを見る\emph{強位相}（すべての $\xi$ で $U_k\xi\to U\xi$ となるとき $U_k\to U$）もある。この位相では、gerbe2 命題~2.2 の証明が数行で済む。$\Hi=L^2([0,1])$ とし、関数を区間 $[0,t]$ に押し縮める等長作用素を $V_t$ として、
+\[
+S_t:=V_tSV_t^*+(1-V_tV_t^*)\quad(0<t\le1),\qquad S_0:=1
+\]
+とおく。$S_t$ は、$L^2([0,t])$ の上で $S$ の縮小コピー、$L^2([t,1])$ の上で恒等写像である。$t\to0$ のとき、$S$ の働く場所がつぶれるので、どの $\xi$ についても、$S$ によらず一様に $S_t\xi\to\xi$ となる。
+
+ノルムで見ると、$S\ne1$ なら、この道は $t=0$ でつながっていない。$S_t-1=V_t(S-1)V_t^*$ で、$V_t$ は等長だから
+\[
+\nr{S_t-1}=\nr{S-1}\qquad(0<t\le1)
+\]
+である。場所は縮んでも、ずれの大きさは変わらない。$S$ が関数 $e^{i\phi(s)}$ の掛け算のときは、グラフでそのまま見える。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/strong.tex}
+\end{tikzpicture}
+\caption{$S_t$ は $e^{i\phi(s/t)}$ の掛け算（$s>t$ では $1$ の掛け算）になる。山の幅は $0$ に近づくが、高さは変わらない。$L^2$ の関数 1~つずつに掛けた結果（強位相）は $1$ に近づくが、$\sup$（ノルム）は近づかない。}\label{f:strong}
+\end{figure}
+§\ref{s:reduce} の証明が長いのは、縮める動きを、すべての単位ベクトルについて一様にしなければならないからである。一方、強位相の結果から、ノルム位相の結果は出ない。ノルム位相のほうが開集合が多く、連続な縮め方を見つけにくいからである。等長作用素の全体では、結論そのものが変わる（問~\ref{pr:isom}）。
+
+\section{仮定を変えると}\label{s:cut}
+\begin{enumerate}[label=(\alph*)]
+\item \komidashi{有限次元}$\pi_1(\U(n))\cong\Z$（$\C$ の上、$n\ge1$）である\tC。図~\ref{f:swindle} の右端で、$h$ が 1~つ余る。
+\item \komidashi{コンパクト作用素だけ動かす}$\Ko(\Hi)$ をコンパクト作用素の全体とし、$\GL_{\Ko}:=\{T\in\GL(\Hi):T-1\in\Ko(\Hi)\}$（$\C$ の上）とおく。これは\emph{可縮でない}。閉曲線 $\diag(z,1,1,\dots)$ が縮まないからである。$P_n$ を、はじめの $n$ 個の座標への射影とする。$\GL_\Ko$ のコンパクト集合の上では、$n\to\infty$ で $1+P_n(T-1)P_n\to T$ が一様に成り立つ。閉曲線を縮めるホモトピーがあれば、その像はコンパクトで、$\nr{T^{-1}}$ は有界だから、大きい $n$ について、$1+P_n(T-1)P_n$ は途中もすべて可逆である。これは $P_n\Hi$ の補空間の上では恒等写像なので、$\GL(n,\C)$ の中のホモトピーとみなせる。その行列式をとると、$z\mapsto z$ が $\C\setminus\{0\}$ の中で縮むことになり、おかしい。図~\ref{f:swindle} が使えないのは、中段の $h\oplus h^{-1}\oplus h\oplus\cdots$ と $1$ との差が、遠くでも小さくならず、コンパクト作用素でないからである。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/compact.tex}
+\end{tikzpicture}
+\end{center}
+\item \komidashi{コンパクト作用素の違いを無視する}$\Bo(\Hi)/\Ko(\Hi)$ の可逆元の群は、連結でもない。$T$ の類が可逆なことは $T$ が Fredholm 作用素であることと同じで（Atkinson の定理）、指数 $\dim\Ker T-\dim\Ker T^*$ は、連続に動かしても、コンパクト作用素を足しても変わらない\tC。片側にずらす作用素 $(c_1,c_2,\dots)\mapsto(0,c_1,c_2,\dots)$ の指数は $-1$、$1$ の指数は $0$ である。
+\end{enumerate}
+
+\section{使われる所}\label{s:use}
+\begin{cor}[Hilbert 束は自明]\label{c:bundle}
+\tP\ $M$ を、距離づけられて可算な開基をもつ空間とする。$\Hi$ をファイバーとし、変換関数 $U_{ij}\to\U(\Hi)$ が\emph{ノルムで連続}な Hilbert 束 $\mathcal E\to M$ は、自明である。
+\end{cor}
+\begin{proof}
+各点 $x$ に、等長な同型 $\Hi\to\mathcal E_x$ の全体をおく。変換関数を左から掛ける写像で貼り合わせると、変換関数がノルムで連続なので、$\U(\Hi)$（ノルム位相）をファイバーとするファイバー束ができる。ファイバーが可縮なので、切断がある（gerbe2 補題~2.3。$A=\emptyset$ とする）。切断は、自明化 $M\times\Hi\cong\mathcal E$ である。
+\end{proof}
+\begin{ex}[族の Seiberg--Witten 方程式]
+SW ホモトピー2 §3（式 (10) のあと）では、$b_1$ 次元のトーラスの上の Hilbert 束を、この定理で自明化する。この束は、$\R^{b_1}\times(\text{Hilbert 空間})$ を $\Z^{b_1}$ の線形な作用で割ったもので、線形な変換関数は局所的に定数である。ファイバーの内積は底の点 $\theta$ によって変わるが、固定した内積によって $\ip{G_\theta\,\cdot}{\cdot}$（$G_\theta$ は正で可逆、$\theta$ についてノルムで連続）と書けるので、$G_\theta^{1/2}$ で直せば、変換関数は $\U(\Hi)$ に値をとり、ノルムで連続になる。よって系~\ref{c:bundle} が使える。自明化を $S^1$ 同変にとるには、複素 Hilbert 束であるスピノルの成分に、$\C$ の上の定理を使えばよい。ほかの成分は、はじめから自明である。
+\end{ex}
+\begin{rem}[使えない所]
+ファイバー束 $Z\to B$ のファイバーの上の関数の空間 $L^2(Z_b)$ を並べた束では、変換関数は強位相で連続なだけで、ふつうノルムでは連続でない（指数定理5 定義~2.1 の束がこの種類である）。gerbe2 の式 (6) の作り方で gerbe から作る Hilbert 束も、同じである（gerbe2 注意~2.6）。このような束に使うのは、強位相での可縮性（§\ref{s:strong}）のほうである。
+\end{rem}
+\begin{ex}[$K(\Z,2)$ と $K(\Z,3)$]\label{e:pu}
+複素 Hilbert 空間で、定数倍を割った群 $\PU(\Hi)=\U(\Hi)/\U(1)$ を考える。$\U(1)\to\U(\Hi)\to\PU(\Hi)$ は、ノルム位相で主束である（$\xi_0$ を単位ベクトルとすると、$\ip{U\xi_0}{\xi_0}\ne0$ の所で、この値が正になる代表 $U$ を選べるので、局所的に切断がある）。真ん中が可縮だから、$\PU(\Hi)$ のホモトピー群は $\U(1)$ のものを 1~つずらしたものになる。
+\begin{center}
+\begin{tikzcd}[column sep=1.7em]
+0=\pi_k(\U(\Hi))\arrow[r] & \pi_k(\PU(\Hi))\arrow[r,"\cong"] & \pi_{k-1}(\U(1))\arrow[r] & \pi_{k-1}(\U(\Hi))=0
+\end{tikzcd}\quad（$k\ge1$）
+
+\smallskip
+$\begin{array}{c|cccc}k&1&2&3&\cdots\\\hline \pi_k(\U(1))&\Z&0&0&0\\ \pi_k(\PU(\Hi))&0&\Z&0&0\\ \pi_k(B\PU(\Hi))&0&0&\Z&0\end{array}$
+\end{center}
+$\PU(\Hi)$ は $K(\Z,2)$、分類空間 $B\PU(\Hi)$ は $K(\Z,3)$ である。$H^3(M;\Z)$ の元（gerbe の Dixmier--Douady 類）が、$\PU(\Hi)$ の主束で表せる理由である。gerbe2 では、強位相での可縮性から、gerbe と主束の対応を直接証明している。
+\end{ex}
+\begin{ex}[Atiyah--J\"anich の定理での役割]
+$X$ をコンパクト空間とし、$\Fred(\Hi)$ を Fredholm 作用素の空間とする（$\C$ の上）。連続な族 $X\to\Fred(\Hi)$ に、核の束と余核の束の差にあたる $K(X)$ の元（指数）を対応させると、同型 $[X,\Fred(\Hi)]\cong K(X)$ になる\tC（指数定理5 §1）。
+\begin{center}
+\begin{tikzcd}[column sep=2.8em]
+\{\ast\}=[X,\GL(\Hi)]\arrow[r] & {[X,\Fred(\Hi)]}\arrow[r,"\text{指数}"] & K(X)\arrow[r] & 0
+\end{tikzcd}
+\end{center}
+上の列は、合成を積とする半群の完全列で、指数が $0$ の族は、可逆な作用素の族に変形できる\tC。左端の等号が定理~\ref{t:main} である。Kuiper の定理は、可逆な族どうしに区別がないこと、したがって、指数が $0$ の族がどれも定値写像に変形できることを言う。指数が単射であることは、ここから出る。$s>0$ なら $T^*T+s$ は可逆なので、$T^*T$ の類は $1$ で（$TT^*$ も同じ）、$[X,\Fred(\Hi)]$ は $[T^*]$ を $[T]$ の逆元とする群になり、群の準同型は、核が自明なら単射だからである。
+\end{ex}
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{minus}
+$\Hi$ を実 Hilbert 空間とする。$\diag(-1,1,1,1,\dots)$ と $1$ を結ぶ、ノルムで連続な道を、直交作用素の中で具体的に作れ。
+\end{probl}
+\begin{probl}{標準}{isom}
+複素 Hilbert 空間 $\Hi$ の等長作用素（全射とは限らない）の全体を $\mathrm{Isom}(\Hi)$ とする。強位相では可縮だが（gerbe2 命題~2.2）、ノルム位相では連結でもないことを示せ。\hint{$\nr{S-T}<1$ なら $T^*S$ は可逆である。}
+\end{probl}
+\begin{probl}{標準}{nonsep}
+可分でない無限次元の Hilbert 空間 $\Hi$ でも、定理~\ref{t:main} が成り立つことを示せ。\hint{有限次元の $V\subset\Bo(\Hi)$ に対し、$\Hi$ を、$V$ と $V^*$ で保たれる可分な部分空間の直和に分ける。}
+\end{probl}
+
+\section*{解答}\phantomsection
+\begin{soll}{minus}
+平面の回転 $R_\theta$（$0\le\theta\le\pi$）は、$1_2$ と $-1_2$ を結ぶ。図のように、まず 2 番目以降の $1$ を 2~つずつ組にして $-1$ まで回し、次に組を 1~つずらして $1$ まで戻す。無限個の平面で同じ角だけ回すので、ノルムで連続である。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/minus.tex}
+\end{tikzpicture}
+\end{center}
+\end{soll}
+\begin{soll}{isom}
+$S,T$ を等長作用素、$\nr{S-T}<1$ とする。$\nr{T^*S-1}=\nr{T^*(S-T)}<1$ なので、$T^*S$ は可逆である。よって $T^*$ は $\im S$ を $\Hi$ に同型に移し、$\Hi=\im S\oplus\Ker T^*$（直和）となる。$\Hi=\im S\oplus\Ker S^*$ でもあるから、$\dim\Ker T^*=\dim\Ker S^*$ である。したがって、像の余次元 $\dim\Ker S^*$ は、ノルム位相で局所的に一定である。$1$ では $0$、片側にずらす作用素では $1$ なので、$\mathrm{Isom}(\Hi)$ は連結でない。
+\end{soll}
+\begin{soll}{nonsep}
+§\ref{s:whole} は可分でなくても同じなので、系~\ref{c:weak} を示せばよい。命題~\ref{p:reduce} の第 1 段まで進め、$V$ をとる。$V$ と $V^*$ の元の積の有限和の全体は、可分な $*$ 代数 $\mathcal A$ をなすので、$\xi\in\Hi$ を含み $\mathcal A$ で保たれる最小の閉部分空間は可分である。その直交補空間も $\mathcal A$ で保たれるから、Zorn の補題で、$\Hi=\bigoplus_\alpha K_\alpha$（$K_\alpha$ は可分で、$\mathcal A$ で保たれる）と分けられる。$\Hi$ は可分でないので $\alpha$ は無限個あり、可算無限個ずつまとめて、どの $K_\alpha$ も無限次元としてよい。$f_1(x)$ と $f_1(x)^*$ は $K_\alpha$ を保つので、$f_1(x)$ は各 $K_\alpha$ の上で可逆で、下からの評価 $\delta$ も同じである。
+
+第 2〜4 段を、すべての $K_\alpha$ の中で同時に行う。評価に出る定数は $\delta$ と $\max\nr{f_1}$ だけなので、ノルムで連続である。$K_\alpha=K'_\alpha\oplus K_{\alpha,1}$ とすると、$\Hi'=\bigoplus_\alpha K'_\alpha$、$\Hi_1=\bigoplus_\alpha K_{\alpha,1}$ で、$K'_\alpha$ も $K_{\alpha,1}$ も無限次元で可分だから、$K'_\alpha\cong K_{\alpha,1}\otimes\lt$、したがって $\Hi'\cong\Hi_1\otimes\lt$ である。あとは系~\ref{c:weak} の証明と同じである。
+\end{soll}

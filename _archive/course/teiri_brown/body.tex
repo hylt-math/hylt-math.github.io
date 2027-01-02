@@ -1,0 +1,312 @@
+%==================================================
+% 幾何学を支える定理　Brown の表現定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}空間ごとに集合を決める関手が、「一点和を直積に移す」「重なりで合うものは貼り合わせられる」という 2~つの条件をみたせば、ある空間 $K$ への写像のホモトピー類 $[X,K]$ で表せることを証明する。$K$ は、次元の低いほうから胞体を貼って作る。一般コホモロジーが $\Omega$ スペクトラムで表せることを導き、条件を落とすと崩れる例も入れる。
+
+\komidashi{前提}CW 複体、ホモトピー群、ホモトピー拡張の性質。普遍元と米田の補題（圏論1 §3）。
+
+\komidashi{引用するもの}胞体近似定理、Whitehead の定理（CW 複体の間の、ホモトピー群の同型を引き起こす写像はホモトピー同値）、CW 近似。§\ref{s:coh} では、ループの空間が CW 複体とホモトピー同値であること（Milnor）。§\ref{s:hanrei}、§\ref{s:use} の例では、ほかにも引用するものがあり、その場所に\tC を付ける。問題では、van~Kampen の定理と普遍係数定理も使う。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+空間は、断らなければ\emph{連結で、基点をもつ} CW 複体とする（基点は 0 胞体）。写像もホモトピーも基点を保つ。対象をこのような空間、射をホモトピー類とする圏を $\hCW$ と書き、$[X,Y]$ をその射の集合とする。関手 $F:\hCW\op\to\Set$ に対し、$x\in F(Y)$ の、写像 $f:X\to Y$ による引き戻しを $f^*x\in F(X)$ と書く。$X\subset Y$ が部分複体で $f$ が包含のときは、$\res xX$ と書く。
+
+\section{定理}\label{s:main}
+\begin{defn}\label{d:axioms}
+関手 $F:\hCW\op\to\Set$ についての、次の条件を考える。
+\begin{description}[leftmargin=2em,labelindent=0pt,font=\normalfont,before=\raggedright]
+\item[\komidashi{(W) 一点和}]空間の族 $\{X_i\}$ について、$F\bigl(\bigvee_iX_i\bigr)\to\prod_iF(X_i)$、$x\mapsto(\res x{X_i})_i$ は全単射である（無限個でもよい。$0$ 個のときは、$F(\pt)$ が 1~元集合であることをいう）。
+\item[\komidashi{(MV) 貼り合わせ}]$X=A\cup B$ で、$A$、$B$、$A\cap B$ が基点を含む連結な部分複体のとき、$a\in F(A)$ と $b\in F(B)$ が $\res a{A\cap B}=\res b{A\cap B}$ をみたせば、$\res xA=a$、$\res xB=b$ となる $x\in F(X)$ がある。
+\end{description}
+\end{defn}
+(MV) は、$x$ が\emph{ある}ことだけを求め、ただ 1~つであることは求めない。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/glue.tex}
+\end{tikzpicture}
+\caption{$F(X)$ を、$X$ の上の（基点の上の枠をつけた）複素直線束の同型類とする。$S^2$ を 2~つの円板に分けると、円板の上ではどれも自明だが、重なりの円周で何回ひねって貼るかによって、違う束ができる（ひねりは手前の半周に集めてかいた）。(MV) の $x$ が 1~つに決まらないのは、「重なりで等しい」が「重なりで同型」の意味だからである。}\label{f:glue}
+\end{figure}
+
+\begin{thm}[Brown]\label{t:main}
+\tP\ $F:\hCW\op\to\Set$ が (W) と (MV) をみたすなら、連結な CW 複体 $K$ と元 $u\in F(K)$ があって、どの $X$ についても
+\[
+T_u:[X,K]\longrightarrow F(X),\qquad [f]\longmapsto f^*u
+\]
+は全単射である。すなわち、$F$ は表現可能で、$u$ はその普遍元である。組 $(K,u)$ は、$u$ を $u$ に移すただ 1~つのホモトピー同値（のホモトピー類）を除いて、ただ 1~つに決まる。
+\end{thm}
+\begin{center}
+\begin{tikzcd}[row sep=2em,column sep=2.6em]
+X\arrow[d,uniq,"\exists!\,f"'] & x=f^*u & F(X)\\
+K & u\arrow[u,mapsto,"f^*"'] & F(K)\arrow[u,"f^*"']
+\end{tikzcd}\qquad\quad
+\begin{minipage}[c]{7.6cm}\small
+どの元 $x$ も、1~つの元 $u$ の引き戻しである。そのような $f$ は、ホモトピーを除いてただ 1~つである。一意性の部分は、米田の補題（圏論1 命題~3.5、定理~3.1）による。
+\end{minipage}
+\end{center}
+逆に、表現可能なら (W) と (MV) が成り立つ。(W) は、一点和からの写像が写像の組と同じことだからである。(MV) は、$g_A:A\to K$、$g_B:B\to K$ が $A\cap B$ の上でホモトピックなら、ホモトピー拡張の性質で $g_A$ を動かして $A\cap B$ の上で $g_B$ に一致させ、貼ればよい。だから、2~つの条件は必要十分である。
+
+\komidashi{証明の進み方}球面 $S^q$（$q\ge1$）だけで $T_u$ が全単射になる $(K,u)$ を胞体で作り（§\ref{s:cells}）、そのような $(K,u)$ なら、どの $X$ でも全単射になることを示す（§\ref{s:all}）。
+
+\section{$F$ は、ホモトピー群のようにふるまう}\label{s:like}
+以下、$F$ は (W) と (MV) をみたすとする。$X\to\pt\to X$ のうち $X\to\pt$ による $F(\pt)=\{\ast\}$ の元の引き戻しを $0\in F(X)$ と書く。引き戻しは $0$ を $0$ に移す。
+
+\begin{lem}\label{l:group}
+\tP\ $q\ge1$ とする。$F(S^q)$ は群で、どの $(Y,v)$（$v\in F(Y)$）についても、$T_v:\pi_q(Y)=[S^q,Y]\to F(S^q)$ は準同型である。単位元は $0$ である。
+\end{lem}
+\begin{proof}
+赤道をつぶす写像 $S^q\to S^q\vee S^q$ が、どちらの側でも同じ形の積を与える。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/pinch.tex}
+\end{tikzpicture}\qquad
+\begin{tikzcd}[column sep=2.9em,row sep=2.2em]
+{[S^q,Y]\times[S^q,Y]}\arrow[d,"T_v\times T_v"'] & {[S^q\vee S^q,Y]}\arrow[l,"\cong"']\arrow[r,"\text{つぶす}"]\arrow[d,"T_v"] & {[S^q,Y]}\arrow[d,"T_v"]\\
+F(S^q)\times F(S^q) & F(S^q\vee S^q)\arrow[l,"\cong"',"\text{(W)}"]\arrow[r,"\text{つぶす}"] & F(S^q)
+\end{tikzcd}
+\end{center}
+下の段で積を定める。$\pi_q$ が群であることの証明は、$S^q$ と $S^q\vee S^q$、$S^q\vee S^q\vee S^q$ の間の写像のホモトピーだけを使うので、$F$ に移しても群の公理が出る。図式は可換だから、$T_v$ は積を保つ。
+\end{proof}
+
+\begin{lem}[錐に延びる条件]\label{l:cone}
+\tP\ $f:A\to X$ を胞体写像、$C_f$ をその（基点の線分をつぶした）写像錐とする。$x\in F(X)$ が $f^*x=0$ をみたせば、$\res{\tilde x}X=x$ となる $\tilde x\in F(C_f)$ がある。
+\end{lem}
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/cone.tex}
+\end{tikzpicture}\qquad
+\begin{tikzcd}[column sep=2.2em,row sep=1.6em]
+A\arrow[r,"f"] & X\arrow[r] & C_f\\
+F(A) & F(X)\arrow[l,"f^*"'] & F(C_f)\arrow[l]\\[-1.2em]
+0 & x\arrow[l,mapsto] & \tilde x\arrow[l,mapsto,some]
+\end{tikzcd}
+\end{center}
+\begin{proof}
+$C_f$ を、写像柱 $\Cyl(f)$（$X$ とホモトピー同値）と錐 $CA$（可縮）が $A$ で交わるものと見る。$x$ を $\Cyl(f)$ に引き戻したものは、$A$ の上では $f^*x=0$ である。$CA$ の上では $0$ をとる。2~つは $A$ の上で一致するので、(MV) で貼れる。
+\end{proof}
+逆に、$A\to X\to C_f$ は定値写像とホモトピックだから、$F(C_f)$ から来る元は $f^*$ で $0$ になる。つまり、列 $F(C_f)\to F(X)\to F(A)$ は真ん中で完全である。
+
+\section{胞体を貼って、球面について普遍な空間を作る}\label{s:cells}
+どの $q\ge1$ についても $T_u:\pi_q(K)\to F(S^q)$ が同型になる組 $(K,u)$ を、\emph{球面について普遍}と呼ぶことにする。
+\begin{prop}\label{p:cells}
+\tP\ どの $(Z,z)$（$z\in F(Z)$）についても、$Z$ を部分複体として含む $K$ と、$\res uZ=z$ となる $u\in F(K)$ で、$(K,u)$ が球面について普遍なものがある。
+\end{prop}
+\begin{proof}
+$Z\subset K_1\subset K_2\subset\cdots$ と $u_n\in F(K_n)$（$\res{u_{n+1}}{K_n}=u_n$）を、次をみたすように作る。
+\begin{equation}\label{e:Kn}
+T_{u_n}:\pi_q(K_n)\to F(S^q)\ \text{は、すべての $q\ge1$ で全射、$q<n$ で単射}
+\end{equation}
+
+\komidashi{足す（$K_1$）}すべての $q\ge1$ と $\alpha\in F(S^q)$ について、球面 $S^q_\alpha$ を 1~つずつ $Z$ の基点につける。(W) により、$Z$ の上で $z$、$S^q_\alpha$ の上で $\alpha$ となる $u_1\in F(K_1)$ がある。$S^q_\alpha\to K_1$ は $\alpha$ に移るので、全射である。
+
+\komidashi{消す（$K_n$ から $K_{n+1}$）}補題~\ref{l:group} により $T_{u_n}$ は準同型なので、単射にするには核を消せばよい。$\pi_n(K_n)\to F(S^n)$ の核の元を、すべて胞体写像 $f_\gamma:S^n\to K_n$ で表し、それらに沿って $(n+1)$ 胞体を貼る。
+\begin{center}
+\begin{tikzcd}[column sep=3.8em]
+\displaystyle\bigvee_\gamma S^n_\gamma\arrow[r,"f=(f_\gamma)"] & K_n\arrow[r,hook] & K_{n+1}:=C_f
+\end{tikzcd}\qquad
+$f^*u_n=\bigl(T_{u_n}(f_\gamma)\bigr)_\gamma=0$
+\end{center}
+右の式（(W) による）と補題~\ref{l:cone} から、$u_n$ は $u_{n+1}\in F(K_{n+1})$ に延びる。$(n+1)$ 胞体を貼っても、$\pi_q$（$q<n$）は変わらず、$\pi_n(K_n)\to\pi_n(K_{n+1})$ は全射である。$\pi_n(K_{n+1})$ の元 $\bar\gamma$ が $T_{u_{n+1}}$ で $0$ に移るなら、$\bar\gamma$ は $\gamma\in\pi_n(K_n)$ から来て、$T_{u_n}(\gamma)=0$ だから、$\gamma$ は貼った胞体で縮んでいる。よって $\bar\gamma=0$ である。全射性は、$K_1\subset K_{n+1}$ から分かる。
+
+\komidashi{極限}$K:=\bigcup_nK_n$ とおく。次の補題で $u\in F(K)$、$\res u{K_n}=u_n$ をとる。$n>q$ なら $\pi_q(K_n)=\pi_q(K)$ なので、\eqref{e:Kn} から $T_u$ はどの $q$ でも同型である。
+\end{proof}
+
+\begin{lem}[望遠鏡]\label{l:tel}
+\tP\ 部分複体の列 $K_1\subset K_2\subset\cdots$ と、$K=\bigcup_nK_n$、$u_n\in F(K_n)$、$\res{u_{n+1}}{K_n}=u_n$ について、すべての $n$ で $\res u{K_n}=u_n$ となる $u\in F(K)$ がある。
+\end{lem}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/tel.tex}
+\end{tikzpicture}
+\caption{望遠鏡 $T=\bigcup_nK_n\times[n,n+1]$。$n$ が奇数の筒を集めたものが $A$（青）、偶数の筒を集めたものが $B$（橙）である。基点の線（下の点線）は 1~点につぶす。}\label{f:tel}
+\end{figure}
+\begin{proof}
+(MV) は、2~つの部分の貼り合わせしか言わない。無限個を 1 度に貼るために、図~\ref{f:tel} の $T$ を使う。
+\begin{itemize}[leftmargin=1.6em]
+\item $A\simeq\bigvee_{n\text{ 奇数}}K_n$、$B\simeq\bigvee_{n\text{ 偶数}}K_n$ なので、(W) により、どの筒の上でも $u_n$ となる $a\in F(A)$、$b\in F(B)$ がある。
+\item $A\cap B=\bigvee_nK_n\times\{n+1\}$ である。その $n$ 番目の部分では、$a$ と $b$ の一方が $u_n$、もう一方が $\res{u_{n+1}}{K_n}=u_n$ なので、$a$ と $b$ は一致する。
+\end{itemize}
+よって、(MV) で $t\in F(T)$ ができる。射影 $T\to K$ は、ホモトピー群の同型を引き起こす。$T$ のコンパクト集合は有限個の筒に入り、$n$ 番目の手前までの筒と $K_n\times\{n\}$ の和は、$K_n\times\{n\}$ に縮むので、$\pi_q(T)=\varinjlim_n\pi_q(K_n)=\pi_q(K)$ だからである。Whitehead の定理により $T\simeq K$ なので、$t$ は $u\in F(K)$ の引き戻しである。$K_n\cong K_n\times\{n\}\subset T\to K$ は包含だから、$\res u{K_n}=u_n$ である。
+\end{proof}
+
+\begin{ex}[$H^2(-;\Z)$ なら $\CP^\infty$ ができる]\label{e:cp}
+実際に作るときは、$F(S^q)$ の生成元と、核の生成元についてだけ胞体を貼れば足りる。$F=H^2(-;\Z)$ では $F(S^2)=\Z$、ほかの $F(S^q)$ は $0$ である。$S^2$ から始めると、余分な $\pi_3(S^2)=\Z$ を Hopf の写像で消して $\CP^2$、余分な $\pi_5(\CP^2)=\Z$ を消して $\CP^3$、と進む。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/cp.tex}
+\end{tikzpicture}
+\end{center}
+\end{ex}
+
+\section{球面で普遍なら、どの空間でも普遍}\label{s:all}
+\begin{lem}[延長]\label{l:ext}
+\tP\ $(K,u)$ は球面について普遍とする。$A\subset X$ を部分複体、$x\in F(X)$ とし、$g:A\to K$ が $g^*u=\res xA$ をみたすとする。このとき、$g$ の延長 $\hat g:X\to K$ で、$\hat g^*u=x$ となるものがある。
+\end{lem}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/ext.tex}
+\end{tikzpicture}\qquad
+\begin{tikzcd}[column sep=2.4em,row sep=2.4em]
+A\arrow[r,"g"]\arrow[d,hook] & K\\ X\arrow[ur,some,"\hat g"'] &
+\end{tikzcd}
+\caption{$X$ と $\Cyl(g)$ を $A$ で貼って $Z$ とし、胞体を足して普遍な $K'$ にする。$K$ も $K'$ も普遍なので、$K'$ は $\Cyl(g)$ に縮む。縮めるときに $X$ が運ばれる先が $\hat g$ である。}\label{f:ext}
+\end{figure}
+\begin{proof}
+ホモトピー拡張の性質により、$g$ を、それとホモトピックな胞体写像に取り替えてよい。$r:\Cyl(g)\to K$ を、ホモトピー同値である射影とし、$u':=r^*u$ とおく。$\res{u'}A=g^*u=\res xA$ なので、$Z:=X\cup_A\Cyl(g)$ の上に、$\res zX=x$、$\res z{\Cyl(g)}=u'$ となる $z\in F(Z)$ がある（(MV)）。命題~\ref{p:cells} で、$Z$ を含み、球面について普遍な $(K',v)$、$\res vZ=z$ を作る。包含 $j:\Cyl(g)\to K'$ について、次の三角形は可換である。
+\begin{center}
+\begin{tikzcd}[column sep=1.2em,row sep=2em]
+\pi_q(\Cyl(g))\arrow[rr,"j_*"]\arrow[dr,"T_{u'}"',"\cong"] & & \pi_q(K')\arrow[dl,"T_v","\cong"']\\ & F(S^q) &
+\end{tikzcd}
+\end{center}
+よって $j_*$ は同型で、Whitehead の定理により $j$ はホモトピー同値、したがって $K'$ は $\Cyl(g)$ に変形レトラクトする。$\rho:K'\to\Cyl(g)$ をそのレトラクションとし、$\hat g:=r\circ\res\rho X$ とおく。$A$ の上では $\rho=\id$、$r=g$ なので、$\hat g$ は $g$ の延長である。$j\rho\simeq\id_{K'}$ から $\rho^*u'=\rho^*j^*v=v$ で、$\hat g^*u=\res{(\rho^*u')}X=\res vX=x$ となる。
+\end{proof}
+
+\begin{proof}[定理~\ref{t:main} の証明]
+$Z=\pt$ として命題~\ref{p:cells} を使い、球面について普遍な $(K,u)$ をとる。
+
+\komidashi{全射}$x\in F(X)$ とする。$A=\pt$ として補題~\ref{l:ext} を使うと、$\hat g^*u=x$ となる $\hat g:X\to K$ がある。
+
+\komidashi{単射}$g_0,g_1:X\to K$ が $g_0^*u=g_1^*u=:x$ をみたすとする。$X\times[0,1]$ の中の、基点の線分を 1~点につぶした空間を $X\rtimes I$ とし、両端の和を $A=X\vee X$ とする。射影 $p:X\rtimes I\to X$ による $p^*x$ は、$A$ の上では、(W) により $(x,x)=(g_0,g_1)^*u$ である。補題~\ref{l:ext} で $(g_0,g_1)$ を $X\rtimes I$ に延ばせば、それが $g_0$ と $g_1$ を結ぶホモトピーである。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/inj.tex}
+\end{tikzpicture}\qquad
+\begin{tikzcd}[column sep=3.4em,row sep=2.2em]
+X\vee X\arrow[r,"{(g_0,g_1)}"]\arrow[d,hook] & K\\ X\rtimes I\arrow[ur,some,"\text{ホモトピー}"'] &
+\end{tikzcd}
+\end{center}
+一意性は、普遍元の一般論（圏論1 §3）である。
+\end{proof}
+
+\section{一般コホモロジーは、$\Omega$ スペクトラムで表される}\label{s:coh}
+$h^*$ を、CW 複体の対の上の一般コホモロジーとする。ホモトピー不変 (H1)、対の完全列 (H2)、切除 (H3)、無限個の非交和を直積に移すこと (H4) をみたすものである（スペクトル系列2 定義~2.1、§2.7）。この節では、連結でない空間も考える。基点つきの $X$ について、$\tilde h^n(X):=h^n(X,\pt)=\Ker(h^n(X)\to h^n(\pt))$ とおく。
+
+\begin{prop}\label{p:hWMV}
+\tP\ 各 $n$ について、$\tilde h^n$ を連結な空間に制限したものは、(W) と (MV) をみたす。(MV) には (H1)〜(H3) だけを使う。
+\end{prop}
+\begin{proof}
+(W) は、$h^n(\bigvee X_i,\pt)\cong h^n(\bigsqcup X_i,\bigsqcup\pt_i)\cong\prod_ih^n(X_i,\pt_i)$ による（左は、部分複体をつぶしても変わらないこと、右は (H4) と五項補題）。(MV) は、図式の追跡である。$C:=A\cap B$ とおき、対 $(X,B)$ と $(A,C)$ の完全列を並べる。両端の縦の矢印は、切除で同型である。
+\begin{center}
+\begin{tikzcd}[column sep=2.3em,row sep=2.6em]
+h^n(X,B)\arrow[r,"j"]\arrow[d,"\cong"'] & h^n(X)\arrow[r]\arrow[d] & h^n(B)\arrow[r,"\delta"]\arrow[d] & h^{n+1}(X,B)\arrow[d,"\cong"]\\
+h^n(A,C)\arrow[r,"j"] & h^n(A)\arrow[r] & h^n(C)\arrow[r,"\delta"] & h^{n+1}(A,C)
+\end{tikzcd}
+
+\medskip
+\begin{tikzcd}[column sep=2.6em,row sep=1.9em]
+ & x_0\arrow[r,mapsto,uqc]\arrow[d,mapsto] & b\arrow[r,mapsto]\arrow[d,mapsto] & \delta b=0\arrow[d,mapsto]\\
+ & \res{x_0}A\ \ \ne\ \ a\arrow[r,mapsto] & c\arrow[r,mapsto] & 0
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2.6em,row sep=1.9em]
+y\arrow[r,mapsto]\arrow[d,mapsto] & j(y)\arrow[r,mapsto]\arrow[d,mapsto] & 0\\
+y'\arrow[r,mapsto,uqc] & a-\res{x_0}A\arrow[r,mapsto] & 0
+\end{tikzcd}
+\end{center}
+$a$、$b$ の $C$ への制限が同じ元 $c$ だとする。
+
+\komidashi{左の図}下の段の完全性から $\delta c=0$ なので、右端の同型により $\delta b=0$ である。よって、$\res{x_0}B=b$ となる $x_0\in h^n(X)$ がある（青い矢印）。
+
+\komidashi{右の図}$\res{x_0}A$ は $a$ とは限らないが、差 $a-\res{x_0}A$ は $C$ の上で $c-c=0$ である。よって差は $y'\in h^n(A,C)$ から来て（青い矢印）、左端の同型で $y\in h^n(X,B)$ に対応する。
+
+\komidashi{直す}$x:=x_0+j(y)$ とおくと、$\res xB=b+0=b$、$\res xA=\res{x_0}A+(a-\res{x_0}A)=a$ である。$a$、$b$ が $\pt$ の上で $0$ なら、$x$ もそうである。
+\end{proof}
+
+\begin{thm}\label{t:spec}
+\tP\ $h^*$ が (H1)〜(H4) をみたすなら、基点つきの CW 複体 $E_n$（$n\in\Z$）とホモトピー同値 $E_n\simeq\Omega E_{n+1}$、自然な同型 $\tilde h^n(X)\cong[X,E_n]$（$X$ は連結でなくてもよい）がある。$[X,E_n]$ には、$E_n\simeq\Omega E_{n+1}$ によるループの積で群構造を入れる。
+\end{thm}
+\begin{proof}
+連結な空間の上で $\tilde h^{n}$ を表す空間を $L_n$ とする（定理~\ref{t:main}、命題~\ref{p:hWMV}）。懸垂 $\Sus X$ はいつも連結である。そこで、$\Omega L_{n+1}$ の CW 近似を $E_n$ とすると、
+\begin{center}
+\begin{tikzcd}[column sep=3.9em]
+\tilde h^n(X)\arrow[r,"\text{懸垂同型}","\cong"'] & \tilde h^{n+1}(\Sus X)\arrow[r,"\text{定理~\ref{t:main}}","\cong"'] & {[\Sus X,L_{n+1}]}\arrow[r,"\Sus\,\dashv\,\Omega","\cong"'] & {[X,\Omega L_{n+1}]}
+\end{tikzcd}
+\end{center}
+は、どの $X$ でも自然な全単射で、右端は $[X,E_n]$ に等しい。懸垂同型は、錐 $CX$ と $\Sus X=CX/X$ の対の完全列から出る。$X$ について自然な全単射
+\[
+[X,\Omega E_{n+1}]\cong[\Sus X,E_{n+1}]\cong\tilde h^{n+1}(\Sus X)\cong\tilde h^n(X)\cong[X,E_n]
+\]
+がある。$E_n$ も $\Omega E_{n+1}$ も CW 複体とホモトピー同値なので（ループの空間については Milnor\tC）、米田の補題により、この全単射はホモトピー同値 $E_n\simeq\Omega E_{n+1}$ から来る。
+
+この全単射は、和も保つ。$[\Sus X,E_{n+1}]$ の積は、$\Sus X\to\Sus X\vee\Sus X$ で定まる。$\tilde h^{n+1}$ に移すと、$(y_1,y_2)=p_1^*y_1+p_2^*y_2$（$p_i$ は、もう一方をつぶす写像）を引き戻したものになり、$p_i$ との合成は恒等写像とホモトピックだから、$y_1+y_2$ である。懸垂同型も和を保つ。
+\end{proof}
+逆に、$\Omega$ スペクトラムからは一般コホモロジーができる（スペクトル系列2 命題~3.1）。対象としては、(H4) をみたす一般コホモロジーと $\Omega$ スペクトラムは、同じものの 2~つの姿である。
+
+\section{仮定を落とすと}\label{s:hanrei}
+\begin{enumerate}[label=(\alph*)]
+\item \komidashi{(W) が有限個でしか成り立たない}$F(X)=H^n(X;\Z)\otimes\Q$（$n\ge1$）とする。$\Q$ を掛けても完全列は完全なので、(H1)〜(H3) が成り立ち、命題~\ref{p:hWMV} により (MV) が成り立つ。しかし、無限個の球面では
+\begin{center}
+\begin{tikzcd}[column sep=2.6em]
+F\bigl(\bigvee_{k\ge1}S^n_k\bigr)=\bigl(\prod_k\Z\bigr)\otimes\Q\arrow[r,hook] & \prod_k\Q=\prod_kF(S^n_k)
+\end{tikzcd}\qquad
+$(1,\tfrac12,\tfrac13,\tfrac14,\dots)\ \text{は像に入らない}$
+\end{center}
+となる。左辺の元は、共通の分母をもつからである。よって $F$ は表現できない。有限複体の上では $[X,K(\Q,n)]$ と一致するのに、である。
+\item \komidashi{(MV) が成り立たない}$F(X)=\Hom(H_2(X;\Z),\Z)$ とする。(W) は成り立つ。$\RP^2$ から $\RP^1$ をつぶした $S^2$ への写像を $q$ とすると、$q$ の写像錐は $S^2$ とホモトピー同値で、$S^2\to C_q\simeq S^2$ は $2$ 倍の写像である。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/rp.tex}
+\end{tikzpicture}
+
+\begin{tikzcd}[column sep=3em,row sep=0.5em]
+\RP^2\arrow[r,"q"] & S^2\arrow[r,"2\text{ 倍}"] & S^2\\
+F(\RP^2)=0 & F(S^2)=\Z\arrow[l] & F(S^2)=\Z\arrow[l,"\times2"']\\
+0 & 1\arrow[l,mapsto] & \text{来ない}
+\end{tikzcd}
+\end{center}
+$1\in F(S^2)$ は $q^*$ で $0$ になるのに、写像錐に延びない。(MV) が成り立つなら、補題~\ref{l:cone} により延びるはずである。$H^2(\RP^2;\Z)=\Z/2$ を捨てたことが、ここに出る。
+\item \komidashi{連結性や基点を外す}連結でない空間や、基点のない空間の関手では、同じ形の条件をみたしても表現できない例がある（Freyd--Heller\tC）。上の証明は、$F(S^q)$（$q\ge1$）だけを見て空間を作った。基点を保つ $S^q$ からの写像は、基点の成分しか見ない。ほかの成分や、基点のない空間では、球面からの写像の類は、群にならない（$\pi_1$ の作用で割ったものになる）。それが全単射でも、ホモトピー同値とは限らず、Whitehead の定理が使えない。コホモロジー論では、懸垂して連結にすることで、これを避けた（定理~\ref{t:spec}）。
+\item \komidashi{有限複体の上だけで考える}群に値をとる関手なら、連結な有限複体の上だけで定義されていて、そこで (MV) と有限個の (W) をみたすだけでも、ある $K$（有限とは限らない）によって $[X,K]$ と表せる（Adams\tC）。ただし、有限複体の上だけでは、表す空間の間の写像は 1~つに決まらない。どの有限複体に制限しても $0$ になるのに、$0$ でない写像があるからである\tC。
+\end{enumerate}
+
+\section{使われる所}\label{s:use}
+\begin{ex}[Eilenberg--Mac~Lane 空間とコホモロジー作用素]
+$G$ を Abel 群、$n\ge1$ とする。$F=\tilde H^n(-;G)$ では $F(S^n)=G$、ほかの $F(S^q)$ は $0$ なので、$K$ は $\pi_n(K)=G$ だけをもつ空間 $K(G,n)$ である。普遍元 $\iota_n\in H^n(K(G,n);G)$ の行き先で、自然な写像 $H^n(-;G)\to H^m(-;G')$ がすべて決まる（圏論1 命題~3.9、スペクトル系列2 系~3.3）。
+\end{ex}
+\begin{ex}[分類空間]\label{e:BG}
+$G$ を位相群とし、$F(X)$ を、基点の上のファイバーに 1~点を選んだ主 $G$ 束の同型類の集合とする。$F$ はホモトピー不変で\tC、(W) は、基点の可縮な近傍の上で、選んだ点が単位元に当たる自明化をとり、それで貼ればよい。(MV) では、$A\cap B$ の上の同型を 1~つ選び、それで貼る（$A$ と $B$ の間に筒 $(A\cap B)\times[0,1]$ をはさんだ空間の上では、貼ったものも局所自明である。それを、ホモトピー同値で $A\cup B$ に移す）。同型の選び方で結果が変わることが、図~\ref{f:glue} である。定理~\ref{t:main} が与える $K$ が分類空間 $BG$ で、
+\[
+\pi_q(BG)\cong F(S^q)\cong\pi_{q-1}(G)
+\]
+となる。最後の同型は、$S^q$ を 2~つの半球に分け、赤道の上の貼り合わせ $S^{q-1}\to G$ をとったものである。
+\end{ex}
+\begin{ex}[既存の巻での使い方]
+SW ホモトピー1 §3（命題~3.6 のあと）と、スペクトル系列2 定理~3.2 で、定理~\ref{t:spec} を引用している。後者では、そこから系~3.3 で、理論の間の自然な写像を見つける問題を、$E_n$ のコホモロジーを計算する問題に言い換え、Steenrod 平方へ進む。
+\end{ex}
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{pi1}
+$G$ を離散群とし、$F(X)=\Hom(\pi_1(X),G)$ とする。$F$ が (W) と (MV) をみたすことを示し、$F$ を表す空間のホモトピー群を求めよ。(MV) の $x$ は、ただ 1~つに決まるか。
+\end{probl}
+\begin{probl}{標準}{hgroup}
+定理~\ref{t:main} の $F$ が、群の圏への関手（を集合への関手とみたもの）だとする。$K$ に、ホモトピーの意味で群の公理をみたす積 $K\times K\to K$ があって、$[X,K]$ の積が $F(X)$ の積に一致することを示せ。
+\end{probl}
+\begin{probl}{標準}{div}
+$A$ を Abel 群とし、$F(X)=\Hom(H_2(X;\Z),A)$ とする。$F$ が表現可能であることと、$A$ が可除（どの $m\ge1$ でも $mA=A$）であることは同値であることを示せ。\hint{可除なら $\mathrm{Ext}(-,A)=0$。可除でないときは、§\ref{s:hanrei}(b) の $2$ を $m$ に替える。}
+\end{probl}
+
+\section*{解答}\phantomsection
+\begin{soll}{pi1}
+van Kampen の定理により、$\pi_1(\bigvee X_i)$ は $\pi_1(X_i)$ の自由積、$A\cap B$ が連結なら $\pi_1(A\cup B)$ は $\pi_1(A)$ と $\pi_1(B)$ の $\pi_1(A\cap B)$ の上の融合積である。自由積からの準同型は準同型の組なので、(W) が成り立つ。融合積の普遍性
+\begin{center}
+\begin{tikzcd}[column sep=1.8em,row sep=1.8em]
+\pi_1(A\cap B)\arrow[r]\arrow[d] & \pi_1(A)\arrow[d]\arrow[ddr,bend left=22,"a"] & \\
+\pi_1(B)\arrow[r]\arrow[drr,bend right=18,"b"'] & \pi_1(A\cup B)\arrow[dr,uniq,"\exists!\,x"] & \\ & & G
+\end{tikzcd}
+\end{center}
+から (MV) が成り立ち、$x$ はただ 1~つである。$\pi_1(K)=F(S^1)=G$、$\pi_q(K)=F(S^q)=0$（$q\ge2$）なので、$K=K(G,1)$ である。
+\end{soll}
+\begin{soll}{hgroup}
+$K\times K$ の 2~つの射影を $p_1,p_2$ とする。$K\times K$ は CW 複体とホモトピー同値なので、$p_1^*u\cdot p_2^*u\in F(K\times K)$ は、ただ 1~つのホモトピー類 $m:K\times K\to K$ によって $m^*u$ と書ける。$f,g:X\to K$ について
+\[
+(m\circ(f,g))^*u=(f,g)^*(p_1^*u\cdot p_2^*u)=f^*u\cdot g^*u
+\]
+なので、$m$ の引き起こす積は $F(X)$ の積に一致する。$m(m\times\id)$ と $m(\id\times m)$ は、どちらも $p_1^*u\cdot p_2^*u\cdot p_3^*u$ を表すので、ホモトピックである。単位元は $\pt\to K$、逆元は $u^{-1}\in F(K)$ を表す $K\to K$ で、同じように公理が確かめられる（米田の補題により、$[-,K]$ が群に値をとることと同じである）。
+\end{soll}
+\begin{soll}{div}
+$A$ が可除なら $\mathrm{Ext}(H_1(X;\Z),A)=0$ なので、普遍係数定理により $F(X)\cong H^2(X;A)$ で、$K(A,2)$ で表される。可除でないとし、$mA\ne A$ とする。$S^1$ に $m$ 倍の写像で 2 胞体を貼った空間を $M$ とし、$S^1$ をつぶす写像を $q:M\to S^2$ とする。写像錐 $C_q$ は $S^2$ とホモトピー同値で、$S^2\to C_q$ は $m$ 倍である。$H_2(M;\Z)=0$ なので $F(M)=0$ で、$F(C_q)\to F(S^2)$ の像は $mA\ne A$ である。よって補題~\ref{l:cone} の結論が成り立たず、$F$ は表現可能でない（表現可能なら (W) と (MV) が成り立つので、補題~\ref{l:cone} も成り立つ）。
+\end{soll}

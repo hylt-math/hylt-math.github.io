@@ -1,0 +1,319 @@
+%==================================================
+% 幾何学を支える定理　Lie の第3定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}有限次元の実 Lie 代数 $\g$ には、それを Lie 代数とする単連結な Lie 群があることを証明する。$\g$ を、行列で書ける部分 $\fs$ と、1~次元ずつ積める部分 $\fr$ に分け（Levi 分解）、群のほうも同じ順に組み立てる。Levi 分解も証明する。後半では、群がいつできるかを、群の上の 2 形式の積分として幾何的に見て、無限次元では定理が成り立たない例を示す。
+
+\komidashi{前提}Lie 群と Lie 代数の定義、Frobenius の定理（基礎1 §3.8、§3.9）、被覆空間。後半では、de~Rham の定理、Hurewicz の定理、ファイバー束のホモトピー完全列も使う。
+
+\komidashi{引用するもの}Lie 群の普遍被覆が Lie 群であること、葉が第2可算であること\tC。跡についての Cartan の判定条件（§\ref{s:levi} の (C)）\tC。§\ref{s:geom} の別証明では $\pi_2(\text{Lie 群})=0$\tC、§\ref{s:inf} の例では Kuiper の定理と、命題~\ref{p:graph} の Banach 版\tC。Ado の定理は使わない。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+Lie 代数は、§\ref{s:inf} を除き、$\R$ の上の有限次元のものとする。Lie 群 $G$ の Lie 代数 $\Lie(G)$ は、左不変ベクトル場の全体で、$T_eG$ と同一視する。$x\in T_eG$ の定める左不変ベクトル場を $x^L$ と書く。単連結な空間は、連結とする。
+
+\section{定理と、組み立ての設計図}\label{s:main}
+\begin{thm}[Lie の第3定理]\label{t:main}
+\tP\ どの有限次元の実 Lie 代数 $\g$ についても、単連結な Lie 群 $G$ で、$\Lie(G)\cong\g$ となるものがある。$G$ は同型を除いてただ 1~つである。
+\end{thm}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/plan.tex}
+\end{tikzpicture}
+\caption{設計図。Lie 代数を右から左へほどき（上の段）、同じ形に群を組み立てる（下の段）。$\rtimes$ は左から順に括り、左側がイデアルである。$S$ は行列の群の中の $\fs$ の群、$\widetilde S$ はその普遍被覆である。}\label{f:plan}
+\end{figure}
+Lie 代数が行列で書ければ、群は行列の群の中に見つかる（命題~\ref{p:leaf}）。難しいのは、中心をもつ Lie 代数で、随伴表現 $\ad:\g\to\gl(\g)$ が中心を見落とすことである。そこで、見落とされる部分を含む「可解な部分」を取り分けて、別に作る。
+
+$\Lie(G)\cong\g$ となる連結な Lie 群は、単連結な $G$ を、中心の離散部分群 $\Gamma$ で割ったものである。たとえば、$\R$ からは $\R$ と $S^1$、$\su(2)\cong\so(3)$ からは $\SU(2)$ と $\SO(3)=\SU(2)/\{\pm1\}$ ができる。
+
+\section{3 つの道具}\label{s:tools}
+\begin{prop}[部分代数には、部分群がある]\label{p:leaf}
+\tP\ $G$ を Lie 群、$\h\subset\Lie(G)$ を部分代数とする。連結な Lie 群 $H$ と、単射なはめ込みである準同型 $H\to G$ で、$\Lie(H)$ を $\h$ に移すものがある。
+\end{prop}
+\begin{proof}
+各点 $g\in G$ に $D_g:=\{x^L(g):x\in\h\}\subset T_gG$ をおく。$[x^L,y^L]=[x,y]^L$ で、$\h$ は括弧で閉じているので、$D$ は包合的である。Frobenius の定理（基礎1 定理~3.32）により、各点の近くは、$D$ に接する板に分かれる。板をつないでいくと、$G$ は、$D$ に接する極大で連結な部分多様体（葉）に分かれる（一般化幾何1 定理~2.10）。$e$ を通る葉を $H$ とする。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/leaf.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.3cm}\small
+左移動は $D$ を $D$ に移すので、葉を葉に移す。$h\in H$ なら、$L_{h^{-1}}$ は葉 $H$ を、$h^{-1}h=e$ を通る葉、すなわち $H$ 自身に移す。だから $h^{-1}H=H$ で、$H$ は積と逆で閉じている。
+\end{minipage}
+\end{center}
+残るのは、積 $H\times H\to H$ と逆 $H\to H$ が、葉の多様体の構造で滑らかなことである。$G$ への写像としては滑らかなので、次を言えばよい。\emph{多様体 $N$ から $G$ への滑らかな写像 $\psi$ の像が 1~つの葉 $H$ に入るなら、$\psi:N\to H$ も滑らかである}。Frobenius の座標では、葉は「横の座標 $=$ 一定」の板に分かれ、$H$ は第2可算なので、$H$ に入る板は高々可算個である。$N$ の小さい連結な開集合の像の横の座標は、連結で、しかも高々可算な集合なので、1~点になる。よって、像は 1~枚の板に入り、その上では滑らかである。
+\end{proof}
+$H$ は閉じているとは限らない（トーラスの中の傾きが無理数の直線。図~\ref{f:torus}）。
+
+\begin{prop}[準同型の積分]\label{p:graph}
+\tP\ $G$ を単連結な Lie 群、$H$ を Lie 群とする。Lie 代数の準同型 $\varphi:\Lie(G)\to\Lie(H)$ には、$\dd\Phi=\varphi$ となる Lie 群の準同型 $\Phi:G\to H$ が、ただ 1~つある。
+\end{prop}
+\begin{proof}
+$\varphi$ のグラフ $\{(x,\varphi(x))\}\subset\Lie(G\times H)$ は部分代数である。命題~\ref{p:leaf} の与える群を $K\to G\times H$ とする。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/graph.tex}
+\end{tikzpicture}\qquad
+\begin{tikzcd}[row sep=2em,column sep=2.4em]
+ & K\arrow[dl,"p_1"',"\cong"]\arrow[dr,"p_2"] & \\ G\arrow[rr,uniq,"\Phi=p_2\circ p_1^{-1}"'] & & H
+\end{tikzcd}
+\end{center}
+$p_1:K\to G$ の微分は $(x,\varphi(x))\mapsto x$ で、同型である。連結な Lie 群の間の、微分が同型な準同型は被覆写像なので、$G$ が単連結であることから $p_1$ は同型である。$\Phi:=p_2\circ p_1^{-1}$ とおけばよい。$\dd\Phi=\varphi$ なら、グラフの Lie 代数が決まるので、$\Phi$ はただ 1~つである。
+\end{proof}
+とくに、単連結な Lie 群は、Lie 代数が同型なら同型である。定理~\ref{t:main} の一意性は、これで済んだ。
+
+Lie 代数 $\fn$ の\emph{導分}とは、線形写像 $\delta:\fn\to\fn$ で、$\delta[n,n']=[\delta n,n']+[n,\delta n']$ となるものである。その全体を $\Der(\fn)$ と書く（交換子で Lie 代数になる）。$\fa$ を別の Lie 代数、$\delta:\fa\to\Der(\fn)$ を準同型とすると、$\fn\oplus\fa$ に
+\begin{equation}\label{e:semi}
+[(n,x),(n',x')]:=\bigl([n,n']+\delta(x)n'-\delta(x')n,\ [x,x']\bigr)
+\end{equation}
+という括弧が入る。これを\emph{半直積} $\fn\rtimes_\delta\fa$ という。
+\begin{prop}[半直積の積分]\label{p:semi}
+\tP\ $N$、$A$ を、$\fn$、$\fa$ を Lie 代数とする単連結な Lie 群とする。$\fn\rtimes_\delta\fa$ を Lie 代数とする Lie 群で、多様体としては $N\times A$ であるものがある。とくに、これも単連結である。
+\end{prop}
+\begin{proof}
+命題~\ref{p:graph} を 2~回使う。
+\begin{center}
+\begin{tikzcd}[column sep=4.2em]
+\fa\arrow[r,"\delta"] & \Der(\fn)\subset\gl(\fn)\arrow[r,Rightarrow,"\text{命題~\ref{p:graph}}"] & {A\xrightarrow{\ \alpha\ }\Aut(\fn)}\arrow[r,Rightarrow,"\text{命題~\ref{p:graph}}"] & {A\xrightarrow{\ \hat\alpha\ }\Aut(N)}
+\end{tikzcd}
+\end{center}
+$\dd\alpha=\delta$ となる $\alpha:A\to\GL(\fn)$ をとる。$\alpha(\exp x)=e^{\delta(x)}$ は、$\delta(x)$ が導分なので、括弧を保つ。$A$ は連結で、$\exp x$ の形の元で生成されるから、どの $\alpha(a)$ も $\fn$ の自己同型である。それぞれの $\alpha(a)$ を、$N$ の自己同型 $\hat\alpha(a)$ に積分する。一意性から $\hat\alpha(aa')=\hat\alpha(a)\hat\alpha(a')$ である。
+
+$(a,\nu)\mapsto\hat\alpha(a)(\nu)$ は滑らかである。$\nu_0=\exp n_1\cdots\exp n_k$ と書くと、$\nu_0$ の近くの点 $\nu=\nu_0\exp n$（$n$ は小さい）で、
+\[
+\hat\alpha(a)(\nu)=\exp(\alpha(a)n_1)\cdots\exp(\alpha(a)n_k)\,\exp(\alpha(a)n)
+\]
+となり、右辺は $(a,n)$ について滑らかだからである。そこで、$N\times A$ に $(\nu,a)(\nu',a')=(\nu\cdot\hat\alpha(a)(\nu'),\ aa')$ という積を入れると、Lie 群になる。$a\nu a^{-1}=\hat\alpha(a)(\nu)$ なので、$\Ad(a)$ は $\fn$ の上で $\alpha(a)$、$a=\exp(tx)$ として $t=0$ で微分すると $[x,n]=\delta(x)n$ である。よって、Lie 代数は \eqref{e:semi} である。
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/affine.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.2cm}\small
+いちばん小さい例。$\fa=\R x$、$\fn=\R y$、$[x,y]=y$ のとき、群は $\R\times\R$ で、積は $(n,a)(n',a')=(n+e^an',\ a+a')$ である。青い正方形を左から動かすと、上に行くほど横に $e^a$ 倍に伸びる。実数の 1 次関数 $t\mapsto e^at+n$ の群である。
+\end{minipage}
+\end{center}
+
+\section{定理の証明}\label{s:proof}
+Lie 代数 $\g$ が\emph{可解}とは、$\g\supset[\g,\g]\supset[[\g,\g],[\g,\g]]\supset\cdots$ がいつか $0$ になることをいう。可解なイデアルの和は可解なので、最大の可解イデアル（\emph{根基}）$\fr$ がある。$\fr=0$ のとき、$\g$ を\emph{半単純}という。$\g/\fr$ はいつも半単純である。
+
+\begin{lem}[可解な場合]\label{l:solv}
+\tP\ $\fr$ が $k$ 次元の可解 Lie 代数なら、$\fr$ を Lie 代数とする、$\R^k$ と微分同相な Lie 群がある。
+\end{lem}
+\begin{proof}
+$k$ についての帰納法による。$k\ge1$ なら $[\fr,\fr]\ne\fr$ なので、$[\fr,\fr]$ を含む余次元 $1$ の部分空間 $\fn$ がとれる。$[\fr,\fn]\subset[\fr,\fr]\subset\fn$ だから、$\fn$ はイデアルである。$x\notin\fn$ を選ぶと
+\[
+\fr=\fn\rtimes_{\ad x}\R x
+\]
+である（1~次元の $\R x$ は、いつでも部分代数になる）。$\fn$ の群 $N\cong\R^{k-1}$ に命題~\ref{p:semi} を使えばよい。
+\end{proof}
+\begin{lem}[半単純な場合]\label{l:ss}
+\tP\ $\fs$ が半単純なら、$\fs$ を Lie 代数とする単連結な Lie 群がある。
+\end{lem}
+\begin{proof}
+$\ad:\fs\to\gl(\fs)$、$\ad(x)y=[x,y]$ の核は中心で、可換なイデアルだから $0$ である。よって $\fs$ は $\gl(\fs)=\Lie(\GL(\fs))$ の部分代数とみなせる。命題~\ref{p:leaf} の群の普遍被覆をとればよい。
+\end{proof}
+\begin{thm}[Levi]\label{t:levi}
+\tP\ $\fr$ を $\g$ の根基とする。$\g$ の部分代数 $\fs$ で、線形空間として $\g=\fr\oplus\fs$ となるものがある。$\fs\cong\g/\fr$ は半単純である。
+\end{thm}
+証明は §\ref{s:levi} で行う。
+\begin{proof}[定理~\ref{t:main} の証明]
+定理~\ref{t:levi} により、$\g=\fr\rtimes_\delta\fs$、$\delta(s)=[s,\cdot]|_{\fr}$ である。$\fr$ と $\fs$ には、補題~\ref{l:solv} と補題~\ref{l:ss} の単連結な群がある。命題~\ref{p:semi} で組み合わせる。一意性は、命題~\ref{p:graph} で示した。
+\end{proof}
+証明から、$G$ は多様体として $\R^{\dim\fr}\times\widetilde S$（$\widetilde S$ は $\fs$ の単連結な群）であることも分かる。
+
+\section{Levi 分解の証明}\label{s:levi}
+引用する Cartan の判定条件は、次の形である\tC。
+\begin{enumerate}[label=(C)]
+\item $V$ を有限次元のベクトル空間、$\h\subset\gl(V)$ を部分代数とする。すべての $x,y\in\h$ で $\tr(xy)=0$ なら、$\h$ は可解である。
+\end{enumerate}
+以下、$\fs$ を半単純とする。
+\begin{lem}\label{l:kill}
+\tP\ (a) $\kappa(x,y):=\tr(\ad x\,\ad y)$（Killing 形式）は非退化で、$\kappa([x,y],z)=\kappa(x,[y,z])$ である。(b) $\fk\subset\fs$ がイデアルなら、$\fs=\fk\oplus\fk^\perp$ で、どちらも半単純なイデアルである。(c) $\fs$ の導分は、すべて $\ad z$ の形である。
+\end{lem}
+\begin{proof}
+不変性は $\tr([a,b]c)=\tr(a[b,c])$ から出る。よって、イデアルの $\kappa$ についての直交補空間 $\perp$ は、イデアルである。$\kappa$ が $0$ になるイデアル $\fk$ があれば、(C) により $\ad(\fk)$ は可解で、$\ad$ は単射だから、$\fk$ は可解、したがって $0$ である。(a) では $\fk=\fs^\perp$ に、(b) では $\fk\cap\fk^\perp$ に使う。$[\fk,\fk^\perp]\subset\fk\cap\fk^\perp=0$ なので、$\fk$ の可解イデアルは $\fs$ のイデアルでもあり、$\fk$ も半単純である。(c) $\delta$ を導分とする。(a) により、$\tr(\delta\,\ad x)=\kappa(z,x)$ となる $z$ がある。$\varepsilon:=\delta-\ad z$ も導分で、$\ad(\varepsilon x)=[\varepsilon,\ad x]$、$\tr(\varepsilon\,\ad x)=0$ だから
+\[
+\kappa(\varepsilon x,y)=\tr([\varepsilon,\ad x]\ad y)=\tr(\varepsilon\,[\ad x,\ad y])=\tr(\varepsilon\,\ad[x,y])=0
+\]
+となり、$\varepsilon=0$ である。
+\end{proof}
+
+$\rho:\fs\to\gl(V)$ を有限次元の表現とし、$\rho(x)v$ を $xv$ とも書く。交代的な双線形写像 $\omega:\fs\times\fs\to V$ が\emph{コサイクル}であるとは、
+\begin{equation}\label{e:cocyc}
+x\,\omega(y,z)+y\,\omega(z,x)+z\,\omega(x,y)=\omega([x,y],z)+\omega([y,z],x)+\omega([z,x],y)
+\end{equation}
+をみたすことをいう。線形写像 $\beta:\fs\to V$ に対する $(\dd\beta)(x,y):=x\beta(y)-y\beta(x)-\beta([x,y])$ は、コサイクルである。
+\begin{prop}[Whitehead の第2補題]\label{p:white}
+\tP\ $\fs$ が半単純なら、どの表現 $V$ でも、どのコサイクル $\omega$ も、$\omega=\dd\beta$ の形である。
+\end{prop}
+\begin{proof}
+\komidashi{既約な場合に直す}$V'\subset V$ を部分表現とする。$V/V'$ で $\omega=\dd\bar\beta$ なら、$\bar\beta$ を $V$ への線形写像に持ち上げて $\omega$ から引くと、$V'$ に値をとるコサイクルが残る。だから、$V'$ と $V/V'$ で正しければ、$V$ でも正しい。$V$ は既約（$0$ と $V$ 以外に部分表現がない）としてよい。
+
+\komidashi{自明な表現 $V=\R$}$\kappa(\delta x,y)=\omega(x,y)$ で $\delta:\fs\to\fs$ を定める。\eqref{e:cocyc} と $\kappa$ の不変性から、
+\[
+\kappa(\delta[x,y],z)=\omega(x,[y,z])+\omega(y,[z,x])=\kappa([\delta x,y]+[x,\delta y],z)
+\]
+で、$\delta$ は導分である。$\delta=\ad z_0$ と書くと、$\omega(x,y)=\kappa([z_0,x],y)=\kappa(z_0,[x,y])$ なので、$\beta:=-\kappa(z_0,\cdot)$ とおけばよい。
+
+\komidashi{自明でない既約な表現}（$\fs$ が $0$ で作用する既約な表現は 1~次元なので、これで尽きる。）$\fs=\Ker\rho\oplus\fs'$ と分ける（補題~\ref{l:kill}(b)）。$\fs'\ne0$ で、$\rho$ は $\fs'$ の上で単射である。$B(x,y):=\tr(\rho(x)\rho(y))$ は、$\fs'$ の上で非退化である（$\fs'$ の中での $B$ の直交補空間はイデアルで、(C) により可解だから $0$）。$\fs'$ の基底 $e_i$ と、$B(e_i,e^j)=\delta_{ij}$ となる基底 $e^i$ をとり、
+\[
+C:=\sum_i\rho(e_i)\rho(e^i),\qquad \beta(y):=\sum_ie_i\,\omega(e^i,y)
+\]
+とおく。$B$ の不変性から、どの $x\in\fs$ でも $\sum_i[x,e_i]\otimes e^i+\sum_ie_i\otimes[x,e^i]=0$ である。よって $C$ はすべての $\rho(x)$ と可換で、$\Ker C$ は部分表現である。$\tr C=\sum_iB(e_i,e^i)=\dim\fs'\ne0$ だから $C\ne0$ で、$V$ は既約なので $C$ は可逆である。
+
+\eqref{e:cocyc} を $(e^i,x,y)$ に使い、$e_i$ を掛けて足すと、
+\[
+C\omega(x,y)=\sum_ie_i\bigl(x\,\omega(e^i,y)-y\,\omega(e^i,x)+\omega([e^i,x],y)-\omega([e^i,y],x)-\omega(e^i,[x,y])\bigr)
+\]
+となる。$e_ix=xe_i-[x,e_i]$ と、上の不変性 $\sum_i[x,e_i]\omega(e^i,y)=\sum_ie_i\,\omega([e^i,x],y)$ により、第 1 項は $\sum_ix\,e_i\,\omega(e^i,y)$ から第 3 項を引いたものになり、第 3 項と打ち消し合う。第 2 項と第 4 項も同じで、残りは
+\[
+C\omega(x,y)=x\beta(y)-y\beta(x)-\beta([x,y])=(\dd\beta)(x,y)
+\]
+である。$C^{-1}$ は $\rho$ と可換なので、$\omega=\dd(C^{-1}\beta)$ である。
+\end{proof}
+
+\begin{proof}[定理~\ref{t:levi} の証明]
+$\dim\g$ についての帰納法による。$\fr=0$ なら明らかなので、$\fr\ne0$ とする。
+
+\komidashi{$\fr$ が可換な場合}$\fs:=\g/\fr$ は、括弧で $\fr$ に作用する（$\fr$ が可換なので、代表のとり方によらない）。線形な切断 $\sigma:\fs\to\g$ をとり、括弧を保つことからのずれを
+\[
+\begin{tikzcd}[column sep=2em]
+0\arrow[r] & \fr\arrow[r] & \g\arrow[r] & \fs\arrow[r]\arrow[l,bend right=35,some,"\sigma"'] & 0
+\end{tikzcd}\qquad
+\omega(x,y):=[\sigma x,\sigma y]-\sigma[x,y]\in\fr
+\]
+とおく。Jacobi 恒等式は、$\omega$ がコサイクルであることを言う。命題~\ref{p:white} により $\omega=\dd\beta$ と書けるので、$\sigma':=\sigma-\beta$ とおくと、$[\sigma'x,\sigma'y]=[\sigma x,\sigma y]-x\beta(y)+y\beta(x)=\sigma[x,y]-\beta([x,y])=\sigma'[x,y]$ である。$\sigma'(\fs)$ が求める部分代数である。
+
+\komidashi{$\fr$ が可換でない場合}$\fr':=[\fr,\fr]$ は $0$ でない $\g$ のイデアルで、$\fr$ より小さい。$\g/\fr'$ の根基は $\fr/\fr'$ なので、帰納法の仮定により、$\g/\fr'$ は $\g/\fr$ に同型な部分代数をもつ。その $\g$ での逆像を $\g_1$ とすると、$\g_1/\fr'\cong\g/\fr$ は半単純だから、$\g_1$ の根基は $\fr'$ で、$\dim\g_1<\dim\g$ である。$\g_1$ に帰納法の仮定を使って得る $\fs\subset\g_1$、$\g_1=\fr'\oplus\fs$ は、$\g=\fr\oplus\fs$ をみたす。
+\end{proof}
+半単純でない商では、このような部分代数はないことがある。$[p,q]=c$、$c$ は中心、という 3~次元の Heisenberg 代数を $\R c$ で割った $\R^2$ がそうである。$p$、$q$ に $c$ の定数倍を足しても、$[p,q]=c$ は消えない。
+
+\section{幾何で見る：中心の方向は、面積を測る}\label{s:geom}
+Levi 分解を使わず、随伴表現が見落とす中心を、直接つけ足す道もある（É.~Cartan、van~Est）。$\fz$ を $\g$ の中心、$\g_0:=\g/\fz$ とする。$\g_0\cong\ad(\g)\subset\gl(\g)$ なので、命題~\ref{p:leaf} の普遍被覆として、$\g_0$ の単連結な群 $G_0$ がある。線形な切断 $\sigma:\g_0\to\g$ をとり、$\omega(x,y):=[\sigma x,\sigma y]-\sigma[x,y]\in\fz$ とおく。$\omega$ を $T_eG_0=\g_0$ の上の 2 形式と見て、左移動で $G_0$ 全体に広げる。Jacobi 恒等式から、$\dd\omega=0$ である。
+\begin{thm}[Cartan]\label{t:cartan}
+\tP\ $\omega=\dd\eta$ となる（$\fz$ に値をとる）1 形式 $\eta$ が $G_0$ の上にあれば、$\g$ を Lie 代数とする Lie 群が、$G_0\times\fz$ の上にできる。
+\end{thm}
+\begin{proof}
+$L_g^*\omega=\omega$ なので、$L_g^*\eta-\eta$ は閉形式である。$G_0$ は単連結だから、$\dd f_g=L_g^*\eta-\eta$、$f_g(e)=0$ となる関数 $f_g:G_0\to\fz$ がただ 1~つある。$f_g(g')$ は、$g$ に滑らかに依存する閉形式を $e$ から $g'$ までの道の上で積分したものなので、$(g,g')$ について滑らかである。$G_0\times\fz$ に
+\begin{equation}\label{e:prod}
+(g,a)(g',a'):=\bigl(gg',\ a+a'+f_g(g')\bigr)
+\end{equation}
+という積を入れる。結合律は $f_g(g')+f_{gg'}(h)=f_{g'}(h)+f_g(g'h)$ である。両辺を $h$ の関数とみると、$h=e$ での値はどちらも $f_g(g')$、微分は、どちらも $L_{gg'}^*\eta-\eta=(L_{g'}^*\eta-\eta)+L_{g'}^*(L_g^*\eta-\eta)$ なので、等しい。$f_e=0$ から $(e,0)$ が単位元で、$(g,a)$ の逆元は $(g^{-1},-a-f_g(g^{-1}))$ である。
+
+$y\in\g_0$ に対し、$(y,0)$ の左不変ベクトル場は、\eqref{e:prod} の右の因子を微分して $\hat y=y^L+\bigl(\eta(y^L)-\eta_e(y)\bigr)\pa_a$ となる。$x^L\eta(y^L)-y^L\eta(x^L)=\dd\eta(x^L,y^L)+\eta([x,y]^L)$ だから、$e$ での括弧は
+\[
+[\hat x,\hat y]_e=\bigl([x,y],\ \omega(x,y)+\eta_e([x,y])\bigr)
+\]
+である。$\fz$ の方向の場 $\pa_a$ は、どれとも可換である。よって $\sigma(x)+a\mapsto(x,\ a+\eta_e(x))$ は、$\g$ からこの群の Lie 代数への同型である。
+\end{proof}
+\begin{ex}[Heisenberg 群]\label{e:heis}
+$\g=\langle p,q,c\rangle$、$[p,q]=c$、$c$ は中心とする。$\g_0=\R^2$ は可換で、$G_0=\R^2$、$\omega=\dd p\wedge\dd q$（面積）、$\eta=\frac12(p\,\dd q-q\,\dd p)$ である。\eqref{e:prod} は
+\[
+(p,q,a)(p',q',a')=\bigl(p+p',\ q+q',\ a+a'+\tfrac12(pq'-qp')\bigr)
+\]
+で、足される量は、$0$、$(p,q)$、$(p+p',q+q')$ を頂点とする三角形の（符号つき）面積である。
+\end{ex}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/heis.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.4cm}\small
+底の道（青）を、$\sigma(\g_0)$ の方向だけを使って持ち上げる（橙）。底で 1~周して戻っても、上では戻らない。高さの差（赤）は、囲んだ面積 $\oint\eta=\iint\omega$ である。$\g$ の中心の方向は、$G_0$ の道で囲んだ面積を記録している。
+\end{minipage}
+\caption{Heisenberg 群}\label{f:heis}
+\end{figure}
+
+一般の $G_0$ でも、$\omega=\dd\eta$ とできるかどうかは、面積の測り方に矛盾がないかどうかである。同じ道を、球面 $S^2\to G_0$ の北側と南側の 2~通りに張ったとき、面積が違ってはいけない。$G_0$ は単連結なので、Hurewicz の定理と de~Rham の定理により、
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/sphere.tex}
+\end{tikzpicture}
+\end{center}
+有限次元の Lie 群では、$\pi_2(G_0)=0$ である（É.~Cartan\tC）。だから条件はいつも成り立ち、定理~\ref{t:cartan} は、Lie の第3定理の別証明になる。この道では、Levi 分解の代わりに、$\pi_2=0$ を引用している。
+
+\section{無限次元では成り立たない}\label{s:inf}
+Banach 空間の上の連続な Lie 括弧（Banach--Lie 代数）と、Banach 空間をモデルとする Lie 群（Banach--Lie 群）でも、連続な準同型について、命題~\ref{p:graph} は成り立つ\tC。しかし、第3定理は成り立たない。障害は、$\pi_2$ である。
+
+$\Hi$ を無限次元で可分な複素 Hilbert 空間とし、$\uu(\Hi)$ を、歪 Hermite な有界作用素の Lie 代数とする。$\uu(\Hi)=\Lie(\U(\Hi))$（ノルム位相）で、中心は $i\R$（定数倍）である。
+\begin{thm}[Douady--Lazard の型の例]\label{t:inf}
+\tP（Kuiper の定理を引用）\ $\ell:=\R\,(i,\sqrt2\,i)\subset\uu(\Hi)\oplus\uu(\Hi)$ とし、$\fq:=(\uu(\Hi)\oplus\uu(\Hi))/\ell$ とおく。$\fq$ を Lie 代数とする Banach--Lie 群はない。
+\end{thm}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/torus.tex}
+\end{tikzpicture}
+\caption{左：中心のトーラス $T^2\subset\U(\Hi)\times\U(\Hi)$ の中で、$\exp\ell$（青）は稠密である。線だけをつぶすと、トーラスが全部つぶれる。右：$\fq$ の中心 $\R$ の中の、球面の上の積分の値 $2\pi(n-\sqrt2\,m)$（目盛りは $2\pi$ で割った値）。$|m|,|n|\le k$ の範囲を広げると、$0$ の近くにいくらでも細かくたまる。}\label{f:torus}
+\end{figure}
+\begin{proof}
+$\Lie(Q)\cong\fq$ となる $Q$ があるとする。Kuiper の定理により $\U(\Hi)\times\U(\Hi)$ は可縮、とくに単連結なので、射影 $\uu(\Hi)\oplus\uu(\Hi)\to\fq$ は、準同型 $\Phi:\U(\Hi)\times\U(\Hi)\to Q$ に積分できる。$\Phi$ は $\exp\ell=\{(e^{it},e^{i\sqrt2t})\}$ の上で単位元である。これはトーラス $T^2=\{(e^{i\alpha},e^{i\beta})\}$ の中で稠密だから、連続性により $\Phi$ は $T^2$ の上で単位元である。すると $\dd\Phi(i,0)=0$、すなわち $(i,0)\in\ell$ となり、おかしい。
+\end{proof}
+\begin{rem}[有限次元との違い]
+$\U(n)$ で同じことをすると、$\U(n)\times\U(n)$ は単連結でないので、$\Phi$ があるとは言えない。普遍被覆では、中心のトーラスは平面 $\R^2$ にほどけていて、$\ell$ はその中の閉じた直線になる。実際、$\uu(n)\cong\su(n)\oplus\R$ だから、$\fq\cong\su(n)\oplus\su(n)\oplus\R$ には群 $\SU(n)\times\SU(n)\times\R$ がある。$\U(\Hi)$ では、中心の円が $\U(\Hi)$ の中で縮むので、ほどけない。
+\end{rem}
+\komidashi{面積で見ると}$\fq$ の中心は $i\R^2/\ell\cong\R$、$(i\alpha,i\beta)\mapsto\beta-\sqrt2\,\alpha$ である。実際、$(v_1,v_2)$ が商で中心に入るなら、どの $w$ でも $([v_1,w],0)\in\ell$、よって $[v_1,w]=0$ で、$v_1$ は定数倍である（$v_2$ も同じ）。中心で割った Lie 代数の群は $G_0=\PU(\Hi)\times\PU(\Hi)$ である。$\U(1)\to\U(\Hi)\to\PU(\Hi)$ と Kuiper の定理から、$\PU(\Hi)$ は単連結で、$\pi_2(\PU(\Hi))\cong\pi_1(\U(1))=\Z$ となる。生成元の球面の上で、曲率の積分は $\pm2\pi i$ である。よって、球面の上の $\omega$ の積分の全体は
+\[
+\{2\pi(n-\sqrt2\,m):m,n\in\Z\}\subset\R
+\]
+で、$\R$ の中で稠密である（図~\ref{f:torus} 右）。この値の群が離散的なら、$\fz$ をそれで割ったものをファイバーにして、群を作れる。一般の Banach--Lie 代数 $\g$ でも、$\fz$ を中心、$G_0$ を $\g/\fz$ の単連結な群とすると、$\g$ の群があることと、積分 $\pi_2(G_0)\to\fz$ の像が離散的であることは同値である\tC（van~Est--Korthagen、Neeb）。
+
+一般化幾何1 定理~2.13（Crainic--Fernandes）の条件「モノドロミー群が一様に離散的」は、Lie 亜代数についての同じ現象である。そこでは、葉 $L$ が $G_0$ の役、等方 Lie 代数の中心が $\fz$ の役をして、$\pi_2(L)$ の上で曲率を積分する。有限次元の Lie 代数は 1~点の上の Lie 亜代数で、葉は 1~点だから、障害が出ない。$\pi_2(G_0)=0$ と同じ結論を、別の側から見たことになる。
+
+\section{使われる所と、注意}\label{s:use}
+\begin{ex}[無限小の作用から、群の作用へ]\label{e:palais}
+$M$ をコンパクトで境界のない多様体、$V:\g\to\mathfrak X(M)$ を Lie 代数の準同型とする。$\g$ の単連結な群 $G$ は、$V$ を無限小の作用とするように、$M$ に右から作用する。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/action.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.4cm}\small
+$G\times M$ の上の分布 $\{(x^L,V_x):x\in\g\}$ は包合的である。葉の上の曲線 $t\mapsto(g\exp(tx),\ \mathrm{Fl}^{V_x}_t(m))$ は、$M$ がコンパクトなのでどこまでも延び、葉は $G$ の被覆になる（$e$ の近くの球 $\exp B$ を 1~つ決めると、どの $g$ の上でも、葉は $g\exp B$ の上に持ち上がる）。$G$ は単連結だから、葉は $G$ の上のグラフである。$(e,m)$ を通る葉の、$g$ の上の点を $(g,m\cdot g)$ とする。葉は $m$ にも滑らかに依存するので、作用は滑らかである。
+\end{minipage}
+\end{center}
+分布は $G$ の左移動で変わらないので、$(m\cdot h)\cdot g=m\cdot(hg)$ である。一般化幾何1 の作用の Lie 亜代数 $\g\ltimes M$（例~2.5）の葉を、群の軌道と読むとき（例~2.11(2)）に要る事実で、$G$ があることが第3定理である。
+\end{ex}
+\begin{rem}[Ado の定理との関係]
+どの有限次元の Lie 代数も、ある $\gl(N)$ の部分代数と同型である（Ado\tC）。これを認めれば、定理~\ref{t:main} は命題~\ref{p:leaf} からすぐに出る。ただし、Ado の定理は、群の存在より強いことを言っている。また、行列で書けるのは Lie 代数であって、単連結な群そのものは行列の群とは限らない（問~\ref{pr:sl2}）。
+\end{rem}
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{e2}
+$\g=\langle x,y,z\rangle$、$[x,y]=z$、$[x,z]=-y$、$[y,z]=0$ とする。§\ref{s:proof} の手順で単連結な群を作れ。平面の向きを保つ合同変換の群 $\SO(2)\ltimes\R^2$ とどう違うか。
+\end{probl}
+\begin{probl}{標準}{sl2}
+$\SL(2,\R)$ の普遍被覆 $\widetilde{\SL}(2,\R)$ から $\GL(N,\C)$ への準同型は、すべて $\SL(2,\R)$ を経由することを示せ（$\pi_1(\SL(2,\R))\cong\Z$ と、$\SL(2,\C)$ が単連結であることは使ってよい）。したがって、$\widetilde{\SL}(2,\R)$ は行列の群ではない。
+\end{probl}
+\begin{probl}{標準}{rational}
+定理~\ref{t:inf} の $\sqrt2$ を有理数 $\frac ba$（$a,b$ は互いに素な整数、$a>0$）に替えると、$\fq$ を Lie 代数とする Banach--Lie 群があることを示せ。球面の上の積分の値の全体も求めよ。\hint{中心の閉部分群で割る。}
+\end{probl}
+
+\section*{解答}\phantomsection
+\begin{soll}{e2}
+$\fn=\langle y,z\rangle$ は可換なイデアルで、$\ad x$ はその上で、$y\mapsto z$、$z\mapsto-y$、すなわち $90^\circ$ の回転である。$\alpha(a)=e^{a\,\ad x}$ は角 $a$ の回転 $R_a$ なので、群は $\R^2\times\R$ で、積は $(v,a)(v',a')=(v+R_av',\ a+a')$ である。$\SO(2)\ltimes\R^2$ は、$a$ を $2\pi$ で割った余りだけで見たもので、この群を中心の $\{(0,2\pi k)\}\cong\Z$ で割ったものである。単連結な群では、何回まわったかを覚えている。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/e2.tex}
+\end{tikzpicture}
+\end{center}
+\end{soll}
+\begin{soll}{sl2}
+$\Phi:\widetilde{\SL}(2,\R)\to\GL(N,\C)$ の微分 $\varphi:\fsl(2,\R)\to\gl(N,\C)$ を、複素線形に $\fsl(2,\C)\to\gl(N,\C)$ に延ばす。$\SL(2,\C)$ は単連結なので、命題~\ref{p:graph} により、準同型 $\Phi_\C:\SL(2,\C)\to\GL(N,\C)$ に積分できる。
+\begin{center}
+\begin{tikzcd}[column sep=3em,row sep=2em]
+\widetilde{\SL}(2,\R)\arrow[r,"\Phi"]\arrow[d] & \GL(N,\C)\\ \SL(2,\R)\arrow[r,hook] & \SL(2,\C)\arrow[u,uniq,"\Phi_\C"']
+\end{tikzcd}
+\end{center}
+2~つの準同型 $\Phi$ と、下を回る合成は、微分がどちらも $\varphi$ なので、命題~\ref{p:graph} の一意性により等しい。よって、$\Phi$ は被覆の核 $\cong\Z$ の上で自明で、単射でない。
+\end{soll}
+\begin{soll}{rational}
+$\ell=\R(ai,bi)$ で、$\exp\ell=\{(e^{iat},e^{ibt})\}$ は閉曲線、すなわち中心にある閉じた円 $S$ である。有限次元の部分空間 $\ell$ には、閉じた補空間 $\mathfrak m\subset\uu(\Hi)\oplus\uu(\Hi)$ がある（Hahn--Banach の定理）。$(m,s)\mapsto\exp(m)s$ は、$\{0\}\times S$ の近くから $S$ の近くへの微分同相になるので、$Q:=(\U(\Hi)\times\U(\Hi))/S$ は $\mathfrak m\cong\fq$ をモデルとする Banach--Lie 群で、Lie 代数は $\fq$ である。積分の値は、$\fq$ の中心の座標を $\beta-\frac ba\alpha$ として $2\pi\bigl(n-\frac ba m\bigr)=\frac{2\pi}a(an-bm)$ である。$a$ と $b$ は互いに素なので、全体は $\frac{2\pi}a\Z$ で、離散的である。中心のトーラスの像 $T^2/S$ は、ちょうど $\R/\frac{2\pi}a\Z$ になる。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\input{fig/rat.tex}
+\end{tikzpicture}
+\end{center}
+\end{soll}
