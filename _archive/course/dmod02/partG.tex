@@ -1,0 +1,240 @@
+%==================================================
+% D 加群と偏屈層 第2巻　§7
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{確定特異点と Deligne の延長}\label{G:sec7}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 特異点のまわりで、解が $|x|$ のべきで抑えられるとき、確定特異点という。このとき、座標の取り替え（極を許す）で、$\nabla=\dd+A\frac{\dd x}x$（$A$ は定数行列）の形になる。
+\item 穴あき円板の上の局所系は、留数の固有値を決まった帯 $\Sg$ に入れると、対数極をもつ接続に、ただ 1~通りに延びる。はしごの言葉では、どこで横に切るかを決めることである。
+\item この延長は、高い次元でも、正規交差因子に沿って貼り合わさる。その結果、局所系と、確定特異点をもつ有理型接続が、1~対 1 に対応する。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{2 種類の特異点}\label{G:ss:two}
+次の 2~つの方程式を比べる。どちらも、$0$ の外では平坦接続で、局所系の階数は $1$ である。
+\begin{zus}
+\begin{zu}{$x\pa g=\alpha g$：$g=x^\alpha$}
+\begin{tikzpicture}[gph]
+\fill[blue!13] (0,0) circle (1.05);\foreach \r/\c in {0.8/24,0.55/40,0.3/60}{\fill[blue!\c] (0,0) circle (\r);}\node[vx,fill=smc] at (0,0){};
+\node[anchor=west,align=left] at (1.3,0){\small どの向きから近づいても\\\small $|x|^{\pm N}$ の速さ};
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{$x^2\pa g=g$：$g=e^{-1/x}$}
+\begin{tikzpicture}[gph]
+\fill[blue!8] (0,0) circle (1.05);\fill[khred!35] (0,0)--(90:1.05) arc[start angle=90,end angle=270,radius=1.05]--cycle;\draw (0,-1.05)--(0,1.05);\node[vx,fill=smc] at (0,0){};\node at (-0.5,0){\small 爆発};\node at (0.52,0){\small $\to0$};
+\node[anchor=west,align=left] at (1.3,0){\small 右から近づくと $0$ に、\\\small 左から近づくと、どの\\\small $|x|^{-N}$ よりも速く増える};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+右の $g=e^{-1/x}$ は 1~価なので、局所系は自明な $\C$ である。つまり、局所系だけを見ても、$\cO[x^{-1}]$ と、$e^{-1/x}$ の方程式を区別できない。層の側と方程式の側を 1~対 1 に対応させるには、右のようなものを除く条件が要る。
+
+$K:=\cO_{\C,0}[x^{-1}]$ を、$0$ のまわりの有理型関数（の芽）の体とする。$\sN$ を、$K$ の上の有限次元ベクトル空間で、$\theta=x\pa$ が、$\theta(gm)=\theta(g)m+g\,\theta m$ をみたすように作用しているものとする。$0$ の外の平坦接続で、$0$ で極を許したものにあたるので、\emph{有理型接続}と呼ぶ。$\sN$ は $\sD$ 加群である（$\pa=x^{-1}\theta$）。基底をとると、$\theta$ は $K$ に成分をもつ行列で書ける。
+
+\begin{defn}\label{G:def:reg}
+$\cO_{\C,0}$ 上の有限生成な部分加群 $L\subset\sN$ で、$\sN$ を $K$ 上張るものを\emph{格子}という。$\theta L\subset L$ となる格子があるとき、$\sN$ は\emph{確定特異点}をもつという。そうでないとき、\emph{不確定特異点}をもつという。
+\end{defn}
+格子は、$\cO_{\C,0}$ 上自由である。$\theta L\subset L$ は、$L$ の基底で $\nabla=\dd+B(x)\frac{\dd x}x$、$B$ が正則になること、すなわち、$L$ の上で対数極をもつ接続であることと同じである。$B(0)$ は $L/xL$ の上の $\theta$ で、$L$ の\emph{留数}という（一般化幾何3~§4.1 と同じ約束）。
+
+\begin{thm}\label{G:thm:reg}
+\tP\ 有理型接続 $\sN$ について、次は同値である。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\sN$ は確定特異点をもつ。
+\item $0$ のまわりの、どの（多価の）平坦な切断 $s$ も、中心角を決めた扇形の中で、格子の基底について $|s|\le C|x|^{-N}$ をみたす（$N$ を取り替えれば、どの格子でも同じ条件である）。
+\item $\sN\cong K\ot_\C V$、$\theta(1\ot v)=1\ot Av$ となる有限次元ベクトル空間 $V$ と $A\in\End(V)$ がある。
+\end{enumerate}
+\end{thm}
+\begin{proof}
+(c)$\Rightarrow$(a)：$L=\cO_{\C,0}\ot V$ をとればよい。
+
+(a)$\Rightarrow$(b)：$L$ の基底について、平坦な切断の成分は $x\pa s=-B(x)s$ をみたし、$0$ の近くで $|B|\le C_1$ である。半直線の上で $\rho=\log|x|$ とおくと、$|\frac{\dd s}{\dd\rho}|\le C_1|s|$ だから、Grönwall の不等式により $|s|\le C|x|^{-C_1}$ となる。偏角の方向も同じ評価で、扇形の中では定数倍しか変わらない。
+
+(b)$\Rightarrow$(c)：$\sN$ の基底 $e=(e_1,\dots,e_r)$ をとり、平坦な切断の基底を $e\,\Phi(x)$ と書く。$\Phi$ は多価の可逆な行列で、$0$ のまわりを 1~周すると $\Phi\mapsto\Phi T$（$T$ は定数行列）となる。$e^{-2\pi\sqrt{-1}A}=T$ となる行列 $A$ を選ぶと（$T$ は可逆だから、Jordan 標準形で対数がとれる）、$x^{-A}:=e^{-A\log x}$ も、同じく右から $T$ 倍される。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em]
+\Phi(x)\arrow[r,mapsto,"\text{1 周}"] & \Phi(x)T & x^{-A}\arrow[r,mapsto,"\text{1 周}"] & x^{-A}T
+\end{tikzcd}\qquad$\Longrightarrow$\qquad$H(x):=\Phi(x)\,x^{A}$ は 1~価
+\end{zus}
+$\Phi$ も $x^A$ も、$|x|$ のべきで抑えられるから、$H$ は有理型である。$\det H$ も有理型で、$0$ の外で $0$ にならないから、$H^{-1}$ も有理型である。そこで、新しい基底 $\varepsilon:=eH$ をとる。平坦な切断は $\varepsilon\,x^{-A}$ で、$0=\theta(\varepsilon x^{-A})=(\theta\varepsilon)x^{-A}-\varepsilon Ax^{-A}$ だから、$\theta\varepsilon=\varepsilon A$ となる。
+\end{proof}
+(c) により、確定特異点をもつ $\sN$ は、$V$ を $A$ の一般固有空間に分けて、はしごで描ける。$\sN^{\mathrm{alg}}:=\C[x^{\pm1}]\ot V$ は、$x$ がいつも同型のはしごで、$\sN=\cO_{\C,0}\ot_{\C[x]}\sN^{\mathrm{alg}}$ である。$\theta$ は $x^k\ot V$ の上で $k+A$ として働くから、$\sN$ の中の $\theta$ の一般固有空間 $\sN_\alpha$ に現れるのは、$k+A$ が固有値 $\alpha$ をもつ有限個の $k$ だけである。よって $\sN_\alpha$ は有限次元で、$\sN^{\mathrm{alg}}=\bigoplus_\alpha\sN_\alpha$ である。平坦な切断 $x^{-A}v$ のモノドロミーは、$T=e^{-2\pi\sqrt{-1}A}$ である。これは一般化幾何3~§4 の約束と同じで、第1巻の $T$ の向きとも合う。
+
+\paragraph{Fuchs の判定法}方程式 $P=\sum_{i\le m}a_i(x)\pa^i$（$a_m\ne0$）が確定特異点をもつかどうかは、係数の $0$ での位数を見れば分かる。$x^i\pa^i=\theta(\theta-1)\cdots(\theta-i+1)$ だから、$P$ に $x$ のべきを掛けて、$\sum_{i\le m}b_i(x)\theta^i$ の形に直せる。
+\begin{prop}\label{G:prop:fuchs}
+\tP\ $K\ot_{\cO}(\sD/\sD P)$ が確定特異点をもつことと、どの $i$ についても $\ord_0(b_i)\ge\ord_0(b_m)$ であることは同値である。$a_i$ の言葉では、$\ord_0(a_i)-i\ge\ord_0(a_m)-m$ である。
+\end{prop}
+\begin{proof}
+2~つの言い方が同じであることを見る。$P$ に $x^m$ を掛けると、$b_i=\sum_{j\ge i}c_{ji}x^{m-j}a_j$（$c_{ji}$ は定数、$c_{ii}=1$）となり、$b_m=a_m$ である。この式は $i=m,m-1,\dots$ の順に逆にも解けるから、「どの $i$ でも $\ord_0(b_i)\ge\ord_0(a_m)$」と「どの $i$ でも $\ord_0(x^{m-i}a_i)\ge\ord_0(a_m)$」は同じ条件である。$x$ のべきを掛けても、どの位数も同じだけずれるので、条件は変わらない。
+
+$u$ を $1$ の類とする。$u,\theta u,\dots,\theta^{m-1}u$ は、$K$ 上の基底で、$\theta^mu=-\sum_{i<m}\frac{b_i}{b_m}\theta^iu$ である。条件が成り立てば $\frac{b_i}{b_m}$ は正則で、これらの張る格子は $\theta$ で保たれる。逆に、$\theta$ で保たれる格子 $L_0$ があるとする。$u\in x^{-k}L_0$ となる $k$ をとると、$x^{-k}L_0$ も $\theta$ で保たれるから、$L:=\sum_i\cO\,\theta^iu\subset x^{-k}L_0$ は、$\theta$ で保たれる格子である。$L/xL$ は $m$ 次元で、$\theta$ と $u$ の像だけで生成されるから、$u,\dots,\theta^{m-1}u$ の像が基底になる。中山の補題により、これらは $L$ の $\cO$ 上の基底で、$\theta^mu\in L$ を基底で書いた係数 $-\frac{b_i}{b_m}$ は正則である。
+\end{proof}
+\begin{zus}
+\begin{zu}{確定：$\ord_0(b_i)\ge\ord_0(b_m)$}
+\begin{tikzpicture}[gph,x=0.62cm,y=0.5cm]
+\fill[blue!10] (0,0)--(3,0)--(3,2.6)--(0,2.6)--cycle;\draw[->] (0,-0.5)--(0,3.0) node[above]{\scriptsize$\ord_0 b_i$};\draw[->] (-0.3,0)--(3.8,0) node[right]{\scriptsize$i$};
+\foreach \i/\o in {0/1,1/2,2/0,3/0}{\node[vx] at (\i,\o){};}\draw[uqc,thick] (0,0)--(3,0);\node[font=\scriptsize,text=whc] at (3,-0.45){$m$};
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{不確定：左下に落ちる辺がある}
+\begin{tikzpicture}[gph,x=0.62cm,y=0.5cm]
+\fill[khred!10] (0,0)--(3,2)--(3,2.6)--(0,2.6)--cycle;\draw[->] (0,-0.5)--(0,3.0) node[above]{\scriptsize$\ord_0 b_i$};\draw[->] (-0.3,0)--(3.8,0) node[right]{\scriptsize$i$};
+\foreach \i/\o in {0/0,1/1,2/2,3/2}{\node[vx] at (\i,\o){};}\draw[khred,thick] (0,0)--(3,2);\node[font=\scriptsize,text=whc] at (3,-0.45){$m$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{yoko}{4.6cm}点 $(i,\ord_0b_i)$ の図を \emph{Newton 図}という。点がすべて、$(m,\ord_0b_m)$ を通る水平な線の上側にあれば、確定特異点である。\end{yoko}
+\end{zus}
+
+\begin{ex}[不確定な例]\label{G:ex:irr}
+$P=x^2\pa-1=x\theta-1$ は、$\ord_0(b_0)=0<\ord_0(b_1)=1$ なので、不確定である。$M=\sD/\sD P$ では、$x:M\to M$ が同型になる。それを見るには、$\sD/x\sD$ を使う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.5em]
+0\arrow[r] & \sD\arrow[r,"\cdot P"]\arrow[d,"x\,\cdot"'] & \sD\arrow[r]\arrow[d,"x\,\cdot"] & M\arrow[r]\arrow[d,"x"] & 0\\
+0\arrow[r] & \sD\arrow[r,"\cdot P"']\arrow[d,epi] & \sD\arrow[r]\arrow[d,epi] & M\arrow[r] & 0\\
+ & \C[\pa]\arrow[r,"\cdot P"',"\cong"] & \C[\pa] & &
+\end{tikzcd}\qquad
+\begin{minipage}{6.2cm}\small\raggedright $\sD/x\sD=\C[\pa]$ の上で、右から $P$ を掛けると、$\pa^kx^2\equiv k(k-1)\pa^{k-2}$ だから\\[2pt]
+$\pa^k\cdot P=-\pa^k+k(k-1)\pa^{k-1}$\\[2pt]
+となる。$-1$ 倍に、次数を下げる写像を足したものなので、同型である。\end{minipage}
+\end{zus}
+蛇の補題により、右の縦の $x$ の核と余核は、いちばん下の $\cdot P$ の核と余核だから、どちらも $0$ である。したがって $M=M(*0)=K\,u$ で、$u$ は $\pa u=x^{-2}u$ をみたし、$e^{-1/x}$ のようにふるまう。$M(*0)=j_+(M|_{\Ds})$ なのに、$\DR(M)_0$ は $\bR j_*\C[1]$ の茎 $\C,\C$ とは違う。$\pa(gu)=(g'+x^{-2}g)u$ だから、$\DR(M)_0$ の核は、$g=ce^{1/x}$ が有理型でないので $0$ である。余核は、方程式 $x^2g'+g=h$（$g,h\in K$）が解けるかどうかで決まる。形式的なべき級数では、いつもただ 1~つ解けるが、たとえば $h=x$ では
+\[
+g=\sum_{k\ge0}(-1)^kk!\,x^{k+1}
+\]
+となり、収束しない。有理型の範囲では解けない $h$ がある。この余核の次元は $1$ である\tC。$\DR(M)_0$ は、次数 $0$ の $\C$ だけで、$\bR j_*$ とも $j_!$ とも違う。形式的なべき級数の範囲で計算した「核の次元 $-$ 余核の次元」から、収束する範囲で計算したものを引いた差（ここでは $0-(-1)=1$）を、\emph{不確定度}という。
+\end{ex}
+
+\subsection{格子は、はしごの切り方である}\label{G:ss:lat}
+$\C$ の帯
+\begin{equation}\label{G:eq:Sigma}
+\Sg:=\{\alpha\in\C:\ 0\le\Re\alpha<1\}
+\end{equation}
+を固定する。どの $\alpha\in\C$ も、整数だけずらすと、ちょうど 1~通りに $\Sg$ に入る。だから、$T\in\GL(E)$ に対して、$e^{-2\pi\sqrt{-1}A}=T$ で、固有値がすべて $\Sg$ に入る $A$ が、ただ 1~つある。
+\begin{thm}[Deligne の格子]\label{G:thm:lattice}
+\tP\ $\sN$ を、確定特異点をもつ有理型接続とする。$\theta$ で保たれる格子 $L_{\Sg}$ で、留数（$L_{\Sg}/xL_{\Sg}$ の上の $\theta$）の固有値がすべて $\Sg$ に入るものが、ただ 1~つある。
+\end{thm}
+\begin{proof}
+$\sN^{\mathrm{alg}}=\bigoplus_\alpha\sN_\alpha$ とする。$x:\sN_\alpha\to\sN_{\alpha+1}$ は、いつも同型である。$L_{\Sg}:=\cO\ot\bigoplus_{\alpha\in\Sg}\sN_\alpha$ とおくと、$\sN^{\mathrm{alg}}=\bigoplus_{k\in\Z}x^k\bigl(\bigoplus_{\alpha\in\Sg}\sN_\alpha\bigr)$ だから $L_{\Sg}$ は格子で、$L_{\Sg}/xL_{\Sg}=\bigoplus_{\alpha\in\Sg}\sN_\alpha$ である。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1.0cm]
+\foreach \k in {-3,...,3}{\ifnum\k<0\relax\node[circle,draw=gray,inner sep=2.0pt] (p\k) at (\k,0){};\else\node[hse] (p\k) at (\k,0){};\fi}\foreach \k/\m in {-3/-2,-2/-1,-1/0,0/1,1/2,2/3}{\draw[xar] (p\k) to[bend left=28] (p\m);}
+\foreach \k/\t in {-3/\alpha-3,-2/\alpha-2,-1/\alpha-1,0/\alpha,1/\alpha+1,2/\alpha+2,3/\alpha+3}{\node[font=\scriptsize,text=whc] at (\k,-0.42){$\t$};}
+\draw[gray,densely dashed] (-0.5,-0.7)--(-0.5,0.75);\draw[decorate,decoration={brace,amplitude=4pt}] (-0.35,0.5)--(3.6,0.5) node[midway,above=4pt]{$L_{\Sg}$};\node at (-3.7,0){$\cdots$};\node at (3.7,0){$\cdots$};\draw[uqc] (0,0) circle (0.24);\node[uqc] at (0,-0.85){\scriptsize$L/xL$};
+\end{tikzpicture}\qquad\begin{minipage}{5.2cm}\small\raggedright 重さの列ごとに、$\Sg$ の所で切って、右側をとる。切る場所を 1~つ右へずらすと、留数が $1$ 増える。\end{minipage}
+\end{zus}
+
+一意性を示す。$L$ を、$\theta$ で保たれる格子とする。$x^N L_{\Sg}\subset L\subset x^{-N}L_{\Sg}$ となる $N$ をとると、$L/x^NL_{\Sg}$ は、有限次元の空間 $x^{-N}L_{\Sg}/x^NL_{\Sg}=\bigoplus\sN_\beta$（有限個の $\beta$）の、$\theta$ で保たれる部分空間だから、一般固有空間の和に分かれる。よって $L=\cO\ot\bigoplus_\beta L_\beta$、$L_\beta:=L\cap\sN_\beta$ と書ける。$L/xL=\bigoplus_\beta L_\beta/xL_{\beta-1}$ である。留数の固有値が $\Sg$ に入るなら、列 $\alpha+\Z$（$\alpha\in\Sg$）の中で、$L_\beta\ne xL_{\beta-1}$ となるのは $\beta=\alpha$ だけである。$\beta\ll0$ で $L_\beta=0$ だから、$L_{\alpha-1}=L_{\alpha-2}=\cdots=0$、$\beta\gg0$ で $L_\beta=\sN_\beta$ だから、$L_\alpha\cong L_{\alpha+1}\cong\cdots$ は $\sN_\alpha$ 全体である。よって $L=L_{\Sg}$ である。
+\end{proof}
+この証明から、$\theta$ で保たれる格子は、どれも、重さの列ごとに、$\theta$ で保たれる部分空間の列 $\cdots\subset L_\beta\xrightarrow{x}L_{\beta+1}\subset\cdots$ を選んだものであることも分かる。次の形で、あとで使う。
+\begin{lem}\label{G:lem:alg}
+\tP\ $L$ を、有限生成な $\cO_{\C,0}$ 加群で、$\theta$ が $\theta(gm)=\theta(g)m+g\theta m$ をみたすように作用しているものとする。$L^{\mathrm{alg}}:=\bigoplus_\alpha L_\alpha$（$\theta$ の一般固有空間の和）とおくと、各 $L_\alpha$ は有限次元で、$L=\cO_{\C,0}\ot_{\C[x]}L^{\mathrm{alg}}$ である。
+\end{lem}
+\begin{proof}
+$L_{\mathrm{tor}}$ を、$x$ のべきで $0$ になる元の全体とする。これは有限次元で、$\theta$ で保たれる（$x^km=0$ なら $x^k\theta m=(\theta-k)x^km=0$）。$\bar L=L/L_{\mathrm{tor}}$ は自由で、有理型接続 $\bar L[\frac1x]$ の格子だから、上の証明により、主張が成り立つ。$\bar L_\alpha$ の、$L$ での逆像は有限次元で、$\theta$ で保たれるから、一般固有空間に分けると、$\bar L_\alpha$ の元は $L_\alpha$ の元に持ち上がる。よって、次の図の上の行は完全である。$\cO_{\C,0}$ は $\C[x]$ 上平坦だから、上の行に $\cO_{\C,0}\ot_{\C[x]}$ をほどこしても完全で、両端の縦の射は同型になる（$L_{\mathrm{tor}}$ は $x$ のべきで $0$ になるので、テンソルしても変わらない）。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.5em]
+0\arrow[r] & L_{\mathrm{tor}}\arrow[r]\arrow[d,equal] & L^{\mathrm{alg}}\arrow[r]\arrow[d] & \bar L^{\mathrm{alg}}\arrow[r]\arrow[d] & 0\\
+0\arrow[r] & L_{\mathrm{tor}}\arrow[r] & L\arrow[r] & \bar L\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+五項補題により、真ん中も同型である。
+\end{proof}
+
+\subsection{正規交差因子に沿った延長}\label{G:ss:nc}
+$X$ を $n$ 次元の複素多様体、$D$ を正規交差因子、$U=X\setminus D$ とする。$D$ に沿って\emph{対数極をもつ平坦接続}$(\cE,\nabla)$ とは、正則ベクトル束 $\cE$ と、平坦な $\nabla:\cE\to\Omega^1_X(\log D)\ot\cE$ の組である。$D=\{x_1\cdots x_s=0\}$ となる座標では、$\nabla=\dd+\sum_{i\le s}B_i\frac{\dd x_i}{x_i}+\sum_{i>s}B_i\dd x_i$（$B_i$ は正則）と書ける。$B_i|_{x_i=0}$ を、$\{x_i=0\}$ に沿った留数という。その固有値は、$D$ の既約成分ごとに一定である（一般化幾何3 注意~4.3）。
+
+\begin{thm}[Deligne]\label{G:thm:deligne}
+\tP\ (a) $U$ の上の局所系 $\cL$ に対し、$D$ に沿って対数極をもつ平坦接続 $(\cE_{\Sg}(\cL),\nabla)$ で、$U$ の上では $\cO_U\ot\cL$ と一致し、留数の固有値がすべて $\Sg$ に入るものが、ただ 1~つの同型を除いて、ただ 1~つある。
+
+(b) $\cL\mapsto\cE_{\Sg}(\cL)(*D)$ は、$U$ の上の局所系の圏から、$D$ に沿って確定特異点をもつ有理型接続の圏への同値である。ここで、後者は、局所的に $\cE(*D)$（$\cE$ は対数極をもつ平坦接続）の形のものをいう。
+\end{thm}
+\begin{proof}
+\Step{1}{局所的な存在}$D=\{x_1\cdots x_s=0\}$ となる多重円板では、$U$ は $(\Ds)^s\times\Dm^{n-s}$ で、$\cL$ は、ファイバー $E$ と、互いに可換な $T_1,\dots,T_s\in\GL(E)$ で決まる。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\fill[gray!8] (-1.5,-1.0) rectangle (1.5,1.0);\draw[uqc,thick] (-1.5,0)--(1.5,0);\draw[uqc,thick] (0,-1.0)--(0,1.0);\draw[smc,->] (0.95,0.16) arc[start angle=60,end angle=395,x radius=0.14,y radius=0.3];\node[smc] at (1.25,0.45){$T_1$};\draw[smc,->] (0.16,0.62) arc[start angle=30,end angle=365,x radius=0.3,y radius=0.13];\node[smc] at (0.52,0.78){$T_2$};\node[text=whc] at (-1.1,-0.2){\scriptsize$x_1=0$};\node[text=whc] at (0.42,-0.8){\scriptsize$x_2=0$};
+\end{tikzpicture}\qquad\qquad
+\begin{tikzcd}[column sep=2.6em,row sep=1.3em]
+T_1,\dots,T_s\ \why{可換}\arrow[r,mapsto] & A_1,\dots,A_s\ \why{可換}\arrow[r,mapsto] & \nabla=\dd+\displaystyle\sum_{i\le s}A_i\frac{\dd x_i}{x_i}
+\end{tikzcd}
+\end{zus}
+$A_i$ を、$e^{-2\pi\sqrt{-1}A_i}=T_i$、固有値が $\Sg$ に入るものとする。$A_i$ は $T_i$ の多項式で書けるので、$A_i$ どうしも可換で、$\nabla$ は平坦である。平坦な切断 $\prod x_i^{-A_i}v$ のモノドロミーは $T_1,\dots,T_s$ だから、これが求めるものである。
+
+\Step{2}{射が延びる}$\cE$、$\cE'$ を、対数極をもつ平坦接続で、留数の固有値がすべて $\Sg$ に入るもの、$\varphi:\cE|_U\to\cE'|_U$ を接続を保つ射とする。$\varphi$ が $X$ 全体の正則な射に延びることを示す。まず、$D$ の滑らかな点の近くで、$D=\{x_1=0\}$ とする。$\varphi=\sum_{k\in\Z}\varphi_k(x')x_1^k$（$x'=(x_2,\dots,x_n)$）と展開して、$k<0$ で $\varphi_k=0$ となることを、$x'$ を止めた円板ごとに確かめればよい。円板の上では、$\sH:=\Hm(\cE,\cE')$ は、$\theta$ で保たれる格子で、留数の固有値は $\beta-\alpha$（$\alpha,\beta\in\Sg$）、すなわち、実部が $-1$ より大きく $1$ より小さい。$\varphi$ は 1~価で平坦だから、$\theta\varphi=0$ である。とくに $\varphi$ は、$\sH[\frac1{x_1}]$ の\emph{重さ $0$} の元である（確定特異点だから有理型。定理~\ref{G:thm:reg}(b)）。
+\begin{zus}
+\begin{tikzpicture}[gph,x=1.5cm]
+\fill[blue!13] (-1,-0.16) rectangle (1,0.16);\draw[->] (-2.6,0)--(3.4,0) node[right]{\small$\Re$};\foreach \k in {-2,-1,0,1,2,3}{\draw (\k,-0.08)--(\k,0.08);\node[font=\scriptsize,text=whc] at (\k,-0.38){$\k$};}
+\node[vx,fill=uqc] at (0,0){};\node[uqc] at (0,0.75){\small $\sH$ の留数の固有値の範囲。$\varphi$ の重さは $0$};
+\end{tikzpicture}
+\end{zus}
+補題~\ref{G:lem:alg} により、$\sH=\cO\ot\sH^{\mathrm{alg}}$ で、$\sH_\gamma\ne x\sH_{\gamma-1}$ となる $\gamma$ は、留数の固有値だけである。整数の $\gamma$ では $\gamma=0$ しかないから、重さが整数の列は、ちょうど $0$ の所で始まる。よって $\varphi\in\sH_0\subset\sH$ で、$\varphi$ は正則である。
+
+$D$ の特異点の集合は、$X$ の余次元 $2$ 以上の解析的集合だから、そこへは Hartogs の定理（基礎2~§2.4、余次元 $2$ 以上の解析的集合を越える延長\tC）で延びる。
+
+\Step{3}{貼り合わせ}$\cL$ の恒等射に第 2 段を使うと、同じ $\cL$ の 2~つの延長の間に、逆も含めて、ただ 1~つの同型が延びる。よって、第 1 段で局所的に作ったものは、共通部分でただ 1~つの同型でつながる。3~つの延長 $\cE_i,\cE_j,\cE_k$ の共通部分では
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em,row sep=1.5em]
+ & \cE_j\arrow[dr,uniq,"g_{kj}"] & \\ \cE_i\arrow[ur,uniq,"g_{ji}"]\arrow[rr,uniq,"g_{ki}"'] & & \cE_k
+\end{tikzcd}\qquad\small$U$ の上では、3~つとも $\cO_U\ot\cL$ の恒等射
+\end{zus}
+の 2~つの道が $U$ の上で一致し、$\cE_k$ の切断は $U$ への制限で決まるから、三角形は可換である（コサイクルの条件）。よって貼り合わせることができ、(a) が示された。
+
+\Step{4}{(b)}$U$ の上の局所系の射は、第 2 段により $\cE_{\Sg}$ の射に延び、有理型接続の射になる。有理型接続の射は、$U$ への制限で決まる。よって、充満忠実である。$\sN$ を、確定特異点をもつ有理型接続、$\cL$ をその平坦な切断の局所系とする。局所的に $\sN=\cE(*D)$ とすると、第 2 段の議論で、$\cE$ と $\cE_{\Sg}(\cL)$ の間の恒等射は、$D$ の成分に沿って有限の位数の極しかもたない（留数の固有値の差の実部が有限の範囲にあるので、$\varphi$ の重さ $0$ が、$\sH$ の始まる所から左へ有限の段しか離れない）。$x_1^{k_1}\cdots x_s^{k_s}$ を掛けて極を消せば、$D$ の特異点にも Hartogs の定理で延びる。逆向きの射でも同じである。ゆえに $\cE(*D)=\cE_{\Sg}(\cL)(*D)$ である。
+\end{proof}
+$U$ の上の正則な接続は、局所系と 1~対 1 に対応する（定理~\ref{B:thm:conn}）から、(b) は、「$D$ での確定特異点という条件をつければ、$U$ の上の正則な平坦接続は、$D$ に極をもつ有理型接続に、ただ 1~通りに延びる」とも読める。$X$ が射影多様体なら、有理型の対象は代数的なので（GAGA\tC）、$U$ の上の\emph{位相的}な対象 $\cL$ が、\emph{代数的}な微分方程式に対応することになる。$D$ が正規交差でないときは、特異点の解消（広中\tC）で、正規交差の場合に帰着する。
+
+\begin{ex}[$\CP^1$ の上の階数 1]\label{G:ex:P1}
+$p_1,\dots,p_m\in\CP^1$、$U=\CP^1\setminus\{p_i\}$ とし、$p_i$ のまわりのモノドロミーが $\lambda_i$（$\prod\lambda_i=1$）の、階数 1 の局所系を $\cL$ とする。$e^{-2\pi\sqrt{-1}r_i}=\lambda_i$、$r_i\in\Sg$ をとると、$\sum r_i$ は整数で、一般化幾何3 の定理~4.4 により
+\begin{equation}\label{G:eq:deg}
+\deg\cE_{\Sg}(\cL)=-\sum_ir_i
+\end{equation}
+である。たとえば、$m=2$、$\lambda_1=\lambda_2=-1$ なら、$r_1=r_2=\frac12$ で、$\cE_{\Sg}(\cL)=\cO(-1)$ になる。位相的な局所系から、正則直線束 $\cO(-1)$ が生まれる。$\Sg$ を、$-1<\Re\alpha\le0$ の帯に替えると、$\cO(1)$ になる。どの帯を選んでも、$(*D)$ をとれば同じである。
+\end{ex}
+
+\subsection{留数と、2 つの延ばし方}\label{G:ss:VE}
+階数 1 で、留数が $r$ の対数接続 $L=\cO e$、$\theta e=re$ を考える。これから D~加群を作る方法は、1~つではない。$r$ の値によって、違うものが出る。はしごで見ると
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $L[\frac1x]$ は、$r$ によらず、$x$ がいつも同型のはしごである。$r\in\Z$ なら $\cO[x^{-1}]$。
+\item $\cO\langle\theta\rangle$ を、$\cO$ と $\theta$ の生成する $\sD$ の部分環とする。$L$ はその上の加群 $\cO\langle\theta\rangle/\cO\langle\theta\rangle(\theta-r)$ である。$\sD\ot_{\cO\langle\theta\rangle}L=\sD/\sD(\theta-r)$ は、$e$ から自由に $\pa$ で下りていくはしごで、例~\ref{B:ex:theta} により、$r\ge0$ の整数なら $\sD/\sD x\pa$、$r\le-1$ の整数なら $\cO[x^{-1}]$ である。
+\end{itemize}
+後者の $\DR$ は、$r\ge0$ で $j_!\C[1]$、$r\le-1$ で $\bR j_*\C[1]$ になる。一方、一般化幾何3 の定理~4.7 と第1巻 例~7.5 では、対数 de Rham 複体 $\DR_{\log}(L)=[L\xrightarrow\nabla L\frac{\dd x}x]$ が、$r\ge1$ で $j_!\C$、$r\le0$ で $\bR j_*\C$ であった。境目が $1$ だけずれている。矛盾ではなく、次のように、$\frac{\dd x}x$ の分母の分だけずれるのである。
+\begin{prop}\label{G:prop:log}
+\tP\ $L(D):=x^{-1}L$（留数は $r-1$）とし、$N:=\sD\ot_{\cO\langle\theta\rangle}L(D)=\sD/\sD(\theta-r+1)$ とおく。包含 $L=x\,L(D)\subset N$ は、擬同型 $\DR_{\log}(L)[1]\simto\DR(N)$ を与える。
+\end{prop}
+\begin{proof}
+$\varepsilon=x^{-1}e$ とおく。$L\frac{\dd x}x=L(D)\dd x$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=1.8em]
+\why{$\DR_{\log}(L)$} & L=x\,L(D)\arrow[r,"\pa"]\arrow[d,mono] & L(D)\arrow[d,mono]\\ \why{$\DR(N)$} & N\arrow[r,"\pa"'] & N
+\end{tikzcd}\qquad
+\begin{tikzpicture}[gph,x=0.92cm]
+\foreach \k in {-3,...,2}{\ifnum\k<0\relax\node[circle,draw=gray,inner sep=2.0pt] (p\k) at (\k,0){};\else\node[circle,fill=khgreen!70!black,inner sep=2.1pt] (p\k) at (\k,0){};\fi}
+\foreach \k/\m in {-3/-2,-2/-1,-1/0,0/1,1/2}{\draw[dar] (p\m) to[bend left=28] (p\k);}\node[above=3pt] at (p0){$\varepsilon$};\node[above=3pt] at (p1){$e$};
+\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (-0.2,-0.5)--(2.4,-0.5) node[midway,below=4pt]{\small$L(D)$};\node at (-3.6,0){$\cdots$};\node at (2.6,0){$\cdots$};
+\end{tikzpicture}
+\end{zus}
+縦の余核は $N/xL(D)\xrightarrow{\pa}N/L(D)$ である。前者は、$\varepsilon,\pa\varepsilon,\pa^2\varepsilon,\dots$ を、後者は $\pa\varepsilon,\pa^2\varepsilon,\dots$ を基底とする（例~\ref{B:ex:theta} の基底）から、$\pa$ は同型である。よって、縦の包含は擬同型である。
+\end{proof}
+$r=0$ なら $N=\sD/\sD(\theta+1)=\cO[x^{-1}]$ で $\bR j_*$、$r=1$ なら $N=\sD/\sD x\pa$ で $j_!$ となり、一般化幾何3 の結果と合う。そこで、留数が $0$ と $1$ の間を越えるときに起きていた切り替わりは、はしごの真ん中の段の向きが変わることであった。高い次元の正規交差因子でも、$\DR_{\log}(\cE)[n]$ は、$\sD_X\ot\cE(D)$ の $\DR$ と擬同型である\tC（[CN]）。ここで、テンソルは、$\cO_X$ と、$D$ に接するベクトル場の生成する $\sD_X$ の部分環（1~変数なら $\cO\langle\theta\rangle$）の上でとる。
+
+\begin{keybox}{§7 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 確定特異点 $\iff$ $\theta$ で保たれる格子がある $\iff$ 平坦な切断が $|x|^{-N}$ で抑えられる $\iff$ $\theta=A$（定数行列）にできる。$T=e^{-2\pi\sqrt{-1}A}$。
+\item 方程式 $\sum b_i\theta^i$ では、$\ord_0b_i\ge\ord_0b_m$。
+\item 留数の固有値を $\Sg=\{0\le\Re\alpha<1\}$ に入れる延長が、ただ 1~つある。正規交差因子でも同じで、局所系 $\leftrightarrow$ 確定特異点をもつ有理型接続。
+\item $\DR_{\log}(L)[1]=\DR(\sD\ot L(D))$。留数の境目が $1$ ずれる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{G:sec7} の問題}
+\begin{probl}{★基本}{G_fuchs}
+次の方程式の、$0$ と $\infty$（$w=1/x$ とおく）での特異点が、確定か不確定かを判定せよ。(a) Bessel：$x^2g''+xg'+(x^2-\nu^2)g=0$。(b) Legendre の周期：$x(1-x)g''+(1-2x)g'-\frac14g=0$。(c) Airy：$g''-xg=0$。
+\end{probl}
+\begin{probl}{★標準}{G_lat}
+$\sN=K\ot V$、$V=\C^2$、$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ とする。(a) 平坦な切断の基底とモノドロミーを求めよ。(b) $\theta$ で保たれる格子をすべて求めよ。(c) それぞれの留数の固有値を求め、$L_{\Sg}$ がどれかを言え。
+\end{probl}
+\begin{probl}{標準}{G_res}
+$\theta$ で保たれる格子 $L$ の留数の固有値に、$0$ でない整数の差がなければ、$\cO_{\C,0}$ 上の基底の取り替えだけで $\theta=B(0)$（定数行列）にできることを、補題~\ref{G:lem:alg} から示せ。一般化幾何3 の問~11 の例（$\nabla e_1=0$、$\nabla e_2=\frac{\dd x}x\ot e_2+c\,\dd x\ot e_1$）を、はしごで説明せよ。
+\end{probl}
+\begin{probl}{発展}{G_hyper}
+$m\ge2$ とし、$\CP^1\setminus\{p_1,\dots,p_m\}$ の上の階数 $r$ の局所系 $\cL$ の、$\Sg$ による延長を $\cE$ とする。$p_i$ での留数を $R_i$ とする。(a) $\deg\cE=-\sum_i\operatorname{tr}R_i$ を示せ。(b) $\cL$ のモノドロミーがすべてユニタリ行列なら（使うのは、固有値の絶対値が $1$ であることだけ）、$-rm<\deg\cE\le0$ であることを示せ。(c) $\cE$ が自明な束になれば、方程式は $\pa g=-\sum_i\frac{R_i}{x-p_i}g$（$p_i\ne\infty$）の形になることを示せ。
+\end{probl}

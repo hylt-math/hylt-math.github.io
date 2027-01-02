@@ -1,0 +1,238 @@
+%==================================================
+% D 加群と偏屈層 第2巻　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{余接束と特性多様体}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 微分作用素の最高階の部分は、余接束 $T^*X$ の上の関数（主シンボル）になる。交換子の最高階の部分は、Poisson 括弧になる。
+\item 連接な D~加群 $M$ は、$T^*X$ の中に、錐の形をした解析的集合 $\CV(M)$（特性多様体）を定める。$\CV(M)$ が零切断に入ることは、$M$ が平坦接続であることと同じである。
+\item $\CV(M)$ は包合的で、次元は $n$ 以上である。次元が $n$ なら、部分多様体の余法束の閉包を合わせたものになる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{主シンボル}\label{C:ss:sym}
+\eqref{B:eq:nf} で $|\alpha|\le k$ となる作用素の全体を $F_k\sD_X$ と書く（$k<0$ なら $0$）。$F_k\sD_X\cdot F_l\sD_X\subset F_{k+l}\sD_X$ である。$T^*X$ の点を $(x,\xi)$、$\xi=\sum\xi_i\dd x_i$ と書き、$P=\sum a_\alpha\pa^\alpha\in F_k\sD_X$ について
+\[
+\sigma_k(P):=\sum_{|\alpha|=k}a_\alpha(x)\,\xi^\alpha
+\]
+とおく。$P$ の階数が $k$ のとき、これを $P$ の\emph{主シンボル}といい、$\sigma(P)$ と書く。
+
+\begin{prop}\label{C:prop:sym}
+\tP\ (a) $\sigma_k(P)$ は、座標の選び方によらない $T^*X$ の上の関数である。$g$ を正則関数とすると
+\begin{equation}\label{C:eq:hf}
+e^{-tg}\,P\,e^{tg}=t^k\,\sigma_k(P)(\dd g)+(t\text{ について }k-1\text{ 次以下}).
+\end{equation}
+(b) $\sigma_{k+l}(PQ)=\sigma_k(P)\sigma_l(Q)$、$\sigma_{k+l-1}([P,Q])=\{\sigma_k(P),\sigma_l(Q)\}$ である。ここで、$\{p,q\}=\sum_i\bigl(\frac{\pa p}{\pa\xi_i}\frac{\pa q}{\pa x_i}-\frac{\pa p}{\pa x_i}\frac{\pa q}{\pa\xi_i}\bigr)$、すなわち $\{\xi_i,x_j\}=\delta_{ij}$ である。
+\end{prop}
+\begin{proof}
+(a) $e^{-tg}\pa_ie^{tg}=\pa_i+t\,\pa_ig$ だから、$P=\sum a_\alpha\pa^\alpha$ では $\sum a_\alpha\prod_i(\pa_i+t\pa_ig)^{\alpha_i}$ となり、$t^k$ の係数は $\sum_{|\alpha|=k}a_\alpha(\dd g)^\alpha$ である。\eqref{C:eq:hf} の左辺は座標を使わずに書けていて、どの余接ベクトルも $\dd g$ の形だから、$\sigma_k(P)$ は座標によらない。
+
+(b) 積の微分の公式から、$P\circ Q$ のシンボル（$\pa$ を左から順に $\xi$ と書いたもの）は $\sum_\alpha\frac1{\alpha!}\pa_\xi^\alpha p\cdot\pa_x^\alpha q$ である。最高階の項は $pq$ で、次の項は $\sum_i\frac{\pa p}{\pa\xi_i}\frac{\pa q}{\pa x_i}$ である。$[P,Q]$ では、最高階の項が打ち消し合い、次の項の差が $\{p,q\}$ になる。$P$、$Q$ の低い階の部分は、$pq-qp=0$ により、階数 $k+l-1$ には効かない。
+\end{proof}
+\eqref{C:eq:hf} は、波長の短い波 $e^{tg}$ に作用素をほどこすと、いちばん強く現れるのが主シンボルの値である、ということを表す。$\xi=\dd g$ は、波面の向きである。
+\begin{zus}
+\begin{zu}{$e^{tg}$ の波面と $\xi=\dd g$}
+\begin{tikzpicture}[gph]
+\foreach \k in {0,...,5}{\draw[uqc] (\k*0.38,-0.8) .. controls (\k*0.38+0.28,-0.2) and (\k*0.38+0.28,0.2) .. (\k*0.38,0.8);}
+\draw[smc,thick,->] (1.35,0)--(2.45,0);\node[smc] at (2.3,0.27){$\xi$};
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{作用素の世界と、余接束の世界}
+\begin{tikzcd}[column sep=4.4em,row sep=1.5em]
+\sD_X\arrow[r,"\why{最高階をとる}"] & \cO_X[\xi_1,\dots,\xi_n]\\[-1.2em]
+\why{積 $PQ$} & \why{積 $pq$（可換）}\\[-1.5em]
+\why{交換子 $[P,Q]$} & \why{Poisson 括弧 $\{p,q\}$}
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$\gr\sD_X:=\bigoplus_kF_k\sD_X/F_{k-1}\sD_X\cong\cO_X[\xi_1,\dots,\xi_n]$ は、$T^*X$ の上の、ファイバーの方向に多項式である関数の環である。$\sD_X$ は、この可換環を、標準的なシンプレクティック形式 $\omega=\sum\dd\xi_i\wedge\dd x_i$（基礎1~§4.9）の Poisson 括弧の向きに、少し非可換にしたものになっている（非可換幾何3~§2）。
+
+\subsection{よいフィルトレーション}\label{C:ss:good}
+$M$ を連接な D~加群とする。局所的に、$M$ の生成元 $u_1,\dots,u_q$ をとり、$F_kM:=\sum_jF_k\sD_X\,u_j$ とおく。$u$ から $k$ 階以下の微分で作れる元の全体である。一般に、$\cO_X$ 部分加群の増大列 $F_kM$ で、和が $M$、$k\ll0$ で $0$、$F_k\sD_X\cdot F_lM\subset F_{k+l}M$ であり、$\gr^FM:=\bigoplus F_kM/F_{k-1}M$ が $\gr\sD_X$ 上、局所的に有限生成であるものを、\emph{よいフィルトレーション}という。
+
+芽の環 $\gr\sD_{X,x}=\cO_{X,x}[\xi_1,\dots,\xi_n]$ は Noether 環なので、$\sD_{X,x}$ も Noether 環である（左イデアル $I$ の元の主シンボルは、有限個の $\sigma(P_i)$、$P_i\in I$ で生成され、階数についての帰納法で $P_1,\dots,P_r$ が $I$ を生成する）。
+
+\begin{defn}\label{C:def:ch}
+$\CV(M)\subset T^*X$ を、$\gr^FM$ の台、すなわち、$\Ann(\gr^FM)\subset\cO_X[\xi]$ の共通零点とする。$M$ の\emph{特性多様体}という。
+\end{defn}
+$\gr^FM$ は局所的に有限生成だから、点 $x$ の上での $\CV(M)$ は、芽 $\gr^FM_x$ の零化イデアル（$\cO_{X,x}[\xi]$ のイデアル）の零点で決まる。$\CV(M)$ が局所的に有限個の式の零点、すなわち解析的集合になることは、層 $\gr\sD_X$ の連接性による\tC。以下では、$x$ での芽の上で議論する。
+
+$\gr^FM$ は次数つきだから、$\CV(M)$ は\emph{錐}である。つまり、$(x,\xi)\in\CV(M)$ なら $(x,t\xi)\in\CV(M)$（$t\in\C$）である。
+
+\begin{prop}\label{C:prop:ch}
+\tP\ (a) $\CV(M)$ は、よいフィルトレーションの選び方によらない。
+
+(b) $M=\sD_X/I$（$I$ は左イデアル）なら、$\CV(M)$ は、すべての $P\in I$ についての $\sigma(P)$ の共通零点である。
+
+(c) 短完全列 $0\to M'\to M\to M''\to0$ について、$\CV(M)=\CV(M')\cup\CV(M'')$ である。
+\end{prop}
+\begin{proof}
+(a) $F$、$G$ を 2~つのよいフィルトレーションとする。$\gr^FM$ の有限個の生成元を $M$ の元に持ち上げると、ある $G_lM$ に入り、逆も同じだから、ある $c$ について $F_{k-c}M\subset G_kM\subset F_{k+c}M$（すべての $k$）となる。零化イデアルは、斉次な元で生成される。斉次な $p=\sigma(P)$（$P$ は $d$ 階）のあるべきが $\gr^FM$ を $0$ にするとし、$P^m F_kM\subset F_{k+dm-1}M$ とする。$N$ 回くり返すと、$P^{mN}$ は、$F$ の段を「ふつうより $N$ 段低い所」に移す。
+\begin{zus}
+\begin{tikzcd}[column sep=2.7em]
+G_kM\arrow[r,mono] & F_{k+c}M\arrow[r,"P^{mN}"] & F_{k+c+dmN-N}M\arrow[r,mono] & G_{k+2c+dmN-N}M
+\end{tikzcd}
+\end{zus}
+$N>2c$ なら、$p^{mN}$ は $\gr^GM$ を $0$ にする。よって、$\gr^FM$ と $\gr^GM$ の零化イデアルの根基は等しく、零点も等しい。
+
+(b) $F_kM$ を $F_k\sD_X$ の像とすれば、$\gr^FM=\cO_X[\xi]/\sigma(I)$、$\sigma(I)=\bigoplus_k\sigma_k(I\cap F_k\sD_X)$ である。
+
+(c) $M$ のよいフィルトレーション $F$ から、$F_kM'=M'\cap F_kM$ と、像 $F_kM''$ を作ると、$0\to\gr M'\to\gr M\to\gr M''\to0$ は完全である。$\gr M'$ は、Noether 環の上の有限生成加群の部分だから有限生成で、どちらもよいフィルトレーションになる。$\Ann(\gr M')\cdot\Ann(\gr M'')\subset\Ann(\gr M)\subset\Ann(\gr M')\cap\Ann(\gr M'')$ だから、零点は和になる。
+\end{proof}
+既約成分 $V$ ごとに、$V$ の一般の点での $\gr^FM$ の重複度 $m_V(M)$ が定まり、これもフィルトレーションの選び方によらない\tC。$\CCy(M):=\sum_Vm_V(M)[V]$（$V$ は $\CV(M)$ の、最大次元の成分）を\emph{特性サイクル}という。$\CV$ の次元が $n$ の加群（§\ref{D:sec4} のホロノミー系）の短完全列については、上の $\gr$ の完全列により、加法的である。次元の違う加群がまじると、次元の低いほうは数えられない。
+
+\paragraph{生成元のシンボルだけでは足りない}(b) で、$I$ の生成元のシンボルだけを見ると、間違えることがある。$X=\C^2$、$I=\sD\pa_1+\sD x_1\pa_2$ とする。$\pa_1$ と $x_1\pa_2$ のシンボルの共通零点は
+\[
+\xi_1=0,\ x_1\xi_2=0\quad\Longrightarrow\quad\{\xi_1=\xi_2=0\}\ \cup\ \{x_1=\xi_1=0\}
+\]
+だが、$[\pa_1,x_1\pa_2]=\pa_2\in I$ なので、実際は $I=\sD\pa_1+\sD\pa_2$、$\sD/I=\cO$ で、$\CV=\{\xi_1=\xi_2=0\}$ である。第 2 の成分 $\{x_1=\xi_1=0\}$ の上では、$\{\xi_1,x_1\}=1$ が $0$ にならない。交換子をとると、このような成分は消えてしまう。残ってよい成分の条件が、§\ref{C:ss:inv} の包合性である。
+
+\subsection{影の絵}\label{C:ss:ex}
+$n=1$ の場合は、$T^*\C$ が複素 2~次元で、特性多様体は曲線になるから、絵に描ける。$M=\sD/\sD P$ なら $\CV(M)=\{\sigma(P)=0\}$ である（$\sigma(QP)=\sigma(Q)\sigma(P)$ だから、$\sigma(I)$ は $\sigma(P)$ で生成される）。線のわきの青と橙の数字は重複度である。右端の図の灰色の $0$、$1$ は $x$ の値で、重複度はどれも $1$ である。
+\begin{zus}
+\begin{zu}{$\pa^2-x$（Airy）}
+\begin{yosetu}\yzero\node[uqc] at (0.9,0.2){\scriptsize$2$};\end{yosetu}
+\end{zu}\quad
+\begin{zu}{$\theta^2-\nu^2$}
+\begin{yosetu}\yzero\yfib\node[uqc] at (0.9,0.2){\scriptsize$2$};\node[smc] at (0.2,0.7){\scriptsize$2$};\end{yosetu}
+\end{zu}\quad
+\begin{zu}{$x^2\pa-1$}
+\begin{yosetu}\yzero\yfib\node[uqc] at (0.9,0.2){\scriptsize$1$};\node[smc] at (0.2,0.7){\scriptsize$2$};\end{yosetu}
+\end{zu}\quad
+\begin{zu}{$x(x-1)\pa+1$}
+\begin{yosetu}\yzero\draw[smc,thick] (-0.5,-0.95)--(-0.5,0.95);\draw[smc,thick] (0.5,-0.95)--(0.5,0.95);\node[text=whc] at (-0.36,-0.18){\scriptsize$0$};\node[text=whc] at (0.64,-0.18){\scriptsize$1$};\end{yosetu}
+\end{zu}
+\end{zus}
+Airy の方程式では、解がすべて正則で、影は零切断だけである。特異点のある所では、ファイバー $T_0^*\C$ が現れる。
+
+\begin{defn}\label{C:def:con}
+$Z\subset X$ を複素部分多様体とする。$\Tc ZX:=\{(x,\xi)\in T^*X:\ x\in Z,\ \xi|_{T_xZ}=0\}$ を、$Z$ の\emph{余法束}という。次元は、$Z$ の次元によらず、いつも $n$ である。
+\end{defn}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\begin{scope}
+\fill[blue!13] (-1.3,-0.9) rectangle (1.3,0.9);\node at (0,-1.3){$Z=X$：零切断};\node at (0,0){$\xi=0$};
+\end{scope}
+\begin{scope}[xshift=4.05cm]
+\fill[gray!8] (-1.3,-0.9) rectangle (1.3,0.9);\draw[uqc,thick] (-1.3,-0.3) .. controls (-0.5,0.45) and (0.4,-0.5) .. (1.3,0.3);
+\foreach \x/\y/\dx/\dy in {-0.85/0.0/-0.14/0.34,-0.2/0.02/0.13/0.34,0.35/-0.07/-0.08/0.35,0.9/0.1/-0.17/0.32}{\draw[smc,->] (\x,\y)--++(\dx,\dy);\draw[smc,->] (\x,\y)--++(-\dx,-\dy);}
+\node at (0,-1.3){$Z$ が曲線：法線の方向};
+\end{scope}
+\begin{scope}[xshift=8.1cm]
+\fill[gray!8] (-1.3,-0.9) rectangle (1.3,0.9);\node[vx,fill=uqc] at (0,0){};\foreach \a in {0,30,...,330}{\draw[smc,->] (0,0)--(\a:0.55);}
+\node at (0,-1.3){$Z$ が点：全部の方向};
+\end{scope}
+\begin{scope}[xshift=12.15cm]
+\fill[gray!8] (-1.3,-0.9) rectangle (1.3,0.9);
+\draw[uqc,thick] plot[domain=-0.85:0.85,samples=40] ({1.15*abs(\x)^(2/3)*1.0-0.6},{\x});\foreach \s in {-1,1}{\foreach \t in {0.3,0.6,0.8}{\pgfmathsetmacro{\X}{1.15*\t^(2/3)-0.6}\pgfmathsetmacro{\Y}{\s*\t}\pgfmathsetmacro{\u}{1.15*(2/3)*\t^(-1/3)}\pgfmathsetmacro{\l}{0.32/sqrt(1+\u*\u)}\draw[smc,->] (\X,\Y)--++({-\s*\l},{\u*\l});\draw[smc,->] (\X,\Y)--++({\s*\l},{-\u*\l});}}
+\draw[smc,->] (-0.6,0)--(-0.6,0.34);\draw[smc,->] (-0.6,0)--(-0.6,-0.34);
+\node at (0,-1.3){尖点をもつ曲線：閉包をとる};
+\end{scope}
+\end{tikzpicture}
+\caption{$X=\C^2$ の中の $Z$ と余法束。矢印が $\xi$ の向きを表す。どの場合も、$\Tc ZX$ の次元は $2$ である。}\label{C:fig:con}
+\end{figure}
+$Z=\{x_1=\cdots=x_c=0\}$ なら、$\Tc ZX=\{x_1=\cdots=x_c=0,\ \xi_{c+1}=\cdots=\xi_n=0\}$ である。$n=1$ の青い線と橙の線は、$\Tc XX$ と $\Tc{\{0\}}X$ である。
+
+\begin{ex}\label{C:ex:nc}
+(1) $B_Z:=\sD_X/\bigl(\sum_{i\le c}\sD_Xx_i+\sum_{i>c}\sD_X\pa_i\bigr)$（$Z$ の上の $\delta$ 関数の加群）では、生成元のシンボルの零点が $\Tc ZX$ である。$\gr B_Z=\cO_X[\xi]/(x_1,\dots,x_c,\xi_{c+1},\dots,\xi_n)$ となることが、$B_Z=\cO_Z\ot\C[\pa_1,\dots,\pa_c]$ から直接分かるので、$\CCy(B_Z)=[\Tc ZX]$ である。
+
+(2) $X=\C^2$、$D=\{x_1x_2=0\}$ とする。$\cO_X(*D):=\cO_X[\frac1{x_1x_2}]$ は、$\sD/(\sD\pa_1x_1+\sD\pa_2x_2)$ で、1~変数の $\cO[x^{-1}]$ を 2~つ並べたものである。$\CV=\{x_1\xi_1=x_2\xi_2=0\}$ は、次の 4~つの成分に分かれ、重複度はどれも $1$ である。
+\begin{zus}
+\begin{zu}{$\xi_1=\xi_2=0$}
+\begin{tikzpicture}[gph]\fill[blue!20] (-0.8,-0.6) rectangle (0.8,0.6);\node at (0,0){$X$};\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$x_1=\xi_2=0$}
+\begin{tikzpicture}[gph]\fill[gray!8] (-0.8,-0.6) rectangle (0.8,0.6);\draw[uqc,thick] (0,-0.6)--(0,0.6);\foreach \y in {-0.35,0,0.35}{\draw[smc,<->] (-0.35,\y)--(0.35,\y);}\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$x_2=\xi_1=0$}
+\begin{tikzpicture}[gph]\fill[gray!8] (-0.8,-0.6) rectangle (0.8,0.6);\draw[uqc,thick] (-0.8,0)--(0.8,0);\foreach \x in {-0.5,0,0.5}{\draw[smc,<->] (\x,-0.35)--(\x,0.35);}\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$x_1=x_2=0$}
+\begin{tikzpicture}[gph]\fill[gray!8] (-0.8,-0.6) rectangle (0.8,0.6);\node[vx,fill=uqc] at (0,0){};\foreach \a in {0,45,...,315}{\draw[smc,->] (0,0)--(\a:0.45);}\end{tikzpicture}
+\end{zu}
+\end{zus}
+$X$ を $X\setminus D$、2~本の直線から交点を除いた所、交点の 4~つの滑層に分けると、滑層 1~つごとに、余法束の閉包が 1~つある。
+
+(3) ホロノミーでない例：$X=\C^3$ の波動作用素 $P=\pa_1^2-\pa_2^2-\pa_3^2$ では、$\CV(\sD/\sD P)=\{\xi_1^2=\xi_2^2+\xi_3^2\}$ で、次元は $5$ である。どの点の上でも、ファイバーの中の錐（光錐）になっている。解は、関数 2~つ分の自由度をもつ。影が大きいほど、解はたくさんある。
+\end{ex}
+
+\begin{prop}\label{C:prop:zero}
+\tP\ $M$ を連接な D~加群とする。$\CV(M)$ が零切断に含まれることと、$M$ が $\cO_X$ 上連接であること（すなわち、平坦接続をもつベクトル束であること）は同値である。$\CV(M)=\emptyset$ なら $M=0$ である。
+\end{prop}
+\begin{proof}
+$M$ が $\cO_X$ 上連接なら、$F_kM=M$（$k\ge0$）、$F_{-1}M=0$ がよいフィルトレーションで、$\gr^FM=M$ の上に $\xi_i$ は $0$ で作用するから、$\CV(M)\subset\{\xi=0\}$ である。逆に、$\CV(M)\subset\{\xi=0\}$ なら、局所的に、ある $N$ について、$\xi$ の $N$ 次の単項式は、すべて $\gr^FM$ を $0$ にする（点 $(x,0)$ での零点定理\tC。得られた式の、$\xi$ について $N$ 次の部分をとれば、係数は $\xi$ の多項式になる）。$\gr^FM$ は有限個の元で生成されるから、$\gr^F_kM=0$（$k\gg0$）で、$M=F_kM$ となる。$F_kM$ は $\cO_X$ 上連接である\tC。定理~\ref{B:thm:conn} により、ベクトル束である。零点が空だとする。$\Ann(\gr^FM_x)$ の正の次数の元は $(x,0)$ で $0$ になるから、次数 $0$ の部分に、$x$ で $0$ でない関数がある。これは可逆なので、$\gr^FM_x=0$、$M_x=0$ である。
+\end{proof}
+$\CV(M)$ が零切断からはみ出す点 $x$ が、$M$ の\emph{特異点}である。$\pi:T^*X\to X$ とすると、$\pi(\CV(M)\setminus\text{零切断})$ の外では、$M$ は平坦接続である。
+
+\subsection{影は包合的である}\label{C:ss:inv}
+シンプレクティック多様体 $(T^*X,\omega)$ の部分多様体 $V$ は、各点で $(T_pV)^{\perp\omega}\subset T_pV$ となるとき\emph{包合的}、$(T_pV)^{\perp\omega}=T_pV$ となるとき \emph{Lagrange 部分多様体}であるという。$V$ の上で $0$ になる関数のイデアル $\cJ_V$ の言葉では、包合的であることは $\{\cJ_V,\cJ_V\}\subset\cJ_V$ と同じである（$q\in\cJ_V$ の Hamilton ベクトル場が $(TV)^{\perp\omega}$ を張るから）。解析的集合では、滑らかな点で考える。
+\begin{zus}
+\begin{zu}{許される：$\{\xi=0\}$、$\{x=0\}$}
+\begin{yosetu}\yzero\yfib\end{yosetu}
+\end{zu}\qquad\qquad
+\begin{zu}{許される：全体}
+\begin{tikzpicture}[gph]\fill[blue!17] (-1.25,-0.95) rectangle (1.25,0.95);\node at (0,0){$T^*\C$};\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{許されない：1~点 $\{x=\xi=0\}$}
+\begin{yosetu}\node[vx,fill=khred] at (0,0){};\node[khred] at (0.75,0.35){$\{\xi,x\}=1$};\end{yosetu}
+\end{zu}
+\end{zus}
+
+\begin{thm}[佐藤--河合--柏原、Gabber]\label{C:thm:inv}
+\tC\ $M$ を $0$ でない連接な D~加群とする。$\CV(M)$ は包合的である。とくに、どの既約成分の次元も $n$ 以上である。
+\end{thm}
+前半が深い部分で、後半は線形代数である。$T_p(T^*X)$ の次元は $2n$ だから、$\dim V=d$ なら $\dim(T_pV)^{\perp\omega}=2n-d$ で、これが $T_pV$ に入るには $2n-d\le d$、すなわち $d\ge n$ でなければならない。
+
+前半の理由の、やさしい部分を見ておく。$M=\sD_X/I$ とする。$P,Q\in I$ なら $[P,Q]=PQ-QP\in I$ だから、命題~\ref{C:prop:sym}(b) により
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em,row sep=1.4em]
+P,Q\in I\arrow[r,mapsto]\arrow[d,mapsto] & {[P,Q]\in I}\arrow[d,mapsto]\\ \sigma(P),\sigma(Q)\in\sigma(I)\arrow[r,mapsto] & \{\sigma(P),\sigma(Q)\}\in\sigma(I)
+\end{tikzcd}
+\end{zus}
+となり、$\sigma(I)$ は Poisson 括弧で閉じている。ところが、$\CV(M)$ の上で $0$ になる関数の全体は、$\sigma(I)$ の\emph{根基}である。根基に入る $p$ は、$p^m\in\sigma(I)$ をみたすだけなので、括弧 $\{p,q\}$ が根基に入ることは、形式的な計算では出ない。$\sigma(I)$ が根基と一致すれば、上の図で証明が終わる。$M=\sD/\sD P$（$P\ne0$）では、$\sigma(I)$ は $\sigma(P)$ で生成され、$P=\pa^2$ のように根基と違うこともある。しかし、$\CV(M)=\{\sigma(P)=0\}$ は超曲面で、超曲面はいつも包合的である。余次元 $1$ の $W=T_pV$ では、$W^{\perp\omega}$ は 1~本の直線 $\langle w\rangle$ で、$\omega(w,w)=0$ だから $w\in(W^{\perp\omega})^{\perp\omega}=W$ となる。一般の場合が Gabber の定理 [Ga] で、ここでは引用する。次元の不等式のほうは、Weyl 代数について、§\ref{D:ss:bern} で別の方法で証明する。
+
+\subsection{錐の形をした Lagrange 部分多様体}\label{C:ss:lag}
+\begin{thm}\label{C:thm:lag}
+\tP\ $\Lambda\subset T^*X$ を、既約で閉じた解析的集合で、錐の形をし、滑らかな点で Lagrange であるとする。$Z:=\pi(\Lambda)$ は $X$ の既約で閉じた解析的集合で、$\Lambda$ は、$Z$ の滑らかな部分 $Z_{\mathrm{reg}}$ の余法束の閉包 $\overline{\Tc{Z_{\mathrm{reg}}}X}$ である。
+\end{thm}
+\begin{proof}
+\Step{1}{$\lambda|_\Lambda=0$}$\lambda=\sum\xi_i\dd x_i$ を標準 1~形式とする。$\omega=\dd\lambda$ である。$E:=\sum\xi_i\pa_{\xi_i}$ は、$\xi$ の方向に引き伸ばす流れのベクトル場で、$\iota_E\omega=\lambda$ となる。$\Lambda$ は錐だから、$E$ は $\Lambda$ に接する。よって、$\Lambda$ に接するベクトル $w$ について、$\lambda(w)=\omega(E,w)=0$ である（$\Lambda$ は Lagrange だから）。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\fill[gray!7] (-2.2,-1.1) rectangle (2.2,1.1);\draw (-2.2,0)--(2.2,0);\node[text=whc,anchor=west] at (2.25,0){$X$};
+\fill[orange!22] (-0.55,-1.05)--(-0.55,1.05)--(0.55,1.05)--(0.55,-1.05)--cycle;\draw[uqc,thick] (-0.55,0)--(0.55,0);\node[uqc] at (0.8,-0.22){$Z$};\node[smc] at (0.9,0.85){$\Lambda$};
+\draw[smc,->] (0.1,0.3)--(0.1,0.8);\node[smc] at (-0.12,0.6){$E$};\draw[uqc,->] (0.1,0.3)--(0.5,0.3);\node[uqc] at (0.36,0.5){$w$};
+\end{tikzpicture}\qquad
+\begin{minipage}{8.2cm}\small\raggedright $\lambda$ の点 $(x,\xi)$ での値は、$\lambda(w)=\xi(\dd\pi(w))$ である。だから、$\lambda|_\Lambda=0$ は、「$\xi$ が、$\Lambda$ の足もと $Z$ に接する方向を、すべて $0$ にする」ということである。\end{minipage}
+\end{zus}
+
+\Step{2}{一般の点では余法束である}$\Lambda$ の滑らかな点のうち、$\pi|_\Lambda$ の階数が最大 $d$ となる点の全体 $\Lambda^\circ$ は、開いていて稠密である。$\Lambda^\circ$ の点の十分小さい近傍 $U\subset\Lambda^\circ$ をとると、階数が一定なので、像 $S:=\pi(U)$ は $d$ 次元の部分多様体で、$\dd\pi(T_{(x,\xi)}U)=T_xS$ となる。第 1 段により、$U$ の点では $\xi|_{T_xS}=0$ だから、$U\subset\Tc SX$ である。どちらも $n$ 次元なので、$U$ は $\Tc SX$ の開集合である。
+
+\Step{3}{全体で見る}$\Lambda$ は閉じた錐だから、$(x,\xi)\in\Lambda$ なら $(x,0)=\lim_{t\to0}(x,t\xi)\in\Lambda$ である。よって $Z=\pi(\Lambda)$ は、$\Lambda$ と零切断の共通部分で、閉じた解析的集合である。$\Lambda$ が既約だから、$Z$ も既約である。$S\subset Z$ だから $\dim Z\ge d$ で、$\pi|_\Lambda$ のファイバーの次元は、どの点でも $n-d$ 以上だから、$\dim Z\le n-(n-d)=d$ である\tC。$\overline{\Tc{Z_{\mathrm{reg}}}X}$ は、$n$ 次元の既約な解析的集合である\tC。$\Lambda$ のうち、足もとが $Z$ の特異点に入る部分は、$\Lambda$ 全体ではない解析的部分集合だから、第 2 段の $U$ を、$S\subset Z_{\mathrm{reg}}$ となるようにとれる。次元が同じなので、$S$ は $Z_{\mathrm{reg}}$ の開集合で、$U$ は $\Tc{Z_{\mathrm{reg}}}X$ の開集合である。つまり、$\overline{\Tc{Z_{\mathrm{reg}}}X}$ と $\Lambda$ は、空でない開集合 $U$ を共有する。どちらも既約で $n$ 次元だから、一致する。
+\end{proof}
+錐の既約成分は、また錐である。定理~\ref{C:thm:inv} と合わせると、$\dim\CV(M)=n$ なら、$\CV(M)$ の各成分は Lagrange だから、$\CV(M)$ は有限個（局所的に）の余法束の閉包 $\overline{\Tc{S_i}X}$ の和である。$S_i$ の閉包たちが、$M$ の特異点の「滑層」を教えてくれる。
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 主シンボルは $T^*X$ の上の関数。$\sigma(PQ)=\sigma(P)\sigma(Q)$、交換子の、次の階のシンボルは $\{\sigma(P),\sigma(Q)\}$。
+\item $\CV(M)$ は $\gr^FM$ の台で、錐。イデアルの\emph{すべての元}のシンボルの零点である。
+\item $\CV(M)\subset$ 零切断 $\iff$ $M$ は平坦接続。
+\item $\CV(M)$ は包合的\tC で、$\dim\ge n$。$\dim=n$ なら、余法束の閉包の和。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_one}
+$X=\C$ とする。次の $P$ について、$\CV(\sD/\sD P)$ と、各成分の重複度を求め、$T^*\C$ の絵を描け。(a) $x\pa^2+\pa$。(b) $x^3\pa-2$。(c) $\pa^2+x^{-1}\pa-1$ に $x$ を掛けたもの。(d) $(x^2-1)^2\pa^3$。
+\end{probl}
+\begin{probl}{★標準}{C_trap}
+$X=\C^2$ とする。次の左イデアル $I$ について、生成元のシンボルの共通零点と、$\CV(\sD/I)$ を比べよ。(a) $I=\sD\pa_1+\sD(\pa_2+x_1)$。(b) $I=\sD x_1+\sD x_2\pa_2$。(c) $I=\sD(x_1\pa_1+x_2\pa_2)+\sD(x_2\pa_1)$。(c) は、$I$ に含まれるほかの元を探してから考えよ。
+\end{probl}
+\begin{probl}{標準}{C_cusp}
+$D=\{y^2=x^3\}\subset\C^2$ とし、$t\mapsto(t^2,t^3)$ で径数づける。(a) $t\ne0$ の点の上の余法束のファイバーを求めよ。(b) $\Lambda=\overline{\Tc{D_{\mathrm{reg}}}\C^2}$ の、$0$ の上のファイバーを求めよ。図~\ref{C:fig:con} のいちばん右の絵と比べよ。(c) $\lambda=\xi\,\dd x+\eta\,\dd y$ が $\Lambda$ の上で $0$ になることを、径数で確かめよ。
+\end{probl}
+\begin{probl}{発展}{C_group}
+複素 Lie 群 $G$（Lie 代数 $\mathfrak g$）が複素多様体 $X$ に正則に作用し、$a\in\mathfrak g$ の定めるベクトル場を $v_a$ とする。$M:=\sD_X/\sum_a\sD_Xv_a$ とおく。(a) $\sigma(v_a)(x,\xi)=\xi(v_a(x))$ を確かめよ。$\mu:T^*X\to\mathfrak g^*$、$\langle\mu(x,\xi),a\rangle=\xi(v_a(x))$ とすると、$\CV(M)\subset\mu^{-1}(0)$ である（$\mu$ は、符号の約束を除いて、$T^*X$ への作用のモーメント写像。図で学ぶモジュライ空間1）。(b) $\mu^{-1}(0)$ は、軌道の余法束の和であることを示せ。(c) 軌道が有限個なら、$\dim\CV(M)\le n$ であることを示せ。$\C^\times$ が $\C$ に掛け算で作用する場合に、$M$ はどの加群か。
+\end{probl}

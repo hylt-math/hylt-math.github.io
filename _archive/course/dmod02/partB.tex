@@ -1,0 +1,263 @@
+%==================================================
+% D 加群と偏屈層 第2巻　§2
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{D 加群：方程式を加群にする}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 左 $\sD_X$ 加群とは、$\cO_X$ 加群に、正則ベクトル場が「平坦に」作用しているものである。方程式 $Pu=0$ の解は、加群からの射である。
+\item $\cO_X$ 加群として連接な $\sD_X$ 加群は、平坦接続をもつ正則ベクトル束に限る。de Rham 複体 $\DR(M)$ は、平坦な切断の層の一般化である。
+\item 1~変数では、加群を重さに分けて、はしごで描く。$x$ と $\pa$ のどの段が同型になるかが、固有値だけで決まる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{微分作用素の環}\label{B:ss:D}
+$X$ を $n$ 次元の複素多様体、$\cO_X$ を正則関数の層、$\Tht_X$ を正則ベクトル場の層とする。$\sD_X$ を、$\cO_X$ から $\cO_X$ への $\C$ 線形写像のうち、関数を掛ける写像とベクトル場による微分から、和と合成で作られるもの全体のなす環の層とする。座標 $x_1,\dots,x_n$ をとり、$\pa_i=\pa/\pa x_i$、$\pa^\alpha=\pa_1^{\alpha_1}\cdots\pa_n^{\alpha_n}$ と書くと、$\sD_X$ の元は
+\begin{equation}\label{B:eq:nf}
+P=\sum_{|\alpha|\le m}a_\alpha(x)\,\pa^\alpha\qquad(a_\alpha\in\cO_X)
+\end{equation}
+の形に、ただ 1~通りに書ける。一意性は、$P$ を $x^\beta$（$|\beta|$ の小さい順）にほどこせば、$a_\alpha$ が順に決まることから分かる。計算の規則は
+\begin{equation}\label{B:eq:rel}
+[\pa_i,g]=\frac{\pa g}{\pa x_i}\ (g\in\cO_X),\qquad[\pa_i,\pa_j]=0
+\end{equation}
+だけである（$[A,B]=AB-BA$）。係数を多項式に限った環
+\[
+\We:=\C[x_1,\dots,x_n]\langle\pa_1,\dots,\pa_n\rangle
+\]
+を \emph{Weyl 代数}という。$n=1$ のときは、非可換幾何3~§2.3 の $W_{\hbar}$ で $\hbar=1$ とし、$Q=x$、$P=\pa$ としたものである。局所の性質は $\sD_X$ で、有限性の証明は、数えやすい $\We$ で行う。
+
+\begin{defn}\label{B:def:mod}
+左 $\sD_X$ 加群を、単に \emph{$\sD_X$ 加群}、または \emph{D~加群}という。$X$ のどの点の近くでも
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+\sD_X^{\,p}\arrow[r,"{\cdot\,A}"] & \sD_X^{\,q}\arrow[r,epi] & M\arrow[r] & 0
+\end{tikzcd}\qquad\small（$A$ は $\sD_X$ の元を並べた $p\times q$ 行列で、右から掛ける）
+\end{zus}
+の形の完全列をもつものを、\emph{連接}であるという。
+\end{defn}
+1~点 $x$ での芽の環 $\sD_{X,x}$ は Noether 環である（§\ref{C:ss:good}）。連接な加群の部分加群のうち、局所的に有限生成なものは、また連接である\tC。この事実から、連接な加群の間の射の核と余核、連接な加群の拡大は、また連接である。
+
+\begin{prop}\label{B:prop:flat}
+\tP\ $\cO_X$ 加群 $M$ に、左 $\sD_X$ 加群の構造を入れることは、$\C$ 双線形な作用 $\Tht_X\times M\to M$、$(v,m)\mapsto vm$ で、次をみたすものを与えることと同じである。
+\[
+(gv)m=g(vm),\qquad v(gm)=v(g)m+g(vm),\qquad v(wm)-w(vm)=[v,w]m .
+\]
+\end{prop}
+\begin{proof}
+必要であることは明らかである。3~つの条件があれば、座標をとり、$Pm:=\sum a_\alpha\pa^\alpha m$ とおく。第 3 の条件から $\pa_i$ どうしは可換に作用し、第 2 の条件が \eqref{B:eq:rel} の関係にあたるので、$(PQ)m=P(Qm)$ となる。この作用は、関数とベクトル場の作用だけで決まるので、座標の選び方によらず、$X$ 全体で貼り合う。
+\end{proof}
+第 1、第 2 の条件は、$\nabla:M\to\Omega^1_X\ot M$、$\nabla m=\sum\dd x_i\ot\pa_im$ が接続であること、第 3 の条件は、曲率が $0$ であることである。つまり、D~加群とは、階数が有限とは限らない、平坦接続つきの $\cO_X$ 加群である。一般化幾何1~§3.4 の言葉では、Lie 亜代数 $TX$ の表現を、階数が有限とは限らない所まで広げたものにあたる。
+
+\subsection{解は、加群からの射である}\label{B:ss:sol}
+$P\in\sD_X$ について、$M=\sD_X/\sD_XP$ とし、$1$ の類を $u$ と書く。$M$ の中では $Pu=0$ である。D~加群 $\cS$（正則関数の層 $\cO_X$、滑らかな関数や超関数の層など）をとる。$\sD_X$ 線形な射 $\varphi:M\to\cS$ は、$s=\varphi(u)$ で決まり、$Ps=\varphi(Pu)=0$ でなければならない。逆に $Ps=0$ なら $\varphi(Qu):=Qs$ が定まる。よって
+\begin{equation}\label{B:eq:sol}
+\Hm_{\sD_X}(M,\cS)=\{s\in\cS:\ Ps=0\}
+\end{equation}
+となる。\emph{加群が方程式で、射が解である}。連立方程式 $\sum_jA_{ij}u_j=0$ でも、$M=\sD_X^q/\sD_X^pA$ として同じことが成り立つ。未知関数の数や階数は、生成元の選び方にすぎない。
+\begin{zus}
+\begin{zu}{2~階の方程式}
+\begin{array}{@{}l@{}}u''+au'+bu=0\\[2pt] M=\sD/\sD(\pa^2+a\pa+b)\end{array}
+\end{zu}\quad\zuto{\cong}\quad
+\begin{zu}{1~階の連立方程式}
+\begin{array}{@{}l@{}}u_1'=u_2,\ \ u_2'=-bu_1-au_2\\[2pt] M'=\sD^2/(\text{関係})\end{array}
+\end{zu}\qquad
+\begin{yoko}{5.1cm}
+$u\mapsto u_1$、逆は $u_1\mapsto u$、$u_2\mapsto\pa u$。どちらの解の空間も、同じ加群からの射の空間である。
+\end{yoko}
+\end{zus}
+
+\paragraph{解けないことも記録する}$n=1$、$P\ne0$ とする。$\sD$ の $0$ でない元の積は $0$ でない（最高階の係数が掛け合わされる）ので、$0\to\sD\xrightarrow{\cdot P}\sD\to M\to0$ は完全である。これに $\Hm_{\sD}(-,\cO)$ をほどこすと、複体 $\cO\xrightarrow{P}\cO$ になり、核が解、余核が「$Ps=g$ が解けない $g$」を表す。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.2em]
+0\arrow[r] & \sD\arrow[r,"\cdot P"] & \sD\arrow[r] & M\arrow[r] & 0\\[-0.4em]
+0\arrow[r] & \why{解}\ \Hm(M,\cO)\arrow[r] & \cO\arrow[r,"P"] & \cO\arrow[r] & \mathcal Ext^1(M,\cO)\ \why{障害}\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+そこで、解の複体を $\Sol(M):=\RH_{\sD_X}(M,\cO_X)[n]$ と定める。$[n]$ は、第1巻の偏屈層の次数に合わせるためのずらしである。
+
+\subsection{小さい加群は平坦接続である}\label{B:ss:conn}
+正則ベクトル束 $\cE$ に平坦な正則接続 $\nabla$ があれば、$\cE$ の切断の層は D~加群である。逆に、$\cO_X$ 加群として小さいものは、これに限る。
+\begin{thm}\label{B:thm:conn}
+\tP\ D~加群 $M$ が、$\cO_X$ 加群として連接（局所的に、行列 $\cO_X^p\to\cO_X^r$ の余核）なら、$M$ は局所自由で、平坦な正則接続をもつベクトル束の切断の層である。各点のまわりに、$\pa_ie_k=0$（すべての $i,k$）となる基底 $e_1,\dots,e_r$ がある。
+\end{thm}
+\begin{proof}
+1~点 $x$ を原点とし、芽 $M_x$ の、$\cO_{X,x}$ 上の極小の生成系を $m_1,\dots,m_r$ とする。$\pa_jm_i=\sum_ka^j_{ik}m_k$ と書ける。$0$ でない関係 $\sum g_im_i=0$ があったとして、$\nu:=\min_i\ord_x(g_i)$（Taylor 展開の最低次数）が最小のものをとる。$\nu=0$ なら、ある $g_i$ が可逆で、生成系が極小でないことになるから、$\nu\ge1$ である。$\ord_x(g_k)=\nu$ となる $k$ と、$\ord_x(\pa_jg_k)=\nu-1$ となる $j$ を選ぶ。
+\begin{zus}
+\begin{tikzcd}[column sep=6em]
+\displaystyle\sum_ig_im_i=0\arrow[r,mapsto,"\pa_j\text{ をほどこす}"] & \displaystyle\sum_k\Bigl(\ \underbrace{\pa_jg_k}_{\text{次数 }\nu-1}+\underbrace{\textstyle\sum_ig_ia^j_{ik}}_{\text{次数}\ \ge\nu}\Bigr)m_k=0
+\end{tikzcd}
+\end{zus}
+できた関係の第 $k$ 係数の次数は $\nu-1$ なので、$\nu$ の最小性に反する。よって関係はなく、$M_x$ は自由である。$m_1,\dots,m_r$ の定める射 $\cO_X^r\to M$ は、$x$ の近くで全射で、核は連接層だから（岡の連接定理\tC）、$x$ での茎が $0$ なら、$x$ の近くで $0$ である。ゆえに、$M$ は $x$ の近くで自由である。
+
+平坦な基底があることは、1~階の線形微分方程式の解の存在による。接続の行列は正則で、曲率が $0$ だから、$x$ での値を与えると、正則な平坦切断がただ 1~つ定まる（基礎1~§8.10 の正則版。解は、パラメータについて正則な常微分方程式の解なので正則である）。
+\end{proof}
+平坦な切断の全体 $\cL=\Ker\nabla$ は、階数 $r$ の局所系で、$\cE=\cO_X\ot_\C\cL$ である。$\cE\mapsto\cL$ と $\cL\mapsto\cO_X\ot\cL$ により、$\cO_X$ 上連接な D~加群の圏は、局所系の圏と同値になる。
+
+\subsection{de Rham 複体}\label{B:ss:DR}
+\begin{defn}\label{B:def:DR}
+D~加群 $M$ の\emph{de Rham 複体}を
+\[
+\DR(M):=\bigl[\ M\xrightarrow{\nabla}\Omega^1_X\ot M\xrightarrow{\nabla}\cdots\xrightarrow{\nabla}\Omega^n_X\ot M\ \bigr]\qquad(\text{次数 }-n,\dots,0)
+\]
+とする（$\ot$ は $\cO_X$ 上）。$\nabla(\alpha\ot m)=\dd\alpha\ot m+\sum_i\dd x_i\wedge\alpha\ot\pa_im$ である。
+\end{defn}
+$\nabla^2=0$ は、作用が平坦であることによる。平坦接続 $\cE=\cO_X\ot\cL$ では、正則な Poincaré の補題（基礎3~§7）により、$\DR(\cE)\cong\cL[n]$ である。第1巻の、滑らかな所での偏屈層 $\cL[n]$ が、ちょうど出てくる。
+
+\begin{prop}\label{B:prop:kos}
+\tP\ $\cO_X=\sD_X/\sum\sD_X\pa_i$ は、次の自由な分解をもつ（$\Lambda^p\Tht$ は $p$ 次の多重ベクトル場の層）。
+\begin{zus}
+\begin{tikzcd}[column sep=1.9em]
+0\arrow[r] & \sD_X\ot\Lambda^n\Tht\arrow[r] & \cdots\arrow[r] & \sD_X\ot\Lambda^2\Tht\arrow[r] & \sD_X\ot\Tht\arrow[r,"{\cdot\,\pa_i}"] & \sD_X\arrow[r,epi] & \cO_X\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+よって $\DR(M)\cong\RH_{\sD_X}(\cO_X,M)[n]$ で、とくに $\cHo^{-n}(\DR(M))=\{m\in M:\ \text{すべての }v\in\Tht_X\text{ について }vm=0\}$ である。
+\end{prop}
+\begin{proof}
+$\ot$ は $\cO_X$ 上で、$\sD_X$ には右から $\cO_X$ を掛ける。写像を、座標を使わずに
+\[
+P\ot v_1\wedge\cdots\wedge v_p\longmapsto\sum_k(-1)^{k-1}Pv_k\ot\cdots\widehat{v_k}\cdots+\sum_{k<l}(-1)^{k+l}P\ot[v_k,v_l]\wedge\cdots\widehat{v_k}\cdots\widehat{v_l}\cdots
+\]
+と決める。$v_k$ を $gv_k$ に替えたとき、第 1 の和に出る $v_l(g)$ の項を、第 2 の和が打ち消すので、$\cO_X$ の上のテンソル積の上で定まる。座標をとると、$\pa_i$ どうしは可換だから、$P\ot\pa_{i_1}\wedge\cdots\wedge\pa_{i_p}\mapsto\sum_k(-1)^{k-1}P\pa_{i_k}\ot\pa_{i_1}\wedge\cdots\widehat{\pa_{i_k}}\cdots\wedge\pa_{i_p}$ となる。\eqref{B:eq:nf} により、$\sD_X=\cO_X\ot_\C\C[\pa_1,\dots,\pa_n]$ は、右からの $\C[\pa_1,\dots,\pa_n]$ 加群として自由である。よって、この列は、多項式環の Koszul 複体（1~変数の $\C[\pa_i]\xrightarrow{\pa_i}\C[\pa_i]$ の、$n$ 個のテンソル積）
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+\C[\pa]\ot\Lambda^n\arrow[r] & \cdots\arrow[r] & \C[\pa]\ot\Lambda^1\arrow[r] & \C[\pa]\arrow[r,epi] & \C
+\end{tikzcd}
+\end{zus}
+に $\cO_X$ をテンソルしたものになり、完全である。$\Hm_{\sD_X}(\sD_X\ot\Lambda^p\Tht,M)=\Omega^p_X\ot M$ で、射 $\varphi$ には $\sum_{i_1<\cdots<i_p}\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_p}\ot\varphi(\pa_{i_1}\wedge\cdots\wedge\pa_{i_p})$ が対応する。上の写像との合成は、この対応で、ちょうど $\nabla$ になるから、後半が出る。
+\end{proof}
+
+\begin{ex}[4~つの加群の $\DR$ と $\Sol$]\label{B:ex:four}
+$X=\Dm$ とする。$\DR(M)$ は $M\xrightarrow{\pa}M$（次数 $-1,0$）、$\Sol(\sD/\sD P)$ は $\cO\xrightarrow{P}\cO$（次数 $-1,0$）である。$0$ での茎を計算すると、次の表になる。$0$ の外では、$\sD\delta$ のほかは $\cO$ と同じで、どちらも $\C[1]$ である。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$M$ & $\DR(M)_0$（次数 $-1,0$） & $\DR(M)$ & $\Sol(M)_0$ & $\Sol(M)$ \\
+\midrule
+$\cO=\sD/\sD\pa$ & $\C,\ 0$ & $\C_\Dm[1]$ & $\C,\ 0$ & $\C_\Dm[1]$ \\
+$\sD\delta=\sD/\sD x$ & $0,\ \C$ & $\C_0$ & $0,\ \C$ & $\C_0$ \\
+$\cO[x^{-1}]=\sD/\sD\pa x$ & $\C,\ \C$ & $\bR j_*\C[1]$ & $0,\ 0$ & $j_!\C[1]$ \\
+$\sD/\sD x\pa$ & $0,\ 0$ & $j_!\C[1]$ & $\C,\ \C$ & $\bR j_*\C[1]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+1~行目と 2~行目は、$\pa$ と $x$ の核と余核を見れば分かる。下の 2~行では、次の完全列を使う。$\sD$ の $0$ でない元の積は $0$ でないから、$P,Q\ne0$ について、右から $Q$ を掛ける写像は
+\begin{equation}\label{B:eq:PQ}
+\begin{tikzcd}[column sep=2.4em]
+0\arrow[r] & \sD/\sD P\arrow[r,"\cdot\,Q"] & \sD/\sD PQ\arrow[r,epi] & \sD/\sD Q\arrow[r] & 0
+\end{tikzcd}
+\end{equation}
+を完全にする。$P=\pa$、$Q=x$ とすると、$\sD/\sD\pa x$ は、部分 $\cO$ と商 $\sD\delta$ をもつ。$1\mapsto\frac1x$ で定まる射 $\sD/\sD\pa x\to\cO[x^{-1}]$ は、次の図の両わきが同型だから、同型である（$\pa^k\delta\mapsto\pa^k\frac1x=(-1)^kk!\,x^{-k-1}$）。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.8em]
+0\arrow[r] & \sD/\sD\pa\arrow[r,"\cdot\,x"]\arrow[d,"\cong"'] & \sD/\sD\pa x\arrow[r]\arrow[d] & \sD/\sD x\arrow[r]\arrow[d,"\cong"] & 0\\
+0\arrow[r] & \cO\arrow[r] & \cO[x^{-1}]\arrow[r] & \cO[x^{-1}]/\cO\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+$\cO[x^{-1}]$ では、$\pa g=0$ の解は定数、$\pa g=\frac1x$ は解けないので、核も余核も $\C$ である。自然な射 $\DR(M)\to\bR j_*j^{-1}\DR(M)$ は、$1$ と $\frac{\dd x}x$ を $H^0(\Ds)$ と $H^1(\Ds)$ の基底に移すので、$\DR(M)=\bR j_*\C[1]$ である。一方 $\Sol(M)$ では、$\pa(xg)=0$ から $xg=c$ で、$0$ で正則なら $g=0$、$\pa(xg)=h$ はいつでも解けるので、茎は $0$ である。よって $\Sol(M)=j_!\C[1]$ である。
+
+$M=\sD/\sD x\pa$ では、\eqref{B:eq:PQ} で $P=x$、$Q=\pa$ とすると、部分が $\pa u$ の生成する $\sD\delta$、商が $\cO$ になる。$\DR$ の $0$ での茎の長完全列は
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em]
+0\arrow[r] & \cHo^{-1}(\DR(M))_0\arrow[r] & \underbrace{\C\cdot1}_{\cO\text{ から}}\arrow[r,"\cong"] & \underbrace{\C\cdot\delta}_{\sD\delta\text{ から}}\arrow[r] & \cHo^0(\DR(M))_0\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+で、真ん中の連結写像は、$1$ の持ち上げ $u$ に $\pa$ をほどこした $\pa u=\delta$ だから、同型である。よって茎は $0$ で、$\DR(M)=j_!\C[1]$ である。$\Sol(M)$ では、$x\pa g=0$ の解は定数、$x\pa g=h$ は $h(0)=0$ のときだけ解けるので、茎は $\C,\C$ である。$0$ の外では $x\pa\log x=1$ だから、余核の類 $1$ は、$H^1(\Ds)$ の生成元 $\frac{\dd x}x$ に移り、$\Sol(M)=\bR j_*\C[1]$ となる。
+
+$\DR$ と $\Sol$ は、$j_!$ と $\bR j_*$ が入れかわる関係、すなわち Verdier 双対の関係になっている。一般にも、ホロノミー系では $\Sol(M)\cong\DD\DR(M)$ である\tC。
+\end{ex}
+
+\subsection{左と右、随伴}\label{B:ss:right}
+最高次の正則形式の層 $\Omega^n_X$ は、\emph{右} $\sD_X$ 加群である。ベクトル場は Lie 微分で $\omega\cdot v:=-\Lie_v\omega$ と作用する。座標では、$\omega=g\,\dd x$（$\dd x=\dd x_1\wedge\cdots\wedge\dd x_n$）について
+\begin{equation}\label{B:eq:adj}
+(g\,\dd x)\cdot P=(P\tra g)\,\dd x,\qquad P\tra:=\sum_\alpha(-1)^{|\alpha|}\pa^\alpha a_\alpha
+\end{equation}
+となる。$P\tra$ は\emph{形式的な随伴}で、部分積分 $\int(Pg)h\,\dd x=\int g(P\tra h)\,\dd x$ に現れる作用素である。$(PQ)\tra=Q\tra P\tra$ で、\emph{語の順番が逆になる}。たとえば $(x\pa)\tra=-\pa x$、$(\pa x)\tra=-x\pa$ である。
+
+左加群 $M$ に対して、$\Omega^n_X\ot M$ は $(\omega\ot m)\cdot v:=(\omega\cdot v)\ot m-\omega\ot vm$ により右加群になり、この対応で、左加群の圏と右加群の圏は同値になる。座標を決めれば、右加群 $N$ は、$Pm:=mP\tra$ により左加群とみなせる。座標を替えると $\dd x$ が Jacobi 行列式倍されるので、座標によらずに書くときは $\Omega^n_X$ を省けない。押し出し（§\ref{F:sec6}）と双対（§\ref{F:ss:dual}）では、この違いが効く。
+
+\subsection{はしご}\label{B:ss:ladder}
+$n=1$ とし、$\We[1]=\C[x]\langle\pa\rangle$、$\theta=x\pa$ とする。$\pa x=\theta+1$ である。\eqref{B:eq:rel} から
+\begin{equation}\label{B:eq:shift}
+\theta x=x(\theta+1),\qquad\theta\pa=\pa(\theta-1).
+\end{equation}
+$\We[1]$ 加群 $M$ と $\alpha\in\C$ について、$\theta$ の一般固有空間を
+\[
+M_\alpha:=\{m\in M:\ (\theta-\alpha)^Nm=0\ (N\gg0)\}
+\]
+とする。$\alpha$ を\emph{重さ}と呼ぶ。\eqref{B:eq:shift} により、$xM_\alpha\subset M_{\alpha+1}$、$\pa M_\alpha\subset M_{\alpha-1}$ である。$M$ の各元が、$\theta$ で保たれる有限次元の部分空間に入るとき、$\theta$ は\emph{局所有限}であるという。このとき $M=\bigoplus_\alpha M_\alpha$ となる。
+\begin{prop}[はしごの原理]\label{B:prop:ladder}
+\tP\ $M$ を、$\theta$ が局所有限な $\We[1]$ 加群とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $\alpha\ne-1$ なら、$x:M_\alpha\to M_{\alpha+1}$ と $\pa:M_{\alpha+1}\to M_\alpha$ は、どちらも同型である。
+\item $\pa:M\to M$ の核と余核は $\pa:M_0\to M_{-1}$ の核と余核に、$x:M\to M$ の核と余核は $x:M_{-1}\to M_0$ の核と余核に等しい。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) $\pa x=\theta+1$ は、$M_\alpha$ の上で固有値が $\alpha+1$ だけである。$x\pa=\theta$ は、$M_{\alpha+1}$ の上で固有値が $\alpha+1$ だけである。
+\begin{zus}
+\begin{tikzcd}[column sep=5.2em]
+M_\alpha\arrow[r,xa,bend left=20,"x"]\arrow[loop left,looseness=6,"\why{$\pa x=\theta+1$}"] & M_{\alpha+1}\arrow[l,da,bend left=20,"\pa"]\arrow[loop right,looseness=6,"\why{$x\pa=\theta$}"]
+\end{tikzcd}\qquad\small 固有値は、どちらも $\alpha+1$
+\end{zus}
+$\alpha+1\ne0$ なら、2~つの合成がどちらも可逆なので、$x$ も $\pa$ も同型である。(b) は、$\pa$ と $x$ が重さをずらすだけで、重さごとに核と余核が計算でき、(a) により、ただ 1~段のほかは $0$ だからである。
+\end{proof}
+重さを $\C/\Z$ の類ごとに分けると、はしごは次の 2~種類になる。
+\begin{zus}
+\begin{zu}{重さが整数でない列：どの段も同型}
+\begin{tikzcd}[column sep=1.5em]
+\cdots\arrow[r,xa,bend left=25] & M_{\alpha-1}\arrow[l,da,bend left=25]\arrow[r,xa,bend left=25] & M_\alpha\arrow[l,da,bend left=25]\arrow[r,xa,bend left=25] & M_{\alpha+1}\arrow[l,da,bend left=25]\arrow[r,xa,bend left=25] & \cdots\arrow[l,da,bend left=25]
+\end{tikzcd}
+\end{zu}\quad
+\begin{zu}{重さが整数の列：$-1$ と $0$ の間だけが自由}
+\begin{tikzcd}[column sep=1.5em]
+\cdots\arrow[r,xa,bend left=25] & M_{-2}\arrow[l,da,bend left=25]\arrow[r,xa,bend left=25] & M_{-1}\arrow[l,da,bend left=25]\arrow[r,xa,bend left=15,"v"] &[2.2em] M_0\arrow[l,da,bend left=15,"u"]\arrow[r,xa,bend left=25] & M_1\arrow[l,da,bend left=25]\arrow[r,xa,bend left=25] & \cdots\arrow[l,da,bend left=25]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+部分加群は、2~種類の矢印のどちらでも外に出ないような部分である。§\ref{A:ss:ladder} の図を見ると、たとえば $\cO[x^{-1}]$ の部分加群は、$0$、$\cO$、全体の 3~つしかないことが分かる。
+
+\begin{ex}\label{B:ex:theta}
+$M=\We[1]/\We[1](\theta-\alpha)$ とし、$1$ の類を $u$ とする。$u$ は重さ $\alpha$ で、$M$ には、重さ $\alpha+k$（$k\in\Z$）の元 $x^ku$（$k\ge0$）、$\pa^{-k}u$（$k<0$）がある。\eqref{B:eq:nf} と、$x^i\pa^i$ が $\theta$ の $i$ 次の多項式であること（問~\ref{pr:B_rel}）から、$\We[1]=\bigoplus_{k\ge0}x^k\C[\theta]\oplus\bigoplus_{k\ge1}\pa^k\C[\theta]$ となる。$\We[1](\theta-\alpha)$ は、どの $\C[\theta]$ も $\C[\theta](\theta-\alpha)$ に替えたものだから、上の元は $M$ の基底である。
+
+$\alpha\notin\Z$ なら、どの段も同型で、$M=\C[x,x^{-1}]\cdot x^\alpha$ である（$x^\alpha$ は、$\pa x^\alpha=\alpha x^{\alpha-1}$ をみたす文字）。$\alpha\in\Z$ なら、$u$ から下りていくか、上っていくかで、真ん中の段が決まる。
+\begin{zus}
+\begin{zu}{$\alpha=2$：$\pa$ で $0$ から $-1$ へ下りられる}
+\begin{tikzpicture}[gph]
+\node at (0,0){\hasigo[x=0.8cm]{-3}{4}{0}{1}{1}{1}};\draw[uqc] (1.23,0.27) circle (0.25);\node[uqc] at (1.23,0.75){$u$};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$\alpha=-3$：$x$ で $-1$ から $0$ へ上れる}
+\begin{tikzpicture}[gph]
+\node at (0,0){\hasigo[x=0.8cm]{-4}{3}{1}{0}{1}{1}};\draw[uqc] (-1.97,0.27) circle (0.25);\node[uqc] at (-1.97,0.75){$u$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$\alpha\ge0$ なら、重さ $0$ の元 $\pa^\alpha u$ は $x\pa$ で消え、$M$ を生成する。$\alpha\le-1$ なら、重さ $-1$ の元 $x^{-1-\alpha}u$ は $\pa x$ で消え、$M$ を生成する。どの重さの空間も 1~次元なので、$\alpha$ が $0$ 以上の整数なら $\We[1]/\We[1](\theta-\alpha)\cong\We[1]/\We[1]x\pa$、$-1$ 以下の整数なら $\cong\We[1]/\We[1]\pa x$ である。$\alpha$ が $0$ と $-1$ の間を越えると、真ん中の矢印の向きが変わる。
+\end{ex}
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item D~加群＝平坦接続つきの $\cO_X$ 加群（階数は無限でもよい）。$\Hm_{\sD}(\sD/\sD P,\cS)=\{Ps=0\}$。
+\item $\cO_X$ 上連接なら、平坦な正則ベクトル束で、$\DR(\cO_X\ot\cL)=\cL[n]$。
+\item 随伴 $P\mapsto P\tra$ は、語の順番を逆にする。
+\item $\theta=x\pa$ の一般固有空間に分けると、$x$ と $\pa$ は、重さ $-1$ と $0$ の間のほかは同型である。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_rel}
+$\We[1]$ の中で、次を示せ。(a) $\pa^mx=x\pa^m+m\pa^{m-1}$。(b) $x^k\pa^k=\theta(\theta-1)\cdots(\theta-k+1)$、$\pa^kx^k=(\theta+1)(\theta+2)\cdots(\theta+k)$。(c) $x^2\pa^2+x\pa-\nu^2=\theta^2-\nu^2$。方程式 $x^2g''+xg'-\nu^2g=0$ の解を、はしごの言葉で説明せよ。
+\end{probl}
+\begin{probl}{★標準}{B_sub}
+(a) $\We[1]/\We[1]x\pa$ の部分加群をすべて求め、商を §\ref{A:ss:eq} の表の名前で答えよ。(b) $\We[1]/\We[1](\theta-\frac12)$ は単純であることを示せ。(c) $\We[1]/\We[1](\theta-\alpha)$ と $\We[1]/\We[1](\theta-\beta)$ が同型になる条件を求めよ。
+\end{probl}
+\begin{probl}{標準}{B_exp}
+(a) $\sD_\C/\sD_\C(\pa-1)\cong\cO_\C$ を、$\sD_\C$ 加群の同型として作れ。(b) $\We[1]/\We[1](\pa-1)$ と $\C[x]=\We[1]/\We[1]\pa$ は、$\We[1]$ 加群として同型でないことを示せ。(c) $\theta$ は $\We[1]/\We[1](\pa-1)$ の上で局所有限か。
+\end{probl}
+\begin{probl}{標準}{B_delta}
+$X=\C^n$、$B:=\sD_X/\sum_i\sD_Xx_i$ とし、$1$ の類を $\delta$ と書く。(a) $\pa^\alpha\delta$ の全体が、$B$ の $\C$ 上の基底であることを示せ。$x_i\pa_i\delta$ を計算せよ。(b) $\DR(B)\cong\C_0$（次数 $0$）を示せ。(c) $\Hm_{\sD_X}(B,\cO_X)=0$ を確かめ、$\mathcal Ext^k_{\sD_X}(B,\cO_X)$ を、$n=1$ の場合に求めよ。
+\end{probl}
+\begin{probl}{発展}{B_linf}
+$\cO_X$ 上連接でない平坦接続の例として、$M=\cO_\C[x^{-1}]$ を考える。定理~\ref{B:thm:conn} の証明のどこが使えなくなるかを、生成元の選び方に注意して説明せよ。また、$M$ の $0$ での「ファイバー」$M/xM$ と、$\cO/x\cO$ を比べよ。
+\end{probl}

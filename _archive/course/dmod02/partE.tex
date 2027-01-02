@@ -1,0 +1,210 @@
+%==================================================
+% D 加群と偏屈層 第2巻　§5
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{\texorpdfstring{$b$}{b} 関数}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 多項式 $f$ のべき $f^{s+1}$ から $f^s$ に、微分作用素で下りることができる。そのとき出る $s$ の多項式のうち、最小のものが $b$ 関数 $b_f(s)$ である。
+\item $b$ 関数の存在は、ホロノミックな加群の長さが有限であることから、すぐに出る。
+\item $b$ 関数の式を部分積分に使うと、$\int f^s\varphi$ が $s$ の有理型関数に延びる。その極から $\delta$ 関数が現れ、定数係数の微分方程式の基本解も作れる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{\texorpdfstring{$f^s$}{f^s} の加群と、一段下りる式}\label{E:ss:def}
+$f\in\C[x]=\C[x_1,\dots,x_n]$ を、定数でない多項式、$s$ を文字とする。$\C[x,\frac1f,s]$ 上の階数 1 の自由加群 $\C[x,\frac1f,s]\cdot f^s$（$f^s$ は基底の名前）に、$\We[n][s]=\We\ot\C[s]$ を
+\begin{equation}\label{E:eq:fs}
+\pa_i(g\,f^s)=\Bigl(\pa_ig+s\,g\,\frac{\pa_if}f\Bigr)f^s
+\end{equation}
+で作用させる。$f^{s+1}:=f\cdot f^s$ と書く。$s$ に整数 $k$ を代入すると、ふつうの $f^k$ の微分になる。
+\begin{defn}\label{E:def:b}
+$b(s)\in\C[s]$ のうち、ある $P(s)\in\We[n][s]$ について
+\begin{equation}\label{E:eq:b}
+P(s)\,f^{s+1}=b(s)\,f^s
+\end{equation}
+となるものの全体は、$\C[s]$ のイデアルである。このイデアルは $0$ でない（定理~\ref{E:thm:exist}）。その最高次の係数が $1$ の生成元を $b_f(s)$ と書き、$f$ の \emph{$b$ 関数}（Bernstein--佐藤多項式）という。
+\end{defn}
+\begin{zus}
+\begin{tikzcd}[column sep=4.6em]
+\cdots\arrow[r,xa,bend left=20] & f^{s-1}\arrow[l,da,bend left=20]\arrow[r,xa,bend left=20,"f"] & f^s\arrow[l,da,bend left=20,"P(s-1)"]\arrow[r,xa,bend left=20,"f"] & f^{s+1}\arrow[l,da,bend left=20,"P(s)"]\arrow[r,xa,bend left=20,"f"] & \cdots\arrow[l,da,bend left=20,"P(s+1)"]
+\end{tikzcd}
+\end{zus}
+名前の付いた赤い矢印では、左から順に $b(s-1)$、$b(s)$、$b(s+1)$ 倍が付く。$f=x$ なら、$P=\pa$、$b(s)=s+1$ で、§\ref{B:ss:ladder} のはしごそのものである。$b$ 関数は、\emph{$f$ についてのはしごの、段の強さ}を表す。$b(s_0)=0$ となる所で、下りの矢印が切れる。
+
+$s=-1$ を代入すると、\eqref{E:eq:b} は $P(-1)\cdot1=b(-1)\frac1f$ となる。左辺は多項式で、$\frac1f$ は多項式でないから、$b_f(-1)=0$ である。$b_f(s)$ は、いつも $s+1$ で割り切れる。
+
+\subsection{存在の証明}\label{E:ss:exist}
+\begin{thm}[Bernstein]\label{E:thm:exist}
+\tP\ どの $f$ にも、\eqref{E:eq:b} をみたす $P(s)$ と $b(s)\ne0$ がある。
+\end{thm}
+\begin{proof}
+係数の体を $K=\C(s)$（$s$ の有理関数の体）に替えて、$\We(K)$ 加群 $N:=K[x,\frac1f]\,f^s$ を考える。§\ref{D:ss:bern}・\ref{D:ss:len} の議論は、標数 $0$ のどの体でも成り立つ。$\Gamma_k:=\{\frac g{f^k}f^s:\deg g\le(m+1)k\}$（$m=\deg f$）とおくと、\eqref{E:eq:fs} により、定理~\ref{D:thm:loc} の証明がそのまま使えて（$-k$ が $s-k$ に替わるだけである）、$N$ の長さは有限である。よって、部分加群の減少列
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em]
+N & \We(K)f^s\arrow[l,mono'] & \We(K)f^{s+1}\arrow[l,mono'] & \We(K)f^{s+2}\arrow[l,mono'] & \cdots\arrow[l,mono']
+\end{tikzcd}
+\end{zus}
+は止まる。つまり、ある $r\ge0$ について $f^{s+r}\in\We(K)f^{s+r+1}$ となる。$f^{s+r}=Q(s)f^{s+r+1}$、$Q(s)\in\We(K)$ と書く。$s$ を $s-r$ に替える操作は、$N$ の $\We$ 線形な自己同型 $\tau:g(s)f^s\mapsto g(s-r)f^{-r}f^s$ になる（式~\eqref{E:eq:fs} の両辺で、$s$ を $s-r$ に替えればよい）。$\tau$ は、作用素の係数の $s$ も $s-r$ に替える。
+\begin{zus}
+\begin{tikzcd}[column sep=6em,row sep=1.6em]
+f^{s+r+1}\arrow[r,mapsto,"Q(s)"]\arrow[d,mapsto,"\tau"'] & f^{s+r}\arrow[d,mapsto,"\tau"]\\ f^{s+1}\arrow[r,mapsto,"Q(s-r)"'] & f^s
+\end{tikzcd}
+\end{zus}
+よって $f^s=Q(s-r)f^{s+1}$ である。$Q(s-r)$ の係数の分母（$s$ の多項式）を払うと、\eqref{E:eq:b} の形になる。
+\end{proof}
+証明は、$P(s)$ の作り方を教えてくれない。具体的な $f$ について $P(s)$ を見つけるのは、別の問題で、計算機の代数（Gr\"obner 基底）を使う方法がある。
+
+\subsection{例}\label{E:ss:ex}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$f$ & $P$ & $b_f(s)$ \\
+\midrule
+$x^m$ & $\frac1{m^m}\pa^m$ & $\prod_{j=1}^m\bigl(s+\frac jm\bigr)$ \\
+$x_1x_2$ & $\pa_1\pa_2$ & $(s+1)^2$ \\
+$x_1^2+\cdots+x_n^2$ & $\frac14(\pa_1^2+\cdots+\pa_n^2)$ & $(s+1)\bigl(s+\frac n2\bigr)$ \\
+$\det\begin{pmatrix}x_1&x_2\\x_3&x_4\end{pmatrix}$ & $\pa_1\pa_4-\pa_2\pa_3$ & $(s+1)(s+2)$ \\
+$x^2+y^3$ & 下の式 & $\bigl(s+\frac56\bigr)(s+1)\bigl(s+\frac76\bigr)$ \\
+\bottomrule
+\end{tabular}
+\caption{$b$ 関数の例。$P$ が \eqref{E:eq:b} をみたすことは、計算で確かめられる。}\label{E:tab:b}
+\end{table}
+これらの $P$ が \eqref{E:eq:b} をみたすことは、本文や問題で計算する。$b(s)$ が最小であることは、$x^m$ と $x_1x_2$ については問~\ref{pr:E_min} で示し、ほかは引用する\tC。
+
+\begin{ex}[2 次形式]\label{E:ex:quad}
+$f=\sum x_i^2$ とする。$\pa_if^{s+1}=2(s+1)x_if^s$、$\pa_i^2f^{s+1}=2(s+1)f^s+4(s+1)s\,x_i^2f^{s-1}$ を足すと
+\[
+\sum\pa_i^2\,f^{s+1}=\bigl(2n(s+1)+4s(s+1)\bigr)f^s=4(s+1)\bigl(s+\tfrac n2\bigr)f^s .
+\]
+根 $-\frac n2$ は、$f^{1-n/2}$ が調和関数であること（$\sum\pa_i^2f^{1-n/2}=0$）を表している。実数の世界では、これは Newton ポテンシャル $|x|^{2-n}$ である。行列式の場合は、座標を 1~次変換すると $n=4$ の 2~次形式になる。
+\end{ex}
+
+\begin{ex}[尖点]\label{E:ex:cusp}
+$f=x^2+y^3$ とし、$P=\frac1{27}\pa_y^3+\frac y6\pa_x^2\pa_y+\frac x8\pa_x^3+\frac38\pa_x^2$ とする。$Pf^{s+1}$ の 4~つの項は、どれも $(s+1)f^{s-2}$ に、$f$ と $Y:=y^3$ の 2~次式を掛けたものになる（$x^2=f-Y$ で $x$ を消す）。
+\begin{center}\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+項 & $Y^2$ の係数 & $fY$ の係数 & $f^2$ の係数 \\
+\midrule
+$\frac1{27}\pa_y^3$ & $s(s-1)$ & $2s$ & $\frac29$ \\
+$\frac y6\pa_x^2\pa_y$ & $-2s(s-1)$ & $s(2s-1)$ & $0$ \\
+$\frac x8\pa_x^3$ & $s(s-1)$ & $-\frac{s(4s-1)}2$ & $\frac{s(2s+1)}2$ \\
+$\frac38\pa_x^2$ & $0$ & $-\frac{3s}2$ & $\frac{3(2s+1)}4$ \\
+\midrule
+和 & \textcolor{khgreen}{$0$} & \textcolor{khgreen}{$0$} & $s^2+2s+\frac{35}{36}=(s+\frac56)(s+\frac76)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+余分な項が列ごとに消えて、$Pf^{s+1}=(s+\frac56)(s+1)(s+\frac76)f^s$ となる。
+\end{ex}
+
+\paragraph{根とモノドロミー}根 $\alpha$ について $e^{-2\pi\sqrt{-1}\alpha}$ を作ってみる。$x^m$ では、$1$ の $m$ 乗根の全体で、第1巻 例~6.3(1) の、Milnor ファイバー（$m$ 個の点）の上のモノドロミーの固有値である。尖点では、$1$ と $e^{\pm\pi\sqrt{-1}/3}$ で、第1巻 問~17 で求めた $H^1$ の上の固有値 $e^{\pm\pi\sqrt{-1}/3}$ と、$H^0$ の上の $1$ が出ている。
+\begin{thm}[Malgrange、柏原]\label{E:thm:mal}
+\tC\ $f(p)=0$ とし、$p$ の近くの解析的な作用素を使って、\eqref{E:eq:b} で定めた $b$ 関数を $b_{f,p}(s)$ とする。$b_{f,p}(s)$ の根はすべて負の有理数で、$e^{-2\pi\sqrt{-1}\alpha}$（$\alpha$ は根）の全体は、$p$ の十分近くの、$f=0$ の上の点 $q$ での茎 $(\psi_f\C)_q$ に作用する、モノドロミーの固有値を、すべて集めたものと一致する。多項式 $f$ の $b_f(s)$ は、$b_{f,p}(s)$（$p$ は $f=0$ の上の点の全体を動く）の最小公倍数である。
+\end{thm}
+近くの点 $q$ も入れる必要がある。たとえば $f=x_1^2x_2^3$ では、問~\ref{pr:E_calc}(b) と同じ計算で $b_f(s)=(s+\frac12)(s+\frac13)(s+\frac23)(s+1)^2$ が式をみたし、実際に根 $-\frac12$ がある。ところが、原点での Milnor ファイバー $\{x_1^2x_2^3=\varepsilon\}\cong\C^\times$ のモノドロミーの固有値は $1$ だけである。$-1$ は、$x_1=0$ の上のほかの点 $q$（近くで $f$ が $x_1^2$ の形）から、$1$ の $3$ 乗根は、$x_2=0$ の上の点から来る。微分作用素の代数から作った多項式が、つぶれる輪のねじれ方を知っている。根そのものは、固有値より少し細かい情報（固有値の対数の選び方）をもつ。
+
+\subsection{積分を \texorpdfstring{$s$}{s} について延ばす}\label{E:ss:cont}
+ここでは実数の話をする。$g\in\R[x_1,\dots,x_n]$ を、$\R^n$ の上で $g\ge0$ となる、$0$ でない多項式、$\varphi$ を急減少関数（Schwartz の関数）とする。$\Re s>0$ なら
+\[
+\langle g^s,\varphi\rangle:=\int_{\R^n}g(x)^s\varphi(x)\,\dd x
+\]
+は収束し（$g(x)=0$ の所では $g(x)^s=0$ とする）、$s$ について正則である。$\varphi\mapsto\langle g^s,\varphi\rangle$ は緩増加超関数である。
+\begin{thm}\label{E:thm:cont}
+\tP\ $g^s$ は、緩増加超関数に値をもつ、$s\in\C$ の有理型関数に延びる。極は、$b_g(s)$ の根 $\alpha$ から、$0$ 以上の整数を引いた所 $\alpha-k$ にしかない。
+\end{thm}
+\begin{proof}
+$g$ が定数なら明らかだから、定数でないとする。$\Re s$ が大きいとき、$g^{s+1}$ は十分な回数だけ微分できて、\eqref{E:eq:b} は、ふつうの関数の等式として成り立つ。部分積分すると
+\begin{equation}\label{E:eq:cont}
+\langle g^s,\varphi\rangle=\frac1{b_g(s)}\langle P(s)g^{s+1},\varphi\rangle=\frac1{b_g(s)}\langle g^{s+1},P(s)\tra\varphi\rangle
+\end{equation}
+となる。右辺は、$\Re s>-1$ で意味をもつ有理型関数で、一致の定理により、左辺の延長になる。同じことをくり返すと、$1$ ずつ左へ延びる。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\fill[blue!17] (0,-0.5) rectangle (2.6,0.5);\fill[blue!10] (-1.4,-0.5) rectangle (0,0.5);\fill[blue!5] (-2.8,-0.5) rectangle (-1.4,0.5);
+\draw[->] (-4.4,0)--(3.0,0) node[right]{$\Re s$};\foreach \x/\t in {0/0,-1.4/-1,-2.8/-2,-4.2/-3}{\draw (\x,-0.07)--(\x,0.07);\node[text=whc] at (\x,-0.72){\scriptsize$\t$};}
+\node at (1.3,0.28){\small 積分が収束};\draw[->,uqc] (-0.15,0.75)--(-1.3,0.75) node[midway,above]{\scriptsize$\frac1{b(s)}$};\draw[->,uqc] (-1.55,0.75)--(-2.7,0.75) node[midway,above]{\scriptsize$\frac1{b(s+1)}$};
+\foreach \x in {-1.17,-1.4,-1.63,-2.57,-2.8,-3.03,-3.97,-4.2}{\node[khred] at (\x,0){\small$\times$};}
+\end{tikzpicture}\qquad\begin{minipage}{4.6cm}\small\raggedright$\times$ は極の候補で、根を $1$ ずつ左へずらした所に並ぶ（図は、根が $-\frac56,-1,-\frac76$ の場合）。\end{minipage}
+\end{zus}
+$P(s)\tra\varphi$ は、係数が多項式の微分作用素をほどこしたものだから、また急減少関数で、$\varphi$ に連続に依存する。よって、延長した値も、極での Laurent 展開の係数も、$\varphi$ について緩増加超関数である。
+\end{proof}
+
+\begin{ex}[$\delta$ 関数は極から現れる]\label{E:ex:delta}
+$n=1$ で、$x_+^s$（$x>0$ で $x^s$、$x\le0$ で $0$）を考える。$\pa x_+^{s+1}=(s+1)x_+^s$ だから、\eqref{E:eq:cont} と同じ議論で、$x_+^s$ は有理型に延びる。$s\to-1$ とすると
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em]
+(s+1)\,x_+^s=\pa\,x_+^{s+1}\arrow[r,"s\to-1"] & \pa\,Y=\delta
+\end{tikzcd}\qquad$Y=x_+^0$ は、$x>0$ で $1$、$x<0$ で $0$ の関数
+\end{zus}
+で、$s=-1$ は 1~位の極、その留数は $\delta$ である。はしごの言葉では、$x_+^s$ は重さ $s$ の関数で、重さが $-1$ に近づくと、関数ではなく、$0$ だけに台をもつ $\delta$ が現れる。§\ref{A:ss:eq} の 4~つ目の加群 $\sD/\sD x\pa$ の図で、$E$ の $Y$ から $F$ の $\delta$ に下りる赤い矢印が、ここに見えている。
+\end{ex}
+
+\begin{thm}[定数係数の方程式の基本解]\label{E:thm:fund}
+\tP\ (a) $p\in\C[x_1,\dots,x_n]$ を $0$ でない多項式とする。$\R^n$ の上の緩増加超関数 $T$ で、$p\,T=1$ となるものがある。
+
+(b) $\R^n$ の上の、$0$ でない定数係数の微分作用素 $p(\pa)$ には、$p(\pa)E=\delta$ となる緩増加超関数 $E$ がある。
+\end{thm}
+\begin{proof}
+(a) $g:=|p|^2=p\,\bar p$ は、$\R^n$ の上で $0$ 以上の、実係数の多項式である。定理~\ref{E:thm:cont} の $g^s$ の、$s=-1$ のまわりの Laurent 展開を使って
+\[
+T:=\bar p\cdot g^s\ \text{ の、}s=-1\text{ での定数項}
+\]
+とおく。$p$ を掛ける操作は、展開の係数ごとにほどこせるから、$pT$ は、$p\bar pg^s=g^{s+1}$ の $s=-1$ での定数項である。$u=s+1$ とする。$g^u$ は $u=0$ のまわりで有理型で、$u>0$ が $0$ に近づくとき、優収束定理により $\langle g^u,\varphi\rangle\to\int\varphi$ である（$0<u<1$ なら $0\le g^u\le1+g$ で、$g$ の零点の全体は測度 $0$ だから）。有限の極限があるから、$u=0$ は極ではなく、値は $1$ である。よって $pT=1$ となる。図にすると、次のとおりである（$\CTo$ は定数項をとること）。$p$ は $s$ によらないので、四角は可換である。
+\begin{zus}
+\begin{tikzcd}[column sep=4.4em,row sep=1.7em]
+\bar p\,g^s\arrow[r,mapsto,"p\,\cdot"]\arrow[d,mapsto,"\CTo_{s=-1}"'] & g^{s+1}\arrow[d,mapsto,"\CTo_{s=-1}"]\\ T\arrow[r,mapsto,"p\,\cdot"'] & 1
+\end{tikzcd}
+\end{zus}
+
+(b) Fourier 変換 $\widehat E(\xi)=\int e^{-\sqrt{-1}x\xi}E(x)\dd x$ により、$p(\pa)E=\delta$ は $p(\sqrt{-1}\xi)\widehat E=1$ になる。(a) の $T$ を、多項式 $p(\sqrt{-1}\xi)$ について作り、逆 Fourier 変換すればよい。
+\end{proof}
+$\frac1p$ は、$p$ の零点のまわりで積分できないかもしれない。極の所の定数項をとると、その「有限の部分」を取り出せる。$p$ の零点がどんなに複雑でも、証明が 1~行も長くならないのは、$b$ 関数の存在が、$f$ の形を問わないからである。
+
+\subsection{\texorpdfstring{$b$}{b} 関数と、分母の高さ}\label{E:ss:gen}
+\begin{prop}\label{E:prop:gen}
+\tP\ $k\ge1$ とする。$b_f(s)$ が、$-k$ より小さい整数の根をもたなければ、$\C[x,\frac1f]=\We\cdot\frac1{f^k}$ である。
+\end{prop}
+\begin{proof}
+$l\ge k$ とし、\eqref{E:eq:b} に $s=-l-1$ を代入すると、$P(-l-1)\frac1{f^l}=b_f(-l-1)\frac1{f^{l+1}}$ である。$-l-1<-k$ だから $b_f(-l-1)\ne0$ で、$\frac1{f^{l+1}}\in\We\frac1{f^l}$ となる。$\C[x]$ の元は $\frac1{f^k}$ に $f^k$ の倍数を掛けて得られる。
+\end{proof}
+表~\ref{E:tab:b} では、行列式のほかは、$\frac1f$ だけで $\C[x,\frac1f]$ が生成される（2~次形式では、$n$ が $4$ 以上の偶数のときも別である）。行列式や、$n=4$ の 2~次形式では $-2$ が根なので、$\frac1{f^2}$ までとっておけばよい。この場合、$\frac1f$ は $\sum\pa_i^2\frac1f=0$ をみたす調和関数で、上の式では $\frac1{f^2}$ に届かない。次に見るように、$\We[4]\frac1f$ は、実際に $\C[x,\frac1f]$ より小さい。一般に、$-k$ より小さい整数の根がないことは、$\frac1{f^k}$ が生成するための必要条件でもある\tC（[Wa] §2）。
+
+\paragraph{球面の上の積分で見分ける}$f=x_1^2+\cdots+x_4^2$ とし、$\frac1{f^2}\notin\We[4]\frac1f$ を示す。$\R^4\setminus\{0\}$ の上の、$-4$ 次の斉次関数 $h$ について、$\rho(h):=\int_{|x|=1}h\,\dd S$ とおく。$g$ が $-3$ 次の斉次関数なら、$\rho(\pa_ig)=0$ である。実際、発散定理により
+\[
+\rho(\pa_ig)\log R=\int_{1\le|x|\le R}\pa_ig\,\dd x=\int_{|x|=R}g\,\frac{x_i}{|x|}\,\dd S-\int_{|x|=1}g\,x_i\,\dd S=0
+\]
+となる（$g$ は $-3$ 次で、球面の面積は $R^3$ 倍になるから、右の 2~つの積分は等しい）。$\frac1{f^2}=P\frac1f$ とする。$\frac1f$ は $-2$ 次だから、$P$ のうち、次数を $2$ 下げる部分だけを残してよい。それを $\sum c_{\alpha\beta}\pa^\alpha x^\beta$ と、$\pa$ を左に並べて書くと、$|\beta|-|\alpha|=-2$ なので、どの項も $\alpha\ne0$ で、$\pa^\alpha=\pa_i\pa^{\alpha'}$ と書ける。
+\begin{zus}
+\begin{tikzcd}[column sep=4.6em,row sep=0.4em]
+\dfrac1f\arrow[r,mapsto,"\pa^{\alpha'}x^\beta"] & g\arrow[r,mapsto,"\pa_i"] & \pa_ig\arrow[r,mapsto,"\rho"] & 0\\[-1.1em]
+\why{$-2$ 次} & \why{$-3$ 次} & \why{$-4$ 次} & \\
+ & & \dfrac1{f^2}\arrow[r,mapsto,"\rho"] & 2\pi^2
+\end{tikzcd}
+\end{zus}
+よって $P\frac1f$ は $\pa_ig$（$g$ は $-3$ 次）の形の関数の和で、$\rho(P\frac1f)=0$ である。ところが $\rho(\frac1{f^2})$ は 3~次元球面の体積 $2\pi^2$ で、$0$ ではない。よって $\frac1{f^2}\notin\We[4]\frac1f$ である。
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $P(s)f^{s+1}=b_f(s)f^s$。存在は、$\C(s)[x,\frac1f]f^s$ の長さが有限であることから出る。
+\item 例：$\prod(s+\frac jm)$、$(s+1)(s+\frac n2)$、$(s+\frac56)(s+1)(s+\frac76)$。根 $\alpha$ の $e^{-2\pi\sqrt{-1}\alpha}$ はモノドロミーの固有値\tC。
+\item $g^s$ は $s$ の有理型関数に延び、極は根を左へずらした所にある。極の定数項から、$pT=1$ の解が作れる。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★基本}{E_calc}
+次の $f$ について、\eqref{E:eq:b} をみたす $P$ と $b(s)$ を 1~つ求めよ。(a) $x^3$。(b) $x_1^2x_2$。(c) $x(x-1)$（1~変数）。
+\end{probl}
+\begin{probl}{標準}{E_min}
+(a) $f=x^m$ について、$\We[1][s]$ の重さ（$\theta$ の固有値）を使って、$b_f(s)=\prod_{j=1}^m(s+\frac jm)$ が最小であることを示せ。(b) $f=x_1x_2$ について、$b_f(s)=(s+1)^2$ を示せ。
+\end{probl}
+\begin{probl}{★標準}{E_gamma}
+(a) $\langle x_+^s,e^{-x}\rangle$（$\Re s>-1$）を求め、\eqref{E:eq:cont} にあたる式が $\Gamma$ 関数のどの公式かを述べよ。(b) $x_+^s$ の $s=-k-1$（$k\ge0$）での留数が $\frac{(-1)^k}{k!}\delta^{(k)}$ であることを示せ。(c) $|x|^{2s}$（$\R$ の上の $(x^2)^s$）の極を求め、$x^2$ の $b$ 関数の根から予想される候補と比べよ。
+\end{probl}
+\begin{probl}{標準}{E_fund}
+$\R^n$ の上の $g=x_1^2+\cdots+x_n^2$ とする。(a) $\langle g^s,e^{-|x|^2}\rangle=\pi^{n/2}\frac{\Gamma(s+n/2)}{\Gamma(n/2)}$ を示し、極が $s=-\frac n2-k$（$k\ge0$）にしかないことを確かめよ。(b) $b_g(s)$ のもう 1~つの根 $s=-1$ から来る候補は、$n\ge3$ のとき、なぜ極にならないか。(c) $n=3$ のとき、定理~\ref{E:thm:fund}(a) の $T$ は何か。$\sum\pa_i^2$ の基本解との関係を述べよ。
+\end{probl}
