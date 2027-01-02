@@ -1,0 +1,169 @@
+%==================================================
+% 図で学ぶモジュライ空間 第3巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{4mm}
+{\large\sffamily 教材：図で学ぶモジュライ空間}\\[6mm]
+{\Large\sffamily 第 3 巻}\\[8mm]
+{\huge\sffamily\bfseries 接続と束のモジュライ}\\[10mm]
+\fig[0.9]{cover}\\[5mm]
+{\large 全 7 節　／　図で読む　／　全問に途中式つきの解答}\\[7mm]
+{\large 執筆：Claude　／　企画：森}\\[4mm]
+{\large 2027 年 1 月 2 日（v1）}\\[6mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、計算例と図の、プログラムによる別の方法での照合を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+\begin{minipage}{\linewidth}\small 曲面の上の、曲率が $0$ の接続を全部集めて、見かけだけの違いで割る。この巻では、そうしてできる空間を描く。いちばん小さいものは、とがった点が 4 つある枕の形である。同じ空間を、行列の組、安定な正則束という別の顔で見直し、面積や体積を測り、格子点を数える。次に、方程式を 3 つに増やして、四元数の構造をもつ空間へ進む。そこには、第2巻の双曲計量も入っている。最後に、土台を複素曲面に取り替えて、Poisson 構造が現れるところまでを見る。どの節も、図から始める。\end{minipage}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{方程式をモーメント写像とみる（§\ref{A:sec1}・§\ref{B:sec2}）}接続の空間の上のシンプレクティック形式を書き、曲率がモーメント写像であることを証明できる。
+\item \komidashi{行列で描く（§\ref{C:sec3}）}平坦接続の空間を、行列の組で表せる。トーラスでは枕の形、穴あきトーラスでは 3 次曲面になることを、計算で示せる。
+\item \komidashi{測る（§\ref{D:sec4}）}ホロノミーの角度が、接続のねじりを生み出すことを証明できる。種数 $2$ の空間を四面体で描き、体積を、格子点の数から計算できる。
+\item \komidashi{正則束とみる（§\ref{E:sec5}）}安定性の意味を、曲率の釣り合いの絵で説明できる。階数 $2$ の Narasimhan--Seshadri の定理の証明を追える。
+\item \komidashi{方程式を 3 つにする（§\ref{F:sec6}）}Hitchin 方程式の解を、トーラスの場合に全部求められる。双曲計量の方程式が、その特別な場合であることを確かめられる。
+\item \komidashi{曲面に移る（§\ref{G:sec7}）}Poisson 曲面の上の束のモジュライ空間に、Poisson 構造を作り、その葉を、曲線への制限で説明できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}多様体と微分形式（基礎1）、ベクトル束の接続と曲率、Chern 類（基礎2）、Riemann 面の上の直線束と、Riemann--Roch の定理（三種の神器1。主張だけでよい）を使う。Hodge 分解と Serre 双対（基礎4）は、主張を引用する。第1巻からは、商とモーメント写像の考え方を使う。§\ref{F:ss:teich} は、第2巻の方程式 $K=-1$ を使う。§\ref{G:sec7} は、Poisson 構造とシンプレクティック葉（一般化幾何1）を、言葉として使う。
+
+\komidashi{図で読む}図を先に見て、本文は、その読み方として読んでほしい。描き方の約束は、§\ref{A:sec1} の前の「図の読み方」にある。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{平坦接続の空間の絵まで}§\ref{A:sec1}、§\ref{B:ss:omega}・§\ref{B:ss:mom}、§\ref{C:ss:rep}〜§\ref{C:ss:cubic}、§\ref{D:ss:twist}・§\ref{D:ss:area}・§\ref{D:ss:tet}。
+\item \komidashi{安定な束と Hitchin 方程式}§\ref{B:ss:cx}・§\ref{B:ss:line}、§\ref{E:ss:jump}〜§\ref{E:ss:torus}、§\ref{F:ss:hk}〜§\ref{F:ss:teich}。
+\item \komidashi{Poisson 構造}§\ref{B:ss:mom}、§\ref{E:ss:torus}、§\ref{G:sec7}。
+\item \komidashi{はじめは飛ばしてよい}定理~\ref{D:thm:ver} と定理~\ref{D:thm:vol} の証明、定理~\ref{E:thm:NS} の証明の第 2 段以降、定理~\ref{G:thm:pois} の証明。
+\end{itemize}
+★の付いた問題（必須問題）は、解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_area}（§\ref{B:sec2}）、問~\ref{pr:C_tet}（§\ref{C:sec3}）、問~\ref{pr:D_jac}・\ref{pr:D_dumb}（§\ref{D:sec4}）、問~\ref{pr:E_unst}（§\ref{E:sec5}）、問~\ref{pr:F_stab}・\ref{pr:F_D4}（§\ref{F:sec6}）、問~\ref{pr:G_line}（§\ref{G:sec7}）である。
+
+\komidashi{3 つの札}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は、標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は、本文中に証明がある。引用した事実を認めたうえでの証明には、そのことを書いた。
+\item \tQ は、出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用。問題は全 \kisoprobtotal{} 問で、§\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+「証明」とあるものも、右に書いた事実は引用している。
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+トーラスの上の平坦な直線束 & 証明 & §\ref{A:ss:torus} \\
+曲率はモーメント写像 & 証明 & §\ref{B:ss:mom} \\
+モジュライ空間の次元と接空間 & 証明（指数と Hodge 分解は引用） & §\ref{B:ss:tan} \\
+直線束の、曲率が一定の計量 & 証明（Poisson 方程式の可解性は引用） & §\ref{B:ss:line} \\
+平坦接続 $=$ 基本群の表現 & 証明 & §\ref{C:ss:rep} \\
+枕、3 次曲面、$\SU(2)$ の 3 つの角度 & 証明 & §\ref{C:ss:su2}〜§\ref{C:ss:cubic} \\
+既約な所が滑らかであること & 証明 & §\ref{C:ss:smooth} \\
+種数 $2$ の空間が $\CP^3$ であること & 引用。3 次元トーラスの作用と四面体は証明 & §\ref{C:ss:smooth}・§\ref{D:ss:tet} \\
+Goldman のねじりの流れと括弧 & 証明 & §\ref{D:ss:twist}・§\ref{D:ss:bracket} \\
+格子点の数の公式（Verlinde の公式） & 数え上げの等式は証明。正則な切断の次元との一致は引用 & §\ref{D:ss:lat} \\
+モジュライ空間の体積 & 証明 & §\ref{D:ss:lat} \\
+Harder--Narasimhan の部分束 & 階数 $2$ は証明。一般は引用 & §\ref{E:ss:stab} \\
+Narasimhan--Seshadri の定理 & 階数 $2$ は証明（Uhlenbeck のコンパクト性と、正則性は引用）。一般は引用 & §\ref{E:ss:NS} \\
+Betti 数の公式 & 計算は証明。完全な Morse 関数であることは引用 & §\ref{E:ss:YM} \\
+Hitchin 方程式 $=$ 3 つのモーメント写像 & 証明。解の存在定理と、平坦接続との対応は引用 & §\ref{F:ss:hk}・§\ref{F:ss:faces} \\
+トーラスの Higgs 束 & 証明 & §\ref{F:ss:torus} \\
+双曲計量が解になること & 証明。Teichmüller 空間全体との対応は引用 & §\ref{F:ss:teich} \\
+Hitchin 写像の可換性 & 証明。ファイバーがトーラスであることは引用 & §\ref{F:ss:spec} \\
+束の空間の Poisson 構造 & 証明（関数の延長についての仮定を認める） & §\ref{G:ss:biv}・§\ref{G:ss:jac} \\
+葉と、$D$ への制限 & 証明（小平\hbox{--}Spencer の定理は引用） & §\ref{G:ss:leaf} \\
+$\CP^2$ の、$c_2=2$ の束 & Barth の定理を引用 & §\ref{G:ss:conic} \\
+点を通る曲線の係数の可換性 & 証明 & §\ref{G:ss:pts} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\hyoumidashi{この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7 節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：平行移動のずれ、直線束の地図、行列にすると曲がる、3 つの顔 \\
+§\ref{B:sec2} & 曲率はモーメント写像：交点の数、台地の計算、次元、複素化、曲率をならす \\
+§\ref{C:sec3} & 行列の組：球面の上の三角形、枕、3 次曲面、とがる所 \\
+§\ref{D:sec4} & 測る：ねじりの流れ、面積、曲線のつなぎ直し、四面体、格子点と体積 \\
+§\ref{E:sec5} & 安定な束：飛び、折れ線、棒の絵、定理の証明、Betti 数 \\
+§\ref{F:sec6} & 方程式を 3 つに：四元数、トーラスの全解、双曲計量、スペクトル曲線 \\
+§\ref{G:sec7} & 曲面の上の束：定数係数から来る Poisson 構造、葉、2 次曲線、点の組 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\Needspace*{6\baselineskip}
+{\setcounter{tocdepth}{2}\footnotesize\setlength{\parskip}{0pt}
+\linespread{0.95}\selectfont\enlargethispage{2\baselineskip}\tableofcontents}
+\clearpage
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+多様体と写像は滑らかとし、$\Sigma$ は、連結で向きづけられた閉曲面とする。約束を表~\ref{A:tab:conv} にまとめる。いまは読まずに、必要になったら戻ればよい。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{7.3cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意 \\
+\midrule
+$\Sigma$、$X$、$\omega_\Sigma$ & 種数 $g$ の曲面、複素構造を入れた曲面、全面積 $1$ の面積要素 & §\ref{G:sec7} の $X$ は、複素 $2$ 次元 \\
+$F_A$ & $\dd A+A\wedge A$ & 群が $\U(1)$ なら $\dd A$ \\
+$u\cdot A$ & $uAu^{-1}-\dd u\,u^{-1}$ & $\xi$ の作る速度は $-\dd_A\xi$ \\
+$\Om(a,b)$ & $-\int_\Sigma\tr(a\wedge b)$ & 第2巻の $\Om$ とは別のもの \\
+Hamilton ベクトル場 & $\iota_X\Om=-\dd H$ & 第1巻、第2巻と同じ。$\mu(A)=-F_A$ になる \\
+$J$ & $\cA$ の上の複素構造 $a\mapsto\star a$ & $(0,1)$ 成分の上では $i$ 倍。§\ref{E:ss:sub} の $J(A)$ は別のもの \\
+$h_A$ & $\frac i{2\pi}\star F_A$ & $\int\tr h_A\,\omega_\Sigma=\deg E$ \\
+$\mu(E)$ & 傾き $\deg E/\mathrm{rank}\,E$ & モーメント写像の $\mu$ と同じ文字 \\
+$\SU(2)$ の角度 & 固有値が $e^{\pm i\theta}$、$0\le\theta\le\pi$ & $\tr=2\cos\theta$ \\
+$\cM$、$\cM^*$ & 平坦 $\SU(2)$ 接続のモジュライ空間、その既約な部分 & 種数は文脈で決まる \\
+$\cN_g$ & $\prod[A_i,B_i]=-1$ の空間 & 次数 $1$、行列式を決めた安定な束 \\
+$\Delta$ & $\dd^*\dd$。固有値は $0$ 以上 & §\ref{D:ss:tet} の $\Delta$ は四面体 \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+
+%--------------------------------------------------
+\section*{図の読み方}\phantomsection\addcontentsline{toc}{section}{図の読み方}
+%--------------------------------------------------
+色の使い方は、第1巻、第2巻とそろえてある。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[orbl] (0,0) circle (.55 and .2);\node[below=8pt,align=center] at (0,-.1){青：\\対称性、\\曲面の上の曲線};
+\begin{scope}[xshift=3.3cm]\draw[levl] (-.7,-.15)--(.7,.15);\node[below=8pt,align=center] at (0,-.1){橙：\\方程式、\\曲率};\end{scope}
+\begin{scope}[xshift=6.6cm]\draw[quol,fill=quo!12] (-.6,-.15)--(.6,-.15)--(0,.45)--cycle;\node[below=8pt,align=center] at (0,-.1){緑：\\割ったあとの空間、\\モジュライ空間};\end{scope}
+\begin{scope}[xshift=10.1cm]\draw[badl] (-.7,.1)--(.2,.1);\fill[bad] (.6,.1) circle (2pt);\node[below=8pt,align=center] at (0,-.1){赤：\\とがった点、\\不安定な束};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{色の絵}図~\ref{A:fig:phasemap} の背景のように、色で複素数の偏角を表す絵がある。1 周して色がずれていれば、そこで平行移動がずれている。
+\item \komidashi{群 $\SU(2)$ の絵}$\SU(2)$ の行列は、回転の軸（球面の点）と角度で描く。
+\item \komidashi{次元の高い空間}6 次元以上の空間は、そのままでは描けない。四面体、枕、3 次曲面など、角度やトレースを読みとった影として描く。
+\item \komidashi{正確さ}曲面、曲線、格子点、色の絵は、式から計算して描いた。模式図は、巻末に一覧を書いた。
+\end{enumerate}
+\clearpage

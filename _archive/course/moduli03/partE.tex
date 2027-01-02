@@ -1,0 +1,189 @@
+%==================================================
+% 図で学ぶモジュライ空間 第3巻　§5
+%==================================================
+\clearpage
+\section{安定な束：Narasimhan--Seshadri の定理}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 正則ベクトル束を全部集めて同型で割ると、分離しない（Hausdorff でない）空間になる。原因は、次数の大きい部分束である。
+\item 部分束の次数を制限した束を、安定な束と呼ぶ。安定な束は、曲率が一定の接続をもつ束と、ちょうど一致する。
+\item 階数 $2$ の場合に、この定理を証明する。曲率の 2 乗を最小にする列をとり、谷に着くことを示す。
+\item 不安定な束も含めて、曲率の 2 乗の地形を見渡すと、安定な束のモジュライ空間の Betti 数が計算できる。
+\end{enumerate}
+\end{goalbox}
+この節では、$X$ を種数 $g$ のコンパクト Riemann 面、$\omega_\Sigma$ を全面積 $1$ の面積形式とする。
+
+\subsection{束が飛ぶ}\label{E:ss:jump}
+正則ベクトル束の族 $E_t$ で、$t\ne0$ ではどれも同型なのに、$t=0$ だけ違うものがある。
+\Fig{jump}{$\CP^1$ の上の束の族。$t$ が $0$ になった瞬間に、束の種類が飛ぶ。同型類の空間では、$\cO(1)\oplus\cO(-1)$ のどの近傍にも、$\cO\oplus\cO$ が入っている。}{E:fig:jump}
+\begin{ex}\label{E:ex:jump}
+$\CP^1$ の座標を $z$、無限遠のまわりの座標を $w=1/z$ とし、階数 $2$ の束 $E_t$ を、貼り合わせの行列 $\begin{pmatrix}w&t\\0&z\end{pmatrix}$ で作る。$t=0$ なら $\cO(1)\oplus\cO(-1)$ である。$t\ne0$ なら、左から $z$ の行列、右から $w$ の行列を掛けて
+\[
+\begin{pmatrix}1&0\\-\frac zt&1\end{pmatrix}\begin{pmatrix}w&t\\0&z\end{pmatrix}\begin{pmatrix}1&0\\-\frac wt&1\end{pmatrix}=\begin{pmatrix}0&t\\-\frac1t&0\end{pmatrix}
+\]
+と、定数の行列にできる。だから $E_t\cong\cO\oplus\cO$ である。
+\end{ex}
+同じことは、いつでも起こる。$L\subset E$ を正則な直線部分束、$Q=E/L$ とする。$E$ を滑らかに $L\oplus Q$ と分けると
+\begin{equation}\label{E:eq:ext}
+\dbar_E=\begin{pmatrix}\dbar_L&\beta\\0&\dbar_Q\end{pmatrix},\qquad\beta\in\Om^{0,1}(\Hom(Q,L))
+\end{equation}
+と書ける。$\diag(s,1)$ で共役にすると、$\beta$ は $s\beta$ になる。だから、$s\ne0$ の束は、どれも $E$ と同型で、$s\to0$ の極限は $L\oplus Q$ である。第1巻の、$\C^\times$ の軌道が十字に集まる絵と、同じである。
+\youten{集めた空間が分離するためには、$L\oplus Q$ のような束を除かなければならない。}
+
+\subsection{安定性と、折れ線の絵}\label{E:ss:stab}
+\begin{defn}\label{E:def:stab}
+正則ベクトル束 $E$ が\emph{安定}であるとは、$0$ でも $E$ でもない、どの正則部分束 $E'\subset E$ についても
+\begin{equation}\label{E:eq:stab}
+\mu(E')<\mu(E),\qquad\mu=\frac{\deg}{\rk}
+\end{equation}
+となることである。$\le$ なら\emph{半安定}という。傾きの等しい安定な束の直和を、\emph{多重安定}という。
+\end{defn}
+\begin{figure}[H]
+\centering\fig[0.9]{hn}
+\caption{部分束 $E'$ の階数と次数を、点で描く。原点から見た傾きが $\mu$ である。左では、$E$ への線分より上に部分束がある。いちばん外側の折れ線の角に、特別な部分束 $E_1\subset E_2\subset\cdots$ がいる。右では、部分束が、すべて線分の下にある。}\label{E:fig:hn}
+\end{figure}
+\begin{prop}[Harder--Narasimhan、階数 $2$]\label{E:prop:HN}
+\tP\ 階数 $2$ の束 $E$ が半安定でなければ、$\deg L>\mu(E)$ となる直線部分束 $L$ は、ただ 1 つである。
+\end{prop}
+\begin{proof}
+$L$、$L'$ をそのような部分束とし、$L\ne L'$ とする。合成 $L'\to E\to E/L$ は、$0$ でない正則写像だから、$\deg L'\le\deg E-\deg L<\mu(E)$ となり、矛盾する。
+\end{proof}
+一般の階数でも、部分束の列 $0\subset E_1\subset E_2\subset\dots\subset E$ で、商 $E_i/E_{i-1}$ がどれも半安定で、その傾きが順に減っていくものが、$E$ からただ 1 通りに決まる\tC。図の左の折れ線が、それである。
+
+安定な束は、対称性が小さい。
+\begin{lem}\label{E:lem:simple}
+\tP\ (1) $E$、$E'$ が安定で $\mu(E)=\mu(E')$ なら、$0$ でない正則写像 $f:E\to E'$ は同型である。(2) 安定な束の正則な自己準同型は、定数倍だけである。
+\end{lem}
+\begin{proof}
+(1) $f$ の核を $N$、像を含む最小の部分束を $I$ とする。$N\ne0$ なら、$\mu(N)<\mu(E)$ から $\mu(E/N)>\mu(E)$ である。$E/N\to I$ は、一般の点で同型だから $\deg I\ge\deg(E/N)$ で、$\mu(I)>\mu(E')$ となり、$E'$ の安定性に反する。$N=0$ でも、$I\ne E'$ なら同じである。$N=0$、$I=E'$ なら、$\det f$ は、同じ次数の直線束の間の $0$ でない写像で、どこでも $0$ にならない。(2) $f$ の、1 点での固有値 $\lambda$ をとると、$f-\lambda$ は同型でないので、(1) から $0$ である。
+\end{proof}
+
+\subsection{部分束は、曲率を下げる}\label{E:ss:sub}
+\eqref{E:eq:ext} に、Hermite 計量をとる。$L$ と $Q$ が直交するように分けておくと、接続と曲率は
+\begin{equation}\label{E:eq:block}
+\dd_A=\begin{pmatrix}\dd_L&\beta\\-\beta^*&\dd_Q\end{pmatrix},\qquad
+F_A=\begin{pmatrix}F_L-\beta\wedge\beta^*&\pa_A\beta\\-\dbar_A\beta^*&F_Q-\beta^*\wedge\beta\end{pmatrix}
+\end{equation}
+となる。$\beta=b\,\dd\bar z$ とすると、$-\beta\wedge\beta^*=-bb^*\,\dd\bar z\wedge\dd z$ で、$|\dd\bar z|^2=2$ だから
+\begin{equation}\label{E:eq:bars}
+h_A=\frac i{2\pi}\star F_A=\begin{pmatrix}h_L+\frac1{2\pi}|\beta|^2&*\\ *&h_Q-\frac1{2\pi}|\beta|^2\end{pmatrix}
+\end{equation}
+である（$h_L=\frac i{2\pi}\star F_L$）。$\beta$ は、$L$ の側を持ち上げ、$Q$ の側を引き下げる。
+\Fig[0.95]{bars}{棒の高さは、$h_A$ の対角成分である。$\deg L<\mu<\deg Q$ のとき、$\beta$ が、上下の棒を引き寄せて、そろえる。$\deg L>\mu$ なら、$\beta$ は棒を引き離すだけで、そろえられない。}{E:fig:bars}
+\begin{lem}\label{E:lem:low}
+\tP\ 階数 $2$ とし、$h_A-\mu(E)$ の固有値を $\pm\nu_A$（$\nu_A\ge0$、トレースは $0$ にそろえておく）、$J(A)=\bigl(\int\nu_A^2\,\omega_\Sigma\bigr)^{1/2}$ とする。$\dbar_A$ の定める正則束が、$\deg L\ge\mu(E)$ の直線部分束 $L$ をもつなら
+\begin{equation}\label{E:eq:low}
+J(A)\ \ge\ \deg L-\mu(E)+\tfrac1{2\pi}\|\beta\|^2 .
+\end{equation}
+\end{lem}
+\begin{proof}
+面積が $1$ だから $J(A)\ge\int\nu_A$ である。$\nu_A$ は、$h_A-\mu$ の、$L$ 方向の対角成分以上である。\eqref{E:eq:bars} を積分する。
+\end{proof}
+
+\subsection{定理と証明}\label{E:ss:NS}
+\begin{thm}[Narasimhan--Seshadri、Donaldson]\label{E:thm:NS}
+\tP（階数 $2$ の場合。証明の中の (U)、(R) と、楕円型の正則性を引用。一般の階数は\tC）\ 正則ベクトル束 $E\to X$ が安定であることと、$E$ が、曲率が一定で既約な接続（式~\eqref{B:eq:YM} の解）をもつことは、同じである。この接続は、ゲージ変換を除いてただ 1 つである。
+\end{thm}
+\begin{proof}
+\komidashi{曲率が一定 $\Rightarrow$ 安定}$L\subset E$ を直線部分束とする。$h_A=\mu(E)$ と \eqref{E:eq:bars} から、$\deg L+\frac1{2\pi}\|\beta\|^2=\mu(E)$ である。$\beta=0$ なら、接続が $L$ を保ち、既約でない。だから $\beta\ne0$ で、$\deg L<\mu(E)$ となる。
+
+\komidashi{ただ 1 つであること}$A$、$A'$ を、$E$ の正則構造を定める、曲率一定の接続とし、正則な同型 $f:E_A\to E_{A'}$ をとる。$\Hom(E_A,E_{A'})$ の接続は、2 つの定数の曲率が打ち消し合って平坦である。平坦な束では $\dbar^*\dbar=\pa^*\pa$ なので、正則な $f$ は平行である。$f^*f$ は $A$ について平行な Hermite 変換で、$A$ が既約だから定数倍である。よって $f$ は、定数倍を除いてゲージ変換である。
+
+\komidashi{安定 $\Rightarrow$ 曲率が一定、第 1 段（谷へ下る列）}$\det E$ の接続は、定理~\ref{B:thm:line} により、曲率一定のものに決めておく。$E$ の $\cG^\C$ 軌道（$\det$ を保つもの）の上で、$J$ の下限を $m$ とし、$J(A_i)\to m$ となる列をとる。曲率の $L^2$ ノルムが有界なので、次の事実が使える。
+\begin{itemize}[leftmargin=2.2em,before=\raggedright]
+\item[(U)] 2 次元では、行列式が $1$ のゲージ変換で取り替えると、部分列が、$L^2_1$ の弱い意味で、ある接続 $B$ に収束する\tC（Uhlenbeck。$\det E$ の接続は決めてあるので、トレースが $0$ の部分に使う）。
+\item[(R)] $L^2_1$ の接続も正則束を定め、$\cG^\C$ の（$L^2_2$ の）元で、滑らかな接続に移る\tC（Atiyah--Bott）。
+\end{itemize}
+$F_{A_i}$ は $F_B$ に弱収束するので、$J(B)\le m$ である。$B$ の定める正則束を $E_B$ とする。
+
+\komidashi{第 2 段（$E$ から $E_B$ への写像）}正則な同型 $g_i:E\to E_{A_i}$ を、$\|g_i\|_{L^2}=1$ にそろえる。$\dbar g_i=0$ は、$L^2_1$ で有界な係数をもつ楕円型方程式なので、$g_i$ は $L^2_1$ で有界で、部分列が $L^2$ で $g\ne0$ に収束する。$g:E\to E_B$ は、$0$ でない正則写像である。
+
+\komidashi{第 3 段（$g$ が同型でなければ、矛盾）}$\det g$ は定数である（$\det E$ の接続は、どれも同じだから）。$\det g=0$ とする。
+\begin{center}\begin{tikzcd}[column sep=2.6em,row sep=2.2em]
+0\arrow[r] & L\arrow[r] & E\arrow[r]\arrow[d,"g"'] & Q\arrow[r]\arrow[d,some] & 0\\
+ & & E_B & M\arrow[l,hook'] & 
+\end{tikzcd}\end{center}
+$L=\ker g$ とし、$Q=E/L$、$M$ を、$g$ の像を含む $E_B$ の直線部分束とする。$Q\to M$ は $0$ でないので $\deg M\ge\deg Q$ である。$E$ の安定性から $\deg L<\mu(E)$ で、$q:=\deg Q-\mu(E)=\mu(E)-\deg L>0$ とおける。補題~\ref{E:lem:low} を $M\subset E_B$ に使うと
+\[
+m\ \ge\ J(B)\ \ge\ \deg M-\mu(E)\ \ge\ q
+\]
+となる（$B$ は $L^2_1$ でしかないが、(R) により、滑らかな接続を $L^2_2$ の元で動かしたものである。その元を滑らかなもので近似すると、$J$ は連続なので、不等式は極限でも成り立つ）。
+
+ところが、$E$ の軌道の中に、$J<q$ となる接続がある。$L$、$Q$ に曲率一定の接続をとり、\eqref{E:eq:ext} の $\beta$ を、$\dbar\gamma$ を足して、調和なもの（$\pa_A\beta=0$）に取り替える。$E$ は安定なので、$E\not\cong L\oplus Q$ で、$\beta\ne0$ である。$\beta$ を $s\beta$ に替えても、軌道は変わらない。\eqref{E:eq:block} の対角でない成分は $0$ で、$\nu=\bigl|q-\frac{s^2}{2\pi}|\beta|^2\bigr|$ となるから
+\[
+J^2=\int\Bigl(q-\frac{s^2}{2\pi}|\beta|^2\Bigr)^2\omega_\Sigma=q^2-\frac{qs^2}\pi\|\beta\|^2+O(s^4)<q^2
+\]
+が、小さい $s$ で成り立つ。これは $m\ge q$ に矛盾する。
+
+\komidashi{第 4 段（谷の底では、曲率が一定）}よって $g$ は同型で、$B$ は $E$ の軌道に入り、$J(B)=m$ である。ここで軌道は、$L^2_2$ の元で動かしたものまで広げて考える。滑らかな元で近似できるので、$J$ の下限は $m$ のままである。$H=h_B-\mu(E)$ とおく。補題~\ref{E:lem:simple}(2) から、$\dd_B^*\dd_B$ の核は、トレースが $0$ の切断の中では $0$ だけである（$\dd_B\eta=0$ なら $\eta$ は正則だから）。だから、$\dd_B^*\dd_B\eta=-2\pi H$ が解ける。$e^{t\eta}$ で動かすと、\eqref{B:eq:dh} により $H$ の変化率は $-H$ で、$J^2$ の変化率は $-2J(B)^2$ である。$J(B)$ は最小だから、$J(B)=0$、つまり $h_B=\mu(E)$ となる。$L^2_1$ の接続で、曲率が一定のものは、ユニタリなゲージ変換で滑らかな接続に移る（楕円型方程式の正則性\tC）。$E$ が安定なので、$B$ は既約である。
+\end{proof}
+\begin{figure}[H]
+\centering\fig[0.84]{valley}
+\caption{第 3 段の模式図。高さは $J^2$、中心からの距離は $\beta$ の大きさを表す。山の頂上 $L\oplus Q$ は、$E$ の軌道の閉包に入るが、$E$ の軌道は、必ずそこから下れる。だから、列の行き着く先は頂上ではなく、谷である。}\label{E:fig:valley}
+\end{figure}
+安定でない束では、どうなるか。$\deg L>\mu(E)$ の部分束があれば、\eqref{E:eq:low} により、$J$ は $\deg L-\mu(E)$ より小さくならず、曲率はそろえられない（問~\ref{pr:E_unst}）。
+\youten{$J$ の下限が $0$ になるのを妨げるのは、次数の大きい部分束である。安定なら、曲率はそろう。}
+\noindent 定理~\ref{E:thm:NS} と定理~\ref{C:thm:RH} から、次数 $0$、$\det E\cong\cO$ の安定な束のモジュライ空間は、$\pi_1(\Sigma)$ の既約な $\SU(2)$ 表現の空間 $\cM^*$ である。次数が奇数なら、$\det E$ を決めた安定な束のモジュライ空間が、$\cN_g$（式 \eqref{C:eq:odd}）になる。曲率一定の接続から、$\Sigma$ の 1 点 $p$ を除いて $\det E$ の分の曲率を 1 点に押し込めると、$p$ のまわりのホロノミーが $-1$ の、平坦な $\SU(2)$ 接続になるからである。
+
+複素構造は $X$ から決まり、接空間は $H^1(X,\End_0E)$（トレースが $0$ の部分）で、複素 $3g-3$ 次元である。シンプレクティック形式 $\omega$ は、$X$ を変えても変わらない。$\Sigma$ の上の複素構造を動かすと、同じ 1 つのシンプレクティック多様体の上の、複素構造の族ができる。土台を、高い次元のコンパクト Kähler 多様体に替えても、同じ形の対応がある（ゲージ1 定理~3.17）。
+
+\subsection{楕円曲線の上で：枕と、\texorpdfstring{$\CP^1$}{CP1}}\label{E:ss:torus}
+$X=\C/(\Z+\tau\Z)$ を楕円曲線とする。階数 $2$、次数 $0$、$\det E\cong\cO$ の多重安定な束は、$L\oplus L^{-1}$（$\deg L=0$）の形をしている（既約な平坦接続はないから）。$L$ の全体 $\Pic^0(X)$ は $X$ 自身で、$L$ と $L^{-1}$ の順番は区別しないので、モジュライ空間は $X/\{\pm1\}$ である。
+\Fig[0.88]{torusns}{同じ空間の 2 つの顔。左の市松模様を、真ん中は行列のトレースで、右は Weierstrass の $\wp$ 関数（正方形の格子の場合）で写した。右の絵では、角度が保たれている。枕の 4 つの角は、$\wp$ が $2$ 重に巻く 4 点になる。}{E:fig:torusns}
+\begin{ex}\label{E:ex:Sequiv}
+$M^2=\cO$ のとき、$M\oplus M$ のほかに、分かれない拡大 $0\to M\to E\to M\to0$ がある（$H^1(X,\cO)=\C$）。$E$ は半安定だが、平坦なユニタリ接続をもたない（もてば、\eqref{E:eq:bars} と $\deg M=\mu(E)$ から $\beta=0$ となり、分かれてしまう）。$s\to0$ で $M\oplus M$ に飛ぶので、モジュライ空間の点としては、$M\oplus M$ と同じ、枕の角に入れる。
+\end{ex}
+次数が奇数なら、$\det$ を決めると、安定な束はただ 1 つである（問~\ref{pr:E_ell}）。$[A,B]=-1$ の解が 1 つだけだったこと（$\cM_\pi$）に対応する。
+
+\subsection{曲率の 2 乗の地形と、Betti 数}\label{E:ss:YM}
+$\cA$ の上の関数 $S(A)=\int|h_A|^2\omega_\Sigma$ の地形を見る（$|h|^2=\tr h^2$。$S$ は \emph{Yang--Mills 汎関数}の定数倍である）。停留点は、曲率一定の接続か、その直和である（問~\ref{pr:B_grad}）。次数 $1$、階数 $2$ の場合に、高さの順に並べると、図のようになる。
+\Fig[0.86]{strata}{$S$ の停留点。いちばん下は、安定な束のモジュライ空間。その上に、$L\oplus Q$、$\deg L=j+1$、$\deg Q=-j$ が、$j=0,1,2,\dots$ と並ぶ（$\det E$ を決めると、$L$ を選ぶ自由度 $\Jac(X)$ が残る）。}{E:fig:strata}
+$S$ の勾配流で、$L\oplus Q$ に流れ込むのは、$L$ を部分束にもつ不安定な束の全体である。横向きの、下る方向は $H^1(X,\Hom(L,Q))$ で、複素次元は、$\deg\Hom(L,Q)=-(2j+1)$ から
+\[
+d_j=(2j+1)+g-1=2j+g
+\]
+である。$\det E$ の接続を決めておき、行列式が $1$ のゲージ変換の群を $\pm1$ で割ったものを $\bar\cG$ と書く。$\det E$ の接続を決めた $\cA$ も 1 点に縮む空間だから、それを $\bar\cG$ で割ったもの（ホモトピーの意味の商 $B\bar\cG$）のコホモロジーは、群だけから計算できる。そこから、不安定な層の分を引けば、安定な束の分が残る。
+\begin{thm}[Atiyah--Bott]\label{E:thm:betti}
+$\det E$ を決めた、階数 $2$、次数 $1$ の安定な束のモジュライ空間 $\cN_g$ の Poincaré 多項式は
+\begin{equation}\label{E:eq:betti}
+P_t(\cN_g)=\frac{(1+t^3)^{2g}-t^{2g}(1+t)^{2g}}{(1-t^2)(1-t^4)} .
+\end{equation}
+\end{thm}
+\begin{proof}[計算]
+次の 2 つを引用する\tC。(i) $P_t(B\bar\cG)=\frac{(1+t^3)^{2g}}{(1-t^2)(1-t^4)}$。(ii) $S$ は、ゲージ群の作用も込めて「完全な」Morse 関数で、各層の寄与が、打ち消し合わずに足される。$L\oplus Q$ の対称性は、定数倍を除いて $\C^\times$ なので、$j$ 番目の層の寄与は $t^{2d_j}(1+t)^{2g}\frac1{1-t^2}$ である。$j$ について足すと
+\[
+\sum_{j\ge0}t^{2(2j+g)}\,\frac{(1+t)^{2g}}{1-t^2}=\frac{t^{2g}(1+t)^{2g}}{(1-t^2)(1-t^4)}
+\]
+となり、引き算で \eqref{E:eq:betti} が出る。
+\end{proof}
+\Fig[0.84]{betti}{$g=2$ の場合の引き算。四角 1 個が、コホモロジー 1 次元を表す。$t^7$ から先では、すべて打ち消される。残りは $1+t^2+4t^3+t^4+t^6$ で、$\cN_2$ の Betti 数である。左右対称になっている。}{E:fig:betti}
+
+\subsection*{§\ref*{E:sec5} のつまずきやすい点}
+\begin{itemize}[leftmargin=2em,before=\raggedright]
+\item \komidashi{部分束と商}$L\subset E$ のとき、商への写像 $E\to Q$ はあるが、$E$ から $L$ への正則な射影は、一般にはない。$\beta$ は、分かれ方のずれを測る量で、$Q$ から $L$ の向きにある。
+\item \komidashi{安定と半安定}次数と階数が互いに素なら、半安定は安定と同じである。次数 $0$ では違い、その差が、$\cM$ のとがった点になる。
+\item \komidashi{$J$ の最小}$J$ の下限は、どの束の軌道でも有限である。安定なら $0$ で、達成される。半安定でも、多重安定でなければ、$0$ だが達成されない。不安定なら正の数である。
+\end{itemize}
+\begin{keybox}{§\ref*{E:sec5} の要点}
+\begin{itemize}[leftmargin=1.4em,before=\raggedright]
+\item 拡大 $0\to L\to E\to Q\to0$ は、$\beta\to0$ で $L\oplus Q$ に飛ぶ。
+\item $\beta$ は、$L$ の曲率の棒を上げ、$Q$ の棒を下げる。$\deg L<\mu$ なら、そろえられる。
+\item 安定 $\iff$ 曲率一定で既約な接続をもつ。
+\item 楕円曲線では、枕 $=X/\{\pm1\}=\CP^1$。
+\item 曲率の 2 乗の地形から、$P_t(\cN_2)=1+t^2+4t^3+t^4+t^6$。
+\end{itemize}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{基本}{E_P1}
+$\CP^1$ の上の正則ベクトル束は、直線束の直和である（Grothendieck の定理）。これを認めて、階数 $2$ 以上の安定な束が $\CP^1$ の上にないことを示せ。$\pi_1(S^2)$ の表現の側では、何に対応するか。
+\end{probl}
+\begin{probl}{★標準}{E_unst}
+階数 $2$ の束 $E$ が、$\deg L>\mu(E)$ の部分束 $L$ をもつとする。(a) $\cG^\C$ 軌道の上の $J$ の下限は、$\deg L-\mu(E)$ であることを示せ。(b) 下限に達するのは、$E\cong L\oplus Q$ のときだけであることを示せ。
+\end{probl}
+\begin{probl}{標準}{E_ell}
+$X$ を楕円曲線、$p\in X$ とする。分かれない拡大 $0\to\cO\to E\to\cO(p)\to0$ が、同型を除いてただ 1 つあり、安定であることを示せ。また、$\det E\cong\cO(p)$ の階数 $2$ の安定な束は、これだけであることを示せ。
+\end{probl}
+\begin{probl}{標準}{E_g3}
+\eqref{E:eq:betti} で $g=3$ のときの Poincaré 多項式を $t^6$ まで計算し、$\dim\cN_3=12$ の Poincaré 双対性から、全体を求めよ。Euler 数はいくつか。
+\end{probl}
