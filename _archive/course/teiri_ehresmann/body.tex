@@ -1,0 +1,233 @@
+%==================================================
+% 幾何学を支える定理　Ehresmann の定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}固有な沈め込みが局所自明なファイバー束になることを、2~通りに証明する。1~つは底の道を持ち上げて流す証明、もう 1~つはファイバーの管状近傍だけを使う証明である。境界がある場合と、仮定を落とすと崩れる例も入れる。
+
+\komidashi{前提}多様体とベクトル場の流れ（基礎1 §1〜§3）。§\ref{ss:tub} だけは、管状近傍の存在も使う。
+
+\komidashi{引用するもの}流れの存在と滑らかさ（基礎1 定理~3.13）、1 の分割（同 定理~2.29）、沈め込みの局所標準形（同 命題~2.15）、管状近傍定理\tC。例~\ref{e:hyp} では、特異点をもつ超曲面の方程式の全体が代数的集合であること（消去理論）も使う\tC。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+多様体は、滑らかで、Hausdorff かつ第2可算とし、断らなければ境界はない。$\pi:E\to B$ が\emph{固有}とは、コンパクト集合の逆像がコンパクトであることをいう。$F_b:=\pi^{-1}(b)$ と書く。
+
+\section{定理と、流れによる証明}\label{s:flow}
+\begin{thm}[Ehresmann]\label{t:main}
+\tP\ $\pi:E\to B$ を固有な沈め込みとする。各点 $b\in B$ に、開近傍 $V$ と微分同相 $\Phi:V\times F_b\to\pi^{-1}(V)$ で、$\pi\circ\Phi=\mathrm{pr}_1$、$\Phi(b,x)=x$ となるものがある。とくに、$B$ が連結で $E\ne\emptyset$ なら、$\pi$ は全射で、ファイバーはすべて互いに微分同相である。
+\end{thm}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/tube.tex}
+\end{tikzpicture}
+\caption{底の向き（$b$ から $v$ へ）を $E$ に持ち上げ、その流れで $F_b$ を $F_v$ へ運ぶ。青い線が流れの線である。$b$ の左側では、左へ向かう $v$ についての流れをかいた。}\label{f:tube}
+\end{figure}
+
+\begin{lem}[持ち上げ]\label{l:lift}
+\tP\ $V\subset B$ を座標 $y=(y^1,\dots,y^n)$ をもつ開集合とする。$\pi^{-1}(V)$ の上の滑らかなベクトル場 $X_1,\dots,X_n$ で、$\dd\pi(X_i)=\pa/\pa y^i$ となるものがある。
+\end{lem}
+\begin{proof}
+沈め込みの局所標準形により、各点の近くに、$\pi$ が最初の $n$ 個の成分への射影になる座標がある。そこでは $\pa/\pa y^i$ 自身が持ち上げである。これらを 1 の分割 $\{\rho_\alpha\}$ で足し合わせる。$\sum_\alpha\rho_\alpha=1$ なので、$\dd\pi\bigl(\sum_\alpha\rho_\alpha X_i^{(\alpha)}\bigr)=\sum_\alpha\rho_\alpha\,\pa/\pa y^i=\pa/\pa y^i$ である。
+\end{proof}
+
+\begin{proof}[定理~\ref{t:main} の証明]
+$b$ のまわりの座標で、$b=0$、$V=\{|y|<1\}$ とし、$V$ の点を座標で表す。補題~\ref{l:lift} の $X_i$ をとり、$v\in V$ について
+\[
+X_v:=\sum_iv^iX_i,\qquad \dd\pi(X_v)=v\ \text{（定ベクトル）}
+\]
+とおく。$X_v$ の流れを $\varphi^v_t$ と書く。底では、$\varphi^v_t$ は点を速度 $v$ でまっすぐ動かす。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[gray!70,fill=blue!3] (0,0) circle (1.35);
+\foreach \a in {20,65,...,335}{\draw[->,uqc!45] (0,0)--(\a:1.05);}
+\draw[->,uqc] (0,0)--(35:1.1) node[above,black]{$v$};
+\node[bul] at (0,0){};\node[below] at (0,-0.05){$0$};
+\node at (-1.55,1.0){$V$};
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{8.6cm}\small
+点 $v$ ごとに、$0$ から $v$ へ向かう向きの場 $X_v$ を使い、時刻 $1$ まで流す。$n$ 本の場を順に流すのではなく 1~回で流すので、$X_i$ どうしが可換かどうかは関係しない。
+\end{minipage}
+\end{center}
+
+\komidashi{流れは途中で止まらない}$e\in\pi^{-1}(sv)$（$0\le s\le1$）とする。$\varphi^v_t(e)$ は、定義されている限り点 $(s+t)v$ の上にある。だから、$0\le s+t\le1$ の間は、線分 $[0,v]$ の逆像の中にとどまる。$\pi$ は固有なので、これはコンパクトである。流れの定義域は開集合なので（基礎1 定理~3.13）、コンパクト集合の点からは、点によらない一定の時間だけ必ず流せる。だから、コンパクト集合の中にとどまる積分曲線は延ばせて、$\varphi^v_t(e)$ は $-s\le t\le1-s$ のすべてで定義される。\emph{固有性を使うのは、ここだけ}である。
+
+\komidashi{自明化}そこで
+\[
+\Phi(v,x):=\varphi^v_1(x)\quad(x\in F_0),\qquad \Psi(e):=\bigl(\pi(e),\ \varphi^{\pi(e)}_{-1}(e)\bigr)\quad(e\in\pi^{-1}(V))
+\]
+とおく。$\Phi(v,x)$ は $v$ の上にあり、$\Psi(e)$ の第2成分は $F_0$ に入る。$\varphi^v_{-1}$ は $\varphi^v_1$ の逆なので、$\Phi$ と $\Psi$ は互いに逆である。$V\times\pi^{-1}(V)$ の上のベクトル場 $(0,X_v)$ は滑らかだから、その流れ $(v,e)\mapsto(v,\varphi^v_t(e))$ は、定義される開集合の上で滑らかである。よって $\Phi$ と $\Psi$ は滑らかで（$F_0$ は $\pi^{-1}(V)$ の部分多様体なので、値を $F_0$ の中と見ても滑らかである）、$\Phi(0,x)=x$ である。
+
+\komidashi{連結な $B$}ファイバーの微分同相類は局所的に一定である（空集合も 1~つの類と数える）。だから $B$ が連結なら一定で、$E\ne\emptyset$ なら空ではない。
+\end{proof}
+
+\section{仮定を落とすと}\label{s:hanrei}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/hanrei.tex}
+\end{tikzpicture}
+\caption{局所自明でない例。(a)、(b) は横座標への射影、(c) は関数の等高線。赤いファイバーの前後で形が変わる。(b) では、赤の外側が 1~本の線分（緑）、内側が 2~本の線分（青）である。}\label{f:hanrei}
+\end{figure}
+\begin{enumerate}[label=(\alph*)]
+\item \komidashi{固有でない}$E=\R^2\setminus\{0\}$、$\pi(x,y)=x$。$\pi$ は全射な沈め込みだが、$0$ の上だけファイバーが 2~つに切れる。$\pa_x$ の流れは、穴にぶつかった線の上で止まる。
+\item \komidashi{縁で沈め込みでない}$E=\{|x|<2,\ |y|\le2,\ x^2+y^2\ge1\}$、$\pi:E\to(-2,2)$、$\pi(x,y)=x$。$\pi$ は固有で、縁も込めた各点で $\dd\pi\ne0$ である。しかし、縁に制限すると $(\pm1,0)$ で臨界点になり、$|x|<1$ ではファイバーは 2~本の線分、$|x|\ge1$ では 1~本の線分になる。
+\item \komidashi{臨界点がある}$x^2-y^2$ の等高線は、$0$ の前後でつなぎ方が変わる。固有な場合も同じことが起こる（図~\ref{f:torus} の赤い高さ）。
+\end{enumerate}
+(b) から、境界があるときは、境界の上でも沈め込みだと仮定しなければならないことが分かる。逆に、固有なら、それだけ仮定すれば十分である。
+
+\section{境界や部分多様体があるとき}\label{s:bdry}
+\begin{thm}[組の版]\label{t:pair}
+\tP\ $E$ を境界 $\pa E$ をもつ多様体、$B$ を境界のない多様体、$\pi:E\to B$ を固有で滑らかな写像とし、$\pi$ と $\pi|_{\pa E}$ がともに沈め込みだとする。このとき、定理~\ref{t:main} の $\Phi$ を、$V\times\pa F_b$ を $\pi^{-1}(V)\cap\pa E$ に移すようにとれる。$\pa F_b=F_b\cap\pa E$ である。$\pa E$ の代わりに、$E$（境界なし）の閉部分多様体 $N$ で、$\pi|_N$ が沈め込みであるものをとっても、$\pa F_b$ を $F_b\cap N$ に替えて同じことが成り立つ。
+\end{thm}
+\begin{proof}
+$\pa E$（または $N$）に接する持ち上げ $X_i$ があればよい。接していれば、解の一意性から、$\pa E$ の点を通る積分曲線は $\pa E$ を離れず、内部の点を通る積分曲線は $\pa E$ に着かない。縁の点の近くの流れは、座標で $X_i$ を縁の外まで滑らかに延ばして考えればよく、縁に接しているので、$E$ の点は $E$ の中を流れる。だから、定理~\ref{t:main} の証明の議論はそのまま使える。
+
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\begin{scope}\clip (-2.2,-0.9) rectangle (2.2,1.15);
+\fill[uqc!8] (-2.3,0.95) .. controls (-0.8,0.45) and (0.8,1.3) .. (2.3,0.7)--(2.3,-1)--(-2.3,-1)--cycle;
+\foreach \s in {0,-0.4,-0.8,-1.2}{\draw[uqc,->] (-2.1,0.86+\s) .. controls (-0.8,0.5+\s*0.95) and (0.8,1.25+\s*0.9) .. (2.1,0.77+\s);}
+\end{scope}
+\draw[khred] (-2.3,0.95) .. controls (-0.8,0.45) and (0.8,1.3) .. (2.3,0.7) node[right]{$\pa E$};
+\draw (-2.3,-1.35)--(2.3,-1.35) node[right]{$B$};\draw[->] (-0.5,-1.15)--(0.5,-1.15);
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.2cm}\small
+縁に沿う場を選べば、流れは縁を縁に運ぶ。図~\ref{f:hanrei}(b) では、縁の接線が縦になる 2~点で、縁に沿って横へ進めない。
+\end{minipage}
+\end{center}
+持ち上げは 1 の分割で貼れて（$\pa E$ に接することも保たれる）、$\pa E$ から離れた所では補題~\ref{l:lift} のものでよいので、1~点 $p\in\pa E$ の近くで作れば十分である。$s\ge0$ を、$p$ の近くで $\pa E=\{s=0\}$、$\dd s\ne0$ となる関数とする。$\Ker\dd s_p=T_p\pa E$ の上で $\dd\pi$ は全射だから、$(\pi,s)$ の $p$ での微分は全射である。したがって、$(y\circ\pi,\,s)$ に関数を足して $p$ のまわりの座標にできる。この座標での $X_i=\pa/\pa y^i$ は、$\dd\pi(X_i)=\pa/\pa y^i$ と $\dd s(X_i)=0$ をみたす。$N$ のときは、$s$ の代わりに、$N=\{u=0\}$ で $\dd u$ が全射となる $u=(u^1,\dots,u^k)$ を使えばよい。$F_b$ の境界が $F_b\cap\pa E$ であることも、この座標から分かる。
+\end{proof}
+
+底に端があるときは、区間の場合がよく使われる。Morse 理論で「臨界値をまたがなければ形は変わらない」という部分である。
+\begin{cor}\label{c:morse}
+\tP\ $a<b$、$W$ を境界つきの多様体、$h:W\to[a,b]$ を固有で滑らかな関数とする。$h$ が臨界点をもたず、$\pa W=h^{-1}(a)\sqcup h^{-1}(b)$ なら、$W\cong h^{-1}(a)\times[a,b]$ で、$h$ は第2成分に対応する。
+\end{cor}
+\begin{proof}
+補題~\ref{l:lift} と同じく、$\dd h(X)=1$ となるベクトル場 $X$ をとる（縁の近くでは、$h$ を座標の 1~つにとれる）。$x\in h^{-1}(a)$ から出る $X$ の積分曲線の上では、$h$ は傾き $1$ で増える。$W$ の縁は $h=a,b$ の所だけだから、$h<b$ の間に縁に着くことはない。$W=h^{-1}([a,b])$ はコンパクトなので、曲線は $h=b$ になるまで延びる。$(x,t)\mapsto\varphi_{t-a}(x)$ が求める写像で、逆は $e\mapsto(\varphi_{a-h(e)}(e),h(e))$ である。縁の点の近くでは、座標で $X$ を縁の外まで滑らかに延ばして流れを考えれば、滑らかさも分かる。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/torus.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7cm}\small
+立てたトーラスの高さ $h$。赤い 4~つの値が臨界値で、そこで等高線の形が変わる。臨界値の間にある $[a,b]$ の上（青い部分）は、$h^{-1}(a)\times[a,b]$、すなわち 2~つの円柱である。
+\end{minipage}
+\caption{臨界値をまたがない範囲は、積になる}\label{f:torus}
+\end{figure}
+
+\section{流れを使わない証明}\label{ss:tub}
+ファイバーが 1~つコンパクトなら、その近くだけは、$\pi$ が固有でなくても積になる。固有性は、「その近く」が $\pi^{-1}(V)$ の全体だと言うために使う。
+\begin{prop}\label{p:tub}
+\tP\ $\pi:E\to B$ を沈め込みとし、$F_b$ は空でなくコンパクトだとする。$b$ の開近傍 $V$、$F_b$ の開近傍 $W'\subset\pi^{-1}(V)$、滑らかな写像 $r:W'\to F_b$ があって、$(\pi,r):W'\to V\times F_b$ は微分同相である。
+\end{prop}
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\fill[uqc!7] (-1.5,-1.1) .. controls (-1.1,-0.4) and (-1.7,0.5) .. (-1.25,1.2)--(1.35,1.2) .. controls (1.0,0.5) and (1.7,-0.5) .. (1.3,-1.1)--cycle;
+\draw[uqc!60,densely dashed] (-1.5,-1.1) .. controls (-1.1,-0.4) and (-1.7,0.5) .. (-1.25,1.2) (1.35,1.2) .. controls (1.0,0.5) and (1.7,-0.5) .. (1.3,-1.1);
+\node[uqc] at (1.72,0.95){$W$};
+\fill[khgreen!13] (-0.8,-1.1) rectangle (0.8,1.2);
+\node[khgreen] at (-0.55,1.42){$W'$};
+\draw[khred] (0,-1.1)--(0,1.2) node[above]{$F_b$};
+\foreach \y in {-0.8,-0.35,0.1,0.55,1.0}{\draw[->,smc] (0.72,\y+0.07)--(0.06,\y);\draw[->,smc] (-0.72,\y-0.07)--(-0.06,\y);}
+\node[smc] at (0.98,0.1){$r$};
+\draw (-2,-1.6)--(2,-1.6) node[right]{$B$};\draw[khgreen] (-0.8,-1.6)--(0.8,-1.6);\node[khgreen,below] at (0.6,-1.62){$V$};
+\fill[khred] (0,-1.6) circle(1.4pt) node[below=1pt]{$b$};
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.4cm}\small
+$r$ は、$F_b$ の管状近傍 $W$ から $F_b$ への射影である。$\pi$ が底の座標を、$r$ がファイバーの座標を与える。どちらの座標も初めから決まっているので、微分方程式を解く必要がない。
+\end{minipage}
+\end{center}
+\begin{proof}
+$F_b$ の管状近傍 $W$ と、滑らかなレトラクション $r:W\to F_b$（$r|_{F_b}=\id$）をとり、$G:=(\pi,r):W\to B\times F_b$ とおく。$x\in F_b$ で $\dd G(\xi)=0$ なら、$\dd\pi(\xi)=0$ から $\xi\in T_xF_b$ で、$\xi=\dd r(\xi)=0$ である。次元が等しいので、$G$ は $F_b$ の各点の近くで微分同相になる。
+
+$W$ を小さくとり直せば、$G$ は単射である。そうでなければ、$x_k\ne x_k'$、$G(x_k)=G(x'_k)$ で、$F_b$ に近づく点列がある。$F_b$ はコンパクトなので、部分列をとって $x_k\to x$、$x'_k\to x'$（$x,x'\in F_b$）としてよい。$G(x)=G(x')$ から $x=x'$ となり、$x$ の近くで $G$ が単射であることに反する。
+
+よって $G$ は $W$ から開集合 $G(W)$ への微分同相である。$G(W)\supset\{b\}\times F_b$ で $F_b$ はコンパクトだから、$V\times F_b\subset G(W)$ となる $b$ の開近傍 $V$ がある。$W':=G^{-1}(V\times F_b)$ とおけばよい。
+\end{proof}
+
+\begin{proof}[定理~\ref{t:main} の別証明]
+固有な写像は閉写像なので、$\pi(E\setminus W)$ は $b$ を含まない閉集合である。$V$ をこれと交わらないように小さくとると $\pi^{-1}(V)\subset W$ で、$W'=\pi^{-1}(V)$ となる。$\Phi:=(\pi,r)^{-1}$ が求める自明化である（$F_b=\emptyset$ のときは、$\pi(E)$ が閉集合であることから $\pi^{-1}(V)=\emptyset$ とできる）。
+\end{proof}
+
+この証明から、流れの証明では見えにくい事実が出る。
+\begin{cor}[ファイバーがコンパクトで連結なら、固有]\label{c:conn}
+\tP\ 沈め込み $\pi:E\to B$ のファイバーが、すべて空でなく、コンパクトで連結だとする。このとき $\pi$ は固有で、したがって局所自明である。
+\end{cor}
+\begin{proof}
+命題~\ref{p:tub} の $W'$ をとる。$v\in V$ について、$F_v\cap W'$ は $F_v$ の開集合で、$F_b$ と微分同相だからコンパクト、とくに $F_v$ の閉集合である。空でなく、$F_v$ は連結だから、$F_v\cap W'=F_v$ となる。よって $\pi^{-1}(V)=W'\cong V\times F_b$ である。$B$ のコンパクト集合は、このような $V$ に入る有限個のコンパクト集合の和だから、$\pi$ は固有である。
+\end{proof}
+連結でなければ、これは成り立たない。$(\R\times S^1)\sqcup((0,\infty)\times S^1)\to\R$ のファイバーはすべてコンパクトだが、$0$ を境に円の個数が 1 から 2 に変わる。
+
+\begin{rem}[ファイバーがコンパクトでないとき]
+接続（各点で $\dd\pi$ の核の補空間を滑らかに選んだもの）が\emph{完備}とは、底のどの曲線も、始点の上のどの点からも、全体を水平に持ち上げられることをいう。§\ref{s:flow} の証明は、完備な接続があれば、固有でなくても使える。逆に、滑らかなファイバー束には、必ず完備な接続がある\tC（[dH]。それまでの文献にある証明には誤りや欠けた所があるという、同論文の指摘がある）。
+\end{rem}
+
+\section{使われる所}\label{s:use}
+\begin{ex}[超曲面の族]\label{e:hyp}
+\tP\ $\CP^N$ の次数 $d$ の滑らかな超曲面は、すべて互いに微分同相である。4次元多様体4 §2.3 では、$\CP^3$ の場合に使った。$d\ge1$ とし、$F$ の零点 $z\ne0$ のどこでも $\dd F\ne0$ となる $d$ 次同次多項式 $F$ の全体を $U$ とし、
+\[
+E:=\{([z],F)\in\CP^N\times U:F(z)=0\}\longrightarrow U
+\]
+を考える。点 $([z],F)\in E$ では、$z$ の方向の微分 $\dd_zF$ が $0$ でなく、複素線形だから $\C$ への全射である。$F$ は同次なので、$F(z)=0$ なら $\dd_zF$ は $z$ 自身の方向には消え、$\CP^N$ の接空間の上の全射になる。よって $E$ は多様体で、$F$ をどう動かしても、$z$ を動かして方程式を保てる。すなわち、射影は沈め込みである。$\CP^N$ がコンパクトなので固有でもある。$U$ は $\sum_jz_j^d$ を含み、線形空間から代数的集合を除いたものである。$U$ の 2~点を通る複素直線は、除いた集合と有限個の点でしか交わらないので、$U$ は連結である。定理~\ref{t:main} を使えばよい。
+\end{ex}
+\begin{ex}[変わらないのは、滑らかな構造だけ]\label{e:tau}
+$\C/(\Z+\tau\Z)$（$\Im\tau>0$）を束ねると、上半平面の上の、固有な正則沈め込みになる。ファイバーはどれも $T^2$ と微分同相だが、$\mathrm{SL}(2,\Z)$ で移り合わない $\tau$ どうしでは、複素多様体として同型でない。だから $\Phi$ を正則にとることはできない。定理~\ref{t:main} があるので、複素構造の変形を、$1$ つの多様体の上で複素構造を動かすことだと考えてよい。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[fill=uqc!9,draw=uqc] (0,0)--(1.5,0)--(1.5,1.4)--(0,1.4)--cycle;\draw[uqc!60] (0.75,0)--(0.75,1.4) (0,0.7)--(1.5,0.7);
+\node[below] at (0.75,-0.05){$\tau=i$ のとき};
+\draw[->] (2.3,0.7)--(3.7,0.7) node[midway,above]{$\Phi$：実線形};
+\begin{scope}[shift={(4.4,0)}]\draw[fill=khgreen!9,draw=khgreen] (0,0)--(1.5,0)--(2.4,1.15)--(0.9,1.15)--cycle;\draw[khgreen!60] (0.75,0)--(1.65,1.15) (0.45,0.575)--(1.95,0.575);
+\node[below] at (0.9,-0.05){一般の $\tau$};\end{scope}
+\node[right,align=left] at (7.3,0.65){向かい合う辺を貼れば、\\どちらも $T^2$ になる。};
+\end{tikzpicture}
+\end{center}
+\end{ex}
+\begin{ex}[円周の上の束とモノドロミー]\label{e:mono}
+$E\to S^1$ を固有な沈め込みとする。$E$ を 1~点の上で切り開くと、系~\ref{c:morse} により $F\times[0,1]$ になる。だから $E$ は、微分同相 $\mu:F\to F$ で両端を貼った $F\times[0,1]/(x,1)\sim(\mu(x),0)$ である。$\mu$ を\emph{モノドロミー}という。
+\begin{center}
+\begin{tikzpicture}[gph]
+\input{fig/mob.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.6cm}\small
+Möbius の帯から中心の円への射影は、定理~\ref{t:pair} の仮定をみたす（縁に接する持ち上げで流せば、上と同じになる）。ファイバーは線分（赤、緑）で、青い線に沿って 1~周すると上下が入れ替わる。$\mu(x)=-x$ である。
+\end{minipage}
+\end{center}
+\end{ex}
+\begin{ex}[方程式を動かす]
+方程式の解の空間を助変数 $s\in[0,1]$ で動かすとき、全体がコンパクトな多様体で、縁が両端の解の空間だけからなり、$s$ への射影が沈め込みなら、両端の解の空間は微分同相である（系~\ref{c:morse}）。SW ホモトピー2 定理~2.8 は、無限次元の方程式を有限次元で近似するときに、これを使う。そこでは、さらに群の作用と両立させる（問~\ref{pr:equi}）。
+\end{ex}
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{un}
+写像 $\U(n)\to S^{2n-1}$、$A\mapsto Ae_1$ が、$\U(n-1)$ をファイバーとするファイバー束であることを、定理~\ref{t:main} から示せ。
+\end{probl}
+\begin{probl}{標準}{cubic}
+$f:\R^2\to\R$、$f(x,y)=x+x^2y$ は沈め込みだが、局所自明でないことを示せ。
+\end{probl}
+\begin{probl}{標準}{equi}
+定理~\ref{t:main} の仮定に加えて、コンパクト Lie 群 $G$ が $E$ に滑らかに作用し、$\pi(ge)=\pi(e)$ だとする。$\Phi(v,gx)=g\,\Phi(v,x)$ となるように $\Phi$ をとれることを示せ。
+\end{probl}
+
+\section*{解答}\phantomsection
+\begin{soll}{un}
+$\U(n)$ はコンパクトなので、写像は固有である。$A\in\U(n)$ での接ベクトルは $AX$（$X$ は歪 Hermite 行列）で、$AXe_1$ に移る。$T_{Ae_1}S^{2n-1}$ の元は $Aw$（$w$ の第1成分 $w_1$ が純虚数）と書ける。第1列が $w$、第1行が $(w_1,-\bar w_2,\dots,-\bar w_n)$ で、ほかの成分が $0$ の行列は歪 Hermite だから、微分は全射である。$e_1$ の上のファイバーは $\{A:Ae_1=e_1\}=\U(n-1)$ である。$n\ge1$ で $S^{2n-1}$ は連結なので、どのファイバーもこれと微分同相である。
+\end{soll}
+\begin{soll}{cubic}
+$f_x=1+2xy$、$f_y=x^2$ である。$f_y=0$ なら $x=0$ で、そのとき $f_x=1$ だから、臨界点はない。$c\ne0$ のとき、$f=c$ の上では $x\ne0$ で、$y=(c-x)/x^2$ となる。よって $f^{-1}(c)$ は、$x>0$ と $x<0$ の部分の 2~つの曲線である。$f^{-1}(0)=\{x(1+xy)=0\}$ は、直線 $x=0$ と、双曲線 $xy=-1$ の 2~つの枝の、3~つの曲線からなる（図の赤）。成分の数が $0$ で変わるので、$0$ の近くで局所自明でない。
+\begin{center}
+\begin{tikzpicture}[gph]
+\input{fig/cubic.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{6.4cm}\small
+$f=c$ の等高線。緑が $c\ne0$、赤が $c=0$。$c\to0$ のとき、緑の 2~つの枝の一方が、赤い直線と、双曲線の 1~つの枝とに分かれる。
+\end{minipage}
+\end{center}
+\end{soll}
+\begin{soll}{equi}
+補題~\ref{l:lift} の $X_i$ を、$G$ の Haar 測度（全体の測度を $1$ とする）で平均して、$\bar X_i:=\int_Gg_*X_i\,\dd g$ とおく。$\pi\circ g=\pi$ だから $\dd\pi(g_*X_i)=\pa/\pa y^i$ で、平均しても $\dd\pi(\bar X_i)=\pa/\pa y^i$ である。$\bar X_i$ は $G$ 不変なので、$\sum_iv^i\bar X_i$ の流れは $G$ の作用と可換である。よって $\Phi(v,gx)=\varphi^v_1(gx)=g\,\varphi^v_1(x)$ となる。
+\end{soll}

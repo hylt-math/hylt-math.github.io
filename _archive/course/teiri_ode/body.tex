@@ -1,0 +1,212 @@
+%==================================================
+% 幾何学を支える定理　常微分方程式の解の滑らかな依存　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}常微分方程式の解が、時刻・初期時刻・初期値・助変数のすべてについて滑らかなことを示す。基礎1 の付録 §A.3 には、縮小写像と Grönwall の不等式による証明がすでにある。ここでは別の道をとり、解の曲線全体を関数空間の 1~点とみて、陰関数定理を 1~回だけ使う。存在、一意性、滑らかさが、同じ 1~つの計算から出る。
+
+\komidashi{前提}$C^r$ 級写像の微分（Banach 空間の間の写像でも、定義と連鎖律は同じ）と、一様収束。
+
+\komidashi{引用するもの}縮小写像の原理と、作用素の Neumann 級数だけを使う。Banach 空間の陰関数定理も、§\ref{s:ift} で証明する。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。
+\end{keybox}
+
+\section{定理と考え方}\label{s:thm}
+$\Omega\subset\R\times\R^n\times\R^m$ を開集合、$f:\Omega\to\R^n$ を $C^r$ 級写像（$1\le r\le\infty$）とし、方程式
+\begin{equation}\label{e:ode}
+\dot x(t)=f(t,x(t),\mu),\qquad x(t_0)=x_0
+\end{equation}
+を考える。$\mu\in\R^m$ は助変数で、$f$ は時刻 $t$ にも依存してよい。
+
+\begin{thm}\label{t:main}
+\tP
+\begin{enumerate}
+\item \komidashi{存在}$(t_0,x_0,\mu)\in\Omega$ なら、\eqref{e:ode} は $t_0$ のまわりの区間で解をもつ。
+\item \komidashi{一意性}\eqref{e:ode} の 2~つの解は、共通の定義区間の上で一致する。
+\item \komidashi{滑らかな依存}$t_0$ と $t_1$ を両端とする閉区間で \eqref{e:ode} の解が存在するような $(t_1,t_0,x_0,\mu)$ の全体を $\mathcal D$ とし、その解の時刻 $t_1$ での値を $\phi(t_1;t_0,x_0,\mu)$ と書く（$t_1=t_0$ なら、条件は $(t_0,x_0,\mu)\in\Omega$、値は $x_0$）。$\mathcal D$ は開集合で、$\phi:\mathcal D\to\R^n$ は $C^r$ 級である。
+\end{enumerate}
+\end{thm}
+(3) には「ある解が長い時間 $[t_0,t_1]$ まで延びていれば、初期値や助変数を少し変えた解も、同じ所まで延びる」ことも入っている。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/kansu.tex}
+\end{tikzpicture}
+\caption{左の曲線 1~本が、右の 1~点である。助変数 $p$ を動かすと、解は関数空間の中で、$F=0$ で決まるグラフの上を動く。}\label{f:kansu}
+\end{figure}
+
+\paragraph{時間の長さも助変数にする}$T:=t_1-t_0$ とおき、時間を $t=t_0+sT$（$0\le s\le1$）と目盛り直して、$\gamma(s):=x(t_0+sT)$ と書く。$p:=(t_0,T,x_0,\mu)$ とまとめ、$\mathcal E:=C^0([0,1],\R^n)$（ノルムは $\nr\gamma=\max_s|\gamma(s)|$）とする。積分で書いた方程式は
+\begin{equation}\label{e:F}
+F(p,\gamma)=0,\qquad F(p,\gamma)(s):=\gamma(s)-x_0-T\int_0^sf\bigl(t_0+\sigma T,\ \gamma(\sigma),\ \mu\bigr)\,\dd\sigma
+\end{equation}
+となる。$T\ne0$ なら、$F(p,\gamma)=0$ は、$\gamma$ が $t_0$ から $t_1=t_0+T$ までの \eqref{e:ode} の解であることと同じである（$T<0$ でもよい）。$T=0$ なら、解は定数 $\gamma\equiv x_0$ である。この目盛り直しの利点は 2~つある。
+\begin{itemize}
+\item どの解も、同じ空間 $\mathcal E$ の元になる。短い時間の解は、$T=0$ の自明な解の近くにある。
+\item $\phi(t_0+T;t_0,x_0,\mu)=\gamma(1)$ である。曲線に値 $\gamma(1)$ を対応させる写像は線形で連続だから、$\gamma$ が $p$ について $C^r$ 級なら、$\phi$ は時刻も含めて $C^r$ 級である。
+\end{itemize}
+
+\section{道具}\label{s:ift}
+\begin{lem}[$\Omega$ 補題]\label{l:omega}
+\tP\ $O\subset\R^N$ を開集合、$f:O\to\R^n$ を $C^r$ 級写像（$0\le r\le\infty$）とする。$\mathcal O:=\{c\in C^0([0,1],\R^N):c([0,1])\subset O\}$ は開集合で、$f_*:\mathcal O\to C^0([0,1],\R^n)$、$f_*(c):=f\circ c$ は $C^r$ 級である。$r\ge1$ なら $(Df_*(c)h)(s)=Df(c(s))\,h(s)$ である。
+\end{lem}
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\fill[uqc!8] plot[domain=0:4,samples=40] (\x,{0.5*sin(70*\x)+0.38})--plot[domain=4:0,samples=40] (\x,{0.5*sin(70*\x)-0.38})--cycle;
+\draw[uqc] plot[domain=0:4,samples=60] (\x,{0.5*sin(70*\x)});\draw[khgreen] plot[domain=0:4,samples=60] (\x,{0.5*sin(70*\x)+0.16+0.1*sin(160*\x)});
+\foreach \x in {0.35,0.95,...,3.8}{\draw[->,khred] (\x,{0.5*sin(70*\x)})--(\x,{0.5*sin(70*\x)+0.15+0.1*sin(160*\x)});}
+\node[uqc,left] at (0,0){$c$};\node[khgreen,right] at (4,-0.25){$c+h$};
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{7.6cm}\small
+$c$ の像のまわりのコンパクトな帯の上で、$f$ とその微分は一様連続である。だから、各点の微分をそのまま並べたものが、関数空間での微分になる。
+\end{minipage}
+\end{center}
+\begin{proof}
+$c\in\mathcal O$ とし、$c([0,1])$ の閉じた $\delta$ 近傍 $K$ が $O$ に入るように $\delta>0$ をとる。$\nr h\le\delta$ なら $c+h$ の像は $K$ に入るので、$\mathcal O$ は開集合である。$f$ は $K$ の上で一様連続だから、$\nr h\to0$ のとき $\nr{f\circ(c+h)-f\circ c}\to0$ となり、$f_*$ は連続である。$r\ge1$ なら
+\[
+f(c+h)-f(c)-Df(c)h=\int_0^1\bigl(Df(c+\tau h)-Df(c)\bigr)h\,\dd\tau
+\]
+で、$Df$ も $K$ の上で一様連続だから、右辺のノルムは $\nr h$ より高次に小さい。よって $f_*$ は微分可能で、微分は上の式で与えられる。$c\mapsto Df_*(c)$ は、連続な写像 $(Df)_*$ と、行列値関数 $A$ に「$A$ を掛ける作用素」を対応させる連続線形写像の合成だから、連続である。$Df$ は $C^{r-1}$ 級なので、$r$ の帰納法により $(Df)_*$ は $C^{r-1}$ 級で、$f_*$ は $C^r$ 級である。
+\end{proof}
+
+\begin{lem}[陰関数定理]\label{l:ift}
+\tP\ $Y,Z$ を Banach 空間、$\mathcal W\subset\R^k\times Y$ を開集合、$F:\mathcal W\to Z$ を $C^r$ 級写像（$1\le r\le\infty$）とする。$F(p_0,\gamma_0)=0$ で、$L:=D_\gamma F(p_0,\gamma_0):Y\to Z$ が有界な逆をもつとする。$p_0$ の近傍 $P$、$\gamma_0$ の近傍 $Y_0$、$C^r$ 級写像 $S:P\to Y_0$ があって、$(p,\gamma)\in P\times Y_0$ について、$F(p,\gamma)=0$ と $\gamma=S(p)$ は同値である。
+\end{lem}
+\begin{proof}
+$K_p(\gamma):=\gamma-L^{-1}F(p,\gamma)$ とおくと、$F(p,\gamma)=0$ は $K_p(\gamma)=\gamma$ と同値である。$DK_{p_0}(\gamma_0)=0$ だから、$\delta>0$ と、$p_0$ を中心とする開球 $P$ を小さくとって、$p\in P$、$\nr{\gamma-\gamma_0}\le\delta$ では $\nr{DK_p(\gamma)}\le\frac12$ とできる。$P$ をさらに小さくして $\nr{L^{-1}F(p,\gamma_0)}<\delta/2$ とすると、$K_p$ は閉球 $\{\nr{\gamma-\gamma_0}\le\delta\}$ を自分の内部に移す縮小写像（比 $\frac12$）である。ただ 1~つの不動点を $S(p)$ とし、$Y_0$ を開球とする。
+
+\komidashi{微分}$p,p'\in P$ について、$\gamma=S(p)$、$\gamma'=S(p')$ とおくと
+\[
+\nr{\gamma'-\gamma}\le\nr{K_{p'}(\gamma')-K_{p'}(\gamma)}+\nr{K_{p'}(\gamma)-K_p(\gamma)}\le\tfrac12\nr{\gamma'-\gamma}+\nr{L^{-1}F(p',\gamma)},
+\]
+だから $\nr{\gamma'-\gamma}\le2\nr{L^{-1}F(p',\gamma)}\le C|p'-p|$ である（$C$ は $p$ の近くで一様にとれる）。$F(p',\gamma')=F(p,\gamma)=0$ を $(p,\gamma)$ で 1~次まで展開すると
+\[
+0=D_pF\,(p'-p)+D_\gamma F\,(\gamma'-\gamma)+o(|p'-p|)
+\]
+となる。$\nr{1-L^{-1}D_\gamma F(p,\gamma)}\le\frac12$ なので $D_\gamma F(p,\gamma)$ は可逆で、
+\begin{equation}\label{e:DS}
+DS(p)=-\bigl(D_\gamma F\bigr)^{-1}D_pF\,\Big|_{(p,S(p))}
+\end{equation}
+を得る。逆作用素をとる写像は滑らかだから、$S$ が $C^j$ 級（$j<r$）なら右辺は $C^j$ 級で、$S$ は $C^{j+1}$ 級である。$S$ は連続なので、$j=0$ から順に上げればよい。$P$ は小さくし直さないので、$r=\infty$ でもよい。
+\end{proof}
+
+\section{証明}\label{s:proof}
+\begin{prop}\label{p:lin}
+\tP\ 式 \eqref{e:F} の $F$ は、定義される開集合の上で $C^r$ 級である。どの $(p,\gamma)$ でも、$D_\gamma F(p,\gamma):\mathcal E\to\mathcal E$ は有界な逆をもつ。
+\end{prop}
+\begin{proof}
+$(p,\gamma)$ に曲線 $c(s)=(t_0+sT,\gamma(s),\mu)$ を対応させる写像は、連続な線形写像である。これに補題~\ref{l:omega} の $f_*$ と、積分 $\gamma\mapsto\int_0^s\gamma$（連続な線形写像）を続け、$T$ を掛けるので、$F$ は $C^r$ 級である。$A(s):=D_xf(t_0+sT,\gamma(s),\mu)$ とおくと
+\[
+D_\gamma F(p,\gamma)=1-\mathcal V,\qquad(\mathcal Vh)(s):=T\int_0^sA(\sigma)h(\sigma)\,\dd\sigma
+\]
+である。$M:=\max_s\nr{A(s)}$ とすると、帰納法で $|(\mathcal V^kh)(s)|\le\dfrac{(M|T|s)^k}{k!}\nr h$ となる。よって $\sum_k\nr{\mathcal V^k}\le e^{M|T|}$ で、$(1-\mathcal V)^{-1}=\sum_{k\ge0}\mathcal V^k$ である。
+\end{proof}
+可逆なことに、$T$ が小さいという条件は要らない。積分が先の時刻だけに影響するので、$\mathcal V$ のべきは、区間がどんなに長くても階乗の速さで小さくなる。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[uqc] (0,0.1)--(1.6,0.1);\node[bul] at (0,0.1){};\node[bul] at (1.6,0.1){};\node[below] at (0.8,-0.15){$\mathcal V$：長さ $|T|$};
+\begin{scope}[shift={(3.2,0)}]\fill[uqc!18] (0,0)--(1.6,0)--(1.6,1.6)--cycle;\draw[gray] (0,0) rectangle (1.6,1.6);\draw[uqc] (0,0)--(1.6,0)--(1.6,1.6)--cycle;\node[below] at (0.8,-0.15){$\mathcal V^2$：面積 $|T|^2/2$};\end{scope}
+\begin{scope}[shift={(6.9,0)}]\draw[gray] (0,0) rectangle (1.3,1.3) (0.45,0.4) rectangle (1.75,1.7) (0,1.3)--(0.45,1.7) (1.3,1.3)--(1.75,1.7) (0,0)--(0.45,0.4) (1.3,0)--(1.75,0.4);
+\fill[uqc!30,opacity=0.55] (0,0)--(1.3,0)--(1.75,0.4)--(1.75,1.7)--cycle;\draw[uqc] (0,0)--(1.3,0)--(1.75,0.4)--(1.75,1.7)--cycle (1.3,0)--(1.75,1.7);\draw[uqc,densely dashed] (0,0)--(1.75,0.4);\node[below] at (0.9,-0.15){$\mathcal V^3$：体積 $|T|^3/6$};\end{scope}
+\node[right,align=left] at (9.6,0.8){$\mathcal V^k$ は、単体\\$\sigma_k\le\dots\le\sigma_1\le s$ の\\上の積分である。};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[定理~\ref{t:main} の証明]
+\komidashi{(1) 存在}$p_0=(t_0,0,x_0,\mu)$、$\gamma_0\equiv x_0$ とすると $F(p_0,\gamma_0)=0$ である。命題~\ref{p:lin} と補題~\ref{l:ift} から、$|T|$ が小さければ、$F(t_0,T,x_0,\mu;\gamma)=0$ の解 $\gamma$ がある。$T>0$ のものと $T<0$ のものが、$t_0$ の両側の解を与える。
+
+\komidashi{(2) 一意性}$x,y$ を区間 $J$ の上の解とし、$A:=\{t\in J:x(t)=y(t)\}$ とおく。$t_0\in A$ で、$A$ は $J$ の閉集合である。$t_*\in A$ とし、(1) と同じく $(p_0,\gamma_0)=\bigl((t_*,0,x(t_*),\mu),\,x(t_*)\bigr)$ のまわりで補題~\ref{l:ift} を使う。$t_*+T\in J$ で $|T|$ が小さければ、$s\mapsto x(t_*+sT)$ と $s\mapsto y(t_*+sT)$ は、どちらも定数 $x(t_*)$ に一様に近く、同じ $p=(t_*,T,x(t_*),\mu)$ について $F=0$ をみたす。だから一致し、$t_*+T\in A$ となる。よって $A$ は $J$ の開集合でもあり、$J$ は連結だから $A=J$ である。
+
+\komidashi{(3) 滑らかな依存}$(t_1,t_0,x_0,\mu)\in\mathcal D$ とし、その解を目盛り直した曲線を $\gamma_0$、$p_0:=(t_0,t_1-t_0,x_0,\mu)$ とする。$F(p_0,\gamma_0)=0$ で、命題~\ref{p:lin} により $D_\gamma F(p_0,\gamma_0)$ は可逆である。補題~\ref{l:ift} により、$p_0$ に近いすべての $p$ について解 $S(p)$ があり、$S$ は $C^r$ 級である。よって $\mathcal D$ は開集合で、一意性により
+\[
+\phi(t_0+T;\,t_0,x_0,\mu)=S(t_0,T,x_0,\mu)(1)
+\]
+だから、$\phi$ はその近くで $C^r$ 級である。$\mathcal D$ の点は任意だから、$\phi$ は $\mathcal D$ の上で $C^r$ 級である。
+\end{proof}
+
+\section{微分の形}\label{s:var}
+式 \eqref{e:DS} を書き下すと、解の微分がみたす線形の方程式（\emph{変分方程式}）になる。$D_\gamma F$ の逆をとることが、線形の方程式を解くことに当たる。$x(t)=\phi(t;t_0,x_0,\mu)$ とし、$\pa_xf$、$\pa_\mu f$ はこの解の上での値とする。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+何を動かすか & 微分がみたす方程式 & 初期条件 \\
+\midrule
+初期値 $x_0$ を $\xi$ の方向に & $\dot u=\pa_xf\,u$ & $u(t_0)=\xi$ \\
+助変数 $\mu$ を $\nu$ の方向に & $\dot w=\pa_xf\,w+\pa_\mu f\,\nu$ & $w(t_0)=0$ \\
+初期時刻 $t_0$ & $\dot v=\pa_xf\,v$ & $v(t_0)=-f(t_0,x_0,\mu)$ \\
+時刻 $t$ & $\pa_t\phi=f(t,x(t),\mu)$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{解の 1~階の微分}\label{h:var}
+\end{table}
+3~行目は、時刻 $t_0+\varepsilon$ に $x_0$ を通る解が、時刻 $t_0$ には $x_0-\varepsilon f(t_0,x_0,\mu)+o(\varepsilon)$ にあることから分かる。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/pend.tex}
+\end{tikzpicture}
+\caption{振り子 $\ddot\theta=-\sin\theta$ の流れで、小さい円板（橙）を運ぶ。緑の破線は、変分方程式の解で円板を線形に写した楕円で、2~本の矢印は $\xi=e_1,e_2$ の像である。灰色はエネルギーの等高線。数値計算による。}\label{f:pend}
+\end{figure}
+
+\section{例：何が成り立たないか}\label{s:rei}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/rei.tex}
+\end{tikzpicture}
+\caption{(a) 解がどこまで延びるかは初期値による。(b) $f$ が微分できない所。(c) $f$ が Lipschitz でない所。}\label{f:rei}
+\end{figure}
+\begin{enumerate}[label=(\alph*)]
+\item $\dot x=x^2$、$x(0)=x_0$ の解は $x_0/(1-tx_0)$ である。$f$ が全体で滑らかでも、$\mathcal D$ は全体にならない。$\mathcal D$（$t_0=0$ での切り口）は開集合 $\{tx_0<1\}$ である。
+\item $\dot x=|x|$ の解は、$x_0\ge0$ で $e^tx_0$、$x_0\le0$ で $e^{-t}x_0$ である。$f$ は Lipschitz 連続なので解は 1~つに決まるが（基礎1 §A.3 の一意性の証明がそのまま使える）、解の値は、$t\ne0$ のとき $x_0=0$ で微分できない。$f$ が $C^1$ 級でないと、解が $C^1$ 級に依存するとは限らない。
+\item $\dot x=2\sqrt{|x|}$、$x(0)=0$ には、$0$ にとどまる解と、好きな時刻 $c\ge0$ に $0$ を離れる解（$t\ge c$ で $(t-c)^2$）がある。一意性も成り立たない。
+\end{enumerate}
+
+\section{多様体の上では}\label{s:mfd}
+\begin{cor}\label{c:mfd}
+\tP\ $M$、$Q$ を多様体、$X$ を、$t\in\R$ と $q\in Q$ に滑らかに依存する $M$ のベクトル場とする。$\dot x=X(t,x,q)$、$x(t_0)=x_0$ の解が $t_0$ と $t_1$ の間で存在するような $(t_1,t_0,x_0,q)$ の全体は $\R\times\R\times M\times Q$ の開集合で、解の値 $\phi(t_1;t_0,x_0,q)$ はその上で滑らかである。
+\end{cor}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/kusari.tex}
+\end{tikzpicture}
+\caption{解の曲線を、座標近傍ごとに区切ってつなぐ}\label{f:kusari}
+\end{figure}
+\begin{proof}
+一意性は、座標近傍の中では定理~\ref{t:main}(2) である。$M$ は Hausdorff だから、2~つの解が一致する時刻の集合は閉で、大域的な一意性も同じ議論で出る。$(t_1,t_0,x_0,q_0)$ で解 $x$ があるとする（$t_0<t_1$ とする。ほかの場合も同じである）。$x([t_0,t_1])$ はコンパクトなので、$t_0=\tau_0<\tau_1<\dots<\tau_k=t_1$ と区切って、$x([\tau_{i-1},\tau_i])$ が 1~つの座標近傍 $U_i$ に入るようにできる。$U_i$ の中で定理~\ref{t:main}(3) を使うと、$\phi(\tau_i;\tau_{i-1},\cdot,\cdot)$ は、$(x(\tau_{i-1}),q_0)$ の近くで定義され、滑らかである。最初の区間では $t_0$ も、最後の区間では $t_1$ も動かしてよい（$t_0=t_1$ なら、区間は 1~つでよい）。これらの合成が $\phi$ である。
+\end{proof}
+
+\paragraph{使われる所}
+\begin{itemize}
+\item \komidashi{流れ}$X$ が $t$ によらなければ、$\phi(t;0,x)=\theta_t(x)$ は基礎1 定理~3.13 の流れである。
+\item \komidashi{助変数つきの流れ}固有な沈め込みがファイバー束になること（Ehresmann の定理）の証明では、底の点 $v$ を助変数とする場の流れ $(v,x)\mapsto\varphi^v_1(x)$ が滑らかであることを使う。
+\item \komidashi{指数写像}$(y,v)\mapsto\exp_yv$ が滑らかなことは、測地線の方程式にこの定理を使った結果である（問~\ref{pr:exp}）。
+\item \komidashi{平行移動}接続の平行移動は、係数が曲線に滑らかに依存する線形の方程式の解である（指数定理1 §5.2）。
+\end{itemize}
+同じ形の証明は、解を 1~つ見つけたあと、線形化した作用素が可逆なら近くの方程式も解ける、という所ならどこでも使える。問~\ref{pr:per} はその例である。
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{lin}
+$\dot x=\mu x$、$x(0)=x_0$ について、表~\ref{h:var} の方程式を解いて $\pa_{x_0}\phi$、$\pa_\mu\phi$、$\pa_{t_0}\phi$ を求め、解 $\phi(t;t_0,x_0,\mu)=e^{\mu(t-t_0)}x_0$ を直接微分したものと比べよ。
+\end{probl}
+\begin{probl}{標準}{exp}
+Riemann 多様体 $M$ の測地線の方程式 $\ddot x^k+\Gamma^k{}_{ij}(x)\dot x^i\dot x^j=0$ を考える。$(y,v)\in TM$ を初速度とする測地線が時刻 $1$ まで延びるような $(y,v)$ の全体は開集合で、$\exp:(y,v)\mapsto x(1)$ はその上で滑らかであることを示せ。また、$\exp_y$ の $0$ での微分が恒等写像であることを示せ。
+\end{probl}
+\begin{probl}{標準}{per}
+$f(t,x,\mu)$ は滑らかで、$t$ について周期 $1$ とする。$\mu=\mu_0$ で周期 $1$ の解 $x_*(t)$ があり、$U:=\pa_{x_0}\phi(1;0,x_*(0),\mu_0)$ が固有値 $1$ をもたないとする。$\mu$ が $\mu_0$ に近ければ、$x_*$ の近くに周期 $1$ の解がただ 1~つあり、$\mu$ に滑らかに依存することを示せ。
+\end{probl}
+
+\section*{解答}\phantomsection
+\begin{soll}{lin}
+方程式は $t$ によらないので、$t_0=0$ とする（一般の $t_0$ では、$t$ を $t-t_0$ に替える）。$\dot u=\mu u$、$u(0)=1$ から $\pa_{x_0}\phi=e^{\mu t}$ である。$\dot w=\mu w+x=\mu w+e^{\mu t}x_0$、$w(0)=0$ から $w=te^{\mu t}x_0$ で、$\pa_\mu(e^{\mu t}x_0)$ と一致する。$\dot v=\mu v$、$v(0)=-\mu x_0$ から $v=-\mu e^{\mu t}x_0$ で、$\pa_{t_0}\bigl(e^{\mu(t-t_0)}x_0\bigr)\big|_{t_0=0}$ と一致する。
+\end{soll}
+\begin{soll}{exp}
+$TM$ の上の 1~階の方程式 $\dot x^k=v^k$、$\dot v^k=-\Gamma^k{}_{ij}(x)v^iv^j$ に系~\ref{c:mfd} を使う。$t_0=0$、$t_1=1$ とした切り口が開集合で、解 $(x(1),v(1))$ は $(y,v)$ に滑らかに依存する。$\exp$ はその第1成分である。$v$ を $\lambda v$ に替えた測地線は $x(\lambda t)$ だから、$\exp_y(\lambda v)=x(\lambda)$ で、$\lambda=0$ で微分すると $(\dd\exp_y)_0(v)=\dot x(0)=v$ となる。
+\end{soll}
+\begin{soll}{per}
+$f$ が周期 $1$ だから、$\phi(1;0,x_0,\mu)=x_0$ なら、解は周期 $1$ で延びる（$x(t+1)$ も同じ初期値の解である）。逆も明らかである。$G(x_0,\mu):=\phi(1;0,x_0,\mu)-x_0$ は、定理~\ref{t:main}(3) により $(x_*(0),\mu_0)$ の近くで定義され、滑らかである。$\pa_{x_0}G=U-1$ は可逆だから、陰関数定理により、$G=0$ は $x_*(0)$ の近くで、滑らかな $x_0=x_0(\mu)$ にただ 1~つ解ける。対応する解 $\phi(t;0,x_0(\mu),\mu)$ は $(t,\mu)$ について滑らかで、$\mu\to\mu_0$ のとき $x_*$ に一様に近づく。$x_*$ に近い周期解は、$t=0$ での値も $x_*(0)$ に近いので、これに限る。
+\end{soll}

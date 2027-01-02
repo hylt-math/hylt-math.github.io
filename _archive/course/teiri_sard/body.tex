@@ -1,0 +1,197 @@
+%==================================================
+% 幾何学を支える定理　Sard の定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}$C^\infty$ 級写像の臨界値の全体が測度 $0$ であることを、定義域と値域の次元に条件を付けずに証明する。基礎1 の定理~2.14 では、次元が等しい場合だけを証明し（定理~A.5）、一般の場合は引用していた。証明は Milnor の本にある方法による。滑らかさが足りないと崩れる例も、計算できる形で作る。
+
+\komidashi{前提}逆関数定理、Taylor の定理、測度 $0$ の集合。
+
+\komidashi{引用するもの}Fubini の定理、逆関数定理（基礎1 定理~1.14）、測度 $0$ が座標によらないこと（同 補題~A.4）。$C^k$ 級の場合の最良の仮定は、証明せずに紹介する\tC。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+\section{定理}\label{s:thm}
+$f:M\to N$ を滑らかな写像とする。$\dd f_x$ が全射でない点 $x$ を\emph{臨界点}、臨界点の像を\emph{臨界値}、臨界値でない $N$ の点を\emph{正則値}という（$f$ の像に入らない点も正則値である）。
+\begin{thm}[Sard]\label{t:main}
+\tP\ $M$、$N$ を第2可算な多様体（$\dim N\ge1$）、$f:M\to N$ を $C^\infty$ 級写像とする。$f$ の臨界値の全体は、$N$ で測度 $0$ である。とくに、正則値は $N$ で稠密である。
+\end{thm}
+小さいのは臨界\emph{値}の集合で、臨界\emph{点}の集合は大きくてもよい。
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{5mm}}c@{\hspace{5mm}}c@{}}
+\begin{tikzpicture}[gph]
+\input{fig/kaidan.tex}
+\end{tikzpicture}&
+\begin{tikzpicture}[gph]
+\input{fig/cusp.tex}
+\end{tikzpicture}&
+\begin{tikzpicture}[gph]
+\input{fig/evolute.tex}
+\end{tikzpicture}\\[2mm]
+\small (a) 階段&\small (b) カスプ写像&\small (c) 楕円の法線
+\end{tabular}
+\caption{臨界値（赤）。(a) 臨界点は区間 3~つ、臨界値は 3~点。(b) $(x,y)\mapsto(x^3-xy,\,y)$。折れ曲がった曲面を床に射影すると、折り目の影が臨界値になる。青い部分の上では、面が 3~枚重なる。(c) 楕円の点と、そこからの符号つきの長さの組に、法線の上の点を対応させる写像。臨界値は縮閉線になる。}\label{f:rei}
+\end{figure}
+
+第2可算という仮定は要る。$\R$ に離散位相を入れた $0$ 次元の「多様体」$M$ から $\R$ への恒等写像では、すべての点が臨界点で、臨界値は $\R$ 全体になる。
+
+\section{証明}\label{s:proof}
+\paragraph{言い換え}$M$ は、像が 1~つの座標近傍に入るような、可算個の座標近傍で覆える。測度 $0$ の集合の可算個の和は測度 $0$ で、$N$ での測度 $0$ は座標によらない。だから、次を示せばよい。
+\begin{center}
+$U\subset\R^m$ を開集合、$f:U\to\R^n$（$n\ge1$）を $C^\infty$ 級写像、$C$ を臨界点の集合とすると、$f(C)$ は測度 $0$ である。
+\end{center}
+$m$ についての帰納法による。$m=0$ なら、像は高々 1~点だから明らかである。$m\ge1$ とし、$m-1$ まで（すべての $n\ge1$ で）正しいとする。$C$ を、微分が消える次数で分ける。
+\[
+C\supset C_1\supset C_2\supset\cdots,\qquad C_i:=\{x\in U:f\text{ の }1\text{ 階から }i\text{ 階までの偏微分が、}x\text{ ですべて }0\}.
+\]
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[fill=uqc!7,draw=uqc] (0,0) rectangle (11.4,1.5);\draw[fill=uqc!16,draw=uqc] (3.9,0) rectangle (11.4,1.5);\draw[fill=uqc!26,draw=uqc] (7.9,0) rectangle (11.4,1.5);
+\node[align=center] at (1.95,0.75){$C\setminus C_1$\\第 1 段\\次元を 1 つずつ下げる};
+\node[align=center] at (5.9,0.75){$C_i\setminus C_{i+1}$（$i\ge1$）\\第 2 段\\超曲面の上に乗せる};
+\node[align=center] at (9.65,0.75){$C_k$（$k$ が大きい）\\第 3 段\\Taylor の定理で直接};
+\end{tikzpicture}
+\end{center}
+自然数 $k\ge1$ を、$k+1>m/n$ となるように 1~つ決めれば、$C=(C\setminus C_1)\cup(C_1\setminus C_2)\cup\dots\cup(C_{k-1}\setminus C_k)\cup C_k$ である。各部分の像が測度 $0$ であることを示す。どの部分集合も、その各点の近傍から可算個を選んで覆えるので、各点の近くで示せばよい。
+
+\begin{proof}[第 1 段：$f(C\setminus C_1)$ は測度 $0$]
+$n=1$ なら $C=C_1$ だから、$n\ge2$ とする。$\bar x\in C\setminus C_1$ では、1~階の偏微分のどれかが $0$ でない。番号を付け替えて $\pa f_1/\pa x_1(\bar x)\ne0$ とする。$h(x):=(f_1(x),x_2,\dots,x_m)$ は $\bar x$ の近くの座標になる。この座標で $f$ を書いた $g:=f\circ h^{-1}$ は、第1成分を変えない。
+\[
+g(t,x')=(t,\,g_t(x')),\qquad Dg=\begin{pmatrix}1&0\\ *&Dg_t\end{pmatrix}\qquad(x'\in\R^{m-1},\ g_t(x')\in\R^{n-1}).
+\]
+\begin{center}
+\begin{tikzpicture}[gph]
+\input{fig/fubini.tex}
+\end{tikzpicture}
+\end{center}
+行列の形から、$(t,x')$ が $g$ の臨界点であることと、$x'$ が $g_t$ の臨界点であることは同値である。$\bar x$ のコンパクトな近傍 $V$ を、$h$ が座標になる範囲にとる。$C$ は $U$ の閉集合だから $A:=f(C\cap V)$ はコンパクトで、$A$ の、第1成分が $t$ の切り口は、$g_t$ の臨界値の集合に含まれる。帰納法の仮定（$m-1$ 次元から $n-1$ 次元への写像）から、どの切り口も $\R^{n-1}$ で測度 $0$ である。Fubini の定理により、$A$ は測度 $0$ である。
+\end{proof}
+
+\begin{proof}[第 2 段：$f(C_i\setminus C_{i+1})$ は測度 $0$（$i\ge1$）]
+$\bar x\in C_i\setminus C_{i+1}$ とする。$\bar x$ では $i+1$ 階の偏微分のどれかが $0$ でないから、$f$ のある成分の $i$ 階の偏微分 $w$ で、$C_i$ の上では $w=0$、$\bar x$ では $w$ の 1~階の偏微分のどれかが $0$ でないものがある。$\pa w/\pa x_1(\bar x)\ne0$ とする。$h(x):=(w(x),x_2,\dots,x_m)$ は $\bar x$ の開近傍 $V$ の座標で、$C_i\cap V$ は超曲面 $\{w=0\}$ に含まれる。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[gray!70,fill=uqc!5] (0,0) ellipse (1.9 and 0.95);
+\draw[uqc] (-1.8,-0.3) .. controls (-0.7,0.75) and (0.5,-0.75) .. (1.8,0.3);\node[uqc] at (2.45,0.45){$w=0$};
+\foreach \x/\y in {-1.35,-0.95,-0.45,0.1,0.25,0.95,1.3}{}
+\foreach \p in {(-1.25,0.04),(-0.95,0.14),(-0.35,0.07),(0.2,-0.12),(0.36,-0.15),(1.2,0.03)}{\fill[khred] \p circle(1.4pt);}
+\node[khred] at (-0.55,-0.45){$C_i$};\node at (-1.9,0.95){$V$};
+\draw[->] (3.2,0)--(4.4,0) node[midway,above]{$h$};
+\draw[gray!70,fill=uqc!5] (5,-0.9) rectangle (8.4,0.9);\draw[uqc] (5,0)--(8.4,0) node[right]{$\{0\}\times\R^{m-1}$};
+\foreach \x in {5.6,5.85,6.4,6.9,7.05,7.8}{\fill[khred] (\x,0) circle(1.4pt);}
+\end{tikzpicture}
+\end{center}
+$g:=f\circ h^{-1}$ を $\{0\}\times\R^{m-1}$ に制限したものを $\bar g$ とする。$C_i$ の点では（$i\ge1$ だから）$f$ の 1~階の微分が $0$ なので、$h(C_i\cap V)$ の点は $\bar g$ の臨界点である。よって $f(C_i\cap V)$ は $\bar g$ の臨界値の集合に含まれ、帰納法の仮定（$m-1$ 次元から $n$ 次元への写像）から測度 $0$ である。
+\end{proof}
+
+\begin{proof}[第 3 段：$k+1>m/n$ なら $f(C_k)$ は測度 $0$]
+1~辺 $\delta$ の閉じた立方体 $Q\subset U$ について、$f(C_k\cap Q)$ が測度 $0$ ならよい。$x\in C_k\cap Q$ では $k$ 階までの微分が消えるので、Taylor の定理から、$f$ と $Q$ だけで決まる定数 $c$ があって
+\[
+|f(y)-f(x)|\le c\,|y-x|^{k+1}\qquad(x\in C_k\cap Q,\ y\in Q)
+\]
+となる。自然数 $N$ をとり、$Q$ を、1~辺 $\delta/N$ の小立方体 $N^m$ 個に分ける。$C_k$ の点を含む小立方体の像は、1~辺 $a/N^{k+1}$ の立方体に入る（$a:=2c(\sqrt m\,\delta)^{k+1}$）。
+\begin{center}
+\begin{tikzpicture}[gph]
+\input{fig/dan3.tex}
+\end{tikzpicture}
+\end{center}
+よって $f(C_k\cap Q)$ は、体積の和が
+\[
+N^m\cdot\Bigl(\frac a{N^{k+1}}\Bigr)^n=a^n\,N^{\,m-(k+1)n}
+\]
+以下の立方体で覆える。$m-(k+1)n<0$ だから、$N\to\infty$ で $0$ に近づく。
+\end{proof}
+これで帰納法が終わり、定理~\ref{t:main} が示された。測度 $0$ の集合は内点をもたないので、正則値は稠密である。\hfill$\square$
+
+\section{どれだけ滑らかならよいか}\label{s:Ck}
+\begin{thm}[Sard 1942、$C^k$ 級の場合]\label{t:Ck}
+\tC\ $f$ が $C^k$ 級で、$k\ge\max\{1,\,m-n+1\}$ なら、臨界値の全体は測度 $0$ である。$m>n$ のとき、$k=m-n$ では成り立たない例がある。
+\end{thm}
+$m\le n$ なら $C^1$ 級でよい（$m=n$ は基礎1 定理~A.5。$m<n$ なら、$n-m$ 個の変数を足して $m=n$ に帰着する）。$m>n$ のとき、前の節の証明を $f\in C^{m-n+1}$ でたどると、次のようになる。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+段 & 帰納法で使う写像 & 滑らかさは足りるか \\
+\midrule
+第 1 段 & $g_t$ は $C^{m-n+1}$ 級で、$m-1$ 次元から $n-1$ 次元へ & 足りる（差 $m-n$ は変わらない） \\
+第 2 段、$i=1$ & $w$ と $\bar g$ は $C^{m-n}$ 級で、$m-1$ 次元から $n$ 次元へ & 足りる（$(m-1)-n+1=m-n$） \\
+第 2 段、$i\ge2$ & $w$ と $\bar g$ は $C^{m-n+1-i}$ 級 & 足りない（$C^{m-n}$ 級が要る） \\
+第 3 段 & $k=m-n+1$ で $|f(y)-f(x)|=o(|y-x|^k)$ & 足りる（$kn\ge m$） \\
+\bottomrule
+\end{tabular}
+\caption{$C^{m-n+1}$ 級のときに残る問題}\label{h:Ck}
+\end{table}
+足りないのは、第2段の $i\ge2$ の所だけである。Sard の証明では、臨界点の集合を分ける A.~P.~Morse の補題で、ここを補う\tC。$m=n+1$ なら $i\ge2$ の場合は現れない。第2段に出る、$n$ 次元から $n$ 次元への $C^1$ 級写像には基礎1 定理~A.5 が使えるので、第3段の評価を表の形に替えれば、上の証明は $C^2$ 級で通る。次の例は、$m=2$、$n=1$ のとき、$C^1$ 級では足りないことを示す。
+
+\begin{ex}[臨界値が区間を埋める $C^1$ 級関数]\label{e:cantor}
+\tP\ $f:\R^2\to\R$ を $C^1$ 級として、臨界値の全体が $[0,2]$ を含むようにできる。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/cantor.tex}
+\end{tikzpicture}
+\caption{左は $\phi$ のグラフ。赤い集合の上で傾きは $0$ だが、$\phi$ は Cantor 集合 $K_{2/5}$（次元 $\log2/\log\frac52\approx0.76$）を $K_{1/3}$（次元 $\log2/\log3\approx0.63$）に移す。右は $K_{1/3}\times K_{1/3}$ の途中の段で、傾き $-1$ の直線（$0\le c\le2$）は、どれも赤い部分に当たる。}\label{f:cantor}
+\end{figure}
+$0<\lambda<\frac12$ とし、$[0,1]$ から、中央の長さ $1-2\lambda$ の開区間を除き、残った 2~つの区間でも同じ割合で除くことを続けて得る Cantor 集合を $K_\lambda$ とする。$j$ 回目（$j\ge0$）に除くのは、長さ $(1-2\lambda)\lambda^j$ の区間 $2^j$ 個である。
+
+\komidashi{$\phi$ を作る}$\lambda=\frac25$ で $j$ 回目に除く各区間 $(\alpha,\beta)$ の上で、$\psi(x):=\dfrac{3^{-j-1}}{\beta-\alpha}\,\eta\Bigl(\dfrac{x-\alpha}{\beta-\alpha}\Bigr)$、$\eta(u):=6u(1-u)$ とおき、ほかの点では $\psi=0$ とする。$\int_0^1\eta=1$ だから、$\psi$ のこの区間での積分は $3^{-j-1}$ である。最大値は
+\[
+\frac32\cdot\frac{3^{-j-1}}{\frac15(\frac25)^j}=\frac52\Bigl(\frac56\Bigr)^j\longrightarrow0
+\]
+なので、$\psi$ は連続関数の一様収束の極限で、連続である。$\phi(x):=\int_0^x\psi$ は $C^1$ 級で、$K_{2/5}$ の上で $\phi'=0$ である。$j$ 回除いた後に残る $2^j$ 個の区間のどれでも、$\psi$ の積分は $\sum_{i\ge0}2^i3^{-j-i-1}=3^{-j}$ である。とくに $\phi(1)=1$ で、$\phi$ は、$K_{2/5}$ を作るときに残る区間と除く区間を、$K_{1/3}$ の対応する区間に順に移す。$\phi$ は $[0,1]$ で狭義に増加するので、$\phi(K_{2/5})=K_{1/3}$ である。
+
+\komidashi{2 つ足す}$f(x,y):=\phi(x)+\phi(y)$ とおく。$K_{2/5}\times K_{2/5}$ の点は臨界点だから、臨界値の全体は $K_{1/3}+K_{1/3}$ を含む。これは $[0,2]$ に等しい。実際、$c\in[0,2]$ について $\frac c2=\sum_ic_i3^{-i}$（$c_i\in\{0,1,2\}$）と書き、$a_i,b_i\in\{0,2\}$ を $a_i+b_i=2c_i$ となるように選ぶと、$a=\sum a_i3^{-i}$ と $b=\sum b_i3^{-i}$ は $K_{1/3}$ の元で、$a+b=c$ である。
+\end{ex}
+Whitney は、臨界点からなる連結な曲線の上で定数でない $C^1$ 級関数を作った（1935~年）\tC。例~\ref{e:cantor} の $f$ は、臨界点の集合の各連結成分の上では定数だが、計算はずっと簡単である。
+
+\section{使われる所}\label{s:use}
+Sard の定理は、「一般にとれば横断的になる」という議論の土台である。よく使うのは、次の形である。
+\begin{prop}[助変数つきの横断性]\label{p:trans}
+\tP\ $X,S,Y$ を第2可算な多様体、$F:X\times S\to Y$ を滑らかな写像、$y\in Y$ を $F$ の正則値とする。$F_s:=F(\cdot,s)$ と書くと、ほとんどすべての $s\in S$ について、$y$ は $F_s:X\to Y$ の正則値である。
+\end{prop}
+\begin{center}
+\begin{tikzcd}[column sep=3.4em,row sep=2em]
+Z:=F^{-1}(y)\ar[r,hook]\ar[dr,"\mathrm{pr}"']&X\times S\ar[r,"F"]\ar[d]&Y\\
+&S
+\end{tikzcd}\qquad
+\begin{minipage}[c]{7.4cm}\small
+$Z$ は多様体で、$s$ の上のファイバーが $F_s^{-1}(y)$ である。$s$ が $\mathrm{pr}$ の正則値であることと、$y$ が $F_s$ の正則値であることは同じである。
+\end{minipage}
+\end{center}
+\begin{proof}
+$(x,s)\in Z$ とする。$T_{(x,s)}Z=\{(\xi,\sigma):\dd_xF(\xi)+\dd_sF(\sigma)=0\}$ だから、$\mathrm{pr}$ の微分が全射であることは、$\im\dd_sF\subset\im\dd_xF$ と同値である。$\im\dd_xF+\im\dd_sF=T_yY$ なので、これは $\dd_xF$ が全射であることと同値である。よって、$\mathrm{pr}:Z\to S$ に定理~\ref{t:main} を使えばよい（$\dim S=0$ なら、$\mathrm{pr}$ の臨界点はない）。
+\end{proof}
+ここで $\dim Z=\dim X+\dim S-\dim Y$ は、$\dim S$ と等しいとは限らない。一般の次元の Sard の定理が要るのは、このためである。
+\begin{itemize}
+\item \komidashi{Bertini の定理}コンパクトな複素部分多様体 $X\subset\CP^N$ と一般の超平面の交わりは滑らかである（三種の神器3 定理~5.7）。$S$ は超平面の全体である。
+\item \komidashi{Pontryagin--Thom の構成}写像 $S^{n+k}\to S^n$ の正則値の逆像をとる所で、次元の違う場合を使う（SW ホモトピー1 定理~2.14）。
+\item \komidashi{Sard--Smale の定理}無限次元の Fredholm 写像の場合は、核と余核に話を移して、有限次元の Sard の定理に帰着する（ゲージ2 §4.1）。
+\end{itemize}
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{small}
+$k<n$ なら、どの連続写像 $S^k\to S^n$ も定値写像とホモトピックであることを示せ。\hint{滑らかな写像で近似する。}
+\end{probl}
+\begin{probl}{標準}{morse}
+$M\subset\R^N$ を部分多様体とし、$p\in\R^N$ に対して $L_p:M\to\R$、$L_p(x):=\frac12|x-p|^2$ とおく。ほとんどすべての $p$ について、$L_p$ の臨界点はすべて非退化であることを示せ。図~\ref{f:rei}(c) は、$M$ が楕円の場合である。\hint{法束 $\nu=\{(x,v):x\in M,\ v\perp T_xM\}$ からの写像 $e(x,v)=x+v$ の臨界値を調べる。}
+\end{probl}
+
+\section*{解答}\phantomsection
+\begin{soll}{small}
+連続写像 $S^k\to S^n\subset\R^{n+1}$ を、滑らかな写像で一様に近似し、長さで割って $S^n$ に戻すと、もとの写像とホモトピックな滑らかな $f:S^k\to S^n$ が得られる（十分近ければ、2~つの値を結ぶ線分は原点を通らない）。$k<n$ だから、どの点も臨界点である。定理~\ref{t:main} により像は測度 $0$ で、$f$ は全射でない。像に入らない点 $y$ をとると、$f$ は可縮な $S^n\setminus\{y\}\cong\R^n$ への写像だから、定値写像とホモトピックである。
+\end{soll}
+\begin{soll}{morse}
+$M$ の局所座標 $u$ による表示を $x(u)$、法束の局所枠を $\nu_a(u)$ とし、$e$ を $(u,t)\mapsto x(u)+\sum_at^a\nu_a(u)$ と書く。$\pa_iL_p=\pa_ix\cdot(x-p)$ だから、$x$ が $L_p$ の臨界点であることは、$v:=p-x$ が $T_xM$ に直交すること、すなわち $p=e(x,v)$、$(x,v)\in\nu$ と同値である。そこでの Hesse 行列は
+\[
+\pa_i\pa_jL_p=\pa_ix\cdot\pa_jx-v\cdot\pa_i\pa_jx
+\]
+である。一方、$\pa e/\pa t^a=\nu_a$ は法空間を張るから、$\dd e$ が可逆であることは、$\pa e/\pa u^i=\pa_ix+\sum_at^a\pa_i\nu_a$ の接方向の成分が 1~次独立であることと同値である。$\pa_jx\cdot\nu_a=0$ を微分すると $\pa_jx\cdot\pa_i\nu_a=-\pa_i\pa_jx\cdot\nu_a$ だから、$\pa_jx$ との内積は
+\[
+\pa_jx\cdot\frac{\pa e}{\pa u^i}=\pa_ix\cdot\pa_jx-v\cdot\pa_i\pa_jx
+\]
+で、Hesse 行列に等しい。よって、$p$ が $e$ の正則値なら、$L_p$ の臨界点はすべて非退化である。定理~\ref{t:main}（$\dim\nu=N$）により、ほとんどすべての $p$ は $e$ の正則値である。
+\end{soll}
