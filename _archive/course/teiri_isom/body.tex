@@ -1,0 +1,311 @@
+%==================================================
+% 幾何学を支える定理　Myers--Steenrod の定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}Riemann 多様体の間の、距離を保つ写像は、連続かどうかさえ仮定しなくても滑らかで、計量を保つ（定理~\ref{t:one}）。連結な Riemann 多様体の等長変換の全体は Lie 群になり、作用は滑らかである（定理~\ref{t:two}）。この 2~つを最後まで証明する。仮定を落とすと崩れる例も入れる。
+
+\komidashi{前提}Riemann 計量、Levi-Civita 接続、平行移動、測地線と指数写像。
+
+\komidashi{引用するもの}次の 5~つである。(R)~測地線が近くでは最短であること（§\ref{s:one} のはじめに、使う形で書く。証明は、このシリーズの「よい被覆の存在」補題~2.1）。常微分方程式の解の滑らかな依存と、ベクトル場の流れ（基礎1 定理~1.16・3.13）。逆関数定理（同 定理~1.14）。Ascoli--Arzelà の定理\tC。Lie 群の一般論は、構造がただ 1~つであること（連続な準同型は滑らか\tC）だけに使う。例と注意で触れる事柄は、その場に\tC と書く。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+多様体は、滑らかで、Hausdorff かつ第2可算とする。Riemann 多様体 $(M,g)$ は連結とし、2~点を結ぶ区分的に $C^1$ 級の曲線の長さの下限を $d(x,y)$、$B(q,r):=\{x:d(q,x)<r\}$ と書く。完備性は仮定しない。
+
+\section{距離を保つ写像は滑らかである}\label{s:one}
+\begin{thm}[Myers--Steenrod、その 1]\label{t:one}
+\tP\ $(M,g)$、$(N,h)$ を Riemann 多様体とし、写像 $F:M\to N$ が、すべての $x,y\in M$ について $d(F(x),F(y))=d(x,y)$ をみたすとする。このとき $F$ は滑らかで、$F^*h=g$ である。$F$ が全射なら、$F$ は微分同相である。
+\end{thm}
+逆に、$F^*h=g$ となる微分同相は曲線の長さを保つので、距離を保つ。だから、等長変換を、計量を保つ微分同相と定めても、距離を保つ全単射と定めても同じである。距離空間としての $M$ が、滑らかな構造も計量も決めている。
+
+次の事実を使う。
+\begin{itemize}
+\item[(R)] 各 $p\in M$ に、近傍 $W$ と $\varepsilon>0$ があって、$(q,v)\mapsto(q,\exp_qv)$ は、$\{(q,v):q\in W,\ |v|<\varepsilon\}$ から $M\times M$ の開集合への微分同相である。$q\in W$、$|v|<\varepsilon$ なら $d(q,\exp_qv)=|v|$ で、$q$ と $\exp_qv$ を結ぶ最短の曲線は、（助変数のとり方を除いて）測地線 $t\mapsto\exp_q(tv)$ だけである。$\exp_q$ は $\{|v|<\varepsilon\}$ を $B(q,\varepsilon)$ の上に移す。
+\end{itemize}
+\begin{lem}\label{l:inf}
+\tP\ $v,w\in T_pM$ について、$\displaystyle\lim_{s\to+0}\frac1s\,d(\exp_psv,\exp_psw)=|v-w|$ である。
+\end{lem}
+\begin{proof}
+$p$ のまわりの正規座標では、$g_{ij}(0)=\delta_{ij}$ である。$0<\eta<1$ に対し $r<\varepsilon$ を小さくとると、$|x|<r$ の所では、どの接ベクトル $\xi$ でも $(1-\eta)|\xi|\le|\xi|_g\le(1+\eta)|\xi|$ となる。$x=sv$、$y=sw$ とし、$|x|,|y|<r/4$ となるまで $s$ を小さくする。線分 $[x,y]$ の長さから $d(x,y)\le(1+\eta)|x-y|$ である。$x$ と $y$ を結ぶ曲線が $|x|<r$ から出るなら、(R) により長さは $\frac34r$ 以上で、$|x|+|y|<\frac12r$ より長い。$d(x,y)\le|x|+|y|$ だから、$d(x,y)$ を求めるときは、$|x|<r$ の中の曲線だけを考えればよく、$d(x,y)\ge(1-\eta)|x-y|$ である。$\eta$ は任意だから、主張が従う。
+\end{proof}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/fan.tex}
+\end{tikzpicture}
+\caption{$F$ は、$p$ から出る測地線を、$F(p)$ から出る測地線に、同じ速さで重ねる。$v$ と $w$ の角度も保たれる。}\label{f:fan}
+\end{figure}
+\begin{proof}[定理~\ref{t:one} の証明]
+$p\in M$ とする。$p$ と $F(p)$ のどちらについても、半径 $\delta$ の球が (R) の $W$ に入り、$\delta$ が (R) の $\varepsilon$ 以下になるように、$\delta>0$ をとる。
+
+\komidashi{第 1 段（最短線は最短線に移る）}$|v|<\delta$ とし、$c(t):=\exp_p(tv)$、$y:=c(1)$ とおく。$d(F(p),F(y))=|v|<\delta$ だから、$F(y)=\exp_{F(p)}w$、$|w|=|v|$ となる $w\in T_{F(p)}N$ がただ 1~つある。$0\le t\le1$ について $z:=F(c(t))$ とおくと
+\[
+d(F(p),z)=t|v|,\qquad d(z,F(y))=(1-t)|v|
+\]
+である。$z\in B(F(p),\delta)$ なので、$F(p)$ から $z$ への最短の測地線と、$z$ から $F(y)$ への最短の測地線がある。つなぐと長さは $|v|$ で、$F(p)$ から $F(y)$ への最短の曲線になる。一意性により、これは $s\mapsto\exp_{F(p)}(sw)$ である。$z$ はその上の、$F(p)$ から長さ $t|v|$ の点だから、$z=\exp_{F(p)}(tw)$ である。
+
+\komidashi{第 2 段（線形になる）}$w$ を $A(v)$ と書くと、第 1 段は
+\[
+\begin{tikzcd}
+\{v\in T_pM:|v|<\delta\}\ar[r,"A"]\ar[d,"\exp_p"']&\{w\in T_{F(p)}N:|w|<\delta\}\ar[d,"\exp_{F(p)}"]\\
+B(p,\delta)\ar[r,"F"]&B(F(p),\delta)
+\end{tikzcd}
+\qquad A(tv)=tA(v)\quad(0\le t\le1)
+\]
+が可換であることを言っている。$F$ は距離を保つから
+\[
+d(\exp_psv,\exp_psw)=d\bigl(\exp_{F(p)}sA(v),\,\exp_{F(p)}sA(w)\bigr)
+\]
+である。$s$ で割って $s\to0$ とすると、補題~\ref{l:inf} により $|v-w|=|A(v)-A(w)|$ となる。$A$ を $A(\lambda v)=\lambda A(v)$（$\lambda\ge0$）で $T_pM$ 全体に延ばしても、この式は成り立つ。$|A(v)|=|v|$ と合わせると、$A$ は内積を保つ。すると $|A(v+w)-A(v)-A(w)|^2$ を展開したものは $|(v+w)-v-w|^2=0$ に等しく、スカラー倍についても同じだから、$A$ は線形である。
+
+\komidashi{第 3 段（滑らか）}$B(p,\delta)$ の上で $F=\exp_{F(p)}\circ A\circ\exp_p^{-1}$ だから、$F$ は滑らかで、$\dd F_p=A$ は内積を保つ。$p$ は任意だから $F^*h=g$ である。$F$ が全射なら、$F^{-1}$ も距離を保つので、滑らかである。
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/hanrei.tex}
+\end{tikzpicture}
+\caption{仮定を弱めた例。(a) は曲線の長さを保つが、折り目の向こう側との距離（赤が元の線分、青が像の 2~点の最短線）を縮める。(b) は距離を保つが、$0$ で折れる。}\label{f:hanrei}
+\end{figure}
+\begin{ex}[2~つの仮定]\label{e:hanrei}
+(a) 曲線の長さを保つだけでは足りない。$F(x^1,x^2)=(|x^1|,x^2)$ は、どの曲線の長さも（内接する折れ線の長さの上限で測って）保つが、$x^1=0$ で滑らかでない。
+
+(b) Riemann 計量であることも効いている。$\R^2$ に最大値ノルム $|(a,b)|_{\max}=\max(|a|,|b|)$ を入れると、$F(x)=(x,|x|)$ は $\R$ からの距離を保つ写像である。$\bigl||x|-|y|\bigr|\le|x-y|$ だからである。しかし $0$ で滑らかでない。このノルムでは、2~点を結ぶ最短の曲線が 1~つに決まらないので（図の緑の 2~点を、線分で結んでも、$F(\R)$ に沿って結んでも長さは同じ）、第 1 段が使えない。
+\end{ex}
+
+\section{等長変換群は Lie 群である}\label{s:two}
+$G=\mathrm{Isom}(M,g)$ を $(M,g)$ の等長変換の全体とし、$n=\dim M$ とする。$G$ にはコンパクト開位相を入れる。$M$ は局所コンパクトで第2可算なので、この位相は距離づけでき（内部が $M$ を覆うコンパクト集合の増大列の上の、$d(f,h)$ の上限から作る）、$f_k\to f$ は、コンパクト集合の上の一様収束を意味する。
+\begin{thm}[Myers--Steenrod、その 2]\label{t:two}
+\tP\ $M$ を連結な Riemann 多様体とする。$G$ には、コンパクト開位相と合う Lie 群の構造が（ただ 1~つ）入り、作用 $G\times M\to M$ は滑らかである。$\dim G\le\frac12n(n+1)$ で、$M$ がコンパクトなら $G$ もコンパクトである。
+\end{thm}
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{4.6cm}\centering
+\begin{tikzpicture}[gph]\input{fig/kyu.tex}\end{tikzpicture}\\\small 球面：$\mathrm O(3)$、$3$ 次元
+\end{minipage}
+\begin{minipage}[t]{5cm}\centering
+\begin{tikzpicture}[gph]\input{fig/kaiten.tex}\end{tikzpicture}\\\small 回転面：$\mathrm O(2)$、$1$ 次元
+\end{minipage}
+\begin{minipage}[t]{5cm}\centering
+\begin{tikzpicture}[gph]\input{fig/daen.tex}\end{tikzpicture}\\\small 楕円面：$(\Z/2)^3$、$0$ 次元
+\end{minipage}
+\caption{形が整っているほど群は大きい。赤は軌道の例（回転面では円、楕円面では 8~点）。楕円面は 3~つの軸の長さが違うもので、緑の曲線が対称面との交わりである（問~\ref{pr:ell}）。}\label{f:men}
+\end{figure}
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+$M$&$\R^n$、$S^n$、双曲空間 $H^n$&平坦トーラス $\R^n/\Z^n$&種数 $2$ 以上の閉双曲面\\
+\midrule
+$G$&$\R^n\rtimes\mathrm O(n)$、$\mathrm O(n+1)$、$\mathrm O^+(n,1)$&$T^n\rtimes(\mathrm O(n)\cap\mathrm{GL}(n,\Z))$&有限群\tC\\
+$\dim G$&$\frac12n(n+1)$（最大）&$n$&$0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{ex}[連結でないと崩れる]\label{e:disc}
+$M$ を、長さの等しい円の、可算無限個の非交和とする（違う成分の点の距離は $\infty$ とする）。円を 1~つずつ回すことができるので、$G$ は $\prod_{j=1}^\infty\mathrm{SO}(2)$ を含む。単位元のどの近傍も、ある番号から先の円だけを回す部分群 $\prod_{j>J}\mathrm{SO}(2)$ を含む。Lie 群では、単位元の近傍を小さくとれば、単位群でない部分群は入らない\tC。よって $G$ は Lie 群でない。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\foreach \i/\c in {0/gray!60,1/gray!60,2/gray!60,3/uqc,4/uqc,5/uqc}{\draw[\c] (1.45*\i,0) circle (0.45);}
+\foreach \i in {3,4,5}{\draw[->,khred] (1.45*\i,0)+(20:0.62) arc (20:100:0.62);}
+\node at (8.35,0){$\cdots$};\draw[decorate,decoration={brace,mirror,amplitude=4pt}] (3.8,-0.68)--(8.6,-0.68) node[midway,below=5pt]{ここだけを回す部分群は、いくらでも $1$ に近い};
+\node at (1.2,-0.98){動かさない};
+\end{tikzpicture}
+\end{center}
+\end{ex}
+
+\paragraph{証明の道筋}閉部分群が Lie 群になるという Cartan と von~Neumann の定理の論法を、Lie 群の中ではなく、枠束の中の軌道について行う。1~点の枠 $u_0$ を $G$ で動かした軌道 $S$ が、$G$ 自身の模型になる。
+\begin{center}
+\begin{tikzcd}[column sep=2.9em]
+f\in G\ar[r,leftrightarrow,"\text{§\ref{ss:kame}}"]&fu_0\in S\subset P\ar[r,"\text{§\ref{ss:closed}}"]&S\text{ は閉}\ar[r,"\text{§\ref{ss:one}}"]&\text{1~径数群}\ar[r,"\text{§\ref{ss:slice}}"]&S\text{ は部分多様体}
+\end{tikzcd}
+\end{center}
+
+\subsection{1~点での枠が、全体を決める}\label{ss:kame}
+$P$ を $M$ の正規直交枠束とする。点は $u=(q,\,u:\R^n\simto T_qM)$（$u$ は内積を保つ線形同型）で、$\dim P=n+\frac12n(n-1)=\frac12n(n+1)$ である。$f\in G$ は $fu:=(f(q),\dd f_q\circ u)$ で、$a\in\mathrm O(n)$ は $ua:=(q,u\circ a)$ で $P$ に作用し、2~つの作用は可換である。射影を $\pi:P\to M$ と書く。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/kame.tex}
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{8.2cm}\small
+枠 $u_0$ を持った亀に、「枠で測って $\xi_1$ の向きに、長さ $|\xi_1|$ だけまっすぐ進め。次に $\xi_2$、…」と指示する。枠は平行移動で運ぶ（赤と緑の矢印）。同じ指示を枠 $fu_0$ から始めると、$f$ で写した道になる。$f$ は、測地線も平行移動も保つからである。図は、球面の回転 $f$ について計算した。
+\end{minipage}
+\caption{同じ指示、違う出発点。$x$ の行き先は、$fu_0$ だけで決まる。}\label{f:kame}
+\end{figure}
+$u=(q,u)\in P$ と $\xi\in\R^n$ について、測地線 $\exp_q(t\,u\xi)$（$0\le t\le1$）に沿って $u$ を平行移動した終点の枠を $D(u;\xi)$ とし、$\xi_1,\dots,\xi_r$ について順に行ったものを $D(u;\xi_1,\dots,\xi_r)$ と書く。$D(u;\xi)$ は、$P\times\R^n$ のベクトル場（$\xi$ を止め、$u$ を $u\xi$ の水平なもち上げの向きに動かす）の、時刻 $1$ の流れだから、$D$ は、開集合の上で定義された滑らかな写像である。等長変換は Levi-Civita 接続を保つので
+\begin{equation}\label{eq:D}
+f\,D(u;\xi_1,\dots,\xi_r)=D(fu;\xi_1,\dots,\xi_r)\qquad(f\in G)
+\end{equation}
+で、左辺が定義されれば、右辺も定義される。以下、$u_0\in P$ を 1~つ決める。
+
+\begin{lem}\label{l:psi}
+\tP\ 各 $y_0\in P$ に、開近傍 $Y$、$Gu_0\times Y$ を含む開集合 $\mathcal D\subset P\times Y$、滑らかな写像 $\Psi:\mathcal D\to P$ があって、
+\[
+f\,y=\Psi(fu_0,\,y)\qquad(f\in G,\ y\in Y)
+\]
+となる。とくに、$fu_0=f'u_0$ なら $f=f'$ である。$y_0=u_0$ のときは、$\Psi(u,u_0)=u$ とできる。
+\end{lem}
+\begin{proof}
+$M$ は連結だから、$\pi(u_0)$ から $\pi(y_0)$ へは、折れた測地線で行ける（(R) により、行ける点の全体は開かつ閉である）。つまり、ある $\xi_1,\dots,\xi_r$ で $\pi D(u_0;\xi_1,\dots,\xi_r)=\pi(y_0)$ となる（$\pi(y_0)=\pi(u_0)$ なら $r=0$ とする）。最後に、動かない指示 $\xi_{r+1}=0$ を足す。$\xi\mapsto\pi D(u_0;\xi_1,\dots,\xi_r,\xi)$ は、$\xi=0$ の近くで、$\pi(y_0)$ のまわりの正規座標である。だから、$y_0$ に近い $y$ について、$\pi D(u_0;\xi_1,\dots,\xi_r,\xi(y))=\pi(y)$ となる $\xi(y)$ が滑らかに決まり、枠の違いを表す $a(y)\in\mathrm O(n)$ も、$y=D(u_0;\xi_1,\dots,\xi_r,\xi(y))\,a(y)$ で滑らかに決まる。$\Psi(u,y):=D(u;\xi_1,\dots,\xi_r,\xi(y))\,a(y)$ とおき、右辺が定義される $(u,y)\in P\times Y$ の全体を $\mathcal D$ とする。$\mathcal D$ は開集合で、\eqref{eq:D} から、$Gu_0\times Y$ を含み、 $fy=\Psi(fu_0,y)$ である。$y_0=u_0$ なら、$r=0$、$\xi(u_0)=0$、$a(u_0)=1$ で、$\Psi(u,u_0)=u$ となる。
+\end{proof}
+
+\subsection{軌道 \texorpdfstring{$S=Gu_0$}{S=Gu0} は閉じている}\label{ss:closed}
+\begin{lem}\label{l:closed}
+\tP\ (a) $f_k,f\in G$ で、$M$ の各点で $f_k\to f$ なら、$G$ の中で $f_k\to f$ で、$f_k^{-1}\to f^{-1}$ であり、どの $y\in P$ についても $f_ky\to fy$ である。$G$ は位相群である。
+
+(b) $f_k\in G$、$f_ku_0\to u\in P$ なら、$f_k$ は、$fu_0=u$ となる $f\in G$ に収束する。
+
+したがって、$\Theta:G\to P$、$\Theta(f)=fu_0$ は、閉集合 $S=Gu_0$ への同相写像である。
+\end{lem}
+\begin{proof}
+(a) $f_k$ は距離を保つので同程度連続で、各点収束からコンパクト集合の上の一様収束が従う。$d(f_k^{-1}(x),f^{-1}(x))=d(x,f_k(f^{-1}(x)))\to0$ だから、$f_k^{-1}\to f^{-1}$ である。$h_k\to h$ なら $d(f_kh_k(x),fh(x))\le d(h_k(x),h(x))+d(f_k(h(x)),f(h(x)))\to0$ だから、積も連続である。$y=(q,u)$ とし、$f(q)$ のまわりで (R) の $W,\varepsilon$ をとる。$|v|<\varepsilon$ で $\exp_qv$ が定義されるとき、$f_k(\exp_qv)=\exp_{f_k(q)}(\dd f_kv)$ は $f(\exp_qv)=\exp_{f(q)}(\dd fv)$ に収束するから、(R) の微分同相の逆を施して、$\dd f_kv\to\dd fv$ となる。よって $f_ky\to fy$ である。
+
+(b) $u_0=(p_0,u_0)$、$u=(q_0,u)$ とする。$f_k(p_0)\to q_0$ である。
+\begin{center}
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[fill=uqc!7] (0,0) .. controls (0.2,1.5) and (2.2,1.5) .. (3.4,1.15) .. controls (4.6,0.8) and (4.9,0.1) .. (4.4,-0.6) .. controls (3.6,-1.5) and (0.2,-1.3) .. (0,0)--cycle;
+\draw[densely dashed] (0,0) .. controls (0.2,1.5) and (2.2,1.5) .. (3.4,1.15) .. controls (4.6,0.8) and (4.9,0.1) .. (4.4,-0.6) .. controls (3.6,-1.5) and (0.2,-1.3) .. (0,0)--cycle;
+\draw[fill=white] (2.35,0.1) circle(1.4pt);\node[lab,right] at (2.35,0.1){穴};
+\draw[khgreen,fill=khgreen!10] (1.25,0) circle (0.94);\fill[khgreen] (1.25,0) circle(1.3pt) node[below]{$x$};\draw[khgreen,->] (1.25,0)--+(140:0.94) node[midway,above right=-2pt]{$\rho(x)$};
+\node at (4.05,-0.2){$M$};
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{8.4cm}\small
+$M$ が完備でないと、球の閉包がコンパクトとは限らない。そこで、点 $x$ を中心とする閉球がコンパクトである半径の上限を $\rho(x)>0$ とする。$\rho$ は $G$ で不変で、$\rho\equiv\infty$ でなければ $|\rho(x)-\rho(y)|\le d(x,y)$ をみたす（$y$ を中心とする半径 $r$ の閉球は、$x$ を中心とする半径 $r+d(x,y)$ の閉球に入る）。だから $f_k(x)$ は「縁」に近づけない。
+\end{minipage}
+\end{center}
+$A$ を、$\{f_k(x)\}$ の閉包がコンパクトである $x$ の全体とする。$f_k(p_0)$ は収束するので $p_0\in A$ である。$x\in A$、$d(x,y)<\rho(x)$ とする。$\{f_k\}$ のどの部分列からも、$f_k(x)\to x'$ となる部分列がとれ、$\rho(x')=\lim\rho(f_k(x))=\rho(x)$ である。$d(x,y)<r<\rho(x)$ となる $r$ をとると、$k$ が大きければ $f_k(y)$ は $x'$ を中心とする半径 $r$ の閉球に入り、これはコンパクトである。よって $y\in A$ で、$A$ は $x$ とともに $B(x,\rho(x))$ を含む。$\rho$ は連続で正だから、$A$ は閉集合でもある（$x_j\in A$、$x_j\to x$ なら、$j$ が大きいとき $d(x_j,x)<\rho(x_j)$）。$M$ は連結なので $A=M$ である。
+
+Ascoli--Arzelà の定理により、どの部分列も、$M$ の各点で収束する部分列をもつ。極限 $f$ は距離を保つ。$d(f_k^{-1}(q_0),p_0)=d(q_0,f_k(p_0))\to0$ だから、$f_k^{-1}$ にも同じ議論が使え、さらに部分列をとって $f_k^{-1}\to h$ とできる。$d(f(h(x)),x)=\lim d(f_k(h(x)),f_k(f_k^{-1}(x)))=\lim d(h(x),f_k^{-1}(x))=0$ だから $f$ は全射で、定理~\ref{t:one} により $f\in G$ である。(a) から $fu_0=u$ である。補題~\ref{l:psi} により、このような $f$ は 1~つしかないから、もとの列全体が $f$ に収束する。
+
+最後の主張のうち、$\Theta$ の連続性は (a)、単射性は補題~\ref{l:psi}、像が閉じていることと逆の連続性は (b) による。
+\end{proof}
+
+\subsection{近づく向きには、1~径数群がある}\label{ss:one}
+$u_0$ のまわりの $P$ の座標を 1~つ決め、差 $u-u_0$ はこの座標で測る。$S$ の点が $u_0$ に近づくときの向きを集める。$V\subset T_{u_0}P$ を、$0$ と、
+\[
+f_ku_0\to u_0,\qquad c_k(f_ku_0-u_0)\to v
+\]
+となる列 $f_k\in G$、$c_k>0$ がある $v\ne0$ の全体とする。このとき $c_k\to\infty$ である。
+\begin{lem}\label{l:onepar}
+\tP\ 各 $v\in V$ に、準同型 $\R\to G$、$t\mapsto g_t$ で、$t\mapsto g_tu_0$ が $t=0$ の近くで滑らかで、$t=0$ での速度が $v$ であるものがある。このとき、各 $y_0\in P$ に対し、$(t,y)\mapsto g_ty$ は $(0,y_0)$ の近くで滑らかである。
+\end{lem}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\draw[uqc] (0,0) .. controls (1.2,0.75) and (2.6,0.95) .. (4.2,0.55) node[right]{$\varphi_t(u_0)$};
+\draw[khred] (0,0)--(0.62,0.25)--(1.25,0.47)--(1.9,0.62)--(2.56,0.69)--(3.2,0.66)--(3.82,0.53);
+\foreach \x/\y in {0.62/0.25,1.25/0.47,1.9/0.62,2.56/0.69,3.2/0.66,3.82/0.53}{\fill[khred] (\x,\y) circle(1.3pt);}
+\fill (0,0) circle(1.5pt) node[left]{$u_0$};\node[below right=-1pt,khred] at (0.62,0.25){$f_ku_0$};\node[below=1pt,khred] at (1.9,0.58){$f_k^3u_0$};\node[below=1pt,khred] at (3.2,0.62){$f_k^5u_0$};
+\draw[->] (0,0)--(1.05,0.656) node[above]{$v$};
+\end{tikzpicture}\qquad
+\begin{minipage}[c]{8cm}\small
+$1$ に近い $f_k$ を、$c_kt$ 回ほどくり返す。1~回の動きは、ほぼベクトル場 $X/c_k$ だから、折れ線は $X$ の積分曲線に近づく。折れ線の頂点は $S$ の点で、$S$ は閉じているので、極限も $S$ に入る。
+\end{minipage}
+\caption{小さい等長変換のくり返しは、1~径数群に近づく}\label{f:euler}
+\end{figure}
+\begin{proof}
+$v=0$ なら $g_t=1$ でよい。$v\ne0$ とし、上の $f_k,c_k$ をとる。補題~\ref{l:psi} を $y_0=u_0$ で使い、座標で見て $u_0$ を中心とする閉球 $Y'\subset Y$ をとる。$f_ky=\Psi(f_ku_0,y)$、$y=\Psi(u_0,y)$ だから、$X(y):=\pa_u\Psi(u_0,y)v$ とおくと、$Y'$ の上で一様に
+\[
+f_ky=y+\frac1{c_k}\bigl(X(y)+o(1)\bigr)\qquad(k\to\infty)
+\]
+である。$X$ は $Y$ の上の滑らかなベクトル場で、$\Psi(u,u_0)=u$ だから $X(u_0)=v$ である。$X$ の流れを $\varphi_t$ とし、$0\le t\le t_0$ で $\varphi_t(u_0)$ が $Y'$ の内部にあるように $t_0>0$ をとる。
+
+\komidashi{折れ線の収束}$e_j:=|f_k^ju_0-\varphi_{j/c_k}(u_0)|$ とおく。$\varphi_{1/c_k}(y)=y+X(y)/c_k+O(c_k^{-2})$ で、$\varphi_{1/c_k}$ は距離を高々 $e^{L/c_k}$ 倍にするから（$L$ は、$Y'$ の近くでの $X$ の微分の大きさから決まる定数）、$\varepsilon_k\to0$ となる $\varepsilon_k$ があって、$f_k^ju_0\in Y'$ なら $e_{j+1}\le e^{L/c_k}e_j+\varepsilon_k/c_k$ となる。$e_0=0$ なので、$u_0,f_ku_0,\dots,f_k^{j-1}u_0\in Y'$、$j\le c_kt_0$ なら $e_j\le t_0e^{Lt_0}\varepsilon_k$ である。$k$ が大きければ、この右辺は、曲線 $\varphi_t(u_0)$（$0\le t\le t_0$）と $Y'$ の外との距離より小さい。だから、$j$ についての帰納法により、$j\le c_kt_0$ の間、$f_k^ju_0$ は $Y'$ から出ず、この評価が成り立つ。よって、$0\le t\le t_0$ で
+\[
+f_k^{[c_kt]}u_0\to\varphi_t(u_0)\qquad([\ ]\text{ は整数部分})
+\]
+となる。補題~\ref{l:closed}(b) により、$f_k^{[c_kt]}$ は、$g_tu_0=\varphi_t(u_0)$ となる $g_t\in G$ に収束する。
+
+\komidashi{1~径数群}$s,t,s+t\in[0,t_0]$ なら、$[c_k(s+t)]-[c_ks]-[c_kt]$ は $0$ か $1$ で、$f_k\to1$（補題~\ref{l:closed}(b)）だから、$g_{s+t}=g_sg_t$ である。したがって、$g_t:=(g_{t/m})^m$（$m$ は $|t|/m\le t_0$ となる整数、$g_{-t}:=g_t^{-1}$）と延ばすと、$m$ のとり方によらず、準同型 $\R\to G$ を得る。$\tau:=t_0/2$ とすると、$|t|<\tau$ で $g_tu_0=g_{-\tau}\,\varphi_{\tau+t}(u_0)$ だから、$g_tu_0$ は $t=0$ の近くで滑らかで、速度は $X(u_0)=v$ である。最後の主張は $g_ty=\Psi(g_tu_0,y)$ による。
+\end{proof}
+\begin{lem}\label{l:V}
+\tP\ $V$ は $T_{u_0}P$ の線形部分空間である。
+\end{lem}
+\begin{proof}
+準同型 $g_t$ について $t\mapsto g_tu_0$ が $0$ で速度 $v$ をもてば、$f_k=g_{1/k}$、$c_k=k$ として $v\in V$ である。$v,w\in V$ とし、補題~\ref{l:onepar} の準同型を $g_t,h_t$ とする。$\lambda\in\R$ について、$t\mapsto g_{\lambda t}$ から $\lambda v\in V$ である。$(t,s)\mapsto g_th_su_0$ は $(0,0)$ の近くで滑らかなので、$t\mapsto g_th_tu_0$ の $t=0$ での速度は $v+w$ である。$v+w\ne0$ なら、$f_k=g_{1/k}h_{1/k}$、$c_k=k$ として $v+w\in V$ となる。
+\end{proof}
+
+\subsection{軌道は部分多様体で、\texorpdfstring{$G$}{G} の構造を与える}\label{ss:slice}
+\begin{lem}\label{l:sub}
+\tP\ $S$ は $P$ の閉じた（埋め込まれた）部分多様体で、$T_{u_0}S=V$ である。
+\end{lem}
+\begin{proof}
+$V$ の基底 $v_1,\dots,v_m$ をとり、補題~\ref{l:onepar} の準同型を $g^1_t,\dots,g^m_t$ とし、$E(t):=g^1_{t_1}\cdots g^m_{t_m}\in G$（$t\in\R^m$）とおく。$u_0$ を通る $P$ の部分多様体 $\Sigma$ で、$T_{u_0}\Sigma$ が $V$ の補空間になるものをとる。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1cm,y=1cm]
+\begin{scope}
+\foreach \d in {-1.05,-0.7,-0.35,0.35,0.7,1.05}{\draw[gray!55] (-2.2,\d-0.12) .. controls (-0.9,\d+0.25) and (0.9,\d-0.25) .. (2.2,\d+0.12);}
+\draw[uqc] (-2.2,-0.12) .. controls (-0.9,0.25) and (0.9,-0.25) .. (2.2,0.12) node[right]{$S$};
+\draw[khgreen] (0.1,-1.45) .. controls (-0.1,-0.5) and (0.1,0.5) .. (-0.1,1.45) node[above]{$\Sigma$};
+\fill (0,0) circle(1.6pt);\node[below left=0pt] at (0,0){$u_0$};
+\draw[->] (0,0)--(1.0,-0.042) node[below]{$V$};
+\fill[gray!90] (-0.02,0.7) circle(1.3pt) node[above left=-1pt,text=black]{$y$};\fill[gray!90] (1.35,0.69) circle(1.3pt) node[above,text=black]{$E(t)y$};
+\node at (0,-1.85){$P$ の中で、$\Sigma$ を $E(t)$ で動かす};
+\end{scope}
+\begin{scope}[shift={(7.3,0)}]
+\draw[uqc] (-2.2,0)--(2.2,0) node[right]{$S$ の一部};
+\draw[khgreen] (0,-1.45)--(0,1.45) node[above]{$\Sigma$};
+\foreach \y in {1.15,0.75,0.47,0.28,0.16}{\fill[khred] (0,\y) circle(1.3pt);}
+\node[khred,right] at (0.05,1.0){$y_k\in S\cap\Sigma$ ?};
+\draw[->,khred] (0,0)--(0,-0.9) node[right]{極限の向きは $V$ に入るはず};
+\fill (0,0) circle(1.6pt) node[below left]{$u_0$};
+\node at (0,-1.85){起こりえない並び方};
+\end{scope}
+\end{tikzpicture}
+\caption{左では、$(t,y)\mapsto E(t)y$ が座標になり、$S$ は $y=u_0$ の所に現れる。右のように、$S$ が $\Sigma$ の向きからも $u_0$ に近づくことはない。}\label{f:slice}
+\end{figure}
+\komidashi{座標}$(t,y)\mapsto E(t)y$（$t\in\R^m$、$y\in\Sigma$）は、補題~\ref{l:onepar} により $(0,u_0)$ の近くで滑らかで、そこでの微分は $\R^m\oplus T_{u_0}\Sigma\to T_{u_0}P$、$(t,\eta)\mapsto\sum_it_iv_i+\eta$ だから同型である。よって、$0\in\R^m$ の近傍 $T$ と $\Sigma$ での $u_0$ の近傍 $\Sigma'$ を小さくとれば、$T\times\Sigma'$ から、$u_0$ の開近傍 $U$ への微分同相になる。
+
+\komidashi{$\Sigma'$ を小さくとれば、$S\cap\Sigma'=\{u_0\}$ である}そうでなければ、$y_k=f_ku_0\in\Sigma$、$y_k\ne u_0$、$y_k\to u_0$ となる列がある。$c_k:=1/|y_k-u_0|$ とし、部分列をとると、$c_k(y_k-u_0)$ は長さ $1$ のベクトル $w\in T_{u_0}\Sigma$ に収束する。定義から $w\in V$ でもあり、$V\cap T_{u_0}\Sigma=0$ に反する。
+
+\komidashi{結論}$E(t)y\in S$（$t\in T$、$y\in\Sigma'$）なら、$E(t)\in G$ だから $y\in S$ で、$y=u_0$ である。逆に $E(t)u_0\in S$ である。よって $S\cap U=\{E(t)u_0:t\in T\}$ で、上の座標では $y=u_0$ で表される。だから、$S$ は $u_0$ の近くで $m$ 次元の部分多様体で、接空間は $V$ である。$f\in G$ は $P$ の微分同相で $S$ を保つので、$S$ のどの点 $fu_0$ の近くでも同じである。
+\end{proof}
+\begin{proof}[定理~\ref{t:two} の証明]
+同相写像 $\Theta:G\to S$（補題~\ref{l:closed}）で、$S$ の多様体の構造を $G$ に移す。補題~\ref{l:psi} の $f\,y=\Psi(fu_0,y)$ の右辺は、$(fu_0,y)\in S\times Y$ について滑らかだから、作用 $G\times P\to P$ は滑らかである。$P\to M$ は滑らかな局所切断をもつので、作用 $G\times M\to M$ も滑らかである。
+
+積は、$\Theta$ で移すと $(f,hu_0)\mapsto f(hu_0)$ で、滑らかな作用を $G\times S$ に制限したものである。値は、$P$ の埋め込まれた部分多様体 $S$ に入るので、$S$ への写像としても滑らかである。$G\times P\to G\times P$、$(f,y)\mapsto(f,fy)$ は滑らかな全単射で、微分はどこでも可逆だから、逆 $(f,y)\mapsto(f,f^{-1}y)$ も滑らかである。$y=u_0$ とすると、逆元をとる写像も滑らかだと分かる。よって $G$ は Lie 群である。
+
+$\dim G=\dim S\le\dim P=\frac12n(n+1)$ である。$M$ がコンパクトなら $P$ もコンパクトで、閉集合 $S$、したがって $G$ もコンパクトである。Lie 群の間の連続な準同型は滑らかなので\tC、位相群 $G$ の上の Lie 群の構造は 1~つしかない。
+\end{proof}
+\begin{rem}[何を使ったか]
+§\ref{s:two} で等長変換の性質を使ったのは、1~点での $1$ 階までの微分が、\eqref{eq:D} の形で全体を滑らかに決めることと、極限がまた等長変換になること（補題~\ref{l:closed}）だけである。$G$ の Lie 代数は、$g_t$ が生成するベクトル場、すなわち、流れが全時間で定義される Killing 場の全体である（括弧積は、ベクトル場の括弧積と符号が逆になる）。$M$ が完備なら、どの Killing 場の流れも全時間で定義される\tC。平面の中の開円板では、平行移動を生成する Killing 場の流れは途中で止まり、$G=\mathrm O(2)$ は $1$ 次元しかない。
+\end{rem}
+
+\section{使われる所}\label{s:use}
+\begin{cor}\label{c:proper}
+\tP\ $M$ を連結な Riemann 多様体とする。
+\begin{enumerate}
+\item 点 $p$ の固定部分群 $G_p$ はコンパクトで、$G_p\to\mathrm O(T_pM)$、$f\mapsto\dd f_p$ は単射である。
+\item $G$ の作用は固有である。すなわち、$K\subset M$ がコンパクトなら、$\{f\in G:f(K)\cap K\ne\emptyset\}$ はコンパクトである。
+\end{enumerate}
+\end{cor}
+\begin{proof}
+(2) $f_k(x_k)\in K$、$x_k\in K$ とし、部分列をとって $x_k\to x$、$f_k(x_k)\to x'$ とする。$d(f_k(x),x')\le d(x,x_k)+d(f_k(x_k),x')\to0$ である。$x$ の上の枠 $u$ を 1~つとると、$f_ku$ は部分列で収束する。補題~\ref{l:closed} の (b) は、$u_0$ を $u$ に替えても成り立つので、$f_k$ は $G$ の中で収束する部分列をもつ。極限 $f$ では $f(x)=x'\in K$ である。(1) のコンパクト性は (2) で $K=\{p\}$ とすればよく、単射性は補題~\ref{l:psi} による。
+\end{proof}
+\begin{itemize}
+\item \komidashi{スライス定理}図で学ぶモジュライ空間1 の定理~2.2 では、コンパクト群 $G$ の軌道の近くを、不変な計量と $h\exp_p(s)=\exp_p(h_*s)$ から調べた。この式は、定理~\ref{t:one} の証明の可換図式で $F=h$ としたものである。
+\item \komidashi{商多様体}基礎1 §2 では、$\R^n$ の等長変換からなる離散的な群で割って、トーラス、Möbius の帯、Klein の壺を作った。一般の $M$ でも、$G$ の離散部分群 $\Gamma$ の作用は、系~\ref{c:proper}(2) により固有である。$\Gamma$ が自由に作用すれば、$M/\Gamma$ は多様体になる。
+\item \komidashi{等質空間}$G$ が推移的に作用すれば、$M=G/G_p$ である。計量の幾何が、Lie 群とコンパクト部分群の組に移る。ゲージ理論1 では、丸い $S^4$ の向きを保つ等長変換の群 $\mathrm{SO}(5)$ が、標準 instanton を（ゲージ変換を除いて）固定することを使った。
+\item \komidashi{距離から計量へ}定理~\ref{t:one} により、Riemann 多様体の列の、距離空間としての極限が Riemann 多様体なら、その滑らかな構造と計量は、極限の距離だけで決まる。
+\end{itemize}
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{fix}
+$f\in\mathrm{Isom}(M,g)$ とし、$\mathrm{Fix}(f):=\{x\in M:f(x)=x\}$ とおく。$\mathrm{Fix}(f)$ の各連結成分は、$M$ の閉じた部分多様体であることを示せ（次元は成分ごとに違ってよい）。また、その部分多様体に接する方向に出る $M$ の測地線は、その中にとどまることを示せ。\hint{$f\circ\exp_p=\exp_p\circ\,\dd f_p$}
+\end{probl}
+\begin{probl}{標準}{ell}
+$0<c<b<a$ とし、$M=\{x^2/a^2+y^2/b^2+z^2/c^2=1\}\subset\R^3$ とする。$M$ の Gauss 曲率は
+\[
+K=\frac1{a^2b^2c^2}\Bigl(\frac{x^2}{a^4}+\frac{y^2}{b^4}+\frac{z^2}{c^4}\Bigr)^{-2}
+\]
+である。これを使って、$\mathrm{Isom}(M)=(\Z/2)^3$（座標の符号を変える写像の全体）を示せ。
+\end{probl}
+\begin{probl}{標準}{max}
+$M$ を $n$ 次元（$n\ge2$）の連結な Riemann 多様体とし、$\dim\mathrm{Isom}(M)=\frac12n(n+1)$ とする。$M$ は距離空間として完備で、断面曲率は一定であることを示せ。
+\end{probl}
