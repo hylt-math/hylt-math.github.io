@@ -1,0 +1,215 @@
+%==================================================
+% 幾何学を支える定理　一意化定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}単連結な Riemann 面は、$\CP^1$、$\C$、開円板のどれかと双正則である、という一意化定理（定理~\ref{t:main}）を証明する。面の上に流れを作り、流線を水平な直線に写す。すると、面は、水平な切れ目を 1~つ入れた球面になる（図~\ref{f:nagare}）。切れ目を開くと円板になり、あとは円板を大きくしていくだけである。
+
+\komidashi{前提}1~変数の関数論、微分形式と de Rham コホモロジー（基礎1）、Riemann 面の初歩（基礎2、三種の神器1）。
+
+\komidashi{引用するもの}次の 4~つである。(D)~縁が滑らかなコンパクト曲面の上の Dirichlet 問題（解があり、縁まで滑らかであること）\tC。(P)~コンパクトとは限らない曲面の Poincaré 双対 $H^1(X)\cong H^1_c(X)^*$ と、縁つきコンパクト曲面の内部の $H^1$ が有限次元であること\tC。(S)~Sard の定理（このシリーズの「Sard の定理」）。(F)~1~変数の関数論の標準的な定理（Montel、Hurwitz、Morera、Casorati--Weierstrass、Liouville、除去可能特異点、Schwarz の補題、偏角の原理）。系~\ref{c:curv} でだけ、等温座標\tC も使う。Koebe の増大度の評価は、問~\ref{pr:koebe} で証明する。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+\section{定理}\label{s:thm}
+Riemann 面は、連結で、第2~可算とする（連結なら、第2~可算性は自動的に成り立つ。Radó の定理\tC）。$D_R:=\{\zeta\in\C:|\zeta|<R\}$（$0<R\le\infty$、$D_\infty=\C$）とおく。
+\begin{thm}[一意化定理。Koebe、Poincaré]\label{t:main}
+\tP\ 単連結な Riemann 面 $X$ は、$\CP^1$、$\C$、$D_1$ のどれか 1~つと双正則である。証明に使うのは、$H^1_{\mathrm{dR}}(X)=0$ という条件だけである。
+\end{thm}
+3~つは互いに双正則でない。$\CP^1$ だけがコンパクトで、$\C$ から $D_1$ への正則写像は、Liouville の定理により定数だからである。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\node[inner sep=0pt] at (0,0){\includegraphics[width=4cm]{fig/tile1.png}};
+\node[inner sep=0pt] at (4.9,0){\includegraphics[width=3.9cm]{fig/tile2.png}};
+\node[inner sep=0pt] at (9.8,0){\includegraphics[width=4cm]{fig/tile3.png}};
+\node at (0,-2.4){$\CP^1$：$\frac\pi2+\frac\pi3+\frac\pi4>\pi$};
+\node at (4.9,-2.4){$\C$：$\frac\pi2+\frac\pi3+\frac\pi6=\pi$};
+\node at (9.8,-2.4){$D_1$：$\frac\pi2+\frac\pi3+\frac\pi7<\pi$};
+\end{tikzpicture}
+\caption{3~つの世界を、角が $\frac\pi2,\frac\pi3,\frac\pi n$（$n=4,6,7$）の三角形で埋めたもの。曲率は、左から正、$0$、負である。どの三角形も、その世界では同じ形をしている。計算で描いた。}\label{f:tile}
+\end{figure}
+\paragraph{証明の道筋}$X$ を、コンパクトな縁つきの曲面 $\overline{X_n}$ で内側から埋めていく。$X_n$ の上に、次の正則写像の列を作る。
+\begin{center}
+\begin{tikzcd}[column sep=9.5em]
+X_n\ar[r,"f_n","\text{流線を水平に写す（§\ref{s:slit}）}"']&\CP^1\setminus[a_n,b_n]&D_{R_n}\ar[l,"J_n"',"\text{切れ目を開く（§\ref{s:slit}）}"]
+\end{tikzcd}
+\end{center}
+どちらも双正則で、$X_n\cong D_{R_n}$ となる。$n\to\infty$ とすると、$R_n$ は増えながら $R\le\infty$ に近づき、$X\cong D_R$ となる（§\ref{s:lim}）。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/nagare.tex}
+\end{tikzpicture}
+\caption{証明の中心。(a) $X_n$ の点 $p$ から湧き出し、同じ $p$ に吸い込まれる流れ。縁 $\pa X_n$ も流線に沿う。$\Im f_n$ は、流線の上で一定である。(b) $p$ を $\infty$ に送ると、流線は水平な直線になり、縁はつぶれて切れ目になる。(c) 切れ目を丸く開いた円板。同じ色の線が対応する。(a) の面は回転面で、流線は計算で描いた。}\label{f:nagare}
+\end{figure}
+
+\section{穴を埋めながら広げる}\label{s:exh}
+\begin{lem}\label{l:exh}
+\tP\ $H^1_{\mathrm{dR}}(X)=0$ とする。$X$ がコンパクトでないとき $X':=X$、コンパクトのとき、1~点 $q$ を決めて $X':=X\setminus\{q\}$ とおく。$p\in X'$ とする。$X'$ の連結な開集合の列 $X_1\subset X_2\subset\cdots$ で、次をみたすものがある。
+\begin{itemize}
+\item[(1)] $p\in X_1$、$\bigcup_nX_n=X'$ で、$\overline{X_n}$ はコンパクトで $X_{n+1}$ に含まれる。$\pa X_n$ は空でなく、滑らかである。
+\item[(2)] $H^1_{\mathrm{dR}}(X_n)=0$、すなわち、$X_n$ の上の閉 1~形式は、どれも完全である。
+\end{itemize}
+\end{lem}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\begin{scope}
+\clip (-3.1,-1.75) rectangle (3.1,1.75);
+\fill[uqc!5] (-3.1,-1.75) rectangle (3.1,1.75);
+\filldraw[fill=uqc!22,draw=khred,line width=.9pt] plot[smooth cycle,tension=.7] coordinates {(-2.3,0)(-1.6,1.15)(0,1.3)(1.5,1.2)(2.35,.2)(1.7,-1.1)(.2,-1.3)(-1.5,-1.15)};
+\filldraw[fill=white,draw=khred,line width=.9pt] (-.9,.1) ellipse (.62 and .5);
+\node at (-.9,.1){$Z$};\node at (.95,.45){$Y$};\fill (.5,-.35) circle(1.3pt) node[right]{$p$};
+\end{scope}
+\node at (0,-2.1){(a) 穴 $Z$ がコンパクトなら、埋める};
+\begin{scope}[shift={(7.4,0)}]
+\clip (-3.1,-1.75) rectangle (3.1,1.75);
+\fill[uqc!5] (-3.1,-1.75) rectangle (3.1,1.75);
+\filldraw[fill=uqc!22,draw=khred,line width=.9pt] plot[smooth cycle,tension=.7] coordinates {(-2.3,0)(-1.6,1.15)(0,1.3)(1.5,1.2)(2.35,.2)(1.7,-1.1)(.2,-1.3)(-1.5,-1.15)};
+\draw[khgreen,line width=.9pt] plot[smooth cycle,tension=.8] coordinates {(-1.35,0)(-.7,.7)(.4,.65)(1.2,.1)(.3,-.65)(-.8,-.6)};
+\node[khgreen] at (1.02,.72){$\gamma$};\node at (-.1,0){$F=c$};\node at (1.72,-.3){$F=0$};\node at (-2.5,-1.4){$F=0$};\node[khred] at (2.45,1.2){$\pa X_n$};
+\end{scope}
+\node at (7.4,-2.1){(b) $\gamma$ を囲む関数 $F$};
+\end{tikzpicture}
+\caption{(a) コンパクトな穴を残すと、穴をまわる積分が $0$ でない閉 1~形式ができる。(b) $F$ は、$\gamma$ の帯を横切る所だけで変わる。外側は $0$ だから、$F$ の台は $X_n$ に入る。}\label{f:exh}
+\end{figure}
+\begin{proof}
+\komidashi{作り方}$X$ がコンパクトのときは、$q$ のまわりの座標 $w$ を使って $X_n:=X\setminus\{|w|\le\varepsilon_n\}$（$\varepsilon_n\downarrow0$、$\varepsilon_1$ は小さくとる）とおけばよい。$X$ がコンパクトでないとする。$\rho:X\to[0,\infty)$ を滑らかな固有関数とする。Sard の定理により、いくらでも大きい正則値 $c$ がある（$c>\rho(p)$ とし、$n$ とともに限りなく大きくしていく）。$\{\rho<c\}$ の、$p$ を含む連結成分を $Y$ とする。$\overline Y$ はコンパクトで、$\pa Y$ は有限個の滑らかな円周である。$X$ は連結だから、$X\setminus Y$ の連結成分はどれも $\pa Y$ と交わり、有限個しかない。このうちコンパクトなものをすべて $Y$ に加えて、$X_n$ とする（図~\ref{f:exh}(a)）。$X$ はコンパクトでないから、$\pa X_n\ne\emptyset$ である。$\overline{X_n}$ はコンパクトで連結だから、次の $c$ を十分大きくとれば、$\overline{X_n}\subset X_{n+1}$ となる。$X$ の点はどれも、$p$ とコンパクトな道で結べるから、いつか $X_n$ に入る。これで (1) が成り立つ。
+
+\komidashi{閉 1~形式は完全}$\theta$ を $X_n$ の上の閉 1~形式、$\gamma$ を $X_n$ の中の閉曲線とし、$\int_\gamma\theta=0$ を示す。$H^1_{\mathrm{dR}}(X_n)$ は有限次元だから、$X_n$ の Poincaré 双対は $H^1_c(X_n)\cong H^1_{\mathrm{dR}}(X_n)^*$ ともいえる。よって、$X_n$ の中にコンパクトな台をもつ閉 1~形式 $\eta$ で、すべての閉 1~形式 $\theta$ について $\int_\gamma\theta=\int_{X_n}\theta\wedge\eta$ となるものがある。$\eta$ を $0$ で $X$ に延ばす。$H^1_{\mathrm{dR}}(X)=0$ だから、双対により $H^1_c(X)=0$ で、コンパクトな台をもつ関数 $F$ によって $\eta=\dd F$ と書ける。$\eta$ の台の外、とくに $X\setminus X_n$ の近くでは $\dd F=0$ だから、$F$ は、$X\setminus X_n$ の各連結成分のまわりで定数である。$X$ がコンパクトでなければ、作り方から、この成分はどれもコンパクトでないので、定数は $0$ である。$X$ がコンパクトなら、成分は円板 1~つだから、$F$ から定数を引いて $0$ にできる。どちらの場合も、$F$ の台は $X_n$ の中のコンパクト集合になり（図~\ref{f:exh}(b)）、Stokes の定理により
+\[
+\int_\gamma\theta=\int_{X_n}\theta\wedge\dd F=-\int_{X_n}\dd(F\theta)=0
+\]
+となる。
+\end{proof}
+
+\section{切れ目の入った球面に写す}\label{s:slit}
+$p$ のまわりの座標 $z$（$z(p)=0$）を 1~つ決める。$X_1$ を大きくとって、$|z|\le1$ は $X_1$ に入るとしてよい。$X_n$ を 1~つとり、次の関数を作る。
+\begin{lem}\label{l:f}
+\tP\ $\overline{X_n}\setminus\{p\}$ の上の滑らかな関数 $f_n$ で、$X_n\setminus\{p\}$ で正則、$p$ のまわりで $f_n-\frac1z$ が正則、$\pa X_n$ の上で $\Im f_n=0$ となるものがある。
+\end{lem}
+\begin{proof}
+関数 $h$ に対し、$2i\,\pa h=\dd h\circ J+i\,\dd h$ である（$J$ は複素構造）。$h$ が調和、つまり $\dbar\pa h=0$ なら、これは正則な 1~形式である。そこで、先に虚部 $h$ を作る。
+
+$\chi$ を、$p$ の近くで $1$、$|z|<1$ の中に台をもつ滑らかな関数とし、$h_0:=\chi\,\Im\frac1z$ とおく。$\dbar\pa h_0$ は、$p$ の近くで $0$ だから、$X_n$ の上の、コンパクトな台をもつ滑らかな 2~形式である。Dirichlet 問題 (D) により、$\overline{X_n}$ の上の滑らかな実関数 $u$ で、$\dbar\pa u=-\dbar\pa h_0$、$u|_{\pa X_n}=0$ となるものがある。$h:=h_0+u$ は、$p$ の外で調和で、$\pa X_n$ の上で $0$ である。
+
+$\alpha:=2i\,\pa h$ とおく。$p$ の近くでは、$h_0=\Im\frac1z$ だから $\alpha=\dd\bigl(\frac1z\bigr)+2i\,\pa u$ である。よって $\alpha-\dd\bigl(\frac\chi z\bigr)$ は、$X_n$ 全体の上の縁まで滑らかな閉 1~形式で、補題~\ref{l:exh}(2) により、ある関数 $v$ で $\dd v$ と書ける。$f_n:=\frac\chi z+v$ は $\dd f_n=\alpha$ をみたし、$p$ の外で正則である。$\dd(\Im f_n)=\Im\alpha=\dd h$ だから、$v$ に定数を足して、$\Im f_n=h$ とできる。$\alpha$ は縁まで滑らかだから、$f_n$ もそうである。
+\end{proof}
+流れの言葉でいうと、$h=\Im f_n$ が流れの関数で、$h$ が一定の線が流線である。$\Re f_n$ が速度のポテンシャルにあたる。
+\begin{prop}\label{p:slit}
+\tP\ $f_n:X_n\to\CP^1$ は単射で、像は $\CP^1\setminus[a_n,b_n]$ である。ここで、$a_n<b_n$ は実数である。
+\end{prop}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\draw[gray!70] (-2.6,0)--(2.6,0) node[right,black]{$\R$};
+\draw[khred,line width=.9pt,rounded corners=2pt] (-1.5,.09)--(1.5,.09)--(1.5,-.09)--(-1.5,-.09)--cycle;
+\draw[khred,->] (-.1,.09)--(.15,.09);\draw[khred,->] (.1,-.09)--(-.15,-.09);
+\node[khred] at (0,-.42){$f_n(\pa X_n)$};
+\fill[uqc] (.7,1.05) circle(1.5pt) node[right]{$c$};
+\draw[uqc,densely dashed] (.7,1.05)--(-1.5,.09) (.7,1.05)--(1.5,.09);
+\node at (0,-1.55){(a) $c\notin\R$ のまわりを回らない};
+\begin{scope}[shift={(7.4,0)}]
+\draw[gray!70] (-2.9,0)--(3.1,0) node[right,black]{$\R$};
+\draw[khred,line width=1.6pt,line cap=round] (-2,0)--(-1,0) (.5,0)--(1.5,0);
+\node[khred,below] at (-1.5,-.02){$a$};\node[khred,below] at (1,-.02){$b$};
+\draw[khgreen,line width=.9pt] (1.05,0) circle(1.15);\draw[khgreen,->] (1.05,1.15)--(1.0,1.15);
+\node[khgreen] at (2.35,.85){$C$};\node[above] at (-.28,0){$c$};
+\node at (0,-1.55){(b) 切れ目は 2~つにならない};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) 縁の像は実軸の上を往復するだけなので、偏角は元に戻る。(b) 切れ目が分かれていると、$C$ に沿った周期が現れる。}\label{f:slit}
+\end{figure}
+\begin{proof}
+$f:=f_n$ と書く。
+
+\komidashi{実数でない値は、ちょうど 1~回}$c\in\C\setminus\R$ とする。$f$ は $\pa X_n$ の上で実数だから、$c$ をとらない。偏角の原理により
+\[
+(f=c\text{ となる点の、重複度をこめた数})-(\text{極の数})=\frac1{2\pi i}\int_{\pa X_n}\frac{\dd f}{f-c}
+\]
+である。$\log(w-c)$ は、実軸の近くで 1~価な正則関数だから、右辺は $\int_{\pa X_n}\dd\log(f-c)=0$ である（図~\ref{f:slit}(a)）。極は $p$ だけで、位数は $1$ だから、$f$ は $c$ をちょうど 1~回とり、そこで $\dd f\ne0$ である。
+
+\komidashi{単射}$f$ が、実数の値 $c$ を、異なる 2~点でとるか、1~点で重複度 $2$ 以上でとるとする。$f$ は開写像だから、$c$ の近くの実数でない値も、重複度をこめて 2~回以上とり、上のことに反する。$\infty$ は $p$ だけでとる。よって $f$ は単射で、像 $U$ は、$\CP^1\setminus\R$ を含む開集合である。
+
+\komidashi{切れ目は 1~つ}$K:=\CP^1\setminus U$ は、$\R$ のコンパクト集合である。$X_n$ はコンパクトでないから、$K\ne\emptyset$ である。$a,b\in K$、$a<c<b$、$c\notin K$ とする。$C$ を、$c$ と、$K$ のどの点よりも大きい実数とを直径の両端とする円周とする。$C\subset U$ で、$C$ は $b$ を囲み、$a$ を囲まない（図~\ref{f:slit}(b)）。$\dfrac{\dd w}{w-b}-\dfrac{\dd w}{w-a}$ は、$\infty$ も含めて $U$ の上で正則な閉 1~形式で、$C$ に沿った積分は $2\pi i$ である。これは $H^1_{\mathrm{dR}}(U)\cong H^1_{\mathrm{dR}}(X_n)=0$ に反する。よって、$K$ は区間 $[a_n,b_n]$ である。
+
+\komidashi{1~点ではない}$K=\{a\}$ とする。$x\in\pa X_n$ で $f(x)\in U$ なら、$f(x)=f(y)$ となる $y\in X_n$ がある。$y$ の小さい近傍は $f(x)$ の近傍の上に写り、$x$ の近くの $X_n$ の点の像もそこに入るから、単射に反する。よって、$\pa X_n$ の上で $f=a$ である。$f-a$ を、$\pa X_n$ の外側へ $0$ で延ばすと、連続で、滑らかな曲線 $\pa X_n$ の外では正則な関数になる。Morera の定理により、これは $\pa X_n$ の上でも正則で、一致の定理により、$f-a$ は恒等的に $0$ になる。これは $p$ が極であることに反する。
+\end{proof}
+\paragraph{切れ目を開く}$c_n:=\frac{a_n+b_n}2$、$r_n:=\frac{b_n-a_n}4$、$R_n:=\frac1{r_n}$ とおく。Joukowski の写像
+\begin{equation}\label{eq:J}
+J_n:D_{R_n}\to\CP^1\setminus[a_n,b_n],\qquad J_n(\zeta):=c_n+\frac1\zeta+r_n^2\,\zeta
+\end{equation}
+は双正則である。$\zeta=R_nt$ とおくと $J_n=c_n+r_n(t+t^{-1})$ で、$t+t^{-1}=s$ の 2~根の積は $1$ だから、$s\notin[-2,2]$ のとき、ちょうど 1~根が $|t|<1$ にある。円周 $|t|=1$ は、$[-2,2]$ の上に 2~重につぶれる。そこで
+\[
+G_n:=J_n^{-1}\circ f_n:X_n\to D_{R_n}
+\]
+とおく。$G_n$ は双正則で、$G_n(p)=0$ である。$p$ の近くで $J_n(\zeta)=\frac1\zeta+O(1)$、$f_n=\frac1z+O(1)$ だから、$G_n=z+O(z^2)$ である。このことを、$G_n'(p)=1$ と書く。
+
+\section{円板を大きくしていく}\label{s:lim}
+$m\le n$ のとき、$X_m\subset X_n$ は、円板の間の単射な正則写像 $H_{mn}:=G_n\circ G_m^{-1}$ になる。
+\begin{center}
+\begin{tikzcd}[column sep=3.6em]
+X_1\ar[r,hook]\ar[d,"G_1","\cong"']&X_2\ar[r,hook]\ar[d,"G_2","\cong"']&X_3\ar[r,hook]\ar[d,"G_3","\cong"']&\cdots\ar[r,hook]&X'\ar[d,dashed,"G","\cong"']\\
+D_{R_1}\ar[r,"H_{12}"]&D_{R_2}\ar[r,"H_{23}"]&D_{R_3}\ar[r]&\cdots\ar[r]&D_R
+\end{tikzcd}
+\qquad$H_{mn}(0)=0$、$H_{mn}'(0)=1$
+\end{center}
+微分が $1$ であることが、あとの議論を支える。まず、Schwarz の補題により $1=H_{n,n+1}'(0)\le R_{n+1}/R_n$ だから、$R_n$ は増加する。$R:=\lim R_n\in(0,\infty]$ とおく。次の評価を使う。
+\begin{lem}[Koebe]\label{l:koebe}
+\tP\ $H:D_r\to\C$ が単射な正則写像で、$H(0)=0$、$H'(0)=1$ なら、$\displaystyle|H(\zeta)|\le\frac{|\zeta|}{(1-|\zeta|/r)^2}$ である。とくに、$|\zeta|\le\frac r2$ で $|H(\zeta)|\le4|\zeta|$ である。右辺は $H$ によらない。
+\end{lem}
+証明は問~\ref{pr:koebe} にある。
+\begin{prop}\label{p:lim}
+\tP\ $X'$ は $D_R$ と双正則である。
+\end{prop}
+\begin{proof}
+\komidashi{極限をとる}$m$ を止める。補題~\ref{l:koebe} により、$G_n|_{X_m}=H_{mn}\circ G_m$（$n\ge m$）は、$X_m$ の各コンパクト集合の上で一様に有界である。Montel の定理と対角線論法により、$X'$ のコンパクト集合の上で一様に収束する部分列がとれる。極限を $G:X'\to\C$ とする。$G(p)=0$、$G'(p)=1$ だから $G$ は定数でなく、Hurwitz の定理により、単射である。$|G_n|<R_n\le R$ だから $|G|\le R$ で、$G$ は開写像だから、$G(X')\subset D_R$ である。
+
+\komidashi{全射}$\Phi_n:=G\circ G_n^{-1}:D_{R_n}\to D_R$ は単射な正則写像で、$\Phi_n(0)=0$、$\Phi_n'(0)=1$ である。上と同じ理由で、$D_R$ のコンパクト集合の上で、部分列が、ある単射な正則写像 $\Phi:D_R\to D_R$ に一様に収束し、$\Phi(0)=0$、$\Phi'(0)=1$ である。$R<\infty$ なら、Schwarz の補題の等号の場合だから $\Phi=\id$ である。$R=\infty$ なら、$\Phi$ は $\C$ の上の単射な正則関数だから 1~次式で（Casorati--Weierstrass の定理により、$\infty$ は真性特異点でないから、多項式であり、単射だから 1~次である）、やはり $\Phi=\id$ である。$w\in D_R$ とする。この部分列で $\Phi_n\to\id$ だから、Hurwitz の定理により、そのうちの十分大きい $n$ で $\Phi_n$ は値 $w$ をとる。$\Phi_n$ の像は $G$ の像に入るから、$w\in G(X')$ である。
+\end{proof}
+\begin{proof}[定理~\ref{t:main} の証明]
+$X$ がコンパクトでなければ、$X\cong D_R$ である。$R<\infty$ なら、$D_R\cong D_1$ である。
+
+$X$ がコンパクトとする。$G:X\setminus\{q\}\to D_R$ は双正則である。$R<\infty$ なら、$G$ は有界だから $q$ に正則に延び、コンパクトな $X$ の上の正則関数になるので定数である。これは矛盾だから、$R=\infty$ である。$G$ は単射だから、$q$ は真性特異点でなく（$q$ の近傍の外にある開集合の像に、$q$ の近くの像が入れない）、除去可能でもない（$X$ の上の正則関数は定数だから）。よって $q$ は極で、$G$ は単射な正則写像 $X\to\CP^1$ に延びる。像は開かつコンパクトだから、$X\cong\CP^1$ である。
+\end{proof}
+\begin{rem}[どこで決まるか]\label{r:type}
+$\C$ になるか、円板になるかは、$R_n=\dfrac4{b_n-a_n}$ が有界かどうかで決まる。つまり、切れ目が 1~点に縮めば $\C$、長さが残れば円板である。位相だけからは決まらず、遠くでの計量の広がり方が効く。問~\ref{pr:rot} で、回転面について調べる。
+\end{rem}
+
+\section{使われる所}\label{s:use}
+\begin{cor}[Riemann の写像定理]\label{c:rmt}
+\tP\ 単連結な領域 $U\subsetneq\C$ は、$D_1$ と双正則である。
+\end{cor}
+\begin{proof}
+$U$ はコンパクトでない。$U\cong\C$ なら、単射な正則関数 $\C\to U\subset\C$ は 1~次式だから $U=\C$ となり、仮定に反する。
+\end{proof}
+\begin{cor}[すべての Riemann 面]\label{c:all}
+\tP\ どの Riemann 面 $X$ も、$\tilde X/\Gamma$ と双正則である。ここで、$\tilde X$ は $\CP^1$、$\C$、$D_1$ のどれかで、$\Gamma\cong\pi_1(X)$ は、$\tilde X$ に固有不連続に、固定点なしで作用する双正則変換の群である。
+\end{cor}
+普遍被覆は単連結な Riemann 面だから、定理~\ref{t:main} からすぐ分かる。$\Gamma$ を調べると（問~\ref{pr:list}）、次の表になる。ほとんどの Riemann 面は、円板の商である。
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+$\tilde X$&双正則変換の群&商になる $X$&不変な計量の曲率\\
+\midrule
+$\CP^1$&$\mathrm{PSL}(2,\C)$&$\CP^1$ だけ&$\phantom{-}1$（$\mathrm{SO}(3)$ で不変）\\
+$\C$&$z\mapsto az+b$&$\C$、$\C\setminus\{0\}$、$\C/\Lambda$&$\phantom{-}0$（平行移動で不変）\\
+$D_1$&$\mathrm{PSL}(2,\R)$ と同型&残りのすべて&$-1$（全体で不変）\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{cor}[定曲率の計量]\label{c:curv}
+\tP\ 向きのついた連結な曲面 $\Sigma$ の上のどの Riemann 計量 $g$ にも、正の関数を掛けて、完備で曲率が $1$、$0$、$-1$ のどれかの計量にできる。$\Sigma$ が単連結なら、$\Sigma$ は $S^2$ か $\R^2$ と微分同相である。
+\end{cor}
+\begin{proof}
+等温座標（三種の神器1 定理~2.23\tC）により、$g$ は $\Sigma$ の複素構造を決める。系~\ref{c:all} の $\tilde X$ の標準計量は、表のとおり $\Gamma$ で不変だから、$\Sigma$ に落ちる（$\tilde X=\CP^1$ なら $\Gamma=1$ である）。完備な計量の、被覆による商は完備である。等角な座標の間では、計量は正の関数倍しか違わない。後半は、3~つの模型の台が $S^2$ と $\R^2$ であることによる。
+\end{proof}
+\begin{itemize}
+\item \komidashi{ほかの巻とのつながり}図で学ぶモジュライ空間2 定理~2.2 は、種数 $2$ 以上の閉曲面で、曲率 $-1$ の計量を、$\Delta u+K_0+e^{2u}=0$（$K_0$ はもとの計量の曲率、$\Delta=\dd^*\dd\ge0$）を直接解いて作った。完備で単連結な双曲曲面は円板だから、閉曲面の普遍被覆が円板であることは、そこからも出る。系~\ref{c:curv} は、コンパクトでない面まで含めて、定曲率の完備な計量があることを述べている。種数 $0$ と $1$ の閉曲面は、三種の神器1 §7 で、正則関数を直接作って扱った。
+\item \komidashi{微分同相群}このシリーズの「Smale の定理」§4 では、$S^2$ の複素構造が 1~つしかないことを使って、$\mathrm{Diff}^+(S^2)$ を調べた。それは、定理~\ref{t:main} のコンパクトな場合である。
+\item \komidashi{小さい Picard の定理}$\C$ の上の正則関数が 2~つの値をとらなければ、定数である。$\C$ から 2~点を除いた面の普遍被覆が、円板だからである（問~\ref{pr:list}）。
+\item \komidashi{高い次元}$\C^n$（$n\ge2$）には、こうした定理はない。多重円板 $D_1\times D_1$ と単位球体は、どちらも有界で可縮な領域だが、双正則でない（Poincaré\tC）。1~次元では、単連結なら、位相と、$R$ が有限かどうかだけで、複素構造が決まる。定曲率の計量の側は、Kähler--Einstein 計量として高次元に延びる。$c_1=0$ の場合が、このシリーズの「Calabi--Yau の定理」である。
+\end{itemize}
