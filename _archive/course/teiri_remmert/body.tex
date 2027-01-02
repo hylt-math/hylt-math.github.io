@@ -1,0 +1,230 @@
+%==================================================
+% 幾何学を支える定理　Remmert の固有写像定理　本文
+%==================================================
+\begin{keybox}{この冊子について}
+\small
+\komidashi{内容}固有な正則写像の像は解析的部分集合である、という Remmert の定理（定理~\ref{t:main}）を証明する。途中で使う Remmert--Stein の定理（次元の低い穴は埋まる。定理~\ref{t:RS}）も証明する。道具は、対称式で方程式を作る 1~つの工夫である。
+
+\komidashi{前提}複素多様体と正則関数の初歩（基礎2 §2、§3）。
+
+\komidashi{引用するもの}解析的集合の局所理論の 4~つの事実 (K1)〜(K4)\tC。§\ref{s:tool} のはじめに、使う形で書く。ほかに、陰関数定理（階数一定の写像の標準形）、Sard の定理（このシリーズの「Sard の定理」）、Baire の定理を使う。
+
+\komidashi{点検}外部の査読は受けていない。執筆とは別の AI が数学を検査した。確かめていない事柄には\tQ を付ける。
+\end{keybox}
+
+複素多様体は第2可算で、連結成分の次元は有界とする。複素多様体 $M$ の\emph{解析的集合}とは、閉集合 $A\subset M$ で、$M$ の各点の近くでは、有限個の正則関数の共通零点として書けるものをいう。
+
+\section{定理と例}\label{s:thm}
+\begin{thm}[Remmert の固有写像定理]\label{t:main}
+\tP\ $X$ を、ある複素多様体の解析的集合（たとえば複素多様体そのもの）、$Y$ を複素多様体とする。$f:X\to Y$ が正則で固有なら、$f(X)$ は $Y$ の解析的集合である。$X$ が既約なら $f(X)$ も既約で、その次元は、$X$ の滑らかな点での $f$ の階数の最大値に等しい。
+\end{thm}
+$X$ の上の正則写像とは、各点の近くで、外側の複素多様体の上の正則写像に延びるものをいう。固有とは、コンパクト集合の逆像がコンパクトなことである。$X$ が既約とは、滑らかな点の全体が連結で空でないことである（§\ref{s:tool}）。$X$ がコンパクトなら、どの正則写像も固有だから、像はいつでも解析的である。
+
+方程式で決まる集合を写すと、像は「ある $x$ があって」という条件で決まる集合になる。定理は、この $x$ を消去して、$Y$ の上の方程式に直せることを言っている。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/rei.tex}
+\end{tikzpicture}
+\caption{実の絵で見た 3~つの例。(a) 固有でないと、像（青）は方程式で書けない。(b) 実解析的な写像では、コンパクトでも、像に端ができる。(c) 正則で固有なら、像は方程式で書ける。}\label{f:rei}
+\end{figure}
+\begin{ex}\label{e:rei}
+(a) $f:\C^2\to\C^2$、$f(x,y)=(x,xy)$ の像は $\{u\ne0\}\cup\{(0,0)\}$ で、閉集合ですらない。$f^{-1}(0,0)=\{x=0\}$ がコンパクトでないので、$f$ は固有でない。
+
+(b) 実数では成り立たない。円 $x^2+y^2=1$ から $x$ 軸への射影の像は区間 $[-1,1]$ である。$1$ の近くで $[-1,1]$ の上だけで $0$ になる実解析的な関数はない。複素化した $\{x^2+y^2=1\}\subset\C^2$ では、$x$ への射影は固有で、像は $\C$ 全体である。$|x|>1$ の実数 $x$ の上にも、$y$ が虚数の点がある。
+
+(c) $f:\C\to\C^2$、$f(t)=(t^2,t^3)$ は固有で、像は $v^2=u^3$ である。像が滑らかとは限らない。
+\end{ex}
+
+\section{道具：対称式で方程式を作る}\label{s:tool}
+\subsection{引用する事実}
+$A\subset M$ を解析的集合とする。$A$ がその近くで $M$ の複素部分多様体になっている点を\emph{正則点}といい、その全体を $A_{\mathrm{reg}}$、残りを $A_{\mathrm{sing}}$ と書く。$\dim A$ は、$A_{\mathrm{reg}}$ の連結成分の次元の最大値、$\dim_pA$ は、$p$ の小さい近傍での次元とする（$\dim\emptyset=-\infty$）。$A_{\mathrm{reg}}$ の連結成分がすべて $n$~次元のとき、$A$ は\emph{純 $n$~次元}であるという。$A_{\mathrm{reg}}$ が連結で空でないとき、$A$ は\emph{既約}であるという。次の 4~つを認める\tC（[GR]、[De] 第 II 章）。
+\begin{itemize}
+\item[(K1)] $A_{\mathrm{reg}}$ は $A$ の中で稠密な開集合である。$A_{\mathrm{sing}}$ は解析的で、$\dim A_{\mathrm{sing}}<\dim A$ である。$A$ が純 $n$~次元で $f:A\to Y$ が正則なら、各 $k$ について、$A_{\mathrm{sing}}\cup\{x\in A_{\mathrm{reg}}:\operatorname{rank}d(f|_{A_{\mathrm{reg}}})_x\le k\}$ も解析的である。
+\item[(K2)] $A$ は、\emph{既約成分} $A_\nu$ の局所有限な和である。各 $A_\nu$ は既約な解析的集合で、ほかの $A_\mu$ に含まれない。既約な $A$ について、$B\subsetneq A$ が解析的集合なら、$\dim B<\dim A$ で、$B$ は $A$ の中で疎である。$A$ に入る既約な解析的集合は、ある $A_\nu$ に入る。
+\item[(K3)] $h$ が $M$ の上の正則関数で $p\in A$、$h(p)=0$ なら、$\dim_p(A\cap\{h=0\})\ge\dim_pA-1$ である。
+\item[(K4)] $M$ が連結で $A\ne M$ なら、$M\setminus A$ は連結で稠密である。$M\setminus A$ の上の正則関数は、$A$ の各点の近くで有界なら、$M$ の上の正則関数に延びる（Riemann の延長定理。$A$ は局所的に超曲面 $\{g=0\}$ に入るので、超曲面の場合の基礎2 注意~2.14 から出る）。
+\end{itemize}
+$M$ は第2可算だから、既約成分は高々可算個である。(K1) を $A\supset A_{\mathrm{sing}}\supset(A_{\mathrm{sing}})_{\mathrm{sing}}\supset\cdots$ にくり返し使うと、次元が下がるので有限回で終わる。だから $A$ は、$\dim A$ 以下の次元の、連結な複素部分多様体の可算個の和である。この分け方を\emph{層別}と呼ぶ。とくに、$\dim A<r$ なら、正則写像による $A$ の像は、$r$~次元の多様体の中で測度~$0$ である。逆に、$A$ が $m$~次元未満の部分多様体の可算個の和なら、$\dim A<m$ である。
+
+\subsection{1~変数を消す}
+\begin{lem}\label{l:one}
+\tP\ $V$ を複素多様体、$A\subset V\times\C$ を、点 $(x_0,a)$ の近くで、正則関数 $f_1,\dots,f_m$ の共通零点である集合とし、$f_1(x_0,\cdot)$ は $a$ の近くで恒等的に $0$ ではないとする。このとき、$a$ を中心とするいくらでも小さい円板 $D$ と、$x_0$ の近傍 $U$ で、$\pi(A\cap(U\times D))$ が $U$ の解析的集合になるものがある。$\pi:V\times\C\to V$ は射影である。
+\end{lem}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/norm.tex}
+\end{tikzpicture}\quad
+\begin{minipage}[c]{6.6cm}\small\raggedright
+各 $x$ の上で、$f_1=0$ の根 $w_1(x),\dots,w_d(x)$ を全部とり（緑の線の上の点）、そこでの $\sum_it_if_i$ の値を掛ける。根の番号は決められないが、積は番号によらない。$x$ が像に入るのは、ある根でほかの $f_i$ も $0$ になるとき、つまり、積が $t$ の多項式として $0$ になるときである。
+\end{minipage}
+\caption{像の方程式。緑は $f_1=0$、赤は $f_2=0$、黒い点が $A$。}\label{f:norm}
+\end{figure}
+\begin{proof}
+$D$ と $x_0$ の近傍 $U$ は、$U\times\bar D$ の近くで $f_i$ が定義され、$A$ がその共通零点であるように、小さくとる。まず $D$ を、$\partial D$ の上で $f_1(x_0,\cdot)\ne0$ となるようにとり、次に $U$ を、連結で、$U\times\partial D$ の上で $f_1\ne0$ となるようにとる。$x\in U$ のとき、$D$ の中の $f_1(x,\cdot)$ の零点の、重複度を込めた個数
+\[
+d=\frac1{2\pi i}\oint_{\partial D}\frac{\partial_wf_1(x,w)}{f_1(x,w)}\,dw
+\]
+は $x$ について連続な整数だから、一定である。零点を $w_1(x),\dots,w_d(x)$ とし、$t=(t_1,\dots,t_m)$ について
+\[
+N(x;t):=\prod_{j=1}^d\sum_{i=1}^mt_if_i\bigl(x,w_j(x)\bigr)
+\]
+とおく。$g$ を正則関数とすると、留数定理から $\sum_jg(x,w_j(x))=\frac1{2\pi i}\oint_{\partial D}g\,\frac{\partial_wf_1}{f_1}\,dw$ で、これは $x$ について正則である。$g=(\sum_it_if_i)^k$（$k=1,\dots,d$）について使うと、$N(x;t)$ は、これらのべき和の多項式だから $x$ について正則である。$N$ は $t$ の $d$~次の同次多項式なので、係数も $x$ について正則である。
+
+$N(x;\cdot)$ が多項式として $0$ になるのは、ある因子が $0$、つまり、ある $j$ ですべての $f_i(x,w_j(x))=0$ となるときで、それは $x\in\pi(A\cap(U\times D))$ と同じである。だから像は、$N$ の係数の共通零点である。
+\end{proof}
+\begin{lem}[固有な射影]\label{l:fin}
+\tP\ $V$ を複素多様体、$A\subset V\times\C^k$ を解析的集合とし、射影 $\pi:A\to V$ は固有であるとする。このとき、$\pi$ のファイバーは有限集合で、$\pi(A)$ は $V$ の解析的集合である。とくに、$\C^k$ のコンパクトな解析的集合は有限集合である。
+\end{lem}
+\begin{proof}
+$k$ についての帰納法による。$k=1$ とし、$x_0\in V$ とする。ファイバー $\{a:(x_0,a)\in A\}$ は $\C$ のコンパクトな解析的集合だから、一致の定理により有限個の点 $a_1,\dots,a_s$ である。各 $a_i$ の近くで $A$ を決める関数のどれかは、$\{x_0\}\times\C$ の上で恒等的に $0$ でない。補題~\ref{l:one} の $D_i$、$U_i$ をとる。$A\to V$ は固有だから、$x_0$ の近傍 $U\subset\bigcap_iU_i$ を小さくとると、$A\cap(U\times\C)\subset\bigcup_iU\times D_i$ となる。よって $\pi(A)\cap U=\bigcup_i\pi(A\cap(U\times D_i))$ は解析的である（$s=0$ なら空である）。
+
+$k\ge2$ なら、最後の座標を忘れる射影 $q$ で分ける。
+\[
+\begin{tikzcd}
+A\ar[r,"q"]\ar[dr,"\pi"']&q(A)\subset V\times\C^{k-1}\ar[d]\\&V
+\end{tikzcd}
+\]
+$\pi$ が固有だから、$q:A\to V\times\C^{k-1}$ も固有である。$k=1$ の場合から、$q(A)$ は解析的で、$q$ のファイバーは有限である。$q(A)\to V$ も固有なので、帰納法の仮定が使える。最後の主張は、$V$ が 1~点の場合である。
+\end{proof}
+コンパクトな解析的集合が $\C^k$ の中に有限集合しかないことが、証明の中で何度も効く。実数の円のようなものは、$\C^k$ の中にはない。
+
+\subsection{一般の 1~次形式}
+$\C^N$ の上の 1~次形式の空間 $(\C^N)^*$ の中で、可算個の真の部分空間の和を除いた所にある $l$ を、\emph{一般の} 1~次形式と呼ぶ。Baire の定理により、一般の $l$ はいつでもあり、可算個の条件は同時に課すことができる。
+\begin{lem}\label{l:gen}
+\tP\ $A$ を、$\C^N$ の開集合の解析的集合とする。一般の $l$ について、$\{0\}$ でないどの既約成分 $A_\nu$ でも、$\dim(A_\nu\cap\{l=0\})<\dim A_\nu$ である。
+\end{lem}
+\begin{proof}
+各 $A_\nu$ から点 $b_\nu\ne0$ を 1~つずつ選ぶ。$l(b_\nu)=0$ となる $l$ は真の部分空間をなすから、一般の $l$ では、すべての $\nu$ で $l(b_\nu)\ne0$ である。このとき $A_\nu\cap\{l=0\}\subsetneq A_\nu$ だから、(K2) による（$\dim A_\nu=0$ なら空になる）。
+\end{proof}
+
+\section{Remmert--Stein の定理：低い次元の穴は埋まる}\label{s:RS}
+\begin{thm}[Remmert--Stein]\label{t:RS}
+\tP\ $M$ を複素多様体、$E\subset M$ と $A\subset M\setminus E$ を解析的集合とし、$A$ のどの既約成分の次元も $\dim E$ より大きいとする。このとき、$A$ の $M$ での閉包 $\bar A$ は、$M$ の解析的集合である。
+\end{thm}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/rs.tex}
+\end{tikzpicture}
+\caption{穴 $E$（赤）の次元と、$A$（青）の次元。(a) は定理の場合。(b)、(c) では $\dim E=\dim A$ で、閉包は解析的でない。}\label{f:rs}
+\end{figure}
+\begin{ex}\label{e:RS}
+次元の仮定は外せない。$M=\C^2$、$E=\{z=0\}$ とする。(b) $A=\bigcup_{m\ge1}\{z=1/m\}$ の閉包は $A\cup E$ だが、$E$ の点の近くに既約成分が無限個あるので、(K2) により解析的でない。(c) $A=\{w=e^{1/z}\}$ は既約だが、真性特異点なので、$c\ne0$ のとき $(0,c)$ のどの近くでも $w=c$ と無限回交わり、閉包 $A\cup E$ は解析的でない（解析的なら、一致の定理により、直線 $\{w=c\}$ の $(0,c)$ の近くの部分をすべて含む）。
+\end{ex}
+\begin{proof}
+次元ごとに既約成分をまとめれば、$A$ は純 $r$~次元で、$\dim E<r$ としてよい。$E$ の外と、$\bar A$ の外では示すことがないから、$\bar A\cap E$ の点の近くで示す。$M$ は $\C^N$ の $0$ を中心とする開球で、その点は $0$ であるとする。$r=N$ なら、$M\setminus E$ は (K4) により連結だから既約で、(K2) により $A=M\setminus E$、$\bar A=M$ である。$r<N$ とし、$k:=N-r$ とおく。
+
+\komidashi{第 1 段（座標を選ぶ）}1~次形式 $l_1,\dots,l_r$ を順に一般にとる。補題~\ref{l:gen} を、$A$ と $E$ を切っていったものに使うと、$\{l_1=\dots=l_r=0\}$ と $A$ の共通部分は $0$ 次元以下（可算個の点）、$E$ との共通部分は $\{0\}$ だけになる。$E$ の次元は $r-1$ 以下で、$\{0\}$ でない既約成分の次元は、1~回切るごとに 1 以上下がるからである。さらに、$A$ の既約成分 $A_\nu$ の正則点 $b_\nu$ を選び、$l_1,\dots,l_r$ が $T_{b_\nu}A_\nu$ の上で 1~次独立になるようにする。$l_i$ を選ぶときに避けるのは、各 $\nu$ について、$l_1,\dots,l_{i-1}$ と、$T_{b_\nu}A_\nu$ の上で $0$ になる形式とが張る真の部分空間だから、これも一般の $l_i$ で成り立つ。$x=(l_1,\dots,l_r)$ を補って、$\C^N$ の座標 $(x,w)\in\C^r\times\C^k$ とし、$\pi(x,w)=x$ とおく。
+
+\komidashi{第 2 段（壁に触れない箱）}$A\cup E$ は $M$ の閉集合で、$\{x=0\}$ との共通部分は可算である。$|w|:=\max_i|w_i|$ とすると、$\{x=0\}$ の上の $A\cup E$ の点の $|w|$ は可算個の値しかとらないから、いくらでも小さい $\rho>0$ で、$\{0\}\times\{|w|\le\rho\}\subset M$ となり、$\{0\}\times\{|w|=\rho\}$ が $A\cup E$ と交わらないものがある。$\Delta'':=\{|w|<\rho\}$ とし、$0$ を中心とする多重円板 $\Delta'\subset\C^r$ を小さくとると、$\Delta'\times\overline{\Delta''}\subset M$ で、$\Delta'\times\partial\Delta''$ も $A\cup E$ と交わらない。$\Delta:=\Delta'\times\Delta''$ とおく。$K\subset\Delta'$ がコンパクトなら、$(A\cup E)\cap(K\times\Delta'')=(A\cup E)\cap(K\times\overline{\Delta''})$ はコンパクトなので、$\pi:(A\cup E)\cap\Delta\to\Delta'$ は固有である。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/hako.tex}
+\end{tikzpicture}
+\caption{第 2 段と第 3 段。$A$ と $E$ は、箱の上下の壁に触れない。$E'\cup D$ を除いた所では、$A$ は $d$~枚の被覆になる。実の絵なので、枚数が減って見える所では、葉の一部が虚数の所にある。}\label{f:hako}
+\end{figure}
+
+\komidashi{第 3 段（被覆になる）}$E\cap\Delta$ は $\Delta'\times\C^k$ の解析的集合で、$\Delta'$ の上に固有だから、補題~\ref{l:fin} により $E':=\pi(E\cap\Delta)$ は $\Delta'$ の解析的集合である。$\dim E<r$ なので測度は $0$ で、$E'\ne\Delta'$ である。$V:=\Delta'\setminus E'$ は (K4) により連結である。$V\times\Delta''$ には $E$ の点がなく、$A$ は壁に触れないので、$A_V:=A\cap(V\times\Delta'')$ は $V\times\C^k$ の純 $r$~次元の解析的集合で、$V$ の上に固有だから、ファイバーは有限である。
+\[
+B:=(A_V)_{\mathrm{sing}}\cup\{\pi|_{A_V}\text{ の階数が }r\text{ より小さい正則点}\}
+\]
+は (K1) により解析的で、$D:=\pi(B)$ は、補題~\ref{l:fin} により $V$ の解析的集合である。$(A_V)_{\mathrm{sing}}$ の像は次元から、残りの像は Sard の定理から測度~$0$ なので、$D\ne V$ である。$V\setminus D$ は連結で、$\Delta'$ の中で稠密である。$S:=A\cap\pi^{-1}(V\setminus D)\cap\Delta$ とおく。$\pi:S\to V\setminus D$ は、固有な局所双正則写像で、$V\setminus D$ は連結だから、有限で一定の枚数 $d$ の被覆である。
+
+$S$ は $A\cap\Delta$ の中で稠密である。第 1 段で、$\pi$ の階数は $b_\nu$ で $r$ だから、(K1)、(K2) により、$\pi|_A$ の階数が $r$ である正則点は $A$ の中で稠密である。そこでは $\pi|_A$ は局所双正則なので、測度~$0$ の集合 $E'\cup D$ の逆像は内点をもたない。
+
+\komidashi{第 4 段（方程式）}$x\in V\setminus D$ の上の $S$ の点を $w_1(x),\dots,w_d(x)\in\Delta''$ とし、$t\cdot w:=\sum_it_iw_i$ と書いて
+\begin{equation}\label{eq:Q}
+Q(x,w;t):=\prod_{j=1}^dt\cdot\bigl(w-w_j(x)\bigr)\qquad(w,t\in\C^k)
+\end{equation}
+とおく。$Q$ は $w,t$ の多項式で、係数は $w_j(x)$ の成分の多項式である。$w_j$ は局所的に正則で、積は番号によらないから、係数は $V\setminus D$ の上の有界な正則関数である。(K4) を、$V\setminus D\subset V\subset\Delta'$ に 2~回使うと、係数は $\Delta'$ の上の正則関数に延びる。
+\[
+F:=\{(x,w)\in\Delta:Q(x,w;\cdot)\text{ は }t\text{ の多項式として }0\}
+\]
+は $\Delta$ の解析的集合である。$x\in V\setminus D$ なら、$Q(x,w;\cdot)=0$ は、ある $j$ で $w=w_j(x)$ となることと同じだから、$F\cap\pi^{-1}(V\setminus D)=S$ である。
+
+\komidashi{第 5 段（$F=\bar A\cap\Delta$）}$S$ は $A\cap\Delta$ で稠密で、$F$ は閉だから、$\bar A\cap\Delta\subset F$ である。$(x_0,w_0)\in F$ とし、$V\setminus D$ の点 $x_m\to x_0$ をとる。部分列をとると、$j=1,\dots,d$ のすべてで $w_j(x_m)$ は収束する。極限 $w_j^*$ について、$(x_0,w_j^*)\in\bar A$ である。係数の連続性から
+\[
+0=Q(x_0,w_0;t)=\prod_{j=1}^dt\cdot(w_0-w_j^*)
+\]
+なので、ある $j$ で $w_0=w_j^*$ となり、$(x_0,w_0)\in\bar A$ である。よって $\bar A\cap\Delta=F$ は解析的である。
+\end{proof}
+
+\section{固有写像定理の証明}\label{s:pf}
+\subsection{ファイバーの次元}
+\begin{lem}\label{l:fib}
+\tP\ $X$ を $n$~次元の既約な解析的集合、$f:X\to Y$ を正則写像とし、$X_{\mathrm{reg}}$ での $f$ の階数の最大値を $r$ とする。どの $p\in X$ でも $\dim_pf^{-1}(f(p))\ge n-r$ である。
+\end{lem}
+\begin{proof}
+$e:=\dim_pf^{-1}(f(p))$ とおく。外側の多様体の、$p$ を中心とする座標をとる。$p$ の近くで $\dim f^{-1}(f(p))=e$ だから、補題~\ref{l:gen} を $e$~回使うと、1~次形式の組 $l=(l_1,\dots,l_e)$ で、$p$ が $f^{-1}(f(p))\cap\{l=0\}$ の孤立点になるものがある。$g:=(f,l):X\to Y\times\C^e$ とおく（$p$ の近くで考える）。$p$ は $g^{-1}(g(p))$ の孤立点なので、$p$ を中心とする小さい球 $B$ の境界は $g^{-1}(g(p))$ と交わらない。$p$ に近い $x$ については、$g^{-1}(g(x))$ も $\partial B$ と交わらず、$g^{-1}(g(x))\cap B$ は $\C^N$ のコンパクトな解析的集合だから、補題~\ref{l:fin} により有限である。これは、$f^{-1}(f(x))$ を $e$~個の関数 $l_i-l_i(x)$ で切ったものなので、(K3) により $\dim_xf^{-1}(f(x))\le e$ である。
+
+$f$ の階数が $r$ である正則点は、(K1)、(K2) により $X$ の中で稠密である。$p$ に近いそのような点 $x$ では、$f^{-1}(f(x))$ は $n-r$~次元の多様体だから、$n-r\le e$ である。
+\end{proof}
+\begin{lem}\label{l:big}
+\tP\ $X,f,n,r$ を補題~\ref{l:fib} のとおりとする。$E_1\subset Y$ が既約な解析的集合で、$E_1\subset f(X)$、$\dim E_1\ge r$ なら、$f(X)=E_1$、$\dim E_1=r$ である。
+\end{lem}
+\begin{proof}
+$s:=\dim E_1$、$X_1:=f^{-1}(E_1)$ とおく。$X_1$ は $X$ の解析的集合である。$X_1$ を層別して、可算個の複素部分多様体 $S_i$ の和に書く。$S_i':=S_i\cap f^{-1}((E_1)_{\mathrm{reg}})$ は $S_i$ の開集合である。Sard の定理により、すべての写像 $f:S_i'\to(E_1)_{\mathrm{reg}}$ について正則値である点 $y$ がある（$s=0$ なら、$y$ は $E_1$ の点そのものである）。$S_i'\cap f^{-1}(y)$ は、空か、次元が $\dim S_i-s$ の多様体である。$y\in f(X)$ だから、補題~\ref{l:fib} により $\dim f^{-1}(y)\ge n-r$ である。よって、ある $i$ で $\dim S_i-s\ge n-r$ となり
+\[
+n\ge\dim X_1\ge\dim S_i\ge s+(n-r)\ge n
+\]
+である。したがって $s=r$、$\dim X_1=n$ で、(K2) により $X_1=X$、つまり $f(X)\subset E_1$ である。
+\end{proof}
+
+\subsection{次元についての帰納法}
+\begin{proof}[定理~\ref{t:main} の証明]
+$n=\dim X$ についての帰納法で示す。$n=0$ なら、$X$ は離散な閉集合で、$f$ は固有だから、$f(X)$ も離散な閉集合である。$n\ge1$ とし、$n-1$ 次元以下では正しいとする。$X$ の既約成分を $X_\nu$ とする。$f$ は固有だから、$Y$ のコンパクト集合 $K$ について、$f^{-1}(K)$ と交わる $X_\nu$ は有限個で、$f(X)=\bigcup_\nu f(X_\nu)$ は局所有限な和である。だから、$X$ は既約としてよい。$f$ の階数の最大値を $r$ とし
+\[
+Z:=X_{\mathrm{sing}}\cup\{x\in X_{\mathrm{reg}}:\operatorname{rank}df_x<r\}
+\]
+とおく。(K1)、(K2) により、$Z$ は解析的で $\dim Z<n$ である。$f|_Z$ も固有だから、帰納法の仮定により、$E:=f(Z)$ は $Y$ の解析的集合である。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/kinou.tex}
+\end{tikzpicture}
+\caption{帰納法の 1~段。悪い点 $Z$ の像 $E$ は、帰納法の仮定で解析的である。$E$ の外では、像は滑らかな $r$~次元の部分多様体の有限個の和になる。最後に $E$ の所を埋める。}\label{f:kinou}
+\end{figure}
+
+\komidashi{$E$ の外}$A:=f(X)\setminus E$ とおく。$A$ は、空か、$Y\setminus E$ の純 $r$~次元の解析的集合である。実際、$f$ は固有だから $f(X)$ は $Y$ の閉集合で、$A$ は $Y\setminus E$ の閉集合である。$y\in A$ とすると、$f^{-1}(y)$ はコンパクトで、どの点も $X_{\mathrm{reg}}$ の、$f$ の階数が $r$ である点である。階数一定の写像の標準形により、$x\in f^{-1}(y)$ の近傍 $U_x$ と $y$ の近傍 $V_x$ を、$f(U_x)$ が $V_x$ の $r$~次元の閉じた部分多様体になるようにとれる。$f^{-1}(y)$ を有限個の $U_{x_1},\dots,U_{x_m}$ で覆う。$f$ は固有だから、$y$ の近傍 $V\subset(Y\setminus E)\cap\bigcap_iV_{x_i}$ で、$f^{-1}(V)\subset\bigcup_iU_{x_i}$ となるものがあり
+\[
+f(X)\cap V=\bigcup_{i=1}^mf(U_{x_i})\cap V
+\]
+は、$V$ の $r$~次元の閉じた部分多様体の、有限個の和である。
+
+\komidashi{$E$ を埋める}$A=\emptyset$ なら $f(X)=E$ で、解析的である。$A\ne\emptyset$ とする。$E$ の既約成分 $E_1$ で $\dim E_1\ge r$ となるものがあれば、補題~\ref{l:big} により $f(X)=E_1\subset E$ となって、$A\ne\emptyset$ に反する。よって $\dim E<r$ で、Remmert--Stein の定理により $\bar A$ は解析的である。$f(X)$ は閉だから、$f(X)=\bar A\cup E$ は解析的である。
+
+\komidashi{次元と既約性}$X$ は既約とする。$f$ の階数が $r$ である点の近くの像は $r$~次元の部分多様体だから、$\dim f(X)\ge r$ である。$f(X)$ の既約成分のうち、次元が最大のものを $E_1$ とすると、補題~\ref{l:big} により $f(X)=E_1$ で、次元は $r$ である。
+\end{proof}
+\begin{rem}[どこで複素数を使ったか]
+(K4) と、補題~\ref{l:one} の、根の個数 $d$ が一定なことである。例~\ref{e:rei}(b) の円では、どちらも崩れる。$\R\setminus\{\pm1\}$ は連結でなく、その上の実の根の個数は、$|x|<1$ で $2$、$|x|>1$ で $0$ である。実解析的な集合の像は、一般には、等式だけでなく不等式も使わないと書けない。
+\end{rem}
+
+\section{使われる所}\label{s:use}
+\begin{itemize}
+\item \komidashi{Chow の定理}$\CP^n$ の閉じた解析的集合の上の錐に、Remmert--Stein の定理を使うと、代数的であることが分かる（このシリーズの「Chow の定理」）。
+\item \komidashi{判別集合}族の中で特異になる径数の全体は解析的である。たとえば、超曲面の族 $\{s_y=0\}\subset X$（$X$ はコンパクトな複素多様体、$s_y$ は直線束の切断で、$y\in Y$ に正則に依存する）では、$\{(x,y):s_y(x)=0,\ d_xs_y=0\}\to Y$ が固有なので、像は解析的である。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\input{fig/hanbetsu.tex}
+\end{tikzpicture}
+\caption{$y^2=x^3+ax+b$ が特異になる $(a,b)$。特異点の $x$ 座標を $c$ とすると $(a,b)=(-3c^2,2c^3)$ で、固有な写像 $\C\to\C^2$ の像 $4a^3+27b^2=0$ になる。赤い曲線の上では曲線に特異点がある。}\label{f:han}
+\end{figure}
+\item \komidashi{次元が跳ぶ所}$f:X\to Y$ が固有なら、$\{y:\dim f^{-1}(y)\ge k\}$ は解析的である。$\{x\in X:\dim_xf^{-1}(f(x))\ge k\}$ が解析的で\tC、それの像だからである。
+\item \komidashi{因子のモジュライ}種数 $g\ge1$ のコンパクト Riemann 面 $X$ と Jacobi 多様体 $J$ について、Abel--Jacobi 写像 $X^d\to J$（三種の神器1 §7）の像は、どの $d$ でも $J$ の解析的集合である。$d=g-1$ のときの像は、平行移動を除いてテータ因子である\tC。
+\item \komidashi{Grauert の順像定理}固有な $f$ と連接層 $\mathcal F$ について、$R^qf_*\mathcal F$ は連接である\tC。$\mathcal O_X$ は連接で\tC、連接層の台は解析的である。$f_*\mathcal O_X$ の台は $f(X)$ だから、定理~\ref{t:main} の前半が出る。定理~\ref{t:main} の前半は、順像定理の、集合としての部分である。
+\end{itemize}
+
+\section*{問題}\phantomsection
+\begin{probl}{基本}{cusp}
+$f:\C\to\C^2$、$f(s)=(s^2,s^3)$ とする。$A:=\{(u,v,s):s^2-u=0,\ v-s^3=0\}\subset\C^2\times\C$ に補題~\ref{l:one} の方法を使って、$f(\C)$ の方程式を求めよ。同じ方法で、図~\ref{f:han} の曲線の方程式も求めよ。
+\end{probl}
+\begin{probl}{標準}{blow}
+例~\ref{e:rei}(a) の $f$ の像 $S=\{u\ne0\}\cup\{(0,0)\}$ は、$(0,0)$ のどの近傍でも解析的でないことを示せ。$\hat X:=\{((u,v),[a:b])\in\C^2\times\CP^1:ub=va\}$ とすると、$f$ は、ある開集合の埋め込み $\C^2\to\hat X$ と、固有な写像 $\hat X\to\C^2$ の合成になることを示し、$\hat X\to\C^2$ の像を求めよ。
+\end{probl}
+\begin{probl}{標準}{surj}
+$X,Y$ を、次元の等しい連結な複素多様体、$f:X\to Y$ を固有な正則写像とし、$df$ がどこかの点で同型であるとする。(a) $f$ は全射であることを示せ。(b) 真の解析的集合 $D\subset Y$ があって、$f:X\setminus f^{-1}(D)\to Y\setminus D$ は枚数が有限の被覆になることを示せ。
+\end{probl}
