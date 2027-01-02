@@ -1,0 +1,358 @@
+%==================================================
+% D 加群と偏屈層 第1巻　§5
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{偏屈層と中間延長}\label{E:sec5}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item $d$ 次元の滑層の上では次数 $-d$ で切る。こうして貼り合わせた $t$~構造の核が、偏屈層の圏 $\Perv(X)$ で、双対 $\DD$ で閉じている。
+\item 開集合の上の偏屈層を、境界に余分なものを付けずに延ばす方法（中間延長 $\jm$）が、ただ 1~つある。偏屈層の圏の単純な対象は、既約な局所系の中間延長である。
+\item 中間延長は、「$\bR j_*$ で延ばして、半分で切る」ことのくり返しで計算できる。そのコホモロジーが交叉コホモロジー $\IH$ で、特異点があっても Poincaré 双対性をみたす。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{どの次数で切るか}\label{E:ss:def}
+$X$ を複素解析的集合とし、次元はすべて複素次元とする。$\cS$ を滑層分割、$i_S:S\to X$ を包含とする。$d$ 次元の滑層 $S$ の上では、$\cL[d]$ が自己双対な置き方であった（式~\eqref{C:eq:dualL}）。そこで、$S$ の上では次数 $-d$ で切る。
+\begin{defn}\label{E:def:perv}
+$K\in\Dc(X)$ が、ある滑層分割 $\cS$ について構成可能であるとする。
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item $K\in\pD^{\le0}(X)$ とは、どの $S\in\cS$ についても $\cHo^q(i_S^{-1}K)=0$（$q>-\dim S$）となること。
+\item $K\in\pD^{\ge0}(X)$ とは、どの $S\in\cS$ についても $\cHo^q(i_S^!K)=0$（$q<-\dim S$）となること。
+\end{itemize}
+$\Perv(X):=\pD^{\le0}(X)\cap\pD^{\ge0}(X)$ の対象を\emph{偏屈層}という。
+\end{defn}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,x=1.15cm,y=0.55cm]
+\foreach \d/\m in {0/0,1/-1,2/-2}{\fill[blue!13] (\d-0.5,-3.5) rectangle (\d+0.5,\m+0.5);}
+\foreach \x in {-0.5,0.5,1.5,2.5}{\draw[gray!45] (\x,-3.5)--(\x,2.5);}\foreach \y in {-3.5,-2.5,...,2.5}{\draw[gray!45] (-0.5,\y)--(2.5,\y);}
+\foreach \y in {-3,...,2}{\node[text=whc,left] at (-0.55,\y){\scriptsize$\y$};}\foreach \d in {0,1,2}{\node[text=whc] at (\d,-4.0){\scriptsize$\d$};}
+\node[text=whc] at (1,-4.9){\small 滑層の次元 $\dim S$};\node at (1,3.2){茎 $i_S^{-1}K$ に許される次数};
+\foreach \d in {0,1,2}{\node[uqc] at (\d,-\d){$\bullet$};}
+\begin{scope}[xshift=6.3cm]
+\foreach \d/\m in {0/0,1/-1,2/-2}{\fill[orange!18] (\d-0.5,\m-0.5) rectangle (\d+0.5,2.5);}
+\foreach \x in {-0.5,0.5,1.5,2.5}{\draw[gray!45] (\x,-3.5)--(\x,2.5);}\foreach \y in {-3.5,-2.5,...,2.5}{\draw[gray!45] (-0.5,\y)--(2.5,\y);}
+\foreach \y in {-3,...,2}{\node[text=whc,left] at (-0.55,\y){\scriptsize$\y$};}\foreach \d in {0,1,2}{\node[text=whc] at (\d,-4.0){\scriptsize$\d$};}
+\node[text=whc] at (1,-4.9){\small 滑層の次元 $\dim S$};\node at (1,3.2){余茎 $i_S^!K$ に許される次数};
+\foreach \d in {0,1,2}{\node[smc] at (\d,-\d){$\bullet$};}
+\end{scope}
+\end{tikzpicture}
+\caption{偏屈層の条件。丸は、境目の次数 $-\dim S$ を表す。滑層の次元が $1$ 下がるごとに、境目は $1$ ずつ上がる。}\label{E:fig:cond}
+\end{figure}
+茎の条件は、「$\cHo^{-k}(K)$ の台の次元が $k$ 以下である」と言い換えられる。次数の高いコホモロジーほど、小さい所にしか現れてはいけない。
+
+\begin{thm}\label{E:thm:t}
+\tP\ (a) 定義~\ref{E:def:perv} の条件は、$K$ が構成可能になる滑層分割の選び方によらない。
+
+(b) $(\pD^{\le0},\pD^{\ge0})$ は、$\Dc(X)$ の $t$~構造である。とくに、$\Perv(X)$ はアーベル圏である。
+
+(c) $\DD$ は $\pD^{\le0}$ と $\pD^{\ge0}$ を入れかえ、$\Perv(X)$ を $\Perv(X)$ に移す。
+\end{thm}
+\begin{proof}
+(a) 2~つの滑層分割は、共通の細分をもつ\tC から、$\cS$ を細かくしても条件が変わらないことを見ればよい。$S'\subset S$ を細かいほうの滑層、$c=\dim S-\dim S'$ とする。$S$ の上では、$i_S^{-1}K$ も $i_S^!K$ も、コホモロジー層が局所系である。
+\begin{zus}
+\begin{tikzcd}[column sep=3.2em,row sep=1.3em]
+\why{$S$ の上}\ \ i_S^{-1}K:\ q\le-\dim S\arrow[r,"\why{制限}"] & i_{S'}^{-1}K:\ q\le-\dim S\le-\dim S'\\ \why{$S$ の上}\ \ i_S^!K:\ q\ge-\dim S\arrow[r,"\why{$[-2c]$ ずらす}","\eqref{B:eq:codim}"'] & i_{S'}^!K:\ q\ge-\dim S+2c=-\dim S'+c
+\end{tikzcd}
+\end{zus}
+よって、$\cS$ の条件から、細かいほうの条件が出る。逆に、$S$ には同じ次元の $S'$ が含まれ、そこでの条件は、$S$ の条件と同じである（$S$ は連結で、コホモロジー層は局所系だから）。
+
+(b) $\cS$ を固定する。$X_k$ を、次元が $k$ 以上の滑層の和とする。これは $X$ の開集合で、$X_k=X_{k+1}\sqcup(k\text{ 次元の滑層の和})$ の第 2 の部分は、$X_k$ の閉集合である。それぞれの滑層の上では、標準の $t$~構造を $[\dim S]$ ずらしたものを使い、次元の高いほうから順に、定理~\ref{D:thm:glue} で貼り合わせる。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+X_n\arrow[r,mono] & X_{n-1}\arrow[r,mono] & \cdots\arrow[r,mono] & X_0=X\\[-1.4em] \why{$n$ 次元の滑層、次数 $-n$} & \why{$n-1$ 次元を足す、次数 $-n+1$} & & \why{点を足す、次数 $0$}
+\end{tikzcd}
+\end{zus}
+できた $t$~構造は、定義~\ref{E:def:perv} のものである（$i_S$ は $S\to X_k\to X$ と分けられ、後ろの包含は開集合だから、$i_S^{-1}$ も $i_S^!$ も $X_k$ の上で計算してよい）。$\Dc(X)$ 全体では、2~つの対象を考えるごとに、共通の細分をとればよい。
+
+(c) $d=\dim S$ とすると、$i_S^!\DD K=\DD(i_S^{-1}K)$ で、$\om_S=\C_S[2d]$ だから、$\cHo^q(i_S^!\DD K)$ は $\cHo^{-q-2d}(i_S^{-1}K)$ の双対である。$q<-d$ なら $-q-2d>-d$ なので、茎の条件が余茎の条件に移る。$\DD\DD=1$ により、逆も成り立つ。
+\end{proof}
+この $t$~構造の $\tau$ と $H^n$ を、$\ptau_{\le n}$、$\ptau_{\ge n}$、$\pH^n$ と書き、標準のもの（$\tau_{\le n}$、$\cHo^n$）と区別する。
+
+\begin{ex}\label{E:ex:first}
+(1) $X$ が $n$ 次元の複素多様体、$\cL$ が局所系なら、$\cL[n]$ は偏屈層である。
+
+(2) 1~点の上の偏屈層は、（次数 $0$ の）有限次元ベクトル空間である。$i:Z\to X$ が閉集合の包含なら、$i_*$ は $\Perv(Z)$ を、$Z$ に台をもつ $X$ の上の偏屈層の全体に、充満忠実に移す。$x\in X$ について、$\C_x:=i_{x*}\C$ は偏屈層である。
+
+(3) $\nu:Y\to X$ が\emph{有限写像}（固有で、ファイバーが有限集合）なら、$\nu_*$ は偏屈層を偏屈層に移す。$(\nu_*K)_x=\bigoplus_{\nu(y)=x}K_y$ だから、像の滑層の次元が変わらず、茎の条件が保たれる。$\nu_*=\bR\nu_!$ は $\DD$ と交換するので、余茎の条件も保たれる。
+
+(4) $X$ が曲線なら、特異点があっても $\C_X[1]$ は偏屈層である。茎は次数 $-1$ だけで、余茎は、例~\ref{C:ex:curve} により、（$[1]$ ずらして）次数 $0$ と $1$ だけだからである。正規化 $\nu:\tilde X\to X$（枝をばらばらにした滑らかな曲線）について、層の短完全列 $0\to\C_X\to\nu_*\C_{\tilde X}\to\bigoplus_p\C_p^{b_p-1}\to0$（$b_p$ は $p$ を通る枝の数）を回すと、偏屈層の短完全列
+\begin{equation}\label{E:eq:node}
+0\to\bigoplus_p\C_p^{b_p-1}\to\C_X[1]\to\nu_*\C_{\tilde X}[1]\to0
+\end{equation}
+になる（系~\ref{D:cor:ses}）。これが §\ref{A:ss:swap} の例である。
+\end{ex}
+
+\subsection{\texorpdfstring{$j_!$ と $\bR j_*$}{j! と Rj*} で延ばす}\label{E:ss:ext}
+$j:U\to X$ を、$\cS$ の滑層の和である開集合とし、$P\in\Perv(U)$ とする。ここから先、$U$ の上の構成可能な複体や偏屈層は、$X$ の滑層分割を $U$ に制限したものについて構成可能なものだけを考える（必要なら $\cS$ を細かくする）。$\Ds$ の点列 $\{1/n\}$ の上だけに $\C$ をおいた層のように、$U$ の上では構成可能でも、$0$ まで延ばすと構成可能でなくなるものを除くためである。$i^{-1}j_!=0$、$i^!\bR j_*=0$ だから、いつでも
+\begin{equation}\label{E:eq:half}
+j_!P\in\pD^{\le0}(X),\qquad\bR j_*P\in\pD^{\ge0}(X)
+\end{equation}
+である。残りの半分は、いつも成り立つわけではない。たとえば $j:\C^2\setminus0\to\C^2$、$P=\C[2]$ とすると、$\bR j_*P$ の $0$ での茎は $H^\bullet(S^3)$ を $[2]$ ずらしたもので、次数 $-2$ と $1$ にある。次数 $1$ は許されない。一方、除くものが余次元 1 なら、うまくいく。
+
+\begin{prop}\label{E:prop:nc}
+\tP\ $X$ を $n$ 次元複素多様体、$D$ を正規交差因子、$U=X\setminus D$、$\cL$ を $U$ の上の局所系とする。$j_!\cL[n]$ と $\bR j_*\cL[n]$ は、偏屈層である。
+\end{prop}
+\begin{proof}
+$D$ の $s$ 枚の枝がちょうど交わる所は、次元 $n-s$ の滑層 $S$ で、そのまわりの $U$ は $(\Ds)^s\times(\text{多重円板})$ の形である。$(\Ds)^s$ は、$s$ 次元の実トーラス $(S^1)^s$ とホモトピー同値だから、$\bR j_*\cL[n]$ の茎のコホモロジーは $H^{q+n}((S^1)^s,\cL)$ で、$q+n>s$ なら $0$ である。
+\begin{zus}
+\begin{zu}{$n=2$：まわりの円の数だけ、次数が上がる}
+\begin{tikzpicture}[gph]
+\fill[gray!10] (-1.8,-1.15) rectangle (1.8,1.15);\draw[uqc,thick] (-1.8,0)--(1.8,0);\draw[uqc,thick] (0,-1.15)--(0,1.15);\node[vx,fill=smc] at (0,0){};
+\draw[gray] (1.15,0) ellipse (0.13 and 0.3);\draw[gray] (0,0.75) ellipse (0.3 and 0.13);\draw[gray] (0,0) circle (0.3);
+\node[anchor=west] at (2.0,0.75){$s=0$（$U$）：次数 $-2$};\node[anchor=west,uqc] at (2.0,0.05){$s=1$（線）：次数 $-2,-1$};\node[anchor=west,smc] at (2.0,-0.65){$s=2$（交点）：次数 $-2,-1,0$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$q>s-n=-\dim S$ で $0$ だから、茎の条件が成り立つ。余茎の条件は \eqref{E:eq:half} にある。$j_!\cL[n]=\DD\bR j_*(\cL^\vee[n])$ だから、こちらも偏屈層である。
+\end{proof}
+この命題は、次の大きな定理の、いちばん目に見える場合である。
+\begin{thm}[Artin、Grothendieck]\label{E:thm:artin}
+\tC\ (a) $D\subset X$ が、局所的に 1~つの関数の零点で書ける閉集合なら、$j:X\setminus D\to X$ について、$j_!$ と $\bR j_*$ は偏屈層を偏屈層に移す（[BBD] §4.1）。
+
+(b) $Y$ がアフィン代数多様体で、$P$ が（代数的な滑層分割についての）偏屈層なら、$H^k(Y,P)=0$（$k>0$）、$H^k_c(Y,P)=0$（$k<0$）である。
+\end{thm}
+(b) は、$Y$ が滑らかで $P=\C_Y[n]$ なら、「$n$ 次元のアフィン多様体は、$n$ 次元以下の胞体だけをもつ CW 複体とホモトピー同値である」ことから出る。一般化幾何4~命題~7.4 で、混ざった留数での消滅を示すのに使ったのは、この定理である。
+
+\subsection{中間延長}\label{E:ss:jm}
+$i:Z\to X$ を $U$ の補集合とする。$P\in\Perv(U)$ について、$j_!P\to\bR j_*P$ に $\pH^0$ を施すと、偏屈層の射 $\pH^0(j_!P)\to\pH^0(\bR j_*P)$ ができる。
+\begin{defn}\label{E:def:jm}
+$\jm P:=\im\bigl(\pH^0(j_!P)\to\pH^0(\bR j_*P)\bigr)$ を、$P$ の\emph{中間延長}という（像は $\Perv(X)$ の中でとる）。
+\end{defn}
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+j_!P\arrow[r] & \pH^0(j_!P)\arrow[r,epi] & \jm P\arrow[r,mono] & \pH^0(\bR j_*P)\arrow[r] & \bR j_*P
+\end{tikzcd}
+\end{zus}
+
+\begin{thm}\label{E:thm:jm}
+\tP\ $K\in\Dc(X)$ が $j^{-1}K\cong P$ をみたすとする。次の 3~つは同値で、このような $K$ は、（$U$ の上の恒等射を延ばす）ただ 1~つの同型を除いて決まる。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $K\cong\jm P$
+\item $K$ は偏屈層で、$Z$ に台をもつ $0$ でない部分対象も商対象ももたない。
+\item $i^{-1}K\in\pD^{\le-1}(Z)$、$i^!K\in\pD^{\ge1}(Z)$
+\end{enumerate}
+とくに、$\DD(\jm P)\cong\jm(\DD P)$ である。
+\end{thm}
+\begin{proof}
+\dan{(b)$\iff$(c)}(c) なら、貼り合わせにより $K$ は偏屈層である。$K$ を偏屈層とし、$M\in\Perv(Z)$ とする。
+\begin{zus}
+\begin{tikzcd}[column sep=1.5em,row sep=0.7em]
+\Hom(K,i_*M)\arrow[r,equal] & \Hom(i^{-1}K,M)\arrow[r,equal] & \Hom(\pH^0(i^{-1}K),M)\\ \Hom(i_*M,K)\arrow[r,equal] & \Hom(M,i^!K)\arrow[r,equal] & \Hom(M,\pH^0(i^!K))
+\end{tikzcd}
+\end{zus}
+$Z$ に台をもつ商対象がないことは、上の行がすべての $M$ で $0$ であること、すなわち $\pH^0(i^{-1}K)=0$ と同値である（$0$ でない射 $K\to i_*M$ の像は、$Z$ に台をもつ）。$i^{-1}K\in\pD^{\le0}$ だから、これは $i^{-1}K\in\pD^{\le-1}$ と同値である（問~\ref{pr:D_shift}(a)）。部分対象も同じである。
+
+\dan{(b)$\Rightarrow$(a)}$K$ を偏屈層とする。随伴から $j_!P\to K\to\bR j_*P$ があり、$\pH^0$ を施すと
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+\pH^0(j_!P)\arrow[r,"\alpha"] & K\arrow[r,"\beta"] & \pH^0(\bR j_*P)
+\end{tikzcd}
+\end{zus}
+となる。$U$ の上では $\alpha$ も $\beta$ も同型なので、$\Coker\alpha$ は $Z$ に台をもつ $K$ の商、$\Ker\beta$ は $Z$ に台をもつ $K$ の部分である。(b) により、どちらも $0$ だから、$\alpha$ は全射、$\beta$ は単射で、$K$ は $\beta\alpha$ の像である。
+
+\dan{(a)$\Rightarrow$(b)}$\Hom(\pH^0(j_!P),i_*M)=\Hom(j_!P,i_*M)=\Hom(P,j^{-1}i_*M)=0$ なので、$\pH^0(j_!P)$ は、$Z$ に台をもつ商をもたない。その商である $\jm P$ も、もたない。部分対象については、$\pH^0(\bR j_*P)$ を使う。
+
+\dan{一意性と双対}$K$ はどれも $\jm P$ と同型で、その同型は $\alpha$、$\beta$ と両立するものに限られるから、ただ 1~つである。(c) の条件は $\DD$ で入れかわるので、$\DD(\jm P)$ は $\DD P$ の中間延長である。
+\end{proof}
+(c) は、図~\ref{E:fig:cond} の境目の丸を、$Z$ の上では\emph{どちらの表からも取り除いた}条件である。
+
+\begin{cor}\label{E:cor:ff}
+\tP\ $\jm:\Perv(U)\to\Perv(X)$ は充満忠実で、単射を単射に、全射を全射に移す。
+\end{cor}
+\begin{proof}
+$\Hom(\jm P,\jm P')\to\Hom(P,P')$ を考える。$U$ の上で $0$ になる射の像は、$Z$ に台をもつ $\jm P'$ の部分だから $0$ で、この写像は単射である。$j_!$ と $\bR j_*$ の関手性から、逆向きの写像ができるので、全射でもある。$P\to P'$ が単射なら、$\jm P\to\jm P'$ の核は、$Z$ に台をもつ $\jm P$ の部分だから $0$ である。全射も同じである。
+\end{proof}
+短完全列の真ん中では、完全とは限らない（問~\ref{pr:E_notexact}）。
+
+\begin{thm}\label{E:thm:simple}
+\tP\ (a) 偏屈層の圏の単純対象は、$S$ を滑層（ほかの滑層分割のものでもよい）、$\cL$ を $S$ の上の既約な局所系とするとき、$\cL[\dim S]$ を $\bar S$ まで中間延長し、$X$ に押し出したもの $\IC(\bar S,\cL)$ である。
+
+(b) 有限個の滑層からなる滑層分割について構成可能な偏屈層 $K$ は、有限の長さの列 $0=K_0\subset K_1\subset\cdots\subset K_l=K$ で、$K_m/K_{m-1}$ が単純なものをもつ。
+\end{thm}
+\begin{proof}
+(a) $K$ を単純とする。$K$ の台 $Y$ の中で開いている滑層 $S$ をとると、$K|_S$ は偏屈層だから $\cL[\dim S]$ の形である。$Y\setminus S$ に台をもつ部分や商は、$K$ が単純なので $0$ しかない。よって、定理~\ref{E:thm:jm} により、$K$ は $\cL[\dim S]$ の中間延長である。$\cL'\subset\cL$ が部分局所系なら、系~\ref{E:cor:ff} により $\jm(\cL'[\dim S])\subset K$ だから、$\cL$ は既約である。逆に、$\cL$ が既約で、$K'\subset\IC(\bar S,\cL)$ とする。$K'$ も構成可能になるように滑層分割を細かくし、$S$ の中で開いた滑層を $S_0$ とする。$S\setminus S_0$ は、$S$ の中で余次元が（実で）$2$ 以上なので、$S_0$ は 1~つだけで、$\pi_1(S_0)\to\pi_1(S)$ は全射である。よって $\cL|_{S_0}$ も既約である。また、$\cL[\dim S]$ は、$S\setminus S_0$ の上で定理~\ref{E:thm:jm}(c) をみたす（定理~\ref{E:thm:t}(a) の証明で、$c\ge1$ の場合）から、$\cL|_{S_0}[\dim S]$ の中間延長で、$\IC(\bar S,\cL)=\IC(\bar S,\cL|_{S_0})$ である。$K'|_{S_0}$ は $0$ か全体で、$0$ なら $K'$ は境界に台をもつ部分だから $0$、全体なら商が境界に台をもつから、商が $0$ である。
+
+(b) その滑層分割を固定し、滑層の数についての帰納法による。$U$ を開いた滑層、$P=K|_U=\cL[n]$ とする。$\pH^0(j_!P)\to K$ の核と余核は $Z$ に台をもつので、帰納法の仮定により長さが有限である。$\pH^0(j_!P)$ と $\jm P$ の差も $Z$ に台をもつ。$\jm P$ は、$\cL$ の部分局所系の列を $\jm$ で延ばした列をもち、その商と、既約な局所系の中間延長との差も、$Z$ に台をもつ。
+\end{proof}
+$X$ が既約で、$S$ が滑らかな点の全体に含まれる開いた滑層、$\cL=\C$ のとき、$\IC_X:=\IC(X,\C)$ を\emph{交叉コホモロジーの複体}という。
+
+\subsection{半分で切る：Deligne の式}\label{E:ss:deligne}
+中間延長は、標準の打ち切り $\tau$ だけで計算できる。
+\begin{thm}[Deligne]\label{E:thm:deligne}
+\tP\ $Z$ が $d$ 次元の滑層の和で、$U$ の滑層の次元は、どれも $d$ より大きいとする。$U$ の上の偏屈層 $P$ が、$\cS$ について構成可能なら
+\begin{equation}\label{E:eq:deligne}
+\jm P\cong\tau_{\le-d-1}\bR j_*P
+\end{equation}
+である。よって、$X_k$ を次元が $k$ 以上の滑層の和、$j_k:X_{k+1}\to X_k$ を包含とすると、$n$ 次元の $X$ について
+\[
+\IC(X,\cL)\cong\tau_{\le-1}\bR j_{0*}\cdots\tau_{\le-n+1}\bR j_{n-2,*}\,\tau_{\le-n}\bR j_{n-1,*}(\cL[n]).
+\]
+\end{thm}
+\begin{proof}
+$K:=\tau_{\le-d-1}\bR j_*P$ とおき、定理~\ref{E:thm:jm}(c) を確かめる。$U$ の滑層 $S$ の上で、$P$ のコホモロジー層は次数 $-\dim S\le-d-1$ 以下にしかないから、$K|_U=P$ である。$i^{-1}K$ は次数 $-d-1$ 以下にあるから、$Z$ の上の条件の半分が成り立つ。残りは、三角 $K\to\bR j_*P\to\tau_{\ge-d}\bR j_*P\tri$ に $i^!$ を施して調べる。第 3 の項は $U$ の上で $0$ なので、$i_*M$（$M$ は次数 $-d$ 以上）と書ける。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+i^!K\arrow[r] & i^!\bR j_*P=0\arrow[r] & i^!i_*M=M\arrow[r,"+1"] & {}
+\end{tikzcd}\quad\small よって $i^!K=M[-1]$（次数 $-d+1$ 以上）
+\end{zus}
+後半は、次元の高いほうから順に使い、$\jm$ が合成と両立すること（定理~\ref{E:thm:jm}(c) の条件は、滑層ごとの条件だから）による。
+\end{proof}
+\begin{exbox}{小さい例：曲線の上では、導来関手をとらない $j_*$}
+$X=\Dm$、$U=\Ds$、$P=\cL[1]$、$d=0$ とする。
+\[
+\jm(\cL[1])=\tau_{\le-1}\bR j_*\cL[1]=(j_*\cL)[1]
+\]
+である。$0$ での茎は $\Ker(T-1)$（次数 $-1$）、余茎は $\Coker(T-1)$（次数 $1$）になる。$0$ のまわりの円周のコホモロジーを半分に分け、下の半分を茎に、上の半分を余茎に配っている。
+\begin{zus}
+\begin{zu}{$\bR j_*\cL[1]$}
+\begin{hashira}[x=1.25cm]{1}{-1}{1}
+\ctop{0}{茎}\ctop{1}{余茎}\cl{0}{-1}{$\Ker$}\cl{0}{0}{$\Coker$}\draw[smc,densely dashed] (-0.5,-0.5)--(0.5,-0.5);
+\end{hashira}
+\end{zu}\quad\raisebox{-9ex}{$\xrightarrow[\ \why{橙の線の上を切り、余茎に移す}\ ]{}$}\quad
+\begin{zu}{$\jm(\cL[1])$}
+\begin{hashira}[x=1.25cm]{1}{-1}{1}
+\ctop{0}{茎}\ctop{1}{余茎}\cl{0}{-1}{$\Ker$}\cl{1}{1}{$\Coker$}
+\end{hashira}
+\end{zu}
+\end{zus}
+\end{exbox}
+孤立した特異点 $x$ をもつ $n$ 次元の $X$ でも同じである。$x$ の\emph{リンク} $L$（小さい球面と $X$ の共通部分。実 $2n-1$ 次元のコンパクト多様体）のコホモロジーを、真ん中で切る。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+\begin{scope}
+\fill[blue!13] (0,0)--(-1.15,1.5) arc[start angle=180,end angle=360,x radius=1.15,y radius=0.28]--cycle;\fill[blue!24] (0,1.5) ellipse (1.15 and 0.28);\draw (0,1.5) ellipse (1.15 and 0.28);\draw (-1.15,1.5)--(0,0)--(1.15,1.5);\node[vx,fill=smc,label=below:$x$] at (0,0){};\node at (1.5,1.5){$L$};
+\end{scope}
+\begin{scope}[xshift=3.6cm,yshift=0.35cm]
+\foreach \k in {0,1}{\draw[fill=blue!16] (\k*1.25,0) rectangle (\k*1.25+1.25,0.7);}\draw[fill=blue!16] (2.5,0) rectangle (4.1,0.7);
+\draw[fill=orange!20] (4.1,0) rectangle (5.5,0.7);\draw[fill=orange!20] (5.5,0) rectangle (6.9,0.7);\draw[fill=orange!20] (6.9,0) rectangle (8.7,0.7);
+\node at (0.62,0.35){$H^0(L)$};\node at (1.87,0.35){$\cdots$};\node at (3.3,0.35){$H^{n-1}(L)$};\node at (4.8,0.35){$H^n(L)$};\node at (6.2,0.35){$\cdots$};\node at (7.8,0.35){$H^{2n-1}(L)$};
+\draw[smc,thick,densely dashed] (4.1,-0.35)--(4.1,1.05);
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (0.05,-0.1)--(4.0,-0.1) node[midway,below=5pt]{$\IC_X$ の茎};\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (4.2,-0.1)--(8.65,-0.1) node[midway,below=5pt]{$\IC_X$ の余茎（次数を $1$ 上げる）};
+\end{scope}
+\end{tikzpicture}
+\caption{孤立特異点での $\IC_X$。$H^k(L)$（$k<n$）が茎の次数 $k-n$ に、$H^k(L)$（$k\ge n$）が余茎の次数 $k-n+1$ に入る。$L$ の Poincaré 双対性が、左半分と右半分を入れかえる。}\label{E:fig:link}
+\end{figure}
+
+\subsection{交叉コホモロジー}\label{E:ss:ih}
+\begin{defn}
+$n$ 次元の既約な $X$ について、$\IH^k(X):=H^{k-n}(X,\IC_X)$ を\emph{交叉コホモロジー}という。
+\end{defn}
+$X$ が滑らかなら、$\IC_X=\C_X[n]$ で、$\IH^k(X)=H^k(X,\C)$ である。$\IC_X$ は自己双対なので、\eqref{C:eq:global} から次が出る。
+\begin{cor}\label{E:cor:pd}
+\tP\ $X$ がコンパクトなら、$\IH^k(X)\cong\IH^{2n-k}(X)^*$ である。
+\end{cor}
+
+\begin{ex}[曲線]\label{E:ex:node}
+$X$ を既約な曲線、$\nu:\tilde X\to X$ を正規化とする。$\nu_*\C_{\tilde X}[1]$ は偏屈層で（例~\ref{E:ex:first}(3)）、特異点での茎は次数 $-1$ だけ、余茎は次数 $1$ だけだから、定理~\ref{E:thm:jm}(c) により $\IC_X=\nu_*\C_{\tilde X}[1]$ である。よって $\IH^k(X)=H^k(\tilde X)$ となる。図~\ref{A:fig:pinch} の曲線では $H^k(S^2)$ で、$H^1$ の余分な 1~次元が消える。
+\end{ex}
+
+\begin{prop}\label{E:prop:isol}
+\tP\ $X$ を、コンパクトで既約な $n$ 次元の複素解析的集合で、特異点が孤立しているもの、$U$ を滑らかな点の全体とする。
+\[
+\IH^k(X)=\begin{cases}H^k(U)&(k<n)\\\im\bigl(H^n_c(U)\to H^n(U)\bigr)&(k=n)\\H^k_c(U)&(k>n)\end{cases}
+\]
+\end{prop}
+\begin{proof}
+$Z=X\setminus U$（有限集合）とする。2~つの基本の三角を $[-n]$ ずらして、長完全列を並べる。茎 $i^{-1}\IC_X[-n]$ は次数 $n-1$ 以下、余茎 $i^!\IC_X[-n]$ は次数 $n+1$ 以上にしかない。
+\begin{zus}
+\begin{tikzcd}[column sep=2em,row sep=1.8em]
+H^k_c(U)\arrow[r] & \IH^k(X)\arrow[r]\arrow[d,equal] & H^k(i^{-1}\IC_X[-n]) & \why{$k\ge n$ なら $0$}\\ H^k(i^!\IC_X[-n])\arrow[r] & \IH^k(X)\arrow[r] & H^k(U) & \why{左は、$k\le n$ なら $0$}
+\end{tikzcd}
+\end{zus}
+上の行から、$H^k_c(U)\to\IH^k(X)$ は、$k>n$ で同型、$k=n$ で全射である。下の行から、$\IH^k(X)\to H^k(U)$ は、$k<n$ で同型、$k=n$ で単射である。$k=n$ では、合成 $H_c^n(U)\to\IH^n(X)\to H^n(U)$ の像が $\IH^n(X)$ になる。
+\end{proof}
+
+\begin{ex}[曲線の上の錐]\label{E:ex:cone}
+$C\subset\CP^N$ を、種数 $g$、次数 $e$ の滑らかな曲線とし、$X\subset\CP^{N+1}$ を、$C$ の点と、$\CP^N$ の外の 1~点 $x$ を結ぶ直線の和（射影錐）とする。$U=X\setminus x$ は、$C$ の上の、次数 $e$ の直線束の全空間である。よって $H^k(U)=H^k(C)$、$H^k_c(U)=H^{k-2}(C)$（問~\ref{pr:B_thom}(b)）で、$H^2_c(U)\to H^2(U)$ は、$C$ の自己交点数 $e\ne0$ を掛ける写像だから同型である。$X$ は、$U$ に 1~点を足したコンパクト空間なので、$H^k(X)=H^k_c(U)$（$k\ge1$）である。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\begin{scope}
+\fill[blue!13] (0,-1.15)--(-1.25,0.75) arc[start angle=180,end angle=360,x radius=1.25,y radius=0.33]--cycle;\fill[blue!24] (0,0.75) ellipse (1.25 and 0.33);\draw (0,0.75) ellipse (1.25 and 0.33);\draw (-1.25,0.75)--(0,-1.15)--(1.25,0.75);
+\draw (-0.62,0.79) arc[start angle=200,end angle=340,x radius=0.24,y radius=0.1];\draw (0.22,0.79) arc[start angle=200,end angle=340,x radius=0.24,y radius=0.1];
+\node[vx,fill=smc,label=below:$x$] at (0,-1.15){};\node at (1.55,0.75){$C$};
+\end{scope}
+\begin{scope}[xshift=6.6cm,yshift=-0.1cm]
+\node at (0,0){\begin{tabular}{@{}lccccc@{}}\toprule & $H^0$ & $H^1$ & $H^2$ & $H^3$ & $H^4$\\\midrule $H^k(U)$ & $1$ & $2g$ & $1$ & $0$ & $0$\\ $H^k_c(U)$ & $0$ & $0$ & $1$ & $2g$ & $1$\\\midrule $H^k(X)$ & $1$ & \textcolor{smc}{$0$} & $1$ & \textcolor{smc}{$2g$} & $1$\\ $\IH^k(X)$ & $1$ & \textcolor{uqc}{$2g$} & $1$ & \textcolor{uqc}{$2g$} & $1$\\\bottomrule\end{tabular}};
+\end{scope}
+\end{tikzpicture}
+\end{zus}
+$H^1$ と $H^3$ の次元が違うので、普通のコホモロジーでは双対性がこわれている。$\IH$ は、$k<2$ では $H^k(U)$、$k>2$ では $H^k_c(U)$ をとることで、対称になる。$g=0$（たとえば $C$ が 2~次曲線で、$x$ が $xy=z^2$ の特異点）なら、2~つは一致する。このとき、リンクは有理コホモロジーが $S^3$ と同じなので、$\IC_X=\C_X[2]$ である。
+\end{ex}
+
+\subsection{特異点の解消から作る}\label{E:ss:res}
+$f:\tilde X\to X$ を、$n$ 次元の複素多様体 $\tilde X$ から既約な $X$ への固有な正則写像とし、$X$ の中の、次元が $n$ より小さい閉解析的集合の外では同型とする。$X$ の中で、ファイバーの次元が $k$ 以上である点の集合を $X^{(k)}$ とおく（空集合の次元は $-\infty$ とする）。どの $k\ge1$ でも $\dim X^{(k)}\le n-2k$ であるとき、$f$ は\emph{半小}、どの $k\ge1$ でも $\dim X^{(k)}<n-2k$ であるとき、$f$ は\emph{小}であるという。
+\begin{prop}\label{E:prop:small}
+\tP\ $f$ が半小なら、$\bR f_*\C_{\tilde X}[n]$ は偏屈層である。$f$ が小なら、$\bR f_*\C_{\tilde X}[n]\cong\IC_X$ である。
+\end{prop}
+\begin{proof}
+滑層 $S$ の上で、ファイバーの次元が $k$ であるとする（$f$ が固有なので、$\bR f_*\C[n]$ は構成可能である。必要なら $S$ を細かくする）。茎は $H^{q+n}(f^{-1}(x))$ で、ファイバーは実 $2k$ 次元だから、$q>2k-n$ で $0$ である。$\dim S\le\dim X^{(k)}\le n-2k$ なら $2k-n\le-\dim S$ なので、茎の条件が成り立つ。小なら、$k\ge1$ となる $S$ では $2k-n\le-\dim S-1$ で、境目の次数も空く（$k=0$ となる $S$ では、ファイバーは有限集合で、$q\le-n$ だから、$\dim S<n$ なら境目は空いている）。$f$ は固有なので、$\DD\bR f_*\C[n]=\bR f_*\DD\C[n]=\bR f_*\C[n]$ である。よって余茎の条件も成り立ち、小の場合には、定理~\ref{E:thm:jm}(c) が成り立つ。
+\end{proof}
+\begin{zus}
+\begin{zu}{曲面の 1 点ブローアップ：$k=1$、$0\le2-2$。半小}
+\begin{tikzpicture}[gph]
+\draw[smc,very thick] (-0.9,0.75)--(0.9,0.75);\node[smc] at (1.3,0.75){$\CP^1$};\foreach \x in {-0.6,-0.2,0.2,0.6}{\draw[uqc] (\x,0.45)--(\x,1.05);}
+\draw[->] (0,0.25)--(0,-0.15);\foreach \a in {20,65,115,160}{\draw[uqc] (0,-0.7)--++(\a:0.45);\draw[uqc] (0,-0.7)--++(\a:-0.45);}\node[vx,fill=smc] at (0,-0.7){};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$xy=zw$ の解消：$k=1$、$0<3-2$。小}
+\begin{tikzpicture}[gph]
+\draw[smc,very thick] (-0.9,0.75)--(0.9,0.75);\node[smc] at (1.3,0.75){$\CP^1$};\fill[blue!13] (-0.9,0.5) rectangle (0.9,0.7);\fill[blue!13] (-0.9,0.8) rectangle (0.9,1.0);
+\draw[->] (0,0.25)--(0,-0.15);\fill[blue!13] (0,-0.75)--(-0.6,-0.35)--(0.6,-0.35)--cycle;\fill[blue!13] (0,-0.75)--(-0.6,-1.15)--(0.6,-1.15)--cycle;\node[vx,fill=smc] at (0,-0.75){};
+\end{tikzpicture}
+\end{zu}\qquad
+\begin{zu}{$\C^3$ の 1 点ブローアップ：$k=2$、$0>3-4$。どちらでもない}
+\begin{tikzpicture}[gph]
+\fill[orange!30] (0,0.78) ellipse (0.9 and 0.28);\draw[smc] (0,0.78) ellipse (0.9 and 0.28);\node[smc] at (1.35,0.78){$\CP^2$};
+\draw[->] (0,0.3)--(0,-0.15);\node[vx,fill=smc] at (0,-0.7){};\foreach \a in {20,65,115,160}{\draw[uqc] (0,-0.7)--++(\a:0.45);\draw[uqc] (0,-0.7)--++(\a:-0.45);}
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+
+\begin{ex}[曲面のブローアップ]\label{E:ex:blow}
+$X$ を連結な複素曲面、$\pi:\tilde X\to X$ を、点 $x$ でのブローアップとする。$\bR\pi_*\C_{\tilde X}[2]$ は偏屈層で、$x$ での茎は、$\CP^1$ のコホモロジーを $[2]$ ずらした、次数 $-2$ と $0$ の $\C$ である。これは、2~つの単純な偏屈層の直和に分かれる。
+\begin{equation}\label{E:eq:blow}
+\bR\pi_*\C_{\tilde X}[2]\cong\C_X[2]\oplus\C_x.
+\end{equation}
+実際、単位の射 $a:\C_X[2]\to\bR\pi_*\C_{\tilde X}[2]$ と、その双対 $b:\bR\pi_*\C_{\tilde X}[2]\to\C_X[2]$ の合成は、$x$ 以外では $0$ でない定数倍である。$\Hom(\C_X[2],\C_X[2])=\C$（系~\ref{E:cor:ff}）なので、$ba$ は全体で $0$ でない定数倍で、$\C_X[2]$ は直和因子になる。
+\begin{zus}
+\begin{tikzcd}[column sep=3em]
+\C_X[2]\arrow[r,mono,"a"]\arrow[rr,bend right=24,"\why{$0$ でない定数倍}"'] & \bR\pi_*\C_{\tilde X}[2]\arrow[r,epi,"b"] & \C_X[2]
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=1.2em,row sep=0.4em]
+\why{次数 $-2$} & \C\arrow[r,equal] & \C & \\ \why{次数 $0$} & \C & & \C\arrow[ll,equal]\\[-0.4em] & \why{$\bR\pi_*$ の茎} & \why{$\C_X[2]$} & \why{$\C_x$}
+\end{tikzcd}
+\end{zus}
+残りの因子は $x$ に台をもち、茎が次数 $0$ の $\C$ だから、$\C_x$ である。コホモロジーをとると、$H^2(\tilde X)=H^2(X)\oplus\C$ という、よく知られた式になる。一般に、射影的な写像による $\IC$ の順像は、ずらした単純な偏屈層の直和に分かれる（\emph{分解定理}\tC、[BBD] §6.2、[dCM]）。
+\end{ex}
+
+\begin{keybox}{§5 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 偏屈層：どの滑層 $S$ でも、$i_S^{-1}K$ は次数 $\le-\dim S$、$i_S^!K$ は次数 $\ge-\dim S$。$\DD$ で閉じたアーベル圏で、滑層が有限個なら、対象の長さは有限。
+\item $\jm P$ は、境界の上で、境目の次数 $-\dim S$ まで空けた延長。$=\tau_{\le-d-1}\bR j_*P$。曲線では $j_*\cL[1]$。
+\item 単純対象は $\IC(\bar S,\cL)$（$\cL$ は既約）。$\IH^k(X)\cong\IH^{2n-k}(X)^*$。小さい解消があれば $\IH^k(X)=H^k(\tilde X)$。
+\end{itemize}
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+j_!P\arrow[r] & \pH^0(j_!P)\arrow[r,epi] & \jm P\arrow[r,mono] & \pH^0(\bR j_*P)\arrow[r] & \bR j_*P
+\end{tikzcd}
+\end{zus}
+\end{keybox}
+
+\subsection*{§\ref*{E:sec5} の問題}
+\begin{probl}{★基本}{E_which}
+次の複体が偏屈層かどうかを、茎と余茎の表で判定せよ。(a) $\C$ の上の $\C_\C$、$\C_\C[1]$、$\C_0[1]$、$\C_0\oplus\C_\C[1]$。(b) $\C^2$ の上の $\C_A[1]$（$A=\{z_1z_2=0\}$）と、$\C_{\C^2}[2]$。(c) $j:\C^2\setminus0\to\C^2$ についての $j_!\C[2]$ と $\bR j_*\C[2]$。$\pH^n$ がどれも求まるなら、求めよ。
+\end{probl}
+\begin{probl}{★標準}{E_comp}
+$X$ を、1~点 $p$ で $b$ 本の滑らかな枝 $X_1,\dots,X_b$ が交わる曲線とする。(a) $\C_X[1]$ の組成列を書き、単純対象を $\IC$ の記号で表せ。(b) $\DD(\C_X[1])$ の組成列はどうなるか。$b\ge2$ のとき、$\C_X[1]$ が自己双対でないことを、部分対象と商対象で説明せよ。(c) 完全列 \eqref{E:eq:node} は、$b=2$ のとき分裂するか。
+\end{probl}
+\begin{probl}{★標準}{E_quadric}
+$X=\{xy=zw\}\subset\C^4$（3~次元）とする。(a) リンク $L$ は、$\CP^1\times\CP^1$ の上の円周束で、$H^k(L)$ の次元は $k=0,2,3,5$ で $1$、ほかは $0$ である\tC。定理~\ref{E:thm:deligne} で、$\IC_X$ の原点での茎を求めよ。(b) $\tilde X=\{((x,y,z,w),[s:t]):xt=zs,\ wt=ys\}$ は滑らかで、$\tilde X\to X$ は、原点のファイバーだけが $\CP^1$ になることを示せ。命題~\ref{E:prop:small} を使って、(a) の答えを確かめよ。(c) 原点のブローアップで同じことをすると、何が違うか。
+\end{probl}
+\begin{probl}{標準}{E_ih1}
+$U=\CP^1\setminus\{p_1,\dots,p_m\}$、$\cL$ を $U$ の上の、既約で自明でない局所系（階数 $r$）、$T_i$ を $p_i$ のまわりのモノドロミーとする。(a) $H^k(\CP^1,j_*\cL)$ は $k=1$ だけで $0$ でなく、$\dim H^1(\CP^1,j_*\cL)=r(m-2)-\sum_i\dim\Ker(T_i-1)$ であることを示せ。(b) $m=4$、$r=1$、$T_i=-1$ の場合を計算し、4~点で分岐する 2~重被覆 $E\to\CP^1$（楕円曲線）のコホモロジーと比べよ。
+\end{probl}
+\begin{probl}{発展}{E_notexact}
+$\Ds$ の上の局所系の短完全列 $0\to\C\to\cL_2\to\C\to0$（$\cL_2$ は $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$）に、$\jm((-)[1])$ を施すと、真ん中で完全でないことを示し、ずれを求めよ。
+\end{probl}

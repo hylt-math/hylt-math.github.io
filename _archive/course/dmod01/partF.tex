@@ -1,0 +1,214 @@
+%==================================================
+% D 加群と偏屈層 第1巻　§6
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{近接輪体と消滅輪体}\label{F:sec6}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 関数 $f:X\to\C$ のファイバー $X_t$ が、$t\to0$ で特異なファイバー $X_0$ に近づくとき、$X_t$ のコホモロジーを $X_0$ の上の複体 $\psi_fK$（近接輪体）として記録する。
+\item $X_0$ のコホモロジーとの差が、消滅輪体 $\varphi_fK$ である。滑らかな $X$ の定数層では、$f$ の臨界点の上にだけ現れ、つぶれる円周などを数える。
+\item 2~つの間に $\can$ と $\var$ があり、モノドロミーは $T=1+\var\circ\can$ と書ける。この図式が、§\ref{G:sec7} の分類の土台になる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{つぶれる円周}\label{F:ss:pic}
+4次元多様体4~§3 で、$f(z_1,z_2)=z_1z_2$ のファイバー $X_t$ を調べた。$t\ne0$ では円環で、まん中の円周が、$t\to0$ で原点につぶれる。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+% X_t
+\begin{scope}
+\fill[blue!13] (-1,1.25) .. controls (-0.45,0.5) and (-0.45,-0.5) .. (-1,-1.25) arc[start angle=180,end angle=360,x radius=1,y radius=0.24] .. controls (0.45,-0.5) and (0.45,0.5) .. (1,1.25) arc[start angle=0,end angle=-180,x radius=1,y radius=0.24];
+\fill[blue!24] (0,1.25) ellipse (1 and 0.24);\draw (0,1.25) ellipse (1 and 0.24);\draw (-1,-1.25) arc[start angle=180,end angle=360,x radius=1,y radius=0.24];\draw[densely dashed,gray] (1,-1.25) arc[start angle=0,end angle=180,x radius=1,y radius=0.24];
+\draw (-1,1.25) .. controls (-0.45,0.5) and (-0.45,-0.5) .. (-1,-1.25);\draw (1,1.25) .. controls (0.45,0.5) and (0.45,-0.5) .. (1,-1.25);
+\draw[smc,thick] (-0.585,0) arc[start angle=180,end angle=360,x radius=0.585,y radius=0.14];\draw[smc,densely dashed] (0.585,0) arc[start angle=0,end angle=180,x radius=0.585,y radius=0.14];\node[smc] at (0.9,0){$c$};
+\node at (0,-1.9){$X_t$（$t\ne0$）};
+\end{scope}
+\draw[->] (1.75,0)--(3.0,0) node[midway,above]{$t\to0$};
+\begin{scope}[xshift=4.7cm]
+\fill[blue!13] (0,0)--(-1,1.25) arc[start angle=180,end angle=360,x radius=1,y radius=0.24]--cycle;\fill[blue!13] (0,0)--(-1,-1.25) arc[start angle=180,end angle=360,x radius=1,y radius=0.24]--cycle;
+\fill[blue!24] (0,1.25) ellipse (1 and 0.24);\draw (0,1.25) ellipse (1 and 0.24);\draw (-1,-1.25) arc[start angle=180,end angle=360,x radius=1,y radius=0.24];\draw[densely dashed,gray] (1,-1.25) arc[start angle=0,end angle=180,x radius=1,y radius=0.24];
+\draw (-1,1.25)--(1,-1.25);\draw (1,1.25)--(-1,-1.25);\node[vx,fill=smc] at (0,0){};\node at (0,-1.9){$X_0$};
+\end{scope}
+\begin{scope}[xshift=9.9cm]
+\node at (0,0.1){\begin{tabular}{@{}lcc@{}}\toprule $0$ の近くで & $H^0$ & $H^1$\\\midrule $X_0$ & $1$ & $0$\\ $X_t$ & $1$ & \textcolor{smc}{$1$}\\\midrule 差（消滅輪体） & $0$ & \textcolor{smc}{$1$}\\\bottomrule\end{tabular}};
+\end{scope}
+\end{tikzpicture}
+\caption{$z_1z_2=t$。$X_t$ の円周 $c$ が、$X_0$ では 1~点になる。}\label{F:fig:node}
+\end{figure}
+$t$ が $0$ のまわりを 1~周すると、$X_t$ は自分自身に戻るが、$c$ に沿ってねじれる（Dehn ねじり。4次元多様体4~命題~3.1）。つぶれる円周と、ねじれ方の両方を、複体として記録するのが、この節の構成である。
+
+\subsection{定義}\label{F:ss:def}
+$X$ を複素解析的集合、$f:X\to\Dm$ を正則関数とし、$X_0=f^{-1}(0)$、$X^*=X\setminus X_0$ とおく。$\Ds$ の普遍被覆を $\Dt=\{w\in\C:\Re w<0\}\to\Ds$、$w\mapsto e^w$ とし、$X^*$ を引き戻す。
+\begin{zus}
+\begin{zu}{空間}
+\begin{tikzcd}[column sep=2.8em,row sep=2em]
+X_0\arrow[r,mono,"i"]\arrow[d] & X\arrow[d,"f"] & X^*\arrow[l,mono',"j"']\arrow[d] & \tilde X^*\arrow[l,"p"']\arrow[d]\\ \{0\}\arrow[r,mono] & \Dm & \Ds\arrow[l,mono'] & \Dt\arrow[l]
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$\Dt\to\Ds$：らせん階段}
+\begin{tikzpicture}[gph]
+\foreach \k in {0,1,2}{\draw[fill=blue!13] (0,\k*0.42) ellipse (0.95 and 0.2);\fill[white] (0,\k*0.42) ellipse (0.16 and 0.05);\draw (0,\k*0.42) ellipse (0.16 and 0.05);}
+\draw[uqc,thick,->] (0.62,0.0) .. controls (1.5,0.05) and (1.5,0.35) .. (0.64,0.41);\node[uqc,anchor=west] at (1.35,0.2){\scriptsize$w\mapsto w+2\pi\sqrt{-1}$};
+\draw[->] (0,-0.3)--(0,-0.62);\draw[fill=blue!13] (0,-0.95) ellipse (0.95 and 0.2);\fill[white] (0,-0.95) ellipse (0.16 and 0.05);\draw (0,-0.95) ellipse (0.16 and 0.05);\node[anchor=west] at (1.1,-0.95){$\Ds$};\node at (0,1.25){$\vdots$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$\tilde X^*$ の上では、$t=e^w$ の偏角を 1~つ決められる。$\Dt$ は可縮なので、$f$ が $\Ds$ の上で局所自明な束になっていれば、$\tilde X^*$ は、1~つのファイバー $X_t$ に「$t$ の動く方向」を掛けただけのものである。
+
+\begin{defn}\label{F:def:psi}
+$K\in\Dc(X)$ について、$\psi_fK:=i^{-1}\bR(jp)_*(jp)^{-1}K\in\De(X_0)$ を\emph{近接輪体}、単位の射 $K\to\bR(jp)_*(jp)^{-1}K$ から決まる $i^{-1}K\to\psi_fK$ の写像錐 $\varphi_fK$ を\emph{消滅輪体}という。三角
+\begin{equation}\label{F:eq:can}
+i^{-1}K\to\psi_fK\xrightarrow{\ \can\ }\varphi_fK\tri
+\end{equation}
+がある。$w\mapsto w+2\pi\sqrt{-1}$ による引き戻し $(Ts)(w)=s(w+2\pi\sqrt{-1})$ が $\psi_fK$ に引き起こす自己同型 $T$ を\emph{モノドロミー}という。
+\end{defn}
+
+\begin{prop}\label{F:prop:var}
+\tP\ $T$ は、写像錐 $\varphi_fK$ にも自己同型 $T$ を引き起こす。射 $\var:\varphi_fK\to\psi_fK$ が自然に決まり、次の三角形が可換になる。
+\end{prop}
+\begin{zus}
+\begin{zu}{$\psi_f$ の上で $\var\circ\can=T-1$}
+\begin{tikzcd}[column sep=1.6em,row sep=2.2em]
+\psi_fK\arrow[rr,"T-1"]\arrow[dr,"\can"'] & & \psi_fK\\ & \varphi_fK\arrow[ur,"\var"'] &
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$\varphi_f$ の上で $\can\circ\var=T-1$}
+\begin{tikzcd}[column sep=1.6em,row sep=2.2em]
+ & \psi_fK\arrow[dr,"\can"] & \\ \varphi_fK\arrow[rr,"T-1"']\arrow[ur,"\var"] & & \varphi_fK
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+$K$ を入射的な複体 $I$ とする。$j^{-1}$ も $p^{-1}$ も、完全な左随伴（$j_!$ と、被覆 $p$ についての $p_!$）をもつから、入射的な層を保つ。よって、$\psi_fK$ は $B:=i^{-1}(jp)_*(jp)^{-1}I$ で計算でき、$T$ は複体 $B$ の上の射になる。$A:=i^{-1}I\to B$ の像は、$w$ によらない切断なので、$T$ で動かない。写像錐 $\cone(A\to B)$ の元を $(a,b)$ と書き、
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=0.5em]
+B\arrow[r,"\can"] & \cone(A\to B)\arrow[r,"\var"] & B\\ b\arrow[r,mapsto] & (0,b) & \\ & (a,b)\arrow[r,mapsto] & (T-1)b
+\end{tikzcd}
+\end{zus}
+とおく。$A\to B\xrightarrow{T-1}B$ が $0$ なので、$\var$ は複体の射である。$\var\can(b)=(T-1)b$、$\can\var(a,b)=(0,(T-1)b)=(T-1)(a,b)$ となる（写像錐の上の $T$ は $(a,b)\mapsto(a,Tb)$ である）。
+\end{proof}
+
+\subsection{茎は Milnor ファイバーのコホモロジー}\label{F:ss:stalk}
+$x\in X_0$ とし、$B_\varepsilon$ を $x$ のまわりの小さい球、$0<|t|\ll\varepsilon$ とする。$F_x:=B_\varepsilon\cap X_t$ を、$x$ での $f$ の\emph{Milnor ファイバー}という。次の事実は引用する\tC（[Mi]、[SGA]）。
+\begin{equation}\label{F:eq:milnor}
+\cHo^q(\psi_fK)_x\cong H^q(F_x,K).
+\end{equation}
+要点は、$B_\varepsilon\cap f^{-1}(\Ds)\to\Ds$ が（小さい円板の上で）局所自明な束になり、$\Dt$ の上に引き戻すと積になることである。$K=\C_X$ なら、$\cHo^q(\varphi_f\C_X)_x=\tilde H^q(F_x)$（$H^0$ から定数の $\C$ を除いたもの）である。$X$ が滑らかで、$x$ が $f$ の臨界点でなければ、$F_x$ は開球と同相で可縮なので、$\varphi_f\C_X$ の茎は $0$ になる。つまり、\emph{$\C_X$ の消滅輪体は、$f$ の臨界点の上にだけ現れる}。
+
+$f$ が固有なら、$X_0$ の上で集めると、ファイバー全体のコホモロジーになる：$H^q(X_0,\psi_fK)\cong H^q(X_t,K)$\tC（定義の $\bR(jp)_*$ と、固有写像の底変換による）。\eqref{F:eq:can} から
+\begin{equation}\label{F:eq:les}
+\cdots\to H^q(X_0,K)\to H^q(X_t,K)\to H^q(X_0,\varphi_fK)\to H^{q+1}(X_0,K)\to\cdots
+\end{equation}
+を得る。
+
+\begin{ex}\label{F:ex:list}
+(1) \komidashi{$f=z^m$（$X=\C$）}$F_0$ は、$t$ の $m$ 乗根の $m$ 個の点である。$\psi_f\C=\C^m$、$T$ は巡回置換で、$\varphi_f\C=\C^m/\C(1,\dots,1)$ は $m-1$ 次元である。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw[gray!60] (0,0) circle (0.9);\foreach \a in {20,92,164,236,308}{\node[vx,fill=uqc] at (\a:0.9){};}\node[vx,fill=smc] at (0,0){};\foreach \a in {26,98,170,242,314}{\draw[->,uqc] (\a:1.1) arc[start angle=\a,end angle=\a+56,radius=1.1];}
+\node at (0,-1.5){$z^5=t$};
+\end{tikzpicture}\qquad\quad
+\begin{minipage}{8.4cm}\small $5$ 個の点が $0$ に集まる。$t$ が 1~周すると、隣の点に移る。$\psi$ は $5$ 点の上の関数の空間で、そのうち定数関数だけが $X_0=\{0\}$ から来る。\end{minipage}
+\end{zus}
+
+(2) \komidashi{$f=z_1z_2$（$X=\C^2$）}$0$ での Milnor ファイバーは円環で、$\varphi_f\C_X$ の茎は次数 $1$ の $\C$ である。ほかの点では $0$ なので、$\varphi_f\C_X=\C_0[-1]$ である。
+
+(3) \komidashi{$f=z_1^2+\dots+z_n^2$}$F_0$ は、球面 $S^{n-1}$ の接束と微分同相で、$S^{n-1}$ とホモトピー同値である。よって $\varphi_f\C_X=\C_0[1-n]$ となる。$n=1$ は (1) の $m=2$、$n=2$ は (2) である。一般に、孤立臨界点では、$F_x$ は $n-1$ 次元の球面を $\mu$ 個、1~点で束ねたものとホモトピー同値である（Milnor\tC）。
+\end{ex}
+
+\begin{exbox}{小さい例：トーラスが、つままれたトーラスになる}
+楕円曲線 $X_t$ の族が、$t=0$ で、図~\ref{A:fig:pinch} の曲線 $X_0$ になるとする。特異点 $p$ の近くは $z_1z_2=t$ の形で、$\varphi_f\C=\C_p[-1]$ である。\eqref{F:eq:les} に入れる。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\begin{scope}
+\fill[blue!13] (0,0) ellipse (1.3 and 0.85);\draw (0,0) ellipse (1.3 and 0.85);\fill[white] (-0.55,0.02) .. controls (-0.25,-0.26) and (0.25,-0.26) .. (0.55,0.02) .. controls (0.25,0.24) and (-0.25,0.24) .. cycle;\draw (-0.68,0.1) .. controls (-0.3,-0.3) and (0.3,-0.3) .. (0.68,0.1);\draw (-0.55,0.02) .. controls (-0.25,0.24) and (0.25,0.24) .. (0.55,0.02);
+\draw[smc,thick] (0,0.18) .. controls (-0.14,0.35) and (-0.14,0.68) .. (0,0.85);\draw[smc,densely dashed] (0,0.18) .. controls (0.14,0.35) and (0.14,0.68) .. (0,0.85);\node[smc] at (-0.33,0.52){$c$};\node at (0,-1.15){$X_t$};
+\end{scope}
+\draw[->] (1.55,0)--(2.15,0);
+\begin{scope}[xshift=3.7cm]
+\fill[blue!13] (0,0) ellipse (1.3 and 0.85);\draw (0,0) ellipse (1.3 and 0.85);
+\begin{scope}\clip (0,0) ellipse (1.3 and 0.85);\fill[white] (0,0.85) .. controls (-0.8,0.3) and (-0.65,-0.24) .. (0,-0.24) .. controls (0.65,-0.24) and (0.8,0.3) .. (0,0.85);\draw (0,0.85) .. controls (-0.8,0.3) and (-0.65,-0.24) .. (0,-0.24) .. controls (0.65,-0.24) and (0.8,0.3) .. (0,0.85);\end{scope}
+\node[vx,fill=smc,label=above:$p$] at (0,0.85){};\node at (0,-1.15){$X_0$};
+\end{scope}
+\end{tikzpicture}\qquad
+\begin{tikzcd}[column sep=1.1em,row sep=0.5em]
+\why{$q$} & H^q(X_0)\arrow[r] & H^q(X_t)\arrow[r] & H^q(\varphi)\\[-0.2em] 0 & \C\arrow[r,equal] & \C\arrow[r] & 0\\ 1 & \C\arrow[r,mono] & \C^2\arrow[r,epi,"\why{$\int_c$}"] & \C\\ 2 & \C\arrow[r,equal] & \C\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+$X_t$ の $1$~次のコホモロジー $\C^2$ のうち、つぶれる円周 $c$ の上の積分 $\int_c$ で見える分が、$X_0$ では消えている。
+\end{exbox}
+
+\subsection{偏屈層との関係}\label{F:ss:perv}
+$X_0$ は $X$ より次元が 1 低いので、$[-1]$ ずらすと都合がよい。
+\begin{equation}\label{F:eq:ppsi}
+{}^{\mathrm p}\psi_f:=\psi_f[-1],\qquad{}^{\mathrm p}\varphi_f:=\varphi_f[-1].
+\end{equation}
+\begin{thm}[Gabber、\Beil{} など]\label{F:thm:exact}
+\tC\ $f$ が、$X$ のどの既約成分でも定数でないとする。${}^{\mathrm p}\psi_f$ と ${}^{\mathrm p}\varphi_f$ は、$\Perv(X)$ から $\Perv(X_0)$ への完全関手で、$\DD$ と（自然な同型を除いて）交換する。$\DD$ は、$\can$ と $\var$ を（$T$ の違いを除いて）入れかえる。
+\end{thm}
+曲線の場合（$X=\Dm$、$f=z$）は、§\ref{G:sec7} で完全性を証明する。次の例は、$\var$ の役割をよく表している。
+
+\begin{ex}[$z_1z_2$ の近接輪体の中身]\label{F:ex:P}
+$X=\C^2$、$f=z_1z_2$、$X_0=A=A_1\cup A_2$（2~本の座標軸）とし、$P:={}^{\mathrm p}\psi_f(\C_X[2])$ とおく。\eqref{F:eq:can} から、$A$ の上の偏屈層の短完全列
+\begin{equation}\label{F:eq:P}
+0\to\C_A[1]\to P\xrightarrow{\can}\C_0\to0
+\end{equation}
+がある（${}^{\mathrm p}\varphi_f(\C_X[2])=\C_0[-1][2][-1]=\C_0$）。$\C_A[1]$ は、下に $\C_0$、上に $\C_{A_1}[1]\oplus\C_{A_2}[1]$ がある（問~\ref{pr:E_comp}）。よって、$P$ の組成因子は 4~つで、次のように積み重なる。
+\begin{zus}
+\begin{zu}{$P={}^{\mathrm p}\psi_f(\C_X[2])$}
+\begin{tikzcd}[column sep=1.9em,row sep=1.6em]
+ & \C_0\arrow[dl,-]\arrow[dr,-]\arrow[dd,smc,"T-1"] & \\ \C_{A_1}[1]\arrow[dr,-] & & \C_{A_2}[1]\arrow[dl,-]\\ & \C_0 &
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{$T-1$ は、いちばん上をいちばん下に移す}
+\begin{tikzcd}[column sep=2.2em,row sep=2em]
+P\arrow[rr,"T-1"]\arrow[dr,epi,"\can"'] & & P\\ & \C_0\arrow[ur,mono,"\var"'] &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$T-1$ は、$P$ の茎のコホモロジーの上では $0$ である（円環の $H^0$ にも $H^1$ にも、Dehn ねじりは自明に働く）。それでも、偏屈層の射としては $0$ でない。$T-1=\var\circ\can$ で $\can$ は全射だから、$\var\ne0$ を言えばよい。上の小さい例のように $f$ が固有な場合に全体のコホモロジーをとると、$T$ は $H^1(X_t)=\C^2$ に Dehn ねじりとして働き、恒等写像でない（4次元多様体4~§3）。$\var:\C_p\to{}^{\mathrm p}\psi_f(\C_X[2])$ は、特異点 $p$ の近くだけで決まるから（$\Hom(\C_p,Q)=H^0(i_p^!Q)$）、もし近くで $0$ なら、全体でも $T=1$ になって、矛盾する。$\C_0$ は単純なので、$\var$ は単射である。また、$\can\circ\var=T-1$ は $\varphi$ の茎 $H^1(\text{円環})$ の上で $0$ だから、$\var$ の像は $\Ker(\can)=\C_A[1]$ に入り、図のいちばん下の $\C_0$ である。特異点の近くだけを見ると消えてしまう情報が、$\var$ に入っている。
+\end{ex}
+
+\begin{prop}\label{F:prop:cv}
+\tP\ 定理~\ref{F:thm:exact} を認める。$K\in\Perv(X)$ について、${}^{\mathrm p}\psi_fK\overset{\can}{\underset{\var}{\rightleftarrows}}{}^{\mathrm p}\varphi_fK$ とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $K$ が $X_0$ に台をもつ $0$ でない商対象をもたないことと、$\can$ が全射であることは、同値である。
+\item $K$ が $X_0$ に台をもつ $0$ でない部分対象をもたないことと、$\var$ が単射であることは、同値である。
+\item $K\cong\jm j^{-1}K$ であることと、$\can$ が全射で $\var$ が単射であることは、同値である。
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) \eqref{F:eq:can} を $[-1]$ ずらした三角に $\pH^0$ を施すと、次の完全列になる。
+\begin{zus}
+\begin{tikzcd}[column sep=1.7em]
+0\arrow[r] & \pH^{-1}(i^{-1}K)\arrow[r] & {}^{\mathrm p}\psi_fK\arrow[r,"\can"] & {}^{\mathrm p}\varphi_fK\arrow[r] & \pH^0(i^{-1}K)\arrow[r] & 0
+\end{tikzcd}
+\end{zus}
+$X_0$ に台をもつ商がないことは $\pH^0(i^{-1}K)=0$ と同値だった（定理~\ref{E:thm:jm} の証明）から、$\can$ の全射性と同値である。(b) は、$\DD K$ に (a) を使い、$\can$ と $\var$ が入れかわることによる。(c) は、定理~\ref{E:thm:jm}(b) である。
+\end{proof}
+
+\begin{keybox}{§6 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\psi_fK=i^{-1}\bR(jp)_*(jp)^{-1}K$。茎は Milnor ファイバーの $H^q(F_x,K)$。$f$ が固有なら $H^q(X_0,\psi_fK)=H^q(X_t,K)$。
+\item $i^{-1}K\to\psi_fK\xrightarrow{\can}\varphi_fK$。$X$ が滑らかなら、$\varphi_f\C_X$ は $f$ の臨界点の上にだけある。
+\item $T=1+\var\circ\can$（$\psi$ の上）、$T=1+\can\circ\var$（$\varphi$ の上）。$[-1]$ ずらすと、偏屈層を偏屈層に移す。
+\end{itemize}
+\begin{zus}
+\begin{tikzcd}[column sep=5em]
+{}^{\mathrm p}\psi_fK\arrow[r,bend left=16,"\can"] & {}^{\mathrm p}\varphi_fK\arrow[l,bend left=16,"\var"]
+\end{tikzcd}\qquad
+\begin{minipage}{8.2cm}\small $\Coker(\can)$：$X_0$ に台をもつ商、$\Ker(\var)$：$X_0$ に台をもつ部分\end{minipage}
+\end{zus}
+\end{keybox}
+
+\subsection*{§\ref*{F:sec6} の問題}
+\begin{probl}{★基本}{F_power}
+$X=\Dm$、$f=z^m$、$K=\C_\Dm[1]$ とする。(a) ${}^{\mathrm p}\psi_fK$、${}^{\mathrm p}\varphi_fK$、$T$、$\can$、$\var$ を、基底をとって行列で書け。$m=3$ の場合に $\var\circ\can=T-1$ を確かめよ。(b) $\varphi$ の上の $T$ の固有値を求めよ。(c) $M$ を $X_0=\{0\}$ に台をもつ偏屈層とすると、$\psi_fM=0$、${}^{\mathrm p}\varphi_fM=M$ であることを示せ。
+\end{probl}
+\begin{probl}{標準}{F_curve}
+種数 $g$ の滑らかなコンパクト曲線の族 $X_t$ が、$t=0$ で、$\delta$ 個の 2~重点だけをもつ既約な曲線 $X_0$ になり、2~重点の近くは $z_1z_2=t$ の形であるとする（$X$ は滑らかな曲面）。(a) \eqref{F:eq:les} を使って、$H^q(X_0)$ の次元を $g$ と $\delta$ で表せ。(b) $X_0$ の正規化の種数を求めよ。(c) $\IH^1(X_0)$ と $H^1(X_0)$ と $H^1(X_t)$ の次元を、$g=3$、$\delta=2$ の場合に比べよ。
+\end{probl}
+\begin{probl}{標準}{F_cusp}
+$f(x,y)=x^2+y^3$（$X=\C^2$）とする。(a) $F=\{x^2+y^3=1\}$ は、$0$ での Milnor ファイバーと微分同相で、$t$ の 1~周は、$h(x,y)=(-x,\ e^{2\pi\sqrt{-1}/3}y)$ の形の写像で表される（$f$ が重みつき斉次であることによる）。$F\to\C$、$(x,y)\mapsto y$ が 2~重被覆であることから、$\chi(F)$ と $\dim H^1(F)$ を求めよ。(b) $h^k$ の固定点の数（Lefschetz の不動点公式を使ってよい\tC）から、$H^1(F)$ の上の $T$ の固有値を求めよ。(c) ${}^{\mathrm p}\varphi_f(\C_X[2])$ の上で $T-1$ が可逆であることを確かめ、$\can$ と $\var$ について何が言えるかを述べよ。$X_0$ が位相的に滑らかであること（例~\ref{C:ex:curve} の $b=1$）と比べよ。
+\end{probl}

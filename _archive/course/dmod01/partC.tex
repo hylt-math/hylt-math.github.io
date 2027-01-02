@@ -1,0 +1,264 @@
+%==================================================
+% D 加群と偏屈層 第1巻　§3
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{構成可能な複体と Verdier 双対}\label{C:sec3}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 空間を（局所的に）有限個の滑らかな部分に分け、それぞれの上で局所系になっている複体（構成可能な複体）だけを考える。点の近くのコホモロジーは、小さい球の中で計算できる。
+\item $\DD K=\RH(K,\om_X)$ とすると、$\DD\DD K\cong K$ である。$\DD$ は、茎と余茎を入れかえ、$\bR f_*$ と $\bR f_!$、$\fin$ と $f^!$ を入れかえる。
+\item 円板の上の 4~つの基本的な複体について、茎と余茎の表を作る。この表が、§\ref{E:sec5} 以降で偏屈層を見分ける道具になる。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{滑らかな部分に分ける}\label{C:ss:strat}
+$X$ を複素解析的集合（複素多様体の中で、局所的に正則関数の共通零点で書ける閉集合）とする。$X$ の\emph{滑層分割} $\cS$ とは、$X$ を、互いに交わらない連結な複素多様体 $S$（$X$ の局所閉集合）の、局所的に有限な和に分けたもので、どの $S$ の閉包も、いくつかの $S'$ の和になるものをいう。それぞれの $S$ を\emph{滑層}という（層の圏の「層化」と紛らわしいので、この訳語を使う）。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph,scale=0.93]
+% (1) 円板
+\begin{scope}
+\fill[blue!13] (0,0) ellipse (1.25 and 0.75);\draw (0,0) ellipse (1.25 and 0.75);\node[vx,fill=smc] at (0,0){};
+\node at (0,-1.45){(1) 円板 $\Dm=\Ds\sqcup\{0\}$};
+\end{scope}
+% (2) 2直線
+\begin{scope}[xshift=4.3cm]
+\fill[gray!12] (-1.3,-0.95) rectangle (1.3,0.95);\draw[gray!60] (-1.3,-0.95) rectangle (1.3,0.95);\draw[uqc,thick] (-1.3,0)--(1.3,0);\draw[uqc,thick] (0,-0.95)--(0,0.95);\node[vx,fill=smc] at (0,0){};
+\node at (0,-1.45){(2) $\C^2$ と $z_1z_2=0$};
+\end{scope}
+% (3) 錐
+\begin{scope}[xshift=8.6cm]
+\fill[blue!13] (0,0)--(-0.95,0.95) arc[start angle=180,end angle=0,x radius=0.95,y radius=0.22]--cycle;
+\fill[blue!22] (0,0.95) ellipse (0.95 and 0.22);\draw (0,0.95) ellipse (0.95 and 0.22);\draw (-0.95,0.95)--(0,0)--(0.95,0.95);
+\fill[blue!13] (0,0)--(-0.95,-0.95) arc[start angle=180,end angle=360,x radius=0.95,y radius=0.22]--cycle;\draw (0,0)--(-0.95,-0.95) arc[start angle=180,end angle=360,x radius=0.95,y radius=0.22]--cycle;
+\node[vx,fill=smc] at (0,0){};\node at (0,-1.45){(3) 錐 $xy=z^2$};
+\end{scope}
+% (4) 局所の形
+\begin{scope}[xshift=12.9cm]
+\draw[uqc,thick] (0,-0.95)--(0,0.95);\foreach \y in {-0.75,-0.25,0.25,0.75}{\draw[gray] (0,\y)--(0.95,\y+0.16);\draw[gray] (0,\y)--(0.95,\y-0.16);\draw[fill=blue!18] (0.95,\y) ellipse (0.07 and 0.16);}
+\node[uqc] at (-0.28,0.7){$S$};\node[anchor=west] at (1.08,0){\small リンク};\node at (0.3,-1.45){(4) 滑層に沿った積の形};
+\end{scope}
+\end{tikzpicture}
+\caption{滑層分割の例。橙の点は $0$ 次元、青の線は $1$ 次元（複素次元）の滑層を表す。(4) のように、$S$ の近くは、$S$ と、横断面の錐の積の形をしている。}\label{C:fig:strat}
+\end{figure}
+滑層分割には、Whitney の条件を仮定する。このとき、$x\in S$ の小さい近傍は、滑層への分け方も込めて、開球 $\C^{\dim S}$ と、あるコンパクト空間（\emph{リンク}）の上の錐との積に同相である\tC（Thom、Mather）。どの滑層分割も、細かく分ければ Whitney の条件をみたすようにできる\tC。
+
+\begin{defn}\label{C:def:cons}
+$X$ の上の複体 $K$ が $\cS$ について\emph{構成可能}であるとは、$K$ が有界で、どの滑層 $S$ とどの $q$ についても、$\cHo^q(K)|_S$ が有限階数の局所系であることをいう。ある滑層分割について構成可能な複体の全体を、$\De(X)$ の充満部分圏とみて $\Dc(X)$、$\cS$ を固定したものを $\DS(X)$ と書く。
+\end{defn}
+$\C$ の中の点列 $\{1/n\}$ の上だけに $\C$ をおいた層は、$\C\setminus\{0\}$ の上では構成可能だが、$0$ の近くでは、滑層が有限個で済まないので、構成可能でない。つまり、構成可能とは「局所的に有限個のデータで書ける」という条件である。
+
+\begin{prop}\label{C:prop:stable}
+\tC\ 構成可能な複体は、$\ot$、$\RH$、$\fin$、$f^!$（$f$ は正則写像）で保たれる。$f$ が固有なら、$\bR f_*=\bR f_!$ でも保たれる。$Z\subset X$ が $\cS$ の滑層の和である閉集合、$j:X\setminus Z\to X$ と $i:Z\to X$ が包含なら、$j_!,j^{-1},\bR j_*,i^{-1},i_*,i^!$ は、$\cS$ についての構成可能性を保つ。
+\end{prop}
+証明の要点は、図~\ref{C:fig:strat}(4) の積の形である。たとえば、$\bR j_*K$ の $x\in Z$ での茎は、$x$ の近くの錐から中心の滑層を除いた部分のコホモロジーで、$x$ を滑層に沿って動かしても変わらない。
+
+錐の形から、次の補題も出る。この補題が、構成可能な複体の計算の土台になる。
+\begin{lem}[小さい球]\label{C:lem:ball}
+\tC\ $K$ を構成可能な複体、$x\in X$ とし、$B_\varepsilon$ を、$x$ を中心とする半径 $\varepsilon$ の開球と $X$ の共通部分とする（まわりの多様体の座標をとる）。$\varepsilon$ が十分小さければ、次は同型である。
+\[
+\bR\Gamma(B_\varepsilon,K)\to K_x,\qquad\qquad i_x^!K\to\bR\Gamma_c(B_\varepsilon,K).
+\]
+\end{lem}
+\begin{zus}
+\begin{zu}{$\bR\Gamma(B_\varepsilon,K)=K_x$：中心に縮める}
+\begin{tikzpicture}[gph]
+\draw[fill=blue!10,densely dashed] (0,0) circle (1);\foreach \a in {15,60,...,345}{\draw[->,gray] (\a:0.88)--(\a:0.35);}\node[vx,fill=smc] at (0,0){};
+\end{tikzpicture}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$i_x^!K=\bR\Gamma_c(B_\varepsilon,K)$：台を中心に縮める}
+\begin{tikzpicture}[gph]
+\draw[densely dashed] (0,0) circle (1);\fill[orange!35] (0,0) circle (0.55);\foreach \a in {15,60,...,345}{\draw[->,gray] (\a:0.52)--(\a:0.2);}\node[vx,fill=smc] at (0,0){};\node[anchor=west] at (1.05,0){台};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+\begin{proof}[円板の場合の証明]
+$X=\Dm$ で、$K$ が $\{0\}$ と $\Ds$ に分けて構成可能なとき、$x=0$ で確かめる。$K|_{\Ds}$ のコホモロジー層は局所系なので、$\bR\Gamma(B_\varepsilon\setminus0,K)$ は $\varepsilon$ によらない。三角 $i_0^!K\to\bR\Gamma(B_\varepsilon,K)\to\bR\Gamma(B_\varepsilon\setminus0,K)\tri$ の左の項も $\varepsilon$ によらないから、$\bR\Gamma(B_\varepsilon,K)$ も $\varepsilon$ によらず、$\varepsilon\to0$ の極限である茎に等しい。
+
+次に、$j:\Ds\to\Dm$ とし、三角 $(i_0)_*i_0^!K\to K\to\bR j_*j^{-1}K\tri$ に $\bR\Gamma_c(B_\varepsilon,-)$ を施すと、下の左の三角になる。よって、後半は、その第 3 の項が $0$ であることと同じである。第 3 の項を、\eqref{B:eq:ctri} で $B_\varepsilon\setminus0$ と $0$ に分けると、右の三角になる（$(\bR j_*j^{-1}K)_0=\bR\Gamma(B_\varepsilon\setminus0,K)$ による）。
+\begin{zus}
+\begin{tikzcd}[column sep=1.5em]
+i_0^!K\arrow[r] & \bR\Gamma_c(B_\varepsilon,K)\arrow[r] & \textcolor{smc}{\bR\Gamma_c(B_\varepsilon,\bR j_*j^{-1}K)}\arrow[r,"+1"] & {}
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=1.5em]
+\textcolor{smc}{\bR\Gamma_c(B_\varepsilon,\bR j_*j^{-1}K)}\arrow[r] & \bR\Gamma(B_\varepsilon\setminus0,K)\arrow[r,"\partial"] & \bR\Gamma_c(B_\varepsilon\setminus0,K)[1]\arrow[r,"+1"] & {}
+\end{tikzcd}
+\end{zus}
+$\partial$ が同型であることを示せばよい。打ち切りの三角により、$K|_{\Ds}$ が 1~つの局所系の場合に帰着する。このとき $\partial$ は、$B_\varepsilon\setminus0\cong(0,\varepsilon)\times S^1$ の動径の方向についてのもので、「小さい半径でだけ与えられた類を、外側で打ち切って $d\rho$ を掛ける」ことで得られる。$H^\bullet((0,\varepsilon))=\C$ と $H_c^{\bullet}((0,\varepsilon))=\C[-1]$ が、$d\rho$ を掛けることで、次数を 1~つずらして同型になるから、$\partial$ は同型である。
+\end{proof}
+
+\subsection{双対}\label{C:ss:dual}
+\begin{defn}
+$K\in\Dc(X)$ の \emph{Verdier 双対}を $\DD K:=\RH(K,\om_X)$ とする。$\DD$ は、射の向きを逆にする関手で、$\DD(K[1])=(\DD K)[-1]$ である。
+\end{defn}
+$X=\pt$ なら、$\DD V=V^*$（線形な双対。次数は符号が変わる）である。$X$ が $n$ 次元の複素多様体で $\cL$ が局所系なら、$\om_X=\C_X[2n]$ だから
+\begin{equation}\label{C:eq:dualL}
+\DD(\cL[n])=\cL^\vee[n]
+\end{equation}
+となる（$\cL^\vee$ は双対の局所系で、モノドロミーは $T$ の転置逆行列 $T^{-\mathsf t}$ である）。$[n]$ だけずらしておくと、双対で次数が変わらない。
+
+\begin{thm}\label{C:thm:bidual}
+\tP\ $f:X\to Y$ を正則写像、$K$、$G$ を構成可能な複体とする。
+
+(a) $\DD\bR f_!K\cong\bR f_*\DD K$、$\DD\fin G\cong f^!\DD G$ である。
+
+(b) $x\in X$ について、$(\DD K)_x\cong(i_x^!K)^*$、$i_x^!(\DD K)\cong(K_x)^*$ である。
+
+(c) 自然な射 $K\to\DD\DD K$ は同型である。
+
+(d) $\DD\bR f_*K\cong\bR f_!\DD K$、$\DD f^!G\cong\fin\DD G$ である（1~つ目では、$\bR f_*K$ と $\bR f_!\DD K$ が構成可能であるとする。$f$ が固有なときや、命題~\ref{C:prop:stable} の $j$、$i$ では、そうなる）。
+\end{thm}
+\begin{proof}
+(a) 命題~\ref{B:prop:formal}(c)・(d) で、$G$ と $G'$ のところに $\om_Y$ を入れる。$f^!\om_Y=\om_X$ なので、
+\begin{zus}
+\begin{tikzcd}[column sep=1.3em,row sep=0.6em]
+\bR f_*\RH(K,f^!\om_Y)\arrow[r,equal] & \RH(\bR f_!K,\om_Y) & & f^!\RH(G,\om_Y)\arrow[r,equal] & \RH(\fin G,f^!\om_Y)\\ \why{$=\bR f_*\DD K$} & \why{$=\DD\bR f_!K$} & & \why{$=f^!\DD G$} & \why{$=\DD\fin G$}
+\end{tikzcd}
+\end{zus}
+
+(b) 後半は、(a) の 2~つ目で $f=i_x$ としたものである。前半は、小さい球 $B_\varepsilon$ の上で $a:B_\varepsilon\to\pt$ の随伴を使う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+\bR\Gamma(B_\varepsilon,\DD K)\arrow[r,equal] & \bR\Hom_{B_\varepsilon}(K,a^!\C)\arrow[r,equal,"\why{随伴}"] & \bR\Hom(\bR\Gamma_c(B_\varepsilon,K),\C)\arrow[r,equal,"\why{補題 \ref{C:lem:ball}}"] &[1.2em] (i_x^!K)^*
+\end{tikzcd}
+\end{zus}
+$\varepsilon\to0$ とすると、左辺は $(\DD K)_x$ になる。
+
+(c) 茎で見ればよい。$\DD K$ も構成可能だから、(b) を 2~回使える。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+(\DD\DD K)_x\arrow[r,equal,"\why{前半}"] & (i_x^!\DD K)^*\arrow[r,equal,"\why{後半}"] & (K_x)^{**}\arrow[r,equal] & K_x
+\end{tikzcd}
+\end{zus}
+最後の等号は、$K_x$ のコホモロジーが有限次元であることによる。自然な射 $K\to\DD\DD K$ は、評価の射 $K\ot\DD K\to\om_X$ に対応する射である。上の 2~つの同一視も、この評価の射から作った対 $K_x\ot i_x^!\DD K\to i_x^!\om_X=\C$ によるものだから、自然な射は、茎では、ベクトル空間 $V$ から $V^{**}$ への自然な写像になり、同型である。
+
+(d) (a) を $\DD K$、$\DD G$ に使い、もう一度 $\DD$ を施して (c) を使う。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em]
+\bR f_!\DD K\arrow[r,equal,"\why{(c)}"] & \DD\DD\bR f_!\DD K\arrow[r,equal,"\why{(a)}"] & \DD\bR f_*\DD\DD K\arrow[r,equal,"\why{(c)}"] & \DD\bR f_*K
+\end{tikzcd}
+\end{zus}
+$\fin$ と $f^!$ も同じである。
+\end{proof}
+開集合 $j:U\to X$ と閉集合 $i:Z\to X$ の 6~つの関手の図（圏論2~定理~7.11）は、$\DD$ によって上下がひっくり返る。
+\begin{zus}
+\begin{zu}{もとの図}
+\begin{tikzcd}[column sep=4.4em]
+\De(U)\arrow[r,bend left=30,"j_!"]\arrow[r,bend right=30,"\bR j_*"'] & \De(X)\arrow[l,"j^{-1}"{description}]\arrow[r,bend left=30,"i^{-1}"]\arrow[r,bend right=30,"i^!"'] & \De(Z)\arrow[l,"i_*"{description}]
+\end{tikzcd}
+\end{zu}\quad\raisebox{-5.6ex}{$\overset{\displaystyle\DD}{\longleftrightarrow}$}\quad
+\begin{zu}{$\DD$ で移した図}
+\begin{tikzcd}[column sep=4.4em]
+\De(U)\arrow[r,bend left=30,"\bR j_*"]\arrow[r,bend right=30,"j_!"'] & \De(X)\arrow[l,"j^{-1}"{description}]\arrow[r,bend left=30,"i^!"]\arrow[r,bend right=30,"i^{-1}"'] & \De(Z)\arrow[l,"i_*"{description}]
+\end{tikzcd}
+\end{zu}
+\end{zus}
+2~つの基本の三角も、入れかわる。
+\begin{zus}
+\begin{tikzcd}[column sep=2em,row sep=1.6em]
+j_!j^{-1}K\arrow[r] & K\arrow[r] & i_*i^{-1}K\arrow[r,"+1"] & {}\arrow[d,<->,"\DD",xshift=1.2em]\\ i_*i^!\DD K\arrow[r] & \DD K\arrow[r] & \bR j_*j^{-1}\DD K\arrow[r,"+1"] & {}
+\end{tikzcd}
+\end{zus}
+$Y=\pt$ とした (a) から、大域的な双対性
+\begin{equation}\label{C:eq:global}
+H^{-q}(X,\DD K)\cong H^q_c(X,K)^*
+\end{equation}
+が出る。$X$ がコンパクトなら $H^q_c=H^q$ である。$\DD K\cong K$ となる複体については、これは $H^{-q}(X,K)\cong H^q(X,K)^*$、すなわち Poincaré 双対性の形になる。「自己双対な複体を見つければ、双対性が手に入る」。
+
+\subsection{円板の上の 4 つの複体}\label{C:ss:disc}
+$\Dm=\Ds\sqcup\{0\}$、$j:\Ds\to\Dm$、$i:\{0\}\to\Dm$ とする。$\cL$ を、ファイバー $E$、モノドロミー $T$ の局所系とする。次の三角（圏論2~(32)）と、圏論2~補題~7.12 の
+\begin{equation}\label{C:eq:link}
+i^!K\to i^{-1}K\to i^{-1}\bR j_*j^{-1}K\tri,\qquad H^q(i^{-1}\bR j_*\cL)=\begin{cases}\Ker(T-1)&(q=0)\\\Coker(T-1)&(q=1)\end{cases}
+\end{equation}
+を使うと、$0$ での茎と余茎がすべて計算できる。$\cL$ は $[1]$ ずらしておく。表の横の列は、一般の点での茎、$0$ での茎、$0$ での余茎で、縦は次数である。
+\begin{zus}
+\begin{zu}{$j_!\cL[1]$}
+\begin{hashira}[x=1.14cm]{2}{-1}{1}
+\ctop{0}{一般}\ctop{1}{茎}\ctop{2}{余茎}\cl{0}{-1}{$E$}\cl{2}{0}{$\Ker$}\cl{2}{1}{$\Coker$}
+\end{hashira}
+\end{zu}\ 
+\begin{zu}{$\C_\Dm[1]$}
+\begin{hashira}[x=0.78cm]{2}{-1}{1}
+\ctop{0}{一般}\ctop{1}{茎}\ctop{2}{余茎}\cl{0}{-1}{$\C$}\cl{1}{-1}{$\C$}\cl{2}{1}{$\C$}
+\end{hashira}
+\end{zu}\ 
+\begin{zu}{$\bR j_*\cL[1]$}
+\begin{hashira}[x=1.14cm]{2}{-1}{1}
+\ctop{0}{一般}\ctop{1}{茎}\ctop{2}{余茎}\cl{0}{-1}{$E$}\cl{1}{-1}{$\Ker$}\cl{1}{0}{$\Coker$}
+\end{hashira}
+\end{zu}\ 
+\begin{zu}{$\C_0$}
+\begin{hashira}[x=0.78cm]{2}{-1}{1}
+\ctop{0}{一般}\ctop{1}{茎}\ctop{2}{余茎}\cl{1}{0}{$\C$}\cl{2}{0}{$\C$}
+\end{hashira}
+\end{zu}
+\end{zus}
+（$\Ker$、$\Coker$ は、$T-1$ の核と余核である。）たとえば $j_!\cL[1]$ では、茎が $0$ なので、\eqref{C:eq:link} により、余茎は $i^{-1}\bR j_*\cL[1]$ を $[-1]$ ずらしたもので、次数 $0$ に $\Ker(T-1)$、次数 $1$ に $\Coker(T-1)$ が並ぶ。
+
+定理~\ref{C:thm:bidual}(b) により、$\DD$ は、茎の列と余茎の列を入れかえ、次数の符号を変える。表で言えば、2~つの列を取り替えてから、次数 $0$ の線で上下に折り返す操作である。$j_!\cL[1]$ と $\bR j_*\cL^\vee[1]$ が移り合い、$\C_\Dm[1]$ と $\C_0$ は自分に移る。
+\begin{zus}
+\begin{zu}{$j_!\cL[1]$}
+\begin{hashira}[x=1.3cm]{1}{-1}{1}
+\ok[orange!12]{1}{0}\ok[orange!12]{1}{1}\ctop{0}{茎}\ctop{1}{余茎}\cl{1}{0}{$\Ker$}\cl{1}{1}{$\Coker$}\draw[gray,densely dashed] (-0.5,0)--(1.5,0);
+\end{hashira}
+\end{zu}\quad\raisebox{-9ex}{$\xrightarrow[\ \why{列を入れかえる}\ ]{}$}\quad
+\begin{zu}{}
+\begin{hashira}[x=1.3cm]{1}{-1}{1}
+\ok[orange!12]{0}{0}\ok[orange!12]{0}{1}\ctop{0}{茎}\ctop{1}{余茎}\cl{0}{0}{$\Ker^*$}\cl{0}{1}{$\Coker^*$}\draw[gray,densely dashed] (-0.5,0)--(1.5,0);
+\end{hashira}
+\end{zu}\quad\raisebox{-9ex}{$\xrightarrow[\ \why{上下に折り返す}\ ]{}$}\quad
+\begin{zu}{$\bR j_*\cL^\vee[1]$}
+\begin{hashira}[x=1.3cm]{1}{-1}{1}
+\ok[orange!12]{0}{0}\ok[orange!12]{0}{-1}\ctop{0}{茎}\ctop{1}{余茎}\cl{0}{0}{$\Ker^*$}\cl{0}{-1}{$\Coker^*$}\draw[gray,densely dashed] (-0.5,0)--(1.5,0);
+\end{hashira}
+\end{zu}
+\end{zus}
+$\cL^\vee$ のモノドロミー $T^{-\mathsf t}$ について、$\Ker(T^{-\mathsf t}-1)=\Coker(T-1)^*$、$\Coker(T^{-\mathsf t}-1)=\Ker(T-1)^*$ だから、確かに合っている。
+
+\subsection{特異点のある曲線で、双対性はどうこわれるか}\label{C:ss:curve}
+\begin{ex}\label{C:ex:curve}
+$X$ を複素曲線、$p\in X$ を、$b$ 本の枝をもつ特異点とする。$p$ の近くの $X$ は、$b$ 枚の円板を中心で貼り合わせたものに同相である。$X\setminus p$ は $p$ の近くで $b$ 枚の穴あき円板なので、\eqref{C:eq:link} と同じ三角で $i_p^!\C_X$ を計算する。
+\begin{zus}
+\begin{zu}{$b=2$ の場合の $p$ の近く}
+\begin{tikzpicture}[gph]
+\begin{scope}[rotate=24]\fill[blue!15] (0,0) ellipse (1.3 and 0.36);\draw (0,0) ellipse (1.3 and 0.36);\end{scope}
+\begin{scope}[rotate=-24]\fill[blue!30,opacity=0.55] (0,0) ellipse (1.3 and 0.36);\draw (0,0) ellipse (1.3 and 0.36);\end{scope}
+\node[vx,fill=smc] at (0,0){};\node at (0,-0.35){$p$};
+\end{tikzpicture}
+\end{zu}\qquad\quad
+\begin{zu}{$i_p^!\C_X\to\C\to H^\bullet(b\text{ 個の円周})$}
+\begin{tikzcd}[column sep=2em,row sep=0.7em]
+\why{次数 $0$} & \C\arrow[r,mono,"\why{対角}"] & \C^b\arrow[r,epi] & \C^{b-1}=H^1(i_p^!\C_X)\\ \why{次数 $1$} & 0\arrow[r] & \C^b\arrow[r,equal] & \C^b=H^2(i_p^!\C_X)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+よって、$\DD(\C_X)$ の $p$ での茎は、次数 $-2$ に $\C^b$、次数 $-1$ に $\C^{b-1}$ である。$b\ge2$ なら、これは $\C_X[2]$（次数 $-2$ に $\C$ だけ）とは違う。図~\ref{A:fig:pinch} の曲線で Poincaré 双対性がこわれたのは、$\C_X[1]$ が、$p$ で自己双対でないからである。$b=1$（尖った点など）なら、ずれはない。このとき $X$ は、位相的には多様体だからである。
+\end{ex}
+
+\begin{keybox}{§3 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item 構成可能：滑層ごとに局所系。$K_x=\bR\Gamma(B_\varepsilon,K)$、$i_x^!K=\bR\Gamma_c(B_\varepsilon,K)$。
+\item $(\DD K)_x=(i_x^!K)^*$、$i_x^!\DD K=(K_x)^*$、$\DD\DD=1$、$\DD\bR f_!=\bR f_*\DD$、$\DD\fin=f^!\DD$。
+\item $n$ 次元の多様体の上では $\DD(\cL[n])=\cL^\vee[n]$。$H^{-q}(X,\DD K)=H^q_c(X,K)^*$。
+\end{itemize}
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=1.8em]
+\why{茎 $K_x$}\arrow[d,<->,"\DD"'] & j_!\arrow[d,<->,"\DD"'] & \bR f_!\arrow[d,<->,"\DD"'] & \fin\arrow[d,<->,"\DD"'] & \why{部分}\arrow[d,<->,"\DD"']\\ \why{余茎 $i_x^!K$} & \bR j_* & \bR f_* & f^! & \why{商}
+\end{tikzcd}
+\end{zus}
+\end{keybox}
+
+\subsection*{§\ref*{C:sec3} の問題}
+\begin{probl}{★基本}{C_table}
+$\cL$ を、$\Ds$ の上の階数 2、$T=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ の局所系とする。(a) $j_!\cL[1]$、$j_*\cL[1]$（導来関手をとらない $j_*$）、$\bR j_*\cL[1]$ のそれぞれについて、$0$ での茎と余茎の表を作れ。(b) $\DD(j_*\cL[1])$ の茎と余茎の表を、(a) から求めよ。$j_*\cL[1]$ は自己双対か（同型類で考えてよい）。(c) $T=\lambda\ne1$、階数 1 のとき、3~つの延長はどうなるか。
+\end{probl}
+\begin{probl}{標準}{C_gysin}
+$X$ を $n$ 次元複素多様体、$i:D\to X$ を滑らかな因子、$j:U\to X$ をその補集合とする。(a) 三角 $i_*i^!\C_X\to\C_X\to\bR j_*\C_U\tri$ と \eqref{B:eq:codim} から、スペクトル系列1~例~6.8 の Gysin の完全列を導け。(b) 双対の三角に $\bR\Gamma_c(X,-)$ を施すと、どんな完全列になるか。(c) $X=\CP^n$、$D=\CP^{n-1}$ で、(a) と (b) がどうなるかを、$n=2$ の場合に書け。
+\end{probl}
+\begin{probl}{標準}{C_euler}
+$X$ を、有限個の滑層からなる滑層分割をもつコンパクトな複素解析的集合とし、$K\in\DS(X)$ について
+\[
+\chi(X,K)=\sum_q(-1)^q\dim H^q(X,K),\qquad \chi(K_S)=\sum_q(-1)^q\dim\cHo^q(K)_x\quad(x\in S)
+\]
+とおく。(a) $\chi(X,K)=\sum_S\chi_c(S)\,\chi(K_S)$ を示せ。ただし $\chi_c(S)=\sum(-1)^q\dim H^q_c(S,\C)$ で、$S$ の上の階数 $r$ の局所系 $\cL$ について $\chi_c(S,\cL)=r\chi_c(S)$ であることは使ってよい\tC。(b) $\cL$ を、$\CP^1$ から $m$ 個の点を除いた $U$ の上の階数 $r$ の局所系とする。$\chi(\CP^1,j_!\cL)$ と $\chi(\CP^1,\bR j_*\cL)$ を求めよ。
+\end{probl}

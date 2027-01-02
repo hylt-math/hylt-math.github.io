@@ -1,0 +1,143 @@
+%==================================================
+% D 加群と偏屈層 第1巻　§1
+%==================================================
+\section{主題と地図}\label{A:sec1}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 穴のあいた空間の上の局所系を、穴のところまで延ばす方法は 1~つではない。$0$ で延ばす方法と、まわりの値で延ばす方法の、ちょうど真ん中に、双対で変わらない延ばし方がある。
+\item 双対で変わらないものの中で考えると、特異点のある空間でも Poincaré 双対性が成り立つ。そのための「層の複体の新しいアーベル圏」が、偏屈層の圏である。
+\item 円板の上の偏屈層は、2~つのベクトル空間と 2~本の矢印の図式で、全部書ける。
+\end{enumerate}
+\end{goalbox}
+この節は見取り図である。用語の定義は後の節にあるので、いまは絵と図式の形だけを追えばよい。
+
+\subsection{穴をどう埋めるか}\label{A:ss:hole}
+$\Dm=\{|z|<1\}$ を円板、$\Ds=\Dm\setminus\{0\}$ を穴あき円板とし、$j:\Ds\to\Dm$ を包含とする。$\Ds$ の上の局所系 $\cL$ は、ファイバー $E$ と、$0$ のまわりを 1~周したときの自己同型 $T\in\GL(E)$（モノドロミー）で決まる。これを $0$ まで延ばしたい。圏論2~§7.4 で見た延ばし方は、2~つあった。
+\begin{zus}
+\begin{zu}{$j_!\cL$：$0$ をおく}
+\begin{tikzpicture}[gph]
+\fill[blue!13] (0,0) ellipse (1.35 and 0.62);\draw (0,0) ellipse (1.35 and 0.62);
+\fill[white] (0,0) circle (0.1);\draw (0,0) circle (0.1);\node at (0.34,0.14){$0$};\node at (-0.75,0.1){$\cL$};
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{？}
+\begin{tikzpicture}[gph]
+\fill[blue!13] (0,0) ellipse (1.35 and 0.62);\draw (0,0) ellipse (1.35 and 0.62);
+\fill[orange!60] (0,0) circle (0.1);\draw (0,0) circle (0.1);\node at (0.34,0.14){？};\node at (-0.75,0.1){$\cL$};
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$\bR j_*\cL$：まわりのコホモロジーを全部置く}
+\begin{tikzpicture}[gph]
+\fill[blue!13] (0,0) ellipse (1.35 and 0.62);\draw (0,0) ellipse (1.35 and 0.62);
+\fill[blue!45] (0,0) circle (0.1);\draw (0,0) circle (0.1);\node[anchor=west] (k) at (1.7,0.3){\small $\Ker(T-1)$（次数 $0$）};\node[anchor=west] at (1.7,-0.2){\small $\Coker(T-1)$（次数 $1$）};\draw[->,densely dashed,gray] (k.west)--(0.14,0.05);\node at (-0.75,0.1){$\cL$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+$j_!\cL$ は、$0$ のところに何も置かない。$\bR j_*\cL$ は、$0$ のまわりの円周のコホモロジーを、次数 $0$ も $1$ も置く。この 2~つは、正反対のものである。実際、\emph{Verdier 双対}という、矢印の向きをすべて逆にする操作 $\DD$（§\ref{C:sec3}）は、$j_!$ と $\bR j_*$ を入れかえる。では、その真ん中にあって、双対で自分に戻る延ばし方はないだろうか。$T-1$ が可逆なら、$\Ker$ も $\Coker$ も $0$ で、2~つの延ばし方は一致し、迷うことはない（圏論2~定理~7.13）。問題は、$1$ が $T$ の固有値のとき、たとえば $\cL$ が定数層 $\C$ のときに起こる。
+\begin{zus}
+\begin{tikzcd}[column sep=3.6em]
+j_!\C\arrow[r] & \why{真ん中}\ \ \C_\Dm\ \ \arrow[r] & \bR j_*\C\\[-1.2em]
+\why{$0$ での茎：$0$} & \why{$\C$（次数 $0$）} & \why{$\C$（次数 $0$）と $\C$（次数 $1$）}
+\end{tikzcd}
+\end{zus}
+定数層 $\C$ の場合の答えは、$0$ の点も埋めた定数層 $\C_\Dm$ である。これは、$\bR j_*\C$ のコホモロジーを、次数 $0$ だけで打ち切ったものになっている。一般の次元でも、打ち切りをくり返すことで、真ん中の延ばし方 $\jm\cL$（\emph{中間延長}）ができる（§\ref{E:sec5}）。
+
+\subsection{こわれた双対性を直す}\label{A:ss:pd}
+滑らかなコンパクト複素曲線では、Poincaré 双対性により $\dim H^k=\dim H^{2-k}$ である。特異点があると、これがこわれる。たとえば、球面の 2~点 $p',p''$ を 1~点 $p$ にくっつけた図形 $X$（2~重点をもつ 3~次曲線の形）を考える。
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[gph]
+% 球面
+\begin{scope}
+\shade[ball color=blue!18,opacity=0.75] (0,0) circle (1.0);\draw (0,0) circle (1.0);
+\node[vx,fill=smc,label=below:$p'$] at (-0.45,0.55){};\node[vx,fill=smc,label=below:$p''$] at (0.45,0.55){};
+\node at (0,-1.35){$\tilde X=S^2$};
+\end{scope}
+\draw[->] (1.5,0)--(2.7,0) node[midway,above]{$\nu$};
+% つままれたトーラス
+\begin{scope}[xshift=4.9cm]
+\fill[blue!13] (0,0) ellipse (1.55 and 1.0);\draw (0,0) ellipse (1.55 and 1.0);
+\begin{scope}\clip (0,0) ellipse (1.55 and 1.0);
+\fill[white] (0,1.0) .. controls (-0.95,0.35) and (-0.75,-0.28) .. (0,-0.28) .. controls (0.75,-0.28) and (0.95,0.35) .. (0,1.0);
+\draw (0,1.0) .. controls (-0.95,0.35) and (-0.75,-0.28) .. (0,-0.28) .. controls (0.75,-0.28) and (0.95,0.35) .. (0,1.0);\end{scope}
+\node[vx,fill=smc,label=above:$p$] at (0,1.0){};
+\draw[uqc,densely dashed] (0,1.0) .. controls (-1.55,0.75) and (-1.45,-0.62) .. (0,-0.64) .. controls (1.45,-0.62) and (1.55,0.75) .. (0,1.0);
+\node at (0,-1.35){$X$};\node[uqc] at (0,-0.84){\scriptsize 輪};
+\end{scope}
+\begin{scope}[xshift=10.6cm,yshift=0.1cm]
+\node at (0,0){\begin{tabular}{@{}lccc@{}}\toprule & $H^0$ & $H^1$ & $H^2$\\\midrule 普通のコホモロジー $H^k(X)$ & $1$ & \textcolor{smc}{$1$} & $1$\\ 交叉コホモロジー $\IH^k(X)$ & $1$ & $0$ & $1$\\\bottomrule\end{tabular}};
+\end{scope}
+\end{tikzpicture}
+\caption{球面の 2~点をくっつけた曲線 $X$ と、その 2~種類のコホモロジーの次元}\label{A:fig:pinch}
+\end{figure}
+球面の上で $p'$ から $p''$ へ行く道は、$X$ では閉じた輪になる。$H^1(X)$ は、この輪から来る 1~次元である。もし Poincaré 双対性が成り立てば、$H^1$ の上の交代的な対が非退化になり、$\dim H^1$ は偶数になるはずだから、矛盾する。
+
+真ん中の延ばし方を使うと、$X$ から特異点 $p$ を除いた滑らかな部分の定数層を $p$ まで延ばし直した複体 $\IC_X$ が作れる。そのコホモロジー $\IH^k(X)$（\emph{交叉コホモロジー}）では、双対性が回復する。この例では、$\IC_X$ は、くっつける前の球面の定数層を $\nu$ で押し出したもので、$\IH^k(X)=H^k(S^2)$ になる（例~\ref{E:ex:node}）。
+
+\subsection{部分と商が入れかわる}\label{A:ss:swap}
+双対で閉じた世界を作るには、層の圏を、少しずらした別のアーベル圏に取り替える必要がある。図~\ref{A:fig:pinch} の曲線で、何が起こるかを見ておく。$\C_X$ は、$\nu_*\C_{\tilde X}$ の切断のうち「$p'$ と $p''$ での値が等しい」ものの全体だから、層の短完全列がある。同じ 3~つの対象が、偏屈層の圏では、1~つずらした別の短完全列になる。
+\begin{zus}
+\begin{zu}{層の圏で}
+\begin{tikzcd}[column sep=1.5em]
+0\arrow[r] & \C_X\arrow[r,mono] & \nu_*\C_{\tilde X}\arrow[r,epi] & \C_p\arrow[r] & 0
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{偏屈層の圏で}
+\begin{tikzcd}[column sep=1.5em]
+0\arrow[r] & \C_p\arrow[r,mono] & \C_X[1]\arrow[r,epi] & \nu_*\C_{\tilde X}[1]\arrow[r] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+左の単射 $\C_X\to\nu_*\C_{\tilde X}$ が、右では全射になっている。どちらも、同じ完全三角を、違う場所で切って読んだものである。導来圏の中には、層の圏のほかにも、このようなアーベル圏がいくつも入っている。それを切り出す道具が $t$~構造（§\ref{D:sec4}）である。点の上の層 $\C_p$ と、曲線の上の $\C[1]$ の次数を $1$ だけずらして扱うのが要で、ずらす量は、台の次元で決まる。
+
+\subsection{図式に翻訳する}\label{A:ss:quiver}
+円板の上の偏屈層は、線形代数の図式に、そっくり翻訳できる（§\ref{G:sec7}）。
+\begin{zus}
+\begin{tikzcd}[column sep=5em]
+E\arrow[r,bend left=20,"u=\can"] & F\arrow[l,bend left=20,"v=\var"]
+\end{tikzcd}\qquad\quad
+\begin{minipage}{8.8cm}\small
+$E$：$0$ から離れたところのファイバー（近接輪体）\\[2pt] $F$：$0$ のところで新しく現れる部分（消滅輪体）\\[2pt] 条件は、$T=1+vu$ が可逆であることだけである。\end{minipage}
+\end{zus}
+たとえば、階数 1 で $T=1$ のとき、3~つの延ばし方は、次のようになる。$E$ の生成元を \hmE、$F$ の生成元を \hmF で表し、矢印は、$u$ または $v$ で $1$ 倍に移ることを表す。
+\begin{zus}
+\begin{zu}{$j_!\C[1]$}
+\himo{e,f}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$\C_\Dm[1]$}
+\himo{e}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$\bR j_*\C[1]$}
+\himo{f,e}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$\C_0$}
+\himo{f}
+\end{zu}
+\end{zus}
+この「ひも」の図では、下の端が部分対象、上の端が商対象である。双対 $\DD$ は、ひもを上下にひっくり返す。$j_!\C[1]$ と $\bR j_*\C[1]$ が入れかわり、$\C_\Dm[1]$ と $\C_0$ が変わらないことが、一目で分かる。直既約な偏屈層は、固有値 $1$ の部分については、このようなひもで尽くされる（定理~\ref{G:thm:himo}）。
+
+\subsection{主な定理と節の関係}\label{A:ss:main}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{Verdier 双対（定理~\ref{B:thm:verdier}・\ref{C:thm:bidual}）}$\bR f_!$ は右随伴 $f^!$ をもつ。双対 $\DD$ は、$\bR f_*$ と $\bR f_!$、$f^{-1}$ と $f^!$ を入れかえる。
+\item \komidashi{$t$~構造の核（定理~\ref{D:thm:heart}）と貼り合わせ（定理~\ref{D:thm:glue}）}$t$~構造の核はアーベル圏である。開集合と閉集合の上の $t$~構造は、全体の $t$~構造に貼り合わさる。
+\item \komidashi{中間延長（定理~\ref{E:thm:jm}・\ref{E:thm:simple}・\ref{E:thm:deligne}）}真ん中の延ばし方は、ただ 1~つに決まり、打ち切りのくり返しで計算できる。偏屈層の圏の単純な対象は、既約な局所系の中間延長である。
+\item \komidashi{円板の上の分類（定理~\ref{G:thm:equiv}・\ref{G:thm:himo}）}上に述べたとおりである。
+\end{itemize}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,minimum height=9mm},>=tikzcd to]
+\node[box] (s2) at (0,0) {§2 6~つの操作、\\$f^!$ を作る};
+\node[box] (s3) at (4.3,0) {§3 構成可能な複体と\\Verdier 双対};
+\node[box,fill=blue!9] (s5) at (8.9,0) {§5 偏屈層、\\中間延長、$\IH$};
+\node[box] (s4) at (4.3,-2.0) {§4 $t$~構造、核、\\貼り合わせ};
+\node[box] (s6) at (13.2,0) {§6 近接輪体と\\消滅輪体};
+\node[box,fill=blue!9] (s7) at (11.1,-2.0) {§7 円板の上の分類、\\ひもの図};
+\draw[->] (s2)--(s3);\draw[->] (s3)--(s5);\draw[->] (s4)-|(s5);\draw[->] (s5)--(s6);\draw[->] (s5)--(s7);\draw[->] (s6)--(s7);
+\end{tikzpicture}
+\caption{節の関係。色の付いた §5 と §7 が、この巻の中心である。§4 は、円板の例（§\ref{D:ss:disc}）のほかは三角と随伴だけの話なので、§2・§3 と独立に読める。}\label{A:fig:map}
+\end{figure}
+
+交叉コホモロジーは、Goresky と MacPherson が、特異空間のホモロジーとして導入した [GM1]。Deligne は、それが打ち切りのくり返しで書けることを見つけ [GM2]、\Beil、Bernstein、Deligne（と Gabber）の論文 [BBD] が、$t$~構造と偏屈層の理論を作った。Verdier 双対は [Ve]、近接輪体と消滅輪体は [SGA] による。円板の上の図式による分類は、Deligne、Galligo--Granger--Maisonobe [GGM]、\Beil{} [Be]、MacPherson--Vilonen [MV] らの仕事に始まる。この巻の定理は、どれも標準的な結果で、証明の組み立てと図、例の選び方、問題は、この教材のために書き起こしたものである。
+
+「偏屈」は、フランス語の pervers、英語の perverse の訳である。偏屈層は、名前に反して、層ではなく層の複体で、ふるまいは層よりも素直である。
+

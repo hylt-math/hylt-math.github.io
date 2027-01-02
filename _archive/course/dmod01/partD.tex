@@ -1,0 +1,353 @@
+%==================================================
+% D 加群と偏屈層 第1巻　§4
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{\texorpdfstring{$t$}{t} 構造と貼り合わせ}\label{D:sec4}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 導来圏を「左半分」と「右半分」に切る方法が $t$~構造である。両方に入るもの（核）は、いつもアーベル圏になる。
+\item $t$~構造ごとに、コホモロジー $H^0$ と長完全列がある。同じ三角が、切り方によって違う短完全列に見える。
+\item 開集合の上の切り方と、閉集合の上の切り方を、それぞれ好きに選ぶと、全体の切り方が 1~つ決まる。円板では、$0$ での切る高さを 1~つ選ぶことになり、双対で変わらない高さは 1~つしかない。
+\end{enumerate}
+\end{goalbox}
+この節の証明に使うのは、三角と随伴の図式だけである。層が出てくるのは、終わりの §\ref{D:ss:disc} に限る。
+
+\subsection{三角を扱う道具}\label{D:ss:tri}
+$\cD$ を三角圏とする（$\De^+(\cA)$ や $\DS(X)$ を思い浮かべればよい）。三角圏の公理のうち、次を使う\tC。どの射 $X\to Y$ も、三角 $X\to Y\to Z\tri$ に延びる。三角 $X\to Y\to Z\tri$ を回した $Y\to Z\to X[1]\tri$ も三角である。2~つの三角の、はじめの 2~つの頂点の間の可換な四角は、三角の射に延びる。$\Hom(W,-)$ と $\Hom(-,W)$ は、三角を長完全列に移す（$\De^+(\cA)$ の $\Hom(W,-)$ については、圏論2~命題~6.11 で示した）。もう 1~つ、合成についての公理がある。$Z$ を $X\to Y$ の「商」と思って、$Y/X$ と書くことにすると、次の図は、$(Z/X)/(Y/X)=Z/Y$ にあたる。
+\begin{zus}
+\begin{zu}{\emph{八面体公理}：$X\to Y\to Z$ から、右の列の三角ができる}
+\begin{tikzcd}[column sep=2.8em,row sep=1.9em]
+X\arrow[r]\arrow[d,equal] & Y\arrow[r]\arrow[d] & Y/X\arrow[r,"+1"]\arrow[d,some] & {}\\ X\arrow[r] & Z\arrow[r]\arrow[d] & Z/X\arrow[r,"+1"]\arrow[d,some] & {}\\ & Z/Y\arrow[r,equal]\arrow[d,"+1"] & Z/Y\arrow[d,"+1"] & \\[-0.6em] & {} & {} &
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{minipage}{6.6cm}\small 2~つの行と、まん中の列が三角なら、右の列も三角になるように、橙の射を選べる。四角はすべて可換である。\end{minipage}
+\end{zus}
+
+三角の第 3 の頂点は、同型を除いて決まるが、間の射は 1~つに決まるとは限らない。次の条件があれば、ただ 1~つに決まる。
+\begin{lem}\label{D:lem:unique}
+\tP\ 2~つの三角と、射 $g:Y\to Y'$ が与えられ、$\Hom(X,Z')=0$、$\Hom(X,Z'[-1])=0$ とする。このとき、$g$ は、三角の射 $(f,g,h)$ に、ただ 1~通りに延びる。
+\end{lem}
+\begin{zus}
+\begin{tikzcd}[column sep=3em,row sep=2.2em]
+X\arrow[r,"a"]\arrow[d,uniq,"f"'] & Y\arrow[r,"b"]\arrow[d,"g"] & Z\arrow[r,"c"]\arrow[d,uniq,"h"] & {X[1]}\arrow[d,uniq,"{f[1]}"]\\ X'\arrow[r,"a'"'] & Y'\arrow[r,"b'"'] & Z'\arrow[r,"c'"'] & {X'[1]}
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{6.4cm}\small 妨げは、左上の $X$ から、右下の $Z'$ への射である。これがなければ、左の部分は左に、右の部分は右に行くしかない。\end{minipage}
+\end{zus}
+\begin{proof}
+$b'ga\in\Hom(X,Z')=0$ である。$\Hom(X,-)$ の長完全列
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em]
+\Hom(X,Z'[-1])=0\arrow[r] & \Hom(X,X')\arrow[r,"a'\circ"] & \Hom(X,Y')\arrow[r,"b'\circ"] & \Hom(X,Z')=0
+\end{tikzcd}
+\end{zus}
+により、$a'f=ga$ となる $f$ がただ 1~つある。$h$ も同じように、$\Hom(-,Z')$ の長完全列から、$hb=b'g$ となるものがただ 1~つある（$\Hom(X,Z')=0$ と $\Hom(X[1],Z')=\Hom(X,Z'[-1])=0$ による）。三角圏の公理により、$(f,g)$ は三角の射 $(f,g,h')$ に延びるが、$h$ の一意性から $h'=h$ である。
+\end{proof}
+
+\subsection{\texorpdfstring{$t$}{t} 構造}\label{D:ss:t}
+複体には、コホモロジーを途中で打ち切る操作があった。その性質だけを取り出す。
+\begin{defn}\label{D:def:t}
+三角圏 $\cD$ の\emph{$t$~構造}とは、（同型で閉じた）充満部分圏の組 $(\cD^{\le0},\cD^{\ge0})$ で、$\cD^{\le n}:=\cD^{\le0}[-n]$、$\cD^{\ge n}:=\cD^{\ge0}[-n]$ とおくとき、次をみたすものをいう。
+\begin{enumerate}[label=(t\arabic*),leftmargin=2.8em]
+\item $X\in\cD^{\le0}$、$Y\in\cD^{\ge1}$ なら $\Hom(X,Y)=0$
+\item $\cD^{\le0}\subset\cD^{\le1}$、$\cD^{\ge1}\subset\cD^{\ge0}$
+\item どの $X$ にも、三角 $A\to X\to B\tri$ で、$A\in\cD^{\le0}$、$B\in\cD^{\ge1}$ となるものがある。
+\end{enumerate}
+$\cD\hrt:=\cD^{\le0}\cap\cD^{\ge0}$ を、この $t$~構造の\emph{核}（heart）という。
+\end{defn}
+\begin{zus}
+\begin{tikzpicture}[gph]
+\fill[blue!13] (-4.6,0) rectangle (0.5,0.9);\fill[orange!18] (-0.5,-0.9) rectangle (4.6,0);
+\draw[gray!60] (-4.6,0)--(4.6,0);\foreach \x in {-4.5,-3.5,...,4.5}{\draw[gray!45] (\x,-0.9)--(\x,0.9);}
+\foreach \x in {-4,...,4}{\node[text=whc] at (\x,-1.15){\scriptsize$\x$};}
+\node[uqc] at (-2.5,0.45){$\cD^{\le0}$};\node[smc] at (2.5,-0.45){$\cD^{\ge0}$};\draw[line width=0.8pt] (-0.5,-0.9) rectangle (0.5,0.9);\node at (0,1.15){核 $\cD\hrt$};
+\node[text=whc] at (5.2,-1.15){\scriptsize 次数};
+\end{tikzpicture}
+\end{zus}
+いちばん基本の例は、$\cD=\De^+(\cA)$ で、$\cD^{\le0}$ を「$H^q=0$（$q>0$）」、$\cD^{\ge0}$ を「$H^q=0$（$q<0$）」としたものである（\emph{標準の $t$~構造}）。(t3) の三角は、複体を途中で切った $\tau_{\le0}X\to X\to\tau_{\ge1}X\tri$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.2em,row sep=1.2em]
+\tau_{\le0}X: & \cdots\arrow[r] & X^{-1}\arrow[r]\arrow[d,equal] & \Ker d^0\arrow[r]\arrow[d,mono] & 0\arrow[r]\arrow[d] & 0\arrow[r]\arrow[d] & \cdots\\ X: & \cdots\arrow[r] & X^{-1}\arrow[r]\arrow[d] & X^0\arrow[r]\arrow[d] & X^1\arrow[r]\arrow[d,epi] & X^2\arrow[r]\arrow[d,equal] & \cdots\\ \tau_{\ge1}X: & \cdots\arrow[r] & 0\arrow[r] & 0\arrow[r] & X^1/\im d^0\arrow[r] & X^2\arrow[r] & \cdots
+\end{tikzcd}
+\end{zus}
+（複体の射 $X\to\tau_{\ge1}X$ は全射で、その核は $\tau_{\le0}X$ と擬同型である。）この例の核は $\cA$ で、導来圏の中の $\cA$ を思い出させてくれる。$t$~構造を取り替えれば、同じ導来圏の中に、別のアーベル圏が見えてくる。
+
+\begin{prop}\label{D:prop:trunc}
+\tP\ (a) (t3) の三角は、$X$ に対してただ 1~つの同型を除いて決まり、関手 $\tau_{\le0}$、$\tau_{\ge1}$ を定める。$\tau_{\le0}$ は包含 $\cD^{\le0}\subset\cD$ の右随伴、$\tau_{\ge1}$ は包含 $\cD^{\ge1}\subset\cD$ の左随伴である。
+
+(b) $X\in\cD^{\le0}$ は、すべての $B\in\cD^{\ge1}$ について $\Hom(X,B)=0$ であることと同値である。$X\in\cD^{\ge1}$ は、すべての $A\in\cD^{\le0}$ について $\Hom(A,X)=0$ であることと同値である。
+
+(c) 三角 $X\to Y\to Z\tri$ で、$X,Z\in\cD^{\le0}$ なら $Y\in\cD^{\le0}$ である。$\cD^{\ge0}$ と $\cD\hrt$ についても同じである。
+\end{prop}
+\begin{zus}
+\begin{zu}{$A\in\cD^{\le0}$ から $X$ への射は、$\tau_{\le0}X$ を通る}
+\begin{tikzcd}[column sep=2.6em]
+ & A\arrow[d]\arrow[dl,uniq] & \\ \tau_{\le0}X\arrow[r] & X\arrow[r] & \tau_{\ge1}X
+\end{tikzcd}
+\end{zu}\qquad\qquad\qquad
+\begin{zu}{$X$ から $B\in\cD^{\ge1}$ への射は、$\tau_{\ge1}X$ を通る}
+\begin{tikzcd}[column sep=2.6em]
+\tau_{\le0}X\arrow[r] & X\arrow[r]\arrow[d] & \tau_{\ge1}X\arrow[dl,uniq]\\ & B &
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+(a) $A\in\cD^{\le0}$、$B\in\cD^{\ge1}$ なら、$\Hom(A,B)=0$ で、$B[-1]\in\cD^{\ge2}\subset\cD^{\ge1}$ だから $\Hom(A,B[-1])=0$ である。よって補題~\ref{D:lem:unique} が使え、三角は $X$ について関手的に決まる。$A'\in\cD^{\le0}$ について、$\Hom(A',-)$ の長完全列で $\Hom(A',\tau_{\ge1}X)$ と $\Hom(A',\tau_{\ge1}X[-1])$ は $0$ なので、$\Hom(A',\tau_{\le0}X)\cong\Hom(A',X)$ となる。$\tau_{\ge1}$ も同じである。
+
+(b) $\Hom(X,\cD^{\ge1})=0$ なら、$X\to\tau_{\ge1}X$ は $0$ である。一方、随伴により、この射は $\tau_{\ge1}X$ の恒等射に対応するから、$\tau_{\ge1}X=0$ で、$X\cong\tau_{\le0}X$ となる。後半も同じである。
+
+(c) (b) の条件は、長完全列により、三角の両端から真ん中に伝わる。
+\end{proof}
+$\tau_{\le n}$、$\tau_{\ge n}$ も、ずらして定める。
+
+\subsection{核はアーベル圏である}\label{D:ss:heart}
+\begin{thm}\label{D:thm:heart}
+\tP\ $t$~構造の核 $\cD\hrt$ は、アーベル圏である。$f:A\to B$ を核の射とし、その三角を $A\xrightarrow fB\to S\tri$ とすると
+\begin{equation}\label{D:eq:kercok}
+\Ker f=(\tau_{\le-1}S)[-1],\qquad\Coker f=\tau_{\ge0}S
+\end{equation}
+である。
+\end{thm}
+標準の $t$~構造で $S=\cone(f)$ とすると、$H^{-1}(S)=\Ker f$、$H^0(S)=\Coker f$ である（圏論2~§6.1）。写像錐の中に核と余核が並んでいる、という事実が、そのまま証明になる。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\foreach \x/\t in {-2/-2,-1/-1,0/0,1/1}{\node[text=whc] at (\x*1.7,-0.75){\scriptsize$\t$};}\foreach \x in {-2.5,-1.5,...,1.5}{\draw[gray!45] (\x*1.7,-0.5)--(\x*1.7,0.5);}
+\draw[fill=orange!20] (-1.5*1.7,-0.35) rectangle (-0.5*1.7,0.35);\draw[fill=blue!15] (-0.5*1.7,-0.35) rectangle (0.5*1.7,0.35);
+\node at (-1.7,0){$\Ker f$};\node at (0,0){$\Coker f$};\node[left] at (-4.3,0){$S=$};
+\end{tikzpicture}
+\end{zus}
+\begin{proof}
+$\cD\hrt$ が直和で閉じていることは、命題~\ref{D:prop:trunc}(c) による。$B\in\cD\hrt$、$A[1]\in\cD^{\le-1}\cap\cD^{\ge-1}$ なので、$S\in\cD^{\le0}\cap\cD^{\ge-1}$ である。$N:=(\tau_{\le-1}S)[-1]$、$Q:=\tau_{\ge0}S$ とおく。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+N[1]\arrow[r] & S\arrow[r] & Q\arrow[r,"+1"] & {}
+\end{tikzcd}\qquad\qquad\small$N,Q\in\cD\hrt$（命題~\ref{D:prop:trunc}(c) を、三角を回して使う）
+\end{zus}
+
+\Step{1}{$Q$ は余核}$W\in\cD\hrt$ とする。$\Hom(-,W)$ を 2~つの三角に施す。
+\begin{zus}
+\begin{tikzcd}[column sep=1.5em,row sep=1.2em]
+0=\Hom(A[1],W)\arrow[r] & \Hom(S,W)\arrow[r] & \Hom(B,W)\arrow[r,"f^*"] & \Hom(A,W)\\ 0=\Hom(N[2],W)\arrow[r] & \Hom(Q,W)\arrow[r] & \Hom(S,W)\arrow[u,equal]\arrow[r] & \Hom(N[1],W)=0
+\end{tikzcd}
+\end{zus}
+上の行は、$\Hom(S,W)$ が「$f$ と合成すると $0$ になる射 $B\to W$」の全体であることを、下の行は、それが $\Hom(Q,W)$ と同じであることを言っている。よって $B\to S\to Q$ は $f$ の余核である。
+
+\Step{2}{$N$ は核}$\Hom(W,-)$ で、同じことをする。
+\begin{zus}
+\begin{tikzcd}[column sep=1.5em,row sep=1.2em]
+0=\Hom(W,B[-1])\arrow[r] & \Hom(W,S[-1])\arrow[r] & \Hom(W,A)\arrow[r,"f_*"] & \Hom(W,B)\\ 0=\Hom(W,Q[-2])\arrow[r] & \Hom(W,N)\arrow[r] & \Hom(W,S[-1])\arrow[u,equal]\arrow[r] & \Hom(W,Q[-1])=0
+\end{tikzcd}
+\end{zus}
+
+\Step{3}{像と余像が一致する}$B\to S\to Q$ に八面体公理を使う。$B\to Q$ の三角を $I\to B\to Q\tri$ とおく。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em,row sep=1.8em]
+B\arrow[r]\arrow[d,equal] & S\arrow[r]\arrow[d] & {A[1]}\arrow[r,"+1"]\arrow[d,some] & {}\\ B\arrow[r] & Q\arrow[r]\arrow[d] & {I[1]}\arrow[r,"+1"]\arrow[d,some] & {}\\ & {N[2]}\arrow[r,equal] & {N[2]} &
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{6.0cm}\small 右の列を $[-1]$ ずらすと、三角\\[3pt] \centerline{$N\to A\to I\tri$}\\[3pt] を得る。\end{minipage}
+\end{zus}
+$Q[-1]\to I\to B\tri$ から $I\in\cD^{\ge0}$、$A\to I\to N[1]\tri$ から $I\in\cD^{\le0}$ なので、$I\in\cD\hrt$ である。$N\to A$ の三角の第 3 の頂点が $I$ だから、第 1 段により $\Coker(N\to A)=\tau_{\ge0}I=I$、すなわち余像は $I$ である。$B\to Q$ の三角の第 3 の頂点は $I[1]$ だから、第 2 段により $\Ker(B\to Q)=(\tau_{\le-1}I[1])[-1]=I$、すなわち像も $I$ である。八面体の四角が可換なので、符号を除いて、$N\to A$ は第 2 段の核の射、$A\to I\to B$ の合成は $f$ である。
+\end{proof}
+
+\begin{cor}\label{D:cor:ses}
+\tP\ $A,B,C\in\cD\hrt$ のとき、三角 $A\to B\to C\tri$ は、$\cD\hrt$ の短完全列 $0\to A\to B\to C\to0$ である。逆に、$\cD\hrt$ のどの短完全列も、ただ 1~つの射 $C\to A[1]$ によって三角になる。
+\end{cor}
+\begin{proof}
+三角があれば、$S=C\in\cD\hrt$ なので、\eqref{D:eq:kercok} により $\Ker=0$、$\Coker=C$ である。逆に、$f:A\to B$ が単射なら $\tau_{\le-1}S=0$ で、$S=\tau_{\ge0}S=\Coker f=C$ である。$\Hom(A[1],C)=0$ なので、射 $C\to A[1]$ は、ただ 1~つに決まる（補題~\ref{D:lem:unique} と同じ議論）。
+\end{proof}
+どの三角も、3~つの頂点が核に入るように切れれば、短完全列になる。どこで切るかは、$t$~構造が決める。これが、§\ref{A:ss:swap} で見た入れかわりの仕組みである。
+
+\begin{thm}\label{D:thm:coh}
+\tP\ $H^0:=\tau_{\le0}\tau_{\ge0}:\cD\to\cD\hrt$、$H^n(X):=H^0(X[n])$ とおく。三角 $X\to Y\to Z\tri$ から、$\cD\hrt$ の長完全列ができる。
+\[
+\cdots\to H^{n-1}(Z)\to H^n(X)\to H^n(Y)\to H^n(Z)\to H^{n+1}(X)\to\cdots
+\]
+\end{thm}
+\begin{proof}[証明（初読では飛ばしてよい）]
+三角を回せばよいので、$H^0(X)\to H^0(Y)\to H^0(Z)$ の完全性だけを示す。
+
+\Step{0}{$H^0(\tau_{\le0}Y)=H^0(Y)$}随伴により $\tau_{\le-1}\tau_{\le0}Y=\tau_{\le-1}Y$ なので、$P:=\tau_{\ge0}\tau_{\le0}Y$ とおくと、$\tau_{\le-1}Y\to\tau_{\le0}Y\to Y$ の八面体公理から、次の右の三角ができる。
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+\tau_{\le0}Y\arrow[r] & P\arrow[r] & {(\tau_{\le-1}Y)[1]}\arrow[r,"+1"] & {}
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=2em]
+P\arrow[r] & \tau_{\ge0}Y\arrow[r] & \tau_{\ge1}Y\arrow[r,"+1"] & {}
+\end{tikzcd}
+\end{zus}
+左の三角から $P\in\cD^{\le0}$ である。よって、右は $\tau_{\ge0}Y$ を切る三角で、$P=\tau_{\le0}\tau_{\ge0}Y=H^0(Y)$ となる。$P$ は $\cD^{\le0}$ と $\cD^{\ge0}$ の両方に入るから、$H^0(Y)$ は確かに核の対象で、$H^0(\tau_{\le0}Y)=\tau_{\le0}P=H^0(Y)$ である。
+
+\Step{1}{$X,Y,Z\in\cD^{\le0}$ なら、$H^0(X)\to H^0(Y)\to H^0(Z)\to0$ は完全}$X\in\cD^{\le0}$、$W\in\cD\hrt$ なら $\Hom(H^0(X),W)=\Hom(\tau_{\ge0}X,W)=\Hom(X,W)$ である。よって、どの $W$ についても
+\begin{zus}
+\begin{tikzcd}[column sep=2em]
+0=\Hom(X[1],W)\arrow[r] & \Hom(H^0(Z),W)\arrow[r] & \Hom(H^0(Y),W)\arrow[r] & \Hom(H^0(X),W)
+\end{tikzcd}
+\end{zus}
+が完全で、主張と同値である。
+
+\Step{2}{$X\in\cD^{\le0}$ だけでも、同じ結論が成り立つ}$B\in\cD^{\ge1}$ について、$\Hom(X,B)=\Hom(X[1],B)=0$ だから $\Hom(Z,B)=\Hom(Y,B)$ で、$\tau_{\ge1}Y\cong\tau_{\ge1}Z$ である。$Y\to Z\to\tau_{\ge1}Z$ に八面体公理を使うと、三角 $X\to\tau_{\le0}Y\to\tau_{\le0}Z\tri$ ができる。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.7em]
+Y\arrow[r]\arrow[d,equal] & Z\arrow[r]\arrow[d] & {X[1]}\arrow[r,"+1"]\arrow[d,some] & {}\\ Y\arrow[r] & \tau_{\ge1}Z\arrow[r]\arrow[d] & {(\tau_{\le0}Y)[1]}\arrow[r,"+1"]\arrow[d,some] & {}\\ & {(\tau_{\le0}Z)[1]}\arrow[r,equal] & {(\tau_{\le0}Z)[1]} &
+\end{tikzcd}
+\end{zus}
+これに第 1 段を使い、第 0 段で $H^0(\tau_{\le0}Y)$、$H^0(\tau_{\le0}Z)$ を $H^0(Y)$、$H^0(Z)$ に直せばよい。矢印を逆にした議論で、$Z\in\cD^{\ge0}$ なら $0\to H^0(X)\to H^0(Y)\to H^0(Z)$ が完全である（第 2$'$ 段）。
+
+\Step{3}{一般の場合}$\tau_{\le0}X\to X\to Y$ に八面体公理を使い、$U:=Y/\tau_{\le0}X$ とおく。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em,row sep=1.7em]
+\tau_{\le0}X\arrow[r]\arrow[d,equal] & X\arrow[r]\arrow[d] & \tau_{\ge1}X\arrow[r,"+1"]\arrow[d,some] & {}\\ \tau_{\le0}X\arrow[r] & Y\arrow[r]\arrow[d] & U\arrow[r,"+1"]\arrow[d,some] & {}\\ & Z\arrow[r,equal] & Z &
+\end{tikzcd}\qquad
+\begin{tikzcd}[column sep=1.5em,row sep=1.6em]
+H^0(X)\arrow[r] & H^0(Y)\arrow[r,epi]\arrow[dr] & H^0(U)\arrow[d,mono]\\ & & H^0(Z)
+\end{tikzcd}
+\end{zus}
+まん中の行に第 2 段を使うと、$H^0(X)\to H^0(Y)\to H^0(U)\to0$ が完全である（$H^0(\tau_{\le0}X)=H^0(X)$）。右の列を回した三角 $U\to Z\to(\tau_{\ge1}X)[1]\tri$ では、第 3 の頂点が $\cD^{\ge0}$ に入るので、第 2$'$ 段により $H^0(U)\to H^0(Z)$ は単射である。合わせると、$H^0(Y)$ での完全性が出る。
+\end{proof}
+
+\subsection{貼り合わせ}\label{D:ss:glue}
+$j:U\to X$ を開集合、$i:Z\to X$ をその補集合とし、$\De(U)$、$\De(X)$、$\De(Z)$ の間の 6~つの関手を考える。使うのは、随伴 $j_!\adj j^{-1}\adj\bR j_*$、$i^{-1}\adj i_*\adj i^!$ と、$j^{-1}i_*=0$、$i^{-1}j_!=0$、$i^!\bR j_*=0$、$i_*,j_!,\bR j_*$ が充満忠実であること、2~つの基本の三角だけである。
+
+\begin{thm}[貼り合わせ]\label{D:thm:glue}
+\tP\ $\De(U)$ と $\De(Z)$ に $t$~構造が与えられているとする。
+\begin{equation}\label{D:eq:glue}
+\begin{aligned}
+\De(X)^{\le0}&:=\{K:\ j^{-1}K\in\De(U)^{\le0},\ i^{-1}K\in\De(Z)^{\le0}\},\\
+\De(X)^{\ge0}&:=\{K:\ j^{-1}K\in\De(U)^{\ge0},\ i^!K\in\De(Z)^{\ge0}\}
+\end{aligned}
+\end{equation}
+は、$\De(X)$ の $t$~構造である。$\DS(X)$、$\DS(U)$、$\DS(Z)$ についても同じである（$Z$ は $\cS$ の滑層の和）。
+\end{thm}
+「小さいほう」は茎 $i^{-1}$ で、「大きいほう」は余茎 $i^!$ で測る、というのが要点である。
+\begin{proof}
+(t2) は明らかである。
+
+\dan{(t1)}$K\in\De(X)^{\le0}$、$L\in\De(X)^{\ge1}$ とする。$K$ を $U$ の部分と $Z$ の部分に分けると、どちらからも $L$ への射は $0$ である。
+\begin{zus}
+\begin{tikzcd}[column sep=2.4em,row sep=1.5em]
+j_!j^{-1}K\arrow[r] & K\arrow[r]\arrow[d] & i_*i^{-1}K\arrow[r,"+1"] & {}\\ & L & &
+\end{tikzcd}\qquad
+\begin{minipage}{10.2cm}\small $\Hom(j_!j^{-1}K,L)=\Hom(j^{-1}K,j^{-1}L)=0$（$U$ の (t1)）\\[3pt] $\Hom(i_*i^{-1}K,L)=\Hom(i^{-1}K,i^!L)=0$（$Z$ の (t1)）\end{minipage}
+\end{zus}
+
+\dan{(t3)}$K$ を、2~回に分けて切る。1~回目は $U$ の上の余分な部分を、2~回目は $Z$ の上の余分な部分を取り除く。
+\begin{zus}
+\begin{zu}{1 回目：$U$ で切る}
+\begin{tikzcd}[column sep=1.5em]
+Y\arrow[r] & K\arrow[r] & \textcolor{uqc}{\bR j_*\tau_{\ge1}j^{-1}K}\arrow[r,"+1"] & {}
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{2 回目：$Z$ で切る}
+\begin{tikzcd}[column sep=1.5em]
+A\arrow[r] & Y\arrow[r] & \textcolor{smc}{i_*\tau_{\ge1}i^{-1}Y}\arrow[r,"+1"] & {}
+\end{tikzcd}
+\end{zu}
+\end{zus}
+$A\to Y\to K$ に八面体公理を使い、$B:=K/A$ とおく。
+\begin{zus}
+\begin{tikzcd}[column sep=2.8em,row sep=1.9em]
+A\arrow[r]\arrow[d,equal] & Y\arrow[r]\arrow[d] & \textcolor{smc}{i_*\tau_{\ge1}i^{-1}Y}\arrow[r,"+1"]\arrow[d,some] & {}\\ A\arrow[r] & K\arrow[r]\arrow[d] & B\arrow[r,"+1"]\arrow[d,some] & {}\\ & \textcolor{uqc}{\bR j_*\tau_{\ge1}j^{-1}K}\arrow[r,equal] & \textcolor{uqc}{\bR j_*\tau_{\ge1}j^{-1}K} &
+\end{tikzcd}
+\end{zus}
+まん中の行が、求める三角である。$U$ の上では、$j^{-1}i_*=0$ なので、切ったのは 1~回目だけである。$Z$ の上では、上の行に $i^{-1}$ を、右の列に $i^!$ を施す（$i^!\bR j_*=0$）。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $U$ の上（$j^{-1}$） & $Z$ の上 \\
+\midrule
+$A\in\De(X)^{\le0}$ & $j^{-1}A=j^{-1}Y=\tau_{\le0}j^{-1}K$ & $i^{-1}A=\tau_{\le0}i^{-1}Y$ \\
+$B\in\De(X)^{\ge1}$ & $j^{-1}B=\tau_{\ge1}j^{-1}K$ & $i^!B=i^!i_*\tau_{\ge1}i^{-1}Y=\tau_{\ge1}i^{-1}Y$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent どれも、求める半分に入っている。
+\end{proof}
+
+\subsection{円板の上の 3 つの切り方}\label{D:ss:disc}
+$\Dm=\Ds\sqcup\{0\}$ とし、この滑層分割 $\cS$ についての $\DS(\Dm)$ の中で考える。$\Ds$ の上では、局所系を次数 $-1$ においたもの $\cL[1]$ が核になるように切る。$0$ の上では、次数 $a$ のベクトル空間が核になるように切る。貼り合わせると、整数 $a$ ごとに 1~つの $t$~構造ができる。その核に $K$ が入る条件は、$K|_{\Ds}=\cL[1]$ で
+\begin{equation}\label{D:eq:a}
+H^q(K_0)=0\ (q>a),\qquad H^q(i^!K)=0\ (q<a)
+\end{equation}
+となることである。$a=-1,0,1$ について、茎に許される範囲を青、余茎に許される範囲を橙で塗る。
+\begin{zus}
+\begin{zu}{$a=-1$：層の圏（$[1]$ ずらし）}
+\begin{hashira}[x=1.25cm]{1}{-1}{1}
+\ok{0}{-1}\ok[orange!16]{1}{-1}\ok[orange!16]{1}{0}\ok[orange!16]{1}{1}\ctop{0}{茎}\ctop{1}{余茎}
+\end{hashira}
+\end{zu}\qquad\qquad
+\begin{zu}{$a=0$：真ん中}
+\begin{hashira}[x=1.25cm]{1}{-1}{1}
+\ok{0}{-1}\ok{0}{0}\ok[orange!16]{1}{0}\ok[orange!16]{1}{1}\ctop{0}{茎}\ctop{1}{余茎}
+\end{hashira}
+\end{zu}\qquad\qquad
+\begin{zu}{$a=1$：層の圏の双対}
+\begin{hashira}[x=1.25cm]{1}{-1}{1}
+\ok{0}{-1}\ok{0}{0}\ok{0}{1}\ok[orange!16]{1}{1}\ctop{0}{茎}\ctop{1}{余茎}
+\end{hashira}
+\end{zu}
+\end{zus}
+§\ref{C:ss:disc} の表と見比べると、それぞれの核に何が入るかが分かる。
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+核 & $j_!\C[1]$ & $\C_\Dm[1]$ & $\bR j_*\C[1]$ & $0$ の上のもの & 双対で移る先 \\
+\midrule
+$a=-1$ & 入る & 入る & 入らない & $\C_0[1]$ & $a=1$ \\
+$a=0$ & 入る & 入る & 入る & $\C_0$ & $a=0$ \\
+$a=1$ & 入らない & 入る & 入る & $\C_0[-1]$ & $a=-1$ \\
+\bottomrule
+\end{tabular}
+\caption{円板の上の 3~つの $t$~構造の核}\label{D:tab:a}
+\end{table}
+$a=-1$ の核は、ふつうの層（$\Ds$ の上で局所系になるもの）を $[1]$ ずらしたものである。実際、\eqref{D:eq:a} の茎の条件は、コホモロジー層が次数 $-1$ 以下だけにあることを、余茎の条件は、次数 $-2$ 以下にないことを言っている（式~\eqref{C:eq:link} による）。$\DD$ は、茎と余茎を入れかえ、次数の符号を変えるから、$a$ の $t$~構造を $-a$ の $t$~構造に移す。双対で変わらないのは、$a=0$ だけである。この核が、円板の上の\emph{偏屈層}の圏である。
+
+\begin{ex}\label{D:ex:ses}
+三角 $j_!\C\to\C_\Dm\to\C_0\tri$ は、$a=-1$ では、3~つとも $[1]$ ずらしたものが核に入る。$a=0$ では、$\C_0$ は $[1]$ をつけないものが核に入るので、三角を回してから読む。
+\begin{zus}
+\begin{zu}{$a=-1$ の短完全列}
+\begin{tikzcd}[column sep=1.2em]
+0\arrow[r] & j_!\C[1]\arrow[r,mono] & \C_\Dm[1]\arrow[r,epi] & \C_0[1]\arrow[r] & 0
+\end{tikzcd}
+\end{zu}\qquad\quad
+\begin{zu}{$a=0$ の短完全列}
+\begin{tikzcd}[column sep=1.2em]
+0\arrow[r] & \C_0\arrow[r,mono] & j_!\C[1]\arrow[r,epi] & \C_\Dm[1]\arrow[r] & 0
+\end{tikzcd}
+\end{zu}
+\end{zus}
+ふつうの層としては $j_!\C\subset\C_\Dm$ だが、偏屈層としては、$\C_\Dm[1]$ は $j_!\C[1]$ の商で、核に $\C_0$ がある。
+\end{ex}
+
+\Needspace{20\baselineskip}
+\begin{keybox}{§4 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $t$~構造：$\Hom(\cD^{\le0},\cD^{\ge1})=0$ と、三角 $\tau_{\le0}X\to X\to\tau_{\ge1}X$。核 $\cD\hrt$ はアーベル圏。
+\item $f:A\to B$ の三角の頂点 $S$ から、$\Ker f=(\tau_{\le-1}S)[-1]$、$\Coker f=\tau_{\ge0}S$。核の中の短完全列は、3~つとも核に入る三角である。
+\item 貼り合わせ：小さいほうは $i^{-1}$、大きいほうは $i^!$ で測る。円板では $a=0$ だけが自己双対。
+\end{itemize}
+\begin{zus}
+\begin{zu}{2 回に分けて切る}
+\begin{tikzcd}[column sep=1.7em,row sep=1.2em]
+A\arrow[r] & Y\arrow[r]\arrow[d] & K\arrow[d]\\ & i_*\tau_{\ge1}i^{-1}Y & \bR j_*\tau_{\ge1}j^{-1}K
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\end{keybox}
+
+\subsection*{§\ref*{D:sec4} の問題}
+\begin{probl}{★基本}{D_read}
+円板の上の三角 $\C_\Dm\to\bR j_*\C\to\C_0[-1]\tri$ を考える。(a) これが三角であることを、\eqref{C:eq:link} の計算から説明せよ。(b) $a=0$ の核と、$a=1$ の核では、それぞれどんな短完全列になるか。(c) $a=-1$ の $t$~構造の $H^n$（定理~\ref{D:thm:coh}）を、$\bR j_*\C[1]$ について求めよ。$a=0$ と $a=1$ の $H^n$ を、$\C_0$ について求めよ。
+\end{probl}
+\begin{probl}{標準}{D_shift}
+三角圏 $\cD$ の $t$~構造の核を $\cA$ とする。(a) $X\in\cD$ が $X\in\cD^{\le0}$ かつ $H^0(X)=0$ なら、$X\in\cD^{\le-1}$ であることを示せ。(b) $X\in\cD$ が有界（ある $m\le n$ で $X\in\cD^{\ge m}\cap\cD^{\le n}$）のとき、すべての $H^k(X)=0$ なら $X=0$ であることを示せ。(c) $X\to Y$ が有界な対象の間の射で、すべての $H^k$ に同型を引き起こすなら、同型であることを示せ。
+\end{probl}
+\begin{probl}{★標準}{D_noether}
+$t$~構造の核 $\cD\hrt$ で、単射の列 $A\to B\to C$ を考える。八面体公理を使って、$0\to B/A\to C/A\to C/B\to0$ が短完全列であることを示せ。次に、$f:A\to B$、$g:B\to C$ が核の（単射とは限らない）射のとき、完全列
+\[
+0\to\Ker f\to\Ker(gf)\to\Ker g\to\Coker f\to\Coker(gf)\to\Coker g\to0
+\]
+を、八面体公理と定理~\ref{D:thm:coh} から導け。
+\end{probl}

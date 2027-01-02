@@ -1,0 +1,315 @@
+%==================================================
+% D 加群と偏屈層 第1巻　§2
+%==================================================
+\bigskip\Needspace*{20\baselineskip}
+\section{6 つの操作}\label{B:sec2}
+\begin{goalbox}{この節のねらい}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item 圏論2 で扱った $\fin$、$\bR f_*$ に、ファイバーに沿って「台がコンパクトな」コホモロジーをとる $\bR f_!$ を加える。
+\item $\bR f_!$ は、導来圏で右随伴 $f^!$ をもつ（Verdier）。de Rham 複体を使って、$f^!$ を具体的に作る。$Y$ が 1~点なら、これは Poincaré 双対性になる。
+\item テンソル積と層の $\Hom$ を合わせた 6~つの操作の間の公式は、随伴の図式を追うだけで、2~つの公式から全部出る。
+\end{enumerate}
+\end{goalbox}
+
+\subsection{空間と複体の約束}\label{B:ss:space}
+この巻では、$\C$ ベクトル空間の層だけを考える。空間 $X$ は、可算公理をみたす滑らかな多様体 $M$ の\emph{局所閉集合}（開集合と閉集合の共通部分）とする。多様体の開集合や閉集合、特異点のある複素解析的集合は、みな含まれる。$\De(X)$ で、$X$ の上の、下に有界な層の複体の導来圏 $\De^+(\Sh(X))$ を表し、導来圏の射の集合を $\Hom_X(F,G)$、$\Hom_X(F,G[n])$ を $\Hom^n_X(F,G)$ と書く。テンソル積 $\ot$ は $\C$ の上のもので、ベクトル空間の層のテンソル積は両方の変数について完全だから、導来関手をとらなくてよい。
+
+層の $\Hom$ を、開集合 $V$ に $\Hom(F|_V,G|_V)$ を対応させる層 $\mathcal Hom(F,G)$ とし、その導来関手を $\RH(F,G)$ とする（$F$ は有界な複体。$G$ を入射的な複体に取り替えて計算する）。定義から
+\begin{equation}\label{B:eq:tenhom}
+\Hom_X(F\ot G,H)\cong\Hom_X\bigl(F,\RH(G,H)\bigr),\qquad \bR\Gamma\bigl(X,\RH(F,G)\bigr)=\bR\Hom(F,G)
+\end{equation}
+である（$F\ot-$ は完全なので、圏論2~定理~7.9 と同じ証明で、項ごとの随伴から出る）。
+
+$X\subset M$ について、$M$ の上の複素数値の滑らかな微分形式の複体を $X$ に制限したものを
+\begin{equation}\label{B:eq:KX}
+\KX X:=\bigl(\mathcal A^0_M|_X\to\mathcal A^1_M|_X\to\cdots\to\mathcal A^m_M|_X\bigr)\qquad(m=\dim_\R M)
+\end{equation}
+と書く。制限は完全だから、Poincaré の補題により、$\C_X\to\KX X$ は擬同型である。$X$ に特異点があっても、まわりの多様体の微分形式を借りれば、定数層をよい層で分解できる、というのが要点である。
+
+層 $F$ が\emph{c 軟}であるとは、どのコンパクト集合 $K\subset X$ についても、$K$ の上の切断が、台がコンパクトな $X$ の上の切断に延びることをいう。
+
+\begin{lem}\label{B:lem:soft}
+\tP\ どの層 $F$ についても、$F\ot\KX X^p$ は c 軟である。$F\mapsto F\ot\KX X^p$ は完全で、直和と交換する。$F\to F\ot\KX X$ は擬同型である。
+\end{lem}
+\begin{proof}
+$K$ の上の切断は、$K$ のある近傍 $W$ の上の切断 $s$ に延びる。$M$ の上の滑らかな関数 $\rho$ で、$K$ の近くで $1$、台と $X$ の共通部分が $W$ の中のコンパクト集合であるものをとる。$F\ot\KX X^p$ は、関数の層 $\mathcal A_M^0|_X$ の加群なので、$\rho s$ が意味をもち、これが求める切断である。残りは、$\C$ の上のテンソル積が完全で、直和と交換することから分かる。
+\end{proof}
+\begin{zus}
+\begin{tikzpicture}[gph]
+\draw (0,0)--(7,0);\draw[line width=2.4pt,uqc] (2.6,0)--(4.4,0);\node[uqc,below] at (3.5,-0.08){$K$};
+\draw[smc] (0.3,0)--(1.5,0) .. controls (2.0,0) and (2.0,0.8) .. (2.45,0.8)--(4.55,0.8) .. controls (5.0,0.8) and (5.0,0) .. (5.5,0)--(6.7,0);\node[smc] at (3.5,1.05){$\rho$};
+\draw[densely dashed] (1.25,-0.18)--(1.25,1.0);\draw[densely dashed] (5.75,-0.18)--(5.75,1.0);\node at (1.55,-0.3){$W$};
+\end{tikzpicture}\qquad
+\begin{minipage}{6.2cm}\small 切断 $s$ は $W$ の上にしかないが、$\rho s$ は、$W$ の外では $0$ として全体に延びる。\end{minipage}
+\end{zus}
+
+\subsection{台がコンパクトな順像}\label{B:ss:shriek}
+$f:X\to Y$ を連続写像とする。$f_*F$ の切断は、$f^{-1}(V)$ の上の $F$ の切断であった。そのうち、ファイバーに沿って無限遠まで延びていないものだけをとる。
+\begin{equation}\label{B:eq:fshriek}
+(f_!F)(V):=\bigl\{s\in F(f^{-1}(V)):\supp s\to V\text{ は固有}\bigr\}\subset(f_*F)(V).
+\end{equation}
+（写像が固有であるとは、コンパクト集合の逆像がコンパクトであることをいう。）$f_!F$ は層になり、$f_!$ は左完全である。
+\begin{zus}
+\begin{zu}{$f_*$ の切断：台は何でもよい}
+\begin{tikzpicture}[gph]
+\draw (0,0.5) rectangle (4,2.5);\draw (0,0)--(4,0);\node[left] at (0,1.5){$X$};\node[left] at (0,0){$Y$};
+\fill[blue!25] (1.2,0.5) rectangle (2.6,2.5);\draw[line width=1.6pt,uqc] (1.2,0)--(2.6,0);\node[below,uqc] at (1.9,-0.05){$V$};
+\end{tikzpicture}
+\end{zu}\qquad\qquad
+\begin{zu}{$f_!$ の切断：上下の端に届かない}
+\begin{tikzpicture}[gph]
+\draw (0,0.5) rectangle (4,2.5);\draw (0,0)--(4,0);
+\fill[orange!35] (1.2,1.0) .. controls (1.6,1.5) and (2.2,0.8) .. (2.6,1.1)--(2.6,1.9) .. controls (2.1,2.2) and (1.7,1.8) .. (1.2,2.1)--cycle;
+\draw[densely dashed,gray] (1.2,0.5)--(1.2,2.5);\draw[densely dashed,gray] (2.6,0.5)--(2.6,2.5);\draw[line width=1.6pt,uqc] (1.2,0)--(2.6,0);\node[below,uqc] at (1.9,-0.05){$V$};\node at (1.9,1.5){\small$\supp s$};
+\end{tikzpicture}
+\end{zu}
+\end{zus}
+開集合の包含 $j$ では、$f_!$ は $0$ による延長 $j_!$ である。$X$ がコンパクトなとき、あるいは $f$ が固有なとき（とくに閉集合の包含 $i$ のとき）は、$f_!=f_*$ である。$Y=\pt$ なら、$f_!F=\Gamma_c(X,F)$（台がコンパクトな切断）である。導来関手を $\bR f_!$、$H^q_c(X,F):=H^q(\bR\Gamma_c(X,F))$ と書く。
+
+次の 3~つの事実は引用する\tC（[KS] §2.5）。
+\begin{enumerate}[label=(S\arabic*),leftmargin=2.8em,before=\raggedright]
+\item $f_!F$ の茎は、ファイバーの上の、台がコンパクトな切断である：$(f_!F)_y\cong\Gamma_c(f^{-1}(y),F|_{f^{-1}(y)})$。
+\item c 軟な層は $f_!$ 非輪状で、$f_!$ で送っても、局所閉集合に制限しても、c 軟である。
+\item 入射的な層は c 軟である。
+\end{enumerate}
+
+\begin{thm}\label{B:thm:shriek}
+\tP\ $f:X\to Y$、$F\in\De(X)$、$G\in\De(Y)$ とする。
+
+(a) $\bR f_!F\cong f_!(F\ot\KX X)$ である（二重複体の全複体をとる）。また、$g:Y\to Z$ について $\bR(gf)_!\cong\bR g_!\,\bR f_!$ である。
+
+(b) 茎は $(\bR^qf_!F)_y\cong H^q_c(f^{-1}(y),F)$ である。
+
+(c) \komidashi{底変換}$X'=X\times_YY'$ のとき、次の左の四角で、$g^{-1}\bR f_!\cong\bR f'_!\,g'^{-1}$ である。
+
+(d) \komidashi{射影公式}$\bR f_!(F\ot\fin G)\cong\bR f_!F\ot G$ である。
+\end{thm}
+\begin{zus}
+\begin{zu}{引き戻しの四角}
+\begin{tikzcd}[column sep=2.8em,row sep=2.2em]
+X'\arrow[r,"g'"]\arrow[d,"f'"']\arrow[dr,phantom,"\pb"{pos=0.1}] & X\arrow[d,"f"]\\ Y'\arrow[r,"g"'] & Y
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{(c) 先に制限しても、先に積分しても同じ}
+\begin{tikzcd}[column sep=2.8em,row sep=2.2em]
+\De(X')\arrow[d,"\bR f'_!"'] & \De(X)\arrow[l,"g'^{-1}"']\arrow[d,"\bR f_!"]\\ \De(Y') & \De(Y)\arrow[l,"g^{-1}"]
+\end{tikzcd}
+\end{zu}\qquad\qquad
+\begin{zu}{(d) $Y$ から来たものは外に出せる}
+\begin{tikzcd}[column sep=3.2em,row sep=2.2em]
+\De(X)\arrow[r,"-\ot\fin G"]\arrow[d,"\bR f_!"'] & \De(X)\arrow[d,"\bR f_!"]\\ \De(Y)\arrow[r,"-\ot G"'] & \De(Y)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+\begin{proof}
+(a) 補題~\ref{B:lem:soft} と (S2) により、$F\to F\ot\KX X$ は、$f_!$ 非輪状な層からなる複体への擬同型である。よって、圏論2~定理~7.5 から前半が出る。$(gf)_!=g_!f_!$ で、$f_!$ は c 軟な層を c 軟な層に移すので、圏論2~定理~7.8 から後半が出る。
+
+(b) (S1) により、$(\bR^qf_!F)_y=H^q\bigl(\Gamma_c(f^{-1}(y),(F\ot\KX X)|_{f^{-1}(y)})\bigr)$ である。(S2) により、$(F\ot\KX X)|_{f^{-1}(y)}$ は、$F|_{f^{-1}(y)}$ の c 軟な層による分解だから、右辺は $H^q_c(f^{-1}(y),F)$ である。
+
+(c) ファイバーに沿って台が固有な切断を $X'$ に引き戻すと、やはりそうなので、$g^{-1}f_!\to f'_!g'^{-1}$ があり、$F\ot\KX X$ に使うと、$g^{-1}\bR f_!F\to\bR f'_!g'^{-1}F$ ができる。$y'\in Y'$ の茎で比べる。$g'$ は、ファイバー $f'^{-1}(y')$ を $y=g(y')$ のファイバー $f^{-1}(y)$ に同相に移す。$g'^{-1}(F\ot\KX X)$ は、どのファイバーの上でも c 軟だから、(b) により $f'_!$ 非輪状で、右辺も $f'_!g'^{-1}(F\ot\KX X)$ で計算できる。(S1) により、どちらの茎も複体 $\Gamma_c(f^{-1}(y),(F\ot\KX X)|_{f^{-1}(y)})$ で、いまの射は、茎ではその恒等写像になる。
+
+(d) $f_!(F\ot\KX X)\ot G\to f_!(F\ot\KX X\ot\fin G)$、$s\ot t\mapsto s\ot\fin t$ の茎を比べる。$y$ でのどちらの茎も、$H^q$ は $H_c(f^{-1}(y),F)$ と $G_y$ のテンソル積である（台がコンパクトな切断には、直和の有限個の成分しか現れないので、$\Gamma_c$ は直和と交換し、ベクトル空間 $G_y$ を外に出せる）。
+\end{proof}
+
+\begin{exbox}{小さい例：直線を 1 点につぶす}
+$f:\R\to\pt$ とし、区間の上の定数層を $0$ で延ばした層 $\C_I$ の、2~種類のコホモロジーを比べる。
+\begin{zus}
+\begin{tikzpicture}[gph]
+\foreach \y/\a/\b/\l/\s/\c in {0/0/0/$\R$/$\C$（次数 0）/$\C$（次数 1）,-0.75/1/1/{$[0,1]$}/$\C$（次数 0）/$\C$（次数 0）,-1.5/2/1/{$(0,1)$}/$\C$（次数 1）/$\C$（次数 1）,-2.25/1/2/{$[0,1)$}/$0$/$0$}{
+\draw[gray!60] (-1.2,\y)--(2.6,\y);\node[left] at (-1.3,\y){\l};\node at (4.4,\y){\s};\node at (7.3,\y){\c};}
+\draw[line width=1.8pt,uqc] (-1.2,0)--(2.6,0);\foreach \y in {-0.75,-1.5,-2.25}{\draw[line width=1.8pt,uqc] (0,\y)--(1.4,\y);}
+\foreach \x/\y in {0/-0.75,1.4/-0.75,0/-2.25}{\fill[uqc] (\x,\y) circle (2.2pt);}\foreach \x/\y in {0/-1.5,1.4/-1.5,1.4/-2.25}{\draw[uqc,fill=white] (\x,\y) circle (2.2pt);}
+\node at (4.4,0.7){$\bR\Gamma(\R,\C_I)$};\node at (7.3,0.7){$\bR\Gamma_c(\R,\C_I)$};\node at (0.7,0.7){$I$};
+\end{tikzpicture}
+\end{zus}
+開いた端は、台がコンパクトなコホモロジーで「両端を 1~点につぶした」ことにあたる。$(0,1)$ は円周から 1~点を除いたもの、$[0,1)$ は閉区間から 1~点を除いたもので、後者では何も残らない。一般に、$H^q_c(\R^m,\C)$ は $q=m$ で $\C$、ほかは $0$ である（$S^m=\R^m\cup\{\infty\}$ で、完全三角 $\bR\Gamma_c(\R^m)\to\bR\Gamma(S^m)\to\bR\Gamma(\infty)\tri$ を使う）。
+\end{exbox}
+最後に使った三角は、次のものである。$j:U\to X$ を開集合、$i:Z\to X$ をその補集合とすると、圏論2~(30) に $\bR\Gamma_c(X,-)$ を施して
+\begin{equation}\label{B:eq:ctri}
+\bR\Gamma_c(U,F)\to\bR\Gamma_c(X,F)\to\bR\Gamma_c(Z,F)\tri
+\end{equation}
+を得る（$j_!$、$i_*=i_!$ と、(a) の後半による）。$\tri$ は、最後の射が、初めの項を $[1]$ だけずらしたものに行くことを表す。
+
+\subsection{右随伴 \texorpdfstring{$f^!$}{f!} を作る}\label{B:ss:upper}
+層の圏の $f_!$ は、一般には右随伴をもたない（$f_!$ が完全でないから）。しかし、導来圏では右随伴がある。c 軟な分解 $\KX X$ を使うと、それを目に見える形で作れる。
+\begin{thm}[Verdier]\label{B:thm:verdier}
+\tP\ $f:X\to Y$ について、$\bR f_!:\De(X)\to\De(Y)$ は右随伴 $f^!:\De(Y)\to\De(X)$ をもつ。
+\begin{equation}\label{B:eq:verdier}
+\Hom_Y(\bR f_!F,G)\cong\Hom_X(F,f^!G).
+\end{equation}
+\end{thm}
+\begin{zus}
+\begin{tikzcd}[column sep=5em]
+\De(X)\arrow[r,bend left=18,"\bR f_!"] & \De(Y)\arrow[l,bend left=18,uniq,"f^!"]\arrow[l,phantom,"\why{$\bot$}"]
+\end{tikzcd}\qquad\qquad
+\begin{tikzcd}[column sep=5em]
+\De(Y)\arrow[r,bend left=18,"\fin"] & \De(X)\arrow[l,bend left=18,"\bR f_*"]\arrow[l,phantom,"\why{$\bot$}"]
+\end{tikzcd}
+\end{zus}
+\begin{proof}
+\Step{1}{1~つの次数で}$T^p(F):=f_!(F\ot\KX X^p)$ とおく。補題~\ref{B:lem:soft} と (S1)・(S2) により、$T^p:\Sh(X)\to\Sh(Y)$ は完全で、直和と交換する（茎で見れば、$\Gamma_c$ が直和と交換することによる）。このような関手は、右随伴をもつ。それを $T^p_\sharp$ と書く。作り方は、開集合 $U\subset X$ の上の切断が何でなければならないかを考えればよい。$\C_U:=j_!\C_U$（$j:U\to X$）とすると、$\Hom(\C_U,F)=F(U)$ だから
+\[
+(T^p_\sharp I)(U)=\Hom(\C_U,T^p_\sharp I)=\Hom\bigl(T^p(\C_U),I\bigr)
+\]
+とするしかない。逆に、これを定義とする。$U=\bigcup U_i$ のとき、左の列は完全で、$T^p$ を施し、$\Hom(-,I)$ を施すと、右の列になる。
+\begin{zus}
+\begin{zu}{$T^p$ は右完全で、直和を保つ}
+\begin{tikzcd}[column sep=1.5em]
+\bigoplus\C_{U_i\cap U_k}\arrow[r] & \bigoplus\C_{U_i}\arrow[r] & \C_U\arrow[r] & 0
+\end{tikzcd}
+\end{zu}\qquad
+\begin{zu}{層の条件}
+\begin{tikzcd}[column sep=1.3em]
+0\arrow[r] & (T^p_\sharp I)(U)\arrow[r] & \prod(T^p_\sharp I)(U_i)\arrow[r] & \prod(T^p_\sharp I)(U_i\cap U_k)
+\end{tikzcd}
+\end{zu}
+\end{zus}
+よって $T^p_\sharp I$ は層である。射 $\varphi:T^p(F)\to I$ に対して、切断 $s:\C_U\to F$ を $\varphi\circ T^p(s)$ に送ることで、射 $F\to T^p_\sharp I$ ができる。こうして $\Hom(T^p(F),I)\to\Hom(F,T^p_\sharp I)$ を得る。$F=\C_U$ では、定義により同型である。一般の $F$ は、$\bigoplus\C_V\to\bigoplus\C_U\to F\to0$ という完全列をもつので、両辺を比べて、同型であることが分かる。
+\begin{zus}
+\begin{tikzcd}[column sep=1.6em,row sep=1.9em]
+0\arrow[r] & \Hom(T^p(F),I)\arrow[r]\arrow[d] & \prod\Hom(T^p(\C_U),I)\arrow[r]\arrow[d,"\cong"] & \prod\Hom(T^p(\C_V),I)\arrow[d,"\cong"]\\
+0\arrow[r] & \Hom(F,T^p_\sharp I)\arrow[r] & \prod\Hom(\C_U,T^p_\sharp I)\arrow[r] & \prod\Hom(\C_V,T^p_\sharp I)
+\end{tikzcd}
+\end{zus}
+
+\Step{2}{入射的な層は入射的な層に移る}$T^p$ は完全だから、その右随伴 $T^p_\sharp$ は、入射的な層を入射的な層に移す（圏論1~命題~7.8(a)）。
+
+\Step{3}{全部の次数をまとめる}$G$ を入射的な複体 $I$ に取り替え、$T^p_\sharp I^q$ を次数 $q-p$ においた二重複体の全複体を $f^!G$ とする。$p$ は $0\le p\le m$ の範囲だけを動くので、これは下に有界な、入射的な複体である。第 1 段を項ごとに使うと、ホモトピー圏での随伴ができる。
+\begin{zus}
+\begin{tikzcd}[column sep=5.2em,row sep=2.2em]
+\Hom_Y(\bR f_!F,G)\arrow[r,equal,"\why{$I$ は入射的、定理 \ref{B:thm:shriek}(a)}"] &[3em] \Ho(Y)\bigl(f_!(F\ot\KX X),I\bigr)\arrow[d,"\cong","\why{項ごとの随伴 $T^p\dashv T^p_\sharp$}"']\\ \Hom_X(F,f^!G) & \Ho(X)(F,f^!G)\arrow[l,equal,"\why{$f^!G$ は入射的}"]
+\end{tikzcd}
+\end{zus}
+ここで、$\Ho(X)$ は層の複体のホモトピー圏である。微分の符号は、$\Hom$ の複体の全複体として自然に決まる。
+\end{proof}
+随伴は、存在すればただ 1~つなので、$f^!$ は $X$ を入れる多様体 $M$ や $\KX X$ の選び方によらない。また、$f^!$ は $[1]$ と交換し、完全三角を完全三角に移す（$\bR f_!$ がそうだから。一般に、三角を保つ関手の随伴は、三角を保つ\tC）。
+
+\begin{ex}\label{B:ex:basic}
+(1) \komidashi{開集合の包含 $j$}$j_!\adj j^{-1}$ だから、$j^!=j^{-1}$ である。
+
+(2) \komidashi{閉集合の包含 $i$}$i_*\adj\bR i^!$（圏論2~定理~7.11）だから、$i^!$ は、圏論2 で $\bR i^!$ と書いたものである。この巻では、$\bR$ を付けずに $i^!$ と書く。茎は、$Z$ に台をもつコホモロジーを小さい近傍で計算したものである。
+
+(3) \komidashi{1 点への写像 $a:X\to\pt$}$\om_X:=a^!\C$ を\emph{双対化複体}という。作り方から、$\om_X$ の次数 $-p$ の部分の、$U$ の上の切断は
+\begin{equation}\label{B:eq:current}
+\om_X^{-p}(U)=\Hom_\C\bigl(\Gamma_c(U,\KX X^p),\C\bigr)
+\end{equation}
+である。$X$ が多様体なら、これは、台がコンパクトな $p$ 次微分形式の上の線形な汎関数、すなわち「連続性を仮定しない $p$ 次元のカレント」である。双対化複体とは、カレントの複体だと思ってよい。
+\end{ex}
+
+\begin{thm}[多様体の上の $f^!$]\label{B:thm:smooth}
+\tP\ (a) $X$ が向きづけられた $m$ 次元多様体なら、$\om_X\cong\C_X[m]$ である。
+
+(b) $f:X\to Y$ を、ファイバーが $d$ 次元の、向きづけられた沈め込み（局所的に $Y\times\R^d\to Y$ の形の写像）とすると、$f^!G\cong\fin G[d]$ である。
+\end{thm}
+\begin{proof}
+(b) を示せば、$Y=\pt$ の場合が (a) である。小さい開集合 $W=V\times B\subset X$（$V\subset Y$ は開集合、$B\cong\R^d$）をとる。$f^!G$ の $W$ の上のコホモロジーを計算する。
+\begin{zus}
+\begin{tikzcd}[column sep=2em,row sep=1.5em]
+H^q(W,f^!G)\arrow[r,equal] & \Hom^q_X(\C_W,f^!G)\arrow[r,equal,"\why{随伴}"] & \Hom^q_Y(\bR f_!\C_W,G)\arrow[d,equal]\\ & H^{q+d}(V,G) & \Hom^q_Y(\C_V[-d],G)\arrow[l,equal]
+\end{tikzcd}
+\end{zus}
+縦の等号は、$\bR f_!\C_{V\times B}\cong\C_V\ot\bR\Gamma_c(B,\C)\cong\C_V[-d]$（底変換と射影公式、向きで $H^d_c(B)\cong\C$ と同一視）による。$G=\C_Y$ とし、$V$ を小さくしていくと、$f^!\C_Y$ は次数 $-d$ だけにコホモロジーをもち、その層は局所的に定数層 $\C$ で、向きによって貼り合うことが分かる。よって $f^!\C_Y\cong\C_X[d]$ である。一般の $G$ では、射影公式 $\bR f_!(\fin G\ot f^!\C_Y)\cong G\ot\bR f_!f^!\C_Y\to G$ に随伴で対応する射
+\[
+\fin G[d]\cong\fin G\ot f^!\C_Y\to f^!G
+\]
+がある。この射は $G$ について自然で、$G=\C_Y$ なら恒等射である。$H^{q+d}(V,G)$ の元は、$V$ の上の射 $\C_V\to G[q+d]$ だから、これに自然性を使うと、上の計算の同型 $H^{q+d}(V,G)\cong H^q(W,f^!G)$ は、引き戻し $H^{q+d}(V,G)\to H^q(W,\fin G[d])$ と、この射との合成であることが分かる。$W$ を 1~点 $x$ に縮めると、引き戻しも、茎 $H^{q+d}(G_{f(x)})$ の間の同型になる。よって、この射は茎で同型である。
+\end{proof}
+複素多様体には自然な向きがある。$X$ が複素 $n$ 次元なら、$\om_X=\C_X[2n]$ である。$i:S\to X$ を、余次元（複素）$c$ の閉部分多様体とすると、$i^!\om_X=\om_S$（1~点への写像の合成）だから
+\begin{equation}\label{B:eq:codim}
+i^!\C_X\cong\C_S[-2c]
+\end{equation}
+となる。$X$ の上の局所系 $\cL$ についても、局所的には $\C^r$ なので、$i^!\cL\cong\cL|_S[-2c]$ である（$\cL\ot-$ は $i^!$ と交換する）。
+
+\begin{cor}[Poincaré 双対性]\label{B:cor:pd}
+\tP\ $X$ を、向きづけられた $m$ 次元多様体とする。$H^{m-q}(X,\C)\cong\Hom_\C(H^q_c(X,\C),\C)$ である。
+\end{cor}
+\begin{proof}
+$a:X\to\pt$ の随伴 \eqref{B:eq:verdier} に、$F=\C_X$、$G=\C[-q]$ を入れる。
+\begin{zus}
+\begin{tikzcd}[column sep=2.6em]
+\Hom_{\pt}(\bR\Gamma_c(X,\C),\C[-q])\arrow[r,equal,"\why{随伴}"] & \Hom_X(\C_X,a^!\C[-q])\arrow[r,equal,"\why{(a)}"] & \Hom_X(\C_X,\C_X[m-q])\\[-1.2em] \why{$=\Hom(H_c^{q}(X),\C)$} & & \why{$=H^{m-q}(X)$}
+\end{tikzcd}
+\end{zus}
+\end{proof}
+Poincaré 双対性は、「$a_!$ の右随伴 $a^!$ は、多様体では、次数をずらした $a^{-1}$ である」という 1~行になった。
+
+\subsection{随伴だけで出る公式}\label{B:ss:formal}
+左随伴どうしの間の公式が 1~つあれば、右随伴をとることで、右随伴どうしの公式が 1~つ出る。
+\begin{prop}\label{B:prop:formal}
+\tP\ 記号は定理~\ref{B:thm:shriek} のとおりとし、(c) の $F$ と (d) の $G$ は有界とする。
+\begin{enumerate}[label=(\alph*),leftmargin=2em,before=\raggedright]
+\item $(gf)^!\cong f^!g^!$
+\item $f^!\,\bR g_*\cong\bR g'_*\,f'^!$（引き戻しの四角）
+\item $\bR f_*\RH(F,f^!G)\cong\RH(\bR f_!F,G)$
+\item $f^!\RH(G,G')\cong\RH(\fin G,f^!G')$
+\end{enumerate}
+\end{prop}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & 左随伴の公式（定理~\ref{B:thm:shriek}） & 右随伴の公式 \\
+\midrule
+(a) & $\bR(gf)_!\cong\bR g_!\,\bR f_!$ & $(gf)^!\cong f^!g^!$ \\
+(b) & $g^{-1}\,\bR f_!\cong\bR f'_!\,g'^{-1}$ & $\bR g'_*\,f'^!\cong f^!\,\bR g_*$ \\
+(c) & $\bR f_!(F\ot\fin G)\cong\bR f_!F\ot G$（$G$ の関手とみる） & $\bR f_*\RH(F,f^!H)\cong\RH(\bR f_!F,H)$ \\
+(d) & $\bR f_!(F\ot\fin G)\cong\bR f_!F\ot G$（$F$ の関手とみる） & $\RH(\fin G,f^!H)\cong f^!\RH(G,H)$ \\
+\bottomrule
+\end{tabular}
+\caption{左の公式の両辺の右随伴をとると、右の公式になる。合成の右随伴は、右随伴を逆の順に合成したものである。}\label{B:tab:formal}
+\end{table}
+\begin{proof}
+(b) を示す。$F\in\De(X)$、$G\in\De(Y')$ とする。$\Hom_X(F,-)$ の中で、随伴を順に使う。
+\begin{zus}
+\begin{tikzcd}[column sep=3.4em,row sep=2em]
+\Hom_X(F,f^!\bR g_*G)\arrow[r,equal,"\why{$\bR f_!\dashv f^!$}"] & \Hom_Y(\bR f_!F,\bR g_*G)\arrow[r,equal,"\why{$g^{-1}\dashv\bR g_*$}"] & \Hom_{Y'}(g^{-1}\bR f_!F,G)\arrow[d,equal,"\why{底変換}"]\\
+\Hom_X(F,\bR g'_*f'^!G)\arrow[r,equal,"\why{$g'^{-1}\dashv\bR g'_*$}"'] & \Hom_{X'}(g'^{-1}F,f'^!G)\arrow[r,equal,"\why{$\bR f'_!\dashv f'^!$}"'] & \Hom_{Y'}(\bR f'_!g'^{-1}F,G)
+\end{tikzcd}
+\end{zus}
+どれも $F$ について自然なので、米田の補題により $f^!\bR g_*G\cong\bR g'_*f'^!G$ である。(a)、(c)、(d) も同じ形の図で示せる（問~\ref{pr:B_adj}）。
+\end{proof}
+
+\subsection{6 つの操作のまとめ}\label{B:ss:table}
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+ & $\fin$ & $f^!$ & $\bR f_*$ & $\bR f_!$ \\
+\midrule
+見るもの & 茎（点での値） & 余茎（点に台をもつコホモロジー） & $f^{-1}(V)$ の上のコホモロジー & ファイバーの、台がコンパクトなコホモロジー \\
+開集合の包含 $j$ & 制限 & 制限（$=j^{-1}$） & $\bR j_*$：まわりの値で延ばす & $j_!$：$0$ で延ばす \\
+閉集合の包含 $i$ & 制限 & $i^!$ & $i_*$ & $i_*$ \\
+$d$ 次元のファイバーの沈め込み & 引き戻し & $\fin[d]$ & ファイバーの上の $H^q$（ファイバー束のとき） & ファイバーの上の $H^q_c$ \\
+左随伴・右随伴 & $\bR f_*$ の左 & $\bR f_!$ の右 & $\fin$ の右 & $f^!$ の左 \\
+\bottomrule
+\end{tabular}
+\caption{写像 $f$ に付く 4~つの操作。残りの 2~つは、$\ot$ と $\RH$ である。}\label{B:tab:six}
+\end{table}
+点 $x$ の包含を $i_x$ とするとき、$F_x=i_x^{-1}F$ を\emph{茎}、$i_x^!F$ を\emph{余茎}という。茎は、$x$ の小さい近傍 $V$ のコホモロジー $H^q(V,F)$ を見て、余茎は、$x$ に台をもつコホモロジー $H^q_{\{x\}}(V,F)$ を見る。
+
+\begin{keybox}{§2 の要点}
+\begin{itemize}[leftmargin=1.4em]
+\item $\bR f_!F=f_!(F\ot\KX X)$、$(\bR^qf_!F)_y=H^q_c(f^{-1}(y),F)$。底変換と射影公式が成り立つ。
+\item $\bR f_!\adj f^!$。$(f^!G)(U)$ は、$\Hom(f_!(\C_U\ot\KX X),I)$ で作る。$\om_X=a^!\C$ はカレントの複体である。
+\item 向きづけられた $d$ 次元のファイバーの沈め込みでは $f^!=\fin[d]$。余次元 $c$ の複素部分多様体では $i^!\C_X=\C_S[-2c]$。
+\end{itemize}
+\begin{zus}
+\begin{tikzcd}[column sep=5em]
+\De(X)\arrow[r,bend left=42,"\bR f_!"{pos=0.5}]\arrow[r,bend right=12,"\bR f_*"'{pos=0.5}] & \De(Y)\arrow[l,bend right=12,"f^!"'{pos=0.5}]\arrow[l,bend left=42,"\fin"{pos=0.5}]
+\end{tikzcd}\qquad\qquad
+\begin{minipage}{6.4cm}\small 上の 2~本が $\bR f_!\adj f^!$、下の 2~本が $\fin\adj\bR f_*$ である。\end{minipage}
+\end{zus}
+\end{keybox}
+
+\subsection*{§\ref*{B:sec2} の問題}
+\begin{probl}{★基本}{B_line}
+(a) 区間 $I=\R,[0,1],(0,1),[0,1)$ について、「小さい例」の表の $\bR\Gamma(\R,\C_I)$ と $\bR\Gamma_c(\R,\C_I)$ を、完全三角で確かめよ。(b) $i:\{0\}\to\R$ について、$i^!\C_I$ を、$I=\R,[0,1],(0,1)$ のそれぞれで求めよ。(c) $f:\R^2\to\R$、$f(x,y)=x$ と $A=\{(x,y):xy=1\}$、$B=\{(x,y):x\ge0,\ 0\le y<x\}$ について、$\bR f_!\C_A$ と $\bR f_!\C_B$ を求めよ。$\bR f_*\C_A$ の $0$ での茎は何か。
+\end{probl}
+\begin{probl}{標準}{B_adj}
+命題~\ref{B:prop:formal} の (a)、(c)、(d) を、(b) の証明と同じ形の図で示せ。
+\end{probl}
+\begin{probl}{標準}{B_thom}
+$\pi:V\to X$ を、階数 $r$ の向きづけられた実ベクトル束、$s:X\to V$ を零切断とする。(a) $\pi^!\C_X\cong\C_V[r]$、$\bR\pi_!\C_V\cong\C_X[-r]$、$s^!\C_V\cong\C_X[-r]$ を示せ。(b) $H^{k+r}_c(V)\cong H^k_c(X)$（Thom 同型）を示せ。(c) $X$ がコンパクトとする。$V^\circ=V\setminus s(X)$ とおき、$V$ と $s(X)$ の完全三角 $s_*s^!\C_V\to\C_V\to\bR j_*\C_{V^\circ}\tri$ から、次の完全列を導け。\[\cdots\to H^{k-r}(X)\xrightarrow{\ e\ }H^k(X)\to H^k(V^\circ)\to H^{k-r+1}(X)\to\cdots\]また、$e$ は、$e_V:=e(1)\in H^r(X)$ を掛ける写像であることを説明せよ（スペクトル系列1~例~6.8 の完全列と、同じ形である）。
+\end{probl}
