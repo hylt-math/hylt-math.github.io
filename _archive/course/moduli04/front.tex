@@ -1,0 +1,165 @@
+%==================================================
+% 図で学ぶモジュライ空間 第4巻　冒頭
+%==================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{4mm}
+{\large\sffamily 教材：図で学ぶモジュライ空間}\\[6mm]
+{\Large\sffamily 第 4 巻}\\[8mm]
+{\huge\sffamily\bfseries 正則曲線のモジュライ}\\[10mm]
+\fig[0.95]{cover4}\\[5mm]
+{\large 全 7 節　／　図で読む　／　全問に途中式つきの解答}\\[7mm]
+{\large 執筆：Claude　／　企画：森}\\[4mm]
+{\large 2027 年 1 月 2 日（v1）}\\[6mm]
+\begin{tcolorbox}[colback=gray!6!white,colframe=gray!60!black,boxrule=0.5pt,width=0.86\textwidth,left=6pt,right=6pt,top=4pt,bottom=4pt,halign=flush left]
+\small 外部の査読は受けていない教材。執筆とは別の AI による数学の検査と、計算例と図の、プログラムによる別の方法での照合を行った。確認できていない出典・記述は\tQ で示す。
+\end{tcolorbox}
+\vfill
+\begin{minipage}{\linewidth}\small 球面から空間への、正則な写像を全部集めて、径数の付け替えで割る。この巻では、そうしてできる空間を描く。曲線を動かしていくと、首が細くなって、2 つの球面に割れることがある。割れる所は少ししかないので、決まった点を通る曲線の個数は、空間の形を少し変えても変わらない。この不変な個数から、シンプレクティック幾何の定理と、コホモロジーの新しい積と、平面の有理曲線を数える公式が出てくる。最後には、8 点を通る 3 次の有理曲線 12 本を、全部描く。どの節も、図から始める。\end{minipage}
+\end{titlepage}
+
+\begin{goalbox}{この巻で分かるようになること}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{面積で押さえる（§\ref{A:sec1}・§\ref{B:sec2}）}$J$ 正則曲線の方程式を書き、面積がホモロジー類だけで決まることと、面積に下限があることを証明できる。
+\item \komidashi{次元を数える（§\ref{C:sec3}）}方程式を線形化し、モジュライ空間の次元を計算できる。計算と実際がずれる例を説明できる。
+\item \komidashi{泡を見る（§\ref{D:sec4}）}曲線の列の極限が、球面の木になることを、拡大の方法で証明できる。
+\item \komidashi{数える（§\ref{E:sec5}）}Gromov--Witten 不変量の定義を説明でき、Gromov の非圧縮定理の証明を追える。
+\item \komidashi{積にする（§\ref{F:sec6}）}$\CP^n$ の量子コホモロジーを計算し、結合律を、$4$ 点の球面の空間から説明できる。
+\item \komidashi{公式にする（§\ref{G:sec7}）}平面の有理曲線の個数 $1,1,12,620,\dots$ を、漸化式から計算できる。
+\end{enumerate}
+\end{goalbox}
+
+\begin{keybox}{前提と読み方}
+\small
+\komidashi{前提}多様体、微分形式、ホモロジー類の交点数（基礎1・3）、複素多様体と Chern 類（基礎2）、Riemann 面の上の直線束と、Riemann--Roch の定理（三種の神器1。主張だけでよい）を使う。シンプレクティック形式と両立する概複素構造は、ゲージ3 §6 のはじめの部分で足りる。§\ref{C:ss:trans} では、一般の径数をとる議論（ゲージ2 §4）を、主張だけ引く。前の 3 巻とは、絵と考え方でつながっているが、証明で使うのは、第1巻 §7 の例だけである。ゲージ4 §7 の Floer の方程式は、この巻の方程式を、円柱の上で考えたものにあたる。
+
+\komidashi{図で読む}図を先に見て、本文は、その読み方として読んでほしい。描き方の約束は、§\ref{A:sec1} の前の「図の読み方」にある。
+
+\komidashi{最短で読むなら}
+\begin{itemize}[leftmargin=1.6em,before=\raggedright]
+\item \komidashi{数え上げの公式まで}§\ref{A:sec1}、§\ref{C:ss:dim}、§\ref{D:ss:neck}・§\ref{D:ss:conc}、§\ref{D:ss:stable}・§\ref{D:ss:codim}、§\ref{E:ss:def}、§\ref{G:sec7}。
+\item \komidashi{シンプレクティック幾何}§\ref{B:sec2}、§\ref{C:ss:trans}、§\ref{D:sec4}、§\ref{E:sec5}。
+\item \komidashi{量子コホモロジー}§\ref{E:ss:def}・§\ref{E:ss:inv}、§\ref{F:sec6}。
+\item \komidashi{はじめは飛ばしてよい}定理~\ref{C:thm:trans}、定理~\ref{D:thm:decay}、系~\ref{D:cor:noloss} の証明。
+\end{itemize}
+★の付いた問題（必須問題）は、解いてから先に進むこと。★問題は全部で 8 問で、問~\ref{pr:B_area}（§\ref{B:sec2}）、問~\ref{pr:C_dim}・\ref{pr:C_cover}（§\ref{C:sec3}）、問~\ref{pr:D_neck}（§\ref{D:sec4}）、問~\ref{pr:E_four}（§\ref{E:sec5}）、問~\ref{pr:F_cp2}・\ref{pr:F_s2s2}（§\ref{F:sec6}）、問~\ref{pr:G_620}（§\ref{G:sec7}）である。
+
+\komidashi{3 つの札}
+\begin{itemize}[leftmargin=1.6em,itemsep=0pt,topsep=2pt,before=\raggedright]
+\item \tC は、標準的な結果や、ほかの文献の結果で、本文では証明しない。
+\item \tP は、本文中に証明がある。引用した事実を認めたうえでの証明には、そのことを書いた。
+\item \tQ は、出典の細部や記述が確認できていないもの。
+\end{itemize}
+
+\komidashi{問題のレベル}\textcolor{red!60!black}{[基本]} は定義・公式の直接の確認、\textcolor{red!60!black}{[標準]} は本文の議論の再現・応用。問題は全 \kisoprobtotal{} 問で、§\ref{B:sec2} 以降の各節の末にあり、途中式つきの解答は巻末にある。
+\end{keybox}
+
+\newpage
+\begin{keybox}{この巻で証明する範囲}
+\small
+「証明」とあるものも、右に書いた事実は引用している。
+\par\smallskip
+{\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{1.8cm}@{}}
+\toprule
+主張 & この巻での扱い & 場所 \\
+\midrule
+エネルギーの等式 & 証明 & §\ref{B:ss:energy} \\
+単調性と、面積の下限 & 証明。$\C^n$ の最良の定数は等周不等式を引用 & §\ref{B:ss:mono} \\
+交点の正値性 & 横断的な点は証明。ほかは引用 & §\ref{B:ss:posit} \\
+次元公式 & 証明（Riemann--Roch と、指数の性質は引用） & §\ref{C:ss:dim} \\
+自動的な横断性 & 証明（相似原理は引用） & §\ref{C:ss:minus} \\
+一般の $J$ での滑らかさ & 証明（Sard--Smale、一意接続性などは引用） & §\ref{C:ss:trans} \\
+2 次曲線の首の計算 & 証明 & §\ref{D:ss:neck} \\
+除去可能特異点、泡の発生 & 証明（楕円型方程式の正則性は引用） & §\ref{D:ss:bubble} \\
+首の指数的な減衰、面積が失われないこと & 証明（同上） & §\ref{D:ss:decay} \\
+Gromov のコンパクト性 & 印のない列の収束は証明。位相は引用 & §\ref{D:ss:stable} \\
+Gromov--Witten 不変量の不変性 & 類が分かれない場合は証明（径数つきの横断性は引用）。一般は引用 & §\ref{E:ss:inv} \\
+Gromov の非圧縮定理 & 証明（等周不等式と、上の不変性の引用を含む） & §\ref{E:ss:squeeze} \\
+$S^2\times S^2$ を埋める球面 & 証明（交点の正値性と、埋め込みの判定は引用） & §\ref{E:ss:fol} \\
+$\CP^n$ の量子コホモロジー & 証明（不変性は引用） & §\ref{F:ss:cpn} \\
+量子積の結合律 & 証明（貼り合わせの定理と、不変性の径数つきの形は引用） & §\ref{F:ss:assoc} \\
+トーリック多様体の関数 $W$ & 引用。$\CP^n$ での一致は計算 & §\ref{F:ss:disk} \\
+種数 $g$ の曲面からの写像の個数 & 積の計算は証明。切り離しの公式は引用 & §\ref{F:ss:genus} \\
+Kontsevich の公式 & 証明（端の構造と、重複度が $1$ であることは引用） & §\ref{G:ss:rec} \\
+実数の 3 次曲線の $c-i=8$ & 証明（一般の $8$ 点での特異な曲線の種類は引用） & §\ref{G:ss:twelve} \\
+\bottomrule
+\end{tabular}\par}
+\smallskip
+\refstepcounter{table}\label{A:tab:scope}\hyoumidashi{この巻で証明する範囲}
+\end{keybox}
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\komidashi{全 7 節の地図}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+節 & 内容 \\
+\midrule
+§\ref{A:sec1} & 主題と地図：割れる 2 次曲線、正方形を正方形に、径数の付け替え、何を数えるのか \\
+§\ref{B:sec2} & 面積が決まる：角度、球の中の面積、錐でふさぐ、交点の符号 \\
+§\ref{C:sec3} & 少し動かす：隣の曲線、棒の絵、あるはずのない曲線、一般の $J$ \\
+§\ref{D:sec4} & 泡：細くなる首、3 つの倍率、とげは出ない、球面の木 \\
+§\ref{E:sec5} & 数える：数が変わらない理由、細い筒、曲がった方眼 \\
+§\ref{F:sec6} & 積にする：巻きもどる積、4 点の球面、円板と固有値、取っ手 \\
+§\ref{G:sec7} & 平面曲線を数える：漸化式、絵で $N_2=1$、12 本の曲線、シリーズのまとめ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\clearpage
+{\setcounter{tocdepth}{2}\footnotesize\setlength{\parskip}{0pt}
+\tableofcontents}
+\clearpage
+
+%--------------------------------------------------
+\section*{この巻の規約}\phantomsection\addcontentsline{toc}{section}{この巻の規約}
+%--------------------------------------------------
+多様体と写像は滑らかとし、$M$ は、断らなければ、実 $2n$ 次元の閉シンプレクティック多様体とする。約束を表~\ref{A:tab:conv} にまとめる。いまは読まずに、必要になったら戻ればよい。
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{7.3cm}>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+項目 & この巻の規約 & 注意 \\
+\midrule
+計量 $g$ & $g(v,w)=\omega(v,Jw)$ & $\omega(v,Jv)>0$。ゲージ3 と同じ \\
+$\dbar_Ju$ & $\frac12(\dd u+J\circ\dd u\circ j)$ & $z=s+it$ で $\pa_su+J\pa_tu=0$ \\
+エネルギー $E(u)$ & $\frac12\int|\dd u|^2$ & $J$ 正則なら、面積に等しい \\
+$\omega_{\mathrm{FS}}$ & $\CP^n$ の直線の面積が $\pi$ & 第1巻の、$\mu=\frac12\sum|z_j|^2$ の、値 $\frac12$ での商と同じ \\
+$c_1(A)$ & $\inn{c_1(TM,J),A}$ & $\CP^n$ の直線では $n+1$ \\
+$\cM_A$ の次元 & 実次元で $2n+2c_1(A)-6$ & 球面に印はつけない \\
+$\inn{X_1,\dots,X_k}_A$ & 印のついた球面の個数 & 印の複比は動く。$3$ 点なら動かない \\
+$\Phi_\lambda(a,b,c,d)$ & $4$ 点の複比を $\lambda$ に止めて数えた値 & §\ref{F:ss:assoc} \\
+$q^A$、$q$ & 類 $A$ を記録する変数。$\CP^n$ では $q=q^{[\CP^1]}$ & \\
+$\bM_{0,4}$ & 印が $4$ つの、安定な球面の空間 & $z_1,z_2,z_3=0,1,\infty$、$z_4=\lambda$ \\
+$N_d$ & $\CP^2$ の $3d-1$ 点を通る、$d$ 次の有理曲線の個数 & \\
+\bottomrule
+\end{tabular}
+\caption{この巻の規約}\label{A:tab:conv}
+\end{table}
+
+%--------------------------------------------------
+\section*{図の読み方}\phantomsection\addcontentsline{toc}{section}{図の読み方}
+%--------------------------------------------------
+色の使い方は、前の 3 巻とそろえてある。
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\draw[orbl] (-.7,-.1) .. controls (-.2,.5) and (.2,-.5) .. (.7,.15);\node[below=8pt,align=center] at (0,-.1){青：\\曲線、\\径数の付け替え};
+\begin{scope}[xshift=3.3cm]\draw[levl] (-.7,-.15)--(.7,.15);\node[below=8pt,align=center] at (0,-.1){橙：\\方程式、\\もう 1 つの曲線};\end{scope}
+\begin{scope}[xshift=6.6cm]\draw[quol,fill=quo!12] (0,.1) circle(.38);\node[below=8pt,align=center] at (0,-.2){緑：\\モジュライ空間、\\解の集まり};\end{scope}
+\begin{scope}[xshift=10.1cm]\fill[bad] (0,.1) circle (2.4pt);\node[below=8pt,align=center] at (0,-.1){赤：\\割れる所、つなぎ目、\\結節点};\end{scope}
+\end{tikzpicture}
+\end{center}
+\begin{enumerate}[leftmargin=2em,before=\raggedright]
+\item \komidashi{色の絵}図~\ref{A:fig:ratmap} のような、多色の絵は、複素数の値を色で表す。色は偏角、明るさの縞は絶対値を表す。$1$ 点のまわりで色が $1$ 周していれば、そこは零点か極である。
+\item \komidashi{球面}青や橙の球面は、正則曲線の定義域か、その像である。どちらかは、図の説明に書いた。
+\item \komidashi{実数の切り口}複素曲線は実 $2$ 次元なので、平面の絵では、実数の部分だけを、線として描く。実数の絵で見えない交点が、複素数の世界にあることに注意する。
+\item \komidashi{正確さ}曲線、曲面、色の絵は、式から計算して描いた。模式図は、巻末に一覧を書いた。
+\end{enumerate}
+\clearpage
